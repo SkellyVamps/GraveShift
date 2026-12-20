@@ -240,13 +240,13 @@
       - ContractorUplink
 
 - type: listing
-  id: UplinkEstoc # goob unbundle
-  name: uplink-estoc-name # goob unbundle
-  description: uplink-estoc-desc # goob unbundle
+  id: UplinkEstocBundle # GraveShift - official bundle, priced for Goob TC economy (60 rifle + 2x7 mags)
+  name: uplink-estoc-bundle-name
+  description: uplink-estoc-bundle-desc
   icon: { sprite: /Textures/Objects/Weapons/Guns/Rifles/estoc.rsi, state: icon }
-  productEntity: WeaponRifleEstoc # goob unbundle
+  productEntity: ClothingBackpackDuffelSyndicateFilledRifle
   cost:
-    Telecrystal: 60 # goob unbundle
+    Telecrystal: 74
   categories:
   - UplinkWeaponry
   #Goobstation
