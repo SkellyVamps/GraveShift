@@ -55,3 +55,7 @@ _Added month by month below._
   - Vox sprites (hair, parts, tattoos, displacement), pins, syndicate hardsuit, emergency EVA, janitor cart, bolt-action rifle, and the new pressure regulator pump sprites. Goob-only states are kept in each folder.
 - **Dropped:** the kill tome and a MIDI soundfont, both of which official added in July and later removed. Pipe colouring stays on Goob's Server-side code, which matches official's current layout.
 - 227 conflicted files already had ≥90% of official's July changes through Goob's own ports, so Goob's version was kept. Another 82 had nothing missing that still exists in official master.
+
+### Month 4: official through 2025-08-31 (5ee093b13d)
+- **Official's new Changeling antagonist (Aug 2025) left out.** Goob had already commented it out ("Goob DO N O T") in favour of Goob's own, much larger Changeling. Its code, prototypes, locale and action sprites were dropped. The changeling start sound stays because Goob uses it.
+- Everything else official changed this month was either already in Goob (479 of 522 conflicted files) or Goob-specific: Oni gun restriction, Goob cloning, Goob's traitor reinforcement ordering, Goob's commented wizard.
