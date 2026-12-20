@@ -59,3 +59,12 @@ _Added month by month below._
 ### Month 4: official through 2025-08-31 (5ee093b13d)
 - **Official's new Changeling antagonist (Aug 2025) left out.** Goob had already commented it out ("Goob DO N O T") in favour of Goob's own, much larger Changeling. Its code, prototypes, locale and action sprites were dropped. The changeling start sound stays because Goob uses it.
 - Everything else official changed this month was either already in Goob (479 of 522 conflicted files) or Goob-specific: Oni gun restriction, Goob cloning, Goob's traitor reinforcement ordering, Goob's commented wizard.
+
+### Month 5: official through 2025-09-30 (be3c7c5ce4)
+- **Official's Vulpkanin species (Sept 2025) left out in favour of Goob's own Vulpkanin.** Goob already ships a full Vulpkanin species (DeltaV-derived, under `_DV`), and had commented out official's references ("Goob, not yet"). Official's parallel species, body, markings, name lists, voice sounds and marking sprites were removed so the two don't clash (230 files).
+  - **Kept from official's Vulpkanin work** because they fit Goob's species too: Vulpkanin versions of clothing and helmet sprites, smokeable and creampie overlays, eye-tattoo and underwear sprites, and the Vulpkanin satin underwear marking (Goob had no satin).
+  - Official's Vulpkanin plushie in the arcade prize list is commented out, because Goob deliberately removed that plushie.
+  - **Your call:** if you'd rather move to official's Vulpkanin (it's maintained upstream and will keep getting sprites), that's a larger swap that can be done as its own step later.
+- **Duplicates removed** where official added things Goob already had: syndicate ID cards (commander, corpsman, operative), astro faux-tile and circuit-floor lathe recipes, and Vulpkanin underwear markings and their text.
+- The syndicate hardsuit helmet's combat-mode dog sprite was lost in the sprite merge and has been restored.
+- Leftover conflicts all kept Goob's side: species text, cargo, skin colours, gloves, cloning, clothing layer hiding (Goob's `HideClothingLayerClothing`), drinks, food sequences, tattoos, chat text, suits, vending machines, displacement maps, emotes.

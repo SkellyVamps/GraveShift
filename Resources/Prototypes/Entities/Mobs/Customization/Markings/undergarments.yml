@@ -221,3 +221,16 @@
   sprites:
   - sprite: Mobs/Customization/undergarments.rsi
     state: satin_reptilian
+
+- type: marking
+  id: UndergarmentBottomSatinVulpkanin
+  bodyPart: UndergarmentBottom
+  markingCategory: UndergarmentBottom
+  speciesRestriction: [Vulpkanin]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: Mobs/Customization/undergarments.rsi
+    state: satin_vulpkanin

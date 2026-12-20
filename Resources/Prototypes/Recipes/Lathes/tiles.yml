@@ -457,7 +457,7 @@
   id: FauxTileAstroIronsandBorderless
   result: FloorTileItemAstroIronsandBorderless
 
-# Marble
+# Faux
 - type: latheRecipe
   parent: BaseMarbleTileRecipe
   id: FloorTileItemWhiteMarble
