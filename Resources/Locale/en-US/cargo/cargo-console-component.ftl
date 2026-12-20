@@ -12,6 +12,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ## UI
+
 cargo-console-menu-title = Cargo request console
 cargo-console-menu-flavor-left = Order even more pizza boxes than usual!
 cargo-console-menu-flavor-right = v2.1
@@ -31,6 +32,7 @@ cargo-console-menu-categories-label = Categories:{" "}
 cargo-console-menu-search-bar-placeholder = Search
 cargo-console-menu-requests-label = Requests
 cargo-console-menu-orders-label = Orders
+cargo-console-menu-populate-categories-all-text = All
 cargo-console-menu-order-row-title = {$productName} (x{$orderAmount} for {$orderPrice}$)
 cargo-console-menu-populate-orders-cargo-order-row-product-name-text = Requested by: {$orderRequester} from [color={$accountColor}]{$account}[/color]
 cargo-console-menu-order-row-product-description = Reason: {$orderReason}
@@ -38,11 +40,9 @@ cargo-console-menu-order-row-button-approve = Approve
 cargo-console-menu-order-row-button-cancel = Cancel
 cargo-console-menu-order-row-alerts-reason-absent = The reason is not specified
 cargo-console-menu-order-row-alerts-requester-unknown = Unknown
-cargo-console-menu-populate-categories-all-text = All
 cargo-console-menu-tab-title-orders = Orders
 cargo-console-menu-tab-title-funds = Transfers
-cargo-console-menu-account-action-transfer-limit = Transfer Limit:
-cargo-console-menu-account-action-transfer-limit-amount = ${$amount}
+cargo-console-menu-account-action-transfer-limit = [bold]Transfer Limit:[/bold] ${$limit}
 cargo-console-menu-account-action-transfer-limit-unlimited-notifier = [color=gold](Unlimited)[/color]
 cargo-console-menu-account-action-select = [bold]Account Action:[/bold]
 cargo-console-menu-account-action-amount = [bold]Amount:[/bold] $
@@ -64,10 +64,6 @@ cargo-console-unlock-approved-order-broadcast = [bold]{$productName} x{$orderAmo
 cargo-console-fund-withdraw-broadcast = [bold]{$name} withdrew {$amount} spesos from {$name1} \[{$code1}\]
 cargo-console-fund-transfer-broadcast = [bold]{$name} transferred {$amount} spesos from {$name1} \[{$code1}\] to {$name2} \[{$code2}\][/bold]
 cargo-console-fund-transfer-user-unknown = Unknown
-
-# GoobStation - cooldown on Cargo Orders (specifically gamba)
-cargo-console-cooldown-count = Cannot order more than one {$product} at a time.
-cargo-console-cooldown-active = Orders for {$product} cannot be placed for another {$timeCount} {$timeUnits}.
 
 cargo-console-paper-reason-default = None
 cargo-console-paper-approver-default = Self

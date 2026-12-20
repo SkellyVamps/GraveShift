@@ -155,3 +155,17 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
 - **Taken from official:** medibot do-after and improvements (Goob's check that medibots ignore stealthed people is kept), inflatable inflation, the examine verb for insulated gloves, the magic mirror UI fix, and NPC range-check inversion.
 - **Adapted:** official made the "sex changed" event pass by reference; Goob's appearance code and voice system were updated to match.
 - **Left out:** official's humanoid profile voice test. It tests a Nubody-only system that GraveShift doesn't have; Goob's voice update on sex change already covers the same case.
+
+#### Segment 4: official through 2026-01-22 (before Metabolism stages)
+- **Taken from official:**
+  - **Cargo console redesign** (#34052). Goob's cargo UI (Goob PR #4780) was a port of an early draft of this same official redesign, so official's finished version replaces it. Goob's separate "funds transfer" balance label wasn't in official's final layout and is gone; transfers still work.
+  - Feedback popups: a Feedback button in the escape menu, placed after Goob's voice chat and achievements buttons.
+  - Physics-driven grappling hooks, simpler hands UI code, the spray painter colour picker and palettes, the switch button control, and character editor style fixes (Goob's hull-styled character list is kept).
+  - Power consumers rebalance (machines draw more power while working), including lathes, merged with Goob's lathe automation and sounds.
+  - Thief objective: steal HUD glasses (replacing beer goggles), alongside Goob's IPC battery-collection objective. HUDs gain a shared base, which Goob's syndicate HUDs now use.
+  - Constructable defib cabinets, force-prying crit borgs, RCD plating name and fixes, the bagel update, the aloe cream stored sprite (Goob's 15-count stack kept), and grinder/mixer audio fixes.
+  - Removed the "Fuck Lizards" crayon decal and took the resprited "Lizard Power" decal, as official did.
+- **Goob kept:**
+  - Clothing that hides hair, ears and similar layers keeps Goob's humanoid code. Official's fix (#42553) and its tests are written for Nubody.
+  - Vox tattoo marking categories and the markings-picker text.
+  - Towels: official's migration that deletes the coloured towels isn't applied, because GraveShift keeps them.
