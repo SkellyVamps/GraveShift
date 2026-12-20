@@ -93,7 +93,7 @@
   components:
   - type: FlavorProfile
     flavors:
-      - vanilla
+      - sweet # GraveShift - was 'vanilla', which never existed
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/bay_food.rsi
     state: lunacake

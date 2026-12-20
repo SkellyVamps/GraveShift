@@ -424,7 +424,7 @@
   suffix: Dexalin 20u, 15 # Goobstation
   components:
   - type: Label
-    currentLabel: dexalin 10u
+    currentLabel: dexalin 20u
   - type: EntityTableContainerFill
     containers:
       storagebase:
@@ -625,7 +625,7 @@
 
 - type: entity
   name: pill
-  suffix: Dermaline 10u
+  suffix: Dermaline 20u
   parent: Pill
   id: PillDermaline
   components:
@@ -634,7 +634,7 @@
   - type: Sprite
     state: pill8
   - type: Label
-    currentLabel: dermaline 10u
+    currentLabel: dermaline 20u
   - type: Solution
     solution:
       reagents:

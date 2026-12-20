@@ -337,3 +337,40 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
     - **Kept in the old format on purpose:** the mouse (food plus a melee solution), the syndicate cigarette's extra ground solution, the ash and pale flowers (eaten from `food`, which official's material parent doesn't provide) and the volatile organ's food. They load fine through the compatibility layer.
     - **Not ours to fix:** official's lighters and Arabian lamp refill into `Welder`, but the welder fuel solution is `welder`, so refilling them may not work. This is in official's code and should be reported upstream.
   - Metabolizers now create their solutions at map init (as official does) instead of component init, so unspawned organs don't save stray entities.
+
+### Month 13: official through 2026-05-31 (2e35342b7b)
+
+- **Taken from official:**
+  - **Butchering, slicing and logs united** (#36895). Official deleted the old "sharp" and "butcherable" components: butchering, slicing food and chopping logs now all use a tool quality (Slicing or Sawing) on `ToolRefinable`.
+    - All of Goob's items were moved over: 72 butcherable mobs and parts, 24 sharp weapons, 2 sliceable foods (flamin' hot cotton pizza, freedom cheese) and 2 logs (nevcotta, ashwood). Mobs hung on a meat spike keep using the spike as before.
+    - Goob code that checked for "sharp" now checks for the Slicing quality: skinning, taking a supermatter sliver, botany harvesting, makeshift ("ghetto") surgery and the biomass reclaimer. Goob's butchering hook (achievement, dropping slotted items) is raised by the new system.
+    - **Judgement calls:** the surgical saw, the lollychop and the bone axe were "sharp" in Goob but had no Slicing quality, so it was added to keep them able to butcher. The phoron sabre keeps its parent's Ignition quality alongside Slicing. Like official's logs, Goob's two logs now need a Sawing tool.
+    - **Judgement call:** the DeltaV cheek pouch used "sharp" to keep blades out; with that gone, it now only blocks living things.
+  - **Disposals rewrite** (official moved tubes, holders and units to shared, predicted code). Goob's disposal signal ports, fillbot and achievements use the new API.
+    - Goob's one-way **disposal blocker** pipe was rebuilt on the new tube system: everything leaves through its first exit. Worth a quick in-game check.
+    - Goob's "flush faster on power" and insert-sound option were dropped; official now throttles insert sounds itself.
+  - **Engine-side code generation for dependencies** (fields no longer read-only, systems are `partial`), applied across Goob's code.
+  - **Objective issuers became prototypes.** Goob's antagonists (heretic, changeling hivemind, blob, gangs, cosmic cult, shadowlings, slasher, slaughter demons, abductors and others) each got an issuer prototype using their existing text, in `_Goobstation/Objectives/issuers.yml`. Round-end text is unchanged.
+  - **Sheep** (official re-added them): given Goob's cow setup (simple mob with a ruminant body) since official's version uses the new body system.
+  - Also: holopad rework, beam and implanter code moved to shared, chat system split into partial files (Goob's announcement, private API and utility code moved into the matching files), linked telephones now stored as plain entities (voice chat updated), official's new hot lighter (burns your hand while lit), mini gravity generator (uncharged variant), stackable conveyor belts, new chainsaw sounds (Goob's chainsaw weapons now use them), biogen ammonia, new escape-menu button styling.
+- **Left out:**
+  - **Antag selection rework** (antag specifiers): Goob's antag selection stays, as in earlier months. Its two new tests were removed and the antag spawner stays on Goob's version.
+  - **Official changeling's "escape with identity" objective:** Goob has its own changeling.
+  - Damage split (`Injurable`): same as earlier months; official's new uses were folded back into `Damageable`.
+  - Files official rewrote again before December (botany, biomass reclaimer, antag selection and some others) kept Goob's version this month; the later months bring official's final versions. Only the parts needed to compile and work were ported now.
+- **Goob kept:**
+  - Space Law (your choice), the Vulpkanin plushie stays removed, wizard objectives stay commented out (Goob's wizard), the spear stays unbreakable, and toilet fishing.
+  - The heretic ritual tag on conveyor belt assemblies (official deleted the tag; it was re-added in `_Goobstation/tags.yml`).
+  - Goob's syndicate "blood-red" flippo (with its fuel settings), now with official's green light.
+  - Biogenerator: Goob's dylovene, phalanximine, diethylamine and egg recipes alongside official's ammonia.
+- **Engine and code adaptations:**
+  - Engine v299 needs space-separated `StyleClasses` in UI files; the escape and main menus were updated.
+  - Official's main menu picks a random background; the plasma station one was removed because Goob doesn't have the Plasma map.
+  - Official now validates food flavours. Three Goob foods named flavours that never existed: the caviar tins now taste "fishy" and "salty", the lunacake "sweet".
+  - **Judgement call, conveyor sprite:** official's belt animation now uses new state names that Goob's Frontier sprite doesn't have, so belts would not draw. Conveyor belts now use official's sprite. Nothing used Goob's curved-belt states.
+  - **Needs your OK, pizza crate price:** official now puts a plastic knife in every pizza box. Your 7-pizza disaster crate holds 6 knives, enough for the 2,000-credit knife bounty, so at 1,800 it was free money and failed the cargo test. I raised it to 2,000 and kept 7 pizzas. The other option is 4 pizzas at 1,800.
+  - Official's quark visitor shuttle now starts with a filled hyronalin canister. With Goob's 15-pill canisters plus the 3 pills already on the map it overflowed, so Goob's version of that map is kept.
+  - Exo's job list stays Goob's. Official added a Psychologist and moved one cadet slot to an officer, but that relies on official's edit to the map file, and Goob's Exo map is kept.
+  - A Lavaland syndicate ruin and the test map still mentioned Goob's old "sharp" component; those leftover lines were removed.
+  - Official renamed the disposal unit's container. Goob's factory automation (fillbots and machine linking) looked for the container by its old name, so every map with a disposal unit failed to load. It now creates the container if it is missing.
+  - Official's new wanted-menu officer lookup and identity API are used by Goob's wanted menu and xenobiology bounty console.

@@ -51,6 +51,9 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
     [Dependency] private AtmosphereSystem _atmosphere = default!;
     [Dependency] private Content.Server.Radiation.Systems.RadiationSystem _radiation = default!;
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private Content.Shared.Tools.Systems.SharedToolSystem _tool = default!;
+
+    private static readonly ProtoId<Content.Shared.Tools.ToolQualityPrototype> SlicingQuality = "Slicing";
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
     [Dependency] private TransformSystem _xform = default!;
@@ -756,7 +759,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         if (sm.SliverRemoved)
             return;
 
-        if (!HasComp<SharpComponent>(args.Used))
+        if (!_tool.HasQuality(args.Used, SlicingQuality)) // GraveShift - Sharp was replaced by the Slicing tool quality
             return;
 
         var dae = new DoAfterArgs(EntityManager, args.User, 30f, new SupermatterDoAfterEvent(), uid)

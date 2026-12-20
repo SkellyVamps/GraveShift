@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  id: GravityGenerator
   parent: BaseMachinePowered
+  id: GravityGenerator
   name: gravity generator
   description: It's what keeps you to the floor.
   placement:
@@ -88,9 +88,10 @@
     - IgnoreImmovableRod
 
 - type: entity
-  id: GravityGeneratorMini
   parent: [ GravityGenerator, ConstructibleMachine ]
+  id: GravityGeneratorMini
   name: mini gravity generator
+  suffix: Charged
   description: It's what keeps you to the floor, now in fun size.
   components:
   - type: StationAiWhitelist
@@ -149,3 +150,11 @@
   - type: Tag # Goobstation
     tags:
     - Structure
+
+- type: entity
+  id: GravityGeneratorMiniUncharged
+  parent: GravityGeneratorMini
+  suffix: Uncharged
+  components:
+  - type: PowerCharge
+    charge: 0

@@ -713,8 +713,13 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
             route.Telephones.Add(entity);
 
-            foreach (var linked in telephone.LinkedTelephones)
+            foreach (var linkedUid in telephone.LinkedTelephones)
             {
+                // GraveShift - official now stores linked telephones as plain EntityUids
+                if (!TryComp<TelephoneComponent>(linkedUid, out var linkedComp))
+                    continue;
+
+                Entity<TelephoneComponent> linked = (linkedUid, linkedComp);
                 if (linked.Owner == uid || TerminatingOrDeleted(linked) || linked.Comp.CurrentState != TelephoneState.InCall || !_telephone.IsTelephonePowered(linked))
                     continue;
 
@@ -743,7 +748,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
             return hologram;
         }
 
-        if (telephone.Comp.Speaker?.Owner is { } speaker && !TerminatingOrDeleted(speaker))
+        if (telephone.Comp.Speaker is { } speaker && !TerminatingOrDeleted(speaker))
             return speaker;
 
         return telephone.Owner;

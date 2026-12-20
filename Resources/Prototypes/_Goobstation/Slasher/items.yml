@@ -4,7 +4,6 @@
   id: SlasherMachete
   description: A large, vicious looking blade.
   components:
-  - type: Sharp
   - type: Execution
     doAfterDuration: 4.0
     decapitation: true

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Common.Changeling;
@@ -40,15 +41,15 @@ namespace Content.Shared.Mind;
 
 public abstract partial class SharedMindSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedObjectivesSystem _objectives = default!;
-    [Dependency] private readonly SharedPlayerSystem _player = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedObjectivesSystem _objectives = default!;
+    [Dependency] private SharedPlayerSystem _player = default!;
+    [Dependency] private MetaDataSystem _metadata = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
 
     [ViewVariables]
     protected readonly Dictionary<NetUserId, EntityUid> UserMinds = new();
@@ -506,6 +507,37 @@ public abstract partial class SharedMindSystem : EntitySystem
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// Returns an enumerator of the input minds objectives
+    /// </summary>
+    public IEnumerable<EntityUid> EnumerateObjectives(Entity<MindComponent?> mind)
+    {
+        if (!Resolve(mind, ref mind.Comp))
+            yield break;
+
+        foreach (var obj in mind.Comp.Objectives)
+        {
+            yield return obj;
+        }
+    }
+
+    /// <summary>
+    /// Returns an enumerator of objectives with the specified component.
+    /// </summary>
+    public IEnumerable<EntityUid> EnumerateObjectives<T>(Entity<MindComponent?> mind)  where T : IComponent
+    {
+        if (!Resolve(mind, ref mind.Comp))
+            yield break;
+
+        foreach (var obj in mind.Comp.Objectives)
+        {
+            if (!HasComp<T>(obj))
+                continue;
+
+            yield return obj;
+        }
     }
 
     /// <summary>

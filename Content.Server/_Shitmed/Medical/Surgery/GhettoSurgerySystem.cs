@@ -1,30 +1,42 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.Kitchen.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Tools;
-using Content.Shared.Kitchen.Components;
+using Content.Shared.Tools;
+using Content.Shared.Tools.Components;
+using Content.Shared.Tools.Systems;
 using Robust.Shared.Audio;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._Shitmed.Medical.Surgery;
 
 /// <summary>
 /// Makes all sharp things usable for incisions and sawing through bones, though worse than any other kind of ghetto analogue.
+/// GraveShift: official removed SharpComponent, so a "sharp thing" is now any tool with the Slicing quality.
 /// </summary>
 public sealed partial class GhettoSurgerySystem : EntitySystem
 {
+    [Dependency] private SharedToolSystem _tool = default!;
+
+    private static readonly ProtoId<ToolQualityPrototype> SlicingQuality = "Slicing";
+
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<SharpComponent, MapInitEvent>(OnSharpInit);
-        SubscribeLocalEvent<SharpComponent, ComponentShutdown>(OnSharpShutdown);
+        SubscribeLocalEvent<ToolComponent, MapInitEvent>(OnToolInit);
+        SubscribeLocalEvent<GhettoSurgeryToolComponent, ComponentShutdown>(OnGhettoShutdown);
     }
 
-    private void OnSharpInit(Entity<SharpComponent> ent, ref MapInitEvent args)
+    private void OnToolInit(Entity<ToolComponent> ent, ref MapInitEvent args)
     {
+        if (!_tool.HasQuality(ent, SlicingQuality, ent.Comp))
+            return;
+
+        var ghetto = EnsureComp<GhettoSurgeryToolComponent>(ent);
+
         if (EnsureComp<SurgeryToolComponent>(ent, out var tool))
         {
-            ent.Comp.HadSurgeryTool = true;
+            ghetto.HadSurgeryTool = true;
         }
         else
         {
@@ -35,7 +47,7 @@ public sealed partial class GhettoSurgerySystem : EntitySystem
 
         if (EnsureComp<ScalpelComponent>(ent, out var scalpel))
         {
-            ent.Comp.HadScalpel = true;
+            ghetto.HadScalpel = true;
         }
         else
         {
@@ -45,7 +57,7 @@ public sealed partial class GhettoSurgerySystem : EntitySystem
 
         if (EnsureComp<BoneSawComponent>(ent, out var saw))
         {
-            ent.Comp.HadBoneSaw = true;
+            ghetto.HadBoneSaw = true;
         }
         else
         {
@@ -54,8 +66,11 @@ public sealed partial class GhettoSurgerySystem : EntitySystem
         }
     }
 
-    private void OnSharpShutdown(Entity<SharpComponent> ent, ref ComponentShutdown args)
+    private void OnGhettoShutdown(Entity<GhettoSurgeryToolComponent> ent, ref ComponentShutdown args)
     {
+        if (TerminatingOrDeleted(ent))
+            return;
+
         if (!ent.Comp.HadSurgeryTool)
             RemComp<SurgeryToolComponent>(ent);
 

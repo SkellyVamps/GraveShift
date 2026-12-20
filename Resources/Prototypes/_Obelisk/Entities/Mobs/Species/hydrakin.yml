@@ -18,7 +18,6 @@
     damageContainer: Biological
     damageModifierSet: Hydrakin
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatChicken
       amount: 5

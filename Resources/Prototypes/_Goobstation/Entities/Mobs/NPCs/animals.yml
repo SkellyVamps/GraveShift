@@ -83,8 +83,18 @@
         Base: gondola_dead
       Dead:
         Base: gondola_dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatGondola
       amount: 3
   - type: Bloodstream
@@ -261,8 +271,18 @@
     tags:
     - Trash
     - VimPilot
-  - type: Butcherable
-    spawned: []
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult: []
     #- id: SpawnLootLootbug
   - type: NpcFactionMember # they're pests, makes them the target of shiva and aves
     factions:
@@ -346,8 +366,18 @@
       Dead:
         Base: dead
         BaseUnshaded: dead_mouth
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatFish
       amount: 2
     - id: MaterialToothSpaceCarp1
@@ -590,8 +620,18 @@
     thresholds:
       0: Alive
       80: Dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeat
       amount: 3
     - id: AnomalyCoreIce
@@ -626,8 +666,18 @@
   - type: MovementSpeedModifier
     baseWalkSpeed : 4
     baseSprintSpeed : 6
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeat
       amount: 3
     - id: AnomalyCoreIce
@@ -665,8 +715,18 @@
     thresholds:
       0: Alive
       100: Dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatBear
       amount: 1
   - type: ReplacementAccent
@@ -713,8 +773,18 @@
       damage:
         types:
           Slash: 10
-    - type: Butcherable
-      spawned:
+    - type: ToolRefinable
+      qualityNeeded: Slicing
+      verbText: refined-slice-verb-name
+      verbDefaultTooltip: refined-slice-verb-message-default
+      toolMissingQualityTooltip: refined-slice-verb-message-tool
+      startRefinePopupType: small
+      popupForUser: refined-butchered-success
+      popupForOther: refined-butchered-success-others
+      verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+      sound: !type:SoundPathSpecifier
+        path: /Audio/Items/Culinary/chop.ogg
+      refineResult:
       - id: FoodMeat
         amount: 1
     - type: LanguageKnowledge # Einstein Engines - Language
@@ -780,8 +850,18 @@
         Base: horse_dead
       Dead:
         Base: horse_dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeat
       amount: 12
   - type: MobPrice

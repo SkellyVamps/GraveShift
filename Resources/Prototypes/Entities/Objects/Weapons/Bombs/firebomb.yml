@@ -103,7 +103,7 @@
       maxVol: 60 # GraveShift - fits Goob's amounts
       reagents:
       - ReagentId: WeldingFuel
-        Quantity: 60
+        Quantity: 40
   - type: Construction
     node: fuel
     defaultTarget: firebomb

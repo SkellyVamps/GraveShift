@@ -103,7 +103,6 @@
       Female: UnisexPlasmaman
       Unsexed: UnisexPlasmaman
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: SheetPlasma1
       amount: 8

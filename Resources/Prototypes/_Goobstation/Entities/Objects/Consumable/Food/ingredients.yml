@@ -21,7 +21,7 @@
 
 - type: entity
   name: block of freedom cheese
-  parent: FoodBakingBase
+  parent: [FoodBakingBase, BaseSlicingRefinableFood] # GraveShift - slicing refactor
   id: FoodFreedomCheeseBlock
   description: A solid block of artery-clogging cheese based on an questionable old world recipe. Slice it for your buddies.. or just eat the entire block for yourself, you weirdo.
   components:
@@ -43,9 +43,10 @@
         Quantity: 16
       - ReagentId: GastroToxin
         Quantity: 4
-  - type: SliceableFood
-    count: 4
-    slice: FoodFreedomCheeseSlice
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodFreedomCheeseSlice
+      amount: 4
 
 
 - type: entity

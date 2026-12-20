@@ -29,7 +29,6 @@
     prototype: Synth
     requiredLegs: 2
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: OrganSynthAppendix
       amount: 5

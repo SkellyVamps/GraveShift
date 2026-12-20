@@ -1,6 +1,6 @@
 - type: entity
   name: flamin hot cotton pizza
-  parent: FoodPizzaBase
+  parent: [FoodPizzaBase, BaseSlicingRefinableFood] # GraveShift - slicing refactor
   id: FoodPizzaCottonHot
   description: Flat fabric cotton dough with super spicy cotton topping. Flamin hot!
   components:
@@ -14,8 +14,10 @@
     state: cotton-pizza-hot
   - type: Edible
     requiresSpecialDigestion: true
-  - type: SliceableFood
-    slice: FoodPizzaCottonHotSlice
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodPizzaCottonHotSlice
+      amount: 8
   - type: Tag
     tags:
     - ClothMade

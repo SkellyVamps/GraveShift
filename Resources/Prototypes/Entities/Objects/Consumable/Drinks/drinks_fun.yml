@@ -68,7 +68,6 @@
       - ReagentId: SpaceLube
         Quantity: 960
   - type: SolutionRegeneration
-    solution: beaker
     generated:
       reagents:
       - ReagentId: SpaceLube

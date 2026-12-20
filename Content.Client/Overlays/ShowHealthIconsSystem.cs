@@ -16,7 +16,7 @@ namespace Content.Client.Overlays;
 /// </summary>
 public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealthIconsComponent> // Goob - made partial
 {
-    [Dependency] private readonly IPrototypeManager _prototypeMan = default!;
+    [Dependency] private IPrototypeManager _prototypeMan = default!;
 
     [ViewVariables]
     public HashSet<string> DamageContainers = new();

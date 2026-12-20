@@ -19,9 +19,19 @@
         Quantity: 5
       - ReagentId: Fiber
         Quantity: 5
-  - type: Butcherable
-    butcherDelay: 1
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineTime: 1
+    refineResult:
     - id: FoodCottonBunTop
       amount: 1
     - id: FoodCottonBunBottom

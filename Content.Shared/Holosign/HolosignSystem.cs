@@ -12,11 +12,10 @@ using Robust.Shared.Physics.Components; // Goobstation
 
 namespace Content.Shared.Holosign;
 
-// GraveShift: upstream #41569 moved this to Shared and made it predicted; Goob's placement blocking is kept.
-public sealed class HolosignSystem : EntitySystem
+public sealed partial class HolosignSystem : EntitySystem
 {
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private PowerCellSystem _powerCell = default!;
+    [Dependency] private INetManager _net = default!;
 
     // Goobstation start
     [Dependency] private readonly SharedTransformSystem _transform = default!;

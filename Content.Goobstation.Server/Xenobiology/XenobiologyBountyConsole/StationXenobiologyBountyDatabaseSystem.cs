@@ -21,6 +21,7 @@ public sealed partial class StationXenobiologyBountyDatabaseSystem : EntitySyste
     [Dependency] private XenobiologyBountyConsoleSystem _xenoConsole = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private Content.Shared.IdentityManagement.IdentitySystem _identity = default!;
 
     private static readonly ProtoId<NameIdentifierGroupPrototype> BountyNameIdentifierGroup = "XenobioBounty";
 
@@ -145,9 +146,7 @@ public sealed partial class StationXenobiologyBountyDatabaseSystem : EntitySyste
             string? actorName = null;
             if (actor != null)
             {
-                var getIdentityEvent = new TryGetIdentityShortInfoEvent(ent.Owner, actor.Value);
-                RaiseLocalEvent(getIdentityEvent);
-                actorName = getIdentityEvent.Title;
+                actorName = _identity.GetIdentityShortInfo(actor.Value, ent.Owner); // GraveShift - official identity API
             }
 
             ent.Comp.History.Add(new XenobiologyBountyHistoryData(data,

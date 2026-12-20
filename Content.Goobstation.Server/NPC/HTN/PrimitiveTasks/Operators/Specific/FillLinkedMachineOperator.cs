@@ -72,7 +72,7 @@ public sealed partial class FillLinkedMachineOperator : HTNOperator
 
         if (disposalUnit is not null)
         {
-            _sharedDisposalUnitSystem.DoInsertDisposalUnit(fillbot.LinkedSinkEntity!.Value, heldItem.Value, owner);
+            _sharedDisposalUnitSystem.TryInsert((fillbot.LinkedSinkEntity!.Value, disposalUnit), heldItem.Value, owner); // GraveShift - official disposals API
             return HTNOperatorStatus.Finished;
         }
 

@@ -23205,7 +23205,6 @@ entities:
     - type: ItemToggleSize
       deactivatedSize: Small
     missingComponents:
-    - Sharp
     - Execution
 - proto: PKAUpgradeDamage
   entities:

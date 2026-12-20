@@ -13,8 +13,7 @@
     maxItemSize: Small
     blacklist:
       components:
-      - Sharp
-      - MindContainer
+      - MindContainer # GraveShift - Sharp was removed by official
   - type: ContainerContainer
     containers:
       storagebase: !type:Container

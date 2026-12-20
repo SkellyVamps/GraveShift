@@ -25,6 +25,7 @@ using Content.Shared.Mind;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Nutrition.Components;
+using Content.Shared.Tools.Components;
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Storage; // Goobstation
@@ -287,9 +288,9 @@ namespace Content.Server.Medical.BiomassReclaimer
                 component.BloodReagents = solution.Clone();
                 component.BloodReagents.ScaleSolution(50 / component.BloodReagents.Volume);
             }
-            if (TryComp<ButcherableComponent>(toProcess, out var butcherableComponent))
+            if (TryComp<ToolRefinableComponent>(toProcess, out var refinable))
             {
-                component.SpawnedEntities.AddRange(butcherableComponent.SpawnedEntities); // Goobstation
+                component.SpawnedEntities.AddRange(refinable.RefineResult); // Goobstation
             }
 
             var expectedYield = physics.FixturesMass * component.YieldPerUnitMass;

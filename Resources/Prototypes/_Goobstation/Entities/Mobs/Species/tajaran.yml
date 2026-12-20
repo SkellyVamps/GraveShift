@@ -23,7 +23,6 @@
         layer:
         - MobLayer
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeat
       amount: 5

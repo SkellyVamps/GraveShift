@@ -105,8 +105,8 @@ public sealed partial class RocketChairSystem : SharedRocketChairSystem
 
         for (var i = 0; i < count; i++)
         {
-            var extracted = _solutions.SplitSolution(solnEnt!.Value, perPuff);
-            if (extracted.Volume <= FixedPoint2.Zero)
+            // GraveShift - official's vapor now pulls straight from the source solution
+            if (solnEnt!.Value.Comp.Solution.Volume <= FixedPoint2.Zero)
                 break;
 
             var t = count <= 1 ? 0f : i / (float) (count - 1);
@@ -124,9 +124,8 @@ public sealed partial class RocketChairSystem : SharedRocketChairSystem
                 _appearance.SetData(vapor, VaporVisuals.State, true, app);
             }
 
-            var vap = Comp<VaporComponent>(vapor);
-            var vapEnt = (vapor, vap);
-            _vapor.TryAddSolution(vapEnt, extracted);
+            var vapEnt = vapor;
+            _vapor.TryAddSolution(vapor, solnEnt.Value, perPuff);
 
             var speed = comp.VaporVelocity;
             var life = comp.VaporLifetime;

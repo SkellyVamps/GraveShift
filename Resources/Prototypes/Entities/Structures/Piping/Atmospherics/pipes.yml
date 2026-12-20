@@ -22,6 +22,7 @@
   - type: CollideOnAnchor
   - type: Anchorable
   - type: Rotatable
+    increment: 90
   - type: RCDDeconstructable
     cost: 1
     delay: 2
@@ -130,6 +131,7 @@
         !type:PipeNode
         nodeGroupID: Pipe
         pipeDirection: South
+        volume: 100
   - type: Sprite
     layers:
     - state: pipeHalf

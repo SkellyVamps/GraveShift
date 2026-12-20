@@ -11,7 +11,6 @@
       - ReagentId: Nocturine
         Quantity: 10 # Goobstation - scaled to keep Goob ratio
   - type: SolutionRegeneration
-    solution: hypospray
     generated:
       reagents:
       - ReagentId: Nocturine

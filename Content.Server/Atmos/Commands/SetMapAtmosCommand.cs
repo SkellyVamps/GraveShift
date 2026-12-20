@@ -11,9 +11,9 @@ using Robust.Shared.Map;
 namespace Content.Server.Atmos.Commands;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class AddMapAtmosCommand : LocalizedEntityCommands
+public sealed partial class AddMapAtmosCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
+    [Dependency] private IEntityManager _entities = default!;
     private SharedMapSystem _mapSystem => _entities.System<SharedMapSystem>();
 
     private const string _cmd = "cmd-set-map-atmos";

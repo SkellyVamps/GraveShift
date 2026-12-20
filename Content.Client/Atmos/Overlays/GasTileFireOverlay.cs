@@ -18,11 +18,11 @@ namespace Content.Client.Atmos.Overlays;
 /// <summary>
 ///     Overlay responsible for rendering atmos fire animation.
 /// </summary>
-public sealed class GasTileFireOverlay : Overlay
+public sealed partial class GasTileFireOverlay : Overlay
 {
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly IResourceCache _resourceCache = default!;
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] private IPrototypeManager _protoMan = default!;
+    [Dependency] private IResourceCache _resourceCache = default!;
+    [Dependency] private IEntityManager _entManager = default!;
     private SharedMapSystem _mapManager => _entManager.System<SharedMapSystem>(); // GraveShift - IMapManager removed in engine v299
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities | OverlaySpace.WorldSpaceBelowWorld;

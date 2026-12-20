@@ -26,6 +26,7 @@
   - BioGenPhalanx #Goobstation Change
   - BioGenDiethyl #Goobstation Change
   - BioGenEgg #Goobstation Change
+  - BioGenCompostAmmonia
 
 - type: latheRecipePack
   id: BioGenMaterialsStatic

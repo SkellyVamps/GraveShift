@@ -131,7 +131,6 @@
           - type: PressureProtection
           inverted: true
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatSlime
       amount: 5

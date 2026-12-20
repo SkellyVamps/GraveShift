@@ -13,9 +13,8 @@
   - type: Openable
     openableByHand: true
   - type: FlavorProfile
-    flavors:
-    - rich
-    - fish
+    flavors: # GraveShift - official now validates flavours; 'rich' and 'fish' never existed
+    - fishy
     - salty
   - type: Edible
     trash:
@@ -45,7 +44,7 @@
     openableByHand: true
   - type: FlavorProfile
     flavors:
-    - fish
+    - fishy # GraveShift - was 'fish', which never existed
     - salty
   - type: Edible
     trash:

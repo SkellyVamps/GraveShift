@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared.EntityList;
 using Content.Shared.EntityTable.EntitySelectors;
 using Content.Shared.Whitelist;
 

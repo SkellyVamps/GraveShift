@@ -13,7 +13,6 @@
   - type: Thirst
   - type: SlipperyOnLayingDown
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodBanana
       amount: 5
