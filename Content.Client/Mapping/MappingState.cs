@@ -47,7 +47,7 @@ public sealed class MappingState : GameplayStateBase
     private SharedMapSystem _mapSystem => _entityManager.System<SharedMapSystem>();
     [Dependency] private readonly MappingManager _mapping = default!;
     [Dependency] private readonly IOverlayManager _overlays = default!;
-    [Dependency] private readonly IPlacementManager _placement = default!;
+    private PlacementSystem _placement => _entityManager.System<PlacementSystem>();
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly IResourceCache _resources = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
