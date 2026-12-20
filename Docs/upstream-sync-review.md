@@ -169,3 +169,18 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
   - Clothing that hides hair, ears and similar layers keeps Goob's humanoid code. Official's fix (#42553) and its tests are written for Nubody.
   - Vox tattoo marking categories and the markings-picker text.
   - Towels: official's migration that deletes the coloured towels isn't applied, because GraveShift keeps them.
+
+#### Segment 5: official through 2026-01-31
+- **Taken from official:**
+  - **Cyborg crew indicator** (#37038): borgs see a green border on crew, which turns yellow when their laws change. Job icons now come from official's job-status system; Goob's humanoids, IPCs and silicons were given the new component, and Goob's Obra Dinn hologram removes it as before. The silicon rule 8 guidebook page uses official's wording plus Goob's examples.
+  - Job plushies moved from character loadouts to a small chance in each job's locker, as official did; Goob's pet loadouts stay.
+  - Ghost types, health analyzer reactivation, the "Lizard Unhappy" sounds, the Opporozidone instarot fix, doors closing on clown webs, feedback popups for uplink changes, hold-to-attack option, vote and sandbox window fixes, emergency shuttle ID-rename fix, and admin logs for evac calls and criminal status changes. Goob's "Extreme" log level for shuttle calls is kept.
+  - Traitor uplink tweaks: the Estoc is nukie-only and boxing gloves are now rigged gloves. Goob's passenger listing points to official's blue rigged gloves.
+  - The scram implant now teleports between a minimum and maximum distance. Goob's 1000-tile maximum is kept, with official's 10-tile minimum.
+  - New items and fixes in bonfires and fireplaces (Goob's crafting kept), the baguette disarm malus, and a jammer predicted on the client.
+- **Goob kept:**
+  - **Visitor shuttles.** Official removed all "unknown shuttle" visitor events and their maps (#41915). Goob's dynamic mode uses them for reinforcements, so the maps, event tables, scheduler and Goob's Secret+ event code are kept as they were.
+  - **Lobby and character profile code.** Official's character preview control (#41252) and its removal of the character-profile interfaces (#42661) are built on Nubody's appearance system and are left out.
+  - Gravity grenade tuning, the crowbar's Shitmed surgery role, the gas-leak gas list (Goob's /tg/ gases), Goob's insulated and atmos locker extras, and the job highlight words (official's extra keywords added, in Goob's quoting style).
+  - The packaging tool and CI packaging workflow.
+- **Your call:** Goob's rule 8 text still lists nuclear operatives as crew because they have a job icon. Official's new wording ties crew to a valid station job, so you may want to reword that list.

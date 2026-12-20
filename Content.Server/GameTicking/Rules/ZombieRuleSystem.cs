@@ -148,7 +148,7 @@ public sealed class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
 
             _audio.PlayGlobal("/Audio/_Goobstation/Announcements/violet.ogg", Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f)); // Goobstation
 
-            _roundEnd.RequestRoundEnd(null, false);
+            _roundEnd.RequestRoundEnd(null, checkCooldown: false);
         }
 
         // we include dead for this count because we don't want to end the round

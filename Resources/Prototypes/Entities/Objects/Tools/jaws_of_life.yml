@@ -76,10 +76,10 @@
       Gold: 12
 
 - type: entity
-  name: syndicate jaws of life
-  parent: [JawsOfLifeBase, BaseSyndicateContraband]
+  name: syndicate jaws of death
+  parent: [JawsOfLifeBase, BaseSyndicateContraband] # Goob
   id: SyndicateJawsOfLife
-  description: Useful for entering the station or its departments.
+  description: Useful for breaking into secure areas and other nefarious activities.
   components:
   - type: Sprite
     sprite: Objects/Tools/jaws_of_life.rsi

@@ -166,6 +166,8 @@
     - id: RPD #funkystation
     - id: DoorRemoteFirefight # Goobstation - re adding fire door remote
     - id: trayScanner # Goobstation - new belt 
+    - id: PlushieLizardJobAtmospherictechnician
+      prob: 0.02
 
 - type: entityTable
   id: FillAtmosphericsHardsuit
@@ -209,6 +211,10 @@
     - id: RCD
     - id: RCDAmmo
     - id: MetalFoamGrenade
+    - id: PlushieLizardJobTechnicalassistant
+      prob: 0.02
+    - id: PlushieLizardJobStationengineer
+      prob: 0.02
 
 - type: entityTable
   id: FillEngineerHardsuit
