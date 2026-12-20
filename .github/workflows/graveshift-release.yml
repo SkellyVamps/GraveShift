@@ -1,0 +1,50 @@
+# GraveShift: build a Linux server with the client bundled (Hybrid ACZ)
+# and publish it as a GitHub Release for the Pelican egg to install.
+
+name: GraveShift release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: graveshift-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and release (linux-x64, Hybrid ACZ)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          submodules: recursive
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6.0.0
+        with:
+          dotnet-version: 10.0.403
+
+      - name: Install dependencies
+        run: dotnet restore
+
+      - name: Build packaging tool
+        run: dotnet build Content.Packaging --configuration Release --no-restore /m
+
+      - name: Package server with bundled client
+        run: dotnet run --project Content.Packaging server --hybrid-acz --platform linux-x64
+
+      - name: Show what was built
+        run: ls -lh release/
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: graveshift-${{ github.run_number }}
+          name: GraveShift build ${{ github.run_number }}
+          body: "Built from ${{ github.sha }} on ${{ github.ref_name }}."
+          files: release/SS14.Server_linux-x64.zip
+          make_latest: true
