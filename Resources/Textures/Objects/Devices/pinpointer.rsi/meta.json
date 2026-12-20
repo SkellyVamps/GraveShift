@@ -157,6 +157,30 @@
             "name": "pinpointer-station"
         },
         {
+            "name": "inhand-left-base",
+            "directions": 4
+        },
+        {
+            "name": "inhand-left-stripe",
+            "directions": 4
+        },
+        {
+            "name": "inhand-left-top",
+            "directions": 4
+        },
+        {
+            "name": "inhand-right-base",
+            "directions": 4
+        },
+        {
+            "name": "inhand-right-stripe",
+            "directions": 4
+        },
+        {
+            "name": "inhand-right-top",
+            "directions": 4
+        },
+        {
             "name": "pinpointer-xenoborg"
         },
         {
@@ -181,16 +205,16 @@
             "name": "pinpointer-science"
         },
         {
+            "name": "pinpointer-detective",
+            "_comment": "Goobstation"
+        },
+        {
             "name": "inhand-left",
             "directions": 4
         },
         {
             "name": "inhand-right",
             "directions": 4
-        },
-        {
-            "name": "pinpointer-detective",
-            "_comment": "Goobstation"
         }
     ]
 }
