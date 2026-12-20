@@ -100,3 +100,30 @@ _Added month by month below._
   - Official's Changeling store catalog came in again and was removed, as in month 4.
 - Migration table: official's four debug-machine renames were added; everything else stays Goob's.
 - Duplicates removed: stun hand-drop event, space ninja admin verb, UI-open trigger subscription, chemical jugs, sticky hand, double military survival tanks, debug hitscan guns.
+
+### Month 9: official through 2026-01-31, split around the body-system rework
+From January 2026 on, Goob's own upstream had not synced official, so conflicts here are new to both sides.
+
+**The big decision: official's new body system ("Nubody") is left out, and Goob's Shitmed stays.** Official replaced its body, organs and character-appearance code in January 2026:
+- Nubody (#42419)
+- Visual Nubody (#42476), the humanoid appearance and markings refactor
+- Fix sexed organs (#42554)
+- Metabolism stages (#42172), which replaces metabolism groups
+
+Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) are built on the old body model, and Goob's upstream never took Nubody either. These four commits are recorded as merged without taking their changes, so later merges don't re-apply them. Everything around them merges normally.
+- **Your call:** this keeps Goob's medical gameplay intact, but official content written for Nubody (new species, organs, some markings and reagents) will keep needing conversion or exclusion in later months. Moving to Nubody would mean porting Shitmed onto it, a large project of its own.
+
+#### Segment 1: official through 2026-01-16 (before Nubody)
+- **Taken from official:**
+  - The new cryo pod UI (#41850), with gas, beaker and health readouts. It is ported onto Goob's cryo code, keeping Goob's patient-waking and container fix. The cryo window uses official's new health panel, so official's `HealthAnalyzerUiState` was added alongside Goob's own analyzer message.
+  - The camera monitor's map view.
+  - Official's new gibbing system for things that aren't bodies.
+  - The ninja ID card.
+- **Goob kept:**
+  - The handheld health analyzer: Goob's Shitmed window with per-limb damage.
+  - Body gibbing goes through Shitmed's `GibBody` (limbs and organs drop) in the recycler, gib action, magic, destructibles and FTL crushes.
+  - Health examine text, CentComm gear id (`CentcomGear`; official renamed it to `CentcommGear`), and the CentComm salvage corpses.
+  - Boxer and Zookeeper ID cards stay removed, as Goob had them.
+- **Test marked as skipped:** official's new `DefibrillatorTest.KillAndReviveTest`. It assumes official's total-damage death threshold, but under Shitmed damage is capped per body part and death comes from consciousness, so it can't pass as written. It is marked `[Ignore]` with that reason rather than deleted. **Worth writing a Shitmed-aware version.**
+- Duplicates removed: admin anomaly scanner, floor decoration base, planet floor base, syndicate medicine duffel.
+- The chameleon projector's sprite metadata now matches official's new single-frame icon.

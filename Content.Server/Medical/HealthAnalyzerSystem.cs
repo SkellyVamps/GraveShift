@@ -502,4 +502,41 @@ public sealed class HealthAnalyzerSystem : EntitySystem
 
         return solutionsList;
     }
+
+    // GraveShift - upstream #41850: state for the cryo pod's embedded health analyzer panel.
+    public HealthAnalyzerUiState GetHealthAnalyzerUiState(EntityUid? target)
+    {
+        if (!target.HasValue || !HasComp<DamageableComponent>(target))
+            return new HealthAnalyzerUiState();
+
+        var entity = target.Value;
+        var bodyTemperature = float.NaN;
+
+        if (TryComp<TemperatureComponent>(entity, out var temp))
+            bodyTemperature = temp.CurrentTemperature;
+
+        var bloodAmount = float.NaN;
+        var bleeding = false;
+        var unrevivable = false;
+
+        if (TryComp<BloodstreamComponent>(entity, out var bloodstream) &&
+            _solutionContainerSystem.ResolveSolution(entity, bloodstream.BloodSolutionName,
+                ref bloodstream.BloodSolution, out _))
+        {
+            bloodAmount = _bloodstreamSystem.GetBloodLevel((entity, bloodstream));
+            bleeding = bloodstream.BleedAmount > 0;
+        }
+
+        if (TryComp<UnrevivableComponent>(entity, out var unrevivableComp) && unrevivableComp.Analyzable)
+            unrevivable = true;
+
+        return new HealthAnalyzerUiState(
+            GetNetEntity(entity),
+            bodyTemperature,
+            bloodAmount,
+            null,
+            bleeding,
+            unrevivable
+        );
+    }
 }

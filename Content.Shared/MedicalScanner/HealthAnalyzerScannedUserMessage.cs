@@ -42,3 +42,29 @@ public sealed class HealthAnalyzerPartMessage(NetEntity? owner, TargetBodyPart? 
 
 }
 // Shitmed Change End
+// GraveShift - upstream #41850: health analyzer state used by the cryo pod UI (Goob keeps its own handheld analyzer message above).
+/// <summary>
+/// Contains the current state of a health analyzer control. Used for the health analyzer and cryo pod.
+/// </summary>
+[Serializable, NetSerializable]
+public struct HealthAnalyzerUiState
+{
+    public readonly NetEntity? TargetEntity;
+    public float Temperature;
+    public float BloodLevel;
+    public bool? ScanMode;
+    public bool? Bleeding;
+    public bool? Unrevivable;
+
+    public HealthAnalyzerUiState() {}
+
+    public HealthAnalyzerUiState(NetEntity? targetEntity, float temperature, float bloodLevel, bool? scanMode, bool? bleeding, bool? unrevivable)
+    {
+        TargetEntity = targetEntity;
+        Temperature = temperature;
+        BloodLevel = bloodLevel;
+        ScanMode = scanMode;
+        Bleeding = bleeding;
+        Unrevivable = unrevivable;
+    }
+}

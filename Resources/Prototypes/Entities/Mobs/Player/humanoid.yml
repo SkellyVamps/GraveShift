@@ -646,7 +646,7 @@
         settings: default
       job: CentralCommandOfficial
     - type: Loadout
-      prototypes: [ CentcomGear ]
+      prototypes: [ CentcomGear ] # GraveShift - Goob id kept (official renamed to CentcommGear)
       roleLoadout: [ RoleSurvivalStandard ]
 
 ## Syndicate

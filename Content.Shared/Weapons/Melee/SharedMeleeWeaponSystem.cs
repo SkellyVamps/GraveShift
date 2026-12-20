@@ -560,6 +560,12 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
             DirtyField(weaponUid, weapon, nameof(MeleeWeaponComponent.SwingLeft));
         }
 
+        if (weapon.SwingBeverage)
+        {
+            weapon.SwingLeft = !weapon.SwingLeft;
+            DirtyField(weaponUid, weapon, nameof(MeleeWeaponComponent.SwingLeft));
+        }
+
         if (ev.Cancelled)
         {
             if (ev.Message != null)
