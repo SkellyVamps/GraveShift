@@ -9,4 +9,11 @@
     <IsPackable Condition="'$(IsPackable)' == ''">false</IsPackable>
     <Nullable Condition="'$(Nullable)' == ''">enable</Nullable>
   </PropertyGroup>
+
+  <!-- GraveShift: upstream turns warnings into errors for Release builds. Goob's code still has hundreds of warnings,
+       so this stays off until they are cleaned up. Set to true to enforce. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningsNotAsErrors>CS0618,CS0672,CS0612,CS1062,CS1064,NU1903</WarningsNotAsErrors>
+  </PropertyGroup>
 </Project>

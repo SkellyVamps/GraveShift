@@ -1,5 +1,6 @@
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.VoiceMask;
 using Content.Server.VoiceMask;
+using Content.Shared.VoiceMask; // GraveShift - upstream moved VoiceMaskComponent to Shared
 using Content.Shared.Chat.RadioIconsEvents;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;

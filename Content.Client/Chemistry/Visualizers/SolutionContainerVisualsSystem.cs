@@ -142,7 +142,10 @@ public sealed class SolutionContainerVisualsSystem : VisualizerSystem<SolutionCo
             SpriteSystem.LayerSetRsiState((uid, args.Sprite), fillLayer, stateName);
 
             if (component.InsertedItemSlotID != null && solutionComponent != null) // Goobstation start
-                _sprite.LayerSetColor((uid, args.Sprite), fillLayer, solutionComponent.Solution.GetColor(_prototype));
+            {
+                var insertedSolution = solutionComponent.Solution; // GraveShift - SolutionComponent is access-restricted upstream
+                _sprite.LayerSetColor((uid, args.Sprite), fillLayer, insertedSolution.GetColor(_prototype));
+            }
             else if (changeColor && AppearanceSystem.TryGetData<Color>(uid, SolutionContainerVisuals.Color, out var color, args.Component))
                 _sprite.LayerSetColor((uid, args.Sprite), fillLayer, color); // Goobstation end
             else

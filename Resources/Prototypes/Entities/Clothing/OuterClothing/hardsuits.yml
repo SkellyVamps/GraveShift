@@ -184,7 +184,6 @@
       head: ClothingHeadHelmetHardsuitAtmos
   - type: Tag
     tags:
-    - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
 
@@ -223,7 +222,6 @@
       head: ClothingHeadHelmetHardsuitEngineering
   - type: Tag
     tags:
-    - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
 
@@ -266,7 +264,6 @@
     - Hardsuit
     - WhitelistChameleon
     - HardsuitSpatio
-    - CorgiWearable
 
 #Salvage Hardsuit
 - type: entity
@@ -307,7 +304,6 @@
     knockdownTimeDelta: -2.5
   - type: Tag
     tags:
-    - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
 
@@ -353,7 +349,6 @@
     knockdownTimeDelta: -2.5
   - type: Tag
     tags:
-    - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
 
@@ -446,7 +441,6 @@
     knockdownTimeDelta: -3
   - type: Tag
     tags:
-    - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
 
@@ -575,7 +569,6 @@
     knockdownTimeDelta: -2
   - type: Tag
     tags:
-    - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
 
@@ -624,7 +617,6 @@
     - type: ContainmentFieldIgnore
   - type: Tag
     tags:
-    - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
 
@@ -661,7 +653,6 @@
       head: ClothingHeadHelmetHardsuitMedical
   - type: Tag
     tags:
-    - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
   # Goobstation; come on why the fuck was the cmo in hardsuit with internals on subject to infection
@@ -712,7 +703,6 @@
     tags:
     - WhitelistChameleon
     - HighRiskItem
-    - CorgiWearable
     - Hardsuit
   - type: ToggleableClothing # Goobstation - Modsuits change
     clothingPrototypes:
@@ -857,7 +847,6 @@
     - MonkeyWearable
     - Hardsuit
     - WhitelistChameleon
-    - CorgiWearable
     - ScurretWearable
   - type: ModifyDelayedKnockdown # Goobstation
     delayDelta: 3
@@ -935,7 +924,6 @@
   - type: HeldSpeedModifier
   - type: Tag
     tags:
-    - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
   - type: ToggleableClothing # Goobstation - Modsuits change
@@ -986,7 +974,6 @@
     knockdownTimeDelta: -3
   - type: Tag
     tags:
-    - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
 
@@ -1036,7 +1023,6 @@
   - type: Tag
     tags:
     - MonkeyWearable
-    - CorgiWearable
     - Hardsuit
     - WhitelistChameleon
 

@@ -485,7 +485,6 @@
     - chirped
     - chirping
 
-# Machine Emotes
 - type: emote
   id: Beep
   name: chat-emote-name-beep

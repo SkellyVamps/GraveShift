@@ -79,10 +79,7 @@ public sealed partial class DefileSystem : EntitySystem
         // Ensure capacity is large enough before injecting
         var needed = solComp.Solution.Volume + solution.Volume;
         if (needed > solComp.Solution.MaxVolume)
-        {
-            solComp.Solution.MaxVolume = needed;
-            Dirty(targetSolution.Value, solComp);
-        }
+            _solution.SetCapacity(targetSolution.Value, needed); // GraveShift - SolutionComponent is access-restricted upstream
 
         return _solution.TryAddSolution(targetSolution.Value, solution);
     }

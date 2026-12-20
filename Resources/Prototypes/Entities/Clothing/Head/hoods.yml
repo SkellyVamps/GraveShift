@@ -241,7 +241,6 @@
     replacement: dog
   - type: Tag
     tags:
-    - CorgiWearable
     - ClothMade
     - WhitelistChameleon
 

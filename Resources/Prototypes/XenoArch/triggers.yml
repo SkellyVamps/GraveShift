@@ -251,6 +251,7 @@
     - BlackBlood
     - Sap
     - BloodChangeling # Goobstation
+    - SulfurBlood
 
 - type: xenoArchTrigger
   id: TriggerThrow

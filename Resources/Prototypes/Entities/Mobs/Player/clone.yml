@@ -13,6 +13,7 @@
   - DetailExaminable
   - Dna
   - Fingerprint
+  - Grammar # Pronouns
   - NpcFactionMember
   - EncryptionKeyHolder # Goobstation
   # traits
@@ -86,6 +87,8 @@
     - HumanoidAppearance # will cause problems for downstream felinids getting cloned as Urists
     - Implanter # they will spawn full again, but you already get the implant. And we can't do item slot copying yet # Goobstation?
     - VirtualItem
+  eventComponents:
+  - Vocal # voice sounds
 
 # all antagonist roles
 - type: cloningSettings

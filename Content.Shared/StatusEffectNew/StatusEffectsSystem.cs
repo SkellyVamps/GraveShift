@@ -23,7 +23,7 @@ public sealed partial class StatusEffectsSystem : EntitySystem
     private EntityQuery<StatusEffectContainerComponent> _containerQuery;
     private EntityQuery<StatusEffectComponent> _effectQuery;
 
-    public static HashSet<string> StatusEffectPrototypes = [];
+    public readonly HashSet<string> StatusEffectPrototypes = [];
 
     public override void Initialize()
     {
@@ -87,7 +87,9 @@ public sealed partial class StatusEffectsSystem : EntitySystem
                 prototypes.Add(ent.ID);
         }
 
-        StatusEffectPrototypes = prototypes;
+        // GraveShift - upstream #42762 made this a readonly instance field
+        StatusEffectPrototypes.Clear();
+        StatusEffectPrototypes.UnionWith(prototypes);
     }
 
     private void OnStatusContainerInit(Entity<StatusEffectContainerComponent> ent, ref ComponentInit args)

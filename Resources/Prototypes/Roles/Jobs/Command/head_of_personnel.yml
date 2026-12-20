@@ -66,6 +66,8 @@
   - Medical
   - Journalism # Goob
   - Robotics # Goob
+  - GenpopEnter
+  - GenpopLeave
   special:
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]

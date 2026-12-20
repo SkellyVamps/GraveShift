@@ -184,3 +184,30 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
   - Gravity grenade tuning, the crowbar's Shitmed surgery role, the gas-leak gas list (Goob's /tg/ gases), Goob's insulated and atmos locker extras, and the job highlight words (official's extra keywords added, in Goob's quoting style).
   - The packaging tool and CI packaging workflow.
 - **Your call:** Goob's rule 8 text still lists nuclear operatives as crew because they have a job icon. Official's new wording ties crew to a valid station job, so you may want to reword that list.
+
+### Month 10: official through 2026-02-28
+
+- **Taken from official:**
+  - Optical thermal scanners (sold in the engineering vendor) and a thermal vision overlay for admins.
+  - Slat floor tiles and decals, the remade "Vegan Meatball" salvage wreck, building animations on techfabs, and conveyors that stack items.
+  - Predicted holoprojectors (#41569). Goob's rule that stops you placing a holosign on another holosign or a wall is kept on top.
+  - The RCD can place hull tiles in space, borgs can pry by default, and normal bots repair gradually like borgs.
+  - Bar signs glitch when hit by an EMP, emitters warn when interfered with, and ammonia and nitrous oxide damage scale with the amount of gas.
+  - Hand labeler blacklist (Goob's print sound kept), the AI can read paper, the Identity Mask updates an equipped agent ID's name, and chaplains can choose a custom name.
+  - Reporter press fedora and press vest as unlockable loadout items, next to Goob's bodycam outfit.
+  - Paradox clones keep their voice and pronouns. The syndicate ID card gets the syndicate job icon.
+  - The new lizard laugh sound (its credit line now matches the new file).
+  - Gas filters: official's fix (only stop when both outputs are full) combined with Goob's rule for inline filters.
+- **Goob kept:**
+  - **Damage format.** Official removed damage "groups" from data files (#43049) and changed the damage code to match. Goob's wounds, surgery and healing values use groups throughout, so Goob's damage code stays. Official's data entries that it rewrote as plain damage types still work and came in where Goob hadn't changed them; where Goob had its own values (healing packs, medicines, foods, drinks), Goob's are kept.
+  - **Body-system changes.** Every February official change built on its new body system is left out: the markings clean-up and documentation, the split of the character editor, profile species checks, organ marking rebuilds, predicted metabolism, Vulpkanin sulfur blood organs and tail wagging, and blood metabolising in the bloodstream. Official's skin-colour precision fix did come in, because it doesn't depend on the body system.
+  - **Accents and dwarves.** Official removed the pirate, cowboy and Italian accent traits and renamed the dwarf accent to "scottish" (then partly reverted both). Goob keeps all of its accents, the dwarf accent and its own Scottish accent trait.
+  - **Xenoborgs.** Goob's own Xenoborgs game rule and its xenoborg lathe costs are kept. Official's new crystal material cost and its copy of the rule are left out.
+  - **Serpentcrest.** Official added the Serpentcrest station; Goob already has its own copy, which stays.
+  - The Flap emote, the vox animated tails and the artifact crusher text were already in Goob, so official's copies were dropped. Official's new "start crushing" verb text was added to Goob's file.
+  - Goob's C4 can still stick to items, Goob's book-eating for moths, Goob's vox emote sounds, and Goob's regal rat insulation.
+  - Goob's predicted-random helper (official switched it to a different random type).
+- **Your call:**
+  - **Warnings as errors.** Official now fails Release builds on any compiler warning (#42983). Goob's code has hundreds of existing warnings, so this is switched off in `MSBuild/Content.props`. Turn it on once the warnings are cleaned up.
+  - **Solution access.** Official locked reagent solutions so only the chemistry system may touch them. Many Goob systems read solutions directly, so other code can still read them and call methods on them; writing to them still has to go through the chemistry system. Two Goob systems (wraith defile and floor cleaner) were changed to use the official API.
+  - **Holosign stacking.** Official lets you place the same holosign on one tile again (to refresh it), and its new test checks that. Goob blocks placing a holosign where one already is. Goob's behaviour is kept and the test now checks that a second click on the same tile does nothing and uses no charge.

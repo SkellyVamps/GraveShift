@@ -611,6 +611,7 @@
   groups:
   - GroupTankHarness
   - ReporterJumpsuit
+  - ReporterHead # GraveShift - upstream
   - ReporterOuterClothing # Goobstation - Bodycams
   - CommonBackpack
   - Glasses

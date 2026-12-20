@@ -36,7 +36,8 @@ public sealed partial class RitualReagentPuddleBehavior : RitualCustomBehavior
 
             var soln = puddle.Solution.Value;
 
-            if (!soln.Comp.Solution.ContainsPrototype(Reagent))
+            var puddleSolution = soln.Comp.Solution; // GraveShift - SolutionComponent is access-restricted upstream
+            if (!puddleSolution.ContainsPrototype(Reagent))
                 continue;
 
             uids.Add(ent);

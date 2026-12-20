@@ -24,6 +24,7 @@
     sprite: Structures/Wallmounts/barsign.rsi
     state: empty
   - type: BarSign
+    emped: EmpBarSign
   - type: AccessReader
     access: [["Bar"]]
   - type: ActivatableUIRequiresPower
@@ -453,3 +454,12 @@
   parent: [BaseBarSignAlignTile, BarSignWhiskeyEchoes]
   id: BarSignWhiskeyEchoesAlignTile
   suffix: AlignTile
+
+- type: entity
+  parent: BaseBarSign
+  id: BarSignEmped
+  name: glitchy bar sign 
+  description: You imagine a good smack might fix it.
+  components:
+  - type: BarSign
+    current: EmpBarSign

@@ -130,9 +130,10 @@ public sealed partial class FloorCleanerSystem : EntitySystem
         if (!_solutionContainer.TryGetSolution(uid, absorb.SolutionName, out var absorberSoln))
             return false;
 
+        var absorberSolution = absorberSoln.Value.Comp.Solution; // GraveShift - SolutionComponent is access-restricted upstream
         if (FixedPoint2.Zero ==
-            absorberSoln.Value.Comp.Solution.GetTotalPrototypeQuantity(
-                _puddle.GetAbsorbentReagents(absorberSoln.Value.Comp.Solution)))// no cleaning reagent in scrubber
+            absorberSolution.GetTotalPrototypeQuantity(
+                _puddle.GetAbsorbentReagents(absorberSolution)))// no cleaning reagent in scrubber
             return true;
 
         _absorbent.Mop((uid,absorb), uid, target );

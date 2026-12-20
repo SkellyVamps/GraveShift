@@ -1198,6 +1198,7 @@
   name: loadout-group-reporter-outerclothing
   loadouts:
   - NoPro
+  - ReporterPressVest # GraveShift - upstream press vest
 
 - type: loadoutGroup
   id: ReporterEnvirohelm

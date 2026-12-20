@@ -8,6 +8,7 @@ using Content.Server.GameTicking;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Telephone;
 using Content.Server.VoiceMask;
+using Content.Shared.VoiceMask; // GraveShift - upstream moved VoiceMaskComponent to Shared
 using Content.Shared.ActionBlocker;
 using Content.Shared.Chat;
 using Content.Shared.Clothing.Components;
