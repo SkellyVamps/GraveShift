@@ -186,8 +186,10 @@
   color: "#FDD023"
   metabolisms:
     Poison:
+      metabolismRate : 2.0
       effects:
       - !type:Electrocute
+        siemensCoefficient: 0.5
         probability: 0.15 #goob edit
 
 - type: reagent

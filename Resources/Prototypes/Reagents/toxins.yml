@@ -819,8 +819,10 @@
   color: "#FDD023"
   metabolisms:
     Poison:
+      metabolismRate : 2.0
       effects:
       - !type:Electrocute
+        electrocuteTime: 1
         probability: 0.5 #goob edit
 
 - type: reagent

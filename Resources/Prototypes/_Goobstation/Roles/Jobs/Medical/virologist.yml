@@ -35,6 +35,7 @@
     ears: ClothingHeadsetMedical
     eyes: ClothingEyesHudViro
     belt: ClothingBeltMedicalFilled #No request and still medical so uh delete if want them with no belt I guess
+    gloves: ClothingHandsGlovesLatex # GraveShift - gloves loadout removed upstream (#42423)
   #storage:
     #back:
 

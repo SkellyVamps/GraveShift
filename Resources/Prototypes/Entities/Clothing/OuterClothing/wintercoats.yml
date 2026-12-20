@@ -264,6 +264,11 @@
   - type: ToggleableClothing # Goobstation - Modsuits change
     clothingPrototypes:
       head: ClothingHeadHatHoodWinterHOS
+  - type: ContainerContainer # GraveShift - upstream: parent now brings a storage container, so list both
+    containers:
+      toggleable-clothing: !type:Container { }
+      storagebase: !type:Container
+        ents: [ ]
   - type: PhysicalComposition #Goobstation - Recycle update
     materialComposition:
       Cloth: 250
@@ -508,6 +513,11 @@
   - type: ToggleableClothing # Goobstation - Modsuits change
     clothingPrototypes:
       head: ClothingHeadHatHoodWinterWarden
+  - type: ContainerContainer # GraveShift - upstream: parent now brings a storage container, so list both
+    containers:
+      toggleable-clothing: !type:Container { }
+      storagebase: !type:Container
+        ents: [ ]
   - type: PhysicalComposition #Goobstation - Recycle update
     materialComposition:
       Cloth: 250

@@ -3,6 +3,9 @@
   parent: BriefcaseSyndie
   suffix: Syndicate, Spesos, Plasmaman
   components:
+  - type: Storage # GraveShift - one slot larger; upstream made coats take more room
+    grid:
+    - 0,0,6,3
   - type: StorageFill
     contents:
       - id: ClothingEyesGlassesSunglasses

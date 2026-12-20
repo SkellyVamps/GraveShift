@@ -228,19 +228,12 @@
   id: LockerFillChiefMedicalOfficerNoHardsuit
   table: !type:AllSelector
     children:
-    - id: BoxEncryptionKeyMedical
     # - id: ClothingBackpackDuffelSurgeryFilled # Goobstation - tools in webbing
     - id: ClothingEyesHudMedical
-    - id: ClothingHandsGlovesNitrile
-    - id: ClothingHeadsetAltMedical
-    - id: ClothingMaskSterile
-    - id: DoorRemoteMedical
+    - id: ClothingBeltMedicalFilled
     # - id: HandheldCrewMonitor # Goobstation - in webbing
     - id: Hypospray
-    - id: BoxCMOCircuitboards
     - id: ComputerCargoRequestMedicalFlatpack # Goobstation
-    - id: MedkitFilled
-    - id: RubberStampCMO
     # Goobstation Start
     - id: ChemistryHotplateFlatPack
     - id: CloningpodFlatpack
@@ -249,6 +242,12 @@
     - id: BiomassReclaimerFlatpack
     - id: Multitool
     - id: MedTekCartridge
+    # Standard command gear
+    - id: RubberStampCMO
+    - id: ClothingHeadsetAltMedical
+    - id: DoorRemoteMedical
+    - id: BoxEncryptionKeyMedical
+    - id: BoxCMOCircuitboards
     - id: RapidSyringeGun
     - id: BoxSyringePax
     - id: ClothingBeltMilitaryWebbingCMOFilled

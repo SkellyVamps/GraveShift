@@ -127,3 +127,25 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
 - **Test marked as skipped:** official's new `DefibrillatorTest.KillAndReviveTest`. It assumes official's total-damage death threshold, but under Shitmed damage is capped per body part and death comes from consciousness, so it can't pass as written. It is marked `[Ignore]` with that reason rather than deleted. **Worth writing a Shitmed-aware version.**
 - Duplicates removed: admin anomaly scanner, floor decoration base, planet floor base, syndicate medicine duffel.
 - The chameleon projector's sprite metadata now matches official's new single-frame icon.
+
+#### Segment 2: official through 2026-01-20 (before Visual Nubody)
+- **Taken from official:**
+  - Medical round-start equipment rebalance (#42423): lockers, medical vendor, belts, ChemDrobe and MediDrobe reorganised, merged with Goob's extra items. Gloves now come with each medical job's starting gear instead of a loadout choice. Goob's virologist gets latex gloves to match, and Goob's brigmedic keeps its white gloves.
+  - Medical loadouts moved into their own files, with Goob's additions carried over: animals, plasmaman envirosuits, chemist hats, senior physician clothes, MJ outfits, messenger bags and Delta-V water vapour tanks. Eyewear became official's general Glasses group, except for the CMO, who keeps Goob's medichem HUD with no eyewear choice.
+  - Shock reagents: official's new electrocution fields added on top of Goob's shock chances. Goob's narcotics timings stay.
+  - China Lake: official's base (no wielding) with Goob's name and execution blacklist.
+  - Weapon briefcases (normal and small) and the Magic 8-Ball.
+- **Goob kept:**
+  - **Tile stacking.** Official reverted its tile-stacking feature (#38898) in this range; Goob keeps it, so that revert was not applied.
+  - The syndicate box contents (no syringe) and Goob's tourniquet count.
+  - Job time requirements (HoS stays 5h; official lowered it to 3h).
+  - Coats, armour, winter coats (Goob's modsuit hood), and grenades.
+  - Goob's single-weapon uplink listings; official's new single C-20r and Estoc text was a duplicate and was dropped.
+  - **Paramedic belt:** Goob's hypospray kit (hypo, saline, bicaridine, dermaline and atropine cartridges, crew monitor) instead of official's new bottle-based emergency belt. Official's version didn't leave room for Goob's kit.
+  - **Coloured towels** stay as items, because Goob's maps place them. Official deleted them along with the playtime-unlocked towel loadouts; only the loadouts are dropped here.
+- **Taken from official, adjusted:**
+  - Official's coat rework makes coats take more room in bags. The regular syndicate lobbying bundle uses official's new contents, with the flag inside the coat. Goob's Dualetta bundle and the plasmaman lobbying bundle got one more column of briefcase space so their contents still fit.
+  - Official's coat rework also gave the HoS and warden armoured winter coats a pocket container; it is declared next to Goob's hood so both work.
+  - Official's new secure weapon cases (Hushpup, C-20r, Bulldog, Estoc, China Lake) are available as entities. Goob's uplink still sells its own duffel bundles.
+- **Dropped with official:** the senior-physician loadout timers (moved to a role-timer file), the nitrile glove loadout and the playtime-unlocked towel loadouts.
+- Duplicates removed: the CMO's master loadout and the timer-grenade base (Goob's copy kept).

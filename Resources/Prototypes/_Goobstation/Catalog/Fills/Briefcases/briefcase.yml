@@ -10,7 +10,7 @@
   - type: Storage
     maxItemSize: Huge
     grid:
-    - 0,0,6,3
+    - 0,0,8,3 # GraveShift - was 0,0,6,3; upstream made coats take more room
   - type: StorageFill
     contents:
       - id: WeaponPistolDualetta

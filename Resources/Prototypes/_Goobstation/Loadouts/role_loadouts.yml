@@ -99,7 +99,7 @@
   - MedicalMask
   - BrigmedicJumpsuit
   - BrigmedicOuterClothing
-  - MedicalGloves
+  # - MedicalGloves # GraveShift - upstream #42423 removed this group; gloves come with starting gear
   - BrigmedicBackpack
   - SecurityMelee # EE parity, make corpsman able to carry weapons like the rest of security
   - TrinketsSecurity
@@ -168,7 +168,7 @@
    - MedicalDoctorHead
    - MedicalMask
    - VirologistJumpsuit
-   - MedicalGloves
+   # - MedicalGloves # GraveShift - upstream #42423 removed this group; gloves come with starting gear
    - VirologistBackpack
    - VirologistOuterClothing
    - MedicalShoes
