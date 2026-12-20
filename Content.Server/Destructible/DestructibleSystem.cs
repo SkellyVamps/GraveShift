@@ -20,6 +20,8 @@ using Content.Shared.Destructible.Thresholds.Triggers;
 using Content.Shared.Humanoid;
 using Content.Shared.Trigger.Systems;
 using Content.Shared.FixedPoint;
+using Content.Shared.Humanoid;
+using Content.Shared.Trigger.Systems;
 using JetBrains.Annotations;
 using Robust.Server.Audio;
 using Robust.Shared.Containers;

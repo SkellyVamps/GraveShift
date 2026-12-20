@@ -9,7 +9,7 @@
   components:
     - type: Tag
       tags: # intentionally no WhitelistChameleon tag
-      - PetWearable 
+      - PetWearable
     - type: Sprite
       sprite: Clothing/Eyes/Glasses/sunglasses.rsi
     - type: Clothing
