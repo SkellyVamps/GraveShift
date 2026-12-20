@@ -68,3 +68,16 @@ _Added month by month below._
 - **Duplicates removed** where official added things Goob already had: syndicate ID cards (commander, corpsman, operative), astro faux-tile and circuit-floor lathe recipes, and Vulpkanin underwear markings and their text.
 - The syndicate hardsuit helmet's combat-mode dog sprite was lost in the sprite merge and has been restored.
 - Leftover conflicts all kept Goob's side: species text, cargo, skin colours, gloves, cloning, clothing layer hiding (Goob's `HideClothingLayerClothing`), drinks, food sequences, tattoos, chat text, suits, vending machines, displacement maps, emotes.
+
+### Month 6: official through 2025-10-31 (1f38a34217)
+- **Entity effects / chemistry rework (#40580):** Goob had already ported official's new effect system, so nearly every conflict was Goob's version plus Goob additions (Feroxi/Hydrakin breathing, Plasmaman and cybernetic lungs, Shitmed polymorph damage, Goob's reaction relay). Goob's side kept.
+- **New ID card art taken from official (#40414):** every card now shows a department stripe and its job icon. Goob's extras on each card are kept (shredder state, card pickup and drop sounds, DeltaV mining points and NanoChat). Goob-only cards keep their own art. **Check a few cards in-game**, especially Quartermaster, Chaplain, Bartender, Botanist, Librarian and Musician, which use Goob's indentation style and were grafted separately.
+- **Chaplain: Goob's holy books kept.** Official removed the Tanakh and Satanic Bible (#39698); Goob's bluespace scripture beacon still offers both, so their sprites were restored.
+- **Goob kept on gameplay:**
+  - Energy shotgun stays a grand-theft item with Goob's ammo selector (official made it plain security contraband).
+  - The emagged autolathe doesn't gain official's shotgun magazines (Goob's list kept).
+  - Topical medicine stacks keep Goob's `BaseTopicalStack`.
+  - Wizard stays disabled in round-start game modes, as Goob had it.
+  - Goob's ethanol and alcohol values (as agreed).
+- Patrons list: Goob's kept. Duplicates removed: puddle slip code, hand pickup events, the cancer mouse ghost-role text.
+- New check added to every month from here: any sprite reference pointing at a missing sprite state or sheet is caught before commit (none new this month).

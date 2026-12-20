@@ -912,7 +912,7 @@
     Telecrystal: 1
   categories:
   - UplinkDeception
-
+  
 - type: listing
   id: UplinkAgentIDCard
   name: uplink-agent-id-card-name
