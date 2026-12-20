@@ -50,6 +50,8 @@ public sealed partial class BorgMenu : FancyWindow
 
         _maxNameLength = _cfgManager.GetCVar(CCVars.MaxNameLength);
 
+        _maxNameLength = _cfgManager.GetCVar(CCVars.MaxNameLength);
+
         _lastValidName = NameLineEdit.Text;
 
         EjectBatteryButton.OnPressed += _ => EjectBatteryButtonPressed?.Invoke();

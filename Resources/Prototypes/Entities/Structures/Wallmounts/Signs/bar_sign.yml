@@ -8,6 +8,18 @@
   components:
   - type: WallMount
     arc: 360
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.95,-0.45,0.95,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
   - type: Sprite
     sprite: Structures/Wallmounts/barsign.rsi
     state: empty
@@ -44,10 +56,37 @@
     layoutId: BarSign
 
 - type: entity
+  id: BaseBarSignAlignTile
+  parent: BaseBarSign
+  sufix: AlignTile
+  abstract: true
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,1.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: Sprite
+    offset: 0.5,0
+
+- type: entity
   parent: BaseBarSign
   id: BarSign
   name: bar sign
   suffix: Random
+
+- type: entity
+  parent: BaseBarSignAlignTile
+  id: BarSignAlignTile
+  name: bar sign
+  suffix: Random, AlignTile
 
 # Missing appearance components & various other sprite issues.
 #- type: entity
@@ -75,6 +114,11 @@
     current: ComboCafe
 
 - type: entity
+  parent: [BaseBarSignAlignTile, BarSignComboCafe]
+  id: BarSignComboCafeAlignTile
+  suffix: AlignTile
+
+- type: entity
   parent: BaseBarSign
   id: BarSignEmergencyRumParty
   name: Emergency Rum Party
@@ -82,6 +126,11 @@
   components:
   - type: BarSign
     current: EmergencyRumParty
+
+- type: entity
+  parent: [BaseBarSignAlignTile, BarSignEmergencyRumParty]
+  id: BarSignEmergencyRumPartyAlignTile
+  suffix: AlignTile
 
 - type: entity
   parent: BaseBarSign
@@ -93,6 +142,11 @@
     current: LV426
 
 - type: entity
+  parent: [BaseBarSignAlignTile, BarSignLV426]
+  id: BarSignLV426AlignTile
+  suffix: AlignTile
+
+- type: entity
   parent: BaseBarSign
   id: BarSignMaidCafe
   name: Maid Cafe
@@ -100,6 +154,11 @@
   components:
   - type: BarSign
     current: MaidCafe
+
+- type: entity
+  parent: [BaseBarSignAlignTile, BarSignMaidCafe]
+  id: BarSignMaidCafeAlignTile
+  suffix: AlignTile
 
 - type: entity
   parent: BaseBarSign
@@ -111,6 +170,11 @@
     current: MalteseFalcon
 
 - type: entity
+  parent: [BaseBarSignAlignTile, BarSignMalteseFalcon]
+  id: BarSignMalteseFalconAlignTile
+  suffix: AlignTile
+
+- type: entity
   parent: BaseBarSign
   id: BarSignOfficerBeersky
   name: Officer Beersky
@@ -118,6 +182,11 @@
   components:
   - type: BarSign
     current: OfficerBeersky
+
+- type: entity
+  parent: [BaseBarSignAlignTile, BarSignOfficerBeersky]
+  id: BarSignOfficerBeerskyAlignTile
+  suffix: AlignTile
 
 - type: entity
   parent: BaseBarSign
@@ -129,6 +198,11 @@
     current: RobustaCafe
 
 - type: entity
+  parent: [BaseBarSignAlignTile, BarSignRobustaCafe]
+  id: BarSignRobustaCafeAlignTile
+  suffix: AlignTile
+
+- type: entity
   parent: BaseBarSign
   id: BarSignTheAleNath
   name: The Ale Nath
@@ -136,6 +210,11 @@
   components:
   - type: BarSign
     current: TheAleNath
+
+- type: entity
+  parent: [BaseBarSignAlignTile, BarSignTheAleNath]
+  id: BarSignTheAleNathAlignTile
+  suffix: AlignTile
 
 - type: entity
   parent: BaseBarSign
@@ -147,6 +226,11 @@
     current: TheBirdCage
 
 - type: entity
+  parent: [BaseBarSignAlignTile, BarSignTheBirdCage]
+  id: BarSignTheBirdCageAlignTile
+  suffix: AlignTile
+
+- type: entity
   parent: BaseBarSign
   id: BarSignTheCoderbus
   name: The Coderbus
@@ -154,6 +238,11 @@
   components:
   - type: BarSign
     current: TheCoderbus
+
+- type: entity
+  parent: [BaseBarSignAlignTile, BarSignTheCoderbus]
+  id: BarSignTheCoderbusAlignTile
+  suffix: AlignTile
 
 - type: entity
   parent: BaseBarSign
@@ -165,6 +254,11 @@
     current: TheDrunkCarp
 
 - type: entity
+  parent: [BaseBarSignAlignTile, BarSignTheDrunkCarp]
+  id: BarSignTheDrunkCarpAlignTile
+  suffix: AlignTile
+
+- type: entity
   parent: BaseBarSign
   id: BarSignEngineChange
   name: The Engine Change
@@ -172,6 +266,11 @@
   components:
   - type: BarSign
     current: EngineChange
+
+- type: entity
+  parent: [BaseBarSignAlignTile, BarSignEngineChange]
+  id: BarSignEngineChangeAlignTile
+  suffix: AlignTile
 
 - type: entity
   parent: BaseBarSign
@@ -183,6 +282,11 @@
     current: Harmbaton
 
 - type: entity
+  parent: [BaseBarSignAlignTile, BarSignTheHarmbaton]
+  id: BarSignTheHarmbatonAlignTile
+  suffix: AlignTile
+
+- type: entity
   parent: BaseBarSign
   id: BarSignTheLightbulb
   name: The Lightbulb
@@ -190,6 +294,11 @@
   components:
   - type: BarSign
     current: TheLightbulb
+
+- type: entity
+  parent: [BaseBarSignAlignTile, BarSignTheLightbulb]
+  id: BarSignTheLightbulbAlignTile
+  suffix: AlignTile
 
 - type: entity
   parent: BaseBarSign
@@ -201,6 +310,11 @@
     current: Goose
 
 - type: entity
+  parent: [BaseBarSignAlignTile, BarSignTheLooseGoose]
+  id: BarSignTheLooseGooseAlignTile
+  suffix: AlignTile
+
+- type: entity
   parent: BaseBarSign
   id: BarSignTheNet
   name: The Net
@@ -208,6 +322,11 @@
   components:
   - type: BarSign
     current: TheNet
+
+- type: entity
+  parent: [BaseBarSignAlignTile, BarSignTheNet]
+  id: BarSignTheNetAlignTile
+  suffix: AlignTile
 
 - type: entity
   parent: BaseBarSign
@@ -219,6 +338,11 @@
     current: TheOuterSpess
 
 - type: entity
+  parent: [BaseBarSignAlignTile, BarSignTheOuterSpess]
+  id: BarSignTheOuterSpessAlignTile
+  suffix: AlignTile
+
+- type: entity
   parent: BaseBarSign
   id: BarSignTheSingulo
   name: The Singulo
@@ -226,6 +350,11 @@
   components:
   - type: BarSign
     current: TheSingulo
+
+- type: entity
+  parent: [BaseBarSignAlignTile, BarSignTheSingulo]
+  id: BarSignTheSinguloAlignTile
+  suffix: AlignTile
 
 - type: entity
   parent: BaseBarSign
@@ -237,6 +366,11 @@
     current: TheSun
 
 - type: entity
+  parent: [BaseBarSignAlignTile, BarSignTheSun]
+  id: BarSignTheSunAlignTile
+  suffix: AlignTile
+
+- type: entity
   parent: BaseBarSign
   id: BarSignWiggleRoom
   name: Wiggle Room
@@ -244,6 +378,11 @@
   components:
   - type: BarSign
     current: WiggleRoom
+
+- type: entity
+  parent: [BaseBarSignAlignTile, BarSignWiggleRoom]
+  id: BarSignWiggleRoomAlignTile
+  suffix: AlignTile
 
 - type: entity
   parent: BaseBarSign
@@ -255,6 +394,11 @@
     current: Zocalo
 
 - type: entity
+  parent: [BaseBarSignAlignTile, BarSignZocalo]
+  id: BarSignZocaloAlignTile
+  suffix: AlignTile
+
+- type: entity
   parent: BaseBarSign
   id: BarSignEmprah
   name: 4 The Emprah
@@ -262,6 +406,11 @@
   components:
   - type: BarSign
     current: Emprah
+
+- type: entity
+  parent: [BaseBarSignAlignTile, BarSignEmprah]
+  id: BarSignEmprahAlignTile
+  suffix: AlignTile
 
 - type: entity
   parent: BaseBarSign
@@ -273,6 +422,11 @@
     current: Spacebucks
 
 - type: entity
+  parent: [BaseBarSignAlignTile, BarSignSpacebucks]
+  id: BarSignSpacebucksAlignTile
+  suffix: AlignTile
+
+- type: entity
   parent: BaseBarSign
   id: BarSignMaltroach
   name: The Maltroach
@@ -282,6 +436,11 @@
     current: Maltroach
 
 - type: entity
+  parent: [BaseBarSignAlignTile, BarSignMaltroach]
+  id: BarSignMaltroachAlignTile
+  suffix: AlignTile
+
+- type: entity
   parent: BaseBarSign
   id: BarSignWhiskeyEchoes
   name: Whiskey Echoes
@@ -289,3 +448,8 @@
   components:
   - type: BarSign
     current: WhiskeyEchoes
+
+- type: entity
+  parent: [BaseBarSignAlignTile, BarSignWhiskeyEchoes]
+  id: BarSignWhiskeyEchoesAlignTile
+  suffix: AlignTile

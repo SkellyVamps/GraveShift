@@ -197,7 +197,7 @@
       - state: grey
   - type: GasCanister
     gasMixture:
-      volume: 1000
+      volume: 1500
       moles:
         Oxygen: 581.56 # oxygen 21%
         Nitrogen: 2187.79 # nitrogen 79%
@@ -237,7 +237,7 @@
       - state: blue
   - type: GasCanister
     gasMixture:
-      volume: 1000
+      volume: 1500
       moles:
         Oxygen: 2769.36 # oxygen
       temperature: 293.15
@@ -273,7 +273,7 @@
   components:
   - type: GasCanister
     gasMixture:
-      volume: 1000
+      volume: 1500
       moles:
         Oxygen: 18710.71051 # oxygen
       temperature: 72
@@ -291,7 +291,7 @@
         - state: red
     - type: GasCanister
       gasMixture:
-        volume: 1000
+        volume: 1500
         moles:
           Nitrogen: 2769.36 # nitrogen
         temperature: 293.15
@@ -327,7 +327,7 @@
   components:
   - type: GasCanister
     gasMixture:
-      volume: 1000
+      volume: 1500
       moles:
         Nitrogen: 18710.71051 # nitrogen
       temperature: 72
@@ -345,7 +345,7 @@
         - state: black
     - type: GasCanister
       gasMixture:
-        volume: 1000
+        volume: 1500
         moles:
           CarbonDioxide: 2769.36 # CO2
         temperature: 293.15
@@ -383,7 +383,7 @@
   components:
   - type: GasCanister
     gasMixture:
-      volume: 1000
+      volume: 1500
       moles:
         CarbonDioxide: 18710.71051 # CO2
       temperature: 72
@@ -401,7 +401,7 @@
         - state: orange
     - type: GasCanister
       gasMixture:
-        volume: 1000
+        volume: 1500
         moles:
           Plasma: 2769.36 # plasma
         temperature: 293.15
@@ -442,7 +442,7 @@
         - state: green
     - type: GasCanister
       gasMixture:
-        volume: 1000
+        volume: 1500
         moles:
           Tritium: 2769.36 # Tritium
         temperature: 293.15
@@ -483,7 +483,7 @@
         - state: water_vapor
     - type: GasCanister
       gasMixture:
-        volume: 1000
+        volume: 1500
         moles:
           WaterVapor: 2769.36 # Water vapor
         temperature: 293.15
@@ -522,7 +522,7 @@
         - state: greenys
     - type: GasCanister
       gasMixture:
-        volume: 1000
+        volume: 1500
         moles:
           Ammonia: 2769.36 # Ammonia
         temperature: 293.15
@@ -563,7 +563,7 @@
         - state: redws
     - type: GasCanister
       gasMixture:
-        volume: 1000
+        volume: 1500
         moles:
           NitrousOxide: 2769.36 # N2O
         temperature: 293.15
@@ -604,7 +604,7 @@
     - state: frezon
   - type: GasCanister
     gasMixture:
-      volume: 1000
+      volume: 1500
       moles:
         Frezon: 2769.36 # Frezon
       temperature: 293.15

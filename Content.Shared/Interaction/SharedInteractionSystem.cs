@@ -929,7 +929,7 @@ namespace Content.Shared.Interaction
                     if (target == otherEnt ||
                         !_physicsQuery.TryComp(otherEnt, out var otherBody) ||
                         !otherBody.CanCollide ||
-                        ((int)collisionMask & otherBody.CollisionLayer) == 0x0)
+                        ((int) collisionMask & otherBody.CollisionLayer) == 0x0)
                     {
                         continue;
                     }

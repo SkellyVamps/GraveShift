@@ -226,7 +226,7 @@
       gun_chamber: !type:ContainerSlot
   - type: MagazineVisuals
     magState: mag
-    steps: 1 # Goobstation?
+    steps: 5
     zeroVisible: true
   - type: Appearance
 

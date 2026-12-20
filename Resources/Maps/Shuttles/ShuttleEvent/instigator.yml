@@ -2801,17 +2801,6 @@ entities:
     - type: Transform
       pos: 8.489939,10.312036
       parent: 1
-    - type: GasTank
-      toggleActionEntity: 495
-    - type: Jetpack
-      toggleActionEntity: 494
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 494
-          - 495
 - proto: LockerSyndicate
   entities:
   - uid: 471
