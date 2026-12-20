@@ -9,13 +9,12 @@
   name: solution container vis cut-out
   description: A stainless steel insulated pitcher. Everyone's best friend in the morning.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: JuiceWatermelon
-          Quantity: 30
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: JuiceWatermelon
+        Quantity: 30
   - type: Sprite
     sprite: Objects/Consumable/Drinks/pitcher.rsi
     layers:
@@ -37,13 +36,12 @@
   name: solution container vis cut-not
   description: A stainless steel insulated pitcher. Everyone's best friend in the morning.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: JuiceWatermelon
-          Quantity: 30
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: JuiceWatermelon
+        Quantity: 30
   - type: Sprite
     sprite: Objects/Consumable/Drinks/pitcher.rsi
     layers:

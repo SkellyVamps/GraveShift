@@ -14,38 +14,37 @@
     closeable: true
     closeSound:
       collection: bottleCloseSounds
-  - type: SolutionContainerManager #goob
-    solutions:
-      beaker:
-        maxVol: 30
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 30
   - type: FitsInDispenser
-    solution: beaker
+    solution: drink
   - type: ExaminableSolution
     exactVolume: true # It's a chemistry tool
-    solution: beaker # Goob; this was forgotten during upstreaming, which caused the solution to not be examinable
+    solution: drink # Goob; this was forgotten during upstreaming, which caused the solution to not be examinable
   - type: Spillable
-    solution: beaker
+    solution: drink
   - type: MixableSolution
-    solution: beaker
+    solution: drink
   - type: RefillableSolution
-    solution: beaker
+    solution: drink
   - type: DrainableSolution
-    solution: beaker
+    solution: drink
   - type: DrawableSolution
-    solution: beaker
+    solution: drink
   - type: InjectableSolution
-    solution: beaker
+    solution: drink
   - type: SolutionTransfer
     canChangeTransferAmount: true
   - type: SolutionItemStatus
-    solution: beaker
+    solution: drink
   - type: UserInterface
     interfaces:
       enum.TransferAmountUiKey.Key:
         type: TransferAmountBoundUserInterface
   - type: Edible
     edible: Drink
-    solution: beaker
+    solution: drink
   - type: Tag
     tags:
     - Trash
@@ -75,7 +74,7 @@
     inHandsMaxFillLevels: 4
     fillBaseName: fill-
     inHandsFillBaseName: -fill-
-    solutionName: beaker
+    solutionName: drink
 
 
 ## Entities
@@ -135,10 +134,9 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 5
     inHandsMaxFillLevels: 4
-  - type: SolutionContainerManager
-    solutions:
-      beaker: #Goob
-        maxVol: 10
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 10
   - type: SolutionTransfer
     maxTransferAmount: 10
   - type: StaticPrice
@@ -168,13 +166,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-vestine
-  - type: SolutionContainerManager
-    solutions:
-      beaker: #Goob
-        maxVol: 30
-        reagents:
-        - ReagentId: Vestine
-          Quantity: 30
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Vestine
+        Quantity: 30
   - type: Tag
     tags: &TagVial # Remove trash tag when we have a filled solution
     - CentrifugeCompatible
@@ -186,13 +183,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-radium
-  - type: SolutionContainerManager
-    solutions:
-      beaker: #Goob
-        maxVol: 10 # Goobstation
-        reagents:
-          - ReagentId: Radium
-            Quantity: 5
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 10 # Goobstation
+      reagents:
+        - ReagentId: Radium
+          Quantity: 5
   - type: Tag
     tags: *TagVial
 
@@ -203,13 +199,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-chlorine
-  - type: SolutionContainerManager
-    solutions:
-      beaker: #Goob
-        maxVol: 30 # Goobstation
-        reagents:
-          - ReagentId: Chlorine
-            Quantity: 5
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 30 # Goobstation
+      reagents:
+        - ReagentId: Chlorine
+          Quantity: 5
   - type: Tag
     tags: *TagVial
 
@@ -220,12 +215,11 @@
   components:
   - type: Label
     currentLabel: reagent-name-plasma
-  - type: SolutionContainerManager
-    solutions:
-      beaker: #Goob
-        maxVol: 10 # Goobstation
-        reagents:
-          - ReagentId: Plasma
-            Quantity: 10 # Goobstation
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 10 # Goobstation
+      reagents:
+        - ReagentId: Plasma
+          Quantity: 10 # Goobstation
   - type: Tag
     tags: *TagVial

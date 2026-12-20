@@ -20,7 +20,10 @@
   - type: BatterySelfRecharger
     autoRechargeRate: 40
   - type: EmpImmune
-  - type: SolutionContainerManager # GraveShift - the battery solution now comes from official's SolutionRiggable (5u, enough to rig)
+  - type: SolutionManager # GraveShift - Goob's 15u riggable battery solution, replacing the inherited 5u one
+    solutions:
+    - SolutionRiggableVolatileOrgan
+  - type: SolutionContainerManager
     solutions:
       food:
         maxVol: 15
@@ -198,3 +201,13 @@
     price: 10000 # goida
 
 # todo mind transfer potion
+
+# GraveShift - the volatile organ's riggable battery solution at Goob's 15u
+- type: entity
+  parent: SolutionRiggable
+  id: SolutionRiggableVolatileOrgan
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    solution:
+      maxVol: 15

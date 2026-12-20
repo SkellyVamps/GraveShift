@@ -7,13 +7,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-tramadol
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Tramadol
-          Quantity: 30
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Tramadol
+        Quantity: 30
 
 - type: entity
   id: ChemistryBottleOxycodone
@@ -22,13 +21,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-oxycodone
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Oxycodone
-          Quantity: 30
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Oxycodone
+        Quantity: 30
 
 - type: entity
   id: ChemistryBottleIbuprofen
@@ -37,11 +35,10 @@
   components:
   - type: Label
     currentLabel: reagent-name-ibuprofen
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Ibuprofen
-          Quantity: 30
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Ibuprofen
+        Quantity: 30
 

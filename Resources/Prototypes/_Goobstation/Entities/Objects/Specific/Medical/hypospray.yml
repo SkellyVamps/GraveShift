@@ -329,13 +329,12 @@
       reagents:
       - ReagentId: Amnestizine
         Quantity: 10
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Amnestizine
-          Quantity: 10
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Amnestizine
+        Quantity: 10
   - type: Edible
     delay: 0.2
     forceFeedDelay: 1.5
@@ -363,13 +362,12 @@
     maxFillLevels: 1
     changeColor: false
     emptySpriteName: stasipen_empty
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 10
-        reagents:
-        - ReagentId: Stasizium
-          Quantity: 10
+  - type: Solution # GraveShift - was an old-format 'pen' solution; official's parent reads 'hypospray'
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Stasizium
+        Quantity: 10
 
 - type: entity
   name: centcomm advanced stimulant
@@ -383,17 +381,16 @@
     layers:
     - state: ntstimpen
       map: ["enum.SolutionContainerLayers.Fill"]
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 50
-        reagents:
-        - ReagentId: Stimulants
-          Quantity: 25
-        - ReagentId: Ichor
-          Quantity: 10
-        - ReagentId: Dylovene
-          Quantity: 15
+  - type: Solution # GraveShift - was an old-format 'pen' solution; official's parent reads 'hypospray'
+    solution:
+      maxVol: 50
+      reagents:
+      - ReagentId: Stimulants
+        Quantity: 25
+      - ReagentId: Ichor
+        Quantity: 10
+      - ReagentId: Dylovene
+        Quantity: 15
   - type: SolutionContainerVisuals
     maxFillLevels: 1
     changeColor: false
@@ -417,15 +414,14 @@
     maxFillLevels: 1
     changeColor: false
     emptySpriteName: ambuzolpen_empty
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 15
-        reagents:
-        - ReagentId: Ambuzol
-          Quantity: 10
-        - ReagentId: Ultravasculine
-          Quantity: 5
+  - type: Solution # GraveShift - was an old-format 'pen' solution; official's parent reads 'hypospray'
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Ambuzol
+        Quantity: 10
+      - ReagentId: Ultravasculine
+        Quantity: 5
   - type: Tag
     tags:
     - Medipen
@@ -447,15 +443,14 @@
     maxFillLevels: 1
     changeColor: false
     emptySpriteName: ambuzolpen_empty
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 20
-        reagents:
-        - ReagentId: AmbuzolPlus
-          Quantity: 5
-        - ReagentId: Diphenhydramine
-          Quantity: 15
+  - type: Solution # GraveShift - was an old-format 'pen' solution; official's parent reads 'hypospray'
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: AmbuzolPlus
+        Quantity: 5
+      - ReagentId: Diphenhydramine
+        Quantity: 15
   - type: Tag
     tags:
     - Medipen
@@ -512,11 +507,10 @@
     emptySpriteName: ambuzolpen_empty
   - type: Injector
     currentTransferAmount: 5
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 325
-        reagents:
-        - ReagentId: Romerol
-          Quantity: 325
+  - type: Solution # GraveShift - was an old-format 'pen' solution; official's parent reads 'hypospray'
+    solution:
+      maxVol: 325
+      reagents:
+      - ReagentId: Romerol
+        Quantity: 325
   - type: IllegalItem

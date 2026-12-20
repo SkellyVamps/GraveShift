@@ -8,12 +8,11 @@
   components:
   - type: Label
     currentLabel: reagent-name-salicylic-acid
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        reagents:
-        - ReagentId: SalicylicAcid
-          Quantity: 200
+  - type: Solution # GraveShift - was an old-format 'beaker' solution; official's parent reads 'drink'
+    solution:
+      reagents:
+      - ReagentId: SalicylicAcid
+        Quantity: 200
 
 - type: entity
   parent: Jug
@@ -23,12 +22,11 @@
   components:
   - type: Label
     currentLabel: reagent-name-oxandrolone
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        reagents:
-        - ReagentId: Oxandrolone
-          Quantity: 200
+  - type: Solution # GraveShift - was an old-format 'beaker' solution; official's parent reads 'drink'
+    solution:
+      reagents:
+      - ReagentId: Oxandrolone
+        Quantity: 200
 
 - type: entity
   parent: Jug
@@ -38,9 +36,8 @@
   components:
   - type: Label
     currentLabel: reagent-name-holywater
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        reagents:
-        - ReagentId: Holywater
-          Quantity: 200
+  - type: Solution # GraveShift - was an old-format 'beaker' solution; official's parent reads 'drink'
+    solution:
+      reagents:
+      - ReagentId: Holywater
+        Quantity: 200

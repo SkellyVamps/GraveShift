@@ -2273,13 +2273,12 @@
   id: DrinkIrishCarBomb
   suffix: irish car bomb
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: IrishCarBomb
-          Quantity: 30
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: IrishCarBomb
+        Quantity: 30
   - type: Icon
     sprite: Objects/Consumable/Drinks/irishcarbomb.rsi
     state: icon

@@ -170,13 +170,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-heartbreakertoxin
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: HeartbreakerToxin
-          Quantity: 30
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: HeartbreakerToxin
+        Quantity: 30
 
 - type: entity
   id: ChemistryBottleMindbreakerToxin
@@ -185,13 +184,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-mindbreakertoxin
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: MindbreakerToxin
-          Quantity: 30
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: MindbreakerToxin
+        Quantity: 30
 
 - type: entity
   id: ChemistryBottleImpedrezene
@@ -200,13 +198,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-impedrezene
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Impedrezene
-          Quantity: 30
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Impedrezene
+        Quantity: 30
 
 - type: entity
   id: ChemistryBottleLexorin
@@ -215,13 +212,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-lexorin
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Lexorin
-          Quantity: 30
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Lexorin
+        Quantity: 30
 
 
 - type: entity
@@ -231,13 +227,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-spacedrugs
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: SpaceDrugs
-          Quantity: 30
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: SpaceDrugs
+        Quantity: 30
 
 - type: entity
   id: ChemistryBottleLipolicide
@@ -246,10 +241,9 @@
   components:
   - type: Label
     currentLabel: reagent-name-lipolicide
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Lipolicide
-          Quantity: 30
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Lipolicide
+        Quantity: 30

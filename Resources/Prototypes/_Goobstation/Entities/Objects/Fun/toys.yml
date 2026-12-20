@@ -364,17 +364,16 @@
         Quantity: 10
       - ReagentId: Ice
         Quantity: 10
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 10
-        - ReagentId: Ice
-          Quantity: 5
-        - ReagentId: TableSalt
-          Quantity: 5
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 10
+      - ReagentId: Ice
+        Quantity: 5
+      - ReagentId: TableSalt
+        Quantity: 5
 
 ## Jvne goes here because she's cooler
 
@@ -653,15 +652,14 @@
         Blunt: 0
     soundHit:
       path: /Audio/_EinsteinEngines/Voice/Shadowkin/mar.ogg
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 10
-        - ReagentId: BlueCuracao # mnwaar's favourite drink, or so i'm told.
-          Quantity: 5
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 10
+      - ReagentId: BlueCuracao # mnwaar's favourite drink, or so i'm told.
+        Quantity: 5
   - type: FlavorProfile
     flavors:
       - bluecuracao

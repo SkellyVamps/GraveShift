@@ -8,13 +8,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-gold
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 30
-        reagents:
-          - ReagentId: Gold
-            Quantity: 30
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 30
+      reagents:
+        - ReagentId: Gold
+          Quantity: 30
 
 - type: entity
   id: SilverChemistryVial
@@ -23,13 +22,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-silver
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 30
-        reagents:
-          - ReagentId: Silver
-            Quantity: 30
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 30
+      reagents:
+        - ReagentId: Silver
+          Quantity: 30
 
 - type: entity
   id: UraniumChemistryVial
@@ -38,13 +36,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-uranium
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 30
-        reagents:
-          - ReagentId: Uranium
-            Quantity: 30
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 30
+      reagents:
+        - ReagentId: Uranium
+          Quantity: 30
 
 - type: entity
   id: TirimolChemistryVial
@@ -53,13 +50,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-tirimol
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 30
-        reagents:
-          - ReagentId: Tirimol
-            Quantity: 30
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 30
+      reagents:
+        - ReagentId: Tirimol
+          Quantity: 30
 
 - type: entity
   id: OmnizineChemistryVial
@@ -68,13 +64,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-omnizine
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 30
-        reagents:
-          - ReagentId: Omnizine
-            Quantity: 30
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 30
+      reagents:
+        - ReagentId: Omnizine
+          Quantity: 30
 
 - type: entity
   id: SyriniverChemistryVial
@@ -83,13 +78,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-syriniver
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 30
-        reagents:
-          - ReagentId: Syriniver
-            Quantity: 30
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 30
+      reagents:
+        - ReagentId: Syriniver
+          Quantity: 30
 
 - type: entity
   id: ProcenylLazideChemistryVial
@@ -98,13 +92,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-procenyl-lazide
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 30
-        reagents:
-          - ReagentId: ProcenylLazide
-            Quantity: 30
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 30
+      reagents:
+        - ReagentId: ProcenylLazide
+          Quantity: 30
 
 - type: entity
   id: EbifinlLazideChemistryVial
@@ -113,13 +106,12 @@
   components:
   - type: Label
     currentLabel: reagent-name-ebifin
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 30
-        reagents:
-          - ReagentId: Ebifin
-            Quantity: 30
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 30
+      reagents:
+        - ReagentId: Ebifin
+          Quantity: 30
 
 - type: entity
   name: bluespace vial
@@ -138,10 +130,9 @@
       - state: icon
   - type: SolutionContainerVisuals
     maxFillLevels: 0
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 300
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 300
   - type: PhysicalComposition
     materialComposition:
       Steel: 25

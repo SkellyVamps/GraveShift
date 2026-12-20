@@ -7,12 +7,11 @@
   - type: Sprite
     state: icon
     sprite: _DV/Objects/Specific/Species/Oni/gourd.rsi
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: Sake
-          Quantity: 50
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      reagents:
+      - ReagentId: Sake
+        Quantity: 50
   - type: SolutionRegeneration
     solution: drink
     generated:
@@ -30,12 +29,11 @@
   - type: Sprite
     state: icon
     sprite: _DV/Objects/Specific/Species/Oni/cybergourd.rsi
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: BeastBlood
-          Quantity: 50
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      reagents:
+      - ReagentId: BeastBlood
+        Quantity: 50
   - type: SolutionRegeneration
     solution: drink
     generated:

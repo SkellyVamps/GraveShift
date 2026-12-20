@@ -20,19 +20,18 @@
     tags:
     - ClothMade
     - Pizza
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 40
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 20
-        - ReagentId: Vitamin
-          Quantity: 5
-        - ReagentId: Fiber
-          Quantity: 5
-        - ReagentId: CapsaicinOil
-          Quantity: 5
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 40
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 20
+      - ReagentId: Vitamin
+        Quantity: 5
+      - ReagentId: Fiber
+        Quantity: 5
+      - ReagentId: CapsaicinOil
+        Quantity: 5
 
 - type: entity
   name: slice of flamin hot cotton pizza
@@ -55,16 +54,15 @@
     - ClothMade
     - Pizza
     - Slice
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 6
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 3.5
-        - ReagentId: Vitamin
-          Quantity: 0.8
-        - ReagentId: Fiber
-          Quantity: 1
-        - ReagentId: CapsaicinOil
-          Quantity: 0.5
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 6
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 3.5
+      - ReagentId: Vitamin
+        Quantity: 0.8
+      - ReagentId: Fiber
+        Quantity: 1
+      - ReagentId: CapsaicinOil
+        Quantity: 0.5

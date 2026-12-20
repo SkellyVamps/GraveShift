@@ -71,7 +71,7 @@ In this order unless you say otherwise:
 6. **Vulpkanin:** move to official's Vulpkanin species, porting Goob's extras onto it.
 7. **Body system:** move Shitmed (surgery, wounds, limbs) onto official's new body system ("Nubody"). This is the largest of these and unblocks the official content that is currently skipped or converted.
 8. **Rebrand** to "The Grave Yard Shift" (see `Docs/Branding/graveyard-shift-concepts.md`), keeping Goob's patron features for your own Patreon or admin hand-outs.
-9. **Old-format overrides:** convert the ~57 Goob items that override an official parent's contents with the old `SolutionContainerManager` format (syringes, cigars, Goob foods, organs, mice and others) to the new `Solution` format.
+9. ~~**Old-format overrides:**~~ Done in April (you chose "Now, before May"). See the Month 12 review decisions.
 
 ## Known flaky tests (not caused by the merge content)
 
@@ -292,7 +292,7 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
 - **Taken from official:**
   - **Solutions refactor** (#43412), as you chose. Solutions are now their own entities, defined with `- type: Solution` and shared parent templates such as `SolutionFood` and `SolutionTank`.
     - **Food values:** where official rewrote a food Goob had retuned, Goob's amounts were re-applied on official's new scale: each reagent was multiplied by Goob's value divided by official's old value. Goob's snacks keep Goob's exact amounts.
-    - **Goob containers:** about 1,500 still use the old format, which official keeps loading through a compatibility layer. Goob's vials stay in the old format.
+    - **Goob containers:** about 1,500 still use the old format, which official keeps loading through a compatibility layer. Goob's vials were moved to the new format in the April review.
     - **Compatibility bug fixed:** after converting an old-format container, official's layer deleted the new solution manager instead of the old component. Official no longer uses the old format, so it never hit this. Goob would have lost the contents of every old-format container, so it is fixed here.
     - **Goob code converted:** about 20 Goob systems that read solutions through the old component now use the new one (changeling biomass, footprints, rocket chair, vending previews, health analyzer chem list, puddle chaos metric and others). Goob's footprints and rocket chair keep a small helper that ensures a solution with a capacity.
     - Pills are now 20u; Goob's canisters hold 15.
@@ -319,12 +319,21 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
   - About 25 Goob foods and medicines hold more than official's new size templates allow (Goob's larger amounts). Each now has its own capacity raised to fit, so the amounts are unchanged.
   - Official's refactor left the tiny pig-in-a-blanket inheriting a full meal's 40 nutriment. It now has its own 12 nutriment + 2 vitamin (Goob's 6 + 1 on the doubled meal scale).
   - **Judgement call:** the guidebook's Chemicals overview page now links to its ten group pages instead of also listing every reagent. With Goob's extra reagents, that page went past the UI's per-frame update limit; every reagent is still on its group page.
-  - **Judgement call:** the disaster pizza crate (Goob kept it; official removed it) went from 1800 to 4000 credits. Doubled pizza nutriment made its 16 pizzas sell for about 3800, which the cargo test flags as free money.
+  - **Your call:** the disaster pizza crate (Goob kept it; official removed it) stays at 1800 credits but now holds 7 pizzas instead of 16. Doubled pizza nutriment made 16 pizzas sell for about 3800, which the cargo test flags as free money.
   - Goob's plasma and water-vapor tanks have no pressure-damage overlay sprites, so they skip official's new tank overlay layers.
   - About 57 Goob items override an official parent's contents using the old solution format. Goob's contents still win; the loader now logs this quietly instead of warning. Converting them is listed as a follow-up.
   - Small client fixes: cream-pie and wound visuals no longer log errors for mobs or test dummies without those sprite layers.
   - Jugs stay Goob's Normal size (official made them Large), so Goob's chem bags can still carry them.
   - Official's new tag list on the cleanade dropped the grenade tags, so it no longer fit grenade belts. The tags are back.
   - Goob's potassium-iodide-style radiation protection still uses the old damage modifier set that official deleted, so that set was restored.
-  - The nukie spider's venom and the volatile organ's battery clashed with solutions official's parents now provide; they were moved onto the new format.
+  - The nukie spider's venom and the volatile organ's battery clashed with solutions official's parents now provide; they were moved onto the new format. The volatile organ keeps Goob's 15u riggable battery (your call).
+  - **Your calls from the April review:** Goob's uplink setup stays (no universal codes); space worldgen stays; the Chemicals guidebook page links to its group pages; pig in a blanket stays at 12 + 2; jugs stay Normal size.
+  - **Old-format conversion (your call: before May):** 147 Goob items that set their contents in the old format on top of an official parent now use the new `Solution` format.
+    - **Real bugs found and fixed:** official renamed several solutions, so these Goob items kept their contents in a solution nothing reads:
+      - 9 Goob medipens (Stasizium, CentComm stimpack, Ambuzol, Ambuzol+, Romerol, advanced combat, Omnizine, survival, luxury) held their drugs in `pen`, but the injector reads `hypospray`. They would have injected nothing.
+      - Goob's vials (and its gold, silver, uranium, Tirimol, Omnizine, Syriniver and lazide vials) used `beaker`, so drinking, spilling and the empty-trash check read an empty `drink` solution. They now use `drink`, like official's vials.
+      - The salicylic acid, oxandrolone and holy water jugs, the Blueshield Flippo lighter and the abductor welder are now in the solution their parents read.
+      - The styptic crystal, ashwood and wood sticks/planks and the entropy mote now grind from official's `composite` solution.
+    - **Kept in the old format on purpose:** the mouse (food plus a melee solution), the syndicate cigarette's extra ground solution, the ash and pale flowers (eaten from `food`, which official's material parent doesn't provide) and the volatile organ's food. They load fine through the compatibility layer.
+    - **Not ours to fix:** official's lighters and Arabian lamp refill into `Welder`, but the welder fuel solution is `welder`, so refilling them may not work. This is in official's code and should be reported upstream.
   - Metabolizers now create their solutions at map init (as official does) instead of component init, so unspawned organs don't save stray entities.

@@ -16,17 +16,16 @@
     maxFillLevels: 1
     changeColor: false
     emptySpriteName: survivalpen_empty
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 40
-        reagents:
-          - ReagentId: MinersSalve
-            Quantity: 20
-          - ReagentId: Leporazine
-            Quantity: 10
-          - ReagentId: Epinephrine
-            Quantity: 10
+  - type: Solution # GraveShift - was an old-format 'pen' solution; official's parent reads 'hypospray'
+    solution:
+      maxVol: 40
+      reagents:
+        - ReagentId: MinersSalve
+          Quantity: 20
+        - ReagentId: Leporazine
+          Quantity: 10
+        - ReagentId: Epinephrine
+          Quantity: 10
 
 # doesn't get any better than this
 - type: entity
@@ -45,16 +44,15 @@
     maxFillLevels: 1
     changeColor: false
     emptySpriteName: luxpen_empty
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 50
-        reagents:
-        - ReagentId: Luxurium
-          Quantity: 20
-        - ReagentId: Leporazine
-          Quantity: 10
-        - ReagentId: Epinephrine
-          Quantity: 10
-        - ReagentId: TranexamicAcid
-          Quantity: 10
+  - type: Solution # GraveShift - was an old-format 'pen' solution; official's parent reads 'hypospray'
+    solution:
+      maxVol: 50
+      reagents:
+      - ReagentId: Luxurium
+        Quantity: 20
+      - ReagentId: Leporazine
+        Quantity: 10
+      - ReagentId: Epinephrine
+        Quantity: 10
+      - ReagentId: TranexamicAcid
+        Quantity: 10

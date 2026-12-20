@@ -16,7 +16,7 @@
     sprite: Objects/Consumable/Food/Baked/pizza.rsi
     state: margherita
   product: CrateFoodPizzaLarge
-  cost: 4000 # GraveShift - was 1800; official's food refactor doubled pizza nutriment, so the 16 pizzas now sell for about 3800
+  cost: 1800
   category: cargoproduct-category-name-food
   group: market
 

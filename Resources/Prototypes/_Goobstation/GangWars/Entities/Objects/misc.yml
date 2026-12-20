@@ -5,15 +5,14 @@
   suffix: Gang
   description: A luxurious gold-leafed cigar laced with a soothing medicinal blend. Only the finest from the boss.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      smokable:
-        maxVol: 35
-        reagents:
-          - ReagentId: Nicotine
-            Quantity: 15
-          - ReagentId: Omnizine
-            Quantity: 10
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 35
+      reagents:
+        - ReagentId: Nicotine
+          Quantity: 15
+        - ReagentId: Omnizine
+          Quantity: 10
 
 - type: entity
   parent: EmergencyMedipen
@@ -22,13 +21,12 @@
   suffix: Gang
   description: A syringe of omnizine. Heals most damage types quickly.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 15
-        reagents:
-        - ReagentId: Omnizine
-          Quantity: 15
+  - type: Solution # GraveShift - was an old-format 'pen' solution; official's parent reads 'hypospray'
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 15
 
 - type: entity
   id: GangBeginnerBundle
