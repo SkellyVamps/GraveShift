@@ -99,7 +99,12 @@ namespace Content.IntegrationTests.Tests
             "/Maps/_Goobstation/Shuttles/retort_medical.yml",
             "/Maps/_Goobstation/Shuttles/retort_engineering.yml",
             "/Maps/_Goobstation/Shuttles/retort_janitorial.yml",
-            "/Maps/_Goobstation/Shuttles/retort_cburn.yml"
+            "/Maps/_Goobstation/Shuttles/retort_cburn.yml",
+            // GraveShift: official's per-map test now also checks Goob's maps, which the old Goob test skipped
+            "/Maps/_Goobstation/meta.yml", // Contains janitorial bomb suit closet
+            "/Maps/_Goobstation/chloris.yml", // Contains janitorial bomb suit closet
+            "/Maps/_Goobstation/origin.yml", // Contains cat ears
+            "/Maps/_Goobstation/Shuttles/ShuttleEvent/instigator.yml", // Contains EXP-320g "Friendship"
         };
 
         /// <summary>
@@ -201,6 +206,58 @@ namespace Content.IntegrationTests.Tests
              // "Snowball", // fuck off not in pool
         };
         // Goobstation edit end
+
+        // GraveShift: Goob keeps hidden (dot-prefixed) backup copies of maps that are never loaded; its old test skipped them.
+        private static readonly ResPath[] AllMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/Maps", "*.yml")
+            .Where(p => !p.Filename.StartsWith(".", StringComparison.Ordinal))
+            .ToArray();
+        private static readonly ResPath[] ShuttleMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/Maps/Shuttles", "*.yml");
+
+        private static readonly ProtoId<EntityCategoryPrototype> DoNotMapCategory = "DoNotMap";
+
+        /// <summary>
+        /// Asserts that specific files have been saved as grids and not maps.
+        /// </summary>
+        [Test, TestCaseSource(nameof(Grids))]
+        public async Task GridsLoadableTest(string mapFile)
+        {
+            await using var pair = await PoolManager.GetServerClient();
+            var server = pair.Server;
+
+            var entManager = server.ResolveDependency<IEntityManager>();
+            var mapLoader = entManager.System<MapLoaderSystem>();
+            var mapSystem = entManager.System<SharedMapSystem>();
+            var cfg = server.ResolveDependency<IConfigurationManager>();
+            Assert.That(cfg.GetCVar(CCVars.GridFill), Is.False);
+            var path = new ResPath(mapFile);
+
+            await server.WaitPost(() =>
+            {
+                mapSystem.CreateMap(out var mapId);
+                try
+                {
+                    Assert.That(mapLoader.TryLoadGrid(mapId, path, out var grid));
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception($"Failed to load map {mapFile}, was it saved as a map instead of a grid?", ex);
+                }
+
+                mapSystem.DeleteMap(mapId);
+            });
+            await server.WaitRunTicks(1);
+
+            await pair.CleanReturnAsync();
+        }
+
+        /// <summary>
+        /// Asserts that shuttles are loadable and have been saved as grids and not maps.
+        /// </summary>
+        [Test]
+        [TestCaseSource(nameof(ShuttleMapFiles))]
+        public async Task ShuttlesLoadableTest(ResPath path)
+        {
+            await using var pair = await PoolManager.GetServerClient();
             var server = pair.Server;
 
             var entManager = server.ResolveDependency<IEntityManager>();

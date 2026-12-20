@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.EntitySystems;
+using Content.Shared.Atmos; // GraveShift - atmos events moved to Shared
 using Content.Server.Body.Systems;
 using Content.Shared.NodeContainer;
 using Content.Server.NodeContainer.EntitySystems;

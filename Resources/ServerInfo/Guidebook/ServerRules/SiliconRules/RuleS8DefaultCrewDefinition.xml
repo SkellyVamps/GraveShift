@@ -10,18 +10,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   Under the default cyborg lawset you cannot harm any crew without an order from the AI, regardless of the harm they may bring to others.
 
-  Crew is ANYONE with a job icon including:
+  Crew is anyone whose HUD icon shows a valid station job, including:
   - Changelings
-  - Nuclear Operatives
   - Heretics
   - Zombies
-  Note: This list is not exhaustive and includes ANY being bearing a job icon
+  Note: This list is not exhaustive and includes any being bearing a station job icon
 
   Not Crew:
+  - Nuclear Operatives, whose icons are not station jobs
   - A captain who has lost their ID and icon
   - An invisible person who due to being invisible has no icon
 
-  Icons that are not job icons:
-  - Empty grey square, such as those on syndicate IDs
+  Icons that are not station job icons (no green border):
+  - Syndicate icons, such as those on nuclear operative and syndicate IDs
+  - Empty grey square
   - A question mark that indicates lack of ID
 </Document>

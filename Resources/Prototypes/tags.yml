@@ -1624,9 +1624,6 @@
 ## X ##
 
 - type: Tag
-  id: XenoborgCrystal # GraveShift - still used by Goob content
-
-- type: Tag
   id: XenoborgGhostrole # spawn whitelist : SpawnPointGhostRoleXenoborg
 
 - type: Tag

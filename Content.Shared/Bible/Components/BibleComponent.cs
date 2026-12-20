@@ -67,5 +67,11 @@ namespace Content.Goobstation.Shared.Bible // Death to serverside components. Gl
         [DataField]
         public TimeSpan SmiteStunDuration = TimeSpan.FromSeconds(8);
 
+        /// <summary>
+        /// A short light effect to display when successfully healing someone
+        /// </summary>
+        [DataField]
+        public EntProtoId? HealingLightEffect = "HolyLightEffect"; // GraveShift - upstream #43189
+
     }
 }

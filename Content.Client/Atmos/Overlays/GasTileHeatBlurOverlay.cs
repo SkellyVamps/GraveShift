@@ -28,7 +28,7 @@ public sealed class GasTileHeatBlurOverlay : Overlay
     private static readonly ProtoId<ShaderPrototype> HeatOverlayShader = "HeatBlur";
 
     [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
+    private SharedMapSystem _mapManager => _entManager.System<SharedMapSystem>(); // GraveShift - IMapManager removed in engine v299
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IClyde _clyde = default!;
     [Dependency] private readonly IConfigurationManager _configManager = default!;

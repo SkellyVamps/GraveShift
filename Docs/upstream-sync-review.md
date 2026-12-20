@@ -28,11 +28,56 @@ Each entry is a judgement call made during the merge. Defaults follow the agreed
 | Aloxadone / ethanol (later month) | Goob | reagents |
 | Nuke ops rule | Goob | NukeopsRuleSystem.cs |
 
+## Review decisions (2026-12-20, item by item)
+
+Your answers on every judgement call made up to March 2026. "Applied" means changed in the branch now; "Kept" means the merge already had it that way.
+
+| Topic | Decision | Status |
+|---|---|---|
+| Silicon law 8 | **Official wording**: crew means a valid station job icon. Nuclear operatives moved to "Not crew"; syndicate icons listed as non-station icons | Applied (RuleS8DefaultCrewDefinition.xml) |
+| Holosigns | Goob: one per tile, extra clicks do nothing | Kept |
+| Vent critter events | Goob's trickle style and chaos scores; official's new mixed horde event added alongside | Kept |
+| Estoc rifle | Goob (light rifle rounds, burst 10, 0.8 wield speed) | Kept |
+| Medicines (bicaridine etc.), gauze, blood packs | Goob | Kept |
+| Tricordrazine and Omnizine | Goob | Kept |
+| Lavaland and asteroid mob health | Goob | Kept |
+| Armour values | Goob | Kept |
+| Wizard rule | Goob (no official wizard's den, no round-start wizard) | Kept |
+| Chaplain books | Goob's bluespace scripture beacon with all books | Kept |
+| Energy shotgun | Goob (grand-theft item, ammo selector) | Kept |
+| Bulldog shotgun drums | Goob: security techfab can print them (official made them emag-only) | Kept |
+| "Die a glorious death" weight | Goob (0.05), hijack stays on | Kept |
+| HoS playtime | Goob (5h) | Kept |
+| Paramedic belt | Goob's hypospray kit | Kept |
+| Chemical synthesis kit | Goob (payload, timer, stimulant syringe) | Kept |
+| Syndimov circuit kit ID | **Official's adaptive syndicate ID card** | To apply when official #46301 arrives (late 2026 month) |
+| Boxer and Zookeeper ID cards | Stay removed | Kept |
+| Coloured towels | Items stay on maps; no towel loadouts | Kept |
+| Visitor shuttles | Goob (kept for dynamic-mode reinforcements) | Kept |
+| Gravity grenades | Goob | Kept |
+| Accents (pirate, cowboy, Italian, dwarf) | Goob | Kept |
+| C4 sticking, moth book eating, vox emote sounds, regal rat insulation | Goob | Kept |
+| Mining hardsuit helmet name | **Official** ("mining hardsuit helmet") | Applied (hardsuit-helmets.yml) |
+| Lobby screen | Goob's for now; use official's per-screen credit format in the rebrand | Rebrand phase |
+
+### Follow-up projects after all months are merged
+
+In this order unless you say otherwise:
+1. **Warnings as errors:** clean up compiler warnings, then turn `TreatWarningsAsErrors` back on in `MSBuild/Content.props`.
+2. **Solution access:** convert Goob systems that read reagent solutions directly to the chemistry API, then restore official's access lock.
+3. **Predicted batteries:** port official's `PredictedBattery` onto Goob's battery code (stun baton, stun prod, mechs).
+4. **Research "Rediscover" button** (#32931): port onto Goob's research code.
+5. **Defibrillator test:** write a Shitmed-aware version of official's revive test and un-skip it.
+6. **Vulpkanin:** move to official's Vulpkanin species, porting Goob's extras onto it.
+7. **Body system:** move Shitmed (surgery, wounds, limbs) onto official's new body system ("Nubody"). This is the largest of these and unblocks the official content that is currently skipped or converted.
+8. **Rebrand** to "The Grave Yard Shift" (see `Docs/Branding/graveyard-shift-concepts.md`), keeping Goob's patron features for your own Patreon or admin hand-outs.
+
 ## Known flaky tests (not caused by the merge content)
 
 The full integration suite is run every month. When only these tests fail, they are rerun on their own.
 If they pass, the month counts as green.
 - `SpawnAndDeleteAllEntitiesInTheSameSpot`: an intermittent engine physics error ("An item with the same key has already been added. Key: Fixture"). It started with the v299 engine.
+- Test-pool shutdown errors ("CleanReturnAsync: Unexpected state" or a crash in `TestPair.DisposeAsync`): seen once each on `ConstructionComponentValid` and `ValidateMobThresholds("SantaClaus")` in March. Both passed when rerun.
 - `SpawnAndDeleteEntityCountTest`: the client sometimes deletes Goob's `WallStain` (Funkystation) one tick late. This is worth a proper fix later.
 
 ## Judgement calls made overnight (review these)
@@ -183,7 +228,7 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
   - **Lobby and character profile code.** Official's character preview control (#41252) and its removal of the character-profile interfaces (#42661) are built on Nubody's appearance system and are left out.
   - Gravity grenade tuning, the crowbar's Shitmed surgery role, the gas-leak gas list (Goob's /tg/ gases), Goob's insulated and atmos locker extras, and the job highlight words (official's extra keywords added, in Goob's quoting style).
   - The packaging tool and CI packaging workflow.
-- **Your call:** Goob's rule 8 text still lists nuclear operatives as crew because they have a job icon. Official's new wording ties crew to a valid station job, so you may want to reword that list.
+- **Decided:** rule 8 reworded to official's meaning (see "Review decisions").
 
 ### Month 10: official through 2026-02-28
 
@@ -229,7 +274,13 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
 - **Goob kept (gameplay):**
   - **Estoc rifle.** Official made it as accurate as a standard rifle and removed its movement slowdown (#43038). Goob's version (light rifle rounds, burst rate 10, its own spread and 0.8 wielded speed) is kept, to match the uplink bundle you chose.
   - **Tricordrazine and Omnizine.** Official stopped Tricordrazine healing in crit and removed its radiation/toxin healing (#43293). Goob's values (heals under 100 total damage, its own type split, Omnizine's pain suppression) are kept, as with the other chem balance.
-  - **Salvage hardsuit helmet name.** Official renamed it "mining hardsuit helmet"; Goob's "salvage" name stays.
   - Goob's grinder appearance refresh was dropped, since official's predicted grinder now updates its own visuals.
+  - **Vent critter event names:** official renamed the slime, snake, spider and clown-spider events to "...Horde". Since Goob's trickle versions are kept, their Goob names are restored so Goob's event director still schedules them.
+  - **Xenoborg crystal:** official reverted its xenoborg crystal material and extractor machine in March, so xenoborg recipes went back to plain materials. Goob's swapped steel/plasteel cost on the heavy xenoborg is kept.
+  - **Ambuzol pills:** official's fix adds a "Digestion" metabolism that only exists in its new body system. Under Goob's body system pills already reach the blood, so that part was left out.
+  - **Vulpkanin gauze:** official's new Vulpkanin gauze markings duplicate Goob's own (ported from Starlight) and use the new body system's format, so official's copies were dropped.
+- **Map tests:** official's map tests now check every map file. Goob's old test skipped its hidden `.`-prefixed backup maps and didn't check Goob's own maps for "do not map" items. The hidden backups are skipped again. Four Goob maps are whitelisted so they stay unchanged: Goob's Meta and Chloris (janitorial bomb suit closet), Origin (cat ears) and the Instigator shuttle event (EXP-320g "Friendship"). **Your call later:** remove those items from the maps instead, if you'd rather.
+- **New critter horde event** given Goob dynamic-mode values (chaos score 10, neutral, like mouse migration).
+- **Engine and code adaptations:** guidebook entry names are now translation keys, so Goob's 12 guide pages got keys with the same English names. Goob's TEG nodes took official's new node signatures; the TEG power factor you chose is unchanged. Goob's supermatter console, Lavaland, cryo pod, vent crawling, cosmic cult and station-metric code were pointed at atmos types that moved to shared code. Three atmos overlays use the map system because engine v299 removed `IMapManager`.
 - **Your call:**
-  - Vent critter events: official's newer hordes spawn 4–8 creatures in a burst; Goob's events trickle them in under dynamic mode. If you want official's horde style for any of them, say which.
+  - Decided: vent critter events keep Goob's style (see "Review decisions"). The helmet is now named "mining hardsuit helmet" as official has it.

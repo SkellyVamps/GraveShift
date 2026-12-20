@@ -174,6 +174,13 @@
     duration: 5
     maxDuration: 20
     reoccurrenceDelay: 15 # Shorter because this event is basically a nat zero on the round. It only exists to potentially confuse security or the crew
+    chaos: # GraveShift - Goob dynamic mode needs chaos values; harmless critters, like MouseMigration
+      Infestation: 10
+      Mess: 10
+    eventType: Neutral # GraveShift
+  # GraveShift - chaos score for Goob's dynamic mode
+  - type: GameRule
+    chaosScore: 10
   - type: VentHordeRule
     table: !type:GroupSelector
       rolls: 3,5

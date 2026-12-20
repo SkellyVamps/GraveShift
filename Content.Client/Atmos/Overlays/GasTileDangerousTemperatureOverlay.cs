@@ -174,8 +174,8 @@ public sealed class GasTileDangerousTemperatureOverlay : Overlay
         drawHandle.RenderInRenderTarget(res.TemperatureTarget,
             () =>
             {
-                grids.Clear();
-                _mapSys.FindGridsIntersecting(mapId, worldAABB, ref grids);
+                _grids.Clear();
+                _mapSys.FindGridsIntersecting(mapId, worldAABB, ref _grids);
 
                 foreach (var grid in _grids)
                 {

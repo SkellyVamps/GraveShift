@@ -21,11 +21,11 @@
     - id: MouseMigration
     - id: PowerGridCheck
     - id: RandomSentience
-    - id: SlimesSpawnHorde
+    - id: SlimesSpawn
     - id: SolarFlare
-    - id: SnakeSpawnHorde
-    - id: SpiderClownSpawnHorde
-    - id: SpiderSpawnHorde
+    - id: SnakeSpawn
+    - id: SpiderClownSpawn
+    - id: SpiderSpawn
     - id: VentClog
     - id: TidemindDevelop # Goobstation - Tidemind
     - id: MothroachSpawn # DeltaV
@@ -607,7 +607,7 @@
 # Critters
 
 - type: entity
-  id: SlimesSpawnHorde
+  id: SlimesSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
@@ -631,7 +631,7 @@
       - id: XenobioSlimeBabySpawner # goob edit - nuke wizden slimes in favor of xenobio
 
 - type: entity
-  id: SnakeSpawnHorde
+  id: SnakeSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
@@ -657,7 +657,7 @@
       - id: MobCobraSpace
 
 - type: entity
-  id: SpiderSpawnHorde
+  id: SpiderSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
@@ -680,7 +680,7 @@
       id: MobGiantSpiderAngry
 
 - type: entity
-  id: SpiderClownSpawnHorde
+  id: SpiderClownSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
