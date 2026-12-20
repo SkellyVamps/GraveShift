@@ -1624,7 +1624,7 @@
 ## X ##
 
 - type: Tag
-  id: XenoborgCrystal # MaterialStorage whitelist: Mothership core
+  id: XenoborgCrystal # GraveShift - still used by Goob content
 
 - type: Tag
   id: XenoborgGhostrole # spawn whitelist : SpawnPointGhostRoleXenoborg

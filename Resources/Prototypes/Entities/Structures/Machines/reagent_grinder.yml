@@ -5,7 +5,6 @@
   parent: [ BaseMachinePowered, SmallConstructibleMachine, BaseAutomatedMachine ] # Goob: Automation
   name: reagent grinder
   description: From BlenderTech. Will It Blend? Let's find out!
-  suffix: grinder/juicer
   components:
   - type: ReagentGrinder
   - type: ESForcedFacingUi # Goob
@@ -83,6 +82,26 @@
       inputContainer: !type:Container
       machine_board: !type:Container
       machine_parts: !type:Container
+
+- type: entity
+  id: KitchenReagentGrinderBeaker
+  parent: KitchenReagentGrinder
+  suffix: beaker
+  components:
+  - type: ContainerFill
+    containers:
+      beakerSlot:
+      - Beaker
+
+- type: entity
+  id: KitchenReagentGrinderBeakerLarge
+  parent: KitchenReagentGrinder
+  suffix: large beaker
+  components:
+  - type: ContainerFill
+    containers:
+      beakerSlot:
+      - LargeBeaker
 
 - type: entity
   parent: [ Recycler, BaseAutomatedMachine ] #too different so different parent # Goob: Automation

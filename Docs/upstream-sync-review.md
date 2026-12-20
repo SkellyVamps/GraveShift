@@ -211,3 +211,25 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
   - **Warnings as errors.** Official now fails Release builds on any compiler warning (#42983). Goob's code has hundreds of existing warnings, so this is switched off in `MSBuild/Content.props`. Turn it on once the warnings are cleaned up.
   - **Solution access.** Official locked reagent solutions so only the chemistry system may touch them. Many Goob systems read solutions directly, so other code can still read them and call methods on them; writing to them still has to go through the chemistry system. Two Goob systems (wraith defile and floor cleaner) were changed to use the official API.
   - **Holosign stacking.** Official lets you place the same holosign on one tile again (to refresh it), and its new test checks that. Goob blocks placing a holosign where one already is. Goob's behaviour is kept and the test now checks that a second click on the same tile does nothing and uses no charge.
+
+### Month 11: official through 2026-03-31
+
+- **Taken from official:**
+  - **Atmospherics moved to shared code** (#42989), with YAML-defined gas flammability (#43165). Later months build on this. Goob's extra gases were converted to the new gas format, and their short names now live on the gas prototypes instead of a hard-coded list.
+  - **Vent hordes** (#43047): the new "random critter horde" event came in. Goob's existing vent-critter events (slimes, snakes, spiders, clown spiders, mice, snails) keep their Goob/DeltaV tables, chaos scores and weights instead of becoming hordes.
+  - **Ion laws in YAML** (#42629). Goob's five extra ion laws (maximise/minimise a thing, remake one area into another) were ported to the new system as `ionLaw` prototypes, and Goob's law-generation caller now uses official's API.
+  - Random spawners converted to entity tables (altars, salvage loot, posters and paintings). Goob's extra altars, crusher variants, salvage hardsuit crates and posters were added into official's new tables.
+  - Predicted reagent grinder (Goob's automation parent kept), the cryo pod UI showing whether the patient is damaged, the jukebox API (Goob's quieter volume kept), door-remote whitelist tags (next to Goob's sniper penetration), nested entity effects, DoAfter error tolerance, a database section in the dev config (next to Goob's voice chat setting), heat distortion shader, holy light on bible healing, tech disk resprite and price changes, flatpack and borg charger fixes, Reach and Exo map fixes, server API bans, and curly quotes in chat.
+- **Left out (official refactors that would break Goob code):**
+  - **Weather entities** (#41427): Goob's weather system stays.
+  - **Damageable decoupling** (#43103): same reason as February's damage-format change; Goob's damage code stays. The cryo pod's new "has damage" check uses Goob's damage component instead.
+  - **Hairless species save fix** (#43170): built on official's body system.
+  - **Single cargo orders delivered in parcel wrap** (#40834): it rewrote cargo orders around products, which breaks Goob's pirate ransom orders and order cooldowns. Cargo works as before.
+  - **Pinpointer clean-up** (#42463): code-only tidy-up. Goob rewrote the pinpointer for multi-target tracking, so Goob's version stays.
+- **Goob kept (gameplay):**
+  - **Estoc rifle.** Official made it as accurate as a standard rifle and removed its movement slowdown (#43038). Goob's version (light rifle rounds, burst rate 10, its own spread and 0.8 wielded speed) is kept, to match the uplink bundle you chose.
+  - **Tricordrazine and Omnizine.** Official stopped Tricordrazine healing in crit and removed its radiation/toxin healing (#43293). Goob's values (heals under 100 total damage, its own type split, Omnizine's pain suppression) are kept, as with the other chem balance.
+  - **Salvage hardsuit helmet name.** Official renamed it "mining hardsuit helmet"; Goob's "salvage" name stays.
+  - Goob's grinder appearance refresh was dropped, since official's predicted grinder now updates its own visuals.
+- **Your call:**
+  - Vent critter events: official's newer hordes spawn 4–8 creatures in a burst; Goob's events trickle them in under dynamic mode. If you want official's horde style for any of them, say which.

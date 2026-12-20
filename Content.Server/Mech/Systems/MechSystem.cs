@@ -29,6 +29,8 @@ using Robust.Shared.Containers;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Content.Shared.Emp;
+using System.Linq;
+using Content.Shared.Atmos;
 
 namespace Content.Server.Mech.Systems;
 
