@@ -90,3 +90,13 @@ _Added month by month below._
   - Wizard objectives stay commented out as Goob had them. README and Patrons stay Goob's until the rebrand.
 - **Not ported yet:** official's predicted batteries (#41379, #41600 and related). Goob's battery code doesn't have the `PredictedBattery` component, so the stun baton, stun prod and mech construction keep the plain `Battery`. Later months may lean on this more; I'll note each time it comes up.
 - Official deleted the old basic hardsuit helmet sprites (#41490), which nothing used; Goob's leftover Hydrakin image in that folder went with them.
+
+### Month 8: official through 2025-12-31 (e9932ec0ea)
+- **Taken from official:** inventory "stored" sprites for ties and the hydroponics hoe, hatchet and spade, combined with Goob's Shitmed surgery components on the hatchet. Also official's December fixes and sprites that merged cleanly.
+- **Skipped for now: the research console's "Rediscover" reroll button (#32931).** Its client half merged but the shared, server and layout halves conflict with Goob's research code. All of it was left out; porting it properly is a self-contained follow-up.
+- **Goob kept:**
+  - Caseless rifle magazines, heavy rifle magazines and the pistol speed loader. Official deleted these items and their tags as unused (#41366), but Goob uses them (including the WSPR rifle). Their tags and sprites were restored, and official's migration entries that would replace them on maps were not applied.
+  - Melee hit handling (Goob's Martial Arts combo hook) is equivalent to official's fix.
+  - Official's Changeling store catalog came in again and was removed, as in month 4.
+- Migration table: official's four debug-machine renames were added; everything else stays Goob's.
+- Duplicates removed: stun hand-drop event, space ninja admin verb, UI-open trigger subscription, chemical jugs, sticky hand, double military survival tanks, debug hitscan guns.
