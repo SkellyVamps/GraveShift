@@ -81,3 +81,12 @@ _Added month by month below._
   - Goob's ethanol and alcohol values (as agreed).
 - Patrons list: Goob's kept. Duplicates removed: puddle slip code, hand pickup events, the cancer mouse ghost-role text.
 - New check added to every month from here: any sprite reference pointing at a missing sprite state or sheet is caught before commit (none new this month).
+
+### Month 7: official through 2025-11-30 (04c5406e20)
+- **Taken from official:** suffocation now ignores armour resistances (#41556), added on top of Goob's Shitmed suffocation changes.
+- **Goob kept:**
+  - Traitor objective weights: official made "die a glorious death" four times as likely (0.05 to 0.2); Goob's 0.05 kept, with Goob's hijack objective still on.
+  - Lobby screens and lobby UI: official reworked lobby backgrounds (artist credits per screen). Goob's lobby kept, since the rebrand will replace lobby art anyway. Official's format is worth revisiting during the rebrand.
+  - Wizard objectives stay commented out as Goob had them. README and Patrons stay Goob's until the rebrand.
+- **Not ported yet:** official's predicted batteries (#41379, #41600 and related). Goob's battery code doesn't have the `PredictedBattery` component, so the stun baton, stun prod and mech construction keep the plain `Battery`. Later months may lean on this more; I'll note each time it comes up.
+- Official deleted the old basic hardsuit helmet sprites (#41490), which nothing used; Goob's leftover Hydrakin image in that folder went with them.

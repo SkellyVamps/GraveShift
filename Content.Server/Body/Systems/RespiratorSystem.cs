@@ -381,7 +381,7 @@ public sealed partial class RespiratorSystem : EntitySystem // Goob - made parti
 
         var asphyxDamage = HasComp<DebrainedComponent>(ent) ? ent.Comp.Damage * 4.5 : ent.Comp.Damage; // Goob - shitmed
 
-        _damageableSys.ChangeDamage(ent.Owner, asphyxDamage, interruptsDoAfters: false, targetPart: TargetBodyPart.All); // Goob - asphyxDamage instead of ent.Comp.Damage for debrained damage, add shitmed targeting
+        _damageableSys.ChangeDamage(ent.Owner, asphyxDamage, interruptsDoAfters: false, ignoreResistances: true, targetPart: TargetBodyPart.All); // Upstream #41556 ignoreResistances; Goob - asphyxDamage instead of ent.Comp.Damage for debrained damage, add shitmed targeting
 
         if (ent.Comp.SuffocationCycles < ent.Comp.SuffocationCycleThreshold)
             return;
