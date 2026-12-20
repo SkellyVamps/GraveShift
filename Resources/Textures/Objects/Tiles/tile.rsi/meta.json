@@ -649,10 +649,10 @@
         {
             "name": "dark-squiggly"
         },
-        {
-            "name": "white-marble"
-        },
-        {
+	{
+	    "name": "white-marble"
+	},
+	{
             "name": "white-marble-inhand-left",
             "directions": 4
         },
