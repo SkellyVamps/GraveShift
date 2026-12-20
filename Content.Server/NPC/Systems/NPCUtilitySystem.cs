@@ -758,6 +758,14 @@ public readonly record struct UtilityResult(Dictionary<EntityUid, float> Entitie
 
         return Entities.MinBy(x => x.Value).Key;
     }
+
+    /// <summary>
+    /// Returns a GetEnumerable sorted in descending score.
+    /// </summary>
+    public IEnumerable<KeyValuePair<EntityUid, float>> GetEnumerable()
+    {
+        return Entities.OrderByDescending(x => x.Value);
+    }
 }
 
 public record struct FoodUtilityParams(float TotalNutrition, float TotalHydration, bool IsToxic); // Goobstation edit

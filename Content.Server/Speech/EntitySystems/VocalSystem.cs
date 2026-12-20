@@ -69,7 +69,7 @@ public sealed class VocalSystem : EntitySystem
         }
     }
 
-    private void OnSexChanged(EntityUid uid, VocalComponent component, SexChangedEvent args)
+    private void OnSexChanged(EntityUid uid, VocalComponent component, ref SexChangedEvent args)
     {
         LoadSounds(uid, component, args.NewSex);
     }

@@ -378,7 +378,8 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         var oldSex = humanoid.Sex;
         humanoid.Sex = sex;
         humanoid.MarkingSet.EnsureSexes(sex, _markingManager);
-        RaiseLocalEvent(uid, new SexChangedEvent(oldSex, sex));
+        var sexChanged = new SexChangedEvent(oldSex, sex); // GraveShift - upstream made this a by-ref event
+        RaiseLocalEvent(uid, ref sexChanged);
 
         if (sync)
         {

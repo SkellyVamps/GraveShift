@@ -149,3 +149,9 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
   - Official's new secure weapon cases (Hushpup, C-20r, Bulldog, Estoc, China Lake) are available as entities. Goob's uplink still sells its own duffel bundles.
 - **Dropped with official:** the senior-physician loadout timers (moved to a role-timer file), the nitrile glove loadout and the playtime-unlocked towel loadouts.
 - Duplicates removed: the CMO's master loadout and the timer-grenade base (Goob's copy kept).
+
+#### Segment 3: official through 2026-01-20 (before Fix sexed organs)
+- **Tile stacking:** official re-added tile stacking ("attempt 2", #42543), a cleaner version of the feature Goob had kept. Official's version now replaces Goob's copy of attempt 1; Goob's RCD refund and Shitmed explosion-damage changes are kept on top.
+- **Taken from official:** medibot do-after and improvements (Goob's check that medibots ignore stealthed people is kept), inflatable inflation, the examine verb for insulated gloves, the magic mirror UI fix, and NPC range-check inversion.
+- **Adapted:** official made the "sex changed" event pass by reference; Goob's appearance code and voice system were updated to match.
+- **Left out:** official's humanoid profile voice test. It tests a Nubody-only system that GraveShift doesn't have; Goob's voice update on sex change already covers the same case.
