@@ -1684,7 +1684,7 @@
     - Plating
     - FloorMowedAstroGrass
   - type: Stack
-    stackType: FloorTileAstroGrass
+    stackType: FloorTileMowedAstroGrass
   - type: PhysicalComposition #Goobstation - Recycle update
     materialComposition:
       Plastic: 25
@@ -1704,7 +1704,7 @@
     - Plating
     - FloorJungleAstroGrass
   - type: Stack
-    stackType: FloorTileAstroGrass
+    stackType: FloorTileJungleAstroGrass
   - type: PhysicalComposition #Goobstation - Recycle update
     materialComposition:
       Plastic: 25

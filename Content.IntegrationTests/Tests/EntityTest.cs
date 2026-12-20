@@ -5,6 +5,9 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 using Content.Goobstation.Common.CCVar;
+
+using Content.IntegrationTests.Fixtures;
+using Content.IntegrationTests.Fixtures.Attributes;
 using Robust.Shared;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Configuration;
@@ -20,17 +23,28 @@ namespace Content.IntegrationTests.Tests
     [TestFixture]
     [TestOf(typeof(EntityUid))]
     [Category("PrototypeSweepTests")]
-    public sealed class EntityTest
+    public sealed class EntityTest : GameTest
     {
-        private static readonly HashSet<ProtoId<EntityCategoryPrototype>> IgnoredCategories = ["Spawner", "Debug"]; // goob fuck it maybe its like the debug spiral or something causing the mem.
+        private static readonly HashSet<ProtoId<EntityCategoryPrototype>> IgnoredCategories = ["Spawner", "Debug"];
+
+        public override PoolSettings PoolSettings => new()
+        {
+            Connected = true,
+            Dirty = true
+        };
+
+        public static PoolSettings Disconnected => new()
+        {
+            Dirty = true,
+        };
 
         [Test, NonParallelizable] // Goobstation edit - NonParallelizable
+        [PairConfig(nameof(Disconnected))]
         public async Task SpawnAndDeleteAllEntitiesOnDifferentMaps()
         {
             // This test dirties the pair as it simply deletes ALL entities when done. Overhead of restarting the round
             // is minimal relative to the rest of the test.
-            var settings = new PoolSettings { Dirty = true };
-            await using var pair = await PoolManager.GetServerClient(settings);
+            var pair = Pair;
             var server = pair.Server;
 
             var entityMan = server.ResolveDependency<IEntityManager>();
@@ -145,16 +159,14 @@ namespace Content.IntegrationTests.Tests
                 });
 
             }
-            await pair.CleanReturnAsync();
         }
 
         [Test]
+        [PairConfig(nameof(Disconnected))]
         public async Task SpawnAndDeleteAllEntitiesInTheSameSpot()
         {
-            // This test dirties the pair as it simply deletes ALL entities when done. Overhead of restarting the round
-            // is minimal relative to the rest of the test.
-            var settings = new PoolSettings { Dirty = true };
-            await using var pair = await PoolManager.GetServerClient(settings);
+            var pair = Pair;
+            Assert.That(pair.Client.Session, Is.Null);
             var server = pair.Server;
             var map = await pair.CreateTestMap();
 
@@ -208,8 +220,6 @@ namespace Content.IntegrationTests.Tests
 
                 Assert.That(entityMan.EntityCount, Is.Zero);
             });
-
-            await pair.CleanReturnAsync();
         }
 
         /// <summary>
@@ -220,10 +230,7 @@ namespace Content.IntegrationTests.Tests
         Explicit] // todo marty, I'll come back for you this isn't over you shit i just have more important shit to do than fix heisenfails
         public async Task SpawnAndDirtyAllEntities()
         {
-            // This test dirties the pair as it simply deletes ALL entities when done. Overhead of restarting the round
-            // is minimal relative to the rest of the test.
-            var settings = new PoolSettings { Connected = true, Dirty = true };
-            await using var pair = await PoolManager.GetServerClient(settings);
+            var pair = Pair;
             var server = pair.Server;
             var client = pair.Client;
 
@@ -343,7 +350,6 @@ namespace Content.IntegrationTests.Tests
                 });
             } // Goob end, yeah im putting the whole test in a for loop.
 
-            await pair.CleanReturnAsync();
         }
 
         /// <summary>
@@ -363,8 +369,7 @@ namespace Content.IntegrationTests.Tests
         [Test]
         public async Task SpawnAndDeleteEntityCountTest()
         {
-            var settings = new PoolSettings { Connected = true, Dirty = true };
-            await using var pair = await PoolManager.GetServerClient(settings);
+            var pair = Pair;
             var mapSys = pair.Server.System<SharedMapSystem>();
             var server = pair.Server;
             var client = pair.Client;
@@ -395,17 +400,14 @@ namespace Content.IntegrationTests.Tests
 
             Assert.That(server.CfgMan.GetCVar(CVars.NetPVS), Is.False);
 
-            // <Trauma> - unroll linq slop, don't need to check abstract, check spawner category pointer instead of strings
-            var protoIds = new List<EntProtoId>();
-            // var spawnerCategory = server.ProtoMan.Index(SpawnerCategory); goob
-            foreach (var p in server.ProtoMan.EnumeratePrototypes<EntityPrototype>())
-            {
-                if (pair.IsTestPrototype(p) || excluded.Any(p.Components.ContainsKey) || p.Categories.Any(id => IgnoredCategories.Contains(id))) // goob
-                    continue;
-
-                protoIds.Add(p.ID);
-            }
-            // </Trauma>
+            var protoIds = server.ProtoMan
+                .EnumeratePrototypes<EntityPrototype>()
+                .Where(p => !p.Abstract)
+                .Where(p => !pair.IsTestPrototype(p))
+                .Where(p => !excluded.Any(p.Components.ContainsKey))
+                .Where(p => p.Categories.All(x => !IgnoredCategories.Contains(x.ID)))
+                .Select(p => p.ID)
+                .ToList();
 
             protoIds.Sort();
             var mapId = MapId.Nullspace;
@@ -485,8 +487,6 @@ namespace Content.IntegrationTests.Tests
                         BuildDiffString(clientEntities, Entities(client.EntMan), client.EntMan));
                 }
             });
-
-            await pair.CleanReturnAsync();
         }
 
         private static string BuildDiffString(IEnumerable<EntityUid> oldEnts, IEnumerable<EntityUid> newEnts, IEntityManager entMan)
@@ -560,7 +560,7 @@ namespace Content.IntegrationTests.Tests
                 "ActivatableUI", // Requires enum key
             };
 
-            await using var pair = await PoolManager.GetServerClient();
+            var pair = Pair;
             var server = pair.Server;
             var entityManager = server.ResolveDependency<IEntityManager>();
             var componentFactory = server.ResolveDependency<IComponentFactory>();
@@ -613,8 +613,6 @@ namespace Content.IntegrationTests.Tests
                     }
                 });
             });
-
-            await pair.CleanReturnAsync();
         }
 
         /// <summary>
@@ -685,8 +683,7 @@ namespace Content.IntegrationTests.Tests
                     .Select((id, index) => (Index: index + 1, Id: id))
                     .ToList();
 
-                await pair.CleanReturnAsync();
-            }
+                }
 
             async Task<bool> RunSubset(IReadOnlyList<(int Index, string Id)> subset)
             {

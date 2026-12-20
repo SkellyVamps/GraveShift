@@ -243,16 +243,12 @@ public sealed class FoodSequenceSystem : SharedFoodSequenceSystem
         if (!_solutionContainer.TryGetSolution(elementFood.Owner, elementFood.Comp.Solution, out _, out var elementSolution))
             return; // Goob anythingburg
 
-        if (TryComp<SolutionContainerManagerComponent>(elementFood, out var elementSolutionContainer)) // Goobstation - anythingburgers We don't give a FUCK if the solution container is food or not, and i dont see why you woold.
+        // Goobstation - anythingburgers We don't give a FUCK if the solution container is food or not, and i dont see why you woold.
+        foreach (var (_, soln) in _solutionContainer.EnumerateSolutions(elementFood.Owner, includeSelf: false))
         {
-            foreach (var name in elementSolutionContainer.Containers)
-            {
-                if (!_solutionContainer.TryGetSolution(elementFood.Owner, name, out _, out var elementSolutionGoob))
-                    continue;
-
-                startSolution.MaxVolume += elementSolutionGoob.MaxVolume;
-                _solutionContainer.TryAddSolution(startSolutionEntity.Value, elementSolutionGoob);
-            }
+            var elementSolutionGoob = soln.Comp.Solution;
+            startSolution.MaxVolume += elementSolutionGoob.MaxVolume;
+            _solutionContainer.TryAddSolution(startSolutionEntity.Value, elementSolutionGoob);
         }
     }
 

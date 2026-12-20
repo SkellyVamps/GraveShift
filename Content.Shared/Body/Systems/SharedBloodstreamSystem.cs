@@ -204,6 +204,20 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     {
         ent.Comp.NextUpdate = _timing.CurTime + ent.Comp.AdjustedUpdateInterval;
         DirtyField(ent, ent.Comp, nameof(BloodstreamComponent.NextUpdate));
+
+        // GraveShift - official moved blood solution setup here from the server's ComponentInit (solutions refactor)
+        SolutionContainer.EnsureSolution(ent.Owner, ent.Comp.BloodSolutionName, out var bloodSolution);
+        SolutionContainer.EnsureSolution(ent.Owner, ent.Comp.BloodTemporarySolutionName, out var tempSolution);
+
+        bloodSolution.Comp.Solution.MaxVolume = ent.Comp.BloodReferenceSolution.Volume * ent.Comp.MaxVolumeModifier;
+        tempSolution.Comp.Solution.MaxVolume = ent.Comp.BleedPuddleThreshold * 4; // give some leeway, for chemstream as well
+        ent.Comp.BloodReferenceSolution.SetReagentData(GetEntityBloodData((ent, ent.Comp)));
+
+        // Fill blood solution with BLOOD
+        // The DNA string might not be initialized yet, but the reagent data gets updated in the GenerateDnaEvent subscription
+        var solution = ent.Comp.BloodReferenceSolution.Clone();
+        solution.ScaleTo(ent.Comp.BloodReferenceSolution.Volume - bloodSolution.Comp.Solution.Volume);
+        bloodSolution.Comp.Solution.AddSolution(solution, PrototypeManager);
     }
 
     // prevent the infamous UdderSystem debug assert, see https://github.com/space-wizards/space-station-14/pull/35314
@@ -247,8 +261,8 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
 
     private void OnReactionAttempt(Entity<BloodstreamComponent> ent, ref SolutionRelayEvent<ReactionAttemptEvent> args)
     {
-        if (args.Name != ent.Comp.BloodSolutionName
-            && args.Name != ent.Comp.BloodTemporarySolutionName)
+        if (args.Solution.Comp.Id != ent.Comp.BloodSolutionName
+            && args.Solution.Comp.Id != ent.Comp.BloodTemporarySolutionName)
         {
             return;
         }

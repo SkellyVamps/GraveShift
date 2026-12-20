@@ -132,11 +132,11 @@
       - id: UnknownShuttleSpacebus
       - id: UnknownShuttleFrontierProspector
       - id: UnknownShuttleAlienTourist
-    - id: GameRuleSpaceDustMinor
-    - id: GameRuleSpaceDustMajor
-    - id: GameRuleMeteorSwarmSmall
-    - id: GameRuleMeteorSwarmMedium
-    - id: GameRuleMeteorSwarmLarge
+    - id: SpaceDustMinor
+    - id: SpaceDustMajor
+    - id: MeteorSwarmSmall
+    - id: MeteorSwarmMedium
+    - id: MeteorSwarmLarge
     - id: ImmovableRodSpawn
 
 - type: entity

@@ -64,13 +64,14 @@ Your answers on every judgement call made up to March 2026. "Applied" means chan
 
 In this order unless you say otherwise:
 1. **Warnings as errors:** clean up compiler warnings, then turn `TreatWarningsAsErrors` back on in `MSBuild/Content.props`.
-2. **Solution access:** convert Goob systems that read reagent solutions directly to the chemistry API, then restore official's access lock.
+2. ~~**Solution access:** convert Goob systems that read reagent solutions directly to the chemistry API, then restore official's access lock.~~ No longer needed: official removed the lock in its April 2026 solutions refactor.
 3. **Predicted batteries:** port official's `PredictedBattery` onto Goob's battery code (stun baton, stun prod, mechs).
 4. **Research "Rediscover" button** (#32931): port onto Goob's research code.
 5. **Defibrillator test:** write a Shitmed-aware version of official's revive test and un-skip it.
 6. **Vulpkanin:** move to official's Vulpkanin species, porting Goob's extras onto it.
 7. **Body system:** move Shitmed (surgery, wounds, limbs) onto official's new body system ("Nubody"). This is the largest of these and unblocks the official content that is currently skipped or converted.
 8. **Rebrand** to "The Grave Yard Shift" (see `Docs/Branding/graveyard-shift-concepts.md`), keeping Goob's patron features for your own Patreon or admin hand-outs.
+9. **Old-format overrides:** convert the ~57 Goob items that override an official parent's contents with the old `SolutionContainerManager` format (syringes, cigars, Goob foods, organs, mice and others) to the new `Solution` format.
 
 ## Known flaky tests (not caused by the merge content)
 
@@ -284,3 +285,46 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
 - **Engine and code adaptations:** guidebook entry names are now translation keys, so Goob's 12 guide pages got keys with the same English names. Goob's TEG nodes took official's new node signatures; the TEG power factor you chose is unchanged. Goob's supermatter console, Lavaland, cryo pod, vent crawling, cosmic cult and station-metric code were pointed at atmos types that moved to shared code. Three atmos overlays use the map system because engine v299 removed `IMapManager`.
 - **Your call:**
   - Decided: vent critter events keep Goob's style (see "Review decisions"). The helmet is now named "mining hardsuit helmet" as official has it.
+
+
+### Month 12: official through 2026-04-30 (0019e3f733)
+
+- **Taken from official:**
+  - **Solutions refactor** (#43412), as you chose. Solutions are now their own entities, defined with `- type: Solution` and shared parent templates such as `SolutionFood` and `SolutionTank`.
+    - **Food values:** where official rewrote a food Goob had retuned, Goob's amounts were re-applied on official's new scale: each reagent was multiplied by Goob's value divided by official's old value. Goob's snacks keep Goob's exact amounts.
+    - **Goob containers:** about 1,500 still use the old format, which official keeps loading through a compatibility layer. Goob's vials stay in the old format.
+    - **Compatibility bug fixed:** after converting an old-format container, official's layer deleted the new solution manager instead of the old component. Official no longer uses the old format, so it never hit this. Goob would have lost the contents of every old-format container, so it is fixed here.
+    - **Goob code converted:** about 20 Goob systems that read solutions through the old component now use the new one (changeling biomass, footprints, rocket chair, vending previews, health analyzer chem list, puddle chaos metric and others). Goob's footprints and rocket chair keep a small helper that ensures a solution with a capacity.
+    - Pills are now 20u; Goob's canisters hold 15.
+    - The follow-up to lock solution access is no longer needed: official removed that lock itself.
+  - **Temporary blindness as a status effect** (#43705). All Goob callers were converted: martial arts, heretic, wizard spells and traps, changeling, shadowlings, infection, narcotics and others. Goob's "blind people can't see sight-only speech" rule now works through the new effect.
+  - **Equip event field renames** (#43444): the equip-attempt events' `Equipee`/`Unequipee` field is now `User`, and the equipped/unequipped events' `Equipee` is now `EquipTarget`. Updated across Goob's code.
+  - **Gas canister and tank rewrite** (#43281): Goob's canisters and tanks use the renamed fields (`air`, `releasePressure`).
+  - **Generic target system** (#43554): official's new target picker uses Goob's alive-humans check, so Goob's targeting rules still apply.
+  - Also: accent systems reworked for status-effect relays (#43666), blood solutions set up in shared code, "kill the AI" traitor objective (#43462) at Goob weight 0.25, paradox clone fix, and official's April migrations.
+- **Left out:**
+  - **Universal uplink codes** and the shared store rewrite (#38712, #43485, #43501): Goob keeps its own uplink preference system.
+  - **Official changeling** code, assets, and its edits to shared files (voice mask, ensnaring, pulling, chameleon, inventory relay): Goob has its own changeling.
+  - Damage split/Injurable, antag selection rewrite and its follow-ups: same reasons as earlier months.
+- **Goob kept:**
+  - **Space worldgen:** official deleted it as unused (#43428). Goob's core config turns worldgen on, so it stays.
+  - Goob's airlock close sound, its commented-out detective and web vests, and its syringe (with syringe-gun ammo) over official's new mini syringe.
+  - Magnet pickup: Goob's version, plus official's slot and active-hand options so the cyborg ore bag works.
+- **Engine and code adaptations:**
+  - Goob registered the entity whitelist and tag systems as plain services for its interaction verbs. That no longer works under engine v299, so the verbs now get the whitelist system from the entity system manager.
+  - Duplicate server copies of components official moved to shared were removed: trade station, stuttering, slurred and revolutionary converter.
+  - Official's flash now carries a revolutionary-converter marker. Goob's converter component has the same name but needs settings, and Goob's flashes already convert through Goob's revolution rule, so the marker was dropped from the flash.
+  - Official merged the empty-bottle file (`trash_drinks.yml`) into the drink files and gave the empty bottles the names Goob's old file used. The old file was removed; its Goob extras moved onto official's bases: bottles still shatter on a thrown hit, and large cartons still recycle into cardboard.
+  - Official renamed the meteor and space-dust rules (dropping `GameRule` from their names) and the pain-numbness effect. Goob's game director, event groups and disease effects were updated to the new names.
+  - About 25 Goob foods and medicines hold more than official's new size templates allow (Goob's larger amounts). Each now has its own capacity raised to fit, so the amounts are unchanged.
+  - Official's refactor left the tiny pig-in-a-blanket inheriting a full meal's 40 nutriment. It now has its own 12 nutriment + 2 vitamin (Goob's 6 + 1 on the doubled meal scale).
+  - **Judgement call:** the guidebook's Chemicals overview page now links to its ten group pages instead of also listing every reagent. With Goob's extra reagents, that page went past the UI's per-frame update limit; every reagent is still on its group page.
+  - **Judgement call:** the disaster pizza crate (Goob kept it; official removed it) went from 1800 to 4000 credits. Doubled pizza nutriment made its 16 pizzas sell for about 3800, which the cargo test flags as free money.
+  - Goob's plasma and water-vapor tanks have no pressure-damage overlay sprites, so they skip official's new tank overlay layers.
+  - About 57 Goob items override an official parent's contents using the old solution format. Goob's contents still win; the loader now logs this quietly instead of warning. Converting them is listed as a follow-up.
+  - Small client fixes: cream-pie and wound visuals no longer log errors for mobs or test dummies without those sprite layers.
+  - Jugs stay Goob's Normal size (official made them Large), so Goob's chem bags can still carry them.
+  - Official's new tag list on the cleanade dropped the grenade tags, so it no longer fit grenade belts. The tags are back.
+  - Goob's potassium-iodide-style radiation protection still uses the old damage modifier set that official deleted, so that set was restored.
+  - The nukie spider's venom and the volatile organ's battery clashed with solutions official's parents now provide; they were moved onto the new format.
+  - Metabolizers now create their solutions at map init (as official does) instead of component init, so unspawned organs don't save stray entities.

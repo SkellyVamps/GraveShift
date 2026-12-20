@@ -93,6 +93,8 @@
     # Goobstation - check is dead instead so we can target non-living stuff
     - !type:TargetIsDeadCon
       curve: !type:InverseBoolCurve
+    - !type:TargetIsVisibleCon
+      curve: !type:BoolCurve
     - !type:TargetDistanceCon
       curve: !type:PresetCurve
         preset: TargetDistance

@@ -35,7 +35,6 @@
       - Stutter
       - Electrocution
       - ForcedSleep
-      - TemporaryBlindness
       - Pacified
       - StaminaModifierStatusEffectComponent
   - type: FloatingVisuals

@@ -515,7 +515,7 @@ namespace Content.Client.HealthAnalyzer.UI
             {
                 var groupTitleText = $"{Loc.GetString(
                     "group-solution-name",
-                    ("solution", data.Name ?? Loc.GetString("group-solution-unknown"))
+                    ("solution", (_entityManager.TryGetEntity(ent, out var solEnt) && _entityManager.TryGetComponent<SolutionComponent>(solEnt, out var solComp) ? solComp.Id : null) ?? Loc.GetString("group-solution-unknown"))
                 )}";
 
                 var groupContainer = new BoxContainer

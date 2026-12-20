@@ -306,9 +306,9 @@ public sealed partial class ModSuitSystem
     {
         if (_timing.ApplyingState
             || _movingParts.Contains(ent)
-            || _toggleableClothing.IsInventoryTransferring(args.Equipee)
+            || _toggleableClothing.IsInventoryTransferring(args.EquipTarget)
             || TerminatingOrDeleted(ent)
-            || TerminatingOrDeleted(args.Equipee)
+            || TerminatingOrDeleted(args.EquipTarget)
             || ent.Comp.Suit is not { } suitUid
             || TerminatingOrDeleted(suitUid)
             || !TryComp<ModSuitComponent>(suitUid, out var suit))
@@ -322,7 +322,7 @@ public sealed partial class ModSuitSystem
             SetPartSealed(ent, suitEnt, false, true);
 
         _container.Insert(ent.Owner, suit.PartsContainer);
-        RestoreStoredClothing(ent, args.Equipee, ent.Comp.Slot);
+        RestoreStoredClothing(ent, args.EquipTarget, ent.Comp.Slot);
         Dirty(suitUid, suit);
     }
 }

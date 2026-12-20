@@ -2,7 +2,7 @@
 
 - type: entity
   name: spear
-  parent: [BaseItem, BaseMinorContraband]
+  parent: [BaseItem, SolutionDart, BaseMinorContraband]
   id: Spear
   description: Definition of a Classic. Keeping murder affordable since 200,000 BCE.
   components:
@@ -66,10 +66,9 @@
   - type: Construction
     graph: Spear
     node: spear
-  - type: SolutionContainerManager
-    solutions:
-      melee:
-        maxVol: 5 # Goobstation
+  - type: Solution
+    solution:
+      maxVol: 5 # Goobstation
   - type: MeleeChemicalInjector
     transferAmount: 1 # Goobstation
     solution: melee
@@ -132,7 +131,6 @@
   - type: CosmicTransmutable # DeltaV
     transmutesTo: SpearCosmicCult
     requiredGlyphType: CosmicGlyphBlades
-
 
 - type: entity
   name: reinforced spear

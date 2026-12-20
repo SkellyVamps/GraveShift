@@ -7,6 +7,7 @@ using Content.Shared.InteractionVerbs.Events;
 using Content.Shared.Item;
 using Content.Shared.Popups;
 using Robust.Shared.Serialization;
+using Robust.Shared.Timing;
 
 namespace Content.Shared.Ghost
 {
@@ -17,6 +18,7 @@ namespace Content.Shared.Ghost
     public abstract class SharedGhostSystem : EntitySystem
     {
         [Dependency] protected readonly SharedPopupSystem Popup = default!;
+        [Dependency] protected readonly IGameTiming _gameTiming = default!;
 
         public override void Initialize()
         {

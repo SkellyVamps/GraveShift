@@ -96,6 +96,9 @@ public sealed partial class TriggerSystem : EntitySystem
         if (_timing.ApplyingState)
             return false;
 
+        if (Terminating(ent))
+            return false; // Stop trying to resurrect a dead horse.
+
         if (HasComp<ActiveTimerTriggerComponent>(ent))
             return false; // already activated
 

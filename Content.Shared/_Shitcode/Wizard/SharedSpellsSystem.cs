@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Eye.Blinding.Systems;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -119,6 +120,7 @@ public abstract class SharedSpellsSystem : EntitySystem
     [Dependency] protected readonly SharedActionsSystem Actions = default!;
     [Dependency] private   readonly INetManager _net = default!;
     [Dependency] private   readonly StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect
     [Dependency] private   readonly InventorySystem _inventory = default!;
     [Dependency] private   readonly SharedJitteringSystem _jitter = default!;
     [Dependency] private   readonly SharedStutteringSystem _stutter = default!;
@@ -439,11 +441,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         if (!TryComp(ev.Target, out StatusEffectsComponent? status))
             return;
 
-        _statusEffects.TryAddStatusEffect<TemporaryBlindnessComponent>(ev.Target,
-            "TemporaryBlindness",
-            ev.BlindDuration,
-            true,
-            status);
+        _statusNew.TryUpdateStatusEffectDuration(ev.Target, BlindnessSystem.BlindingStatusEffect, ev.BlindDuration);
 
         _statusEffects.TryAddStatusEffect<BlurryVisionComponent>(ev.Target,
             "BlurryVision",

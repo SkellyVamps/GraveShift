@@ -96,6 +96,7 @@
       amount: -20
     - !type:PlantAdjustMutationMod
       amount: 0.1
+    - !type:PlantRemoveKudzu
   metabolisms:
     Medicine:
       effects:

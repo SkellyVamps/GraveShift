@@ -28,6 +28,7 @@
       Glass: 125
   - type: Tag
     tags:
+    - LightReplacer
     - DroneUsable # Goobstation
 
 - type: entity

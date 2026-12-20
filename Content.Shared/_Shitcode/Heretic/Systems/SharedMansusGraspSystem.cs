@@ -112,11 +112,7 @@ public abstract class SharedMansusGraspSystem : EntitySystem
             case "Ash":
                 {
                     var timeSpan = TimeSpan.FromSeconds(5f);
-                    _statusEffect.TryAddStatusEffect(target,
-                        TemporaryBlindnessSystem.BlindingStatusEffect,
-                        timeSpan,
-                        false,
-                        TemporaryBlindnessSystem.BlindingStatusEffect);
+                    _statusNew.TryAddStatusEffectDuration(target, BlindnessSystem.BlindingStatusEffect, timeSpan);
                     break;
                 }
 

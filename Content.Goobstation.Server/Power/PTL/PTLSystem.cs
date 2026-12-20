@@ -27,6 +27,7 @@ namespace Content.Goobstation.Server.Power.PTL;
 public sealed partial class PTLSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private Content.Server.Radiation.Systems.RadiationSystem _radiation = default!;
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private SharedAmbientSoundSystem _ambient = default!;
     [Dependency] private AudioSystem _audio = default!;

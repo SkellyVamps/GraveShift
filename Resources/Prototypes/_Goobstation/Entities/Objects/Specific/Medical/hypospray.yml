@@ -313,7 +313,7 @@
 # A - Because the dispenser reminded me of a pez dispenser, and it'd be funny if you could eat them.
 - type: entity
   name: amnestic autoinjector cartridge
-  parent: [ BaseCentcommContraband , BaseAutoinjectorCartridge, EdibleBase ]
+  parent: [ BaseCentcommContraband , BaseAutoinjectorCartridge, FoodBase ] # GraveShift - official renamed EdibleBase to FoodBase
   description: Contains 10u of dimtremethic-neuramincyl acid, used in a cartridge autoinjector.
   id: CartridgeAmnestic
   components:

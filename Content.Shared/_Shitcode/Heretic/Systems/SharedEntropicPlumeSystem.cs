@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Eye.Blinding.Systems;
 using System.Linq;
 using Content.Goobstation.Common.Religion;
 using Content.Shared._Goobstation.Heretic.Components;
@@ -38,6 +39,7 @@ public abstract class SharedEntropicPlumeSystem : EntitySystem
     [Dependency] private readonly ISharedPlayerManager _player = default!;
 
     [Dependency] private readonly StatusEffectsSystem _status = default!;
+    [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
     [Dependency] private readonly SharedGunSystem _gun = default!;
     [Dependency] private readonly SharedMeleeWeaponSystem _weapon = default!;
@@ -72,10 +74,7 @@ public abstract class SharedEntropicPlumeSystem : EntitySystem
 
         ent.Comp.AffectedEntities.Add(args.OtherEntity);
 
-        _status.TryAddStatusEffect<TemporaryBlindnessComponent>(args.OtherEntity,
-            "TemporaryBlindness",
-            TimeSpan.FromSeconds(ent.Comp.Duration),
-            true);
+        _statusNew.TryUpdateStatusEffectDuration(args.OtherEntity, BlindnessSystem.BlindingStatusEffect, TimeSpan.FromSeconds(ent.Comp.Duration));
 
         var affected = EnsureComp<EntropicPlumeAffectedComponent>(args.OtherEntity);
         affected.ExcludedEntity = CompOrNull<ProjectileComponent>(ent)?.Shooter ?? EntityUid.Invalid;

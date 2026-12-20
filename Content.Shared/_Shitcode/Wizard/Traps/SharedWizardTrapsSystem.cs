@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Eye.Blinding.Systems;
 using Content.Goobstation.Common.Effects;
 using Content.Shared._Goobstation.Wizard.FadingTimedDespawn;
 using Content.Shared._Shitmed.Targeting;
@@ -35,6 +36,7 @@ public abstract class SharedWizardTrapsSystem : EntitySystem
     [Dependency] private   readonly SharedElectrocutionSystem _electrocution = default!;
     [Dependency] private   readonly SharedStunSystem _stun = default!;
     [Dependency] private   readonly StatusEffectsSystem _status = default!;
+    [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect
     [Dependency] private   readonly DamageableSystem _damageable = default!;
     [Dependency] private   readonly SharedAudioSystem _audio = default!;
     [Dependency] private   readonly EntityWhitelistSystem _whitelist = default!;
@@ -70,11 +72,7 @@ public abstract class SharedWizardTrapsSystem : EntitySystem
         if (!TryComp(args.Victim, out StatusEffectsComponent? status))
             return;
 
-        _status.TryAddStatusEffect<TemporaryBlindnessComponent>(args.Victim,
-            "TemporaryBlindness",
-            comp.BlindDuration,
-            true,
-            status);
+        _statusNew.TryUpdateStatusEffectDuration(args.Victim, BlindnessSystem.BlindingStatusEffect, comp.BlindDuration);
 
         _status.TryAddStatusEffect<BlurryVisionComponent>(args.Victim,
             "BlurryVision",
@@ -215,7 +213,7 @@ public abstract class SharedWizardTrapsSystem : EntitySystem
 
         if (!comp.CanReveal)
             args.Cancel();
-        else if (HasComp<TemporaryBlindnessComponent>(args.Examiner) || HasComp<PermanentBlindnessComponent>(args.Examiner))
+        else if (_statusNew.HasEffectComp<BlindnessStatusEffectComponent>(args.Examiner) || HasComp<PermanentBlindnessComponent>(args.Examiner))
             args.Cancel();
         else if (!_transform.InRange(uid, args.Examiner, comp.ExamineRange))
             args.Cancel();

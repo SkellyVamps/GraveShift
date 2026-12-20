@@ -6,7 +6,7 @@ namespace Content.Goobstation.Server.Objectives;
 
 public sealed partial class ConflictingTargetMindFilter : MindFilter
 {
-    protected override bool ShouldRemove(Entity<MindComponent> mind, EntityUid? exclude, IEntityManager entMan, SharedMindSystem mindSys)
+    protected override bool ShouldRemove(Entity<MindComponent> mind, EntityUid? exclude, IEntityManager entMan)
     {
         if (exclude is not { } picker || !entMan.TryGetComponent<MindComponent>(picker, out var pickerMind))
             return false;

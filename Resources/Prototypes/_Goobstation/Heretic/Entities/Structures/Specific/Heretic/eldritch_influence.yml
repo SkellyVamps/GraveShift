@@ -51,11 +51,10 @@
     - - !type:SpillBlood
         amount: 100
     # Lock
-    - - !type:GenericStatusEffect
-        key: TemporaryBlindness
-        component: TemporaryBlindness
-        time: 20
+    - - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
         type: Add
+        time: 20
       - !type:RemoveAccess
   - type: Sprite
     sprite: _Goobstation/Heretic/reality_fracture.rsi

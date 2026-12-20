@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.Bed.Sleep;
 using System.Linq;
 using Content.Goobstation.Common.Weapons.DelayedKnockdown;
@@ -554,7 +555,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
                 _statusNew.TryRemoveStatusEffect(uid, SleepingSystem.StatusEffectForcedSleeping);
                 _statusEffect.TryRemoveStatusEffect(uid, "SlowedDown", status);
                 _statusEffect.TryRemoveStatusEffect(uid, "BlurryVision", status);
-                _statusEffect.TryRemoveStatusEffect(uid, "TemporaryBlindness", status);
+                _statusNew.TryRemoveStatusEffect(uid, BlindnessSystem.BlindingStatusEffect);
                 _statusEffect.TryRemoveStatusEffect(uid, "SeeingRainbows", status);
             }
         }

@@ -162,9 +162,9 @@ public sealed partial class HereticAbilitySystem
         var solName = StomachSystem.DefaultSolutionName;
 
         var fleshStomach = SpawnAttachedTo(null, ent.Owner.ToCoordinates());
-        var solutionContainer = EnsureComp<SolutionContainerManagerComponent>(fleshStomach);
-        _solution.EnsureSolutionPrototype((fleshStomach, solutionContainer), solName, 1984, null, out _);
-        _solution.EnsureAllSolutions((fleshStomach, solutionContainer));
+        // GraveShift - official solutions refactor: solutions are entities managed by SolutionManager
+        _solution.EnsureSolution(fleshStomach, solName, out var stomachSolution);
+        _solution.SetCapacity(stomachSolution, 1984);
         stomach = EnsureComp<StomachComponent>(fleshStomach);
         stomach.DigestionDelay = TimeSpan.FromSeconds(5);
         organ = EnsureComp<OrganComponent>(fleshStomach);

@@ -128,13 +128,9 @@
         Slash: 4
         Piercing: 4
         Structural: 25
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - official's spider base now provides the melee solution, so the venom is its own solution prototype
     solutions:
-      melee:
-        maxVol: 30
-        reagents:
-        - ReagentId: Lexorin
-          Quantity: 30
+    - SolutionVenomNukieSpider
   - type: SolutionRegeneration
     solution: melee
     generated:
@@ -272,3 +268,16 @@
   - type: BatteryAmmoProvider
     proto: XrayLaser # TODO: add real Xray projectile once shit isn't broken
     fireCost: 62.5
+
+# GraveShift - nukie spider venom as a new-format solution (was an old-format melee solution clashing with official's)
+- type: entity
+  parent: SolutionVenomSpider
+  id: SolutionVenomNukieSpider
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Lexorin
+        Quantity: 30

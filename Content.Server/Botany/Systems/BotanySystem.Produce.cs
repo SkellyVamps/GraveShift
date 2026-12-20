@@ -26,11 +26,8 @@ public sealed partial class BotanySystem
         if (seed.Chemicals.Count == 0)
             return;
 
-        if (!_solutionContainerSystem.EnsureSolution(uid,
-                produce.SolutionName,
-                out var solutionContainer,
-                FixedPoint2.Zero))
-            return;
+        _solutionContainerSystem.EnsureSolution(uid, produce.SolutionName, out var solutionEnt);
+        var solutionContainer = solutionEnt.Comp.Solution;
 
         solutionContainer.RemoveAllSolution();
         foreach (var (chem, quantity) in seed.Chemicals)

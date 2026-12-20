@@ -10,7 +10,7 @@ public sealed partial class TargetedByOthersMindFilter : MindFilter
     [DataField(required: true)]
     public EntityWhitelist Whitelist = new();
 
-    protected override bool ShouldRemove(Entity<MindComponent> mind, EntityUid? exclude, IEntityManager entMan, SharedMindSystem mindSys)
+    protected override bool ShouldRemove(Entity<MindComponent> mind, EntityUid? exclude, IEntityManager entMan)
     {
         var whitelistSys = entMan.System<EntityWhitelistSystem>();
         var query = entMan.EntityQueryEnumerator<MindComponent>();

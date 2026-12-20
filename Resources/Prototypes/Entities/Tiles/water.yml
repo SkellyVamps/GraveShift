@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  parent: SolutionTile
   id: FloorWaterEntity
   name: water
   description: A real thirst quencher.
@@ -19,15 +20,15 @@
     drawdepth: BelowFloor
     layers:
       - state: shoreline_water
-  - type: SolutionContainerManager
-    solutions:
-      pool:
-        maxVol: 9999999 #.inf seems to break the whole yaml file, but would definitely be preferable.
-        reagents:
-        - ReagentId: Water
-          Quantity: 9999999
+  - type: Solution
+    id: pool
+    solution:
+      maxVol: 9999999 # Goobstation - no regeneration, so give it a huge amount
+      reagents:
+      - ReagentId: Water
+        Quantity: 9999999
   #- type: SolutionRegeneration Goobstation - laggy as shit
-  #  solution: tank
+  #  solution: pool
   #  generated:
   #    reagents:
   #    - ReagentId: Water

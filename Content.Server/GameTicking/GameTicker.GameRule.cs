@@ -335,6 +335,18 @@ public sealed partial class GameTicker
     }
 
     /// <summary>
+    /// Gets all the gamerule entities with {T} component that are currently active.
+    /// </summary>
+    public IEnumerable<Entity<T>> GetActiveGameRules<T>() where T : Component
+    {
+        var query = EntityQueryEnumerator<T, ActiveGameRuleComponent, GameRuleComponent>();
+        while (query.MoveNext(out var uid, out var comp, out _, out _))
+        {
+            yield return (uid, comp);
+        }
+    }
+
+    /// <summary>
     /// Gets all gamerule prototypes
     /// </summary>
     public IEnumerable<EntityPrototype> GetAllGameRulePrototypes()

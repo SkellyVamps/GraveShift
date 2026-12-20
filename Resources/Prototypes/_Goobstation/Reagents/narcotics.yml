@@ -130,14 +130,13 @@
   metabolisms:
     Narcotic:
       effects:
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
+        type: Add
         conditions:
         - !type:MetabolizerTypeCondition # Goobstation - Yowie
           type: [ Yowie ]
           inverted: true
-        key: TemporaryBlindness
-        component: TemporaryBlindness
-        type: Add
         time: 3
 
 - type: reagent
@@ -199,7 +198,9 @@
           min: 4
         walkSpeedModifier: 0.4
         sprintSpeedModifier: 0.4
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
+        type: Add
         conditions:
         - !type:MetabolizerTypeCondition # Goobstation - Yowie
           type: [ Yowie ]
@@ -207,9 +208,6 @@
         - !type:ReagentCondition
           reagent: Amnestizine
           min: 10
-        key: TemporaryBlindness
-        component: TemporaryBlindness
-        type: Add
         time: 2
       - !type:Jitter
         conditions:
@@ -385,9 +383,9 @@
       - !type:Emote
         emote: Scream
         probability: 0.2
-      - !type:GenericStatusEffect
-        key: TemporaryBlindness
-        component: TemporaryBlindness
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
+        type: Add
         time: 3.5
         probability: 1
       - !type:Jitter

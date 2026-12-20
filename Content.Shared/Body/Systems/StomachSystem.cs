@@ -49,7 +49,7 @@ namespace Content.Shared.Body.Systems
 
         public override void Update(float frameTime)
         {
-            var query = EntityQueryEnumerator<StomachComponent, OrganComponent, SolutionContainerManagerComponent>();
+            var query = EntityQueryEnumerator<StomachComponent, OrganComponent, SolutionManagerComponent>();
             while (query.MoveNext(out var uid, out var stomach, out var organ, out var sol))
             {
                 if (_gameTiming.CurTime < stomach.NextUpdate)
@@ -102,36 +102,34 @@ namespace Content.Shared.Body.Systems
             ent.Comp.UpdateIntervalMultiplier = args.Multiplier;
         }
 
-        public bool CanTransferSolution(
-            EntityUid uid,
-            Solution solution,
-            StomachComponent? stomach = null,
-            SolutionContainerManagerComponent? solutions = null)
+        public bool CanTransferSolution(Entity<StomachComponent?, SolutionManagerComponent?> entity, Solution solution)
         {
-            return Resolve(uid, ref stomach, ref solutions, logMissing: false)
-                && _solutionContainerSystem.ResolveSolution((uid, solutions), DefaultSolutionName, ref stomach.Solution, out var stomachSolution)
+            return Resolve(entity, ref entity.Comp1, logMissing: false)
+                && _solutionContainerSystem.ResolveSolution((entity, entity.Comp2), DefaultSolutionName, ref entity.Comp1.Solution, out var stomachSolution)
                 // TODO: For now no partial transfers. Potentially change by design
                 && stomachSolution.CanAddSolution(solution);
         }
 
-        public bool TryTransferSolution(
-            EntityUid uid,
-            Solution solution,
-            StomachComponent? stomach = null,
-            SolutionContainerManagerComponent? solutions = null)
-        {
-            if (!Resolve(uid, ref stomach, ref solutions, logMissing: false)
-                || !_solutionContainerSystem.ResolveSolution((uid, solutions), DefaultSolutionName, ref stomach.Solution)
-                || !CanTransferSolution(uid, solution, stomach, solutions))
-            {
-                return false;
-            }
+        // Goobstation start - pre-refactor call shape, still used by Goob systems
+        public bool CanTransferSolution(EntityUid uid, Solution solution, StomachComponent? stomach = null)
+            => CanTransferSolution((uid, stomach, null), solution);
 
-            _solutionContainerSystem.TryAddSolution(stomach.Solution.Value, solution);
+        public bool TryTransferSolution(EntityUid uid, Solution solution, StomachComponent? stomach = null)
+            => TryTransferSolution((uid, stomach, null), solution);
+        // Goobstation end
+
+        public bool TryTransferSolution(Entity<StomachComponent?, SolutionManagerComponent?> entity, Solution solution)
+        {
+            if (!Resolve(entity, ref entity.Comp1, logMissing: false)
+                || !_solutionContainerSystem.ResolveSolution((entity, entity.Comp2), DefaultSolutionName, ref entity.Comp1.Solution)
+                || !CanTransferSolution(entity, solution))
+                return false;
+
+            _solutionContainerSystem.TryAddSolution(entity.Comp1.Solution.Value, solution);
             // Add each reagent to ReagentDeltas. Used to track how long each reagent has been in the stomach
             foreach (var reagent in solution.Contents)
             {
-                stomach.ReagentDeltas.Add(new StomachComponent.ReagentDelta(reagent));
+                entity.Comp1.ReagentDeltas.Add(new StomachComponent.ReagentDelta(reagent));
             }
 
             return true;

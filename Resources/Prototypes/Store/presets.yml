@@ -18,6 +18,7 @@
     - UplinkWearables
     - UplinkJob
     - UplinkPointless
+    - UplinkObjective
     currencyWhitelist:
     - Telecrystal
     balance:
@@ -83,3 +84,5 @@
     - Telecrystal
     balance:
       Telecrystal: 0
+
+# GraveShift - added from upstream (MERGE_HEAD)

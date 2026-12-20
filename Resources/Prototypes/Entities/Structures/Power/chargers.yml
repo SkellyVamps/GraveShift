@@ -115,6 +115,9 @@
         blacklist:
           tags:
           - PotatoBattery
+  - type: Item
+    size: Ginormous
+  - type: MultiHandedItem
 
 - type: entity
   parent: [ BaseItemRecharger, ConstructibleMachine ]
@@ -201,6 +204,9 @@
           - WizardWand
           components:
           - MaterialEnergy
+  - type: Item
+    size: Ginormous
+  - type: MultiHandedItem
   - type: ItemSlotRenderer # WWDP
     mapping:
       charger_slot: enum.PowerChargerVisualLayers.ItemDisplay
@@ -248,6 +254,9 @@
           - WizardWand # Goobstation
           components:  # Goobstation
           - MaterialEnergy
+  - type: Item
+    size: Ginormous
+  - type: MultiHandedItem
   - type: ItemSlotRenderer # WWDP
     mapping:
       charger_slot: enum.PowerChargerVisualLayers.ItemDisplay

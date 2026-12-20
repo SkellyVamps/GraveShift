@@ -142,7 +142,7 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
     #region Layer Management
     private void RemoveWoundableLayers(Entity<SpriteComponent?> ent, WoundableVisualsComponent visuals)
     {
-        if (visuals.DamageOverlayGroups == null || !Resolve(ent,ref ent.Comp))
+        if (visuals.DamageOverlayGroups == null || !Resolve(ent, ref ent.Comp, false)) // GraveShift - test dummies and deleted bodies may have no sprite
             return;
 
         foreach (var (group, _) in visuals.DamageOverlayGroups)

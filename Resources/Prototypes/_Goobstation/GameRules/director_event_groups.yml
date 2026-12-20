@@ -3,11 +3,11 @@
   window: 15m
   factor: 0.3
   events:
-  - GameRuleSpaceDustMinor
-  - GameRuleSpaceDustMajor
-  - GameRuleMeteorSwarmSmall
-  - GameRuleMeteorSwarmMedium
-  - GameRuleMeteorSwarmLarge
+  - SpaceDustMinor
+  - SpaceDustMajor
+  - MeteorSwarmSmall
+  - MeteorSwarmMedium
+  - MeteorSwarmLarge
   - ImmovableRodSpawn
 
 - type: directorEventGroup

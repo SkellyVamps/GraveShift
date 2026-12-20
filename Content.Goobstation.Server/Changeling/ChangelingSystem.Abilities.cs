@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Eye.Blinding.Systems;
 using System.Linq;
 using Content.Goobstation.Common.Atmos;
 using Content.Goobstation.Common.Body.Components;
@@ -54,6 +55,7 @@ namespace Content.Goobstation.Server.Changeling;
 public sealed partial class ChangelingSystem
 {
     #region Dependencies
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
     [Dependency] private WeldableSystem _weldable = default!; //for biodegrade unweld
     #endregion
@@ -276,7 +278,7 @@ public sealed partial class ChangelingSystem
         if (!TryComp<EdibleComponent>(target, out var food))
             return;
 
-        if (!TryComp<SolutionContainerManagerComponent>(target, out var solMan))
+        if (!TryComp<SolutionManagerComponent>(target, out var solMan))
             return;
 
         var totalFood = FixedPoint2.New(0);
@@ -319,7 +321,7 @@ public sealed partial class ChangelingSystem
         if (args.Cancelled)
             return;
 
-        if (!TryComp<SolutionContainerManagerComponent>(target, out var solMan))
+        if (!TryComp<SolutionManagerComponent>(target, out var solMan))
             return;
 
         var totalFood = FixedPoint2.New(0);
@@ -743,14 +745,7 @@ public sealed partial class ChangelingSystem
                 _puddle.TrySplashSpillAt(puller.Value, Transform((EntityUid) puller).Coordinates, soln, out _);
                 _stun.KnockdownOrStun(puller.Value, TimeSpan.FromSeconds(1.5), true);
 
-                if (!TryComp(puller.Value, out StatusEffectsComponent? status))
-                    return;
-
-                _statusEffects.TryAddStatusEffect<TemporaryBlindnessComponent>(puller.Value,
-                    "TemporaryBlindness",
-                    TimeSpan.FromSeconds(2f),
-                    true,
-                    status);
+                _statusNew.TryUpdateStatusEffectDuration(puller.Value, BlindnessSystem.BlindingStatusEffect, TimeSpan.FromSeconds(2f));
                 return;
             }
         }

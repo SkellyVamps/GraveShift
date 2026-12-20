@@ -4,13 +4,12 @@
   name: nocturine hypo
   description: A self-refilling injector for rapid administration of nocturine to victms.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      hypospray:
-        maxVol: 10 #goob
-        reagents:
-        - ReagentId: Nocturine
-          Quantity: 10 #also goob
+  - type: Solution
+    solution:
+      maxVol: 12
+      reagents:
+      - ReagentId: Nocturine
+        Quantity: 10 # Goobstation - scaled to keep Goob ratio
   - type: SolutionRegeneration
     solution: hypospray
     generated:

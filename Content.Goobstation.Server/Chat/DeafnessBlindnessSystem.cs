@@ -1,4 +1,5 @@
 
+using Content.Shared.StatusEffectNew;
 using System.Linq;
 using Content.Goobstation.Common.Traits;
 using Content.Server.Chat.V2;
@@ -23,7 +24,7 @@ public sealed class DeafnessBlindnessSystem : EntitySystem
         SubscribeLocalEvent<RadioReceiveAttemptEvent>(OnDeafnessRadioReceiveAttempt);
         SubscribeLocalEvent<DeafComponent, ChatMessageOverrideInRange>(OnDeafnessOverrideInRange);
 
-        SubscribeLocalEvent<TemporaryBlindnessComponent, ChatMessageOverrideInRange>(OnBlindnessOverrideInRange);
+        SubscribeLocalEvent<BlindnessStatusEffectComponent, StatusEffectRelayedEvent<ChatMessageOverrideInRange>>(OnBlindnessOverrideInRange);
         SubscribeLocalEvent<PermanentBlindnessComponent, ChatMessageOverrideInRange>(OnBlindnessOverrideInRange);
     }
 
@@ -44,11 +45,13 @@ public sealed class DeafnessBlindnessSystem : EntitySystem
         args.Cancelled = true;
     }
 
-    private void OnBlindnessOverrideInRange(Entity<TemporaryBlindnessComponent> ent, ref ChatMessageOverrideInRange args)
+    private void OnBlindnessOverrideInRange(Entity<BlindnessStatusEffectComponent> ent, ref StatusEffectRelayedEvent<ChatMessageOverrideInRange> args)
     {
-        if (!args.RequiresSight)
+        if (!args.Args.RequiresSight)
             return;
-        args.Cancel();
+        var ev = args.Args;
+        ev.Cancel();
+        args.Args = ev;
     }
     private void OnBlindnessOverrideInRange(Entity<PermanentBlindnessComponent> ent, ref ChatMessageOverrideInRange args)
     {

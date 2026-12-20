@@ -32,6 +32,7 @@ public abstract partial class SharedBoostedImmunitySystem : EntitySystem
     [Dependency] private SharedBloodstreamSystem _bloodSys = default!;
     [Dependency] private SharedDrunkSystem _drunkSys = default!;
     [Dependency] private StatusEffectsSystem _status = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect
 
     private EntityQuery<DamageableComponent> _damageableQuery;
     private EntityQuery<MobStateComponent> _mobStateQuery;
@@ -171,10 +172,11 @@ public abstract partial class SharedBoostedImmunitySystem : EntitySystem
     {
         _blindSys.AdjustEyeDamage(ent.Owner, -ent.Comp.EyeDamageHeal);
 
+        _statusNew.TryRemoveStatusEffect(ent, BlindnessSystem.BlindingStatusEffect);
+
         if (!_statusQuery.TryComp(ent, out var status))
             return;
 
-        _status.TryRemoveStatusEffect(ent, "TemporaryBlindness", status);
         _status.TryRemoveStatusEffect(ent, "BlurryVision", status);
     }
 

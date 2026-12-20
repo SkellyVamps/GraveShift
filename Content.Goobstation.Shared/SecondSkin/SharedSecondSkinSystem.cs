@@ -91,11 +91,11 @@ public abstract partial class SharedSecondSkinSystem : EntitySystem
 
         if (!TryComp(secondSkin, out SecondSkinComponent? comp))
         {
-            RemComp<SecondSkinUserComponent>(args.Equipee);
+            RemComp<SecondSkinUserComponent>(args.EquipTarget);
             return;
         }
 
-        DisableSecondSkin((secondSkin.Value, comp), args.Equipee);
+        DisableSecondSkin((secondSkin.Value, comp), args.EquipTarget);
     }
 
     private void OnGetDeduction(Entity<SecondSkinUserComponent> ent, ref GetSecondSkinDeductionEvent args)

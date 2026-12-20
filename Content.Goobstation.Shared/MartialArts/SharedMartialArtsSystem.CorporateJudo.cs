@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Eye.Blinding.Systems;
 using Content.Goobstation.Common.Grab;
 using Content.Goobstation.Common.MartialArts;
 using Content.Goobstation.Shared.GrabIntent;
@@ -97,11 +98,7 @@ public partial class SharedMartialArtsSystem
             || !TryComp(target, out StatusEffectsComponent? status))
             return;
 
-        _status.TryAddStatusEffect<TemporaryBlindnessComponent>(target,
-            "TemporaryBlindness",
-            TimeSpan.FromSeconds(2),
-            true,
-            status);
+        _newStatus.TryUpdateStatusEffectDuration(target, BlindnessSystem.BlindingStatusEffect, TimeSpan.FromSeconds(2));
 
         _status.TryAddStatusEffect<BlurryVisionComponent>(target,
             "BlurryVision",

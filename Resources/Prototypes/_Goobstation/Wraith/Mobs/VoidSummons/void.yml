@@ -165,7 +165,6 @@
     - Electrocution
     - SlowedDown
     - Stutter
-    - TemporaryBlindness
   - type: ActionGrant
     actions:
     - ActionTentacleHook

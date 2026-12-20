@@ -17,7 +17,7 @@ using Content.Shared.DeviceNetwork.Components;
 
 namespace Content.Server.SurveillanceCamera;
 
-public sealed class SurveillanceCameraSystem : SharedSurveillanceCameraSystem
+public sealed partial class SurveillanceCameraSystem : SharedSurveillanceCameraSystem
 {
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly ViewSubscriberSystem _viewSubscriberSystem = default!;
@@ -68,6 +68,8 @@ public sealed class SurveillanceCameraSystem : SharedSurveillanceCameraSystem
         SubscribeLocalEvent<SurveillanceCameraComponent, DeviceNetworkPacketEvent>(OnPacketReceived);
         SubscribeLocalEvent<SurveillanceCameraComponent, SurveillanceCameraSetupSetName>(OnSetName);
         SubscribeLocalEvent<SurveillanceCameraComponent, SurveillanceCameraSetupSetNetwork>(OnSetNetwork);
+
+        InitializeCollide();
     }
 
     private void OnPacketReceived(EntityUid uid, SurveillanceCameraComponent component, DeviceNetworkPacketEvent args)
@@ -248,7 +250,7 @@ public sealed class SurveillanceCameraSystem : SharedSurveillanceCameraSystem
 
         var ev = new SurveillanceCameraDeactivateEvent(camera);
 
-        RemoveActiveViewers(camera, new(component.ActiveViewers), null, component);
+        RemoveActiveViewers(camera, new(component.ActivePvsViewers), null, component);
         component.Active = false;
 
         // Send a targetted event to all monitors.
@@ -263,6 +265,25 @@ public sealed class SurveillanceCameraSystem : SharedSurveillanceCameraSystem
         RaiseLocalEvent(ev);
 
         UpdateVisuals(camera, component);
+    }
+
+    /// <summary>
+    /// Checks whether the camera is being viewed through by anyone at all.
+    /// </summary>
+    /// <param name="ent">The camera to check</param>
+    /// <returns>True if the camera is looked through, otherwise False.</returns>
+    public bool IsGettingViewed(Entity<SurveillanceCameraComponent?> ent)
+    {
+        if (!Resolve(ent, ref ent.Comp))
+            return false;
+
+        if (ent.Comp.ActivePvsViewers.Count > 0 || ent.Comp.ActiveMonitors.Count > 0)
+            return true;
+
+        var ev = new SurveillanceCameraGetIsViewedExternallyEvent();
+        RaiseLocalEvent(ent, ref ev);
+
+        return ev.Viewed;
     }
 
     public override void SetActive(EntityUid camera, bool setting, SurveillanceCameraComponent? component = null)
@@ -300,7 +321,8 @@ public sealed class SurveillanceCameraSystem : SharedSurveillanceCameraSystem
         }
 
         _viewSubscriberSystem.AddViewSubscriber(camera, actor.PlayerSession);
-        component.ActiveViewers.Add(player);
+
+        component.ActivePvsViewers.Add(player);
 
         if (monitor != null)
         {
@@ -362,7 +384,7 @@ public sealed class SurveillanceCameraSystem : SharedSurveillanceCameraSystem
         if (Resolve(player, ref actor, false)) // Goob - Fix (disconnected viewers)
             _viewSubscriberSystem.RemoveViewSubscriber(camera, actor.PlayerSession);
 
-        component.ActiveViewers.Remove(player);
+        component.ActivePvsViewers.Remove(player);
 
         if (monitor != null)
         {
@@ -407,7 +429,7 @@ public sealed class SurveillanceCameraSystem : SharedSurveillanceCameraSystem
             key = SurveillanceCameraVisuals.Active;
         }
 
-        if (component.ActiveViewers.Count > 0 || component.ActiveMonitors.Count > 0)
+        if (IsGettingViewed((uid, component)))
         {
             key = SurveillanceCameraVisuals.InUse;
         }

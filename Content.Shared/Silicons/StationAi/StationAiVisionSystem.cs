@@ -22,6 +22,8 @@ public sealed class StationAiVisionSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _xforms = default!;
     [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
 
+    [Dependency] private readonly EntityQuery<OccluderComponent> _occluderQuery = default!;
+
     private SeedJob _seedJob;
     private ViewJob _job;
     private readonly object _lock = new(); // Goob - Fix (parallel access race)
@@ -29,8 +31,6 @@ public sealed class StationAiVisionSystem : EntitySystem
     private readonly HashSet<Entity<OccluderComponent>> _occluders = new();
     private readonly HashSet<Entity<StationAiVisionComponent>> _seeds = new();
     private readonly HashSet<Vector2i> _viewportTiles = new();
-
-    private EntityQuery<OccluderComponent> _occluderQuery;
 
     // Dummy set
     private readonly HashSet<Vector2i> _singleTiles = new();
@@ -47,8 +47,6 @@ public sealed class StationAiVisionSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        _occluderQuery = GetEntityQuery<OccluderComponent>();
 
         _seedJob = new()
         {

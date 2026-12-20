@@ -85,10 +85,9 @@
   - type: StaticPrice
     price: 80
   - type: Riggable
-  - type: SolutionContainerManager
+  - type: SolutionManager
     solutions:
-      battery:
-        maxVol: 5
+    - SolutionRiggable
   - type: InjectableSolution
     solution: battery
   - type: DrawableSolution
@@ -175,6 +174,7 @@
         visible: false
         shader: unshaded
     - type: Flash
+    # GraveShift - official's RevolutionaryConverter marker dropped; Goob/EE's converter component of the same name needs settings and flashes convert through Goob's rev rule
     - type: LimitedCharges
       maxCharges: 5
     - type: MeleeWeapon

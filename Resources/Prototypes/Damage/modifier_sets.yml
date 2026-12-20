@@ -337,6 +337,7 @@
   ignoreArmorPierceFlags: All # Goobstation
 
 # protects against radiation
+# GraveShift - official moved potassium iodide to a status effect (#43548); Goob's reagents still use the old RadiationProtection effect, which needs this set
 - type: damageModifierSet
   id: PotassiumIodide
   coefficients:

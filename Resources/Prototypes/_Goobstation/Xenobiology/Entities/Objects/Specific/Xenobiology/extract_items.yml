@@ -20,10 +20,8 @@
   - type: BatterySelfRecharger
     autoRechargeRate: 40
   - type: EmpImmune
-  - type: SolutionContainerManager
+  - type: SolutionContainerManager # GraveShift - the battery solution now comes from official's SolutionRiggable (5u, enough to rig)
     solutions:
-      battery:
-        maxVol: 15
       food:
         maxVol: 15
         reagents:

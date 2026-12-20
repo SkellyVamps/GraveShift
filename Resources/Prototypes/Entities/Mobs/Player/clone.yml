@@ -16,6 +16,8 @@
   - Grammar # Pronouns
   - NpcFactionMember
   - EncryptionKeyHolder # Goobstation
+  - RandomPrice
+  - CreamPied
   # traits
   - BlackAndWhiteOverlay
   - Clumsy
@@ -156,3 +158,5 @@
     state: preview
   - type: RandomCloneSpawner
     settings: BaseClone
+
+# GraveShift - added from upstream (MERGE_HEAD)

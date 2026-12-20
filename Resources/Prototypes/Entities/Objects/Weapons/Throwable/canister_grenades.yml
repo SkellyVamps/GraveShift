@@ -41,6 +41,11 @@
       reagents:
       - ReagentId: SpaceCleaner
         Quantity: 30
+  - type: Tag
+    tags:
+    - CleanerGrenade
+    - Grenade # Goobstation - keep the base grenade tags so it still fits grenade belts
+    - HandGrenade
 
 - type: entity
   parent: SmokeGrenade

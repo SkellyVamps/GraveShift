@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Eye.Blinding.Systems;
 using System.Linq;
 using Content.Goobstation.Common.Heretic;
 using Content.Server.Chat.Managers;
@@ -124,11 +125,7 @@ public sealed class CarvingKnifeSystem : EntitySystem
         if (!TryComp(args.Victim, out StatusEffectsComponent? status))
             return;
 
-        _status.TryAddStatusEffect<TemporaryBlindnessComponent>(args.Victim,
-            "TemporaryBlindness",
-            ent.Comp.BlindnessTime,
-            true,
-            status);
+        _statusNew.TryUpdateStatusEffectDuration(args.Victim, BlindnessSystem.BlindingStatusEffect, ent.Comp.BlindnessTime);
 
         _status.TryAddStatusEffect<MutedComponent>(args.Victim,
             "Muted",

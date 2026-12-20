@@ -1838,9 +1838,8 @@
         damage:
           types:
             Radiation: -0.25 #Goobend
-      - !type:GenericStatusEffect
-        key: RadiationProtection
-        component: RadiationProtection
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectRadiationProtection
         time: 2
         type: Add
       - !type:HealthChange
