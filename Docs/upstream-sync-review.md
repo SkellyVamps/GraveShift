@@ -38,3 +38,20 @@ If they pass, the month counts as green.
 ## Judgement calls made overnight (review these)
 
 _Added month by month below._
+
+### Month 3: official through 2025-07-31 (142b57599c)
+- **Goob kept on gameplay:**
+  - Medicine values (Goob's limb-damage-era buffs to bicaridine, sigynate, lacerinol, puncturase and others) vs official's July rebalance.
+  - Lavaland mob health (space cobra 70, asteroid mobs 350, carp variants).
+  - Gauze/blood-pack values.
+  - Raid/armour coefficients.
+- **Goob kept on systems:**
+  - Goob's own wizard rule (official's wizard's-den rule left out).
+  - The chaplain's bluespace scripture beacon (official's per-book loadouts left out).
+  - Goob's pest-event table.
+  - Goob's emote-blocking event, thrown-melee event name and action-grant slot restriction.
+- **Art taken from official:**
+  - Engineering and CE hardsuit helmets: new sprites plus official's light-layer setup. Goob's species versions (vulpkanin, feroxi, hydrakin, synth) were renamed to the new scheme so they still show up. **Check them in-game.**
+  - Vox sprites (hair, parts, tattoos, displacement), pins, syndicate hardsuit, emergency EVA, janitor cart, bolt-action rifle, and the new pressure regulator pump sprites. Goob-only states are kept in each folder.
+- **Dropped:** the kill tome and a MIDI soundfont, both of which official added in July and later removed. Pipe colouring stays on Goob's Server-side code, which matches official's current layout.
+- 227 conflicted files already had ≥90% of official's July changes through Goob's own ports, so Goob's version was kept. Another 82 had nothing missing that still exists in official master.
