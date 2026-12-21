@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using System.Linq;
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
@@ -140,7 +141,7 @@ public sealed class SpellbladeSystem : SharedSpellbladeSystem
             if (entity == args.User)
                 continue;
 
-            _flammable.AdjustFireStacks(entity, comp.FireStacks, flammable, true);
+            _flammable.AdjustFireStacks((entity, flammable), comp.FireStacks, true);
             success = true;
         }
 

@@ -22,9 +22,11 @@
     sprite: _Shitmed/Structures/Walls/abductor_diagonal.rsi
     state: state0
   - type: IconSmooth
-    mode: Diagonal
     key: walls
-    base: state
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:DiagonalSpriteSmoothing
+      mask: [ walls, walls-material, walls-marble, walls-exo, walls-shuttle, walls-plastitanium, windows, windows-reinf, windows-tinted, windows-plasma, windows-plasma-reinf, windows-uranium, windows-uranium-reinf, windows-exo, windows-shuttle, windows-plastitanium, windows-regal, grilles, doors ]
+      base: state
   - type: Icon
     sprite: _Shitmed/Structures/Walls/abductor_diagonal.rsi
     state: state0
@@ -84,7 +86,10 @@
     node: shuttleWall
   - type: IconSmooth
     key: walls
-    base: state
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:CornerSpriteSmoothing
+      mask: [ walls, walls-material, walls-marble, walls-exo, walls-shuttle, walls-plastitanium, windows, windows-reinf, windows-tinted, windows-plasma, windows-plasma-reinf, windows-uranium, windows-uranium-reinf, windows-exo, windows-shuttle, windows-plastitanium, windows-regal, grilles, doors ]
+      base: state
   - type: Appearance
   - type: Reflect
     reflectProb: 1

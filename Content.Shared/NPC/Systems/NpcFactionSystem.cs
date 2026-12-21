@@ -17,7 +17,7 @@ public sealed partial class NpcFactionSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
 
-    private EntityQuery<StealthComponent> _stealthQuery; // Goobstation
+    private EntityQuery<InStealthComponent> _stealthQuery; // Goobstation
 
     /// <summary>
     /// To avoid prototype mutability we store an intermediary data class that gets used instead.
@@ -34,7 +34,7 @@ public sealed partial class NpcFactionSystem : EntitySystem
         InitializeException();
         RefreshFactions();
 
-        _stealthQuery = GetEntityQuery<StealthComponent>(); // Goobstation
+        _stealthQuery = GetEntityQuery<InStealthComponent>(); // Goobstation
     }
 
     private void OnProtoReload(PrototypesReloadedEventArgs obj)
@@ -191,14 +191,14 @@ public sealed partial class NpcFactionSystem : EntitySystem
             // otherwise having multiple factions is strictly negative
             .Where(target => !IsEntityFriendly((ent, ent.Comp1), target));
         if (!Resolve(ent, ref ent.Comp2, false))
-            return hostiles.Where(target => !_stealthQuery.TryComp(target, out var stealth) || !stealth.Enabled); // Goobstation - Filter out stealthed entities
+            return hostiles.Where(target => !_stealthQuery.HasComp(target)); // Goobstation - Filter out stealthed entities
 
         // ignore anything from enemy faction that we are explicitly friendly towards
         var faction = (ent.Owner, ent.Comp2);
         return hostiles
             .Union(GetHostiles(faction))
             .Where(target => !IsIgnored(faction, target))
-            .Where(target => !_stealthQuery.TryComp(target, out var stealth) || !stealth.Enabled); // Goobstation - Filter out stealthed entities
+            .Where(target => !_stealthQuery.HasComp(target)); // Goobstation - Filter out stealthed entities
     }
 
     public IEnumerable<EntityUid> GetNearbyFriendlies(Entity<NpcFactionMemberComponent?> ent, float range)

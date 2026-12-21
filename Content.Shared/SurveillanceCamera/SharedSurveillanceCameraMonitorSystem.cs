@@ -7,37 +7,63 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.SurveillanceCamera;
 
-// Camera monitor state. If the camera is null, there should be a blank
-// space where the camera is.
+/// <summary>
+/// Camera monitor state. If the camera is null, there should be a blank
+/// space where the camera is.
+/// </summary>
 [Serializable, NetSerializable]
-public sealed class SurveillanceCameraMonitorUiState(NetEntity? activeCamera,
-    string activeAddress,
-    Dictionary<string, (string, (NetEntity, NetCoordinates))> cameras, // Goobstation
-    Dictionary<string, (string, (NetEntity, NetCoordinates))> mobileCameras // Goobstation
+public sealed class SurveillanceCameraMonitorUiState(
+    NetEntity? activeCamera,
+    DeviceAddress activeAddress,
+    Dictionary<DeviceAddress, (string, (NetEntity, NetCoordinates))> cameras, // Goobstation
+    Dictionary<DeviceAddress, (string, (NetEntity, NetCoordinates))> mobileCameras // Goobstation
 ) : BoundUserInterfaceState
 {
-    // The active camera on the monitor. If this is null, the part of the UI
-    // that contains the monitor should clear.
+    /// <summary>
+    /// The active camera on the monitor. If this is null, the part of the UI
+    /// that contains the monitor should clear.
+    /// </summary>
     public NetEntity? ActiveCamera { get; } = activeCamera;
 
-    // Currently available subnets. Does not send the entirety of the possible
-    // cameras to view because that could be really, really large
+    // Goobstation - Goob's monitor UI has no subnet selector, so the subnet list is not sent.
 
-    public string ActiveAddress = activeAddress;
+    /// <summary>
+    /// Currently active address.
+    /// </summary>
+    public DeviceAddress ActiveAddress = activeAddress;
 
-    // Known cameras, by address and name.
-    public Dictionary<string, (string, (NetEntity, NetCoordinates))> Cameras { get; } = cameras; // Goobstation
+    /// <summary>
+    /// Known cameras, by address and name.
+    /// </summary>
+    public Dictionary<DeviceAddress, (string, (NetEntity, NetCoordinates))> Cameras { get; } = cameras; // Goobstation
 
-    public Dictionary<string, (string, (NetEntity, NetCoordinates))> MobileCameras { get; } = mobileCameras; // Goobstation
+    public Dictionary<DeviceAddress, (string, (NetEntity, NetCoordinates))> MobileCameras { get; } = mobileCameras; // Goobstation
+}
+
+/// <summary>
+/// Provides the camera map and camera markers for a grid.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class SurveillanceCameraMonitorMapUpdateMessage(NetEntity map, Dictionary<NetEntity, CameraMarker> cameraMarkers) : BoundUserInterfaceMessage
+{
+    /// <summary>
+    /// The grid entity the camera markers belong to, or invalid when the monitor is off-grid.
+    /// </summary>
+    public NetEntity Map { get; } = map;
+
+    /// <summary>
+    /// Camera markers on the grid.
+    /// </summary>
+    public Dictionary<NetEntity, CameraMarker> CameraMarkers { get; } = cameraMarkers;
 }
 
 [Serializable, NetSerializable]
 public sealed class SurveillanceCameraMonitorSwitchMessage(
-    string address,
+    DeviceAddress address,
     ProtoId<DeviceFrequencyPrototype>? cameraSubnet = null // Goobstation - optional, Goob's monitor UI has no subnet selector
 ) : BoundUserInterfaceMessage
 {
-    public string Address { get; } = address;
+    public DeviceAddress Address { get; } = address;
     public ProtoId<DeviceFrequencyPrototype>? CameraSubnet { get; } = cameraSubnet;
 }
 
@@ -49,24 +75,31 @@ public sealed class SurveillanceCameraMonitorSubnetRequestMessage(
     public ProtoId<DeviceFrequencyPrototype> Subnet { get; } = subnet;
 }
 
-// Sent when the user requests that the cameras on the current subnet be refreshed.
+/// <summary>
+/// Sent when the user requests that the cameras on the current subnet be refreshed.
+/// </summary>
 [Serializable, NetSerializable]
 public sealed class SurveillanceCameraRefreshCamerasMessage : BoundUserInterfaceMessage;
 
-// Sent when the user requests that the subnets known by the monitor be refreshed.
+/// <summary>
+/// Sent when the user requests that the subnets known by the monitor be refreshed.
+/// </summary>
 [Serializable, NetSerializable]
 public sealed class SurveillanceCameraRefreshSubnetsMessage : BoundUserInterfaceMessage;
 
-// Sent when the user wants to disconnect the monitor from the camera.
+/// <summary>
+/// Sent when the user wants to disconnect the monitor from the camera.
+/// </summary>
 [Serializable, NetSerializable]
 public sealed class SurveillanceCameraDisconnectMessage : BoundUserInterfaceMessage;
+
 [Serializable, NetSerializable]
 public enum SurveillanceCameraMonitorUiKey : byte
 {
     Key
 }
 
-// SETUP
+#region SETUP
 
 [Serializable, NetSerializable]
 public sealed class SurveillanceCameraSetupBoundUiState(
@@ -96,10 +129,11 @@ public sealed class SurveillanceCameraSetupSetNetwork(int network) : BoundUserIn
     public int Network { get; } = network;
 }
 
-
 [Serializable, NetSerializable]
 public enum SurveillanceCameraSetupUiKey : byte
 {
     Camera,
     Router
 }
+
+#endregion

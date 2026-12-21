@@ -3,9 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
-using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
-using Content.Server.Station.Events;
 using Content.Shared._Lavaland.Shuttles;
 using Content.Shared._NF.Shuttles;
 using Content.Shared.Body.Components;
@@ -15,6 +13,7 @@ using Content.Shared.Maps;
 using Content.Shared.Parallax;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
+using Content.Shared.Station.Events;
 using Content.Shared.Timing;
 using Content.Shared.Whitelist;
 using JetBrains.Annotations;
@@ -270,6 +269,12 @@ public sealed partial class ShuttleSystem
     {
         if (!Resolve(shuttleUid, ref ftlDrive)) // Frontier edit
             return;
+
+        if (!coordinates.IsValid(EntityManager) || !double.IsFinite(angle.Theta))
+        {
+            Log.Error($"Found invalid FTL destination with coordinates {coordinates} and angle {angle} for shuttle {shuttleUid}");
+            return;
+        }
 
         if (!TrySetupFTL(shuttleUid, component, out var hyperspace))
             return;

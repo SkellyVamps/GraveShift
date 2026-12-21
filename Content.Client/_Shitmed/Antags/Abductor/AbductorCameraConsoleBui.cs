@@ -3,7 +3,7 @@
 using Content.Shared._Shitmed.Antags.Abductor;
 using Content.Client._Shitmed.Choice.UI;
 using JetBrains.Annotations;
-using static Content.Shared.Pinpointer.SharedNavMapSystem;
+using static Content.Shared.Pinpointer.NavMapSystem;
 
 namespace Content.Client._Shitmed.Antags.Abductor;
 

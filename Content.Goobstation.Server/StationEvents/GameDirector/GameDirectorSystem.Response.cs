@@ -6,6 +6,7 @@ using Content.Server.Antag.Components;
 using Content.Server.Ghost.Roles;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.StationEvents.Components;
+using Content.Shared.StationEvents.Components;
 using Content.Shared.GameTicking;
 
 namespace Content.Goobstation.Server.StationEvents.GameDirector;

@@ -588,14 +588,7 @@ public abstract partial class SharedMechSystem : EntitySystem
     }
 }
 
-/// <summary>
-///     Event raised when the battery is successfully removed from the mech,
-///     on both success and failure
-/// </summary>
-[Serializable, NetSerializable]
-public sealed partial class RemoveBatteryEvent : SimpleDoAfterEvent
-{
-}
+// GraveShift: RemoveBatteryEvent now lives in Content.Shared/Mech/MechEvents.cs (official moved it there).
 
 /// <summary>
 ///     Event raised when a person removes someone from a mech,

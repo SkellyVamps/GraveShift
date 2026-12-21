@@ -19,10 +19,9 @@ public abstract partial class SharedDarknessAdaptionSystem : EntitySystem
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
 
     private EntityQuery<NightVisionComponent> _nvgQuery;
-    private EntityQuery<StealthOnMoveComponent> _stealthOnMoveQuery;
 
     public override void Initialize()
     {
@@ -35,7 +34,6 @@ public abstract partial class SharedDarknessAdaptionSystem : EntitySystem
         SubscribeLocalEvent<DarknessAdaptionComponent, InternalResourcesRegenModifierEvent>(OnChangelingChemicalRegenEvent);
 
         _nvgQuery = GetEntityQuery<NightVisionComponent>();
-        _stealthOnMoveQuery = GetEntityQuery<StealthOnMoveComponent>();
     }
 
     private void OnMapInit(Entity<DarknessAdaptionComponent> ent, ref MapInitEvent args)
@@ -174,15 +172,13 @@ public abstract partial class SharedDarknessAdaptionSystem : EntitySystem
 
     private void EnsureAndSetStealth(Entity<DarknessAdaptionComponent> ent)
     {
-        var stealth = EnsureComp<StealthComponent>(ent);
+        // GraveShift - official's stealth refactor: no StealthOnMove any more, a static stealth simply has ChangeOnMovement off
+        var stealth = _stealth.EnsureStaticStealth(ent, ent.Comp.Visibility);
 
         _stealth.SetEnabled(ent, true, stealth);
         _stealth.SetVisibility(ent, ent.Comp.Visibility, stealth);
         _stealth.SetRevealOnAttack((ent, stealth), false);
         _stealth.SetRevealOnDamage((ent, stealth), false);
-
-        if (_stealthOnMoveQuery.HasComp(ent))
-            RemCompDeferred<StealthOnMoveComponent>(ent);
     }
 
     private void EnsureNightVision(Entity<DarknessAdaptionComponent> ent)
@@ -204,7 +200,6 @@ public abstract partial class SharedDarknessAdaptionSystem : EntitySystem
             RemCompDeferred<LightDetectionComponent>(ent); // saves on performance if the ability isn't active
 
         RemCompDeferred<StealthComponent>(ent);
-        RemCompDeferred<StealthOnMoveComponent>(ent);
     }
     #endregion
 }

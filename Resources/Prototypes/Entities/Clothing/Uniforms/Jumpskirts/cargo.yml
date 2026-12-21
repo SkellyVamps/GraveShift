@@ -56,3 +56,14 @@
           color: "#b7793d"
     - type: Clothing
       sprite: _Goobstation/Clothing/Uniforms/Jumpskirt/Cargo/qmturtleskirt.rsi # Goob
+
+- type: entity
+  parent: [ClothingUniformBase, BaseCommandContraband]
+  id: ClothingUniformJumpskirtQMFormalDress
+  name: quartermaster's formal dress
+  description: Inspired by the quartermasters of militaries past, the perfect outfit for supplying a formal occasion.
+  components:
+    - type: Sprite
+      sprite: Clothing/Uniforms/Jumpskirts/Cargo/qmformaldress.rsi
+    - type: Clothing
+      sprite: Clothing/Uniforms/Jumpskirts/Cargo/qmformaldress.rsi

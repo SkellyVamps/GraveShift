@@ -59,8 +59,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   - type: IconSmooth
-    key: walls
-    mode: NoSprite
+    key: doors # GraveShift - IconSmooth refactor: doors use the doors key, NoSprite mode is gone
   - type: Airlock
     emergencyAccessLayer: false
     animatePanel: false
@@ -104,5 +103,4 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   - type: IconSmooth
-    key: walls
-    mode: NoSprite
+    key: doors # GraveShift - IconSmooth refactor: doors use the doors key, NoSprite mode is gone

@@ -91,15 +91,20 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                     </PanelContainer>
                                 </BoxContainer>
                                 <BoxContainer Orientation="Vertical" SeparationOverride="6">
-                                    <hull:HazardStripe HorizontalAlignment="Center">
-                                        <Button Name="ReadyButton" Access="Public" ToggleMode="True"
-                                                Text="{Loc 'ui-lobby-ready-up-button'}"
-                                                StyleClasses="HullReadyArt" SetSize="128 64" Margin="4" />
-                                    </hull:HazardStripe>
-                                    <cc:UICommandButton Command="observe" Name="ObserveButton" Access="Public"
-                                                        Text="{Loc 'ui-lobby-observe-button'}"
-                                                        StyleClasses="HullPlate" HorizontalAlignment="Center" MinWidth="100"
-                                                        WindowType="{x:Type lobbyUi:ObserveWarningWindow}" />
+                                    <!-- Official: the join round panel is re-parented into the character setup screen while it is open -->
+                                    <Control Name="JoinRoundStripeBack">
+                                        <BoxContainer Name="JoinRoundPanel" Orientation="Vertical" SeparationOverride="6">
+                                            <hull:HazardStripe HorizontalAlignment="Center">
+                                                <Button Name="ReadyButton" Access="Public" ToggleMode="True"
+                                                        Text="{Loc 'ui-lobby-ready-up-button'}"
+                                                        StyleClasses="HullReadyArt" SetSize="128 64" Margin="4" />
+                                            </hull:HazardStripe>
+                                            <cc:UICommandButton Command="observe" Name="ObserveButton" Access="Public"
+                                                                Text="{Loc 'ui-lobby-observe-button'}"
+                                                                StyleClasses="HullPlate" HorizontalAlignment="Center" MinWidth="100"
+                                                                WindowType="{x:Type lobbyUi:ObserveWarningWindow}" />
+                                        </BoxContainer>
+                                    </Control>
                                     <hull:MetalPanelHatch Name="Hatch" HorizontalAlignment="Center" Margin="0 2 0 0" />
                                 </BoxContainer>
                             </BoxContainer>

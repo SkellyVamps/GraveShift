@@ -40,7 +40,8 @@
     tags:
     - HighRiskItem
   - type: StealTarget
-    stealGroup: NukeDisk
+    stealGroup:
+    - NukeDisk
   - type: SupermatterImmune # Goobstation
 
 - type: entity

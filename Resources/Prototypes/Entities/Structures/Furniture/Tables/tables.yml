@@ -26,8 +26,11 @@
         layer:
         - TableLayer
   - type: IconSmooth
-    key: state
-    base: state_
+    key: tableframe
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ tableframe ]
+      base: state_
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: RodMetalMod
@@ -79,8 +82,11 @@
     damageContainer: StructuralInorganic
     damageModifierSet: WoodMod
   - type: IconSmooth
-    key: state
-    base: state_
+    key: tableframe
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ tableframe ]
+      base: state_
   - type: Destructible
     thresholds:
     - trigger: *DamageFurnitureWeak
@@ -128,8 +134,11 @@
     damageContainer: StructuralInorganic
     damageModifierSet: RodMetalMod
   - type: IconSmooth
-    key: state
-    base: state_
+    key: tableframe
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ tableframe ]
+      base: state_
   - type: Destructible
     thresholds:
     - trigger: *DamageFurnitureWeak
@@ -174,9 +183,6 @@
           SheetSteel1:
             min: 1
             max: 1
-  - type: IconSmooth
-    key: metaltable
-    base: state_
   - type: Construction
     graph: Table
     node: Table
@@ -211,7 +217,11 @@
             min: 0
             max: 1
   - type: IconSmooth
-    key: metalreinforcedtable
+    key: metaltable
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ metaltable ]
+      base: state_
   - type: Construction
     graph: Table
     node: TableReinforced
@@ -260,6 +270,10 @@
       - *ChangeNodeFrame
   - type: IconSmooth
     key: glasstable
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ glasstable ]
+      base: state_
   - type: Construction
     graph: Table
     node: TableGlass
@@ -295,7 +309,7 @@
     - trigger: *DamageFurnitureWeak
       behaviors:
       - !type:PlaySoundBehavior
-        sound: /Audio//Weapons/pierce.ogg
+        sound: /Audio/Weapons/pierce.ogg
       - !type:SpawnEntitiesBehavior
         spawn:
           MaterialCardboard:
@@ -304,6 +318,10 @@
       - *ChangeNodeFrame
   - type: IconSmooth
     key: cardtable
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ cardtable ]
+      base: state_
   - type: Construction
     graph: Table
     node: TableCard
@@ -346,7 +364,11 @@
             min: 1
             max: 1
   - type: IconSmooth
-    key: reinforcedglasstable
+    key: glasstable
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ glasstable ]
+      base: state_
   - type: Construction
     graph: Table
     node: TableReinforcedGlass
@@ -391,7 +413,11 @@
             min: 1
             max: 1
   - type: IconSmooth
-    key: plasmaglasstable
+    key: glasstable
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ glasstable ]
+      base: state_
   - type: Construction
     graph: Table
     node: TablePlasmaGlass
@@ -426,7 +452,11 @@
             min: 1
             max: 1
   - type: IconSmooth
-    key: brasstable
+    key: metaltable
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ metaltable ]
+      base: state_
   - type: Construction
     graph: Table
     node: TableBrass
@@ -458,6 +488,10 @@
             max: 1
   - type: IconSmooth
     key: woodtable
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ woodtable ]
+      base: state_
   - type: Construction
     graph: Table
     node: TableWood
@@ -497,7 +531,11 @@
       - !type:ChangeConstructionNodeBehavior
         node: TableWood
   - type: IconSmooth
-    key: woodgambletable
+    key: woodtable
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ woodtable ]
+      base: state_
   - type: Construction
     graph: Table
     node: TableCarpet
@@ -532,6 +570,10 @@
           path: /Audio/Effects/break_stone.ogg
   - type: IconSmooth
     key: stonetable
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ stonetable ]
+      base: state_
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepFloor
@@ -567,6 +609,10 @@
           "/Audio/Weapons/slash.ogg"
   - type: IconSmooth
     key: webtable
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ webtable ]
+      base: state_
   - type: Construction
     graph: WebStructures
     node: table
@@ -623,6 +669,10 @@
         node: TableWood
   - type: IconSmooth
     key: fancytable
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ fancytable ]
+      base: state_
   - type: Tag
     tags:
     - Table # goob
@@ -653,8 +703,6 @@
   - type: Construction
     graph: Table
     node: TableFancyBlue
-  - type: IconSmooth
-    key: fancytableblue
 
 - type: entity
   id: TableFancySkyBlue
@@ -675,8 +723,6 @@
   - type: Construction
     graph: Table
     node: TableFancySkyBlue
-  - type: IconSmooth
-    key: fancytableskyblue
 
 - type: entity
   id: TableFancyCyan
@@ -697,8 +743,6 @@
   - type: Construction
     graph: Table
     node: TableFancyCyan
-  - type: IconSmooth
-    key: fancytablecyan
 
 - type: entity
   id: TableFancyBlack
@@ -719,8 +763,6 @@
   - type: Construction
     graph: Table
     node: TableFancyBlack
-  - type: IconSmooth
-    key: fancytableblack
 
 - type: entity
   id: TableFancyRed
@@ -741,8 +783,6 @@
   - type: Construction
     graph: Table
     node: TableFancyRed
-  - type: IconSmooth
-    key: fancytablered
 
 - type: entity
   id: TableFancyPurple
@@ -763,8 +803,6 @@
   - type: Construction
     graph: Table
     node: TableFancyPurple
-  - type: IconSmooth
-    key: fancytablepurple
 
 - type: entity
   id: TableFancyPink
@@ -785,8 +823,6 @@
   - type: Construction
     graph: Table
     node: TableFancyPink
-  - type: IconSmooth
-    key: fancytablepink
 
 - type: entity
   id: TableFancyGreen
@@ -807,8 +843,6 @@
   - type: Construction
     graph: Table
     node: TableFancyGreen
-  - type: IconSmooth
-    key: fancytablegreen
 
 - type: entity
   id: TableFancyOrange
@@ -829,8 +863,6 @@
   - type: Construction
     graph: Table
     node: TableFancyOrange
-  - type: IconSmooth
-    key: fancytableorange
 
 - type: entity
   id: TableFancyWhite
@@ -851,8 +883,6 @@
   - type: Construction
     graph: Table
     node: TableFancyWhite
-  - type: IconSmooth
-    key: fancytablewhite
 
 #endregion
 #Debug
@@ -908,9 +938,6 @@
           MaterialWoodPlank1:
             min: 0
             max: 1
-  - type: IconSmooth
-    key: counterwood
-    base: state_
   - type: Construction
     graph: Table
     node: CounterWood
@@ -944,9 +971,6 @@
           SheetSteel1:
             min: 0
             max: 1
-  - type: IconSmooth
-    key: countermetal
-    base: state_
   - type: Construction
     graph: Table
     node: CounterMetal

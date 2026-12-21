@@ -26,7 +26,7 @@ public sealed partial class PickPathfindPointOperator : HTNOperator
 
         var points = new List<TransformComponent>();
 
-        foreach (var (point, pointXform) in _entManager.EntityQuery<NPCPathfindPointComponent, TransformComponent>(true))
+        foreach (var (_, pointXform) in _entManager.EntityQuery<NPCPathfindPointComponent, TransformComponent>(true))
         {
             if (gridUid != pointXform.GridUid)
                 continue;

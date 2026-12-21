@@ -94,8 +94,8 @@ public sealed partial class RadioJobIconSystem : EntitySystem
             // Check if each item is an ID card, or if it's a PDA with an ID inside it.
             if (_idCardSystem.TryGetIdCard(item, out var idCard))
             {
-                jobIcon = idCard.Comp.JobIcon;
-                jobName = idCard.Comp.LocalizedJobTitle;
+                jobIcon = idCard.Value.Comp.JobIcon;
+                jobName = idCard.Value.Comp.LocalizedJobTitle;
                 return true;
             }
         }

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.APC; // ApcComponent/ApcSystem moved to Shared
 using Content.Goobstation.Shared.Shadowling;
 using Content.Goobstation.Shared.Shadowling.Components.Abilities.CollectiveMind;
 using Content.Server.Power.Components;
@@ -77,6 +78,7 @@ public sealed partial class ShadowlingNullChargeSystem : EntitySystem
             if (apcComponent.MainBreakerEnabled)
             {
                 apcComponent.MainBreakerEnabled = false;
+                Dirty(apc, apcComponent); // the breaker state is networked now
                 battery.CanDischarge = false;
                 apcAffected = true;
             }

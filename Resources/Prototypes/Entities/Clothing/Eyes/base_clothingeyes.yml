@@ -22,6 +22,17 @@
         Piercing: 0.95
 
 - type: entity
+  abstract: true
+  parent: [ClothingEyesBase, ClothingEyesGlassesBase]
+  id: ClothingEyesSunglassesBase
+  components:
+  - type: FlashImmunity
+  - type: EyeProtection
+    protectionTime: 5
+  - type: IdentityBlocker
+    coverage: EYES
+
+- type: entity
   parent: [ClothingEyesBase, BaseFoldable]
   id: ClothingHeadEyeBaseFlippable
   abstract: true

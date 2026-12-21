@@ -95,7 +95,7 @@ public sealed class MiningPointsSystem : EntitySystem
         if (!_query.TryComp(idCard, out var comp))
             return null;
 
-        return (idCard, comp);
+        return (idCard.Value.Owner, comp);
     }
 
     /// <summary>

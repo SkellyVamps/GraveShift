@@ -78,12 +78,12 @@ public sealed partial class RadioSystem : SharedRadioSystem
     }
 
     /// <summary>
-    /// Official now stores channel frequencies as decimals (145.9); Nuclear-14's tunable radios keep using
-    /// whole numbers in tenths (1459), so convert.
+    /// Official now stores channel frequencies as a DeviceFrequency, whose id is already in tenths (145.9 -> 1459),
+    /// which is what Nuclear-14's tunable radios use.
     /// </summary>
     public static int GetChannelFrequency(RadioChannelPrototype channel)
     {
-        return (channel.Frequency * 10).Int();
+        return channel.Frequency.FrequencyId;
     }
 
     private void OnIntrinsicReceive(EntityUid uid, IntrinsicRadioReceiverComponent component, ref RadioReceiveEvent args)

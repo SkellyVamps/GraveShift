@@ -26,8 +26,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
     {
         if (args.EquipTarget != null && !HasComp<StealthComponent>(args.EquipTarget) && ent.Comp.CurrentState != AbductorArmorModeType.Combat)
         {
-            AddComp<StealthComponent>(args.EquipTarget);
-            AddComp<StealthOnMoveComponent>(args.EquipTarget);
+            AddComp<StealthComponent>(args.EquipTarget); // GraveShift - movement based by default since official's stealth refactor (no StealthOnMove)
         }
     }
 
@@ -36,7 +35,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         if (args.EquipTarget != null && HasComp<StealthComponent>(args.EquipTarget))
         {
             RemComp<StealthComponent>(args.EquipTarget);
-            RemComp<StealthOnMoveComponent>(args.EquipTarget);
         }
     }
 
@@ -56,7 +54,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
             if (HasComp<MobStateComponent>(user) && HasComp<StealthComponent>(user))
             {
                 RemComp<StealthComponent>(user);
-                RemComp<StealthOnMoveComponent>(user);
             }
         }
         else
@@ -67,7 +64,6 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
             if (HasComp<MobStateComponent>(user) && !HasComp<StealthComponent>(user))
             {
                 AddComp<StealthComponent>(user);
-                AddComp<StealthOnMoveComponent>(user);
             }
         }
     }

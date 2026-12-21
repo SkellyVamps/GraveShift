@@ -29,7 +29,9 @@ public abstract partial class SharedLowLightVisionSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnRefreshStatusEffect(Entity<LowLightVisionComponent> ent, ref StatusEffectRelayedEvent<RefreshLowLightVisionEvent> args)
     {
-        if (!ent.Comp.Enabled)
+        // Do not add if disabled or the component is shutting down.
+        // Shutting down components still pick up events, so when it gets shutdown it would not correctly update the overlay.
+        if (!ent.Comp.Enabled || ent.Comp.LifeStage > ComponentLifeStage.Running)
             return;
 
         args.Args.Entities.Add(ent);
@@ -73,7 +75,9 @@ public abstract partial class SharedLowLightVisionSystem : EntitySystem
     [SubscribeLocalEvent]
     protected virtual void OnRefreshComponentHud(Entity<LowLightVisionComponent> ent, ref RefreshLowLightVisionEvent args)
     {
-        if (!ent.Comp.Enabled)
+        // Do not add if disabled or the component is shutting down.
+        // Shutting down components still pick up events, so when it gets shutdown it would not correctly update the overlay.
+        if (!ent.Comp.Enabled || ent.Comp.LifeStage > ComponentLifeStage.Running)
             return;
 
         args.Entities.Add(ent);

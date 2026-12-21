@@ -24,12 +24,12 @@ public sealed partial class PlantbotServiceOperator : HTNOperator
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
 
-    private ChatSystem _chat = default!;
-    private SharedAudioSystem _audio = default!;
-    private SharedInteractionSystem _interaction = default!;
-    private SharedPopupSystem _popup = default!;
-    private PlantTraySystem _plantTraySystem = default!; // Goob - was the old server PlantHolderSystem
-    private PlantHolderSystem _plantHolderSystem = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private PlantTraySystem _plantTraySystem = default!; // Goob - was the old server PlantHolderSystem
+    [Dependency] private PlantHolderSystem _plantHolderSystem = default!;
     private DamageableSystem _damageableSystem = default!;
     private TagSystem _tagSystem = default!;
 
@@ -44,18 +44,6 @@ public sealed partial class PlantbotServiceOperator : HTNOperator
     /// </summary>
     [DataField(required: true)]
     public string TargetKey = string.Empty;
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-
-        _chat = sysManager.GetEntitySystem<ChatSystem>();
-        _audio = sysManager.GetEntitySystem<SharedAudioSystem>();
-        _interaction = sysManager.GetEntitySystem<SharedInteractionSystem>();
-        _popup = sysManager.GetEntitySystem<SharedPopupSystem>();
-        _plantHolderSystem = sysManager.GetEntitySystem<PlantHolderSystem>();
-        _plantTraySystem = sysManager.GetEntitySystem<PlantTraySystem>(); // Goob
-    }
 
     public override void TaskShutdown(NPCBlackboard blackboard, HTNOperatorStatus status)
     {

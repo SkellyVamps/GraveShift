@@ -710,7 +710,7 @@ public sealed partial class ChangelingSystem
         {
             var cuff = cuffs.Container.ContainedEntities[^1];
 
-            _cuffs.Uncuff(uid, uid, cuff, cuffs);
+            _cuffs.Uncuff((uid, cuffs), uid, cuff);
             QueueDel(cuff);
         }
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.DeviceNetwork.Systems;
 using Content.Goobstation.Shared.Fax;
-using Content.Server.DeviceNetwork.Systems;
 using Content.Server.Fax;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
@@ -48,10 +48,10 @@ public sealed partial class FaxSlipSystem : EntitySystem
             if (sendEntity == null)
                 return;
 
-            if (args.Fax.Comp.DestinationFaxAddress == null)
+            if (args.Fax.Comp.DestinationFaxAddress is not { } destination)
                 return;
 
-            if (!args.Fax.Comp.KnownFaxes.TryGetValue(args.Fax.Comp.DestinationFaxAddress, out var faxName))
+            if (!args.Fax.Comp.KnownFaxes.TryGetValue(destination, out var faxName))
                 return;
 
             var payload = new FaxSendEntityPayload
@@ -60,7 +60,7 @@ public sealed partial class FaxSlipSystem : EntitySystem
                 CrossGrid = ent.Comp.CrossGrid,
             };
 
-            _deviceNetwork.SendPacket(args.Fax.Owner, args.Fax.Comp.DestinationFaxAddress, ref payload);
+            _deviceNetwork.SendPacket(args.Fax.Owner, destination, ref payload);
 
             var actor = args.Args.Actor;
             if (actor.IsValid())
@@ -68,7 +68,7 @@ public sealed partial class FaxSlipSystem : EntitySystem
                     LogImpact.Low,
                     $"{ToPrettyString(actor):actor} " +
                     $"sent entity {ToPrettyString(sendEntity)} from \"{args.Fax.Comp.FaxName}\" {ToPrettyString(args.Fax):tool} " +
-                    $"to \"{faxName}\" ({args.Fax.Comp.DestinationFaxAddress}) ");
+                    $"to \"{faxName}\" ({destination}) ");
 
             args.Fax.Comp.SendTimeoutRemaining += args.Fax.Comp.SendTimeout;
 

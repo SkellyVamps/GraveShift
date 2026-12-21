@@ -115,10 +115,11 @@
   - type: Tag
     tags:
       - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-      - id: FoodPacketChocolateTrash
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
       - id: FoodSnackChocolateBar
+      - id: FoodPacketChocolateTrash
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -163,10 +164,11 @@
   - type: Item
     heldPrefix: energybar
     storedOffset: 0,-1
-  - type: SpawnItemsOnUse
-    items:
-      - id: FoodPacketEnergyTrash
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
       - id: FoodSnackEnergyBar
+      - id: FoodPacketEnergyTrash
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -210,6 +212,7 @@
     tags:
     - Fruit # Seed of a fruit, you can yell at me
     - Pistachios # Added tag due to CrateServiceGetMore interaction with BountyFruit.
+    - FoodSnack
 
 - type: entity
   name: popcorn
@@ -249,6 +252,7 @@
   - type: Tag
     tags:
     - Fruit
+    - FoodSnack
 
 - type: entity
   parent: FoodSnackBase
@@ -286,6 +290,7 @@
     - FoodPacketSusTrash
   - type: Tag
     tags:
+    - FoodSnack
     - Meat
 
 - type: entity
@@ -453,10 +458,11 @@
   - type: Sprite
     sprite: Objects/Consumable/Food/snacks.rsi
     state: nutribrick
-  - type: SpawnItemsOnUse
-    items:
-      - id: FoodPacketMRETrash
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
       - id: FoodSnackNutribrickOpen
+      - id: FoodPacketMRETrash
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -503,10 +509,11 @@
   - type: Tag
     tags:
       - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-      - id: FoodPacketMRETrash
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
       - id: FoodSnackMREBrownieOpen
+      - id: FoodPacketMRETrash
     sound:
       path: /Audio/Effects/unwrap.ogg
 

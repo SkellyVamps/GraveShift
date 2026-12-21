@@ -3,7 +3,7 @@
 - type: entity
   name: t-ray scanner
   parent: BaseItem
-  id: trayScanner
+  id: TRayScanner
   description: A high-tech scanning device that uses Terahertz Radiation to detect subfloor infrastructure.
   components:
   - type: Sprite
@@ -11,17 +11,18 @@
     layers:
     - state: tray-off
       map: ["base"]
-  - type: TrayScanner
+  - type: TRayScanner
+  - type: ItemToggle
   - type: Item
     sprite: Objects/Tools/t-ray.rsi
   - type: Appearance
   - type: GenericVisualizer
     visuals:
-      enum.TrayScannerVisual.Visual:
+      enum.ToggleableVisuals.Enabled:
         base:
-          On: { state: tray-on }
-          Off: { state: tray-off }
-  - type: PhysicalComposition #Goobstation - Recycle update
+          True: { state: tray-on }
+          False: { state: tray-off }
+  - type: PhysicalComposition
     materialComposition:
       Steel: 200
       Glass: 75

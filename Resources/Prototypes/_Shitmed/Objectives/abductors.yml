@@ -384,8 +384,8 @@
   components:
   - type: Objective
     icon:
-      sprite: Structures/Walls/solid.rsi
-      state: rgeneric
+      sprite: Structures/Walls/solid-reinforced.rsi # GraveShift - IconSmooth 2.0 moved the reinforced wall icon out of solid.rsi
+      state: full
 
 - type: entity
   parent: BaseAbductorVictimObjective

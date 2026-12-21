@@ -1,3 +1,4 @@
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using Content.Goobstation.Shared.Changeling.Components;
 using Content.Goobstation.Shared.Changeling.Systems;
 using Content.Shared.Atmos.Components;
@@ -54,7 +55,7 @@ public sealed partial class ChangelingStasisSystem : SharedChangelingStasisSyste
         if (!_flameQuery.TryComp(ent, out var flameComp))
             return;
 
-        _flame.Extinguish(ent, flameComp);
+        _flame.TryExtinguish((ent.Owner, flameComp));
     }
     #endregion
 }

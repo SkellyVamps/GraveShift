@@ -30,6 +30,8 @@ namespace Content.Shared.Humanoid
         TailBehindBackpack, // imp - to layer behind backpacks, treat this like an oversuit
         TailOversuit, // FLOOF - add tails that dont have to go through a brutal cookiecutter to work
         Eyes,
+        Eyelids,
+        OverEyes,
         RArm,
         LArm,
         RHand,

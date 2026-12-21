@@ -10,6 +10,7 @@ using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.Utility;
 using static Robust.Client.UserInterface.Controls.BoxContainer;
 // Goob Station - End of Round Screen
+using Content.Client._Shitcode.Stylesheets; // GraveShift - legacy StyleNano classes live in GoobLegacySheetlet now
 using Content.Client.Stylesheets;
 using Content.Shared.Mobs;
 
@@ -133,7 +134,7 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
 
         var searchLabel = new Label
         {
-            Text = "Filter: ",
+            Text = Loc.GetString("round-end-summary-window-player-manifest-tab-search-title") + " ",
             VerticalAlignment = VAlignment.Center,
             MinSize = new Vector2(40, 1)
         };
@@ -269,7 +270,7 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
     {
         var panel = new PanelContainer
         {
-            StyleClasses = { StyleNano.StyleClassBackgroundBaseDark },
+            StyleClasses = { GoobStyleClass.PanelBackgroundBaseDark },
             Margin = new Thickness(0, 0, 0, 6)
         };
 
@@ -315,7 +316,7 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
             var playerNameText = new Label
             {
                 VerticalAlignment = VAlignment.Bottom,
-                StyleClasses = { StyleNano.StyleClassLabelHeading },
+                StyleClasses = { StyleClass.LabelHeading },
                 Margin = new Thickness(0, 0, 6, 0),
                 Text = playerInfo.PlayerICName
             };
@@ -325,7 +326,7 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
             var playerRoleText = new Label
             {
                 VerticalAlignment = VAlignment.Bottom,
-                StyleClasses = { StyleNano.StyleClassLabelSubText },
+                StyleClasses = { StyleClass.LabelSubText },
                 Text = Loc.GetString("round-end-summary-window-player-name",
                     ("player", playerInfo.PlayerOOCName))
             };
@@ -424,7 +425,7 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
                 };
                 var damagePanel = new PanelContainer
                 {
-                    StyleClasses = { StyleNano.StyleClassBackgroundBaseLight },
+                    StyleClasses = { GoobStyleClass.PanelBackgroundBaseLight },
                     Margin = new Thickness(2, 2, 2, 2)
                 };
                 var damageBox = new BoxContainer
@@ -474,6 +475,8 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
             return Loc.GetString("round-end-summary-window-player-manifest-tab-sort-player-type-observer");
         if (playerInfo.Antag)
             return Loc.GetString("round-end-summary-window-player-manifest-tab-sort-player-type-antag");
+        if (playerInfo.Familiar)
+            return Loc.GetString("round-end-summary-window-player-manifest-tab-sort-player-type-familiar");
 
         return Loc.GetString("round-end-summary-window-player-manifest-tab-sort-player-type-crew");
     }
@@ -495,7 +498,7 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
             (p.Observer ? "zzz_observer" : p.Role).ToLowerInvariant();
 
         static int GetPlayerTypeSortKey(RoundEndPlayerInfo p) =>
-            p.Antag ? 1 : p.Observer ? 3 : 2;
+            p.Antag ? 1 : p.Familiar ? 2 : p.Observer ? 4 : 3;
 
         return _currentSortField switch
         {
@@ -521,7 +524,7 @@ public sealed partial class RoundEndSummaryWindow : DefaultWindow
     }
 
     /// <summary>
-    /// Gets a sort key for player type to ensure consistent ordering: Antagonist -> Crew -> Observer
+    /// Gets a sort key for player type to ensure consistent ordering: Antagonist -> Familiar -> Crew -> Observer
     /// </summary>
 
     /// <summary>

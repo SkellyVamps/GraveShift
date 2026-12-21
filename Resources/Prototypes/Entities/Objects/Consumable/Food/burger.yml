@@ -36,10 +36,10 @@
     key: Burger
     acceptAll: true # Goobstation - anythingburgers
     maxLayers: 12 # Goobstation - anythingburgers
-    startPosition: 0, 0
-    offset: 0, 0.07
-    minLayerOffset: -0.05, 0
-    maxLayerOffset: 0.05, 0
+    startPosition: 0, 0.0625 # 2 pixels above
+    offset: 0, 0.046875 # 1.5 pixels above
+    minLayerOffset: -0.0625, -0.015625 # 2px left, 0.5px down
+    maxLayerOffset: 0.0625, 0.015625 # 2px right, 0.5px up
     nameGeneration: food-sequence-burger-gen
   - type: Appearance
   - type: FoodMetamorphableByAdding
@@ -99,6 +99,9 @@
     sprite: Objects/Consumable/Food/burger.rsi
     shape:
     - 0,0,1,0
+  - type: Tag
+    tags:
+    - FinishedMeal
 
 # Custom Burger Example
 
@@ -149,6 +152,7 @@
     state: appendix
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -189,6 +193,7 @@
         Quantity: 5
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -229,7 +234,7 @@
         Quantity: 5
   - type: Tag
     tags:
-    - Meat
+    - FinishedMeal
   - type: Item
     inhandVisuals:
       left:
@@ -272,6 +277,7 @@
         Quantity: 5
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 
 - type: entity
@@ -307,6 +313,7 @@
     state: bigbite
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 # Tastes like bun, silver, magic.
 
@@ -331,6 +338,7 @@
     state: brain
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 # Tastes like bun, brains.
 
@@ -358,6 +366,7 @@
       - cat
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 
 - type: entity
@@ -382,6 +391,7 @@
         Quantity: 10
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -425,6 +435,7 @@
         Quantity: 2
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -463,6 +474,7 @@
     state: clown
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 
 - type: entity
@@ -488,6 +500,7 @@
         Quantity: 10
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -510,6 +523,7 @@
     state: crab
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -591,6 +605,7 @@
         Quantity: 4
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 
 - type: entity
@@ -632,6 +647,7 @@
         Quantity: 5 # Goobstation - cooked food more useful
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 # Tastes like bun, duck.
 
@@ -694,6 +710,7 @@
     state: fish
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 # Tastes like bun, fish.
 
@@ -733,6 +750,7 @@
         Quantity: 12
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 
 # Tastes like bun, HEAT.
@@ -779,8 +797,9 @@
         Quantity: 15
   - type: Tag
     tags:
-      - ClothMade
-      - Meat
+    - ClothMade
+    - FinishedMeal
+    - Meat
 # Tastes like bun, ectoplasm.
 
 - type: entity
@@ -797,6 +816,7 @@
     state: human
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -845,6 +865,7 @@
         Quantity: 5
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 
 - type: entity
@@ -878,6 +899,7 @@
         Quantity: 12 # Goobstation - cooked food more useful
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     size: Normal
@@ -950,6 +972,7 @@
         Quantity: 3
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -983,6 +1006,7 @@
         Quantity: 1
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -1027,6 +1051,7 @@
         Quantity: 1
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -1146,6 +1171,7 @@
     state: superbite
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 # Tastes like bun, diabetes.
 
@@ -1201,6 +1227,7 @@
     state: x
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -1254,4 +1281,5 @@
         Quantity: 7
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat

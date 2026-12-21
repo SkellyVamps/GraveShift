@@ -35,6 +35,7 @@
   - ChemistryEmptyVialSmall
   - ChemicalPayload # Goobstation?
   - Dropper
+  - CandyBowl
 
 - type: latheRecipePack
   parent: BasicChemistryStatic

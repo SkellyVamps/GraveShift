@@ -2,6 +2,7 @@ using Content.Goobstation.Server.StationEvents.Components;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Server.StationEvents.Events;
+using Content.Shared.StationEvents.Events;
 using Content.Shared.GameTicking.Components;
 using Robust.Shared.Random;
 using Content.Shared.Station.Components;

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.DeviceNetwork;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.SensorMonitoring;
@@ -15,7 +16,7 @@ public sealed class SensorMonitoringConsoleBoundInterfaceState : BoundUserInterf
     {
         public int NetId;
         public string Name = "";
-        public string Address = "";
+        public LocDeviceAddress Address ;
         public SensorDeviceType DeviceType;
 
         public SensorStream[] Streams = Array.Empty<SensorStream>();

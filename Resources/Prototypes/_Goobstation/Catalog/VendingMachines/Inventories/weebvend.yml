@@ -2,9 +2,12 @@
 
 - type: vendingMachineInventory
   id: WeebVendInventory
-  startingInventory:
-    FoodSnackRedalertnuts: 3
-    FoodSnackRicecake: 3
-    FoodSnackPokeysticks: 3
-    FoodSnackChocobanana: 3
-    FoodSnackDango: 3
+  categories: # Goob - vending categories (#45688)
+  - name: vending-machine-category-snacks
+    icon: { entity: FoodSnackRedalertnuts }
+    startingInventory:
+      FoodSnackRedalertnuts: 3
+      FoodSnackRicecake: 3
+      FoodSnackPokeysticks: 3
+      FoodSnackChocobanana: 3
+      FoodSnackDango: 3

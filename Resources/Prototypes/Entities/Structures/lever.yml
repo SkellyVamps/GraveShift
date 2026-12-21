@@ -53,7 +53,7 @@
       node: LeverNode
     - type: DeviceNetwork
       deviceNetId: Wireless
-    - type: WirelessNetworkConnection
+    - type: WirelessNetwork
       range: 200
     - type: DeviceLinkSource
       ports:

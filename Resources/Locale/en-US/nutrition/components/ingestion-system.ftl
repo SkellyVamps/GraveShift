@@ -54,3 +54,8 @@ edible-verb-pill = swallow
 edible-force-feed = {CAPITALIZE(THE($user))} is trying to make you {$verb} something!
 edible-force-feed-success = {CAPITALIZE(THE($user))} forced you to {$verb} something! {$flavors}
 edible-force-feed-success-user = You successfully feed {THE($target)}
+
+-edible-satiated = { $satiated ->
+    [true] {" "}You don't feel like you could { $verb } any more.
+  *[false] {""}
+}

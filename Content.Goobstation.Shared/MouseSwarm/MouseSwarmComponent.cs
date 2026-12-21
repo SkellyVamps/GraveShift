@@ -12,7 +12,7 @@ namespace Content.Goobstation.Shared.MouseSwarm;
 public sealed partial class MouseSwarmComponent : Component
 {
     [DataField]
-    public ResPath Sprite = new("/Textures/Mobs/Animals/mouse.rsi");
+    public ResPath Sprite = new("/Textures/Mobs/Animals/Rodents/mouse.rsi");
 
     [DataField]
     public string State = "mouse-0";

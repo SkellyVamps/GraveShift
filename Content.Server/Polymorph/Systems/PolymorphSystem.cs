@@ -640,6 +640,25 @@ public sealed partial class PolymorphSystem : EntitySystem
             _actions.RemoveAction(target.Owner, action);
     }
 
+    /// <summary>
+    /// Attempts to add provided value to duration of polymorph.
+    /// Returns false if entity is not polymorphed or has no duration limit, true otherwise.
+    /// </summary>
+    public bool TryAddDuration(Entity<PolymorphedEntityComponent?> ent, int duration)
+    {
+        if (duration == 0)
+            return true;
+
+        if (!Resolve(ent, ref ent.Comp))
+            return false;
+
+        if (ent.Comp.Configuration.Duration == null)
+            return false;
+
+        ent.Comp.Configuration.Duration += duration;
+        return true;
+    }
+
     // goob edit
     // it makes more sense for it to be here than anywhere.
     // if anywhere it should be embedded in the engine but we can't afford that :P

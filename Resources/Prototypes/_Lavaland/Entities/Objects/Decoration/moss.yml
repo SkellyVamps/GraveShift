@@ -17,7 +17,10 @@
     state: full
   - type: IconSmooth
     key: palemoss
-    base: moss
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:CornerSpriteSmoothing
+      mask: [ palemoss ]
+      base: moss
   - type: MeleeSound
     soundGroups:
       Brute:

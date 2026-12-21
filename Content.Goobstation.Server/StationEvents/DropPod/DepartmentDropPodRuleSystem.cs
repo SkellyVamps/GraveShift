@@ -3,6 +3,7 @@ using Content.Goobstation.Shared.DropPod;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Spawners.Components;
 using Content.Server.StationEvents.Events;
+using Content.Shared.StationEvents.Events;
 using Content.Shared.EntityTable;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Random.Helpers;

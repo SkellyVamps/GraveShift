@@ -95,12 +95,6 @@
             "name": "musical-module"
         },
         {
-            "name": "gardening-module"
-        },
-        {
-            "name": "harvesting-module"
-        },
-        {
             "name": "clowning-module"
         },
         {
@@ -222,6 +216,12 @@
         },
         {
             "name": "xenoborg-extinguisher-module"
+        },
+        {
+            "name": "botany-module"
+        },
+        {
+            "name": "cooking-module"
         }
     ]
 }

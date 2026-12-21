@@ -91,3 +91,17 @@ admin-remarks-title = Admin remarks
 
 # Misc
 system-user = [System]
+
+admin-note-button-minutes = Minutes
+
+admin-note-button-hours = Hours
+
+admin-note-button-days = Days
+
+admin-note-button-weeks = Weeks
+
+admin-note-button-months = Months
+
+admin-note-button-years = Years
+
+admin-note-button-centuries = Centuries

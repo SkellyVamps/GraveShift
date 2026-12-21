@@ -1,110 +1,68 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Shared.GameStates;
-using Robust.Shared.Serialization;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.Stealth.Components;
 /// <summary>
-/// Add this component to an entity that you want to be cloaked.
-/// It overlays a shader on the entity to give them an invisibility cloaked effect.
-/// It also turns the entity invisible.
-/// Use other components (like StealthOnMove) to modify this component's visibility based on certain conditions.
+/// Marks this entity as able to provide stealth to either itself or another entity.
+/// Works via caching values in <see cref="InStealthComponent"/>
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-[Access(typeof(SharedStealthSystem))]
-[AutoGenerateComponentState] // Goobstation
+[AutoGenerateComponentState]
+[Access(typeof(StealthSystem))]
 public sealed partial class StealthComponent : Component
 {
     /// <summary>
     /// Whether or not the stealth effect should currently be applied.
     /// </summary>
-    [DataField("enabled")]
-    [AutoNetworkedField] // Goobstation
+    [DataField, AutoNetworkedField]
     public bool Enabled = true;
 
     /// <summary>
-    /// The creature will continue invisible at death.
+    /// The creature will continue being invisible at death.
     /// </summary>
-    [DataField("enabledOnDeath")]
+    [DataField, AutoNetworkedField]
     public bool EnabledOnDeath = true;
 
     /// <summary>
     /// The creature will continue invisible at Crit.
     /// </summary>
-    [DataField("enabledOnCrit")]
+    [DataField, AutoNetworkedField]
     public bool EnabledOnCrit = true; // Goobstation - Stealth change
 
     /// <summary>
-    /// Whether or not the entity previously had an interaction outline prior to cloaking.
-    /// </summary>
-    [DataField("hadOutline")]
-    public bool HadOutline;
-
-    /// <summary>
-    /// Minimum visibility before the entity becomes unexaminable (and thus no longer appears on context menus).
-    /// </summary>
-    [DataField("examineThreshold")]
-    public float ExamineThreshold = 0.5f;
-
-    /// <summary>
-    /// Last set level of visibility. The visual effect ranges from 1 (fully visible) and -1.5 (fully hidden). Values // Goobstation - Proper invisibility
-    /// outside of this range simply act as a buffer for the visual effect (i.e., a delay before turning invisible). To
-    /// get the actual current visibility, use <see cref="SharedStealthSystem.GetVisibility(EntityUid, StealthComponent?)"/>
-    /// If you don't have anything else updating the stealth, this will just stay at a constant value, which can be useful.
-    /// </summary>
-    [DataField("lastVisibility")]
-    [Access(typeof(SharedStealthSystem), Other = AccessPermissions.None)]
-    [AutoNetworkedField] // Goobstation
-    public float LastVisibility = 1;
-
-
-    /// <summary>
-    /// Time at which <see cref="LastVisibility"/> was set. Null implies the entity is currently paused and not
-    /// accumulating any visibility change.
-    /// </summary>
-    [DataField("lastUpdate", customTypeSerializer:typeof(TimeOffsetSerializer))]
-    [AutoNetworkedField] // Goobstation
-    public TimeSpan? LastUpdated;
-
-    // Goobstation - Proper invisibility
-    /// <summary>
-    /// Minimum visibility. Note that the visual effect caps out at -1.5, but this value is allowed to be larger or smaller.
-    /// </summary>
-    [DataField("minVisibility")]
-    [AutoNetworkedField] // Goobstation
-    public float MinVisibility = -1.5f;
-
-    /// <summary>
-    /// Maximum visibility. Note that the visual effect caps out at +1, but this value is allowed to be larger or smaller.
-    /// </summary>
-    [DataField("maxVisibility")]
-    [AutoNetworkedField] // Goobstation
-    public float MaxVisibility = 1.5f;
-
-    /// <summary>
-    /// The frequency of the shimmer effect. 0 disables the shimmering, leaving only a static distortion.
+    /// Whether this stealth affects the entity this component belongs to.
+    /// If false, it instead applies to other entities.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public float ShimmerFrequency = 1f;
+    public bool Innate = true;
 
     /// <summary>
-    ///     Localization string for how you'd like to describe this effect.
+    /// The actual variables for the stealth.
     /// </summary>
-    [DataField("examinedDesc")]
-    public string ExaminedDesc = "stealth-visual-effect";
+    [DataField, AutoNetworkedField]
+    [AlwaysPushInheritance]
+    public StealthData Data = new();
+
+    /// <summary>
+    /// Whether this component takes priority over other sources of stealth.
+    /// If several sources grant stealth, it will override all other.
+    /// If several sources have priority, the first will be picked instead.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool Prioritized;
 
     // Goobstation - Start
     /// <summary>
     /// Remove stealth if an attack is made
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool RevealOnAttack = true;
 
     /// <summary>
     /// Remove stealth if an attack is made
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool RevealOnDamage = true;
 
     /// <summary>

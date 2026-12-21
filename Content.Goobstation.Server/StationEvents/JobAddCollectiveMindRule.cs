@@ -3,6 +3,7 @@
 using Content.Server.Chat.Managers;
 using Content.Server.Mind;
 using Content.Server.StationEvents.Events;
+using Content.Shared.StationEvents.Events;
 using Content.Shared.Chat;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Mind.Components;

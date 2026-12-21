@@ -33,9 +33,9 @@
   id: SlimeCubeWrapped
   description: Unwrap this to get a slime cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-    - id: SlimeCube
+  - type: SpawnTableOnUse # official replaced SpawnItemsOnUse on BaseWrappedCube with an entity table
+    table:
+      id: SlimeCube
   - type: Sprite
     state: wrapper
 
@@ -45,9 +45,9 @@
   id: SlimeCubeWrappedSyndie
   description: Unwrap this to get a slime cube.
   components:
-    - type: SpawnItemsOnUse
-      items:
-        - id: SlimeCube
+    - type: SpawnTableOnUse # official replaced SpawnItemsOnUse on BaseWrappedCube with an entity table
+      table:
+        id: SlimeCube
     - type: Sprite
       sprite: _Goobstation/Objects/Misc/syndiecubes.rsi
       state: wrapper

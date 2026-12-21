@@ -16,6 +16,7 @@ namespace Content.Client.Weapons.Ranged.Systems;
 
 public sealed partial class GunSystem
 {
+    [SubscribeLocalEvent]
     private void OnAmmoCounterCollect(Entity<AmmoCounterComponent> ent, ref ItemStatusCollectMessage args)
     {
         RefreshControl(ent);
@@ -31,7 +32,7 @@ public sealed partial class GunSystem
     /// <param name="component"></param>
     private void RefreshControl(Entity<AmmoCounterComponent> ent)
     {
-        ent.Comp.Control?.Dispose();
+        ent.Comp.Control?.Orphan();
         ent.Comp.Control = null;
 
         var ev = new AmmoCounterControlEvent();

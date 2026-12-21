@@ -74,12 +74,12 @@
     state: species
   - type: Organ
     onAdd:
-    - type: Stealth
+    - type: Stealth # GraveShift - StealthOnMove merged into Stealth data (official stealth refactor)
       enabledOnDeath: false
-      maxVisibility: 1.2
-    - type: StealthOnMove
-      passiveVisibilityRate: -0.25
-      movementVisibilityRate: 0.25
+      data:
+        maxVisibility: 1.2
+        passiveVisibilityRate: -0.25
+        movementVisibilityRate: 0.25
 
 - type: entity
   id: OrganDubiousGoliath

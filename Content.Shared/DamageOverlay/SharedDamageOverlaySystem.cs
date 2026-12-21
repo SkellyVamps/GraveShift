@@ -42,7 +42,6 @@ public abstract partial class SharedDamageOverlaySystem : EntitySystem
     protected void ClearOverlay(Entity<DamageOverlayComponent> entity)
     {
         entity.Comp.CurrentState = MobState.Alive;
-        entity.Comp.DeadLevel = 0f;
         entity.Comp.CritLevel = 0f;
         entity.Comp.PainLevel = 0f;
         entity.Comp.OxygenLevel = 0f;
@@ -51,7 +50,6 @@ public abstract partial class SharedDamageOverlaySystem : EntitySystem
         DirtyField(entity, entity.Comp, nameof(DamageOverlayComponent.PainLevel));
         DirtyField(entity, entity.Comp, nameof(DamageOverlayComponent.OxygenLevel));
         DirtyField(entity, entity.Comp, nameof(DamageOverlayComponent.CritLevel));
-        DirtyField(entity, entity.Comp, nameof(DamageOverlayComponent.DeadLevel));
     }
 
     // Goob - official's version uses InjurableComponent which this fork doesn't have.
@@ -110,7 +108,6 @@ public abstract partial class SharedDamageOverlaySystem : EntitySystem
                         entity.Comp.PainLevel = 0;
 
                     entity.Comp.CritLevel = 0;
-                    entity.Comp.DeadLevel = 0;
                     break;
                 }
                 case MobState.Critical:
@@ -122,7 +119,6 @@ public abstract partial class SharedDamageOverlaySystem : EntitySystem
 
                     entity.Comp.CritLevel = critLevel.Value.Float();
                     entity.Comp.PainLevel = 0;
-                    entity.Comp.DeadLevel = 0;
                     break;
                 }
                 case MobState.Dead:
@@ -144,7 +140,6 @@ public abstract partial class SharedDamageOverlaySystem : EntitySystem
                 case MobState.Alive:
                 {
                     entity.Comp.CritLevel = 0;
-                    entity.Comp.DeadLevel = 0;
 
                     if (consciousness.Consciousness <= 0 || consciousness.Consciousness >= consciousness.Cap)
                     {
@@ -174,7 +169,6 @@ public abstract partial class SharedDamageOverlaySystem : EntitySystem
                         .Float();
 
                     entity.Comp.PainLevel = 0;
-                    entity.Comp.DeadLevel = 0;
                     break;
                 }
                 case MobState.Dead:
@@ -190,7 +184,6 @@ public abstract partial class SharedDamageOverlaySystem : EntitySystem
         DirtyField(entity, entity.Comp, nameof(DamageOverlayComponent.PainLevel));
         DirtyField(entity, entity.Comp, nameof(DamageOverlayComponent.OxygenLevel));
         DirtyField(entity, entity.Comp, nameof(DamageOverlayComponent.CritLevel));
-        DirtyField(entity, entity.Comp, nameof(DamageOverlayComponent.DeadLevel));
     }
 
     protected virtual void EnsureOverlay(Entity<DamageOverlayComponent> entity) { }

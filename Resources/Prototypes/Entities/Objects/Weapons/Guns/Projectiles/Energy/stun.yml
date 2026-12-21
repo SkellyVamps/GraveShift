@@ -137,7 +137,7 @@
         Heat: 0
         Ion: 10 # DeltaV
     soundHit:
-      collection: WeakHit
+      path: /Audio/Weapons/Guns/Hits/disabler_sear.ogg
     forceSound: true
 
 - type: entity
@@ -179,7 +179,7 @@
         Heat: 0
         Ion: 5 # DeltaV
     soundHit:
-      collection: WeakHit
+      path: /Audio/Weapons/Guns/Hits/disabler_sear.ogg
     forceSound: true
 
 - type: entity
@@ -222,7 +222,7 @@
         Heat: 0
         Ion: 4 # DeltaV
     soundHit:
-      collection: WeakHit
+      path: /Audio/Weapons/Guns/Hits/disabler_sear.ogg
     forceSound: true
 
 - type: entity

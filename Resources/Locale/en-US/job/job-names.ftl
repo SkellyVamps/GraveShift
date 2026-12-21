@@ -158,3 +158,21 @@ JobStationEngineer = Station Engineer
 JobTechnicalAssistant = Technical Assistant
 JobVisitor = Visitor
 JobWarden = Warden
+
+job-name-centcommoff = CentComm Official
+
+job-name-boxer = Boxer
+
+job-name-zookeeper = Zookeeper
+
+job-name-ninja = Ninja
+
+job-name-syndicate-commander = Syndicate Commander
+
+job-name-syndicate-corpsman = Syndicate Corpsman
+
+job-name-syndicate-operative = Syndicate Operative
+
+job-name-pirate = Pirate
+
+job-name-wizard = Wizard

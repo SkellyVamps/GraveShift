@@ -66,7 +66,8 @@
     - CannotSuicide
     - VimPilot
   - type: StealTarget
-    stealGroup: AnimalIan
+    stealGroup:
+    - AnimalIan
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Dog
@@ -181,7 +182,8 @@
       amount: 2
     - id: MaterialHideCorgi
   - type: StealTarget
-    stealGroup: AnimalIan
+    stealGroup:
+    - AnimalIan
   - type: LanguageKnowledge # Einstein Engines - Languages
     speaks:
     - Dog
@@ -210,7 +212,8 @@
     - CannotSuicide
     - VimPilot
   - type: StealTarget
-    stealGroup: AnimalNamedCat
+    stealGroup:
+    - AnimalNamedCat
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Cat
@@ -242,7 +245,8 @@
     - CannotSuicide
     - VimPilot
   - type: StealTarget
-    stealGroup: AnimalNamedCat
+    stealGroup:
+    - AnimalNamedCat
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Cat
@@ -275,7 +279,8 @@
     - CannotSuicide
     - VimPilot
   - type: StealTarget
-    stealGroup: AnimalNamedCat
+    stealGroup:
+    - AnimalNamedCat
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Cat
@@ -359,7 +364,8 @@
     - CannotSuicide
     - VimPilot
   - type: StealTarget
-    stealGroup: AnimalNamedCat
+    stealGroup:
+    - AnimalNamedCat
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Cat
@@ -444,7 +450,8 @@
     - CannotSuicide
     - VimPilot
   - type: StealTarget
-    stealGroup: AnimalMcGriff
+    stealGroup:
+    - AnimalMcGriff
   - type: MessyDrinker
 
 - type: entity
@@ -548,7 +555,8 @@
     - CannotSuicide
     - VimPilot
   - type: StealTarget
-    stealGroup: AnimalWalter
+    stealGroup:
+    - AnimalWalter
   - type: Speech
     speechVerb: Canine
     speechSounds: Dog
@@ -576,7 +584,8 @@
     - CannotSuicide
     - VimPilot
   - type: StealTarget
-    stealGroup: AnimalMorty
+    stealGroup:
+    - AnimalMorty
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Hissing
@@ -710,7 +719,8 @@
     - CannotSuicide
     - VimPilot
   - type: StealTarget
-    stealGroup: AnimalRenault
+    stealGroup:
+    - AnimalRenault
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Fox
@@ -806,7 +816,7 @@
     predicted: true
 
 - type: entity
-  parent: [ BaseUniquePet, MobSpiderAnimated ]
+  parent: [ BaseUniquePet, MobSpiderBase ]
   id: MobSpiderShiva
   name: Shiva
   description: The first defender of the station.
@@ -871,7 +881,8 @@
     - DoorBumpOpener
     - FootstepSound
   - type: StealTarget
-    stealGroup: AnimalShiva
+    stealGroup:
+    - AnimalShiva
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Xeno
@@ -991,6 +1002,7 @@
     name: ghost-role-information-smile-name
     description: ghost-role-information-smile-description
     rules: ghost-role-information-sentientanimal-rules # Goobstation Sentient Animal PR
+    prob: 1
     raffle: null
   - type: Grammar
     attributes:
@@ -1085,7 +1097,8 @@
       gender: male
 #  - type: AlwaysRevolutionaryConvertible
   - type: StealTarget
-    stealGroup: AnimalTropico
+    stealGroup:
+    - AnimalTropico
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Crab
@@ -1109,3 +1122,9 @@
       gender: male
   - type: Loadout
     prototypes: [ MobPollyGear ]
+  - type: SentienceTarget
+    flavorKind: station-event-random-sentience-flavor-organic
+  - type: Tag
+    tags:
+    - CannotSuicide
+

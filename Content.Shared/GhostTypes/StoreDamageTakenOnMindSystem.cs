@@ -56,15 +56,6 @@ public sealed partial class StoreDamageTakenOnMindSystem : EntitySystem
 
         EnsureComp<LastBodyDamageComponent>(mindContainer.Mind.Value, out var storedDamage);
 
-        var protoDict = new Dictionary<ProtoId<DamageGroupPrototype>, FixedPoint2>();
-        foreach (var stringDict in damageable.DamagePerGroup)  // Translates the strings into ProtoId's before saving the Dictionary
-        {
-            if (!_proto.TryIndex(stringDict.Key, out DamageGroupPrototype? proto))
-                continue;
-            protoDict.TryAdd(proto, stringDict.Value);
-        }
-
-        storedDamage.DamagePerGroup = protoDict;
         storedDamage.Damage = damageable.Damage;
         Dirty(mindContainer.Mind.Value, storedDamage);
     }

@@ -22,7 +22,8 @@ public sealed class GasCanisterSignalSystem : EntitySystem
 
     private void OnSignalReceived(Entity<GasCanisterComponent> ent, ref SignalReceivedEvent args)
     {
-        var valve = args.Port switch
+        var port = args.Port.Id; // GraveShift: ports are prototype ids now, compare by id
+        var valve = port switch
         {
             "Open" => true,
             "Close" => false,

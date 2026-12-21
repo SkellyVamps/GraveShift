@@ -189,7 +189,7 @@
     count: 1
 
 - type: entity
-  parent: [SheetOtherBase, FoodBase]
+  parent: [ SheetOtherBase, FoodBase ]
   id: SheetUranium
   name: uranium
   suffix: Full
@@ -233,7 +233,7 @@
     count: 1
 
 - type: entity
-  parent: SheetOtherBase
+  parent: [ SheetOtherBase, FoodBase ]
   id: MaterialSheetMeat
   name: meat sheet
   suffix: Full
@@ -245,6 +245,7 @@
         map: [ "base" ]
     - type: Tag
       tags:
+      - Meat
       - Sheet
       - DroneUsable # Goobstation
     - type: Material
@@ -261,13 +262,17 @@
     - type: Item
       sprite: Objects/Materials/Sheets/meaterial.rsi
       heldPrefix: meat
+    - type: Edible
+      solution: composite
     - type: Solution
       solution:
         reagents:
-        - ReagentId: Protein
-          Quantity: 7
-        - ReagentId: Fat
+        - ReagentId: Blood
+          Quantity: 5
+        - ReagentId: UncookedAnimalProteins
           Quantity: 3
+        - ReagentId: Fat
+          Quantity: 2
 
 - type: entity
   parent: MaterialSheetMeat

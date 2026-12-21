@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Pinpointer; // NavMapSystem moved to Shared
 using Content.Shared.Eye.Blinding.Systems;
 using System.Linq;
 using Content.Goobstation.Common.Heretic;

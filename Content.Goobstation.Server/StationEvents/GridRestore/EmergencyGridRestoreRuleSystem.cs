@@ -1,8 +1,10 @@
+using Content.Shared.APC; // ApcComponent/ApcSystem moved to Shared
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Power.SMES;
 using Content.Server.Station.Components;
 using Content.Server.StationEvents.Events;
+using Content.Shared.StationEvents.Events;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
@@ -34,7 +36,7 @@ public sealed partial class EmergencyGridRestoreRuleSystem : StationEventSystem<
                 continue;
 
             if (!apc.MainBreakerEnabled)
-                _apc.ApcToggleBreaker(apcUid, apc);
+                _apc.ApcToggleBreaker((apcUid, apc));
 
             TopUp((apcUid, battery), component.ApcChargeFraction);
         }

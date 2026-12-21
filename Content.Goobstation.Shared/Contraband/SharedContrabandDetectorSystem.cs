@@ -202,10 +202,10 @@ public abstract partial class SharedContrabandDetectorSystem : EntitySystem
         List<ProtoId<DepartmentPrototype>> departments = new();
         if (_idCardSystem.TryFindIdCard(user, out var id))
         {
-            departments = id.Comp.JobDepartments;
-            if (id.Comp.LocalizedJobTitle is not null)
+            departments = id.Value.Comp.JobDepartments;
+            if (id.Value.Comp.LocalizedJobTitle is not null)
             {
-                job = id.Comp.LocalizedJobTitle;
+                job = id.Value.Comp.LocalizedJobTitle;
             }
         }
 

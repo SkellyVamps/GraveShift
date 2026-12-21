@@ -1,3 +1,4 @@
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using System.Linq;
 using Content.Goobstation.Common.Physics;
 using Content.Goobstation.Common.Religion;
@@ -76,7 +77,7 @@ public sealed class FireBlastSystem : SharedFireBlastSystem
 
         foreach (var (uid, flam) in result)
         {
-            _flammable.AdjustFireStacks(uid, origin.Comp.BonusFireStacks, flam, true, origin.Comp.FireProtectionPenetration);
+            _flammable.AdjustFireStacks((uid, flam), origin.Comp.BonusFireStacks, true, origin.Comp.FireProtectionPenetration);
 
             if (statusQuery.TryComp(uid, out var status))
                 _stun.KnockdownOrStun(uid, origin.Comp.BonusKnockdownTime, true);
@@ -168,7 +169,7 @@ public sealed class FireBlastSystem : SharedFireBlastSystem
         if (antimagic)
             return true;
 
-        _flammable.AdjustFireStacks(target, origin.Comp.FireStacks, flam, true, origin.Comp.FireProtectionPenetration);
+        _flammable.AdjustFireStacks((target, flam), origin.Comp.FireStacks, true, origin.Comp.FireProtectionPenetration);
 
         Dmg.TryChangeDamage(target,
             origin.Comp.FireBlastDamage * Body.GetVitalBodyPartRatio(target),
@@ -212,7 +213,7 @@ public sealed class FireBlastSystem : SharedFireBlastSystem
                 continue;
 
             if (flammableQuery.TryComp(ent.HitEntity, out var flam))
-                _flammable.AdjustFireStacks(ent.HitEntity, origin.Comp.CollisionFireStacks, flam, true, origin.Comp.FireProtectionPenetration);
+                _flammable.AdjustFireStacks((ent.HitEntity, flam), origin.Comp.CollisionFireStacks, true, origin.Comp.FireProtectionPenetration);
 
             if (!dmgQuery.TryComp(ent.HitEntity, out var dmg))
                 continue;

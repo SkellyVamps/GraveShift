@@ -1,6 +1,7 @@
 using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.CCVar;
+using Content.Shared.Cloning.Events;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Inventory;
@@ -312,4 +313,24 @@ public sealed partial class DamageChangedEvent : EntityEventArgs // Goob - made 
 
         InterruptsDoAfters = interruptsDoAfters && DamageIncreased;
     }
+}
+
+/// <summary>
+/// Event raised when an entity with <see cref="DamageableComponent" /> has taken some amount of damage.
+/// </summary>
+/// <param name="Damage">The amount of damage the entity is being subject to.</param>
+/// <param name="Origin">The originator of the damage</param>
+/// <param name="InterruptsDoAfters">If the damage being dealt will interrupt do-afters</param>
+[ByRefEvent]
+public readonly record struct DamageDealtEvent(DamageSpecifier Damage, EntityUid? Origin, bool InterruptsDoAfters)
+{
+    /// <summary>
+    /// A cached version of <see cref="DamageSpecifier.AnyPositive"/> for <see cref="Damage"/>.
+    /// </summary>
+    public readonly bool AnyPositive = Damage.AnyPositive();
+
+    /// <summary>
+    /// A cached value of <see cref="DamageSpecifier.GetTotal"/> for <see cref="Damage"/>.
+    /// </summary>
+    public readonly FixedPoint2 Total = Damage.GetTotal();
 }

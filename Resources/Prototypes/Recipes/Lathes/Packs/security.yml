@@ -97,6 +97,7 @@
   - EmptyDetonator
   #- ExplosivePayload # Goobstation
   - ShrapnelPayload # Goobstation
+  - GrenadeFrag
   - GrenadeBlast
   - GrenadeEMP
   - GrenadeFlash
@@ -126,8 +127,6 @@
   - MagazinePistolSubMachineGunUranium
   - MagazineRifleIncendiary
   - MagazineRifleUranium
-  - MagazineShotgunBeanbag
-  - MagazineShotgunIncendiary
   - SpeedLoaderMagnumIncendiary
   - SpeedLoaderMagnumUranium
 

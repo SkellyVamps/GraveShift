@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
 using Content.Goobstation.Common.Tools; // Goob (obviously)
 using Robust.Shared.Audio; // goob
 using Content.Shared.Administration.Logs;
@@ -276,6 +275,19 @@ public abstract partial class SharedToolSystem : EntitySystem
     public bool HasAllQualities(EntityUid uid, [ForbidLiteral] IEnumerable<ProtoId<ToolQualityPrototype>> qualities, ToolComponent? tool = null)
     {
         return Resolve(uid, ref tool, false) && tool.Qualities.IsSupersetOf(qualities);
+    }
+
+    /// <summary>
+    ///     Changes tool applying speed modifier.
+    /// </summary>
+    [PublicAPI]
+    public void ChangeSpeedModifier(Entity<ToolComponent?> tool, float toolSpeedModifier)
+    {
+        if (!Resolve(tool, ref tool.Comp))
+            return;
+
+        tool.Comp.SpeedModifier = toolSpeedModifier;
+        Dirty(tool);
     }
 
     private bool CanStartToolUse(EntityUid tool, EntityUid user, EntityUid? target, float fuel, IEnumerable<ProtoId<ToolQualityPrototype>> toolQualitiesNeeded, ToolComponent? toolComponent = null)

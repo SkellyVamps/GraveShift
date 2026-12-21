@@ -167,7 +167,7 @@ public sealed partial class ModPatientTransportSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnGetMetabolicMultiplier(Entity<ModInStasisComponent> ent, ref GetMetabolicMultiplierEvent args)
     {
-        args.Multiplier *= ent.Comp.Multiplier;
+        args.Multiply(ent.Comp.Multiplier);
     }
 
     [SubscribeLocalEvent]

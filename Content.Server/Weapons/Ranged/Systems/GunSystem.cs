@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using Content.Shared.Damage.Systems;
 using System.Numerics;
 using Content.Goobstation.Common.Projectiles;

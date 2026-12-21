@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using Content.Client.Message;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.Prototypes;
@@ -18,16 +19,20 @@ public sealed partial class BountyEntry : BoxContainer
 
     public Action? OnLabelButtonPressed;
     public Action? OnSkipButtonPressed;
+    public Action? OnClaimButtonPressed;
+    public Action<int>? OnStatusOptionSelected;
 
     public TimeSpan EndTime;
     public TimeSpan UntilNextSkip;
+    public TimeSpan UntilNextPrint;
 
-    public BountyEntry(CargoBountyData bounty, TimeSpan untilNextSkip)
+    public BountyEntry(CargoBountyData bounty, List<string> statuses, TimeSpan untilNextSkip, TimeSpan untilNextPrint)
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
 
         UntilNextSkip = untilNextSkip;
+        UntilNextPrint = untilNextPrint;
 
         if (!_prototype.Resolve<CargoBountyPrototype>(bounty.Bounty, out var bountyPrototype))
             return;
@@ -46,6 +51,33 @@ public sealed partial class BountyEntry : BoxContainer
 
         PrintButton.OnPressed += _ => OnLabelButtonPressed?.Invoke();
         SkipButton.OnPressed += _ => OnSkipButtonPressed?.Invoke();
+        ClaimButton.OnPressed += _ => OnClaimButtonPressed?.Invoke();
+
+        for (var i = 0; i < statuses.Count; i++)
+        {
+            BountyStatusSelector.AddItem(Loc.GetString("bounty-console-status", ("status", statuses[i])), i);
+        }
+
+        var bountyStatus = string.Empty;
+        if (statuses.Count > 0)
+        {
+            var bountyStatusIndex = statuses.IndexOf(bounty.Status);
+            // If invalid, resets to default
+            if (bountyStatusIndex == -1)
+                bountyStatusIndex = 0;
+
+            bountyStatus = statuses[bountyStatusIndex];
+            BountyStatusSelector.SelectId(bountyStatusIndex);
+            BountyStatusSelector.ToolTip = Loc.GetString("bounty-console-status-tooltip", ("status", bountyStatus));
+        }
+
+        BountyStatusSelector.OnItemSelected += args => OnStatusOptionSelected?.Invoke(args.Id);
+
+        var claimers = bounty.Claimants.Count == 0
+            ? Loc.GetString("bounty-console-claimed-by-none")
+            : string.Join(", ", bounty.Claimants.Select(e => e.Value));
+        ClaimedByLabel.SetMarkup(Loc.GetString("bounty-console-claimed-by-label", ("claimers", claimers)));
+        StatusLabel.SetMarkup(Loc.GetString("bounty-console-status-label", ("status", bountyStatus)));
     }
 
     private void UpdateSkipButton(float deltaSeconds)
@@ -62,9 +94,22 @@ public sealed partial class BountyEntry : BoxContainer
         SkipButton.Disabled = false;
     }
 
+    private void UpdatePrintButton(float deltaSeconds)
+    {
+        UntilNextPrint -= TimeSpan.FromSeconds(deltaSeconds);
+        if (UntilNextPrint > TimeSpan.Zero)
+        {
+            PrintButton.Disabled = true;
+            return;
+        }
+
+        PrintButton.Disabled = false;
+    }
+
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
         UpdateSkipButton(args.DeltaSeconds);
+        UpdatePrintButton(args.DeltaSeconds);
     }
 }

@@ -18,10 +18,11 @@ public sealed partial class StorageSystem : SharedStorageSystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<StorageComponent, BeforeExplodeEvent>(OnExploded);
+        // GraveShift - StorageFill is kept (official removed it in #46991, Goob prototypes still use it).
         SubscribeLocalEvent<StorageFillComponent, MapInitEvent>(OnStorageFillMapInit);
     }
 
+    [SubscribeLocalEvent]
     private void OnExploded(Entity<StorageComponent> ent, ref BeforeExplodeEvent args)
     {
         args.Contents.AddRange(ent.Comp.Container.ContainedEntities);

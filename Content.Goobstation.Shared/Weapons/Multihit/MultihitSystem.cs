@@ -65,7 +65,7 @@ public sealed partial class MultihitSystem : EntitySystem
             if (args.HitEntities.Count == 0)
                 return;
 
-            if (args.HitEntities[0] == args.User)
+            if (args.HitEntities.First() == args.User)
                 return;
         }
 
@@ -158,7 +158,7 @@ public sealed partial class MultihitSystem : EntitySystem
                             !TryComp(weapon, out ActiveMultihitComponent? activeMultihit))
                             return;
 
-                        var target = args.HitEntities[0];
+                        var target = args.HitEntities.First();
 
                         if (TerminatingOrDeleted(args.User)
                         || TerminatingOrDeleted(target)

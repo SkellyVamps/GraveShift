@@ -1,3 +1,4 @@
+using Content.Shared.Pinpointer; // NavMapSystem moved to Shared
 using Content.Goobstation.Server.Antag;
 using Content.Goobstation.Shared.Gangwars.Components;
 using Content.Goobstation.Shared.Gangwars.Events;

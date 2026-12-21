@@ -1,3 +1,4 @@
+using Robust.Shared.Utility;
 using System.Linq;
 using Content.Shared.Chemistry;
 using Content.Shared.Damage.Components;
@@ -9,7 +10,6 @@ using Robust.Shared.Configuration;
 using Robust.Shared.GameStates;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 
 namespace Content.Shared.Damage.Systems;
 
@@ -81,6 +81,14 @@ public sealed partial class DamageableSystem : EntitySystem
             {
                 _appearance.RemoveData(ent, DamageVisualizerKeys.Displacement);
             }
+        }
+
+        // GraveShift: official's general "took damage" event, raised from Goob's damage model so
+        // official systems that listen for it keep working.
+        if (damageDelta != null)
+        {
+            var dealt = new DamageDealtEvent(damageDelta, origin, interruptsDoAfters);
+            RaiseLocalEvent(ent, ref dealt);
         }
 
         // TODO DAMAGE

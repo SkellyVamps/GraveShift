@@ -11,7 +11,6 @@
     - sprite: Structures/Specific/anomaly.rsi
       state: anom1
   - type: EntityTableSpawner # Goobstation: adding individual anomaly weights
-    #chance: 1
     table: !type:NestedSelector
       tableId: RandomAnomalyTable
     offset: 0.15 # not to put it higher. The anomaly sychnronizer looks for anomalies within this radius, and if the radius is higher, the anomaly can be attracted from a neighboring tile.
@@ -26,7 +25,8 @@
     - id: AnomalyFlesh
     - id: AnomalyBluespace
     - id: AnomalyIce
-    - id: RandomRockAnomalySpawner
+    - !type:NestedSelector
+      tableId: RandomRockAnomalyTable
     - id: AnomalyLiquid
     - id: AnomalyFlora
     - id: AnomalyShadow # Goobstation - Make shadow anom rarer
@@ -34,7 +34,11 @@
     - id: AnomalyTech
     - id: AnomalySanta
       weight: 1.4 #  Make more common in december # Goobmas from 0.4
-    - id: RandomAnomalyInjectorSpawner # formerly rareChance 0.3, 30% chance of spawning. keep similar
+      conditions:
+      - !type:HolidayCondition
+        holiday: FestiveSeason
+    - !type:NestedSelector # formerly rareChance 0.3, 30% chance of spawning. keep similar
+      tableId: RandomAnomalyInjectorTable
       weight: 3.97 # (1/12*3.97)-(0.4/13) is very close to 30%
 
 - type: entity
@@ -47,16 +51,21 @@
     - state: red
     - sprite: Structures/Specific/anomaly.rsi
       state: anom6
-  - type: RandomSpawner
-    prototypes:
-    - AnomalyRockIron
-    - AnomalyRockCoal
-    - AnomalyRockSilver
-    - AnomalyRockGold
-    - AnomalyRockQuartz
-    - AnomalyRockUranium
-    chance: 1
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: RandomRockAnomalyTable
     offset: 0.15
+
+- type: entityTable
+  id: RandomRockAnomalyTable
+  table: !type:GroupSelector
+    children:
+    - id: AnomalyRockIron
+    - id: AnomalyRockCoal
+    - id: AnomalyRockSilver
+    - id: AnomalyRockGold
+    - id: AnomalyRockQuartz
+    - id: AnomalyRockUranium
 
 - type: entity
   id: RandomAnomalyInjectorSpawner
@@ -86,5 +95,8 @@
     - id: AnomalyTrapGravity
     - id: AnomalyTrapTech
     - id: AnomalyTrapRock
-    - id: AnomalyTrapSanta # Make more common in December
+    - id: AnomalyTrapSanta # Goob weight; official: only during the festive season
       weight: .4
+      conditions:
+      - !type:HolidayCondition
+        holiday: FestiveSeason

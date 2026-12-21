@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.DeviceLinking.Components;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Goobstation.Shared.Silicon.Bots;
@@ -14,7 +15,7 @@ namespace Content.Goobstation.Server.NPC.HTN.PrimitiveTasks.Operators.Specific;
 public sealed partial class FindLinkedMachineOperator : HTNOperator
 {
     [Dependency] private IEntityManager _entManager = default!;
-    private PathfindingSystem _pathfinding = default!;
+    [Dependency] private PathfindingSystem _pathfinding = default!;
 
     [DataField] public string RangeKey = NPCBlackboard.FillbotPickupRange;
 
@@ -29,12 +30,6 @@ public sealed partial class FindLinkedMachineOperator : HTNOperator
     /// </summary>
     [DataField(required: true)]
     public string TargetMoveKey = string.Empty;
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-        _pathfinding = sysManager.GetEntitySystem<PathfindingSystem>();
-    }
 
     public override async Task<(bool Valid, Dictionary<string, object>? Effects)> Plan(NPCBlackboard blackboard,
         CancellationToken cancelToken)

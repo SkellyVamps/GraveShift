@@ -32448,7 +32448,6 @@ entities:
       parent: 31
     - type: FaxMachine
       name: Medical
-      destinationAddress: Medical
   - uid: 1264
     components:
     - type: Transform
@@ -32463,7 +32462,6 @@ entities:
       parent: 31
     - type: FaxMachine
       name: Science
-      destinationAddress: Science
   - uid: 8323
     components:
     - type: Transform
@@ -32478,7 +32476,6 @@ entities:
       parent: 31
     - type: FaxMachine
       name: Cargo
-      destinationAddress: Cargo
   - uid: 9687
     components:
     - type: Transform
@@ -32493,7 +32490,6 @@ entities:
       parent: 31
     - type: FaxMachine
       name: Bridge
-      destinationAddress: Bridge
 - proto: FaxMachineCaptain
   entities:
   - uid: 9686

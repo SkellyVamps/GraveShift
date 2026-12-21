@@ -6,6 +6,9 @@ using Robust.Client.UserInterface;
 
 namespace Content.Client.CartridgeLoader.Cartridges;
 
+/// <summary>
+/// A UI fragment for the crew manifest PDA app.
+/// </summary>
 public sealed partial class CrewManifestUi : UIFragment
 {
     private CrewManifestUiFragment? _fragment;
@@ -17,7 +20,7 @@ public sealed partial class CrewManifestUi : UIFragment
 
     public override void Setup(BoundUserInterface userInterface, EntityUid? fragmentOwner)
     {
-        _fragment = new CrewManifestUiFragment();
+        _fragment = userInterface.CreateDisposableControl<CrewManifestUiFragment>();
     }
 
     public override void UpdateState(BoundUserInterfaceState state)

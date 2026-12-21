@@ -132,8 +132,7 @@
   id: shadows
   clauseWeight: -25
   addedComponents:
-  - type: Stealth
-  - type: StealthOnMove
+  - type: Stealth # GraveShift - StealthOnMove merged into Stealth data (official stealth refactor)
 
 - type: clause
   id: humanity

@@ -1,7 +1,8 @@
+using Content.Shared.DeviceLinking.Systems;
+using Content.Shared.DeviceLinking.Components;
 using System.Numerics;
 using Content.Server._Mono.FireControl;
 using Content.Server._Mono.SpaceArtillery.Components;
-using Content.Server.DeviceLinking.Systems;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Weapons.Ranged.Systems;

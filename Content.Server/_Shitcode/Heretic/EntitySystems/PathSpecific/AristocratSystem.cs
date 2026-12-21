@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using Content.Shared.Wall;
 using Content.Server._Goobstation.Heretic.EntitySystems.PathSpecific;
 using Content.Server.Atmos.EntitySystems;
@@ -521,7 +522,7 @@ public sealed class AristocratSystem : EntitySystem
         foreach (var (uid, flam) in fires)
         {
             if (flam.OnFire)
-                _flammable.Extinguish(uid, flam);
+                _flammable.TryExtinguish((uid, flam));
         }
 
         ExtinguishFiresTiles(ent);

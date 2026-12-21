@@ -7,7 +7,7 @@ using Content.Shared.Stealth.Components;
 namespace Content.Goobstation.Shared.Hastur.Systems;
 public sealed partial class HasturVeilSystem : EntitySystem
 {
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
@@ -25,8 +25,7 @@ public sealed partial class HasturVeilSystem : EntitySystem
 
         if (!ent.Comp.IsActive)
         {
-            var stealth = EnsureComp<StealthComponent>(ent.Owner);
-            _stealth.SetVisibility(ent.Owner, 0f, stealth);
+            _stealth.EnsureStaticStealth(ent.Owner, 0f);
 
             _popup.PopupPredicted(
                 Loc.GetString("hastur-hide1", ("user", ent.Owner)),

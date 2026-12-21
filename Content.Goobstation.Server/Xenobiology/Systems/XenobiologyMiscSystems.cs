@@ -3,7 +3,7 @@
 using Content.Goobstation.Server.EntityEffects;
 using Content.Goobstation.Shared.EntityEffects;
 using Content.Shared.Atmos.Components;
-using Content.Server.Atmos.EntitySystems;
+using Content.Shared.Atmos.EntitySystems;
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
 using Content.Server.Fluids.EntitySystems;
@@ -37,7 +37,7 @@ public sealed class XenobiologyMiscSystems : EntitySystem
         foreach (var entity in lookupSys.GetEntitiesInRange(uid, args.Range))
         {
             if (EntityManager.TryGetComponent(entity, out FlammableComponent? flammable))
-                flamSys.Extinguish(entity, flammable);
+                flamSys.TryExtinguish((entity, flammable));
         }
     }
 
@@ -61,7 +61,7 @@ public sealed class XenobiologyMiscSystems : EntitySystem
         foreach (var entity in lookupSys.GetEntitiesInRange(uid, args.Radius))
         {
             if (EntityManager.TryGetComponent(entity, out FlammableComponent? flammable))
-                flamSys.AdjustFireStacks(entity, args.FireStacks, flammable, true);
+                flamSys.AdjustFireStacks((entity, flammable), args.FireStacks, true);
         }
     }
 

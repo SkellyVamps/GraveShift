@@ -48,6 +48,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
     [Dependency] private AlertsSystem _alertsSystem = default!;
     [Dependency] private MobStateSystem _mobStateSystem = default!;
     [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private HealthSeveritySystem _severity = default!;
 
     private float _bloodlossMultiplier = 4f; // Goobstation
 
@@ -283,7 +284,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnDamageChanged(Entity<BloodstreamComponent> ent, ref DamageChangedEvent args)
+    private void OnDamageChanged(Entity<BloodstreamComponent> ent, ref DamageChangedEvent args) // Goob: DamageChangedEvent (Goob damage system, no DamageDealtEvent)
     {
         // The incoming state from the server raises a DamageChangedEvent as well.
         // But the changes to the bloodstream have also been dirtied,
@@ -292,9 +293,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
             return;
 
         if (args.DamageDelta is null || !args.DamageIncreased)
-        {
             return;
-        }
 
         // TODO probably cache this or something. humans get hurt a lot
         if (!ProtoMan.Resolve(ent.Comp.DamageBleedModifiers, out var modifiers))
@@ -650,7 +649,9 @@ public sealed partial class BloodstreamSystem : EntitySystem
             _alertsSystem.ClearAlert(ent.Owner, ent.Comp.BleedingAlert);
         else
         {
-            var severity = (short)Math.Clamp(Math.Round(ent.Comp.BleedAmount, MidpointRounding.ToZero), 0, 10);
+            var severity = (short)(_severity.GetBleedSeverity(ent.Owner,
+                _alertsSystem.GetSeverityRange(ent.Comp.BleedingAlert))
+                + _alertsSystem.GetMinSeverity(ent.Comp.BleedingAlert));
             _alertsSystem.ShowAlert(ent.Owner, ent.Comp.BleedingAlert, severity);
         }
 

@@ -1,3 +1,4 @@
+using Content.Shared.Pinpointer; // NavMapSystem moved to Shared
 using Content.Server.Pinpointer;
 using Content.Server.Radio.EntitySystems;
 using Content.Goobstation.Shared.JanitorCallButton;

@@ -1,3 +1,4 @@
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using System.Linq;
 using Content.Goobstation.Common.AlmanacBlade;
 using Content.Goobstation.Shared.AlmanacBlade;
@@ -151,7 +152,7 @@ public sealed partial class AlmanacBladeSystem : SharedAlmanacBladeSystem
             foreach (var hit in args.HitEntities)
             {
                 if (TryComp<FlammableComponent>(hit, out var flammable))
-                    _flammable.AdjustFireStacks(hit, ent.Comp.FireStacks, flammable, ignite: true);
+                    _flammable.AdjustFireStacks((hit, flammable), ent.Comp.FireStacks, ignite: true);
             }
         }
 

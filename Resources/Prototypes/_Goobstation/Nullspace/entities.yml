@@ -155,9 +155,13 @@
   - type: Sprite
     sprite: Structures/Walls/solid.rsi
     drawdepth: Walls
-  - type: IconSmooth
+  - type: IconSmooth # GraveShift - IconSmooth 2.0: solid.rsi now uses official's wall0-13 set, same setup as WallSolid
     key: walls
-    base: solid
+    states:
+    - !type:CardinalCornerSpriteSmoothing
+      mask: [ walls ]
+      altMask: [ walls-material, walls-marble, walls-exo, walls-shuttle, walls-plastitanium, windows, windows-reinf, windows-tinted, windows-plasma, windows-plasma-reinf, windows-uranium, windows-uranium-reinf, windows-exo, windows-shuttle, windows-plastitanium, windows-regal, grilles, doors ]
+      base: wall
   - type: Occluder
   - type: Physics
     bodyType: Static

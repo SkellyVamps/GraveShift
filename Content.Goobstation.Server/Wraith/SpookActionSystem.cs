@@ -1,3 +1,5 @@
+using Content.Shared.APC; // ApcComponent/ApcSystem moved to Shared
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using Content.Shared.Ghost.Components;
 using Content.Goobstation.Shared.Wraith.Components;
 using Content.Goobstation.Shared.Wraith.Events;
@@ -140,8 +142,8 @@ public sealed partial class SpookActionSystem : EntitySystem
                 if (!_flammable.TryGetComponent(target, out var fl) || _humanoidAppearanceQuery.HasComp(target))
                     continue;
 
-                fl.FireStacks += ent.Comp.FireStack.Next(_random);
-                _flammableSystem.Ignite(target, entity, fl);
+                _flammableSystem.AdjustFireStacks((target, fl), ent.Comp.FireStack.Next(_random));
+                _flammableSystem.Ignite((target, fl), entity);
             }
 
             lightBrokenCounter++;

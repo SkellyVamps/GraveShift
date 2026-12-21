@@ -265,9 +265,9 @@ public abstract partial class SharedVirtualItemSystem : EntitySystem
         // Goob edit start
         // Never delete immediately while applying server state (e.g. PVS detach), the client would really delete a networked entity.
         if (queueDel || _timing.ApplyingState)
-            PredictedQueueDel(item.Owner);
+            QueueDel(item.Owner);
         else
-            PredictedDel(item.Owner);
+            Del(item.Owner);
         // Goob edit end
     }
 }

@@ -27,10 +27,17 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/sniper.ogg
+      params:
+        variation: 0.075
+        volume: 3
   - type: BallisticAmmoProvider
     autoCycle: false # Goobstation
     capacity: 10
     proto: CartridgeLightRifle
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+      params:
+        variation: 0.075
     whitelist:
       tags:
       - CartridgeLightRifle
@@ -144,6 +151,16 @@
     inHandsMaxFillLevels: 1
     equippedFillBaseName: -fill-
     equippedMaxFillLevels: 1
+  - type: Gun
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mosin.ogg
+      params:
+        variation: 0.075
+  - type: BallisticAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/batrifle_cock.ogg
+      params:
+        variation: 0.075
   - type: MeleeWeapon
     wideAnimationRotation: -135
     animationRotation: -135 # WWDP
@@ -199,6 +216,8 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/sniper.ogg
+      params:
+        variation: 0.075
     resetOnHandSelected: false # Goobstation - quickscope pro
   #- type: BallisticAmmoProvider - Goobstation - Magazine Sniper
   #  whitelist:
@@ -240,6 +259,10 @@
   - type: UseDelay
     delay: 8 #it's a musket
   - type: BallisticAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/MagOut/revolver_magout.ogg
+      params:
+        variation: 0.075
     whitelist:
       tags:
       - CartridgeAntiMateriel
@@ -280,6 +303,10 @@
   - type: UseDelay
     delay: 8 #it's a flintlock
   - type: BallisticAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/MagOut/revolver_magout.ogg
+      params:
+        variation: 0.075
     whitelist:
       tags:
         - CartridgeMagnum # changed from Anti-material rifle rounds because it's a flintlock pistol not a Hristov

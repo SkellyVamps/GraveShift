@@ -70,6 +70,25 @@
   - type: ChangeTemperatureOnCollide
     heat: 20000 # Lavaland Change
 
+# Goobstation - moved from the deleted Projectiles/projectiles.yml
+- type: entity
+  name: icewing watcher bolt
+  id: WatcherBoltIcewing
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Reflective
+    reflective:
+    - Energy
+  - type: Projectile
+    #   soundHit:  Waiting on serv3
+    impactEffect: BulletImpactEffectDisabler
+    damage:
+      types:
+        Cold: 15 # goob - matches magmawings in terms of damage
+  - type: ChangeTemperatureOnCollide
+    heat: -30000 # Lavaland Change
+
 - type: entity
   parent: BaseBullet
   id: BasiliskRay

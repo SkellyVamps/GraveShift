@@ -17,7 +17,6 @@ public sealed partial class ShuttleComponent : Component
     /// <summary>
     /// Thrust gets multiplied by this value if it's for braking.
     /// </summary>
-    [DataField]
     public const float BrakeCoefficient = 1.5f;
 
     /// <summary>
@@ -26,7 +25,6 @@ public sealed partial class ShuttleComponent : Component
     [DataField]
     public float BaseMaxLinearVelocity = 60f;
 
-    [DataField]
     public const float MaxAngularVelocity = 4f;
 
     /// <summary>
@@ -82,6 +80,25 @@ public sealed partial class ShuttleComponent : Component
     public TimeSpan? FTLCooldownOverride = null;
 
     /// <summary>
+    /// If true, the shuttle wont damage other grids during collisions
+    /// </summary>
+    [DataField]
+    public bool Harmless = false;
+
+    /// <summary>
+    /// If true, the shuttle is immune to grid collisions
+    /// </summary>
+    [DataField]
+    public bool Invulnerable = false;
+
+
+    /// <summary>
+    /// On grid collisions (even those rendered harmless by Harmless/Invulnerable), past certain speeds, entities will be pushed by the deceleration's strength. Higher is stronger, 0f makes shoves never happen.
+    /// </summary>
+    [DataField]
+    public float CollisionShoveFactor = 1f;
+
+    /// <summary>
     /// Frontier
     /// Contains info about BodyModifiers for all Dampening modes.
     /// </summary>
@@ -94,4 +111,3 @@ public sealed partial class ShuttleComponent : Component
         [InertiaDampeningMode.None] = 0.25f, // Normally unobtainable
     };
 }
-

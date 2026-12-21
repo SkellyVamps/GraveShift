@@ -60,10 +60,10 @@
       children:
       - !type:NestedSelector
         tableId: XenoArtifactEffectsDefaultTable
-        weight: 54
+        weight: 53
       - !type:NestedSelector
         tableId: XenoArtifactEffectsHandheldOnlyTable
-        weight: 2
+        weight: 3
 
 - type: entity
   id: DummyArtifactItem

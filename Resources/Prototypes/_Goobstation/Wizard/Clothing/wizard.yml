@@ -357,18 +357,18 @@
 
 # Blue
 - type: entity
-  parent: [ClothingHeadHatWizardBaseArmor, ClothingHeadHatWizard, ClothingHeadHatWizardBase]
+  parent: [ClothingHeadHatWizardBaseArmor, ClothingHeadHatWizardBlue, ClothingHeadHatWizardBase]
   id: ClothingHeadHatWizardReal
   name: wizard hat
 
 - type: entity
-  parent: [ClothingOuterWizardBaseArmor, ClothingOuterWizard, ClothingOuterWizardBase]
+  parent: [ClothingOuterWizardBaseArmor, ClothingOuterWizardBlue, ClothingOuterWizardBase]
   id: ClothingOuterWizardReal
   name: wizard robes
 
 # Red
 - type: entity
-  parent: [ClothingHeadHatWizardBaseArmor, ClothingHeadHatRedwizard, ClothingHeadHatWizardBase]
+  parent: [ClothingHeadHatWizardBaseArmor, ClothingHeadHatWizardRed, ClothingHeadHatWizardBase]
   id: ClothingHeadHatRedwizardReal
   name: red wizard hat
 
@@ -379,7 +379,7 @@
 
 # Violet
 - type: entity
-  parent: [ClothingHeadHatWizardBaseArmor, ClothingHeadHatVioletwizard, ClothingHeadHatWizardBase]
+  parent: [ClothingHeadHatWizardBaseArmor, ClothingHeadHatWizardViolet, ClothingHeadHatWizardBase]
   id: ClothingHeadHatVioletwizardReal
   name: violet wizard hat
 

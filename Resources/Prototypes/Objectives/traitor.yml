@@ -20,7 +20,7 @@
     icon:
       sprite: Objects/Misc/folders.rsi
       state: folder-colormap
-  - type: MultipleTraitorsRequirement
+  - type: MultipleTraitorsRequirement # Goobstation - official's MultipleAntagsRequirement needs the excluded antag rewrite
 
 - type: entity
   abstract: true

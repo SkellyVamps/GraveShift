@@ -1,4 +1,4 @@
-﻿## Survivor
+## Survivor
 
 roles-antag-survivor-name = Survivor
 # It's a Halo reference
@@ -48,3 +48,7 @@ objective-issuer-swf = [color=turquoise]The Space Wizards Federation[/color]
 #wizard-round-end-name = wizard
 
 ## TODO: Wizard Apprentice (Coming sometime post-wizard release)
+
+roles-antag-wizard-objective = Use your mastery of the arcane to sow chaos and discord.
+
+wizard-round-end-name = wizard

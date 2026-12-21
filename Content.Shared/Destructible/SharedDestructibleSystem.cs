@@ -15,7 +15,7 @@ public abstract partial class SharedDestructibleSystem : EntitySystem // Trauma 
         var eventArgs = new DestructionEventArgs();
         RaiseLocalEvent(owner, eventArgs);
 
-        PredictedQueueDel(owner);
+        QueueDel(owner);
         return true;
     }
 

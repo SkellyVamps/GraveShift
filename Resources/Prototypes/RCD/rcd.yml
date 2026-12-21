@@ -1,10 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Operations
 - type: rcd
-  id: Invalid   # Hidden prototype - do not add to RCDs
-  mode: Invalid
-
-- type: rcd
   id: Deconstruct
   name: rcd-component-deconstruct
   category: Main

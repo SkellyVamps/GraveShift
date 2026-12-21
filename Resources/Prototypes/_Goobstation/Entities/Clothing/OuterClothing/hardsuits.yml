@@ -148,11 +148,7 @@
     tags:
     - Hardsuit
     - WhitelistChameleon
-  - type: ClothingGrantComponent
-    component:
-    - type: StealthOnMove
-      passiveVisibilityRate: -0.5
-      movementVisibilityRate: 0.6
+  # GraveShift - the suit's StealthOnMove rates moved onto the Stealth data granted by its helmet (official stealth refactor)
   - type: ModifyDelayedKnockdown # Goobstation
     delayDelta: 3
     knockdownTimeDelta: -3

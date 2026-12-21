@@ -95,10 +95,21 @@
     bloodReferenceSolution:
       reagents:
       - ReagentId: Blood
-        Quantity: 150
+        Quantity: 300
   - type: MobPrice
     price: 150
   - type: FloatingVisuals
   - type: CombatPower # Goobstation
     factor: 0.5 # As dangerous as half a crew-member
   - type: Grabbable # Goobstation
+
+- type: entity
+  abstract: true
+  parent: [ SolutionFood, SolutionTiny ]
+  id: SolutionVermin
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 15

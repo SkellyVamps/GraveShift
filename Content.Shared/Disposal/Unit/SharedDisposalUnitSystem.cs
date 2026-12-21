@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.DeviceLinking.Components;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Climbing.Systems;
 using Content.Shared.Containers;
 using Content.Shared.Database;
 using Content.Shared.DeviceLinking; // Goobstation
+using Content.Shared.DeviceLinking.Systems; // Goobstation
 using Content.Shared.Disposal.Components;
 using Content.Shared.Disposal.Holder;
 using Content.Shared.Disposal.Tube;
@@ -59,8 +61,8 @@ public abstract partial class SharedDisposalUnitSystem : EntitySystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private INetManager _net = default!;
-    [Dependency] private SharedDeviceLinkSystem _device = default!; // Goobstation
-    [Dependency] private SharedPowerStateSystem _powerState = default!;
+    [Dependency] private DeviceLinkSystem _device = default!; // Goobstation
+    [Dependency] private PowerStateSystem _powerState = default!;
 
     public static readonly ProtoId<SourcePortPrototype> ReadyPort = "DisposalReady"; // Goobstation
 

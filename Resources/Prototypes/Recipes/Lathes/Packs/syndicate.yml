@@ -7,9 +7,10 @@
   - MagazinePistolCaselessRifle
   - MagazineBoxAntiMateriel
   # GraveShift - official's shotgun magazines on the emagged autolathe (your choice, 2026-12-20).
-  # Official's uranium and tranquilizer magazines join when their recipes arrive in a later month.
   - MagazineShotgun
   - MagazineShotgunBeanbag
   - MagazineShotgunEmpty
   - MagazineShotgunIncendiary
   - MagazineShotgunSlug
+  - MagazineShotgunUranium
+  - MagazineShotgunTranquilizer

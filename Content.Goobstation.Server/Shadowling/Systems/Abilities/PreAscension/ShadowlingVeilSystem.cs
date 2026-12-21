@@ -22,6 +22,7 @@ public sealed partial class ShadowlingVeilSystem : EntitySystem
     [Dependency] private PoweredLightSystem _light = default!;
     [Dependency] private SharedHandheldLightSystem _handheld = default!;
     [Dependency] private UnpoweredFlashlightSystem _unpowered = default!;
+    [Dependency] private ExpendableLightSystem _expendable = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private TagSystem _tag = default!;
 
@@ -91,8 +92,7 @@ public sealed partial class ShadowlingVeilSystem : EntitySystem
         if (_expendableLightQuery.TryComp(uid, out var expendableLight)
             && !_tag.HasTag(uid, component.TorchTag))
         {
-            expendableLight.CurrentState = ExpendableLightState.Fading;
-            expendableLight.StateExpiryTime = 0;
+            _expendable.ForceBurnOut((uid, expendableLight));
             return;
         }
 

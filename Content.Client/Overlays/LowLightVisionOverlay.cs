@@ -67,8 +67,5 @@ public sealed partial class LowLightVisionOverlay : Overlay
 
         var drawingColor = isSpace ? OverlayColor : LightingColor;
         handle.DrawRect(args.WorldBounds, drawingColor);
-
-        if (isSpace)
-            handle.UseShader(null);
     }
 }

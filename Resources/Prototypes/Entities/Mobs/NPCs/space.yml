@@ -44,7 +44,7 @@
     bloodReferenceSolution:
       reagents:
       - ReagentId: Cryoxadone
-        Quantity: 300
+        Quantity: 600
   - type: CombatMode
   - type: Temperature
   - type: TemperatureDamage
@@ -248,7 +248,7 @@
     bloodReferenceSolution:
       reagents:
       - ReagentId: Cryoxadone
-        Quantity: 250
+        Quantity: 500
   - type: Fixtures
     fixtures:
       fix1:
@@ -372,7 +372,7 @@
     bloodReferenceSolution:
       reagents:
       - ReagentId: Cryoxadone
-        Quantity: 200
+        Quantity: 400
   - type: Fixtures
     fixtures:
       fix1:
@@ -445,16 +445,15 @@
   description: A sheep... in space!
   components:
   - type: Sprite
+    sprite: Mobs/Animals/spacesheep.rsi
     drawdepth: Mobs
     layers:
     - state: space_sheep_bare
       map: [ "enum.DamageStateVisualLayers.Base" ]
       visible: true
-      sprite: Mobs/Animals/sheep.rsi
     - state: space_sheep_wool_glowmask
       map: [ "wooly" ]
       visible: true
-      sprite: Mobs/Animals/sheep.rsi
   - type: GenericVisualizer
     visuals:
       enum.ShearableVisuals.Shearable:
@@ -485,7 +484,7 @@
   - type: DamageStateVisuals
     states:
       Alive:
-        Base: space_sheep_harvested
+        Base: space_sheep_bare
       Critical:
         Base: space_sheep_dead
       Dead:
@@ -654,7 +653,7 @@
     bloodReferenceSolution:
       reagents:
       - ReagentId: Cryoxadone
-        Quantity: 30
+        Quantity: 60
   - type: CanEscapeInventory
   - type: MobPrice
     price: 50

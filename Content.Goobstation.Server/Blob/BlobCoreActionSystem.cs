@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -273,8 +274,8 @@ public sealed partial class BlobCoreActionSystem : SharedBlobCoreActionSystem
             {
                 if (TryComp<FlammableComponent>(target, out var flammable))
                 {
-                    flammable.FireStacks += 2;
-                    _flammable.Ignite(target, from, flammable);
+                    _flammable.AdjustFireStacks((target, flammable), 2);
+                    _flammable.Ignite((target, flammable), from.Owner);
                 }
 
                 break;

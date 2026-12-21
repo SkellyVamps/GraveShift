@@ -133,6 +133,7 @@
   - type: PointLight
     radius: 2
     color: "#2cb2e8"
+    castShadows: false
 
 - type: entity
   id: PottedPlant10
@@ -249,7 +250,8 @@
   - type: Sprite
     state: plant-25
   - type: StealTarget
-    stealGroup: PlantRD
+    stealGroup:
+    - PlantRD
 
 - type: entity
   id: PottedPlant26

@@ -374,15 +374,18 @@ public sealed partial class MechSystem : SharedMechSystem
         return true;
     }
 
-    public void InsertBattery(EntityUid uid, EntityUid toInsert, MechComponent? component = null, BatteryComponent? battery = null)
+    // GraveShift - returns whether the battery was inserted, official's BuildMech (#46930) needs to know.
+    public bool InsertBattery(EntityUid uid, EntityUid toInsert, MechComponent? component = null, BatteryComponent? battery = null)
     {
         if (!Resolve(uid, ref component, false))
-            return;
+            return false;
 
         if (!Resolve(toInsert, ref battery, false))
-            return;
+            return false;
 
-        _container.Insert(toInsert, component.BatterySlot);
+        if (!_container.Insert(toInsert, component.BatterySlot))
+            return false;
+
         component.Energy = _battery.GetCharge((toInsert, battery));
         component.MaxEnergy = battery.MaxCharge;
 
@@ -390,6 +393,7 @@ public sealed partial class MechSystem : SharedMechSystem
 
         Dirty(uid, component);
         UpdateUserInterface(uid, component);
+        return true;
     }
 
     public void RemoveBattery(EntityUid uid, MechComponent? component = null)

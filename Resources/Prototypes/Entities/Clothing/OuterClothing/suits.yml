@@ -233,14 +233,15 @@
   - type: ToggleClothing
     action: ActionTogglePhaseCloak
     disableOnUnequip: true
-  - type: ComponentToggler
-    parent: true
-    components:
-    - type: Stealth
+  - type: TogglableStealth
+  - type: Stealth
+    enabled: false
+    innate: false # We grant the stealth to the ninja, not the suit.
+    prioritized: true
+    thermalsImmune: true # Goobstation
+    data:
+      # Goobstation - movement based cloak (was Stealth + StealthOnMove through ComponentToggler)
       maxVisibility: 0.1
-      hadOutline: true
-      thermalsImmune: true # Goobstation
-    - type: StealthOnMove
       invisibilityPenalty: 3
       maxInvisibilityPenalty: 1.6
       passiveVisibilityRate: -1 # cloak very fast
@@ -248,12 +249,13 @@
   - type: PowerCellDraw
     drawRate: 3.6 # 100 seconds on the default cell # Goob edit
   - type: ToggleCellDraw
-  # throwing star ability
-  - type: ItemCreator
-    action: ActionCreateThrowingStar
-    charge: 14.4
-    spawnedPrototype: ThrowingStarNinja
-    noPowerPopup: ninja-no-power
+  # throwing star & nanocuff ability
+  - type: ActionGrant
+    actions:
+    - ActionCreateThrowingStar
+    - ActionCreateNanostraps
+  - type: ItemActionGrant
+    activeIfWorn: true
   # core ninja suit stuff
   - type: NinjaSuit
   - type: EmpResistance

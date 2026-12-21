@@ -112,6 +112,9 @@ public sealed partial class VendingMachineSystem : SharedVendingMachineSystem
         args.Price += price;
     }
 
+    /// <remarks>
+    /// NOTE: Repairing only raises DamageChangedEvent, not DamageDealt.
+    /// </remarks>
     [SubscribeLocalEvent]
     private void OnDamageChanged(Entity<VendingMachineComponent> entity, ref DamageChangedEvent args)
     {
@@ -161,7 +164,7 @@ public sealed partial class VendingMachineSystem : SharedVendingMachineSystem
 
             if (ProtoMan.TryIndex(vendingInventory, out VendingMachineInventoryPrototype? inventoryPrototype))
             {
-                foreach (var (item, amount) in inventoryPrototype.StartingInventory)
+                foreach (var (item, amount) in inventoryPrototype.EnumerateInventory(InventoryType.Regular))
                 {
                     if (ProtoMan.TryIndex(item, out EntityPrototype? prototype))
                         total += _pricing.GetEstimatedPrice(prototype) * amount;

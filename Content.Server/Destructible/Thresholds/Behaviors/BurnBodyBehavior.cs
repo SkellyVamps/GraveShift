@@ -1,13 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Body.Part; // Shitmed Change
-using Content.Shared.Body.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
-using Content.Shared.IdentityManagement;
 using Content.Server.Body.Systems;
 
 namespace Content.Server.Destructible.Thresholds.Behaviors;
@@ -28,13 +26,7 @@ public sealed partial class BurnBodyBehavior : IThresholdBehavior
         var inventorySystem = system.EntityManager.System<InventorySystem>();
         var sharedPopupSystem = system.EntityManager.System<SharedPopupSystem>();
 
-        if (system.EntityManager.TryGetComponent<InventoryComponent>(bodyId, out var comp))
-        {
-            foreach (var item in inventorySystem.GetHandOrInventoryEntities(bodyId))
-            {
-                transformSystem.DropNextTo(item, bodyId);
-            }
-        }
+        inventorySystem.TryUnequipAllAndThrow(bodyId, throwItems: true);
 
         // <Woundmed> BurnBodyBehavior is likely on a BodyPart, need to handle that properly
         if (system.EntityManager.TryGetComponent(bodyId, out BodyPartComponent? partComp)

@@ -60,7 +60,7 @@
         factor: 4
 
 - type: entity
-  parent: [DrinkVisualsAllFilled, DrinkBottlePlasticSmallBaseFull]
+  parent: [DrinkVisualsAllFilled, DrinkBottlePlasticSmall] # official renamed DrinkBottlePlasticSmallBaseFull (#46790)
   id: DrinkMilkBottleFull
   name: milk bottle
   description: How do plasmamen even drink this?

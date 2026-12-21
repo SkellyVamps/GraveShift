@@ -469,7 +469,7 @@
       - RCD
       - RCDAmmo
       - Welder
-      - TrayScanner
+      - TRayScanner
       - GasAnalyzer
   - type: ItemMapper
     sprite: &BeltOverlay Clothing/Belt/belt_overlay.rsi

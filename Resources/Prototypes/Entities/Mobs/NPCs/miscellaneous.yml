@@ -115,7 +115,7 @@
       Flammable: [ Touch ]
       Extinguish: [ Touch ]
     reactions:
-    - reagents: [ Water ]
+    - reagents: [ Water, Holywater ]
       methods: [ Touch ]
       effects:
       - !type:EvenHealthChange
@@ -155,10 +155,6 @@
   - type: HTN
     rootTask:
       task: KillerTomatoCompound
-  - type: NPCImprintingOnSpawnBehaviour
-    whitelist:
-      components:
-      - HumanoidAppearance
   - type: Sprite
     sprite: Mobs/Demons/tomatokiller.rsi
     noRot: true
@@ -169,7 +165,7 @@
     bloodReferenceSolution:
       reagents:
       - ReagentId: JuiceTomato
-        Quantity: 50
+        Quantity: 100
   - type: DamageStateVisuals
     states:
       Alive:

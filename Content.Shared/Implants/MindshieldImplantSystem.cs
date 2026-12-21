@@ -39,7 +39,7 @@ public sealed partial class MindshieldImplantSystem : EntitySystem
             // GraveShift - official behaviour (chosen over Goob's broken implant): the implant is destroyed
             // and the head revolutionary keeps the ability to convert.
             _popup.PopupEntity(Loc.GetString("head-rev-break-mindshield"), uid);
-            PredictedQueueDel(args.Implant);
+            QueueDel(args.Implant);
             return;
         }
 

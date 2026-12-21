@@ -14,9 +14,10 @@ using Content.Shared.Overlays;
 using Content.Shared.PDA;
 using Content.Shared.Sandbox;
 using Robust.Server.Console;
-using Robust.Shared.Placement;
 using Robust.Server.Player;
+using Robust.Shared.Analyzers;
 using Robust.Shared.Enums;
+using Robust.Shared.Placement;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
@@ -58,10 +59,9 @@ namespace Content.Server.Sandbox
             SubscribeLocalEvent<GameRunLevelChangedEvent>(GameTickerOnOnRunLevelChanged);
 
             _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
-
-            SubscribeLocalEvent<PlacementRequestAttemptEvent>(OnPlacementAttempt);
         }
 
+        [SubscribeLocalEvent]
         private void OnPlacementAttempt(ref PlacementRequestAttemptEvent args)
         {
             if (IsSandboxEnabled || _conGroupController.CanAdminPlace(args.Session))

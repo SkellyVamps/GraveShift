@@ -31,7 +31,7 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Nutrition.AnimalHusbandry;
 using Content.Shared.Nutrition.Components;
-using Content.Shared.RatKing;
+using Content.Shared.RatKing.Components;
 using Robust.Server.Audio;
 using Content.Goobstation.Shared.Religion;
 using Content.Server.GameTicking.Rules;

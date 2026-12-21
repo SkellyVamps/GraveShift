@@ -12,7 +12,7 @@ using Robust.Shared.Map.Components;
 namespace Content.Server.Anomaly.Effects;
 
 /// <summary>
-/// This handles <see cref="GasProducerAnomalyComponent"/> and the events from <seealso cref="AnomalySystem"/>
+/// This handles <see cref="GasProducerAnomalyComponent"/> and the events from <seealso cref="ServerAnomalySystem"/>
 /// </summary>
 public sealed partial class GasProducerAnomalySystem : EntitySystem
 {

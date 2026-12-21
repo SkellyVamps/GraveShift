@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Cargo.Prototypes;
+using Content.Shared.Radio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using System.Text;
@@ -84,16 +85,28 @@ namespace Content.Shared.Cargo
         public string? Approver;
 
         /// <summary>
+        /// The entity assigned to deliver this order instead of the ATS (e.g. a cargo telepad).
+        /// </summary>
+        [ViewVariables]
+        public NetEntity? AssignedEntity { get; set; }
+
+        /// <summary>
         /// Which account to deduct funds from when ordering.
         /// </summary>
         [DataField]
         public ProtoId<CargoAccountPrototype> Account;
 
         /// <summary>
+        /// Channel used for announcing transactions.
+        /// </summary>
+        [DataField]
+        public ProtoId<RadioChannelPrototype>? RadioChannel;
+
+        /// <summary>
         /// Constructor.
         /// </summary>
         // GoobStation - (cooldown parameter) cooldown on Cargo Orders (specifically gamba)
-        public CargoOrderData(int orderId, string productId, string productName, int price, int amount, string requester, string reason, ProtoId<CargoAccountPrototype> account, int cooldown)
+        public CargoOrderData(int orderId, string productId, string productName, int price, int amount, string requester, string reason, ProtoId<CargoAccountPrototype> account, int cooldown, ProtoId<RadioChannelPrototype>? radioChannel = null)
         {
             OrderId = orderId;
             ProductId = productId;
@@ -105,6 +118,7 @@ namespace Content.Shared.Cargo
             Account = account;
             // GoobStation - (cooldown assignment) cooldown on Cargo Orders (specifically gamba)
             Cooldown = cooldown;
+            RadioChannel = radioChannel;
         }
 
         /// <summary>

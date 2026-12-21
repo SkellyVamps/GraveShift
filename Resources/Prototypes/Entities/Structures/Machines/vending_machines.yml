@@ -11,6 +11,7 @@
   - type: ActionGrant
     actions:
     - ActionVendingThrow
+    - ActionOpenVendingMachineInterface
   - type: StationAiWhitelist
   - type: AmbientOnPowered
   - type: AmbientSound
@@ -61,6 +62,7 @@
     interfaces:
       enum.VendingMachineUiKey.Key:
         type: VendingMachineKeypadBoundUserInterface # Goob
+        requireInputValidation: false
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: WiresPanel
@@ -85,10 +87,12 @@
   - type: IntrinsicRadioTransmitter
     channels:
     - Binary
+    - Service
   - type: ActiveRadio
     channels:
     - Binary
     - Common
+    - Service
   - type: IntellicardableMind # Goobstation - intellicard on more AIs
   - type: DoAfter
   - type: Electrified
@@ -124,6 +128,9 @@
     understands:
     - TauCetiBasic
     - RobotTalk
+  - type: Input
+    context: "human"
+  - type: Examiner
 
 - type: entity
   id: VendingMachine
@@ -1680,6 +1687,14 @@
     - Salvage
 
 - type: entity
+  parent: VendingMachineSalvage
+  id: VendingMachineSalvageCargo
+  suffix: Cargo Access
+  components:
+  - type: AccessReader
+    access: [["Salvage"], ["Cargo"]]
+
+- type: entity
   parent: VendingMachine
   id: VendingMachineDonut
   name: Monkin' Donuts
@@ -2377,6 +2392,14 @@
     - Chemicals
     - Chemist
   - type: AmbientMusicMarkerMedical
+
+- type: entity
+  parent: VendingMachineChemicals
+  id: VendingMachineChemicalsMed
+  suffix: Medical Access
+  components:
+  - type: AccessReader
+    access: [["Chemistry"], ["Medical"]]
 
 - type: entity
   parent: VendingMachineChemicals

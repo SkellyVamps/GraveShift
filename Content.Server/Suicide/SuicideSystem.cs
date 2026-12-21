@@ -36,14 +36,6 @@ public sealed partial class SuicideSystem : SharedSuicideSystem
 
     private static readonly ProtoId<TagPrototype> CannotSuicideTag = "CannotSuicide";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<MobStateComponent, SuicideEvent>(OnSuicide);
-        SubscribeLocalEvent<MindContainerComponent, SuicideGhostEvent>(OnSuicideGhost);
-    }
-
     /// <summary>
     /// Calling this function will attempt to kill the user by suiciding on objects in the surrounding area
     /// or by applying a lethal amount of damage to the user with the default method.
@@ -94,6 +86,7 @@ public sealed partial class SuicideSystem : SharedSuicideSystem
     /// Event subscription created to handle the ghosting aspect relating to suicides
     /// Mainly useful when you can raise an event in Shared and can't call Suicide() directly
     /// </summary>
+    [SubscribeLocalEvent]
     private void OnSuicideGhost(Entity<MindContainerComponent> victim, ref SuicideGhostEvent args)
     {
         if (args.Handled)
@@ -115,10 +108,10 @@ public sealed partial class SuicideSystem : SharedSuicideSystem
             args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnSuicide(Entity<MobStateComponent> victim, ref SuicideEvent args)
     {
-        // Ported from space-wizards/space-station-14#46906: one handler so the environment/held-item
-        // suicide always runs before the default damage, regardless of engine event ordering.
+        // Previously we subbed to damageable but it always required mobstate anyway and this removes the ordered event bug too.
         OnEnvironmentalSuicide(victim, ref args);
 
         if (!args.Handled && TryComp<DamageableComponent>(victim, out var damageable))

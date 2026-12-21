@@ -190,7 +190,7 @@
       - Welder
       - PowerCell
       - Geiger
-      - TrayScanner
+      - TRayScanner
       - GasAnalyzer
   - type: Construction
     node: "utility tools panel"

@@ -14,7 +14,7 @@ using Robust.Shared.Random;
 namespace Content.Server.Anomaly.Effects;
 
 /// <summary>
-/// This handles <see cref="ProjectileAnomalyComponent"/> and the events from <seealso cref="AnomalySystem"/>
+/// This handles <see cref="ProjectileAnomalyComponent"/> and the events from <seealso cref="ServerAnomalySystem"/>
 /// </summary>
 public sealed partial class ProjectileAnomalySystem : EntitySystem
 {

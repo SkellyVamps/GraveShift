@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Pinpointer; // NavMapSystem moved to Shared
 using Content.Server.DoAfter;
 using Content.Server.Pinpointer;
 using Content.Server.Radio.EntitySystems;

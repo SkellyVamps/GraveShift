@@ -22,6 +22,10 @@
       - id: Paper
       - id: PaperOffice
     - !type:GroupSelector
+      rolls: 0, 2
+      children:
+      - id: Envelope
+    - !type:GroupSelector
       prob: .3
       rolls: !type:ConstantNumberSelector
         value: 2
@@ -101,7 +105,7 @@
 - type: entity
   name: filing cabinet
   parent: BaseFilingCabinet
-  id: filingCabinet
+  id: FilingCabinet
   components:
   - type: Sprite
     state: filingcabinet
@@ -110,12 +114,12 @@
     - state: filingcabinet-open
       map: ["openLayer"]
   - type: Construction
-    node: filingCabinet
+    node: FilingCabinet
 
 - type: entity
   name: tall cabinet
   parent: BaseFilingCabinet
-  id: filingCabinetTall
+  id: FilingCabinetTall
   components:
   - type: Sprite
     state: tallcabinet
@@ -129,7 +133,7 @@
 - type: entity
   name: chest drawer
   parent: BaseFilingCabinet
-  id: filingCabinetDrawer
+  id: FilingCabinetDrawer
   description: A small drawer for all your filing needs, Now with wheels!
   components:
   - type: Sprite
@@ -164,13 +168,13 @@
         tableId: FilingCabinetFillTable
 
 - type: entity
-  parent: [BaseBureaucraticStorageFill, filingCabinet]
-  id: filingCabinetRandom
+  parent: [BaseBureaucraticStorageFill, FilingCabinet]
+  id: FilingCabinetRandom
 
 - type: entity
-  parent: [BaseBureaucraticStorageFill, filingCabinetTall]
-  id: filingCabinetTallRandom
+  parent: [BaseBureaucraticStorageFill, FilingCabinetTall]
+  id: FilingCabinetTallRandom
 
 - type: entity
-  parent: [BaseBureaucraticStorageFill, filingCabinetDrawer]
-  id: filingCabinetDrawerRandom
+  parent: [BaseBureaucraticStorageFill, FilingCabinetDrawer]
+  id: FilingCabinetDrawerRandom

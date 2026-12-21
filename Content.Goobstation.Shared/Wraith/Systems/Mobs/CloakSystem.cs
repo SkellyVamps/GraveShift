@@ -8,7 +8,7 @@ using Robust.Shared.Timing;
 namespace Content.Goobstation.Shared.Wraith.Systems.Mobs;
 public sealed partial class CloakSystem : EntitySystem
 {
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     public override void Initialize()
@@ -41,8 +41,7 @@ public sealed partial class CloakSystem : EntitySystem
 
     private void OnCloak(Entity<CloakComponent> ent, ref CloakEvent args)
     {
-        var stealth = EnsureComp<StealthComponent>(ent.Owner);
-        _stealth.SetVisibility(ent.Owner, 0.3f, stealth);
+        _stealth.EnsureStaticStealth(ent.Owner, 0.3f);
 
         _popup.PopupClient(Loc.GetString("wraith-voidhound-cloak-slip"), ent.Owner, ent.Owner);
         ent.Comp.IsActive = true;

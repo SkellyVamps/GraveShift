@@ -30,8 +30,7 @@
         layer:
         - AirlockLayer
   - type: IconSmooth
-    key: walls
-    mode: NoSprite
+    key: doors # GraveShift - IconSmooth refactor: doors use the doors key, NoSprite mode is gone
   - type: Door
     canPry: false
     crushDamage:

@@ -62,5 +62,5 @@
   job: CentralCommandOfficial
   hasMindShield: true
   equipment:
-    neck: ClothingNeckScarfStripedCentcom
     mask: ClothingMaskGasCentcom
+    neck: ClothingNeckScarfStripedCentcom

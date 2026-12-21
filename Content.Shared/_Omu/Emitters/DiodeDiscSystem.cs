@@ -3,6 +3,7 @@ using Content.Shared.Interaction;
 using Robust.Shared.Network;
 using Content.Shared._DV.Construction;
 using Content.Shared.Singularity.Components;
+using Content.Shared.Singularity.EntitySystems;
 
 namespace Content.Shared._Omu.DiodeDisc;
 
@@ -10,6 +11,7 @@ public sealed class DiodeDiscSystem : EntitySystem
 {
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private readonly SharedEmitterSystem _emitter = default!;
 
     public override void Initialize()
     {
@@ -51,9 +53,7 @@ public sealed class DiodeDiscSystem : EntitySystem
         EntityManager.AddComponents(target, ent.Comp.ComponentsToAdd);
         PredictedQueueDel(ent);
 
-        if (!TryComp<EmitterComponent>(target, out var blaster))
-            return;
-
-        blaster.BoltType = ent.Comp.NewBolt;
+        // GraveShift: official moved the emitter's bolt onto its ammo provider.
+        _emitter.SetBoltType(target, ent.Comp.NewBolt);
     }
 }

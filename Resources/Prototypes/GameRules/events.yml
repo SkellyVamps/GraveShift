@@ -26,6 +26,7 @@
     - id: SnakeSpawn
     - id: SpiderClownSpawn
     - id: SpiderSpawn
+    - id: VendorMalfunction
     - id: VentClog
     - id: TidemindDevelop # Goobstation - Tidemind
     - id: MothroachSpawn # DeltaV
@@ -105,6 +106,16 @@
     delay:
       min:  10
       max:  20
+
+- type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: BaseStationEventVeryShortDelay
+  components:
+  - type: GameRule
+    delay:
+      min:  5
+      max:  10
 
 - type: entity
   id: BaseStationEventShortDelay
@@ -188,8 +199,8 @@
     cost: 10
 
 - type: entity
-  id: BreakerFlip
   parent: BaseGameRule
+  id: BreakerFlip
   components:
   - type: StationEvent
     weight: 7
@@ -198,19 +209,18 @@
     chaos: # Goobstation
       Power: 30
     eventType: Maintenance # Goobstation
+    startAudio:
+      path: /Audio/Announcements/announce.ogg
   # Goobstation
   - type: GameRule
     chaosScore: 60
   - type: BreakerFlipRule
-    blacklist:
-      components:
-        - ProtectedGrid
   - type: DynamicRuleCost
     cost: 10
 
 - type: entity
-  id: BureaucraticError
   parent: BaseGameRule
+  id: BureaucraticError
   components:
   - type: StationEvent
     startAnnouncement: station-event-bureaucratic-error-announcement
@@ -350,6 +360,7 @@
     - TerrorObjective
     - MassArrestObjective
     - NinjaSurviveObjective
+    - NinjaKillLimitObjective
   - type: AntagSelection
     agentName: ninja-round-end-agent-name
     definitions:
@@ -604,6 +615,20 @@
     doorToggleChancePerSecond: 0.001
   - type: DynamicRuleCost
     cost: 10
+
+- type: entity
+  parent: BaseStationEventVeryShortDelay
+  id: VendorMalfunction
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-vendor-malfunction-announcement
+    startAudio:
+      path: /Audio/Announcements/announce.ogg
+    weight: 5
+    duration: 1
+  - type: VendorMalfunctionRule
+  - type: DynamicRuleCost
+    cost: 5
 
 - type: entity
   id: VentClog

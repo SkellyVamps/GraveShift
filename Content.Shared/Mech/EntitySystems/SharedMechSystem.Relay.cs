@@ -33,8 +33,4 @@ public abstract partial class SharedMechSystem
     }
 }
 
-[ByRefEvent]
-public record struct MechPilotRelayedEvent<TEvent>(TEvent Args)
-{
-    public TEvent Args = Args;
-}
+// GraveShift: MechPilotRelayedEvent<TEvent> now lives in Content.Shared/Mech/MechEvents.cs (official moved it there).

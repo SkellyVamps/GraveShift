@@ -1,5 +1,7 @@
+using Content.Shared.Containers.ItemSlots.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
+using Content.Shared.UserInterface;
 
 namespace Content.Shared.Containers.ItemSlots;
 
@@ -61,6 +63,17 @@ public sealed partial class ItemSlotsSystem
         // Lavaland Change: the insertion logic below was moved to the public TryInsertWithConditions method
         // (ItemSlotsSystem.Goob.cs) so that slots with an insert delay can use a do-after.
         args.Handled = TryInsertWithConditions(ent, args.User, args.Used);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnActivatableUIRequiresItemSlot(Entity<ActivatableUIRequiresFilledItemSlotComponent> ent, ref ActivatableUIOpenAttemptEvent args)
+    {
+        if (HasItemInAnySlot(ent.Owner))
+            return;
+
+        args.Cancel();
+        if (!args.Silent)
+            _popupSystem.PopupEntity(Loc.GetString("no-item-slots-filled"), ent, args.User);
     }
 
     [SubscribeLocalEvent]

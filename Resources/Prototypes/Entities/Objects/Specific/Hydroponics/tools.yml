@@ -8,6 +8,7 @@
   components:
   - type: Tag
     tags:
+    - BotanyTool
     - Hoe
     - BotanyHoe # GraveShift: tag kept alongside official's BotanyHoe component; Goob heretic rituals and the botany augment panel still match on it
   - type: Sprite
@@ -37,6 +38,7 @@
   components:
   - type: Tag
     tags:
+    - BotanyTool
     - HydroponicsToolClippers # Einstein Engines
   - type: Sprite
     sprite: Objects/Tools/Hydroponics/clippers.rsi
@@ -79,6 +81,9 @@
   - type: Tool
     qualities:
     - Slicing
+  - type: Tag
+    tags:
+    - BotanyTool
   - type: Sprite
     sprite: Objects/Tools/Hydroponics/scythe.rsi
     state: icon
@@ -113,6 +118,7 @@
   - type: Tag
     tags:
     - BotanyHatchet
+    - BotanyTool
   - type: Sprite
     sprite: Objects/Tools/Hydroponics/hatchet.rsi
     state: icon
@@ -146,6 +152,7 @@
   - type: Tag
     tags:
     - BotanyShovel
+    - BotanyTool
   - type: Sprite
     sprite: Objects/Tools/Hydroponics/spade.rsi
     state: icon

@@ -39,7 +39,6 @@
   - MagazineBoxShotgunIncendiaryHighCaliber # Goobstation
   # - MagazineLightRifleIncendiary # Goobstation - remove light rifle
   - SpeedLoaderMagnumIncendiary
-  - MagazineShotgunIncendiary
   - MagazineBoxPistolIncendiary
   - MagazineBoxMagnumIncendiary
   # - MagazineBoxLightRifleIncendiary # Goobstation - remove light rifle
@@ -81,7 +80,6 @@
   tier: 1
   cost: 5000
   recipeUnlocks:
-  - MagazineShotgunBeanbag
   - BoxShellTranquilizer
   - BoxBeanbag
   - MagazineBoxShotgunBeanbagHighCaliber # Goobstation
@@ -242,6 +240,7 @@
   - MagazineGrenadeEmpty
   - GrenadeFlash
   - GrenadeBlast
+  - GrenadeFrag
   - ShuttleGunSvalinnMachineGunCircuitboard
   - ShuttleGunPerforatorCircuitboard
   - ShuttleGunFriendshipCircuitboard

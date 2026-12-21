@@ -152,7 +152,7 @@ public sealed partial class AmberAlertSystem : EntitySystem
             return false;
         }
 
-        var tags = _accessReader.FindAccessTags(idCard);
+        var tags = _accessReader.FindAccessTags(idCard.Value.Owner);
         var isCommandHead = amber.InitiatorAccess.Any(tags.Contains);
         var isCommand = isCommandHead || tags.Contains(amber.CommandAccess);
 
@@ -165,15 +165,15 @@ public sealed partial class AmberAlertSystem : EntitySystem
                 return false;
             }
 
-            amber.PendingCard = idCard.Owner;
+            amber.PendingCard = idCard.Value.Owner;
             amber.PendingExpiry = _timing.CurTime + amber.PendingTimeout;
             _popup.PopupEntity(Loc.GetString("alert-level-amber-first-swipe"), console, user, PopupType.Medium);
-            AnnounceAuthorization(amber, console, idCard.Comp.FullName, "alert-level-amber-authorized-initiated-announcement");
+            AnnounceAuthorization(amber, console, idCard.Value.Comp.FullName, "alert-level-amber-authorized-initiated-announcement");
             return false;
         }
 
         // Second authorization must be a different ID card
-        if (amber.PendingCard == idCard.Owner)
+        if (amber.PendingCard == idCard.Value.Owner)
         {
             _popup.PopupEntity(Loc.GetString("alert-level-amber-same-id"), console, user, PopupType.MediumCaution);
             return false;
@@ -189,7 +189,7 @@ public sealed partial class AmberAlertSystem : EntitySystem
         amber.PendingCard = null;
         amber.PendingExpiry = null;
 
-        AnnounceAuthorization(amber, console, idCard.Comp.FullName, "alert-level-amber-authorized-announcement");
+        AnnounceAuthorization(amber, console, idCard.Value.Comp.FullName, "alert-level-amber-authorized-announcement");
 
         return true;
     }

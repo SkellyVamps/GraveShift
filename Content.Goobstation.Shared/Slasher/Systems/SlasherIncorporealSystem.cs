@@ -53,7 +53,7 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private TagSystem _tags = default!;
     [Dependency] private SharedEyeSystem _eye = default!;
@@ -240,8 +240,8 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
 
         // don't wanna let people see them obviously.
         EnsureTrackedComp<StealthComponent>(uid, ent);
-        var stealth = EnsureComp<StealthComponent>(uid);
-        _stealth.SetVisibility(uid, stealth.MinVisibility, stealth);
+        var stealth = _stealth.EnsureStaticStealth(uid);
+        _stealth.SetVisibility(uid, stealth.Data.MinVisibility, stealth);
         _stealth.SetThermalsImmune(uid, true, stealth);
 
         _actions.SetEnabled(ent.Comp.IncorporealizeActionEnt, false);

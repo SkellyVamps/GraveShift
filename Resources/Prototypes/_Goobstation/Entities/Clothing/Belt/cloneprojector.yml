@@ -148,7 +148,7 @@
   - type: Clothing
     sprite: _Goobstation/Clothing/Belt/geminiprojector.rsi
   - type: StealTarget
-    stealGroup: ClothingBeltGeminiHoloProjector
+    stealGroup: [ ClothingBeltGeminiHoloProjector ]
   - type: CloneProjector
     clonedItemBlacklist:
       components:

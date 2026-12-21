@@ -8,8 +8,8 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Mech/mecha.rsi
-        state: ripleymkii
+      - sprite: Objects/Specific/Mech/Mechs/ripleymkii.rsi
+        state: base
   - type: ConditionalSpawner
     prototypes:
       - MechRipley2Battery
@@ -23,8 +23,8 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Mech/mecha.rsi
-        state: honker
+      - sprite: Objects/Specific/Mech/Mechs/honker.rsi
+        state: base
   - type: ConditionalSpawner
     prototypes:
       - MechHonkerFilled
@@ -37,8 +37,8 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Mech/mecha.rsi
-        state: clarke
+      - sprite: Objects/Specific/Mech/Mechs/clarke.rsi
+        state: base
   - type: ConditionalSpawner
     prototypes:
       - MechClarkeBattery
@@ -51,8 +51,8 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Mech/mecha.rsi
-        state: gygax
+      - sprite: Objects/Specific/Mech/Mechs/gygax.rsi
+        state: base
   - type: ConditionalSpawner
     prototypes:
       - MechGygaxBattery
@@ -65,8 +65,8 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Mech/mecha.rsi
-        state: durand
+      - sprite: Objects/Specific/Mech/Mechs/durand.rsi
+        state: base
   - type: ConditionalSpawner
     prototypes:
       - MechDurandBattery
@@ -79,8 +79,8 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Mech/mecha.rsi
-        state: marauder
+      - sprite: Objects/Specific/Mech/Mechs/marauder.rsi
+        state: base
   - type: ConditionalSpawner
     prototypes:
       - MechMarauderBattery
@@ -94,8 +94,8 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Mech/mecha.rsi
-        state: marauder
+      - sprite: Objects/Specific/Mech/Mechs/marauder.rsi
+        state: base
   - type: ConditionalSpawner
     prototypes:
       - MechMarauderFilled
@@ -108,8 +108,8 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Mech/mecha.rsi
-        state: seraph
+      - sprite: Objects/Specific/Mech/Mechs/seraph.rsi
+        state: base
   - type: ConditionalSpawner
     prototypes:
       - MechSeraphBattery
@@ -123,8 +123,8 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Mech/mecha.rsi
-        state: seraph
+      - sprite: Objects/Specific/Mech/Mechs/seraph.rsi
+        state: base
   - type: ConditionalSpawner
     prototypes:
       - MechSeraphFilled
@@ -137,8 +137,8 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Mech/mecha.rsi
-        state: darkgygax
+      - sprite: Objects/Specific/Mech/Mechs/darkgygax.rsi
+        state: base
   - type: ConditionalSpawner
     prototypes:
       - MechGygaxSyndieBattery
@@ -152,8 +152,8 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Mech/mecha.rsi
-        state: darkgygax
+      - sprite: Objects/Specific/Mech/Mechs/darkgygax.rsi
+        state: base
   - type: ConditionalSpawner
     prototypes:
       - MechGygaxSyndieFilled
@@ -166,8 +166,8 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Mech/mecha.rsi
-        state: mauler
+      - sprite: Objects/Specific/Mech/Mechs/mauler.rsi
+        state: base
   - type: ConditionalSpawner
     prototypes:
       - MechMaulerSyndieBattery
@@ -181,8 +181,8 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Mech/mecha.rsi
-        state: mauler
+      - sprite: Objects/Specific/Mech/Mechs/mauler.rsi
+        state: base
   - type: ConditionalSpawner
     prototypes:
       - MechMaulerSyndieFilled

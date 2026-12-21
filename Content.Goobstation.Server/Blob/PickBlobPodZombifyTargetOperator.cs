@@ -14,11 +14,11 @@ namespace Content.Goobstation.Server.Blob;
 public sealed partial class PickBlobPodZombifyTargetOperator : HTNOperator
 {
     [Dependency] private IEntityManager _entManager = default!;
-    private NpcFactionSystem _factions = default!;
-    private MobStateSystem _mobSystem = default!;
+    [Dependency] private NpcFactionSystem _factions = default!;
+    [Dependency] private MobStateSystem _mobSystem = default!;
 
-    private EntityLookupSystem _lookup = default!;
-    private PathfindingSystem _pathfinding = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private PathfindingSystem _pathfinding = default!;
 
     [DataField("rangeKey", required: true)]
     public string RangeKey = string.Empty;
@@ -34,15 +34,6 @@ public sealed partial class PickBlobPodZombifyTargetOperator : HTNOperator
     /// </summary>
     [DataField("pathfindKey")]
     public string PathfindKey = NPCBlackboard.PathfindKey;
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-        _lookup = sysManager.GetEntitySystem<EntityLookupSystem>();
-        _pathfinding = sysManager.GetEntitySystem<PathfindingSystem>();
-        _mobSystem = sysManager.GetEntitySystem<MobStateSystem>();
-        _factions = sysManager.GetEntitySystem<NpcFactionSystem>();
-    }
 
     public override async Task<(bool Valid, Dictionary<string, object>? Effects)> Plan(NPCBlackboard blackboard,
         CancellationToken cancelToken)

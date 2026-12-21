@@ -1,3 +1,4 @@
+using Content.Shared.Pinpointer; // NavMapSystem moved to Shared
 using Content.Shared.Antag;
 using Content.Server.Antag;
 using Content.Server.Audio;

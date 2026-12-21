@@ -127,7 +127,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
         if (!Exists(performer) || !Exists(target))
             return null;
 
-        if (TryComp<StealthComponent>(performer, out var stealth) && stealth.Enabled)
+        if (HasComp<InStealthComponent>(performer)) // GraveShift - official stealth refactor: a cloaked entity carries InStealthComponent
             return null;
 
         var type = ev.Type;

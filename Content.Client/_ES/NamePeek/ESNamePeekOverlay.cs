@@ -45,7 +45,7 @@ public sealed class ESNamePeekOverlay : Overlay
     private readonly LightLevelSystem _lightLevel;
     private readonly SharedTransformSystem _transform;
     private readonly SpriteSystem _sprite;
-    private readonly SharedStealthSystem _stealth;
+    private readonly StealthSystem _stealth;
     private readonly StationAiSystem _stationAi;
     private readonly StatusEffectsSystem _statusEffects; // GraveShift
     private readonly ShaderInstance _shader;
@@ -64,7 +64,7 @@ public sealed class ESNamePeekOverlay : Overlay
         _lightLevel = _entityManager.System<LightLevelSystem>();
         _transform = _entityManager.System<SharedTransformSystem>();
         _sprite = _entityManager.System<SpriteSystem>();
-        _stealth = _entityManager.System<SharedStealthSystem>();
+        _stealth = _entityManager.System<StealthSystem>();
         _stationAi = _entityManager.System<StationAiSystem>();
         _statusEffects = _entityManager.System<StatusEffectsSystem>(); // GraveShift - flash is a new status effect
 
@@ -132,7 +132,7 @@ public sealed class ESNamePeekOverlay : Overlay
                 || sprite.Color.A <= 0f)
                 continue;
 
-            if (_entityManager.TryGetComponent<StealthComponent>(ent, out var stealth)
+            if (_entityManager.TryGetComponent<InStealthComponent>(ent, out var stealth)
                 && _stealth.GetVisibility(ent, stealth) < MinStealthVisibility)
                 continue;
 

@@ -30,7 +30,7 @@
       prob: 0.7
     - id: Multitool
       prob: 0.2
-    - id: trayScanner
+    - id: TRayScanner
       prob: 0.7
     - id: GasAnalyzer
       prob: 0.7
@@ -163,7 +163,7 @@
     - id: ClothingBackpackFirefighterTank # Assmos - Firefighter nozzle
     - id: RPD #funkystation
     - id: DoorRemoteFirefight # Goobstation - re adding fire door remote
-    - id: trayScanner # Goobstation - new belt 
+    - id: TRayScanner # Goobstation - new belt 
     - id: PlushieLizardJobAtmospherictechnician
       prob: 0.02
 
@@ -205,7 +205,7 @@
     children:
     - id: ClothingHandsGlovesColorYellow
     - id: ClothingMaskGas
-    - id: trayScanner
+    - id: TRayScanner
     - id: RCD
     - id: RCDAmmo
     - id: MetalFoamGrenade

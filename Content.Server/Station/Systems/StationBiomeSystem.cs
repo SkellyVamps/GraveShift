@@ -2,7 +2,7 @@
 
 using Content.Server.Parallax;
 using Content.Server.Station.Components;
-using Content.Server.Station.Events;
+using Content.Shared.Station.Events;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 

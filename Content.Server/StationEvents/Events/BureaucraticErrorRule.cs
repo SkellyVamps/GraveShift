@@ -5,6 +5,7 @@ using Content.Server.Station.Systems;
 using Content.Server.StationEvents.Components;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Station.Components;
+using Content.Shared.StationEvents.Events;
 using JetBrains.Annotations;
 using Robust.Shared.Random;
 
@@ -45,8 +46,9 @@ public sealed partial class BureaucraticErrorRule : StationEventSystem<Bureaucra
         #region Goobstation changes
         // Fully re-do how this event works, to be less shit,
         // This fully replaces the code.
-        // Moderate chance to significantly change the late-join landscape
-        if (RobustRandom.Prob(0.25f))
+        // Low chance to completely change up the late-join landscape by closing all positions except infinite slots.
+        // Lower chance than the /tg/ equivalent of this event.
+        if (RobustRandom.Prob(ent.Comp1.CloseAllButOneChance))
         {
             // Ensure we have at least one job to make unlimited
             if (jobList.Count == 0)

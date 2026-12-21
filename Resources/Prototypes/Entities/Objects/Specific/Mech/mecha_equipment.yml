@@ -71,7 +71,7 @@
       - Mech
     maxContents: 4
     grabDelay: 3
-    grabEnergyDelta: -20
+    grabEnergyCost: 20
   - type: UIFragment
     ui: !type:MechGrabberUi
   - type: ContainerContainer

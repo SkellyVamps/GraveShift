@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Diagnostics;
 using System.Linq;
 using Content.Server._Goobstation.Antag;
 using Content.Server.Administration.Managers;

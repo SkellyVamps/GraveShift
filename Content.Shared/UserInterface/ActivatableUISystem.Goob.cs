@@ -12,10 +12,11 @@ public sealed partial class ActivatableUISystem
         return InteractUI(user, uiEntity, aui, ref interactionParticle);
     }
 
-    private void InteractUI(EntityUid user, Entity<ActivatableUIComponent> ui)
+    private bool InteractUI(EntityUid user, Entity<ActivatableUIComponent> ui)
     {
         var interactionParticle = false;
-        InteractUI(user, ui, ui, ref interactionParticle);
+        var handled = InteractUI(user, ui, ui, ref interactionParticle);
         _interaction.DoContactInteraction(user, ui, null, true, interactionParticles: interactionParticle);
+        return handled;
     }
 }

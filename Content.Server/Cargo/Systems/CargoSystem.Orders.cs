@@ -14,8 +14,8 @@ using Content.Shared.Database;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Interaction;
 using Content.Shared.Paper;
+using Content.Shared.Radio;
 using Content.Shared.Station.Components;
-using JetBrains.Annotations;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -37,6 +37,12 @@ public sealed partial class CargoSystem
     }
 
     [SubscribeLocalEvent]
+    private void OnStationInit(EntityUid uid, StationCargoOrderDatabaseComponent orderDatabase, ComponentInit args)
+    {
+        orderDatabase.NextOrderCheck = Timing.CurTime + orderDatabase.OrderCheckDelay;
+    }
+
+    [SubscribeLocalEvent]
     private void OnInteractUsing(Entity<CargoOrderConsoleComponent> ent, ref InteractUsingEvent args)
     {
         if (_cashQuery.HasComp(args.Used))
@@ -55,10 +61,8 @@ public sealed partial class CargoSystem
     [SubscribeLocalEvent]
     private void OnEmagged(Entity<CargoOrderConsoleComponent> ent, ref GotEmaggedEvent args)
     {
-        if (!_emag.CompareFlag(args.Type, EmagType.Interaction))
-            return;
-
-        if (_emag.CheckFlag(ent, EmagType.Interaction))
+        if (!_emag.CompareFlag(args.Type, EmagType.Interaction)
+            || _emag.CheckFlag(ent, EmagType.Interaction))
             return;
 
         args.Handled = true;
@@ -69,19 +73,13 @@ public sealed partial class CargoSystem
     {
         var station = _station.GetOwningStation(ent.Owner);
 
-        if (ent.Comp.Mode == CargoOrderConsoleMode.PrintSlip)
+        // PrintSlip consoles can't remove orders as they can't add orders manually.
+        if (ent.Comp.Mode == CargoOrderConsoleMode.PrintSlip
+            || !OnSameMap(ent.Owner, station)
+            || !TryGetOrderDatabase(station, out var orderDatabase))
             return;
 
-        if (!TryGetOrderDatabase(station, out var orderDatabase))
-            return;
-
-        if (!_bankQuery.TryComp(station, out var bank))
-            return;
-
-        var targetAccount =
-            ent.Comp.Mode == CargoOrderConsoleMode.SendToPrimary ? bank.PrimaryAccount : ent.Comp.Account;
-
-        RemoveOrder(station.Value, targetAccount, args.OrderId, orderDatabase);
+        RemoveOrder(station.Value, args.OrderId, orderDatabase);
     }
 
     [SubscribeLocalEvent]
@@ -94,26 +92,14 @@ public sealed partial class CargoSystem
     [SubscribeLocalEvent]
     private void OnAddOrderMessage(Entity<CargoOrderConsoleComponent> ent, ref CargoConsoleAddOrderMessage args)
     {
-        if (args.Actor is not { Valid: true } player)
-            return;
-
-        if (args.Amount <= 0)
+        if (args.Actor is not { Valid: true } player || args.Amount <= 0)
             return;
 
         var stationUid = _station.GetOwningStation(ent.Owner);
-        if (!TryGetOrderDatabase(stationUid, out var orderDatabase))
-            return;
-
-        if (!_bankQuery.TryComp(stationUid, out var bank))
-            return;
-
-        if (!ProtoMan.TryIndex<CargoProductPrototype>(args.CargoProductId, out var product))
-        {
-            Log.Error($"Tried to add invalid cargo product {args.CargoProductId} as order!");
-            return;
-        }
-
-        if (!GetAvailableProducts(ent).Contains(args.CargoProductId))
+        if (!OnSameMap(ent.Owner, stationUid)
+            || !TryGetOrderDatabase(stationUid, out var orderDatabase)
+            || !ProtoMan.Resolve<CargoProductPrototype>(args.CargoProductId, out var product)
+            || !GetAvailableProducts(ent).Contains(args.CargoProductId))
             return;
 
         if (ent.Comp.Mode == CargoOrderConsoleMode.PrintSlip)
@@ -122,10 +108,13 @@ public sealed partial class CargoSystem
             return;
         }
 
-        var targetAccount =
-            ent.Comp.Mode == CargoOrderConsoleMode.SendToPrimary ? bank.PrimaryAccount : ent.Comp.Account;
-        var data = GetOrderData(args, product, GenerateOrderId(orderDatabase), ent.Comp.Account);
-        if (!TryAddOrder(stationUid.Value, targetAccount, data, orderDatabase))
+        var id = GenerateOrderId(orderDatabase);
+        // GoobStation - cooldown on Cargo Orders (specifically gamba)
+        var order = new CargoOrderData(id, product.Product, product.Name, product.Cost, args.Amount, args.Requester, args.Reason, ent.Comp.Account, product.Cooldown)
+        {
+            RadioChannel = ent.Comp.AnnouncementChannel,
+        };
+        if (!TryAddOrder(stationUid.Value, order, orderDatabase))
         {
             PlayDenySound(ent);
             return;
@@ -135,7 +124,7 @@ public sealed partial class CargoSystem
         _adminLogger.Add(
             LogType.Action,
             LogImpact.Low,
-            $"{ToPrettyString(player):user} added order [orderId:{data.OrderId}, quantity:{data.OrderQuantity}, product:{data.ProductId}, requester:{data.Requester}, reason:{data.Reason}]"
+            $"{ToPrettyString(player):user} added order [orderId:{order.OrderId}, quantity:{order.OrderQuantity}, product:{order.ProductId}, requester:{order.Requester}, reason:{order.Reason}]"
         );
     }
 
@@ -173,7 +162,8 @@ public sealed partial class CargoSystem
 
         // No station to deduct from.
         if (
-            !_bankQuery.TryComp(station, out var bank)
+            !OnSameMap(ent.Owner, station)
+            || !_bankQuery.TryComp(station, out var bank)
             || !_stationQuery.TryComp(station, out var stationData)
             || !TryGetOrderDatabase(station, out var orderDatabase)
         )
@@ -185,11 +175,9 @@ public sealed partial class CargoSystem
 
         // Find our order again. It might have been dispatched or approved already
         var orderId = args.OrderId;
-        var order = orderDatabase.Orders[ent.Comp.Account].Find(order => orderId == order.OrderId && !order.Approved);
+        var order = orderDatabase.Orders.Find(order => orderId == order.OrderId && !order.Approved);
         if (order == null || !ProtoMan.Resolve(order.Account, out var account))
-        {
             return;
-        }
 
         // Invalid order
         if (!ProtoMan.HasIndex<EntityPrototype>(order.ProductId)) // Goobstation - orders store the entity prototype id
@@ -203,20 +191,11 @@ public sealed partial class CargoSystem
         var capacity = orderDatabase.Capacity;
 
         // Too many orders, avoid them getting spammed in the UI.
-        if (amount >= capacity)
+        if (amount + order.OrderQuantity > capacity)
         {
             _popup.PopupCursor(Loc.GetString("cargo-console-too-many"), args.Actor);
             PlayDenySound(ent);
             return;
-        }
-
-        // Cap orders so someone can't spam thousands.
-        var cappedAmount = Math.Min(capacity - amount, order.OrderQuantity);
-        if (cappedAmount != order.OrderQuantity)
-        {
-            order.OrderQuantity = cappedAmount;
-            _popup.PopupCursor(Loc.GetString("cargo-console-snip-snip"), args.Actor);
-            PlayDenySound(ent);
         }
 
         var cost = order.Price * order.OrderQuantity; // Goobstation - price is stored on the order
@@ -249,31 +228,8 @@ public sealed partial class CargoSystem
             }
         }
 
-        var emagged = _emag.CheckFlag(ent.Owner, EmagType.Interaction);
-        if (!emagged)
-            order.SetApproverData(_identity.GetIdentityShortInfo(player, ent.Owner));
-
         order.ApprovingConsole = GetNetEntity(ent.Owner);
         order.Approved = true;
-
-        var ev = new FulfillCargoOrderEvent((station.Value, stationData), order);
-        RaiseLocalEvent(ref ev);
-        ev.FulfillmentEntity ??= station.Value;
-
-        if (!ev.Handled)
-        {
-            ev.FulfillmentEntity = TryFulfillOrder((station.Value, stationData), order.Account, order, orderDatabase);
-
-            if (ev.FulfillmentEntity == null)
-            {
-                _popup.PopupCursor(Loc.GetString("cargo-console-unfulfilled"), args.Actor);
-                PlayDenySound(ent);
-                order.Approver = null;
-                order.ApprovingConsole = null;
-                order.Approved = false;
-                return;
-            }
-        }
 
         // GoobStation - cooldown on Cargo Orders (specifically gamba)
         if (order.Cooldown > 0)
@@ -283,8 +239,9 @@ public sealed partial class CargoSystem
 
         _audio.PlayPvs(ApproveSound, ent.Owner);
 
-        if (!emagged)
+        if (!_emag.CheckFlag(ent.Owner, EmagType.Interaction))
         {
+            order.SetApproverData(_identity.GetIdentityShortInfo(player, ent.Owner));
             var message = Loc.GetString(
                 "cargo-console-unlock-approved-order-broadcast",
                 ("productName", Loc.GetString(order.ProductName)),
@@ -292,8 +249,13 @@ public sealed partial class CargoSystem
                 ("approver", order.Approver ?? string.Empty),
                 ("cost", cost)
             );
-            _radio.SendRadioMessage(ent.Owner, message, account.RadioChannel, ent.Owner, escapeMarkup: false);
-            if (CargoOrderConsoleComponent.BaseAnnouncementChannel != account.RadioChannel)
+            if (order.RadioChannel != null)
+                _radio.SendRadioMessage(ent.Owner, message, order.RadioChannel.Value, ent.Owner, escapeMarkup: false);
+
+            if (account.RadioChannel != null && order.RadioChannel != account.RadioChannel)
+                _radio.SendRadioMessage(ent.Owner, message, account.RadioChannel.Value, ent.Owner, escapeMarkup: false);
+
+            if (CargoOrderConsoleComponent.BaseAnnouncementChannel != order.RadioChannel && CargoOrderConsoleComponent.BaseAnnouncementChannel != account.RadioChannel && !account.IsHidden)
             {
                 _radio.SendRadioMessage(
                     ent.Owner,
@@ -305,14 +267,6 @@ public sealed partial class CargoSystem
             }
         }
 
-        _popup.PopupCursor(
-            Loc.GetString(
-                "cargo-console-trade-station",
-                ("destination", MetaData(ev.FulfillmentEntity.Value).EntityName)
-            ),
-            args.Actor
-        );
-
         // Log order approval
         _adminLogger.Add(
             LogType.Action,
@@ -320,28 +274,16 @@ public sealed partial class CargoSystem
             $"{ToPrettyString(player):user} approved order [orderId:{order.OrderId}, quantity:{order.OrderQuantity}, product:{order.ProductId}, requester:{order.Requester}, reason:{order.Reason}] on account {order.Account} with balance at {accountBalance}"
         );
 
-        orderDatabase.Orders[ent.Comp.Account].Remove(order);
         UpdateBankAccount((station.Value, bank), -cost, order.Account);
-        UpdateOrders(station.Value);
+        // Prevent unnecessary close checks
+        orderDatabase.NextOrderCheck = Timing.CurTime + orderDatabase.OrderCheckDelay;
+        TryDeliverAllUndeliveredOrders((station.Value, orderDatabase));
     }
 
     /// <summary>
-    /// Tries to fulfill the next outstanding order.
+    /// Goobstation - overload kept for Goob callers written against the per-account order lists.
+    /// Order ids are unique across the whole station now.
     /// </summary>
-    [PublicAPI]
-    private bool FulfillNextOrder(
-        StationCargoOrderDatabaseComponent orderDb,
-        ProtoId<CargoAccountPrototype> account,
-        EntityCoordinates spawn,
-        string? paperProto
-    )
-    {
-        if (!PopFrontOrder(orderDb, account, out var order))
-            return false;
-
-        return FulfillOrder(order, account, spawn, paperProto);
-    }
-
     public void RemoveOrder(
         EntityUid dbUid,
         ProtoId<CargoAccountPrototype> account,
@@ -349,11 +291,38 @@ public sealed partial class CargoSystem
         StationCargoOrderDatabaseComponent orderDb
     )
     {
-        var sequenceIdx = orderDb.Orders[account].FindIndex(order => order.OrderId == index);
-        if (sequenceIdx != -1)
+        RemoveOrder(dbUid, index, orderDb);
+    }
+
+    public void RemoveOrder(
+        EntityUid dbUid,
+        int index,
+        StationCargoOrderDatabaseComponent orderDb
+    )
+    {
+        // Every OrderId is unique
+        var sequenceIdx = orderDb.Orders.FindIndex(order => order.OrderId == index);
+        if (sequenceIdx == -1)
+            return;
+
+        var order = orderDb.Orders[sequenceIdx];
+
+        // Clear order from assigned entity so it isn't removed and delivered.
+        if (order.AssignedEntity is { } entity)
         {
-            orderDb.Orders[account].RemoveAt(sequenceIdx);
+            var ev = new CargoOrderRemovedEvent(order.OrderId);
+            RaiseLocalEvent(GetEntity(entity), ref ev);
         }
+
+        // Refund the order if it was canceled after being approved.
+        if (order.Approved && TryComp<StationBankAccountComponent>(dbUid, out var bank))
+        {
+            var cost = order.Price * (order.OrderQuantity - order.NumDispatched); // Goobstation - price is stored on the order
+            UpdateBankAccount((dbUid, bank), cost, order.Account);
+        }
+
+        orderDb.Orders.RemoveAt(sequenceIdx);
+
         UpdateOrders(dbUid);
     }
 
@@ -365,37 +334,21 @@ public sealed partial class CargoSystem
         component.Orders.Clear();
     }
 
-
     public int GetOutstandingOrderCount(
         Entity<StationCargoOrderDatabaseComponent> station,
         ProtoId<CargoAccountPrototype> account
     )
     {
-        var amount = 0;
+        return RelevantOrders(station, account, approved: true, onlyShowThisAccount: true).Sum(order => order.OrderQuantity - order.NumDispatched);
+    }
 
-        if (!_bankQuery.TryComp(station, out var bank))
-            return amount;
+    private bool OnSameMap(EntityUid uid, EntityUid? station)
+    {
+        if (station is null ||
+            _station.GetLargestGrid(station.Value) is not { } stationGrid)
+            return false;
 
-        foreach (var order in station.Comp.Orders[account])
-        {
-            if (!order.Approved)
-                continue;
-
-            amount += order.OrderQuantity - order.NumDispatched;
-        }
-
-        if (account == bank.PrimaryAccount)
-            return amount;
-
-        foreach (var order in station.Comp.Orders[bank.PrimaryAccount])
-        {
-            if (order.Account != account || !order.Approved)
-                continue;
-
-            amount += order.OrderQuantity - order.NumDispatched;
-        }
-
-        return amount;
+        return Transform(stationGrid).MapID == Transform(uid).MapID;
     }
 
     public List<ProtoId<CargoProductPrototype>> GetAvailableProducts(Entity<CargoOrderConsoleComponent> ent)
@@ -433,23 +386,22 @@ public sealed partial class CargoSystem
         string spawnId,
         string name,
         int cost,
-        int qty,
+        int quantity,
         string sender,
         string description,
-        string dest,
+        string destination,
         StationCargoOrderDatabaseComponent component,
-        ProtoId<CargoAccountPrototype> account,
-        Entity<StationDataComponent> stationData
+        ProtoId<CargoAccountPrototype> account
     )
     {
         DebugTools.Assert(ProtoMan.HasIndex<EntityPrototype>(spawnId));
         // Make an order
         var id = GenerateOrderId(component);
         // GoobStation - cooldown on Cargo Orders (specifically gamba)
-        var order = new CargoOrderData(id, spawnId, name, cost, qty, sender, description, account, 0);
+        var order = new CargoOrderData(id, spawnId, name, cost, quantity, sender, description, account, 0);
 
         // Approve it now
-        order.SetApproverData(dest, sender);
+        order.SetApproverData(destination, sender);
         order.Approved = true;
 
         // Log order addition
@@ -460,8 +412,47 @@ public sealed partial class CargoSystem
         );
 
         // Add it to the list
-        return TryAddOrder(dbUid, account, order, component)
-            && TryFulfillOrder(stationData, account, order, component).HasValue;
+        return TryAddOrder(dbUid, order, component);
+    }
+
+    public void TryDeliverAllUndeliveredOrders(Entity<StationCargoOrderDatabaseComponent> ent)
+    {
+        if (!TryComp<StationDataComponent>(ent, out var stationData))
+            return;
+
+        var toDeliver = new List<CargoOrderData>();
+
+        foreach (var order in ent.Comp.Orders)
+        {
+            // Don't deliver unapproved orders
+            if (!order.Approved)
+                continue;
+
+            // If the order has been delivered remove from active and add to history
+            if (order.NumDispatched >= order.OrderQuantity)
+            {
+                toDeliver.Add(order);
+                continue;
+            }
+
+            // If the order is already taken by something i.e. telepad
+            if (order.AssignedEntity != null && TryGetEntity(order.AssignedEntity, out var _))
+                continue;
+
+            // If something can take the order i.e. telepad
+            if (TryExternalFulfillment((ent, stationData), order))
+                continue;
+
+            // Try to deliver the order
+            // This can partially deliver the order but will return false
+            if (TryFulfillOrder((ent, stationData), order, ent.Comp))
+                toDeliver.Add(order);
+        }
+
+        foreach (var order in toDeliver)
+            TryDeliverOrder(order, ent.Comp);
+
+        UpdateOrders(ent);
     }
 
     private void OnInteractUsingSlip(
@@ -475,23 +466,25 @@ public sealed partial class CargoSystem
 
         var stationUid = _station.GetOwningStation(ent);
 
-        if (!TryGetOrderDatabase(stationUid, out var orderDatabase))
-            return;
-
         if (!ProtoMan.TryIndex(slip.Product, out var product))
         {
             Log.Error($"Tried to add invalid cargo product {slip.Product} as order!");
             return;
         }
 
-        if (!ent.Comp.AllowedGroups.Contains(product.Group))
+        if (!OnSameMap(ent.Owner, stationUid)
+            || !TryGetOrderDatabase(stationUid, out var orderDatabase)
+            || !ent.Comp.AllowedGroups.Contains(product.Group))
             return;
 
         var orderId = GenerateOrderId(orderDatabase);
         // GoobStation - cooldown on Cargo Orders (specifically gamba)
-        var data = new CargoOrderData(orderId, product.Product, product.Name, product.Cost, slip.OrderQuantity, slip.Requester, slip.Reason, slip.Account, product.Cooldown);
+        var data = new CargoOrderData(orderId, product.Product, product.Name, product.Cost, slip.OrderQuantity, slip.Requester, slip.Reason, slip.Account, product.Cooldown)
+        {
+            RadioChannel = slip.AnnouncementChannel,
+        };
 
-        if (!TryAddOrder(stationUid.Value, ent.Comp.Account, data, orderDatabase))
+        if (!TryAddOrder(stationUid.Value, data, orderDatabase))
         {
             PlayDenySound(ent);
             return;
@@ -531,13 +524,11 @@ public sealed partial class CargoSystem
         CargoProductPrototype product
     )
     {
-        if (!ProtoMan.Resolve(ent.Comp.Account, out var account))
+        if (!ProtoMan.Resolve(ent.Comp.Account, out var account)
+            || Timing.CurTime < ent.Comp.NextPrintTime)
             return;
 
-        if (Timing.CurTime < ent.Comp.NextPrintTime)
-            return;
-
-        var label = Spawn(account.AcquisitionSlip, Transform(ent.Owner).Coordinates);
+        var label = SpawnAtPosition(ent.Comp.AcquisitionSlip, Transform(ent.Owner).Coordinates);
         ent.Comp.NextPrintTime = Timing.CurTime + ent.Comp.PrintDelay;
         _audio.PlayPvs(ent.Comp.PrintSound, ent.Owner);
 
@@ -564,48 +555,43 @@ public sealed partial class CargoSystem
         slip.Reason = args.Reason;
         slip.OrderQuantity = args.Amount;
         slip.Account = ent.Comp.Account;
+        slip.AnnouncementChannel = ent.Comp.AnnouncementChannel;
     }
 
-    private EntityUid? TryFulfillOrder(
+    private bool TryFulfillOrder(
         Entity<StationDataComponent> stationData,
-        ProtoId<CargoAccountPrototype> account,
         CargoOrderData order,
         StationCargoOrderDatabaseComponent orderDatabase
     )
     {
         // No slots at the trade station
-        _listEnts.Clear();
-        GetTradeStations(stationData, ref _listEnts);
-        EntityUid? tradeDestination = null;
+        bool allDelivered = false;
 
         // Try to fulfill from any station where possible, if the pad is not occupied.
-        foreach (var trade in _listEnts)
+        foreach (var trade in GetTradeStations(stationData))
         {
-            var tradePads = GetCargoPallets(trade, BuySellType.Buy);
-            _random.Shuffle(tradePads);
+            var freePads = GetFreeCargoPallets(trade, BuySellType.Buy).ToList();
 
-            var freePads = GetFreeCargoPallets(trade, tradePads);
-            if (freePads.Count < order.OrderQuantity) //check if the station has enough free pallets
-                continue;
-
+            _random.Shuffle(freePads);
             foreach (var pad in freePads)
             {
                 var coordinates = new EntityCoordinates(trade, pad.Transform.LocalPosition);
 
-                if (!FulfillOrder(order, account, coordinates, orderDatabase.PrinterOutput))
+                if (!FulfillOrder(order, coordinates, orderDatabase.PrinterOutput))
                     continue;
 
-                tradeDestination = trade;
                 order.NumDispatched++;
-                if (order.OrderQuantity <= order.NumDispatched) //Spawn a crate on free pellets until the order is fulfilled.
+
+                allDelivered = order.OrderQuantity <= order.NumDispatched;
+                if (allDelivered) //Spawn a crate on free pellets until the order is fulfilled.
                     break;
             }
 
-            if (tradeDestination != null)
+            if (allDelivered)
                 break;
         }
 
-        return tradeDestination;
+        return allDelivered;
     }
 
     /// <summary>
@@ -613,7 +599,6 @@ public sealed partial class CargoSystem
     /// </summary>
     private bool FulfillOrder(
         CargoOrderData order,
-        ProtoId<CargoAccountPrototype> account,
         EntityCoordinates spawn,
         string? paperProto
     )
@@ -634,7 +619,7 @@ public sealed partial class CargoSystem
         var val = Loc.GetString("cargo-console-paper-print-name", ("orderNumber", order.OrderId));
         _metaSystem.SetEntityName(printed, val);
 
-        var accountProto = ProtoMan.Index(account);
+        var accountProto = ProtoMan.Index(order.Account);
         _paperSystem.SetContent(
             (printed, paper),
             Loc.GetString(
@@ -667,39 +652,41 @@ public sealed partial class CargoSystem
         return true;
     }
 
-    private static bool PopFrontOrder(
-        StationCargoOrderDatabaseComponent orderDb,
-        ProtoId<CargoAccountPrototype> account,
-        [NotNullWhen(true)] out CargoOrderData? orderOut
-    )
-    {
-        var orderIdx = orderDb.Orders[account].FindIndex(order => order.Approved);
-        if (orderIdx == -1)
-        {
-            orderOut = null;
-            return false;
-        }
-
-        orderOut = orderDb.Orders[account][orderIdx];
-        orderOut.NumDispatched++;
-
-        if (orderOut.NumDispatched >= orderOut.OrderQuantity)
-        {
-            // Order is complete. Remove from the queue.
-            orderDb.Orders[account].RemoveAt(orderIdx);
-        }
-        return true;
-    }
-
-    public bool TryAddOrder( // Goobstation - public
+    /// <summary>
+    /// Goobstation - overload kept for Goob callers written against the per-account order lists.
+    /// Orders are a single list now; the account is already stored on the order.
+    /// </summary>
+    public bool TryAddOrder(
         EntityUid dbUid,
         ProtoId<CargoAccountPrototype> account,
         CargoOrderData data,
         StationCargoOrderDatabaseComponent component
     )
     {
-        component.Orders[account].Add(data);
+        return TryAddOrder(dbUid, data, component);
+    }
+
+    public bool TryAddOrder( // Goobstation - public
+        EntityUid dbUid,
+        CargoOrderData data,
+        StationCargoOrderDatabaseComponent component
+    )
+    {
+        component.Orders.Add(data);
         UpdateOrders(dbUid);
+        return true;
+    }
+
+    private bool TryDeliverOrder(
+        CargoOrderData order,
+        StationCargoOrderDatabaseComponent orderDatabase
+    )
+    {
+        orderDatabase.Orders.Remove(order);
+        orderDatabase.DeliveredOrders.Add(order);
+        // Prevent unbounded growth of delivered orders.
+        if (orderDatabase.DeliveredOrders.Count > 1000)
+            orderDatabase.DeliveredOrders.RemoveAt(0);
         return true;
     }
 
@@ -712,16 +699,34 @@ public sealed partial class CargoSystem
 
     private void UpdateConsole()
     {
-        var stationQuery = EntityQueryEnumerator<StationBankAccountComponent>();
-        while (stationQuery.MoveNext(out var uid, out var bank))
+        var stationQuery = EntityQueryEnumerator<StationBankAccountComponent, StationCargoOrderDatabaseComponent>();
+        while (stationQuery.MoveNext(out var uid, out var bank, out var orderDatabase))
         {
-            if (Timing.CurTime < bank.NextIncomeTime)
-                continue;
-            bank.NextIncomeTime += bank.IncomeDelay;
+            if (Timing.CurTime > bank.NextIncomeTime)
+            {
+                bank.NextIncomeTime += bank.IncomeDelay;
 
-            var balanceToAdd = (int)Math.Round(bank.IncreasePerSecond * bank.IncomeDelay.TotalSeconds);
-            UpdateBankAccount((uid, bank), balanceToAdd, bank.RevenueDistribution);
+                var balanceToAdd = (int)Math.Round(bank.IncreasePerSecond * bank.IncomeDelay.TotalSeconds);
+                UpdateBankAccount((uid, bank), balanceToAdd, bank.RevenueDistribution);
+            }
+            if (Timing.CurTime > orderDatabase.NextOrderCheck)
+            {
+                orderDatabase.NextOrderCheck += orderDatabase.OrderCheckDelay;
+
+                TryDeliverAllUndeliveredOrders((uid, orderDatabase));
+            }
         }
+    }
+
+    private bool TryExternalFulfillment(Entity<StationDataComponent> station, CargoOrderData order)
+    {
+        var ev = new FulfillCargoOrderEvent(station, order);
+        RaiseLocalEvent(ref ev);
+
+        if (!ev.Handled || order.AssignedEntity == null)
+            return false;
+
+        return true;
     }
 
     /// <summary>
@@ -745,13 +750,9 @@ public sealed partial class CargoSystem
 
     private void UpdateOrderState(EntityUid consoleUid, EntityUid? station)
     {
-        if (!_consoleQuery.TryComp(consoleUid, out var console))
-            return;
-
-        if (!_orderQuery.TryComp(station, out var orderDatabase))
-            return;
-
-        if (!_uiSystem.HasUi(consoleUid, CargoConsoleUiKey.Orders))
+        if (!_consoleQuery.TryComp(consoleUid, out var console)
+            || !_orderQuery.TryComp(station, out var orderDatabase)
+            || !_uiSystem.HasUi(consoleUid, CargoConsoleUiKey.Orders))
             return;
 
         _uiSystem.SetUiState(consoleUid,
@@ -761,32 +762,51 @@ public sealed partial class CargoSystem
             GetOutstandingOrderCount((station.Value, orderDatabase), console.Account),
             orderDatabase.Capacity,
             GetNetEntity(station.Value),
-            RelevantOrders((station.Value, orderDatabase), (consoleUid, console)),
+            RelevantOrders((station.Value, orderDatabase), console.Account),
             GetAvailableProducts((consoleUid, console))
         ));
     }
 
     /// <summary>
-    /// Gets orders relevant to this account, i.e. orders on the account directly or orders on behalf of the account in the primary account.
+    /// Gets orders relevant to the given account.
+    /// The primary account sees all orders on the station, other accounts only their own.
     /// </summary>
     private List<CargoOrderData> RelevantOrders(
         Entity<StationCargoOrderDatabaseComponent> station,
-        Entity<CargoOrderConsoleComponent> console
+        ProtoId<CargoAccountPrototype> account,
+        bool? approved = null,
+        bool onlyShowThisAccount = false
     )
     {
         if (!_bankQuery.TryComp(station, out var bank))
             return [];
 
-        var ourOrders = station.Comp.Orders[console.Comp.Account];
+        IEnumerable<CargoOrderData> orders;
 
-        if (console.Comp.Account == bank.PrimaryAccount)
-            return ourOrders;
+        if (onlyShowThisAccount || account != bank.PrimaryAccount)
+            orders = station.Comp.Orders.Where(order => order.Account == account);
+        else
+        {
+            Dictionary<ProtoId<CargoAccountPrototype>, bool> cache = new();
+            List<CargoOrderData> orderList = new();
+            foreach (var order in station.Comp.Orders)
+            {
+                if (!cache.TryGetValue(order.Account, out var isHidden))
+                {
+                    if (!ProtoMan.Resolve(order.Account, out var accountPrototype))
+                        continue;
 
-        var otherOrders = station
-            .Comp.Orders[bank.PrimaryAccount]
-            .Where(order => order.Account == console.Comp.Account);
+                    isHidden = accountPrototype.IsHidden;
+                    cache[order.Account] = isHidden;
+                }
+                if (!isHidden)
+                    orderList.Add(order);
+            }
+            orders = orderList;
+        }
 
-        return [.. ourOrders, .. otherOrders];
+
+        return orders.Where(order => approved == null || order.Approved == approved).ToList();
     }
 
     public bool TryGetOrderDatabase( // Goobstation - public
@@ -797,26 +817,15 @@ public sealed partial class CargoSystem
         return _orderQuery.TryComp(stationUid, out dbComp);
     }
 
-    private void GetTradeStations(StationDataComponent data, ref List<EntityUid> ents)
+    private IEnumerable<EntityUid> GetTradeStations(StationDataComponent data)
     {
         foreach (var gridUid in data.Grids)
         {
             if (!_tradeStationQuery.HasComponent(gridUid))
                 continue;
 
-            ents.Add(gridUid);
+            yield return gridUid;
         }
-    }
-
-    private static CargoOrderData GetOrderData(
-        CargoConsoleAddOrderMessage args,
-        CargoProductPrototype cargoProduct,
-        int id,
-        ProtoId<CargoAccountPrototype> account
-    )
-    {
-        // GoobStation - cooldown on Cargo Orders (specifically gamba)
-        return new CargoOrderData(id, cargoProduct.Product, cargoProduct.Name, cargoProduct.Cost, args.Amount, args.Requester, args.Reason, account, cargoProduct.Cooldown);
     }
 
     private void PlayDenySound(Entity<CargoOrderConsoleComponent> ent)

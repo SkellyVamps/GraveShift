@@ -2,6 +2,7 @@
 
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
+using Content.Shared.DeviceNetwork;
 using Content.Shared.Lock;
 using Content.Shared.Robotics;
 using Content.Shared.Robotics.Components;
@@ -21,11 +22,11 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
     private readonly LockSystem _lock;
     private readonly SpriteSystem _sprite;
 
-    public Action<string>? OnDisablePressed;
-    public Action<string>? OnDestroyPressed;
+    public Action<LocDeviceAddress>? OnDisablePressed;
+    public Action<LocDeviceAddress>? OnDestroyPressed;
 
-    private string? _selected;
-    private Dictionary<string, CyborgControlData> _cyborgs = new();
+    private LocDeviceAddress? _selected;
+    private Dictionary<LocDeviceAddress, CyborgControlData> _cyborgs = new();
 
     public EntityUid Entity;
 
@@ -41,7 +42,7 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
 
         Cyborgs.OnItemSelected += args =>
         {
-            if (Cyborgs[args.ItemIndex].Metadata is not string address)
+            if (Cyborgs[args.ItemIndex].Metadata is not LocDeviceAddress address)
                 return;
 
             _selected = address;
@@ -56,11 +57,11 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
         // these won't throw since buttons are only visible if a borg is selected
         DisableButton.OnPressed += _ =>
         {
-            OnDisablePressed?.Invoke(_selected!);
+            OnDisablePressed?.Invoke(_selected!.Value);
         };
         DestroyButton.OnPressed += _ =>
         {
-            OnDestroyPressed?.Invoke(_selected!);
+            OnDestroyPressed?.Invoke(_selected!.Value);
         };
 
         // cant put multiple styles in xaml for some reason
@@ -84,9 +85,8 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
         // Corvax-Next-AiRemoteControl-Start
         var isAiControllable = false;
 
-        if (_selected != null)
+        if (_selected is { } aiSelected && _cyborgs.TryGetValue(aiSelected, out var data))
         {
-            _cyborgs.TryGetValue(_selected, out var data);
             isAiControllable = data.IsAiControllable;
         }
         // Corvax-Next-AiRemoteControl-End

@@ -478,6 +478,9 @@
     - Maintenance
     - Salvage
   - type: Dumpable
+  - type: ActionGrant
+    actions:
+    - ActionDumpStorage
   - type: Storage
     maxItemSize: Huge
     grid:
@@ -515,6 +518,9 @@
     range: 1
   - type: Puller
     needsHands: false
+  - type: Strap
+    position: Down
+    rotation: -90
 
 - type: entity
   parent: [ MobSiliconBase, MobCombat ]

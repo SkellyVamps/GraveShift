@@ -4,7 +4,7 @@
   parent: BoxCardboard
   name: monkey cube box
   id: MonkeyCubeBox
-  description: Drymate brand monkey cubes. Just add water!
+  description: Drymate® brand monkey cubes. Just add water!
   components:
   - type: EntityTableContainerFill
     containers:
@@ -23,11 +23,14 @@
   components:
   - type: Item
     size: Tiny
-  - type: SpawnItemsOnUse
+  - type: SpawnTableOnUse
     sound:
       path: /Audio/Effects/unwrap.ogg
   - type: Sprite
     sprite: Objects/Misc/monkeycube.rsi
+  - type: Tag
+    tags:
+    - WrappedCube
 
 - type: entity
   parent: BaseWrappedCube
@@ -35,14 +38,15 @@
   id: MonkeyCubeWrapped
   description: Unwrap this to get a monkey cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-    - id: MonkeyCube
+  - type: SpawnTableOnUse
+    table:
+      id: MonkeyCube
   - type: Sprite
     state: wrapper
   - type: Tag
     tags:
     - MonkeyCube
+    - WrappedCube
 
 - type: entity
   parent: MonkeyCubeBox
@@ -83,9 +87,9 @@
   id: KoboldCubeWrapped
   description: Unwrap this to get a kobold cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: KoboldCube
+  - type: SpawnTableOnUse
+    table:
+      id: KoboldCube
   - type: Sprite
     state: wrapper_kobold
 
@@ -94,7 +98,7 @@
   name: monkey cube box
   suffix: Syndicate
   id: SyndicateSpongeBox
-  description: Drymate brand monkey cubes. Just add water!
+  description: Drymate® brand monkey cubes. Just add water!
   components:
   - type: EntityTableContainerFill
     containers:
@@ -111,6 +115,7 @@
   suffix: Wrapped, Syndicate
   id: SyndicateSpongeWrapped
   components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: SyndicateSponge
+  - type: SpawnTableOnUse
+    table:
+      id: SyndicateSponge
+

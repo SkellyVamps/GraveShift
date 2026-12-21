@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.Station.Components;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Server.Cargo.Components;
 
 /// <summary>
 /// Stores all of cargo orders for a particular station.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class StationCargoOrderDatabaseComponent : Component
 {
     /// <summary>
@@ -21,16 +21,16 @@ public sealed partial class StationCargoOrderDatabaseComponent : Component
     public int Capacity = 20;
 
     /// <summary>
-    /// Every outstanding order across every account.
-    /// </summary>
-    [ViewVariables]
-    public IEnumerable<CargoOrderData> AllOrders => Orders.SelectMany(p => p.Value);
-
-    /// <summary>
-    /// A dictionary containing every outstanding order on the system, indexed by account.
+    /// Every outstanding order on the station.
     /// </summary>
     [DataField]
-    public Dictionary<ProtoId<CargoAccountPrototype>, List<CargoOrderData>> Orders = new();
+    public List<CargoOrderData> Orders = new();
+
+    /// <summary>
+    /// Orders that have already been fully delivered and removed from <see cref="Orders"/>.
+    /// </summary>
+    [DataField]
+    public List<CargoOrderData> DeliveredOrders = new();
 
     /// <summary>
     /// Used to determine unique order IDs.
@@ -66,6 +66,18 @@ public sealed partial class StationCargoOrderDatabaseComponent : Component
     /// </summary>
     [DataField]
     public EntProtoId PrinterOutput = "PaperCargoInvoice";
+
+    /// <summary>
+    /// How often approved orders are checked for delivery.
+    /// </summary>
+    [DataField]
+    public TimeSpan OrderCheckDelay = TimeSpan.FromSeconds(10);
+
+    /// <summary>
+    /// The next time the periodic delivery check runs.
+    /// </summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextOrderCheck;
 }
 
 /// <summary>
@@ -83,11 +95,6 @@ public record struct FulfillCargoOrderEvent(Entity<StationDataComponent> Station
     /// The <see cref="CargoOrderData"/> representing the order.
     /// </summary>
     public readonly CargoOrderData Order = Order;
-
-    /// <summary>
-    /// The entity that is fulfilling the order, e.g. the telepad where an order will arrive.
-    /// </summary>
-    public EntityUid? FulfillmentEntity;
 
     /// <summary>
     /// If this event has already been handled.

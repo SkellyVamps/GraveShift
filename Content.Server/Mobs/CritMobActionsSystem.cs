@@ -2,6 +2,7 @@
 
 using Content.Server.Administration;
 using Content.Server.Chat.Systems;
+using Content.Server.Ghost;
 using Content.Server.Popups;
 using Content.Shared._White.Xenomorphs.Larva;
 using Content.Shared.Chat;
@@ -22,6 +23,7 @@ public sealed partial class CritMobActionsSystem : EntitySystem
 {
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private DeathgaspSystem _deathgasp = default!;
+    [Dependency] private GhostSystem _ghost = default!;
     [Dependency] private IServerConsoleHost _host = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
@@ -49,6 +51,9 @@ public sealed partial class CritMobActionsSystem : EntitySystem
             return;
         // </GoobStation>
 
+        if (!_ghost.CanEntityGhost(uid))
+            return;
+
         _host.ExecuteCommand(actor.PlayerSession, "ghost");
         args.Handled = true;
     }
@@ -75,6 +80,9 @@ public sealed partial class CritMobActionsSystem : EntitySystem
         if (args.Handled) // goob edit
             return;
 
+        if (!_ghost.CanEntityGhost(uid))
+            return;
+
         _quickDialog.OpenDialog(actor.PlayerSession, Loc.GetString("action-name-crit-last-words"), "",
             (string lastWords) =>
             {
@@ -85,6 +93,10 @@ public sealed partial class CritMobActionsSystem : EntitySystem
                 // Intentionally does not check for muteness
                 if (actor.PlayerSession.AttachedEntity != uid
                     || !_mobState.IsCritical(uid))
+                    return;
+
+                // Double check that they can ghost for SURE
+                if (!_ghost.CanEntityGhost(uid))
                     return;
 
                 if (lastWords.Length > MaxLastWordsLength)

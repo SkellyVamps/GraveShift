@@ -8,6 +8,7 @@ using Content.Server.Nutrition.Components;
 using Content.Server.Station.Components;
 using Content.Server.StationEvents.Components;
 using Content.Server.StationEvents.Events;
+using Content.Shared.StationEvents.Events;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Station.Components;

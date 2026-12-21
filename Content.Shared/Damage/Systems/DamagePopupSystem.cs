@@ -4,37 +4,39 @@ using Content.Shared.Popups;
 
 namespace Content.Shared.Damage.Systems;
 
+/// <summary>
+/// Handling displaying popups when an entity takes damage.
+/// </summary>
+/// <remarks>
+/// Useful for training dummies, for example.
+/// </remarks>
+/// <seealso cref="DamagePopupComponent"/>
 public sealed partial class DamagePopupSystem : EntitySystem
 {
     [Dependency] private SharedPopupSystem _popupSystem = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<DamagePopupComponent, DamageChangedEvent>(OnDamageChange);
-        SubscribeLocalEvent<DamagePopupComponent, InteractHandEvent>(OnInteractHand);
-    }
-
+    [SubscribeLocalEvent]
     private void OnDamageChange(Entity<DamagePopupComponent> ent, ref DamageChangedEvent args)
     {
-        if (args.DamageDelta != null)
+        if (args.DamageDelta == null)
+            return;
+
+        var damageTotal = args.Damageable.TotalDamage; // Goob: Goob damage system, no GetTotalDamage
+        var damageDelta = args.DamageDelta.GetTotal();
+
+        var msg = ent.Comp.Type switch
         {
-            var damageTotal = args.Damageable.TotalDamage;
-            var damageDelta = args.DamageDelta.GetTotal();
+            DamagePopupType.Delta => damageDelta.ToString(),
+            DamagePopupType.Total => damageTotal.ToString(),
+            DamagePopupType.Combined => damageDelta + " | " + damageTotal,
+            DamagePopupType.Hit => "!",
+            _ => "Invalid type",
+        };
 
-            var msg = ent.Comp.Type switch
-            {
-                DamagePopupType.Delta => damageDelta.ToString(),
-                DamagePopupType.Total => damageTotal.ToString(),
-                DamagePopupType.Combined => damageDelta + " | " + damageTotal,
-                DamagePopupType.Hit => "!",
-                _ => "Invalid type",
-            };
-
-            _popupSystem.PopupEntity(msg, ent.Owner);
-        }
+        _popupSystem.PopupEntity(msg, ent.Owner);
     }
 
+    [SubscribeLocalEvent]
     private void OnInteractHand(Entity<DamagePopupComponent> ent, ref InteractHandEvent args)
     {
         if (ent.Comp.AllowTypeChange)

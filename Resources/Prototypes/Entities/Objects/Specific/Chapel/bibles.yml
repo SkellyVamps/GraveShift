@@ -222,7 +222,8 @@
   #    tags:
   #    - Bible
   - type: StealTarget # Goobstation - fix
-    stealGroup: Bible
+    stealGroup:
+    - Bible
   - type: EnchantingTool # Goobstation
   - type: StatusEffectOnCollideGhost # Goobstation
     whitelist:

@@ -109,7 +109,11 @@ namespace Content.Shared.Friction
                 PhysicsSystem.SetLinearDamping(uid, body, friction);
                 PhysicsSystem.SetAngularDamping(uid, body, friction);
 
-                if (body.BodyType != BodyType.KinematicController)
+                // Kinematic just for aghost.
+                var manualFriction = body.BodyType == BodyType.KinematicController ||
+                                     body.BodyType == BodyType.Kinematic && _moverQuery.HasComp(uid);
+
+                if (!manualFriction)
                 {
                     /*
                      * Extra catch for input movers that may be temporarily unable to move for whatever reason.
@@ -117,7 +121,7 @@ namespace Content.Shared.Friction
                      * as a check for brains and such which have input mover purely for ghosting behavior.
                      */
                     DebugTools.Assert(!_moverQuery.HasComp(uid) || _blockMoverQuery.HasComp(uid),
-                        $"Input mover: {ToPrettyString(uid)} in TileFrictionController is not the correct BodyType, BodyType found: {body.BodyType}, expected: KinematicController.");
+                        $"Input mover: {ToPrettyString(uid)} in TileFrictionController is not the correct BodyType, BodyType found: {body.BodyType}, expected: KinematicController or Kinematic.");
                     continue;
                 }
 

@@ -647,4 +647,27 @@ public sealed partial class DamageableSystem
 
         Dirty(ent);
     }
+
+    // GraveShift: official API used by its newer systems, answered from Goob's damage model.
+    public FixedPoint2 GetTotalDamage(Entity<DamageableComponent?> ent)
+    {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return FixedPoint2.Zero;
+
+        return ent.Comp.TotalDamage;
+    }
+
+    public IReadOnlyDictionary<ProtoId<DamageGroupPrototype>, FixedPoint2> GetDamagePerGroup(Entity<DamageableComponent?> ent)
+    {
+        var result = new Dictionary<ProtoId<DamageGroupPrototype>, FixedPoint2>();
+        if (!Resolve(ent, ref ent.Comp, false))
+            return result;
+
+        foreach (var (group, value) in ent.Comp.DamagePerGroup)
+        {
+            result[group] = value;
+        }
+
+        return result;
+    }
 }

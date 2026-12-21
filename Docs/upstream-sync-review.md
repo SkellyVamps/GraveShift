@@ -714,3 +714,29 @@ Tests: all 4,269 integration tests pass. The count is lower than July's 7,347 be
 
 - **More fixes from the test run:** six NTR job-unlock events have weight 0 (only ever started by name), so the new scheduler test now checks they are never picked; ten Goob shuttle events (ERT, CBURN, Deathsquad, HECU, prospector, alien tourist) moved from the retired "preloaded grid" method to loading their shuttle file directly, as official did for its own (a shuttle can now be called more than once per round); `TokenAncientRogueKingSpawn` was parented to a ghost-role spawner instead of a game rule (an old Goob slip) and is now a proper rule; the vent-critter event no longer ends itself while it is being added; the five fireball spell lines official added were missing.
 - Tests: full run 4,341 of 4,461 passed before the test process ran out of memory near the end (the new scheduler test loads about 180 stations). Of the real failures, 22 were fixed and re-run green. Two are carried into the next merge: `TestAllConcurrent` (official's vent-horde rule ends itself while being added on the test map) and `ReviveBuckledTest` (a patient buckled to a bed is not dead after lethal damage). The linter is clean.
+
+### Owner decisions, 2026-12-21 (answers to the September HELD list and the final merge)
+
+To apply after the final merge builds (status: not yet applied unless marked):
+1. **Job slots:** use official's maximum job counts wherever official defines them (September HELD 1).
+2. **Stamina regeneration:** take official's (3 per second after 3 seconds) (HELD 2).
+3. **Goob-only stun weapons** (stasis baton, energy-gun disabler bolt, syndicate disabler bolt, Blueshield baton): rescale to match official's rebalance, about two thirds of current stamina damage (HELD 4).
+4. **Welding mask overlay:** undecided; the owner wants to see both before choosing (HELD 6).
+5. **Cryo chemicals:** restore the cold limits: Aloxadone below 213 K, Opporozidone below 150 K (HELD 7).
+6. **Zombies:** keep as merged (clumsy hands, outbreak no earlier than 60 minutes); zombie shuttle call keeps official's configurable round-end behaviour (HELD 12, 13, 25).
+7. **Dynamic mode:** add Goob's midround events to Dynamic and enable the Wizard there (HELD 14, 15).
+8. **Nukeops and revolution round end:** take official's configurable round-end behaviour (HELD 16, 17).
+9. **Bureaucratic error:** take official's. **Vent critters:** keep Goob's single announced vent (HELD 19, 20).
+10. **Departments and research:** move the remaining Civilian uses to Service; move Goob's ExplosiveTechnology node to tier 2 alongside AdvancedRiotControl (HELD 5, 24).
+11. **Scram implant:** keep Goob's 10 to 1,000 tiles (HELD 32).
+12. **Hike map:** add to the rotation (same compatibility pass as Sushi and Tram2).
+13. **Service borg modules:** keep the mix (Prying, Service, Clowning, Botany, Cooking, Lollypop).
+14. **Santa anomaly and trap:** festive season only (official).
+15. **Cargo request list and teleport actions:** keep official's (approved orders visible; no line-of-sight requirement).
+16. **Puddles:** switch to official's smooth-joining puddles.
+17. **Paramedic suit:** add official's siren with its power cell.
+18. **Wizard robes:** all wizard robes count as real wizard clothing (official).
+19. **Forced game rules** keep bypassing the ignored-presets setting; audit and fix Goob code that reads finished rules (HELD 22, 23).
+
+Not asked, kept as Goob's deliberate values per the standing pattern: HELD 3, 8, 9, 10, 11, 18, 21, 28, 33 to 39, and the vending stock, mob health, gun and gadget values listed in the final-merge notes.
+- Welding mask view (asked with a rendered comparison): official's `ImageOverlay` (large dimmed window) on the welding mask and scrap helmet; Goob's `WeldingMaskOverlay` with the large clear window (`weldingOverlayWeak.png`) kept on the welding gas mask. To apply once the merge builds.

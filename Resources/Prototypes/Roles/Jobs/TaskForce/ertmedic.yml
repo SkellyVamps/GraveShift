@@ -88,10 +88,10 @@
   storage:
     back:
     - Hypospray
-    - JugPunctTranex
-    - JugPyraDerma
-    - JugDexPlusSaline
-    - JugTrico # End of first line
+    - BluespaceBeakerPunctTranex
+    - BluespaceBeakerPyraDerma
+    - BluespaceBeakerDexPlusSaline
+    - BluespaceBeakerTrico # End of first line
     - BeakerSmallArith
     - DefibrillatorCompact
     - MedkitCombatFilled

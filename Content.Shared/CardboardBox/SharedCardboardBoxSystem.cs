@@ -28,7 +28,7 @@ public abstract partial class SharedCardboardBoxSystem : EntitySystem
     [Dependency] private SharedEntityStorageSystem _storage = default!;
     [Dependency] private SharedMoverController _mover = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
 
     [SubscribeLocalEvent]
     private void OnInteracted(Entity<CardboardBoxComponent> ent, ref ActivateInWorldEvent args)
@@ -103,8 +103,8 @@ public abstract partial class SharedCardboardBoxSystem : EntitySystem
         if (!TryComp<StealthComponent>(ent, out var stealth))
             return;
 
-        _stealth.SetVisibility(ent, stealth.MaxVisibility, stealth);
         _stealth.SetEnabled(ent, true, stealth);
+        _stealth.SetVisibility(ent, stealth.Data.MaxVisibility);
     }
 
     /// <summary>

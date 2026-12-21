@@ -6,11 +6,11 @@ using System.Linq;
 using Content.Goobstation.Common.CCVar; // Goobstation
 using Content.Server.GameTicking;
 using Content.Server.RoundEnd;
-using Content.Server.StationEvents.Components;
 using Content.Shared.CCVar;
 using Content.Shared.EntityTable;
 using Content.Shared.EntityTable.EntitySelectors;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.StationEvents.Components;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;

@@ -151,6 +151,7 @@ ui-options-hud-theme-clockwork = Clockwork
 ui-options-hud-theme-retro = Retro
 ui-options-hud-theme-minimalist = Minimalist
 ui-options-hud-theme-ashen = Ashen
+ui-options-hud-theme-trasen = Trasen-Knox
 ui-options-hud-layout-default = Default
 ui-options-hud-layout-separated = Separated
 ui-options-vp-stretch = Stretch viewport to fit game window
@@ -428,6 +429,9 @@ ui-options-speech-bubble-speaker-opacity = Speech bubble speaker opacity
 ui-options-speech-bubble-background-opacity = Speech bubble background opacity
 # Goobstation - Highlight chat sounds!
 ui-options-highlight-sound = Play sound on highlight
+ui-options-chat-preview = Show chat preview bubbles when typing
+ui-options-preview-bubble-background-opacity = Preview bubble background opacity
+ui-options-vacuum-overlay-intensity = Vacuum overlay intensity
 
 ui-options-censor-nudity = Censor character nudity
 
@@ -487,3 +491,83 @@ ui-options-admin-overlay-ghost-hide-distance = Ghost overlay hide range from mou
 
 ui-options-admin-strip-overlay-title = Strip Overlay
 ui-options-admin-strip-overlay-setting = Show strip overlay by default
+
+ui-options-header-text-cursor = Text cursor
+
+ui-options-header-text-cursor-select = Text selecting
+
+ui-options-header-text-edit = Text editing
+
+ui-options-header-text-chat = Chat
+
+ui-options-header-text-other = Text input other
+
+ui-options-function-text-cursor-left = Move cursor left
+
+ui-options-function-text-cursor-right = Move cursor right
+
+ui-options-function-text-cursor-up = Move cursor up
+
+ui-options-function-text-cursor-down = Move cursor down
+
+ui-options-function-text-cursor-word-left = Move cursor left by word
+
+ui-options-function-text-cursor-word-right = Move cursor right by word
+
+ui-options-function-text-cursor-begin = Move cursor to beginning
+
+ui-options-function-text-cursor-end = Move cursor to end
+
+ui-options-function-text-cursor-select = Select text
+
+ui-options-function-text-cursor-select-left = Expand selection left
+
+ui-options-function-text-cursor-select-right = Expand selection right
+
+ui-options-function-text-cursor-select-up = Expand selection up
+
+ui-options-function-text-cursor-select-down = Expand selection down
+
+ui-options-function-text-cursor-select-word-left = Expand selection left by word
+
+ui-options-function-text-cursor-select-word-right = Expand selection right by word
+
+ui-options-function-text-cursor-select-begin = Expand selection to beginning
+
+ui-options-function-text-cursor-select-end = Expand selection to end
+
+ui-options-function-text-backspace = Backspace
+
+ui-options-function-text-delete = Delete
+
+ui-options-function-text-word-backspace = Backspace word
+
+ui-options-function-text-word-delete = Delete word
+
+ui-options-function-text-newline = Newline
+
+ui-options-function-text-submit = Submit
+
+ui-options-function-multiline-text-submit = Submit multiline
+
+ui-options-function-text-select-all = Select all
+
+ui-options-function-text-copy = Copy
+
+ui-options-function-text-cut = Cut
+
+ui-options-function-text-paste = Paste
+
+ui-options-function-text-history-prev = Previous from history
+
+ui-options-function-text-history-next = Next from history
+
+ui-options-function-text-release-focus = Release focus
+
+ui-options-function-text-scroll-to-bottom = Scroll to bottom
+
+ui-options-function-text-tab-complete = Tab completion
+
+ui-options-function-text-complete-next = Complete next
+
+ui-options-function-text-complete-prev = Complete previous

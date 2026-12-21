@@ -29,7 +29,7 @@ public abstract partial class SharedPhaseShiftSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private PullingSystem _pulling = default!;
 
@@ -77,8 +77,8 @@ public abstract partial class SharedPhaseShiftSystem : EntitySystem
             _physics.SetCollisionLayer(ent, fixture.Key, fixture.Value, ent.Comp.CollisionLayer, fixtures);
         }
 
-        var stealth = EnsureComp<StealthComponent>(ent);
-        _stealth.SetVisibility(ent, stealth.MinVisibility, stealth);
+        var stealth = _stealth.EnsureStaticStealth(ent);
+        _stealth.SetVisibility(ent, stealth.Data.MinVisibility, stealth);
 
         if (TryComp(ent, out PullableComponent? pullable))
             _pulling.TryStopPull(ent, pullable);
@@ -185,8 +185,7 @@ public abstract partial class SharedPhaseShiftSystem : EntitySystem
             _physics.SetCollisionLayer(ent, fixture.Key, fixture.Value, ent.Comp.StoredLayer, fixtures);
         }
 
-        _stealth.SetVisibility(ent, 1);
-        RemComp<StealthComponent>(ent);
+        RemComp<StealthComponent>(ent); // GraveShift - removing the provider refreshes (and drops) the cloak
 
         ent.Comp.MovementSpeedBuff = 1;
         _movement.RefreshMovementSpeedModifiers(ent.Owner);

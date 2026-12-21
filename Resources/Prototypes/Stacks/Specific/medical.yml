@@ -18,6 +18,13 @@
 
 - type: stack
   parent: BaseTopicalStack # goob
+  id: DragonTailCompress
+  name: stack-dragon-tail-compress
+  icon: { sprite: "/Textures/Objects/Specific/Hydroponics/dragon_tail.rsi", state: cream }
+  spawn: DragonTailCompress
+
+- type: stack
+  parent: BaseTopicalStack # goob
   id: Gauze
   name: stack-gauze
   icon: { sprite: "/Textures/Objects/Specific/Medical/medical.rsi", state: gauze }

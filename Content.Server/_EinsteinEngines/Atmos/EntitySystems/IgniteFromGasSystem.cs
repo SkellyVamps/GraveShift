@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using System.Linq;
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
@@ -128,7 +129,7 @@ public sealed class IgniteFromGasSystem : EntitySystem
                 )
                 continue;
 
-            _flammable.AdjustFireStacks(uid, ignite.FireStacksPerUpdate, flammable, true, 10f);
+            _flammable.AdjustFireStacks((uid, flammable), ignite.FireStacksPerUpdate, true, 10f);
         }
     }
 }

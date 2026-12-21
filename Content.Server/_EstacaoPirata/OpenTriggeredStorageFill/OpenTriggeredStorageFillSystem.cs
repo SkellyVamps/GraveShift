@@ -47,7 +47,7 @@ public sealed class OpenTriggeredStorageFillSystem : EntitySystem
         foreach (var item in spawnItems)
         {
             DebugTools.Assert(!_prototype.Index<EntityPrototype>(item)
-                .HasComponent(typeof(RandomSpawnerComponent)));
+                .HasComp(typeof(RandomSpawnerComponent), Factory));
             var ent = Spawn(item, coordinates);
 
             if (!TryComp<ItemComponent>(ent, out var itemComp))

@@ -8,10 +8,19 @@
   components:
   - type: MobMover
   - type: Mech
+    baseState: base
+    openState: open
+    brokenState: broken
     pilotBlacklist: # Goobstation Change
       components:
       - Zombie
       - ZombieBlob
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    layers:
+    - map: [ "enum.MechVisualLayers.Base" ]
+      state: base
   - type: MechAir
   - type: AirFilter
     # everything except oxygen and nitrogen
@@ -88,8 +97,7 @@
   - type: Fixtures
     fixtures:
       fix1:
-        shape:
-          !type:PhysShapeCircle
+        shape: !type:PhysShapeCircle
           radius: 0.45
         density: 1000
         mask:
@@ -114,8 +122,7 @@
     - Robotics
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
+    - trigger: !type:DamageTrigger
         damage: 1000 # Goobstation
       behaviors:
       - !type:PlaySoundBehavior
@@ -163,25 +170,17 @@
   # Goobstation Change End
 
 - type: entity
-  id: MechRipley
   parent: [ BaseMech, IndustrialMech, BaseCargoContraband ] # Goobstation
+  id: MechRipley
   name: Ripley APLU
   description: Versatile and lightly armored, the Ripley is useful for almost any heavy work scenario. The "APLU" stands for Autonomous Power Loading Unit.
   components:
   - type: Sprite
-    drawdepth: Mobs
-    noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
-    layers:
-    - map: [ "enum.MechVisualLayers.Base" ]
-      state: ripley
+    sprite: Objects/Specific/Mech/Mechs/ripley.rsi
   - type: FootstepModifier
     footstepSoundCollection:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
   - type: Mech
-    baseState: ripley
-    openState: ripley-open
-    brokenState: ripley-broken
     mechToPilotDamageMultiplier: 0.75
     pilotWhitelist:
       components:
@@ -211,15 +210,10 @@
   parent: [ BaseMech, SpecialMech, BaseCivilianContraband ] # Goobstation
   id: MechHonker
   name: H.O.N.K.
-  description: "Produced by \"Tyranny of Honk, INC\", this exosuit is designed as heavy clown-support. Used to spread the fun and joy of life. HONK!"
+  description: Produced by "Tyranny of Honk, INC", this exosuit is designed as heavy clown-support. Used to spread the fun and joy of life. HONK!
   components:
   - type: Sprite
-    drawdepth: Mobs
-    noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
-    layers:
-    - map: [ "enum.MechVisualLayers.Base" ]
-      state: honker
+    sprite: Objects/Specific/Mech/Mechs/honker.rsi
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepClown
@@ -229,9 +223,6 @@
     baseWalkSpeed: 2
     baseSprintSpeed: 2.5 #Goobedit
   - type: Mech
-    baseState: honker
-    openState: honker-open
-    brokenState: honker-broken
     mechToPilotDamageMultiplier: 0.5
     airtight: true # Goobstation - Space Honk is real.
     pilotWhitelist:
@@ -252,22 +243,14 @@
   parent: [ BaseMech, SmallMech ] # Goobstation
   id: MechHamtr
   name: HAMTR
-  description: "An experimental mech which uses a brain–computer interface to connect directly to a hamsters brain."
+  description: An experimental mech which uses a brain–computer interface to connect directly to a hamsters brain.
   components:
   - type: Sprite
-    drawdepth: Mobs
-    noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
-    layers:
-    - map: [ "enum.MechVisualLayers.Base" ]
-      state: hamtr
+    sprite: Objects/Specific/Mech/Mechs/hamtr.rsi
   - type: FootstepModifier
     footstepSoundCollection:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
   - type: Mech
-    baseState: hamtr
-    openState: hamtr-open
-    brokenState: hamtr-broken
     mechToPilotDamageMultiplier: 0.2
     maxEquipmentAmount: 2
     airtight: true
@@ -303,17 +286,11 @@
   description: A miniature exosuit from Nanotrasen, developed to let the irreplaceable station pets live a little longer.
   components:
   - type: Sprite
-    drawdepth: Mobs
-    noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
-    layers:
-    - map: [ "enum.MechVisualLayers.Base" ]
-      state: vim
+    sprite: Objects/Specific/Mech/Mechs/vim.rsi
   - type: Fixtures
     fixtures:
       fix1:
-        shape:
-          !type:PhysShapeCircle
+        shape: !type:PhysShapeCircle
           radius: 0.15
         density: 80
         mask:
@@ -326,9 +303,6 @@
       params:
         volume: -10
   - type: Mech
-    baseState: vim
-    openState: vim-open
-    brokenState: vim-broken
     maxEquipmentAmount: 0
     # keep mouse safe
     mechToPilotDamageMultiplier: 0.1
@@ -348,8 +322,9 @@
   - type: Access
     tags:
     - Maintenance
+  - type: PointLight
+    radius: 2
   # TOOD: buzz / chime actions
-  # TODO: builtin flashlight
 
 - type: entity
   parent: MechVim

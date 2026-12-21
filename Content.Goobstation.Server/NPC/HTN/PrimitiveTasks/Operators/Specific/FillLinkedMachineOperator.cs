@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.DeviceLinking.Components;
 using Content.Goobstation.Shared.Silicon.Bots;
 using Content.Server.NPC;
 using Content.Server.NPC.HTN;
@@ -17,23 +18,15 @@ namespace Content.Goobstation.Server.NPC.HTN.PrimitiveTasks.Operators.Specific;
 public sealed partial class FillLinkedMachineOperator : HTNOperator
 {
     [Dependency] private IEntityManager _entManager = default!;
-    private SharedMaterialStorageSystem _sharedMaterialStorage = default!;
-    private SharedDisposalUnitSystem _sharedDisposalUnitSystem = default!;
-    private SharedHandsSystem _sharedHandsSystem = default!;
+    [Dependency] private SharedMaterialStorageSystem _sharedMaterialStorage = default!;
+    [Dependency] private SharedDisposalUnitSystem _sharedDisposalUnitSystem = default!;
+    [Dependency] private SharedHandsSystem _sharedHandsSystem = default!;
 
     /// <summary>
     /// Target entity to inject.
     /// </summary>
     [DataField(required: true)]
     public string TargetKey = string.Empty;
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-        _sharedMaterialStorage = sysManager.GetEntitySystem<SharedMaterialStorageSystem>();
-        _sharedDisposalUnitSystem = sysManager.GetEntitySystem<SharedDisposalUnitSystem>();
-        _sharedHandsSystem = sysManager.GetEntitySystem<SharedHandsSystem>();
-    }
 
     public override void TaskShutdown(NPCBlackboard blackboard, HTNOperatorStatus status)
     {

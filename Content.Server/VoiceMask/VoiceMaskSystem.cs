@@ -40,21 +40,9 @@ public sealed partial class VoiceMaskSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<VoiceMaskComponent, InventoryRelayedEvent<TransformSpeakerNameEvent>>(OnTransformSpeakerNameInventory);
-        SubscribeLocalEvent<VoiceMaskComponent, ImplantRelayEvent<TransformSpeakerNameEvent>>(OnTransformSpeakerNameImplant);
-        SubscribeLocalEvent<VoiceMaskComponent, ImplantRelayEvent<SeeIdentityAttemptEvent>>(OnSeeIdentityAttemptEvent);
-        SubscribeLocalEvent<VoiceMaskComponent, ImplantImplantedEvent>(OnImplantImplantedEvent);
-        SubscribeLocalEvent<VoiceMaskComponent, ImplantRemovedEvent>(OnImplantRemovedEventEvent);
-        SubscribeLocalEvent<VoiceMaskComponent, LockToggledEvent>(OnLockToggled);
-        SubscribeLocalEvent<VoiceMaskComponent, VoiceMaskChangeNameMessage>(OnChangeName);
-        SubscribeLocalEvent<VoiceMaskComponent, VoiceMaskChangeVerbMessage>(OnChangeVerb);
-        SubscribeLocalEvent<VoiceMaskComponent, VoiceMaskToggleMessage>(OnToggle);
-        SubscribeLocalEvent<VoiceMaskComponent, VoiceMaskAccentToggleMessage>(OnAccentToggle);
-        SubscribeLocalEvent<VoiceMaskComponent, ClothingGotEquippedEvent>(OnEquip);
-        SubscribeLocalEvent<VoiceMaskSetNameEvent>(OpenUI);
-        SubscribeLocalEvent<VoiceMaskComponent, TransformSpeechEvent>(OnTransformSpeech, before: [typeof(AccentSystem)]);
-        SubscribeLocalEvent<VoiceMaskComponent, InventoryRelayedEvent<TransformSpeechEvent>>(OnTransformSpeechInventory, before: [typeof(AccentSystem)]);
-        SubscribeLocalEvent<VoiceMaskComponent, ImplantRelayEvent<TransformSpeechEvent>>(OnTransformSpeechImplant, before: [typeof(AccentSystem)]);
+
+        // GraveShift - handlers are subscribed with [SubscribeLocalEvent] (official). Official's innate voice mask
+        // (IsInnate / VoiceMaskToggledEvent) is not in this fork, so its subscriptions are left out.
 
         Subs.CVar(_cfgManager, CCVars.MaxNameLength, value => _maxNameLength = value, true);
     }
@@ -68,31 +56,49 @@ public sealed partial class VoiceMaskSystem : EntitySystem
             args.Cancel();
     }
 
+    [SubscribeLocalEvent(before: [typeof(AccentSystem)])]
     private void OnTransformSpeech(Entity<VoiceMaskComponent> entity, ref TransformSpeechEvent args)
     {
         TransformSpeech(entity, args);
     }
 
+    [SubscribeLocalEvent(before: [typeof(AccentSystem)])]
     private void OnTransformSpeechInventory(Entity<VoiceMaskComponent> entity, ref InventoryRelayedEvent<TransformSpeechEvent> args)
     {
         TransformSpeech(entity, args.Args);
     }
 
+    [SubscribeLocalEvent(before: [typeof(AccentSystem)])]
     private void OnTransformSpeechImplant(Entity<VoiceMaskComponent> entity, ref ImplantRelayEvent<TransformSpeechEvent> args)
     {
         TransformSpeech(entity, args.Event);
     }
 
+    [SubscribeLocalEvent(before: [typeof(AccentSystem)])]
+    private void OnTransformSpeechAction(Entity<VoiceMaskComponent> entity, ref ActionRelayedEvent<TransformSpeechEvent> args)
+    {
+        TransformSpeech(entity, args.Args);
+    }
+
+    [SubscribeLocalEvent]
     private void OnTransformSpeakerNameInventory(Entity<VoiceMaskComponent> entity, ref InventoryRelayedEvent<TransformSpeakerNameEvent> args)
     {
         TransformVoice(entity, args.Args);
     }
 
+    [SubscribeLocalEvent]
+    private void OnTransformSpeakerNameAction(Entity<VoiceMaskComponent> entity, ref ActionRelayedEvent<TransformSpeakerNameEvent> args)
+    {
+        TransformVoice(entity, args.Args);
+    }
+
+    [SubscribeLocalEvent]
     private void OnTransformSpeakerNameImplant(Entity<VoiceMaskComponent> entity, ref ImplantRelayEvent<TransformSpeakerNameEvent> args)
     {
         TransformVoice(entity, args.Event);
     }
 
+    [SubscribeLocalEvent]
     private void OnSeeIdentityAttemptEvent(Entity<VoiceMaskComponent> entity, ref ImplantRelayEvent<SeeIdentityAttemptEvent> args)
     {
         if (!entity.Comp.OverrideIdentity || !entity.Comp.Active)
@@ -101,16 +107,41 @@ public sealed partial class VoiceMaskSystem : EntitySystem
         args.Event.NameOverride = GetCurrentVoiceName(entity);
     }
 
+    [SubscribeLocalEvent]
+    private void OnSeeIdentityAttemptActionEvent(Entity<VoiceMaskComponent> entity, ref ActionRelayedEvent<SeeIdentityAttemptEvent> args)
+    {
+        if (!entity.Comp.OverrideIdentity || !entity.Comp.Active)
+            return;
+
+        args.Args.NameOverride = GetCurrentVoiceName(entity);
+    }
+
+    [SubscribeLocalEvent]
     private void OnImplantImplantedEvent(Entity<VoiceMaskComponent> entity, ref ImplantImplantedEvent ev)
     {
         _identity.QueueIdentityUpdate(ev.Implanted);
     }
 
+    [SubscribeLocalEvent]
     private void OnImplantRemovedEventEvent(Entity<VoiceMaskComponent> entity, ref ImplantRemovedEvent ev)
     {
         _identity.QueueIdentityUpdate(ev.Implanted);
     }
 
+    [SubscribeLocalEvent]
+    private void OnActionGotAdded(Entity<VoiceMaskComponent> entity, ref ActionGotAddedEvent ev)
+    {
+        entity.Comp.Active = false;
+        _identity.QueueIdentityUpdate(ev.Container);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnActionGotRemoved(Entity<VoiceMaskComponent> entity, ref ActionGotRemovedEvent ev)
+    {
+        _identity.QueueIdentityUpdate(ev.Container);
+    }
+
+    [SubscribeLocalEvent]
     private void OnLockToggled(Entity<VoiceMaskComponent> ent, ref LockToggledEvent args)
     {
         if (args.Locked)
@@ -120,6 +151,7 @@ public sealed partial class VoiceMaskSystem : EntitySystem
     }
 
     #region User inputs from UI
+    [SubscribeLocalEvent]
     private void OnChangeVerb(Entity<VoiceMaskComponent> entity, ref VoiceMaskChangeVerbMessage msg)
     {
         if (msg.Verb is { } id && !ProtoMan.HasIndex<SpeechVerbPrototype>(id))
@@ -133,6 +165,7 @@ public sealed partial class VoiceMaskSystem : EntitySystem
         UpdateUI(entity);
     }
 
+    [SubscribeLocalEvent]
     private void OnChangeName(Entity<VoiceMaskComponent> entity, ref VoiceMaskChangeNameMessage message)
     {
         if (message.Name.Length > _maxNameLength || message.Name.Length <= 0)
@@ -152,6 +185,7 @@ public sealed partial class VoiceMaskSystem : EntitySystem
         UpdateUI(entity);
     }
 
+    [SubscribeLocalEvent]
     private void OnToggle(Entity<VoiceMaskComponent> entity, ref VoiceMaskToggleMessage args)
     {
         _popupSystem.PopupEntity(Loc.GetString("voice-mask-popup-toggle"), entity, args.Actor);
@@ -161,6 +195,7 @@ public sealed partial class VoiceMaskSystem : EntitySystem
         _identity.QueueIdentityUpdate(args.Actor);
     }
 
+    [SubscribeLocalEvent]
     private void OnAccentToggle(Entity<VoiceMaskComponent> entity, ref VoiceMaskAccentToggleMessage args)
     {
         _popupSystem.PopupEntity(Loc.GetString("voice-mask-popup-accent-toggle"), entity, args.Actor);
@@ -169,6 +204,7 @@ public sealed partial class VoiceMaskSystem : EntitySystem
     #endregion
 
     #region UI
+    [SubscribeLocalEvent]
     private void OnEquip(EntityUid uid, VoiceMaskComponent component, ClothingGotEquippedEvent args)
     {
         if (_lock.IsLocked(uid))
@@ -177,18 +213,22 @@ public sealed partial class VoiceMaskSystem : EntitySystem
             _actions.AddAction(args.Wearer, ref component.ActionEntity, component.Action, uid);
     }
 
+    [SubscribeLocalEvent]
     private void OpenUI(VoiceMaskSetNameEvent ev)
     {
         var maskEntity = ev.Action.Comp.Container;
+        var actionEntity = ev.Action.Owner;
 
-        if (!TryComp<VoiceMaskComponent>(maskEntity, out var voiceMaskComp))
-            return;
-
-        if (!_uiSystem.HasUi(maskEntity.Value, VoiceMaskUIKey.Key))
-            return;
-
-        _uiSystem.OpenUi(maskEntity.Value, VoiceMaskUIKey.Key, ev.Performer);
-        UpdateUI((maskEntity.Value, voiceMaskComp));
+        if (TryComp<VoiceMaskComponent>(actionEntity, out var voiceActionComp) && _uiSystem.HasUi(actionEntity, VoiceMaskUIKey.Key))
+        {
+            _uiSystem.OpenUi(actionEntity, VoiceMaskUIKey.Key, ev.Performer);
+            UpdateUI((actionEntity, voiceActionComp));
+        }
+        else if (TryComp<VoiceMaskComponent>(maskEntity, out var voiceMaskComp) && _uiSystem.HasUi(maskEntity.Value, VoiceMaskUIKey.Key))
+        {
+            _uiSystem.OpenUi(maskEntity.Value, VoiceMaskUIKey.Key, ev.Performer);
+            UpdateUI((maskEntity.Value, voiceMaskComp));
+        }
     }
 
     public void UpdateUI(Entity<VoiceMaskComponent> entity) // Make public by goobstation

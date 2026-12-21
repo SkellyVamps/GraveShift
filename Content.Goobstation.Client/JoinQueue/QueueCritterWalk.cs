@@ -17,7 +17,7 @@ public sealed partial class QueueCritterWalk : LayoutContainer
     /// </summary>
     private static readonly (string Path, string IdleState, string? MovingState)[] SpritePool =
     [
-        ("Mobs/Animals/mothroach/mothroach.rsi", "mothroach", "mothroach-moving"),
+        ("Mobs/Animals/Insects/mothroach/mothroach.rsi", "mothroach", "mothroach-moving"),
         ("_Goobstation/Mobs/Animals/mustard_mothroach.rsi", "mothroach", "mothroach-moving"),
         ("_Goobstation/Mobs/Animals/leopard_mothroach.rsi", "mothroach", "mothroach-moving"),
         ("_Goobstation/Mobs/Animals/cecropia_mothroach.rsi", "mothroach", "mothroach-moving"),
@@ -26,10 +26,10 @@ public sealed partial class QueueCritterWalk : LayoutContainer
         ("Mobs/Aliens/slimes.rsi", "green_adult_slime", null),
         ("Mobs/Aliens/slimes.rsi", "yellow_adult_slime", null),
         ("Mobs/Silicon/Bots/mommi.rsi", "wiggle", null),
-        ("Mobs/Animals/hamster.rsi", "hamster-0", "hamster-moving-0"),
-        ("Mobs/Animals/mouse.rsi", "mouse-0", "mouse-moving-0"),
-        ("Mobs/Animals/mouse.rsi", "mouse-1", "mouse-moving-1"),
-        ("Mobs/Animals/mouse.rsi", "mouse-2", "mouse-moving-2"),
+        ("Mobs/Animals/Rodents/hamster.rsi", "hamster-0", "hamster-moving-0"),
+        ("Mobs/Animals/Rodents/mouse.rsi", "mouse-0", "mouse-moving-0"),
+        ("Mobs/Animals/Rodents/mouse.rsi", "mouse-1", "mouse-moving-1"),
+        ("Mobs/Animals/Rodents/mouse.rsi", "mouse-2", "mouse-moving-2"),
         ("Mobs/Pets/cat.rsi", "cat", null),
         ("Mobs/Pets/cat.rsi", "cat2", null),
         ("_Goobstation/Mobs/Bingle/bingle.rsi", "alive", null),

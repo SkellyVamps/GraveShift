@@ -53,7 +53,11 @@ public sealed partial class SpawnerSystem : EntitySystem
         {
             var entity = _random.Pick(component.Prototypes);
             // Shitmed Change Start
-            var spawnedEnt = SpawnAtPosition(entity, coordinates);
+            EntityUid spawnedEnt;
+            if (component.AllowContainerPlacement)
+                spawnedEnt = SpawnNextToOrDrop(entity, uid);
+            else
+                spawnedEnt = SpawnAtPosition(entity, coordinates);
             var ev = new SpawnerSpawnedEvent(spawnedEnt, HasComp<PettableFriendComponent>(spawnedEnt));
             RaiseLocalEvent(uid, ev);
             // Shitmed Change End

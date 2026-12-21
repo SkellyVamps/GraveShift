@@ -7,6 +7,7 @@ using Content.Goobstation.Shared.StationEvents;
 using Content.Server.Antag.Components;
 using Content.Server.Polymorph.Components;
 using Content.Server.StationEvents.Components;
+using Content.Shared.StationEvents.Components;
 using Content.Shared.Antag;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Mind;

@@ -67,6 +67,11 @@
       occludes: true
       showEnts: false
       ents: []
+  - type: ContainerAir
+    airVolume: 70
+    airtight: true
+    air:
+      volume: 70
   - type: ContainerContainer
     containers:
       DisposalHolderComponent: !type:Container
@@ -171,7 +176,7 @@
   - type: DeviceLinkSource
     ports:
     - ItemDetected
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 200
   - type: GenericVisualizer
     visuals:
@@ -484,7 +489,7 @@
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: BasicDevice
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 200
   - type: GenericVisualizer
     visuals:

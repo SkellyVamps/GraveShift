@@ -35,7 +35,7 @@
     sprite: Markers/jobs.rsi
     layers:
       - state: green
-      - sprite: Mobs/Animals/regalrat.rsi
+      - sprite: Mobs/Animals/Rodents/regalrat.rsi
         state: icon
 
 - type: entity
@@ -92,7 +92,7 @@
   parent: MarkerBase
   components:
   - type: GhostRole
-    rules: ghost-role-information-rules-team-antagonist
+    rules: ghost-role-information-nukeop-rules
     mindRoles:
     - MindRoleNukeops
     raffle:
@@ -132,7 +132,7 @@
   - type: GhostRole
     name: roles-antag-nuclear-operative-commander-name
     description: roles-antag-nuclear-operative-commander-objective
-    rules: ghost-role-information-rules-team-antagonist
+    rules: ghost-role-information-nukeop-rules
     mindRoles:
     - MindRoleNukeopsCommander
 
@@ -144,7 +144,7 @@
   - type: GhostRole
     name: roles-antag-nuclear-operative-agent-name
     description: roles-antag-nuclear-operative-agent-objective
-    rules: ghost-role-information-rules-team-antagonist
+    rules: ghost-role-information-nukeop-rules
     mindRoles:
     - MindRoleNukeopsMedic
 
@@ -156,7 +156,7 @@
   - type: GhostRole
     name: roles-antag-nuclear-operative-name
     description: roles-antag-nuclear-operative-objective
-    rules: ghost-role-information-rules-team-antagonist
+    rules: ghost-role-information-nukeop-rules
     mindRoles:
     - MindRoleNukeops
 
@@ -269,7 +269,7 @@
     sprite: Markers/jobs.rsi
     layers:
     - state: green
-    - sprite: Mobs/Silicon/chassis.rsi
+    - sprite: Mobs/Silicon/Chassis/robot.rsi
       state: derelict_icon
 
 - type: entity
@@ -313,7 +313,7 @@
     sprite: Markers/jobs.rsi
     layers:
     - state: green
-    - sprite: Mobs/Silicon/chassis.rsi
+    - sprite: Mobs/Silicon/Chassis/xenoborg_engi.rsi
       state: xenoborg_engi
 
 - type: entity

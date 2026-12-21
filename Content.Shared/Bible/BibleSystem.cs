@@ -61,7 +61,7 @@ public sealed partial class BibleSystem : EntitySystem
 
             // Delete old summoned entity.
             if (Exists(summonableComp.SummonedEntity))
-                PredictedDel(summonableComp.SummonedEntity);
+                Del(summonableComp.SummonedEntity);
 
             summonableComp.CanSummon = true;
             Dirty(uid, summonableComp);

@@ -3,6 +3,7 @@
 using Content.Client._Shitcode.Wizard.Systems;
 using Content.Client.Movement.Systems;
 using Content.Shared.Actions;
+using Content.Shared.Chat;
 using Content.Shared.Ghost;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Ghost.Systems;
@@ -25,31 +26,16 @@ namespace Content.Client.Ghost
         [Dependency] private GhostVisibilitySystem _ghostVisSystem = default!; // Goobstation
         [Dependency] private SharedLowLightVisionSystem _nv = default!;
 
+        [Dependency] private EntityQuery<LowLightVisionComponent> _nightVisionQuery;
+
         public int AvailableGhostRoleCount { get; private set; }
 
-        private bool _ghostVisibility = true;
+        private GhostVisibilityMode _ghostVisibility = GhostVisibilityMode.ShowAllGhosts;
 
-        public bool GhostVisibility
+        public GhostVisibilityMode GhostVisibility
         {
-            get => _ghostVisSystem.GhostsVisible() || _ghostVisibility; // Goob edit
-            private set
-            {
-                if (_ghostVisSystem.GhostsVisible()) // Goobstation
-                    value = true;
-
-                if (_ghostVisibility == value)
-                {
-                    return;
-                }
-
-                _ghostVisibility = value;
-
-                var query = AllEntityQuery<GhostComponent, SpriteComponent>();
-                while (query.MoveNext(out var uid, out _, out var sprite))
-                {
-                    _sprite.SetVisible((uid, sprite), value || uid == _playerManager.LocalEntity);
-                }
-            }
+            get => _ghostVisSystem.GhostsVisible() ? GhostVisibilityMode.ShowAllGhosts : _ghostVisibility; // Goob edit
+            private set => _ghostVisibility = value;
         }
 
         public GhostComponent? Player => CompOrNull<GhostComponent>(_playerManager.LocalEntity);
@@ -60,33 +46,16 @@ namespace Content.Client.Ghost
         public event Action<GhostComponent>? PlayerAttached;
         public event Action? PlayerDetached;
         public event Action<GhostWarpsResponseEvent>? GhostWarpsResponse;
+        public event Action<GhostnadoResponseEvent>? GhostnadoResponse;
         public event Action<GhostUpdateGhostRoleCountEvent>? GhostRoleCountUpdated;
 
-        public override void Initialize()
-        {
-            base.Initialize();
-
-            SubscribeLocalEvent<GhostComponent, ComponentStartup>(OnStartup);
-            SubscribeLocalEvent<GhostComponent, ComponentRemove>(OnGhostRemove);
-            SubscribeLocalEvent<GhostComponent, AfterAutoHandleStateEvent>(OnGhostState);
-
-            SubscribeLocalEvent<GhostComponent, LocalPlayerAttachedEvent>(OnGhostPlayerAttach);
-            SubscribeLocalEvent<GhostComponent, LocalPlayerDetachedEvent>(OnGhostPlayerDetach);
-
-            SubscribeNetworkEvent<GhostWarpsResponseEvent>(OnGhostWarpsResponse);
-            SubscribeNetworkEvent<GhostUpdateGhostRoleCountEvent>(OnUpdateGhostRoleCount);
-
-            SubscribeLocalEvent<EyeComponent, ToggleLightingActionEvent>(OnToggleLighting);
-            SubscribeLocalEvent<EyeComponent, ToggleFoVActionEvent>(OnToggleFoV);
-            SubscribeLocalEvent<EyeComponent, ToggleGhostsActionEvent>(OnToggleGhosts); // Goob edit
-        }
-
+        [SubscribeLocalEvent]
         private void OnStartup(EntityUid uid, GhostComponent component, ComponentStartup args)
         {
-            if (TryComp(uid, out SpriteComponent? sprite))
-                _sprite.SetVisible((uid, sprite), GhostVisibility || uid == _playerManager.LocalEntity);
+            _sprite.SetVisible(uid, GetGhostVisible(uid, GhostVisibility));
         }
 
+        [SubscribeLocalEvent]
         private void OnToggleLighting(EntityUid uid, EyeComponent component, ToggleLightingActionEvent args)
         {
             if (args.Handled)
@@ -98,7 +67,7 @@ namespace Content.Client.Ghost
                 Popup.PopupEntity(Loc.GetString("ghost-gui-toggle-lighting-manager-popup-normal"), args.Performer);
                 _contentEye.RequestEye(component.DrawFov, true);
             }
-            else if (TryComp<LowLightVisionComponent>(uid, out var nv) && !nv.Enabled)
+            else if (_nightVisionQuery.TryComp(uid, out var nv) && !nv.Enabled)
             {
                 Popup.PopupEntity(Loc.GetString("ghost-gui-toggle-lighting-manager-popup-half-bright"), args.Performer);
                 _nv.SetEnabled((uid, nv), true);
@@ -114,6 +83,7 @@ namespace Content.Client.Ghost
             args.Handled = true;
         }
 
+        [SubscribeLocalEvent]
         private void OnToggleFoV(EntityUid uid, EyeComponent component, ToggleFoVActionEvent args)
         {
             if (args.Handled)
@@ -124,12 +94,20 @@ namespace Content.Client.Ghost
             args.Handled = true;
         }
 
+        [SubscribeLocalEvent]
         private void OnToggleGhosts(EntityUid uid, EyeComponent component, ToggleGhostsActionEvent args) // Goob edit
         {
             if (args.Handled || _ghostVisSystem.GhostsVisible()) // Goob edit
                 return;
 
-            var locId = GhostVisibility ? "ghost-gui-toggle-ghost-visibility-popup-off" : "ghost-gui-toggle-ghost-visibility-popup-on";
+            var locId = GhostVisibility switch
+            {
+                GhostVisibilityMode.ShowAllGhosts => "ghost-gui-toggle-ghost-visibility-popup-off",
+                GhostVisibilityMode.HideOtherGhosts => "ghost-gui-toggle-all-ghosts-visibility-popup-off",
+                GhostVisibilityMode.HideOtherGhostsAndSelf => "ghost-gui-toggle-ghost-visibility-popup-on",
+                _ => throw new ArgumentOutOfRangeException()
+            };
+
             Popup.PopupEntity(Loc.GetString(locId), args.Performer);
             if (uid == _playerManager.LocalEntity)
                 ToggleGhostVisibility();
@@ -137,6 +115,7 @@ namespace Content.Client.Ghost
             args.Handled = true;
         }
 
+        [SubscribeLocalEvent]
         private void OnGhostRemove(EntityUid uid, GhostComponent component, ComponentRemove args)
         {
             _actions.RemoveAction(uid, component.ToggleLightingActionEntity);
@@ -147,20 +126,21 @@ namespace Content.Client.Ghost
             if (uid != _playerManager.LocalEntity)
                 return;
 
-            GhostVisibility = false;
+            ApplyGhostVisibility(GhostVisibilityMode.HideOtherGhosts);
             PlayerRemoved?.Invoke(component);
         }
 
+        [SubscribeLocalEvent]
         private void OnGhostPlayerAttach(EntityUid uid, GhostComponent component, LocalPlayerAttachedEvent localPlayerAttachedEvent)
         {
-            GhostVisibility = true;
+            ApplyGhostVisibility(GhostVisibilityMode.ShowAllGhosts);
             PlayerAttached?.Invoke(component);
         }
 
+        [SubscribeLocalEvent]
         private void OnGhostState(EntityUid uid, GhostComponent component, ref AfterAutoHandleStateEvent args)
         {
-            if (TryComp<SpriteComponent>(uid, out var sprite))
-                _sprite.LayerSetColor((uid, sprite), 0, component.Color);
+            _sprite.LayerSetColor(uid, 0, component.Color);
 
             if (uid != _playerManager.LocalEntity)
                 return;
@@ -168,12 +148,27 @@ namespace Content.Client.Ghost
             PlayerUpdated?.Invoke(component);
         }
 
+        [SubscribeLocalEvent]
         private void OnGhostPlayerDetach(EntityUid uid, GhostComponent component, LocalPlayerDetachedEvent args)
         {
-            GhostVisibility = false;
+            ApplyGhostVisibility(GhostVisibilityMode.HideOtherGhosts);
             PlayerDetached?.Invoke();
         }
 
+        [SubscribeLocalEvent]
+        private void OnGhostClickMessageSenderAttempt(Entity<GhostComponent> ent, ref ClickEntityLinkEvent args)
+        {
+            if (args.Handled)
+                return;
+
+            if (CheckCanChatWarp(ent, args.Target)) //tag is used on any ghost that shouldn't be teleported to
+                args.Handled = true;
+
+            if (!args.Pure)
+                RaiseNetworkEvent(new GhostChatWarpRequest(GetNetEntity(args.Target)));
+        }
+
+        [SubscribeNetworkEvent]
         private void OnGhostWarpsResponse(GhostWarpsResponseEvent msg)
         {
             if (!IsGhost)
@@ -184,6 +179,18 @@ namespace Content.Client.Ghost
             GhostWarpsResponse?.Invoke(msg);
         }
 
+        [SubscribeNetworkEvent]
+        private void OnGhostnadoResponse(GhostnadoResponseEvent msg)
+        {
+            if (!IsGhost)
+            {
+                return;
+            }
+
+            GhostnadoResponse?.Invoke(msg);
+        }
+
+        [SubscribeNetworkEvent]
         private void OnUpdateGhostRoleCount(GhostUpdateGhostRoleCountEvent msg)
         {
             AvailableGhostRoleCount = msg.AvailableGhostRoles;
@@ -206,9 +213,73 @@ namespace Content.Client.Ghost
             _console.RemoteExecuteCommand(null, "ghostroles");
         }
 
-        public void ToggleGhostVisibility(bool? visibility = null)
+        /// <summary>
+        /// Advances through the available ghost visibility modes in sequence.
+        /// </summary>
+        public void ToggleGhostVisibility()
         {
-            GhostVisibility = visibility ?? !GhostVisibility;
+            var nextMode = GhostVisibility switch
+            {
+                GhostVisibilityMode.ShowAllGhosts => GhostVisibilityMode.HideOtherGhosts,
+                GhostVisibilityMode.HideOtherGhosts => GhostVisibilityMode.HideOtherGhostsAndSelf,
+                GhostVisibilityMode.HideOtherGhostsAndSelf => GhostVisibilityMode.ShowAllGhosts,
+                _ => throw new ArgumentOutOfRangeException()
+            };
+
+            ApplyGhostVisibility(nextMode);
         }
+
+        private void ApplyGhostVisibility(GhostVisibilityMode mode)
+        {
+            if (_ghostVisSystem.GhostsVisible()) // Goobstation
+                mode = GhostVisibilityMode.ShowAllGhosts;
+
+            if (_ghostVisibility == mode) // Goob edit: compare the stored mode
+                return;
+
+            GhostVisibility = mode;
+
+            var query = AllEntityQuery<GhostComponent, SpriteComponent>();
+            while (query.MoveNext(out var uid, out _, out var sprite))
+            {
+                _sprite.SetVisible((uid, sprite), GetGhostVisible(uid, mode));
+            }
+        }
+
+        private bool GetGhostVisible(EntityUid uid, GhostVisibilityMode mode)
+        {
+            if (_ghostVisSystem.GhostsVisible()) // Goobstation
+                return true;
+
+            return mode switch
+            {
+                GhostVisibilityMode.ShowAllGhosts => true,
+                GhostVisibilityMode.HideOtherGhosts => uid == _playerManager.LocalEntity,
+                GhostVisibilityMode.HideOtherGhostsAndSelf => false,
+                _ => throw new ArgumentOutOfRangeException()
+            };
+        }
+
+    }
+
+    /// <summary>
+    /// Controls which ghost sprites are visible to the local client.
+    /// </summary>
+    public enum GhostVisibilityMode : byte
+    {
+        /// <summary>
+        /// Show all ghosts.
+        /// </summary>
+        ShowAllGhosts,
+
+        /// <summary>
+        /// Hide other ghosts, but keep the local ghost visible.
+        /// </summary>
+        HideOtherGhosts,
+
+        /// <summary>
+        /// Hide all ghosts, including the local ghost.
+        /// </summary>
+        HideOtherGhostsAndSelf,
     }
 }

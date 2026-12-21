@@ -35,11 +35,15 @@
         - ItemMask
   - type: EntityStorage
     capacity: 1
-    airtight: false
     whitelist:
       tags:
         - VimPilot # If it can fit in a Vim it can fit in a pet carrier.
         - CanPilot # Goobstation: being able to put anyone inside is a feature, not a bug
+  - type: ContainerAir
+    airVolume: 200
+    air:
+      volume: 200
+    airtight: false
   - type: Weldable
   - type: ResistLocker
   - type: PlaceableSurface

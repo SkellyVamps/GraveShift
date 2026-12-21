@@ -39,7 +39,9 @@
     revealOnDamage: false
     enabledOnDeath: false # Removing Stealth on death, so you can do surgery
     enabled: false
-    lastVisibility: 0.2
+    data: # GraveShift - official stealth refactor: fixed visibility (was lastVisibility without StealthOnMove)
+      changeOnMovement: false
+      visibility: 0.2
   - type: Jump
     jumpAction: ActionJumpXenomorph
   #- type: ActionGrant # Goobstation - moved to organ

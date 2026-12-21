@@ -7,12 +7,12 @@ using Content.Server.NPC.Queries.Curves;
 using Content.Server.NPC.Queries.Queries;
 using Content.Server.Nutrition.Components;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.EntitySystems;
-using Content.Shared.Damage.Components;
-using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Inventory;
+using Content.Shared.Damage.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components; // Goobstation
 using Content.Shared.Mobs.Systems;
@@ -43,7 +43,6 @@ using Content.Server.Body.Systems;
 using Content.Shared.FixedPoint; // Goobstation start
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.EntityEffects.Effects;
-using Content.Shared.Body.Systems;
 using Content.Server.Body.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ; // Goobstation
@@ -72,11 +71,11 @@ public sealed partial class NPCUtilitySystem : EntitySystem
     [Dependency] private WeldableSystem _weldable = default!;
     [Dependency] private ExamineSystemShared _examine = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private MobThresholdSystem _thresholdSystem = default!;
     [Dependency] private TurretTargetSettingsSystem _turretTargetSettings = default!;
     [Dependency] private SatiationSystem _satiation = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private EntityQuery<PuddleComponent> _puddleQuery = default!;
+    [Dependency] private MobThresholdSystem _thresholdSystem = default!; // GraveShift - kept for Goob's TargetHealthCon (no official HealthSeveritySystem here)
     [Dependency] private SharedWieldableSystem _wieldable = default!; // Goobstation start
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private MetabolizerSystem _metabolizer = default!;
@@ -336,8 +335,8 @@ public sealed partial class NPCUtilitySystem : EntitySystem
             }
             case TargetIsVisibleCon:
             {
-                if (!TryComp(targetUid, out StealthComponent? stealth))
-                    return 1f; // If there is no StealthComponent, we see it.
+                if (!TryComp(targetUid, out InStealthComponent? stealth))
+                    return 1f; // If there is no InStealthComponent, we see it.
 
                 // Checking the visibility level
                 var visibility = _stealth.GetVisibility(targetUid, stealth);

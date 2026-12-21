@@ -1,3 +1,4 @@
+using Content.Shared.Pinpointer; // NavMapSystem moved to Shared
 using Content.Goobstation.Shared.Overlays;
 using Content.Goobstation.Shared.Shadowling.Components;
 using Content.Goobstation.Shared.Shadowling.Components.Abilities.PreAscension;

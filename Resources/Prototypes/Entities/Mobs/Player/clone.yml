@@ -36,6 +36,7 @@
   - DetailExaminable
   - Dna
   - Fingerprint
+  - FootstepModifier # Footstep sounds!
   - Grammar # Pronouns
   - InnerBodyAnomalyVisuals # How you look with anomalies
   - NpcFactionMember
@@ -119,6 +120,7 @@
   - CreamPied # Displacements
   - Hands # displacements
   - Vocal # voice sounds
+  - EyeBlinking # for rsiPath and other blinking settings
 
 # all antagonist roles
 - type: cloningSettings

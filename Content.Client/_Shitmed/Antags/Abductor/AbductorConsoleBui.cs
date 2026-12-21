@@ -5,7 +5,7 @@ using JetBrains.Annotations;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.RichText;
 using Robust.Shared.Utility;
-using static Content.Shared.Pinpointer.SharedNavMapSystem;
+using static Content.Shared.Pinpointer.NavMapSystem;
 using static Robust.Client.UserInterface.Control;
 
 namespace Content.Client._Shitmed.Antags.Abductor;

@@ -41,16 +41,19 @@
 
 - type: vendingMachineInventory
   id: MiningDrobeInventory
-  startingInventory:
-    ClothingUniformJumpsuitSalvageSpecialist: 3
-    ClothingUniformJumpsuitShaftMiner: 3
-    ClothingShoesBootsSalvage: 3
-    ClothingHandsGlovesColorBlack: 3
-    ClothingBackpackSalvage: 2
-    ClothingBackpackSatchelSalvage: 2
-    ClothingBackpackDuffelSalvage: 2
-    ClothingBackpackMessengerSalvage: 2
-    ClothingHeadsetMining: 4
-    ClothingOuterWinterMiner: 2
-  emaggedInventory:
-    PKAUpgradeDamage: 1
+  categories: # Goob - vending categories (#45688)
+  - name: vending-machine-category-uniforms
+    icon: { entity: ClothingUniformJumpsuitSalvageSpecialist }
+    startingInventory:
+      ClothingUniformJumpsuitSalvageSpecialist: 3
+      ClothingUniformJumpsuitShaftMiner: 3
+      ClothingShoesBootsSalvage: 3
+      ClothingHandsGlovesColorBlack: 3
+      ClothingBackpackSalvage: 2
+      ClothingBackpackSatchelSalvage: 2
+      ClothingBackpackDuffelSalvage: 2
+      ClothingBackpackMessengerSalvage: 2
+      ClothingHeadsetMining: 4
+      ClothingOuterWinterMiner: 2
+    emaggedInventory:
+      PKAUpgradeDamage: 1

@@ -56,7 +56,7 @@ public sealed class WizardTeleportSystem : SharedWizardTeleportSystem
         SubscribeLocalEvent<TeleportScrollComponent, AfterActivatableUIOpenEvent>(OnAfterUIOpen);
 
         SubscribeLocalEvent<WizardTeleportWarpPointComponent, MapInitEvent>(OnTeleportWarpMapInit,
-            after: new[] { typeof(NavMapSystem) });
+            after: new[] { typeof(ServerNavMapSystem) }); // official renamed the server system
     }
 
     private void OnLocationSelected(Entity<UserInterfaceComponent> ent, ref WizardTeleportLocationSelectedMessage args)

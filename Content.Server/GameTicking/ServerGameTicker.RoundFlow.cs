@@ -2,10 +2,11 @@
 
 using System.Linq;
 using System.Numerics;
+using System.Threading;
 using Content.Server.Announcements;
 using Content.Server.Discord;
-using Content.Server.GameTicking.Events;
 using Content.Server.Roles;
+using Content.Server.Voting.Managers;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
@@ -15,6 +16,7 @@ using Content.Shared.Mind;
 using Content.Shared.Players;
 using Content.Shared.Preferences;
 using Content.Shared.Roles.Components;
+using Content.Shared.Voting;
 using JetBrains.Annotations;
 using Prometheus;
 using Robust.Shared.Asynchronous;
@@ -23,8 +25,10 @@ using Robust.Shared.EntitySerialization;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
+using Timer = Robust.Shared.Timing.Timer;
 
 // Goob Station - End of Round Screen
 using Content.Goobstation.Common.LastWords;
@@ -41,6 +45,7 @@ public sealed partial class ServerGameTicker
     [Dependency] private DiscordWebhook _discord = default!;
     [Dependency] private RoleSystem _role = default!;
     [Dependency] private ITaskManager _taskManager = default!;
+    [Dependency] private IVoteManager _voteManager = default!;
 
     private static readonly Counter RoundNumberMetric = Metrics.CreateCounter(
         "ss14_round_number",
@@ -50,6 +55,8 @@ public sealed partial class ServerGameTicker
         "ss14_round_length",
         "Round length in seconds.");
 
+    private static readonly ProtoId<RoleTypePrototype> FamiliarRoleType = "Familiar";
+
 #if EXCEPTION_TOLERANCE
         [ViewVariables]
         private int _roundStartFailCount = 0;
@@ -57,6 +64,8 @@ public sealed partial class ServerGameTicker
 
     [ViewVariables]
     private bool _startingRound;
+
+    private CancellationTokenSource? _voteTokenSource;
 
     private RoundEndMessageEvent.RoundEndPlayerInfo[]? _replayRoundPlayerInfo;
 
@@ -87,26 +96,9 @@ public sealed partial class ServerGameTicker
 
         var maps = new List<GameMapPrototype>();
 
-        // the map might have been force-set by something
-        // (i.e. votemap or forcemap)
-        var mainStationMap = _gameMapManager.GetSelectedMap();
-        if (mainStationMap == null)
-        {
-            // otherwise set the map using the config rules
-            _gameMapManager.SelectMapByConfigRules();
-            mainStationMap = _gameMapManager.GetSelectedMap();
-        }
+        var mainStationMap = _gameMapManager.EnsureMapAndQueue();
 
-        // Small chance the above could return no map.
-        // ideally SelectMapByConfigRules will always find a valid map
-        if (mainStationMap != null)
-        {
-            maps.Add(mainStationMap);
-        }
-        else
-        {
-            throw new Exception("invalid config; couldn't select a valid station map!");
-        }
+        maps.Add(mainStationMap);
 
         if (CurrentPreset?.MapPool != null &&
             ProtoMan.TryIndex(CurrentPreset.MapPool, out var pool) &&
@@ -381,6 +373,13 @@ public sealed partial class ServerGameTicker
 
         DebugTools.AssertEqual(readyPlayers.Count, ReadyPlayerCount());
 
+        // If the round is started before the vote can start cancel the vote.
+        if (_voteTokenSource != null)
+        {
+            _voteTokenSource.Cancel();
+            _voteTokenSource = null; // Allow GC collection
+        }
+
         // Just in case it hasn't been loaded previously we'll try loading it.
         LoadMaps();
 
@@ -542,6 +541,8 @@ public sealed partial class ServerGameTicker
             }
 
             var roles = Role.MindGetAllRoleInfo(mindId);
+            var familiar = mind.MindRoleContainer.ContainedEntities.Any(role =>
+                TryComp<MindRoleComponent>(role, out var mindRole) && mindRole.RoleType == FamiliarRoleType);
 
             // Goobstation - End of round last words
             #region Goob Station - End of round last words
@@ -586,6 +587,7 @@ public sealed partial class ServerGameTicker
                 JobPrototypes = roles.Where(role => !role.Antagonist).Select(role => role.Prototype).ToArray(),
                 AntagPrototypes = roles.Where(role => role.Antagonist).Select(role => role.Prototype).ToArray(),
                 Observer = observer,
+                Familiar = familiar,
                 Connected = connected,
                 // Goob Station - End of Round Screen
                 LastWords = lastWords,
@@ -691,6 +693,8 @@ public sealed partial class ServerGameTicker
             UpdateInfoText();
 
             ReqWindowAttentionAll();
+
+            ReadyNextRoundMapVote();
         }
     }
 
@@ -831,6 +835,36 @@ public sealed partial class ServerGameTicker
         {
             Log.Error($"Error while sending discord round start message:\n{e}");
         }
+    }
+
+    private void ReadyNextRoundMapVote()
+    {
+        if (_voteTokenSource?.IsCancellationRequested == false || // Needs to be null or cancelled for a new vote
+            !Cfg.GetCVar(CCVars.GameLobbyAutoVote) ||
+            _voteManager.ActiveVotes.Any(x => x.Title == Loc.GetString("ui-vote-map-title"))) // There isn't really a better way to identify an already running map vote...
+            return;
+
+        // 5 second buffer for vote to be finished before map preloading begins
+        var preloadTime = RoundPreloadTime + TimeSpan.FromSeconds(5);
+
+        // Always ends up fairly close to the latest a map vote can be, ~1m50s to next round with default settings
+        var voteTimeSeconds = Cfg.GetCVar(CCVars.VoteTimerMap);
+        var delay = LobbyDuration - (preloadTime + TimeSpan.FromSeconds(voteTimeSeconds));
+        if (delay < TimeSpan.Zero)
+        {
+            Log.Error($"Attempted to create a vote with a negative delay, {CCVars.VoteTimerMap.Name} may be too long at {voteTimeSeconds} seconds.");
+            return;
+        }
+
+        _voteTokenSource = new CancellationTokenSource(); // Reset can't be reversed, just make a new one.
+
+        Timer.Spawn((int)delay.TotalMilliseconds, StartMapVote, _voteTokenSource.Token);
+    }
+
+    private void StartMapVote()
+    {
+        _voteTokenSource = null;
+        _voteManager.CreateStandardVote(null, StandardVoteType.Map);
     }
 }
 

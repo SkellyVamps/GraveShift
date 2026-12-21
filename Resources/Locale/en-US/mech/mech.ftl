@@ -9,9 +9,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 mech-equipment-begin-install = Installing {THE($item)}...
 mech-equipment-finish-install = Finished installing {THE($item)}
+mech-cannot-modify-closed-popup = You cannot modify while the cabin is closed!
 
 mech-equipment-select-popup = {$item} selected
 mech-equipment-select-none-popup = Nothing selected
+mech-radial-no-equipment = No Equipment
 
 mech-ui-open-verb = Open control panel
 

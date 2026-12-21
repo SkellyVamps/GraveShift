@@ -29,9 +29,10 @@ SPDX-License-Identifier: MIT
                                  MaxValue="1"
                                  Value="0">
                         <Label Name="EnergyDisplay"
+                               Text="{Loc 'mech-energy-missing'}"
                                Margin="5 0 0 0"
                                HorizontalAlignment="Left"
-                               VerticalAlignment="Center"></Label>
+                               VerticalAlignment="Center"/>
                     </ProgressBar>
                 </BoxContainer>
                 <Label Name="SlotDisplay"

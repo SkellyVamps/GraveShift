@@ -46,7 +46,7 @@ public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private TileSystem _tile = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
 
     public override void Initialize()
     {

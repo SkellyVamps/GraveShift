@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using System.Numerics;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Administration.Logs;
@@ -52,6 +53,8 @@ public abstract partial class SharedDoorSystem : EntitySystem
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private SharedPowerReceiverSystem _powerReceiver = default!;
+    [Dependency] private WeldableSystem _weldSystem = default!;
+    [Dependency] private SharedTransformSystem _transformSystem = default!;
 
     // Goobstation - Start - Manual unbolting
     [Dependency] private readonly SharedToolSystem _toolsSystem = default!;
@@ -60,6 +63,11 @@ public abstract partial class SharedDoorSystem : EntitySystem
     // Goobstation - End - Manual unbolting
 
     public static readonly ProtoId<TagPrototype> DoorBumpTag = "DoorBumpOpener";
+
+    /// <summary>
+    /// Impulse applied to entities crushed by a door to shove them out of it.
+    /// </summary>
+    private const float CrushImpulse = 300f;
 
     /// <summary>
     ///     A set of doors that are currently opening, closing, or just queued to open/close after some delay.
@@ -84,7 +92,6 @@ public abstract partial class SharedDoorSystem : EntitySystem
         SubscribeLocalEvent<DoorComponent, BeforePryEvent>(OnBeforePry);
         SubscribeLocalEvent<DoorComponent, PriedEvent>(OnAfterPry);
         SubscribeLocalEvent<DoorComponent, WeldableAttemptEvent>(OnWeldAttempt);
-        SubscribeLocalEvent<DoorComponent, WeldableChangedEvent>(OnWeldChanged);
         SubscribeLocalEvent<DoorComponent, GetPryTimeModifierEvent>(OnPryTimeModifier);
         SubscribeLocalEvent<DoorComponent, GotEmaggedEvent>(OnEmagged);
     }
@@ -170,6 +177,12 @@ public abstract partial class SharedDoorSystem : EntitySystem
         switch (state)
         {
             case DoorState.Opening:
+                if (_weldSystem.IsWelded(uid))
+                {
+                    state = DoorState.Closed;
+                    goto case DoorState.Closed;
+                }
+
                 _activeDoors.Add((uid, door));
                 door.NextStateChange = GameTiming.CurTime + door.OpenTimeOne;
                 break;
@@ -190,10 +203,14 @@ public abstract partial class SharedDoorSystem : EntitySystem
                 break;
 
             case DoorState.Open:
+                if (_weldSystem.IsWelded(uid))
+                    return false;
+
                 door.Partial = false;
                 if (door.NextStateChange == null)
                     _activeDoors.Remove((uid, door));
                 break;
+
             case DoorState.Closed:
                 // May want to keep the door around to re-check for opening if we got a contact during closing.
                 door.Partial = false;
@@ -229,7 +246,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
 
     private void OnBeforePry(EntityUid uid, DoorComponent door, ref BeforePryEvent args)
     {
-        if (door.State == DoorState.Welded || !door.CanPry)
+        if (!door.CanPry || _weldSystem.IsWelded(uid))
             args.Cancelled = true;
     }
 
@@ -257,18 +274,10 @@ public abstract partial class SharedDoorSystem : EntitySystem
             args.Cancel();
             return;
         }
-        if (component.State != DoorState.Closed && component.State != DoorState.Welded)
+        if (component.State == DoorState.Open || component.State == DoorState.Opening || component.State == DoorState.Closing)
         {
             args.Cancel();
         }
-    }
-
-    private void OnWeldChanged(EntityUid uid, DoorComponent component, ref WeldableChangedEvent args)
-    {
-        if (component.State == DoorState.Closed)
-            SetState(uid, DoorState.Welded, component);
-        else if (component.State == DoorState.Welded)
-            SetState(uid, DoorState.Closed, component);
     }
 
     /// <summary>
@@ -339,9 +348,6 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (!Resolve(uid, ref door))
             return false;
 
-        if (door.State == DoorState.Welded)
-            return false;
-
         if (Paused(uid))
             return false;
 
@@ -356,6 +362,9 @@ public abstract partial class SharedDoorSystem : EntitySystem
                 Deny(uid, door, user, predicted: true);
             return false;
         }
+
+        if (_weldSystem.IsWelded(uid))
+            return false;
 
         return true;
     }
@@ -378,15 +387,19 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (!SetState(uid, DoorState.Opening, door))
             return;
 
-        var audioParams = door.OpenSound?.Params ?? AudioParams.Default;
-        audioParams = audioParams.AddVolume(-5);
-        if (predicted)
-            Audio.PlayPredicted(door.OpenSound, uid, user, audioParams);
-        else if (_net.IsServer)
-            Audio.PlayPvs(door.OpenSound, uid, audioParams);
+        // Only play the sound if the door actually started opening.
+        if (door.State == DoorState.Opening)
+        {
+            var audioParams = door.OpenSound?.Params ?? AudioParams.Default;
+            audioParams = audioParams.AddVolume(-5);
+            if (predicted)
+                Audio.PlayPredicted(door.OpenSound, uid, user, audioParams);
+            else if (_net.IsServer)
+                Audio.PlayPvs(door.OpenSound, uid, audioParams);
+        }
 
         if (lastState == DoorState.Emagging && TryComp<DoorBoltComponent>(uid, out var doorBoltComponent))
-            SetBoltsDown((uid, doorBoltComponent), true, user, true);
+            TrySetBoltDown((uid, doorBoltComponent), true, user, true);
     }
 
     /// <summary>
@@ -451,7 +464,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
 
         // since both closing/closed and welded are door states, we need to prevent 'closing'
         // a welded door or else there will be weird state bugs
-        if (door.State is DoorState.Welded or DoorState.Closed)
+        if (door.State is DoorState.Closed || _weldSystem.IsWelded(uid))
             return false;
 
         if (Paused(uid))
@@ -558,6 +571,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
 
         // Find entities and apply crushing effects
         var stunTime = door.DoorStunTime + door.OpenTimeOne;
+        var doorPosition = _transformSystem.GetWorldPosition(uid);
         foreach (var entity in GetColliding(uid, physics, null, door.CheckFixtureCollision, door.AllowMachineLayer))
         {
             door.CurrentlyCrushing.Add(entity);
@@ -565,10 +579,17 @@ public abstract partial class SharedDoorSystem : EntitySystem
                 _damageableSystem.TryChangeDamage(entity, door.CrushDamage, origin: uid);
 
             _stunSystem.TryUpdateParalyzeDuration(entity, stunTime);
+
+            var entityPosition = _transformSystem.GetWorldPosition(entity);
+            var entityDirection = entityPosition - doorPosition;
+            // Shove entity away, more if closer to door center, to always land just outside the door.
+            PhysicsSystem.ApplyLinearImpulse(entity, (2f * entityDirection.Normalized() - entityDirection) * CrushImpulse);
         }
 
         if (door.CurrentlyCrushing.Count == 0)
             return;
+
+        Audio.PlayPredicted(door.CrushSound, uid, null);
 
         // queue the door to open so that the player is no longer stunned once it has FINISHED opening.
         door.NextStateChange = GameTiming.CurTime + door.DoorStunTime;
@@ -879,11 +900,6 @@ public abstract partial class SharedDoorSystem : EntitySystem
                     // The door failed to close (blocked?). Try again in one second.
                     door.NextStateChange = time + TimeSpan.FromSeconds(1);
                 }
-                break;
-
-            case DoorState.Welded:
-                // A welded door? This should never have been active in the first place.
-                Log.Error($"Welded door was in the list of active doors. Door: {ToPrettyString(ent)}");
                 break;
         }
     }

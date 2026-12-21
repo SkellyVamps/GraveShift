@@ -17,7 +17,7 @@ public sealed partial class SurveillanceCameraMonitorComponent : Component
     public EntityUid? ActiveCamera { get; set; }
 
     [ViewVariables]
-    public string ActiveCameraAddress { get; set; } = string.Empty;
+    public DeviceAddress ActiveCameraAddress { get; set; }
 
     /// <summary>
     /// Last time this monitor was sent a heartbeat.
@@ -36,7 +36,7 @@ public sealed partial class SurveillanceCameraMonitorComponent : Component
     /// If the monitor has connected to the camera, this should be set to null.
     /// </summary>
     [ViewVariables]
-    public string? NextCameraAddress { get; set; }
+    public DeviceAddress? NextCameraAddress { get; set; }
 
     /// <summary>
     /// Set of viewers currently looking at this monitor.
@@ -47,23 +47,23 @@ public sealed partial class SurveillanceCameraMonitorComponent : Component
     // Known cameras in this subnet by address with name values.
     // This is cleared when the subnet is changed.
     [ViewVariables]
-    public Dictionary<string, (string, (NetEntity, NetCoordinates))> KnownCameras { get; } = new(); //Goobstation
+    public Dictionary<DeviceAddress, (string, (NetEntity, NetCoordinates))> KnownCameras { get; } = new(); //Goobstation
 
     // The same as KnownCameras but for MobileCameras only: sec bodycams, no pro, dragable wireless camera
     [ViewVariables]
-    public Dictionary<string, (string, (NetEntity, NetCoordinates))> KnownMobileCameras { get; } = new(); //Goobstation
+    public Dictionary<DeviceAddress, (string, (NetEntity, NetCoordinates))> KnownMobileCameras { get; } = new(); //Goobstation
 
     // Mobile cameras should receive a heartbeat as they constantly stream their location
     [ViewVariables]
-    public Dictionary<string, float> KnownMobileCamerasLastHeartbeat { get; } = new(); //Goobstation
+    public Dictionary<DeviceAddress, float> KnownMobileCamerasLastHeartbeat { get; } = new(); //Goobstation
 
     // Mobile cameras should receive a heartbeat as they constantly stream their location
     [ViewVariables]
-    public Dictionary<string, float> KnownMobileCamerasLastHeartbeatSent { get; } = new(); //Goobstation
+    public Dictionary<DeviceAddress, float> KnownMobileCamerasLastHeartbeatSent { get; } = new(); //Goobstation
 
     /// <summary>
     /// The subnets known by this camera monitor.
     /// </summary>
     [ViewVariables]
-    public Dictionary<ProtoId<DeviceFrequencyPrototype>, string> KnownSubnets { get; } = new();
+    public Dictionary<ProtoId<DeviceFrequencyPrototype>, DeviceAddress> KnownSubnets { get; } = new();
 }

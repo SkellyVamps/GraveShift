@@ -18,13 +18,7 @@
         mask: &AirlockShuttleMask
           - FullTileMask
         layer:
-          - AirlockLayer
-      docking:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.2
-          position: "0,-0.5"
-        hard: false
+        - AirlockLayer
   - type: Sprite
     sprite: Structures/Doors/Airlocks/Standard/shuttle-base.rsi
     layers:
@@ -68,6 +62,23 @@
       visible: false
   - type: Wires
     layoutId: Docking
+  - type: DeviceLinkSink
+    ports:
+    - Open
+    - Close
+    - Toggle
+    - AutoClose
+    - DoorBolt
+    - DockToggle
+  - type: DeviceLinkSource
+    ports:
+    - DoorStatus
+    - DoorBoltStatus
+    - DockStatus
+    lastSignals:
+      DoorStatus: false
+      DoorBoltStatus: false
+      DockStatus: false
   - type: Door
     closeTimeTwo: 0.4
     openTimeTwo: 0.4
@@ -83,10 +94,10 @@
   - type: Airtight
     noAirWhenFullyAirBlocked: false
     airBlockedDirection:
-      - South
+    - South
   - type: Tag
     tags:
-      - ForceNoFixRotations
+    - ForceNoFixRotations
   - type: Construction
     graph: AirlockShuttle
     node: airlock
@@ -104,9 +115,9 @@
     - DoNotAlign
 
 - type: entity
-  id: AirlockGlassShuttle
   parent: AirlockShuttle
-  suffix: Glass
+  id: AirlockGlassShuttle
+  name: docking glass airlock
   components:
   - type: Sprite
     sprite: Structures/Doors/Airlocks/Glass/shuttle-base.rsi
@@ -120,8 +131,8 @@
         shape: *AirlockShuttleShape
         density: 100
         mask: *AirlockShuttleMask
-        layer:     #removed opaque from the layer, allowing lasers to pass through glass airlocks
-        - GlassAirlockLayer
+        layer:
+        - GlassAirlockLayer # vs. AirlockLayer
 
 # TODO: migrate into assembly with the others
 - type: entity
@@ -139,9 +150,9 @@
     node: assembly
 
 - type: entity
-  id: AirlockGlassShuttleSyndicate
   parent: AirlockGlassShuttle
-  suffix: Syndicate, Glass
+  id: AirlockGlassShuttleSyndicate
+  suffix: Syndicate
   components:
   - type: Sprite
     sprite: Structures/Doors/Airlocks/Glass/shuttle-syndicate.rsi
@@ -157,7 +168,8 @@
 - type: entity
   parent: AirlockShuttle
   id: AirlockShuttleXenoborg
-  name: docking mechadermis airlock
+  name: mechadermis docking airlock
+  suffix: Xenoborg
   components:
   - type: Sprite
     sprite: Structures/Doors/Airlocks/Standard/shuttle-xenoborg.rsi

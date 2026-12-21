@@ -34,5 +34,5 @@
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: VirologyServer
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 1200

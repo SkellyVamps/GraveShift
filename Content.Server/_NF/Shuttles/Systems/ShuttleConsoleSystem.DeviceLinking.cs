@@ -2,7 +2,8 @@
 // Copyright (c) 2025 Monolith
 // See AGPLv3.txt for details.
 
-using Content.Server.DeviceLinking.Systems;
+using Content.Shared.DeviceLinking.Systems;
+using Content.Shared.DeviceLinking.Components;
 using Content.Server.Shuttles.Components;
 using Content.Shared._NF.Shuttles.Events;
 using Content.Shared.DeviceLinking;

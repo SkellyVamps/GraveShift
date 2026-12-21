@@ -44,7 +44,5 @@ public sealed partial class StencilOverlay
         worldHandle.UseShader(_protoManager.Index(StencilDraw).Instance());
         _parallax.DrawParallax(worldHandle, worldAABB, sprite, curTime, position, Vector2.Zero, modulate: (weatherProto.Color ?? Color.White).WithAlpha(alpha));
 
-        worldHandle.SetTransform(Matrix3x2.Identity);
-        worldHandle.UseShader(null);
     }
 }

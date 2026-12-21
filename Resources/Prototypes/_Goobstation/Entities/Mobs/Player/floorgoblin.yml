@@ -113,3 +113,6 @@
   - type: Puller
     needsHands: false
   - type: Stealth # Hijacking this to prevent huds from showing, tell me if you got a better solution.
+    data: # GraveShift - official stealth refactor: stays fully visible, does not change with movement
+      changeOnMovement: false
+      visibility: 1

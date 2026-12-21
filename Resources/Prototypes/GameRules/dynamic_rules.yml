@@ -106,6 +106,7 @@
           - id: SnakeSpawn # Goob id (official: SnakeSpawnHorde)
           - id: SpiderClownSpawn # Goob id (official: SpiderClownSpawnHorde)
           - id: SpiderSpawn # Goob id (official: SpiderSpawnHorde)
+          - id: VendorMalfunction
           - id: VentClog
         - id: SleeperAgents
           weight: 15

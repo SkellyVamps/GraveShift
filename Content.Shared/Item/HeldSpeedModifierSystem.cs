@@ -2,7 +2,6 @@
 
 using Content.Shared.Clothing;
 using Content.Shared.Hands;
-using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Robust.Shared.Containers; // Goobstation
 
@@ -50,6 +49,19 @@ public sealed partial class HeldSpeedModifierSystem : EntitySystem
         }
 
         return (walkMod, sprintMod);
+    }
+
+    /// <summary>
+    /// Changes movement speed modifier.
+    /// </summary>
+    public void ChangeModifiers(Entity<HeldSpeedModifierComponent?> ent, float walkMod, float sprintMod)
+    {
+        if (!Resolve(ent, ref ent.Comp))
+            return;
+
+        ent.Comp.SprintModifier = sprintMod;
+        ent.Comp.WalkModifier = walkMod;
+        Dirty(ent);
     }
 
     private void OnRefreshMovementSpeedModifiers(EntityUid uid, HeldSpeedModifierComponent component, HeldRelayedEvent<RefreshMovementSpeedModifiersEvent> args)

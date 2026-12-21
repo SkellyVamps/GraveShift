@@ -46,3 +46,9 @@ store-caregory-spellbook-events = Event Spells
 
 # Nukie Delivery
 store-category-nukie-delivery = Offers
+
+store-category-combat = Combat
+
+store-category-utility = Utility
+
+store-category-stealth = Stealth

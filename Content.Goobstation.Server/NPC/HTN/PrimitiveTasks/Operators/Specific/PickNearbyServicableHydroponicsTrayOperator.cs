@@ -19,10 +19,10 @@ public sealed partial class PickNearbyServicableHydroponicsTrayOperator : HTNOpe
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
 
-    private EntityLookupSystem _lookup = default!;
-    private PathfindingSystem _pathfinding = default!;
-    private PlantTraySystem _plantTray = default!; // Goob
-    private PlantHolderSystem _plantHolder = default!; // Goob
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private PathfindingSystem _pathfinding = default!;
+    [Dependency] private PlantTraySystem _plantTray = default!; // Goob
+    [Dependency] private PlantHolderSystem _plantHolder = default!; // Goob
 
     /// <summary>
     /// Determines how close the bot needs to be to service a tray
@@ -41,16 +41,6 @@ public sealed partial class PickNearbyServicableHydroponicsTrayOperator : HTNOpe
     /// </summary>
     [DataField(required: true)]
     public string TargetMoveKey = string.Empty;
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-
-        _lookup = sysManager.GetEntitySystem<EntityLookupSystem>();
-        _pathfinding = sysManager.GetEntitySystem<PathfindingSystem>();
-        _plantTray = sysManager.GetEntitySystem<PlantTraySystem>(); // Goob
-        _plantHolder = sysManager.GetEntitySystem<PlantHolderSystem>(); // Goob
-    }
 
     public override async Task<(bool Valid, Dictionary<string, object>? Effects)> Plan(NPCBlackboard blackboard,
         CancellationToken cancelToken)

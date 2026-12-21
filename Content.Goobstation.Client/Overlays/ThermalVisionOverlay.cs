@@ -178,7 +178,7 @@ public sealed partial class ThermalVisionOverlay : Overlay
 
     private bool CanSee(EntityUid uid, SpriteComponent sprite)
     {
-        return sprite.Visible && (!_entity.TryGetComponent(uid, out StealthComponent? stealth) ||
+        return sprite.Visible && (!_entity.TryGetComponent(uid, out InStealthComponent? stealth) ||
                                   !stealth.ThermalsImmune); // Goobstation - thermals ability to see invisible entities
     }
 

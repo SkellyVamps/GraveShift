@@ -95,6 +95,7 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
     {
         base.Update(frameTime);
         UpdateHyperspace();
+        UpdateImpacts();
     }
 
     private void OnGridInit(GridInitializeEvent ev)

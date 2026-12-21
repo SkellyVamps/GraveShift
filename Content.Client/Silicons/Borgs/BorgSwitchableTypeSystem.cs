@@ -19,9 +19,8 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
 {
     [Dependency] private BorgSystem _borgSystem = default!;
     [Dependency] private AppearanceSystem _appearance = default!;
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
-    [Dependency] private IResourceCache _resourceCache = default!;
     [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private IResourceCache _rescache = default!;
 
     public override void Initialize()
     {
@@ -46,21 +45,37 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         BorgTypePrototype prototype,
         BorgSubtypePrototype? subtypePrototype)
     {
-        if (TryComp(entity, out SpriteComponent? sprite) && subtypePrototype is not null)
+        if (TryComp(entity, out SpriteComponent? sprite))
         {
-            _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.Body, prototype.SpriteBodyState);
-            _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.Light, prototype.SpriteBodyState);
-            _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.LightStatus, prototype.SpriteBodyState);
-
-            var rsiPath = SpriteSpecifierSerializer.TextureRoot / subtypePrototype.SpritePath;
-            if (_resourceCache.TryGetResource<RSIResource>(rsiPath, out var resource))
+            // Goob: a subtype's own RSI overrides the chassis RSI; subtypes without the body state
+            // (e.g. the default ones) fall back to official's per-chassis RSI.
+            Robust.Client.Graphics.RSI? rsi = null;
+            if (subtypePrototype is not null
+                && _rescache.TryGetResource(SpriteSpecifierSerializer.TextureRoot / subtypePrototype.SpritePath, out RSIResource? subtypeRsi)
+                && subtypeRsi.RSI.TryGetState(prototype.SpriteBodyState, out _))
             {
-                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.Body, resource.RSI);
-                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.Light, resource.RSI);
-                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.LightStatus, resource.RSI);
+                rsi = subtypeRsi.RSI;
             }
-            _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.Body, prototype.SpriteBodyState);
-            _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.LightStatus, prototype.SpriteToggleLightState);
+            else if (_rescache.TryGetResource(SpriteSpecifierSerializer.TextureRoot / prototype.SpriteBodyRsi, out RSIResource? typeRsi))
+            {
+                rsi = typeRsi.RSI;
+            }
+
+            var layers = new Dictionary<Enum, string>
+            {
+                { BorgVisualLayers.Body, prototype.SpriteBodyState },
+                { BorgVisualLayers.LightStatus, prototype.SpriteToggleLightState }
+            };
+
+            if (rsi != null)
+            {
+                _sprite.SetBaseRsiWithLayers((entity, sprite), rsi, layers);
+
+                // Goob: layers that carry their own RSI must follow the subtype too.
+                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.Body, rsi);
+                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.Light, rsi);
+                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.LightStatus, rsi);
+            }
         }
 
         if (TryComp(entity, out BorgChassisComponent? chassis))

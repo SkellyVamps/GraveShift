@@ -814,6 +814,7 @@
   - QuartermasterTurtleneck
   - QuartermasterTurtleneckSkirt
   - QuartermasterFormalSuit
+  - QuartermasterFormalDress
   - QuartermasterMJ # goob
   - QMSummerShirt # goob
 
@@ -1531,6 +1532,7 @@
   maxLimit: 1
   loadouts:
   - TramDriverJumpsuit
+  - TramDriverJumpskirt
 
 - type: loadoutGroup
   id: TramDriverOuterClothing

@@ -169,6 +169,9 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
 
     private void OnElectrifiedStartCollide(EntityUid uid, ElectrifiedComponent electrified, ref StartCollideEvent args)
     {
+        if (!args.OtherFixture.Hard)
+            return;
+
         // Goob edit start
         if (!electrified.OnBump)
             return;

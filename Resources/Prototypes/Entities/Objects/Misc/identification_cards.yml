@@ -26,7 +26,8 @@
     - WhitelistChameleon
     - WhitelistChameleonIdCard
   - type: StealTarget
-    stealGroup: IDCard
+    stealGroup:
+    - IDCard
   - type: MiningPoints # DeltaV
   - type: NanoChatCard # DeltaV
   # <Goob>
@@ -181,7 +182,9 @@
     - WhitelistChameleonIdCard
     - HighRiskItem
   - type: StealTarget
-    stealGroup: CaptainIDCard
+    stealGroup:
+    - CaptainIDCard
+    - IDCard
   # <Goob>
   - type: Shreddable
     shredderState: shredding_gold
@@ -476,8 +479,8 @@
         state: Bartender
     - type: PresetIdCard
       job: Bartender
-      name: Pun Pun
-    - type: Tag #  Ignore Chameleon tags
+      name: id-card-preset-pun
+    - type: Tag # Ignore Chameleon tags
       tags:
       - DoorBumpOpener
 
@@ -691,7 +694,7 @@
 - type: entity
   parent: IDCardStandard
   id: CentcomIDCard
-  name: command officer ID card
+  name: CentComm official ID card
   components:
   - type: Sprite
     layers:
@@ -926,6 +929,7 @@
     tags:
     - Maintenance
     - SyndicateAgent
+  - type: AccessStealer
   - type: AgentIDCard
     iconGroups:
     - CommandIconGroup
@@ -943,6 +947,9 @@
     - AntagonistIconGroup
     - MiscIconGroup
     - BlankIconGroup
+  - type: IdCard
+    jobTitle: job-name-passenger
+    jobIcon: JobIconPassenger
   - type: UIRequiresLock
   - type: ActivatableUI
     key: enum.AgentIDCardUiKey.Key
@@ -1017,6 +1024,46 @@
     listNumber: false
 
 - type: entity
+  parent: SyndicateIDCard
+  id: SyndicateIDCardAdaptive
+  name: syndicate ID card
+  suffix: Adaptive
+  components:
+  - type: AgentIDCard
+    iconGroups:
+    - CommandIconGroup
+    - SecurityIconGroup
+    - CargoIconGroup
+    - EngineeringIconGroup
+    - MedicalIconGroup
+    - ScienceIconGroup
+    - ServiceIconGroup
+    - TheatreIconGroup
+    - CivilianIconGroup
+    - SiliconIconGroup
+    - CentCommIconGroup
+    - TaskForceIconGroup
+    - AntagonistIconGroup
+    - MiscIconGroup
+    - BlankIconGroup
+  - type: UIRequiresLock
+  - type: ActivatableUI
+    key: enum.AgentIDCardUiKey.Key
+    verbText: agent-id-open-ui-verb
+  - type: UserInterface
+    interfaces:
+      enum.AgentIDCardUiKey.Key:
+        type: AgentIDCardBoundUserInterface
+
+- type: entity # Used for reinforcements, means that someone isn't immediately outed because they forget to change their ID on spawning
+  parent: SyndicateIDCardAdaptive
+  id: SyndicateIDCardAdaptivePassenger
+  suffix: Adaptive, Passenger Icon
+  components:
+  - type: IdCard
+    jobIcon: JobIconPassenger
+
+- type: entity
   parent: [ SyndicateIDCard, BaseSyndicateContraband ]
   id: SyndiOperativeIDCard
   name: syndicate operative ID card
@@ -1031,7 +1078,10 @@
     - sprite: Interface/Misc/job_icons.rsi
       offset: -0.09375, 0.0625
       state: SyndicateOperative
-  - type: AgentIDCard
+  - type: AccessStealer
+  - type: IdCard
+    jobTitle: job-name-syndicate-operative
+    jobIcon: JobIconSyndicateOperative
 
 - type: entity
   parent: [ SyndiOperativeIDCard, BaseSyndicateContraband ]
@@ -1048,6 +1098,9 @@
     - sprite: Interface/Misc/job_icons.rsi
       offset: -0.09375, 0.0625
       state: SyndicateCorpsman
+  - type: IdCard
+    jobTitle: job-name-syndicate-corpsman
+    jobIcon: JobIconSyndicateCorpsman
 
 - type: entity
   parent: [ SyndiOperativeIDCard, BaseSyndicateContraband ]
@@ -1064,6 +1117,9 @@
     - sprite: Interface/Misc/job_icons.rsi
       offset: -0.09375, 0.0625
       state: SyndicateCommander
+  - type: IdCard
+    jobTitle: job-name-syndicate-commander
+    jobIcon: JobIconSyndicateCommander
 
 - type: entity
   parent: [ IDCardStandard, BaseMajorContraband ]
@@ -1073,6 +1129,9 @@
   - type: Sprite
     layers:
     - state: pirate
+  - type: IdCard
+    jobTitle: job-name-pirate
+    jobIcon: JobIconPirate
   - type: Access
     tags:
     - NuclearOperative
@@ -1333,6 +1392,7 @@
   - type: Tag #  Ignore Chameleon tags
     tags:
     - DoorBumpOpener
+  - type: AccessStealer
   - type: AgentIDCard
     iconGroups:
     - CommandIconGroup
@@ -1378,8 +1438,9 @@
       state: Ninja
   - type: Item
     heldPrefix: green
-  - type: AgentIDCard
+  - type: AccessStealer
   - type: IdCard
+    jobTitle: job-name-ninja
     jobIcon: JobIconNinja
   - type: Access
     tags:

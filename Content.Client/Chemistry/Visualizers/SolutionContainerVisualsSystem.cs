@@ -40,7 +40,7 @@ public sealed partial class SolutionContainerVisualsSystem : VisualizerSystem<So
 
         // Check if the solution that was updated is the one set as represented
         if (!string.IsNullOrEmpty(component.SolutionName)
-            && AppearanceSystem.TryGetData(uid, SolutionContainerVisuals.SolutionName, out string name, args.Component)
+            && args.TryGetData<string>(SolutionContainerVisuals.SolutionName, out var name)
             && name != component.SolutionName)
             return;
 
@@ -54,10 +54,7 @@ public sealed partial class SolutionContainerVisualsSystem : VisualizerSystem<So
                 fraction = solutionComponent.Solution.FillFraction;
         }
         else // Goobstation end
-        if (!AppearanceSystem.TryGetData(uid,
-                SolutionContainerVisuals.FillFraction,
-                out fraction,
-                args.Component))
+        if (!args.TryGetData<float>(SolutionContainerVisuals.FillFraction, out fraction))
             return;
 
         // C# moment; setting it as nullable (even though it's not) avoids a
@@ -117,8 +114,7 @@ public sealed partial class SolutionContainerVisualsSystem : VisualizerSystem<So
 
             if (component.InsertedItemSlotID != null && solutionComponent != null) // Goobstation
                 SpriteSystem.LayerSetColor(ent, fillLayer, solutionComponent.Solution.GetColor(ProtoMan));
-            else if (changeColor
-                && AppearanceSystem.TryGetData(uid, SolutionContainerVisuals.Color, out Color color, args.Component))
+            else if (changeColor && args.TryGetData<Color>(SolutionContainerVisuals.Color, out var color))
                 SpriteSystem.LayerSetColor(ent, fillLayer, color);
             else
                 SpriteSystem.LayerSetColor(ent, fillLayer, Color.White);
@@ -162,10 +158,7 @@ public sealed partial class SolutionContainerVisualsSystem : VisualizerSystem<So
         Entity<SpriteComponent?> ent,
         int fillLayer)
     {
-        if (!AppearanceSystem.TryGetData(uid,
-                SolutionContainerVisuals.BaseOverride,
-                out string baseOverride,
-                args.Component))
+        if (!args.TryGetData<string>(SolutionContainerVisuals.BaseOverride, out var baseOverride))
             return null;
 
         var reagentProto = ProtoMan.Index<ReagentPrototype>(baseOverride);
@@ -213,7 +206,7 @@ public sealed partial class SolutionContainerVisualsSystem : VisualizerSystem<So
 
         var equippedPrefix = clothing.EquippedPrefix == null
             ? $"equipped-{args.Slot}"
-            : $" {clothing.EquippedPrefix}-equipped-{args.Slot}";
+            : $"{clothing.EquippedPrefix}-equipped-{args.Slot}";
         var layerKeyPrefix = equippedPrefix + ent.Comp.EquippedFillBaseName;
 
         if (GetVisualsLayer(ent, layerKeyPrefix, ent.Comp.EquippedMaxFillLevels) is { } layer)

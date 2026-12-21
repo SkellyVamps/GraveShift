@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using Content.Server._EinsteinEngines.Atmos.Components;
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
@@ -101,7 +102,7 @@ public sealed partial class SelfExtinguisherSystem : SharedSelfExtinguisherSyste
             return;
         }
 
-        _flammable.Extinguish(target, flammable);
+        _flammable.TryExtinguish((target, flammable));
         _color.RaiseEffect(_extinguishColor, [target], Filter.Pvs(target, entityManager: EntityManager), ExtinguishAnimationLength);
         _audio.PlayPvs(selfExtinguisher.Sound, uid, selfExtinguisher.Sound.Params.WithVariation(0.125f));
 

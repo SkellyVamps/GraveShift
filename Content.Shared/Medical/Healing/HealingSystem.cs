@@ -27,7 +27,6 @@ using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Body.Components;
-using Content.Shared.Body.Systems;
 using Content.Shared.Damage.Prototypes;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
@@ -47,9 +46,10 @@ public sealed partial class HealingSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedStackSystem _stacks = default!;
     [Dependency] private SharedInteractionSystem _interactionSystem = default!;
-    [Dependency] private MobThresholdSystem _mobThresholdSystem = default!;
     [Dependency] private SharedPopupSystem _popupSystem = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] private HealthSeveritySystem _severity = default!;
+    [Dependency] private MobThresholdSystem _mobThresholdSystem = default!; // Goobstation
 
     // Shitmed Change
     [Dependency] private readonly SharedBodySystem _bodySystem = default!;
@@ -143,7 +143,7 @@ public sealed partial class HealingSystem : EntitySystem
         }
         else
         {
-            PredictedQueueDel(args.Used.Value);
+            QueueDel(args.Used.Value);
         }
 
         if (target.Owner != args.User)
@@ -590,6 +590,8 @@ public sealed partial class HealingSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp1, ref ent.Comp2, false))
             return mod;
 
+        // Goobstation: kept as a plain total-damage / crit-threshold ratio (official now goes through
+        // HealthSeveritySystem.GetDamagePercent, which is built on official's damage API).
         if (!_mobThresholdSystem.TryGetThresholdForState(ent, MobState.Critical, out var amount, ent.Comp2))
             return 1;
 

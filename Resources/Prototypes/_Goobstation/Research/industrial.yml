@@ -4,8 +4,8 @@
   id: Ripley2
   name: research-technology-ripley-mkii
   icon:
-    sprite: Objects/Specific/Mech/mecha.rsi
-    state: ripleymkii
+    sprite: Objects/Specific/Mech/Mechs/ripleymkii.rsi
+    state: base
   discipline: Industrial
   tier: 2
   cost: 8000
@@ -20,8 +20,8 @@
   id: Clarke
   name: research-technology-clarke
   icon:
-    sprite: Objects/Specific/Mech/mecha.rsi
-    state: clarke
+    sprite: Objects/Specific/Mech/Mechs/clarke.rsi
+    state: base
   discipline: Industrial
   tier: 2
   cost: 10000

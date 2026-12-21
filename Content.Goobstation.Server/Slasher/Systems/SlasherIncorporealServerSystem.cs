@@ -1,3 +1,4 @@
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using Content.Goobstation.Shared.Contraband;
 using Content.Goobstation.Shared.Slasher.Components;
 using Content.Goobstation.Shared.Slasher;
@@ -34,6 +35,7 @@ public sealed partial class SlasherIncorporealCameraSystem : EntitySystem
     [Dependency] private PoweredLightSystem _light = default!;
     [Dependency] private SharedHandheldLightSystem _handheld = default!;
     [Dependency] private UnpoweredFlashlightSystem _unpowered = default!;
+    [Dependency] private ExpendableLightSystem _expendable = default!;
     [Dependency] private FlammableSystem _flammable = default!;
 
     private EntityQuery<PointLightComponent> _pointLightQuery;
@@ -98,7 +100,7 @@ public sealed partial class SlasherIncorporealCameraSystem : EntitySystem
     {
         // Extinguish any fires on the slasher
         if (TryComp<FlammableComponent>(ent, out var flammable))
-            _flammable.Extinguish(ent, flammable);
+            _flammable.TryExtinguish((ent.Owner, flammable));
 
         DisableLightsInArea(ent);
     }
@@ -143,8 +145,7 @@ public sealed partial class SlasherIncorporealCameraSystem : EntitySystem
         // Handle expendable lights (flares, glowsticks, etc.)
         if (_expendableLightQuery.TryComp(uid, out var expendableLight))
         {
-            expendableLight.CurrentState = ExpendableLightState.Fading;
-            expendableLight.StateExpiryTime = 0;
+            _expendable.ForceBurnOut((uid, expendableLight));
             return;
         }
 
@@ -160,14 +161,14 @@ public sealed partial class SlasherIncorporealCameraSystem : EntitySystem
     {
         if (comp.IsIncorporeal)
             if (TryComp<FlammableComponent>(uid, out var flammable))
-                _flammable.Extinguish(uid, flammable);
+                _flammable.TryExtinguish((uid, flammable));
     }
 
     private void OnTileFire(EntityUid uid, SlasherIncorporealComponent comp, ref TileFireEvent args)
     {
         if (comp.IsIncorporeal)
             if (TryComp<FlammableComponent>(uid, out var flammable) && flammable.FireStacks > 0)
-                _flammable.SetFireStacks(uid, 0, flammable);
+                _flammable.SetFireStacks((uid, flammable), 0);
     }
 
     private void OnContrabandDetectorPreventCollide(EntityUid uid, ContrabandDetectorComponent component, ref PreventCollideEvent args)

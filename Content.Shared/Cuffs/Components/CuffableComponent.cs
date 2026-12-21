@@ -15,7 +15,7 @@ public sealed partial class CuffableComponent : Component
     /// <summary>
     /// The current RSI for the handcuff layer
     /// </summary>
-    [DataField("currentRSI"), ViewVariables(VVAccess.ReadWrite)]
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
     public string? CurrentRSI;
 
     /// <summary>
@@ -33,7 +33,7 @@ public sealed partial class CuffableComponent : Component
     /// <summary>
     /// Whether or not the entity can still interact (is not cuffed)
     /// </summary>
-    [DataField("canStillInteract"), ViewVariables(VVAccess.ReadWrite)]
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
     public bool CanStillInteract = true;
 
     [DataField]

@@ -39,6 +39,7 @@
     - ActionAIViewLaws
     - ActionOpenRemoteDevicesMenu # Corvax-Next-AiRemoteControl
     - ActionOpenCameraWarpMenu # Goobstation-Ai-Camera-Jumping
+    - ActionOpenDoorRadialMenu
   - type: UserInterface
     interfaces:
       enum.RadarConsoleUiKey.Key:
@@ -55,6 +56,8 @@
         type: RemoteDevicesBoundUserInterface
       enum.CamWarpUiKey.Key: # Goobstation-Ai-Camera-Jumping
         type: AiCameraWarpBoundUserInterface
+      enum.DoorRemoteUiKey.Key:
+        type: DoorRemoteBoundUserInterface
   - type: IntrinsicUI
     uis:
       enum.RadarConsoleUiKey.Key:
@@ -299,7 +302,7 @@
       state: creampie_ai
   - type: Reactive
     reactions:
-    - reagents: [Water, SpaceCleaner]
+    - reagents: [ Water, Holywater, SpaceCleaner ]
       methods: [Touch]
       effects:
       - !type:WashCreamPie
@@ -427,7 +430,7 @@
 # The actual brain inside the core
 - type: entity
   id: StationAiBrain
-  parent: PositronicBrain
+  parent: [ PositronicBrain, DoorRemoteOptionsBase, DoorRemoteOptionsCanElectrifyDoors ]
   categories: [ HideSpawnMenu, DoNotMap ]
   components:
   - type: Sprite
@@ -531,6 +534,8 @@
     - NewKinPidgin
   - type: SpeechSynthesis # Corvax-Frontier-Barks
     voice: Borg
+  - type: DoorRemote
+    requireInRangeUnoccluded: false
 
 # Hologram projection that the AI's eye tracks.
 - type: entity

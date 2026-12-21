@@ -118,10 +118,13 @@
         Caustic: 0.7
   - type: ClothingGrantComponent
     component:
-    - type: Stealth
+    - type: Stealth # GraveShift - StealthOnMove merged into Stealth data (official stealth refactor); rates were granted by the suit
       enabledOnDeath: false
       enabledOnCrit: false
       thermalsImmune: true # Goobstation
+      data:
+        passiveVisibilityRate: -0.5
+        movementVisibilityRate: 0.6
   - type: FlashImmunity
   - type: FlashSoundSuppression
 

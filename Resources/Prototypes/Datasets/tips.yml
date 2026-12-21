@@ -4,4 +4,4 @@
   id: Tips
   values:
     prefix: tips-dataset-
-    count: 140
+    count: 142 # official changeling tips (141-158) not taken, Goob has its own changeling

@@ -48,7 +48,7 @@ public sealed partial class HereticAbilitySystem
         Heretic.TryGetHereticComponent(args.Performer, out var heretic, out _);
 
         if (heretic is not { Ascended: true, CurrentPath: "Ash" })
-            _flammable.Extinguish(args.Performer);
+            _flammable.TryExtinguish(args.Performer);
 
         var lookup = GetNearbyPeople(args.Performer, args.Range, heretic?.CurrentPath ?? "Ash");
         var toHeal = 0f;
@@ -64,7 +64,7 @@ public sealed partial class HereticAbilitySystem
 
             toHeal += args.HealAmount;
 
-            _flammable.AdjustFireStacks(look, args.FireStacks, flam, true, args.FireProtectionPenetration);
+            _flammable.AdjustFireStacks((look.Owner, flam), args.FireStacks, true, args.FireProtectionPenetration);
             _dmg.TryChangeDamage(look.Owner,
                 args.Damage * _body.GetVitalBodyPartRatio(look),
                 true,

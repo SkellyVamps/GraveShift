@@ -2,10 +2,13 @@
 
 - type: entity
   abstract: true
-  parent: MaterialBase
+  parent: [SolutionCryo, SolutionCompositeNormalStackable, BaseItem, BaseItemDestructible]
   id: ShardBase
   description: It's a shard of some unknown material.
   components:
+  - type: Appearance
+  - type: Extractable
+    grindableSolutionName: composite
   - type: Tool
     qualities:
     - Slicing

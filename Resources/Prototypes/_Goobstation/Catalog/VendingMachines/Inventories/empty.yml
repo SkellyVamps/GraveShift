@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+
+# Goobstation - official removed this inventory with vending categories (#45688);
+# the Frontier ContraVend (_NF vending_machines.yml) still uses it as its pack.
+- type: vendingMachineInventory
+  id: EmptyVendingMachineInventory
+  categories: []

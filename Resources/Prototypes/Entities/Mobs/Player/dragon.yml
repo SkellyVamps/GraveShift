@@ -19,7 +19,7 @@
     bloodReferenceSolution:
       reagents:
       - ReagentId: Blood
-        Quantity: 650
+        Quantity: 1300
     bleedReductionAmount: 5 #goob
   - type: GhostRole
     allowMovement: true
@@ -173,6 +173,7 @@
       - Door
       - Item
       - Wall
+  - type: AntiRottingContainer
   - type: Tag
     tags:
     - CannotSuicide
@@ -218,6 +219,10 @@
     understands:
     - TauCetiBasic
     - Carptongue
+  - type: InnateWaypointer
+    waypointerProtoIds:
+    - NTStationWaypointer
+    - DragonRiftWaypointer
 
 - type: entity
   parent: BaseMobDragon
@@ -355,6 +360,7 @@
     event: !type:ProjectileSpellEvent
       prototype: ProjectileDragonsBreath
       projectileSpeed: 5
+      rearVelocityCompensation: 1.0 # slow projectile, speed it up if shooting backwards
 
 # Goobstation start: dragon rework
 - type: entity
