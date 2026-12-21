@@ -77,8 +77,9 @@ public sealed partial class GameDirectorSystem
         var counted = new HashSet<EntityUid>();
         var threat = 0f;
 
-        var rules = EntityQueryEnumerator<AntagSelectionComponent, GameRuleComponent, MetaDataComponent>();
-        while (rules.MoveNext(out _, out var selection, out _, out var meta))
+        // No GameRuleComponent in the query: it is removed when a rule ends, and its antags still count.
+        var rules = EntityQueryEnumerator<AntagSelectionComponent, MetaDataComponent>();
+        while (rules.MoveNext(out _, out var selection, out var meta))
         {
             var value = RuleThreat(table, meta.EntityPrototype?.ID);
             foreach (var (mind, _) in selection.AssignedMinds)

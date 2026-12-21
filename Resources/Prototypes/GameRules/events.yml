@@ -950,6 +950,8 @@
   id: MimicVendorRule
   parent: BaseGameRule
   components:
+  - type: DynamicRuleCost # GraveShift: budget price in the Dynamic game mode
+    cost: 15
   - type: StationEvent
     earliestStart: 0
     minimumPlayers: 20

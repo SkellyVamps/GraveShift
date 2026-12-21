@@ -41,7 +41,7 @@ public sealed class StationPowerTests : GameTest
         "Snowball",
         "Sushi", // GraveShift - official map
         "Tram2", // GraveShift - official map
-        "Hike",
+        "Hike", // GraveShift - official map
         "gear"
     ];
 

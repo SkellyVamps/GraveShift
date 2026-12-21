@@ -23,7 +23,8 @@ public sealed class VentSpawnRule : StationEventSystem<VentSpawnRuleComponent>
     
     private void OnSelectLocation(Entity<VentSpawnRuleComponent> ent, ref AntagSelectLocationEvent args)
     {
-        var comp = Comp<GameRuleComponent>(args.GameRule);
+        // Null once the rule has ended: its GameRuleComponent is removed then.
+        var comp = CompOrNull<GameRuleComponent>(args.GameRule);
 
         if (!TryGetRandomStation(out var station))
         {

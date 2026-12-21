@@ -4,6 +4,8 @@
   parent: BaseGameRule
   id: SpacePirates
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 100
   - type: StationEvent
     weight: 3
     duration: null

@@ -145,6 +145,7 @@ namespace Content.IntegrationTests.Tests
             "dm01-entryway",  // Deathmatch
             "Europa",         // Not in pool.
             "Exo",          // okay fine fuck it.
+            "Hike",           // GraveShift - official map
             "Kettle",
             "Lambda",         // Not in pool
             "Lavatest",       // Dev map
@@ -188,6 +189,7 @@ namespace Content.IntegrationTests.Tests
             //"dm01-entryway",  // Deathmatch
             //"Europa",         // Not in pool.
               "Exo",
+              "Hike",          // GraveShift - official map
               "Kettle",
             //"Lambda",         // Not in pool
               "Lavatest",       //Dev map

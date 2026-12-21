@@ -8,8 +8,11 @@
     mustEquip: false
   - type: ItemToggle
     activated: true
-  - type: WeldingMaskOverlay
-    texture: /Textures/_Funkystation/Clothing/Head/Welding/weldingOverlay.png
+  # GraveShift: official's welding view. Listed here (mask starts down) and in the toggler below,
+  # so the overlay is removed while the mask is flipped up; ImageOverlaySystem refreshes on add/remove.
+  - type: ImageOverlay
+    pathToOverlayImage: "/Textures/Clothing/Head/Welding/weldingTexture.png"
+    additionalColorOverlay: "#000000A0"
   - type: ComponentToggler
     components:
     - type: IngestionBlocker
@@ -19,8 +22,9 @@
     - type: HideLayerClothing
       slots:
       - Snout
-    - type: WeldingMaskOverlay
-      texture: /Textures/_Funkystation/Clothing/Head/Welding/weldingOverlay.png
+    - type: ImageOverlay
+      pathToOverlayImage: "/Textures/Clothing/Head/Welding/weldingTexture.png"
+      additionalColorOverlay: "#000000A0"
   - type: ItemTogglePrefix
     prefixOn: null
     prefixOff: up

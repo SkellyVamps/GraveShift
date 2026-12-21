@@ -46,8 +46,8 @@
     soundHit:
       path: /Audio/_Goobstation/Weapons/Effects/metalcrush.ogg
   - type: StaminaDamageOnHit
-    damage: 15
-    overtime: 45
+    damage: 10 # GraveShift: 15 and 45, scaled by two thirds like the stun baton
+    overtime: 30
     lightAttackDamageMultiplier: 5
     lightAttackOvertimeDamageMultiplier: 0
     sound: /Audio/Weapons/egloves.ogg

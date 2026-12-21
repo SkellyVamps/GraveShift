@@ -384,7 +384,7 @@
         hard: False
   - type: Ammo
   - type: StaminaDamageOnCollide
-    damage: 33
+    damage: 22 # GraveShift: two thirds of 33, following the disabler rebalance
   - type: Projectile
     impactEffect: BulletImpactEffectDisabler
     damage:
@@ -401,7 +401,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: StaminaDamageOnCollide
-    damage: 27
+    damage: 18 # GraveShift: two thirds of 27, following the disabler rebalance
   - type: Projectile
     impactEffect: BulletImpactEffectDisabler
     damage:

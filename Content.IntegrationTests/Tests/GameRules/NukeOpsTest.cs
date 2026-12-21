@@ -266,9 +266,8 @@ public sealed class NukeOpsTest : GameTest
             // Delete the last nukie and make sure the round ends.
             SDeleteNow(nukies[^1]);
 
-            // goob edit - dynamic changes - nukies don't end the round instantly anymore
-            //Assert.That(_sRoundEndSystem.IsRoundEndRequested(),
-            //    "All nukies were deleted, but the round didn't end!");
+            Assert.That(_sRoundEndSystem.IsRoundEndRequested(),
+                "All nukies were deleted, but the round didn't end!");
         });
 
         _sTicker.SetGamePreset((GamePresetPrototype?)null);

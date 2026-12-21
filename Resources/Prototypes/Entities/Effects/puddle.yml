@@ -150,10 +150,9 @@
     noRot: true
     anchored: true
   - type: Sprite
+    sprite: Fluids/puddle.rsi
     drawdepth: Puddles
-    layers:
-    - sprite: _ES/Effects/puddle.rsi # Goob
-      state: large-2 # Goob
+    color: "#FFFFFF80"
   - type: Physics
     bodyType: Static
   - type: Fixtures
@@ -167,6 +166,13 @@
         layer:
         - SlipLayer
         hard: false
+  - type: IconSmooth
+    key: puddles
+    enabled: false # Let bum ass puddle system update this.
+    states:
+    - !type:DirectionSpriteSmoothing
+      mask: [ walls, windows, marble, puddles ]
+      base: splat
   - type: Puddle
   - type: Solution
     id: puddle

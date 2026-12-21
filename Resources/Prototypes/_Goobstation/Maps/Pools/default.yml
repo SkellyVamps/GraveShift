@@ -3,6 +3,7 @@
   maps:
   # Low Pop
   - Atlas # 0 - 20
+  - Hike # 0 - 20 # GraveShift - official lowpop map
   - Saltern # 0 - 35
   - Shoukou # 0 - 40
   - Cluster # 0 - 35

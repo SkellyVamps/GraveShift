@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Client.IconSmoothing;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Fluids;
 using Content.Shared.Fluids.Components;
@@ -10,6 +11,7 @@ namespace Content.Client.Fluids;
 
 public sealed partial class PuddleSystem : SharedPuddleSystem // Goob
 {
+    [Dependency] private IconSmoothSystem _smooth = default!;
     [Dependency] private SpriteSystem _sprite = default!;
 
     [SubscribeLocalEvent]
@@ -21,7 +23,32 @@ public sealed partial class PuddleSystem : SharedPuddleSystem // Goob
         if (!args.TryGetData<float>(PuddleVisuals.CurrentVolume, out var volume))
             volume = 1.0f;
 
-        UpdatePuddleSprite((uid, args.Sprite), volume, args.AppearanceData); // Goob
+        // Goob: footprints are puddles with their own sprite and no IconSmooth.
+        if (UpdateFootprintSprite((uid, args.Sprite), args.AppearanceData))
+            return;
+
+        // Update smoothing and sprite based on volume.
+        if (volume < LowThreshold)
+        {
+            _sprite.LayerSetRsiState((uid, args.Sprite), component.PuddleKey, $"{component.PuddleState}a");
+            _smooth.SetEnabled(uid, false, false);
+        }
+        else if (volume < MediumThreshold)
+        {
+            _sprite.LayerSetRsiState((uid, args.Sprite), component.PuddleKey, $"{component.PuddleState}b");
+            _smooth.SetEnabled(uid, false, false);
+        }
+        else
+        {
+            _smooth.SetEnabled(uid, true);
+        }
+
+        var baseColor = Color.White;
+
+        if (!args.TryGetData<Color>(PuddleVisuals.SolutionColor, out var color))
+            color = args.Sprite.Color;
+
+        _sprite.SetColor((uid, args.Sprite), color * baseColor);
     }
 
     #region Spill

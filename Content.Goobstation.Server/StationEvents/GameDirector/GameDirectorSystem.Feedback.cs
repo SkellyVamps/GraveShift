@@ -149,8 +149,9 @@ public sealed partial class GameDirectorSystem
     {
         var table = _prototypeManager.Index(scheduler.ThreatTable);
         var counts = new Dictionary<string, int>();
-        var rules = EntityQueryEnumerator<AntagSelectionComponent, GameRuleComponent, MetaDataComponent>();
-        while (rules.MoveNext(out _, out var selection, out _, out var meta))
+        // No GameRuleComponent in the query: it is removed when a rule ends, and its antags still count.
+        var rules = EntityQueryEnumerator<AntagSelectionComponent, MetaDataComponent>();
+        while (rules.MoveNext(out _, out var selection, out var meta))
         {
             if (meta.EntityPrototype is not { } proto
                 || selection.AssignedMinds.Count == 0

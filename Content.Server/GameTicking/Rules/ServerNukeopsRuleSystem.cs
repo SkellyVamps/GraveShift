@@ -23,6 +23,8 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Nuke;
 using Content.Shared.NukeOps;
+using Content.Shared.Pinpointer;
+using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.RoundEnd;
@@ -32,12 +34,12 @@ using Content.Shared.StationRecords.Systems;
 using Content.Shared.Store;
 using Content.Shared.Tag;
 using Content.Shared.Zombies;
+using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using Content.Shared.Store.Components;
-using Content.Server.Chat.Systems;
 using Robust.Server.Player;
 
 namespace Content.Server.GameTicking.Rules;
@@ -46,15 +48,19 @@ namespace Content.Server.GameTicking.Rules;
 public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
 {
     [Dependency] private EmergencyShuttleSystem _emergency = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private SharedJobSystem _jobs = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private NavMapSystem _navMap = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private RoundEndSystem _roundEndSystem = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private SharedRoleSystem _roles = default!;
+    [Dependency] private ServerStationSystem _station = default!;
+    [Dependency] private StationRecordsSystem _records = default!;
     [Dependency] private StoreSystem _store = default!;
     [Dependency] private TagSystem _tag = default!;
-    // goob edit
-    [Dependency] private ServerStationSystem _stationSystem = default!;
-    [Dependency] private ChatSystem _chat = default!;
-    [Dependency] private IPlayerManager _playerManager = default!;
-    // goob edit end
 
     private static readonly ProtoId<CurrencyPrototype> TelecrystalCurrencyPrototype = "Telecrystal";
     private static readonly ProtoId<TagPrototype> NukeOpsUplinkTagPrototype = "NukeOpsUplink";
@@ -72,6 +78,63 @@ public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
         {
             var text = Loc.GetString($"{rule.Comp.LocalePrefix}cond-{cond.ToString().ToLower()}");
             args.AddLine(text);
+        }
+
+        // Print disk location if nuke didn't explode and is not armed
+        List<WinCondition> diskWinConditions = [WinCondition.NukeDiskOnCentCom, WinCondition.NukeDiskNotOnCentCom];
+        if (rule.Comp.WinConditions.Any(diskWinConditions.Contains))
+        {
+            var diskQuery = AllEntityQuery<NukeDiskComponent, TransformComponent>();
+            while (diskQuery.MoveNext(out var diskUid, out _, out var transform))
+            {
+                StringBuilder text = new StringBuilder(Loc.GetString("nukeops-disk-location-title"));
+
+                List<String> containers = new List<String>();
+                bool carriedByMob = false;
+
+                var tempParent = diskUid;
+                while (_containers.TryGetContainingContainer((tempParent, null), out var container) && !carriedByMob)
+                {
+                    if (HasComp<MindContainerComponent>(container.Owner))
+                    {
+                        carriedByMob = true;
+                    }
+                    var containermeta = MetaData(container.Owner);
+                    containers.Add(containermeta.EntityName);
+                    tempParent = container.Owner;
+                }
+
+                string location = FormattedMessage.RemoveMarkupOrThrow(_navMap.GetNearestBeaconString((diskUid, transform)));
+
+                if (carriedByMob)
+                {
+                    GetDiskCarrierData(tempParent, out var name, out var job, out var username);
+                    text.Append(Loc.GetString("nukeops-disk-carried-by",
+                        ("name", name),
+                        ("job", job),
+                        ("user", username),
+                        ("location", location)));
+                }
+                else
+                {
+                    if (containers.Count > 0)
+                    {
+                        string hierarchy = string.Empty;
+                        for (var i = 0; i < containers.Count; i++)
+                        {
+                            hierarchy = (Loc.GetString(
+                                "storage-hierarchy-list",
+                                ("item", containers[i]),
+                                ("existing-text", hierarchy),
+                                ("items-left", containers.Count - i - 1)));
+                        }
+                        text.Append(hierarchy);
+                    }
+                    text.Append(" ");
+                    text.Append(location);
+                }
+                args.AddLine(text.ToString());
+            }
         }
 
         /* Goob edit - nukie objective
@@ -210,14 +273,14 @@ public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
 
         if (Antag.AllAntagsAlive(ent.Owner))
         {
-            SetWinType(ent, WinType.OpsMinor);
             ent.Comp.WinConditions.Add(WinCondition.AllNukiesAlive);
-            return;
         }
-
-        ent.Comp.WinConditions.Add(Antag.AnyAliveAntags(ent.Owner)
-            ? WinCondition.SomeNukiesAlive
-            : WinCondition.AllNukiesDead);
+        else
+        {
+            ent.Comp.WinConditions.Add(Antag.AnyAliveAntags(ent.Owner)
+                ? WinCondition.SomeNukiesAlive
+                : WinCondition.AllNukiesDead);
+        }
 
         var diskAtCentCom = false;
         var diskQuery = AllEntityQuery<NukeDiskComponent, TransformComponent>();
@@ -232,7 +295,6 @@ public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
         }
 
         // If the disk is currently at Central Command, the crew wins - just slightly.
-        // This also implies that some nuclear operatives have died.
         SetWinType(ent,
             diskAtCentCom
             ? WinType.CrewMinor
@@ -251,7 +313,7 @@ public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
     [SubscribeLocalEvent]
     private void OnComponentRemove(Entity<NukeOperativeComponent> entity, ref ComponentRemove args)
     {
-        CheckRoundShouldEnd(false); // Goobstation
+        CheckRoundShouldEnd();
     }
 
     [SubscribeLocalEvent]
@@ -312,8 +374,6 @@ public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
     [SubscribeLocalEvent]
     private void OnShuttleCallAttempt(ref CommunicationConsoleCallShuttleAttemptEvent ev)
     {
-        var operatives = EntityQuery<NukeOperativeComponent, MobStateComponent, TransformComponent>(true);
-
         var query = QueryActiveRules();
         while (query.MoveNext(out var nukeops, out _, out _))
         {
@@ -395,25 +455,11 @@ public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
             if (Transform(uid).MapID != Transform(outpost).MapID) // Will receive bonus TC only on their start outpost
                 continue;
 
-            _store.TryAddCurrency(new() { { TelecrystalCurrencyPrototype, CalculateBonusTcPerNukie(nukieRule.Comp) } }, uid, component); // Goob edit
+            _store.TryAddCurrency(new() { { TelecrystalCurrencyPrototype, nukieRule.Comp.WarTcAmountPerNukie } }, uid, component);
 
             var msg = Loc.GetString("store-currency-war-boost-given", ("target", uid));
             _popupSystem.PopupEntity(msg, uid);
         }
-    }
-
-    private int CalculateBonusTcPerNukie(NukeopsRuleComponent rule) // Goobstation
-    {
-        var nukiesCount = EntityQuery<NukeopsRoleComponent>().Count();
-        if (nukiesCount == 0)
-            return rule.WarTcAmountPerNukie;
-        var totalPlayersCount = Antag.GetTotalPlayerCount(_playerManager.Sessions);
-        var playersCount = Math.Max(0, totalPlayersCount - nukiesCount);
-        var maxNukies = totalPlayersCount / rule.WarNukiePlayerRatio;
-        var nukiesMissing = Math.Max(0, maxNukies - nukiesCount);
-        var totalBonus = playersCount * rule.WarTcPerPlayer;
-        totalBonus += nukiesMissing * rule.WarTcPerNukieMissing;
-        return Math.Max(rule.WarTcAmountPerNukie, totalBonus / nukiesCount);
     }
 
     private void SetWinType(Entity<NukeopsRuleComponent> ent, WinType type, bool endRound = true)
@@ -424,18 +470,16 @@ public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
             _roundEndSystem.EndRound();
     }
 
-    private void CheckRoundShouldEnd(bool announce = true) // Goobstation
+    private void CheckRoundShouldEnd()
     {
         var query = QueryActiveRules();
         while (query.MoveNext(out var uid, out var nukeops, out _, out _))
         {
-            CheckRoundShouldEnd((uid, nukeops),
-                                announce); // Goobstation
+            CheckRoundShouldEnd((uid, nukeops));
         }
     }
 
-    private void CheckRoundShouldEnd(Entity<NukeopsRuleComponent> ent,
-                                     bool announce = true) // Goobstation
+    private void CheckRoundShouldEnd(Entity<NukeopsRuleComponent> ent)
     {
         var nukeops = ent.Comp;
 
@@ -490,11 +534,15 @@ public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
 
         SetWinType(ent, WinType.CrewMajor, false);
 
-        // goob edit - no more roundend behavior, just announcement
-        if (announce)
-            _chat.DispatchGlobalAnnouncement(
-                Loc.GetString(nukeops.RoundEndTextAnnouncement),
-                Loc.GetString(nukeops.RoundEndTextSender));
+        if (nukeops.RoundEndBehavior == RoundEndBehavior.Nothing) // It's still worth checking if operatives have all died, even if the round-end behaviour is nothing.
+            return; // Shouldn't actually try to end the round in the case of nothing though.
+
+        _roundEndSystem.DoRoundEndBehavior(nukeops.RoundEndBehavior,
+        nukeops.EvacShuttleTime,
+        nukeops.RoundEndTextSender,
+        nukeops.RoundEndTextShuttleCall,
+        nukeops.RoundEndTextAnnouncement);
+
 
         // prevent it called multiple times
         nukeops.RoundEndBehavior = RoundEndBehavior.Nothing;
@@ -529,5 +577,73 @@ public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
         }
 
         return null;
+    }
+
+    private void GetDiskCarrierData(EntityUid carrier,
+        out string name,
+        out string job,
+        out string username)
+    {
+        name = Name(carrier);
+        job = Loc.GetString("job-name-unknown");
+        username = "unknown"; // magic word in Fluent selector
+
+        Entity<MindComponent>? mind = null;
+
+        if (_mind.TryGetMind(carrier, out _, out var mindComp))
+        {
+            mind = (carrier, mindComp);
+        }
+        else
+        {
+            var allMinds = EntityQueryEnumerator<MindComponent>();
+            while (allMinds.MoveNext(out _, out mindComp))
+            {
+                if (mindComp.CharacterName != name)
+                    continue;
+
+                mind = (carrier, mindComp);
+                break;
+            }
+        }
+
+        if (mind is not null)
+        {
+            NetUserId? userId = mind.Value.Comp.UserId;
+            if (userId is not null && _player.TryGetPlayerData(userId.Value, out var sessionData))
+                username = sessionData.UserName;
+
+            // Role/job is the trickiest since it can be unknown in some cases
+            // For example, after "make ghost role" verb
+            var roles = _roles.MindGetAllRoleInfo(mind.Value.Owner);
+            if (roles.Count > 0)
+            {
+                job = Loc.GetString(roles.First().Name);
+                return;
+            }
+
+            if (_jobs.MindTryGetJobName(mind, out var jobName))
+            {
+                job = jobName;
+                return;
+            }
+        }
+
+        // Try station records
+        var xform = Transform(carrier);
+        var station = _station.GetStationInMap(xform.MapID);
+        if (station != null && _records.GetRecordByName(station.Value, name) is { } id)
+        {
+            var key = new StationRecordKey(id, station.Value);
+            if (_records.TryGetRecord<GeneralStationRecord>(key, out var record))
+            {
+                job = record.JobTitle;
+                return;
+            }
+        }
+
+        // Fallback to ID
+        if (_idCard.TryFindIdCard(carrier, out var idCard))
+            job = idCard.Value.Comp.LocalizedJobTitle ?? job;
     }
 }

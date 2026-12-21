@@ -128,6 +128,9 @@
     - NamesOperationSuffix
     nameFormat: name-format-nuclear-operation
   - type: NukeopsRule
+    # GraveShift: official round end - when no operative can continue, the shuttle is called (LoneOps overrides this with Nothing)
+    roundEndBehavior: ShuttleCall
+    evacShuttleTime: 180
   - type: RuleGrids
   - type: AntagSelection
     agentName: nukeops-roundend-name # Goobstation
@@ -309,6 +312,7 @@
     minPlayers: 15
     chaosScore: 1000 # Goobstation - intentionally not per-antag
   - type: RevolutionaryRule
+    shuttleCallTime: 300 # GraveShift: official round end - shuttle called this many seconds out once command is dead or detained
   - type: AntagSelection
     selectionTime: IntraPlayerSpawn # Goobstation
     definitions:

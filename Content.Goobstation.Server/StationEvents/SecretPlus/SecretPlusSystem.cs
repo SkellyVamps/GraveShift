@@ -320,10 +320,14 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
     {
         var ruleUid = _ticker.AddGameRule(rule, true)!.Value.Owner; // forced: SecretPlus already picked it
 
-        if (!doStart && TryComp<GameRuleComponent>(ruleUid, out var ruleComp))
+        // A rule that ended itself while being added has already lost its GameRuleComponent.
+        if (!TryComp<GameRuleComponent>(ruleUid, out var ruleComp))
+            return;
+
+        if (!doStart)
             ruleComp.CancelPresetOnTooFewPlayers = false;
 
-        scheduler.Comp.ChaosScore += GetChaosScore(ruleUid, players)!.Value;
+        scheduler.Comp.ChaosScore += GetChaosScore((ruleUid, ruleComp), players) ?? 0f;
 
         // if we hijack playercount, also hijack how many antags we pick
         if (players != null && TryComp<AntagSelectionComponent>(ruleUid, out var selection))

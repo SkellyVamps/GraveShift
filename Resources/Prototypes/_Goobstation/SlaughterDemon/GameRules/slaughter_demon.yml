@@ -68,6 +68,8 @@
   parent: BaseGameRule
   id: SlaughterDemonMidround
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 100
   - type: AntagSelection
     agentName: lesser-slaughter-round-end-agent-name
     definitions:

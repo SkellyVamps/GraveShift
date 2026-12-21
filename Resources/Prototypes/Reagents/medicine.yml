@@ -1693,7 +1693,7 @@
           conditions:
           #Patient must be dead and in a cryo tube (or something cold)
           - !type:TemperatureCondition
-            max: 273.15
+            max: 150.0 # GraveShift: only works in deep cold (official: below 273.15)
           - !type:MobStateCondition
             mobstate: Dead
 
@@ -1814,7 +1814,7 @@
       - !type:HealthChange
         conditions:
         - !type:TemperatureCondition
-          max: 273.15
+          max: 213.0 # GraveShift: only heals in deep cold (official: below 273.15)
         scaleByTemperature: # Shitmed Change
           min: 100.0
           max: 213.0

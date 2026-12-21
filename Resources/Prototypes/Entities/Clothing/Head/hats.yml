@@ -807,7 +807,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingHeadBase # Goob edit
+  parent: ClothingHeadHatWizardBase # GraveShift: real wizard clothing (WizardClothes), as official
   id: ClothingHeadHatWizardAbyss
   name: abyss wizard hat
   description: A strange looking red-trimmed hat that most certainly belongs to a powerful magic-user.
@@ -824,7 +824,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingHeadBase # Goob edit
+  parent: ClothingHeadHatWizardBase # GraveShift: real wizard clothing (WizardClothes), as official
   id: ClothingHeadHatWizardBlue
   name: blue wizard hat
   description: A strange-looking blue hat that most certainly belongs to a powerful magic-user.
@@ -860,7 +860,7 @@
       HeadSide : HEAD
 
 - type: entity
-  parent: ClothingHeadBase # Goob edit
+  parent: ClothingHeadHatWizardBase # GraveShift: real wizard clothing (WizardClothes), as official
   id: ClothingHeadHatWizardRed
   name: red wizard hat
   description: A strange-looking red hat that most certainly belongs to a powerful magic-user.
@@ -877,7 +877,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingHeadBase # Goob edit
+  parent: ClothingHeadHatWizardBase # GraveShift: real wizard clothing (WizardClothes), as official
   id: ClothingHeadHatWizardViolet
   name: violet wizard hat
   description: A strange-looking violet hat that most certainly belongs to a powerful magic-user.

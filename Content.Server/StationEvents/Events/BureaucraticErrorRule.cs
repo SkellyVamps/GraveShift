@@ -9,12 +9,6 @@ using Content.Shared.StationEvents.Events;
 using JetBrains.Annotations;
 using Robust.Shared.Random;
 
-// Goobstation usings
-using Content.Server.Administration.Logs;
-using Content.Server.Chat.Managers;
-using Content.Shared.Database;
-
-
 namespace Content.Server.StationEvents.Events;
 
 /// <summary>
@@ -25,8 +19,6 @@ namespace Content.Server.StationEvents.Events;
 public sealed partial class BureaucraticErrorRule : StationEventSystem<BureaucraticErrorRuleComponent>
 {
     [Dependency] private ServerStationJobsSystem _stationJobs = default!;
-    [Dependency] private IAdminLogManager _adminLog = default!; // Goob
-    [Dependency] private IChatManager _chat = default!; // Goob
 
     protected override void Started(Entity<BureaucraticErrorRuleComponent, GameRuleComponent> ent, ref GameRuleStartedEvent args)
     {
@@ -43,64 +35,31 @@ public sealed partial class BureaucraticErrorRule : StationEventSystem<Bureaucra
         if (jobList.Count == 0)
             return;
 
-        #region Goobstation changes
-        // Fully re-do how this event works, to be less shit,
-        // This fully replaces the code.
         // Low chance to completely change up the late-join landscape by closing all positions except infinite slots.
         // Lower chance than the /tg/ equivalent of this event.
         if (RobustRandom.Prob(ent.Comp1.CloseAllButOneChance))
         {
-            // Ensure we have at least one job to make unlimited
-            if (jobList.Count == 0)
-                return;
-
-            // Pick a job to make unlimited
             var chosenJob = RobustRandom.PickAndTake(jobList);
-            _stationJobs.MakeJobUnlimited(chosenStation.Value, chosenJob);
-            _chat.SendAdminAlert($"Bureaucratic Error: Made {chosenJob} unlimited");
-            _adminLog.Add(LogType.AdminMessage, LogImpact.Low, $"Bureaucratic Error: Made {chosenJob} unlimited");
-
-            // Only modify up to 40% of jobs, ensuring 60% remain unchanged
-            var jobsToModify = jobList
-                .Where(job => !_stationJobs.IsJobUnlimited(chosenStation.Value, job))
-                .OrderBy(_ => RobustRandom.Next())
-                .Take((int)Math.Ceiling(jobList.Count * 0.4f)) // 40% of jobs
-                .ToList();
-
-            foreach (var job in jobsToModify)
+            _stationJobs.MakeJobUnlimited(chosenStation.Value, chosenJob); // INFINITE chaos.
+            foreach (var job in jobList)
             {
-                if (!_stationJobs.TryGetJobSlot(chosenStation.Value, job, out var currentSlots) || !currentSlots.HasValue || currentSlots <= 0)
+                if (_stationJobs.IsJobUnlimited(chosenStation.Value, job))
                     continue;
-
-                // Adjust slots with smaller, more balanced changes
-                var adjustment = RobustRandom.Next(-1, 2); // -1, 0, or +1
-                var newSlots = Math.Max(1, currentSlots.Value + adjustment);
-                _stationJobs.TrySetJobSlot(chosenStation.Value, job, newSlots);
-                _chat.SendAdminAlert($"Bureaucratic Error: Changed {job} slots from {currentSlots} to {newSlots}");
-                _adminLog.Add(LogType.AdminMessage, LogImpact.Low, $"Bureaucratic Error: Changed {job} slots from {currentSlots} to {newSlots}");
+                _stationJobs.TrySetJobSlot(chosenStation.Value, job, 0);
             }
         }
         else
         {
-            // Change 40% of jobs, ensuring 60% remain unchanged
-            var num = Math.Max(1, (int)Math.Ceiling(jobList.Count * 0.4f)); // 40% of jobs, at least 1
+            // Changing every role is maybe a bit too chaotic so instead change 20-30% of them.
+            var num = (int)(jobList.Count * ent.Comp1.ProportionOfJobsToAdjust.NextFloat(RobustRandom));
             for (var i = 0; i < num; i++)
             {
                 var chosenJob = RobustRandom.PickAndTake(jobList);
                 if (_stationJobs.IsJobUnlimited(chosenStation.Value, chosenJob))
                     continue;
 
-                // Use very conservative adjustments (-1 to +1) and ensure we don't go below 1 slot
-                if (_stationJobs.TryGetJobSlot(chosenStation.Value, chosenJob, out var currentSlots) && currentSlots.HasValue && currentSlots > 0)
-                {
-                    var adjustment = RobustRandom.Next(-1, 2); // -1, 0, or +1
-                    var newSlots = Math.Max(1, currentSlots.Value + adjustment);
-                    _stationJobs.TrySetJobSlot(chosenStation.Value, chosenJob, newSlots);
-                    _chat.SendAdminAlert($"Bureaucratic Error: Changed {chosenJob} slots from {currentSlots} to {newSlots}");
-                    _adminLog.Add(LogType.AdminMessage, LogImpact.Low, $"Bureaucratic Error: Changed {chosenJob} slots from {currentSlots} to {newSlots}");
-                }
+                _stationJobs.TryAdjustJobSlot(chosenStation.Value, chosenJob, ent.Comp1.JobSlotAdjustment.Next(RobustRandom), clamp: true);
             }
         }
-        #endregion
     }
 }

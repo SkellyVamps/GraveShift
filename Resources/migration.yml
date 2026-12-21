@@ -1412,8 +1412,12 @@ PlushieVulp: null
 # see "LightReplacer: LightReplacerFilled" above); Goob's separate empty variant is gone
 LightReplacerEmpty: LightReplacer
 
-# GraveShift - official maps (Sushi, Wrecklaimer) place the Nubody skull; this fork keeps the Shitmed body part
+# GraveShift - official maps (Sushi, Wrecklaimer, Hike) place Nubody skeleton organs; this fork keeps the Shitmed body parts
 OrganSkeletonPersonHead: HeadSkeleton
+OrganSkeletonPersonTorso: ChestSkeleton
+
+# GraveShift - official's Hike map places stun knuckle dusters; Goob's knuckle dusters have no stun variant
+ClothingHandsKnuckleDustersStun: ClothingHandsKnuckleDusters
 
 # GraveShift - official renamed the giant spiders (#46156) without migrating the old ids
 MobGiantSpider: MobGiantSpiderTarantula

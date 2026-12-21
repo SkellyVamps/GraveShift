@@ -43,23 +43,22 @@
           - !type:MaxRuleOccurenceCondition
           - !type:PlayerCountCondition
             min: 20
-#        - id: Wizard # Goob we dont use this
-#          weight: 5
-#          conditions:
-#          - !type:HasBudgetCondition
-#          - !type:MaxRuleOccurenceCondition
-#          - !type:PlayerCountCondition
-#            min: 10
-# GraveShift: official added Xenoborgs to the dynamic table. Goob's Xenoborgs rule
-# (_Goobstation/GameRules/roundstart.yml) has no DynamicRuleCost, which HasBudgetCondition needs,
-# so this stays disabled until the rule gets a cost (official: 100).
-#        - id: Xenoborgs
-#          weight: 5
-#          conditions:
-#          - !type:HasBudgetCondition
-#          - !type:MaxRuleOccurenceCondition
-#          - !type:PlayerCountCondition
-#            min: 35
+        # GraveShift: this is Goob's Wizard rule (_Goobstation/Wizard/gamerules_wizard.yml), which needs 30 players (official: 10).
+        - id: Wizard
+          weight: 5
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 30
+        # GraveShift: this is Goob's Xenoborgs rule (_Goobstation/GameRules/roundstart.yml).
+        - id: Xenoborgs
+          weight: 5
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 35
       # Roundstart Minor Rules
       - !type:GroupSelector
         conditions:
@@ -108,6 +107,55 @@
           - id: SpiderSpawn # Goob id (official: SpiderSpawnHorde)
           - id: VendorMalfunction
           - id: VentClog
+          # GraveShift: Goob's calm events. Dynamic does not read StationEvent limits,
+          # so their player minimums and occurrence caps are repeated here as conditions.
+          - id: JobDistributionError
+            conditions:
+            - !type:PlayerCountCondition
+              min: 25
+          - id: MimicVendorRule
+            conditions:
+            - !type:MaxRuleOccurenceCondition
+            - !type:PlayerCountCondition
+              min: 20
+          - id: TidemindDevelop
+            weight: 0.5
+          - id: MothroachSpawn
+            conditions:
+            - !type:PlayerCountCondition
+              min: 15
+            - !type:RoundDurationCondition
+              min: 900 # 15 minutes
+          - id: MalignRiftSpawn
+            weight: 0.1 # rare
+            conditions:
+            - !type:PlayerCountCondition
+              min: 15
+            - !type:RoundDurationCondition
+              min: 900 # 15 minutes
+          - id: FloorGoblinMidRound
+            conditions:
+            - !type:MaxRuleOccurenceCondition
+              max: 2
+            - !type:PlayerCountCondition
+              min: 15
+            - !type:RoundDurationCondition
+              min: 900 # 15 minutes
+          - id: ClownGoblinMigration
+            conditions:
+            - !type:MaxRuleOccurenceCondition
+              max: 2
+            - !type:PlayerCountCondition
+              min: 15
+            - !type:RoundDurationCondition
+              min: 900 # 15 minutes
+          - id: SantaClausSpawn
+            conditions:
+            - !type:HolidayTableCondition
+              holidays: [ FestiveSeason, Christmas ]
+            - !type:MaxRuleOccurenceCondition
+            - !type:PlayerCountCondition
+              min: 10
         - id: SleeperAgents
           weight: 15
           conditions:
@@ -181,14 +229,150 @@
             min: 20
           - !type:RoundDurationCondition
             min: 2700 # 45 minutes
-# Goob: WizardSpawn is disabled in events.yml, so it stays out of the dynamic table.
-#        - id: WizardSpawn
-#          weight: 10
-#          conditions:
-#          - !type:HasBudgetCondition
-#          - !type:MaxRuleOccurenceCondition
-#          - !type:PlayerCountCondition
-#            min: 20
-#          - !type:RoundDurationCondition
-#            min: 2700 # 45 minutes
+        # GraveShift: Goob's midround wizard (official's WizardSpawn is not used here).
+        - id: WizardMidround
+          weight: 10
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 20
+          - !type:RoundDurationCondition
+            min: 2700 # 45 minutes
+        # GraveShift: Goob's midround antag events, as in Goob's own ModerateAntagEventsTable.
+        # Weights follow the Goob event weights on official's scale (about five times the StationEvent weight);
+        # player minimums and earliest starts are the ones on each rule's StationEvent.
+        - id: LoneAbductorSpawn
+          weight: 15
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 10
+          - !type:RoundDurationCondition
+            min: 1200 # 20 minutes
+        - id: TunnelClownMidround
+          weight: 10
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 20
+          - !type:RoundDurationCondition
+            min: 1200 # 20 minutes
+        - id: DuoAbductorSpawn
+          weight: 15
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 20
+          - !type:RoundDurationCondition
+            min: 1200 # 20 minutes
+        - id: SpacePirates
+          weight: 15
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 30
+          - !type:RoundDurationCondition
+            min: 1200 # 20 minutes
+        - id: DerelictCyborgSyndicateSpawn
+          weight: 10
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:RoundDurationCondition
+            min: 1800 # 30 minutes
+        - id: ColossusSpawn
+          weight: 10
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 25
+          - !type:RoundDurationCondition
+            min: 1800 # 30 minutes
+        - id: SlasherSpawn
+          weight: 15
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 30
+          - !type:RoundDurationCondition
+            min: 1800 # 30 minutes
+        - id: MimeAssassinMidround
+          weight: 7.5
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 30
+          - !type:RoundDurationCondition
+            min: 1800 # 30 minutes
+        - id: DarkPriestMidround
+          weight: 0.5
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 30
+          - !type:RoundDurationCondition
+            min: 1800 # 30 minutes
+        - id: SlaughterDemonMidround
+          weight: 5
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 50
+          - !type:RoundDurationCondition
+            min: 1800 # 30 minutes
+        - id: XenomorphsInfestation
+          weight: 5
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 50
+          - !type:RoundDurationCondition
+            min: 1800 # 30 minutes
+        - id: VoxRaidersMidround
+          weight: 5
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 50
+          - !type:RoundDurationCondition
+            min: 2100 # 35 minutes
+        - id: SingulothKnightsMidround
+          weight: 5
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 50
+          - !type:RoundDurationCondition
+            min: 2700 # 45 minutes
+        - id: BingleSpawn
+          weight: 15
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 50
+          - !type:RoundDurationCondition
+            min: 3000 # 50 minutes
+        - id: BlobSpawn
+          weight: 2.5
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 20
+          - !type:RoundDurationCondition
+            min: 3000 # 50 minutes
 

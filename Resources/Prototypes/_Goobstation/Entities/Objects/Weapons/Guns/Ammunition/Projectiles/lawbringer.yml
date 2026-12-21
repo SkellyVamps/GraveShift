@@ -112,8 +112,8 @@
       types:
         Heat: 0
   - type: StaminaDamageOnCollide
-    damage: 25
-    overtime: 15
+    damage: 17 # GraveShift: 25 and 15, scaled by two thirds like the disabler
+    overtime: 10
 
 - type: entity
   id: BulletExecute

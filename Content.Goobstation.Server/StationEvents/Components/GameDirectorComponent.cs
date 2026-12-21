@@ -276,10 +276,11 @@ public sealed partial class GameDirectorComponent : Component
         { ChaosMetric.Anomaly, "Science" },
         { ChaosMetric.Medical, "Medical" },
         { ChaosMetric.Death, "Medical" },
-        { ChaosMetric.Infestation, "Civilian" },
-        { ChaosMetric.Mess, "Civilian" },
-        { ChaosMetric.Hunger, "Civilian" },
-        { ChaosMetric.Thirst, "Civilian" },
+        // GraveShift: janitors, chefs and bartenders are in Service; Civilian is only passengers and visitors.
+        { ChaosMetric.Infestation, "Service" },
+        { ChaosMetric.Mess, "Service" },
+        { ChaosMetric.Hunger, "Service" },
+        { ChaosMetric.Thirst, "Service" },
     };
 
     [DataField]

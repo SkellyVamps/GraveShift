@@ -717,7 +717,7 @@ Tests: all 4,269 integration tests pass. The count is lower than July's 7,347 be
 
 ### Owner decisions, 2026-12-21 (answers to the September HELD list and the final merge)
 
-To apply after the final merge builds (status: not yet applied unless marked):
+Applied to the tree on 2026-12-21 after the final merge built (details and follow-up questions under "Decisions applied" below):
 1. **Job slots:** use official's maximum job counts wherever official defines them (September HELD 1).
 2. **Stamina regeneration:** take official's (3 per second after 3 seconds) (HELD 2).
 3. **Goob-only stun weapons** (stasis baton, energy-gun disabler bolt, syndicate disabler bolt, Blueshield baton): rescale to match official's rebalance, about two thirds of current stamina damage (HELD 4).
@@ -740,3 +740,44 @@ To apply after the final merge builds (status: not yet applied unless marked):
 
 Not asked, kept as Goob's deliberate values per the standing pattern: HELD 3, 8, 9, 10, 11, 18, 21, 28, 33 to 39, and the vending stock, mob health, gun and gadget values listed in the final-merge notes.
 - Welding mask view (asked with a rendered comparison): official's `ImageOverlay` (large dimmed window) on the welding mask and scrap helmet; Goob's `WeldingMaskOverlay` with the large clear window (`weldingOverlayWeak.png`) kept on the welding gas mask. To apply once the merge builds.
+
+## Final merge: official master to 2026-12-21 (commit 8c5631dd3f3)
+
+Merged in one step from the September base (989c2caf16) at the owner's direction ("jump to the most up to date version"): 776 official commits. Work-in-progress commit 777871ee307 builds in Release and passes the YAML linter; integration tests are run after the owner decisions above are applied.
+
+### How it was done
+- 421 files had conflicts. They were resolved by 31 parallel helpers working to one brief and each batch was reviewed by a second helper. Goob's systems were kept (damage model, Shitmed body and metabolism groups, vehicles, mechs, antag selection, uplink, weather, world generation, Goob's Changeling); official's features were layered on top.
+- 117 files that official moved or deleted between October and December still carried Goob edits. Six helpers ported those edits to official's new locations (device network and linking, power and fire, medical and kitchen, mobs, UI, prototypes) and removed the stale copies. Their per-file notes are summarised under "Kept Goob values" below.
+
+### What came over (main groups)
+- Engine 299.2.1 content updates: placement manager rework, `CreateVariants` prototype variants (used for the three pipe layers), station events and game ticker pieces moved to shared code.
+- Atmos and power: pipe layers on all atmos devices, ContainerAir for cryopods, disposal holders and entity storage, predicted APC interaction, network-powered ammo for emitters. (TEG rework not taken: Goob's TEG is kept, as decided earlier.)
+- Mechs: Goob's mech system is kept. Official's mech changes in this range (equipment radial menu, standard damage and breakage, power use while moving) were taken only where they touch code Goob still shares with official; the radial menu itself did not come over. To be revisited with the vehicle and mech port (follow-up).
+- Medical and chemistry: cryo chemical changes (cold limits restored per decision 5), DNA imprinting reagents (Miniozine, Ragorium), defibrillator charge fix, health severity helpers.
+- Security and antags: space ninja kill-limit objective and nanostraps, DAGD uplink additions, zombie item attacks, genpop locker logs.
+- Cargo, science, service: tech disk alt-click printing, artifact trigger changes, packaged lights technology, service borg plant analyzer, custom burger and taco fixes, envelope spawns.
+- UI: localised instrument style names, round-join panel in character setup, radial menu styling, map vote changes, viewport snapping.
+- Maps: official's updates to its maps (conveyor corners, Sushi, Tram2, Hike, Exo, Bagel, CentComm and others) for maps this fork carries.
+- Many "stop dirtying constantly" networking fixes and test additions (borg hand tests, event scheduler test).
+
+### Fixes made to get a clean build and lint (all Goob-side adaptations)
+- `DamageDealtEvent`: official's newer systems listen for this event. Goob's damage model now also raises it whenever damage changes, so official code (do-after interruption, crawling, light bulbs, chameleon projector) works without rewriting each listener. `GetTotalDamage` and `GetDamagePerGroup` were added to Goob's damage API for the same reason.
+- Pain overlay helper uses fixed Brute and Burn groups, because Goob has no `InjurableComponent`.
+- Melee hit targets are a set in official now: Goob code that took "the first target" or a list was adapted (backstab, table slam, multihit, martial arts, illusion, combat do-after, heretic blade, tail lash, reverse bear trap, hypospray block, abductor gizmo).
+- ID card lookups return an entity now: amber alert, contraband detector, radio job icons, signature, mining points and the heretic access-removal effect were adapted.
+- Diode disc upgrade sets the emitter's bolt through a new `SharedEmitterSystem.SetBoltType`, because official moved the bolt onto the emitter's ammo provider.
+- Slasher door-jacking checks `WeldableSystem.IsWelded` (official removed `DoorState.Welded`).
+- Goob's `ParticleEmitter` component is registered as `GoobParticleEmitter`, because official added a component with the same name (used for jetpack trails). Goob's confetti and explosion effects were updated to the new name.
+- Cosmic cult radio channel frequency changed from 77777 to 7777: frequencies are 16-bit since official's device network rework.
+- New official technology PackagedLights was given a place (1,2) in Goob's research tree, which needs a position for every node.
+- `StealTarget.stealGroup` is a list in official; 115 Goob entries were converted.
+- Instrument style names on Goob instruments (harpy, IPC, squackroach, modsuit helmets, cassettes) became locale ids, as official now requires; names added in `Resources/Locale/en-US/_Goobstation/instruments/swappable-instruments.ftl`.
+- 214 official locale messages that had been lost in conflict resolution were restored from official (files for excluded content, such as official's Changeling and Vulpkanin, were left out).
+- Three food-sequence names official deleted but Goob still uses were kept in a Goob locale file.
+- New official reagents were mapped to Goob's metabolism groups: SolarOil to Food, Miniozine and Ragorium to Medicine, the four shakes to Drink.
+- Shotgun rack sound: official added one; Goob's (Mono) rack sound was already set on the same entry and is kept.
+- The generic arm blade action (`ActionRetractableItemArmBlade`) was restored: official moved it into its Changeling folder, which is excluded here, but official's retractable-item test and system still use it.
+- 10 license headers dropped during conflict resolution were restored. All credit lines that changed match official's own edits or deletions.
+
+### Left out
+- Official's Changeling antagonist and its store (Goob's Changeling is kept), official's TEG rework, official's Vulpkanin species (Goob's own Vulpkanin is kept; moving to official's is follow-up 6), parcel wrap, and the other systems listed at the top of this document as Goob-owned.

@@ -41,7 +41,6 @@ using Content.Shared.Zombies;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Content.Shared.Revolutionary;
-using Content.Server.Communications;
 using System.Linq;
 using Content.Goobstation.Shared.Revolutionary;
 using Content.Server.Antag.Components;
@@ -87,7 +86,6 @@ public sealed partial class ServerRevolutionaryRuleSystem : RevolutionaryRuleSys
         SubscribeLocalEvent<CommandStaffComponent, MobStateChangedEvent>(OnCommandMobStateChanged);
 
         SubscribeLocalEvent<HeadRevolutionaryComponent, AfterRevolutionaryConvertedEvent>(OnPostConvert); // Einstein Engines - Revolutionary Manifesto
-        SubscribeLocalEvent<CommunicationConsoleCallShuttleAttemptEvent>(OnTryCallEvac); // goob edit
         SubscribeLocalEvent<HeadRevolutionaryComponent, MobStateChangedEvent>(OnHeadRevMobStateChanged);
 
     }
@@ -132,6 +130,11 @@ public sealed partial class ServerRevolutionaryRuleSystem : RevolutionaryRuleSys
                     var revenemy = EnsureComp<RevolutionEnemyComponent>(entity);
                     _antag.SendBriefing(entity, Loc.GetString("rev-eotr-gain"), Color.Red, revenemy.RevStartSound);
                 }
+
+                // GraveShift: command lost, so the shuttle is called and the rule ends, as on official.
+                _roundEnd.DoRoundEndBehavior(RoundEndBehavior.ShuttleCall, component.ShuttleCallTime);
+                GameTicker.EndGameRule((uid, gameRule));
+                return;
             }
 
             if (CheckRevsLose() && !component.HasAnnouncementPlayed)
@@ -350,30 +353,6 @@ public sealed partial class ServerRevolutionaryRuleSystem : RevolutionaryRuleSys
         }
 
         return false;
-    }
-
-    // goob edit - no shuttle call until internal affairs are figured out
-    private void OnTryCallEvac(ref CommunicationConsoleCallShuttleAttemptEvent ev)
-    {
-        var revs = EntityQuery<RevolutionaryComponent, MobStateComponent>();
-        var revenemies = EntityQuery<RevolutionEnemyComponent, MobStateComponent>();
-        var minds = EntityQuery<MindContainerComponent>();
-
-        var revsNormalized = revs.Count() / (minds.Count() - revs.Count());
-        var enemiesNormalized = revenemies.Count() / (minds.Count() - revenemies.Count());
-
-        // calling evac will result in an error if:
-        // - command is gone & there are more than 35% of enemies
-        // - or if there are more than 35% of revolutionaries
-        // hardcoded values because idk why not
-        // regards
-        if (CheckCommandLose() && enemiesNormalized >= .35f
-        || revsNormalized >= .35f)
-        {
-            ev.Cancelled = true;
-            ev.Reason = Loc.GetString("shuttle-call-error");
-            return;
-        }
     }
 
     /// <summary>

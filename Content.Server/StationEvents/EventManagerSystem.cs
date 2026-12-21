@@ -403,22 +403,31 @@ public sealed partial class EventManagerSystem : EntitySystem
 
     /// <summary>
     /// Goobstation - round time at which this event last ran (game director uses it), TimeSpan.Zero if it never did.
-    /// Official dropped GameTicker.AllPreviousGameRules, so this reads the game rule entities like CanRun does.
+    /// Reads the round's rule history, so events that already ended are included.
     /// </summary>
     public TimeSpan TimeSinceLastEvent(EntityPrototype stationEvent)
     {
         var lastRun = TimeSpan.Zero;
-        var ruleQuery = EntityQueryEnumerator<GameRuleComponent, MetaDataComponent>();
-        while (ruleQuery.MoveNext(out _, out var rule, out var meta))
+        foreach (var rule in _gameTicker.GetRoundGameRules(stationEvent.ID))
         {
-            if (meta.EntityPrototype?.ID != stationEvent.ID)
+            if (rule.LifeStage == GameRuleLifeStage.Added)
                 continue;
 
-            if (lastRun < rule.ActivatedAt)
-                lastRun = rule.ActivatedAt;
+            var started = RuleStartTime(rule);
+            if (lastRun < started)
+                lastRun = started;
         }
 
         return lastRun;
+    }
+
+    /// <summary>
+    /// GraveShift - when a rule from the round's history started: the rule's own ActivatedAt while it is still
+    /// running (what official's CanRun reads), the time recorded in the history once it has ended.
+    /// </summary>
+    private TimeSpan RuleStartTime(GameRule rule)
+    {
+        return TryComp<GameRuleComponent>(rule.Uid, out var comp) ? comp.ActivatedAt : rule.StartTime;
     }
 
     public bool CanRun(EntityPrototype prototype, StationEventComponent stationEvent, int playerCount, TimeSpan currentTime,
@@ -439,20 +448,18 @@ public sealed partial class EventManagerSystem : EntitySystem
         // Slightly slower if we don't care about MaxOccurrences, but that's not a huge issue in the context of the event scheduler.
         var count = 0;
         var lastRun = TimeSpan.Zero;
-        var ruleQuery = EntityQueryEnumerator<GameRuleComponent, MetaDataComponent>();
-        while (ruleQuery.MoveNext(out var uid, out var rule, out var meta))
+        // GraveShift: counts from the round's rule history instead of GameRuleComponent, which is removed when a
+        // rule ends - otherwise finished events would not count towards MaxOccurrences or ReoccurrenceDelay.
+        foreach (var rule in _gameTicker.GetRoundGameRules(prototype.ID))
         {
-            if (meta.EntityPrototype?.ID != prototype.ID)
-                continue;
-
             count++;
-            if (!_gameTicker.IsGameRuleAdded((uid, rule)))
+            if (rule.LifeStage == GameRuleLifeStage.Added)
             {
                 // Rule hasn't started yet so run as if it starts right now!
                 lastRun = currentTime;
             }
-            else if (lastRun < rule.ActivatedAt)
-                lastRun = rule.ActivatedAt;
+            else if (RuleStartTime(rule) is var started && lastRun < started)
+                lastRun = started;
         }
 
         if (stationEvent.MaxOccurrences is { } maxOccurrences && count >= maxOccurrences)

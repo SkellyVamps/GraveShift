@@ -210,7 +210,7 @@
       - SyringeArmor
 
 - type: entity
-  parent: ClothingOuterBase # Goob edit
+  parent: ClothingOuterWizardBase # GraveShift: real wizard clothing (WizardClothes), as official
   id: ClothingOuterWizardAbyss
   name: abyss wizard robes
   description: A robe with a fashionable leather vest, it is crackling with runic energy.
@@ -224,7 +224,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingOuterBase # Goob edit
+  parent: ClothingOuterWizardBase # GraveShift: real wizard clothing (WizardClothes), as official
   id: ClothingOuterWizardBlue
   name: blue wizard robes
   description: A bizarre gem-encrusted blue robe that radiates magical energies.
@@ -239,7 +239,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingOuterBase # Goob edit
+  parent: ClothingOuterWizardBase # GraveShift: real wizard clothing (WizardClothes), as official
   id: ClothingOuterWizardRed
   name: red wizard robes
   description: A bizarre gem-encrusted red robe that radiates magical energies. # Goob edit
@@ -265,7 +265,7 @@
 
 # Is this wizard wearing a fanny pack???
 - type: entity
-  parent: ClothingOuterBase # Goob edit
+  parent: ClothingOuterWizardBase # GraveShift: real wizard clothing (WizardClothes), as official
   id: ClothingOuterWizardViolet
   name: violet wizard robes
   description: A bizarre gem-encrusted violet robe that radiates magical energies.

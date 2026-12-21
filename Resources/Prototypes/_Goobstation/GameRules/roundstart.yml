@@ -209,6 +209,7 @@
   - type: GameRule
     minPlayers: 30
   - type: RevolutionaryRule
+    shuttleCallTime: 300 # shuttle called this many seconds out once command is dead or detained
   - type: AntagSelection
     selectionTime: IntraPlayerSpawn
     definitions:
@@ -273,6 +274,8 @@
   parent: BaseGameRule
   categories: [ HideSpawnMenu ]
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 150
   - type: StationEvent
     weight: 1
     duration: 1
@@ -386,6 +389,8 @@
   parent: BaseGameRule
   id: Xenoborgs
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 100
   - type: XenoborgsRule
   - type: RuleGrids
   - type: GameRule

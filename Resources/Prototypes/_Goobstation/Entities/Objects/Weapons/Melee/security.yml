@@ -257,7 +257,7 @@
   - type: KnockdownOnHit
     duration: 0.15
   - type: StaminaDamageOnHit
-    damage: 35
+    damage: 23 # GraveShift: matches the stun baton
     sound: /Audio/_Goobstation/Weapons/Baton/woodhit.ogg
   - type: StaticPrice
     price: 65 # its a piece of wood
