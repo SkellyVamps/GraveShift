@@ -535,7 +535,7 @@ Every judgement call in this file was re-read before August. No two answers cont
 
 374 official commits. Conflicts were resolved file by file; the solution builds with 0 errors and the YAML linter is clean. The integration test run is still being finished.
 
-Tests: in progress
+Tests: all 4,269 integration tests pass. The count is lower than July's 7,347 because official folded about 3,000 per-entity construction checks into a single test (#45179), not because tests were dropped.
 
 **Came over (highlights):** the first batch of the "Respritening" (#44857: new tile art, tile items split into their own files, the airlock overhaul and the map updates that go with it), the full structures rebalance (#44755: furniture, containers and machines get shared health bases and material-based damage modifiers), the botany refactor (#44576: plants are now entities instead of seed prototypes), the hunger and thirst refactor into one "satiation" system (#34166), the animal production refactor (#45019: eggs, milk and wool), predicted forensics (#40693), the item slot refactor (#45284), the vending machine refactor (#44896), the first part of the device network refactor (#44346), clumsiness as a status effect (#45262), the stun baton split into generic parts (#44870), predicted light replacers with a radial menu (#40636), the damage overlay moved to a system (#45165), blink and the katana dash unified into one teleport action (#45041), pressure immunity as a status effect (#43667), the jumpsuit and jumpskirt reorganisation (#44834), the hardsuit helmet, hardhat and fire helmet light rework (#45101), xenoarchaeology triggers as entities (#45608) plus the artifact lamp and new triggers, a large set of xenoborg additions (the xenoborg crystal material, new modules, rocket and guided missile, nanite gun, oil gun, bio knife, EMP resistance), defibrillators usable on anything (#45062), postboards, scrolling text screens, the communications console rework, drinking from sinks, the structure aligner, directional window corners, a neck slot for monkeys and kobolds, Strawberry Ice, shorter power outages that only hit the main grid, passive regeneration pausing for 5 seconds after damage, the job weight rework (#45056), admin remarks notifications, new options (max FPS, audio device, mute when unfocused), engine updates up to 289.0.0, and assorted balance and bug fixes that Goob never touched.
 
@@ -601,7 +601,8 @@ Tests: in progress
 
 **Judgement calls to review (not yet asked):**
 - Altar drop amounts: wooden altars drop 0 to 1 plank and 0 to 1 cloth (official 1 to 5 and 1 to 3), steel altars 1 to 3 steel and 0 to 1 cloth, the bananium altar 0 to 1 bananium (official 1 to 3), so breaking an altar never returns more than Goob's recipe cost.
-- Singularity containment and emitter crates: 550 each (Goob had 350 and 500). Seed restock crate: 3,850 (official 3,750). All three were raised to pass the cargo arbitrage test, because the crate plus its contents now sell for more than the old price.
+- Cargo prices raised because official made the secure crate itself worth 300 instead of 75 (#45417), so six Goob orders sold for more than they cost: singularity containment and emitter crates 550 each (Goob had 350 and 500), seed restock 3,850 (official 3,750), robotics restock 1,870 (was 1,700), medical and science biosuit crates 870 (were 800). Each is the smallest price that stops the free-money loop.
+- Xenoborg deflector field projector: it is cell-powered like official's, because Goob's holofan uses DeltaV's charge system and has no cell.
 - Goob Changeling in Dynamic mode at cost 100.
 - Legacy helmet look: Goob helmets keep the old light style instead of being redrawn for official's new layout.
 - Access breaker art.

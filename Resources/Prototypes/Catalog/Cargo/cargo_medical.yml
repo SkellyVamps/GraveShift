@@ -96,7 +96,7 @@
     sprite: Clothing/Head/Hoods/Bio/bio.rsi
     state: icon
   product: CrateVirologyBiosuit
-  cost: 800
+  cost: 870 # GraveShift - was 800; secure crate now 300 (was 75) + Goob-buffed biosuit armor, sells for 869.5
   category: cargoproduct-category-name-medical
   group: market
 

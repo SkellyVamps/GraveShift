@@ -125,12 +125,12 @@ public sealed partial class BiomeLoadedDecalsSerializer :
             foreach (var (index, tile) in decals)
             {
                 decalsMapping.Add(
-                    string.Create(CultureInfo.InvariantCulture, $"{index.Chunk.X},{index.Chunk.Y}{IndexSeparator}{index.Id}"),
+                    index.Chunk.X.ToString(CultureInfo.InvariantCulture) + "," + index.Chunk.Y.ToString(CultureInfo.InvariantCulture) + IndexSeparator + index.Id.ToString(CultureInfo.InvariantCulture),
                     serializationManager.WriteValue(tile, alwaysWrite, context));
             }
 
             mapping.Add(
-                string.Create(CultureInfo.InvariantCulture, $"{biomeChunk.X},{biomeChunk.Y}"),
+                biomeChunk.X.ToString(CultureInfo.InvariantCulture) + "," + biomeChunk.Y.ToString(CultureInfo.InvariantCulture),
                 decalsMapping);
         }
 

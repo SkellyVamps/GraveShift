@@ -203,7 +203,7 @@
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
   product: CrateVendingMachineRestockRoboticsFilled
-  cost: 1700 # Shitmed - was 1600, surgery tools increased it
+  cost: 1870 # Shitmed - was 1600, surgery tools increased it # GraveShift - was 1700; secure crate now 300 (was 75), sells for 1869
   category: cargoproduct-category-name-science
   group: market
 
