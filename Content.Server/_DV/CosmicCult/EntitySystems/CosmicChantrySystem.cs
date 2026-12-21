@@ -1,3 +1,4 @@
+using Content.Shared.Antag;
 using Content.Server.Antag;
 using Content.Server.Audio;
 using Content.Server.Chat.Systems;

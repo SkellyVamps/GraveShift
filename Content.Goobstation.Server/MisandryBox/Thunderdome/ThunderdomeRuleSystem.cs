@@ -46,6 +46,8 @@ using Robust.Shared.Timing;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
 using Content.Shared.Ghost.Components;
+using Content.Shared.Station.Systems;
+using Content.Shared.Spawners.Components;
 
 namespace Content.Goobstation.Server.MisandryBox.Thunderdome;
 
@@ -121,7 +123,7 @@ public sealed partial class ThunderdomeRuleSystem : EntitySystem
         if (!_ticker.StartGameRule(RulePrototype, out var ruleEntity))
             return;
 
-        _ruleEntity = ruleEntity;
+        _ruleEntity = ruleEntity.Value.Owner;
     }
 
     private void OnRoundEnding(RoundRestartCleanupEvent ev)

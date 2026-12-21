@@ -72,6 +72,12 @@ public sealed partial class CCVars
         GameLobbyFallbackPreset = CVarDef.Create("game.fallbackpreset", "Traitor,Extended", CVar.ARCHIVE);
 
     /// <summary>
+    ///     Comma separated list of game rule prototypes that the game ticker refuses to add (unless forced).
+    /// </summary>
+    public static readonly CVarDef<string>
+        GameTickerIgnoredPresets = CVarDef.Create("game.ignoredpresets", "", CVar.ARCHIVE);
+
+    /// <summary>
     ///     Controls if people can win the game in Suspicion or Deathmatch.
     /// </summary>
     public static readonly CVarDef<bool>
@@ -461,6 +467,19 @@ public sealed partial class CCVars
     /// </remarks>
     public static readonly CVarDef<string> NewCharacterJobs =
         CVarDef.Create("game.new_character_jobs", "Passenger", CVar.REPLICATED);
+
+    /// <summary>
+    /// If true, shows a new player indicator over the heads of newly joined players.
+    /// Only visible to whitelisted players.
+    /// </summary>
+    public static readonly CVarDef<bool> ShowNewPlayerIcons =
+        CVarDef.Create("game.show_new_player_icons", true, CVar.REPLICATED | CVar.CLIENT | CVar.ARCHIVE);
+
+    /// <summary>
+    /// The minutes under which a new player will have an indicator above their sprite, when <see cref="ShowNewPlayerIcons"/> is true.
+    /// </summary>
+    public static readonly CVarDef<float> NewPlayerTimeTotalMinutes =
+        CVarDef.Create("game.new_player_time_total_minutes", 90f, CVar.REPLICATED | CVar.SERVER);
 
     /// <summary>
     /// Determines whether wall-mounted entities are hidden when viewed from outside their facing arc.

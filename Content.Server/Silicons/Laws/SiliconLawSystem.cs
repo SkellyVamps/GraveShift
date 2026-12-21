@@ -52,7 +52,7 @@ public sealed partial class SiliconLawSystem : SharedSiliconLawSystem
     [Dependency] private IAdminLogManager _adminLogger = default!; // goob logging
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedRoleSystem _roles = default!;
-    [Dependency] private StationSystem _station = default!;
+    [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private UserInterfaceSystem _userInterface = default!;
     [Dependency] private EmagSystem _emag = default!;
 

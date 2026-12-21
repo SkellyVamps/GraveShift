@@ -10,7 +10,7 @@ namespace Content.Goobstation.Server.Pirates.Ransom;
 public sealed partial class RansomSystem : EntitySystem
 {
     [Dependency] private PendingPirateRuleSystem _pprs = default!;
-    [Dependency] private GameTicker _gt = default!;
+    [Dependency] private ServerGameTicker _gt = default!;
 
     public override void Initialize()
     {
@@ -24,7 +24,7 @@ public sealed partial class RansomSystem : EntitySystem
         var eqe = EntityQueryEnumerator<PendingPirateRuleComponent, GameRuleComponent>();
         while (eqe.MoveNext(out var uid, out var prule, out var gamerule))
         {
-            _gt.EndGameRule(uid, gamerule);
+            _gt.EndGameRule((uid, gamerule));
             _pprs.SendAnnouncement((uid, prule), PendingPirateRuleSystem.AnnouncementType.Paid);
         }
     }

@@ -19,7 +19,7 @@ namespace Content.Goobstation.Server.Destructible.Thresholds.Behaviors
             var ev = new AddGameRuleItemEvent(cause);
             system.EntityManager.EventBus.RaiseLocalEvent(owner, ref ev);
 
-            system.EntityManager.System<GameTicker>().StartGameRule(Rule);
+            system.EntityManager.System<ServerGameTicker>().StartGameRule(Rule);
         }
     }
 }

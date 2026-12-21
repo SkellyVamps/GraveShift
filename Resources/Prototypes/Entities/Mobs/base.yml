@@ -165,12 +165,20 @@
   - type: GhostOnMove
     mustBeDead: true
 
+# Used for mobs that apply the popup and vomit from radiation
+# GraveShift: intentionally empty, for the same reason as BaseMobDestructible below. MobDamageable already has the
+# radiation popup and vomit thresholds, so repeating them here would run them twice on every mob using this.
+- type: entity
+  abstract: true
+  id: BaseMobIrradiated
+
 # Used as a simple default for mob destruction
 # GraveShift: intentionally empty. The mob Destructible (Goob: ashing disabled) stays on MobDamageable so Goob's
 # species/silicon/xeno bases keep it, and every BaseMobDestructible user also inherits MobDamageable. Destructible
 # thresholds use [AlwaysPushInheritance], so repeating them here would duplicate every behavior on those mobs.
 - type: entity
   abstract: true
+  parent: BaseMobIrradiated
   id: BaseMobDestructible
 
 # Used for mobs that can enter combat mode and can attack.

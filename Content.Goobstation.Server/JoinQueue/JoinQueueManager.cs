@@ -1,3 +1,4 @@
+using Content.Shared.GameTicking;
 using System.Linq;
 using Content.Server.Connection;
 using Content.Server.GameTicking;
@@ -252,7 +253,7 @@ public sealed partial class JoinQueueManager : IJoinQueueManager
         var gameMode = "Unknown";
         var roundDurationMinutes = 0;
 
-        if (_entityManager.System<GameTicker>() is { } ticker)
+        if (_entityManager.System<ServerGameTicker>() is { } ticker)
         {
             var preset = ticker.CurrentPreset ?? ticker.Preset;
             if (preset != null)

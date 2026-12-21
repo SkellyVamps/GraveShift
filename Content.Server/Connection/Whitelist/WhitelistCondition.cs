@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Text.Json.Serialization;
+using System.Threading.Tasks;
 using JetBrains.Annotations;
 
 namespace Content.Server.Connection.Whitelist;

@@ -4,6 +4,7 @@ using Content.Client.Overlays;
 using Content.Shared.GameTicking;
 using Content.Shared.LowLightVision;
 using Content.Shared.Overlays;
+using Content.Shared.StatusEffectNew;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Player;
@@ -41,6 +42,24 @@ public sealed partial class LowLightVisionSystem : SharedLowLightVisionSystem
     private void OnHandleState(Entity<LowLightVisionComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         RefreshOverlay(ent);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnStatusEffectApplied(Entity<LowLightVisionComponent> ent, ref StatusEffectAppliedEvent args)
+    {
+        if (!ent.Comp.RelayOverlay)
+            return;
+
+        RefreshOverlay(args.Target);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnStatusEffectRemoved(Entity<LowLightVisionComponent> ent, ref StatusEffectRemovedEvent args)
+    {
+        if (!ent.Comp.RelayOverlay)
+            return;
+
+        RefreshOverlay(args.Target);
     }
 
     [SubscribeNetworkEvent]

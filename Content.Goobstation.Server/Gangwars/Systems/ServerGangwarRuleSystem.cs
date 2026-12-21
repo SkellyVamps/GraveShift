@@ -17,6 +17,8 @@ using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Station.Systems;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Goobstation.Server.Gangwars.Systems;
 
@@ -33,7 +35,7 @@ public sealed partial class ServerGangwarRuleSystem : GameRuleSystem<GangwarRule
     [Dependency] private NanoChatCartridgeSystem _nanoChatCartridge = default!;
     [Dependency] private CartridgeLoaderSystem _cartridgeLoader = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private SharedStationSystem _station = default!;
+    [Dependency] private StationSystem _station = default!;
 
     public override void Initialize()
     {
@@ -47,7 +49,7 @@ public sealed partial class ServerGangwarRuleSystem : GameRuleSystem<GangwarRule
         base.Update(frameTime);
 
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out _, out var rule, out _))
+        while (query.MoveNext(out _, out var rule, out _, out _))
         {
             UpdateCrateDrop(rule);
             UpdateDuffelbagDrop(rule);
@@ -143,7 +145,7 @@ public sealed partial class ServerGangwarRuleSystem : GameRuleSystem<GangwarRule
     private void OnTipOff(GangTipOffEvent ev)
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out _, out var rule, out _))
+        while (query.MoveNext(out _, out var rule, out _, out _))
         {
             rule.NextGangDuffelbagDrop = Timing.CurTime + rule.TipOffDropDelay;
 

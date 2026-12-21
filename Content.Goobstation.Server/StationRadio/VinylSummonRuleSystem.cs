@@ -18,6 +18,7 @@ using Robust.Shared.Timing;
 using System.Linq;
 using Content.Shared.Radio.Components;
 using Content.Server.Chat.Systems;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.StationRadio;
 
@@ -28,7 +29,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;

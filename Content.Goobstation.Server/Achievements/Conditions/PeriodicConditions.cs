@@ -11,6 +11,8 @@ using Robust.Server.Player;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Content.Shared.Station.Systems;
+using Content.Shared.Objectives.Components;
 
 namespace Content.Goobstation.Server.Achievements.Conditions;
 
@@ -117,7 +119,7 @@ public sealed partial class CarryingStackConditionSystem : PeriodicConditionSyst
 
 public sealed partial class DistanceFromStationConditionSystem : PeriodicConditionSystem<DistanceFromStationCondition>
 {
-    [Dependency] private SharedStationSystem _station = default!;
+    [Dependency] private StationSystem _station = default!;
     [Dependency] private TransformSystem _transform = default!;
 
     protected override void Check()
@@ -125,7 +127,7 @@ public sealed partial class DistanceFromStationConditionSystem : PeriodicConditi
         var grids = new List<MapCoordinates>();
         foreach (var station in _station.GetStations())
         {
-            if (_station.GetLargestGrid(station) is { } grid)
+            if (_station.GetLargestGrid(station.Owner) is { } grid)
                 grids.Add(_transform.GetMapCoordinates(grid));
         }
 

@@ -16,11 +16,11 @@ public sealed partial class MindShieldComponent : Component
 {
     // Goobstation - kept from the pre-refactor component; official now uses MindShieldSystem.StatusIcon
     [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public ProtoId<SecurityIconPrototype> MindShieldStatusIcon = "MindShieldIcon";
+    public ProtoId<StatusIconPrototype> MindShieldStatusIcon = "MindShieldIcon";
 
     // Goobstation - revs update
     [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public ProtoId<SecurityIconPrototype> MindShieldBrokenStatusIcon = "MindShieldBrokenIcon";
+    public ProtoId<StatusIconPrototype> MindShieldBrokenStatusIcon = "MindShieldBrokenIcon";
 
     // Goobstation - uses to show headrevs with disabled ability
     [DataField, AutoNetworkedField]

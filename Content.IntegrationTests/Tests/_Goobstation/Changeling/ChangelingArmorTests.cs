@@ -8,6 +8,7 @@ using Content.Shared.Actions.Components;
 using Content.Shared.Inventory;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Timing;
+using Content.Shared.GameTicking;
 
 namespace Content.IntegrationTests.Tests._Goobstation.Changeling;
 

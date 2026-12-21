@@ -8,7 +8,7 @@
   components:
   - type: TimedSpawner
     prototypes:
-    - MobGiantSpider
+    - MobGiantSpiderTarantula
     intervalSeconds: 60
     minimumEntitiesSpawned: 1
     maximumEntitiesSpawned: 1

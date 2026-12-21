@@ -18,7 +18,7 @@ public sealed partial class DarkLordSystem : EntitySystem
     {
         if (_random.Prob(component.ChosenOneChance))
         {
-            var ticker = _entitySystemManager.GetEntitySystem<GameTicker>();
+            var ticker = _entitySystemManager.GetEntitySystem<ServerGameTicker>();
             ticker.AddGameRule("ChosenOneMidround");
             ticker.StartGameRule("ChosenOneMidround");
         }

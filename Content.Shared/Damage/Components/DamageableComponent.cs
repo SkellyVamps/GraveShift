@@ -79,7 +79,7 @@ public sealed partial class DamageableComponent : Component
     public List<ProtoId<DamageGroupPrototype>> PainDamageGroups = new() { "Brute", "Burn" };
 
     [DataField]
-    public Dictionary<MobState, ProtoId<HealthIconPrototype>> HealthIcons = new()
+    public Dictionary<MobState, ProtoId<StatusIconPrototype>> HealthIcons = new()
     {
         { MobState.Alive, "HealthIconFine" },
         { MobState.Critical, "HealthIconCritical" },
@@ -87,7 +87,7 @@ public sealed partial class DamageableComponent : Component
     };
 
     [DataField]
-    public ProtoId<HealthIconPrototype> RottingIcon = "HealthIconRotting";
+    public ProtoId<StatusIconPrototype> RottingIcon = "HealthIconRotting";
 
     [DataField]
     public FixedPoint2? HealthBarThreshold;

@@ -63,8 +63,9 @@ public sealed partial class ParcelWrappingSystem
     {
         var duration = wrapper.Comp.WrapDelay;
 
-        if (TryComp<ParcelWrapOverrideComponent>(target, out var overrideComp) && overrideComp.WrapDelay != null)
-            duration = overrideComp.WrapDelay.Value;
+        if (_parcelWrapOverrideQuery.TryComp(target, out var overrideComp) &&
+            overrideComp.WrapDelay is { } wrapDelayOverride)
+            duration = wrapDelayOverride;
 
         // In case the target is a player inform them with a popup.
         if (target == user)

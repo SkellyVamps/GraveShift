@@ -1,3 +1,4 @@
+using Content.Shared.Antag;
 using Content.Server._White.StationEvents.Components;
 using Content.Server.Antag;
 using Content.Server.StationEvents.Components;

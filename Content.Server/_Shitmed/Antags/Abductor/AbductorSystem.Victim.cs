@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
 using Content.Goobstation.Common.Abductor;
 using Content.Server._Shitmed.GameTicking.Rules.Components;
 using Content.Server.Administration.Logs;

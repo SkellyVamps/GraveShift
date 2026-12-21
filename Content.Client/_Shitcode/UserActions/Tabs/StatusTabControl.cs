@@ -2,7 +2,7 @@
 
 using System.Linq;
 using System.Numerics;
-using Content.Client.GameTicking.Managers;
+using Content.Client.GameTicking;
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Speech;

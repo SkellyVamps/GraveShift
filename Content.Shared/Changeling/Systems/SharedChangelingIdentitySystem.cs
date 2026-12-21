@@ -1,4 +1,4 @@
-﻿/* Goob nah.
+/* Goob nah.
 using System.Numerics;
 using Content.Shared.Changeling.Components;
 using Content.Shared.Cloning;

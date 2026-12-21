@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Dragon;
-using Robust.Shared.Prototypes;
+using Content.Shared.EntityTable.EntitySelectors;
 
 namespace Content.Server.Dragon;
 
@@ -39,15 +39,9 @@ public sealed partial class DragonRiftComponent : SharedDragonRiftComponent
     [DataField]
     public float SpawnCooldown = 24f; // Goobstation
 
-    // Goobstation - Buff carp rift (nuked string proto)
-    [DataField("spawn")]
-    public EntProtoId SpawnPrototype = "MobCarpDragon";
-
-    // <Goobstation> - Buff carp rift
-    [DataField]
-    public float StrongSpawnChance = 0.15f;
-
-    [DataField("spawnStrong")]
-    public EntProtoId SpawnPrototypeStrong = "MobSharkDragon";
-    // </Goobstation>
+    /// <summary>
+    /// The table of entities to consider for spawning. One will be picked every spawn.
+    /// </summary>
+    [DataField(required: true)]
+    public EntityTableSelector Spawn;
 }

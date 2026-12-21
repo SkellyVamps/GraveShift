@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
+using Content.Shared.GameTicking;
 using Content.Goobstation.Common.Pirates;
 using Content.Goobstation.Shared.Pirates.Roles;
 using Content.Goobstation.Shared.Pirates.Roles;
@@ -12,6 +14,8 @@ using Content.Shared.GameTicking.Components;
 using Content.Shared.NPC.Systems;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
+using Content.Shared.GameTicking.Rules;
+using Content.Shared.Roles;
 
 namespace Content.Goobstation.Server.Pirates.GameTicking.Rules;
 
@@ -45,8 +49,10 @@ public sealed partial class ActivePirateRuleSystem : GameRuleSystem<ActivePirate
         args.Briefing = briefingShort;
     }
 
-    protected override void AppendRoundEndText(EntityUid uid, ActivePirateRuleComponent component, GameRuleComponent gameRule, ref RoundEndTextAppendEvent args)
+    protected override void AppendRoundEndText(Entity<ActivePirateRuleComponent> rule, ref RoundEndTextAppendEvent args)
     {
+        var uid = rule.Owner;
+        var component = rule.Comp;
         if (component.BoundSiphon != null
         && TryComp<ResourceSiphonComponent>(component.BoundSiphon, out var siphon)
         && siphon.Active)

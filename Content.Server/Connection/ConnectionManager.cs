@@ -373,7 +373,7 @@ namespace Content.Server.Connection
         public async Task<bool> HasPrivilegedJoin(NetUserId userId) // Goobstation - Queue
         {
             var isAdmin = await _db.GetAdminDataForAsync(userId) != null;
-            var ticker = IoCManager.Resolve<IEntityManager>().System<GameTicker>();
+            var ticker = IoCManager.Resolve<IEntityManager>().System<ServerGameTicker>(); // September merge: GameTicker split, server part is ServerGameTicker
             var wasInGame = ticker.PlayerGameStatuses.TryGetValue(userId, out var status) &&
                             status == PlayerGameStatus.JoinedGame;
             return isAdmin || wasInGame;

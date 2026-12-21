@@ -83,6 +83,9 @@
       - Abductor # Shitmed - Starlight Abductors
   - type: Input
     context: "ghost"
+  - type: Emoting
+  - type: TypingIndicator
+    proto: defaultUnshaded
   - type: Examiner
     skipChecks: true
   - type: Ghost

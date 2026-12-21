@@ -24,6 +24,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.AlertLevel;
 
@@ -45,7 +46,7 @@ public sealed partial class AmberAlertSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<WarDeclaredEvent>(OnWarDeclared, after: new[] { typeof(NukeopsRuleSystem) });
+        SubscribeLocalEvent<WarDeclaredEvent>(OnWarDeclared, after: new[] { typeof(ServerNukeopsRuleSystem) });
         SubscribeLocalEvent<EventHereticAscension>(OnHereticAscension);
         SubscribeLocalEvent<ShadowlingAscendEvent>(OnShadowlingAscend);
         SubscribeLocalEvent<SlasherAscendedEvent>(OnSlasherAscend);

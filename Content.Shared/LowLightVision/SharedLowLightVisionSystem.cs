@@ -4,6 +4,7 @@ using Content.Shared.Actions;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Overlays;
+using Content.Shared.StatusEffectNew;
 
 namespace Content.Shared.LowLightVision;
 
@@ -23,6 +24,15 @@ public abstract partial class SharedLowLightVisionSystem : EntitySystem
 
         RefreshOverlay(ent);
         _actions.AddAction(ent, ref ent.Comp.ActionEntity, ent.Comp.Action);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRefreshStatusEffect(Entity<LowLightVisionComponent> ent, ref StatusEffectRelayedEvent<RefreshLowLightVisionEvent> args)
+    {
+        if (!ent.Comp.Enabled)
+            return;
+
+        args.Args.Entities.Add(ent);
     }
 
     [SubscribeLocalEvent]

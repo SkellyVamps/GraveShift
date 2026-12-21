@@ -1352,6 +1352,22 @@ DrinkNeurotoxinGlass: null
 #2026-08-19
 JanitorServiceLight: null
 
+#2026-08-31
+DrinkWaterJug: JugWater
+
+#2026-09-05
+AsimovCircuitBoard: CrewsimovCircuitBoard
+
+# 2026-09-24
+ClothingShoesTourist: ClothingShoesSandalsBlack
+ClothingShoesWizard: ClothingShoesSandalsBrown
+
+# 2026-09-29
+WallMalign: WallSolid
+WallMalignIndestructible: WallSolid
+WallMalignIndestructibleNoOcclusion: WallSolid
+MalignWindow: Window
+
 # GraveShift - Goob removed the official vulpkanin plushie; official's new Sushi map places one
 PlushieVulp: null
 
@@ -1361,3 +1377,8 @@ LightReplacerEmpty: LightReplacer
 
 # GraveShift - official maps (Sushi, Wrecklaimer) place the Nubody skull; this fork keeps the Shitmed body part
 OrganSkeletonPersonHead: HeadSkeleton
+
+# GraveShift - official renamed the giant spiders (#46156) without migrating the old ids
+MobGiantSpider: MobGiantSpiderTarantula
+MobGiantSpiderAngry: MobGiantSpiderTarantulaAngry
+MobClownSpider: MobGiantSpiderClownAngry

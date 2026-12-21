@@ -156,9 +156,9 @@
       Mess: -150
   - type: GameDirectorRequiresStaff
     departments:
-    - Civilian
+    - Service # GraveShift - official split Service out of Civilian (#45511)
   - type: DepartmentDropPodRule
-    department: Civilian
+    department: Service # GraveShift - official split Service out of Civilian (#45511)
     targetJobs:
     - Janitor
     channel: Service
@@ -179,9 +179,9 @@
       Thirst: -100
   - type: GameDirectorRequiresStaff
     departments:
-    - Civilian
+    - Service # GraveShift - official split Service out of Civilian (#45511)
   - type: DepartmentDropPodRule
-    department: Civilian
+    department: Service # GraveShift - official split Service out of Civilian (#45511)
     targetJobs:
     - Chef
     - Bartender

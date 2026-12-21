@@ -86,12 +86,13 @@
       30: Dead
   - type: ToolRefinable
     qualityNeeded: Slicing
-    verbText: refined-slice-verb-name
+    verbText: refined-butchered-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
     startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
     sound: !type:SoundPathSpecifier
       path: /Audio/Items/Culinary/chop.ogg
@@ -130,12 +131,13 @@
       30: Dead
   - type: ToolRefinable
     qualityNeeded: Slicing
-    verbText: refined-slice-verb-name
+    verbText: refined-butchered-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
     startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
     sound: !type:SoundPathSpecifier
       path: /Audio/Items/Culinary/chop.ogg
@@ -180,12 +182,13 @@
       30: Dead
   - type: ToolRefinable
     qualityNeeded: Slicing
-    verbText: refined-slice-verb-name
+    verbText: refined-butchered-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
     startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
     sound: !type:SoundPathSpecifier
       path: /Audio/Items/Culinary/chop.ogg
@@ -230,12 +233,13 @@
       60: Dead
   - type: ToolRefinable
     qualityNeeded: Slicing
-    verbText: refined-slice-verb-name
+    verbText: refined-butchered-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
     startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
     sound: !type:SoundPathSpecifier
       path: /Audio/Items/Culinary/chop.ogg
@@ -266,12 +270,13 @@
       100: Dead
   - type: ToolRefinable
     qualityNeeded: Slicing
-    verbText: refined-slice-verb-name
+    verbText: refined-butchered-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
     startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
     sound: !type:SoundPathSpecifier
       path: /Audio/Items/Culinary/chop.ogg
@@ -303,12 +308,13 @@
       100: Dead
   - type: ToolRefinable
     qualityNeeded: Slicing
-    verbText: refined-slice-verb-name
+    verbText: refined-butchered-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
     startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
     sound: !type:SoundPathSpecifier
       path: /Audio/Items/Culinary/chop.ogg
@@ -342,12 +348,13 @@
       100: Dead
   - type: ToolRefinable
     qualityNeeded: Slicing
-    verbText: refined-slice-verb-name
+    verbText: refined-butchered-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
     startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
     sound: !type:SoundPathSpecifier
       path: /Audio/Items/Culinary/chop.ogg
@@ -384,12 +391,13 @@
       150: Dead
   - type: ToolRefinable
     qualityNeeded: Slicing
-    verbText: refined-slice-verb-name
+    verbText: refined-butchered-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
     startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
     sound: !type:SoundPathSpecifier
       path: /Audio/Items/Culinary/chop.ogg
@@ -424,12 +432,13 @@
       150: Dead
   - type: ToolRefinable
     qualityNeeded: Slicing
-    verbText: refined-slice-verb-name
+    verbText: refined-butchered-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
     startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
     sound: !type:SoundPathSpecifier
       path: /Audio/Items/Culinary/chop.ogg
@@ -466,12 +475,13 @@
       300: Dead
   - type: ToolRefinable
     qualityNeeded: Slicing
-    verbText: refined-slice-verb-name
+    verbText: refined-butchered-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
     startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
     sound: !type:SoundPathSpecifier
       path: /Audio/Items/Culinary/chop.ogg
@@ -505,12 +515,13 @@
         Base: founder_dead
   - type: ToolRefinable
     qualityNeeded: Slicing
-    verbText: refined-slice-verb-name
+    verbText: refined-butchered-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
     startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
     sound: !type:SoundPathSpecifier
       path: /Audio/Items/Culinary/chop.ogg
@@ -559,12 +570,13 @@
         Base: leviathing_dead
   - type: ToolRefinable
     qualityNeeded: Slicing
-    verbText: refined-slice-verb-name
+    verbText: refined-butchered-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
     startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
     sound: !type:SoundPathSpecifier
       path: /Audio/Items/Culinary/chop.ogg

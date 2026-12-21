@@ -25,10 +25,12 @@ from typing import Any, Iterable
 import requests
 import yaml
 
+import actions_changelog_github
+
 DEBUG = os.environ.get("SS14_CHANGELOG_DEBUG", "").lower() in {"1", "true", "yes"}
+DRY_RUN = os.environ.get("DRY_RUN", "").lower() in {"1", "true", "yes"}
 DEBUG_CHANGELOG_FILE_OLD = Path("Resources/Changelog/Old.yml")
 DEBUG_DISCORD_DUMP_FILE = Path("Resources/Changelog/DiscordDebug.md")
-GITHUB_API_URL = os.environ.get("GITHUB_API_URL", "https://api.github.com")
 
 # https://discord.com/developers/docs/resources/webhook
 DISCORD_SPLIT_LIMIT = 2000
@@ -48,7 +50,7 @@ ChangelogEntry = dict[str, Any]
 
 
 def main():
-    if not DEBUG and not DISCORD_WEBHOOK_URL:
+    if not DEBUG and not DRY_RUN and not DISCORD_WEBHOOK_URL:
         print("No discord webhook URL found, skipping discord send")
         return
 
@@ -72,79 +74,57 @@ def main():
         dump_debug_markdown(message_lines)
         return
 
+    if DRY_RUN:
+        log_message_lines_dry_run(message_lines)
+        return
+
     send_message_lines(message_lines)
 
 
-def get_most_recent_workflow(
+def get_last_publish_sha_on_branch(
     sess: requests.Session, github_repository: str, github_run: str
-) -> Any:
-    workflow_run = get_current_run(sess, github_repository, github_run)
-    for run in get_past_runs(sess, workflow_run):
-        # First past successful run that isn't our current run.
-        if run["id"] == workflow_run["id"]:
-            continue
-        if run["head_branch"] != workflow_run["head_branch"]:
+) -> str:
+    """
+    Goob: like actions_changelog_github.get_last_publish_sha, but only considers
+    successful runs on the same branch as the current run.
+    """
+    workflow_run = actions_changelog_github.get_current_run(
+        sess, github_repository, github_run
+    )
+    for run in actions_changelog_github.get_past_runs(sess, workflow_run):
+        if run.get("head_branch") != workflow_run.get("head_branch"):
             continue
         if run["created_at"] > workflow_run["created_at"]:
             continue
-        if run["conclusion"] != "success":
+        if run.get("conclusion") != "success":
             continue
-        return run
+
+        head_commit = run.get("head_commit")
+        last_sha = head_commit.get("id") if head_commit else None
+        if not last_sha:
+            raise RuntimeError(f"Workflow run {run.get('id')} has no head_commit id")
+
+        print(f"Last successful publish job was {run.get('id')}: {last_sha}")
+        return last_sha
 
     raise RuntimeError("Could not find a previous successful publish run")
 
 
-def get_current_run(
-    sess: requests.Session, github_repository: str, github_run: str
-) -> Any:
-    resp = sess.get(
-        f"{GITHUB_API_URL}/repos/{github_repository}/actions/runs/{github_run}"
-    )
-    resp.raise_for_status()
-    return resp.json()
-
-
-def get_past_runs(sess: requests.Session, current_run: Any) -> Iterable[Any]:
-    """
-    Get all workflow runs on the current branch, newest first.
-    """
-    params = {
-        "branch": current_run["head_branch"],
-        "status": "success",
-        "created": f"<={current_run['created_at']}",
-        "per_page": 100,
-    }
-    url = f"{current_run['workflow_url']}/runs"
-
-    while url:
-        resp = sess.get(url, params=params)
-        resp.raise_for_status()
-
-        for run in resp.json()["workflow_runs"]:
-            # First past successful run that isn't our current run.
-            if run["id"] == current_run["id"]:
-                continue
-
-            yield run
-
-        next_url = resp.links.get("next", {}).get("url")
-        if not next_url:
-            break
-
-        url = next_url
-        params = None
-
-
 def get_last_changelog() -> str:
-    github_repository = os.environ["GITHUB_REPOSITORY"]
-    github_run = os.environ["GITHUB_RUN_ID"]
-    github_token = os.environ["GITHUB_TOKEN"]
+    github_repository, github_run, github_token = (
+        actions_changelog_github.get_required_github_env()
+    )
 
-    session = requests.Session()
-    session.headers["Authorization"] = f"Bearer {github_token}"
-    session.headers["Accept"] = "application/vnd.github+json"
-    session.headers["X-GitHub-Api-Version"] = "2022-11-28"
+    session = actions_changelog_github.make_github_session(github_token)
 
+    # If a previous workflow step already computed the last successful publish's
+    # SHA, reuse it instead of querying the GitHub Actions API for the same info.
+    last_sha = os.environ.get("LAST_PUBLISH_SHA")
+    if last_sha:
+        print(f"Using last publish SHA from environment: {last_sha}")
+        return get_last_changelog_by_sha(session, last_sha, github_repository)
+
+    # Goob: prefer the changelog at the "published" tag when it exists.
     tag_changelog = get_last_changelog_by_sha(
         session, f"tags/{PUBLISHED_TAG}", github_repository, allow_missing=True
     )
@@ -152,9 +132,8 @@ def get_last_changelog() -> str:
         print(f"Using last published changelog from tag {PUBLISHED_TAG}")
         return tag_changelog
 
-    most_recent = get_most_recent_workflow(session, github_repository, github_run)
-    last_sha = most_recent["head_commit"]["id"]
-    print(f"Tag {PUBLISHED_TAG} not found, last successful publish job was {most_recent['id']}: {last_sha}")
+    print(f"Tag {PUBLISHED_TAG} not found, falling back to the last successful publish run")
+    last_sha = get_last_publish_sha_on_branch(session, github_repository, github_run)
     return get_last_changelog_by_sha(session, last_sha, github_repository)
 
 
@@ -170,7 +149,7 @@ def get_last_changelog_by_sha(
     headers = {"Accept": "application/vnd.github.raw"}
 
     resp = sess.get(
-        f"{GITHUB_API_URL}/repos/{github_repository}/contents/{CHANGELOG_FILE}",
+        f"{actions_changelog_github.GITHUB_API_URL}/repos/{github_repository}/contents/{CHANGELOG_FILE}",
         headers=headers,
         params=params,
     )
@@ -338,6 +317,22 @@ def send_message_lines(message_lines: list[str]):
     if chunks:
         print("Sending final changelog to discord")
         send_discord_webhook(chunks[-1])
+
+
+def log_message_lines_dry_run(message_lines: list[str]):
+    """Log the Discord messages that would be sent, without sending them."""
+    chunks = split_message_lines(message_lines)
+
+    if not chunks:
+        print("[DRY RUN] No changelog entries to publish.")
+        return
+
+    print(f"[DRY RUN] Would send {len(chunks)} Discord message(s). Dumping contents:")
+    for i, chunk_lines in enumerate(chunks, start=1):
+        print(f"[DRY RUN] --- Discord message {i}/{len(chunks)} ---")
+        for line in chunk_lines:
+            print(line, end="")
+        print()
 
 
 if __name__ == "__main__":

@@ -1,17 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Collections.ObjectModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Common.CCVar; // Goobstation
 using Content.Server.GameTicking;
 using Content.Server.RoundEnd;
 using Content.Server.StationEvents.Components;
 using Content.Shared.CCVar;
+using Content.Shared.EntityTable;
+using Content.Shared.EntityTable.EntitySelectors;
+using Content.Shared.GameTicking.Components;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Content.Shared.EntityTable.EntitySelectors;
-using Content.Shared.EntityTable;
 
 namespace Content.Server.StationEvents;
 
@@ -21,7 +24,7 @@ public sealed partial class EventManagerSystem : EntitySystem
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private EntityTableSystem _entityTable = default!;
-    [Dependency] public GameTicker GameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
 
     public bool EventsEnabled { get; private set; }
@@ -54,7 +57,7 @@ public sealed partial class EventManagerSystem : EntitySystem
             return;
         }
 
-        GameTicker.AddGameRule(randomEvent);
+        _gameTicker.AddGameRule(randomEvent);
     }
 
     // Goobstation start
@@ -63,7 +66,7 @@ public sealed partial class EventManagerSystem : EntitySystem
     /// </summary>
     public void RunNamedEvent(string eventId)
     {
-        var ent = GameTicker.AddGameRule(eventId);
+        var ent = _gameTicker.AddGameRule(eventId);
         Log.Info($"Running event {eventId} as entity {ent}");
     }
     // Goobstation end
@@ -82,8 +85,10 @@ public sealed partial class EventManagerSystem : EntitySystem
             return;
         }
 
-        var randomLimitedEvent = FindEvent(limitedEvents); // this picks the event, It might be better to use the GetSpawns to do it, but that will be a major rebalancing fuck.
-        if (randomLimitedEvent == null)
+        // This picks the event. Arguably we should be doing this with GetSpawns but that would be a massive amount of YAML slop.
+        // Or you'd need a new table prototype which inherits from EntityTables with its own logic for events.
+        // It's a ton of effort that only results in Events being able to use GroupSelectors so not worth it unless you're insane.
+        if (FindEvent(limitedEvents) is not { } randomLimitedEvent)
         {
             Log.Warning("The selected random event is null!");
             return;
@@ -95,9 +100,133 @@ public sealed partial class EventManagerSystem : EntitySystem
             return;
         }
 
-        GameTicker.AddGameRule(randomLimitedEvent);
+        _gameTicker.AddGameRule(randomLimitedEvent);
     }
 
+    /// <summary>
+    /// Builds a list of all possible events and their probabilities.
+    /// </summary>
+    public IEnumerable<(EntProtoId, double)> ListLimitedEvents(
+        EntityTableSelector limitedEventsTable,
+        TimeSpan? currentTime = null,
+        int? playerCount = null)
+    {
+        var selectedEvents = _entityTable.ListSpawns(limitedEventsTable);
+
+        return ListLimitedEvents(selectedEvents, currentTime, playerCount);
+    }
+
+    /// <inheritdoc cref="TryBuildLimitedEvents(IEnumerable{EntProtoId},out EventTable?,TimeSpan?,int?)"/>
+    public bool TryBuildLimitedEvents(
+        EntityTableSelector limitedEventsTable,
+        [NotNullWhen(true)] out EventTable? limitedEvents,
+        TimeSpan? currentTime = null,
+        int? playerCount = null)
+    {
+        var selectedEvents = _entityTable.GetSpawns(limitedEventsTable);
+
+        return TryBuildLimitedEvents(selectedEvents, out limitedEvents, currentTime, playerCount);
+    }
+
+    public IEnumerable<(EntProtoId, double)> ListLimitedEvents(
+        IEnumerable<(EntProtoId, double)> selectedEvents,
+        TimeSpan? currentTime = null,
+        int? playerCount = null)
+    {
+        var limitedEvents = new List<(EntProtoId, double)>();
+
+        playerCount ??= _playerManager.PlayerCount + PlayerCountBias; // Goobstation - player count bias
+
+        // playerCount does a lock so we'll just keep the variable here
+        currentTime ??= _gameTicker.RoundDuration();
+
+        var totalWeight = 0d;
+
+        foreach (var (eventId, prob) in selectedEvents)
+        {
+            if (!ProtoMan.Resolve(eventId, out var eventproto))
+                continue;
+
+            if (eventproto.Abstract)
+                continue;
+
+            if (!eventproto.TryComp<StationEventComponent>(out var stationEvent, EntityManager.ComponentFactory))
+                continue;
+
+            if (!CanRun(eventproto, stationEvent, playerCount.Value, currentTime.Value))
+                continue;
+
+            limitedEvents.Add((eventproto, prob * stationEvent.Weight));
+            totalWeight += stationEvent.Weight;
+        }
+
+        if (!limitedEvents.Any() || totalWeight <= 0)
+            yield break;
+
+        for (var i = 0; i < limitedEvents.Count; i++)
+        {
+            var eventWeight = limitedEvents[i];
+            eventWeight.Item2 /= totalWeight;
+            yield return eventWeight;
+        }
+    }
+
+    /// <summary>
+    /// Builds a dictionary of valid event prototypes from a list of <see cref="EntProtoId"/>.
+    /// Dictionary output consists of the valid prototype as the key, and the <see cref="StationEventComponent"/> as the value.
+    /// </summary>
+    /// <param name="selectedEvents">List of events we're selecting from.</param>
+    /// <param name="limitedEvents">Dictionary we're outputting.</param>
+    /// <param name="currentTime">Optional override for station time.</param>
+    /// <param name="playerCount">Optional override for playerCount.</param>
+    /// <returns>Returns true if the provided EntProtoId list has at least one prototype with a StationEventComp that can successfully run!</returns>
+    public bool TryBuildLimitedEvents(
+        IEnumerable<EntProtoId> selectedEvents,
+        [NotNullWhen(true)] out EventTable? limitedEvents,
+        TimeSpan? currentTime = null,
+        int? playerCount = null)
+    {
+        var events = new List<(EntityPrototype, float)>();
+        var weight = 0d;
+
+        playerCount ??= _playerManager.PlayerCount + PlayerCountBias; // Goobstation - player count bias
+
+        // playerCount does a lock so we'll just keep the variable here
+        currentTime ??= _gameTicker.RoundDuration();
+
+        foreach (var eventid in selectedEvents)
+        {
+            if (!ProtoMan.Resolve(eventid, out var eventproto))
+            {
+                Log.Warning("An event ID has no prototype index!");
+                continue;
+            }
+
+            if (eventproto.Abstract)
+                continue;
+
+            if (!eventproto.TryComp<StationEventComponent>(out var stationEvent, EntityManager.ComponentFactory))
+                continue;
+
+            if (!CanRun(eventproto, stationEvent, playerCount.Value, currentTime.Value))
+                continue;
+
+            events.Add((eventproto, stationEvent.Weight));
+            weight += stationEvent.Weight;
+        }
+
+        if (!events.Any())
+        {
+            limitedEvents = null;
+            return false;
+        }
+
+        limitedEvents = new EventTable(events.AsReadOnly(), weight);
+        return true;
+    }
+
+    // GraveShift - Goob keeps the prototype-keyed event dictionary API (SecretPlus, game director and the
+    // toolshed commands use it) next to official's EventTable API above.
     /// <summary>
     /// Returns true if the provided EntityTableSelector gives at least one prototype with a StationEvent comp.
     /// </summary>
@@ -163,6 +292,35 @@ public sealed partial class EventManagerSystem : EntitySystem
     /// Pick a random event from the available events at this time, also considering their weightings.
     /// </summary>
     /// <returns></returns>
+    // TODO: Make this private :V
+    public string? FindEvent(EventTable events)
+    {
+        if (events.Weight <= 0)
+        {
+            Log.Warning("No events were available to run!");
+            return null;
+        }
+
+        var target = _random.NextDouble(0, events.Weight);
+
+        foreach (var (proto, weight) in events.Events)
+        {
+            target -= weight;
+
+            if (target <= 0)
+            {
+                return proto.ID;
+            }
+        }
+
+        Log.Error("Event was not found after weighted pick process!");
+        return null;
+    }
+
+    /// <summary>
+    /// Pick a random event from the available events at this time, also considering their weightings.
+    /// </summary>
+    /// <returns></returns>
     public string? FindEvent(Dictionary<EntityPrototype, StationEventComponent> availableEvents)
     {
         if (availableEvents.Count == 0)
@@ -210,7 +368,7 @@ public sealed partial class EventManagerSystem : EntitySystem
 
         // playerCount does a lock so we'll just keep the variable here
         var currentTime = currentTimeOverride ?? (!ignoreEarliestStart
-            ? GameTicker.RoundDuration()
+            ? _gameTicker.RoundDuration()
             : TimeSpan.Zero);
 
         var result = new Dictionary<EntityPrototype, StationEventComponent>();
@@ -243,60 +401,80 @@ public sealed partial class EventManagerSystem : EntitySystem
         return allEvents;
     }
 
-    private int GetOccurrences(EntityPrototype stationEvent)
-    {
-        return GetOccurrences(stationEvent.ID);
-    }
-
-    private int GetOccurrences(string stationEvent)
-    {
-        return GameTicker.AllPreviousGameRules.Count(p => p.Item2 == stationEvent);
-    }
-
+    /// <summary>
+    /// Goobstation - round time at which this event last ran (game director uses it), TimeSpan.Zero if it never did.
+    /// Official dropped GameTicker.AllPreviousGameRules, so this reads the game rule entities like CanRun does.
+    /// </summary>
     public TimeSpan TimeSinceLastEvent(EntityPrototype stationEvent)
     {
-        foreach (var (time, rule) in GameTicker.AllPreviousGameRules.Reverse())
+        var lastRun = TimeSpan.Zero;
+        var ruleQuery = EntityQueryEnumerator<GameRuleComponent, MetaDataComponent>();
+        while (ruleQuery.MoveNext(out _, out var rule, out var meta))
         {
-            if (rule == stationEvent.ID)
-                return time;
+            if (meta.EntityPrototype?.ID != stationEvent.ID)
+                continue;
+
+            if (lastRun < rule.ActivatedAt)
+                lastRun = rule.ActivatedAt;
         }
 
-        return TimeSpan.Zero;
+        return lastRun;
     }
 
     public bool CanRun(EntityPrototype prototype, StationEventComponent stationEvent, int playerCount, TimeSpan currentTime,
                        float reoccurrenceMult = 1f) // Goobstation
     {
-        if (GameTicker.IsGameRuleActive(prototype.ID))
-            return false;
-
-        if (stationEvent.MaxOccurrences.HasValue && GetOccurrences(prototype) >= stationEvent.MaxOccurrences.Value)
-        {
-            return false;
-        }
-
+        // Do the really simple comparisons BEFORE we create an IEnumerable for GameRules :V
         if (playerCount < stationEvent.MinimumPlayers)
-        {
             return false;
-        }
 
+        // Goobstation - event speedup; a current time of TimeSpan.Zero means "ignore earliest start"
+        // (AvailableEvents(ignoreEarliestStart: true), game director armed response).
         if (currentTime != TimeSpan.Zero && currentTime.TotalMinutes < stationEvent.EarliestStart / EventSpeedup)
-        {
             return false;
+
+        if (_gameTicker.IsIgnored(prototype))
+            return false;
+
+        // Slightly slower if we don't care about MaxOccurrences, but that's not a huge issue in the context of the event scheduler.
+        var count = 0;
+        var lastRun = TimeSpan.Zero;
+        var ruleQuery = EntityQueryEnumerator<GameRuleComponent, MetaDataComponent>();
+        while (ruleQuery.MoveNext(out var uid, out var rule, out var meta))
+        {
+            if (meta.EntityPrototype?.ID != prototype.ID)
+                continue;
+
+            count++;
+            if (!_gameTicker.IsGameRuleAdded((uid, rule)))
+            {
+                // Rule hasn't started yet so run as if it starts right now!
+                lastRun = currentTime;
+            }
+            else if (lastRun < rule.ActivatedAt)
+                lastRun = rule.ActivatedAt;
         }
 
-        var lastRun = TimeSinceLastEvent(prototype);
-        if (lastRun != TimeSpan.Zero && currentTime.TotalMinutes <
+        if (stationEvent.MaxOccurrences is { } maxOccurrences && count >= maxOccurrences)
+            return false;
+
+        if (count > 0 && currentTime.TotalMinutes <
             stationEvent.ReoccurrenceDelay * reoccurrenceMult / EventSpeedup + lastRun.TotalMinutes) // Goobstation
-        {
             return false;
-        }
 
-        if (_roundEnd.IsRoundEndRequested() && !stationEvent.OccursDuringRoundEnd && !_roundEnd.CanCallOrRecall())
-        {
-            return false;
-        }
-
-        return true;
+        return !_roundEnd.IsRoundEndRequested() || stationEvent.OccursDuringRoundEnd || _roundEnd.CanCallOrRecall();
     }
+}
+
+/// <summary>
+/// A simple struct which stores a table of events with given weights, and the total weight of the events.
+/// It's recommended to randomize this table before use.
+/// </summary>
+/// <param name="events">Array of events this table has, along with their weights.</param>
+/// <param name="weight">Total Weight of the events.</param>
+public readonly struct EventTable(ReadOnlyCollection<(EntityPrototype, float)> events, double weight)
+{
+    public readonly ReadOnlyCollection<(EntityPrototype, float)> Events = events;
+
+    public readonly double Weight = weight;
 }

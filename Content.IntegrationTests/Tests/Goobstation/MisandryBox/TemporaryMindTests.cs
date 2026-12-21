@@ -161,7 +161,7 @@ public sealed class TemporaryMindTests
             InLobby = true,
         });
 
-        var ticker = pair.Server.System<GameTicker>();
+        var ticker = pair.Server.System<ServerGameTicker>();
         await pair.Server.WaitPost(() =>
         {
             ticker.ToggleReadyAll(true);

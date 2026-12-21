@@ -160,9 +160,6 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
         if (component.ReclaimMaterials)
             SpawnMaterialsFromComposition(uid, item, completion * component.Efficiency, xform: xform);
 
-        var playSound = true;
-        var spawnedChemicals = false; // Goob
-
         if (CanDamageAndGib(uid, item, component))
         {
             var didBloody = false;
@@ -175,14 +172,9 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
                 var logImpact = HasComp<HumanoidAppearanceComponent>(item) ? LogImpact.Extreme : LogImpact.Medium; // Goob - HumanoidAppearance
                 _adminLogger.Add(LogType.Gib, logImpact, $"{ToPrettyString(item):victim} was gibbed by {ToPrettyString(uid):entity}");
 
-                playSound = false; // Gibbing already make the noise!
-
                 // Goob - chemicals must be spawned before the body is gibbed, since it gets deleted
                 if (component.ReclaimSolutions)
-                {
-                    SpawnChemicalsFromComposition(uid, item, completion, playSound, component, xform);
-                    spawnedChemicals = true;
-                }
+                    SpawnChemicalsFromComposition(uid, item, completion, false, component, xform); // Gibbing already make the noise!
 
                 GoobRaiseRecyclerGibbed(uid, item); // Goob
                 _body.GibBody(item, true); // Goob - Shitmed body gibbing
@@ -192,10 +184,12 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
 
             if (didBloody)
                 _appearance.SetData(uid, RecyclerVisuals.Bloody, true);
+
+            return;
         }
 
-        if (!spawnedChemicals && _destructible.CanDestroy(item) && component.ReclaimSolutions) // Goob - don't spawn twice
-            SpawnChemicalsFromComposition(uid, item, completion, playSound, component, xform);
+        if (_destructible.CanDestroy(item) && component.ReclaimSolutions)
+            SpawnChemicalsFromComposition(uid, item, completion, true, component, xform);
 
         _destructible.DestroyEntity(item);
     }
@@ -222,19 +216,7 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
             _materialStorage.TryChangeMaterialAmount(reclaimer, material, outputAmount, storage);
         }
 
-        foreach (var (storedMaterial, storedAmount) in storage.Storage)
-        {
-            var stacks = _materialStorage.SpawnMultipleFromMaterial(storedAmount,
-                storedMaterial,
-                xform.Coordinates,
-                out var materialOverflow);
-            var amountConsumed = storedAmount - materialOverflow;
-            _materialStorage.TryChangeMaterialAmount(reclaimer, storedMaterial, -amountConsumed, storage);
-            foreach (var stack in stacks)
-            {
-                _stack.TryMergeToContacts(stack);
-            }
-        }
+        _materialStorage.EjectAllMaterial(reclaimer, xform.Coordinates, storage, true);
     }
 
     private void SpawnChemicalsFromComposition(EntityUid reclaimer,

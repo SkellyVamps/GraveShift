@@ -241,7 +241,7 @@
     Medicine:
       effects:
         - !type:AdjustTemperature
-          amount: 80000 # Heats you up as it metabolizes necessitating constant cooling.
+          amount: 60000 # Heats you up as it metabolizes necessitating constant cooling.
         - !type:EvenHealthChange
           conditions:
           - !type:TemperatureCondition
@@ -808,7 +808,9 @@
   plantMetabolism:
     - !type:PlantAdjustToxins
       amount: 6
-    - !type:PlantPhalanximine
+    - !type:PlantChangeTraits
+      trait: PlantTraitUnviable
+      type: Remove
       minScale: 4
   metabolisms:
     Medicine:
@@ -1619,12 +1621,14 @@
   metabolisms:
     Medicine:
       effects:
+        - !type:AdjustTemperature
+         amount: 80000
         - !type:ReduceRotting
           seconds: 10 # Goob - Reduce effectiveness in exchange for easier recipe
           conditions:
           #Patient must be dead and in a cryo tube (or something cold)
           - !type:TemperatureCondition
-            max: 150.0
+            max: 273.15
           - !type:MobStateCondition
             mobstate: Dead
 
@@ -1641,7 +1645,7 @@
     Medicine:
       effects:
       - !type:AdjustTemperature
-        amount: 80000 # Heats you up as it metabolizes necessitating constant cooling.
+        amount: 60000 # Heats you up as it metabolizes necessitating constant cooling.
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
@@ -1728,7 +1732,7 @@
 
 
 - type: reagent
-  id : Aloxadone
+  id: Aloxadone
   name: reagent-name-aloxadone
   group: Medicine
   desc: reagent-desc-aloxadone
@@ -1739,11 +1743,13 @@
   metabolisms:
     Medicine:
       effects:
+      - !type:AdjustTemperature
+        amount: 80000
       # - !type:EvenHealthChange # Goob, return Aloxadone to its pre-upstream strength
       - !type:HealthChange
         conditions:
         - !type:TemperatureCondition
-          max: 213.0
+          max: 273.15
         scaleByTemperature: # Shitmed Change
           min: 100.0
           max: 213.0

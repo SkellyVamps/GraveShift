@@ -6,7 +6,7 @@ namespace Content.Goobstation.Server.NTR
 {
     public sealed partial class EventTriggerSystem : EntitySystem
     {
-        [Dependency] private GameTicker _gt = default!;
+        [Dependency] private ServerGameTicker _gt = default!;
 
         public override void Initialize()
         {

@@ -20,7 +20,7 @@ public sealed class DetonateNukeObjectiveSystem : EntitySystem
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRestart);
 
-        SubscribeLocalEvent<NukeExplodedEvent>(OnNuke, before: [typeof(XenomorphsRuleSystem), typeof(NukeopsRuleSystem)]);
+        SubscribeLocalEvent<NukeExplodedEvent>(OnNuke, before: [typeof(XenomorphsRuleSystem), typeof(ServerNukeopsRuleSystem)]);
     }
 
     private void OnNuke(NukeExplodedEvent ev)

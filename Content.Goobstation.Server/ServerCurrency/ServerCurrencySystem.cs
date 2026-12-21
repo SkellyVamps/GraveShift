@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.GameTicking;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Common.ServerCurrency;
 using Content.Server._RMC14.LinkAccount;
@@ -28,7 +29,7 @@ namespace Content.Goobstation.Server.ServerCurrency
         [Dependency] private IPlayerManager _players = default!;
         [Dependency] private IConfigurationManager _cfg = default!;
         [Dependency] private LinkAccountManager _linkAccount = default!;
-        [Dependency] private GameTicker _gameTicker = default!;
+        [Dependency] private ServerGameTicker _gameTicker = default!;
 
         private int _goobcoinsPerPlayer = 10;
         private int _goobcoinsNonAntagMultiplier = 1;
@@ -61,7 +62,7 @@ namespace Content.Goobstation.Server.ServerCurrency
             _currencyMan.BalanceChange -= OnBalanceChange;
         }
 
-        private void OnRoundEndText(RoundEndTextAppendEvent ev)
+        private void OnRoundEndText(ref RoundEndTextAppendEvent ev)
         {
             if (_players.PlayerCount < _goobcoinsMinPlayers)
                 return;

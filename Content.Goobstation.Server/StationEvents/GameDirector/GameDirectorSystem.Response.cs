@@ -1,3 +1,4 @@
+using Content.Shared.Antag.Components;
 using System.Linq;
 using Content.Goobstation.Server.StationEvents.Components;
 using Content.Goobstation.Server.StationEvents.Metric;
@@ -5,6 +6,7 @@ using Content.Server.Antag.Components;
 using Content.Server.Ghost.Roles;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.StationEvents.Components;
+using Content.Shared.GameTicking;
 
 namespace Content.Goobstation.Server.StationEvents.GameDirector;
 
@@ -101,7 +103,7 @@ public sealed partial class GameDirectorSystem
                 || !_event.CanRun(proto, stationEvent, count.InGame, TimeSpan.Zero))
                 continue;
 
-            var rule = GameTicker.AddGameRule(response);
+            var rule = GameTicker.AddGameRule(response, true)!.Value.Owner; // forced: the director already decided to run it
             scheduler.FiredEvents.Add(new FiredEvent
             {
                 Event = response,

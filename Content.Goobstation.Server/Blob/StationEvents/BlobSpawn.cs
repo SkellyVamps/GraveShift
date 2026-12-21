@@ -14,6 +14,7 @@ using Content.Shared.Station.Components;
 using Robust.Server.Player;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
+using Content.Shared.GameTicking;
 
 namespace Content.Goobstation.Server.Blob.StationEvents;
 

@@ -153,7 +153,7 @@
   #      name: power-cell-slot-component-slot-name-default
 
 - type: entity
-  parent: Holoprojector # GraveShift - Goob's holofan uses DeltaV charges, so this uses the cell-powered base official's holofan has
+  parent: [ BaseXenoborgContraband, Holoprojector ] # GraveShift - Goob's holofan uses DeltaV charges, so this uses the cell-powered base official's holofan has
   id: HoloprojectorXenoField
   name: Xenoborg deflector field projector
   description: An alien device, projecting fields that deflect projectiles.

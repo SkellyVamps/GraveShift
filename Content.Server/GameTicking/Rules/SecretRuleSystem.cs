@@ -3,12 +3,14 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Administration.Logs;
-using Content.Server.GameTicking.Presets;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Random;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
+using Content.Shared.GameTicking;
+using Content.Shared.GameTicking.Prototypes;
+using Content.Shared.GameTicking.Rules;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Configuration;
@@ -16,29 +18,31 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.GameTicking.Rules;
 
+/// <summary>
+/// The handler for secret rules, rules that randomly pick from a set of subrules in secret.
+/// </summary>
+/// <seealso cref="SecretRuleComponent"/>
 public sealed partial class SecretRuleSystem : GameRuleSystem<SecretRuleComponent>
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IConfigurationManager _configurationManager = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;
-
-    private string _ruleCompName = default!;
+    [Dependency] private ServerGameTicker _serverTicker = default!; // Goobstation - disabled presets live on the server ticker
 
     public override void Initialize()
     {
         base.Initialize();
-        _ruleCompName = Factory.GetComponentName<GameRuleComponent>();
     }
 
-    protected override void Added(EntityUid uid, SecretRuleComponent component, GameRuleComponent gameRule, GameRuleAddedEvent args)
+    protected override void Added(Entity<SecretRuleComponent, GameRuleComponent> ent, ref GameRuleAddedEvent args)
     {
-        base.Added(uid, component, gameRule, args);
+        base.Added(ent, ref args);
         var weights = _configurationManager.GetCVar(CCVars.SecretWeightPrototype);
 
         if (!TryPickPreset(weights, out var preset))
         {
-            Log.Error($"{ToPrettyString(uid)} failed to pick any preset. Removing rule.");
-            Del(uid);
+            Log.Error($"{ToPrettyString(ent.Owner)} failed to pick any preset. Removing rule.");
+            Del(ent);
             return;
         }
 
@@ -47,7 +51,10 @@ public sealed partial class SecretRuleSystem : GameRuleSystem<SecretRuleComponen
 
         foreach (var rule in preset.Rules)
         {
-            EntityUid ruleEnt;
+            if (GameTicker.IsIgnored(rule))
+                continue;
+
+            Entity<GameRuleComponent>? ruleEnt;
 
             // if we're pre-round (i.e. will only be added)
             // then just add rules. if we're added in the middle of the round (or at any other point really)
@@ -57,17 +64,22 @@ public sealed partial class SecretRuleSystem : GameRuleSystem<SecretRuleComponen
             else
                 GameTicker.StartGameRule(rule, out ruleEnt);
 
-            component.AdditionalGameRules.Add(ruleEnt);
+            if (ruleEnt == null)
+                continue;
+
+            ent.Comp1.AdditionalGameRules.Add(ruleEnt.Value);
         }
     }
 
-    protected override void Ended(EntityUid uid, SecretRuleComponent component, GameRuleComponent gameRule, GameRuleEndedEvent args)
+    // TODO: We PROBABLY SHOULD NOT BE DOING THIS as the only time Secret ends naturally is end of round which already cleans up these rules.
+    // TODO: IN ADDITION We should end secret once it spawns its rules so we don't tick it :V or pause it?
+    protected override void Ended(Entity<SecretRuleComponent> rule, ref GameRuleEndedEvent args)
     {
-        base.Ended(uid, component, gameRule, args);
+        base.Ended(rule, ref args);
 
-        foreach (var rule in component.AdditionalGameRules)
+        foreach (var gameRule in rule.Comp.AdditionalGameRules)
         {
-            GameTicker.EndGameRule(rule);
+            GameTicker.EndGameRule(gameRule);
         }
     }
 
@@ -153,13 +165,13 @@ public sealed partial class SecretRuleSystem : GameRuleSystem<SecretRuleComponen
         if (selected == null)
             return false;
 
-        if (GameTicker.IsPresetDisabled(selected))
+        if (_serverTicker.IsPresetDisabled(selected)) // Goobstation
             return false;
 
         foreach (var ruleId in selected.Rules)
         {
             if (!ProtoMan.TryIndex(ruleId, out EntityPrototype? rule)
-                || !rule.TryGetComponent(_ruleCompName, out GameRuleComponent? ruleComp))
+                || !rule.TryComp<GameRuleComponent>(out var ruleComp, Factory))
             {
                 Log.Error($"Encountered invalid rule {ruleId} in preset {selected.ID}");
                 return false;

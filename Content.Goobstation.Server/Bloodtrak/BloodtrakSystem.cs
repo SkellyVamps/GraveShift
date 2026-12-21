@@ -11,6 +11,7 @@ using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Content.Shared.Timing;
 using Robust.Shared.Timing;
+using Content.Shared.Timing.Systems;
 
 namespace Content.Goobstation.Server.Bloodtrak;
 

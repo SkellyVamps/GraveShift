@@ -1,5 +1,4 @@
 #nullable enable
-using System;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Shared.Damage.Components;
@@ -23,39 +22,25 @@ public sealed class StunBatonTests : InteractionTest
     private static readonly EntProtoId HumanProtoId = "MobHuman";
 
     // If you are rebalancing stun batons you will have to change this number.
-    private const int NumberOfHitsToStun = 3; // GraveShift - only used by the harmbaton test now
+    private const int NumberOfHitsToStun = 5;
 
     [SidedDependency(Side.Server)] private readonly SharedBatterySystem _battery = default!;
+    // GraveShift - official reads damage through DamageableSystem.GetPositiveDamage (damage-format split, not in this fork);
+    // DamageableComponent.TotalDamage is used instead.
 
-    // GraveShift - official's MeleeBatteryHitsLeftComponent gives the charge per hit, Goob's
-    // StaminaDamageOnHitRequiresChargeComponent.LightAttackChargeMultiplier makes light attacks use more charges.
-    private (float ChargePerUse, int UsesPerLightAttack) GetBatonChargeUse(NetEntity baton)
-    {
-        var chargePerUse = Comp<MeleeBatteryHitsLeftComponent>(baton).HitPowerCost;
-        var usesPerLightAttack = TryComp<StaminaDamageOnHitRequiresChargeComponent>(baton, out var requiresCharge)
-            ? (int) MathF.Round(requiresCharge.LightAttackChargeMultiplier)
-            : 1;
-
-        return (chargePerUse, usesPerLightAttack);
-    }
-
-    // GraveShift - Goob's stun baton works differently from official's: a light attack deals
-    // LightAttackDamageMultiplier times the stamina damage, uses LightAttackChargeMultiplier charges,
-    // and knocks the target down after a short delay (DelayedKnockdownOnHit) instead of after several hits.
     [Test]
     [Description("Checks that an activated stun baton stuns the target")]
     public async Task StunBatonTest()
     {
         // Prevent the test mob from suffocating.
         await AddAtmosphere();
-        await AddGravity(); // GraveShift - official cancels knockdowns while weightless
+        await AddGravity(); // GraveShift - knockdowns are cancelled while weightless
 
         // Spawn a stun baton in the player's hands and turn it on.
         var baton = await PlaceInHands(StunBatonProtoId, enableToggleable: true);
         var sBaton = ToServer(baton);
-        var staminaOnHit = Comp<StaminaDamageOnHitComponent>(baton);
-        var batonStaminaDamage = staminaOnHit.Damage * staminaOnHit.LightAttackDamageMultiplier;
-        var (chargeUsePerHit, usesPerHit) = GetBatonChargeUse(baton);
+        var batonStaminaDamage = Comp<StaminaDamageOnHitComponent>(baton).Damage;
+        var chargeUsePerHit = Comp<MeleeBatteryHitsLeftComponent>(baton).HitPowerCost;
         var batonIntialCharges = _battery.GetRemainingUses(sBaton, chargeUsePerHit);
         var batonMaxCharges = _battery.GetMaxUses(sBaton, chargeUsePerHit);
 
@@ -74,6 +59,7 @@ public sealed class StunBatonTests : InteractionTest
         using (Assert.EnterMultipleScope())
         {
             Assert.That(HasComp<KnockedDownComponent>(), Is.False, "Target mob spawned knocked down.");
+            Assert.That(HasComp<StunnedComponent>(), Is.False, "Target mob spawned stunned.");
             Assert.That(standingStateComp.Standing, Is.True, "Target mob was not standing when spawned.");
             Assert.That(mob.Comp.TotalDamage, Is.EqualTo(FixedPoint2.Zero), "Target mob spawned with damage.");
             Assert.That(staminaComp.StaminaDamage, Is.Zero, "Target mob spawned with stamina damage.");
@@ -84,21 +70,36 @@ public sealed class StunBatonTests : InteractionTest
         await RunSeconds(2); // Weapon cooldown.
         await AttemptLightAttack();
 
+        // Not stunned yet after the first hit.
         using (Assert.EnterMultipleScope())
         {
             Assert.That(mob.Comp.TotalDamage, Is.EqualTo(FixedPoint2.Zero), "Activated stun baton caused damage.");
             Assert.That(staminaComp.StaminaDamage, Is.EqualTo(batonStaminaDamage), "Target mob did not take the correct amount of stamina damage.");
-            Assert.That(_battery.GetRemainingUses(sBaton, chargeUsePerHit), Is.EqualTo(batonMaxCharges - usesPerHit), "Stun baton did not use the right charge when used.");
+            Assert.That(_battery.GetRemainingUses(sBaton, chargeUsePerHit), Is.EqualTo(batonMaxCharges - 1), "Stun baton did not loose a charge when used.");
         }
 
-        // The knockdown lands after a delay.
-        await RunSeconds(3);
+        // Continue attacking, checking that the mob gets stunned when it's supposed to.
+        for (var i = 0; i < NumberOfHitsToStun - 1; i++)
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(HasComp<KnockedDownComponent>(), Is.False, "Target mob was knocked down before the expected number of stun baton hits.");
+                Assert.That(HasComp<StunnedComponent>(), Is.False, "Target mob was stunned before the expected number of stun baton hits.");
+                Assert.That(standingStateComp.Standing, Is.True, "Target mob was not standing before the expected number of stun baton hits.");
+            }
 
+            await RunSeconds(2); // Weapon cooldown.
+            await AttemptLightAttack();
+        }
+
+        // Check all components to see if we are stunned now.
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(HasComp<KnockedDownComponent>(), Is.True, "Target mob was not knocked down after the stun baton hit.");
-            Assert.That(standingStateComp.Standing, Is.False, "Target mob was not downed after the stun baton hit.");
+            Assert.That(HasComp<KnockedDownComponent>(), Is.True, "Target mob was not knocked down from the expected number of stun baton hits.");
+            Assert.That(HasComp<StunnedComponent>(), Is.True, "Target mob was not stunned from the expected number of stun baton hits.");
+            Assert.That(standingStateComp.Standing, Is.False, "Target mob was not downed from the expected number of stun baton hits.");
             Assert.That(mob.Comp.TotalDamage, Is.EqualTo(FixedPoint2.Zero), "Activated stun baton caused damage.");
+            Assert.That(_battery.GetRemainingUses(sBaton, chargeUsePerHit), Is.EqualTo(batonMaxCharges - NumberOfHitsToStun), "Stun baton did not loose the correct charge when stunning.");
         }
     }
 
@@ -108,12 +109,12 @@ public sealed class StunBatonTests : InteractionTest
     {
         // Prevent the test mob from suffocating.
         await AddAtmosphere();
-        await AddGravity(); // GraveShift - official cancels knockdowns while weightless
+        await AddGravity(); // GraveShift - knockdowns are cancelled while weightless
 
         // Spawn a stun baton in the player's hands without turning it on.
         var baton = await PlaceInHands(StunBatonProtoId, enableToggleable: false);
         var sBaton = ToServer(baton);
-        var (chargeUsePerHit, _) = GetBatonChargeUse(baton);
+        var chargeUsePerHit = Comp<MeleeBatteryHitsLeftComponent>(baton).HitPowerCost;
         var batonIntialCharges = _battery.GetRemainingUses(sBaton, chargeUsePerHit);
         var batonMaxCharges = _battery.GetMaxUses(sBaton, chargeUsePerHit);
 
@@ -165,7 +166,7 @@ public sealed class StunBatonTests : InteractionTest
         var baton = await PlaceInHands(StunBatonProtoId, enableToggleable: true);
         var sBaton = ToServer(baton);
         var batteryComp = Comp<BatteryComponent>(baton);
-        var batonIntialCharge = _battery.GetCharge(sBaton);
+        var batonIntialCharge = _battery.GetCharge(sBaton).Charge;
 
         using (Assert.EnterMultipleScope())
         {
@@ -178,7 +179,7 @@ public sealed class StunBatonTests : InteractionTest
         await RunSeconds(2); // Weapon cooldown.
         await AttemptLightAttackMiss();
 
-        var batonNewCharge = _battery.GetCharge(sBaton);
+        var batonNewCharge = _battery.GetCharge(sBaton).Charge;
         Assert.That(batonNewCharge, Is.EqualTo(batonIntialCharge), "Stun baton lost charge when missing an attack.");
     }
 }

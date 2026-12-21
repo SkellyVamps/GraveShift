@@ -35,8 +35,10 @@ public sealed partial class ParcelWrappingSystem
         args.Handled = TryStartUnwrapDoAfter(args.User, entity);
     }
 
-    private void OnGetVerbsForWrappedParcel(Entity<WrappedParcelComponent> entity,
-        ref GetVerbsEvent<InteractionVerb> args)
+    private void OnGetVerbsForWrappedParcel(
+        Entity<WrappedParcelComponent> entity,
+        ref GetVerbsEvent<InteractionVerb> args
+    )
     {
         if (!args.CanAccess || !args.CanComplexInteract)
             return;
@@ -59,7 +61,7 @@ public sealed partial class ParcelWrappingSystem
         if (args.Handled || args.Cancelled)
             return;
 
-        if (args.Target is { } target && TryComp<WrappedParcelComponent>(target, out var parcel))
+        if (args.Target is { } target && _wrappedParcelQuery.TryComp(target, out var parcel))
         {
             UnwrapInternal(args.User, (target, parcel));
             args.Handled = true;

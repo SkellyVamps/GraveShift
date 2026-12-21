@@ -36,6 +36,8 @@ using Robust.Shared.Timing;
 using Content.Server._Goobstation.Wizard.Systems;
 using Content.Shared.Body.Systems;
 using Microsoft.Extensions.Configuration;
+using Content.Shared.Timing.Systems;
+using Content.Shared.Timing.Components;
 
 namespace Content.Server.Atmos.EntitySystems
 {

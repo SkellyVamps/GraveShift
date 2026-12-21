@@ -26,7 +26,7 @@
       prototype: ProjectileFireball
       speed: 20 # Goobstation?
   - type: SpeakOnAction
-    sentence: action-speech-spell-fireball
+    dialogueDataset: DatasetActionFireballDialogue
   - type: ActionUpgrade
     effectedLevels:
       2: ActionFireballII

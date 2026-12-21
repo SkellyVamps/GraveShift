@@ -56,7 +56,7 @@
     damageModifierSet: NukieSpider
 
 - type: entity
-  parent: MobGiantSpiderAngry
+  parent: MobGiantSpiderTarantulaAngry # GraveShift - official renamed MobGiantSpiderAngry
   id: MobNukieSpider
   name: nuclear operative tarantula
   description: A spider? A NUKIE SPIDER?!
@@ -131,12 +131,6 @@
   - type: SolutionManager # GraveShift - official's spider base now provides the melee solution, so the venom is its own solution prototype
     solutions:
     - SolutionVenomNukieSpider
-  - type: SolutionRegeneration
-    solution: melee
-    generated:
-      reagents:
-      - ReagentId: Lexorin
-        Quantity: 1
   - type: MeleeChemicalInjector
     transferAmount: 0.5
     solution: melee
@@ -271,7 +265,7 @@
 
 # GraveShift - nukie spider venom as a new-format solution (was an old-format melee solution clashing with official's)
 - type: entity
-  parent: SolutionVenomSpider
+  parent: [SolutionWeapon, SolutionTiny]
   id: SolutionVenomNukieSpider
   categories: [ HideSpawnMenu ]
   components:
@@ -281,3 +275,8 @@
       reagents:
       - ReagentId: Lexorin
         Quantity: 30
+  - type: SolutionRegeneration # GraveShift - regeneration lives on the solution entity now (was on the mob)
+    generated:
+      reagents:
+      - ReagentId: Lexorin
+        Quantity: 1

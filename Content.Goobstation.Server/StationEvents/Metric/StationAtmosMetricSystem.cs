@@ -9,7 +9,7 @@ namespace Content.Goobstation.Server.StationEvents.Metric;
 
 public sealed partial class StationAtmosMetricSystem : ChaosMetricSystem<StationAtmosMetricComponent>
 {
-    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
 
     private static readonly Gauge TilesTotal = Metrics.CreateGauge(
         "game_director_metric_atmos_tiles_total",

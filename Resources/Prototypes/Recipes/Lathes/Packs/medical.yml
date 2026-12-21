@@ -66,6 +66,7 @@
   - OffsetCane
   - OffsetCaneWood
   - JetInjector
+  # GraveShift - VehicleWheelchairFolded is already in Goob's MedicalVehiclesStatic pack
 
 - type: latheRecipePack
   id: RollerBedsStatic

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.Antag;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Pinpointer;
 using Content.Server.StationEvents.Components;
+using Content.Shared.Antag;
 using Content.Shared.EntityTable;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Station.Components;
@@ -21,27 +21,29 @@ namespace Content.Server.StationEvents.Events;
 /// <remarks>
 /// This entire file is rewritten, ignore upstream changes.
 /// </remarks>
-public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleComponent>
+public sealed partial class VentCrittersRule : StationEventSystem<VentCrittersRuleComponent>
 {
     /*
      * DO NOT COPY PASTE THIS TO MAKE YOUR MOB EVENT.
      * USE THE PROTOTYPE.
      */
 
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly EntityTableSystem _entityTable = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly NavMapSystem _navMap = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private AntagSelectionSystem _antag = default!;
+    [Dependency] private EntityTableSystem _entityTable = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] private NavMapSystem _navMap = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private List<EntityCoordinates> _locations = new();
 
-    protected override void Added(EntityUid uid, VentCrittersRuleComponent comp, GameRuleComponent gameRule, GameRuleAddedEvent args)
+    protected override void Added(Entity<VentCrittersRuleComponent, GameRuleComponent> ent, ref GameRuleAddedEvent args)
     {
+        var comp = ent.Comp1;
+
         PickLocation(comp);
         if (comp.Location is not {} coords)
         {
-            ForceEndSelf(uid, gameRule);
+            ForceEndSelf((ent.Owner, ent.Comp2));
             return;
         }
 
@@ -50,14 +52,16 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
             return;
 
         var nearest = beacon?.Comp?.Text!;
-        Comp<StationEventComponent>(uid).StartAnnouncement = Loc.GetString("station-event-vent-creatures-start-announcement-deltav", ("location", nearest));
+        Comp<StationEventComponent>(ent).StartAnnouncement = Loc.GetString("station-event-vent-creatures-start-announcement-deltav", ("location", nearest));
 
-        base.Added(uid, comp, gameRule, args);
+        base.Added(ent, ref args);
     }
 
-    protected override void Ended(EntityUid uid, VentCrittersRuleComponent comp, GameRuleComponent gameRule, GameRuleEndedEvent args)
+    protected override void Ended(Entity<VentCrittersRuleComponent> rule, ref GameRuleEndedEvent args)
     {
-        base.Ended(uid, comp, gameRule, args);
+        base.Ended(rule, ref args);
+
+        var comp = rule.Comp;
 
         if (comp.Location is not {} coords)
             return;
@@ -66,7 +70,7 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
         var min = comp.Min * players / comp.PlayerRatio;
         var max = Math.Max(comp.Max * players / comp.PlayerRatio, min); // Goob - Fix (min above max)
         var count = Math.Max(RobustRandom.Next(min, max), 1);
-        Log.Info($"Spawning {count} critters for {ToPrettyString(uid):rule}");
+        Log.Info($"Spawning {count} critters for {ToPrettyString(rule):rule}");
         for (int i = 0; i < count; i++)
         {
             foreach (var spawn in _entityTable.GetSpawns(comp.Table))
@@ -85,7 +89,7 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
 
     private void PickLocation(VentCrittersRuleComponent comp)
     {
-        if (!TryGetRandomStation(out var station))
+        if (!Station.TryGetRandomStation<StationEventEligibleComponent>(out var station))
             return;
 
         var locations = EntityQueryEnumerator<VentCritterSpawnLocationComponent, TransformComponent>();
@@ -95,7 +99,7 @@ public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleCompon
             if (!transform.Anchored)
                 continue;
 
-            if (CompOrNull<StationMemberComponent>(transform.GridUid)?.Station == station)
+            if (CompOrNull<StationMemberComponent>(transform.GridUid)?.Station == station.Value.Owner)
             {
                 _locations.Add(transform.Coordinates);
             }

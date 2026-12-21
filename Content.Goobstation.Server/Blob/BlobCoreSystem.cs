@@ -37,6 +37,7 @@ using Robust.Shared.Player;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
 using Robust.Shared.Prototypes;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.Blob;
 
@@ -45,7 +46,7 @@ public sealed partial class BlobCoreSystem : EntitySystem
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private ExplosionSystem _explosionSystem = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private StationSystem _stationSystem = default!;

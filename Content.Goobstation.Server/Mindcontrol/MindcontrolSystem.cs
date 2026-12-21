@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
 using Content.Goobstation.Shared.Mindcontrol;
 using Content.Server.Administration.Logs;
 using Content.Server.Antag;
@@ -16,6 +17,7 @@ using Content.Shared.Popups;
 using Content.Shared.Roles.Components;
 using Robust.Server.Player;
 using Robust.Shared.Prototypes;
+using Content.Shared.Roles;
 
 namespace Content.Goobstation.Server.Mindcontrol;
 

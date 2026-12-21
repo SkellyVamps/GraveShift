@@ -2,10 +2,10 @@
 
 using System.Linq;
 using Content.Client.Chemistry.EntitySystems;
-using Content.Client.Guidebook.RichText;
 using Content.Client.UserInterface.ControlExtensions;
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Controls.FancyTree;
+using Content.Client.UserInterface.RichText;
 using Content.Client.UserInterface.Systems.Info;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Reaction;

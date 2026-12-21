@@ -163,6 +163,8 @@
     interfaces:
       enum.DisposalUnitUiKey.Key:
         type: DisposalUnitBoundUserInterface
+      enum.DisposalTaggerUiKey.Key:
+        type: DisposalTaggerBoundUserInterface
   - type: Rummageable
     table: !type:NestedSelector
       tableId: RatKingLoot
@@ -172,6 +174,10 @@
     ports:
       - FillbotAnyItem
   # Einstein Engines end
+  - type: DisposalTagger
+    tag: waste
+  - type: AccessReader
+    access: [["Engineering"]] # Too easy to break disposals when the tag can be edited by anyone
 
 - type: entity
   id: MailingUnit

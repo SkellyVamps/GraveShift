@@ -6,12 +6,14 @@ using Content.Server.Station.Systems;
 using Content.Server.StationEvents.Events;
 using Content.Shared.GameTicking.Components;
 using Robust.Shared.Prototypes;
+using Content.Shared.Station.Systems;
+using Content.Shared.Station.Components;
 
 namespace Content.Goobstation.Server.NTR.Events;
 
 public sealed partial class LateJobUnlockRule : StationEventSystem<LateJobUnlockRuleComponent>
 {
-    [Dependency] private StationJobsSystem _stationJobs = default!;
+    [Dependency] private ServerStationJobsSystem _stationJobs = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private StationSystem _station = default!;
     [Dependency] private IChatManager _chat = default!;

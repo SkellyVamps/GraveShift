@@ -1,3 +1,4 @@
+using Content.Shared.Antag;
 using System.Linq;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Server.StationEvents.Components;
@@ -20,6 +21,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Goobstation.Server.StationEvents.GameDirector;
 
@@ -37,13 +39,14 @@ public sealed partial class GameDirectorSystem : GameRuleSystem<GameDirectorComp
     [Dependency] private IConfigurationManager _configManager = default!;
     [Dependency] private EntityTableSystem _entityTable = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
+    [Dependency] private ServerGameTicker _serverTicker = default!; // September merge: preset state lives on the server ticker
     private int _gameDirectorDebugPlayerCount;
 
     public override void Initialize()
     {
         base.Initialize();
         Subs.CVar(_configManager, GoobCVars.GameDirectorDebugPlayerCount, x => _gameDirectorDebugPlayerCount = x, true);
-        SubscribeLocalEvent<RulePlayerSpawningEvent>(OnRulePlayerSpawning, before: new[] { typeof(AntagSelectionSystem) });
+        SubscribeLocalEvent<RulePlayerSpawningEvent>(OnRulePlayerSpawning, before: new[] { typeof(ServerAntagSelectionSystem) });
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
     }
@@ -105,7 +108,7 @@ public sealed partial class GameDirectorSystem : GameRuleSystem<GameDirectorComp
             PlanRoundstart(scheduler, _prototypeManager.Index(scheduler.CurrentStoryName), connected);
     }
 
-    protected override void Ended(EntityUid uid, GameDirectorComponent scheduler, GameRuleComponent gameRule, GameRuleEndedEvent args)
+    protected override void Ended(Entity<GameDirectorComponent> rule, ref GameRuleEndedEvent args)
     {
         ResetMetrics();
     }
@@ -118,7 +121,7 @@ public sealed partial class GameDirectorSystem : GameRuleSystem<GameDirectorComp
 
         if (scheduler.Stories.Count == 0)
         {
-            GameTicker.EndGameRule(uid, gameRule);
+            GameTicker.EndGameRule((uid, gameRule));
             return;
         }
 
@@ -196,7 +199,7 @@ public sealed partial class GameDirectorSystem : GameRuleSystem<GameDirectorComp
     private void RunEvent(Entity<GameDirectorComponent> ent, StoryBeatPrototype beat, PossibleEvent chosen, ChaosMetrics chaos, TimeSpan currTime)
     {
         var scheduler = ent.Comp;
-        var rule = GameTicker.AddGameRule(chosen.StationEvent);
+        var rule = GameTicker.AddGameRule(chosen.StationEvent, true)!.Value.Owner; // forced: the director already decided to run it
 
         scheduler.FiredEvents.Add(new FiredEvent
         {

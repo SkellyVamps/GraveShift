@@ -5,8 +5,6 @@ using Content.Shared.EntityTable.Conditions;
 using Content.Shared.Item;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
-using Robust.Shared.Prototypes;
-using System;
 using System.Linq;
 using System.Numerics;
 
@@ -80,12 +78,10 @@ public sealed partial class ContainerFillSystem : EntitySystem
             if (ent.Comp.ContextContainers)
             {
                 // Pass in the container being filled so conditions can look at it
-                ctx = new EntityTableContext(
-                    new Dictionary<string, object>
-                    {
-                        [EmptyContainerCondition.ContainerContextKey] = container,
-                    }
-                );
+                ctx = new EntityTableContext
+                {
+                    { EmptyContainerCondition.ContainerContextKey, container },
+                };
             }
 
             var spawns = _entityTable.GetSpawns(table, ctx: ctx).ToList();

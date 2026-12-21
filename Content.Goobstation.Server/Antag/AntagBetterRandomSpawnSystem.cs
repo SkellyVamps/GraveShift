@@ -1,3 +1,4 @@
+using Content.Shared.Antag;
 using Content.Goobstation.Server.Antag.Components;
 using Content.Server.Antag;
 using Content.Server.Atmos.EntitySystems;
@@ -13,6 +14,7 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Physics;
 using Robust.Shared.Containers;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Goobstation.Server.Antag;
 

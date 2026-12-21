@@ -1,3 +1,4 @@
+using Content.Shared.GameTicking.Events;
 using System.Linq;
 using Content.Goobstation.Shared.MisandryBox.JobObjective;
 using Content.Server.GameTicking;

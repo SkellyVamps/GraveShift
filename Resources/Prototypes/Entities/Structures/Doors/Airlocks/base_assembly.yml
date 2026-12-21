@@ -28,7 +28,7 @@
   - type: Pullable
   - type: Transform
     anchored: true
-    noRot: true
+  - type: Rotatable
   - type: Damageable
     damageModifierSet: StructuralMetallic #Goob edit, was StructuralMetallicStrong
   - type: RCDDeconstructable

@@ -14,13 +14,15 @@ using Content.Shared.Radio.Components;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Ghost;
 using Content.Shared.Ghost.Components;
+using Content.Shared.Station.Systems;
+using Content.Shared.Station.Components;
 
 public sealed partial class StationAiEarlyLeaveSystem : SharedStationAiEarlyLeaveSystem
 {
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private EuiManager _euiManager = default!;
-    [Dependency] private StationJobsSystem _jobs = default!;
+    [Dependency] private ServerStationJobsSystem _jobs = default!;
     [Dependency] private StationSystem _station = default!;
     [Dependency] private RadioSystem _radio = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;

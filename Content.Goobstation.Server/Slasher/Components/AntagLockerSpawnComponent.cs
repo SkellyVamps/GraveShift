@@ -1,4 +1,5 @@
 using Robust.Shared.Map;
+using Content.Shared.Antag.Components;
 
 namespace Content.Goobstation.Server.Slasher.Components;
 

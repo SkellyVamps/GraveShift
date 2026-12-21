@@ -6,6 +6,7 @@ using Content.Server.Medical.CrewMonitoring;
 using Content.Server.Station.Systems;
 using Content.Shared.Power;
 using Content.Shared.DeviceNetwork.Components;
+using Content.Shared.Station.Systems;
 
 namespace Content.Server.DeviceNetwork.Systems;
 

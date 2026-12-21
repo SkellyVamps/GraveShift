@@ -44,6 +44,7 @@ using Content.Server.Chat.Managers;
 using Content.Shared.Humanoid;
 using Content.Shared.Tag;
 using Content.Shared._Omu.DiodeDisc;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.Supermatter.Systems;
 

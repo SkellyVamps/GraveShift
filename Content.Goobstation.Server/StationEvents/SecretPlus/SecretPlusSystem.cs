@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
 using System.Linq;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Server.StationEvents.Components;
@@ -27,6 +29,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Shared.Ghost.Components;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Goobstation.Server.StationEvents.SecretPlus;
 
@@ -73,7 +76,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private TagSystem _tag = default!;
-    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
 
     // cvars
     private float _minimumTimeUntilFirstEvent;
@@ -314,7 +317,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
     /// </summary>
     private void StartRule(Entity<SecretPlusComponent> scheduler, string rule, bool doStart = true, int? players = null)
     {
-        var ruleUid = _ticker.AddGameRule(rule);
+        var ruleUid = _ticker.AddGameRule(rule, true)!.Value.Owner; // forced: SecretPlus already picked it
 
         if (!doStart && TryComp<GameRuleComponent>(ruleUid, out var ruleComp))
             ruleComp.CancelPresetOnTooFewPlayers = false;

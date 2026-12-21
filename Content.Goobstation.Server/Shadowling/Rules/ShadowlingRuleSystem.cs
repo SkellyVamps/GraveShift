@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
+using Content.Shared.GameTicking;
 using Content.Goobstation.Shared.Shadowling;
 using Content.Goobstation.Shared.Shadowling.Components;
 using Content.Server.Antag;
@@ -16,6 +18,7 @@ using Content.Shared.Roles;
 using Content.Shared.Zombies;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Goobstation.Server.Shadowling.Rules;
 
@@ -49,7 +52,7 @@ public sealed partial class ShadowlingRuleSystem : GameRuleSystem<ShadowlingRule
     private void OnDeath(ShadowlingDeathEvent args)
     {
         var rulesQuery = QueryActiveRules();
-        while (rulesQuery.MoveNext(out _, out var shadowling, out _))
+        while (rulesQuery.MoveNext(out var shadowling, out _, out _))
         {
             var shadowlingCount = 0;
             var shadowlingDead = 0;
@@ -70,7 +73,7 @@ public sealed partial class ShadowlingRuleSystem : GameRuleSystem<ShadowlingRule
     private void OnAscend(ShadowlingAscendEvent args)
     {
         var rulesQuery = QueryActiveRules();
-        while (rulesQuery.MoveNext(out _, out var shadowling, out _))
+        while (rulesQuery.MoveNext(out var shadowling, out _, out _))
         {
             shadowling.WinCondition = ShadowlingWinCondition.Win;
             return;
@@ -108,14 +111,11 @@ public sealed partial class ShadowlingRuleSystem : GameRuleSystem<ShadowlingRule
         return true;
     }
 
-    protected override void AppendRoundEndText(
-        EntityUid uid,
-        ShadowlingRuleComponent component,
-        GameRuleComponent gamerule,
-        ref RoundEndTextAppendEvent args
-    )
+    protected override void AppendRoundEndText(Entity<ShadowlingRuleComponent> rule, ref RoundEndTextAppendEvent args)
     {
-        base.AppendRoundEndText(uid, component, gamerule, ref args);
+        var uid = rule.Owner;
+        var component = rule.Comp;
+        base.AppendRoundEndText(rule, ref args);
         var winText = Loc.GetString($"shadowling-condition-{component.WinCondition.ToString().ToLower()}");
         args.AddLine(winText);
 

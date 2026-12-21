@@ -1,3 +1,4 @@
+using Content.Shared.Antag.Components;
 using System.Linq;
 using Content.Goobstation.Server.StationEvents.Components;
 using Content.Server.Antag.Components;
@@ -47,10 +48,10 @@ public sealed partial class GameDirectorSystem
             return;
 
         var query = QueryActiveRules();
-        if (!query.MoveNext(out _, out _, out var scheduler, out _) || !scheduler.FeedbackVote)
+        if (!query.MoveNext(out _, out var scheduler, out _, out _) || !scheduler.FeedbackVote)
             return;
 
-        var context = $"round {GameTicker.RoundId} ({GameTicker.CurrentPreset?.ID ?? "Unknown"}, {scheduler.CurrentStoryName.Id ?? NoStoryLabel})";
+        var context = $"round {GameTicker.RoundId} ({_serverTicker.CurrentPreset?.ID ?? "Unknown"}, {scheduler.CurrentStoryName.Id ?? NoStoryLabel})";
         var director = DirectorSpawnSummary(scheduler);
         var antagTitle = Loc.GetString("director-feedback-antags-title") + "\n" + (director.Count == 0
             ? Loc.GetString("director-feedback-antags-none")

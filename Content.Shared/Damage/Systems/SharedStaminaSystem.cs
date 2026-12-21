@@ -293,7 +293,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
         if (args.LightAttack)
             charge *= ent.Comp.LightAttackChargeMultiplier;
 
-        if (_battery.GetCharge(ent.Owner) >= charge)
+        if (_battery.GetCharge(ent.Owner).Charge >= charge)
             return;
 
         args.Cancelled = true;

@@ -6,8 +6,9 @@
   text: "/ServerInfo/Guidebook/SpaceStation14.xml"
   children:
   - Jobs
-  - Survival
   - Antagonists
+  - SpaceLaw
+  - Survival
   - Glossary
   - MartialArts # Goobstation - idk where to put it
   - SOP # Goobstation - Make it look good.
@@ -16,6 +17,8 @@
   id: Glossary
   name: guide-entry-glossary
   text: "/ServerInfo/Guidebook/Glossary.xml"
+
+# GraveShift - SpaceLaw and SpaceLawCrimeList are defined in Guidebook/rules.yml (Goob's entries with priorities)
 
 - type: guideEntry
   id: Survival

@@ -4,6 +4,7 @@ using Content.Server.Station.Systems;
 using Content.Server.StationEvents.Events;
 using Content.Shared.GameTicking.Components;
 using Robust.Shared.Random;
+using Content.Shared.Station.Components;
 
 namespace Content.Goobstation.Server.StationEvents.Events;
 
@@ -12,7 +13,7 @@ public sealed partial class JobDistributionErrorRule : StationEventSystem<JobDis
     /// <summary>
     /// Early merged from wizden in pr #4677.
     /// </summary>
-    [Dependency] private StationJobsSystem _stationJobs = default!;
+    [Dependency] private ServerStationJobsSystem _stationJobs = default!;
 
     protected override void Started(EntityUid uid, JobDistributionErrorRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

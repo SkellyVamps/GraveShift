@@ -55,7 +55,8 @@ public sealed partial class PopupUIController : UIController, IOnStateEntered<Ga
         var offset = _runechat ? popup.RandomOffset : Vector2.Zero;
 
         var dimensions = handle.GetDimensions(font, popup.Text, scale);
-        handle.DrawString(font, updatedPosition - dimensions / 2f + offset, popup.Text, scale, color.WithAlpha(alpha), outline);
+        var drawPosition = (updatedPosition - dimensions / 2f + offset).Rounded();
+        handle.DrawString(font, drawPosition, popup.Text, scale, color.WithAlpha(alpha), outline);
         // Goob end
     }
 

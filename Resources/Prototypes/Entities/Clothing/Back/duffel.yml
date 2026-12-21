@@ -267,7 +267,7 @@
   - type: HideContrabandContent #Goobstation Contraband detector
 
 - type: entity
-  parent: [ ClothingBackpackDuffel, BaseCentcommContraband ]
+  parent: [ ClothingBackpackDuffel, BaseCBURNContraband ]
   id: ClothingBackpackDuffelCBURN
   name: biohazard containment duffel bag # Goobstation
   description: A duffel bag containing a variety of biological containment equipment.

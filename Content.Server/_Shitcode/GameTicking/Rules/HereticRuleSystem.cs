@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
 using Content.Server.Antag;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Mind;
@@ -19,6 +20,7 @@ using Robust.Server.GameObjects;
 using Content.Server.Popups;
 using Content.Shared.Roles.Components;
 using Content.Shared.Station.Components;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Server.GameTicking.Rules;
 
@@ -31,6 +33,7 @@ public sealed class HereticRuleSystem : GameRuleSystem<HereticRuleComponent>
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
     [Dependency] private readonly IRobustRandom _rand = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private readonly Content.Server.Station.Systems.ServerStationSystem _station = default!;
 
     public static readonly SoundSpecifier BriefingSound =
         new SoundPathSpecifier("/Audio/_Goobstation/Heretic/Ambience/Antag/Heretic/heretic_gain.ogg");
@@ -57,14 +60,14 @@ public sealed class HereticRuleSystem : GameRuleSystem<HereticRuleComponent>
         if (!TryGetRandomStation(out var station))
             return;
 
-        var grid = GetStationMainGrid(Comp<StationDataComponent>(station.Value));
+        var grid = _station.GetStationMainGrid((station.Value, Comp<StationDataComponent>(station.Value))); // GetStationMainGrid/TryFindTileOnGrid now live on ServerStationSystem
 
         if (grid == null)
             return;
 
         for (var i = 0; i < ent.Comp.RealityShiftPerHeretic.Next(_rand); i++)
         {
-            if (TryFindTileOnGrid(grid.Value, out _, out var coords))
+            if (_station.TryFindTileOnGrid(grid.Value, out _, out var coords))
                 Spawn(ent.Comp.RealityShift, coords);
         }
     }

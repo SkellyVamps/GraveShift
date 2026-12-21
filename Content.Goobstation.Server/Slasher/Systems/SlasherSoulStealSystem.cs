@@ -40,6 +40,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Roles;
 using Content.Shared.Station;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.Slasher.Systems;
 
@@ -72,7 +73,7 @@ public sealed partial class SlasherSoulStealSystem : EntitySystem
     [Dependency] private PoweredLightSystem _light = default!;
     [Dependency] private SlasherRegenerateSystem _regenerate = default!;
     [Dependency] private InventorySystem _inventory = default!;
-    [Dependency] private SharedStationSpawningSystem _spawning = default!;
+    [Dependency] private StationSpawningSystem _spawning = default!;
     [Dependency] private AlertsSystem _alerts = default!;
 
     [SubscribeLocalEvent]

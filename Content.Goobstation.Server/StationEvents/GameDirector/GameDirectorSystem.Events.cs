@@ -1,3 +1,4 @@
+using Content.Shared.Antag.Components;
 using System.Linq;
 using Content.Goobstation.Common.StationEvents.SecretPlus;
 using Content.Goobstation.Server.StationEvents.Components;
@@ -7,6 +8,7 @@ using Content.Server.StationEvents.Components;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared.GameTicking;
 
 namespace Content.Goobstation.Server.StationEvents.GameDirector;
 

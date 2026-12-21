@@ -19,7 +19,8 @@ public sealed partial class GhostCosmeticsSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeNetworkEvent<ChangeGhostCosmeticsEvent>(OnChangeCosmetics);
-        SubscribeLocalEvent<GhostComponent, PlayerAttachedEvent>(OnGhostPlayerAttached);
+        // GraveShift - official's NewPlayerSystem owns the directed GhostComponent subscription now, so listen to the broadcast
+        SubscribeLocalEvent<PlayerAttachedEvent>(OnGhostPlayerAttached);
 
         _linkAccount.PatronUpdated += OnPatronUpdated;
     }
@@ -46,9 +47,12 @@ public sealed partial class GhostCosmeticsSystem : EntitySystem
         _linkAccount.SetGhostCosmetics(session.UserId, particles?.ID, hat?.ID, mask?.ID);
     }
 
-    private void OnGhostPlayerAttached(Entity<GhostComponent> ent, ref PlayerAttachedEvent args)
+    private void OnGhostPlayerAttached(PlayerAttachedEvent args)
     {
-        Apply(ent, _linkAccount.GetPatron(args.Player.UserId));
+        if (!HasComp<GhostComponent>(args.Entity))
+            return;
+
+        Apply(args.Entity, _linkAccount.GetPatron(args.Player.UserId));
     }
 
     private void OnPatronUpdated((NetUserId Id, SharedRMCPatronFull Patron) tuple)

@@ -1,3 +1,4 @@
+using Content.Shared.Antag.Components;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Server.StationEvents.Components;
@@ -12,6 +13,7 @@ using Content.Shared.Mind;
 using Content.Shared.Roles;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
+using Content.Shared.GameTicking;
 
 namespace Content.Goobstation.Server.StationEvents.GameDirector;
 
@@ -313,7 +315,7 @@ public sealed partial class GameDirectorSystem
 
     private EntityUid StartPurchase(GameDirectorComponent scheduler, AntagPick pick, bool roundstart, TimeSpan now)
     {
-        var rule = GameTicker.AddGameRule(pick.Proto);
+        var rule = GameTicker.AddGameRule(pick.Proto, true)!.Value.Owner; // forced: the director already decided to run it
         if (TryComp<GameRuleComponent>(rule, out var gameRule))
             gameRule.CancelPresetOnTooFewPlayers = false;
 

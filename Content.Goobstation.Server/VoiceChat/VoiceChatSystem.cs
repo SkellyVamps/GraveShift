@@ -64,7 +64,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private VoiceRadioSystem _radioVoice = default!;
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private VoiceLogSystem _voiceLog = default!;
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
 

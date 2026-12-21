@@ -3,6 +3,8 @@ using Content.Client.Cooldown;
 using Content.Shared.Timing;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
+using Content.Shared.Timing.Systems;
+using Content.Shared.Timing.Components;
 
 namespace Content.Client.Hands;
 
@@ -30,8 +32,9 @@ public sealed partial class ShowHandItemOverlay
             return;
 
         _delay ??= _entMan.System<UseDelaySystem>();
-        var cooldown = _delay.GetLastEndingDelay((handEntity, delay));
-        if (cooldown.StartTime == cooldown.EndTime || cooldown.Length == TimeSpan.Zero)
+        if (!_delay.GetLastActiveDelay((handEntity, delay), out var cooldown)
+            || cooldown.StartTime == cooldown.EndTime
+            || cooldown.Length == TimeSpan.Zero)
             return;
 
         _cooldownGraphic.FromTime(cooldown.StartTime, cooldown.EndTime);

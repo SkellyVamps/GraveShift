@@ -36,7 +36,7 @@ public sealed partial class VoiceLogsEui : BaseEui
         base.Opened();
 
         _admin.OnPermsChanged += OnPermsChanged;
-        LoadRound(_entities.System<GameTicker>().RoundId, _initialUser);
+        LoadRound(_entities.System<ServerGameTicker>().RoundId, _initialUser);
     }
 
     public override void Closed()
@@ -90,7 +90,7 @@ public sealed partial class VoiceLogsEui : BaseEui
         _loading = true;
         StateDirty();
 
-        var current = _entities.System<GameTicker>().RoundId;
+        var current = _entities.System<ServerGameTicker>().RoundId;
         _system.OnMainThread(LoadRoundData(round, current), result =>
         {
             if (IsShutDown)

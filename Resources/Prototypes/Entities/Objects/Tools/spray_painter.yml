@@ -2,8 +2,9 @@
 
 - type: entity
   parent: BaseItem
-  id: SprayPainter
+  id: SprayPainterRecharging
   name: spray painter
+  suffix: Admeme
   description: A spray painter for painting airlocks, pipes, and other items.
   components:
   - type: Sprite
@@ -18,7 +19,7 @@
       enum.SprayPainterUiKey.Key:
         type: SprayPainterBoundUserInterface
   - type: SprayPainter
-    colorPalette:
+    colorPalette: # Atmos pipes preset colors
       red: '#FF1212FF'
       yellow: '#B3A234FF'
       brown: '#947507FF'
@@ -38,20 +39,18 @@
   - type: Tool
     qualities:
     - Painting
-  - type: LimitedCharges
-    maxCharges: 15
-    lastCharges: 15
   - type: PhysicalComposition
     materialComposition:
       Steel: 100
 
 - type: entity
-  parent: SprayPainter
-  id: SprayPainterRecharging
-  suffix: Admeme
+  parent: SprayPainterRecharging
+  id: SprayPainter
+  suffix: ""
   components:
-  - type: AutoRecharge
-    rechargeDuration: 1
+  - type: LimitedCharges
+    maxCharges: 15
+    lastCharges: 15
 
 - type: entity
   parent: SprayPainter
@@ -70,6 +69,8 @@
   components:
   - type: LimitedCharges
     lastCharges: -1
+
+# Ammo
 
 - type: entity
   parent: BaseItem

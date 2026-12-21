@@ -20,6 +20,7 @@ using Content.Shared.Mind;
 using Content.Shared.Stacks;
 using Content.Shared.Station.Components;
 using Robust.Server.GameObjects;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.Pirates.Siphon;
 

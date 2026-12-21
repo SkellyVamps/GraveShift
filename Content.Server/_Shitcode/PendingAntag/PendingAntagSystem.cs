@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
 using Content.Server.Antag;
 using Content.Server.Antag.Components;
 using Content.Shared.GameTicking;
@@ -12,7 +14,7 @@ namespace Content.Server._Goobstation.PendingAntag;
 public sealed class PendingAntagSystem : EntitySystem
 {
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly AntagSelectionSystem _selection = default!;
+    [Dependency] private readonly ServerAntagSelectionSystem _selection = default!;
 
     public Dictionary<NetUserId, (AntagSelectionDefinition, Entity<AntagSelectionComponent>)> PendingAntags = new();
 

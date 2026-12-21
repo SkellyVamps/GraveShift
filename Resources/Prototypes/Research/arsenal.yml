@@ -75,8 +75,8 @@
   id: NonlethalAmmunition
   name: research-technology-nonlethal-ammunition
   icon:
-    sprite: Objects/Weapons/Guns/Ammunition/Casings/shotgun_shell.rsi
-    state: beanbag
+    sprite: Objects/Weapons/Guns/Battery/disabler_smg.rsi
+    state: icon
   discipline: Arsenal
   tier: 1
   cost: 5000
@@ -86,6 +86,7 @@
   - BoxBeanbag
   - MagazineBoxShotgunBeanbagHighCaliber # Goobstation
   - WeaponDisabler
+  - WeaponDisablerSMG
   - WeaponMechCombatDisabler # Goobstation
   # Goobstation R&D Console rework start
   position: 2,3
@@ -118,27 +119,6 @@
   position: 3,2
   technologyPrerequisites:
   - DraconicMunitions
-  # Goobstation R&D Console rework end
-
-- type: technology
-  id: AdvancedRiotControl
-  name: research-technology-advanced-riot-control
-  icon:
-    sprite: Objects/Weapons/Melee/truncheon.rsi
-    state: icon
-  discipline: Arsenal
-  tier: 1
-  cost: 8000
-  recipeUnlocks:
-  - Truncheon
-  - TelescopicShield
-  - HoloprojectorSecurity
-  - WeaponDisablerSMG
-  - Terminus #Goobstation
-  # Goobstation R&D Console rework start
-  position: 3,3
-  technologyPrerequisites:
-  - NonlethalAmmunition
   # Goobstation R&D Console rework end
 
 - type: technology
@@ -185,6 +165,26 @@
   # Goobstation R&D Console rework end
 
 # Tier 2
+
+- type: technology
+  id: AdvancedRiotControl
+  name: research-technology-advanced-riot-control
+  icon:
+    sprite: Objects/Weapons/Melee/truncheon.rsi
+    state: icon
+  discipline: Arsenal
+  tier: 2
+  cost: 8000
+  recipeUnlocks:
+  - Truncheon
+  - TelescopicShield
+  - HoloprojectorSecurity
+  - Terminus #Goobstation
+  # Goobstation R&D Console rework start
+  position: 3,3
+  technologyPrerequisites:
+  - NonlethalAmmunition
+  # Goobstation R&D Console rework end
 
 - type: technology
   id: ConcentratedLaserWeaponry

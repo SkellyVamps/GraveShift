@@ -30,5 +30,6 @@
   goobcoins: 20 #Goob content
   icon: JobIconBorg
   supervisors: job-supervisors-rd
+  guides: [ Cyborgs ]
   jobEntity: PlayerBorgBattery
   applyTraits: true

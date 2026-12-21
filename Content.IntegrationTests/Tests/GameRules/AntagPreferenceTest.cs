@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #nullable enable
+using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
 using System.Collections.Generic;
 using System.Linq;
 using Content.Server.Antag;
@@ -31,8 +33,8 @@ public sealed class AntagPreferenceTest
 
         var server = pair.Server;
         var client = pair.Client;
-        var ticker = server.System<GameTicker>();
-        var sys = server.System<AntagSelectionSystem>();
+        var ticker = server.System<ServerGameTicker>();
+        var sys = server.System<ServerAntagSelectionSystem>();
 
         // Initially in the lobby
         Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.PreRoundLobby));

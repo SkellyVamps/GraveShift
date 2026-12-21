@@ -30,7 +30,7 @@
       types:
         Blunt: 10
   - type: StaminaDamageOnCollide
-    damage: 60 # Goob edit
+    damage: 27 # 4 hits to stun # GraveShift - official stun rebalance (#45823)
 
 - type: entity
   parent: BaseBullet
@@ -42,7 +42,7 @@
     damage:
       types:
         Piercing: 10
-        Structural: 8
+        Structural: 6
       woundSeverityMultipliers:
         Piercing: 1.5 # Minced Meat
 

@@ -1,3 +1,4 @@
+using Content.Shared.Antag;
 using Content.Server._DV.Objectives.Events;
 using Content.Server.Actions;
 using Content.Server.Antag;

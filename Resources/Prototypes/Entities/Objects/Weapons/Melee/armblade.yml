@@ -34,3 +34,16 @@
   - type: SurgeryTool # Shitmed
     startSound:
       path: /Audio/_Shitmed/Medical/Surgery/saw.ogg
+
+- type: entity
+  parent: ArmBlade # Goob - kept Goob's ArmBlade id
+  id: ArmbladeDull
+  suffix: Dull
+  components:
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 5
+        Piercing: 5
+        Caustic: 2.5
+        Structural: 6

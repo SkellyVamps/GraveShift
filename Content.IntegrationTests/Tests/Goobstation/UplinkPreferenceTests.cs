@@ -36,7 +36,7 @@ public sealed class UplinkPreferenceTests
         });
 
         var server = _pair.Server;
-        var ticker = server.System<GameTicker>();
+        var ticker = server.System<ServerGameTicker>();
 
         await server.WaitPost(() =>
         {

@@ -69,11 +69,11 @@
   - type: Fixtures
     fixtures:
       fix1:
-        shape:
+        shape: &AirlockShape
           !type:PhysShapeAabb
           bounds: "-0.49,-0.49,0.49,0.49" # don't want this colliding with walls or they won't close
         density: 100
-        mask:
+        mask: &AirlockMask
         - FullTileMask
         layer:
         - WallLayer # Unlike airlocks, this blocks LowImpassable (mice, rat king etc)
@@ -170,6 +170,14 @@
   - type: LayerChangeOnWeld
     unWeldedLayer: AirlockLayer
     weldedLayer: WallLayer
+  - type: Fixtures
+    fixtures:
+      fix1: # GraveShift - official's later fix (#47008) brought forward: this engine requires the full fixture
+        shape: *AirlockShape
+        density: 100
+        mask: *AirlockMask
+        layer:
+        - AirlockLayer
   - type: DoorSignalControl
   - type: DeviceNetwork
     deviceNetId: Wireless
@@ -186,8 +194,10 @@
   - type: DeviceLinkSource
     ports:
     - DoorStatus
+    - DoorBoltStatus
     lastSignals:
       DoorStatus: false
+      DoorBoltStatus: false
   - type: SoundOnOverload
   - type: SpawnOnOverload
   - type: RCDDeconstructable

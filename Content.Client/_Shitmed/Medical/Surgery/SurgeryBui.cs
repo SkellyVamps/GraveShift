@@ -10,6 +10,8 @@ using Robust.Client.GameObjects;
 using Robust.Client.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Content.Client.UserInterface.Controls;
+using Content.Client.Stylesheets;
 
 namespace Content.Client._Shitmed.Medical.Surgery;
 
@@ -223,7 +225,7 @@ public sealed class SurgeryBui : BoundUserInterface
             label.Set(msg, null);
 
             _window.Steps.AddChild(label);
-            _window.Steps.AddChild(new HSeparator { Margin = new Thickness(0, 0, 0, 1) });
+            _window.Steps.AddChild(new Separator { StyleClasses = { StyleClass.LowDivider }, Margin = new Thickness(0, 0, 0, 1) });
         }
         foreach (var stepId in surgery.Comp.Steps)
             AddStep(stepId, netPart, surgeryId);

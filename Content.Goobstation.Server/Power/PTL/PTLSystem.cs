@@ -21,6 +21,7 @@ using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Timing;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.Power.PTL;
 

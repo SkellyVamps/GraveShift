@@ -10,6 +10,7 @@ using Content.Shared.Roles;
 using Content.Shared.Station.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
+using Content.Shared.Spawners.Components;
 
 namespace Content.Goobstation.Server.StationEvents.DropPod;
 

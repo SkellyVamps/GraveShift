@@ -4,6 +4,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <controls:PatronPerksWindow
     xmlns="https://spacestation14.io"
+    xmlns:uicontrols="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:controls="clr-namespace:Content.Client._RMC14.LinkAccount"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
     Title="{Loc 'rmc-ui-patron-perks'}"
@@ -23,7 +24,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <LineEdit Name="NTShoutout" Access="Public" Margin="0 10 0 0" />
                 <Button Name="NTShoutoutSaveButton" Access="Public" Text="{Loc 'rmc-ui-save'}" />
             </BoxContainer>
-            <cc:HSeparator Margin="0 15" />
+            <uicontrols:Separator StyleClasses="LowDivider" Margin="0 15"/>
             <Label Text="{Loc 'rmc-ui-shoutout-info'}" />
         </BoxContainer>
         <BoxContainer Name="GhostColorTab" Access="Public" Orientation="Vertical" Margin="5">

@@ -1,3 +1,4 @@
+using Content.Shared.GameTicking.Events;
 using System.Collections.Concurrent;
 using System.Threading.Tasks;
 using Content.Goobstation.Common.CCVar;
@@ -17,7 +18,7 @@ namespace Content.Goobstation.Server.VoiceChat;
 public sealed partial class VoiceLogSystem : EntitySystem
 {
     [Dependency] private VoiceLogManager _logs = default!;
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private IAdminManager _admin = default!;
     [Dependency] private EuiManager _eui = default!;
     [Dependency] private IConfigurationManager _cfg = default!;

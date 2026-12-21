@@ -16,6 +16,7 @@ using Content.Shared.Weapons.Melee.Events;
 using Content.Server.Atmos.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
+using Content.Shared.Timing.Components;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 

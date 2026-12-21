@@ -107,8 +107,8 @@
     MobParrot: 1
     MobPenguin: 1
     MobSnake: 1
-    MobGiantSpider: 0.5
-    MobClownSpider: 0.5
+    MobGiantSpiderTarantula: 0.5
+    MobGiantSpiderClownAngry: 0.5
     MobPossum: 0.5
     MobPossumOld: 0.5
     MobRaccoon: 1

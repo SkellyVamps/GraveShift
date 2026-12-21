@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.GameTicking;
 using System.Numerics;
 using Content.Goobstation.Common.Bingle;
 using Content.Goobstation.Shared.Bingle;
@@ -260,7 +261,7 @@ public sealed partial class BinglePitSystem : EntitySystem
         _appearance.SetData(uid, ScaleVisuals.Scale, Vector2.One * component.Level);
     }
 
-    private void OnRoundEndTextAppend(RoundEndTextAppendEvent ev)
+    private void OnRoundEndTextAppend(ref RoundEndTextAppendEvent ev)
     {
         var query = AllEntityQuery<BinglePitComponent>();
 

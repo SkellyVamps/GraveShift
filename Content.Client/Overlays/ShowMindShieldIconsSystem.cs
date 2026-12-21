@@ -13,7 +13,7 @@ public sealed partial class ShowMindShieldIconsSystem : EquipmentHudSystem<ShowM
 {
     [Dependency] private MindShieldSystem _mindShield = default!;
 
-    private static readonly ProtoId<SecurityIconPrototype> BrokenStatusIcon = "MindShieldBrokenIcon"; // Goobstation
+    private static readonly ProtoId<StatusIconPrototype> BrokenStatusIcon = "MindShieldBrokenIcon"; // Goobstation
 
     [SubscribeLocalEvent]
     private void OnGetStatusIconsEvent(Entity<StatusIconComponent> ent, ref GetStatusIconsEvent args)
