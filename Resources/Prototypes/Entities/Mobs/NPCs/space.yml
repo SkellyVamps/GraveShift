@@ -3,7 +3,7 @@
 - type: entity
   name: basic
   id: MobSpaceBasic
-  parent: SimpleSpaceMobBase
+  parent: [ SimpleSpaceMobBase, MobNightVision ]
   abstract: true
   description: It looks friendly. Why don't you give it a hug?
   components:
@@ -134,7 +134,7 @@
 - type: entity
   name: space kangaroo
   id: MobKangarooSpace
-  parent: [MobSpaceBasic, StripableInventoryBase]
+  parent: [MobSpaceBasic, StripableInventoryBase, BaseSlicingRefinable]
   description: It looks friendly. Why don't you give it a hug?
   components:
   - type: Body # Shitmed Change
@@ -182,26 +182,9 @@
   - type: Vocal
     sounds:
       Unsexed: Kangaroo
-  - type: FootstepModifier
-    footstepSoundCollection:
-      collection: FootstepBounce
-  - type: LanguageKnowledge # Einstein Engines - Language
-    speaks:
-    - Kangaroo
-    understands:
-    - Kangaroo
-    - TauCetiBasic
+  - type: ReplacementAccent
+    accent: kangaroo
   - type: ToolRefinable
-    qualityNeeded: Slicing
-    verbText: refined-slice-verb-name
-    verbDefaultTooltip: refined-slice-verb-message-default
-    toolMissingQualityTooltip: refined-slice-verb-message-tool
-    startRefinePopupType: small
-    popupForUser: refined-butchered-success
-    popupForOther: refined-butchered-success-others
-    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
-    sound: !type:SoundPathSpecifier
-      path: /Audio/Items/Culinary/chop.ogg
     refineResult:
     - id: FoodMeat
       amount: 1
@@ -555,7 +538,7 @@
       Unsexed: SheepSpace
 
 - type: entity
-  parent: [SimpleSpaceMobBase, SolutionVermin] # Goob - no BaseMobAnimal
+  parent: [SimpleSpaceMobBase, SolutionVermin, MobNightVision] # Goob - no BaseMobAnimal
   id: MobSnail
   name: snail
   description: Revolting unless you're french.

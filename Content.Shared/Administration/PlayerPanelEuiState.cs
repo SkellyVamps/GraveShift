@@ -20,7 +20,8 @@ public sealed class PlayerPanelEuiState(
     bool frozen,
     bool canAhelp,
     float trustScore,
-    TimeSpan? accountAge) // goob edit
+    TimeSpan? accountAge, // goob edit
+    DateTime? accountCreationDate)
     : EuiStateBase
 {
     public readonly NetUserId Guid = guid;
@@ -36,6 +37,7 @@ public sealed class PlayerPanelEuiState(
     public readonly bool CanAhelp = canAhelp;
     public readonly float TrustScore = trustScore;
     public readonly TimeSpan? AccountAge = accountAge;
+    public readonly DateTime? AccountCreationDate = accountCreationDate;
 }
 
 

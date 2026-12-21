@@ -2,7 +2,6 @@
 
 using System.Linq;
 using System.Numerics; // Goob
-using Content.Shared.Containers;
 using Content.Client.UserInterface.Systems.Chat;
 using Content.Goobstation.Common.CCVar; // Goobstation Change
 using Content.Shared.Chat;
@@ -18,7 +17,6 @@ using Robust.Shared.Collections;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random; // Goob
 using Robust.Shared.Replays;
 using Robust.Shared.Timing;
@@ -31,7 +29,6 @@ namespace Content.Client.Popups
         [Dependency] private IInputManager _inputManager = default!;
         [Dependency] private IOverlayManager _overlay = default!;
         [Dependency] private IPlayerManager _playerManager = default!;
-        [Dependency] private IPrototypeManager _prototype = default!;
         [Dependency] private IGameTiming _timing = default!;
         [Dependency] private IRobustRandom _random = default!; // Goob
         [Dependency] private IUserInterfaceManager _uiManager = default!;
@@ -73,7 +70,7 @@ namespace Content.Client.Popups
                     _configManager,
                     EntityManager,
                     _playerManager,
-                    _prototype,
+                    ProtoMan,
                     _uiManager,
                     _uiManager.GetUIController<PopupUIController>(),
                     _examine,

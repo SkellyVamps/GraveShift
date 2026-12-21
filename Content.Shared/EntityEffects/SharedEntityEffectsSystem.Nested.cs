@@ -12,7 +12,7 @@ public sealed partial class SharedEntityEffectsSystem
     /// </summary>
     public void TryApplyEffect(EntityUid target, [ForbidLiteral] ProtoId<EntityEffectPrototype> id, float scale = 1f, EntityUid? user = null)
     {
-        var proto = _proto.Index(id); // Goobstation - Change _proto to ProtoMan when engine update
+        var proto = ProtoMan.Index(id);
         if (_condition.TryConditions(target, proto.Conditions))
             ApplyEffects(target, proto.Effects, scale, user); // Trauma
     }

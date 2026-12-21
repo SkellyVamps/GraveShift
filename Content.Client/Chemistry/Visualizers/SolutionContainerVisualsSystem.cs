@@ -12,13 +12,11 @@ using Content.Shared.Hands;
 using Content.Shared.Item;
 using Content.Shared.Rounding;
 using Robust.Client.GameObjects;
-using Robust.Shared.Prototypes;
 
 namespace Content.Client.Chemistry.Visualizers;
 
 public sealed partial class SolutionContainerVisualsSystem : VisualizerSystem<SolutionContainerVisualsComponent>
 {
-    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private ItemSystem _itemSystem = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainers = default!; // Goobstation
 
@@ -114,7 +112,7 @@ public sealed partial class SolutionContainerVisualsSystem : VisualizerSystem<So
             SpriteSystem.LayerSetRsiState(ent, fillLayer, fillBaseName + closestFillSprite);
 
             if (component.InsertedItemSlotID != null && solutionComponent != null) // Goobstation
-                SpriteSystem.LayerSetColor(ent, fillLayer, solutionComponent.Solution.GetColor(_prototype));
+                SpriteSystem.LayerSetColor(ent, fillLayer, solutionComponent.Solution.GetColor(ProtoMan));
             else if (changeColor
                 && AppearanceSystem.TryGetData(uid, SolutionContainerVisuals.Color, out Color color, args.Component))
                 SpriteSystem.LayerSetColor(ent, fillLayer, color);
@@ -166,7 +164,7 @@ public sealed partial class SolutionContainerVisualsSystem : VisualizerSystem<So
                 args.Component))
             return null;
 
-        var reagentProto = _prototype.Index<ReagentPrototype>(baseOverride);
+        var reagentProto = ProtoMan.Index<ReagentPrototype>(baseOverride);
 
         if (SpriteSystem.LayerMapTryGet(ent, component.OverlayLayer, out var overlayLayer, false))
             SpriteSystem.LayerSetVisible(ent, overlayLayer, reagentProto.MetamorphicSprite is not null);

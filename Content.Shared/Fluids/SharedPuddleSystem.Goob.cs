@@ -15,7 +15,7 @@ public abstract partial class SharedPuddleSystem
         var spriteSets = new Dictionary<ProtoId<ESPuddleSpriteSetPrototype>, FixedPoint2>();
         foreach (var (reagent, quantity) in solution.Contents)
         {
-            if (!_prototypeManager.TryIndex<ReagentPrototype>(reagent.Prototype, out var proto))
+            if (!ProtoMan.TryIndex<ReagentPrototype>(reagent.Prototype, out var proto))
                 continue;
 
             spriteSets[proto.PuddleSpriteSet] = spriteSets.GetValueOrDefault(proto.PuddleSpriteSet) + quantity;

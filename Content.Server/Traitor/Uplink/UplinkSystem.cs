@@ -20,7 +20,6 @@ public sealed partial class UplinkSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventorySystem = default!;
     [Dependency] private SharedHandsSystem _handsSystem = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private StoreSystem _store = default!;
     [Dependency] private SharedSubdermalImplantSystem _subdermalImplant = default!;
     [Dependency] private SharedMindSystem _mind = default!;
@@ -50,7 +49,7 @@ public sealed partial class UplinkSystem : EntitySystem
     {
         // Try to find target item if none passed
 
-        var preference = _proto.Index(preferenceId);
+        var preference = ProtoMan.Index(preferenceId);
         uplinkTarget = uplinkEntity;
         setupEvent = null;
 
@@ -104,7 +103,7 @@ public sealed partial class UplinkSystem : EntitySystem
     /// </summary>
     private bool ImplantUplink(EntityUid user, FixedPoint2 balance, bool giveDiscounts)
     {
-        if (!_proto.Resolve<ListingPrototype>(FallbackUplinkCatalog, out var catalog))
+        if (!ProtoMan.Resolve<ListingPrototype>(FallbackUplinkCatalog, out var catalog))
             return false;
 
         if (!catalog.Cost.TryGetValue(TelecrystalCurrencyPrototype, out var cost))

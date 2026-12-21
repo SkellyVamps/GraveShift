@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Chemistry.Reagent;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Chemistry;
@@ -11,8 +10,6 @@ namespace Content.Shared.Chemistry;
 /// </summary>
 public abstract partial class SharedChemistryGuideDataSystem : EntitySystem
 {
-    [Dependency] protected IPrototypeManager PrototypeManager = default!;
-
     protected readonly Dictionary<string, ReagentGuideEntry> Registry = new();
 
     public IReadOnlyDictionary<string, ReagentGuideEntry> ReagentGuideRegistry => Registry;

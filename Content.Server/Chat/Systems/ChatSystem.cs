@@ -2,6 +2,7 @@
 
 using Content.Goobstation.Shared.Loudspeaker.Events; // goob - loudspeakers
 using System.Collections.Immutable; // Goobstation - Starlight collective mind port
+using Robust.Shared.Prototypes;
 using System.Globalization;
 using Content.Server._Goobstation.Wizard.Systems;
 using Content.Server.Administration.Logs;
@@ -36,7 +37,6 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.Console;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Replays;
 using Content.Shared._RMC14.CCVar;
@@ -93,8 +93,9 @@ public sealed partial class ChatSystem : SharedChatSystem
     private bool _loocEnabled = true;
     private bool _deadLoocEnabled;
     private bool _critLoocEnabled;
-    private bool _DeadchatEnabled = true; // RMC14
     private readonly bool _adminLoocEnabled = true;
+
+    private bool _deadChatEnabled = true;
 
     public override void Initialize()
     {
@@ -103,7 +104,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         Subs.CVar(_configurationManager, CCVars.LoocEnabled, OnLoocEnabledChanged, true);
         Subs.CVar(_configurationManager, CCVars.DeadLoocEnabled, OnDeadLoocEnabledChanged, true);
         Subs.CVar(_configurationManager, CCVars.CritLoocEnabled, OnCritLoocEnabledChanged, true);
-        Subs.CVar(_configurationManager, RMCCVars.RMCDeadChatEnabled, OnDeadChatEnabledChanged, true); // RMC14
+        Subs.CVar(_configurationManager, CCVars.DeadChatEnabled, OnDeadChatEnabledChanged, true);
 
         SubscribeLocalEvent<GameRunLevelChangedEvent>(OnGameChange);
     }
@@ -136,14 +137,14 @@ public sealed partial class ChatSystem : SharedChatSystem
             Loc.GetString(val ? "chat-manager-crit-looc-chat-enabled-message" : "chat-manager-crit-looc-chat-disabled-message"));
     }
 
-        private void OnDeadChatEnabledChanged(bool val)
+    private void OnDeadChatEnabledChanged(bool val)
     {
-        if (_DeadchatEnabled == val)
+        if (_deadChatEnabled == val)
             return;
 
-        _DeadchatEnabled = val;
+        _deadChatEnabled = val;
         _chatManager.DispatchServerAnnouncement(
-            Loc.GetString(val ? "set-dchat-command-dchat-enabled" : "set-dchat-command-dchat-disabled"));
+            Loc.GetString(val ? "chat-manager-dead-chat-enabled-message" : "chat-manager-dead-chat-disabled-message"));
     }
 
     private void OnGameChange(GameRunLevelChangedEvent ev)

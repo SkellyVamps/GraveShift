@@ -3,7 +3,7 @@
 - type: entity
   name: burrower
   id: MobXeno
-  parent: SimpleSpaceMobBase
+  parent: [ SimpleSpaceMobBase, MobNightVision ]
   description: They mostly come at night. Mostly.
   components:
   - type: VoiceChatEffect # Goobstation - Voice chat

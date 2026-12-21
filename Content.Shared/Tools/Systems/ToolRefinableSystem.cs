@@ -20,7 +20,6 @@ using Robust.Shared.Containers;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
-using Robust.Shared.Utility;
 
 namespace Content.Shared.Tools.Systems;
 
@@ -153,7 +152,8 @@ public sealed partial class ToolRefinablSystem : EntitySystem
         {
             // TODO: Use RandomPredicted https://github.com/space-wizards/RobustToolbox/pull/5849
             var rndSeed = SharedRandomExtensions.HashCodeCombine((int)_gameTiming.CurTick.Value, args.User.Id, uid.Id);
-            var rng = new System.Random(rndSeed);
+            var rng = new RobustRandom();
+            rng.SetSeed(rndSeed);
             SpawnRefinement(component.RefineResult, uid, rng);
         }
 
@@ -164,18 +164,22 @@ public sealed partial class ToolRefinablSystem : EntitySystem
         _destructible.DestroyEntity(uid);
     }
 
-    private void SpawnRefinement(List<EntitySpawnEntry> spawnList, EntityUid source, System.Random rng)
+    private void SpawnRefinement(List<EntitySpawnEntry> spawnList, EntityUid source, IRobustRandom rng)
     {
         var spawns = EntitySpawnCollection.GetSpawns(spawnList, rng);
         var spawned = new List<EntityUid>(spawns.Count);
+
+        if (_container.TryGetContainingContainer(source, out var container))
+            _container.Remove((source, null, null), container);
+
         foreach (var protoId in spawns)
         {
             var refineResultUid = PredictedSpawnNextToOrDrop(protoId, source);
             spawned.Add(refineResultUid);
 
-            if (!_container.IsEntityOrParentInContainer(refineResultUid))
+            if (container == null || !_container.Insert(refineResultUid, container))
             {
-                var randVect = rng.NextPolarVector2(2.0f, 2.5f);
+                var randVect = rng.NextVector2(2.0f, 2.5f);
                 _physics.SetLinearVelocity(refineResultUid, randVect);
             }
         }

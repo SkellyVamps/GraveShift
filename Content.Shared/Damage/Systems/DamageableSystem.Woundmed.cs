@@ -408,7 +408,7 @@ public sealed partial class DamageableSystem
             var isVital = false;
             foreach (var group in VitalOnlyDamageTypes)
             {
-                if (!_prototypeManager.Index(group).DamageTypes.Contains(type))
+                if (!ProtoMan.Index(group).DamageTypes.Contains(type))
                     continue;
 
                 isVital = true;
@@ -616,7 +616,7 @@ public sealed partial class DamageableSystem
         }
 
         // Update cached values
-        ent.Comp.Damage.GetDamagePerGroup(_prototypeManager, ent.Comp.DamagePerGroup);
+        ent.Comp.Damage.GetDamagePerGroup(ProtoMan, ent.Comp.DamagePerGroup);
         ent.Comp.TotalDamage = ent.Comp.Damage.GetTotal();
 
         if (_woundableQuery.TryComp(ent, out var woundable))

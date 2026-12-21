@@ -73,6 +73,7 @@ public sealed partial class PlayerPanelEui : BaseEui
         PlayerPanel.SetAhelp(s.CanAhelp);
         PlayerPanel.SetTrustScore(s.TrustScore);
         PlayerPanel.SetAccountAge(s.AccountAge); // goob edit
+        PlayerPanel.SetAccountCreationDate(s.AccountCreationDate);
         PlayerPanel.SetButtons();
     }
 }

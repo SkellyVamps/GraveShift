@@ -126,11 +126,11 @@ public sealed partial class DamageableSystem
     {
         if (
             ent.Comp.DamageContainerID is null ||
-            !_prototypeManager.Resolve(ent.Comp.DamageContainerID, out var damageContainerPrototype)
+            !ProtoMan.Resolve(ent.Comp.DamageContainerID, out var damageContainerPrototype)
         )
         {
             // No DamageContainerPrototype was given. So we will allow the container to support all damage types
-            foreach (var type in _prototypeManager.EnumeratePrototypes<DamageTypePrototype>())
+            foreach (var type in ProtoMan.EnumeratePrototypes<DamageTypePrototype>())
             {
                 ent.Comp.Damage.DamageDict.TryAdd(type.ID, FixedPoint2.Zero);
             }
@@ -146,7 +146,7 @@ public sealed partial class DamageableSystem
 
             foreach (var groupId in damageContainerPrototype.SupportedGroups)
             {
-                var group = _prototypeManager.Index(groupId);
+                var group = ProtoMan.Index(groupId);
                 foreach (var type in group.DamageTypes)
                 {
                     ent.Comp.Damage.DamageDict.TryAdd(type, FixedPoint2.Zero);
@@ -154,7 +154,7 @@ public sealed partial class DamageableSystem
             }
         }
 
-        ent.Comp.Damage.GetDamagePerGroup(_prototypeManager, ent.Comp.DamagePerGroup);
+        ent.Comp.Damage.GetDamagePerGroup(ProtoMan, ent.Comp.DamagePerGroup);
         ent.Comp.TotalDamage = ent.Comp.Damage.GetTotal();
     }
 

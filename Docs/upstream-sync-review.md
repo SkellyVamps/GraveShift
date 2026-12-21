@@ -71,7 +71,8 @@ In this order unless you say otherwise:
 6. **Vulpkanin:** move to official's Vulpkanin species, porting Goob's extras onto it.
 7. **Body system:** move Shitmed (surgery, wounds, limbs) onto official's new body system ("Nubody"). This is the largest of these and unblocks the official content that is currently skipped or converted.
 8. **Rebrand** to "The Grave Yard Shift" (see `Docs/Branding/graveyard-shift-concepts.md`), keeping Goob's patron features for your own Patreon or admin hand-outs.
-9. ~~**Old-format overrides:**~~ Done in April (you chose "Now, before May"). See the Month 12 review decisions.
+9. **Guardian (holoparasite):** move Goob's server guardian, including the magical lamp, onto official's shared guardian code (official moved it in June 2026).
+10. ~~**Old-format overrides:**~~ Done in April (you chose "Now, before May"). See the Month 12 review decisions.
 
 ## Known flaky tests (not caused by the merge content)
 
@@ -374,3 +375,51 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
   - A Lavaland syndicate ruin and the test map still mentioned Goob's old "sharp" component; those leftover lines were removed.
   - Official renamed the disposal unit's container. Goob's factory automation (fillbots and machine linking) looked for the container by its old name, so every map with a disposal unit failed to load. It now creates the container if it is missing.
   - Official's new wanted-menu officer lookup and identity API are used by Goob's wanted menu and xenobiology bounty console.
+
+### Month 14: official through 2026-06-30 (d15d16651f)
+
+- **Taken from official:**
+  - **System clean-up:** every entity system now gets the prototype manager and component factory from the base class, so their private copies were removed across Goob's code too. Old random-number and prototype-ID helpers official deleted were replaced the same way in Goob code (fishing, gang spray cans, Lavaland ruins, gateways, drop pods and others).
+  - **Tabletop games moved to shared code.** Goob's server copies were removed. Goob's limit of 10 holograms per board was moved onto the new shared code: it shows a popup ("The board refuses to hold any more holograms.") and still alerts admins.
+  - **Dead chat toggle:** official's admin button and setting now drive dead chat. Goob's RMC `setdchat` command still works and now flips the same setting, so there is one switch instead of two.
+  - **Chat follow button** (click a name in chat to follow as a ghost), with its options-menu checkbox, combined with Goob's message merging.
+  - **Admin panel:** AFK timers on the server tab, and the player panel shows both Goob's account age and official's account creation date. Official's custom-vote logging and its database migration are in.
+  - **Construction menu history and favourites.** Goob's factory constructor screen was updated to the new menu.
+  - **Butchering fixes:** official's butcherable mobs and clothing now take their slicing setup from shared parents. Goob's space kangaroo keeps its own parents (no animal base).
+  - **Ambient music** moved to per-area marker components. Goob's machines (operating table, computers, vending machines) keep their Goob parts and gain the new markers.
+  - **Directional arrows** on turnstiles, recyclers and the TEG now share one indicator. The old TEG arrow code was removed and the arrow art credits moved with the sprite.
+  - **Warp targets use whitelists** (#40758): ninja bombing targets and the wizard's teleport scroll now only pick station beacons marked for them. The old "ghost-only warp" blacklist is gone.
+    - **Judgement call:** the DeltaV cosmic cult's effigy objective picked targets the same way as the old ninja blacklist, so it now uses the ninja's new whitelist and blacklist (its own code had a TODO asking for exactly this).
+  - **Mob night vision** (#39403): space mobs, dragons and xenos can see a little in the dark.
+    - **Judgement call:** Goob already has a component with the same name, the toggleable green goggle effect. Official's faint version was renamed "low-light vision" so both work: Goob's goggles and mobs keep theirs, and official's faint effect comes through its mob parent.
+  - Also: toggleable-clothing verbs use translated text, explosion resistance now stacks with armour modifiers, test fixtures moved to official's new style.
+- **Left out:**
+  - **Admin-help name links and AFK ping:** Goob's admin help (bwoink) system is heavily customised, so official's clickable "quick info" names were skipped.
+  - **Shared guardian (holoparasite) code:** official moved guardians to shared code. Goob's server guardian (including its magical lamp) is kept for now; porting it is added to the follow-up list.
+  - **Guardian deck:** official renamed the magical lamp activator; Goob's magical lamp stays.
+  - GitHub workflows stay Goob's, and Space Law and the xenoarchaeology effect list stay Goob's (official only reordered that list).
+- **Goob kept:**
+  - Explosion damage still works Goob's way. The new tolerance code is in, but Goob ignores armour resistances there, as it did before.
+  - Goob's armour values (web vest coefficients and 0.35 explosion resistance), toilet fishing, and Goob's modsuit clothing toggles.
+- **Engine and code adaptations:**
+  - Engine v299.2.1 removed the map manager that a test helper still listed; the unused field was dropped.
+  - The recipe manager is now an entity system; its old start-up hook was removed from the server.
+  - Official's new arrow indicator is client-only, so it was added to the server's ignore list.
+  - Official's changeling has its own "kill" objective group with the same ID as Goob's; official's was renamed so both stay.
+  - License headers were restored on two YAML files (recycler, TEG) after the merge dropped them.
+  - **AFK system:** the merge had kept Goob's copy of the AFK system, even though Goob never changed it, so official's AFK rework (admin AFK timers, instruments and UI clicks count as activity) was missing. Official's version is now in. Two other untouched files (chemistry guide data, sandbox) were brought up to date the same way.
+  - **Construction menu crash:** closing the construction menu while disconnecting crashed the client, because the placement system (an entity system since engine v299) was already gone. Official's later fix was applied early.
+  - **Origin map:** official took the construction setup off pre-placed toilets. Goob's Origin map still had a leftover setting on one toilet, which stopped the map loading; the stray lines were removed.
+  - **Duplicate map migrations:** four debug power-machine renames were listed twice in the migration file, which stopped every map loading. The duplicate block was removed.
+  - **ID card expiry test:** official's new June test sets an absolute expiry of 2 seconds, which has already passed on a long-running test server. Official fixed the test later (#44567); that one-line test fix was applied early.
+
+### Review of earlier months (2026-12-21)
+
+You asked for a review of all earlier merge work. Two checks were run across every month merged so far (official through June 2026):
+- **Files Goob never changed:** compared with official, these should match exactly. 103 differ; nearly all trace to documented decisions (the `Injurable` damage split, the damage format, the body system, antag selection, Goob's weather, uplink, Vulpkanin and worldgen, parcel-wrapped cargo, Goob's GitHub templates).
+  - **Fixed:** the plain web vest had missed official's resprite (#43486); it now matches the elite and merc vests, keeping Goob's Resomi variant.
+- **Files Goob changed:** official's changes were merged three-way against each file. 518 overlap with Goob's own edits and need no action unless you want a section revisited; 68 would merge cleanly. Most of those are documented exclusions too.
+  - **Fixed:** official's T-ray scanner modes (#43161, April) had not come over. They are in now, with Goob's recycle values and its Funkystation toggle action kept.
+  - **Your call:** a handful of small official additions are missing and may be Goob removals: the admin anomaly scanner and satchel of administration, the mothroach's AI, the jump-boot lathe recipe, the armoury rifle crate, a headset radio relay event, pull-throw timing, and the ignored-presets setting (#43757).
+- **Engine v297 → v299 notes checked:** no fixture is missing a shape (now required), the placement system change is handled, and component and event order is now fixed by the engine, which the full test suite exercises.
+- Context7 was used for the engine and SS14 docs, but its copy of the engine release notes stops around v295, so the engine's own release notes in the repository were used for v297 to v299.

@@ -437,7 +437,7 @@ public sealed partial class LavalandSystem
                         grid,
                         tilePos,
                         _tile.GetVariantTile((ContentTileDefinition) _tiledef[DungeonSystem.FallbackTileId],
-                            _random.GetRandom()));
+                            _random)); // GraveShift - official takes IRobustRandom now
                 }
 
                 _decals.TryAddDecal(

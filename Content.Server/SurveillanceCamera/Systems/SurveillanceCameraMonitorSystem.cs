@@ -333,6 +333,7 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
 
             _deviceNetworkSystem.QueuePacket(uid, subnetAddress, payload);
         }
+        monitor.LastHeartbeatSent = 0;
         // Goobstation end
     }
 

@@ -43,7 +43,7 @@ public sealed partial class DepartmentDropPodRuleSystem : StationEventSystem<Dep
 
         var jobs = component.TargetJobs.Count > 0
             ? component.TargetJobs.ToHashSet()
-            : PrototypeManager.Index(component.Department).Roles.ToHashSet();
+            : ProtoMan.Index(component.Department).Roles.ToHashSet();
 
         var grids = new HashSet<EntityUid>(station.Grids);
         var candidates = new List<EntityCoordinates>();
@@ -71,8 +71,8 @@ public sealed partial class DepartmentDropPodRuleSystem : StationEventSystem<Dep
             return;
 
         var speaker = SpawnAtPosition(component.Speaker, coordinates);
-        var first = Loc.GetString(RobustRandom.Pick(PrototypeManager.Index(component.FirstNames)));
-        var last = Loc.GetString(RobustRandom.Pick(PrototypeManager.Index(component.LastNames)));
+        var first = Loc.GetString(RobustRandom.Pick(ProtoMan.Index(component.FirstNames)));
+        var last = Loc.GetString(RobustRandom.Pick(ProtoMan.Index(component.LastNames)));
         _metaData.SetEntityName(speaker, Loc.GetString(component.SpeakerName, ("first", first), ("last", last)));
 
         var message = Loc.GetString(RobustRandom.Pick(component.Messages),

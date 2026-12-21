@@ -160,8 +160,7 @@ public sealed partial class SharedGangSprayCanSystem : EntitySystem
     private void PlaceSign(ProtoId<WeightedRandomPrototype> signPrototypes, EntityCoordinates location, Color color, EntityUid sprayCan)
     {
         var signs = _proto.Index(signPrototypes);
-        var seed = SharedRandomExtensions.HashCodeCombine((int) _timing.CurTick.Value, GetNetEntity(sprayCan).Id);
-        var signProto = signs.Pick(new Random(seed));
+        var signProto = signs.Pick(SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(sprayCan))); // GraveShift - official removed the System.Random overload
         var uid = PredictedSpawnAtPosition(signProto, location);
 
         var gangColor = EnsureComp<GangColorComponent>(uid);

@@ -742,7 +742,6 @@ namespace Content.Server.Administration.Systems
             var playSound = (bwoinkParams.SenderAdmin == null || bwoinkParams.Message.PlaySound) && !bwoinkParams.Message.AdminOnly;
             var msg = new BwoinkTextMessage(bwoinkParams.Message.UserId, bwoinkParams.SenderId, bwoinkText, playSound: playSound, adminOnly: bwoinkParams.Message.AdminOnly);
 
-            LogBwoink(msg);
 
             var admins = GetTargetAdmins();
 

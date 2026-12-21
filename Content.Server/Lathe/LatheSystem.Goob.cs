@@ -20,7 +20,7 @@ public sealed partial class LatheSystem
             return false;
 
         var batch = node.Value;
-        var recipe = _proto.Index(batch.Recipe);
+        var recipe = ProtoMan.Index(batch.Recipe);
         var time = _reagentSpeed.ApplySpeed(uid, recipe.CompleteTime) * comp.TimeMultiplier;
 
         if (time != TimeSpan.Zero)

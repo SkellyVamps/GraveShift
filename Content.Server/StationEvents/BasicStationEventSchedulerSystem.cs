@@ -12,8 +12,6 @@ using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Toolshed;
-using Robust.Shared.Toolshed.TypeParsers;
-using Robust.Shared.Utility;
 
 namespace Content.Server.StationEvents
 {
@@ -115,7 +113,7 @@ namespace Content.Server.StationEvents
 
             var eventScheduler = IoCManager.Resolve<IPrototypeManager>().Index(eventSchedulerProto);
 
-            if (!eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
+            if (!eventScheduler.TryComp<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
             {
                 return occurrences.Select(p => (p.Key, (float)p.Value)).OrderByDescending(p => p.Item2);
             }
@@ -160,7 +158,7 @@ namespace Content.Server.StationEvents
 
             var eventScheduler = IoCManager.Resolve<IPrototypeManager>().Index(eventSchedulerProto);
 
-            if (!eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
+            if (!eventScheduler.TryComp<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
                 yield break;
 
             var available = _stationEvent.AvailableEvents();
@@ -184,7 +182,7 @@ namespace Content.Server.StationEvents
 
             var eventScheduler = IoCManager.Resolve<IPrototypeManager>().Index(eventSchedulerProto);
 
-            if (!eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
+            if (!eventScheduler.TryComp<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
                 yield break;
 
             var timemins = time * 60;
@@ -212,7 +210,7 @@ namespace Content.Server.StationEvents
 
             var eventScheduler = IoCManager.Resolve<IPrototypeManager>().Index(eventSchedulerProto);
 
-            if (!eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
+            if (!eventScheduler.TryComp<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
                 return 0f;
 
             var available = _stationEvent.AvailableEvents();
@@ -221,9 +219,13 @@ namespace Content.Server.StationEvents
 
             var totalWeight = events.Sum(x => x.Value.Weight); // same subsetting issue as lsprob.
             var weight = 0f;
-            if (events.TryFirstOrNull(p => p.Key.ID == eventId, out var pair))
+            foreach (var (proto, stationEvent) in events) // GraveShift - Goob keeps the prototype-keyed event dictionary
             {
-                weight = pair.Value.Value.Weight;
+                if (proto.ID != eventId)
+                    continue;
+
+                weight = stationEvent.Weight;
+                break;
             }
 
             return weight / totalWeight;

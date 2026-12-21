@@ -35,7 +35,7 @@ public sealed partial class DamageableSystem
         if (!ignoreResistances)
         {
             if (ent.Comp.DamageModifierSetId != null &&
-                _prototypeManager.TryIndex(ent.Comp.DamageModifierSetId, out var modifierSet))
+                ProtoMan.TryIndex(ent.Comp.DamageModifierSetId, out var modifierSet))
             {
                 // lol bozo
                 var spec = new DamageSpecifier
@@ -58,7 +58,7 @@ public sealed partial class DamageableSystem
 
         foreach (var (type, severity) in damageSpecifier.DamageDict)
         {
-            if (!_prototypeManager.TryIndex<EntityPrototype>(type, out var woundPrototype)
+            if (!ProtoMan.TryIndex<EntityPrototype>(type, out var woundPrototype)
                 || !woundPrototype.TryGetComponent<WoundComponent>(out _, _factory)
                 || severity <= 0)
                 continue;
@@ -82,7 +82,7 @@ public sealed partial class DamageableSystem
         }
 
         // Try to get the new DamageContainerPrototype
-        if (!_prototypeManager.TryIndex<DamageContainerPrototype>(newDamageContainerId, out var damageContainerPrototype))
+        if (!ProtoMan.TryIndex<DamageContainerPrototype>(newDamageContainerId, out var damageContainerPrototype))
         {
             // Return early if no DamageContainerPrototype is found
             return;
@@ -102,14 +102,14 @@ public sealed partial class DamageableSystem
 
         foreach (var groupId in damageContainerPrototype.SupportedGroups)
         {
-            var group = _prototypeManager.Index<DamageGroupPrototype>(groupId);
+            var group = ProtoMan.Index<DamageGroupPrototype>(groupId);
             foreach (var type in group.DamageTypes)
             {
                 component.Damage.DamageDict.TryAdd(type, FixedPoint2.Zero);
             }
         }
 
-        component.Damage.GetDamagePerGroup(_prototypeManager, component.DamagePerGroup);
+        component.Damage.GetDamagePerGroup(ProtoMan, component.DamagePerGroup);
         component.TotalDamage = component.Damage.GetTotal();
     }
 

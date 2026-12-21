@@ -108,7 +108,9 @@
       sprite: _DV/CosmicCult/Icons/objectives.rsi
       state: effigy
   - type: CosmicEffigyCondition
+    whitelist: # GraveShift - same whitelist/blacklist as upstream ninja (#40758)
+      tags:
+      - NinjaBombingTarget
     blacklist:
       tags:
-      - GhostOnlyWarp
-      - NinjaBombingTargetBlocker # Use the same blacklist as ninja
+      - NinjaBombingTargetBlacklist

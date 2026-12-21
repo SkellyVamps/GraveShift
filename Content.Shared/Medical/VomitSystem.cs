@@ -23,7 +23,6 @@ namespace Content.Shared.Medical;
 public sealed partial class VomitSystem : EntitySystem
 {
     [Dependency] private INetManager _netManager = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private HungerSystem _hunger = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private MovementModStatusSystem _movementMod = default!;
@@ -125,7 +124,7 @@ public sealed partial class VomitSystem : EntitySystem
                 if (vomitChemstreamAmount != null)
                 {
                     vomitChemstreamAmount.ScaleSolution(ChemMultiplier);
-                    solution.AddSolution(vomitChemstreamAmount, _proto);
+                    solution.AddSolution(vomitChemstreamAmount, ProtoMan);
                     vomitAmount -= (float)vomitChemstreamAmount.Volume;
                 }
             }

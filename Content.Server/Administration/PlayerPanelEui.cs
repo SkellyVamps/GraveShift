@@ -11,6 +11,7 @@ using Content.Shared.Administration.Systems;
 using Content.Shared.Database;
 using Content.Shared.Eui;
 using Content.Shared.Follower;
+using Content.Shared.Players;
 using Robust.Server.Player;
 using Robust.Shared.Player;
 
@@ -38,6 +39,7 @@ public sealed partial class PlayerPanelEui : BaseEui
     private bool _canAhelp;
     private float _trustScore;
     private TimeSpan? _accountAge; //goob edit
+    private DateTime? _accountCreationDate;
     private FollowerSystem _follower;
 
     public PlayerPanelEui(LocatedPlayerData player)
@@ -73,7 +75,8 @@ public sealed partial class PlayerPanelEui : BaseEui
             _frozen,
             _canAhelp,
             _trustScore,
-            _accountAge); // goob edit
+            _accountAge, // goob edit
+            _accountCreationDate);
     }
 
     private void OnPermsChanged(AdminPermsChangedEventArgs args)
@@ -210,6 +213,7 @@ public sealed partial class PlayerPanelEui : BaseEui
             var userData = session.Channel.UserData;
             _trustScore = userData.Trust;
             _accountAge = DateTime.UtcNow - userData.CreatedTime; // goob edit
+            _accountCreationDate = userData.CreatedTime;
         }
         else
         {

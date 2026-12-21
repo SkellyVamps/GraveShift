@@ -27,11 +27,17 @@ public sealed partial class VocalComponent : Component
     [AutoNetworkedField]
     public ProtoId<EmotePrototype> ScreamId = "Scream";
 
-    [DataField("wilhelm")]
+    /// <summary>
+    /// Sound specifier for Wilhelm scream
+    /// </summary>
+    [DataField]
     [AutoNetworkedField]
     public SoundSpecifier Wilhelm = new SoundPathSpecifier("/Audio/Voice/Human/wilhelm_scream.ogg");
 
-    [DataField("wilhelmProbability")]
+    /// <summary>
+    /// Odds that screaming will be a Wilhelm scream
+    /// </summary>
+    [DataField]
     [AutoNetworkedField]
     public float WilhelmProbability = 0.0002f;
 
@@ -39,9 +45,9 @@ public sealed partial class VocalComponent : Component
     [AutoNetworkedField]
     public EntProtoId? ScreamAction = "ActionScream";
 
-    [DataField("screamActionEntity")]
+    [DataField]
     [AutoNetworkedField]
-    public EntityUid? ScreamActionEntity;
+    public EntityUid? ScreamActionEntity; // Goob - keeps the scream action name
 
     /// <summary>
     ///     Currently loaded emote sounds prototype, based on entity sex.

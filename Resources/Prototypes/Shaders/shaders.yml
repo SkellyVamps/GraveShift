@@ -122,8 +122,13 @@
   id: Hologram
   kind: source
   path: "/Textures/Shaders/hologram.swsl"
-
+  
 - type: shader
   id: HeatBlur
   kind: source
   path: "/Textures/Shaders/heatBlur.swsl"
+  
+- type: shader
+  id: LowLightVision # GraveShift - official mob night vision, renamed (Goob has NightVision)
+  kind: source
+  path: "/Textures/Shaders/nightvision.swsl"

@@ -1,6 +1,10 @@
+#nullable enable
+using Content.IntegrationTests.Fixtures.Attributes;
+using Content.IntegrationTests.NUnit.Constraints;
 using Content.IntegrationTests.Tests.Movement;
 using Content.Server.NPC.HTN;
 using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Mobs;
@@ -25,7 +29,11 @@ public sealed class MousetrapMouseMoveOverTest : MovementTest
     private static readonly EntProtoId MouseProtoId = "MobMouse";
     protected override string PlayerPrototype => MouseProtoId.Id; // use a mouse as the player entity
 
+    [SidedDependency(Side.Server)] private DamageableSystem _sDamageableSystem = default!;
+    [SidedDependency(Side.Server)] private ItemToggleSystem _sItemToggleSystem = default!;
+
     [Test] [Explicit] // iirc we had a removal thing to remove stuff after mouse kills em so this isn't needed or works.
+    [Description("Checks that a mouse moving over an active mousetrap triggers it and kills the mouse.")]
     public async Task MouseMoveOverTest()
     {
         // Make sure the mouse doesn't have any AI active
@@ -33,14 +41,14 @@ public sealed class MousetrapMouseMoveOverTest : MovementTest
 
         // Spawn a mouse trap
         await SpawnTarget(MousetrapProtoId);
-        Assert.That(Delta(), Is.GreaterThan(0.5), "Mouse and mousetrap not in expected positions.");
+        Assume.That(Delta(), Is.GreaterThan(0.5), "Mouse and mousetrap not in expected positions.");
 
-        Assert.That(HasComp<MousetrapComponent>(),
-            $"{MousetrapProtoId} does not have a MousetrapComponent. If you're refactoring, please update this test!");
+        Assume.That(STarget, Has.Comp<MousetrapComponent>(Server),
+            $"{MousetrapProtoId} does not have a {nameof(MousetrapComponent)}. If you're refactoring, please update this test!");
 
-        Assert.That(TryComp<ItemToggleComponent>(out var itemToggleComp),
-            $"{MousetrapProtoId} does not have a ItemToggleComponent. If you're refactoring, please update this test!");
-        Assert.That(itemToggleComp.Activated, Is.False, "Mousetrap started active.");
+        Assume.That(TryComp<ItemToggleComponent>(out var itemToggleComp),
+            $"{MousetrapProtoId} does not have an {nameof(ItemToggleComponent)}. If you're refactoring, please update this test!");
+        Assume.That(itemToggleComp!.Activated, Is.False, "Mousetrap started active.");
 
         // The mouse is spawned by the test before the atmosphere is added, so it has some barotrauma damage already
         // TODO: fix this since it can have an impact on integration tests
@@ -48,9 +56,9 @@ public sealed class MousetrapMouseMoveOverTest : MovementTest
             $"Player does not have a DamageableComponent.");
         var startingDamage = damageComp.TotalDamage;
 
-        Assert.That(SEntMan.TryGetComponent<MobStateComponent>(SPlayer, out var mouseMobStateComp),
-            $"{MouseProtoId} does not have a MobStateComponent.");
-        Assert.That(mouseMobStateComp.CurrentState, Is.EqualTo(MobState.Alive), "Mouse was not alive when spawned.");
+        Assume.That(SEntMan.TryGetComponent<MobStateComponent>(SPlayer, out var mouseMobStateComp),
+            $"{MouseProtoId} does not have a {nameof(MobStateComponent)}.");
+        Assume.That(mouseMobStateComp!.CurrentState, Is.EqualTo(MobState.Alive), "Mouse was not alive when spawned.");
 
         // Move mouse over the trap
         await Move(DirectionFlag.East, 1f);
@@ -62,10 +70,9 @@ public sealed class MousetrapMouseMoveOverTest : MovementTest
         Assert.That(itemToggleComp.Activated, Is.False, "Mousetrap was activated.");
 
         // Activate the trap
-        var itemToggleSystem = Server.System<ItemToggleSystem>();
         await Server.WaitAssertion(() =>
         {
-            Assert.That(itemToggleSystem.TrySetActive(STarget.Value, true), "Could not activate the mouse trap.");
+            Assert.That(_sItemToggleSystem.TrySetActive(STarget.Value, true), "Could not activate the mouse trap.");
         });
 
         await Move(DirectionFlag.West, 1f);
@@ -97,24 +104,27 @@ public sealed class MousetrapHumanMoveOverTest : MovementTest
         sprite: Clothing/Shoes/Boots/workboots.rsi
     ";
 
+    [SidedDependency(Side.Server)] private DamageableSystem _sDamageableSystem = default!;
+    [SidedDependency(Side.Server)] private ItemToggleSystem _sItemToggleSystem = default!;
+
     [Test]
+    [Description("Checks that a human walking over an active mousetrap triggers it, and that wearing shoes prevents this.")]
     public async Task HumanMoveOverTest()
     {
         await SpawnTarget(MousetrapProtoId);
 
-        Assert.That(Delta(), Is.GreaterThan(0.5), "Player and mousetrap not in expected positions.");
+        Assume.That(Delta(), Is.GreaterThan(0.5), "Player and mousetrap not in expected positions.");
 
-        Assert.That(HasComp<MousetrapComponent>(),
-            $"{MousetrapProtoId} does not have a MousetrapComponent. If you're refactoring, please update this test!");
+        Assume.That(STarget, Has.Comp<MousetrapComponent>(Server),
+            $"{MousetrapProtoId} does not have a {nameof(MousetrapComponent)}. If you're refactoring, please update this test!");
 
-        Assert.That(TryComp<ItemToggleComponent>(out var itemToggleComp),
-            $"{MousetrapProtoId} does not have a ItemToggleComponent. If you're refactoring, please update this test!");
+        Assume.That(TryComp<ItemToggleComponent>(out var itemToggleComp),
+            $"{MousetrapProtoId} does not have a {nameof(ItemToggleComponent)}. If you're refactoring, please update this test!");
 
         // Activate the trap
-        var itemToggleSystem = Server.System<ItemToggleSystem>();
         await Server.WaitAssertion(() =>
         {
-            Assert.That(itemToggleSystem.TrySetActive(STarget.Value, true), "Could not activate the mouse trap.");
+            Assert.That(_sItemToggleSystem.TrySetActive(STarget.Value, true), "Could not activate the mouse trap.");
         });
 
         Assert.That(SEntMan.TryGetComponent<DamageableComponent>(SPlayer, out var damageComp),
@@ -128,12 +138,12 @@ public sealed class MousetrapHumanMoveOverTest : MovementTest
 
         // Walking over the trap without shoes activates it
         Assert.That(damageComp.TotalDamage, Is.GreaterThan(startingDamage), "Player did not take damage.");
-        Assert.That(itemToggleComp.Activated, Is.False, "Mousetrap was not deactivated after triggering.");
+        Assert.That(itemToggleComp!.Activated, Is.False, "Mousetrap was not deactivated after triggering.");
 
         // Reactivate the trap
         await Server.WaitAssertion(() =>
         {
-            Assert.That(itemToggleSystem.TrySetActive(STarget.Value, true), "Could not activate the mouse trap.");
+            Assert.That(_sItemToggleSystem.TrySetActive(STarget.Value, true), "Could not activate the mouse trap.");
         });
         var afterStepDamage = damageComp.TotalDamage;
 

@@ -3,7 +3,6 @@
 using Content.Server.Cargo.Systems;
 using Content.Shared.Armor;
 using Content.Shared.Cargo;
-using Robust.Shared.Prototypes;
 using Content.Shared.Damage.Prototypes;
 
 namespace Content.Server.Armor;
@@ -11,8 +10,6 @@ namespace Content.Server.Armor;
 /// <inheritdoc/>
 public sealed partial class ArmorSystem : SharedArmorSystem
 {
-    [Dependency] private IPrototypeManager _protoManager = default!;
-
     public override void Initialize()
     {
         base.Initialize();
@@ -24,13 +21,13 @@ public sealed partial class ArmorSystem : SharedArmorSystem
     {
         foreach (var modifier in component.Modifiers.Coefficients)
         {
-            var damageType = _protoManager.Index<DamageTypePrototype>(modifier.Key);
+            var damageType = ProtoMan.Index<DamageTypePrototype>(modifier.Key);
             args.Price += component.PriceMultiplier * damageType.ArmorPriceCoefficient * 45 * (1 - modifier.Value); // Shitmed Change
         }
 
         foreach (var modifier in component.Modifiers.FlatReduction)
         {
-            var damageType = _protoManager.Index<DamageTypePrototype>(modifier.Key);
+            var damageType = ProtoMan.Index<DamageTypePrototype>(modifier.Key);
             args.Price += component.PriceMultiplier * damageType.ArmorPriceFlat * modifier.Value;
         }
     }

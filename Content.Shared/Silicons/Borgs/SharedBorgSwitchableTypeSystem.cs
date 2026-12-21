@@ -20,7 +20,6 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
 
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
-    [Dependency] protected IPrototypeManager Prototypes = default!;
     [Dependency] private InteractionPopupSystem _interactionPopup = default!;
 
     public static readonly EntProtoId ActionId = "ActionSelectBorgType";
@@ -78,7 +77,7 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
         if (ent.Comp.SelectedBorgType != null)
             return;
 
-        if (!Prototypes.HasIndex(args.Prototype) || !Prototypes.HasIndex(args.Subtype))
+        if (!ProtoMan.HasIndex(args.Prototype) || !ProtoMan.HasIndex(args.Subtype))
             return; // GOOB
 
         SelectBorgModule(ent, args.Prototype, args.Subtype); // GOOB
@@ -109,9 +108,9 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
 
     protected void UpdateEntityAppearance(Entity<BorgSwitchableTypeComponent> entity)
     {
-        if (!Prototypes.Resolve(entity.Comp.SelectedBorgType, out var proto) || // GOOB
+        if (!ProtoMan.Resolve(entity.Comp.SelectedBorgType, out var proto) || // GOOB
             !TryComp(entity, out BorgSwitchableSubtypeComponent? subtype) ||
-            !Prototypes.Resolve(subtype.BorgSubtype, out var subtypeProto))
+            !ProtoMan.Resolve(subtype.BorgSubtype, out var subtypeProto))
         {
             // <Goob>
             if (proto is not null)

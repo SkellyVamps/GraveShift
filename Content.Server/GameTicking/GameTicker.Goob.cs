@@ -27,4 +27,10 @@ public sealed partial class GameTicker
 
         return new LobbyRoundInfoEvent(RoundId, mapName, modeTitle, _playerManager.PlayerCount, readyCount);
     }
+
+    // GraveShift - official helper used by custom vote logs
+    public static int GetRoundId(IEntitySystemManager esm)
+    {
+        return esm.GetEntitySystemOrNull<GameTicker>()?.RoundId ?? 0;
+    }
 }

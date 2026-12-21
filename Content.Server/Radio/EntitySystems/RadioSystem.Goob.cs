@@ -12,7 +12,7 @@ public sealed partial class RadioSystem
         if (!ev.Allowed)
             return false;
 
-        if (ev.TranslateTo != null && _prototype.TryIndex<LanguagePrototype>(ev.TranslateTo, out var translated))
+        if (ev.TranslateTo != null && ProtoMan.TryIndex<LanguagePrototype>(ev.TranslateTo, out var translated))
             language = translated;
 
         return true;

@@ -995,6 +995,20 @@ ToySkeleton: ToyFigurineSkeleton
 # 2025-10-28
 DrinkKiraSpecial: DrinkOrangeLimeSodaGlass
 
+# 2025-12-02
+GhostWarpPoint: null
+DefaultStationBeaconGhost: null
+
+# 2025-11-08
+DebugSMES: SMESBasicEmpty
+DebugSubstation: SubstationBasicEmpty
+DebugSubstationWall: BaseSubstationWall
+DebugAPC: BaseAPC
+MagazineCaselessRifle: MagazinePistolCaselessRifle
+MagazineCaselessRiflePractice: MagazinePistolCaselessRiflePractice
+SpeedLoaderPistol: null
+SpeedLoaderPistolPractice: null
+
 # 2025-12-05
 GlowstickBase: GlowstickGreen
 
@@ -1042,12 +1056,6 @@ MailAllAccessSpam: MailSpamLetter
 MailCentcommRetributionSpam: MailSpamLetter
 MailEvilLizardSpam: MailSpamLetter
 MailParentsNeedMoneySpam: MailSpamLetter
-
-# GraveShift - upstream migrations merged (official through this month)
-DebugSMES: SMESBasicEmpty
-DebugSubstation: SubstationBasicEmpty
-DebugSubstationWall: BaseSubstationWall
-DebugAPC: BaseAPC
 
 # GraveShift - official 2026-04 migrations
 FoodMeatSnail: MobSnail

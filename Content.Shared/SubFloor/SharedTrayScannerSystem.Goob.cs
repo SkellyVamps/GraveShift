@@ -1,12 +1,10 @@
 using Content.Shared._Funkystation.Clothing.Components;
 using Content.Shared.Actions;
-using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared.SubFloor;
 
 public abstract partial class SharedTrayScannerSystem
 {
-    [Dependency] private SharedAudioSystem _goobAudio = default!;
     [Dependency] private ActionContainerSystem _goobActionContainer = default!;
 
     private void GoobInitialize()
@@ -39,7 +37,7 @@ public abstract partial class SharedTrayScannerSystem
 
         var enabled = !scanner.Enabled;
         SetScannerEnabled(ent, enabled, scanner);
-        _goobAudio.PlayPredicted(enabled ? ent.Comp.SoundOn : ent.Comp.SoundOff, ent, args.Performer);
+        _audio.PlayPredicted(enabled ? ent.Comp.SoundOn : ent.Comp.SoundOff, ent, args.Performer);
     }
 
     private void GoobScannerEnabledChanged(EntityUid uid, bool enabled)

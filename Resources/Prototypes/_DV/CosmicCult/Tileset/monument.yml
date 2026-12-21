@@ -102,9 +102,6 @@
     - CosmicCult
   - type: WarpPoint
     location: The Monument
-    blacklist:
-      tags:
-      - GhostOnlyWarp
   - type: CosmicCultExamine
     cultistText: cosmic-examine-text-forthecult
   - type: CosmicCorrupting
@@ -114,7 +111,6 @@
   - type: Tag
     tags:
       - Structure # Parent has this tag
-      - GhostOnlyWarp
 
  ########### SPAWN-IN ANIMATION #############
 

@@ -1,6 +1,6 @@
 using Content.Server.Administration;
 using Content.Shared.Administration;
-using Content.Shared._RMC14.CCVar;
+using Content.Shared.CCVar; // GraveShift - official now owns the dead chat toggle
 using Robust.Shared.Configuration;
 using Robust.Shared.Console;
 
@@ -22,7 +22,7 @@ public sealed class SetDchatCommand : IConsoleCommand
             return;
         }
 
-        var dchat = cfg.GetCVar(RMCCVars.RMCDeadChatEnabled);
+        var dchat = cfg.GetCVar(CCVars.DeadChatEnabled);
 
         if (args.Length == 0)
         {
@@ -35,7 +35,7 @@ public sealed class SetDchatCommand : IConsoleCommand
             return;
         }
 
-        cfg.SetCVar(RMCCVars.RMCDeadChatEnabled, dchat);
+        cfg.SetCVar(CCVars.DeadChatEnabled, dchat);
 
         shell.WriteLine(Loc.GetString(dchat ? "set-dchat-command-dchat-enabled" : "set-dchat-command-dchat-disabled"));
     }

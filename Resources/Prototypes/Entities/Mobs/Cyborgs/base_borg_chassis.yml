@@ -189,6 +189,7 @@
     damageContainer: Silicon
     damageModifierSet: Silicon #Goobstation - Iondamage
   - type: Destructible
+    generateOverkillThreshold: false
     thresholds:
     - trigger:
         !type:DamageTrigger

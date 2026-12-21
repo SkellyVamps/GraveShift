@@ -61,6 +61,7 @@ public sealed partial class MiscTab : Control
         Control.AddOptionCheckBox(GoobCVars.LockActionBarDrag, LockActionBarDragCheckBox); // Goobstation
         Control.AddOptionPercentSlider(GoobCVars.InHandInteractionParticleScale, InHandInteractionParticleScaleSlider); // Goob
         Control.AddOptionCheckBox(CCVars.StaticStorageUI, StaticStorageUI);
+        Control.AddOptionCheckBox(CCVars.InterfaceChatFollowButton, ChatFollowButton);
 
         Control.Initialize();
     }
