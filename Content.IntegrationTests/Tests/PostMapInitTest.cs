@@ -166,8 +166,10 @@ namespace Content.IntegrationTests.Tests
 			"Shoukou",
             "Snowball",
             "Submarine",
+            "Sushi",          // GraveShift - official map
             "TestTeg",        // Dev map
-            "Train"           // Not in pool
+            "Train",          // Not in pool
+            "Tram2"           // GraveShift - official map
             // Goob end
         };
         // Goobstation edit start, yeah i know, but this is easier and less load than loading protoman or something.
@@ -211,6 +213,8 @@ namespace Content.IntegrationTests.Tests
               "Reach",
               "Saltern",
               "Serpentcrest",
+              "Sushi",         // GraveShift - official map
+              "Tram2",         // GraveShift - official map
 			  "Shoukou",
               "Submarine",
              // "Snowball", // fuck off not in pool

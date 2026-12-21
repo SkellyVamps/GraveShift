@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: [BaseStructureDynamic, ConstructibleMachine, BaseMachinePowered, BaseConstructibleMachineDestructible]
+  parent: [BaseStructureDynamic, ConstructibleMachine, BaseMachinePowered] # GraveShift - own thresholds below, Goob's 300 instead of the shared 175
   id: SmartFridge
   name: SmartFridge
   description: A refrigerated storage unit for keeping items cold and fresh.
@@ -102,11 +102,15 @@
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTrigger
-        damage: 175
+        damage: 300 # Goob value (official: 175)
       behaviors:
       - !type:PlaySoundBehavior
         sound:
           collection: MetalGlassBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:ChangeConstructionNodeBehavior
+        node: machineFrame
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: Metallic

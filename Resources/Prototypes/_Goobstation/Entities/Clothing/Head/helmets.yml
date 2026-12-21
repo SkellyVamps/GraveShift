@@ -64,15 +64,12 @@
       HeadSide : HEAD
 
 - type: entity
-  parent: [ClothingHeadHelmetArmoredBase, BaseSecurityContraband] # GraveShift - official gave the security helmet a foldable visor; this sprite has no visor states
+  parent: ClothingHeadHelmetBasic
   id: ClothingHeadHelmetBasicAlt
-  name: security helmet
-  description: Standard security gear. Protects the head from impacts.
   suffix: Alt
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Head/Helmets/security.rsi
-    state: icon
   - type: Clothing
     sprite: _Goobstation/Clothing/Head/Helmets/security.rsi
   - type: Tag

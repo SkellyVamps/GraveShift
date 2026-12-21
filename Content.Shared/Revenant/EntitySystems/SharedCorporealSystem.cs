@@ -42,8 +42,8 @@ public abstract partial class SharedCorporealSystem : EntitySystem
         {
             var fixture = fixtures.Fixtures.First();
 
-            _physics.SetCollisionMask(uid, fixture.Key, fixture.Value, (int) CollisionGroup.MobMask, fixtures); // Goobstation - mob layer is set to regular mobs to prevent walking under doors.
-            _physics.SetCollisionLayer(uid, fixture.Key, fixture.Value, (int) CollisionGroup.MobLayer, fixtures); // Goobstation - mob layer is set to regular mobs to prevent walking under doors.
+            _physics.SetCollisionMask(uid, fixture.Key, fixture.Value, (int) CollisionGroup.SmallMobMask, fixtures);
+            _physics.SetCollisionLayer(uid, fixture.Key, fixture.Value, (int)(CollisionGroup.SmallMobLayer | CollisionGroup.GhostImpassable), fixtures);
         }
         _movement.RefreshMovementSpeedModifiers(uid);
     }

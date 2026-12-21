@@ -174,6 +174,11 @@ SPDX-License-Identifier: MIT
           </BoxContainer>
           <!-- Funds tab -->
           <BoxContainer Orientation="Vertical" Margin="15">
+              <!-- GraveShift - Goob's account balance on the funds tab -->
+              <BoxContainer Orientation="Horizontal">
+                  <Label Text="{Loc 'cargo-console-menu-points-label'}" StyleClasses="LabelKeyText" Margin="0 0 10 0"/>
+                  <RichTextLabel Name="PointsLabelFundsTransfer" Text="$0"/>
+              </BoxContainer>
               <BoxContainer Orientation="Horizontal">
                   <RichTextLabel Name="TransferLimitLabel" Margin="0 0 15 0"/>
                   <RichTextLabel Name="UnlimitedNotifier" Text="{Loc 'cargo-console-menu-account-action-transfer-limit-unlimited-notifier'}"/>

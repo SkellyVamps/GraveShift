@@ -40,8 +40,9 @@
   - type: RequireProjectileTarget
 
 - type: entity
+  abstract: true
   parent: BaseCrate
-  id: CrateGeneric
+  id: BaseCrateGeneric # GraveShift - CrateGeneric without its 50-damage threshold, so secure crates can keep Goob's 75
   categories: [ HideSpawnMenu ]
   components:
   - type: Icon
@@ -63,6 +64,20 @@
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  - type: Construction
+    graph: CrateGenericSteel
+    node: crategenericsteel
+    containers:
+    - entity_storage
+  - type: Tag
+    tags:
+      - Crate
+
+- type: entity
+  parent: BaseCrateGeneric
+  id: CrateGeneric
+  categories: [ HideSpawnMenu ]
+  components:
   - type: Destructible
     thresholds:
     - trigger:
@@ -74,14 +89,6 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
-  - type: Construction
-    graph: CrateGenericSteel
-    node: crategenericsteel
-    containers:
-    - entity_storage
-  - type: Tag
-    tags:
-      - Crate
 
 - type: entity
   parent: CrateGeneric
@@ -92,10 +99,23 @@
   - type: ResistLocker
 
 - type: entity
-  parent: CrateBaseWeldable
+  parent: BaseCrateGeneric # GraveShift - not CrateBaseWeldable: thresholds now add to the parent's, and that one breaks at 50
   id: CrateBaseSecure
   suffix: Secure
   components:
+  - type: Weldable
+  - type: ResistLocker
+  - type: Destructible # Goob - secure crates break at 75
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
   - type: Lock
   - type: LockVisuals
   - type: AccessReader

@@ -20,7 +20,6 @@ public sealed partial class MindshieldImplantSystem : EntitySystem
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedRoleSystem _role = default!;
     [Dependency] private ISharedAdminLogManager _log = default!;
-    [Dependency] private MindShieldSystem _mindShield = default!; // Goobstation
 
     /// <summary>
     /// When the mindshield is implanted in the rev it will popup saying they were deconverted. In Head Revs it will remove the mindshield component.
@@ -35,14 +34,12 @@ public sealed partial class MindshieldImplantSystem : EntitySystem
         var goobEv = new MindShieldImplantedEvent(args.Implant);
         RaiseLocalEvent(uid, ref goobEv);
 
-        if (TryComp<HeadRevolutionaryComponent>(uid, out var headRev)) // Goobstation - headRev
+        if (HasComp<HeadRevolutionaryComponent>(uid))
         {
+            // GraveShift - official behaviour (chosen over Goob's broken implant): the implant is destroyed
+            // and the head revolutionary keeps the ability to convert.
             _popup.PopupEntity(Loc.GetString("head-rev-break-mindshield"), uid);
-            // Goobstation - head revs break the mindshield and lose the ability to convert, instead of deleting the implant.
-            // Headrevs should remove the implant before getting their ability back.
-            SharedRevolutionarySystem.ToggleConvertAbility((uid, headRev), false);
-            _mindShield.SetBroken(args.Implant, uid);
-            // PredictedQueueDel(args.Implant);
+            PredictedQueueDel(args.Implant);
             return;
         }
 

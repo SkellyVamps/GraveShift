@@ -108,6 +108,13 @@ public abstract partial class SharedDisposalUnitSystem : EntitySystem
 
     private void OnPowerChange(Entity<DisposalUnitComponent> ent, ref PowerChangedEvent args)
     {
+        // GraveShift - Goob's speed flush: an engaged, pressurised unit flushes the moment power returns.
+        if (args.Powered && ent.Comp.Engaged && TryFlush(ent))
+        {
+            UpdateVisualState(ent);
+            return;
+        }
+
         RecalculateFlushTime(ent, true);
         UpdateVisualState(ent);
     }

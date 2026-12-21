@@ -6,7 +6,7 @@
     sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
     state: icon
   product: CrateSecurityArmor
-  cost: 1000 # Goobstation - less of a nerf
+  cost: 1750
   category: cargoproduct-category-name-security
   group: market
 

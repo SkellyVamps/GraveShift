@@ -40,6 +40,8 @@ public sealed class StationPowerTests : GameTest
         "Relic",
 		"Shoukou",
         "Snowball",
+        "Sushi", // GraveShift - official map
+        "Tram2", // GraveShift - official map
         "Exo",
     ];
 

@@ -20,6 +20,9 @@ public abstract class SharedMouthStorageSystem : EntitySystem
     [Dependency] private readonly DumpableSystem _dumpableSystem = default!;
     [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
     [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
+    [Dependency] private readonly Content.Shared.Tools.Systems.SharedToolSystem _tool = default!; // GraveShift
+
+    private static readonly Robust.Shared.Prototypes.ProtoId<Content.Shared.Tools.ToolQualityPrototype> SlicingQuality = "Slicing"; // GraveShift
 
     public override void Initialize()
     {
@@ -30,6 +33,14 @@ public abstract class SharedMouthStorageSystem : EntitySystem
         SubscribeLocalEvent<MouthStorageComponent, DisarmedEvent>(DropAllContentsByRef);
         SubscribeLocalEvent<MouthStorageComponent, DamageChangedEvent>(OnDamageModified);
         SubscribeLocalEvent<MouthStorageComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<NoSlicingStorageComponent, ContainerIsInsertingAttemptEvent>(OnSlicingInsertAttempt); // GraveShift
+    }
+
+    // GraveShift - blades don't go in cheek storage (official removed the Sharp component this used to blacklist).
+    private void OnSlicingInsertAttempt(EntityUid uid, NoSlicingStorageComponent comp, ContainerIsInsertingAttemptEvent args)
+    {
+        if (_tool.HasQuality(args.EntityUid, SlicingQuality))
+            args.Cancel();
     }
 
     protected bool IsMouthBlocked(MouthStorageComponent component)

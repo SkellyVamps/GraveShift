@@ -214,7 +214,7 @@
 
 - type: entity
   id: Gyroscope
-  parent: [ BaseThruster, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  parent: [ BaseThruster, ConstructibleMachine ] # GraveShift - own threshold below instead of the shared 175
   name: gyroscope
   description: Increases the shuttle's potential angular rotation.
   components:
@@ -255,13 +255,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 300 # Goob - extra 300 tier, keeps Goob's 100 threshold below
-      behaviors:
-        - !type:DoActsBehavior
-          acts: ["Destruction"]
-    - trigger:
-        !type:DamageTrigger
-        damage: 100 # Goob value (official: 175 via BaseConstructibleMachineDestructible)
+        damage: 300 # GraveShift - owner's choice (official: 175)
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]

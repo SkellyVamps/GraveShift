@@ -36,12 +36,9 @@ public abstract partial class SharedRevolutionarySystem : EntitySystem
     /// </summary>
     private void MindShieldImplanted(EntityUid uid, MindShieldComponent comp, ComponentStartup args)
     {
+        // GraveShift - official behaviour: a head revolutionary's implant is destroyed by MindshieldImplantSystem.
         if (HasComp<HeadRevolutionaryComponent>(uid))
-        {
-            comp.Broken = true; // Goobstation - Broken mindshield implant instead of break it
-            Dirty(uid, comp);
             return;
-        }
 
         if (TryComp<RevolutionaryComponent>(uid, out var revComp))
         {

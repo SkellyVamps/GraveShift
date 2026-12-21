@@ -74,6 +74,11 @@ In this order unless you say otherwise:
 9. **Admin help name links and AFK ping:** port official's clickable "quick info" player names and AFK ping (June 2026) onto Goob's admin help system.
 10. **Guardian (holoparasite):** move Goob's server guardian, including the magical lamp, onto official's shared guardian code (official moved it in June 2026).
 11. ~~**Old-format overrides:**~~ Done in April (you chose "Now, before May"). See the Month 12 review decisions.
+12. **Vehicles:** port official's vehicle system (keys, new wheelchair and janicart, vehicle-driven mechs) onto Goob's mechs and vehicles.
+13. **Voice picker:** make the character editor's voice choice drive emote sounds (Goob still takes them from the character's sex).
+14. **Antag selection:** move to official's rewritten selection (#43191: one shared draw across all rules, job whitelists, ghost roles for unfilled slots, the all-presets test), keeping Goob's fairness: playtime-since-last-antag weighting in official's weight hook, Goob's late-join odds and the Thunderdome exclusion. 86 antag definitions (58 Goob-only) and 53 code files to convert.
+15. **Weather:** move Goob's weather (Lavaland) onto official's entity-based weather.
+16. **Integrated voice fork features (last, after everything is current):** bring over the work on `SkellyVamps/space-station-14`, branch `feature/integrated-voice`: radio channel selection for voice, the who-is-talking list and its visual effects, voice range selection and keybind, and showing the source a voice comes from.
 
 ## Known flaky tests (not caused by the merge content)
 
@@ -448,7 +453,7 @@ You asked for a review of all earlier merge work. Two checks were run across eve
 - **Body system (Nubody):** organ relations, detachable organs, official changeling metabolism, the Hivarol toxin that only works on official's changeling, and the related tests were left out.
 - **Gateway:** official turned the gateway into a station teleporter. Goob's expedition gateway (used by Lavaland) keeps the `Gateway` id; official's version is kept as `GatewayStationTeleporter`.
 - **Guardian deck** listing, which needs the Guardian port on the follow-up list.
-- **Smart corgi:** official removed it (and its inventory and polymorph); it goes, including Goob's CorgiJuice reagent.
+- **Smart corgi:** official removed it; restored at your request (see the decisions below).
 - Goob values kept where both changed the same thing, as in earlier months: popups' timing, suicide damage type, cloning, head-rev mindshield, bag of holding and launcher sizes, spear, fire axe, bolas, rusted walls, atmos fire suit, wizard rod, xenoartifact cooldown, gyroscope and thruster durability, Marathon and Snowball player counts, the Goob map pool.
 
 **Fixes made so July works with Goob:**
@@ -481,3 +486,37 @@ You asked for a review of all earlier merge work. Two checks were run across eve
 - Admin satchel took official's larger size.
 - The profile voice picker from official has no effect in game yet; Goob's emote sounds still come by sex.
 - Ash trees also drop a log, and ashwood ore boxes break at 100 into planks; official has similar doubled drops of its own.
+
+### Decisions from the July review and the pre-August audit (2026-12-21)
+
+Every judgement call in this file was re-read before August. No two answers contradict each other; three later answers replace earlier ones (pizza crate, head-rev mindshield, map pool) and are marked below.
+
+**July:**
+- Vehicles: Goob's kept; official's port added to the follow-up list.
+- Armour crate: 1,750 (official).
+- Map pool: Goob's pool plus official's Sushi and Tram2 (replaces "Goob's pool unchanged").
+- Nitrogen internals crate: left out, as in official.
+- Secure crates: back to Goob's 75 damage (the crate bases were split so the 50 threshold no longer applies to them).
+- Popup timing: Goob's.
+- Head revolutionary given a mindshield: official (the implant is destroyed and the head rev keeps converting). Replaces the earlier "Goob's kept".
+- Cryoxadone: left as merged (healing from 273 K, Goob's extra effects below 213 K).
+- Smart corgi: restored with its inventory, polymorph and CorgiJuice.
+- Security helmet: Goob's hide/show-hair fold instead of official's visor.
+- Voice picker: stays visible; wiring it up is on the follow-up list.
+- Xenoartifact activate cooldown: Goob's 30 s.
+
+**Audit (calls that had never been asked):**
+- Corporeal revenant: official (collides like a small mob and is stopped by ghost barriers).
+- Smart fridge and gyroscope: 300 damage. Both now carry their own threshold instead of the shared 175 one. Note: the gyroscope's old Goob entry listed 300 but really broke at 100, so 300 is sturdier than before.
+- Thrown vials: left as is (survive one throw).
+- Cheek pouch: blades are refused again (anything with the Slicing tool quality).
+- Antag selection: port later, keeping Goob's fairness weighting (follow-up 14).
+- Parcel-wrapped single cargo orders (#40834): left out for good.
+- Weather: port later (follow-up 15).
+- Changeling: Goob's only.
+- Disposal units: Goob's speed flush restored (an engaged, pressurised unit flushes the moment power returns).
+- Cargo funds tab: the account balance is shown there again.
+- Emagged autolathe shotgun magazines (answered "official" in the first review, but never applied): applied now. The uranium and tranquilizer magazines join when their recipes arrive in a later month.
+
+**Still yours to check in game:** hardsuit helmet sprites on non-human species, ID card sprites, the one-way disposal blocker pipe.
+
