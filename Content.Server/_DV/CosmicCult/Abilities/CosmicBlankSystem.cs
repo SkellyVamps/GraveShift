@@ -2,7 +2,7 @@
 
 using System.Collections.Immutable;
 using Content.Server._DV.CosmicCult.Components;
-using Content.Goobstation.Shared.Bible;
+using Content.Shared.Bible.Components;
 using Content.Goobstation.Shared.Religion; // Goobstation - Bible
 using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult;

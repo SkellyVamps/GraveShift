@@ -309,6 +309,7 @@
   - type: SmoothEdge
   - type: IconSmooth
     mode: NoSprite
+    key: resin # GraveShift - official made the smoothing key required
   - type: FoamVisuals
     animationTime: 0.6
     animationState: resin-dissolve

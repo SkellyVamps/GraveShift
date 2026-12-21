@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Wall;
 using Content.Server._Goobstation.Heretic.EntitySystems.PathSpecific;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Atmos.Components;
@@ -533,12 +534,12 @@ public sealed class AristocratSystem : EntitySystem
 
         var coords = ent.Comp2.Coordinates;
 
-        var tags = _lookup.GetEntitiesInRange<TagComponent>(coords, ent.Comp1.Range, LookupFlags.Static);
+        var walls = _lookup.GetEntitiesInRange<WallComponent>(coords, ent.Comp1.Range, LookupFlags.Static); // GraveShift - official replaced the Wall tag with WallComponent
 
-        foreach (var (uid, tag) in tags)
+        foreach (var (uid, _) in walls)
         {
             // walls
-            if (!_tag.HasTag(tag, "Wall") || !_rand.Prob(.45f) ||
+            if (!_rand.Prob(.45f) ||
                 (Prototype(uid)?.ID ?? string.Empty) == IceWallPrototype)
                 continue;
 

@@ -1,209 +1,114 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.Access.Components;
-using Content.Server.Popups;
-using Content.Shared.UserInterface;
-using Content.Shared.Access.Components;
-using Content.Shared.Access.Systems;
-using Content.Shared.Interaction;
-using Content.Shared.StatusIcon;
-using Robust.Server.GameObjects;
-using Robust.Shared.Prototypes;
-using Content.Shared.Roles;
-using System.Diagnostics.CodeAnalysis;
-using Content.Shared._DV.NanoChat; // DeltaV
 using Content.Server.Clothing.Systems;
 using Content.Server.Implants;
+using Content.Shared.Access.Components;
+using Content.Shared.Access.Systems;
+using Content.Shared.Clothing.Components;
 using Content.Shared.Implants;
+using Content.Shared.Interaction; // DeltaV
 using Content.Shared.Inventory;
-using Content.Shared.Lock;
+using Content.Shared.Lock; // DeltaV
 using Content.Shared.PDA;
+using Content.Shared._DV.NanoChat; // DeltaV
 
-namespace Content.Server.Access.Systems
+namespace Content.Server.Access.Systems;
+
+/// <inheritdoc />
+public sealed partial class AgentIdCardSystem : SharedAgentIdCardSystem
 {
-    public sealed partial class AgentIDCardSystem : SharedAgentIdCardSystem
+    [Dependency] private SharedIdCardSystem _card = default!;
+    [Dependency] private ChameleonClothingSystem _chameleon = default!;
+    [Dependency] private ChameleonControllerSystem _chamController = default!;
+    [Dependency] private LockSystem _lock = default!; // DeltaV
+    [Dependency] private SharedNanoChatSystem _nanoChat = default!; // DeltaV
+
+    // DeltaV - Add number change handler
+    [SubscribeLocalEvent]
+    private void OnNumberChanged(Entity<AgentIDCardComponent> ent, ref AgentIDCardNumberChangedMessage args)
     {
-        [Dependency] private PopupSystem _popupSystem = default!;
-        [Dependency] private IdCardSystem _cardSystem = default!;
-        [Dependency] private UserInterfaceSystem _uiSystem = default!;
-        [Dependency] private ChameleonClothingSystem _chameleon = default!;
-        [Dependency] private ChameleonControllerSystem _chamController = default!;
-        [Dependency] private LockSystem _lock = default!;
-        [Dependency] private SharedNanoChatSystem _nanoChat = default!; // DeltaV
+        if (!TryComp<NanoChatCardComponent>(ent, out var comp))
+            return;
 
-        public override void Initialize()
+        _nanoChat.SetNumber((ent, comp), args.Number);
+        Dirty(ent, comp);
+    }
+
+    // DeltaV - Copy NanoChat data when an agent ID steals access from another ID.
+    // Subscribed on NanoChatCardComponent because SharedAgentIdCardSystem already handles AfterInteractEvent for AgentIDCardComponent.
+    [SubscribeLocalEvent]
+    private void OnNanoChatAfterInteract(Entity<NanoChatCardComponent> ent, ref AfterInteractEvent args)
+    {
+        if (!HasComp<AgentIDCardComponent>(ent) || args.Target is not { } target || !args.CanReach || _lock.IsLocked(ent.Owner) ||
+            !HasComp<AccessComponent>(target) || !HasComp<IdCardComponent>(target) ||
+            !HasComp<AccessComponent>(ent) || !HasComp<IdCardComponent>(ent))
+            return;
+
+        if (!TryComp<NanoChatCardComponent>(target, out var targetNanoChat))
+            return;
+
+        // First clear existing data
+        _nanoChat.Clear((ent, ent.Comp));
+
+        // Copy the number
+        if (_nanoChat.GetNumber((target, targetNanoChat)) is { } number)
+            _nanoChat.SetNumber((ent, ent.Comp), number);
+
+        // Copy all recipients and their messages
+        foreach (var (recipientNumber, recipient) in _nanoChat.GetRecipients((target, targetNanoChat)))
         {
-            base.Initialize();
-            SubscribeLocalEvent<AgentIDCardComponent, AfterInteractEvent>(OnAfterInteract);
-            // BUI
-            SubscribeLocalEvent<AgentIDCardComponent, AfterActivatableUIOpenEvent>(AfterUIOpen);
-            SubscribeLocalEvent<AgentIDCardComponent, AgentIDCardNameChangedMessage>(OnNameChanged);
-            SubscribeLocalEvent<AgentIDCardComponent, AgentIDCardJobChangedMessage>(OnJobChanged);
-            SubscribeLocalEvent<AgentIDCardComponent, AgentIDCardJobIconChangedMessage>(OnJobIconChanged);
-            SubscribeLocalEvent<AgentIDCardComponent, InventoryRelayedEvent<ChameleonControllerOutfitSelectedEvent>>(OnChameleonControllerOutfitChangedItem);
-            SubscribeLocalEvent<AgentIDCardComponent, AgentIDCardNumberChangedMessage>(OnNumberChanged); // DeltaV
-        }
+            _nanoChat.SetRecipient((ent, ent.Comp), recipientNumber, recipient);
 
-        // DeltaV - Add number change handler
-        private void OnNumberChanged(Entity<AgentIDCardComponent> ent, ref AgentIDCardNumberChangedMessage args)
-        {
-            if (!TryComp<NanoChatCardComponent>(ent, out var comp))
-                return;
+            if (_nanoChat.GetMessagesForRecipient((target, targetNanoChat), recipientNumber) is not { } messages)
+                continue;
 
-            _nanoChat.SetNumber((ent, comp), args.Number);
-            Dirty(ent, comp);
-        }
-
-        private void OnChameleonControllerOutfitChangedItem(Entity<AgentIDCardComponent> ent, ref InventoryRelayedEvent<ChameleonControllerOutfitSelectedEvent> args)
-        {
-            if (!TryComp<IdCardComponent>(ent, out var idCardComp))
-                return;
-
-            ProtoMan.Resolve(args.Args.ChameleonOutfit.Job, out var jobProto);
-
-            var jobIcon = args.Args.ChameleonOutfit.Icon ?? jobProto?.Icon;
-            var jobName = args.Args.ChameleonOutfit.Name ?? jobProto?.Name ?? "";
-
-            if (jobIcon != null)
-                _cardSystem.TryChangeJobIcon(ent, ProtoMan.Index(jobIcon.Value), idCardComp);
-
-            if (jobName != "")
-                _cardSystem.TryChangeJobTitle(ent, Loc.GetString(jobName), idCardComp);
-
-            // If you have forced departments use those over the jobs actual departments.
-            if (args.Args.ChameleonOutfit?.Departments?.Count > 0)
-                _cardSystem.TryChangeJobDepartment(ent, args.Args.ChameleonOutfit.Departments, idCardComp);
-            else if (jobProto != null)
-                _cardSystem.TryChangeJobDepartment(ent, jobProto, idCardComp);
-
-            // Ensure that you chameleon IDs in PDAs correctly. Yes this is sus...
-
-            // There is one weird interaction: If the job / icon don't match the PDAs job the chameleon will be updated
-            // to the PDAs IDs sprite but the icon and job title will not match. There isn't a way to get around this
-            // really as there is no tie between job -> pda or pda -> job.
-
-            var idSlotGear = _chamController.GetGearForSlot(args, "id");
-            if (idSlotGear == null)
-                return;
-
-            var proto = ProtoMan.Index(idSlotGear);
-            if (!proto.TryComp<PdaComponent>(out var comp, EntityManager.ComponentFactory))
-                return;
-
-            _chameleon.SetSelectedPrototype(ent, comp.IdCard);
-        }
-
-        private void OnAfterInteract(EntityUid uid, AgentIDCardComponent component, AfterInteractEvent args)
-        {
-            if (args.Target == null || !args.CanReach || _lock.IsLocked(uid) ||
-                !TryComp<AccessComponent>(args.Target, out var targetAccess) || !HasComp<IdCardComponent>(args.Target))
-                return;
-
-            if (!TryComp<AccessComponent>(uid, out var access) || !HasComp<IdCardComponent>(uid))
-                return;
-
-            var beforeLength = access.Tags.Count;
-            access.Tags.UnionWith(targetAccess.Tags);
-            var addedLength = access.Tags.Count - beforeLength;
-
-            // DeltaV - Copy NanoChat data if available
-            if (TryComp<NanoChatCardComponent>(args.Target, out var targetNanoChat) &&
-                TryComp<NanoChatCardComponent>(uid, out var agentNanoChat))
+            foreach (var message in messages)
             {
-                // First clear existing data
-                _nanoChat.Clear((uid, agentNanoChat));
-
-                // Copy the number
-                if (_nanoChat.GetNumber((args.Target.Value, targetNanoChat)) is { } number)
-                    _nanoChat.SetNumber((uid, agentNanoChat), number);
-
-                // Copy all recipients and their messages
-                foreach (var (recipientNumber, recipient) in _nanoChat.GetRecipients((args.Target.Value, targetNanoChat)))
-                {
-                    _nanoChat.SetRecipient((uid, agentNanoChat), recipientNumber, recipient);
-
-                    if (_nanoChat.GetMessagesForRecipient((args.Target.Value, targetNanoChat), recipientNumber) is not
-                        { } messages)
-                        continue;
-
-                    foreach (var message in messages)
-                    {
-                        _nanoChat.AddMessage((uid, agentNanoChat), recipientNumber, message);
-                    }
-                }
+                _nanoChat.AddMessage((ent, ent.Comp), recipientNumber, message);
             }
-            // End DeltaV
-
-            _popupSystem.PopupEntity(Loc.GetString("agent-id-new", ("number", addedLength), ("card", args.Target)), args.Target.Value, args.User);
-            if (addedLength > 0)
-                Dirty(uid, access);
         }
+    }
+    // End DeltaV
 
-        private void AfterUIOpen(EntityUid uid, AgentIDCardComponent component, AfterActivatableUIOpenEvent args)
-        {
-            if (!_uiSystem.HasUi(uid, AgentIDCardUiKey.Key))
-                return;
+    [SubscribeLocalEvent]
+    private void OnChameleonControllerOutfitChangedItem(Entity<AgentIDCardComponent> ent, ref InventoryRelayedEvent<ChameleonControllerOutfitSelectedEvent> args)
+    {
+        if (!TryComp<IdCardComponent>(ent, out var idCardComp))
+            return;
 
-            if (!TryComp<IdCardComponent>(uid, out var idCard))
-                return;
+        ProtoMan.Resolve(args.Args.ChameleonOutfit.Job, out var jobProto);
 
-            // DeltaV - Get current number if it exists
-            uint? currentNumber = null;
-            if (TryComp<NanoChatCardComponent>(uid, out var comp))
-                currentNumber = comp.Number;
+        var jobIcon = args.Args.ChameleonOutfit.Icon ?? jobProto?.Icon;
+        var jobName = args.Args.ChameleonOutfit.Name ?? jobProto?.Name ?? "";
 
-            var state = new AgentIDCardBoundUserInterfaceState(
-                idCard.FullName ?? "",
-                idCard.LocalizedJobTitle ?? "",
-                idCard.JobIcon,
-                currentNumber); // DeltaV - Pass current number
+        if (jobIcon != null)
+            _card.TryChangeJobIcon(ent, ProtoMan.Index(jobIcon.Value), idCardComp);
 
-            _uiSystem.SetUiState(uid, AgentIDCardUiKey.Key, state);
-        }
+        if (jobName != "")
+            _card.TryChangeJobTitle(ent, Loc.GetString(jobName), idCardComp);
 
-        private void OnJobChanged(EntityUid uid, AgentIDCardComponent comp, AgentIDCardJobChangedMessage args)
-        {
-            if (!TryComp<IdCardComponent>(uid, out var idCard))
-                return;
+        // If you have forced departments use those over the jobs actual departments.
+        if (args.Args.ChameleonOutfit.Departments?.Count > 0)
+            _card.TryChangeJobDepartment(ent, args.Args.ChameleonOutfit.Departments, idCardComp);
+        else if (jobProto != null)
+            _card.TryChangeJobDepartment(ent, jobProto, idCardComp);
 
-            _cardSystem.TryChangeJobTitle(uid, args.Job, idCard);
-        }
+        // Ensure that you chameleon IDs in PDAs correctly. Yes this is sus...
 
-        private void OnNameChanged(EntityUid uid, AgentIDCardComponent comp, AgentIDCardNameChangedMessage args)
-        {
-            if (!TryComp<IdCardComponent>(uid, out var idCard))
-                return;
+        // There is one weird interaction: If the job / icon don't match the PDAs job the chameleon will be updated
+        // to the PDAs IDs sprite but the icon and job title will not match. There isn't a way to get around this
+        // really as there is no tie between job -> pda or pda -> job.
 
-            _cardSystem.TryChangeFullName(uid, args.Name, idCard);
-        }
+        var idSlotGear = _chamController.GetGearForSlot(args, "id");
+        if (idSlotGear == null)
+            return;
 
-        private void OnJobIconChanged(EntityUid uid, AgentIDCardComponent comp, AgentIDCardJobIconChangedMessage args)
-        {
-            if (!TryComp<IdCardComponent>(uid, out var idCard))
-                return;
+        var proto = ProtoMan.Index(idSlotGear);
+        if (!proto.TryComp<PdaComponent>(out var comp, EntityManager.ComponentFactory))
+            return;
 
-            if (!ProtoMan.Resolve(args.JobIconId, out var jobIcon))
-                return;
-
-            _cardSystem.TryChangeJobIcon(uid, jobIcon, idCard);
-
-            if (TryFindJobProtoFromIcon(jobIcon, out var job))
-                _cardSystem.TryChangeJobDepartment(uid, job, idCard);
-        }
-
-        private bool TryFindJobProtoFromIcon(JobIconPrototype jobIcon, [NotNullWhen(true)] out JobPrototype? job)
-        {
-            foreach (var jobPrototype in ProtoMan.EnumeratePrototypes<JobPrototype>())
-            {
-                if (jobPrototype.Icon == jobIcon.ID)
-                {
-                    job = jobPrototype;
-                    return true;
-                }
-            }
-
-            job = null;
-            return false;
-        }
+        // Goob - no CanBeSetByController on Goob's ChameleonClothingComponent
+        if (TryComp<ChameleonClothingComponent>(ent, out var chameleonComp))
+            _chameleon.SetSelectedPrototype(ent, comp.IdCard, component: chameleonComp);
     }
 }

@@ -182,7 +182,7 @@
     storageInsertSound: null
 
 - type: entity
-  parent: ClothingBackpackSatchel
+  parent: ClothingBackpackHoldingBase #Standardized Bluespace Bags
   id: ClothingBackpackSatchelHolding
   name: satchel of holding
   description: A satchel that opens into a localized pocket of bluespace.
@@ -195,9 +195,9 @@
     - state: icon-unlit
       shader: unshaded
   - type: Item
-    size: Ginormous
+    size: Ginormous # Goob
   - type: Storage
-    maxItemSize: Huge
+    maxItemSize: Huge # Goob
     grid:
     - 0,0,14,5 #Goob
 
@@ -211,7 +211,9 @@
   - type: ExplosionResistance
     damageCoefficient: 0
   - type: HideContrabandContent # Goobstation Contraband detector
-  - type: Storage #Goob, nerf to bag of holding storage size
-    maxItemSize: Huge
+  - type: Item # GraveShift - Goob's satchel of holding is Ginormous; the admin satchel must be as big as what it holds
+    size: Colossal
+  - type: Storage
+    maxItemSize: Colossal # Can hold ANYTHING
     grid:
     - 0,0,19,9

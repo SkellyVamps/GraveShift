@@ -56,7 +56,7 @@ public sealed partial class MindcontrolSystem : EntitySystem
     {
         if (component.Master == null)
             return;
-        if (HasComp<MindShieldComponent>(uid))  //you somhow managed to implant somone whit a mindshield.
+        if ((CompOrNull<MindShieldStatusComponent>(uid)?.IsMindshielded ?? false))  //you somhow managed to implant somone whit a mindshield.
             return;
         if (uid == component.Master.Value)  //good jobb, you implanted yourself
             return;

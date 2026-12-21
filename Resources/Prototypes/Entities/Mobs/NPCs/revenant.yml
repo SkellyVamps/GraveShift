@@ -97,5 +97,6 @@
     tags:
     - SlowImmune
     - KnockdownImmune
+    - AllowPortalTraversal
   - type: WeakToHoly # Goobstation Shitchap
     alwaysTakeHoly: true

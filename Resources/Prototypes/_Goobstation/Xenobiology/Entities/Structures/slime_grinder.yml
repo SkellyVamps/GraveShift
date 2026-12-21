@@ -1,6 +1,6 @@
 - type: entity
   id: SlimeGrinder
-  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: slime grinder
   description: Produces extracts from a slimes corpse.
   placement:

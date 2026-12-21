@@ -59,6 +59,18 @@ public sealed partial class MindSystem : SharedMindSystem
             TransferTo(uid, null, mind: mind, createGhost: false);
 
         mind.OwnedEntity = null;
+
+        // GraveShift - Goob deletes minds while their old bodies live on (temporary minds, thunderdome),
+        // so don't leave a body networking a deleted mind as its LastMind.
+        var query = EntityQueryEnumerator<MindContainerComponent>();
+        while (query.MoveNext(out var containerUid, out var container))
+        {
+            if (container.LastMind != uid)
+                continue;
+
+            container.LastMind = null;
+            Dirty(containerUid, container);
+        }
     }
 
     private void OnMindContainerTerminating(EntityUid uid, MindContainerComponent component, ref EntityTerminatingEvent args)
@@ -263,6 +275,11 @@ public sealed partial class MindSystem : SharedMindSystem
             // Yes this control flow sucks.
             mind.VisitingEntity = null;
             RemComp<VisitingMindComponent>(entity!.Value);
+            // If you are transferring to your own ghost then you can no longer return to body
+            if (TryComp(entity.Value, out GhostComponent? ghostComponent))
+            {
+                _ghosts.SetCanReturnToBody((entity.Value, ghostComponent), false);
+            }
         }
         else if (mind.VisitingEntity != null
               && (ghostCheckOverride // to force mind transfer, for example from ControlMobVerb
@@ -283,7 +300,12 @@ public sealed partial class MindSystem : SharedMindSystem
 
         if (entity != null)
         {
+            if (component!.Mind.HasValue && TryComp(component!.Mind.Value, out MindComponent? newMind))
+            {
+                TransferTo(component!.Mind.Value, newMind?.VisitingEntity);
+            }
             component!.Mind = mindId;
+            component.LastMind = mindId;
             component.HasMind = true;
             mind.OwnedEntity = entity;
             mind.OriginalOwnedEntity ??= GetNetEntity(mind.OwnedEntity);

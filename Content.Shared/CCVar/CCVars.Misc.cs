@@ -37,7 +37,8 @@ public sealed partial class CCVars
     /// </summary>
     [CVarControl(AdminFlags.VarEdit, min: 0f, max: float.MaxValue)]
     public static readonly CVarDef<float> AfkTime =
-        CVarDef.Create("afk.time", 300f, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("afk.time", 600f, CVar.SERVER | CVar.REPLICATED);
+        // If afk players become an issue again, implement using a more aggressive time limit when server pop is near full
 
     /// <summary>
     ///     How long a player has to confirm they are not AFK before being disconnected.
@@ -103,6 +104,7 @@ public sealed partial class CCVars
     public static readonly CVarDef<int> GCMaximumTimeMs =
         CVarDef.Create("entgc.maximum_time_ms", 5, CVar.SERVERONLY);
 
+    // Goob - kept for Goob's GatewayGeneratorSystem (removed upstream)
     public static readonly CVarDef<bool> GatewayGeneratorEnabled =
         CVarDef.Create("gateway.generator_enabled", true);
 

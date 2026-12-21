@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Wall;
 using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Shared.SecondSkin;
@@ -233,7 +234,7 @@ public sealed partial class HereticAbilitySystem
             targetEntity = SpawnAttachedTo(transformation, coords, rotation: rotation);
         }
 
-        if (TerminatingOrDeleted(targetEntity) || !_tag.HasTag(targetEntity, "Wall"))
+        if (TerminatingOrDeleted(targetEntity) || !HasComp<WallComponent>(targetEntity))
             return false;
 
         if (targetEntity == target && !canRust)

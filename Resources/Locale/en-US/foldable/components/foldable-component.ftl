@@ -23,6 +23,9 @@ fold-unzip-verb = Unzip
 fold-verb-clothing-jacket = Take off jacket
 unfold-verb-clothing-jacket = Put on jacket
 
+fold-lower-visor-verb = Lower visor
+fold-raise-visor-verb = Raise visor
+
 # Hijacking this because it works well for toggling hideable layers - Goob
 
 fold-showhair-verb = Show hair

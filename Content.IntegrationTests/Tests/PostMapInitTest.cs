@@ -112,6 +112,8 @@ namespace Content.IntegrationTests.Tests
             "/Maps/_Goobstation/meta.yml", // Contains janitorial bomb suit closet
             "/Maps/_Goobstation/chloris.yml", // Contains janitorial bomb suit closet
             "/Maps/_Goobstation/origin.yml", // Contains cat ears
+            "/Maps/_Goobstation/serpentcrest.yml", // Contains weh auto-injector (official made it do-not-map in July 2026) # GraveShift
+            "/Maps/_Goobstation/Nonstations/nukieplanet.yml", // Contains weh auto-injector # GraveShift
             "/Maps/_Goobstation/Shuttles/ShuttleEvent/instigator.yml", // Contains EXP-320g "Friendship"
         };
 
@@ -455,7 +457,6 @@ namespace Content.IntegrationTests.Tests
             var pair = Pair;
             var server = pair.Server;
 
-            var mapManager = server.System<SharedMapSystem>();
             var entManager = server.ResolveDependency<IEntityManager>();
             var mapLoader = entManager.System<MapLoaderSystem>();
             var mapSystem = entManager.System<SharedMapSystem>();
@@ -482,7 +483,7 @@ namespace Content.IntegrationTests.Tests
                 EntityUid? targetGrid = null;
                 var memberQuery = entManager.GetEntityQuery<StationMemberComponent>();
 
-                var grids = mapManager.GetAllGrids(mapId).ToList();
+                var grids = mapSystem.GetAllGrids(mapId).ToList();
                 var gridUids = grids.Select(o => o.Owner).ToList();
                 targetGrid = gridUids.First();
 

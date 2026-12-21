@@ -10,6 +10,7 @@ using Content.Goobstation.Shared.Blob.Components;
 using Content.Goobstation.Shared.Blob.Events;
 using Content.Server.Actions;
 using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.GameTicking;
 using Content.Server.Station.Systems;
@@ -571,7 +572,7 @@ public sealed partial class BlobCoreSystem : EntitySystem
                     continue;
 
                 if(stationUid != null)
-                    _alertLevelSystem.SetLevel(stationUid.Value, "green", true, true, true);
+                    _alertLevelSystem.SetLevel(stationUid.Value, "Green", true, true, true);
 
                 blobRuleComp.Stage = BlobStage.Default;
             }

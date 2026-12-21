@@ -17,4 +17,10 @@ public partial class ProjectileSpellEvent : WorldTargetActionEvent // Goob edit
     // Goobstation
     [DataField]
     public float Speed = 40f;
+
+    /// <summary>
+    /// How fast the projectile should travel
+    /// </summary>
+    [DataField]
+    public float ProjectileSpeed = 25f;
 }

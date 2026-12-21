@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Robust.Shared.Prototypes;
-using Robust.Shared.GameStates;
+using Content.Shared.AlertLevel;
 using Content.Shared.Containers.ItemSlots;
+using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.PDA
 {
@@ -27,6 +28,7 @@ namespace Content.Shared.PDA
         [DataField("id")]
         public EntProtoId? IdCard;
 
+        // TODO: Fix persistence
         [ViewVariables] public EntityUid? ContainedId;
         [ViewVariables] public EntityUid? ContainedPen;//goob addition for pen
         [ViewVariables] public bool FlashlightOn;
@@ -37,7 +39,8 @@ namespace Content.Shared.PDA
         // as well.
         [ViewVariables(VVAccess.ReadWrite)] public EntityUid? PdaOwner;
         [ViewVariables] public string? StationName;
-        [ViewVariables] public string? StationAlertLevel;
+        [ViewVariables]
+        public ProtoId<AlertLevelPrototype>? StationAlertLevel;
         [ViewVariables] public Color StationAlertColor = Color.White;
     }
 }

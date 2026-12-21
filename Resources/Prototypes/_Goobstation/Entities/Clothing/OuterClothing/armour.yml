@@ -74,8 +74,7 @@
   - type: Clothing
     sprite: _Goobstation/Clothing/OuterClothing/Armor/helldiver.rsi
   - type: TemperatureProtection
-    heatingCoefficient: 0.1
-    coolingCoefficient: 0.1
+    coefficient: 0.1
   - type: PointLight
     enabled: false
     color: "#e5af38"
@@ -223,8 +222,7 @@
     damageCoefficient: 0.5
   - type: StripMenuInvisible # No peeking!
   - type: TemperatureProtection
-    heatingCoefficient: 0.8 # Blame it on bluespace.
-    coolingCoefficient: 0.1
+    coefficient: 0.1 # GraveShift - official merged heating/cooling into one value (was heating 0.8, cooling 0.1; kept the better one)
 
 - type: entity
   parent: ClothingOuterArmourInvisible
@@ -303,8 +301,7 @@
     delayDelta: 2
     knockdownTimeDelta: -2
   - type: TemperatureProtection # No
-    heatingCoefficient: 1
-    coolingCoefficient: 1
+    coefficient: 1
 
 - type: entity
   parent: [ClothingOuterBaseLarge, AllowSuitStorageClothing]

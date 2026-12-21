@@ -28,8 +28,7 @@
   - type: Clothing
     sprite: _Goobstation/Clothing/Head/Helmets/helldiver.rsi
   - type: TemperatureProtection
-    heatingCoefficient: 0.1
-    coolingCoefficient: 0.1
+    coefficient: 0.1
   - type: HideLayerClothing
     slots:
     - Hair
@@ -65,12 +64,15 @@
       HeadSide : HEAD
 
 - type: entity
-  parent: ClothingHeadHelmetBasic
+  parent: [ClothingHeadHelmetArmoredBase, BaseSecurityContraband] # GraveShift - official gave the security helmet a foldable visor; this sprite has no visor states
   id: ClothingHeadHelmetBasicAlt
+  name: security helmet
+  description: Standard security gear. Protects the head from impacts.
   suffix: Alt
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Head/Helmets/security.rsi
+    state: icon
   - type: Clothing
     sprite: _Goobstation/Clothing/Head/Helmets/security.rsi
   - type: Tag

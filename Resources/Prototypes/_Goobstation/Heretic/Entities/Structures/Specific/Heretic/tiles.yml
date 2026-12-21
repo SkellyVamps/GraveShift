@@ -182,9 +182,9 @@
   components:
   - type: TimedDespawn
     lifetime: 30
+  - type: Wall # GraveShift - official replaced the Wall tag with WallComponent
   - type: Tag
     tags:
-    - Wall
     - WideSwingIgnore
   - type: Physics
     bodyType: Static

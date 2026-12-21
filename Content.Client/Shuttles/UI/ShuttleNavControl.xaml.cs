@@ -24,6 +24,7 @@ namespace Content.Client.Shuttles.UI;
 public sealed partial class ShuttleNavControl : BaseShuttleControl
 {
     [Dependency] private readonly IUserInterfaceManager _uiManager = default!;
+    private readonly SharedMapSystem _maps;
     private readonly SharedShuttleSystem _shuttles;
     private readonly SharedTransformSystem _transform;
     private readonly RadarBlipsSystem _blips;
@@ -80,6 +81,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
     public ShuttleNavControl() : base(64f, 256f, 256f)
     {
         RobustXamlLoader.Load(this);
+        _maps = EntManager.System<SharedMapSystem>();
         _shuttles = EntManager.System<SharedShuttleSystem>();
         _transform = EntManager.System<SharedTransformSystem>();
         _blips = EntManager.System<RadarBlipsSystem>();
@@ -718,11 +720,16 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         if (!ShowDocks)
             return;
 
-        const float DockScale = 0.6f;
+        const float dockScale = 0.6f;
+        var topLeft = new Vector2(-dockScale, -dockScale);
+        var topRight = new Vector2(dockScale, -dockScale);
+        var bottomRight = new Vector2(dockScale, dockScale);
+        var bottomLeft = new Vector2(-dockScale, dockScale);
+
         var nent = EntManager.GetNetEntity(uid);
 
         const float sqrt2 = 1.41421356f;
-        const float dockRadius = DockScale * sqrt2;
+        const float dockRadius = dockScale * sqrt2;
         // Worst-case bounds used to cull a dock:
         Box2 viewBounds = new Box2(
             -dockRadius * UIScale,
@@ -732,6 +739,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
         if (_docks.TryGetValue(nent, out var docks))
         {
+            Span<Vector2> verts = new Vector2[4];
             foreach (var state in docks)
             {
                 var position = state.Coordinates.Position;
@@ -744,13 +752,10 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
                 var color = Color.ToSrgb(state.HighlightedColor);
 
-                var verts = new[]
-                {
-                    Vector2.Transform(position + new Vector2(-DockScale, -DockScale), gridToView),
-                    Vector2.Transform(position + new Vector2(DockScale, -DockScale), gridToView),
-                    Vector2.Transform(position + new Vector2(DockScale, DockScale), gridToView),
-                    Vector2.Transform(position + new Vector2(-DockScale, DockScale), gridToView),
-                };
+                verts[0] = Vector2.Transform(position + topLeft, gridToView);
+                verts[1] = Vector2.Transform(position + topRight, gridToView);
+                verts[2] = Vector2.Transform(position + bottomRight, gridToView);
+                verts[3] = Vector2.Transform(position + bottomLeft, gridToView);
 
                 handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts, color.WithAlpha(0.8f));
                 handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, verts, color);

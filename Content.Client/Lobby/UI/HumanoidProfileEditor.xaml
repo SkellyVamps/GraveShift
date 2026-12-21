@@ -73,11 +73,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     <hull:SegmentedOptions Name="SexButton" />
                 </BoxContainer>
                 <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                    <Label Text="{Loc 'humanoid-profile-editor-voice-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Center" />
+                    <hull:SegmentedOptions Name="VoiceButton" />
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="6">
                     <Label Text="{Loc 'humanoid-profile-editor-pronouns-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Center" />
                     <hull:SegmentedOptions Name="PronounsButton" />
                 </BoxContainer>
                 <BoxContainer Orientation="Horizontal" SeparationOverride="6" Visible="False" Name="BarksContainer">
-                    <Label Text="{Loc 'humanoid-profile-editor-voice-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Top" />
+                    <Label Text="{Loc 'humanoid-profile-editor-bark-voice-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Top" />
                     <PanelContainer StyleClasses="HullInset" HorizontalExpand="True">
                         <ScrollContainer HScrollEnabled="False" ReturnMeasure="True" MaxHeight="180">
                             <hull:VoiceList Name="BarkVoiceButton" Margin="4" />
@@ -91,8 +95,18 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     <hull:SegmentedOptions Name="SpawnPriorityButton" />
                 </BoxContainer>
 
-                <Button Name="RandomizeEverythingButton" HorizontalAlignment="Left" Margin="0 14 0 0"
-                        Text="{Loc 'humanoid-profile-editor-randomize-everything-button'}" StyleClasses="HullPlate" />
+                <Label Text="{Loc 'humanoid-profile-editor-randomize'}" StyleClasses="HullSection" Margin="0 8 0 0" />
+                <GridContainer Columns="2" MinWidth="250" HorizontalExpand="True">
+                    <ui:RandomizeLockButton For="Name" LabelText="{Loc 'humanoid-profile-editor-randomize-name-button'}"/>
+                    <ui:RandomizeLockButton For="Species" LabelText="{Loc 'humanoid-profile-editor-randomize-species-button'}"/>
+                    <ui:RandomizeLockButton For="Age" LabelText="{Loc 'humanoid-profile-editor-randomize-age-button'}"/>
+                    <ui:RandomizeLockButton For="Sex" LabelText="{Loc 'humanoid-profile-editor-randomize-sex-button'}"/>
+                    <ui:RandomizeLockButton For="Skin" LabelText="{Loc 'humanoid-profile-editor-randomize-skin-button'}"/>
+                    <ui:RandomizeLockButton For="Eyes" LabelText="{Loc 'humanoid-profile-editor-randomize-eye-button'}"/>
+                    <ui:RandomizeLockButton For="Markings" LabelText="{Loc 'humanoid-profile-editor-randomize-markings-button'}"/>
+                </GridContainer>
+                <Button Name="RandomizeUnlockedButton" HorizontalAlignment="Left" Margin="0 6 0 0"
+                        Text="{Loc 'humanoid-profile-editor-randomize-unlocked-button'}" StyleClasses="HullPlate" />
             </BoxContainer>
         </ScrollContainer>
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.Speech.EntitySystems;
 using Content.Shared.Administration;
+using Content.Shared.Speech.EntitySystems;
 using Robust.Shared.Console;
 
 namespace Content.Server.Administration.Commands;
@@ -42,6 +42,7 @@ public sealed partial class OwoifyCommand : IConsoleCommand
 
         var owoSys = _entManager.System<OwOAccentSystem>();
         var metaDataSys = _entManager.System<MetaDataSystem>();
+
         metaDataSys.SetEntityName(eUid.Value, owoSys.Accentuate(meta.EntityName), meta);
         metaDataSys.SetEntityDescription(eUid.Value, owoSys.Accentuate(meta.EntityDescription), meta);
     }

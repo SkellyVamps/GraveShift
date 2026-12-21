@@ -16,9 +16,8 @@
           type: Local
           messages: [ "reagent-popup-tranquility" ]
           probability: 0.2
-      - !type:GenericStatusEffect
-        key: Muted
-        component: Muted
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectMuted
         conditions:
         - !type:ReagentCondition
           reagent: Tranquility

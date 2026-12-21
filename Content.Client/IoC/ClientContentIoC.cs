@@ -2,6 +2,7 @@
 
 using Content.Client._RMC14.LinkAccount;
 using Content.Client.Administration.Managers;
+using Content.Client.Audio.Midi;
 using Content.Client.Changelog;
 using Content.Client.Chat.Managers;
 using Content.Client.Chat.UI; // Goob
@@ -72,6 +73,7 @@ namespace Content.Client.IoC
             collection.Register<RunechatFontCache>(); // Goob
             collection.Register<ClientFeedbackManager>();
             collection.Register<ISharedFeedbackManager, ClientFeedbackManager>();
+            collection.Register<MidiFileCollectionManager>();
         }
     }
 }

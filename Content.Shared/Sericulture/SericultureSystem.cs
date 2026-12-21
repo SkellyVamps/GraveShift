@@ -78,7 +78,7 @@ public abstract partial class SharedSericultureSystem : EntitySystem
                 _hungerSystem.GetHunger(hungerComp) - comp.HungerCost,
                 hungerComp))
         {
-            _popupSystem.PopupClient(Loc.GetString(comp.PopupText), uid, uid);
+            _popupSystem.PopupEntity(Loc.GetString(comp.PopupText), uid, uid);
             return;
         }
 
@@ -107,7 +107,7 @@ public abstract partial class SharedSericultureSystem : EntitySystem
                 _hungerSystem.GetHunger(hungerComp) - comp.HungerCost,
                 hungerComp))
         {
-            _popupSystem.PopupClient(Loc.GetString(comp.PopupText), uid, uid);
+            _popupSystem.PopupEntity(Loc.GetString(comp.PopupText), uid, uid);
             return;
         }
 
@@ -115,7 +115,7 @@ public abstract partial class SharedSericultureSystem : EntitySystem
 
         if (!_netManager.IsClient) // Have to do this because spawning stuff in shared is CBT.
         {
-            var newEntity = Spawn(comp.EntityProduced, Transform(uid).Coordinates);
+            var newEntity = SpawnNextToOrDrop(comp.EntityProduced, uid);
 
             _stackSystem.TryMergeToHands(newEntity, uid);
         }

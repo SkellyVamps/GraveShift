@@ -13,9 +13,6 @@ using Content.Server.GameTicking;
 using Content.Server._EinsteinEngines.Language; // Einstein Engines - Language
 using Content.Server.Speech; // Einstein Engines - Language
 using Content.Server.Players.RateLimiting;
-using Content.Server.Speech.Prototypes;
-using Content.Server.Speech.Components;
-using Content.Server.Speech.EntitySystems;
 using Content.Server.Station.Systems;
 using Content.Shared._Goobstation.Wizard.Chuuni;
 using Content.Shared.ActionBlocker;
@@ -30,6 +27,7 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Players.RateLimiting;
 using Content.Goobstation.Common.Chat;
 using Content.Goobstation.Common.Traits;
+using Content.Shared.Speech.EntitySystems;
 using Robust.Server.Player;
 using Robust.Shared.Audio;
 using Robust.Shared.Utility;

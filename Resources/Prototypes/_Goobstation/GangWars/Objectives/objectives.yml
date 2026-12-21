@@ -36,7 +36,7 @@
   - type: Objective
     icon:
       sprite: Objects/Misc/coins.rsi
-      state: coin_gold
+      state: coinGold_1
   - type: NumberObjective
     min: 15000
     max: 30000

@@ -24,26 +24,32 @@
         - MachineMask
         layer:
         - MachineLayer
-  - type: Damageable
-    damageContainer: StructuralInorganic
-    damageModifierSet: StructuralMetallic
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalBreak
   - type: LanguageSpeaker # Einstein Engines - Language - Yes, on BASE MACHINE. This is all I need to make sure that in 99% of cases, machines use the language system.
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - TauCetiBasic
     understands:
     - TauCetiBasic
+
+- type: entity
+  abstract: true
+  id: BaseMachineDestructible
+  components:
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 175
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          MachineFrameDestroyed:
+            min: 1
+            max: 1
 
 - type: entity
   abstract: true
@@ -77,7 +83,39 @@
 
 - type: entity
   abstract: true
+  id: BaseConstructibleMachineDestructible
+  components:
+  - type: Damageable # Goob - no Injurable split
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 175
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:ChangeConstructionNodeBehavior
+        node: machineFrame
+
+- type: entity
+  abstract: true
   parent: ConstructibleMachine
   id: SmallConstructibleMachine
   components:
     - type: RequireProjectileTarget
+
+- type: entity
+  abstract: true
+  id: BaseSmallConstructibleMachineDestructible
+  components:
+  - type: Damageable # Goob - no Injurable split
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: machineFrame
+      - !type:DoActsBehavior
+        acts: ["Destruction"]

@@ -67,6 +67,9 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private FixtureSystem _fixtures = default!;
     [Dependency] private SlasherFearSystem _fear = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!; // Goob
+
+    private static readonly Robust.Shared.Prototypes.EntProtoId IncorporealMutedEffect = "StatusEffectSlasherIncorporealMuted"; // Goob
 
     private const string FootstepSoundTag = "FootstepSound";
 
@@ -253,7 +256,7 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
             _tags.RemoveTag(uid, FootstepSoundTag);
 
         // Mute and block vocal emotes.
-        EnsureTrackedComp<MutedComponent>(uid, ent);
+        _statusEffects.TrySetStatusEffectDuration(uid, IncorporealMutedEffect); // Goob - muted is a new-style status effect, permanent until corporeal
 
         // Disable FOV for full vision while incorporeal.
         _eye.SetDrawFov(uid, false);
@@ -287,6 +290,7 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
         ent.Comp.IncorporealStartTime = null;
 
         RemoveTrackedCompsDeferred(uid, ent);
+        _statusEffects.TryRemoveStatusEffect(uid, IncorporealMutedEffect); // Goob
 
         _actions.SetEnabled(ent.Comp.IncorporealizeActionEnt, true);
         _actions.SetEnabled(ent.Comp.CorporealizeActionEnt, false);

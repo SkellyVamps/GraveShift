@@ -63,3 +63,20 @@
   name: melee vulnerability
   components:
   - type: MeleeVulnerabilityStatusEffect
+
+# GraveShift - permanent mute while a slasher is incorporeal (replaces the old tracked MutedComponent)
+- type: entity
+  parent: MutedStatusEffectBase
+  id: StatusEffectSlasherIncorporealMuted
+
+# GraveShift - generic permanent mute, replaces the old Muted component (devil clause, slasher, mute ghouls, ...).
+# Not a debuff, so rejuvenation doesn't remove it. Apply with PermanentStatusEffects or a null duration.
+- type: entity
+  parent: MutedStatusEffectBase
+  id: StatusEffectPermanentMuted
+  components:
+  - type: StatusEffect
+    whitelist:
+      components:
+      - MobState
+      - MindContainer # e.g. blood crawl jaunt polymorph

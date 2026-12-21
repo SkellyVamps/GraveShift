@@ -6,9 +6,7 @@
   components:
   - type: CosmicCultExamine
     cultistText: cosmic-examine-text-forthecult
-  - type: Tag
-    tags:
-      - Wall
+  - type: Wall # GraveShift - official replaced the Wall tag with WallComponent
   - type: Sprite
     sprite: _DV/CosmicCult/Tileset/cosmicwall.rsi
   - type: Icon

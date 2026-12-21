@@ -1,6 +1,6 @@
-- type: entity # Starts fuse after taking 10 damage.
-  parent: BaseItem
+- type: entity
   abstract: true
+  parent: BaseItem
   id: GrenadeBase
   components:
   - type: ExplosionEffect # Goob
@@ -44,13 +44,14 @@
         restitution: 0.3
         friction: 0.2
 
-- type: entity # Starts fuse after taking 10 damage.
-  parent: GrenadeBase
+- type: entity
   abstract: true
+  parent: [ GrenadeBase, VolatileGrenadeBase ]
   id: ImpactGrenadeBase
   components:
   - type: TriggerOnLand
   - type: LandAtCursor
+  # Goob - GrenadeBase has its own 10-damage Destructible here, so pin the Volatile one explicitly
   - type: Destructible
     thresholds:
     - trigger: # immediately explode
@@ -62,7 +63,7 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
 
-- type: entity # Starts fuse after taking 10 damage, instantly detonates/activates after taking 45 damage.
+- type: entity # Instantly detonates/activates after taking 45 damage.
   abstract: true
   id: VolatileGrenadeBase
   components:
@@ -76,13 +77,8 @@
         keyOut: timer
       - !type:DoActsBehavior
         acts: ["Destruction"]
-    - trigger:
-        !type:DamageTrigger
-        damage: 10
-      behaviors:
-      - !type:TimerStartBehavior
 
-- type: entity # Starts fuse after taking 10 damage, is destroyed without activating/detonating after taking 45 damage.
+- type: entity # Is destroyed without activating/detonating after taking 45 damage.
   abstract: true
   id: FragileGrenadeBase
   components:
@@ -94,8 +90,3 @@
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]
-    - trigger:
-        !type:DamageTrigger
-        damage: 10
-      behaviors:
-      - !type:TimerStartBehavior

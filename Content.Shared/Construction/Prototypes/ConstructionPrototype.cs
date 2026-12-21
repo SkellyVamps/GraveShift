@@ -3,12 +3,22 @@
 using Content.Shared.Construction.Conditions;
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 
 namespace Content.Shared.Construction.Prototypes;
 
 [Prototype]
-public sealed partial class ConstructionPrototype : IPrototype
+public sealed partial class ConstructionPrototype : IPrototype, IInheritingPrototype
 {
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
+    [ParentDataField(typeof(AbstractPrototypeIdArraySerializer<ConstructionPrototype>))]
+    public string[]? Parents { get; private set; }
+
+    [AbstractDataField, NeverPushInheritance]
+    public bool Abstract { get; private set; }
+
     [DataField("conditions")] private List<IConstructionCondition> _conditions = new();
 
     /// <summary>
@@ -67,10 +77,6 @@ public sealed partial class ConstructionPrototype : IPrototype
     [DataField] public string Category { get; private set; } = string.Empty;
 
     [DataField("objectType")] public ConstructionType Type { get; private set; } = ConstructionType.Structure;
-
-    [ViewVariables]
-    [IdDataField]
-    public string ID { get; private set; } = default!;
 
     [DataField]
     public string PlacementMode = "PlaceFree";

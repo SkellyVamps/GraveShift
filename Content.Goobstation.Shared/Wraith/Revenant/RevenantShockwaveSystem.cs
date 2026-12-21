@@ -1,4 +1,5 @@
 using Content.Goobstation.Shared.Wraith.Events;
+using Content.Shared.Wall;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Maps;
@@ -50,7 +51,7 @@ public sealed partial class RevenantShockwaveSystem : EntitySystem
 
         foreach (var entity in lookup)
         {
-            if (_tag.HasTag(entity, ent.Comp.WallTag) || _tag.HasTag(entity, ent.Comp.WindowTag))
+            if (HasComp<WallComponent>(entity) || _tag.HasTag(entity, ent.Comp.WindowTag))
             {
                 _damageable.TryChangeDamage(entity, ent.Comp.StructureDamage, true, origin: ent.Owner);
                 continue;

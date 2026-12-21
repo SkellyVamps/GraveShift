@@ -135,8 +135,7 @@
       highPressureMultiplier: 0.3
       lowPressureMultiplier: 1000
     - type: TemperatureProtection
-      heatingCoefficient: 0.005
-      coolingCoefficient: 0.01
+      coefficient: 0.005 # GraveShift - official merged heating/cooling into one value (was heating 0.005, cooling 0.01; kept the better one)
 
 - type: entity
   parent: ClothingModsuitGauntletsStandard

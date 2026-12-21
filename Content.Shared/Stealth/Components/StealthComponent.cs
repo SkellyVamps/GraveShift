@@ -83,6 +83,12 @@ public sealed partial class StealthComponent : Component
     public float MaxVisibility = 1.5f;
 
     /// <summary>
+    /// The frequency of the shimmer effect. 0 disables the shimmering, leaving only a static distortion.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float ShimmerFrequency = 1f;
+
+    /// <summary>
     ///     Localization string for how you'd like to describe this effect.
     /// </summary>
     [DataField("examinedDesc")]

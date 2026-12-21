@@ -3,6 +3,7 @@ using Content.Goobstation.Shared.Shadowling.Components;
 using Content.Goobstation.Shared.Shadowling.Components.Abilities.PreAscension;
 using Content.Goobstation.Shared.Shadowling.Components.Abilities.Thrall;
 using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Audio;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
@@ -183,7 +184,7 @@ public sealed partial class ShadowlingAscensionEggSystem : EntitySystem
 
         var stationUid = _station.GetStationInMap(Transform(uid).MapID);
         if (stationUid != null)
-            _alertLevel.SetLevel(stationUid.Value, "delta", true, true, true, true);
+            _alertLevel.SetLevel(stationUid.Value, "DeltaNuke", true, true, true, true);
 
         var effectEnt = Spawn(component.ShadowlingInside, Transform(eggUid).Coordinates);
         component.ShadowlingInsideEntity = effectEnt;

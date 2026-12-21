@@ -2,11 +2,21 @@
 
 - type: entity
   id: KitchenReagentGrinder
-  parent: [ BaseMachinePowered, SmallConstructibleMachine, BaseAutomatedMachine ] # Goob: Automation
+  parent: [ BaseMachinePowered, SmallConstructibleMachine, BaseSmallConstructibleMachineDestructible, BaseAutomatedMachine ] # Goob: Automation
   name: reagent grinder
   description: From BlenderTech. Will It Blend? Let's find out!
   components:
   - type: ReagentGrinder
+    grindSound:
+      params:
+        volume: -2.5
+        rolloffFactor: 2
+      path: /Audio/Machines/blender.ogg
+    juiceSound:
+      params:
+        volume: -2.5
+        rolloffFactor: 2
+      path: /Audio/Machines/juicer.ogg
   - type: ESForcedFacingUi # Goob
   - type: ActivatableUI
     key: enum.ReagentGrinderUiKey.Key
@@ -32,6 +42,14 @@
         - TabletopMachineMask
         layer:
         - TabletopMachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
   - type: Sprite
     sprite: Structures/Machines/grinder.rsi
     drawdepth: LargeObjects
@@ -109,6 +127,9 @@
   name: industrial reagent grinder
   description: An industrial reagent grinder.
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: MaterialReclaimer
     whitelist:
       components:
@@ -121,9 +142,9 @@
     onlyReclaimDrainable: false
     solutionContainerId: solution
   - type: Sprite
-    sprite: Structures/Machines/recycling.rsi
+    sprite: Structures/Machines/industrial_reagent_grinder.rsi
     layers:
-      - state: grinder-b0
+      - state: industrial-reagent-grinder-off
   - type: AutomationSlots # Goobstation
     slots:
     - !type:AutomatedSolution
@@ -135,9 +156,9 @@
     visuals:
       enum.ConveyorVisuals.State:
         enum.ConveyorState.Off:
-          Forward: { state: grinder-b1 }
-          Reverse: { state: grinder-b1 }
-          Off: { state: grinder-b0 }
+          Forward: { state: industrial-reagent-grinder-on }
+          Reverse: { state: industrial-reagent-grinder-on }
+          Off: { state: industrial-reagent-grinder-off }
   - type: ContainerContainer
     containers:
       machine_board: !type:Container

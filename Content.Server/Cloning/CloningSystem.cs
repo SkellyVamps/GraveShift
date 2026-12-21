@@ -95,25 +95,26 @@ public sealed partial class CloningSystem : SharedCloningSystem
 
         // Add equipment first so that SetEntityName also renames the ID card.
         if (settings.CopyEquipment != null)
-            CopyEquipment(original, clone.Value, settings.CopyEquipment.Value, settings.Whitelist, settings.Blacklist, settings.MakeEquipmentUnremoveable, settings.CopyStorage, settings.InternalContentsUnremoveable);
+            CopyEquipment(original, clone.Value, settings.CopyEquipment.Value, settings.EquipmentWhitelist, settings.EquipmentBlacklist, settings.MakeEquipmentUnremoveable, settings.CopyStorage, settings.InternalContentsUnremoveable);
 
         // Copy storage on the mob itself as well.
         // This is needed for slime storage.
         if (settings.CopyInternalStorage)
-            CopyStorage(original, clone.Value, settings.Whitelist, settings.Blacklist);
+            CopyStorage(original, clone.Value, settings.EquipmentWhitelist, settings.EquipmentBlacklist);
 
         // copy implants and their storage contents
         if (settings.CopyImplants)
-            CopyImplants(original, clone.Value, settings.CopyInternalStorage, settings.Whitelist, settings.Blacklist);
+            CopyImplants(original, clone.Value, settings.CopyInternalStorage, settings.EquipmentWhitelist, settings.EquipmentBlacklist);
 
         // Copy permanent status effects
         if (settings.CopyStatusEffects)
-            CopyStatusEffects(original, clone.Value);
+            CopyStatusEffects(original, clone.Value, settings.StatusEffectWhitelist, settings.StatusEffectBlacklist);
 
         var originalName = _nameMod.GetBaseName(original);
 
         // Set the clone's name. The raised events will also adjust their PDA and ID card names.
         _metaData.SetEntityName(clone.Value, originalName);
+        _metaData.SetEntityDescription(clone.Value, Description(original));
 
         _adminLogger.Add(LogType.Chat, LogImpact.Medium, $"The body of {original:player} was cloned as {clone.Value:player}");
         return true;
@@ -186,7 +187,7 @@ public sealed partial class CloningSystem : SharedCloningSystem
 
             // If the original does not have the component, then the clone shouldn't have it either.
             RemComp(clone, componentRegistration.Type);
-            if (EntityManager.TryGetComponent(original, componentRegistration.Type, out var sourceComp)) // Does the original have this component?
+            if (TryComp(original, componentRegistration.Type, out var sourceComp)) // Does the original have this component?
             {
                 CopyComp(original, clone, sourceComp);
             }
@@ -392,12 +393,47 @@ public sealed partial class CloningSystem : SharedCloningSystem
     /// <summary>
     ///    Scans all permanent status effects applied to the original entity and transfers them to the clone.
     /// </summary>
-    public void CopyStatusEffects(Entity<StatusEffectContainerComponent?> original, Entity<StatusEffectContainerComponent?> target)
+    /// <param name="original">The entity to take status effects from</param>
+    /// <param name="target">The entity to copy the status effects to.</param>
+    /// <param name="whitelist">The whitelist the status effects need to be in to get copied.</param>
+    /// <param name="blacklist">The blacklist the status effects cannot be in to get copied.</param>
+    /// <param name="removeMissing">Whether to remove clonable status effects from the target before applying new ones.</param>
+    public void CopyStatusEffects(
+        Entity<StatusEffectContainerComponent?> original,
+        Entity<StatusEffectContainerComponent?> target,
+        EntityWhitelist? whitelist = null,
+        EntityWhitelist? blacklist = null,
+        bool removeMissing = true)
     {
+        if (removeMissing)
+        {
+            foreach (var effect in _statusEffects.EnumerateStatusEffects(target, _cloneableEffectQuery))
+            {
+                if (effect.Comp1.EndEffectTime is not null)
+                    continue;
+
+                // Don't delete status effects that were never in the whitelist.
+                if (!_whitelist.CheckBoth(effect.Owner, blacklist, whitelist))
+                    continue;
+
+                var effectProto = Prototype(effect);
+
+                if (effectProto is null)
+                    continue;
+
+                // Remove all status effects we do not need anymore.
+                // We clone permanent ones, so we assume we replace them with a new set of permanent ones.
+                _statusEffects.TryRemoveStatusEffect(target, effectProto);
+            }
+        }
+
         foreach (var effect in _statusEffects.EnumerateStatusEffects(original, _cloneableEffectQuery))
         {
             //We are not interested in temporary effects, only permanent ones.
             if (effect.Comp1.EndEffectTime is not null)
+                continue;
+
+            if (!_whitelist.CheckBoth(effect.Owner, blacklist, whitelist))
                 continue;
 
             var effectProto = Prototype(effect);

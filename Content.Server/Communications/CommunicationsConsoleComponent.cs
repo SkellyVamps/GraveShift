@@ -80,6 +80,6 @@ namespace Content.Server.Communications
         /// Goobstation
         /// What alert level to set it to if the console is emagged.
         /// </summary>
-        [DataField] public string AlertLevelOnEmag = "honk";
+        [DataField] public string AlertLevelOnEmag = "Honk"; // GraveShift - alert level ids are capitalised now
     }
 }

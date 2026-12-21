@@ -61,7 +61,7 @@
 
 - type: entity
   id: GunneryServerLow
-  parent: GunneryServerBase
+  parent: [ GunneryServerBase, BaseMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: low-power gunnery control server
   components:
   - type: Machine
@@ -71,7 +71,7 @@
 
 - type: entity
   id: GunneryServerMedium
-  parent: GunneryServerBase
+  parent: [ GunneryServerBase, BaseMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: medium-power gunnery control server
   components:
   - type: Machine
@@ -87,7 +87,7 @@
 
 - type: entity
   id: GunneryServerHigh
-  parent: GunneryServerBase
+  parent: [ GunneryServerBase, BaseMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: high-power gunnery control server
   components:
   - type: Machine
@@ -103,7 +103,7 @@
 
 - type: entity
   id: GunneryServerUltra
-  parent: [GunneryServerBase]
+  parent: [GunneryServerBase, BaseMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: ultra-high-power gunnery control server
   components:
   - type: Machine

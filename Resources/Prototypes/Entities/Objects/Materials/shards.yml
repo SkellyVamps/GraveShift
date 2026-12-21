@@ -61,14 +61,6 @@
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Glass
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: StepTrigger
     intersectRatio: 0.2
     triggerGroups: # Goobstation
@@ -271,10 +263,8 @@
       reagents:
       - ReagentId: Silicon
         Quantity: 5
-      - ReagentId: Zinc
-        Quantity: 1.65
-      - ReagentId: Copper
-        Quantity: 3.35
+      - ReagentId: Brass
+        Quantity: 5
   - type: PhysicalComposition #Goobstation - Recycle update
     materialComposition:
       Glass: 25

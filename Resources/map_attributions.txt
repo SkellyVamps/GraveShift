@@ -81,3 +81,6 @@
 
 - files: ["shoukou.yml"]
   authors: Colin-Tel, Adrian16199, IamVelcroboy, deltanedas, Unkn0wnGh0st333, Radezolid, Pharaz4, Stxcking, mrs-teg
+
+- files: ["sushi.yml"]
+  authors: SuperDicq, Codebreak

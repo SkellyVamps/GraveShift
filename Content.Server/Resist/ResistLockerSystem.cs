@@ -36,6 +36,7 @@ public sealed partial class ResistLockerSystem : EntitySystem
     private void OnRelayMovement(EntityUid uid, ResistLockerComponent component, ref ContainerRelayMovementEntityEvent args)
     {
         if (component.IsResisting // already resisting
+        || TryComp<EntityStorageComponent>(uid, out var storageComponent) && !storageComponent.OpenOnMove // entity storage that shouldn't open on move
         || !_actionBlocker.CanMove(args.Entity) // can move
         || TryComp<LockComponent>(uid, out var @lock) && !@lock.Locked // has a lock and is unlocked
         || !_weldable.IsWelded(uid)) // not welded
@@ -64,30 +65,34 @@ public sealed partial class ResistLockerSystem : EntitySystem
         _popupSystem.PopupEntity(Loc.GetString("resist-locker-component-start-resisting"), user, user, PopupType.Large);
     }
 
+    // TODO: Convert to DoAfterAttemptEvent
     private void OnDoAfter(EntityUid uid, ResistLockerComponent component, DoAfterEvent args)
     {
-        if (args.Cancelled)
-        {
-            component.IsResisting = false;
-            _popupSystem.PopupEntity(Loc.GetString("resist-locker-component-resist-interrupted"), args.Args.User, args.Args.User, PopupType.Medium);
-            return;
-        }
-
-        if (args.Handled || args.Args.Target == null)
+        if (args.Handled)
             return;
 
         component.IsResisting = false;
 
-        if (HasComp<EntityStorageComponent>(uid))
+        if (args.Target != uid)
+            return;
+
+        if (args.Cancelled)
+        {
+            _popupSystem.PopupEntity(Loc.GetString("resist-locker-component-resist-interrupted"), args.User, args.User, PopupType.Medium);
+            return;
+        }
+
+        if (TryComp(uid, out EntityStorageComponent? storageComponent))
         {
             WeldableComponent? weldable = null;
             if (_weldable.IsWelded(uid, weldable))
                 _weldable.SetWeldedState(uid, false, weldable);
 
-            if (TryComp<LockComponent>(args.Args.Target.Value, out var lockComponent))
-                _lockSystem.Unlock(uid, args.Args.User, lockComponent);
+            if (TryComp<LockComponent>(uid, out var lockComponent))
+                _lockSystem.Unlock(uid, args.User, lockComponent);
 
-            _entityStorage.TryOpenStorage(args.Args.User, uid);
+            if (storageComponent.OpenOnMove)
+                _entityStorage.TryOpenStorage(args.Args.User, uid);
 
             args.Handled = true; // goob edit
             return;

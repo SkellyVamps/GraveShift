@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: StorageBin
+  parent: [ StorageBin, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   id: Constructor
   name: constructor
   description: The machine putting assistants out of a job, it can build anything using supplied materials.

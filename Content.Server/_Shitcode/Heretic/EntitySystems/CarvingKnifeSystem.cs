@@ -44,7 +44,6 @@ public sealed class CarvingKnifeSystem : EntitySystem
     [Dependency] private readonly TagSystem _tag = default!;
     [Dependency] private readonly NavMapSystem _navMap = default!;
     [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
     [Dependency] private readonly Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly MindSystem _mind = default!;
@@ -122,16 +121,9 @@ public sealed class CarvingKnifeSystem : EntitySystem
     {
         _stamina.TakeStaminaDamage(args.Victim, ent.Comp.StaminaDamage);
 
-        if (!TryComp(args.Victim, out StatusEffectsComponent? status))
-            return;
-
         _statusNew.TryUpdateStatusEffectDuration(args.Victim, BlindnessSystem.BlindingStatusEffect, ent.Comp.BlindnessTime);
 
-        _status.TryAddStatusEffect<MutedComponent>(args.Victim,
-            "Muted",
-            ent.Comp.MuteTime,
-            true,
-            status);
+        _statusNew.TryUpdateStatusEffectDuration(args.Victim, MutedStatusEffectSystem.Muted, ent.Comp.MuteTime); // Goob - new-style mute
     }
 
     private void OnAlertTriggered(Entity<AlertCarvingComponent> ent, ref TrapTriggeredEvent args)

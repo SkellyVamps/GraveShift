@@ -252,7 +252,7 @@ public sealed partial class DevilContractSystem : EntitySystem
             return false;
         }
 
-        if (HasComp<MindShieldComponent>(user)
+        if ((CompOrNull<MindShieldStatusComponent>(user)?.IsMindshielded ?? false)
             && !HasComp<DevilComponent>(user))
         {
             failReason = Loc.GetString("devil-contract-mind-shielded-failed");

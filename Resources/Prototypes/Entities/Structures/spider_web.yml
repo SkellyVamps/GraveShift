@@ -24,6 +24,7 @@
   - type: Damageable
     damageModifierSet: Wood
   - type: Temperature
+    heatCapacity: 21000 # GraveShift - official now sets this from the web's mass when it spawns
   - type: TemperatureDamage
     heatDamage:
       types:
@@ -95,6 +96,8 @@
   components:
   - type: Sprite
     color: "#ffa3fc"
+  - type: Temperature # GraveShift - matches the value set from this web's mass when it spawns
+    heatCapacity: 13440.002
   - type: Slippery
   - type: StepTrigger
     intersectRatio: 0.2

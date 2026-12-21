@@ -197,7 +197,7 @@ public sealed partial class PossessionSystem : EntitySystem
         }
 
         // if you ever wanted to prevent this
-        if (doesMindshieldBlock && HasComp<MindShieldComponent>(possessed))
+        if (doesMindshieldBlock && (CompOrNull<MindShieldStatusComponent>(possessed)?.IsMindshielded ?? false))
         {
             _popup.PopupEntity(Loc.GetString("possession-fail-target-shielded"), possessor, possessor);
             return false;

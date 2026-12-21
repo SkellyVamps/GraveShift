@@ -103,7 +103,7 @@ public sealed class CosmicSiphonSystem : EntitySystem
 
         if (_mobState.IsCritical(target)) // If the target is in crit, we get much more entropy from them, but kill them in the process.
         {
-            siphonQuantity = HasComp<MindShieldComponent>(target) ? uid.Comp.SiphonQuantityCritMindshield : uid.Comp.SiphonQuantityCrit;
+            siphonQuantity = (CompOrNull<MindShieldStatusComponent>(target)?.IsMindshielded ?? false) ? uid.Comp.SiphonQuantityCritMindshield : uid.Comp.SiphonQuantityCrit;
 
             _damageable.TryChangeDamage(target, uid.Comp.SiphonCritDamage);
             _popup.PopupEntity(Loc.GetString("cosmicability-siphon-crit", ("user", Identity.Entity(uid, EntityManager)), ("target", Identity.Entity(target, EntityManager))), uid, PopupType.MediumCaution);

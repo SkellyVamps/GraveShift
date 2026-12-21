@@ -86,11 +86,6 @@
             - !type:PlaySoundBehavior
               sound:
                 collection: MetalBreak
-            - !type:SpawnEntitiesBehavior
-              spawn:
-                GasCanisterBrokenBase:
-                  min: 1
-                  max: 1
             - !type:DoActsBehavior
               acts: [ "Destruction" ]
             - !type:DumpCanisterBehavior
@@ -190,30 +185,17 @@
       air:
         volume: 1500
         temperature: 293.15
-    - type: Destructible
+    - type: Destructible # GraveShift - thresholds inherit from GasCanister now; only add the wreck
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
         behaviors:
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalBreak
         - !type:SpawnEntitiesBehavior
           spawn:
             StorageCanisterBroken:
               min: 1
               max: 1
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
-        - !type:DumpCanisterBehavior
-
 # Filled canisters, contain 1871.71051 moles each
 
 - type: entity
@@ -245,30 +227,17 @@
         Oxygen: 581.56 # oxygen 21%
         Nitrogen: 2187.79 # nitrogen 79%
       temperature: 293.15
-  - type: Destructible
+  - type: Destructible # GraveShift - thresholds inherit from GasCanister now; only add the wreck
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 600
-      behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 300
       behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalBreak
       - !type:SpawnEntitiesBehavior
         spawn:
           AirCanisterBroken:
             min: 1
             max: 1
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:DumpCanisterBehavior
-
 - type: entity
   parent: GasCanister
   id: OxygenCanister
@@ -296,30 +265,17 @@
       moles:
         Oxygen: 2769.36 # oxygen
       temperature: 293.15
-  - type: Destructible
+  - type: Destructible # GraveShift - thresholds inherit from GasCanister now; only add the wreck
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 600
-      behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 300
       behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalBreak
       - !type:SpawnEntitiesBehavior
         spawn:
           OxygenCanisterBroken:
             min: 1
             max: 1
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:DumpCanisterBehavior
-
 - type: entity
   id: LiquidOxygenCanister
   parent: OxygenCanister
@@ -362,30 +318,17 @@
         moles:
           Nitrogen: 2769.36 # nitrogen
         temperature: 293.15
-    - type: Destructible
+    - type: Destructible # GraveShift - thresholds inherit from GasCanister now; only add the wreck
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
         behaviors:
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalBreak
         - !type:SpawnEntitiesBehavior
           spawn:
             NitrogenCanisterBroken:
               min: 1
               max: 1
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
-        - !type:DumpCanisterBehavior
-
 - type: entity
   id: LiquidNitrogenCanister
   parent: NitrogenCanister
@@ -428,29 +371,17 @@
         moles:
           CarbonDioxide: 2769.36 # CO2
         temperature: 293.15
-    - type: Destructible
+    - type: Destructible # GraveShift - thresholds inherit from GasCanister now; only add the wreck
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
         behaviors:
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalBreak
         - !type:SpawnEntitiesBehavior
           spawn:
             CarbonDioxideCanisterBroken:
               min: 1
               max: 1
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
-        - !type:DumpCanisterBehavior
     - type: Lock
       locked: true
 
@@ -496,29 +427,17 @@
         moles:
           Plasma: 2769.36 # plasma
         temperature: 293.15
-    - type: Destructible
+    - type: Destructible # GraveShift - thresholds inherit from GasCanister now; only add the wreck
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
         behaviors:
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalBreak
         - !type:SpawnEntitiesBehavior
           spawn:
             PlasmaCanisterBroken:
               min: 1
               max: 1
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
-        - !type:DumpCanisterBehavior
     - type: Lock
       locked: true
 
@@ -549,29 +468,17 @@
         moles:
           Tritium: 2769.36 # Tritium
         temperature: 293.15
-    - type: Destructible
+    - type: Destructible # GraveShift - thresholds inherit from GasCanister now; only add the wreck
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
         behaviors:
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalBreak
         - !type:SpawnEntitiesBehavior
           spawn:
             TritiumCanisterBroken:
               min: 1
               max: 1
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
-        - !type:DumpCanisterBehavior
     - type: Lock
       locked: true
 
@@ -602,30 +509,17 @@
         moles:
           WaterVapor: 2769.36 # Water vapor
         temperature: 293.15
-    - type: Destructible
+    - type: Destructible # GraveShift - thresholds inherit from GasCanister now; only add the wreck
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
         behaviors:
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalBreak
         - !type:SpawnEntitiesBehavior
           spawn:
             WaterVaporCanisterBroken:
               min: 1
               max: 1
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
-        - !type:DumpCanisterBehavior
-
 - type: entity
   parent: GasCanister
   id: AmmoniaCanister
@@ -653,29 +547,17 @@
         moles:
           Ammonia: 2769.36 # Ammonia
         temperature: 293.15
-    - type: Destructible
+    - type: Destructible # GraveShift - thresholds inherit from GasCanister now; only add the wreck
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
         behaviors:
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalBreak
         - !type:SpawnEntitiesBehavior
           spawn:
             AmmoniaCanisterBroken:
               min: 1
               max: 1
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
-        - !type:DumpCanisterBehavior
     - type: Lock
       locked: true
 
@@ -706,29 +588,17 @@
         moles:
           NitrousOxide: 2769.36 # N2O
         temperature: 293.15
-    - type: Destructible
+    - type: Destructible # GraveShift - thresholds inherit from GasCanister now; only add the wreck
       thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 600
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
       - trigger:
           !type:DamageTrigger
           damage: 300
         behaviors:
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalBreak
         - !type:SpawnEntitiesBehavior
           spawn:
             NitrousOxideCanisterBroken:
               min: 1
               max: 1
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
-        - !type:DumpCanisterBehavior
     - type: Lock
       locked: true
 
@@ -759,29 +629,17 @@
       moles:
         Frezon: 2769.36 # Frezon
       temperature: 293.15
-  - type: Destructible
+  - type: Destructible # GraveShift - thresholds inherit from GasCanister now; only add the wreck
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 600
-      behaviors:
-        - !type:DoActsBehavior
-          acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
         damage: 300
       behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalBreak
       - !type:SpawnEntitiesBehavior
         spawn:
           FrezonCanisterBroken:
             min: 1
             max: 1
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:DumpCanisterBehavior
   - type: Lock
     locked: true
 

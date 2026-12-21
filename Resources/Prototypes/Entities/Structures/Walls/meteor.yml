@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # These define Meteor Walls separate from Asteroid walls so they have different properties
 - type: entity
+  parent: BaseAsteroidRock
   id: MeteorRock
-  parent: AsteroidRock
   name: meteorite rock
   description: What remains of a meteorite.
   components:

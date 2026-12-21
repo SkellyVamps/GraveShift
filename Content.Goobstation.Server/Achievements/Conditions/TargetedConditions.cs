@@ -1,5 +1,5 @@
 using Content.Goobstation.Common.Kitchen;
-using Content.Goobstation.Shared.Bible;
+using Content.Goobstation.Common.Religion;
 using Content.Server.Access.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Holiday.Christmas;

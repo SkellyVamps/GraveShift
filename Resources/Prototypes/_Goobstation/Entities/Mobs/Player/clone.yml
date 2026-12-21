@@ -46,7 +46,7 @@
   - LanguageKnowledge
   - ForeignerTrait
   # Einstein Engines - Language end
-  blacklist:
+  equipmentBlacklist: # GraveShift - official renamed blacklist
     components:
     - AttachedClothing # helmets, which are part of the suit
     - ModPart # Goob

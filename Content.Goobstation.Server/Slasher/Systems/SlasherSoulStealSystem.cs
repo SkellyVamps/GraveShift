@@ -4,6 +4,7 @@ using Content.Goobstation.Shared.Slasher;
 using Content.Goobstation.Shared.Slasher.Objectives;
 using Content.Goobstation.Shared.Slasher.Systems;
 using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Audio;
 using Content.Server.Chat.Systems;
@@ -243,7 +244,7 @@ public sealed partial class SlasherSoulStealSystem : EntitySystem
             if (station != null)
             {
                 // Set station to red alert
-                _alertLevel.SetLevel(station.Value, "red", true, true, true, false);
+                _alertLevel.SetLevel(station.Value, "Red", true, true, true, false);
 
                 // Make it rain in space
                 var xform = Transform(user);

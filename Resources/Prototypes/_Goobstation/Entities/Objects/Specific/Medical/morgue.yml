@@ -5,7 +5,7 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-formaldehyde
+    localizedLabel: reagent-name-formaldehyde
   - type: Solution # GraveShift - converted from the old format
     solution:
       maxVol: 30

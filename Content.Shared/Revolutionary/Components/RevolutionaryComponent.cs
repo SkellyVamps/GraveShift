@@ -32,5 +32,11 @@ public sealed partial class RevolutionaryComponent : Component
     [DataField]
     public SoundSpecifier RevStartSound = new SoundPathSpecifier("/Audio/_Goobstation/Ambience/Antag/rev_start.ogg"); // Goobstation - custom rev sfx
 
+    /// <summary>
+    /// The duration of the stun when you get deconverted.
+    /// </summary>
+    [DataField]
+    public TimeSpan StunTime = TimeSpan.FromSeconds(4f);
+
     public override bool SessionSpecific => true;
 }

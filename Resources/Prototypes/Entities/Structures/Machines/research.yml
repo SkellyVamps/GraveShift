@@ -6,6 +6,9 @@
   name: R&D server
   description: Contains the collective knowledge of the station's scientists. Destroying it would send them back to the stone age. You don't want that do you?
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: Structures/Machines/server.rsi
     snapCardinals: true
@@ -81,6 +84,9 @@
   name: "base R&D point source"
   # We should make this abstract once there are actual point sources.
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: Structures/Machines/rndpointsource.rsi
     layers:

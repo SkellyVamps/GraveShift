@@ -185,8 +185,9 @@ public abstract partial class SharedChatSystem
         // optional override params > general params for all sounds in set > individual sound params
         var param = audioParams ?? proto.GeneralParams ?? sound.Params;
 
+        if (_net.IsServer) // Chat is not predicted.
+            _audio.PlayPvs(sound, uid, param);
 
-        _audio.PlayPvs(sound, uid, param);
         return true;
     }
 
@@ -253,10 +254,6 @@ public abstract partial class SharedChatSystem
 
         if (beforeEv.Cancelled)
         {
-            // Chat is not predicted anyways, so no need to predict this popup either.
-            if (_net.IsClient)
-                return false;
-
             if (beforeEv.CancelMessage != null) // Goob
                 _popup.PopupEntity(beforeEv.CancelMessage, uid, uid); // Goob
             else if (beforeEv.Blocker != null) // Goob - else
@@ -284,7 +281,7 @@ public abstract partial class SharedChatSystem
             return false;
         }
 
-        var ev = new EmoteEvent(proto);
+        var ev = new EmoteEvent(GetNetEntity(uid), proto);
         RaiseLocalEvent(uid, ref ev);
 
         return true;

@@ -60,6 +60,7 @@ public abstract partial class SharedDisposalUnitSystem : EntitySystem
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedDeviceLinkSystem _device = default!; // Goobstation
+    [Dependency] private SharedPowerStateSystem _powerState = default!;
 
     public static readonly ProtoId<SourcePortPrototype> ReadyPort = "DisposalReady"; // Goobstation
 
@@ -266,12 +267,18 @@ public abstract partial class SharedDisposalUnitSystem : EntitySystem
 
         ent.Comp.State = state;
 
-        if (state == DisposalsPressureState.Ready)
+        switch (state)
         {
-            ent.Comp.NextPressurized = TimeSpan.Zero;
+            case DisposalsPressureState.Ready:
+                ent.Comp.NextPressurized = TimeSpan.Zero;
+                _powerState.SetWorkingState(ent.Owner, false);
 
-            if (HasComp<DeviceLinkSourceComponent>(ent)) // Goobstation
-                _device.InvokePort(ent, ReadyPort); // Goobstation
+                if (HasComp<DeviceLinkSourceComponent>(ent)) // Goobstation
+                    _device.InvokePort(ent, ReadyPort); // Goobstation
+                break;
+            case DisposalsPressureState.Pressurizing:
+                _powerState.SetWorkingState(ent.Owner, true);
+                break;
         }
 
         RecalculateFlushTime(ent, true);

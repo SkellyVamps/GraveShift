@@ -4,6 +4,9 @@
   name: material silo
   description: An advanced machine, capable of using bluespace technology to transmit materials to nearby machines.
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: Structures/Machines/silo.rsi
     layers:

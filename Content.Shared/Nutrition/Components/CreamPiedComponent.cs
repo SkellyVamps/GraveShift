@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Shared.DisplacementMap;
 using Content.Shared.Nutrition.EntitySystems;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
 
@@ -28,6 +30,12 @@ public sealed partial class CreamPiedComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public SpriteSpecifier? Sprite;
+
+    /// <summary>
+    /// If set, applies a displacement map to the pie sprite.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public ProtoId<DisplacementDataPrototype>? Displacement;
 }
 
 /// <summary>

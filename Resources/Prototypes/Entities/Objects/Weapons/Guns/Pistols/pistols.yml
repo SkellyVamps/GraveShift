@@ -110,6 +110,8 @@
   components:
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Guns/Pistols/viper.rsi #GoobStation Resprite
+  - type: Gun
+    selectedMode: FullAuto # Override of BaseWeaponPistol to default to full-auto
   - type: ItemSlots
     slots:
       gun_magazine:

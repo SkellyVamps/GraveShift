@@ -104,7 +104,7 @@ public sealed class CosmicConversionSystem : EntitySystem
                 _popup.PopupEntity(Loc.GetString("cult-glyph-target-chaplain"), uid, args.User);
                 args.Cancel();
             }
-            else if (uid.Comp.NegateProtection == false && HasComp<MindShieldComponent>(target))
+            else if (uid.Comp.NegateProtection == false && (CompOrNull<MindShieldStatusComponent>(target)?.IsMindshielded ?? false))
             {
                 _popup.PopupEntity(Loc.GetString("cult-glyph-target-mindshield"), uid, args.User);
                 args.Cancel();

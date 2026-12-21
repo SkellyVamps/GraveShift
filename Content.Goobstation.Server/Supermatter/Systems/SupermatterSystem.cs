@@ -6,6 +6,7 @@ using Content.Goobstation.Shared.Supermatter.Components;
 using Content.Goobstation.Shared.Supermatter.Events;
 using Content.Goobstation.Shared.Supermatter.Systems;
 using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Audio;
 using Content.Server.Chat.Systems;
@@ -471,7 +472,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         {
             var sb = new StringBuilder();
             var loc = string.Empty;
-            var alertLevel = "yellow";
+            var alertLevel = "Yellow";
 
             switch (_delamType)
             {
@@ -482,17 +483,17 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
 
                 case DelamType.Singulo:
                     loc = "supermatter-delam-overmass";
-                    alertLevel = "delta";
+                    alertLevel = "DeltaNuke";
                     break;
 
                 case DelamType.Tesla:
                     loc = "supermatter-delam-tesla";
-                    alertLevel = "delta";
+                    alertLevel = "DeltaNuke";
                     break;
 
                 case DelamType.Cascade:
                     loc = "supermatter-delam-cascade";
-                    alertLevel = "delta";
+                    alertLevel = "DeltaNuke";
                     break;
             }
 

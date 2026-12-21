@@ -21,6 +21,12 @@
   defaultWidth: 1
   maxWidth: 1.25
   # end Goobstation: port EE height/width sliders
+  defaultSoundsBySex:
+  - UnisexMoth
+  - UnisexMoth
+  - UnisexMoth
+  voices:
+  - UnisexMoth
 
 - type: speciesBaseSprites
   id: MobMothSprites

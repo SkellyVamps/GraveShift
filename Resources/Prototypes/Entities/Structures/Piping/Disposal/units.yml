@@ -130,12 +130,20 @@
   - type: StaticPrice
     price: 70
   - type: PowerSwitch
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: PowerState
+    idlePowerDraw: 5
+    workingPowerDraw: 1000
 
 - type: entity
   id: DisposalUnit
   parent: DisposalUnitBase
   name: disposal unit
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: Structures/Piping/disposal.rsi
     snapCardinals: true
@@ -165,6 +173,9 @@
   name: mailing unit
   description: A pneumatic mail delivery unit.
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: Structures/Piping/disposal.rsi
     layers:

@@ -317,7 +317,6 @@
         # - Drunk
         - SlurredSpeech
         - PressureImmunity
-        - Muted
         # - ForcedSleep
         - Pacified
         # - PsionicsDisabled

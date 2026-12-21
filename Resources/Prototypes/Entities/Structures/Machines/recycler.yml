@@ -6,6 +6,9 @@
   name: recycler
   description: A large crushing machine used to recycle small items inefficiently. There are lights on the side.
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: AmbientSound
     enabled: false
     volume: -8
@@ -54,9 +57,9 @@
     noRot: false
   - type: Sprite
     drawdepth: Doors
-    sprite: Structures/Machines/recycling.rsi
+    sprite: Structures/Machines/recycler.rsi
     layers:
-    - state: grinder-o0
+    - state: recycler-o0
       map: ["enum.RecyclerVisualLayers.Main"]
   - type: Appearance
   - type: RecyclerVisuals

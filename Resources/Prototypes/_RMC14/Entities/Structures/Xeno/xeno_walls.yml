@@ -31,9 +31,7 @@
     key: walls
   - type: ExplosionResistance
     damageCoefficient: 3.64
-  - type: Tag
-    tags:
-    - Wall
+  - type: Wall # GraveShift - official replaced the Wall tag with WallComponent
 
 - type: entity
   parent: BaseWallXeno

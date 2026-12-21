@@ -186,7 +186,7 @@ public sealed class WizardTeleportSystem : SharedWizardTeleportSystem
             return;
 
         var teleportLocation = Spawn(null, _transform.GetMapCoordinates(uid, xform));
-        EnsureComp<WizardTeleportLocationComponent>(teleportLocation).Location = warp.Location;
+        EnsureComp<WizardTeleportLocationComponent>(teleportLocation).Location = warp.Location is { } loc ? Loc.GetString(loc) : null; // GraveShift - warp locations are locale ids now
         _transform.AttachToGridOrMap(teleportLocation);
     }
 

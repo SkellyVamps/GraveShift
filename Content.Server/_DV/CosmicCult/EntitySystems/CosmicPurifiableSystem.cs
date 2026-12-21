@@ -1,5 +1,5 @@
 using Content.Goobstation.Common.Religion;
-using Content.Goobstation.Shared.Bible;
+using Content.Shared.Bible.Components;
 using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;

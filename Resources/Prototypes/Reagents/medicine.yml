@@ -240,11 +240,13 @@
   metabolisms:
     Medicine:
       effects:
+        - !type:AdjustTemperature
+          amount: 80000 # Heats you up as it metabolizes necessitating constant cooling.
         - !type:EvenHealthChange
           conditions:
           - !type:TemperatureCondition
-            # this is a little arbitrary but they gotta be pretty cold
-            max: 213.0
+            # taken from tg, must be below freezing.
+            max: 273.15
           #scaleByTemperature: # Shitmed Change # TODO SHITMED add properly for EvenHealthChange
           #  min: 100.0
           #  max: 213.0
@@ -289,7 +291,7 @@
         - !type:HealthChange
           conditions:
           - !type:TemperatureCondition
-            max: 213.0
+            max: 273.15
           scaleByTemperature: # Shitmed Change
             min: 100.0
             max: 213.0
@@ -541,9 +543,8 @@
       - !type:ModifyKnockdown
         time: 0.75
         type: Remove
-      - !type:GenericStatusEffect
-        key: Adrenaline # Guess what epinephrine is...
-        component: IgnoreSlowOnDamage
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectAdrenaline # Guess what epinephrine is...
         time: 5 # lingers less than hivemind reagent to give it a niche
       - !type:MovementSpeedModifier # Goob edit
         walkSpeedModifier: 1.1
@@ -708,7 +709,7 @@
         - !type:MetabolizerTypeCondition # Fuck you
           type: [Hydrakin]
           inverted: true
-        amount: 100000 # thermal energy, not temperature!
+        amount: 1000000 # thermal energy, not temperature!
       - !type:AdjustTemperature
         conditions:
         - !type:TemperatureCondition
@@ -716,7 +717,7 @@
         - !type:MetabolizerTypeCondition # Fuck you
           type: [Hydrakin]
           inverted: true
-        amount: -10000
+        amount: -1000000
       - !type:PopupMessage
         type: Local
         visualType: Medium
@@ -1633,11 +1634,12 @@
   metabolisms:
     Medicine:
       effects:
-      # Goob - start slown healing whit no damage limit-
+      - !type:AdjustTemperature
+        amount: 80000 # Heats you up as it metabolizes necessitating constant cooling.
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition
-          max: 213.0
+          max: 273.15
         damage:
           Brute: -3
           Burn: -3

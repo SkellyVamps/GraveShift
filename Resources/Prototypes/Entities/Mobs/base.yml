@@ -164,6 +164,14 @@
   - type: GhostOnMove
     mustBeDead: true
 
+# Used as a simple default for mob destruction
+# GraveShift: intentionally empty. The mob Destructible (Goob: ashing disabled) stays on MobDamageable so Goob's
+# species/silicon/xeno bases keep it, and every BaseMobDestructible user also inherits MobDamageable. Destructible
+# thresholds use [AlwaysPushInheritance], so repeating them here would duplicate every behavior on those mobs.
+- type: entity
+  abstract: true
+  id: BaseMobDestructible
+
 # Used for mobs that can enter combat mode and can attack.
 - type: entity
   save: false
@@ -187,8 +195,6 @@
   components:
   - type: AtmosExposed
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
   - type: TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 0
@@ -222,9 +228,6 @@
     shiveringHeatRegulation: 500
     normalBodyTemperature: 310.15
     thermalRegulationTemperatureThreshold: 2
-  - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
   - type: TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 260
@@ -294,4 +297,6 @@
   abstract: true
   components:
   - type: LowLightVision # GraveShift - official faint mob night vision (Goob NightVision is the goggles effect)
+    prioritized: false
+    relayOverlay: false # In case default value ever changes
     lightingColor: '#FFFFFF15' # Basically makes it impossible for things to be "Pitch black" but can still be dark.

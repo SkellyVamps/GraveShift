@@ -8,7 +8,7 @@ namespace Content.Shared.Stunnable;
 
 [RegisterComponent, NetworkedComponent]
 [AutoGenerateComponentState]
-[Access(typeof(SharedStunbatonSystem))]
+[Access(typeof(StunbatonSystem))]
 public sealed partial class StunbatonComponent : Component
 {
     [DataField("energyPerUse"), ViewVariables(VVAccess.ReadWrite)]

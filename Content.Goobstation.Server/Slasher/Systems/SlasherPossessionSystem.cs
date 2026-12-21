@@ -45,7 +45,7 @@ public sealed partial class SlasherPossessionSystem : EntitySystem
             return;
 
         // Check if the target has a mindshield and return early
-        if (ent.Comp.DoesMindshieldBlock && HasComp<MindShieldComponent>(args.Target))
+        if (ent.Comp.DoesMindshieldBlock && (CompOrNull<MindShieldStatusComponent>(args.Target)?.IsMindshielded ?? false))
         {
             _popup.PopupEntity(Loc.GetString("possession-fail-target-shielded"), ent.Owner, ent.Owner);
             return;

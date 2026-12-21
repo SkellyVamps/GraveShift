@@ -90,9 +90,9 @@
       whitelist:
         components:
         - NukeDisk
-    alertLevelOnActivate: delta
-    alertLevelOnDeactivate: green
-    alertLevelOnOverride: omicron # Goobstation
+    alertLevelOnActivate: DeltaNuke
+    alertLevelOnDeactivate: Green
+    alertLevelOnOverride: Omicron # Goobstation
   - type: InteractionOutline
   - type: ESForcedFacingUi # Goob
   - type: ActivatableUI
@@ -113,7 +113,7 @@
     stealGroup: NuclearBomb
   - type: WarpPoint
     follow: true
-    location: nuclear bomb
+    location: location-nuclear-bomb
   - type: FTLSmashImmune
   - type: SupermatterImmune # Goobstation
 

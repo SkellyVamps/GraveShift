@@ -7,7 +7,7 @@
   suffix: gold
   components:
   - type: Label
-    currentLabel: reagent-name-gold
+    localizedLabel: reagent-name-gold
   - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
     solution:
       maxVol: 30
@@ -21,7 +21,7 @@
   suffix: silver
   components:
   - type: Label
-    currentLabel: reagent-name-silver
+    localizedLabel: reagent-name-silver
   - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
     solution:
       maxVol: 30
@@ -35,7 +35,7 @@
   suffix: uranium
   components:
   - type: Label
-    currentLabel: reagent-name-uranium
+    localizedLabel: reagent-name-uranium
   - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
     solution:
       maxVol: 30
@@ -49,7 +49,7 @@
   suffix: tirimol
   components:
   - type: Label
-    currentLabel: reagent-name-tirimol
+    localizedLabel: reagent-name-tirimol
   - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
     solution:
       maxVol: 30
@@ -63,7 +63,7 @@
   suffix: omnizine
   components:
   - type: Label
-    currentLabel: reagent-name-omnizine
+    localizedLabel: reagent-name-omnizine
   - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
     solution:
       maxVol: 30
@@ -77,7 +77,7 @@
   suffix: syriniver
   components:
   - type: Label
-    currentLabel: reagent-name-syriniver
+    localizedLabel: reagent-name-syriniver
   - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
     solution:
       maxVol: 30
@@ -91,7 +91,7 @@
   suffix: procenyl lazide
   components:
   - type: Label
-    currentLabel: reagent-name-procenyl-lazide
+    localizedLabel: reagent-name-procenyl-lazide
   - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
     solution:
       maxVol: 30
@@ -105,7 +105,7 @@
   suffix: ebifin
   components:
   - type: Label
-    currentLabel: reagent-name-ebifin
+    localizedLabel: reagent-name-ebifin
   - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
     solution:
       maxVol: 30

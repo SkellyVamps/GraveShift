@@ -79,6 +79,7 @@ job-name-ertengineer = ERT Engineer
 job-name-ertsecurity = ERT Security
 job-name-ertmedic = ERT Medic
 job-name-ertjanitor = ERT Janitor
+job-name-tram-driver = Tram Driver
 job-name-visitor = Visitor
 # Viro
 job-name-virologist = Virologist
@@ -96,6 +97,7 @@ job-name-geneticist = Geneticist
 job-name-no-id = No ID
 job-name-prisoner = Prisoner
 job-name-roboticist = Roboticist
+job-name-sus = Sus
 job-name-syndicate = Syndicate
 job-name-unknown = Unknown
 job-name-zombie = Zombie

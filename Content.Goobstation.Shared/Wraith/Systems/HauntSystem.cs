@@ -17,6 +17,7 @@ public sealed partial class HauntSystem : EntitySystem
 {
     [Dependency] private SharedInteractionSystem _interact = default!;
     [Dependency] private StatusEffectsSystem _statusEffectsOld = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsNew = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private WraithPointsSystem _wraithPointsSystem = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
@@ -28,7 +29,7 @@ public sealed partial class HauntSystem : EntitySystem
     private EntityQuery<WraithAbsorbableComponent> _wraithAbsorbableQuery;
 
     private readonly HashSet<Entity<HumanoidAppearanceComponent>> _humanoid = new();
-    private readonly HashSet<Entity<StatusEffectsComponent>> _statusEffects = new();
+    private readonly HashSet<Entity<Content.Shared.StatusEffectNew.Components.StatusEffectContainerComponent>> _statusEffects = new();
     public override void Initialize()
     {
         base.Initialize();
@@ -113,10 +114,7 @@ public sealed partial class HauntSystem : EntitySystem
         _statusEffects.Clear();
         _lookup.GetEntitiesInRange(Transform(ent.Owner).Coordinates, 3f, _statusEffects);
         foreach (var entity in _statusEffects)
-            _statusEffectsOld.TryAddStatusEffect<FlashedComponent>(entity,
-                ent.Comp.FlashedId,
-                ent.Comp.HauntFlashDuration,
-                true);
+            _statusEffectsNew.TryUpdateStatusEffectDuration(entity, ent.Comp.FlashedId, ent.Comp.HauntFlashDuration); // Goob - new-style flash
 
         // we don't have corporeal so add it
         _statusEffectsOld.TryAddStatusEffect<CorporealComponent>(ent.Owner, ent.Comp.CorporealEffect, ent.Comp.HauntCorporealDuration, true);

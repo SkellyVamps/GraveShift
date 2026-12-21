@@ -4,7 +4,7 @@ using Content.Goobstation.Common.Religion;
 using Content.Server._DV.CosmicCult.Components;
 using Content.Server.Actions;
 using Content.Server.Atmos.Components;
-using Content.Goobstation.Shared.Bible; // Goobstation - Bible
+using Content.Shared.Bible.Components; // Goobstation - Bible
 using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;

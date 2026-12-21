@@ -25,11 +25,10 @@ public partial class SharedDiseaseSystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedFlashSystem _flash = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private StatusEffectsSystem _status = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private TileSystem _tile = default!;
     [Dependency] private MovementModStatusSystem _movemod = default!;
@@ -148,8 +147,8 @@ public partial class SharedDiseaseSystem
         if (_net.IsClient) // flashes twice if ran on both server and client
             return;
 
-        // migrate this to new status effects once flashes are
-        _status.TryAddStatusEffect<FlashedComponent>(args.Ent, _flash.FlashedKey.Id, ent.Comp.Duration * GetScale(args, ent.Comp), true);
+        // Goob - flash is a new-style status effect now
+        _statusNew.TryUpdateStatusEffectDuration(args.Ent, SharedFlashSystem.FlashedKey, ent.Comp.Duration * GetScale(args, ent.Comp));
         _movemod.TryUpdateMovementSpeedModDuration(args.Ent.Owner,  MovementModStatusSystem.FlashSlowdown, ent.Comp.Duration * GetScale(args, ent.Comp), ent.Comp.SlowTo, ent.Comp.SlowTo);
 
         if (ent.Comp.StunDuration != null)

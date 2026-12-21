@@ -553,7 +553,7 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
 
     private void OnUiReady(Entity<NanoChatCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
     {
-        _cartridge.RegisterBackgroundProgram(args.Loader, ent);
+        // Goob - official removed background programs, all installed programs receive relayed events now
         UpdateUI(ent, args.Loader);
     }
 

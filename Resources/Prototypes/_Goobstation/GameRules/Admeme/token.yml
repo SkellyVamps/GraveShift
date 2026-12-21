@@ -462,7 +462,9 @@
             components:
             - type: BoogeymanShadow
             - type: SprintDisabled
-            - type: Muted
+            - type: PermanentStatusEffects # GraveShift - Muted is a status effect now
+              statusEffects:
+              - StatusEffectPermanentMuted
             - type: MovementSpeedModifier
               baseSprintSpeed: 5.0
         postSelectionComponents:

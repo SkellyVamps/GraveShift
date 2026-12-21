@@ -76,7 +76,7 @@ public sealed partial class ConfirmableActionSystem : EntitySystem
 
         // Goobstation - Confirmable action with changed icon - Start
         if (!string.IsNullOrEmpty(comp.Popup))
-            _popup.PopupClient(Loc.GetString(comp.Popup), user, user, comp.PopupFontType);
+            _popup.PopupEntity(Loc.GetString(comp.Popup), user, user, comp.PopupFontType);
 
         _actions.SetToggled(ent.Owner, true);
         // Goobstation - Confirmable action with changed icon - End

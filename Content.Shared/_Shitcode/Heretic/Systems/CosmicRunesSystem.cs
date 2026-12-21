@@ -3,7 +3,7 @@ using Content.Goobstation.Common.BlockTeleport;
 using Content.Goobstation.Common.Grab;
 using Content.Goobstation.Common.MartialArts;
 using Content.Goobstation.Common.Religion;
-using Content.Goobstation.Shared.Bible;
+using Content.Shared.Bible.Components;
 using Content.Shared._Goobstation.Wizard.FadingTimedDespawn;
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._Shitcode.Heretic.Systems.Abilities;
@@ -63,7 +63,7 @@ public sealed class CosmicRunesSystem : EntitySystem
             return;
 
         _useDelay.TryResetDelay(args.Used, false, useDelay);
-        _audio.PlayPredicted(bible.HealSoundPath, Transform(ent).Coordinates, args.User);
+        _audio.PlayPredicted(bible.HealSound, Transform(ent).Coordinates, args.User);
         EnsureComp<FadingTimedDespawnComponent>(ent).Lifetime = 0f;
         args.Handled = true;
     }

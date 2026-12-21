@@ -22,8 +22,8 @@ public sealed partial class GasTileDangerousTemperatureOverlay : Overlay
     [Dependency] private IClyde _clyde = default!;
 
     private GasTileOverlaySystem? _gasTileOverlay;
+    private readonly SharedMapSystem _mapSys;
     private readonly SharedTransformSystem _xformSys;
-    private readonly SharedMapSystem _mapSys; // GraveShift - engine v299 removed IMapManager
     private EntityQuery<GasTileOverlayComponent> _overlayQuery;
 
     private readonly OverlayResourceCache<CachedResources> _resources = new();
@@ -37,8 +37,8 @@ public sealed partial class GasTileDangerousTemperatureOverlay : Overlay
     public GasTileDangerousTemperatureOverlay()
     {
         IoCManager.InjectDependencies(this);
-        _xformSys = _entManager.System<SharedTransformSystem>();
         _mapSys = _entManager.System<SharedMapSystem>();
+        _xformSys = _entManager.System<SharedTransformSystem>();
 
         _overlayQuery = _entManager.GetEntityQuery<GasTileOverlayComponent>();
 

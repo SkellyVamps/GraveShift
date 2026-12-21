@@ -2,6 +2,7 @@
 
 using Content.Shared.Clothing;
 using Content.Shared.Hands;
+using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Robust.Shared.Containers; // Goobstation
 
@@ -25,16 +26,17 @@ public sealed partial class HeldSpeedModifierSystem : EntitySystem
         // Goobstation
         SubscribeLocalEvent<HeldSpeedModifierComponent, ComponentStartup>(OnComponentStartup);
         SubscribeLocalEvent<HeldSpeedModifierComponent, ComponentRemove>(OnComponentRemove);
+        SubscribeLocalEvent<HeldSpeedModifierComponent, HeldRelayedEvent<RefreshWeightlessModifiersEvent>>(OnRefreshWeightlessModifiers);
     }
 
     private void OnGotEquippedHand(Entity<HeldSpeedModifierComponent> ent, ref GotEquippedHandEvent args)
     {
-        _movementSpeedModifier.RefreshMovementSpeedModifiers(args.User);
+        _movementSpeedModifier.RefreshMovementModifiers(args.User);
     }
 
     private void OnGotUnequippedHand(Entity<HeldSpeedModifierComponent> ent, ref GotUnequippedHandEvent args)
     {
-        _movementSpeedModifier.RefreshMovementSpeedModifiers(args.User);
+        _movementSpeedModifier.RefreshMovementModifiers(args.User);
     }
 
     public (float,float) GetHeldMovementSpeedModifiers(EntityUid uid, HeldSpeedModifierComponent component)
@@ -67,5 +69,11 @@ public sealed partial class HeldSpeedModifierSystem : EntitySystem
     {
         if (_container.TryGetContainingContainer((ent, null, null), out var container))
             _movementSpeedModifier.RefreshMovementSpeedModifiers(container.Owner);
+    }
+
+    private void OnRefreshWeightlessModifiers(Entity<HeldSpeedModifierComponent> ent, ref HeldRelayedEvent<RefreshWeightlessModifiersEvent> args)
+    {
+        args.Args.ModifyAcceleration(ent.Comp.WeightlessAcceleration);
+        args.Args.WeightlessModifierMod *= ent.Comp.ZeroGravityModifier;
     }
 }

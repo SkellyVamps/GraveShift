@@ -539,28 +539,7 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsSyndicateAgent ]
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 2000000
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-    - trigger:
-        !type:DamageTrigger
-        damage: 2000000
-      behaviors:
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          ShardGlassPlasma:
-            min: 1
-            max: 2
-          SheetPlasteel1:
-            min: 1
-            max: 2
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ] #Goob Content End
+  - type: Godmode # GraveShift - Destructible thresholds now inherit, so the parent's 530 would apply; Godmode keeps it indestructible
 
 - type: entity
   parent: WindoorUranium

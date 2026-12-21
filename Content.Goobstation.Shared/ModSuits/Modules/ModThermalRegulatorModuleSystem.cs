@@ -21,13 +21,13 @@ public sealed partial class ModThermalRegulatorModuleSystem : EntitySystem
                 || !TryComp<TemperatureComponent>(wearer, out var temperature))
                 continue;
 
-            var difference = regulator.TargetTemperature - temperature.CurrentTemperature;
+            var difference = regulator.TargetTemperature - temperature.Temperature;
             if (MathF.Abs(difference) < 0.01f)
                 continue;
 
             var step = MathF.Sign(difference) * MathF.Min(MathF.Abs(difference), regulator.Rate * frameTime);
-            var heat = step * _temperature.GetHeatCapacity(wearer, temperature);
-            _temperature.ChangeHeat(wearer, heat, true, temperature);
+            var heat = step * temperature.HeatCapacity;
+            _temperature.ChangeHeat((wearer, temperature), heat, true);
         }
     }
 }

@@ -123,7 +123,7 @@ public abstract class SharedSpellsSystem : EntitySystem
     [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect
     [Dependency] private   readonly InventorySystem _inventory = default!;
     [Dependency] private   readonly SharedJitteringSystem _jitter = default!;
-    [Dependency] private   readonly SharedStutteringSystem _stutter = default!;
+    [Dependency] private   readonly StutteringSystem _stutter = default!;
     [Dependency] private   readonly SharedMagicSystem _magic = default!;
     [Dependency] private   readonly SharedPopupSystem _popup = default!;
     [Dependency] private   readonly SharedGunSystem _gunSystem = default!;
@@ -275,7 +275,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         if (!targetWizard)
             MakeMime(ev.Target);
         else
-            _statusEffects.TryAddStatusEffect<MutedComponent>(ev.Target, "Muted", ev.WizardMuteDuration, true, status);
+            _statusNew.TryUpdateStatusEffectDuration(ev.Target, MutedStatusEffectSystem.Muted, ev.WizardMuteDuration); // GraveShift - official muted status effect
 
         ev.Handled = true;
     }

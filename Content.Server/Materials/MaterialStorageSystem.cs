@@ -2,6 +2,7 @@
 
 using System.Linq;
 using Content.Server.Administration.Logs;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Materials;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
@@ -125,7 +126,7 @@ public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
         _audio.PlayPvs(storage.InsertingSound, receiver);
         if (user != receiver) // Goobstation - add check to make sure automation doesnt spam popups
             _popup.PopupEntity(Loc.GetString("machine-insert-item",
-                    ("user", user),
+                    ("user", Identity.Entity(user, EntityManager)),
                     ("machine", receiver),
                     ("item", toInsert)),
                 receiver);

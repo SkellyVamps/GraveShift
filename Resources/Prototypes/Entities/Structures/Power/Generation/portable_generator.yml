@@ -137,6 +137,9 @@
   id: PortableGeneratorPacman
   suffix: Plasma, 30 kW
   components:
+    - type: Damageable # GraveShift - official base no longer provides Damageable
+      damageContainer: StructuralInorganic
+      damageModifierSet: StructuralMetallic
     - type: Sprite
       layers:
         - state: portgen0
@@ -198,6 +201,9 @@
   id: PortableGeneratorSuperPacman
   suffix: Uranium, 50 kW
   components:
+    - type: Damageable # GraveShift - official base no longer provides Damageable
+      damageContainer: StructuralInorganic
+      damageModifierSet: StructuralMetallic
     - type: Sprite
       layers:
         - state: portgen1
@@ -255,6 +261,9 @@
     Rated ages 3 and up.
   suffix: Welding Fuel, 8 kW
   components:
+    - type: Damageable # GraveShift - official base no longer provides Damageable
+      damageContainer: StructuralInorganic
+      damageModifierSet: StructuralMetallic
     - type: ESVerbAnchorable # Goob
     - type: AmbientSound
       range: 4

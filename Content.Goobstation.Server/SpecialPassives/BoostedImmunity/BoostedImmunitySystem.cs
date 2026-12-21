@@ -15,6 +15,7 @@ public sealed partial class BoostedImmunitySystem : SharedBoostedImmunitySystem
     [Dependency] private IPrototypeManager _protoManager = default!;
     [Dependency] private BodySystem _body = default!;
     [Dependency] private SharedDiseaseSystem _disease = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!; // GraveShift
 
     private EntityQuery<XenomorphInfectionComponent> _xenoInfectQuery;
 
@@ -33,7 +34,12 @@ public sealed partial class BoostedImmunitySystem : SharedBoostedImmunitySystem
             return;
 
         EntityManager.RemoveComponents(ent, disabilityList.Components);
+
+        // GraveShift - the muted trait is a status effect now, not a Muted component
+        _statusEffects.TryRemoveStatusEffect(ent, MutedTraitEffect);
     }
+
+    private static readonly EntProtoId MutedTraitEffect = "TraitStatusEffectMuted"; // GraveShift
 
     protected override void RemoveAlienEmbryo(Entity<BoostedImmunityComponent> ent)
     {

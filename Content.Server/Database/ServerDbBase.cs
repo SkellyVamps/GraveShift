@@ -25,6 +25,7 @@ using Microsoft.EntityFrameworkCore;
 using Robust.Shared.Enums;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
+using Content.Shared.Chat.Prototypes; // voice
 using Robust.Shared.Utility;
 
 namespace Content.Server.Database
@@ -264,6 +265,11 @@ namespace Content.Server.Database
 
             var barkVoice = profile.BarkVoice ?? SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks
 
+            // No stored voice: default by sex, EnsureValid swaps it for the species default if the species can't use it.
+            var voice = profile.Voice is { } storedVoice
+                ? new ProtoId<EmoteSoundsPrototype>(storedVoice)
+                : sex == Sex.Female ? "FemaleHuman" : HumanoidCharacterProfile.DefaultVoice;
+
             return new HumanoidCharacterProfile(
                 profile.CharacterName,
                 profile.FlavorText,
@@ -272,6 +278,7 @@ namespace Content.Server.Database
                 profile.Width, // Goobstation: port EE height/width sliders
                 profile.Age,
                 sex,
+                voice,
                 gender,
                 new HumanoidCharacterAppearance
                 (
@@ -311,6 +318,7 @@ namespace Content.Server.Database
             profile.Width = humanoid.Width; // Goobstation: port EE height/width sliders
             profile.Age = humanoid.Age;
             profile.Sex = humanoid.Sex.ToString();
+            profile.Voice = humanoid.Voice.ToString();
             profile.Gender = humanoid.Gender.ToString();
             profile.HairName = appearance.HairStyleId;
             profile.HairColor = appearance.HairColor.ToHex();

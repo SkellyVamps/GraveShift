@@ -66,11 +66,11 @@ public sealed class HydrakinSystem : EntitySystem
         // Because this doesn't make any real physical sense, we have to do the math backwards to see how many joules
         // we need to take out to get to the new temperature.
 
-        var dT = -(ent.Comp.CoolOffCoefficient * temperatureComponent.CurrentTemperature);
-        var C_h = _temp.GetHeatCapacity(ent);
+        var dT = -(ent.Comp.CoolOffCoefficient * temperatureComponent.Temperature);
+        var C_h = temperatureComponent.HeatCapacity;
         var Q = C_h * dT;
 
-        _temp.ChangeHeat(ent, Q, true);
+        _temp.ChangeHeat((ent.Owner, temperatureComponent), Q, true);
 
         args.Handled = true;
     }

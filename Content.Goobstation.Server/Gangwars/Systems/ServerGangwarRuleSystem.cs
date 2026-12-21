@@ -2,7 +2,7 @@ using Content.Goobstation.Server.Antag;
 using Content.Goobstation.Shared.Gangwars.Components;
 using Content.Goobstation.Shared.Gangwars.Events;
 using Content.Server._DV.CartridgeLoader.Cartridges;
-using Content.Server.CartridgeLoader;
+using Content.Shared.CartridgeLoader;
 using Content.Server.GameTicking.Rules;
 using Content.Shared.Access.Components;
 using Content.Shared.PDA;

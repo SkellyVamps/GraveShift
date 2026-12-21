@@ -164,7 +164,9 @@
   id: voice
   clauseWeight: 20
   addedComponents:
-  - type: Muted
+  - type: PermanentStatusEffects # GraveShift - Muted is a status effect now
+    statusEffects:
+    - StatusEffectPermanentMuted
 
 - type: clause
   id: aleg

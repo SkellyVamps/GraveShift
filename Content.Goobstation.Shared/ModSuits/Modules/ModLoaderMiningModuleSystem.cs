@@ -83,7 +83,7 @@ public sealed partial class ModLoaderMiningModuleSystem : EntitySystem
     private void OnAshShutdown(Entity<ModAshCoatComponent> ent, ref ComponentShutdown args)
     {
         if (!TerminatingOrDeleted(ent) && ent.Comp.Layers >= ent.Comp.MaxLayers)
-            _movementSpeed.RefreshMovementSpeedModifiers(ent);
+            _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
     }
 
     private void UpdateAsh(float frameTime)
@@ -167,7 +167,7 @@ public sealed partial class ModLoaderMiningModuleSystem : EntitySystem
 
         var max = ent.Comp.MaxLayers;
         if (layers == max || old == max)
-            _movementSpeed.RefreshMovementSpeedModifiers(ent);
+            _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
 
         if (layers == max)
         {

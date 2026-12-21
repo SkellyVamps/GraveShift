@@ -3,7 +3,7 @@
 - type: entity
   name: contraband detector
   description: Walk in with confidence, walk out with security chasing you.
-  parent: BaseMachinePowered
+  parent: [ BaseMachinePowered, BaseMachineDestructible ] # GraveShift - official split machine damage into a separate base
   id: ContrabandDetector
   placement:
     mode: SnapgridCenter
@@ -78,7 +78,7 @@
         type: WiresBoundUserInterface
 
 - type: entity
-  parent: ContrabandDetector
+  parent: [ ContrabandDetector, BaseMachineDestructible ] # GraveShift - official split machine damage into a separate base
   id: ContrabandDetectorSecure
   suffix: Secure
   components:

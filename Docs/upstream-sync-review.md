@@ -435,3 +435,49 @@ You asked for a review of all earlier merge work. Two checks were run across eve
 - Dead chat: one switch, official's setting, which Goob's command also flips.
 - Cosmic cult effigies: their own beacon tags (applied).
 - Small official additions: already present in Goob, so nothing was added.
+
+### Month 15: official through 2026-07-31 (75b83a3eb4)
+
+426 official commits. Conflicts in 421 files were resolved file by file; the solution builds with 0 errors and the YAML linter is clean.
+
+**Came over (highlights):** the station teleporter network (#32134), the machine damage rework (machines get their own destructible bases), the Injurable/damage split, the Bible system moved to shared code, low-light vision for mobs, the crate and cargo reorganisation (#42712: emergency EVA crate, janitorial and space tabs), the Wall component replacing the Wall tag (#45008), muting as a status effect, speech sounds on actions, coin tossing, new name datasets, the recycler/industrial grinder resprite, and assorted balance and bug fixes that Goob never touched.
+
+**Kept Goob's instead (official left out):**
+- **Vehicles:** official's new vehicle system (keys, vehicle-driven mechs, new wheelchair and janicart) conflicts with Goob's mechs and vehicles. Left out; Goob's mech code was restored.
+- **Uplink catalogue split:** official only split the catalogue into several files (137 duplicate listings, nothing new), so Goob's single catalogue stays.
+- **Body system (Nubody):** organ relations, detachable organs, official changeling metabolism, the Hivarol toxin that only works on official's changeling, and the related tests were left out.
+- **Gateway:** official turned the gateway into a station teleporter. Goob's expedition gateway (used by Lavaland) keeps the `Gateway` id; official's version is kept as `GatewayStationTeleporter`.
+- **Guardian deck** listing, which needs the Guardian port on the follow-up list.
+- **Smart corgi:** official removed it (and its inventory and polymorph); it goes, including Goob's CorgiJuice reagent.
+- Goob values kept where both changed the same thing, as in earlier months: popups' timing, suicide damage type, cloning, head-rev mindshield, bag of holding and launcher sizes, spear, fire axe, bolas, rusted walls, atmos fire suit, wizard rod, xenoartifact cooldown, gyroscope and thruster durability, Marathon and Snowball player counts, the Goob map pool.
+
+**Fixes made so July works with Goob:**
+- About 70 Goob entities lost their damage container when official moved damage into the new machine bases; each was given the matching destructible base or its own `Damageable`, so nothing became indestructible. The four that remain indestructible match official.
+- Goob armour that used the old hooded-coat base keeps a non-edible copy of it; official's coats moved to an edible jacket base.
+- Goob's 64 walls and wall checks (wall stains, revenant shockwave, heretic rust, aristocrat, experimental teleporter) now use the Wall component.
+- Goob warp points (supermatter, bingle pit, leviathan, star gazer, blob core, cosmic cult) got locale text, because official made warp names locale IDs.
+- Goob prototypes using renamed crates, coin sprites, death-commando names and the moved recycler sprite were updated.
+- Goob objectives that set no target filters work again (empty condition list, as before).
+- Official's new screech effect took the `EffectScreech` id; the Shadowling's is now `EffectScreechShadowling`.
+- 40 pairs of heating/cooling coefficients became official's single `coefficient` (the better of the two values kept).
+- The Goob bark voice picker and official's voice picker had the same label key; the bark one is now "Bark voice".
+- The resin from Goob's atmos resin got the smoothing key official now requires; lightning effects got the fixture shape the engine requires.
+- **Syringes:** Goob's base syringe still used the old solution format, so official's prefilled syringes (bicaridine, saline, ephedrine and the rest) injected nothing. It now uses official's injector solution, and Goob's 10 prefilled syringes (pax, poisons, painkillers, heroin, microplastics) were converted to match. The cancer mouse's uranium was moved back into the mouse's food solution.
+- **Labels:** official made item labels locale keys. Goob's pre-labelled items got keys in `_GraveShift/labels.ftl`.
+- **Destruction thresholds:** official made a child's thresholds add to its parent's. Where that doubled Goob's wrecks or drops, the shared part now sits on the parent and the child adds only its own: gas canisters (one wreck each), the laughter and slaughter demon vials, the gunbot (diamond drop moved off the base so the nukebot keeps its own), and the indestructible syndicate windoor (now Godmode).
+- The basic security helmet's alt version, Goob's M90GL carbine sprite, the resin membrane's window base and the DeltaV emergency boxes (items official removed) were fixed after the July renames.
+- Two more Goob maps place "do not map" items (Serpentcrest and the nukie planet, a weh auto-injector) and were added to the map-test whitelist with the others you chose to keep. Official's Sushi map places a removed Goob plushie, which now maps to nothing.
+- When a Goob temporary mind is deleted, bodies that still remember it as their last mind forget it (it crashed the server otherwise).
+- The station-records search no longer builds strings in a way the client sandbox forbids.
+- Official now sets an entity's heat capacity from its mass when it spawns. Spider webs and Lavaland's pale moss got that value written into their prototypes, and four Goob blob tiles were marked as not map-saveable (like the blob core), so the map-save test passes.
+- The admin satchel got official's Colossal item size, to match the larger items it can now hold.
+- **Tests adapted to Goob:** the stun baton test now checks Goob's baton (stamina per hit times its light-attack multiplier, two charges per hit, delayed knockdown) and gives the test grid gravity, because official now refuses knockdowns while weightless. Official's rigged-baton test deleted the baton before injecting it and passed only because the plasma poisoned the bystander. It now injects the baton.
+
+**Notes from the merge (no action needed unless you want a change):**
+- Mobs with their own destruction thresholds now also inherit the mob base's 400-blunt gib threshold.
+- Secure crates now break at 50 damage instead of 75; vials take 3 blunt when they land.
+- Cryoxadone now works below 273 K (was 213 K) and warms the patient; Goob's extra cryo effects stay at 213 K.
+- Winter boots: Goob's cold buff kept as `coefficient: 0.4`, which also slows heat transfer.
+- Admin satchel took official's larger size.
+- The profile voice picker from official has no effect in game yet; Goob's emote sounds still come by sex.
+- Ash trees also drop a log, and ashwood ore boxes break at 100 into planks; official has similar doubled drops of its own.

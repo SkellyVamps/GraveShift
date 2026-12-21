@@ -29,6 +29,7 @@ public sealed partial class ShadowlingIcyVeinsSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private Content.Server.Temperature.Systems.TemperatureSystem _temperature = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -62,8 +63,8 @@ public sealed partial class ShadowlingIcyVeinsSystem : EntitySystem
 
                 if (target.Timer <= 0)
                 {
-                    temp.CurrentTemperature -= target.DecreaseTempByValue;
-                    if (temp.CurrentTemperature <= target.MinTargetTemperature)
+                    _temperature.ForceChangeTemperature(uid, temp.Temperature - target.DecreaseTempByValue, temp); // Goob - Temperature is access-restricted now
+                    if (temp.Temperature <= target.MinTargetTemperature)
                         RemComp<IcyVeinsTargetComponent>(uid);
 
                     target.Timer = target.TimeUntilNextDecrease;

@@ -70,7 +70,7 @@ public sealed class CosmicCultObjectiveSystem : EntitySystem
         }
         else
         {
-            description = Loc.GetString("objective-condition-effigy", ("location", warp.Location));
+            description = Loc.GetString("objective-condition-effigy", ("location", Loc.GetString(warp.Location.Value))); // GraveShift - warp locations are locale ids now
         }
         _metaData.SetEntityDescription(uid, description, args.Meta);
     }

@@ -165,7 +165,7 @@
         - id: ClothingNeckAutismPin
     # Rare Group
     - !type:GroupSelector
-      weight: 2
+      weight: 15
       children:
       - id: Skub # Goobstation Start
       - id: PonderingOrb

@@ -6,7 +6,7 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-tramadol
+    localizedLabel: reagent-name-tramadol
   - type: Solution # GraveShift - converted from the old format
     solution:
       maxVol: 30
@@ -20,7 +20,7 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-oxycodone
+    localizedLabel: reagent-name-oxycodone
   - type: Solution # GraveShift - converted from the old format
     solution:
       maxVol: 30
@@ -34,7 +34,7 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-ibuprofen
+    localizedLabel: reagent-name-ibuprofen
   - type: Solution # GraveShift - converted from the old format
     solution:
       maxVol: 30

@@ -169,7 +169,7 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-heartbreakertoxin
+    localizedLabel: reagent-name-heartbreaker-toxin
   - type: Solution # GraveShift - converted from the old format
     solution:
       maxVol: 30
@@ -183,7 +183,7 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-mindbreakertoxin
+    localizedLabel: reagent-name-mindbreaker-toxin
   - type: Solution # GraveShift - converted from the old format
     solution:
       maxVol: 30
@@ -197,7 +197,7 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-impedrezene
+    localizedLabel: reagent-name-impedrezene
   - type: Solution # GraveShift - converted from the old format
     solution:
       maxVol: 30
@@ -211,7 +211,7 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-lexorin
+    localizedLabel: reagent-name-lexorin
   - type: Solution # GraveShift - converted from the old format
     solution:
       maxVol: 30
@@ -226,7 +226,7 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-spacedrugs
+    localizedLabel: reagent-name-space-drugs
   - type: Solution # GraveShift - converted from the old format
     solution:
       maxVol: 30
@@ -240,7 +240,7 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-lipolicide
+    localizedLabel: reagent-name-lipolicide
   - type: Solution # GraveShift - converted from the old format
     solution:
       maxVol: 30

@@ -2,6 +2,7 @@
 
 using System.IO;
 using System.Linq;
+using Content.Shared.Chat.Prototypes; // GraveShift - voice selection
 using System.Numerics;
 using Content.Client.Humanoid;
 using Content.Client.Lobby.UI.Loadouts;
@@ -98,6 +99,7 @@ namespace Content.Client.Lobby.UI
         public HumanoidCharacterProfile? Profile;
 
         private List<SpeciesPrototype> _species = new();
+        private List<EmoteSoundsPrototype> _voices = new();
 
         private List<(string, RequirementsSelector)> _jobPriorities = new();
 
@@ -180,8 +182,8 @@ namespace Content.Client.Lobby.UI
 
             NameEdit.OnTextChanged += args => { SetName(args.Text); };
             NameEdit.IsValid = args => args.Length <= _maxNameLength;
-            NameRandomize.OnPressed += args => RandomizeName();
-            RandomizeEverythingButton.OnPressed += args => { RandomizeEverything(); };
+            NameRandomize.OnPressed += args => RandomizeName(); // Goob - keep the name randomize button
+            RandomizeUnlockedButton.OnPressed += args => { RandomizeProfile(); };
             WarningLabel.SetMarkup($"[color=red]{Loc.GetString("humanoid-profile-editor-naming-rules-warning")}[/color]");
 
             #endregion Name
@@ -200,6 +202,16 @@ namespace Content.Client.Lobby.UI
             };
 
             #endregion Sex
+
+            #region Voice
+
+            VoiceButton.OnItemSelected += args =>
+            {
+                VoiceButton.SelectId(args.Id);
+                SetVoice(_voices[args.Id]);
+            };
+
+            #endregion
 
             #region Age
 
@@ -847,6 +859,7 @@ namespace Content.Client.Lobby.UI
             UpdateNameEdit();
             UpdateFlavorTextEdit();
             UpdateSexControls();
+            UpdateVoiceControls();
             UpdateGenderControls();
             UpdateSkinColor();
             UpdateSpawnPriorityControls();
@@ -1269,9 +1282,48 @@ namespace Content.Client.Lobby.UI
                     break;
             }
 
+            // this does the same as above but for voice
+            if (_prototypeManager.TryIndex(Profile?.Species, out var prototype))
+                SetVoice(prototype.DefaultSoundsBySex[(int)newSex]);
+
             UpdateGenderControls();
+            UpdateVoiceControls();
             Markings.SetSex(newSex);
             ReloadPreview();
+        }
+
+        private void SetVoice(ProtoId<EmoteSoundsPrototype> newVoice)
+        {
+            Profile = Profile?.WithVoice(newVoice);
+            SetDirty();
+        }
+
+        private void UpdateVoiceControls()
+        {
+            if (Profile == null)
+                return;
+
+            VoiceButton.Clear();
+            _voices.Clear();
+
+            var speciesPrototype = _prototypeManager.Index(Profile.Species);
+            var availableVoices = speciesPrototype.Voices;
+
+            _voices.AddRange(availableVoices.Select(protoId => _prototypeManager.Index(protoId)));
+
+            if (_voices.All(proto => Profile?.Voice != proto.ID))
+                SetVoice(speciesPrototype.DefaultSoundsBySex[(int)Profile.Sex]);
+
+            for (var i = 0; i < availableVoices.Count; i++)
+            {
+                var name = Loc.GetString(_voices[i].VoiceSelectorName);
+                VoiceButton.AddItem(name, i);
+
+                if (Profile?.Voice.Equals(_voices[i].ID) == true)
+                {
+                    VoiceButton.SelectId(i);
+                }
+            }
         }
 
         private void SetGender(Gender newGender)
@@ -1293,6 +1345,7 @@ namespace Content.Client.Lobby.UI
             // In case there's species restrictions for loadouts
             RefreshLoadouts();
             UpdateSexControls(); // update sex for new species
+            UpdateVoiceControls();
             UpdateSpeciesGuidebookIcon();
             ReloadPreview();
             UpdateBarkVoice(); // Goob Station - Barks
@@ -1728,9 +1781,14 @@ namespace Content.Client.Lobby.UI
             SpriteView.OverrideDirection = (Direction) ((int) direction % 4 * 2);
         }
 
-        private void RandomizeEverything()
+        /// <summary>
+        /// Randomize values selectively while respecting locked values.
+        /// </summary>
+        private void RandomizeProfile()
         {
-            Profile = HumanoidCharacterProfile.Random();
+            Profile = Profile == null
+                ? HumanoidCharacterProfile.Random()
+                : HumanoidCharacterProfile.Random(RandomizeLockButton.RandomizeCfg, Profile!);
             SetProfile(Profile, CharacterSlot);
             SetDirty();
         }

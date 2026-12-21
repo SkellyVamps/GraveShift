@@ -68,8 +68,6 @@ public sealed partial class GunSystem : SharedGunSystem
 
     // Trauma - moved Shoot, targeting, ShootOrThrow, LinearSpread and GetRecoilAngle to SharedGunSystem.Trauma.cs
 
-    protected override void Popup(string message, EntityUid? uid, EntityUid? user) { }
-
     protected override void CreateEffect(EntityUid gunUid, MuzzleFlashEvent message, EntityUid? user = null)
     {
         var filter = Filter.Pvs(gunUid, entityManager: EntityManager);

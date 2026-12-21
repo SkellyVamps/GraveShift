@@ -32,7 +32,7 @@ public sealed partial class MovementModStatusSystem : EntitySystem
 
     [Dependency] private MovementSpeedModifierSystem _movementSpeedModifier = default!;
     [Dependency] private StatusEffectsSystem _status = default!;
-    [Dependency] private SharedStutteringSystem _stutter = default!; // goob edit
+    [Dependency] private StutteringSystem _stutter = default!; // goob edit
     [Dependency] private SharedJitteringSystem _jitter = default!; // goob edit
 
     public override void Initialize()

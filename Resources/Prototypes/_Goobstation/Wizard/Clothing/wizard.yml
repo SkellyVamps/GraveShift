@@ -91,8 +91,7 @@
   - type: FireProtection
     reduction: 1
   - type: TemperatureProtection
-    heatingCoefficient: 0.1
-    coolingCoefficient: 0.1
+    coefficient: 0.1
   - type: ModifyDelayedKnockdown
     delayDelta: 3
     knockdownTimeDelta: -3

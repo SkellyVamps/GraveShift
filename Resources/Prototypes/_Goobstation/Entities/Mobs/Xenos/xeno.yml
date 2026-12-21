@@ -466,7 +466,6 @@
       components:
       - MobState
       - Door
-      tags:
       - Wall
   - type: CombatPower # Goobstation
     factor: 5 # times more dangerous than a crew-member

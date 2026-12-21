@@ -27,8 +27,12 @@ public sealed partial class VoiceMaskNameChangeWindow
 
     public void ReloadJobIcons()
     {
+        // AllowSelection was replaced upstream by job icon groups: an icon is selectable if it is in any group.
+        var selectable = _protoManager.EnumeratePrototypes<JobIconGroupPrototype>()
+            .SelectMany(group => group.Icons)
+            .ToHashSet();
         var icons = _protoManager.EnumeratePrototypes<JobIconPrototype>()
-            .Where(icon => icon.AllowSelection)
+            .Where(icon => selectable.Contains(icon.ID))
             .ToList();
 
         icons.Sort((x, y) => string.Compare(x.LocalizedJobName, y.LocalizedJobName, StringComparison.CurrentCulture));

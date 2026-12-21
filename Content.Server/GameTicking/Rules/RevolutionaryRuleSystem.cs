@@ -13,13 +13,15 @@ using Content.Server.RoundEnd;
 using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Systems;
 using Content.Server.Speech.EntitySystems;
-using Content.Server.Speech.Components;
+using Content.Shared.Speech.EntitySystems;
+using Content.Shared.Speech.Components;
 using Content.Shared.Database;
 using Content.Shared.Flash;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Mind.Components;
+using Content.Shared.Mindshield;
 using Content.Shared.Mindshield.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -71,6 +73,8 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
     [Dependency] private readonly StationSystem _stationSystem = default!;
     [Dependency] private readonly SharedRevolutionarySystem _revolutionarySystem = default!;
     [Dependency] private readonly ChatSystem _chatSystem = default!;
+    [Dependency] private readonly MindShieldSystem _mindShield = default!; // Goob
+    [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsNew = default!; // Goob
 
     //Used in OnPostFlash, no reference to the rule component is available
     public readonly ProtoId<NpcFactionPrototype> RevolutionaryNpcFaction = "Revolutionary";
@@ -116,9 +120,11 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
                     component.HasRevAnnouncementPlayed = true;
                 }
 
-                foreach (var ms in EntityQuery<MindShieldComponent, MobStateComponent>())
+                foreach (var ms in EntityQuery<MindShieldStatusComponent, MobStateComponent>()) // Goob - mindshield lives on the implant now, use the status
                 {
                     var entity = ms.Item1.Owner;
+                    if (!ms.Item1.IsMindshielded)
+                        continue;
 
                     // assign eotrs
                     if (HasComp<RevolutionEnemyComponent>(entity)
@@ -193,7 +199,7 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
             return;
         // Goobstation - Something something check for 30 conditions of mute or otherwise speech impeding shit that makes book pointless
         if ((HasComp<MumbleAccentComponent>(ev.User) // Muzzles to bypass speech is bad
-            || HasComp<MutedComponent>(ev.User)) && !revconv.BypassMuted) // No speech = No convert but still convert if BYPASS
+            || _statusEffectsNew.HasEffectComp<MutedStatusEffectComponent>(ev.User)) && !revconv.BypassMuted) // No speech = No convert but still convert if BYPASS
             return;
         // Goob edit END (for now) of course for now you dumbass
 
@@ -211,7 +217,7 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
 
         if (convEv.Blocked || // Goob
             HasComp<RevolutionaryComponent>(ev.Target) ||
-            HasComp<MindShieldComponent>(ev.Target) ||
+            IsMindshielded(ev.Target) || // Goob - mindshield status instead of component
             !HasComp<HumanoidAppearanceComponent>(ev.Target) &&
             !alwaysConvertible ||
             !_mobState.IsAlive(ev.Target) ||
@@ -443,4 +449,11 @@ public sealed class RevolutionaryRuleSystem : GameRuleSystem<RevolutionaryRuleCo
         // revs lost and heads died
         "rev-stalemate"
     };
+
+    // Goob
+    private bool IsMindshielded(EntityUid uid)
+    {
+        _mindShield.GetMindshieldStatus(uid, out var isMindshielded, out _);
+        return isMindshielded;
+    }
 }

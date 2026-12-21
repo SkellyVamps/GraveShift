@@ -88,7 +88,7 @@ public sealed class CosmicEffigySystem : EntitySystem
         if (xform.MapID != targetXform.MapID || (_transform.GetWorldPosition(xform) - _transform.GetWorldPosition(targetXform)).LengthSquared() > 15 * 15)
         {
             if (TryComp<WarpPointComponent>(obj.EffigyTarget, out var warp) && warp.Location is not null)
-                _popup.PopupEntity(Loc.GetString("ghost-role-colossus-effigy-error-location", ("LOCATION", warp.Location)), ent, ent);
+                _popup.PopupEntity(Loc.GetString("ghost-role-colossus-effigy-error-location", ("LOCATION", Loc.GetString(warp.Location.Value))), ent, ent); // GraveShift - warp locations are locale ids now
             return false;
         }
 

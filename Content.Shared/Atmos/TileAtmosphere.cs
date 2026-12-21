@@ -11,7 +11,7 @@ namespace Content.Shared.Atmos;
 /// Use the public APIs in <see cref="SharedAtmosphereSystem"/> instead.
 /// </summary>
 [Access(typeof(SharedAtmosphereSystem), typeof(SharedGasTileOverlaySystem), typeof(SharedAtmosDebugOverlaySystem))]
-[DataDefinition] // Goobstation
+[DataDefinition]
 public sealed partial class TileAtmosphere : IGasMixtureHolder
 {
     /// <summary>

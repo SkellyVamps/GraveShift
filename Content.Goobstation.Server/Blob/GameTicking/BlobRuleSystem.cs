@@ -6,6 +6,7 @@ using Content.Goobstation.Common.Blob;
 using Content.Goobstation.Server.Blob.Components;
 using Content.Goobstation.Shared.Blob.Components;
 using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Antag;
 using Content.Server.Audio;
 using Content.Server.Chat.Managers;
@@ -115,8 +116,8 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
         return true;
     }
 
-    private const string StationAlertCritical = "delta";
-    private const string StationAlertDetected = "red";
+    private const string StationAlertCritical = "DeltaNuke";
+    private const string StationAlertDetected = "Red";
 
     private void CheckChangeStage(
         Entity<StationBlobConfigComponent?> stationUid,
@@ -139,7 +140,7 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
                     blobRuleComp.DetectedAudio,
                     Color.Red);
 
-                _alertLevelSystem.SetLevel(stationUid, StationAlertDetected, true, true, true, true);
+                _alertLevelSystem.SetLevel(stationUid.Owner, StationAlertDetected, true, true, true, true);
 
                 RaiseLocalEvent(stationUid,
                     new BlobChangeLevelEvent
@@ -173,7 +174,7 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
                 if (blobRuleComp.CriticalAudio != null)
                     _globalSound.DispatchEventMusic(Filter.Broadcast(), blobRuleComp.CriticalAudio, StationEventMusicType.Blob, AudioParams.Default.WithVolume(-2f));
 
-                _alertLevelSystem.SetLevel(stationUid, StationAlertCritical, true, true, true, true);
+                _alertLevelSystem.SetLevel(stationUid.Owner, StationAlertCritical, true, true, true, true);
 
                 RaiseLocalEvent(stationUid,
                     new BlobChangeLevelEvent

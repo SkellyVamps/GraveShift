@@ -51,6 +51,7 @@
     reoccurrenceDelay: 30
     earliestStart: 20 # Goobstation
     duration: 1
+    occursDuringRoundEnd: false
     maxOccurrences: 1
     eventType: FriendlySpawn # Goobstation
   # Goobstation

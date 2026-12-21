@@ -14,8 +14,8 @@ namespace Content.Shared.Holosign;
 
 public sealed partial class HolosignSystem : EntitySystem
 {
-    [Dependency] private PowerCellSystem _powerCell = default!;
     [Dependency] private INetManager _net = default!;
+    [Dependency] private PowerCellSystem _powerCell = default!;
 
     // Goobstation start
     [Dependency] private readonly SharedTransformSystem _transform = default!;
@@ -88,8 +88,8 @@ public sealed partial class HolosignSystem : EntitySystem
 
         if (ent.Comp.PredictedSpawn || _net.IsServer)
         {
-            var holosign = PredictedSpawnAtPosition(ent.Comp.SignProto, args.ClickLocation);
-            Transform(holosign).LocalRotation = Angle.Zero;
+            // TODO: make a proxy for this method.
+            EntityManager.PredictedSpawnAtPosition(ent.Comp.SignProto, args.ClickLocation, Angle.Zero);
         }
 
         args.Handled = true;

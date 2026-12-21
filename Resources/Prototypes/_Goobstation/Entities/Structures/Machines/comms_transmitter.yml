@@ -4,6 +4,9 @@
   name: telecommunication transmitter
   description: When powered, it allows telecomunication servers to expand their signal.
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: _Goobstation/Structures/Machines/comms_transmitter.rsi
     snapCardinals: true

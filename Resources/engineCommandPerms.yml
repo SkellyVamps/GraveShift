@@ -155,4 +155,5 @@
 
 - Commands:
   - "|"
+  - loglevel
   - oldhelp

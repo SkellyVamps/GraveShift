@@ -19,9 +19,7 @@
       Heat:
         collection:
           MetalLaserImpact
-  - type: Tag
-    tags:
-      - Wall
+  - type: Wall # GraveShift - official replaced the Wall tag with WallComponent
   - type: MeleeSound
     soundGroups:
       Brute:

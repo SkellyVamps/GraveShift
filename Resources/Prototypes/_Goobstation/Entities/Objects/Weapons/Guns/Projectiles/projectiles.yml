@@ -557,9 +557,7 @@
         Piercing: 40
   - type: EntityEffectOnProjectileHit
     effects:
-    - !type:GenericStatusEffect
-      key: Muted
-      component: Muted
-      type: Add
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectMuted
+      type: Update
       time: 20
-      refresh: true

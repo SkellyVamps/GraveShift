@@ -31,7 +31,7 @@ public sealed partial class HealthChangeEntityEffectSystem : EntityEffectSystem<
             if (!TryComp<TemperatureComponent>(entity, out var temp))
                 return; // condition stays the same so this is actually a good return in loop
 
-            damageSpec *= scaleTemp.GetEfficiencyMultiplier(temp.CurrentTemperature, args.Scale, false);
+            damageSpec *= scaleTemp.GetEfficiencyMultiplier(temp.Temperature, args.Scale, false);
         }
         // </Woundmed>
 
@@ -55,6 +55,9 @@ public sealed partial class HealthChange : EntityEffectBase<HealthChange>
     [DataField(required: true)]
     public DamageSpecifier Damage = default!;
 
+    /// <summary>
+    /// Should this effect ignore damage resistances?
+    /// </summary>
     [DataField]
     public bool IgnoreResistances = true;
 

@@ -3,7 +3,7 @@
 using System.Linq;
 using Content.Goobstation.Common.Blob;
 using Content.Server.Nyanotrasen.Abilities.Felinid;
-using Content.Server.Ghost.Roles.Events;
+using Content.Shared.Ghost;
 using Content.Server.Nutrition.Components;
 using Content.Server.Station.Components;
 using Content.Server.StationEvents.Components;
@@ -75,7 +75,7 @@ public sealed partial class BlobSpawnRule : StationEventSystem<BlobSpawnRuleComp
 
     // Because GameRule spawns just a GhostRoleSpawner, we can't just remove components
     // right away, and need to track the event when entity is spawned.
-    private void OnSpawned(EntityUid uid, BlobCarrierComponent component, GhostRoleSpawnerUsedEvent args)
+    private void OnSpawned(EntityUid uid, BlobCarrierComponent component, ref GhostRoleSpawnerUsedEvent args)
     {
         var carrier = args.Spawned;
         if (!TryComp<BlobCarrierComponent>(carrier, out _))

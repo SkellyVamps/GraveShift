@@ -1811,12 +1811,11 @@
   metabolisms:
     Drink:
       effects:
-        - !type:GenericStatusEffect
-          key: RatvarianLanguage
-          component: RatvarianLanguage
+        - !type:ModifyStatusEffect
+          effectProto: StatusEffectRatvarianLanguage
         - !type:SatiateThirst
           factor: 2
-        - !type:AdjustReagent
+        - !type:AdjustReagent # Goob
           reagent: Ethanol
           amount: 0.15
 
@@ -1838,9 +1837,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:GenericStatusEffect
-        key: Muted
-        component: Muted
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectMuted
       - !type:SatiateThirst
         factor: 2
 
@@ -2426,9 +2424,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:GenericStatusEffect
-        key: Muted
-        component: Muted
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectMuted
       - !type:SatiateThirst
         factor: 2
       - !type:AdjustReagent

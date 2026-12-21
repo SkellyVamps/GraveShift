@@ -94,7 +94,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         var stationUid = _station.GetStationInMap(Transform(uid).MapID);
 
         if (stationUid != null)
-            _alert.SetLevel(stationUid.Value, "octarine", true, true, true, true);
+            _alert.SetLevel(stationUid.Value, "Octarine", true, true, true, true);
 
         if (TryComp<ActivatableUIComponent>(uid, out var uiComp))
             uiComp.Key = MonumentKey.Key; // wow! This is the laziest way to enable a UI ever!
@@ -127,7 +127,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         var stationUid = _station.GetOwningStation(uid);
 
         if (stationUid != null)
-            _alert.SetLevel(stationUid.Value, "green", true, true, true);
+            _alert.SetLevel(stationUid.Value, "Green", true, true, true);
 
         _sound.PlayGlobalOnStation(uid, _audio.ResolveSound(comp.CancelEventSound));
         _sound.StopStationEventMusic(uid, StationEventMusicType.CosmicCult);
@@ -140,7 +140,7 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         {
             _ui.CloseUi(uid.Owner, MonumentKey.Key);
 
-            uiComp.Key = null; //kazne called this the laziest way to disable a UI ever
+            uiComp.Key = MonumentKey.Disabled; // Goob - Key not nullable anymore. kazne called this the laziest way to disable a UI ever
         }
 
         _appearance.SetData(uid, MonumentVisuals.FinaleReached, 1);

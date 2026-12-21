@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Preferences; // GraveShift
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization;
@@ -172,6 +173,43 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
             return MathHelper.Clamp01(channel + random.Next(-25, 25) / 100f);
         }
     }
+
+    // GraveShift - bridge for official randomizer lock buttons (#44363) on Goob's (non-Nubody) appearance model.
+    /// <summary>
+    ///     Generates a randomized character appearance, optionally keeping values from <paramref name="baseAppearance"/>
+    ///     that are not selected in <paramref name="charEditorRandomizeConfig"/>.
+    /// </summary>
+    public static HumanoidCharacterAppearance Random(SpeciesPrototype species,
+        Sex sex,
+        HumanoidCharacterProfile.RandomizeCfg? charEditorRandomizeConfig = null,
+        HumanoidCharacterAppearance? baseAppearance = null)
+    {
+        var appearance = Random(species.ID, sex);
+
+        if (baseAppearance == null || charEditorRandomizeConfig == null)
+            return appearance;
+
+        var cfg = charEditorRandomizeConfig.Value;
+
+        if ((cfg & HumanoidCharacterProfile.RandomizeCfg.Eyes) == 0)
+            appearance = appearance.WithEyeColor(baseAppearance.EyeColor);
+
+        if ((cfg & HumanoidCharacterProfile.RandomizeCfg.Skin) == 0)
+            appearance = appearance.WithSkinColor(baseAppearance.SkinColor);
+
+        if ((cfg & HumanoidCharacterProfile.RandomizeCfg.Markings) == 0)
+        {
+            appearance = appearance
+                .WithHairStyleName(baseAppearance.HairStyleId)
+                .WithHairColor(baseAppearance.HairColor)
+                .WithFacialHairStyleName(baseAppearance.FacialHairStyleId)
+                .WithFacialHairColor(baseAppearance.FacialHairColor)
+                .WithMarkings(new(baseAppearance.Markings));
+        }
+
+        return EnsureValid(appearance, species.ID, sex);
+    }
+    // GraveShift end
 
     public static Color ClampColor(Color color)
     {

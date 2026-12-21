@@ -6,6 +6,7 @@ using Content.Shared.CriminalRecords;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Security;
 using Content.Shared.StationRecords;
+using Content.Shared.StationRecords.Components;
 using Robust.Shared.Utility;
 using System.Diagnostics.CodeAnalysis;
 

@@ -2,7 +2,7 @@
 
 - type: entity
   id: AbductorAlienPad
-  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: alien pad
   description: Beam in the inferior lifeforms and dig in.
   components:

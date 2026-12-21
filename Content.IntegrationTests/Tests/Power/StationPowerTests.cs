@@ -30,6 +30,7 @@ public sealed class StationPowerTests : GameTest
         "Bagel",
         "Box",
         "Elkridge",
+        "Exo",
         "Fland",
         "Marathon",
         "Oasis",

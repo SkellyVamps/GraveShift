@@ -18,9 +18,6 @@
     raiseOnUser: true
     sound: !type:SoundPathSpecifier
       path: /Audio/Magic/fireball.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi # Goob edit
-      state: fireball # Goob edit
   - type: TargetAction
     range: 60
     checkCanAccess: false

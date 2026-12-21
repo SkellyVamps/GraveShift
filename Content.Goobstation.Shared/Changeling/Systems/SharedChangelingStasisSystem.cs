@@ -1,3 +1,4 @@
+using Content.Shared.Suicide;
 using Content.Goobstation.Common.Changeling;
 using Content.Goobstation.Shared.Changeling.Actions;
 using Content.Goobstation.Shared.Changeling.Components;

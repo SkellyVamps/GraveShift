@@ -1,6 +1,6 @@
 - type: entity
   id: ResinMembrane
-  parent: WindowRCDResistant
+  parent: [BaseWindowStructure, BaseRCDResistant] # GraveShift - skip Window's glass-shard threshold, which now inherits
   name: resin membrane
   description: Resin just thin enough to let light pass through.
   components:

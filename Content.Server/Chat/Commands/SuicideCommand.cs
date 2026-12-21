@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Popups;
+using Content.Server.Suicide;
 using Content.Shared.Administration;
 using Content.Shared.Mind;
 using Robust.Shared.Console;

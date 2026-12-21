@@ -43,6 +43,7 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: Temperature
+    heatCapacity: 21000 # GraveShift - official now sets this from the moss's mass (7 kg x 3000) when it spawns
   - type: TemperatureDamage
     heatDamage: { }
     coldDamageThreshold: 293 # Doesn't survive room temperature

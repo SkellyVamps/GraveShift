@@ -65,6 +65,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     [Dependency] private VoiceRadioSystem _radioVoice = default!;
     [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private VoiceLogSystem _voiceLog = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
 
     private static readonly TimeSpan TransmissionGap = TimeSpan.FromMilliseconds(500);
     private static readonly TimeSpan PermissionRecheck = TimeSpan.FromSeconds(2);
@@ -991,7 +992,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         if (_ghostQuery.HasComp(uid))
             return true;
 
-        if (_mobState.IsIncapacitated(uid) || HasComp<MutedComponent>(uid) || HasComp<TonguelessComponent>(uid) || IsMuzzled(uid))
+        if (_mobState.IsIncapacitated(uid) || _statusEffects.HasEffectComp<MutedStatusEffectComponent>(uid) || HasComp<TonguelessComponent>(uid) || IsMuzzled(uid))
             return false;
 
         return _speechQuery.TryComp(uid, out var speech) && speech.Enabled;

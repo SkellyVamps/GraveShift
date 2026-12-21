@@ -126,10 +126,8 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Zinc
-        Quantity: 3.3
-      - ReagentId: Copper
-        Quantity: 6.7
+      - ReagentId: Brass
+        Quantity: 10
   # Goob start - Afterlight synths
   - type: Edible
     requiresSpecialDigestion: true
