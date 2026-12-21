@@ -16,7 +16,7 @@
     sprite: Objects/Consumable/Food/Baked/pizza.rsi
     state: margherita
   product: CrateFoodPizzaLarge
-  cost: 2000 # GraveShift - each official pizza box now holds a plastic knife; 6 knives fill the 2000 knife bounty
+  cost: 1800
   category: cargoproduct-category-name-food
   group: market
 

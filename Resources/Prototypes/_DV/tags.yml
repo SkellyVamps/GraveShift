@@ -15,3 +15,9 @@
 
 - type: Tag
   id: PreventLabel
+
+- type: Tag
+  id: CosmicEffigyTarget # GraveShift - cosmic cult effigies can target this warp point
+
+- type: Tag
+  id: CosmicEffigyTargetBlacklist # GraveShift - cosmic cult effigies will not target this warp point

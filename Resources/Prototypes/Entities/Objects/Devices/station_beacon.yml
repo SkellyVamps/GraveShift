@@ -96,6 +96,7 @@
     tags:
     - NinjaBombingTarget
     - TeleportScrollWarp
+    - CosmicEffigyTarget # GraveShift - DeltaV cosmic cult effigy target
   - type: Construction
     graph: StationBeaconPart
     node: complete

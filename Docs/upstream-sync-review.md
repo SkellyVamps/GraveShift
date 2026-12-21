@@ -71,8 +71,9 @@ In this order unless you say otherwise:
 6. **Vulpkanin:** move to official's Vulpkanin species, porting Goob's extras onto it.
 7. **Body system:** move Shitmed (surgery, wounds, limbs) onto official's new body system ("Nubody"). This is the largest of these and unblocks the official content that is currently skipped or converted.
 8. **Rebrand** to "The Grave Yard Shift" (see `Docs/Branding/graveyard-shift-concepts.md`), keeping Goob's patron features for your own Patreon or admin hand-outs.
-9. **Guardian (holoparasite):** move Goob's server guardian, including the magical lamp, onto official's shared guardian code (official moved it in June 2026).
-10. ~~**Old-format overrides:**~~ Done in April (you chose "Now, before May"). See the Month 12 review decisions.
+9. **Admin help name links and AFK ping:** port official's clickable "quick info" player names and AFK ping (June 2026) onto Goob's admin help system.
+10. **Guardian (holoparasite):** move Goob's server guardian, including the magical lamp, onto official's shared guardian code (official moved it in June 2026).
+11. ~~**Old-format overrides:**~~ Done in April (you chose "Now, before May"). See the Month 12 review decisions.
 
 ## Known flaky tests (not caused by the merge content)
 
@@ -369,7 +370,7 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
   - Official's main menu picks a random background; the plasma station one was removed because Goob doesn't have the Plasma map.
   - Official now validates food flavours. Three Goob foods named flavours that never existed: the caviar tins now taste "fishy" and "salty", the lunacake "sweet".
   - **Judgement call, conveyor sprite:** official's belt animation now uses new state names that Goob's Frontier sprite doesn't have, so belts would not draw. Conveyor belts now use official's sprite. Nothing used Goob's curved-belt states.
-  - **Needs your OK, pizza crate price:** official now puts a plastic knife in every pizza box. Your 7-pizza disaster crate holds 6 knives, enough for the 2,000-credit knife bounty, so at 1,800 it was free money and failed the cargo test. I raised it to 2,000 and kept 7 pizzas. The other option is 4 pizzas at 1,800.
+  - **Pizza crate (your call, 2026-12-21):** official now puts a plastic knife in every pizza box, which let the crate fill the 2,000-credit knife bounty for less than it cost. You chose 4 pizzas at 1,800.
   - Official's quark visitor shuttle now starts with a filled hyronalin canister. With Goob's 15-pill canisters plus the 3 pills already on the map it overflowed, so Goob's version of that map is kept.
   - Exo's job list stays Goob's. Official added a Psychologist and moved one cadet slot to an officer, but that relies on official's edit to the map file, and Goob's Exo map is kept.
   - A Lavaland syndicate ruin and the test map still mentioned Goob's old "sharp" component; those leftover lines were removed.
@@ -389,7 +390,7 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
   - **Ambient music** moved to per-area marker components. Goob's machines (operating table, computers, vending machines) keep their Goob parts and gain the new markers.
   - **Directional arrows** on turnstiles, recyclers and the TEG now share one indicator. The old TEG arrow code was removed and the arrow art credits moved with the sprite.
   - **Warp targets use whitelists** (#40758): ninja bombing targets and the wizard's teleport scroll now only pick station beacons marked for them. The old "ghost-only warp" blacklist is gone.
-    - **Judgement call:** the DeltaV cosmic cult's effigy objective picked targets the same way as the old ninja blacklist, so it now uses the ninja's new whitelist and blacklist (its own code had a TODO asking for exactly this).
+    - **Cosmic cult (your call):** the DeltaV effigy objective picked targets the same way as the old ninja blacklist. It now uses whitelist-style targeting with its own tags (`CosmicEffigyTarget` and `CosmicEffigyTargetBlacklist`). The general station beacon carries the new target tag, so effigies start out targeting the same beacons as ninjas, and the two can be split by moving tags.
   - **Mob night vision** (#39403): space mobs, dragons and xenos can see a little in the dark.
     - **Judgement call:** Goob already has a component with the same name, the toggleable green goggle effect. Official's faint version was renamed "low-light vision" so both work: Goob's goggles and mobs keep theirs, and official's faint effect comes through its mob parent.
   - Also: toggleable-clothing verbs use translated text, explosion resistance now stacks with armour modifiers, test fixtures moved to official's new style.
@@ -420,6 +421,17 @@ You asked for a review of all earlier merge work. Two checks were run across eve
   - **Fixed:** the plain web vest had missed official's resprite (#43486); it now matches the elite and merc vests, keeping Goob's Resomi variant.
 - **Files Goob changed:** official's changes were merged three-way against each file. 518 overlap with Goob's own edits and need no action unless you want a section revisited; 68 would merge cleanly. Most of those are documented exclusions too.
   - **Fixed:** official's T-ray scanner modes (#43161, April) had not come over. They are in now, with Goob's recycle values and its Funkystation toggle action kept.
-  - **Your call:** a handful of small official additions are missing and may be Goob removals: the admin anomaly scanner and satchel of administration, the mothroach's AI, the jump-boot lathe recipe, the armoury rifle crate, a headset radio relay event, pull-throw timing, and the ignored-presets setting (#43757).
+  - A handful of small official additions looked missing (admin anomaly scanner, satchel of administration, mothroach AI, jump-boot lathe recipe, armoury rifle crate, headset radio relay event, pull-throw timing). You chose to add them, but a closer check showed Goob already has every one, just placed differently in its files, so nothing was added. The only real gap is official's "ignored presets" setting (#43757), part of the antag-selection rewrite that stays excluded.
 - **Engine v297 → v299 notes checked:** no fixture is missing a shape (now required), the placement system change is handled, and component and event order is now fixed by the engine, which the full test suite exercises.
 - Context7 was used for the engine and SS14 docs, but its copy of the engine release notes stops around v295, so the engine's own release notes in the repository were used for v297 to v299.
+
+### Decisions from the 2026-12-21 review
+
+- Pizza crate: 4 pizzas at 1,800 (applied).
+- Butchering: the surgical saw, lollychop and bone axe keep the Slicing quality; Goob's logs need a sawing tool (kept).
+- The four Goob maps with "do not map" items stay as they are and stay whitelisted in the map test.
+- Mob night vision: both kept (Goob's goggle vision and official's faint low-light vision for mobs).
+- Admin help name links and AFK ping: added to the follow-up list.
+- Dead chat: one switch, official's setting, which Goob's command also flips.
+- Cosmic cult effigies: their own beacon tags (applied).
+- Small official additions: already present in Goob, so nothing was added.

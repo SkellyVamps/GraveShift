@@ -20,12 +20,12 @@
   id: CrateFoodPizzaLarge
   parent: CratePlastic
   name: disaster pizza delivery
-  description: In the ultimate event that all else has failed, Find comfort in that more pizza solves everything. Includes 7 pizzas.
+  description: In the ultimate event that all else has failed, Find comfort in that more pizza solves everything. Includes 4 pizzas.
   components:
   - type: StorageFill
     contents:
     - id: FoodBoxPizzaFilled
-      amount: 6 # GraveShift - was 15; official doubled pizza nutriment, so 16 pizzas sold for about twice the crate's price
+      amount: 3 # GraveShift - was 15; cut to 4 pizzas so the crate is worth less than it costs (official doubled pizza nutriment and adds a knife per box)
     - id: FoodBoxPizzaCotton
     - id: LidSalami
       prob: 0.04
