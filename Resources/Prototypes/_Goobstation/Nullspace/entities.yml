@@ -30,7 +30,7 @@
       state: r_hand
     - sprite: Mobs/Species/Human/parts.rsi
       state: head_m
-    - sprite: Clothing/Uniforms/Jumpsuit/color.rsi
+    - sprite: Clothing/Uniforms/Jumpsuits/Color/color.rsi
       state: equipped-INNERCLOTHING
       color: "#4a4a4a"
   - type: Physics
@@ -88,7 +88,7 @@
       state: r_hand
     - sprite: Mobs/Species/Human/parts.rsi
       state: head_m
-    - sprite: Clothing/Uniforms/Jumpsuit/clown.rsi
+    - sprite: Clothing/Uniforms/Jumpsuits/Service/clown.rsi
       state: equipped-INNERCLOTHING
     - sprite: Clothing/Shoes/Specific/clown.rsi
       state: equipped-FEET

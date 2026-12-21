@@ -2,8 +2,8 @@
 
 - type: entity
   abstract: true
+  parent: [ BaseMachinePowered, StructureHealthMachineWeak, BaseAutomatedMachine ] # Goob: Automation
   id: DisposalUnitBase
-  parent: [ BaseMachinePowered, BaseAutomatedMachine ] # Goob: Automation
   description: A pneumatic waste disposal unit.
   placement:
     mode: SnapgridCenter
@@ -87,14 +87,15 @@
         - MachineMask
         layer:
         - MachineLayer
+  - type: Damageable
+    damageContainer: StructuralInorganic # GraveShift - no Injurable split
+    damageModifierSet: PlasticMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
         damage: 100
       behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
@@ -102,9 +103,17 @@
             volume: -6
       - !type:SpawnEntitiesBehavior
         spawn:
-          SheetSteel1:
-            min: 1
+          SheetPlastic1:
+            min: 0
             max: 1
+          SheetSteel1:
+            min: 0
+            max: 1
+      - !type:EmptyContainersBehaviour
+        containers:
+        - DisposalUnitComponent
+      - !type:ChangeConstructionNodeBehavior
+        node: frame
   - type: Appearance
   - type: UserInterface
     interfaces:
@@ -141,9 +150,6 @@
   parent: DisposalUnitBase
   name: disposal unit
   components:
-  - type: Damageable # GraveShift - official base no longer provides Damageable
-    damageContainer: StructuralInorganic
-    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: Structures/Piping/disposal.rsi
     snapCardinals: true
@@ -173,9 +179,6 @@
   name: mailing unit
   description: A pneumatic mail delivery unit.
   components:
-  - type: Damageable # GraveShift - official base no longer provides Damageable
-    damageContainer: StructuralInorganic
-    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: Structures/Piping/disposal.rsi
     layers:
@@ -245,6 +248,7 @@
     deviceNetId: Wired
     receiveFrequencyId: MailingUnit
     transmitFrequencyId: MailingUnit
+  - type: DeviceNetworkRequiresPower
   - type: WiredNetworkConnection
   - type: Configuration
     config:

@@ -6,6 +6,7 @@ using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Containers;
 
+using ProjectileShotEvent = Content.Shared._Lavaland.Weapons.Ranged.Events.ProjectileShotEvent;
 namespace Content.Server._Lavaland.Weapons.Ranged;
 
 public sealed class GunUpgradesSystem : SharedGunUpgradesSystem

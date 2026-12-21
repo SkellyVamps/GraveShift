@@ -25,6 +25,7 @@ using Content.Shared.UserInterface;
 using Content.Shared.Whitelist;
 using Robust.Server.GameObjects;
 using Robust.Shared.Timing;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Server._Imp.Drone
 {

@@ -11,6 +11,7 @@ using Content.Goobstation.Shared.Religion;
 using Content.Server._Goobstation.Wizard.Components;
 using Content.Server.Antag;
 using Content.Server.Body.Systems;
+using Content.Shared.Body.Systems;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.Emp;

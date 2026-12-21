@@ -54,7 +54,7 @@
       machine_parts: !type:Container
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: StrongMetallic
+    damageModifierSet: GlassMod
   - type: Destructible
     thresholds:
     - trigger:

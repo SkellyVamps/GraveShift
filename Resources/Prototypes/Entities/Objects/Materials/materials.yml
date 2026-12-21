@@ -542,18 +542,19 @@
     materialComposition:
       Bananium: 150
   - type: Sprite
-    state: bananium_3
+    sprite: Objects/Materials/bananium.rsi
+    state: bananium-3
     layers:
-    - state: bananium_3
+    - state: bananium-3
       map: [ "base" ]
   - type: Stack
     stackType: Bananium
     count: 10
     baseLayer: base
     layerStates:
-    - bananium
-    - bananium_2
-    - bananium_3
+    - bananium-1
+    - bananium-2
+    - bananium-3
   # Goobstation - Custom stack splitting dialog
   - type: UserInterface
     interfaces:
@@ -585,6 +586,7 @@
         Quantity: 5
   - type: Item
     heldPrefix: bananium
+    sprite: Objects/Materials/bananium.rsi
   - type: RadiationSource # Goobstation - ITS BACK
     intensity: 0.1
 
@@ -594,7 +596,7 @@
   suffix: Single
   components:
   - type: Sprite
-    state: bananium
+    state: bananium-1
   - type: Stack
     count: 1
 

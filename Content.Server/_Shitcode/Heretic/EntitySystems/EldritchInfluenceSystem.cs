@@ -19,6 +19,7 @@ using Content.Shared.Interaction;
 using Robust.Server.Player;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Server.Heretic.EntitySystems;
 

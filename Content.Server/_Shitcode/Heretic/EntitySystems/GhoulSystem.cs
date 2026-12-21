@@ -154,8 +154,7 @@ public sealed class GhoulSystem : EntitySystem
     {
         RemComp<RespiratorComponent>(ent);
         RemComp<BarotraumaComponent>(ent);
-        RemComp<HungerComponent>(ent);
-        RemComp<ThirstComponent>(ent);
+        RemComp<SatiationComponent>(ent); // Goob - Hunger/Thirst were merged into Satiation upstream (#34166)
         RemComp<ReproductiveComponent>(ent);
         RemComp<ReproductivePartnerComponent>(ent);
         RemComp<TemperatureComponent>(ent);

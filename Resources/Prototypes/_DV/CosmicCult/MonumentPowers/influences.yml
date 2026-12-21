@@ -87,8 +87,12 @@
     sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
     state: metabolism
   remove:
-  - type: Hunger
-  - type: Thirst
+  - type: Satiation # Goob - removes Hunger+Thirst; they were merged into Satiation upstream (#34166)
+    satiations:
+      Hunger:
+        prototype: NormalSatiationHunger
+      Thirst:
+        prototype: NormalSatiationThirst
   tier: 1
 
 - type: influence

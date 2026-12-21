@@ -15,6 +15,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Server._RMC14.LinkAccount;
 

@@ -45,6 +45,7 @@ using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Goobstation.Server.MisandryBox.Thunderdome;
 

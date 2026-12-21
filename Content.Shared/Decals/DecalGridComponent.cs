@@ -9,9 +9,13 @@ using static Content.Shared.Decals.DecalGridComponent;
 
 namespace Content.Shared.Decals
 {
+    /// <summary>
+    /// Legacy load-only decal storage. Loaded data is migrated to <see cref="DecalChunkComponent"/> chunk entities.
+    /// </summary>
     [RegisterComponent]
     [Access(typeof(SharedDecalSystem))]
     [NetworkedComponent]
+    [Obsolete("DecalGridComponent is load-only. Use DecalChunkComponent on chunk entities instead.")]
     public sealed partial class DecalGridComponent : Component
     {
         [Access(Other = AccessPermissions.ReadExecute)]
@@ -21,7 +25,7 @@ namespace Content.Shared.Decals
         /// <summary>
         ///     Dictionary mapping decals to their corresponding grid chunks.
         /// </summary>
-        public readonly Dictionary<uint, Vector2i> DecalIndex = new();
+        public readonly Dictionary<ushort, Vector2i> DecalIndex = new();
 
         /// <summary>
         ///     Tick at which PVS was last toggled. Ensures that all players receive a full update when toggling PVS.
@@ -32,8 +36,8 @@ namespace Content.Shared.Decals
         [Serializable, NetSerializable]
         public sealed partial class DecalChunk
         {
-            [IncludeDataField(customTypeSerializer:typeof(DictionarySerializer<uint, Decal>))]
-            public Dictionary<uint, Decal> Decals;
+            [IncludeDataField(customTypeSerializer:typeof(DictionarySerializer<ushort, Decal>))]
+            public Dictionary<ushort, Decal> Decals;
 
             [NonSerialized]
             public GameTick LastModified;
@@ -43,7 +47,7 @@ namespace Content.Shared.Decals
                 Decals = new();
             }
 
-            public DecalChunk(Dictionary<uint, Decal> decals)
+            public DecalChunk(Dictionary<ushort, Decal> decals)
             {
                 Decals = decals;
             }
@@ -59,7 +63,7 @@ namespace Content.Shared.Decals
         [DataRecord, Serializable, NetSerializable]
         public partial record DecalGridChunkCollection(Dictionary<Vector2i, DecalChunk> ChunkCollection)
         {
-            public uint NextDecalId;
+            public ushort NextDecalId;
         }
     }
 

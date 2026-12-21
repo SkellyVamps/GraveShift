@@ -1,8 +1,10 @@
 # /tg/ gas triggers
+# Goobstation - converted to entity triggers for official #45608 (weights live in XenoArtifactTriggerDefaultTable).
 
-- type: xenoArchTrigger
+- type: entity
+  parent: BaseXenoArtifactTrigger
   id: TriggerBZ
-  tip: xenoarch-trigger-tip-bz
+  name: BZ
   components:
   - type: XATGas
     targetGas: BZ
@@ -10,9 +12,10 @@
     reagents:
     - BZ
 
-- type: xenoArchTrigger
+- type: entity
+  parent: BaseXenoArtifactTrigger
   id: TriggerNitrium
-  tip: xenoarch-trigger-tip-nitrium
+  name: Nitrium
   components:
   - type: XATGas
     targetGas: Nitrium
@@ -20,9 +23,10 @@
     reagents:
     - Nitrium
 
-- type: xenoArchTrigger
+- type: entity
+  parent: BaseXenoArtifactTrigger
   id: TriggerHealium
-  tip: xenoarch-trigger-tip-healium
+  name: Healium
   components:
   - type: XATGas
     targetGas: Healium
@@ -30,9 +34,10 @@
     reagents:
     - Healium
 
-- type: xenoArchTrigger
+- type: entity
+  parent: BaseXenoArtifactTrigger
   id: TriggerPluoxium
-  tip: xenoarch-trigger-tip-pluoxium
+  name: Pluoxium
   components:
   - type: XATGas
     targetGas: Pluoxium

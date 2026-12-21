@@ -11,6 +11,7 @@ using Content.Shared.Hands;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
+using Content.Shared.Nutrition.Prototypes;
 using Content.Server.Body.Components;
 using Content.Server.Chemistry.EntitySystems;
 using Content.Server.Medical;
@@ -29,7 +30,8 @@ public sealed partial class FelinidSystem : EntitySystem
 {
 
     [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly HungerSystem _hungerSystem = default!;
+    [Dependency] private readonly SatiationSystem _satiationSystem = default!; // Goob - Hunger was merged into Satiation upstream (#34166)
+    private static readonly SatiationValue OverfedAbove = "Okay"; // Goob - above Okay is Overfed
     [Dependency] private readonly VomitSystem _vomitSystem = default!;
     [Dependency] private readonly SolutionContainerSystem _solutionSystem = default!;
     [Dependency] private readonly IRobustRandom _robustRandom = default!;
@@ -126,10 +128,10 @@ public sealed partial class FelinidSystem : EntitySystem
         if (component.EatActionTarget == null)
             return;
 
-        if (!TryComp<HungerComponent>(uid, out var hunger))
+        if (!TryComp<SatiationComponent>(uid, out var hunger) || !hunger.Has(SatiationSystem.Hunger))
             return;
 
-        if (hunger.CurrentThreshold == Shared.Nutrition.Components.HungerThreshold.Overfed)
+        if (_satiationSystem.IsValueInRange((uid, hunger), SatiationSystem.Hunger, above: OverfedAbove)) // i.e. Overfed
         {
             _popupSystem.PopupEntity(Loc.GetString("ingestion-other-cannot-ingest-any-more"), uid, uid, Shared.Popups.PopupType.SmallCaution);
             return;
@@ -153,7 +155,7 @@ public sealed partial class FelinidSystem : EntitySystem
 
         _audio.PlayPvs("/Audio/_DV/Items/eatfood.ogg", uid, AudioHelpers.WithVariation(0.15f));
 
-        _hungerSystem.ModifyHunger(uid, 50f, hunger);
+        _satiationSystem.ModifyValue((uid, hunger), SatiationSystem.Hunger, 50f);
 
         if (component.EatAction != null)
             _actionsSystem.RemoveAction(uid, component.EatAction.Value);

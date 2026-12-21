@@ -20,7 +20,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 1.0
         conditions:
           - !type:MetabolizerTypeCondition
@@ -77,7 +78,8 @@
     Food:
       # Delicious!
       effects:
-      - !type:SatiateHunger
+      - !type:Satiate
+        satiationType: Hunger
         factor: 1
         conditions:
         - !type:MetabolizerTypeCondition
@@ -109,9 +111,11 @@
     Food:
       # Sweet!
       effects:
-      - !type:SatiateHunger
+      - !type:Satiate
+        satiationType: Hunger
         factor: 1
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 1
   footstepSound:
     collection: FootstepSlime
@@ -163,7 +167,8 @@
     Drink:
       # Disgusting!
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: -0.5
     Poison:
       effects:
@@ -183,6 +188,31 @@
         probability: 0.25
 
 - type: reagent
+  id: Romerodone
+  name: reagent-name-romerodone
+  group: Biological
+  desc: reagent-desc-romerodone
+  physicalDesc: reagent-physical-desc-necrotic
+  flavor: metallic
+  color: "#e62600"
+  metabolisms:
+    Drink:
+      # Disgusting!
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: -0.5
+    Poison:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 2
+      - !type:Vomit
+        probability: 0.5
+
+
+- type: reagent
   id: Ichor
   name: reagent-name-ichor
   group: Biological
@@ -194,7 +224,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 1.5
       # Goob start
       - !type:SuppressPain
@@ -257,7 +288,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 0.5
       - !type:AdjustReagent
         reagent: Nutriment
@@ -279,7 +311,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateHunger
+      - !type:Satiate
+        satiationType: Hunger
         factor: 1.5
     Poison:
       effects:

@@ -41,7 +41,7 @@
   - type: Pullable
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: Metallic
+    damageModifierSet: PlasticMod
   - type: Destructible
     thresholds:
     - trigger:

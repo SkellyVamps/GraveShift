@@ -75,7 +75,7 @@ public sealed class AristocratSystem : EntitySystem
 
     private static readonly EntProtoId IceTilePrototype = "IceCrust";
     private static readonly ProtoId<ContentTileDefinition> SnowTilePrototype = "FloorAstroSnow";
-    private static readonly EntProtoId IceWallPrototype = "WallIce";
+    private static readonly EntProtoId IceWallPrototype = "WallRockSnow";
 
     private const float ConduitDelay = 2f;
 

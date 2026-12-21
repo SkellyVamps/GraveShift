@@ -31,6 +31,7 @@
   - type: EmitSoundOnLand
     sound:
       path: /Audio/Items/wirecutter_drop.ogg
+  - type: BotanySampleTaker # GraveShift: sample taking is component-driven since the August botany refactor; the tag alone no longer does it
   - type: Tag
     tags:
     - PlantSampleTaker

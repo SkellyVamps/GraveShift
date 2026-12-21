@@ -105,11 +105,13 @@ public sealed class DamageableComponentState(
     Dictionary<string, FixedPoint2> damageDict,
     ProtoId<DamageContainerPrototype>? damageContainerId,
     ProtoId<DamageModifierSetPrototype>? modifierSetId,
-    FixedPoint2? healthBarThreshold)
+    FixedPoint2? healthBarThreshold,
+    ProtoId<DisplacementDataPrototype>? displacement = null)
     : ComponentState
 {
     public readonly Dictionary<string, FixedPoint2> DamageDict = damageDict;
     public readonly ProtoId<DamageContainerPrototype>? DamageContainerId = damageContainerId;
     public readonly ProtoId<DamageModifierSetPrototype>? ModifierSetId = modifierSetId;
     public readonly FixedPoint2? HealthBarThreshold = healthBarThreshold;
+    public readonly ProtoId<DisplacementDataPrototype>? Displacement = displacement;
 }

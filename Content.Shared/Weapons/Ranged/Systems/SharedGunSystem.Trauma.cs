@@ -5,6 +5,7 @@ using Content.Goobstation.Common.Weapons.Ranged;
 using Content.Shared._Lavaland.Weapons.Ranged.Events;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Trauma.Projectiles;
+using ProjectileShotEvent = Content.Shared._Lavaland.Weapons.Ranged.Events.ProjectileShotEvent;
 using Content.Shared.Body.Components;
 using Content.Shared.Damage;
 using Content.Shared.Physics; // Goobstation

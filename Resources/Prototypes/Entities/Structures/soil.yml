@@ -25,7 +25,7 @@
         - FullTileMask
   - type: Sprite
     noRot: true
-  - type: PlantHolder
+  - type: PlantTray
     drawWarnings: false
   - type: Solution
     id: soil
@@ -43,25 +43,26 @@
         reagent: Water
         solution: soil
   - type: Appearance
-  - type: PlantHolderVisuals
+  - type: PlantTrayVisuals
 
 - type: entity
-  parent: BaseHydroponicsSoil
+  parent: [ BaseHydroponicsSoil, StructureHealthContainer ]
   id: hydroponicsSoil
   name: soil
   description: A mix of organic matter and minerals creating a soil to grow your plant in space. Seems to be dry.
   components:
   - type: Damageable # Goob - no Injurable split
-    damageContainer: Inorganic
-    damageModifierSet: Metallic
+    damageContainer: StructuralInorganic
+    damageModifierSet: RockMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 50
+        damage: 100
       behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/break_stone.ogg
   - type: Sprite
     sprite: Structures/Hydroponics/misc.rsi
     state: soil
@@ -79,6 +80,6 @@
     sprite: Structures/Hydroponics/misc.rsi
     state: fungal_soil
     noRot: true
-  - type: PlantHolder
+  - type: PlantTray
     waterLevel: 0
     nutritionLevel: 0

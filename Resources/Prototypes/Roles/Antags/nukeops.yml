@@ -17,6 +17,9 @@
     species:
     - Plasmaman
   guides: [ NuclearOperatives ]
+  tags:
+  - OffStation
+  - Roundstart
 
 - type: antag
   id: NukeopsMedic
@@ -38,6 +41,9 @@
     species:
     - Plasmaman
   guides: [ NuclearOperatives ]
+  tags:
+  - OffStation
+  - Roundstart
 
 - type: antag
   id: NukeopsCommander
@@ -60,6 +66,9 @@
     species:
     - Plasmaman
   guides: [ NuclearOperatives ]
+  tags:
+  - OffStation
+  - Roundstart
 
 - type: startingGear
   id: SyndicateOperativeGearFullNoUplink

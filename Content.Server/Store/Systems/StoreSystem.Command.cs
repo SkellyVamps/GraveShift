@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
-using Content.Shared.FixedPoint;
+using Content.Server.Store.Components;
 using Content.Server.Administration;
 using Content.Shared.Administration;
+using Content.Shared.FixedPoint;
+using Content.Shared.Store;
 using Content.Shared.Store.Components;
 using Robust.Shared.Console;
 
@@ -34,15 +36,17 @@ public sealed partial class StoreSystem
             return;
         }
 
+        var currency = args[1];
+        if (!ProtoMan.HasIndex<CurrencyPrototype>(currency))
+        {
+            shell.WriteError($"Unknown currency {currency}");
+            return;
+        }
+
         if (!TryComp<StoreComponent>(uid, out var store))
             return;
 
-        var currency = new Dictionary<string, FixedPoint2>
-        {
-            { args[1], id }
-        };
-
-        TryAddCurrency(currency, uid.Value, store);
+        TryAddCurrency(new() { { currency, id } }, uid.Value, store);
     }
 
     private CompletionResult AddCurrencyCommandCompletions(IConsoleShell shell, string[] args)

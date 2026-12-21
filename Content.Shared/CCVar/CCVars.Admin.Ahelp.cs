@@ -48,4 +48,7 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<bool> AhelpAdminPrefixWebhook =
         CVarDef.Create("ahelp.admin_prefix_webhook", false, CVar.SERVERONLY);
+
+    // GraveShift - official added AHelpSound ("audio.ahelp_sound") here in August; this fork already
+    // defines CCVars.AHelpSound in CCVars.Sounds.cs, so it is not repeated here.
 }

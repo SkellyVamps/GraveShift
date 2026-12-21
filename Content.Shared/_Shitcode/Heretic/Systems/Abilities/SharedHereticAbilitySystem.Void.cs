@@ -43,7 +43,7 @@ public abstract partial class SharedHereticAbilitySystem
         if (!_examine.InRangeUnOccluded(ent, target, SharedInteractionSystem.MaxRaycastRange))
         {
             // can only dash if the destination is visible on screen
-            Popup.PopupClient(Loc.GetString("dash-ability-cant-see"), ent, ent);
+            Popup.PopupClient(Loc.GetString("teleport-action-popup-cant-see"), ent, ent); // Goob - dash-ability-cant-see removed upstream (#45041)
             return;
         }
 

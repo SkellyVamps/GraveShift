@@ -188,6 +188,9 @@ public sealed partial class DamageableSystem
         ent.Comp.DamageContainerID = state.DamageContainerId;
         ent.Comp.DamageModifierSetId = state.ModifierSetId;
         ent.Comp.HealthBarThreshold = state.HealthBarThreshold;
+        // Goob's GetState (DamageableSystem.cs) builds the state; only apply the displacement when it was actually sent.
+        if (state.Displacement != null)
+            ent.Comp.Displacement = state.Displacement;
 
         // Has the damage actually changed?
         DamageSpecifier newDamage = new() { DamageDict = new Dictionary<string, FixedPoint2>(state.DamageDict) };

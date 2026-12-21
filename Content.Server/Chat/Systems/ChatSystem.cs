@@ -23,6 +23,7 @@ using Content.Shared._Starlight.CollectiveMind; // Goobstation - Starlight colle
 using Content.Shared.Examine;
 using Content.Shared.Ghost;
 using Content.Shared._EinsteinEngines.Language; // Einstein Engines - Language
+using Content.Shared.Ghost.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Players.RateLimiting;
 using Content.Goobstation.Common.Chat;

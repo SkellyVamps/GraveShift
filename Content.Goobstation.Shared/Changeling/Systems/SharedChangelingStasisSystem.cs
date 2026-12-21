@@ -35,7 +35,7 @@ public abstract partial class SharedChangelingStasisSystem : EntitySystem
     [Dependency] private MobStateSystem _state = default!;
     [Dependency] private PullingSystem _pull = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
-    [Dependency] private SharedBloodstreamSystem _blood = default!;
+    [Dependency] private BloodstreamSystem _blood = default!;
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStunSystem _stun = default!;

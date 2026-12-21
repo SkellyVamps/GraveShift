@@ -48,6 +48,7 @@ public abstract partial class SharedInteractorSystem : EntitySystem
         SubscribeLocalEvent<InteractorComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<InteractorComponent, DoAfterEndedEvent>(OnDoAfterEnded);
         SubscribeLocalEvent<InteractorComponent, SignalReceivedEvent>(OnSignalReceived);
+        SubscribeLocalEvent<InteractorComponent, SignalReceivedEvent<LogicStatePayload>>(OnLogicSignalReceived);
         // hand visuals
         SubscribeLocalEvent<InteractorComponent, EntInsertedIntoContainerMessage>(OnItemModified);
         SubscribeLocalEvent<InteractorComponent, EntRemovedFromContainerMessage>(OnItemModified);
@@ -94,11 +95,19 @@ public abstract partial class SharedInteractorSystem : EntitySystem
 
     private void OnSignalReceived(Entity<InteractorComponent> ent, ref SignalReceivedEvent args)
     {
-        if (args.Port != ent.Comp.AltInteractPort)
+        HandleSignal(ent, args.Port, SignalState.Momentary);
+    }
+
+    private void OnLogicSignalReceived(Entity<InteractorComponent> ent, ref SignalReceivedEvent<LogicStatePayload> args)
+    {
+        HandleSignal(ent, args.Port, args.Data.State);
+    }
+
+    private void HandleSignal(Entity<InteractorComponent> ent, string port, SignalState state)
+    {
+        if (port != ent.Comp.AltInteractPort)
             return;
 
-        var state = SignalState.Momentary;
-        args.Data?.TryGetValue<SignalState>("logic_state", out state);
         var alt = state switch
         {
             SignalState.Momentary => !ent.Comp.AltInteract,

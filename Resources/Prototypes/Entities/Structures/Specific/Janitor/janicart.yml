@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Mop Bucket
 - type: entity
-  parent: [SolutionGinormous, SolutionTank, BaseStructureDynamic, StructureWheeled]
+  parent: [SolutionGinormous, SolutionTank, BaseStructureDynamic, StructureWheeled, StructureHealthContainerWeak]
   id: MopBucket
   name: mop bucket
   description: Holds water and the tears of the janitor.
@@ -93,15 +93,23 @@
     guides:
     - Janitorial
   - type: Damageable
-    damageContainer: Inorganic
+    damageModifierSet: PlasticMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 70
+        damage: 60
       behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -3
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetPlastic1:
+            min: 0
+            max: 2
   - type: DnaSubstanceTrace
   - type: Fixtures
     fixtures:
@@ -144,7 +152,7 @@
 
 # Janicart
 - type: entity
-  parent: [SolutionGinormous, SolutionTank, BaseStructureDynamic, StructureWheeled]
+  parent: [SolutionGinormous, SolutionTank, BaseStructureDynamic, StructureWheeled, StructureHealthContainer]
   id: JanitorialTrolley
   name: janitorial trolley
   description: This is the alpha and omega of sanitation.
@@ -262,20 +270,24 @@
   - type: ExaminableSolution
     solution: tank
   - type: Damageable
-    damageModifierSet: Metallic
-    damageContainer: Inorganic
+    damageModifierSet: PlasticMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 200
+        damage: 100
       behaviors:
       - !type:EmptyAllContainersBehaviour
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
+          params:
+            volume: -3
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetPlastic1:
+            min: 0
+            max: 2
   - type: ItemMapper
     mapLayers:
       cart_plunger:

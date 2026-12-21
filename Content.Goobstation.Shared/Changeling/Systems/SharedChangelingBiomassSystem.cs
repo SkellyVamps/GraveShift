@@ -27,7 +27,7 @@ public abstract partial class SharedChangelingBiomassSystem : EntitySystem
     [Dependency] private DamageableSystem _dmg = default!;
     [Dependency] private MobStateSystem _mob = default!;
     [Dependency] private MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private SharedBloodstreamSystem _blood = default!;
+    [Dependency] private BloodstreamSystem _blood = default!;
     [Dependency] private SharedInternalResourcesSystem _resource = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPuddleSystem _puddle = default!;

@@ -25,6 +25,7 @@ using Content.Goobstation.Shared.MartialArts.Components;
 using Content.Server.Actions;
 using Content.Shared.Atmos.Components;
 using Content.Server.Body.Systems;
+using Content.Shared.Body.Systems;
 using Content.Server.DoAfter;
 using Content.Server.Emp;
 using Content.Server.Explosion.EntitySystems;
@@ -717,8 +718,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
 
     private void OnIdentityMapInit(Entity<ChangelingIdentityComponent> ent, ref MapInitEvent args)
     {
-        RemComp<HungerComponent>(ent);
-        RemComp<ThirstComponent>(ent);
+        RemComp<SatiationComponent>(ent); // Goob - Hunger/Thirst were merged into Satiation upstream (#34166)
         RemComp<CanHostGuardianComponent>(ent);
         RemComp<MartialArtsKnowledgeComponent>(ent);
         RemComp<CanPerformComboComponent>(ent);

@@ -34,7 +34,7 @@
       - clonepod-bodyContainer
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: StrongMetallic
+    damageModifierSet: GlassReinforcedMod
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTrigger

@@ -3151,29 +3151,21 @@ entities:
     - type: Transform
       parent: 2
       pos: 7.5,27.5
-    - type: PlantHolder
-      weedLevel: 18
   - uid: 886
     components:
     - type: Transform
       parent: 2
       pos: 9.5,27.5
-    - type: PlantHolder
-      weedLevel: 14
   - uid: 887
     components:
     - type: Transform
       parent: 2
       pos: 9.5,25.5
-    - type: PlantHolder
-      weedLevel: 24
   - uid: 888
     components:
     - type: Transform
       parent: 2
       pos: 7.5,25.5
-    - type: PlantHolder
-      weedLevel: 18
 - proto: LockerBotanist
   entities:
   - uid: 891

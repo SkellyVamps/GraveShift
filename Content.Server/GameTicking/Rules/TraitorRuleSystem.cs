@@ -37,6 +37,7 @@ public sealed partial class TraitorRuleSystem : GameRuleSystem<TraitorRuleCompon
     [Dependency] private readonly SharedRoleSystem _roleSystem = default!;
     [Dependency] private readonly UplinkSystem _uplink = default!;
     [Dependency] private readonly CodewordSystem _codewordSystem = default!;
+    [Dependency] private readonly ClumsyMarkerSystem _clumsy = default!; // Goob
 
     public override void Initialize()
     {
@@ -154,15 +155,9 @@ public sealed partial class TraitorRuleSystem : GameRuleSystem<TraitorRuleCompon
 
         // goob edit - clumsy antag no more
         var shouldRemoveClumsy = _cfg.GetCVar(GoobCVars.RemoveClumsyOnAntag);
-        if (TryComp(traitor, out ClumsyComponent? clumsy) && shouldRemoveClumsy)
+        // clumsiness is a status effect now, ClumsyComponent stays as a marker for the clown car
+        if (shouldRemoveClumsy && _clumsy.TryRemoveClumsiness(traitor))
         {
-            // if not for the clown car i would've nuked it off the planet
-            clumsy.ClumsyCatching = false;
-            clumsy.ClumsyDefib = false;
-            clumsy.ClumsyGuns = false;
-            clumsy.ClumsyVaulting = false;
-            clumsy.ClumsyHypo = false;
-
             _popup.PopupEntity(Loc.GetString("antag-gain-remove-clumsy"), traitor, traitor, Shared.Popups.PopupType.Medium);
         }
 

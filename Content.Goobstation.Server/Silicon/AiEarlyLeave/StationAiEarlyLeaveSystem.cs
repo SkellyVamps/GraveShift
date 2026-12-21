@@ -13,6 +13,7 @@ using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Ghost;
+using Content.Shared.Ghost.Components;
 
 public sealed partial class StationAiEarlyLeaveSystem : SharedStationAiEarlyLeaveSystem
 {

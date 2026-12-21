@@ -6,6 +6,7 @@ using Robust.Server.Player;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Goobstation.Server.GhostCosmetics;
 

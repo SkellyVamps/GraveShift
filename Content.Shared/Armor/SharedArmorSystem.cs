@@ -101,7 +101,7 @@ public abstract partial class SharedArmorSystem : EntitySystem // Goob - partial
         if (component is { ArmourCoverageHidden: true, ArmourModifiersHidden: true })
             return;
 
-        if (!component.Modifiers.Coefficients.Any() && !component.Modifiers.FlatReduction.Any())
+        if (!component.Modifiers.Coefficients.Any() && !component.Modifiers.FlatReductions.Any())
             return;
 
         var examineMarkup = GetArmorExamine(component);
@@ -141,6 +141,7 @@ public abstract partial class SharedArmorSystem : EntitySystem // Goob - partial
             foreach (var coefficientArmor in armorModifiers.Coefficients)
             {
                 msg.PushNewline();
+                // TODO: probably make these prototype fields or have a test that they all exist
                 var armorType = Loc.GetString("armor-damage-type-" + coefficientArmor.Key.Id.ToLower());
                 msg.AddMarkupOrThrow(Loc.GetString("armor-coefficient-value",
                     ("type", armorType),
@@ -148,7 +149,7 @@ public abstract partial class SharedArmorSystem : EntitySystem // Goob - partial
                 ));
             }
 
-            foreach (var flatArmor in armorModifiers.FlatReduction)
+            foreach (var flatArmor in armorModifiers.FlatReductions)
             {
                 msg.PushNewline();
 

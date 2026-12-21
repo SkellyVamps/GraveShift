@@ -9,7 +9,7 @@
   - type: Tag
     tags:
     - Hoe
-    - BotanyHoe
+    - BotanyHoe # GraveShift: tag kept alongside official's BotanyHoe component; Goob heretic rituals and the botany augment panel still match on it
   - type: Sprite
     sprite: Objects/Tools/Hydroponics/hoe.rsi
     state: icon
@@ -27,6 +27,7 @@
   - type: PhysicalComposition
     materialComposition:
       Steel: 100
+  - type: BotanyHoe
 
 - type: entity
   name: plant clippers
@@ -36,7 +37,6 @@
   components:
   - type: Tag
     tags:
-    - PlantSampleTaker
     - HydroponicsToolClippers # Einstein Engines
   - type: Sprite
     sprite: Objects/Tools/Hydroponics/clippers.rsi
@@ -61,6 +61,7 @@
   - type: PhysicalComposition
     materialComposition:
       Steel: 100
+  - type: BotanySampleTaker
   - type: Tool
     qualities:
     - Shearing

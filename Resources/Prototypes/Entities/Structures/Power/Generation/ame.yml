@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  parent: StructureHealthMachineStrong
   id: AmeController
   name: AME controller
   description: It's a controller for the antimatter engine.
@@ -32,20 +33,18 @@
         - WallLayer
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: StructuralMetallicStrong
+    damageModifierSet: PlasteelStaticMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100
+        damage: 275
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
-          SheetSteel1:
+          SheetPlasteel1:
             min: 1
-            max: 1
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
+            max: 3
   - type: Transform
     anchored: true
     noRot: true
@@ -128,6 +127,7 @@
     bodyType: Dynamic
 
 - type: entity
+  parent: StructureHealthMachineStrong
   id: AmeShielding
   name: AME shielding
   description: Keeps the antimatter in and the matter out.
@@ -163,20 +163,18 @@
         - WallLayer
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: StructuralMetallicStrong
+    damageModifierSet: PlasteelStaticMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100
+        damage: 275
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
-          SheetSteel1:
+          SheetPlasteel1:
             min: 1
             max: 2
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
   - type: Transform
     anchored: true
   - type: IconSmooth

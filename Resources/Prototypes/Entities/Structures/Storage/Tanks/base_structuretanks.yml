@@ -32,14 +32,14 @@
 
 - type: entity
   abstract: true
-  parent: StorageTankIndestructible
+  parent: [ StorageTankIndestructible, StructureHealthContainerFlimsy ]
   id: StorageTank
   name: storage tank
   description: A liquids storage tank.
   components:
   - type: Damageable
-    damageContainer: Inorganic
-    damageModifierSet: Metallic
+    damageContainer: StructuralInorganic
+    damageModifierSet: PlasticMod
   - type: Destructible
     thresholds:
     - trigger:
@@ -58,15 +58,13 @@
         solution: tank
     - trigger:
         !type:DamageTrigger
-        damage: 10
+        damage: 20
       behaviors:
       - !type:SpillBehavior
         solution: tank
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
 
 # For highcap tanks
 - type: entity

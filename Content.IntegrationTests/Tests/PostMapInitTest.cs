@@ -144,8 +144,6 @@ namespace Content.IntegrationTests.Tests
             "dm01-entryway",  // Deathmatch
             "Europa",         // Not in pool.
             "Exo",          // okay fine fuck it.
-            "Fland",
-            "FlandHighPop",
             "Kettle",
             "Lambda",         // Not in pool
             "Lavatest",       // Dev map
@@ -154,8 +152,6 @@ namespace Content.IntegrationTests.Tests
             "Marathon",
             "Meta",
             "MeteorArena",    // Deathmatch
-            "Oasis",
-            "OasisHighPop",
             "Omega",
             "Origin",
             "OriginHighPop",  // Not in pool
@@ -191,8 +187,6 @@ namespace Content.IntegrationTests.Tests
             //"dm01-entryway",  // Deathmatch
             //"Europa",         // Not in pool.
               "Exo",
-            //  "Fland",        // kill due to mem
-              "FlandHighPop",
               "Kettle",
             //"Lambda",         // Not in pool
               "Lavatest",       //Dev map
@@ -201,8 +195,6 @@ namespace Content.IntegrationTests.Tests
               "Marathon",
               "Meta",
             //"MeteorArena",    // Deathmatch
-            //  "Oasis",        // kill due to memory
-              "OasisHighPop",
               "Submarine",
               "Omega",
               "Origin",

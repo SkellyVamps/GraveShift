@@ -1,5 +1,6 @@
 using Content.Goobstation.Shared.PlushieBite;
 using Content.Server.Body.Systems;
+using Content.Shared.Body.Systems;
 using Content.Server.Popups;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;

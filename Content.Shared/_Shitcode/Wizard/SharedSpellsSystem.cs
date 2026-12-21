@@ -90,6 +90,7 @@ using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Shared._Goobstation.Wizard;
 

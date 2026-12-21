@@ -9,12 +9,14 @@ using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
+using Content.Shared.Weapons.Melee;
+using Content.Shared.Weapons.Melee.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.Security;
 
-[TestOf(typeof(StunbatonSystem))]
+[TestFixture]
 public sealed class StunBatonTests : InteractionTest
 {
     private static readonly EntProtoId StunBatonProtoId = "Stunbaton";
@@ -25,8 +27,20 @@ public sealed class StunBatonTests : InteractionTest
 
     [SidedDependency(Side.Server)] private readonly SharedBatterySystem _battery = default!;
 
+    // GraveShift - official's MeleeBatteryHitsLeftComponent gives the charge per hit, Goob's
+    // StaminaDamageOnHitRequiresChargeComponent.LightAttackChargeMultiplier makes light attacks use more charges.
+    private (float ChargePerUse, int UsesPerLightAttack) GetBatonChargeUse(NetEntity baton)
+    {
+        var chargePerUse = Comp<MeleeBatteryHitsLeftComponent>(baton).HitPowerCost;
+        var usesPerLightAttack = TryComp<StaminaDamageOnHitRequiresChargeComponent>(baton, out var requiresCharge)
+            ? (int) MathF.Round(requiresCharge.LightAttackChargeMultiplier)
+            : 1;
+
+        return (chargePerUse, usesPerLightAttack);
+    }
+
     // GraveShift - Goob's stun baton works differently from official's: a light attack deals
-    // LightAttackDamageMultiplier times the stamina damage, uses LightAttackEnergyMultiplier charges,
+    // LightAttackDamageMultiplier times the stamina damage, uses LightAttackChargeMultiplier charges,
     // and knocks the target down after a short delay (DelayedKnockdownOnHit) instead of after several hits.
     [Test]
     [Description("Checks that an activated stun baton stuns the target")]
@@ -41,10 +55,9 @@ public sealed class StunBatonTests : InteractionTest
         var sBaton = ToServer(baton);
         var staminaOnHit = Comp<StaminaDamageOnHitComponent>(baton);
         var batonStaminaDamage = staminaOnHit.Damage * staminaOnHit.LightAttackDamageMultiplier;
-        var batonComp = Comp<StunbatonComponent>(baton);
-        var usesPerHit = (int) MathF.Round(batonComp.LightAttackEnergyMultiplier);
-        var batonIntialCharges = _battery.GetRemainingUses(sBaton, batonComp.EnergyPerUse);
-        var batonMaxCharges = _battery.GetMaxUses(sBaton, batonComp.EnergyPerUse);
+        var (chargeUsePerHit, usesPerHit) = GetBatonChargeUse(baton);
+        var batonIntialCharges = _battery.GetRemainingUses(sBaton, chargeUsePerHit);
+        var batonMaxCharges = _battery.GetMaxUses(sBaton, chargeUsePerHit);
 
         using (Assert.EnterMultipleScope())
         {
@@ -75,7 +88,7 @@ public sealed class StunBatonTests : InteractionTest
         {
             Assert.That(mob.Comp.TotalDamage, Is.EqualTo(FixedPoint2.Zero), "Activated stun baton caused damage.");
             Assert.That(staminaComp.StaminaDamage, Is.EqualTo(batonStaminaDamage), "Target mob did not take the correct amount of stamina damage.");
-            Assert.That(_battery.GetRemainingUses(sBaton, batonComp.EnergyPerUse), Is.EqualTo(batonMaxCharges - usesPerHit), "Stun baton did not use the right charge when used.");
+            Assert.That(_battery.GetRemainingUses(sBaton, chargeUsePerHit), Is.EqualTo(batonMaxCharges - usesPerHit), "Stun baton did not use the right charge when used.");
         }
 
         // The knockdown lands after a delay.
@@ -100,9 +113,9 @@ public sealed class StunBatonTests : InteractionTest
         // Spawn a stun baton in the player's hands without turning it on.
         var baton = await PlaceInHands(StunBatonProtoId, enableToggleable: false);
         var sBaton = ToServer(baton);
-        var batonComp = Comp<StunbatonComponent>(baton);
-        var batonIntialCharges = _battery.GetRemainingUses(sBaton, batonComp.EnergyPerUse);
-        var batonMaxCharges = _battery.GetMaxUses(sBaton, batonComp.EnergyPerUse);
+        var (chargeUsePerHit, _) = GetBatonChargeUse(baton);
+        var batonIntialCharges = _battery.GetRemainingUses(sBaton, chargeUsePerHit);
+        var batonMaxCharges = _battery.GetMaxUses(sBaton, chargeUsePerHit);
 
         using (Assert.EnterMultipleScope())
         {
@@ -140,7 +153,7 @@ public sealed class StunBatonTests : InteractionTest
             Assert.That(HasComp<StunnedComponent>(), Is.False, "Target mob was stunned from harmbaton attacks.");
             Assert.That(standingStateComp.Standing, Is.True, "Target mob was downed from harmbaton attacks.");
             Assert.That(mob.Comp.TotalDamage, Is.GreaterThan(FixedPoint2.Zero), "Deactivated stun baton did not cause damage.");
-            Assert.That(_battery.GetRemainingUses(sBaton, batonComp.EnergyPerUse), Is.EqualTo(batonMaxCharges), "Stun baton lost charge while deactivated.");
+            Assert.That(_battery.GetRemainingUses(sBaton, chargeUsePerHit), Is.EqualTo(batonMaxCharges), "Stun baton lost charge while deactivated.");
         }
     }
 

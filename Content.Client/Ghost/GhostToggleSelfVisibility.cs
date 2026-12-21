@@ -3,6 +3,7 @@
 using Content.Shared.Ghost;
 using Robust.Client.GameObjects;
 using Robust.Shared.Console;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Client.Ghost;
 

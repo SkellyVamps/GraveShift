@@ -12,14 +12,15 @@ namespace Content.Server.StationEvents.Components;
 [RegisterComponent, Access(typeof(BluespaceArtifactRule))]
 public sealed partial class BluespaceArtifactRuleComponent : Component
 {
-    [DataField("artifactSpawnerPrototype")]
+    [DataField]
     public EntProtoId ArtifactSpawnerPrototype = "RandomArtifactSpawner";
 
-    [DataField("artifactFlashPrototype")]
+    [DataField]
     public EntProtoId ArtifactFlashPrototype = "EffectFlashBluespace";
 
-    [DataField("possibleSightings")]
-    public List<string> PossibleSighting = new()
+    // TODO: use LocalizedDataset, ideally when gamerules are more composable
+    [DataField]
+    public List<LocId> PossibleSightings = new()
     {
         "bluespace-artifact-sighting-1",
         "bluespace-artifact-sighting-2",

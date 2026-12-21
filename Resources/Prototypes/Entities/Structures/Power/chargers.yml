@@ -2,7 +2,7 @@
 
 - type: entity
   abstract: true
-  parent: [BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible]
+  parent: [BaseMachinePowered, ConstructibleMachine]
   id: BaseRecharger
   placement:
     mode: SnapgridCenter
@@ -19,22 +19,12 @@
     powerLoad: 1 # same as draw given in ChargerComponent.PassiveDraw; increased when it is actually charging something
   - type: Anchorable
     delay: 1
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 175
-      behaviors:
-      - !type:EmptyAllContainersBehaviour
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalBreak
   - type: StaticPrice
     price: 75
 
 - type: entity
   abstract: true
-  parent: BaseRecharger
+  parent: [ BaseRecharger, BaseSmallConstructibleMachineDestructible ]
   id: BaseItemRecharger
   components:
   - type: Sprite
@@ -63,6 +53,18 @@
       machine_board: !type:Container
       machine_parts: !type:Container
   - type: RequireProjectileTarget
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:EmptyContainersBehaviour
+        containers:
+        - charger_slot
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
 
 - type: entity
   parent: BaseItemRecharger
@@ -123,6 +125,8 @@
         - MachineMask
         layer:
         - MachineLayer
+  - type: Damageable
+    damageModifierSet: PlasteelMod
   - type: LitOnPowered
   - type: PointLight
     radius: 1.5
@@ -178,12 +182,12 @@
       charger_slot:
         ejectOnInteract: true
         whitelist:
+          tags:
+          - Stunbaton
+          - FitsInCharger # Goobstation
           components:
           - BatteryAmmoProvider
-          - Stunbaton
           - PowerCell
-          tags: # Goobstation
-          - FitsInCharger
         blacklist:
           tags:
           - PotatoBattery
@@ -229,12 +233,12 @@
       charger_slot:
         ejectOnInteract: true
         whitelist:
+          tags:
+          - Stunbaton
+          - FitsInCharger # Goobstation
           components:
           - BatteryAmmoProvider
-          - Stunbaton
           - PowerCell
-          tags:
-          - FitsInCharger # Goobstation
         blacklist:
           tags:
           - PotatoBattery
@@ -277,9 +281,10 @@
       charger_slot:
         ejectOnInteract: true
         whitelist:
+          tags:
+          - Stunbaton
           components:
           - BatteryAmmoProvider
-          - Stunbaton
         blacklist:
           tags:
           - PotatoBattery
@@ -291,7 +296,7 @@
     # Goobstation end
 
 - type: entity
-  parent: BaseRecharger
+  parent: [ BaseRecharger, BaseConstructibleMachineDestructible ]
   id: BorgCharger
   name: cyborg recharging station
   description: A stationary charger for various robotic and cyborg entities. Surprisingly spacious.
@@ -382,6 +387,15 @@
         - MachineMask
         layer:
         - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 175
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
 
 - type: entity
   parent: BorgCharger

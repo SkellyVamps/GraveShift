@@ -51,32 +51,22 @@
 - type: entity
   id: Thruster
   name: thruster
-  parent: [ BaseThruster, ConstructibleMachine ]
+  parent: [ BaseThruster, ConstructibleMachine, BaseConstructibleMachineDestructible ]
   components:
   - type: Machine
     board: ThrusterMachineCircuitboard
   - type: Damageable # Goob - no Injurable split
     damageContainer: StructuralInorganic
-    damageModifierSet: Electronic
+    damageModifierSet: PlasteelMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 600
+        damage: 175
       behaviors:
-        - !type:DoActsBehavior
-          acts: ["Destruction"]
-    - trigger:
-        !type:DamageTrigger
-        damage: 300  # Changed 100->300 because impact damage is real
-      behaviors:
-        - !type:DoActsBehavior
-          acts: ["Destruction"]
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalBreak
-        - !type:ChangeConstructionNodeBehavior
-          node: machineFrame
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
   - type: Sprite
     sprite: Structures/Shuttles/thruster.rsi
     layers:
@@ -108,32 +98,24 @@
     sprite: Structures/Shuttles/xenoborg_thruster.rsi
 
 - type: entity
+  parent: [ BaseThruster, StructureHealthMachineMassive ]
   id: ThrusterLarge
   name: large thruster
-  parent: BaseThruster
   placement:
     mode: AlignTileAny
   components:
-  - type: Damageable # GraveShift - official base no longer provides Damageable
+  - type: Damageable # Goob - no Injurable split
     damageContainer: StructuralInorganic
-    damageModifierSet: Electronic
+    damageModifierSet: PlastitaniumMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 1800
+        damage: 400
       behaviors:
-        - !type:DoActsBehavior
-          acts: ["Destruction"]
-    - trigger:
-        !type:DamageTrigger
-        damage: 900
-      behaviors:
-        - !type:DoActsBehavior
-          acts: ["Destruction"]
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalBreak
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
   - type: Fixtures
     fixtures:
       fix1:
@@ -251,6 +233,9 @@
     color: "#4246b3"
   - type: Machine
     board: GyroscopeMachineCircuitboard
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: GlassMod
   - type: Destructible
     thresholds:
     - trigger:
@@ -261,12 +246,9 @@
         acts: ["Destruction"]
       - !type:PlaySoundBehavior
         sound:
-          collection: MetalBreak
+          collection: MetalGlassBreak
       - !type:ChangeConstructionNodeBehavior
         node: machineFrame
-  - type: Damageable
-    damageContainer: StructuralInorganic
-    damageModifierSet: Electronic
   - type: StaticPrice
     price: 2000
 
@@ -312,48 +294,46 @@
       visible: false
 
 - type: entity
+  parent: [ BaseStructureDynamic, StructureHealthMachineWeak ]
   id: RustedThruster
-  parent: BaseStructureDynamic
   name: rusted thruster
   description: An unrepairable thruster, broken down from wear and tear. Only useful for scrapping.
   components:
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape:
-            !type:PhysShapeAabb
-            bounds: "-0.45,-0.45,0.45,0.45"
-          density: 60
-          mask:
-          - MachineMask
-          layer:
-          - MachineLayer
-    - type: Transform
-      anchored: true
-    - type: Physics
-      bodyType: Static
-    - type: Rotatable
-      rotateWhileAnchored: true
-    - type: Sprite
-      sprite: Structures/Shuttles/old_thruster.rsi
-      state: base
-    - type: Damageable
-      damageContainer: Inorganic
-      damageModifierSet: Electronic
-    - type: Destructible
-      thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 100  # Considering we need a lot of thrusters didn't want to make an individual one too tanky
-        behaviors:
-          - !type:DoActsBehavior
-            acts: ["Destruction"]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: MetalBreak
-    - type: PhysicalComposition
-      materialComposition:
-        Steel: 1200 # 12 sheets
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Rotatable
+    rotateWhileAnchored: true
+  - type: Sprite
+    sprite: Structures/Shuttles/old_thruster.rsi
+    state: base
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100  # Considering we need a lot of thrusters didn't want to make an individual one too tanky
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 1200 # 12 sheets
 
 # Goobstation
 

@@ -15,7 +15,7 @@ public sealed partial class ModSuitSystem
 
     public EntityUid? GetCore(Entity<ModSuitComponent> ent)
     {
-        return _itemSlots.GetItemOrNull(ent, ent.Comp.CoreSlotId);
+        return _itemSlots.GetItemOrNull(ent.Owner, ent.Comp.CoreSlotId);
     }
 
     public Entity<BatteryComponent>? GetBattery(Entity<ModSuitComponent> ent)

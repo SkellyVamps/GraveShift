@@ -42,7 +42,7 @@
 - type: entity
   abstract: true
   parent: BaseCrate
-  id: BaseCrateGeneric # GraveShift - CrateGeneric without its 50-damage threshold, so secure crates can keep Goob's 75
+  id: BaseCrateGeneric # GraveShift - CrateGeneric without its damage threshold, so secure crates can keep Goob's 75
   categories: [ HideSpawnMenu ]
   components:
   - type: Icon
@@ -63,7 +63,7 @@
       map: ["enum.PaperLabelVisuals.Layer"]
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: Metallic
+    damageModifierSet: SteelMod
   - type: Construction
     graph: CrateGenericSteel
     node: crategenericsteel
@@ -74,7 +74,7 @@
       - Crate
 
 - type: entity
-  parent: BaseCrateGeneric
+  parent: [ BaseCrateGeneric, StructureHealthContainerWeak ]
   id: CrateGeneric
   categories: [ HideSpawnMenu ]
   components:
@@ -82,10 +82,8 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 50
+        damage: 60
       behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
@@ -99,7 +97,7 @@
   - type: ResistLocker
 
 - type: entity
-  parent: BaseCrateGeneric # GraveShift - not CrateBaseWeldable: thresholds now add to the parent's, and that one breaks at 50
+  parent: BaseCrateGeneric # GraveShift - not CrateBaseWeldable: thresholds now add to the parent's, and that one breaks at 60
   id: CrateBaseSecure
   suffix: Secure
   components:
@@ -140,7 +138,7 @@
       map: ["enum.PaperLabelVisuals.Layer"]
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: StructuralMetallic
+    damageModifierSet: PlasteelMod
   - type: Construction
     graph: CrateSecure
     node: cratesecure
@@ -157,3 +155,5 @@
   - type: RecyclableOnUnlock #Goobstation - Recycle update
   - type: Paintable
     group: CrateSecure
+  - type: StaticPrice
+    price: 300

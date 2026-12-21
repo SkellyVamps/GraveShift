@@ -5,7 +5,6 @@ using Content.Server.DeviceNetwork.Systems;
 using Content.Server.Fax;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
-using Content.Shared.DeviceNetwork;
 using Content.Shared.Fax.Components;
 using Content.Shared.Lube;
 using Robust.Shared.Audio.Systems;
@@ -55,14 +54,13 @@ public sealed partial class FaxSlipSystem : EntitySystem
             if (!args.Fax.Comp.KnownFaxes.TryGetValue(args.Fax.Comp.DestinationFaxAddress, out var faxName))
                 return;
 
-            var payload = new NetworkPayload()
+            var payload = new FaxSendEntityPayload
             {
-                { DeviceNetworkConstants.Command, FaxConstants.FaxSendEntityCommand },
-                { FaxConstants.FaxEntitySentData, args.Fax.Comp.PaperSlot.Item },
-                { FaxConstants.FaxWorkCrossGridData, ent.Comp.CrossGrid }
+                Entity = sendEntity.Value,
+                CrossGrid = ent.Comp.CrossGrid,
             };
 
-            _deviceNetwork.QueuePacket(args.Fax, args.Fax.Comp.DestinationFaxAddress, payload);
+            _deviceNetwork.SendPacket(args.Fax.Owner, args.Fax.Comp.DestinationFaxAddress, ref payload);
 
             var actor = args.Args.Actor;
             if (actor.IsValid())

@@ -496,10 +496,12 @@
           - type: GunBlocked
             popupText: slasher-cannot-use-guns # Seems to be broken inside AntagSelection
           - type: WeakToHoly
-          - type: Hunger
-            baseDecayRate: 0
-          - type: Thirst
-            baseDecayRate: 0
+          - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+            satiations:
+              Hunger:
+                prototype: GoobNoDecayHunger
+              Thirst:
+                prototype: GoobNoDecayThirst
           - type: MobThresholds
             thresholds:
               0: Alive

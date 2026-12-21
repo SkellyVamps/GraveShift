@@ -36,7 +36,7 @@ namespace Content.Goobstation.Server.Xenobiology;
 public sealed partial class SlimeLatchSystem : EntitySystem
 {
     [Dependency] private IGameTiming _gameTiming = default!;
-    [Dependency] private HungerSystem _hunger = default!;
+    [Dependency] private SatiationSystem _satiation = default!; // Goob - Hunger was merged into Satiation upstream (#34166)
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private DamageableSystem _damageable = default!;
@@ -50,7 +50,7 @@ public sealed partial class SlimeLatchSystem : EntitySystem
     [Dependency] private SharedPhysicsSystem _physic = default!;
 
     private EntityQuery<BloodstreamComponent> _bloodstreamQuery;
-    private EntityQuery<HungerComponent> _hungerQuery;
+    private EntityQuery<SatiationComponent> _hungerQuery;
     private EntityQuery<SlimeComponent> _slimeQuery;
     private EntityQuery<XenoVacuumTankComponent> _tankQuery;
     private EntityQuery<MobStateComponent> _mobQuery;
@@ -78,7 +78,7 @@ public sealed partial class SlimeLatchSystem : EntitySystem
         SubscribeLocalEvent<SlimeDamageOvertimeComponent, TryingToSleepEvent>(OnSleepOverride);
 
         _bloodstreamQuery = GetEntityQuery<BloodstreamComponent>();
-        _hungerQuery = GetEntityQuery<HungerComponent>();
+        _hungerQuery = GetEntityQuery<SatiationComponent>();
         _slimeQuery = GetEntityQuery<SlimeComponent>();
         _tankQuery = GetEntityQuery<XenoVacuumTankComponent>();
         _mobQuery = GetEntityQuery<MobStateComponent>();
@@ -116,7 +116,7 @@ public sealed partial class SlimeLatchSystem : EntitySystem
             return;
 
         if (_hungerQuery.TryComp(source, out var hunger))
-            _hunger.ModifyHunger(source, addedHunger, hunger);
+            _satiation.ModifyValue((source, hunger), SatiationSystem.Hunger, addedHunger);
 
         var stomachList = _body.GetBodyOrganEntityComps<StomachComponent>(source);
 

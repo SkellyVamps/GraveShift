@@ -45,6 +45,11 @@
       lateJoinAdditional: true
       mindRoles:
       - MindRoleChangeling
+  # GraveShift: official's Dynamic table (dynamic_rules.yml) lists "Changeling" under a HasBudgetCondition, which here
+  # resolves to Goob's rule. Official's (excluded) changeling costs 75; Goob's is a full roundstart antag, so it is
+  # priced like Traitor (100). CalmLing inherits this.
+  - type: DynamicRuleCost
+    cost: 100
   - type: Tag
     tags:
       - RoundstartAntag

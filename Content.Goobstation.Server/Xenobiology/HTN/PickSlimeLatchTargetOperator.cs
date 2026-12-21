@@ -68,7 +68,7 @@ public sealed partial class PickSlimeLatchTargetOperator : HTNOperator
         if (!blackboard.TryGetValue<float>(RangeKey, out var range, _ent)
         || !_slimeQuery.TryComp(owner, out var slimeComp)
         || !_growthQuery.TryComp(owner, out var growthComp)
-        || growthComp.IsFirstStage && _hunger.IsHungerAboveState(owner, HungerThreshold.Peckish) // babies only latch when very hungry
+        || growthComp.IsFirstStage && _hunger.IsHungerAboveState(owner, "Peckish") // babies only latch when very hungry
         || _latch.IsLatched((owner, slimeComp)))
             return (false, null);
 

@@ -221,6 +221,20 @@ public static partial class GameDataScrounger
                 var entryMapping = (YamlMappingNode)entry;
 
                 var id = entryMapping[IdNode];
+
+                // TODO: Add handling for prototype variants
+                if (id is YamlMappingNode idVariants)
+                {
+                    // GraveShift: variant-created entities (e.g. GasPipeSensor/Alt1/Alt2) are still not handed out
+                    // as test cases, same as upstream, but fork prototypes may use one as a plain `parent:`
+                    // (GasPipeSensorSMHot, GasFilterInline). Record their metadata so inheritance can be resolved
+                    // instead of throwing KeyNotFoundException in VisitEntity.
+                    if (entryMapping[TypeNode] is YamlScalarNode { Value: "entity" })
+                        IndexVariantEntities(entryMapping, idVariants);
+
+                    continue;
+                }
+
                 var type = entryMapping[TypeNode];
                 var @abstract = ignored;
                 if (entryMapping.TryGetNode("abstract", out YamlScalarNode? abstractNode))
@@ -276,6 +290,72 @@ public static partial class GameDataScrounger
 
                 _entitiesMetaIndex![id.AsString()] = entity;
             }
+        }
+    }
+
+    private static readonly YamlScalarNode VariantValuesNode = new("values");
+    private static readonly YamlScalarNode VariantSequencesNode = new("sequences");
+
+    /// <summary>
+    ///     GraveShift: Records inheritance metadata for every entity a <c>!type:CreateVariants</c> id expands to.
+    ///     They are marked abstract so they are never indexed as test cases, only used to resolve parents.
+    /// </summary>
+    private static void IndexVariantEntities(YamlMappingNode entryMapping, YamlMappingNode idVariants)
+    {
+        if (!idVariants.Children.TryGetValue(VariantValuesNode, out var valuesNode) || valuesNode is not YamlSequenceNode values)
+            return;
+
+        entryMapping.Children.TryGetValue(new YamlScalarNode("components"), out var componentsNode);
+        var componentNames = (componentsNode as YamlSequenceNode)?.Children
+            .OfType<YamlMappingNode>()
+            .Select(x => x[TypeNode])
+            .OfType<YamlScalarNode>()
+            .Select(x => x.Value!)
+            .ToList() ?? new();
+
+        entryMapping.Children.TryGetValue(new YamlScalarNode("parent"), out var parentNode);
+
+        for (var i = 0; i < values.Children.Count; i++)
+        {
+            if (values.Children[i] is not YamlScalarNode { Value: { } variantId })
+                continue;
+
+            var parents = new List<string>();
+            if (parentNode != null)
+                CollectVariantParents(parentNode, i, parents);
+
+            _entitiesMetaIndex![variantId] = new EntityMetadata()
+            {
+                Abstract = true,
+                Components = componentNames.ToHashSet(),
+                Parents = parents,
+                Id = variantId,
+            };
+        }
+    }
+
+    /// <summary>
+    ///     GraveShift: Resolves a <c>parent:</c> node (scalar, list, or CreateVariants) for the variant at the given index.
+    /// </summary>
+    private static void CollectVariantParents(YamlNode node, int index, List<string> parents)
+    {
+        switch (node)
+        {
+            case YamlScalarNode { Value: { } scalar }:
+                parents.Add(scalar);
+                break;
+            case YamlSequenceNode seq:
+                foreach (var child in seq.Children)
+                {
+                    CollectVariantParents(child, index, parents);
+                }
+                break;
+            case YamlMappingNode map:
+                if (map.Children.TryGetValue(VariantValuesNode, out var v) && v is YamlSequenceNode vSeq && index < vSeq.Children.Count)
+                    CollectVariantParents(vSeq.Children[index], index, parents);
+                else if (map.Children.TryGetValue(VariantSequencesNode, out var s) && s is YamlSequenceNode sSeq && index < sSeq.Children.Count)
+                    CollectVariantParents(sSeq.Children[index], index, parents);
+                break;
         }
     }
 

@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  abstract: true
+  # Goobstation - not parented to official's StructureHealthMachineMassive (400 health); Goob mechs keep their own Damageable/Destructible below
   id: BaseMech
   save: false
-  abstract: true
   components:
   - type: MobMover
   - type: Mech
@@ -64,7 +65,7 @@
     damage:
       types:
         Blunt: 25 #thwack
-        Structural: 20
+        Structural: 8
     soundHit:
       collection: MetalThud
   - type: Puller
@@ -279,7 +280,6 @@
     damage:
       types:
         Blunt: 10 #thwack
-        Structural: 2
   - type: MovementSpeedModifier
     baseWalkSpeed: 2.4
     baseSprintSpeed: 2.4 #Goobedit
@@ -342,7 +342,6 @@
     damage:
       types:
         Blunt: 10 #thwack
-        Structural: 2
   - type: MovementSpeedModifier
     baseWalkSpeed: 2.25
     baseSprintSpeed: 2.25 #Goobedit

@@ -19,7 +19,7 @@ namespace Content.IntegrationTests.Tests.Interaction.Click
 {
     [TestFixture]
     [TestOf(typeof(InteractionSystem))]
-    public sealed class InteractionSystemTests : GameTest
+    public sealed partial class InteractionSystemTests : GameTest
     {
         [TestPrototypes]
         private const string Prototypes = @"
@@ -389,7 +389,7 @@ namespace Content.IntegrationTests.Tests.Interaction.Click
             testInteractionSystem.ClearHandlers();
         }
 
-        public sealed class TestInteractionSystem : EntitySystem
+        public sealed partial class TestInteractionSystem : EntitySystem
         {
             public EntityEventHandler<InteractUsingEvent>? InteractUsingEvent;
             public EntityEventHandler<InteractHandEvent>? InteractHandEvent;

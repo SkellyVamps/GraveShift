@@ -67,22 +67,12 @@
   - type: Body
     prototype: RatKing # Goobstation?
     requiredLegs: 0 # TODO: Make more than 1 leg, set to 0 to avoid sprint speed being reset by the body system
-  - type: Hunger # probably should be prototyped
-    thresholds:
-      Overfed: 400
-      Okay: 250
-      Peckish: 125
-      Starving: 50
-      Dead: 0
-    # baseDecayRate: 0.01666666666 Goobstation
-  - type: Thirst
-    thresholds:
-      OverHydrated: 600
-      Okay: 450
-      Thirsty: 300
-      Parched: 150
-      Dead: 0
-    # baseDecayRate: 0.1 Goobstation
+  - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+    satiations:
+      Hunger:
+        prototype: GoobRegalRatHunger
+      Thirst:
+        prototype: NormalSatiationThirst
   - type: DamageStateVisuals
     states:
       Alive:
@@ -315,22 +305,12 @@
   - type: Body
     prototype: Rat
     requiredLegs: 0 # TODO: Make more than 1 leg, set to 0 to avoid sprint speed being reset by the body system
-  - type: Hunger # probably should be prototyped
-    thresholds:
-      Overfed: 200
-      Okay: 150
-      Peckish: 100
-      Starving: 50
-      Dead: 0
-    # baseDecayRate: 0.01666666666 Goobstation
-  - type: Thirst
-    thresholds:
-      OverHydrated: 600
-      Okay: 450
-      Thirsty: 300
-      Parched: 150
-      Dead: 0
-    # baseDecayRate: 0.1 Goobstation
+  - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+    satiations:
+      Hunger:
+        prototype: NormalSatiationHunger
+      Thirst:
+        prototype: NormalSatiationThirst
   - type: DamageStateVisuals
     states:
       Alive:

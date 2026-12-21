@@ -555,6 +555,9 @@ public abstract partial class SharedGunSystem : EntitySystem
             RaiseLocalEvent(ref ev);
         }
         // </Trauma>
+
+        var shotEv = new ProjectileShotEvent();
+        RaiseLocalEvent(uid, ref shotEv);
     }
 
     /// <summary>
@@ -874,6 +877,7 @@ public enum AmmoVisuals : byte
     AmmoCount,
     AmmoMax,
     HasAmmo, // used for generic visualizers. c# stuff can just check ammocount != 0
+    IsFull, // used for generic visualizers. c# stuff can just check ammocount == ammomax
     MagLoaded,
     BoltClosed,
 }

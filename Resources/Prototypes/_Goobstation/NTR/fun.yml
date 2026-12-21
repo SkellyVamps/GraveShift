@@ -112,13 +112,15 @@
       map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
   - type: VendingMachine
     pack: CigaretteMachineInventoryDeluxe
-    dispenseOnHitChance: 0.25
-    dispenseOnHitThreshold: 2
+  - type: VendingMachineVisuals # Goob - vending refactor moved visuals here
     offState: off
     brokenState: broken
     normalState: normal-unshaded
     ejectState: eject-unshaded
     denyState: deny-unshaded
+  - type: VendingMachineDispenseOnHit
+    chance: 0.25
+    threshold: 2
   - type: DatasetVocalizer
     dataset: CigaretteMachineAdsDLC
 

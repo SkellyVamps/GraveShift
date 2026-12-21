@@ -2,14 +2,14 @@
 
 - type: entity
   abstract: true
-  parent: BaseSign
+  parent: BaseSignIndestructible # Goobstation - not BaseSignWeak: its 5 damage destruction threshold would add to (and pre-empt) Goob's 15 damage one below
   id: PosterBase
   components:
   - type: Sprite
     sprite: Structures/Wallmounts/posters.rsi
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: Card
+    damageModifierSet: CardboardMod
   - type: Destructible
     thresholds:
     - trigger:
@@ -32,7 +32,7 @@
     node: start
 
 - type: entity
-  parent: BaseSign
+  parent: BaseSignWeak
   id: PosterBroken
   name: broken poster
   description: "You can't make out anything from the poster's original print. It's ruined."
@@ -41,19 +41,6 @@
     drawdepth: WallTops
     sprite: Structures/Wallmounts/posters.rsi
     state: poster_broken
-  - type: Damageable
-    damageModifierSet: Card
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 5
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          path: /Audio/Effects/poster_broken.ogg
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: Construction
     graph: PosterGraph
     node: tornPoster

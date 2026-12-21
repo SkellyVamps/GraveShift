@@ -58,8 +58,7 @@ public sealed partial class IllusionSystem : EntitySystem
     [
         typeof(RespiratorComponent),
         typeof(BarotraumaComponent),
-        typeof(HungerComponent),
-        typeof(ThirstComponent),
+        typeof(SatiationComponent), // Goob - Hunger/Thirst were merged into Satiation upstream (#34166)
         typeof(ReproductiveComponent),
         typeof(ReproductivePartnerComponent),
         typeof(TemperatureComponent),

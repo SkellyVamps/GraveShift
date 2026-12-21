@@ -53,6 +53,10 @@
     - neck
 #  - type: ActivatableUI # Goob edit
 #    inHandsOnly: false # Goob edit
+  - type: Tag
+    tags:
+    - WoodwindInstrument
+    - MonkeyWearable
 
 - type: entity
   parent: BaseWoodwindInstrument

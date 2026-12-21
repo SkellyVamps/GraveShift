@@ -35,6 +35,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Server.Administration.Systems;
 

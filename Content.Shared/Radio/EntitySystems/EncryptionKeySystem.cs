@@ -243,7 +243,7 @@ public sealed partial class EncryptionKeySystem : EntitySystem
                 ("channelId", proto.ID), // Goob
                 ("key", key),
                 ("id", proto.LocalizedName),
-                ("freq", proto.Frequency / 10f),
+                ("freq", proto.Frequency),
                 ("deviceType", restictionText)));
         }
 

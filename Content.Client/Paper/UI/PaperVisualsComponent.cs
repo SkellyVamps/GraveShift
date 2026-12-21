@@ -21,8 +21,8 @@ public sealed partial class PaperVisualsComponent : Component
     ///     An optional patch to configure tiling stretching of the background. Used to set
     ///     the PatchMargin in a <code>StyleBoxTexture</code>
     /// </summary>
-    [DataField("backgroundPatchMargin")]
-    public Thickness BackgroundPatchMargin = default;
+    [DataField]
+    public Thickness BackgroundPatchMargin;
 
     /// <summary>
     ///     Modulate the background image by this color. Can be used to add colorful
@@ -58,8 +58,8 @@ public sealed partial class PaperVisualsComponent : Component
     /// <summary>
     ///     Any additional margin to add around the header
     /// </summary>
-    [DataField("headerMargin")]
-    public Thickness HeaderMargin = default;
+    [DataField]
+    public Thickness HeaderMargin;
 
     /// <summary>
     /// A path to an image which will be used as a footer on the paper
@@ -77,7 +77,7 @@ public sealed partial class PaperVisualsComponent : Component
     /// Any additional margin to add around the footer
     /// </summary>
     [DataField]
-    public Thickness FooterMargin = default;
+    public Thickness FooterMargin;
 
     /// <summary>
     ///     Path to an image to use as the background to the "content" of the paper
@@ -97,8 +97,8 @@ public sealed partial class PaperVisualsComponent : Component
     /// <summary>
     ///     An additional margin around the content (including header)
     /// </summary>
-    [DataField("contentMargin")]
-    public Thickness ContentMargin = default;
+    [DataField]
+    public Thickness ContentMargin;
 
     /// <summary>
     ///     The number of lines that the content image represents. The

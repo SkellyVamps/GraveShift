@@ -336,6 +336,22 @@ namespace Content.Server.Atmos.EntitySystems
             }
         }
 
+        /// <summary>
+        /// Official's API: extinguishes an entity if it can be extinguished.
+        /// </summary>
+        /// <returns>Whether or not the entity was extinguished.</returns>
+        public bool TryExtinguish(Entity<FlammableComponent?> ent)
+        {
+            if (!Resolve(ent, ref ent.Comp, false))
+                return false;
+
+            if (!ent.Comp.OnFire || !ent.Comp.CanExtinguish)
+                return false;
+
+            Extinguish(ent.Owner, ent.Comp);
+            return true;
+        }
+
         public void Extinguish(EntityUid uid, FlammableComponent? flammable = null)
         {
             if (!Resolve(uid, ref flammable))

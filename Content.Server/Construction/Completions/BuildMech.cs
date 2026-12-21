@@ -18,10 +18,10 @@ namespace Content.Server.Construction.Completions;
 [UsedImplicitly, DataDefinition]
 public sealed partial class BuildMech : IGraphAction
 {
-    [DataField("mechPrototype", required: true)]
-    public EntProtoId MechPrototype = string.Empty;
+    [DataField(required: true)]
+    public EntProtoId MechPrototype;
 
-    [DataField("container")]
+    [DataField]
     public string Container = "battery-container";
 
     // TODO use or generalize ConstructionSystem.ChangeEntity();

@@ -45,6 +45,7 @@
     state: icon_head
   - type: Clothing
     sprite: _Goobstation/_Pirates/spirate_suit.rsi
+    clothingVisuals: {} # GraveShift: RSI only has equipped-HELMET, not the equipped-head / equipped-head-unshaded the base now expects
   - type: HideLayerClothing
     slots:
     - Hair

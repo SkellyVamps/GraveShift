@@ -14,10 +14,22 @@
 #    - HeadTop # WWDP - Because visible horns its cool
     - HeadSide
     undergarmentBottom: UndergarmentBottomBoxersReptilian
-  - type: Hunger
+  - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+    satiations:
+      Hunger:
+        prototype: NormalSatiationHunger
+      Thirst:
+        prototype: NormalSatiationThirst
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Starving: 0.75
+      Thirst:
+        thresholds:
+          Parched: 0.75
   - type: Puller
     needsHands: false
-  - type: Thirst
   - type: Icon
     sprite: Mobs/Species/Reptilian/parts.rsi
     state: full

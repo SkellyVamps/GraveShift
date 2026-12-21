@@ -31,9 +31,9 @@
     activatedDamage:
       types:
         Heat: 1
-  - type: Stunbaton
-    energyPerUse: 40
-    lightAttackEnergyMultiplier: 2
+  - type: ItemToggleExaminableStatus
+  - type: ItemToggleRequiresCharge
+    requiredCharge: 40
   - type: MeleeWeapon
     angle: 0
     wideAnimationRotation: -135
@@ -51,6 +51,11 @@
     lightAttackDamageMultiplier: 5
     lightAttackOvertimeDamageMultiplier: 0
     sound: /Audio/Weapons/egloves.ogg
+  - type: MeleeBatteryHitsLeft
+  - type: StaminaDamageOnHitRequiresToggle
+  - type: StaminaDamageOnHitRequiresCharge
+    requiredCharge: 40
+    lightAttackChargeMultiplier: 2 # Goob edit
   - type: LandAtCursor
   - type: Battery
     maxCharge: 600

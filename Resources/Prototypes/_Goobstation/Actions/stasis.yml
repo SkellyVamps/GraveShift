@@ -21,4 +21,4 @@
     checkCanAccess: false
     range: 0
   - type: WorldTargetAction
-    event: !type:TeleportSpellEvent
+    event: !type:TeleportActionEvent # Goobstation - was TeleportSpellEvent (#45041)

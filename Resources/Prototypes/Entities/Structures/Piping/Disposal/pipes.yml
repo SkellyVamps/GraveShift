@@ -2,8 +2,9 @@
 # Base
 
 - type: entity
-  id: DisposalPipeBase
   abstract: true
+  parent: StructureHealthContainerWeak
+  id: DisposalPipeBase
   placement:
     mode: SnapgridCenter
     snap:
@@ -34,25 +35,16 @@
     anchored: true
   - type: Anchorable
   - type: Damageable
-    damageContainer: StructuralInorganic
-    damageModifierSet: Metallic
+    damageModifierSet: SteelMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100 #excess damage (nuke?). avoid computational cost of spawning entities.
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-    - trigger:
-        !type:DamageTrigger
-        damage: 50
+        damage: 60
       behaviors:
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
-      - !type:DoActsBehavior
-        acts: ["Breakage"]
       - !type:ChangeConstructionNodeBehavior
         node: broken
   - type: Rotatable

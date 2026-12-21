@@ -2,6 +2,7 @@
 
 using Content.Goobstation.Common.DeviceLinking;
 using Content.Server.DeviceLinking.Components;
+using Content.Shared.DeviceLinking.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Lock;
 using Robust.Server.GameObjects;

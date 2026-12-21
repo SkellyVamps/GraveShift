@@ -21,7 +21,7 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Specific/Hydroponics/strange_berries.rsi
   - type: Produce
-    seedId: strangeBerries
+    plantId: StrangeBerryPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -39,7 +39,7 @@
     state: icon
   - type: SolutionContainerManager
   - type: Produce
-    seedId: towercap # Shhh, I don't want to make this an actual plant yet!
+    plantId: TowercapPlants # Shhh, I don't want to make this an actual plant yet!
   - type: ToolRefinable
     qualityNeeded: Sawing
     refineResult:
@@ -89,7 +89,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: bluespaceTomato
+    plantId: BluespaceTomatoPlants
   - type: Extractable
     grindableSolutionName: food
     juiceSolution:

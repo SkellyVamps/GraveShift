@@ -1,3 +1,4 @@
+using Content.Shared.Ghost.Components;
 using Content.Goobstation.Shared.Wraith.Components;
 using Content.Goobstation.Shared.Wraith.Events;
 using Content.Goobstation.Shared.Wraith.Spook;
@@ -103,8 +104,8 @@ public sealed partial class SpookActionSystem : EntitySystem
         var booCounter = 0;
         foreach (var entity in entities)
         {
-            var ev = new GhostBooEvent();
-            RaiseLocalEvent(entity, ev);
+            var ev = new GhostBooEvent(GhostBooIntensity.Normal);
+            RaiseLocalEvent(entity, ref ev);
 
             if (ev.Handled)
                 booCounter++;

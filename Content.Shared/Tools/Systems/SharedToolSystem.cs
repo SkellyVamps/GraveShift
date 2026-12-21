@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using Content.Goobstation.Common.Tools; // Goob (obviously)
 using Robust.Shared.Audio; // goob
 using Content.Shared.Administration.Logs;
@@ -8,6 +9,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Item.ItemToggle;
+using Content.Shared.Localizations;
 using Content.Shared.Maps;
 using Content.Shared.Popups;
 using Content.Shared.Timing;
@@ -76,21 +78,7 @@ public abstract partial class SharedToolSystem : EntitySystem
             return;
 
         var message = new FormattedMessage();
-
-        // Create a list to store tool quality names
-        var toolQualities = new List<string>();
-
-        // Loop through tool qualities and add localized names to the list
-        foreach (var toolQuality in ent.Comp.Qualities)
-        {
-            if (_protoMan.TryIndex(toolQuality, out var protoToolQuality))
-            {
-                toolQualities.Add(Loc.GetString(protoToolQuality.Name));
-            }
-        }
-
-        // Combine the qualities into a single string and localize the final message
-        var qualitiesString = string.Join(", ", toolQualities);
+        var qualitiesString = GetQualitiesText(ent.Comp.Qualities);
 
         // Add the localized message to the FormattedMessage object
         message.AddMarkupPermissive(Loc.GetString("tool-component-qualities", ("qualities", qualitiesString)));
@@ -176,6 +164,19 @@ public abstract partial class SharedToolSystem : EntitySystem
         if (!CanStartToolUse(tool, user, target, fuel, toolQualitiesNeeded, toolComponent))
             return false;
 
+        string examineText;
+        var qualitiesText = GetQualitiesText(toolQualitiesNeeded, true);
+
+        if (target is not null)
+        {
+            examineText = Loc.GetString("tool-component-target-doafter-examine",
+                ("user", user),
+                ("quality", qualitiesText),
+                ("target", target.Value));
+        }
+        else
+            examineText = Loc.GetString("tool-component-doafter-examine", ("quality", qualitiesText));
+
         var toolEvent = new ToolDoAfterEvent(fuel, doAfterEv, GetNetEntity(target));
         var doAfterLength = delay / toolComponent.SpeedModifier; // Goob - doAfterLength var
         var doAfterArgs = new DoAfterArgs(EntityManager, user, doAfterLength, toolEvent, tool, target: target, used: tool)
@@ -184,7 +185,8 @@ public abstract partial class SharedToolSystem : EntitySystem
             BreakOnMove = true,
             BreakOnWeightlessMove = false,
             NeedHand = tool != user,
-            AttemptFrequency = fuel > 0 || toolComponent.AlwaysCheckDoAfter ? AttemptFrequency.EveryTick : AttemptFrequency.Never
+            AttemptFrequency = fuel > 0 || toolComponent.AlwaysCheckDoAfter ? AttemptFrequency.EveryTick : AttemptFrequency.Never, // Goob - AlwaysCheckDoAfter
+            ExamineText = examineText,
         };
 
         // Goobstation - Moved `TryStartDoAfter` into a check and added `UseToolEvent`.
@@ -229,6 +231,32 @@ public abstract partial class SharedToolSystem : EntitySystem
             out _,
             fuel,
             toolComponent);
+    }
+
+    /// <summary>
+    ///     Method used to get the localized names of the quality prototypes.
+    /// </summary>
+    /// <returns>Localized combined string from the quality prototypes names</returns>
+    public string GetQualitiesText(IEnumerable<ProtoId<ToolQualityPrototype>> qualities, bool lowercase = false)
+    {
+        // Create a list to store tool quality names
+        var toolQualities = new List<string>();
+
+        // Loop through tool qualities and add localized names to the list
+        foreach (var toolQuality in qualities)
+        {
+            if (!ProtoMan.Resolve(toolQuality, out var protoToolQuality))
+                continue;
+
+            var toAdd = Loc.GetString(protoToolQuality.Name);
+            if (lowercase)
+                toAdd = toAdd.ToLower();
+
+            toolQualities.Add(toAdd);
+        }
+
+        // Combine the qualities into a single string and localize the final message
+        return ContentLocalizationManager.FormatList(toolQualities);
     }
 
     /// <summary>

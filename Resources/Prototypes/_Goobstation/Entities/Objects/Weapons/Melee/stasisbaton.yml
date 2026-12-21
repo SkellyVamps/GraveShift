@@ -11,8 +11,10 @@
     layers:
     - state: stunbaton_off
       map: [ "enum.ToggleableVisuals.Layer" ]
-  - type: Stunbaton
-    energyPerUse: 10
+  - type: ItemToggleRequiresCharge
+    requiredCharge: 10
+  - type: StaminaDamageOnHitRequiresCharge
+    requiredCharge: 10
   - type: ItemToggle
     predictable: false
     soundActivate:

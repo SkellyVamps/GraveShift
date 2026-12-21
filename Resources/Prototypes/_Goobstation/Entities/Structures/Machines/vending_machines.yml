@@ -22,6 +22,7 @@
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
   - type: VendingMachine
     pack: FitnessVendInventory
+  - type: VendingMachineVisuals # Goob - vending refactor moved visuals here
     offState: off
     brokenState: broken
     normalState: normal-unshaded
@@ -64,6 +65,7 @@
     - state: heater
   - type: VendingMachine
     pack: HotfoodInventory
+  - type: VendingMachineVisuals # Goob - vending refactor moved visuals here
     offState: off
     brokenState: broken
     normalState: normal-unshaded
@@ -102,6 +104,7 @@
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
   - type: VendingMachine
     pack: SolsnackInventory
+  - type: VendingMachineVisuals # Goob - vending refactor moved visuals here
     offState: off
     brokenState: broken
     normalState: normal-unshaded
@@ -143,6 +146,7 @@
     - state: fan
   - type: VendingMachine
     pack: WeebVendInventory
+  - type: VendingMachineVisuals # Goob - vending refactor moved visuals here
     offState: off
     brokenState: broken
     normalState: normal-unshaded
@@ -186,6 +190,7 @@
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
   - type: VendingMachine
     pack: SweetToofInventory
+  - type: VendingMachineVisuals # Goob - vending refactor moved visuals here
     offState: off
     brokenState: broken
     normalState: normal-unshaded

@@ -281,7 +281,7 @@ public abstract partial class SharedDisposalUnitSystem : EntitySystem
                 _powerState.SetWorkingState(ent.Owner, false);
 
                 if (HasComp<DeviceLinkSourceComponent>(ent)) // Goobstation
-                    _device.InvokePort(ent, ReadyPort); // Goobstation
+                    _device.InvokePort(ent.Owner, ReadyPort); // Goobstation
                 break;
             case DisposalsPressureState.Pressurizing:
                 _powerState.SetWorkingState(ent.Owner, true);

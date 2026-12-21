@@ -51,6 +51,9 @@
   components:
   - type: TriggerOnLand
   - type: LandAtCursor
+  - type: TriggerOnCollide
+    fixtureID: fix1
+    maxTriggers: 1
   # Goob - GrenadeBase has its own 10-damage Destructible here, so pin the Volatile one explicitly
   - type: Destructible
     thresholds:

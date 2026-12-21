@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Shared.DeviceNetwork;
 using Robust.Shared.Map; // Goobstation
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.SurveillanceCamera;
 
@@ -63,6 +65,5 @@ public sealed partial class SurveillanceCameraMonitorComponent : Component
     /// The subnets known by this camera monitor.
     /// </summary>
     [ViewVariables]
-    public Dictionary<string, string> KnownSubnets { get; } = new();
-
+    public Dictionary<ProtoId<DeviceFrequencyPrototype>, string> KnownSubnets { get; } = new();
 }

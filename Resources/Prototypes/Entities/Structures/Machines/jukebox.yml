@@ -40,7 +40,7 @@
     layoutId: Jukebox
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: Metallic
+    damageModifierSet: WoodMod
   - type: Destructible
     thresholds:
     - trigger:

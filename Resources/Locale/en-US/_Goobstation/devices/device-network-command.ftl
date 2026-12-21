@@ -5,3 +5,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 cmd-synchronizedevicelists-desc = Synchonizes device lists in device list and device network components 
+
+device-frequency-prototype-name-virology-console = Virology Console

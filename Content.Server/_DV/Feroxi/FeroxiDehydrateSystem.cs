@@ -4,20 +4,24 @@ using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
 using Content.Shared.Body.Components;
 using Content.Shared.Nutrition.Components;
+using Content.Shared.Nutrition.EntitySystems;
 
 namespace Content.Server._DV.Feroxi;
 
-public sealed class FeroxiDehydrateSystem : EntitySystem
+public sealed partial class FeroxiDehydrateSystem : EntitySystem
 {
     [Dependency] private readonly BodySystem _body = default!;
+    [Dependency] private readonly SatiationSystem _satiation = default!; // Goob - Thirst was merged into Satiation upstream (#34166)
 
     public override void Update(float frameTime) /// Goob start, reverted this section back to what it was on DV (Durks change broke things)
     {
-        var query = EntityQueryEnumerator<FeroxiDehydrateComponent, ThirstComponent>();
+        var query = EntityQueryEnumerator<FeroxiDehydrateComponent, SatiationComponent>();
 
-        while (query.MoveNext(out var uid, out var feroxiDehydrate, out var thirst))
+        while (query.MoveNext(out var uid, out var feroxiDehydrate, out var satiation))
         {
-            var currentThirst = thirst.CurrentThirst;
+            if (_satiation.GetValueOrNull((uid, satiation), SatiationSystem.Thirst) is not { } currentThirst)
+                continue;
+
             var shouldBeDehydrated = currentThirst <= feroxiDehydrate.DehydrationThreshold;
 
             if (feroxiDehydrate.Dehydrated != shouldBeDehydrated)

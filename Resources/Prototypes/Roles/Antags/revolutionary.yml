@@ -6,6 +6,9 @@
   antagonist: true
   setPreference: true
   objective: roles-antag-rev-head-objective
+  tags:
+  - OnStation
+  - Roundstart
   requirements:
   - !type:DepartmentTimeRequirement # was  - !type:OverallPlaytimeRequirement, Goob change
       department: Command
@@ -19,6 +22,9 @@
   setPreference: false
   objective: roles-antag-rev-objective
   guides: [ Revolutionaries ]
+  tags:
+  - OnStation
+  - Converted
 
 - type: startingGear
   id: HeadRevGear

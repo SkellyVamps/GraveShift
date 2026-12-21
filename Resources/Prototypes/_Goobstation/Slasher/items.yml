@@ -435,9 +435,9 @@
   description: A light robe worn by a wandering something.
   components:
   - type: Sprite
-    sprite: Clothing/Uniforms/Jumpsuit/monastic_robe_light.rsi
+    sprite: Clothing/Uniforms/Jumpsuits/Service/monastic_robe_light.rsi
   - type: Clothing
-    sprite: Clothing/Uniforms/Jumpsuit/monastic_robe_light.rsi
+    sprite: Clothing/Uniforms/Jumpsuits/Service/monastic_robe_light.rsi
 
 - type: entity
   name: butcher's cleaver
@@ -485,9 +485,9 @@
   description: A chef's uniform. Still warm from the last shift.
   components:
   - type: Sprite
-    sprite: Clothing/Uniforms/Jumpsuit/chef.rsi
+    sprite: Clothing/Uniforms/Jumpsuits/Service/chef.rsi
   - type: Clothing
-    sprite: Clothing/Uniforms/Jumpsuit/chef.rsi
+    sprite: Clothing/Uniforms/Jumpsuits/Service/chef.rsi
 
 - type: entity
   name: chef's hat
@@ -591,9 +591,9 @@
   description: HONK!
   components:
   - type: Sprite
-    sprite: Clothing/Uniforms/Jumpsuit/clown.rsi
+    sprite: Clothing/Uniforms/Jumpsuits/Service/clown.rsi
   - type: Clothing
-    sprite: Clothing/Uniforms/Jumpsuit/clown.rsi
+    sprite: Clothing/Uniforms/Jumpsuits/Service/clown.rsi
 
 - type: entity
   name: large clown shoes
@@ -701,9 +701,9 @@
   description: A banana-yellow clown suit, radiating with honk energy.
   components:
   - type: Sprite
-    sprite: Clothing/Uniforms/Jumpsuit/clown_banana.rsi
+    sprite: Clothing/Uniforms/Jumpsuits/Service/clown_banana.rsi
   - type: Clothing
-    sprite: Clothing/Uniforms/Jumpsuit/clown_banana.rsi
+    sprite: Clothing/Uniforms/Jumpsuits/Service/clown_banana.rsi
 
 - type: entity
   name: banana clown wig and mask

@@ -11,7 +11,7 @@ namespace Content.Goobstation.Shared.Hastur.Systems;
 public sealed partial class HasturLashSystem : EntitySystem
 {
     [Dependency] private SharedStunSystem _stunSystem = default!;
-    [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 

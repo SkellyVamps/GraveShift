@@ -14,9 +14,9 @@
     layers:
     - state: stunbaton_off
       map: [ "enum.ToggleableVisuals.Layer" ]
-  - type: Stunbaton
-    energyPerUse: 50
-    lightAttackEnergyMultiplier: 2 # Goob edit
+  - type: ItemToggleExaminableStatus
+  - type: ItemToggleRequiresCharge
+    requiredCharge: 50
   - type: ItemToggle
     onActivate: false
     soundActivate:
@@ -46,12 +46,18 @@
     bluntStaminaDamageFactor: 2.0
     angle: 0
     animation: WeaponArcThrust
+    undamagedAlertThreshold: 0
   - type: StaminaDamageOnHit # goob edited
     damage: 15
     overtime: 40
     lightAttackDamageMultiplier: 4
     lightAttackOvertimeDamageMultiplier: 0
     sound: /Audio/Weapons/egloves.ogg
+  - type: MeleeBatteryHitsLeft
+  - type: StaminaDamageOnHitRequiresToggle
+  - type: StaminaDamageOnHitRequiresCharge
+    requiredCharge: 50
+    lightAttackChargeMultiplier: 2 # Goob edit
   - type: DelayedKnockdownOnHit # Goobstation
     useDelay: stunbaton
   - type: UseDelayBlockMelee # Goobstation

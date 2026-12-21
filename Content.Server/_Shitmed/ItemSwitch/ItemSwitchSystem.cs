@@ -35,8 +35,8 @@ public sealed class ItemSwitchSystem : SharedItemSwitchSystem
 
         // If the current state is the default state, which is also the off state, show off. Else, show on.
         var onMsg = ent.Comp.State != ent.Comp.DefaultState
-            ? Loc.GetString("comp-stunbaton-examined-on")
-            : Loc.GetString("comp-stunbaton-examined-off");
+            ? Loc.GetString("item-toggle-examined-on") // Goob - stunbaton locale removed upstream
+            : Loc.GetString("item-toggle-examined-off");
         args.PushMarkup(onMsg);
 
         // If the current state is the default state, which is also off, do not calculate the current percentage.
@@ -45,7 +45,7 @@ public sealed class ItemSwitchSystem : SharedItemSwitchSystem
             return;
 
         var count = _battery.GetRemainingUses((ent.Owner, battery), state.EnergyPerUse); // Goob
-        args.PushMarkup(Loc.GetString("melee-battery-examine", ("color", "yellow"), ("count", count)));
+        args.PushMarkup(Loc.GetString("examine-battery-hits-left", ("color", "yellow"), ("count", count)));
     }
 
     private void CheckPowerAndSwitchState(EntityUid uid, ItemSwitchComponent component)

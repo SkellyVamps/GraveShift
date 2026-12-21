@@ -668,7 +668,8 @@
             Heat: -0.5
             Shock: -0.5
             Cold: -0.5 # Was .33, Buffed due to limb damage changes(GoobStation)
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: -10
         conditions:
         - !type:ReagentCondition
@@ -772,9 +773,9 @@
           - !type:MetabolizerTypeCondition # Goobstation - Yowie
             type: [Yowie]
             inverted: true
-      - !type:GenericStatusEffect
-        key: PressureImmunity
-        component: PressureImmunity
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectPressureImmunity
+        type: Add
       - !type:GenericStatusEffect
         key: Stutter
         component: StutteringAccent
@@ -902,7 +903,7 @@
           conditions:
             - !type:ReagentCondition
               reagent: Ambuzol
-              min: 10
+              min: 15
 
 - type: reagent
   id: AmbuzolPlus
@@ -950,13 +951,15 @@
   metabolisms:
     Drink:
       effects:
-        - !type:SatiateThirst
+        - !type:Satiate
+          satiationType: Thirst
           conditions: # DeltaV nerf of saline for Feroxi
           - !type:MetabolizerTypeCondition
             type: [ Feroxi ]
             inverted: true
           factor: 6
-        - !type:SatiateThirst # DeltaV nerf of saline for Feroxi
+        - !type:Satiate # DeltaV nerf of saline for Feroxi
+          satiationType: Thirst
           conditions:
           - !type:MetabolizerTypeCondition
             type: [ Feroxi ]
@@ -1110,7 +1113,8 @@
     Medicine:
       effects:
       # what the hell, this isn't satiating at all!!
-      - !type:SatiateHunger
+      - !type:Satiate
+        satiationType: Hunger
         factor: -1
 
   # Should heal quite literally everything, use in very small amounts
@@ -1438,7 +1442,8 @@
         damage:
           types:
             Blunt: -4 # Was 3, Buffed due to limb damage changes(GoobStation)
-      #- !type:SatiateHunger # Goob
+      #- !type:Satiate # Goob
+      #  satiationType: Hunger
       #  factor: -1
       - !type:HealthChange
         conditions:
@@ -1465,7 +1470,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 3
     Medicine:
       effects:
@@ -1871,7 +1877,6 @@
       effects:
       - !type:Emote
         emote: Yawn
-        showInChat: true
         probability: 0.1
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness

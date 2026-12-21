@@ -66,9 +66,10 @@ namespace Content.Server.Stunnable.Components
         /// </summary>
         [DataField("fixture")] public string FixtureID = "projectile";
 
-        // Begin DeltaV Additions
+        ///<summary>
+        /// Allows blacklisting of entities
+        /// </summary>
         [DataField]
-        public EntityWhitelist? Blacklist;
-        // End DeltaV Additions
+        public EntityWhitelist Blacklist = new();
     }
 }

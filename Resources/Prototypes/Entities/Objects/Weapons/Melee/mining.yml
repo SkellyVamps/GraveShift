@@ -30,7 +30,7 @@
     damage:
       types:
         Piercing: 10
-        Structural: 30
+        Structural: 9
   - type: Item
     size: Normal
     shape:
@@ -70,7 +70,7 @@
     damage:
       types:
         Piercing: 3
-        Structural: 15
+        Structural: 6
   - type: PhysicalComposition #Goobstation - Recycle update
     materialComposition:
       Steel: 125
@@ -86,13 +86,6 @@
     sprite: Objects/Tools/handdrilldiamond.rsi
     state: handdrill
   - type: MeleeWeapon
-    autoAttack: true
-    angle: 0
-    animationRotation: -90 # WWDP
-    wideAnimationRotation: -90
-    soundHit:
-      path: "/Audio/Items/drill_hit.ogg"
-    attackRate: 4
     damage:
       types:
         Structural: 31 #Goob

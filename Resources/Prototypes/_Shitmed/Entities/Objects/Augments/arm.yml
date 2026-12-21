@@ -213,6 +213,7 @@
       - Dropper
       components:
       - HandLabeler
+      - BotanySampleTaker # GraveShift: official replaced the PlantSampleTaker tag with this component (clippers, wirecutters)
   - type: Construction
     node: "botany tools panel"
 

@@ -72,7 +72,7 @@
     board: PortableScrubberMachineCircuitBoard
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: Metallic
+    damageModifierSet: GlassMod
   - type: Destructible
     thresholds:
     - trigger:
@@ -149,9 +149,6 @@
   - type: GasThermoMachine
     temperatureTolerance: 0.2
     atmospheric: true
-  - type: Damageable
-    damageContainer: StructuralInorganic
-    damageModifierSet: Metallic
   - type: Destructible
     thresholds:
     - trigger:

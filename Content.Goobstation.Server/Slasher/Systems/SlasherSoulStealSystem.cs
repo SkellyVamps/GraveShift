@@ -1,3 +1,4 @@
+using Content.Shared.Ghost.Components;
 using Content.Goobstation.Server.Devil.Contract;
 using Content.Goobstation.Shared.Slasher.Components;
 using Content.Goobstation.Shared.Slasher;
@@ -443,8 +444,8 @@ public sealed partial class SlasherSoulStealSystem : EntitySystem
                     handled = true;
                 else
                 {
-                    var ev = new GhostBooEvent();
-                    RaiseLocalEvent(entity, ev);
+                    var ev = new GhostBooEvent(GhostBooIntensity.Normal);
+                    RaiseLocalEvent(entity, ref ev);
                     handled = ev.Handled;
                 }
             }

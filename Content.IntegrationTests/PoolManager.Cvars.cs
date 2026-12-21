@@ -15,6 +15,7 @@ public static partial class PoolManager
     {
         // @formatter:off
         (CCVars.DatabaseSynchronous.Name,     "true"),
+        (CCVars.DatabaseSnapshot.Name,        "true"),
         (CCVars.DatabaseSqliteDelay.Name,     "0"),
         (CCVars.HolidaysEnabled.Name,         "false"),
         (CCVars.GameMap.Name,                 TestMap),
@@ -41,5 +42,6 @@ public static partial class PoolManager
         (CCVars.LavalandEnabled.Name, "false"), // Lavaland Change
         (GoobCVars.DisablePathfinding.Name, "true"), // Goobstation
         (GoobCVars.InteractionParticlesEnabled.Name, "false"), // Goobstation
+        (CCVars.ResourceUploadingStoreDeletionDays.Name, "0"),
     };
 }

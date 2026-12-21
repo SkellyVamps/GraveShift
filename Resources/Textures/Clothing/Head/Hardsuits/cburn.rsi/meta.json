@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Made by EmoGarbage404. Vox states by Flareguy for SS14. Reptilian states by TiniestShark (Github); Made by \ud835\ude3d\ud835\ude5a\ud835\ude61\ud835\ude56\ud835\ude6e#7441. Vox states by Flareguy for SS14, vulp version made by YERO, feroxi by RedTerror. Hydrakin sprites by bobbble (discord)",
+    "copyright": "Made by EmoGarbage404. Vox states by Flareguy for SS14. Reptilian and Light states by TiniestShark (Github); Made by EmoGarbage404. Vox states by Flareguy for SS14. Reptilian states by TiniestShark (Github); Made by \ud835\ude3d\ud835\ude5a\ud835\ude61\ud835\ude56\ud835\ude6e#7441. Vox states by Flareguy for SS14, vulp version made by YERO, feroxi by RedTerror. Hydrakin sprites by bobbble (discord)",
     "size": {
         "x": 32,
         "y": 32
@@ -12,9 +12,6 @@
         },
         {
             "name": "icon-unshaded"
-        },
-        {
-            "name": "icon-flash"
         },
         {
             "name": "light-overlay"
@@ -28,7 +25,15 @@
             "directions": 4
         },
         {
+            "name": "equipped-head-light",
+            "directions": 4
+        },
+        {
             "name": "equipped-head-vox",
+            "directions": 4
+        },
+        {
+            "name": "equipped-head-light-vox",
             "directions": 4
         },
         {
@@ -40,8 +45,15 @@
             "directions": 4
         },
         {
+            "name": "equipped-head-light-reptilian",
+            "directions": 4
+        },
+        {
             "name": "equipped-head-unshaded-reptilian",
             "directions": 4
+        },
+        {
+            "name": "icon-flash"
         },
         {
             "name": "equipped-head-vulpkanin",

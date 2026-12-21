@@ -63,7 +63,7 @@
     checkCanAccess: false
     range: 48
   - type: WorldTargetAction
-    event: !type:TeleportSpellEvent
+    event: !type:TeleportActionEvent # Goobstation - was TeleportSpellEvent (#45041)
 
 - type: entity
   parent: BaseAction

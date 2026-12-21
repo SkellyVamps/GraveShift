@@ -2,7 +2,7 @@
 
 using System.Numerics;
 using Content.Goobstation.Shared.Bloodtrak;
-using Content.Server.Forensics;
+using Content.Shared.Forensics.Systems;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Forensics.Components;
 using Content.Shared.Interaction;

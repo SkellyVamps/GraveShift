@@ -25,11 +25,11 @@ public sealed partial class UtilityOperator : HTNOperator
     /// <summary>
     /// The EntityCoordinates of the specified target.
     /// </summary>
-    [DataField("keyCoordinates")]
+    [DataField]
     public string KeyCoordinates = "TargetCoordinates";
 
     [DataField("proto", required: true)]
-    public ProtoId<UtilityQueryPrototype> Prototype = string.Empty;
+    public ProtoId<UtilityQueryPrototype> Prototype;
 
     public override async Task<(bool Valid, Dictionary<string, object>? Effects)> Plan(NPCBlackboard blackboard,
         CancellationToken cancelToken)

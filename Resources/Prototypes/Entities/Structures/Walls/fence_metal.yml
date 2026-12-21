@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: BaseStructure
+  parent: [ BaseStructure, StructureHealthBarrier ]
   id: BaseFenceMetal
   name: chain link fence
   description: A metal piece of fencing cordoning off something likely very important.
@@ -21,12 +21,12 @@
     anchored: true
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: FlimsyMetallic
+    damageModifierSet: RodMetalMod
   - type: Destructible
     thresholds:
-    - trigger:
+    - trigger: &DamageBarrierNormal
         !type:DamageTrigger
-        damage: 150
+        damage: 80
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -36,8 +36,6 @@
           PartRodMetal1:
             min: 1
             max: 2
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: Climbable
     delay: 5.0
     startClimbSound:
@@ -143,9 +141,7 @@
         - LowImpassable
   - type: Destructible
     thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 150
+    - trigger: *DamageBarrierNormal
       behaviors:
       - !type:ChangeConstructionNodeBehavior
         node: broken

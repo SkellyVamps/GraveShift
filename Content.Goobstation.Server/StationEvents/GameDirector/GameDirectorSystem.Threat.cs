@@ -297,9 +297,9 @@ public sealed partial class GameDirectorSystem
         var ghostRole = midround;
         foreach (var def in selection.Definitions)
         {
-            var defMin = def.MinRange?.Min ?? def.Min;
+            var defMin = (int?) def.MinRange?.Min ?? def.Min;
             min += defMin;
-            max += Math.Max(defMin, def.MaxRange?.Max ?? def.Max);
+            max += Math.Max(defMin, (int?) def.MaxRange?.Max ?? def.Max);
             ghostRole &= def.SpawnerPrototype != null
                          && (!def.PickPlayer || selection.SelectionTime == AntagSelectionTime.PrePlayerSpawn);
         }
@@ -342,8 +342,8 @@ public sealed partial class GameDirectorSystem
         if (defs.Count == 0)
             return;
 
-        var mins = defs.Select(d => d.MinRange?.Min ?? d.Min).ToArray();
-        var maxes = defs.Select((d, i) => Math.Max(mins[i], d.MaxRange?.Max ?? d.Max)).ToArray();
+        var mins = defs.Select(d => (int?) d.MinRange?.Min ?? d.Min).ToArray();
+        var maxes = defs.Select((d, i) => Math.Max(mins[i], (int?) d.MaxRange?.Max ?? d.Max)).ToArray();
         var scalable = Enumerable.Range(0, defs.Count).Where(i => maxes[i] > mins[i]).ToList();
         var baseTotal = mins.Sum();
         var counts = new int[defs.Count];

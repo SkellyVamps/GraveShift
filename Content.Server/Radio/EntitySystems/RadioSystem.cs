@@ -14,6 +14,7 @@ using Content.Shared.Database;
 using Content.Shared._EinsteinEngines.Language;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
+using Content.Shared.Radio.EntitySystems;
 using Content.Shared.Speech;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
@@ -27,14 +28,12 @@ using Content.Shared.Chat.RadioIconsEvents; // Goobstation
 using Content.Shared.Whitelist; // Goobstation
 using Content.Shared.StatusIcon; // Goobstation
 using Content.Goobstation.Shared.Radio; // Goobstation
-using Content.Shared.Ghost; // Nuclear-14
+using Content.Shared.Ghost.Components; // Nuclear-14
 
 namespace Content.Server.Radio.EntitySystems;
 
-/// <summary>
-///     This system handles intrinsic radios and the general process of converting radio messages into chat messages.
-/// </summary>
-public sealed partial class RadioSystem : EntitySystem
+/// <inheritdoc/>
+public sealed partial class RadioSystem : SharedRadioSystem
 {
     [Dependency] private INetManager _netMan = default!;
     [Dependency] private IReplayRecordingManager _replay = default!;
@@ -79,7 +78,16 @@ public sealed partial class RadioSystem : EntitySystem
         if (TryComp<RadioMicrophoneComponent>(source, out var radioMicrophone))
             return radioMicrophone.Frequency;
 
-        return channel.Frequency;
+        return GetChannelFrequency(channel);
+    }
+
+    /// <summary>
+    /// Official now stores channel frequencies as decimals (145.9); Nuclear-14's tunable radios keep using
+    /// whole numbers in tenths (1459), so convert.
+    /// </summary>
+    public static int GetChannelFrequency(RadioChannelPrototype channel)
+    {
+        return (channel.Frequency * 10).Int();
     }
 
     private void OnIntrinsicReceive(EntityUid uid, IntrinsicRadioReceiverComponent component, ref RadioReceiveEvent args)
@@ -117,6 +125,16 @@ public sealed partial class RadioSystem : EntitySystem
         bool escapeMarkup = true)
     {
         SendRadioMessage(messageSource, message, ProtoMan.Index(channel), radioSource, escapeMarkup: escapeMarkup, frequency: frequency, language: language); // Einstein Engines - Language | Nuclear-14 - Frequency
+    }
+
+    /// <inheritdoc/>
+    public override void SendRadioMessage(EntityUid messageSource, string message, RadioChannelPrototype channel, EntityUid radioSource, bool escapeMarkup = true)
+    {
+        // Goob - official's shared radio code (e.g. SharedRadioDeviceSystem.OnListen) calls this overload.
+        // Route it to the language/frequency aware one below.
+        // Nuclear-14: a radio microphone (handheld radio, intercom) transmits on its own frequency.
+        int? frequency = TryComp<RadioMicrophoneComponent>(radioSource, out var microphone) ? microphone.Frequency : null;
+        SendRadioMessage(messageSource, message, channel, radioSource, language: null, frequency: frequency, escapeMarkup: escapeMarkup);
     }
 
     /// <summary>

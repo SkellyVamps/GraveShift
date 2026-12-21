@@ -77,12 +77,19 @@
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Head/Hardsuits/goobparamed.rsi # goobstation - wizden sprites SUCK ASS!!!
+    layers: # Goobstation - goobparamed.rsi keeps the old icon-flash layout, it has no icon-unshaded / light-overlay states
+    - state: icon
+    - state: icon-flash
+      visible: false
+      map: [ "light" ]
   - type: Clothing
     sprite: _Goobstation/Clothing/Head/Hardsuits/goobparamed.rsi # goobstation - wizden sprites SUCK ASS!!!
+    clothingVisuals: {} # GraveShift: goobparamed.rsi has off-/on-equipped-HELMET, not the equipped-head / equipped-head-unshaded the base now expects
 #  - type: HandheldLight #Goob
 #    addPrefix: false
   - type: ToggleableVisuals
     spriteLayer: light
+    clothingVisuals: {} # Goobstation - goobparamed.rsi uses on-/off- equipped prefixes, not equipped-head-light
 #    clothingVisuals: # Goobstaion
 #      head:
 #      - state: equipped-head-light

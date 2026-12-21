@@ -38,3 +38,7 @@
 
 - type: statusEffect
   id: Pacified #cannot attack
+
+# GraveShift - added from upstream (MERGE_HEAD)
+- type: statusEffect
+  id: SlurredSpeechr

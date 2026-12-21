@@ -19,11 +19,9 @@ public sealed partial class AirlockComponent : Component
     public bool Powered;
 
     // Need to network airlock safety state to avoid mis-predicts when a door auto-closes as the client walks through the door.
-    [ViewVariables(VVAccess.ReadWrite)]
     [DataField, AutoNetworkedField]
     public bool Safety = true;
 
-    [ViewVariables(VVAccess.ReadWrite)]
     [DataField, AutoNetworkedField]
     public bool EmergencyAccess = false;
 
@@ -76,7 +74,7 @@ public sealed partial class AirlockComponent : Component
     /// Multiplicative modifier for the auto-close delay. Can be modified by hacking the airlock wires. Setting to
     /// zero will disable auto-closing.
     /// </summary>
-    [ViewVariables(VVAccess.ReadWrite)]
+    [DataField]
     public float AutoCloseDelayModifier = 1.0f;
 
     /// <summary>

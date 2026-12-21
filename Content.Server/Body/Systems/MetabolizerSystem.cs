@@ -37,6 +37,7 @@ public sealed class MetabolizerSystem : SharedMetabolizerSystem
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
+    [Dependency] private readonly SharedBodySystem _body = default!; // GraveShift
     [Dependency] private readonly SharedEntityConditionsSystem _entityConditions = default!;
     [Dependency] private readonly SharedEntityEffectsSystem _entityEffects = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
@@ -101,6 +102,22 @@ public sealed class MetabolizerSystem : SharedMetabolizerSystem
             metab.NextUpdate += metab.AdjustedUpdateInterval;
             TryMetabolize((uid, metab));
         }
+    }
+
+    /// <inheritdoc/>
+    public override bool BodyHasMetabolizer(EntityUid body, ProtoId<MetabolizerTypePrototype> metabolizer)
+    {
+        // GraveShift: official's bio knife asks this; adapted to Goob's server-side metabolizers.
+        if (TryComp<MetabolizerComponent>(body, out var own) && own.MetabolizerTypes?.Contains(metabolizer) == true)
+            return true;
+
+        foreach (var organ in _body.GetBodyOrganEntityComps<MetabolizerComponent>(body))
+        {
+            if (organ.Comp1.MetabolizerTypes?.Contains(metabolizer) == true)
+                return true;
+        }
+
+        return false;
     }
 
     private void TryMetabolize(Entity<MetabolizerComponent, OrganComponent?, SolutionManagerComponent?> ent)

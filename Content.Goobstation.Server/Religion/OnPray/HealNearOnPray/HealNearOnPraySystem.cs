@@ -15,6 +15,7 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Revenant.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Goobstation.Server.Religion.OnPray.HealNearOnPray;
 

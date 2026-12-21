@@ -1197,7 +1197,7 @@
 
 #Deathsquad Hardsuit
 - type: entity
-  parent: [ BaseCentcommContraband, ClothingHeadHardsuitWithLightBase ]
+  parent: [ BaseCentcommContraband, ClothingHeadHardsuitWithLightLegacySpriteBase ] # GraveShift: Goob light + Goob on-/off-equipped-HELMET sprites, deathsquad.rsi has no light-overlay / equipped-head-light
   id: ClothingHeadHelmetHardsuitDeathsquad
   name: deathsquad hardsuit helmet # Goob edit
   description: A robust helmet for special operations.

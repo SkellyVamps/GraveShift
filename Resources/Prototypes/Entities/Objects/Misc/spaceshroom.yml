@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  name: spaceshroom
-  parent: BaseStructure
+  parent: [ BaseStructure, StructureHealthFurniture ]
   id: Spaceshroom
+  name: spaceshroom
   suffix: Structure
   description: A cluster of wild mushrooms that likes to grow in dark, moist environments.
   components:
@@ -30,16 +30,25 @@
           children:
           - id: FoodSpaceshroom
     - type: Damageable
-      damageContainer: StructuralInorganic
-      damageModifierSet: Wood
+      damageContainer: StructuralBiological
+      damageModifierSet: WoodMod
     - type: Destructible
       thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 150
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
+      - trigger:
+          !type:DamageTrigger
+          damage: 40
+        behaviors:
+        - !type:PlaySoundBehavior
+          sound:
+            path: /Audio/Effects/tree_fell.ogg
+            params:
+              volume: -5
+              variation: 0.05
+        - !type:SpawnEntitiesBehavior
+          spawn:
+            FoodSpaceshroom:
+              min: 0
+              max: 1
     - type: Tag
       tags:
       - Fungus # Goobstation. used for plague rat to be able to eat maints shrooms in structure form.
@@ -51,7 +60,7 @@
   description: A wild mushroom. There's no telling what effect it could have...
   components:
   - type: Produce
-    seedId: spaceshroom # GoobStation - growable spaceshrooms
+    plantId: SpaceshroomPlants # GoobStation - growable spaceshrooms
   - type: Sprite
     sprite: Objects/Misc/spaceshroom.rsi
     state: object

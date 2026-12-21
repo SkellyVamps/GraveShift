@@ -461,7 +461,7 @@ public sealed partial class NtrTaskSystem : EntitySystem
             || string.IsNullOrEmpty(task.ID))
             return false;
 
-        _nameIdentifier.GenerateUniqueName(uid, NameIdentifierGroup, out var id);
+        _nameIdentifier.GenerateUniqueNameModifier(NameIdentifierGroup, out var id);
         var newId = id.ToString();
 
         if (db.Tasks.Any(b => b.Id == newId))

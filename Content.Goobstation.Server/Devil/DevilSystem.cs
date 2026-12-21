@@ -106,8 +106,7 @@ public sealed partial class DevilSystem : EntitySystem
     {
         // Remove human components.
         RemComp<CombatModeComponent>(devil);
-        RemComp<HungerComponent>(devil);
-        RemComp<ThirstComponent>(devil);
+        RemComp<SatiationComponent>(devil); // Goob - Hunger/Thirst were merged into Satiation upstream (#34166)
         RemComp<TemperatureComponent>(devil);
         RemComp<TemperatureSpeedComponent>(devil);
         RemComp<CondemnedComponent>(devil);

@@ -21,6 +21,7 @@ using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 // Goobstation End - Energycrit
 
+using Content.Shared.Radio;
 namespace Content.Server._EinsteinEngines.Silicon.Death;
 
 public sealed class SiliconDeathSystem : SharedSiliconDeathSystem

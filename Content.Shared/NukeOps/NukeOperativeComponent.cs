@@ -12,10 +12,6 @@ namespace Content.Shared.NukeOps;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class NukeOperativeComponent : Component
 {
-
-    /// <summary>
-    ///
-    /// </summary>
-    [DataField("syndStatusIcon")]
+    [DataField]
     public ProtoId<FactionIconPrototype> SyndStatusIcon = "SyndicateFaction";
 }

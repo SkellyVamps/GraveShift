@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.FixedPoint;
 using Content.Shared.Radio.EntitySystems;
+using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
 
 namespace Content.Server.Radio.EntitySystems;
@@ -29,7 +31,7 @@ public sealed partial class JammerSystem : SharedJammerSystem
             args.Cancelled = true;
     }
 
-    private bool ShouldCancel(EntityUid sourceUid, int frequency)
+    private bool ShouldCancel(EntityUid sourceUid, FixedPoint2 frequency)
     {
         var source = Transform(sourceUid).Coordinates;
         var query = EntityQueryEnumerator<ActiveRadioJammerComponent, RadioJammerComponent, TransformComponent>();

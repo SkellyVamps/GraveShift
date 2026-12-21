@@ -1,5 +1,6 @@
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Systems;
+using Content.Shared.Body.Systems;
 using Content.Shared._Shitcode.Heretic.Systems;
 using Content.Shared.Teleportation;
 using Content.Server.Fluids.EntitySystems;

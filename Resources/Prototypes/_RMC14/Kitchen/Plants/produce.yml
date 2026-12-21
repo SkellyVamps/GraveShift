@@ -21,7 +21,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: mango
+    plantId: MangoPlants
   - type: Extractable
     juiceSolution:
       reagents:

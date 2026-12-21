@@ -16,7 +16,7 @@ public sealed partial class AnnoyingDuckBotSystem : EntitySystem
 {
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private EmagSystem _emag = default!;
-    [Dependency] private EggLayerSystem _eggLayer = default!;
+    [Dependency] private SatiationProductionSystem _satiationProduction = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
 
@@ -42,8 +42,8 @@ public sealed partial class AnnoyingDuckBotSystem : EntitySystem
             spam.MaxInterval = comp.MaxSoundInterval;
         }
 
-        if (TryComp<EggLayerComponent>(uid, out var egg))
-            _eggLayer.SetCooldowns((uid, egg), comp.EggLayCooldownMin, comp.EggLayCooldownMax);
+        if (TryComp<SatiationProductionComponent>(uid, out var egg))
+            _satiationProduction.SetDelay((uid, egg), TimeSpan.FromSeconds(comp.EggLayCooldownMin), TimeSpan.FromSeconds(comp.EggLayCooldownMax));
 
         if (TryComp<VocalizerComponent>(uid, out var vocalizer))
         {

@@ -5,6 +5,7 @@ using Content.Shared._Shitmed.Body.Organ;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Events;
 using Content.Shared.Ghost;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Holopad;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;

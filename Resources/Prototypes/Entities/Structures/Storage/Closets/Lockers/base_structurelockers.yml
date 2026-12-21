@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  id: LockerBase
-  parent: ClosetBase
   abstract: true
+  parent: [ ClosetBase, StructureHealthContainerWeak ]
+  id: LockerBase
   components:
   - type: AccessReader
   - type: Lock
@@ -39,16 +39,13 @@
   - type: Paintable
     group: Locker
   - type: Damageable
-    damageContainer: StructuralInorganic
-    damageModifierSet: StructuralMetallic
+    damageModifierSet: PlasteelMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 150
+        damage: 60
       behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
@@ -59,3 +56,5 @@
           SheetSteel1:
             min: 1
             max: 2
+  - type: StaticPrice
+    price: 300

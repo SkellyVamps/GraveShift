@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Collections.Generic;
-
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Fluids.EntitySystems;
 using Content.Shared.Chemistry.Components;
@@ -49,7 +48,6 @@ namespace Content.IntegrationTests.Tests.Fluids
             var testMap = await pair.CreateTestMap();
             var grid = testMap.Grid;
 
-            var entitySystemManager = server.ResolveDependency<IEntitySystemManager>();
             var spillSystem = server.System<PuddleSystem>();
             var mapSystem = server.System<SharedMapSystem>();
 
@@ -57,7 +55,9 @@ namespace Content.IntegrationTests.Tests.Fluids
             await server.WaitPost(() =>
             {
                 var tiles = new List<(Vector2i GridIndices, Tile Tile)>();
-                foreach (var tile in mapSystem.GetAllTiles(grid.Owner, grid.Comp))
+                var tileEnumerator = mapSystem.GetAllTiles(grid.Owner, grid.Comp);
+
+                foreach (var tile in tileEnumerator)
                 {
                     tiles.Add((tile.GridIndices, Tile.Empty));
                 }

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: BaseDeltaPressureGlass
+  parent: [ BaseDeltaPressureGlass, StructureHealthBarrierWeak ]
   id: InflatableWall
   name: inflatable barricade
   description: An inflated membrane. Activate to deflate. Do not puncture.
@@ -24,15 +24,16 @@
         - WallLayer
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: Inflatable
+    damageModifierSet: PlasticMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 20
+        damage: 30
       behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/balloon-pop.ogg
   - type: DisassembleOnAltVerb
     prototypeToSpawn: InflatableWallStack1
     disassembleTime: 3
@@ -44,7 +45,7 @@
     mode: SnapgridCenter
 
 - type: entity
-  parent: [ BaseStructure, BaseDeltaPressureGlass ]
+  parent: [ BaseStructure, BaseDeltaPressureGlass, StructureHealthBarrierWeak ]
   id: InflatableDoor
   name: inflatable door
   description: An inflated membrane. Activate to deflate. Now with a door. Do not puncture.
@@ -86,15 +87,16 @@
   - type: Airtight
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: Inflatable
+    damageModifierSet: PlasticMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 20
+        damage: 30
       behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/balloon-pop.ogg
   - type: DisassembleOnAltVerb
     prototypeToSpawn: InflatableDoorStack1
     disassembleTime: 3

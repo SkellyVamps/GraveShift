@@ -16,7 +16,6 @@
     inverted: true
     species:
     - Felinid
-  weight: 10
   startingGear: ResearchDirectorGear
   icon: "JobIconResearchDirector"
   supervisors: job-supervisors-captain

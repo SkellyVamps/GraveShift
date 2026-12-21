@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# GraveShift: official's August 2026 helmet-light rework made the hardsuit helmet bases expect the new
+# sprite layout (icon-unshaded / light-overlay / equipped-head / equipped-head-unshaded / equipped-head-light).
+# Fork-only helmet RSIs still use the old layout (icon + icon-flash, off-/on-equipped-HELMET), so helmets
+# using those RSIs parent this instead of ClothingHeadHardsuitWithLightBase. It restores the pre-rework visuals:
+# the light is shown by the icon-flash item layer and by HandheldLight's on/off equipped prefix.
+- type: entity
+  abstract: true
+  parent: ClothingHeadHardsuitWithLightBase
+  id: ClothingHeadHardsuitWithLightLegacySpriteBase
+  name: base hardsuit helmet with light
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+    - state: icon-flash
+      visible: false
+      map: [ "light" ]
+  - type: Clothing
+    clothingVisuals: {} # fall back to {equippedPrefix}-equipped-HELMET(-species)
+  - type: ToggleableVisuals
+    clothingVisuals: {} # no equipped-head-light overlay, the on- prefix state already has the light

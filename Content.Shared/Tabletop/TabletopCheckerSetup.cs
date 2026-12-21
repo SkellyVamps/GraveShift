@@ -7,17 +7,17 @@ namespace Content.Shared.Tabletop;
 [UsedImplicitly]
 public sealed partial class TabletopCheckerSetup : TabletopSetup
 {
-    [DataField]
-    public EntProtoId PrototypePieceWhite = default!;
+    [DataField(required: true)]
+    public EntProtoId PrototypePieceWhite;
 
-    [DataField]
-    public EntProtoId PrototypeCrownWhite = default!;
+    [DataField(required: true)]
+    public EntProtoId PrototypeCrownWhite;
 
-    [DataField]
-    public EntProtoId PrototypePieceBlack = default!;
+    [DataField(required: true)]
+    public EntProtoId PrototypePieceBlack;
 
-    [DataField]
-    public EntProtoId PrototypeCrownBlack = default!;
+    [DataField(required: true)]
+    public EntProtoId PrototypeCrownBlack;
 
     public override void SetupTabletop(TabletopSession session, IEntityManager entityManager)
     {

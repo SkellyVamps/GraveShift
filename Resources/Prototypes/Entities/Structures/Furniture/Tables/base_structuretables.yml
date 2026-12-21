@@ -10,7 +10,6 @@
   - type: Animateable
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: Metallic
   - type: PlaceableSurface
   - type: Fixtures
     fixtures:
@@ -65,3 +64,4 @@
         layer:
         - BulletImpassable # Goobstation - Crawling
         - TableLayer
+        - LowImpassable

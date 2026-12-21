@@ -222,6 +222,30 @@ public sealed partial class MeleeWeaponComponent : Component
     // Goobstation
     [DataField, AutoNetworkedField]
     public float HeavyAttackWoundMultiplier = 0.5f;
+
+    /// <summary>
+    /// The last entity hit that the weapon was unable to damage.
+    /// Used to track <see cref="UndamagedSwings"/>.
+    /// <remarks>Only dealt with clientside; therefore not networked.</remarks>
+    /// </summary>
+    [ViewVariables(VVAccess.ReadOnly)]
+    public EntityUid? LastUndamagedHitEntity;
+
+    /// <summary>
+    /// The number of failed swings against an entity required to display a pop-up that the weapon isn't dealing any damage.
+    /// If set to 0, no pop-up will be displayed.
+    /// <remarks>Only dealt with clientside; therefore not networked.</remarks>
+    /// </summary>
+    [DataField]
+    public int UndamagedAlertThreshold = 5;
+
+    /// <summary>
+    /// Tracks the number of swings that dealt no damage to <see cref="LastUndamagedHitEntity"/>.
+    /// <seealso cref="UndamagedAlertThreshold"/>
+    /// <remarks>Only dealt with clientside; therefore not networked.</remarks>
+    /// </summary>
+    [ViewVariables(VVAccess.ReadOnly)]
+    public int UndamagedSwings = 0;
 }
 
 /// <summary>

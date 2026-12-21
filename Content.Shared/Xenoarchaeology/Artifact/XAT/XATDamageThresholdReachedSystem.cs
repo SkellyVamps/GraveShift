@@ -14,7 +14,7 @@ public sealed partial class XATDamageThresholdReachedSystem : BaseXATSystem<XATD
     {
         base.Initialize();
 
-        XATSubscribeDirectEvent<DamageChangedEvent>(OnDamageChanged);
+        XATSubscribeDirectEvent<DamageChangedEvent>(OnDamageChanged); // Goob: no DamageDealtEvent
     }
 
     private void OnDamageChanged(Entity<XenoArtifactComponent> artifact, Entity<XATDamageThresholdReachedComponent, XenoArtifactNodeComponent> node, ref DamageChangedEvent args)

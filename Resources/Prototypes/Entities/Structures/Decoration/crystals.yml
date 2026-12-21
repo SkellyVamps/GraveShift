@@ -2,15 +2,27 @@
 
 - type: entity
   abstract: true
-  parent: BaseStructure
+  parent: [ BaseStructure, StructureHealthFurnitureWeak ]
   id: BaseCrystalStalagmite
   name: crystal
-  description: A crystaline solid.
+  description: An outcrop of jagged crystals.
   components:
   - type: Sprite
-    sprite: Structures/Decoration/crystal.rsi
-    state: crystal_grey
-    noRot: true
+    layers:
+    - sprite: Structures/Decoration/crystal.rsi
+      state: big0
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        big0: ""
+        big1: ""
+        big2: ""
+        medium0: ""
+        medium1: ""
+        medium2: ""
+        medium3: ""
+        medium4: ""
   - type: Reflect
     reflectProb: 0.5
     reflects:
@@ -39,18 +51,16 @@
     energy: 3
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: Glass
+    damageModifierSet: GlassMod
   - type: Destructible
     thresholds:
-    - trigger: &DamageTrigger20
+    - trigger: &DamageFurnitureWeak
         !type:DamageTrigger
-        damage: 20
+        damage: 5
       behaviors:
       - !type:PlaySoundBehavior
         sound:
           collection: GlassBreak
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
 
 - type: entity
   parent: BaseCrystalStalagmite
@@ -63,7 +73,7 @@
     color: "#52ff39"
   - type: Destructible
     thresholds:
-    - trigger: *DamageTrigger20
+    - trigger: *DamageFurnitureWeak
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -82,7 +92,7 @@
     color: "#ff66cc"
   - type: Destructible
     thresholds:
-    - trigger: *DamageTrigger20
+    - trigger: *DamageFurnitureWeak
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -99,7 +109,7 @@
     color: "#fb4747"
   - type: Destructible
     thresholds:
-    - trigger: *DamageTrigger20
+    - trigger: *DamageFurnitureWeak
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -116,7 +126,7 @@
     color: "#ff8227"
   - type: Destructible
     thresholds:
-    - trigger: *DamageTrigger20
+    - trigger: *DamageFurnitureWeak
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -133,7 +143,7 @@
       color: "#363636"
     - type: Destructible
       thresholds:
-      - trigger: *DamageTrigger20
+      - trigger: *DamageFurnitureWeak
         behaviors:
         - !type:SpawnEntitiesBehavior
           spawn:
@@ -150,7 +160,7 @@
     color: "#39a1ff"
   - type: Destructible
     thresholds:
-    - trigger: *DamageTrigger20
+    - trigger: *DamageFurnitureWeak
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -167,7 +177,7 @@
     color: "#ffde46"
   - type: Destructible
     thresholds:
-    - trigger: *DamageTrigger20
+    - trigger: *DamageFurnitureWeak
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -184,7 +194,7 @@
     color: "#47f8ff"
   - type: Destructible
     thresholds:
-    - trigger: *DamageTrigger20
+    - trigger: *DamageFurnitureWeak
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:

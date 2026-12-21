@@ -29,7 +29,7 @@ public abstract partial class SharedBoostedImmunitySystem : EntitySystem
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private BlindableSystem _blindSys = default!;
     [Dependency] private DamageableSystem _dmg = default!;
-    [Dependency] private SharedBloodstreamSystem _bloodSys = default!;
+    [Dependency] private BloodstreamSystem _bloodSys = default!;
     [Dependency] private SharedDrunkSystem _drunkSys = default!;
     [Dependency] private StatusEffectsSystem _status = default!;
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect

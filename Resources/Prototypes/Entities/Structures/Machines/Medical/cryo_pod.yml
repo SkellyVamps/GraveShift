@@ -57,14 +57,13 @@
     layoutId: CryoPod
   - type: Damageable
     damageContainer: StructuralInorganic
-    damageModifierSet: StructuralMetallic
+    damageModifierSet: GlassReinforcedMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
         damage: 175
       behaviors:
-      - !type:EmptyAllContainersBehaviour
       - !type:PlaySoundBehavior
         sound:
           collection: WindowShatter
@@ -127,14 +126,11 @@
     id: injectionBuffer
 
 - type: entity
-  parent: BaseMachine
+  parent: [ BaseMachine, BaseMachineDestructible ]
   id: CryoPodDestroyed
   name: destroyed cryo pod
   description: A cryo pod that has seen better days. It's entirely inoperable; not good for anything but scrap.
   components:
-  - type: Damageable # GraveShift - official base no longer provides Damageable
-    damageContainer: StructuralInorganic
-    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: Structures/Machines/Medical/cryopod.rsi
     drawdepth: Mobs
@@ -152,17 +148,18 @@
         - MachineMask
         layer:
         - MachineLayer
+  - type: Damageable # GraveShift - no Injurable split
+    damageContainer: StructuralInorganic
+    damageModifierSet: GlassMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100
+        damage: 175
       behaviors:
       - !type:PlaySoundBehavior
         sound:
           collection: WindowShatter
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: PhysicalComposition
     materialComposition:
       Steel: 2000 # 20 sheets

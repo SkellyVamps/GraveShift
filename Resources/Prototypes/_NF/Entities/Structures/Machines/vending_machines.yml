@@ -8,6 +8,7 @@
   components:
   - type: VendingMachine
     pack: EmptyVendingMachineInventory
+  - type: VendingMachineVisuals # Goob - vending refactor moved visuals here
     offState: off
     brokenState: broken
     normalState: normal-unshaded

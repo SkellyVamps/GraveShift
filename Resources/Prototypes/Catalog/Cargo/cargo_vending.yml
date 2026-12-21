@@ -173,7 +173,7 @@
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
   product: CrateVendingMachineRestockSeedsFilled
-  cost: 3600
+  cost: 3850 # GraveShift: official is 3750 (secure crate 300 + inventory 3420); Goob's MegaSeed inventory is worth 3520, so 3820 sell value
   category: cargoproduct-category-name-hydroponics
   group: market
 

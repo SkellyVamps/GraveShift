@@ -48,6 +48,7 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
 {
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private EntityLookupSystem _entityLookup = default!;
     [Dependency] private MeleeWeaponSystem _meleeWeapon = default!;
@@ -63,7 +64,6 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private TurfSystem _turf = default!;
-    [Dependency] private IGameTiming _gameTiming = default!; // Goobstation - Add Cooldown to shock to prevent entity overload
     [Dependency] private SparksSystem _sparks = default!; // goob edit - finally visual fucking effects
 
     private static readonly ProtoId<StatusEffectPrototype> StatusKeyIn = "Electrocution";
@@ -254,7 +254,7 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
             return false;
 
         // Goobstation - Cooldown to prevent rapid shocks
-        var currentTime = _gameTiming.CurTime;
+        var currentTime = _timing.CurTime;
         var timeSinceLastShock = currentTime - electrified.LastShockTime;
         if (timeSinceLastShock < electrified.ShockCooldown)
             return false;
@@ -264,6 +264,9 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
             return false;
 
         if (!_random.Prob(electrified.Probability))
+            return false;
+
+        if (electrified.ShockDelay != null && electrified.NextShock > _timing.CurTime)
             return false;
 
         EnsureComp<ActivatedElectrifiedComponent>(uid);
@@ -300,6 +303,8 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
                     ignoreInsulation: electrified.IgnoreInsulation // Goobstation
                 );
             }
+            if (lastRet)
+                electrified.NextShock = _timing.CurTime + electrified.ShockDelay;
             return lastRet;
         }
 

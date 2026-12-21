@@ -14,22 +14,22 @@ namespace Content.Server.GameTicking.Presets
         [IdDataField]
         public string ID { get; private set; } = default!;
 
-        [DataField("alias")]
+        [DataField]
         public string[] Alias = Array.Empty<string>();
 
         [DataField("name")]
         public string ModeTitle = "????";
 
-        [DataField("description")]
+        [DataField]
         public string Description = string.Empty;
 
-        [DataField("showInVote")]
+        [DataField]
         public bool ShowInVote;
 
-        [DataField("minPlayers")]
+        [DataField]
         public int? MinPlayers;
 
-        [DataField("maxPlayers")]
+        [DataField]
         public int? MaxPlayers;
 
         [DataField] // Goob

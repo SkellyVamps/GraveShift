@@ -44,7 +44,7 @@ public sealed partial class FloorCleanerSystem : EntitySystem
 
         var user = args.User;
         var foundEntities = new HashSet<EntityUid>();
-        var foundDecals = new HashSet<(uint Index, Decal Decal)>();
+        var foundDecals = new HashSet<(DecalIndex Index, Decal Decal)>();
         var gridUid = _transform.GetGrid(args.ClickLocation);
 
         _lookup.GetEntitiesInRange(args.ClickLocation,
@@ -75,7 +75,7 @@ public sealed partial class FloorCleanerSystem : EntitySystem
         Entity<FloorCleanerComponent> floorCleaner,
         EntityUid user,
         HashSet<EntityUid> targets,
-        HashSet<(uint Index, Decal Decal)> decals)
+        HashSet<(DecalIndex Index, Decal Decal)> decals)
     {
         var doAfterArgs = new DoAfterArgs(EntityManager,
             user,

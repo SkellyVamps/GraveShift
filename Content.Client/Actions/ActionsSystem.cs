@@ -214,7 +214,7 @@ namespace Content.Client.Actions
             ActionsLoaded?.Invoke(uid); // Goobstation
         }
 
-        private void OnPlayerDetached(EntityUid uid, ActionsComponent component, LocalPlayerDetachedEvent? args = null)
+        private void OnPlayerDetached(EntityUid uid, ActionsComponent component, LocalPlayerDetachedEvent args)
         {
             ActionsSaved?.Invoke(uid); // Goobstation
             UnlinkAllActions();

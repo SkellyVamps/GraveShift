@@ -12,6 +12,9 @@
     inverted: true
     species:
     - Plasmaman
+  tags:
+  - OffStation
+  - Midround
 
 #Ninja Gear
 - type: startingGear

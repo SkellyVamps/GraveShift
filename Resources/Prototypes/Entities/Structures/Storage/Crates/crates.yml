@@ -149,7 +149,7 @@
     sprite: Structures/Storage/Crates/surgery.rsi
 
 - type: entity
-  parent: BaseCrate
+  parent: [ BaseCrate, StructureHealthContainerFlimsy ]
   id: CrateWeb
   name: web crate
   components:
@@ -172,16 +172,14 @@
     containers:
     - entity_storage
   - type: Damageable
-    damageModifierSet: Web
     damageContainer: StructuralInorganic
+    damageModifierSet: ThreadMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 50
+        damage: 20
       behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
       - !type:PlaySoundBehavior
         sound:
           collection: WoodDestroy
@@ -367,7 +365,7 @@
     access: [["SyndicateAgent", "NuclearOperative"]]
 
 - type: entity
-  parent: BaseCrate
+  parent: [ BaseCrate, StructureHealthContainerFlimsy ]
   id: CrateLivestock
   name: livestock crate
   components:
@@ -388,11 +386,12 @@
     state: base
   - type: Damageable
     damageContainer: StructuralInorganic
+    damageModifierSet: WoodMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 15
+        damage: 20
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -402,8 +401,6 @@
           MaterialWoodPlank1:
             min: 1
             max: 4
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: Physics
     bodyType: Dynamic
   - type: Fixtures
@@ -426,7 +423,7 @@
     price: 125
 
 - type: entity
-  parent: BaseCrate
+  parent: [ BaseCrate, StructureHealthContainerFlimsy ]
   id: CrateRodentCage
   name: hamster cage
   components:
@@ -447,11 +444,12 @@
     state: icon
   - type: Damageable
     damageContainer: StructuralInorganic
+    damageModifierSet: PlasticMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 15
+        damage: 20
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -461,8 +459,6 @@
           SheetPlastic:
             min: 1
             max: 2
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: Physics
     bodyType: Dynamic
   - type: EntityStorage
@@ -724,7 +720,7 @@
     state: crate_icon
 
 - type: entity
-  parent: BaseCrate
+  parent: [ BaseCrate, StructureHealthContainerFlimsy ]
   id: CrateCoffin
   name: coffin
   description: A comfy coffin, excellent place for the vampires and corpses.
@@ -742,11 +738,12 @@
     state: base
   - type: Damageable
     damageContainer: StructuralInorganic
+    damageModifierSet: WoodMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 15
+        damage: 20
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -756,8 +753,6 @@
           MaterialWoodPlank1:
             min: 1
             max: 4
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: Construction
     graph: CrateCoffin
     node: cratecoffin
@@ -765,7 +760,7 @@
     - entity_storage
 
 - type: entity
-  parent: BaseCrate
+  parent: [ BaseCrate, StructureHealthContainer ]
   id: CrateWoodenGrave
   name: grave
   suffix: wooden
@@ -786,11 +781,12 @@
     state: base
   - type: Damageable
     damageContainer: StructuralInorganic
+    damageModifierSet: RockMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 200 # discourage just beating the grave to break it open
+        damage: 100 # discourage just beating the grave to break it open
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -800,8 +796,6 @@
           MaterialWoodPlank1:
             min: 1
             max: 4
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: Physics
     bodyType: Static
   - type: Grave

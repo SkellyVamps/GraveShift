@@ -6,14 +6,9 @@
 # SPDX-FileCopyrightText: 2024 deltanedas <@deltanedas:kde.org>
 # SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 # SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
-
-mech-verb-enter = Enter
-mech-verb-exit = Remove pilot
-
-mech-equipment-begin-install = Installing the {THE($item)}...
-mech-equipment-finish-install = Finished installing the {THE($item)}
+mech-equipment-begin-install = Installing {THE($item)}...
+mech-equipment-finish-install = Finished installing {THE($item)}
 
 mech-equipment-select-popup = {$item} selected
 mech-equipment-select-none-popup = Nothing selected
@@ -27,8 +22,5 @@ mech-energy-display = Energy: {$amount}%
 mech-energy-missing = Energy: MISSING
 mech-slot-display = Open Slots: {$amount}
 
-mech-no-enter = You cannot pilot this.
-
-mech-eject-pilot-alert = {$user} is pulling the pilot out of the {$item}!
-
 mech-construction-guide-string = All mech parts must be attached to the harness.
+mech-construction-guide-string-vim = Two borg legs and an EVA helmet must be attached to the harness.

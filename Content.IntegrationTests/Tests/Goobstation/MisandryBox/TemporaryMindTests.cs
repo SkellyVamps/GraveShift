@@ -10,6 +10,7 @@ using Robust.Server.Player;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
+using Content.Shared.Ghost.Components;
 
 namespace Content.IntegrationTests.Tests.Goobstation.MisandryBox;
 

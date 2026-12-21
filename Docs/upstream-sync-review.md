@@ -80,6 +80,16 @@ In this order unless you say otherwise:
 15. **Weather:** move Goob's weather (Lavaland) onto official's entity-based weather.
 16. **Integrated voice fork features (last, after everything is current):** bring over the work on `SkellyVamps/space-station-14`, branch `feature/integrated-voice`: radio channel selection for voice, the who-is-talking list and its visual effects, voice range selection and keybind, and showing the source a voice comes from.
 
+**Original features to design and build ourselves (chosen 2026-12-21, after the merge).** These are inspired by features seen on Imperial Space. Imperial's code, text and art are all rights reserved, so nothing is copied or ported: each is designed from the behaviour described in `Docs/imperial-feature-inventory.md` and built on our own code, names, numbers and art.
+
+17. **Voice radio:** two voice channels at once, per-ear routing, PDA calls, and voice carried through holopads and station announcements. The settings live in a PDA app and open by pressing E on the equipped headset (no extra tab at the top of the screen). Builds on Goob's voice chat and on follow-up 16.
+18. **Job-based skills:** skills by job that affect guns, machines, chemistry and piloting, learned from the library or from a teacher.
+19. **Document printer:** a printer with ready-made forms.
+20. **Merits and demerits:** role progression by points that other players award or take away (our take on a social-progression system; named merits and demerits).
+21. **Station goals as a random event** that can trigger at most once per round.
+22. **Hardsuit injector:** an emergency injection compartment in hardsuits.
+
+
 ## Known flaky tests (not caused by the merge content)
 
 The full integration suite is run every month. When only these tests fail, they are rerun on their own.
@@ -520,3 +530,87 @@ Every judgement call in this file was re-read before August. No two answers cont
 
 **Still yours to check in game:** hardsuit helmet sprites on non-human species, ID card sprites, the one-way disposal blocker pipe.
 
+
+### Month 16: official through 2026-08-31 (8bf0961e5a)
+
+374 official commits. Conflicts were resolved file by file; the solution builds with 0 errors and the YAML linter is clean. The integration test run is still being finished.
+
+Tests: in progress
+
+**Came over (highlights):** the first batch of the "Respritening" (#44857: new tile art, tile items split into their own files, the airlock overhaul and the map updates that go with it), the full structures rebalance (#44755: furniture, containers and machines get shared health bases and material-based damage modifiers), the botany refactor (#44576: plants are now entities instead of seed prototypes), the hunger and thirst refactor into one "satiation" system (#34166), the animal production refactor (#45019: eggs, milk and wool), predicted forensics (#40693), the item slot refactor (#45284), the vending machine refactor (#44896), the first part of the device network refactor (#44346), clumsiness as a status effect (#45262), the stun baton split into generic parts (#44870), predicted light replacers with a radial menu (#40636), the damage overlay moved to a system (#45165), blink and the katana dash unified into one teleport action (#45041), pressure immunity as a status effect (#43667), the jumpsuit and jumpskirt reorganisation (#44834), the hardsuit helmet, hardhat and fire helmet light rework (#45101), xenoarchaeology triggers as entities (#45608) plus the artifact lamp and new triggers, a large set of xenoborg additions (the xenoborg crystal material, new modules, rocket and guided missile, nanite gun, oil gun, bio knife, EMP resistance), defibrillators usable on anything (#45062), postboards, scrolling text screens, the communications console rework, drinking from sinks, the structure aligner, directional window corners, a neck slot for monkeys and kobolds, Strawberry Ice, shorter power outages that only hit the main grid, passive regeneration pausing for 5 seconds after damage, the job weight rework (#45056), admin remarks notifications, new options (max FPS, audio device, mute when unfocused), engine updates up to 289.0.0, and assorted balance and bug fixes that Goob never touched.
+
+**Kept Goob's instead (official left out):**
+- **Changeling:** official's changeling additions this month (regenerative stasis, the new objectives, the changeling chemicals driven by satiation) were left out, as decided in the audit ("Goob's only"). The official changeling line was not added to the All At Once preset either; Goob's own Changeling rule is already there.
+- **Vehicle office chairs:** official's rideable office chairs need official's vehicle system. Goob's rolling office chairs (on Goob's vehicle system) stay. Official's new container-vehicle entry code and its mech changes (#45354) were left out for the same reason.
+- **Hivarol and Tacitic acid:** left out (Hivarol only works on official's changeling, as noted in July).
+- **Body system (Nubody) pieces:** the humanoid profile component, the ruminant animal base, starting hands on the monkey, the organ-relayed vomiting and the species check in the store all stay on Goob's body code.
+- **Antag selection rewrite:** official's new `antagSpecifier` blocks (wizard, xenoborgs) were dropped; the port is on the follow-up list.
+- **Weather:** Goob's weather drawing and weather prototypes stay (the port is on the follow-up list).
+- **Camera monitor:** Goob's map-based camera monitor window stays; official only changed the subnet selector, which Goob's window does not have.
+- **Coloured jumpsuits:** Goob's own per-colour sprites stay; all other Goob uniform changes (51 jumpsuits, 34 jumpskirts) were carried into official's new files.
+- **Plant chemistry:** Goob's values for aloe, lily, poppy (heroin), the tomato and berry mutations and the cherry sprite.
+- **Mouse hunger:** Goob's slow decay (0.04) and starting value of 15, as `GoobMouseHunger`. The duck bot and the mouse egg sack keep Goob's timings and costs and do not lay automatically for players.
+- **Forensics:** Goob's DNA freshness ("N minutes ago" on the scanner printout) and the scent system, moved onto official's predicted forensics.
+- **Clown marker:** clumsiness itself is now official's status effect, but Goob's `Clumsy` component stays as the "this is a clown" marker for the clown car and the lawbringer. Traitor clowns still lose their clumsiness, and the scurret keeps its own clumsy sound.
+- **Light replacer:** Goob's glass recycling (old bulbs count towards a new light tube) on official's predicted version.
+- **Stun weapons:** EMP still switches them off.
+- **Pressure immunity:** Goob content still uses the old component, so it was kept and wired into official's new status effect check.
+- Goob values kept where both changed the same thing, as in earlier months: slime, skeleton, gingerbread and zombie damage modifiers, the armour-pierce flags on species, the DeltaV Vulpkanin modifier set, thrown floor tiles (damage and embedding), the chat popup style and outline, the faxed paper keeping its own paper type, the M90GL carbine, the paramedic void helmet sprite, the wooden chair tag, and Goob-only values official did not touch (revenant essence and overload, fire stack cap, throw speed).
+
+**Fixes made so August works with Goob:**
+- **Damage containers:** official's new structure, tile, window, wall and plant files use an `Injurable` component that this fork does not have. Each was folded back into Goob's `Damageable`, including the shared structure health base everything else now relies on.
+- **Hunger and thirst:** every Goob and fork species, animal, implant and antagonist that used the old Hunger and Thirst components was moved to the new satiation system, with Goob's special cases in a new file (`_Goobstation/Body/Satiation/satiation.yml`). Goob species got the starving and parched slowdown back, which official now only gives through its own body base. Removing hunger from someone (devil, changeling, ghoul, implants) no longer leaves the slowdown behind. The ten reagent files still using the old "satiate hunger/thirst" effects were converted.
+- **Satiation NPC preconditions:** the hungry and thirsty checks used by animal AI were fixed to match the new system.
+- **Goob reagents moved to Goob metabolism groups:** Romerodone, Pax, Strawberry Ice, Hydroxysomnolene and Xenoborg oil.
+- **Botany:** Goob's and the forks' seed prototypes (strange berries, bluespace tomato, spaceshroom, mango) became plant entities in the new format, and Goob's plant bot, harvest achievement, almanac blade and spaceshroom growth were connected to the new shared botany code.
+- **Egg laying:** the duck bot and the mouse egg sack use official's new production components. Producers that spawn their own kind (mice making mice) no longer break the update loop.
+- **Item slots:** Goob's and Lavaland's additions (insert and eject delays, light-blocking slots, slot priority, emptying on butchering or reclaiming) were moved onto official's rewritten system, and about 20 Goob callers were updated to the new calls.
+- **Device network:** entity faxing, suit sensors (with Goob's command tracker flag), the borg transponder, signal sending and the network jammer were moved to official's typed messages. Goob's shutdown fix (one deleted device list no longer stops the rest disconnecting) was kept.
+- **Vending machines:** Goob, Frontier and Lavaland vending machines had their screen states and hit-to-dispense settings moved to official's new components, and the DeltaV shop vendor got its own visual states. The Salvage vendor client was fixed.
+- **Stun weapons:** the stun baton, stun prod, stasis baton and Blueshield mace use official's generic parts with Goob's values, so a hit takes charge only once.
+- **Damage overlay:** official's version reads components this fork lacks; it now uses Goob's consciousness and pain values.
+- **Teleport:** Goob's "teleport blocked" check now sits in official's shared teleport action, so it covers blink and the katana dash. Goob's chrono blink and the admin blink use the new action.
+- **Xenoarchaeology:** Goob's four gas triggers (BZ, Nitrium, Healium, Pluoxium) were converted to official's new entity format.
+- **Uniform paths:** Goob prototypes and the janitor-maid smite pointing at the old jumpsuit sprite paths were updated. Six species jumpsuit sprites were moved to the renamed Jumpsuits and Jumpskirts folders.
+- **Sprite metadata repairs:** malign walls and windows, the xenoborg crystal, the chasm, the access breaker, projectiles, borg chassis and screens.
+- **Helmets:** official's helmet-light rework expects a new sprite layout. Goob helmets that still use the old layout were given a legacy-look base (new file `Resources/Prototypes/_Goobstation/Entities/Clothing/Head/base_clothinghead.yml`), so their lights look as they did before.
+- **Rock veins:** Goob's and Lavaland's rock veins (bluespace crystal and gibtonite) were rewritten for official's new self-smoothing rock walls; the vein now only adds its overlay.
+- **Chairs and furniture:** official moved furniture health onto new shared bases. Goob's rolling office chairs take the new base and lost their own extra thresholds so nothing is doubled.
+- **Names:** official moved the brackets of generated names into the text files; Goob's drone name format got its brackets back.
+- **Ghost examine:** "Died N minutes ago" on ghosts, dropped by accident in the April merge, is back through official's shared code.
+- **Melee screen shake:** after official split the hit check, Goob's shake would have fired on zero-damage hits; it was moved back inside the damage check.
+- **Map migrations:** `LightReplacerEmpty` now maps to the light replacer and `OrganSkeletonPersonHead` to the skeleton head.
+- **Ghost bar map:** a legacy biome decal loader was added for it.
+- **Goob Changeling rule:** given a Dynamic-mode cost of 100.
+- **Licence headers:** nine headers lost in the merge were restored.
+- **Tests adapted to Goob:** the stun baton test reads the charge use from the new components (a light attack costs two charges).
+
+**Your August decisions (2026-12-21):**
+- Clockwork/brass set, bananium door, floor and statue, and the metal door: follow official (removed; maps convert them).
+- Fland and Oasis maps: removed.
+- Neurotoxin drink: left removed.
+- Defibrillator: official's shared version plus Goob's parts (Shitmed damage spread, the consciousness fix, no delay multiplier). It now shocks living targets.
+- Altars: official health (80), with drops scaled down to match Goob's cheaper altar recipes.
+- Structure durability: official values (canisters 140, mail cart 100, chairs 40, station anchor 400).
+- Blink: official (no speech or clothing checks).
+- Heretic Void ice walls: now snow rock.
+- Hunger and thirst: official's slower rates, with Goob species rescaled in proportion.
+- Janitor service light: removed (maps drop it).
+- Bluespace tomato: now gives bluespace tomato seeds.
+- ChemVend: Goob's fast ejection kept.
+
+**Judgement calls to review (not yet asked):**
+- Altar drop amounts: wooden altars drop 0 to 1 plank and 0 to 1 cloth (official 1 to 5 and 1 to 3), steel altars 1 to 3 steel and 0 to 1 cloth, the bananium altar 0 to 1 bananium (official 1 to 3), so breaking an altar never returns more than Goob's recipe cost.
+- Singularity containment and emitter crates: 550 each (Goob had 350 and 500). Seed restock crate: 3,850 (official 3,750). All three were raised to pass the cargo arbitrage test, because the crate plus its contents now sell for more than the old price.
+- Goob Changeling in Dynamic mode at cost 100.
+- Legacy helmet look: Goob helmets keep the old light style instead of being redrawn for official's new layout.
+- Access breaker art.
+- Deathsquad helmet.
+- Job weights.
+- Bio knife adapted to Goob metabolisers.
+- Defibrillator `CanDefibCrit` dropped.
+- Wraith component rename.
+- Lavaland kinetic projectiles.
+- Xenoborg heavy recipe taken from official: Goob had swapped it to 1,000 steel and 2,000 plasteel, but every xenoborg recipe now costs the new xenoborg crystal (100 for the heavy), so Goob's swap no longer fitted.
+- Kept as Goob: the fax printing the sent paper's own type, thrown tile damage (2 blunt, steel 5, can embed), zombie damage modifiers (2 times blunt, piercing, slash and heat), and stun weapon light attacks costing extra charge (baton and Blueshield mace 2 times, prod 1.5 times).
+- ItemSlots behaviour: two Goob oddities were not carried over. Inserting by hand now counts as handled when it succeeds, and ejecting from a slot with a delay starts an eject timer (Goob's code started an insert timer there, which looked like a typo).

@@ -97,7 +97,7 @@ public sealed partial class GameDirectorSystem
             if (definition.PickPlayer || definition.SpawnerPrototype == null)
                 continue;
 
-            required += Math.Max(1, definition.MinRange?.Min ?? definition.Min);
+            required += Math.Max(1, (int?) definition.MinRange?.Min ?? definition.Min);
         }
 
         return required;

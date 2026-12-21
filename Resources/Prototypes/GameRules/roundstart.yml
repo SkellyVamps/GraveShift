@@ -264,7 +264,6 @@
   parent: BaseTraitorRule
   id: Traitor
   components:
-  - type: ChangelingRule
   - type: GameRule
     minPlayers: 5
     delay: # NotGoobstation - I know what you're thinking. I think having 4 minutes of non-chaos is fine?

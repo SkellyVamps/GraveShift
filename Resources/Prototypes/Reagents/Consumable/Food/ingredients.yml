@@ -16,7 +16,8 @@
       - !type:AdjustReagent
         reagent: Sugar
         amount: 0.4
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: -0.2 #its flour
       - !type:AdjustReagent
         reagent: Nutriment
@@ -34,7 +35,8 @@
   metabolisms:
     Food:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: -0.2 #its cornflour
       - !type:AdjustReagent
         reagent: Nutriment
@@ -118,7 +120,6 @@
       effects:
       - !type:Emote
         emote: Cough
-        showInChat: true
         showInGuidebook: true
         probability: 0.05
   reactiveEffects:
@@ -265,7 +266,8 @@
       - !type:AdjustReagent
         reagent: Theobromine #Goob - Fix
         amount: 0.25
-      - !type:SatiateHunger
+      - !type:Satiate
+        satiationType: Hunger
         conditions:
         - !type:ReagentCondition #Only satiates when eaten with nutriment
           reagent: Nutriment
@@ -310,7 +312,8 @@
   metabolisms:
     Food:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: -0.2
       - !type:AdjustReagent
         reagent: Nutriment

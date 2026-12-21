@@ -2,13 +2,10 @@
 
 - type: entity
   id: CrewMonitoringServer
-  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  parent: [ BaseMachinePowered, ConstructibleMachine, StructureHealthMachineStrong ]
   name: crew monitoring server
   description: Receives and relays the status of all active suit sensors on the station.
   components:
-  - type: Damageable # GraveShift - official base no longer provides Damageable
-    damageContainer: StructuralInorganic
-    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: Structures/Machines/server.rsi
     snapCardinals: true
@@ -38,6 +35,7 @@
     deviceNetId: Wireless
     transmitFrequencyId: CrewMonitor
     receiveFrequencyId: SuitSensor
+    prefix: device-address-prefix-crew-monitoring-server
     autoConnect: false
   - type: WirelessNetworkConnection
     range: 500
@@ -47,22 +45,20 @@
   - type: ExtensionCableReceiver
   - type: WiresPanel
   - type: WiresVisuals
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: SteelMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 300
+        damage: 275
       behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
+      - !type:ChangeConstructionNodeBehavior
+        node: machineFrame
       - !type:PlaySoundBehavior
         sound:
           collection: MetalGlassBreak
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          SheetSteel1:
-            min: 1
-            max: 2
   - type: Appearance
   - type: GenericVisualizer
     visuals:
