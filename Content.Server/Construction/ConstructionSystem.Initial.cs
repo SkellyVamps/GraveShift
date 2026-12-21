@@ -503,6 +503,12 @@ namespace Content.Server.Construction
             if (senderSession != null && !TryComp(user, out hands))
                 return false;
 
+            if (!location.IsValid(EntityManager) || !double.IsFinite(angle.Theta))
+            {
+                Cleanup();
+                return false;
+            }
+
             foreach (var condition in constructionPrototype.Conditions)
             {
                 if (!condition.Condition(user, location, angle.GetCardinalDir()))

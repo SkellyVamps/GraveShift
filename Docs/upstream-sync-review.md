@@ -848,3 +848,17 @@ Merged in one step from the September base (989c2caf16) at the owner's direction
 - Mystery candy bowl: follows official's bowl (a storage, 15 lollipops) instead of a take-one bin; on the five retort shuttles the CentComm lollipop that was saved inside the bin now lies beside the bowl.
 - Known and left as official has it: saved locker air (`EntityStorage.air`) and device-side `deviceLists` in maps are ignored by the new code.
 - Result on this state: `dotnet build --configuration Release` 0 errors; YAML linter no errors; Content.IntegrationTests 6,568 passed, 0 failed, 4 skipped (6,418 main + 42 + 36 + 76 event-scheduler cases).
+
+## Official master to cb2b29f75c2 (2026-12-21, eight commits after the final merge)
+
+- Merged: hotfix bug fixes (#47383), stable-to-master hotfix (#47408), Marathon and Tram2 map fixes (#47407, #47406), firearm shooter admin-log search fix (#47403), stable backport (#47414).
+- **Engine pointer not taken.** Official's tip points RobustToolbox at v297.0.4: the stable backport merge carried the stable branch's engine pointer into master (#47410). Official's own content at that tip uses engine APIs that only exist in v299 (for example `PlacementSystem`), so the client does not compile against v297.0.4. This branch stays on v299.2.1 (97a1f89ea85), which is what the tip's content needs. Re-check when official corrects its pointer.
+- Conflicts (4), all resolved keeping Goob's structure with official's fix applied:
+  - `AtmosAlertsComputerSystem.cs`: same line on both sides.
+  - `ConstructionSystem.Initial.cs`: official's new location/angle validation applied inside Goob's `TryStartStructureConstruction` (returns false instead of returning void).
+  - `MaterialStorageSystem.cs`: official's new range/UI check on material ejection plus Goob's tag check and Frontier's magnet switch-off.
+  - `ProjectileSystem.cs`: Goob's server class is empty (logic lives in `PredictedProjectileSystem`); official's admin-log fix was applied there instead.
+- Official's Marathon fixes landed in `Resources/Maps/.marathon.yml` (official's copy, disabled here). Goob's own Marathon (`Resources/Maps/_Goobstation/marathon.yml`) is a different file and did not receive the cryosleep/vent/glass fixes.
+- Tram2: detective slots 2 to 1, as official.
+- Result on this state: build 0 errors; YAML linter no errors; Content.IntegrationTests 6,568 passed, 0 failed (6,418 main with 4 not run, plus 42 + 36 + 76 event-scheduler cases).
+- Tests reported as skipped, for the record: `StationPowerTests` (Goob marked the fixture Explicit before this work), `InnateToolTest`, `FindBadPrototype`, `MouseMoveOverTest` (Explicit), `TestProperty` and `SpawnAndDirtyAllEntities` (ignored by official), `StoreDiscountAndRefundWithClient`, `KillAndReviveTest` (ignored here, follow-up 5), `MaterialSpawnLoopTest("ReagentGrinderIndustrial")` (official's own "cannot reclaim" skip), and `TestSprayingSpaceCleaner`, which is inconclusive because one of official's setup assumptions does not hold here. That last one should be looked at: it may point at a real difference in Goob's spray or puddle code.
