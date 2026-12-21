@@ -14,7 +14,7 @@ public sealed partial class PollBoothSystem : EntitySystem
     [Dependency] private SpriteSystem _sprite = default!;
 
     private static readonly SpriteSpecifier AlertSprite =
-        new SpriteSpecifier.Rsi(new ResPath("Structures/Storage/closet.rsi"), "cardboard_special");
+        new SpriteSpecifier.Rsi(new ResPath("Effects/exclamation.rsi"), "exclamation_mark"); // GraveShift - official moved this state out of closet.rsi
 
     private bool _requestedPolls;
 

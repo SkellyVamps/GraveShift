@@ -41,11 +41,10 @@ public sealed partial class VentCrittersRule : StationEventSystem<VentCrittersRu
         var comp = ent.Comp1;
 
         PickLocation(comp);
+        // GraveShift - a rule must not end itself while it is still being added (the rule code now reports that as an
+        // error); with no valid location it is ended quietly in Started instead, before any announcement.
         if (comp.Location is not {} coords)
-        {
-            ForceEndSelf((ent.Owner, ent.Comp2));
             return;
-        }
 
         var mapCoords = _transform.ToMapCoordinates(coords);
         if (!_navMap.TryGetNearestBeacon(mapCoords, out var beacon, out _))
@@ -57,6 +56,17 @@ public sealed partial class VentCrittersRule : StationEventSystem<VentCrittersRu
         base.Added(ent, ref args);
     }
 
+    protected override void Started(Entity<VentCrittersRuleComponent, GameRuleComponent> ent, ref GameRuleStartedEvent args)
+    {
+        if (ent.Comp1.Location == null)
+        {
+            ForceEndSelf((ent.Owner, ent.Comp2));
+            return;
+        }
+
+        base.Started(ent, ref args);
+    }
+
     protected override void Ended(Entity<VentCrittersRuleComponent> rule, ref GameRuleEndedEvent args)
     {
         base.Ended(rule, ref args);
@@ -64,6 +74,10 @@ public sealed partial class VentCrittersRule : StationEventSystem<VentCrittersRu
         var comp = rule.Comp;
 
         if (comp.Location is not {} coords)
+            return;
+
+        // GraveShift - rules now also "end" when their entity is deleted (round cleanup); never spawn into a map that is going away.
+        if (TerminatingOrDeleted(rule.Owner) || !coords.IsValid(EntityManager))
             return;
 
         var players = _antag.GetTotalPlayerCount(_player.Sessions);

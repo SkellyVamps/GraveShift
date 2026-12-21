@@ -116,7 +116,7 @@
     isSelectable: false
 
 - type: entity
-  parent: SpawnPointGhostAncientRogueKing
+  parent: BaseGameRule # GraveShift - was the ghost-role spawner itself, so this "rule" had no GameRule component
   id: TokenAncientRogueKingSpawn
   components:
   - type: AntagSelection

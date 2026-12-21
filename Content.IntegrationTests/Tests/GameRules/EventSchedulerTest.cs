@@ -51,6 +51,16 @@ public sealed partial class EventSchedulerTest : GameTest
 
         Assert.That(_eventMan.TryBuildLimitedEvents(ruleEv, out var events, time, players),
             $"Rule: {ruleId} was not able to be added despite meeting player and time requirements!");
+
+        // GraveShift - Goob has events with weight 0 (e.g. the NTR job unlocks). They are only ever started by name,
+        // so the scheduler must never pick them; check exactly that instead of the "is picked" path below.
+        if (eventComp!.Weight <= 0)
+        {
+            Assert.That(_eventMan.FindEvent(events!.Value), Is.Null,
+                $"Rule {ruleId} has weight 0 but the scheduler still selected it!");
+            return;
+        }
+
         AddRule(time);
 
         if (eventComp!.MaxOccurrences is not { } maxOccurrences)
