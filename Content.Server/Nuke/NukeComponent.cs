@@ -200,9 +200,11 @@ namespace Content.Server.Nuke
 
         // Goobstation start
         [DataField("honkopsArmMusic")]
+        [AllowStereo] // GraveShift: global music, same as ArmMusic
         public SoundSpecifier HonkopsArmMusic = new SoundCollectionSpecifier("HonkopsNukeMusic");
 
         [DataField("loneopArmMusic")]
+        [AllowStereo] // GraveShift: global music, same as ArmMusic
         public SoundSpecifier LoneopArmMusic = new SoundCollectionSpecifier("LoneopNukeMusic");
         // Goobstation end
     }

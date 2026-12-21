@@ -63,7 +63,7 @@ public sealed partial class NukeopsRuleComponent : Component
     ///     This amount of TC will be given to each nukie
     /// </summary>
     [DataField]
-    public int WarTcAmountPerNukie = 100; // GraveShift: flat bonus like official, at Goob's amount (official: 40)
+    public int WarTcAmountPerNukie = 200; // GraveShift: official 40, scaled to Goob's telecrystal economy (owner decision)
 
     /// <summary>
     ///     Delay between war declaration and nuke ops arrival on station map. Gives crew time to prepare

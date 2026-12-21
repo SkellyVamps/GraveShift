@@ -5,26 +5,11 @@
   id: CandyBowlFilledLollypopsMystery
   suffix: mystery, good
   components:
-  - type: Bin
-    initialContents:
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    - FoodSnackLollypopWrappedMystery
-    whitelist:
-      tags:
-      - FoodSnack
+  # GraveShift: official's candy bowl is a Storage now, not a Bin (the old Bin fill added a container on spawn)
+  - type: StorageFill
+    contents:
+    - id: FoodSnackLollypopWrappedMystery
+      amount: 15
 
 - type: entity
   id: DeterrentCaseFilled

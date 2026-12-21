@@ -781,3 +781,70 @@ Merged in one step from the September base (989c2caf16) at the owner's direction
 
 ### Left out
 - Official's Changeling antagonist and its store (Goob's Changeling is kept), official's TEG rework, official's Vulpkanin species (Goob's own Vulpkanin is kept; moving to official's is follow-up 6), parcel wrap, and the other systems listed at the top of this document as Goob-owned.
+
+### Owner decisions, 2026-12-21 (follow-ups raised while applying the list above)
+
+- Command roles on Goob-only maps: leave as is (NT Representative, Blueshield, Station AI stay required there).
+- Hike: add the Goob-only jobs (NT Representative, Blueshield, Brigmedic), and edit the map so they spawn in the correct area.
+- Higher official job counts (6 security officers on Exo and Marathon, 2 cyborgs on Packed): keep official's.
+- Santa anomaly cores: festive season only (random core spawners and the core crate).
+- Baton grenade: Goob's extra over-time stamina scaled down (80 + about 33).
+- Polymer baton, Betty, Marlen, Terminus: stamina scaled to about two thirds.
+- Felinid/Tajaran stamina limit: keep 75.
+- Wizard clothing: all official (witch hat counts; MagiVend and map robes stay real).
+- Nukeops war bonus: all official (40 TC per uplink, reinforcement uplinks included).
+- Calmops, Honkops, CalmRevs: no automatic shuttle call.
+- Xenoborgs in Dynamic: keep on.
+- Syndimov circuit kit: add to Goob's uplink at official's price.
+
+### Follow-up decisions applied
+
+- **Baton grenade:** Goob's extra over-time stamina `overtime` 50 to 33 on `BulletGrenadeBaton` (official's 80 instant stamina unchanged). File: `Resources/Prototypes/Entities/Objects/Weapons/Guns/Projectiles/Explosives/explosives.yml`.
+- **Stamina weapons** (brute damage unchanged):
+  - Polymer baton (`PolymerBaton`): stamina 15 to 10. File: `Resources/Prototypes/_Goobstation/Entities/Objects/Weapons/Melee/security.yml`.
+  - Betty (opened state): stamina 75 to 50. Same file.
+  - Marlen (opened state): stamina 75 to 50. File: `Resources/Prototypes/_Goobstation/NTR/fun.yml`.
+  - Terminus: stamina 30 to 20. File: `Resources/Prototypes/_EinsteinEngines/Entities/Objects/Weapons/Melee/terminus.yml`.
+- **Santa anomaly cores:** `AnomalyCoreSanta` and `AnomalyCoreSantaInert` went from always available to festive season only, using the same `HolidayCondition` (`FestiveSeason`) official puts on the Santa anomaly and trap. Weights are unchanged (0.4 in the spawner tables, 1 in the crate tables). Files: `Resources/Prototypes/_Goobstation/Entities/Markers/Spawners/Random/anomaly_core.yml` (tables `RandomAnomalyCoreTable`, `RandomAnomalyCoreInertTable`) and `Resources/Prototypes/_Goobstation/Catalog/Fills/Crates/fun.yml` (tables `RandomAnomalyCoreEnchantTable`, `RandomAnomalyCoreInertEnchantTable`).
+- **Witch hat:** `ClothingHeadHatWitch` went from no `WizardClothes` component to having it, as on official. `ClothingHeadHatWitch1` is unchanged because official does not put the component on it; Goob's `ClothingHeadHatWitchReal` already had it through the wizard base. File: `Resources/Prototypes/Entities/Clothing/Head/hats.yml`.
+- **Nukeops war bonus:** `WarTcAmountPerNukie` 100 to 40 (`Content.Shared/GameTicking/Rules/Components/NukeopsRuleComponent.cs`), and Goob's "no bonus for reinforcement uplinks" check was removed, so every operative uplink on the outpost gets the bonus (`Content.Server/GameTicking/Rules/ServerNukeopsRuleSystem.cs`). The `NukeOpsReinforcementUplink` tag stays on the reinforcement radio but nothing reads it now. The nuclear operatives guidebook page now says 40 extra telecrystals instead of 200 (`Resources/ServerInfo/Guidebook/Antagonist/Nuclear Operatives.xml`).
+- **Calmops, Honkops, CalmRevs:** round-end behaviour went from `ShuttleCall` to `Nothing`, so no evac shuttle is called automatically. File: `Resources/Prototypes/_Goobstation/GameRules/roundstart.yml`. Normal Nukeops and Revolutionary keep the shuttle call.
+  - Official's revolutionary rule has no setting for this (the shuttle call is fixed), so a `roundEndBehavior` field was added to the rule, default `ShuttleCall` (`Content.Shared/GameTicking/Rules/Components/RevolutionaryRuleComponent.cs`, used in `Content.Server/GameTicking/Rules/ServerRevolutionaryRuleSystem.cs`). In CalmRevs the win announcement, "enemies of the revolution" and the rule ending still happen as on official; only the shuttle call is skipped. The unused `shuttleCallTime: 300` was dropped from CalmRevs (300 seconds is also the default).
+- **Syndimov circuit kit:** new listing `UplinkSyndimovCircuitKit`, 8 TC, Disruption category, not sold on nukeops uplinks, using official's existing name and description text. File: `Resources/Prototypes/_Goobstation/Catalog/uplink_catalog.yml`. Official's discount (down to 6 TC) is left out because this fork has no "usualDiscounts" category.
+  - **Your call:** 8 TC is official's number, where a traitor has 20 TC. Goob's prices are roughly five times official's (Goob's custom law board costs 50 TC), so 8 TC is very cheap here; the scaled price would be about 40 TC.
+
+### Owner decisions, 2026-12-21 (third round, raised by the test-fix helpers)
+
+- Telecrystal amounts taken from official are scaled to Goob's economy (about 5x): Syndimov circuit kit about 40 TC, nukeops war bonus about 200 TC per uplink (reinforcement uplinks included, as official).
+- Cak and bread dog: keep official's living versions.
+- EMT belt: restore the wider list (wrench, spray bottle, hand labeler allowed again) on top of official's list and Goob's own items.
+- Hike bridge lockers: keep them; guide for editing the map written at Docs/Mapping/hike-editing-guide.md.
+- CalmRevs: the revolution rule keeps running after command falls (no shuttle call, rule not ended).
+- "The Final Battle" and "One Against All": keep the mono jukebox copies; event music stays stereo.
+- Sounds converted to mono fade with distance, except the cosmic cult god summon and the space whale's appearance sound, which play station-wide.
+- Decided without asking (minor): VendorMalfunction chaos score 20 (same as the mimic vendor rule); only ClothingHeadHatWitch counts as wizard clothing, as official; PackagedLights keeps official's prerequisites; RadioHost not added to Hike.
+
+### Third-round decisions applied
+
+- **Syndimov circuit kit:** `UplinkSyndimovCircuitKit` cost 8 TC to 40 TC. File: `Resources/Prototypes/_Goobstation/Catalog/uplink_catalog.yml`. The name and description text do not state a price, so no locale change.
+- **Nukeops war bonus:** `WarTcAmountPerNukie` 40 to 200 TC per operative uplink (`Content.Shared/GameTicking/Rules/Components/NukeopsRuleComponent.cs`). Reinforcement uplinks still get it, as on official. Guidebook text "40 extra telecrystals each" to "200 extra telecrystals each" (`Resources/ServerInfo/Guidebook/Antagonist/Nuclear Operatives.xml`). No locale string states the amount.
+- **EMT belt:** `ClothingBeltMedicalEMT` whitelist gained the tags `Wrench` and `Spray` and the component `HandLabeler` (what the medical belt allows and official dropped), on top of official's list and Goob's entries. File: `Resources/Prototypes/Entities/Clothing/Belt/job.yml`. The filled variant is unchanged and every item in it is on the list.
+- **CalmRevs:** with `roundEndBehavior: Nothing` the revolutionary rule went from "no shuttle call, but rule ended when command falls" to "no shuttle call and the rule keeps running" (the win announcement and the enemies-of-the-revolution marking still happen, as before the merge). Normal Revolutionary is unchanged: shuttle call, rule ends. Only CalmRevs sets `Nothing` on this rule. Files: `Content.Server/GameTicking/Rules/ServerRevolutionaryRuleSystem.cs`, comment only in `Content.Shared/GameTicking/Rules/Components/RevolutionaryRuleComponent.cs` and `Resources/Prototypes/_Goobstation/GameRules/roundstart.yml`.
+- **Cosmic cult god summon sound:** went from positional (`EmitSoundOnSpawn` on `MobCosmicGodSpawn`, mono file) to station-wide: played by the monument when the finale completes, to everyone on its station and everyone who can see it, through the new `CosmicFinaleComponent.GodSummonSound` field marked `[AllowStereo]`. `god_summon.ogg` is the stereo original again and its attribution note is back to the original text. Files: `Content.Server/_DV/CosmicCult/Components/CosmicFinaleComponent.cs`, `Content.Server/_DV/CosmicCult/MonumentSystem.cs`, `Resources/Prototypes/_DV/CosmicCult/Mobs/cosmicgod.yml`, `Resources/Audio/_DV/CosmicCult/god_summon.ogg`, `Resources/Audio/_DV/CosmicCult/attributions.yml`. A `MobCosmicGodSpawn` spawned by hand (admin) is now silent.
+- **Space whale appearance sound:** `leviathan-appear.ogg` went from being played to the targeted player only (`PlayEntity`) to a global play for everyone on that player's map, which is the station's map (`PlayGlobal` with a map filter). The file stays stereo. File: `Content.Goobstation.Server/SpaceWhale/StationProximity/StationProximitySystem.cs`.
+
+### Test-fix notes, final merge (2026-12-21)
+
+- Merge slip found and fixed: git's rename detection had written the old breathing test map over `Textures/Markers/Waypointers/waypointer_action.rsi/action_icon_off.png`. The icon is official's again and `Maps/Test/Breathing/3by3-20oxy-80nit.yml` is restored for Goob's LungTest.
+- Goob's `LungTest.AirConsistencyTest` now measures the starting air after a full atmos pass (as official's own LungTest does) instead of a hardcoded 100.
+- Actions are granted on map init instead of component init in 17 Goob systems (official now logs an error otherwise).
+- Goob computers use official's `ComputerVisuals` layers; cak and bread dog got Goob-style bodies.
+- Official's StereoTest: positional Goob sounds converted to mono (originals kept out of the repo), global ones marked `[AllowStereo]`.
+- `GameTicker`: a rule that ends itself while being added is no longer started (official bug hit by VentHordeRule); `ReviveBuckledTest` sets body-part damage for Goob's body model.
+- IconSmooth: a shader on corner/edge smoothing is applied to each layer (official set it on a layer that does not exist); fixes the hierophant arena wall.
+- `BaseCustomLawboard`: `abstract: True` corrected to `true`. Slaughter Demon guidebook page uses the renamed `ClothingHeadHatWizardBlue`.
+- Maps: 101 saved fax `destinationAddress` names removed from 10 maps; origin's three multitools lose their saved device list; one welded door converted (asteroid-base); `StealthOnMove` removed from the Dev map; `DrinkShakeEmpty -> DrinkGlass` and `ClothingHeadPerformerWig -> ClothingHeadVirtualSingerWig` added to migration.yml; emergency_gear's four emergency suits converted to Goob's toggleable-clothing container format.
+- Status effects: three files in `Content.Shared/StatusEffectNew` brought back in line with official (start time was not set).
+- Mystery candy bowl: follows official's bowl (a storage, 15 lollipops) instead of a take-one bin; on the five retort shuttles the CentComm lollipop that was saved inside the bin now lies beside the bowl.
+- Known and left as official has it: saved locker air (`EntityStorage.air`) and device-side `deviceLists` in maps are ignored by the new code.
+- Result on this state: `dotnet build --configuration Release` 0 errors; YAML linter no errors; Content.IntegrationTests 6,568 passed, 0 failed, 4 skipped (6,418 main + 42 + 36 + 76 event-scheduler cases).

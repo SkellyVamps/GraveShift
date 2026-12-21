@@ -42,6 +42,8 @@ public partial class CornerSpriteSmoothing : ISpriteSmoothState
         var key = GetCornerLayerKey(offset);
         sprite.LayerMapSet(entity.AsNullable(), key, sprite.AddRsiLayer(entity.AsNullable(), GetState(0, 0), index: Index));
         sprite.LayerSetDirOffset(entity.AsNullable(), key, offset);
+        if (Shader != null) // GraveShift: apply the shader to each corner layer
+            entity.Comp.LayerSetShader(key, Shader);
     }
 
     public virtual IEnumerable<SpriteLayer> EnumerateStates(HashSet<string>?[] layers, Entity<SpriteComponent> entity, SpriteSystem sprite)

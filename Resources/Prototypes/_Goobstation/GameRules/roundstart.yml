@@ -139,6 +139,8 @@
   components:
   - type: GameRule
     minPlayers: 30
+  - type: NukeopsRule
+    roundEndBehavior: Nothing # GraveShift: dual-antag mode, no automatic shuttle call when the operatives are out
   - type: LoadMapRule
     mapPath: /Maps/_Goobstation/Nonstations/nukieplanet.yml
   - type: AntagSelection
@@ -209,7 +211,7 @@
   - type: GameRule
     minPlayers: 30
   - type: RevolutionaryRule
-    shuttleCallTime: 300 # shuttle called this many seconds out once command is dead or detained
+    roundEndBehavior: Nothing # GraveShift: dual-antag mode, no automatic shuttle call when command loses; the rule keeps running
   - type: AntagSelection
     selectionTime: IntraPlayerSpawn
     definitions:
@@ -309,6 +311,7 @@
     nameFormat: name-format-standard
   - type: NukeopsRule
     localePrefix: "honkops-"
+    roundEndBehavior: Nothing # GraveShift: no automatic shuttle call when the operatives are out
   - type: LoadMapRule
     mapPath: /Maps/_Goobstation/Nonstations/nukieplanet-honkops.yml
   - type: AntagSelection

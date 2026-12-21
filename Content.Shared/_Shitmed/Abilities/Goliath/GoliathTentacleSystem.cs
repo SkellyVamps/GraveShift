@@ -9,11 +9,11 @@ internal sealed class GoliathTentacleSystem : EntitySystem
     [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
     public override void Initialize()
     {
-        SubscribeLocalEvent<GoliathTentacleComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<GoliathTentacleComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<GoliathTentacleComponent, ComponentShutdown>(OnShutdown);
     }
 
-    private void OnStartup(EntityUid uid, GoliathTentacleComponent component, ComponentStartup args)
+    private void OnMapInit(EntityUid uid, GoliathTentacleComponent component, MapInitEvent args)
     {
         _actionsSystem.AddAction(uid, ref component.ActionEntity, component.Action);
     }

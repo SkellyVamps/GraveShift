@@ -34173,7 +34173,6 @@ entities:
       parent: 1
     - type: FaxMachine
       name: Science
-      destinationAddress: Science
   - uid: 122
     components:
     - type: Transform
@@ -34181,7 +34180,6 @@ entities:
       parent: 1
     - type: FaxMachine
       name: Cargo
-      destinationAddress: Cargo
   - uid: 259
     components:
     - type: Transform
@@ -34189,7 +34187,6 @@ entities:
       parent: 1
     - type: FaxMachine
       name: Head of Personel
-      destinationAddress: Head of Personel
   - uid: 527
     components:
     - type: Transform
@@ -34197,7 +34194,6 @@ entities:
       parent: 1
     - type: FaxMachine
       name: Bar
-      destinationAddress: Bar
   - uid: 953
     components:
     - type: Transform
@@ -34205,7 +34201,6 @@ entities:
       parent: 1
     - type: FaxMachine
       name: Warden
-      destinationAddress: Warden
   - uid: 1114
     components:
     - type: Transform
@@ -34213,7 +34208,6 @@ entities:
       parent: 1
     - type: FaxMachine
       name: Library
-      destinationAddress: Library
   - uid: 2748
     components:
     - type: Transform
@@ -34221,7 +34215,6 @@ entities:
       parent: 1
     - type: FaxMachine
       name: Chief Medical Officer
-      destinationAddress: Chief Medical Officer
   - uid: 3128
     components:
     - type: Transform
@@ -34229,7 +34222,6 @@ entities:
       parent: 1
     - type: FaxMachine
       name: Chief Engineer
-      destinationAddress: Chief Engineer
   - uid: 3271
     components:
     - type: Transform
@@ -34242,7 +34234,6 @@ entities:
       parent: 1
     - type: FaxMachine
       name: Lawyer
-      destinationAddress: Lawyer
   - uid: 4172
     components:
     - type: Transform
@@ -34250,7 +34241,6 @@ entities:
       parent: 1
     - type: FaxMachine
       name: Reporter
-      destinationAddress: Reporter
   - uid: 4273
     components:
     - type: Transform
@@ -34258,7 +34248,6 @@ entities:
       parent: 1
     - type: FaxMachine
       name: Psychologist
-      destinationAddress: Psychologist
   - uid: 6069
     components:
     - type: Transform
@@ -34266,7 +34255,6 @@ entities:
       parent: 1
     - type: FaxMachine
       name: Perma
-      destinationAddress: Perma
 - proto: FaxMachineCaptain
   entities:
   - uid: 856
@@ -34276,7 +34264,6 @@ entities:
       parent: 1
     - type: FaxMachine
       name: Captain
-      destinationAddress: Captain
 - proto: filingCabinetDrawerRandom
   entities:
   - uid: 1223

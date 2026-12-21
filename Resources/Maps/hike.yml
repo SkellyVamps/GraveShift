@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/13/2026 05:13:49
-  entityCount: 11357
+  entityCount: 11363
 maps:
 - 27
 grids:
@@ -53147,6 +53147,13 @@ entities:
         7557:
         - source: Pressed
           sink: Toggle
+- proto: LockerBlueshieldOfficerFilled
+  entities:
+  - uid: 12456
+    components:
+    - type: Transform
+      parent: 1
+      pos: 27.5,23.5
 - proto: LockerBooze
   entities:
   - uid: 2839
@@ -53168,6 +53175,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 31.5,8.5
+- proto: LockerBrigmedicFilled
+  entities:
+  - uid: 12457
+    components:
+    - type: Transform
+      parent: 1
+      pos: 4.5,-9.5
 - proto: LockerCaptainFilled
   entities:
   - uid: 7286
@@ -53250,6 +53264,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 29.5,8.5
+- proto: LockerNanorepFilled
+  entities:
+  - uid: 12458
+    components:
+    - type: Transform
+      parent: 1
+      pos: 27.5,22.5
 - proto: LockerPrisoner
   entities:
   - uid: 815
@@ -61158,6 +61179,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 21.5,10.5
+- proto: SpawnPointBlueshieldOfficer
+  entities:
+  - uid: 12459
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,23.5
 - proto: SpawnPointBorg
   entities:
   - uid: 7994
@@ -61177,6 +61205,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 31.5,5.5
+- proto: SpawnPointBrigmedic
+  entities:
+  - uid: 12460
+    components:
+    - type: Transform
+      parent: 1
+      pos: 6.5,-9.5
 - proto: SpawnPointCaptain
   entities:
   - uid: 550
@@ -61329,6 +61364,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 28.5,8.5
+- proto: SpawnPointNanotrasenRepresentative
+  entities:
+  - uid: 12461
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,22.5
 - proto: SpawnPointObserver
   entities:
   - uid: 4300

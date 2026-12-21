@@ -1,4 +1,5 @@
 using Content.Shared.StatusIcon;
+using Content.Shared.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -17,6 +18,6 @@ public sealed partial class ThrallComponent : Component
     [DataField]
     public ProtoId<StatusIconPrototype> StatusIcon { get; set; } = "ThrallFaction";
 
-    [DataField]
+    [DataField, AllowStereo] // GraveShift: briefing sound, played globally to the thrall only
     public SoundSpecifier? ThrallConverted = new SoundPathSpecifier("/Audio/_EinsteinEngines/Shadowling/thrall.ogg");
 }

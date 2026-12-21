@@ -13,19 +13,8 @@
   - type: ActivatableUI
     key: enum.NtrTaskUiKey.Key
   - type: NtrTaskConsole
-  - type: Sprite
-    sprite: Structures/Machines/computers.rsi
-    layers:
-    - map: [ "computerLayerBody" ]
-      state: computer
-    - map: [ "computerLayerKeyboard" ]
-      state: generic_keyboard
-    - map: [ "computerLayerScreen" ]
-      state: nanotrasen
-    - map: [ "computerLayerKeys" ]
-      state: generic_keys
-    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-      state: generic_panel_open
+  - type: ComputerVisuals # GraveShift: upstream computers declare layer states here, the sprite layers come from BaseComputer
+    stateScreen: nanotrasen
   - type: ContainerContainer
     containers:
       storagebase: !type:Container
@@ -66,19 +55,8 @@
   - type: Store
     balance:
       Telecrystal: 0
-  - type: Sprite
-    sprite: Structures/Machines/computers.rsi
-    layers:
-    - map: [ "computerLayerBody" ]
-      state: computer
-    - map: [ "computerLayerKeyboard" ]
-      state: generic_keyboard
-    - map: [ "computerLayerScreen" ]
-      state: comm_syndie
-    - map: [ "computerLayerKeys" ]
-      state: generic_keys
-    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-      state: generic_panel_open
+  - type: ComputerVisuals # GraveShift: upstream computers declare layer states here, the sprite layers come from BaseComputer
+    stateScreen: comm_syndie
   - type: ContainerContainer
     containers:
       storagebase: !type:Container

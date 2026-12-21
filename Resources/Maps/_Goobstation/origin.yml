@@ -146297,9 +146297,6 @@ entities:
     - type: Transform
       pos: -57.653404,-25.398897
       parent: 2
-    - type: NetworkConfigurator
-      devices:
-        'UID: 31532': 12875
   - uid: 21858
     components:
     - type: Transform
@@ -146310,11 +146307,6 @@ entities:
     - type: Transform
       pos: -29.3818,-98.32888
       parent: 2
-    - type: NetworkConfigurator
-      devices:
-        'UID: 39451': 20004
-        'UID: 39450': 20245
-        'UID: 39636': 903
   - uid: 21860
     components:
     - type: Transform
@@ -146326,10 +146318,6 @@ entities:
       pos: -71.37105,-28.43189
       parent: 2
     - type: NetworkConfigurator
-      devices:
-        'UID: 32940': 920
-        'UID: 32944': 15476
-        'UID: 32945': 15477
       linkModeActive: False
   - uid: 21862
     components:

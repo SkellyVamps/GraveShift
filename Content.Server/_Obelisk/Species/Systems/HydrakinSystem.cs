@@ -22,12 +22,12 @@ public sealed class HydrakinSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<HydrakinComponent, ComponentInit>(OnInit);
+        SubscribeLocalEvent<HydrakinComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<HydrakinComponent, HydrakinCoolOffActionEvent>(OnCoolOff);
         SubscribeLocalEvent<HydrakinComponent, CoolOffDoAfterEvent>(OnCoolOffDoAfter);
     }
 
-    private void OnInit(EntityUid uid, HydrakinComponent component, ComponentInit args)
+    private void OnMapInit(EntityUid uid, HydrakinComponent component, MapInitEvent args)
     {
         if (component.CoolOffAction != null)
             return;

@@ -916,15 +916,8 @@
   parent: [SimpleMobBase, BaseMobDestructible, SolutionLarge, FoodBase, BaseSlicingRefinableFood]
   description: It's a bread. It's a dog. It's a... breaddog?
   components:
-  - type: EntityTableContainerFill # is filled not with sausages but with slices SINCE SAUSAGES DONT EXIST
-    containers:
-      body_organs: !type:AllSelector
-        children:
-        - id: OrganBreadDogLungs
-        - id: OrganAnimalHeart
-        - id: OrganBreadDogStomach
-        - id: OrganBreadDogLiver
-        - id: OrganBreadDogKidneys
+  - type: Body # GraveShift: Shitmed body has no body_organs container; bread dog organs (slices, since sausages don't exist) come from the BreadDog body prototype instead of upstream's EntityTableContainerFill
+    prototype: BreadDog
   - type: Edible
     requireDead: false
   - type: CollisionWake

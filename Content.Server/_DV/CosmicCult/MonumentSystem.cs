@@ -111,6 +111,7 @@ public sealed class MonumentSystem : SharedMonumentSystem
                 }
 
                 Spawn(CosmicGod, Transform(uid).Coordinates);
+                _sound.PlayGlobalOnStation(uid, _audio.ResolveSound(comp.GodSummonSound)); // GraveShift: station-wide instead of positional
                 comp.CurrentState = FinaleState.Victory;
             }
         }

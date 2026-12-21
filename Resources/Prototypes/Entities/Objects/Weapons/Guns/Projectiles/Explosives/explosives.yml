@@ -85,7 +85,7 @@
       path: /Audio/Effects/gen_hit.ogg
   - type: StaminaDamageOnCollide
     damage: 80
-    overtime: 50 # Goobstation
+    overtime: 33 # Goobstation; GraveShift: scaled from 50 to two thirds
   - type: SmartLinkBlacklist  # Goobstation
 
 - type: entity

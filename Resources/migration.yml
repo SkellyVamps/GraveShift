@@ -1423,3 +1423,9 @@ ClothingHandsKnuckleDustersStun: ClothingHandsKnuckleDusters
 MobGiantSpider: MobGiantSpiderTarantula
 MobGiantSpiderAngry: MobGiantSpiderTarantulaAngry
 MobClownSpider: MobGiantSpiderClownAngry
+
+# GraveShift - official removed the empty shake glass (#46705) without a migration; Goob's Chloris map places it
+DrinkShakeEmpty: DrinkGlass
+
+# GraveShift - official renamed the performer's wig (#45691) without migrating the old id
+ClothingHeadPerformerWig: ClothingHeadVirtualSingerWig

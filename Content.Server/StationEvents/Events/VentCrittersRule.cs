@@ -44,8 +44,8 @@ public sealed partial class VentCrittersRule : StationEventSystem<VentCrittersRu
         var comp = ent.Comp1;
 
         PickLocation(comp);
-        // GraveShift - a rule must not end itself while it is still being added (the rule code now reports that as an
-        // error); with no valid location it is ended quietly in Started instead, before any announcement.
+        // GraveShift - with no valid location the rule is not ended here but quietly in Started, before any
+        // announcement. (Ending in Added is tolerated by GameTicker.SpawnGameRule now, so this is only a choice.)
         if (comp.Location is not {} coords)
             return;
 

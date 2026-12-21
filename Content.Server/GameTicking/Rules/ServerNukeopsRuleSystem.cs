@@ -65,8 +65,6 @@ public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
     private static readonly ProtoId<CurrencyPrototype> TelecrystalCurrencyPrototype = "Telecrystal";
     private static readonly ProtoId<TagPrototype> NukeOpsUplinkTagPrototype = "NukeOpsUplink";
 
-    private static readonly ProtoId<TagPrototype> NukeOpsReinforcementUplinkTagPrototype = "NukeOpsReinforcementUplink"; // Goobstation
-
     #region Event Handlers
     protected override void AppendRoundEndText(Entity<NukeopsRuleComponent> rule,
         ref RoundEndTextAppendEvent args)
@@ -446,7 +444,7 @@ public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
         var enumerator = EntityQueryEnumerator<StoreComponent>();
         while (enumerator.MoveNext(out var uid, out var component))
         {
-            if (!_tag.HasTag(uid, NukeOpsUplinkTagPrototype) || _tag.HasTag(uid, NukeOpsReinforcementUplinkTagPrototype)) // Goob edit - no tc for reinforcements
+            if (!_tag.HasTag(uid, NukeOpsUplinkTagPrototype)) // GraveShift: official - reinforcement uplinks get the war bonus too
                 continue;
 
             if (GetOutpost(nukieRule.Owner) is not { } outpost)

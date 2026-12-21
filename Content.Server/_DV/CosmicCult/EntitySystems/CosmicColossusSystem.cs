@@ -42,6 +42,7 @@ public sealed class CosmicColossusSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<CosmicColossusComponent, ComponentInit>(OnSpawn);
+        SubscribeLocalEvent<CosmicColossusComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<CosmicColossusComponent, MobStateChangedEvent>(OnMobStateChanged);
     }
 
@@ -92,6 +93,10 @@ public sealed class CosmicColossusSystem : EntitySystem
             _throw.TryThrow(ent, Transform(stationGrid!.Value).Coordinates, baseThrowSpeed: 30, null, 0, 0, false, false, false, false, false,
                 predicted: false); // Trauma
         }
+    }
+
+    private void OnMapInit(Entity<CosmicColossusComponent> ent, ref MapInitEvent args)
+    {
         if (ent.Comp.Timed)
             _actions.AddAction(ent, ref ent.Comp.EffigyPlaceActionEntity, ent.Comp.EffigyPlaceAction, ent);
     }

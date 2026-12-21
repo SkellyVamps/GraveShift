@@ -626,6 +626,10 @@
       path: /Audio/Announcements/announce.ogg
     weight: 5
     duration: 1
+    eventType: Neutral # GraveShift: Goob's event type, stated like the other events here (Neutral is also the default)
+  # GraveShift: Goob's SecretPlus needs a chaos score on every rule it can fire; harmless event, priced like MimicVendorRule
+  - type: GameRule
+    chaosScore: 20
   - type: VendorMalfunctionRule
   - type: DynamicRuleCost
     cost: 5

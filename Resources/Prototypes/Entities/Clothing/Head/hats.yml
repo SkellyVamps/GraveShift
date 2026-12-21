@@ -779,6 +779,7 @@
   name: witch hat
   description: Strange-looking hat-wear. Makes you want to cast fireballs. # Goob edit
   components:
+  - type: WizardClothes #Yes this will count
   - type: Sprite
     sprite: Clothing/Head/Hats/witch.rsi
   - type: Clothing

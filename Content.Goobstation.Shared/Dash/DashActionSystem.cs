@@ -25,7 +25,7 @@ public sealed partial class DashActionSystem : EntitySystem
 
         SubscribeLocalEvent<DashActionEvent>(OnDashAction);
 
-        SubscribeLocalEvent<DashActionComponent, ComponentInit>(OnComponentInit);
+        SubscribeLocalEvent<DashActionComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<DashActionComponent, ComponentShutdown>(OnComponentShutdown);
     }
 
@@ -57,7 +57,7 @@ public sealed partial class DashActionSystem : EntitySystem
             _emotes.SetEmote(args.Performer, args.Emote);
     }
 
-    private void OnComponentInit(EntityUid uid, DashActionComponent comp, ref ComponentInit args)
+    private void OnMapInit(EntityUid uid, DashActionComponent comp, ref MapInitEvent args)
     {
         comp.ActionUid = _actions.AddAction(uid, comp.ActionProto);
     }

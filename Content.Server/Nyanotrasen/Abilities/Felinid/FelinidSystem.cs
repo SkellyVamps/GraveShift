@@ -44,7 +44,7 @@ public sealed partial class FelinidSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<FelinidComponent, ComponentInit>(OnInit);
+        SubscribeLocalEvent<FelinidComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<FelinidComponent, HairballActionEvent>(OnHairball);
         SubscribeLocalEvent<FelinidComponent, EatMouseActionEvent>(OnEatMouse);
         SubscribeLocalEvent<FelinidComponent, DidEquipHandEvent>(OnEquipped);
@@ -76,7 +76,7 @@ public sealed partial class FelinidSystem : EntitySystem
         }
     }
 
-    private void OnInit(EntityUid uid, FelinidComponent component, ComponentInit args)
+    private void OnMapInit(EntityUid uid, FelinidComponent component, MapInitEvent args)
     {
         if (component.HairballAction != null)
             return;

@@ -1549,32 +1549,18 @@
     board: SupermatterComputerCircuitboard
   - type: Sprite
     sprite: Structures/Supermatter/computers.rsi
-    layers:
-    - map: ["computerLayerBody"]
-      state: computer
-    - map: ["computerLayerKeyboard"]
-      state: generic_keyboard
-    - map: ["computerLayerScreen"]
-      state: supermatter-0
-    - map: ["computerLayerKeys"]
-      state: supermatter_keys
-    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-      state: generic_panel_open
+  - type: ComputerVisuals # GraveShift: upstream computers declare layer states here, the sprite layers come from BaseComputer
+    stateScreen: supermatter-0
+    stateKeys: supermatter_keys
   - type: PointLight
     radius: 1.5
     energy: 1.6
     color: "#0f704b"
   - type: GenericVisualizer
     visuals:
-      enum.ComputerVisuals.Powered:
-        computerLayerScreen:
-          True: { visible: true, shader: unshaded }
-          False: { visible: false }
-        computerLayerKeys:
-          True: { visible: true, shader: unshaded }
-          False: { visible: true, shader: shaded }
+      # GraveShift: power and panel visuals are handled by ComputerVisuals / WiresVisuals now
       enum.SupermatterConsoleVisuals.ComputerLayerScreen:
-        computerLayerScreen:
+        enum.ComputerVisualLayers.Screen:
           0: { state: supermatter-0 }
           1: { state: supermatter-1 }
           2: { state: supermatter-2 }
@@ -1582,10 +1568,6 @@
           4: { state: supermatter-4 }
           5: { state: supermatter-5 }
           6: { state: supermatter-6 }
-      enum.WiresVisuals.MaintenancePanelState:
-        enum.WiresVisualLayers.MaintenancePanel:
-          True: { visible: false }
-          False: { visible: true }
   - type: SupermatterConsole
   - type: ActivatableUI
     singleUser: true

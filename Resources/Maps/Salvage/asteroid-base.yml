@@ -431,7 +431,9 @@ entities:
       pos: -9.5,-6.5
       parent: 407
     - type: Door
-      state: Welded
+      state: Closed
+    - type: Weldable
+      isWelded: True
     - type: Physics
       canCollide: False
     - type: Airtight

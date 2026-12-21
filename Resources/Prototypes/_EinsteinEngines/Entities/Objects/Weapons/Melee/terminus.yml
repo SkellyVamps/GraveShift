@@ -38,7 +38,7 @@
     soundHit:
       collection: MetalThud
   - type: StaminaDamageOnHit
-    damage: 30
+    damage: 20 # GraveShift: was 30
   - type: Wieldable
   - type: GunRequiresWield
   - type: MeleeRequiresWield

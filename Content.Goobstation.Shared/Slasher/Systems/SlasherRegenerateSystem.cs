@@ -24,7 +24,7 @@ public sealed partial class SlasherRegenerateSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
 
     [SubscribeLocalEvent]
-    private void OnStartup(Entity<SlasherRegenerateComponent> ent, ref ComponentStartup args)
+    private void OnMapInit(Entity<SlasherRegenerateComponent> ent, ref MapInitEvent args)
     {
         _actions.AddAction(ent.Owner, ref ent.Comp.ActionEnt, ent.Comp.ActionId);
         UpdateActionState(ent);

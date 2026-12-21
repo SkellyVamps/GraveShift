@@ -132,9 +132,14 @@ public sealed partial class ServerRevolutionaryRuleSystem : RevolutionaryRuleSys
                 }
 
                 // GraveShift: command lost, so the shuttle is called and the rule ends, as on official.
-                _roundEnd.DoRoundEndBehavior(RoundEndBehavior.ShuttleCall, component.ShuttleCallTime);
-                GameTicker.EndGameRule((uid, gameRule));
-                return;
+                // With RoundEndBehavior.Nothing (CalmRevs only) nothing is called and the rule keeps running,
+                // as Goob had it: the revolution carries on next to the other antagonist of the dual mode.
+                if (component.RoundEndBehavior != RoundEndBehavior.Nothing)
+                {
+                    _roundEnd.DoRoundEndBehavior(component.RoundEndBehavior, component.ShuttleCallTime);
+                    GameTicker.EndGameRule((uid, gameRule));
+                    return;
+                }
             }
 
             if (CheckRevsLose() && !component.HasAnnouncementPlayed)

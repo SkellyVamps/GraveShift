@@ -297,11 +297,24 @@
       - DiscreteHealthAnalyzer
       - SurgeryTool
       - Dropper
+      # GraveShift: upstream gave the EMT belt its own whitelist, which replaces the medical belt's one;
+      # re-add the Goobstation entries so its fill (handheld crew monitor) and Goob medical gear still fit.
+      - MedicalPatch # Goobstation
+      - AutoinjectorCartridge # Goobstation
+      - HandheldCrewMonitor # Goobstation
+      # GraveShift: owner decision - keep what the medical belt allows and official dropped from the EMT belt.
+      - Wrench
+      - Spray
       components:
       - Injector
       - Pill
       - Prying
       - SpraySafety
+      - HandLabeler # GraveShift: as the medical belt
+      - SurgeryTool # Shitmed Change
+      - Defibrillator # Goobstation
+      - SyringeGun # Goobstation
+      - GunApplySolution # Goobstation - Syndicate dart gun
 
 - type: entity
   parent: ClothingBeltStorageBase

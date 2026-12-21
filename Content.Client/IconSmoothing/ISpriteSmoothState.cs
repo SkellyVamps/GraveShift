@@ -45,7 +45,9 @@ public partial interface ISpriteSmoothState
     {
         InitializeStates(entity, sprite);
 
-        if (Shader != null)
+        // GraveShift: states that make several layers (corner, edge) have no layer under the bare key and set
+        // the shader on each of their own layers; without this check a shader on those logged an error.
+        if (Shader != null && sprite.LayerMapTryGet(entity.AsNullable(), LayerKey, out _, false))
             entity.Comp.LayerSetShader(LayerKey, Shader);
     }
 

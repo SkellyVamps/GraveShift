@@ -97548,7 +97548,6 @@ entities:
       parent: 2
     - type: FaxMachine
       name: Psychology
-      destinationAddress: Psychology
   - uid: 15559
     components:
     - type: Transform
@@ -97556,7 +97555,6 @@ entities:
       parent: 2
     - type: FaxMachine
       name: Science
-      destinationAddress: Science
   - uid: 15560
     components:
     - type: Transform
@@ -97564,7 +97562,6 @@ entities:
       parent: 2
     - type: FaxMachine
       name: Cargo
-      destinationAddress: Cargo
   - uid: 15561
     components:
     - type: Transform
@@ -97572,7 +97569,6 @@ entities:
       parent: 2
     - type: FaxMachine
       name: Medical
-      destinationAddress: Medical
   - uid: 15562
     components:
     - type: Transform
@@ -97580,7 +97576,6 @@ entities:
       parent: 2
     - type: FaxMachine
       name: Chapel
-      destinationAddress: Chapel
   - uid: 15563
     components:
     - type: Transform
@@ -97588,7 +97583,6 @@ entities:
       parent: 2
     - type: FaxMachine
       name: Lawyer's office
-      destinationAddress: Lawyer's office
   - uid: 15564
     components:
     - type: Transform
@@ -97596,7 +97590,6 @@ entities:
       parent: 2
     - type: FaxMachine
       name: HOP
-      destinationAddress: HOP
   - uid: 15565
     components:
     - type: Transform
@@ -97604,7 +97597,6 @@ entities:
       parent: 2
     - type: FaxMachine
       name: Bridge
-      destinationAddress: Bridge
   - uid: 15566
     components:
     - type: Transform
@@ -97612,7 +97604,6 @@ entities:
       parent: 2
     - type: FaxMachine
       name: Court
-      destinationAddress: Court
   - uid: 15567
     components:
     - type: Transform
@@ -97627,7 +97618,6 @@ entities:
       parent: 2
     - type: FaxMachine
       name: Engineering
-      destinationAddress: Engineering
   - uid: 15569
     components:
     - type: Transform
@@ -97635,7 +97625,6 @@ entities:
       parent: 2
     - type: FaxMachine
       name: Library
-      destinationAddress: Library
 - proto: FaxMachineCaptain
   entities:
   - uid: 15570
@@ -97644,7 +97633,6 @@ entities:
       pos: -49.5,20.5
       parent: 2
     - type: FaxMachine
-      destinationAddress: Captain's Office
 - proto: FenceMetalGate
   entities:
   - uid: 15571

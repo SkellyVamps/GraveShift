@@ -1,3 +1,4 @@
+using Content.Shared.Audio;
 using Robust.Shared.Audio; // Goobstation - Play music on announcement
 
 namespace Content.Server._White.GameTicking.Rules.Components;
@@ -23,7 +24,7 @@ public sealed partial class XenomorphsRuleComponent : Component
     [DataField]
     public string? Announcement = "xenomorphs-announcement";
 
-    [DataField] // Goobstation - play music on announcement
+    [DataField, AllowStereo] // Goobstation - play music on announcement (GraveShift: global only)
     public SoundSpecifier XenomorphInfestationSound =
             new SoundPathSpecifier("/Audio/_Goobstation/Music/Black_Swarm_Short.ogg")
             {
@@ -31,7 +32,7 @@ public sealed partial class XenomorphsRuleComponent : Component
                     .WithVolume(-16f)
             };
 
-    [DataField] // Goobstation - play music on announcement
+    [DataField, AllowStereo] // Goobstation - play music on announcement (GraveShift: global only)
     public SoundSpecifier XenomorphTakeoverSound =
             new SoundPathSpecifier("/Audio/_Goobstation/Music/Colonial_Marines_The_Final_Battle.ogg")
             {

@@ -1043,15 +1043,8 @@
   parent: [MobCat, SolutionLarge, FoodBase]
   description: It's a cake. It's a cat. It's a cak.
   components:
-  - type: EntityTableContainerFill # cak cat made of cake cak organs
-    containers:
-      body_organs: !type:AllSelector
-        children:
-        - id: OrganCakLungs
-        - id: OrganAnimalHeart
-        - id: OrganCakStomach
-        - id: OrganCakLiver
-        - id: OrganCakKidneys
+  - type: Body # GraveShift: Shitmed body has no body_organs container; cak organs come from the Cak body prototype instead of upstream's EntityTableContainerFill
+    prototype: Cak
   - type: Edible
     requireDead: false
   - type: CollisionWake

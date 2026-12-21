@@ -72,6 +72,7 @@ public sealed partial class BlobCoreSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<BlobCoreComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<BlobCoreComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<BlobCoreComponent, DestructionEventArgs>(OnDestruction);
         SubscribeLocalEvent<BlobCoreComponent, DamageChangedEvent>(OnDamaged);
         SubscribeLocalEvent<BlobCoreComponent, EntityTerminatingEvent>(OnTerminating);
@@ -134,6 +135,16 @@ public sealed partial class BlobCoreSystem : EntitySystem
         UpdateAllAlerts((uid, component));
         ChangeChem(uid, component.DefaultChem, component);
 
+        ChangeBlobPoint((uid, component), component.StartingMoney, store);
+    }
+
+    // GraveShift: actions may only be spawned once the entity is map-initialized, so this was split out of OnStartup.
+    private void OnMapInit(EntityUid uid, BlobCoreComponent component, MapInitEvent args)
+    {
+        // Same requirements as OnStartup.
+        if (!_tile.HasComponent(uid) || !_node.HasComponent(uid))
+            return;
+
         foreach (var action in component.ActionPrototypes)
         {
             EntityUid? actionUid = null;
@@ -142,8 +153,6 @@ public sealed partial class BlobCoreSystem : EntitySystem
             if (actionUid != null)
                 component.Actions.Add(actionUid.Value);
         }
-
-        ChangeBlobPoint((uid, component), component.StartingMoney, store);
     }
 
     private void OnTerminating(EntityUid uid, BlobCoreComponent component, ref EntityTerminatingEvent args)

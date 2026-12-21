@@ -91,7 +91,8 @@ public sealed partial class CosmicCultSystem
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStart);
 
         SubscribeLocalEvent<CosmicCultComponent, ComponentInit>(OnStartCultist);
-        SubscribeLocalEvent<CosmicCultLeadComponent, ComponentInit>(OnStartCultLead);
+        SubscribeLocalEvent<CosmicCultComponent, MapInitEvent>(OnCultistMapInit);
+        SubscribeLocalEvent<CosmicCultLeadComponent, MapInitEvent>(OnStartCultLead);
         SubscribeLocalEvent<CosmicCultLeadComponent, ComponentShutdown>(OnCultLeadShutdown);
         SubscribeLocalEvent<CosmicCultComponent, GetVisMaskEvent>(OnGetVisMask);
 
@@ -156,7 +157,11 @@ public sealed partial class CosmicCultSystem
     {
         _eye.RefreshVisibilityMask(ent.Owner);
         _alerts.ShowAlert(ent.Owner, ent.Comp.EntropyAlert);
+    }
 
+    // GraveShift: actions may only be spawned once the entity is map-initialized, so this was split out of OnStartCultist.
+    private void OnCultistMapInit(Entity<CosmicCultComponent> ent, ref MapInitEvent args)
+    {
         if (!HasComp<HumanoidAppearanceComponent>(ent)) return; // Non-humanoids don't get abilities
         foreach (var actionId in ent.Comp.CosmicCultActions)
         {
@@ -168,7 +173,7 @@ public sealed partial class CosmicCultSystem
     /// <summary>
     /// Add the Monument summon action to the cult lead.
     /// </summary>
-    private void OnStartCultLead(Entity<CosmicCultLeadComponent> uid, ref ComponentInit args)
+    private void OnStartCultLead(Entity<CosmicCultLeadComponent> uid, ref MapInitEvent args)
     {
         if (_cultRule.AssociatedGamerule(uid) is not { } cult)
             return;

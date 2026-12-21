@@ -1862,6 +1862,25 @@
       tags:
       - ContractorUplink
 
+# GraveShift: official's Syndimov circuit kit, official's category; price scaled to Goob's economy (official 8 TC -> 40 TC).
+# Official's catalogue split is not used here, so the listing lives next to Goob's custom lawboard.
+- type: listing
+  id: UplinkSyndimovCircuitKit
+  name: uplink-syndimov-law-name
+  description: uplink-syndimov-law-desc
+  icon: { sprite: /Textures/Objects/Storage/boxicons.rsi, state: syndicate_circuit }
+  productEntity: SyndimovCircuitKit
+  # official's usualDiscounts (down to 6) left out: this fork has no such discount category
+  cost:
+    Telecrystal: 40
+  categories:
+  - UplinkDisruption
+  conditions:
+  - !type:StoreWhitelistCondition
+    blacklist:
+      tags:
+      - NukeOpsUplink
+
 - type: listing
   id: UplinkCdDiskSyndicate
   name: uplink-cddisksyndicate-name

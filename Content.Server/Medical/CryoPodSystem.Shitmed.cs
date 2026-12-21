@@ -13,11 +13,11 @@ public sealed partial class CryoPodSystem
     {
         base.InitializeInsideCryoPod();
 
-        SubscribeLocalEvent<InsideCryoPodComponent, ComponentInit>(OnInsideInit);
+        SubscribeLocalEvent<InsideCryoPodComponent, MapInitEvent>(OnInsideMapInit);
         SubscribeLocalEvent<InsideCryoPodComponent, ComponentRemove>(OnInsideRemove);
     }
 
-    private void OnInsideInit(Entity<InsideCryoPodComponent> ent, ref ComponentInit args)
+    private void OnInsideMapInit(Entity<InsideCryoPodComponent> ent, ref MapInitEvent args)
     {
         _actionsSystem.AddAction(ent.Owner, ref ent.Comp.SleepAction, SleepingSystem.SleepActionId, ent.Owner);
     }

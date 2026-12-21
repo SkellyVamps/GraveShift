@@ -99,9 +99,20 @@ namespace Content.IntegrationTests.Tests.Body
             {
                 var center = new Vector2(0.5f, 0.5f);
                 var coordinates = new EntityCoordinates(grid.Value, center);
-                human = entityManager.SpawnEntity("HumanLungDummy", coordinates);
                 relevantAtmos = entityManager.GetComponent<GridAtmosphereComponent>(grid.Value);
-                startingMoles = 100f; // Hardcoded because GetMapMoles returns 900 here for some reason.
+                // GraveShift: measure the starting moles after a full atmos pass, as official's LungTest does,
+                // instead of the old hardcoded 100 (the tile set that atmos keeps changed upstream).
+                var atmosSys = entityManager.System<AtmosphereSystem>();
+                atmosSys.RunProcessingFull(
+                    (grid.Value,
+                        relevantAtmos,
+                        entityManager.GetComponent<Content.Shared.Atmos.Components.GasTileOverlayComponent>(grid.Value),
+                        entityManager.GetComponent<Robust.Shared.Map.Components.MapGridComponent>(grid.Value),
+                        entityManager.GetComponent<TransformComponent>(grid.Value)),
+                    grid.Value,
+                    atmosSys.AtmosTickRate);
+                startingMoles = GetMapMoles();
+                human = entityManager.SpawnEntity("HumanLungDummy", coordinates);
 
 #pragma warning disable NUnit2045
                 Assert.That(entityManager.TryGetComponent(human, out body), Is.True);

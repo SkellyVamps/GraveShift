@@ -30,6 +30,8 @@ public sealed partial class EdgeSpriteSmoothing : ISpriteSmoothState
             sprite.LayerMapSet(entity.AsNullable(), key, sprite.AddRsiLayer(entity.AsNullable(), Base + GetSuffix(i), index: Index));
             sprite.LayerSetOffset(entity.AsNullable(), key, direction.ToIntVec());
             sprite.LayerSetVisible(entity.AsNullable(), key, false);
+            if (Shader != null) // GraveShift: apply the shader to each edge layer
+                entity.Comp.LayerSetShader(key, Shader);
         }
     }
 

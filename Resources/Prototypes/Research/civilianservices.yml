@@ -10,7 +10,7 @@
   discipline: CivilianServices
   tier: 1
   cost: 5000
-  position: 1,2 # GraveShift: Goob's research tree needs a position
+  position: 2,4 # GraveShift: Goob's research tree needs a unique position; free slot on the tier 1 civilian row (1,2 is RestraintTechnology)
   recipeUnlocks:
   - BoxLighttube
   - BoxExteriorLighttube

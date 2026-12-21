@@ -64029,14 +64029,12 @@ entities:
       parent: 2
     - type: FaxMachine
       name: Engineering
-      destinationAddress: Engineering
   - uid: 10084
     components:
     - type: Transform
       pos: -62.5,-65.5
       parent: 2
     - type: FaxMachine
-      destinationAddress: Library
   - uid: 10085
     components:
     - type: Transform

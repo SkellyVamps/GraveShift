@@ -44,7 +44,7 @@ public abstract class SharedFlightSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<FlightComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<FlightComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<FlightComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<FlightComponent, ToggleFlightEvent>(OnToggleFlight);
         SubscribeLocalEvent<FlightComponent, RefreshWeightlessModifiersEvent>(OnRefreshWeightlessMoveSpeed);
@@ -88,7 +88,7 @@ public abstract class SharedFlightSystem : EntitySystem
     }
 
     #region Core Functions
-    private void OnStartup(EntityUid uid, FlightComponent component, ComponentStartup args)
+    private void OnMapInit(EntityUid uid, FlightComponent component, MapInitEvent args)
     {
         _actionsSystem.AddAction(uid, ref component.ToggleActionEntity, component.ToggleAction);
     }

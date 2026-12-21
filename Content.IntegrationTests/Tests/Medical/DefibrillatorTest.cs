@@ -2,6 +2,8 @@
 using System.Linq;
 using Content.IntegrationTests.Tests.Helpers;
 using Content.IntegrationTests.Tests.Interaction;
+using Content.Shared._Shitmed.Body; // GraveShift
+using Content.Shared.Body.Components; // GraveShift
 using Content.Shared.Buckle;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Chat;
@@ -17,6 +19,7 @@ using Content.Shared.Medical;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Robust.Shared.GameObjects; // GraveShift
 using Robust.Shared.Localization;
 using Robust.Shared.Prototypes;
 
@@ -145,9 +148,10 @@ public sealed class DefibrillatorTest : InteractionTest
         var critDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), (critThreshold + deathThreshold) / 2);
         var deathDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), deathThreshold);
 
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), deathDamage));
+        // GraveShift: official sets the damage on the mob only; see SetBodyDamage.
+        await Server.WaitPost(() => SetBodyDamage(damageableSystem, STarget.Value, targetDamageable, deathDamage));
         await RunTicks(3);
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), critDamage));
+        await Server.WaitPost(() => SetBodyDamage(damageableSystem, STarget.Value, targetDamageable, critDamage));
         await RunTicks(3);
         Assert.That(targetMobState.CurrentState, Is.EqualTo(MobState.Dead), "Target mob was not dead before being defibrillated.");
 
@@ -167,6 +171,25 @@ public sealed class DefibrillatorTest : InteractionTest
         var spoken = GetEvents<EntitySpokeEvent>(sDefib).Select(ev => ev.Message).ToList();
         Assert.That(spoken, Is.Not.Empty, "Defibrillator did not report on the patient.");
         Assert.That(spoken, Does.Not.Contain(loc.GetString("defibrillator-not-living")), "Defibrillator reported on the bed instead of the patient.");
+    }
+
+    /// <summary>
+    /// GraveShift: sets a mob's damage the way Goob's Shitmed body reads it. A mob with body parts takes its mob state
+    /// from the damage on its vital parts (head, chest, groin; see MobThresholdSystem.CheckVitalDamage), not from the
+    /// damage stored on the mob itself, so the damage is put on the root part (the chest) first. Setting it on the mob
+    /// afterwards is what makes the thresholds get checked. Mobs without body parts just get the damage.
+    /// </summary>
+    private void SetBodyDamage(DamageableSystem damageableSystem, EntityUid target, DamageableComponent damageable, DamageSpecifier damage)
+    {
+        if (SEntMan.TryGetComponent(target, out BodyComponent? body)
+            && body.BodyType == BodyType.Complex
+            && body.RootContainer?.ContainedEntity is { } rootPart
+            && SEntMan.TryGetComponent(rootPart, out DamageableComponent? rootDamageable))
+        {
+            damageableSystem.SetDamage((rootPart, rootDamageable), damage);
+        }
+
+        damageableSystem.SetDamage((target, damageable), damage);
     }
 
     /// <summary>

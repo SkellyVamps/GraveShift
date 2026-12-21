@@ -77126,7 +77126,6 @@ entities:
       parent: 2
     - type: FaxMachine
       name: Bridge
-      destinationAddress: Bridge
   - uid: 11989
     components:
     - type: Transform

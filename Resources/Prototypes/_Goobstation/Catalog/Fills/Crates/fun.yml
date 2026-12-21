@@ -91,6 +91,9 @@
     - id: AnomalyCoreElectricity
     - id: AnomalyCoreFlora
     - id: AnomalyCoreSanta
+      conditions: # GraveShift: festive season only, as official gates the Santa anomaly
+      - !type:HolidayCondition
+        holiday: FestiveSeason
 
 - type: entityTable
   id: RandomAnomalyCoreInertEnchantTable
@@ -105,3 +108,6 @@
     - id: AnomalyCoreElectricityInert
     - id: AnomalyCoreFloraInert
     - id: AnomalyCoreSantaInert
+      conditions: # GraveShift: festive season only, as official gates the Santa anomaly
+      - !type:HolidayCondition
+        holiday: FestiveSeason

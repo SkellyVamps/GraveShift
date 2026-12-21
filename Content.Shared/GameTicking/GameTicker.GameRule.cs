@@ -25,6 +25,10 @@ public abstract partial class GameTicker
 
     [ViewVariables] protected readonly List<GameRule> AllRoundGameRules = [];
 
+    // GraveShift: the last rule that ended itself inside its own GameRuleAddedEvent (no vent for a vent horde, a map
+    // that failed to load, ...). SpawnGameRule reads it to tell that case from an entity that never was a game rule.
+    private Entity<GameRuleComponent>? _endedWhileAdding;
+
     [SubscribeLocalEvent]
     private void OnGameRuleAdded(Entity<GameRuleComponent> rule, ref MapInitEvent args)
     {
@@ -34,6 +38,10 @@ public abstract partial class GameTicker
 
         var ev = new GameRuleAddedEvent(rule);
         RaiseLocalEvent(rule, ref ev, true);
+
+        // GraveShift: see _endedWhileAdding
+        if (rule.Comp.Deleted)
+            _endedWhileAdding = rule;
     }
 
     [SubscribeLocalEvent]
@@ -107,6 +115,16 @@ public abstract partial class GameTicker
         if (RuleQuery.TryComp(rule, out var ruleComp))
             return (rule, ruleComp);
 
+        // GraveShift: a rule may end itself while it is being added. That is not a missing component: reporting it as
+        // an error and adding the component back ran the rule's Added handler a second time (and failed tests).
+        // Hand back the rule with its removed component; StartGameRule and EndGameRule refuse it.
+        if (_endedWhileAdding is { } ended && ended.Owner == rule)
+        {
+            _endedWhileAdding = null;
+            Log.Info($"Game rule {ToPrettyString((rule, meta))} ended itself while being added.");
+            return ended;
+        }
+
         Log.Error($"Entity {ToPrettyString((rule, meta))} lacked a {nameof(GameRuleComponent)}!");
         ruleComp = AddComp<GameRuleComponent>(rule);
         return (rule, ruleComp);
@@ -140,6 +158,11 @@ public abstract partial class GameTicker
     [PublicAPI]
     public bool StartGameRule(Entity<GameRuleComponent?> rule)
     {
+        // GraveShift: a rule that ended itself while being added is passed in with its removed component, which
+        // Resolve would accept as it stands.
+        if (rule.Comp is { Deleted: true })
+            return false;
+
         // Game rule has already ended itself, or this was never a game rule...
         if (!RuleQuery.Resolve(rule, ref rule.Comp, false))
             return false;
@@ -224,7 +247,7 @@ public abstract partial class GameTicker
     {
         // Don't log missing because we could've already ended the rule.
         // TODO: Maybe do log missing to ensure we only ever try to end a rule once?
-        if (!Resolve(rule, ref rule.Comp, false))
+        if (rule.Comp is { Deleted: true } || !Resolve(rule, ref rule.Comp, false)) // GraveShift: already removed
             return false;
 
         RemComp(rule, rule.Comp);
