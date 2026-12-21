@@ -68,7 +68,10 @@ public abstract partial class SharedToolSystem : EntitySystem
         else
             RaiseLocalEvent((object) ev);
 
-        if (TryComp(uid, out UseDelayComponent? delay)) // Goobstation
+        // GraveShift: the default delay only exists after MapInit. Tools on an uninitialized map
+        // (the mapping command) do not have it, and TryResetDelay debug-asserts when it is missing.
+        if (TryComp(uid, out UseDelayComponent? delay) // Goobstation
+            && _delay.TryGetDelayInfo((uid, delay), out _))
             _delay.TryResetDelay((uid, delay));
     }
 
