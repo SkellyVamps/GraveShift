@@ -175,8 +175,11 @@ public sealed partial class WallStainSystem : EntitySystem
                 _solution.TryAddSolution(stainSolution.Value, split);
 
                 var wallForensics = EnsureComp<ForensicsComponent>(wallUid);
-                var dnas = _forensics.GetSolutionsDNA(split);
-                wallForensics.DNAs.UnionWith(dnas);
+                // GraveShift - one entry per DNA string, stamped with the time it was left
+                foreach (var (dna, leftAt) in _forensics.GetSolutionsDNA(split))
+                {
+                    _forensics.AddDna(wallForensics, dna, leftAt);
+                }
             }
         }
 

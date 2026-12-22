@@ -52,9 +52,9 @@ public sealed partial class ForensicsSystem : EntitySystem
             return;
 
         var comp = EnsureComp<ForensicsComponent>(ent.Owner);
-        foreach (var dna in soln)
+        foreach (var (dna, leftAt) in soln)
         {
-            comp.DNAs.Add(dna);
+            AddDna(comp, dna, leftAt); // GraveShift - one entry per DNA string
         }
         Dirty(ent);
     }
@@ -97,7 +97,7 @@ public sealed partial class ForensicsSystem : EntitySystem
         foreach (var part in args.Giblets)
         {
             var partComp = EnsureComp<ForensicsComponent>(part);
-            partComp.DNAs.Add((dna, TimeSpan.Zero)); // Goobstation
+            AddDna(partComp, dna); // GraveShift - stamped with the current time (was TimeSpan.Zero)
             partComp.CanDnaBeCleaned = false;
             Dirty(part, partComp);
         }
@@ -141,9 +141,9 @@ public sealed partial class ForensicsSystem : EntitySystem
             return;
 
         var targetComp = EnsureComp<ForensicsComponent>(target);
-        foreach (var dna in src.Comp.DNAs)
+        foreach (var (dna, leftAt) in src.Comp.DNAs)
         {
-            targetComp.DNAs.Add(dna);
+            AddDna(targetComp, dna, leftAt); // GraveShift - one entry per DNA string
         }
 
         foreach (var fiber in src.Comp.Fibers)
@@ -356,6 +356,32 @@ public sealed partial class ForensicsSystem : EntitySystem
         Dirty(ent);
     }
 
+    // GraveShift - DNA entries keep the time they were left, one entry per DNA string
+    /// <summary>
+    /// Records DNA on a forensics component. Only one entry is kept per DNA string, with the newest time.
+    /// </summary>
+    /// <param name="comp">The forensics data to add to. The caller dirties the component.</param>
+    /// <param name="dna">The DNA string.</param>
+    /// <param name="leftAt">
+    /// When the DNA was left. <see cref="TimeSpan.Zero"/> means the time is not known
+    /// (for example blood that was never spilled), in which case the current time is used.
+    /// </param>
+    public void AddDna(ForensicsComponent comp, string dna, TimeSpan leftAt = default)
+    {
+        if (leftAt == TimeSpan.Zero)
+            leftAt = _timing.CurTime;
+
+        foreach (var (existingDna, existingLeftAt) in comp.DNAs)
+        {
+            if (existingDna == dna && existingLeftAt >= leftAt)
+                return;
+        }
+
+        comp.DNAs.RemoveWhere(x => x.Item1 == dna);
+        comp.DNAs.Add((dna, leftAt));
+    }
+    // GraveShift end
+
     /// <summary>
     /// Transfer DNA from one entity onto the forensics of another
     /// </summary>
@@ -368,7 +394,7 @@ public sealed partial class ForensicsSystem : EntitySystem
             return;
 
         EnsureComp<ForensicsComponent>(recipient, out var recipientComp);
-        recipientComp.DNAs.Add((donorComp.DNA, TimeSpan.Zero)); // Goobstation
+        AddDna(recipientComp, donorComp.DNA); // GraveShift - stamped with the current time (was TimeSpan.Zero)
         recipientComp.CanDnaBeCleaned = canDnaBeCleaned;
 
         Dirty(recipient, recipientComp);
