@@ -58,6 +58,7 @@
   - type: ContainerContainer
     containers:
       clowncar_container: !type:Container
+      key_slot: !type:ContainerSlot # GraveShift: this list replaces BaseVehicle's, so the key slot is repeated here
   - type: ExtendedContainer
     containerName: clowncar_container
     deleteContentsOnBreak: false

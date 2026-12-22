@@ -3,7 +3,7 @@
 - type: entity
   id: BaseVehicle
   abstract: true
-  save: false
+  save: true # GraveShift: was false, so in-game map saves silently dropped every vehicle, including office chairs (RollingOfficeChairBase)
   categories: [ HideSpawnMenu ]
   components:
   - type: Vehicle
@@ -77,6 +77,11 @@
           path: /Audio/Effects/Vehicle/vehiclestartup.ogg
           params:
             volume: -3
+  # GraveShift: declare what the vehicle and item slot systems add on init, so a saved vehicle matches its prototype (PrototypeSaveTest)
+  - type: ContainerContainer
+    containers:
+      key_slot: !type:ContainerSlot
+  - type: GravityAffected
   - type: StaticPrice
     price: 2500
   - type: Tag
@@ -259,6 +264,8 @@
   components:
     - type: Foldable
       folded: true
+    - type: Strap # GraveShift: folding disables the strap on init; declare it like the folded roller beds do
+      enabled: False
 
 - type: entity
   id: VehicleHoverchair
@@ -386,3 +393,4 @@
   - type: ContainerContainer
     containers:
       crate_storage: !type:Container
+      key_slot: !type:ContainerSlot # GraveShift: this list replaces BaseVehicle's, so the key slot is repeated here

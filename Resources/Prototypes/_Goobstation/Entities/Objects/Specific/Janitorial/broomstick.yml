@@ -88,3 +88,5 @@
   components:
   - type: Foldable
     folded: true
+  - type: Strap # GraveShift: folding disables the strap on init; declare it like the folded roller beds do
+    enabled: False
