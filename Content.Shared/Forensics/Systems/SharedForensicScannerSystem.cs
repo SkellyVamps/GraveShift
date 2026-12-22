@@ -21,6 +21,7 @@ namespace Content.Shared.Forensics.Systems;
 public sealed partial class SharedForensicScannerSystem : EntitySystem
 {
     [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private Robust.Shared.Network.INetManager _net = default!; // GraveShift
     [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private SharedUserInterfaceSystem _uiSystem = default!;
     [Dependency] private SharedPopupSystem _popupSystem = default!;
@@ -177,7 +178,8 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
 
     private void OpenUserInterface(EntityUid user, Entity<ForensicScannerComponent> scanner)
     {
-        _uiSystem.OpenUi(scanner.Owner, ForensicScannerUiKey.Key, user, true);
+        // GraveShift: only predict on the client. Asking the server to open a UI "predictively" raises a predictive event there, which is a debug assert (server crash in Debug builds).
+        _uiSystem.OpenUi(scanner.Owner, ForensicScannerUiKey.Key, user, _net.IsClient);
 
         UpdateUi(scanner);
     }

@@ -12,6 +12,7 @@ namespace Content.Shared.Xenoarchaeology.Equipment;
 public sealed partial class NodeScannerSystem : EntitySystem
 {
     [Dependency] private UseDelaySystem _useDelay = default!;
+    [Dependency] private Robust.Shared.Network.INetManager _net = default!; // GraveShift
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -116,6 +117,7 @@ public sealed partial class NodeScannerSystem : EntitySystem
             _artifact.TryAttachEntity(artifact, device);
         }
 
-        _ui.TryOpenUi((device, null), NodeScannerUiKey.Key, actor, predicted: true);
+        // GraveShift: only predict on the client. Asking the server to open a UI "predictively" raises a predictive event there, which is a debug assert (server crash in Debug builds).
+        _ui.TryOpenUi((device, null), NodeScannerUiKey.Key, actor, predicted: _net.IsClient);
     }
 }
