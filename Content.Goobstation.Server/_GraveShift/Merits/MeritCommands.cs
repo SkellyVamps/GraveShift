@@ -57,14 +57,24 @@ public sealed partial class MeritsShowCommand : LocalizedEntityCommands
         }
 
         var standing = _manager.ComputeStanding(rows);
+        var sums = _manager.ComputeSums(rows);
 
         if (_prototypes.TryIndex(MeritMath.Rules, out var rules))
         {
             foreach (var department in rules.Departments)
             {
-                shell.WriteLine(Loc.GetString("cmd-merits-show-standing",
-                    ("department", department.Id),
-                    ("standing", standing.GetValueOrDefault(department.Id))));
+                var reads = standing.GetValueOrDefault(department.Id);
+                var sum = sums.GetValueOrDefault(department.Id);
+
+                // The floor is only how the standing reads; the sum underneath can be lower.
+                shell.WriteLine(sum < reads
+                    ? Loc.GetString("cmd-merits-show-sum",
+                        ("department", department.Id),
+                        ("standing", reads),
+                        ("sum", sum))
+                    : Loc.GetString("cmd-merits-show-standing",
+                        ("department", department.Id),
+                        ("standing", reads)));
             }
         }
 
@@ -282,6 +292,177 @@ public sealed partial class MeritsStatsCommand : LocalizedEntityCommands
                 ("need", gate.Standing),
                 ("department", gate.Department?.Id ?? Loc.GetString("cmd-merits-stats-total")),
                 ("state", Loc.GetString(state))));
+        }
+
+        // The running round, from memory only.
+        var round = _merits.GetRoundStats();
+
+        shell.WriteLine(Loc.GetString("cmd-merits-stats-round",
+            ("entries", round.Entries),
+            ("merits", round.Merits),
+            ("demerits", round.Demerits),
+            ("givers", round.Givers),
+            ("moves", round.Moves)));
+
+        shell.WriteLine(Loc.GetString("cmd-merits-stats-views",
+            ("views", round.Views),
+            ("viewers", round.Viewers)));
+
+        foreach (var giver in round.TopGivers)
+        {
+            shell.WriteLine(Loc.GetString("cmd-merits-stats-giver",
+                ("player", giver.Player),
+                ("job", giver.Job),
+                ("merits", giver.Merits),
+                ("demerits", giver.Demerits),
+                ("people", giver.People)));
+        }
+    }
+}
+
+/// <summary>
+/// Shows what a player recorded for others, newest first, with a total per receiver.
+/// </summary>
+[AdminCommand(AdminFlags.Admin)]
+public sealed partial class MeritsGivenCommand : LocalizedEntityCommands
+{
+    [Dependency] private MeritManager _manager = default!;
+    [Dependency] private IPlayerLocator _locator = default!;
+
+    private const int Shown = 50;
+    private const int DefaultDays = 30;
+    private const int MaxDays = 3650;
+
+    public override string Command => "merits_given";
+
+    public override async void Execute(IConsoleShell shell, string argStr, string[] args)
+    {
+        var days = DefaultDays;
+        if (args.Length is < 1 or > 2
+            || args.Length == 2 && (!int.TryParse(args[1], out days) || days < 1 || days > MaxDays))
+        {
+            shell.WriteError(Loc.GetString("shell-wrong-arguments-number"));
+            shell.WriteLine(Help);
+            return;
+        }
+
+        List<MeritEntry> rows;
+        try
+        {
+            var located = await _locator.LookupIdByNameOrIdAsync(args[0]);
+            if (located == null)
+            {
+                shell.WriteError(Loc.GetString("cmd-merits-no-player"));
+                return;
+            }
+
+            rows = await _manager.GetGivenOffline(located.UserId, DateTime.UtcNow - TimeSpan.FromDays(days));
+        }
+        catch (Exception e)
+        {
+            MeritCommandErrors.Report(shell, Command, e);
+            return;
+        }
+
+        if (rows.Count == 0)
+        {
+            shell.WriteLine(Loc.GetString("cmd-merits-show-none"));
+            return;
+        }
+
+        // Plain text on purpose: the note and the names were written by players.
+        foreach (var row in rows.Take(Shown))
+        {
+            shell.WriteLine(Loc.GetString("cmd-merits-given-entry",
+                ("id", row.Id),
+                ("date", row.IssuedAt.ToString("yyyy-MM-dd HH:mm")),
+                ("department", row.Department),
+                ("amount", row.Amount > 0 ? $"+{row.Amount}" : row.Amount.ToString()),
+                ("reason", row.ReasonId),
+                ("state", ((MeritEntryStatus) row.Status).ToString()),
+                ("receiver", row.ReceiverName ?? "-"),
+                ("receiverId", row.ReceiverUserId.ToString()),
+                ("note", row.Note ?? string.Empty)));
+        }
+
+        // Every row of the period, not only the ones listed; voided and struck entries do not count.
+        var totals = rows
+            .Where(row => row.Status is not ((int) MeritEntryStatus.Voided or (int) MeritEntryStatus.Struck))
+            .GroupBy(row => row.ReceiverUserId)
+            .Select(group => (
+                Receiver: group.Key,
+                Name: group.First().ReceiverName ?? "-",
+                Merits: group.Where(row => row.Amount > 0).Sum(row => row.Amount),
+                Demerits: group.Where(row => row.Amount < 0).Sum(row => -row.Amount)))
+            .OrderByDescending(total => total.Merits + total.Demerits);
+
+        foreach (var total in totals)
+        {
+            shell.WriteLine(Loc.GetString("cmd-merits-given-total",
+                ("receiver", total.Name),
+                ("receiverId", total.Receiver.ToString()),
+                ("merits", total.Merits),
+                ("demerits", total.Demerits)));
+        }
+    }
+
+    public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
+    {
+        return args.Length == 1
+            ? CompletionResult.FromHintOptions(CompletionHelper.SessionNames(), Loc.GetString("shell-argument-username-hint"))
+            : CompletionResult.Empty;
+    }
+}
+
+/// <summary>
+/// Lists the giver and receiver pairs with the most merit points in a period. It reads the whole ledger of
+/// that period, so it is a command of its own and not part of merits_stats.
+/// </summary>
+[AdminCommand(AdminFlags.Admin)]
+public sealed partial class MeritsPairsCommand : LocalizedEntityCommands
+{
+    [Dependency] private MeritManager _manager = default!;
+
+    private const int Shown = 20;
+    private const int DefaultDays = 30;
+    private const int DefaultMin = 6;
+    private const int MaxDays = 3650;
+
+    public override string Command => "merits_pairs";
+
+    public override async void Execute(IConsoleShell shell, string argStr, string[] args)
+    {
+        var days = DefaultDays;
+        var min = DefaultMin;
+        if (args.Length > 2
+            || args.Length >= 1 && (!int.TryParse(args[0], out days) || days < 1 || days > MaxDays)
+            || args.Length == 2 && (!int.TryParse(args[1], out min) || min < 1))
+        {
+            shell.WriteError(Loc.GetString("shell-wrong-arguments-number"));
+            shell.WriteLine(Help);
+            return;
+        }
+
+        try
+        {
+            var pairs = await _manager.GetPairSums(DateTime.UtcNow - TimeSpan.FromDays(days), min, Shown);
+            if (pairs.Count == 0)
+            {
+                shell.WriteLine(Loc.GetString("cmd-merits-pairs-none"));
+                return;
+            }
+
+            foreach (var (giver, receiver, sum) in pairs)
+            {
+                shell.WriteLine(Loc.GetString("cmd-merits-pairs-row",
+                    ("giver", await _manager.GetUserName(giver)),
+                    ("receiver", await _manager.GetUserName(receiver)),
+                    ("sum", sum)));
+            }
+        }
+        catch (Exception e)
+        {
+            MeritCommandErrors.Report(shell, Command, e);
         }
     }
 }

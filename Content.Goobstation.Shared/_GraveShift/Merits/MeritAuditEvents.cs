@@ -20,7 +20,7 @@ public enum MeritAuditVerdict : byte
 /// <param name="Department">The department under audit.</param>
 /// <param name="SecondsUntilVerdict">Seconds until a commendation or reprimand is possible. 0 when it is.</param>
 /// <param name="Verdict">The verdict, once given.</param>
-/// <param name="Affected">How many crew the verdict was recorded for.</param>
+/// <param name="Affected">How many entries the verdict recorded: one for each head of the department.</param>
 [Serializable, NetSerializable]
 public sealed record MeritAuditData(string Department, int SecondsUntilVerdict, MeritAuditVerdict? Verdict, int Affected);
 

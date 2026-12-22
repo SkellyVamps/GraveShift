@@ -75,7 +75,13 @@ public sealed partial class MeritAuditRuleComponent : Component
     public MeritAuditVerdict? Verdict;
 
     /// <summary>
-    /// How many crew the verdict was recorded for.
+    /// How many heads of the department a commendation or reprimand was meant for. 0 when the department
+    /// had no head: the verdict was announced and nothing was recorded.
+    /// </summary>
+    public int Heads;
+
+    /// <summary>
+    /// How many entries the verdict stored: one for each head of the department the database knows.
     /// </summary>
     public int Affected;
 }

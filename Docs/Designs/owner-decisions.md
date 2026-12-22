@@ -38,3 +38,65 @@
 - Not yet answered: the 28 "things players will notice" defaults in section 9.1 of the design (it grew from 15 with the two extras). Built with the design's defaults until answered. Two of them came up in review and want a decision:
   - Department inspector and the bridge: built WITHOUT Command access (department doors and maintenance only), because that access also works the communications console and the teleporter console. Say so if the inspector should be able to enter the bridge.
   - Command exam and modified clients: built as an open-book, honour-system check; a modified game client can read off the right answers. Say so if it must resist that (a design change: answers kept on the server).
+
+## Merits defaults and overnight items, answered 2026-12-22
+
+Item numbers refer to `Docs/pending-decisions.md`.
+
+| Item | Answer |
+|---|---|
+| 1, default 2 (round-end listing) | Merits public, demerits private (as built) |
+| 1, default 5 (demerit life) | 30 days (as built) |
+| 1, default 6 (standing floor) | -3 (as built) |
+| 1, default 13 (round delay) | 10 minutes (as built) |
+| 1, default 18 (exam retry) | 30 minutes (as built) |
+| 1, default 20 (exam in the lobby) | **Change:** add a Service Record button to the lobby |
+| 1, default 23 (audit rate) | As built |
+| 1, default 27 (audit verdict) | **Change:** only the department head receives the merit or demerit |
+| 1, the other 20 defaults | Accepted as built |
+| 2, exam wording | Ship as written |
+| 3, DNA time stamps | Keep for all sources |
+| 4, committing | Play-test first on `test/overnight-recommended`; merge and push afterwards |
+| 6, engine connect crash | **Change:** ship the client setting workaround (`net.happy_eyeballs_delay`); no engine patch |
+
+To build: the lobby button, the head-only audit verdict, the client setting default.
+
+## Merits: limits per person, viewing records, reassignment (2026-12-22)
+
+Owner request: limits should be per person per round instead of a budget per giver ("if the entire team does a good
+job, you give the best 3 merits, and everyone else 1, and if someone just sat at the bar the whole shift they get a
+few demerits"), and authorities should be able to look at other people's records in the PDA app.
+
+| Question | Answer |
+|---|---|
+| Who may open another crew member's record in the PDA app | Authorities only: heads their own department; Captain, Head of Personnel and Station AI everyone |
+| Giver budgets per round | Removed |
+| Merit limit | 3 per person per round, separate for each giver |
+| Demerit limit | 3 per person per round, separate for each giver |
+| One entry per giver per receiver per round | Removed (a giver may give one person up to 3 of each) |
+| Shared receiver cap of 3 per round from all givers | Removed (replaced by the per-giver limit) |
+| 7-day limit for the same giver and receiver | Removed |
+| Station AI | Same limits as everyone (replaces the earlier small budget, D6) |
+| Moving someone to another department | Both: a job change at the ID card console moves them, and Head of Personnel, Captain and AI get an Assign department control in the app |
+| Entries after a move | Count toward the new department; earlier entries stay where they were |
+
+This replaces answer D4 (budgets) and D6 (AI budget) above. Not asked, kept as built unless the owner says otherwise:
+the rule that a merit cannot be given to someone who gave the giver a merit in the last 72 hours.
+
+## Merits: the seven questions about limits, records and reassignment, answered 2026-12-22
+
+The questions are listed in full in `Docs/pending-decisions.md` ("The seven open questions") and in section 11.3
+of `Docs/Designs/merits-demerits-final.md`. The owner answered four; three were not asked.
+
+| | Question | Answer |
+|---|---|---|
+| Q1 | Raise the job thresholds? | **Keep** 3 (senior jobs) / 5 (heads) / 8 (Head of Personnel) / 12 (Captain) |
+| Q2 | Should the floor of -3 be real? | **Display only.** The standing reads no lower than -3; the sum underneath keeps falling. `graveshift.merits.hard_floor` stays off |
+| Q3 | Should a head demoted at the ID card console lose authority? | **Change: yes.** A head demoted at the ID card console loses the right to record entries and to open records (and to assign). The console can take authority away but never grant it. Writing the card back to the head job restores it. `graveshift.merits.console_demotes` is on by default |
+| Q4 | Can the Captain, Head of Personnel and AI open people who cannot receive entries? | Not asked; stays as built (no) |
+| Q5 | Are heads, the Captain and the AI never moved? | Not asked; stays as built (never moved) |
+| Q6 | Keep the 10-minute wait for a department head after someone is moved into their department? | **Change: remove it.** `graveshift.merits.moved_in_wait` is off by default |
+| Q7 | What an authority may read of another record | Not asked; stays as built |
+
+Both settings remain settings. The defaults are the owner's answers; `MeritRulesPrototypeTest.DefaultsMatchOwnerDecisions`
+pins them. Built the same day; see `Docs/pending-decisions.md` and `Docs/upstream-sync-review.md`.

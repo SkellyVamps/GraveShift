@@ -61,7 +61,7 @@ public sealed partial class MeritManager : IPostInjectInit
 
     private async Task Load(ICommonSession session, CancellationToken cancel)
     {
-        var since = DateTime.UtcNow - TimeSpan.FromDays(Math.Max(_cfg.GetCVar(MeritCVars.PairWindowDays), 0));
+        var since = DateTime.UtcNow - TimeSpan.FromDays(Math.Max(_cfg.GetCVar(MeritCVars.WatchWindowDays), 0));
 
         // An exception here would disconnect the player. A record that cannot be read leaves the player
         // unloaded instead, which means not locked out of any job and a standing of zero.
@@ -121,7 +121,8 @@ public sealed partial class MeritManager : IPostInjectInit
     }
 
     /// <summary>
-    /// The rows a connected user recorded for others inside the pair window. Empty when they are not loaded.
+    /// The rows a connected user recorded for others inside the watch window (as it was when they connected).
+    /// Empty when they are not loaded. It limits nothing: an admin alert reads it.
     /// </summary>
     public IReadOnlyList<MeritEntry> GetGivenRecent(NetUserId user)
     {
@@ -158,6 +159,30 @@ public sealed partial class MeritManager : IPostInjectInit
         }
 
         return standing;
+    }
+
+    /// <summary>
+    /// The true sum per tracked department from a list of received rows: what the standing would read
+    /// without the floor.
+    /// </summary>
+    public Dictionary<string, int> ComputeSums(IReadOnlyList<MeritEntry> received)
+    {
+        var sums = new Dictionary<string, int>();
+        if (!_proto.TryIndex(MeritMath.Rules, out var rules))
+            return sums;
+
+        var now = DateTime.UtcNow;
+        var lapse = _cfg.GetCVar(MeritCVars.DemeritLapseDays);
+        var rows = received
+            .Select(e => (e.Department, e.Amount, (MeritEntryKind) e.Kind, (MeritEntryStatus) e.Status, e.IssuedAt))
+            .ToList();
+
+        foreach (var department in rules.Departments)
+        {
+            sums[department.Id] = MeritMath.Standing(rows, department.Id, now, lapse, int.MinValue);
+        }
+
+        return sums;
     }
 
     /// <summary>
@@ -378,10 +403,54 @@ public sealed partial class MeritManager : IPostInjectInit
     /// <summary>
     /// The rows a user received, straight from the database. Works for players who are not connected.
     /// </summary>
-    public Task<List<MeritEntry>> GetEntriesOffline(NetUserId user)
+    public async Task<List<MeritEntry>> GetEntriesOffline(NetUserId user)
     {
-        return _db.GetMeritEntriesAsync(user);
+        if (BeforeOfflineReadForTest is { } hook)
+            await hook(user);
+
+        return await _db.GetMeritEntriesAsync(user);
     }
+
+    /// <summary>
+    /// The rows a user recorded for others since a time, newest first, straight from the database.
+    /// </summary>
+    public Task<List<MeritEntry>> GetGivenOffline(NetUserId user, DateTime since)
+    {
+        return _db.GetMeritEntriesGivenAsync(user, since);
+    }
+
+    /// <summary>
+    /// Giver and receiver pairs with at least <paramref name="min"/> merit points since a time, largest first.
+    /// Scans the ledger: for a command an admin runs by hand, nothing else.
+    /// </summary>
+    public Task<List<(Guid Giver, Guid Receiver, int Sum)>> GetPairSums(DateTime since, int min, int take)
+    {
+        return _db.GetMeritPairSumsAsync(since, min, take);
+    }
+
+    /// <summary>
+    /// The user name an account was last seen with, for an admin command's output. The id when the database
+    /// does not know the account or cannot be read.
+    /// </summary>
+    public async Task<string> GetUserName(Guid user)
+    {
+        try
+        {
+            var record = await _db.GetPlayerRecordByUserId(new NetUserId(user));
+            return record?.LastSeenUserName ?? user.ToString();
+        }
+        catch (Exception e)
+        {
+            _sawmill.Info($"Could not look up the name of {user}: {e}");
+            return user.ToString();
+        }
+    }
+
+    /// <summary>
+    /// Test hook: awaited before the rows of a player who is not connected are read. The test database
+    /// answers within the call, so this is how a test holds a read open, or (by throwing) makes it fail.
+    /// </summary>
+    public Func<NetUserId, Task>? BeforeOfflineReadForTest;
 
     /// <summary>
     /// Test hook: awaited before a row is written. The test database answers within the call, so this is how

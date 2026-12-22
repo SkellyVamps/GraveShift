@@ -19,6 +19,7 @@ using Content.Shared.StationEvents.Components;
 using Content.Server.Ghost.Roles.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Configuration;
+using Robust.Shared.ContentPack;
 using Robust.Shared.Localization;
 using Robust.Shared.Prototypes;
 
@@ -37,9 +38,21 @@ public sealed class MeritRulesPrototypeTest : GameTest
 
     private static readonly string[] FailKeys =
     {
-        "disabled", "round", "giver", "authority", "target", "scope", "new", "crew", "reason", "note", "budget",
-        "repeat", "cap", "pair", "pair-demerit", "reciprocal", "storage",
+        "disabled", "round", "giver", "authority", "target", "scope", "new", "moved", "crew", "reason", "note",
+        "amount", "limit", "floor", "reciprocal", "storage",
     };
+
+    /// <summary>
+    /// Texts of the limits that were removed. None of them may come back by accident.
+    /// </summary>
+    private static readonly string[] DeletedKeys =
+    {
+        "merits-issue-budget", "merits-issue-fail-budget", "merits-issue-fail-repeat", "merits-issue-fail-cap",
+        "merits-issue-fail-pair", "merits-issue-fail-pair-demerit",
+    };
+
+    private const string LocaleFile = "/Locale/en-US/_GraveShift/merits/merits.ftl";
+    private const string GuidebookFile = "/ServerInfo/_GraveShift/Guidebook/Command/ServiceRecord.xml";
 
     [SidedDependency(Side.Server)] private SharedJobSystem _jobs = default!;
     [SidedDependency(Side.Server)] private SharedRoleSystem _sRoles = default!;
@@ -47,6 +60,7 @@ public sealed class MeritRulesPrototypeTest : GameTest
     [SidedDependency(Side.Server)] private IConfigurationManager _sCfg = default!;
     [SidedDependency(Side.Client)] private IConfigurationManager _cCfg = default!;
     [SidedDependency(Side.Server)] private ILocalizationManager _sLoc = default!;
+    [SidedDependency(Side.Server)] private IResourceManager _sRes = default!;
 
     private MeritRulesPrototype Rules => SProtoMan.Index(MeritMath.Rules);
 
@@ -86,7 +100,7 @@ public sealed class MeritRulesPrototypeTest : GameTest
                 var jobs = rules.Heads.Keys
                     .Concat(rules.StationWide)
                     .Concat(rules.Gates.Select(gate => gate.Job))
-                    .Concat(rules.BudgetOverrides.Keys)
+                    .Concat(rules.Assigners)
                     .Concat(rules.ActionJobs);
 
                 foreach (var job in jobs)
@@ -117,11 +131,10 @@ public sealed class MeritRulesPrototypeTest : GameTest
                     Assert.That(primary?.ID, Is.EqualTo(department.Id), $"Gate {gate.Job} names a foreign department");
                 }
 
-                foreach (var budget in rules.BudgetOverrides.Values.Append(rules.HeadBudget).Append(rules.StationWideBudget))
-                {
-                    Assert.That(budget.Merits, Is.Positive);
-                    Assert.That(budget.Demerits, Is.Positive);
-                }
+                // Whoever may reassign crew is a station-wide authority, and never a department head only.
+                Assert.That(rules.Assigners, Is.Not.Empty);
+                Assert.That(rules.Assigners, Is.Unique);
+                Assert.That(rules.Assigners, Is.SubsetOf(rules.StationWide));
 
                 Assert.That(rules.MeritReasons, Is.Not.Empty);
                 Assert.That(rules.DemeritReasons, Is.Not.Empty);
@@ -151,13 +164,42 @@ public sealed class MeritRulesPrototypeTest : GameTest
             Assert.That(MeritCVars.AntagRule.DefaultValue, Is.EqualTo("none"));
             Assert.That(MeritCVars.MinCrew.DefaultValue, Is.EqualTo(5));
             Assert.That(MeritCVars.MinRoundMinutes.DefaultValue, Is.EqualTo(10));
-            Assert.That(MeritCVars.ReceiverRoundCap.DefaultValue, Is.EqualTo(3));
-            Assert.That(MeritCVars.PairWindowDays.DefaultValue, Is.EqualTo(7));
-            Assert.That(MeritCVars.PairWindowMerits.DefaultValue, Is.EqualTo(2));
-            Assert.That(MeritCVars.PairWindowDemerits.DefaultValue, Is.EqualTo(1));
+            Assert.That(MeritCVars.ReciprocalHours.DefaultValue, Is.EqualTo(72));
+            Assert.That(MeritCVars.StandingFloor.DefaultValue, Is.EqualTo(-3));
+            Assert.That(MeritCVars.DemeritLapseDays.DefaultValue, Is.EqualTo(30));
+
+            // Owner decision: three merit points and three demerit points per giver, per person, per round.
+            Assert.That(MeritCVars.PerReceiverMerits.DefaultValue, Is.EqualTo(3));
+            Assert.That(MeritCVars.PerReceiverDemerits.DefaultValue, Is.EqualTo(3));
+
+            // The admin alerts sit at three full allowances, so the owner's own example raises none.
+            Assert.That(MeritCVars.WatchWindowDays.DefaultValue, Is.EqualTo(7));
+            Assert.That(MeritCVars.WatchPairMerits.DefaultValue, Is.EqualTo(9));
+            Assert.That(MeritCVars.WatchRoundDemerits.DefaultValue, Is.EqualTo(9));
+            Assert.That(MeritCVars.WatchReceiverMerits.DefaultValue, Is.EqualTo(9));
+            Assert.That(MeritCVars.WatchRoundMoves.DefaultValue, Is.EqualTo(6));
+
+            // The switches of the questions put to the owner, at the owner's answers of 2026-12-22:
+            // Q2 the floor is display only, Q3 the ID card console demotes, Q6 no wait after a move.
+            Assert.That(MeritCVars.HardFloor.DefaultValue, Is.False);
+            Assert.That(MeritCVars.ConsoleDemotes.DefaultValue, Is.True);
+            Assert.That(MeritCVars.MovedInWait.DefaultValue, Is.False);
             Assert.That(MeritCVars.ExamRequired.DefaultValue, Is.True);
             Assert.That(MeritCVars.AuditEnabled.DefaultValue, Is.True);
         }
+
+        // The removed limits are gone as settings too, not left behind as switches.
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var name in new[]
+                     {
+                         "graveshift.merits.receiver_round_cap", "graveshift.merits.pair_window_days",
+                         "graveshift.merits.pair_window_merits", "graveshift.merits.pair_window_demerits",
+                     })
+            {
+                Assert.That(_sCfg.IsCVarRegistered(name), Is.False, name);
+            }
+        });
 
         await Server.WaitAssertion(() =>
         {
@@ -165,12 +207,17 @@ public sealed class MeritRulesPrototypeTest : GameTest
 
             using (Assert.EnterMultipleScope())
             {
-                Assert.That((rules.HeadBudget.Merits, rules.HeadBudget.Demerits), Is.EqualTo((3, 2)));
-                Assert.That((rules.StationWideBudget.Merits, rules.StationWideBudget.Demerits), Is.EqualTo((4, 2)));
+                Assert.That(rules.StationWide.Select(job => job.Id),
+                    Is.EquivalentTo(new[] { "Captain", "HeadOfPersonnel", "StationAi" }));
 
-                Assert.That(rules.StationWide.Select(job => job.Id), Does.Contain("StationAi"));
-                Assert.That(rules.BudgetOverrides.TryGetValue("StationAi", out var ai), Is.True);
-                Assert.That((ai?.Merits, ai?.Demerits), Is.EqualTo((1, 1)));
+                // Who gets the Assign department control: each a real job and each station-wide.
+                Assert.That(rules.Assigners.Select(job => job.Id),
+                    Is.EquivalentTo(new[] { "Captain", "HeadOfPersonnel", "StationAi" }));
+                foreach (var assigner in rules.Assigners)
+                {
+                    Assert.That(SProtoMan.HasIndex(assigner), $"Unknown job {assigner}");
+                    Assert.That(rules.StationWide, Does.Contain(assigner), $"{assigner} is not station-wide");
+                }
 
                 Assert.That(rules.Gates, Has.Count.EqualTo(11));
 
@@ -265,7 +312,8 @@ public sealed class MeritRulesPrototypeTest : GameTest
                              "ghost-role-information-merit-inspector-description",
                              "ghost-role-information-merit-inspector-rules", "merits-inspector-job-title",
                              "merits-tab-audit", "merits-audit-commend", "merits-audit-reprimand", "merits-audit-none",
-                             "merits-audit-done", "merits-audit-ok-none", "merits-audit-fail-not-inspector",
+                             "merits-audit-done", "merits-audit-ok-none", "merits-audit-ok-no-head",
+                             "merits-audit-fail-not-inspector",
                              "merits-audit-fail-done", "merits-audit-brief-none", "merits-audit-verdict-commended",
                              "merits-audit-verdict-reprimanded", "merits-audit-verdict-none",
                              $"merits-reason-{MeritAuditRuleSystem.CommendedReason}",
@@ -281,14 +329,21 @@ public sealed class MeritRulesPrototypeTest : GameTest
                          {
                              _sLoc.GetString("merits-audit-department", ("department", "x")),
                              _sLoc.GetString("merits-audit-wait", ("minutes", 15)),
+                             _sLoc.GetString("merits-audit-ok", ("count", 0)),
+                             _sLoc.GetString("merits-audit-ok", ("count", 1)),
                              _sLoc.GetString("merits-audit-ok", ("count", 3)),
                              _sLoc.GetString("merits-audit-fail-early", ("minutes", 15)),
                              _sLoc.GetString("merits-audit-brief", ("department", "x"), ("minutes", 15)),
                              _sLoc.GetString("merits-audit-announce-arrival", ("name", "x"), ("department", "x")),
                              _sLoc.GetString("merits-audit-announce-commended", ("department", "x")),
                              _sLoc.GetString("merits-audit-announce-reprimanded", ("department", "x")),
+                             _sLoc.GetString("merits-audit-announce-commended-no-head", ("department", "x")),
+                             _sLoc.GetString("merits-audit-announce-reprimanded-no-head", ("department", "x")),
                              _sLoc.GetString("merits-audit-announce-none", ("department", "x")),
+                             _sLoc.GetString("merits-audit-roundend", ("department", "x"), ("verdict", "x"), ("count", 0)),
+                             _sLoc.GetString("merits-audit-roundend", ("department", "x"), ("verdict", "x"), ("count", 1)),
                              _sLoc.GetString("merits-audit-roundend", ("department", "x"), ("verdict", "x"), ("count", 3)),
+                             _sLoc.GetString("merits-audit-roundend-no-head", ("department", "x"), ("verdict", "x")),
                              _sLoc.GetString("merits-history-giver-audit", ("name", "x")),
                              _sLoc.GetString("merits-notice-audit-commended", ("name", "x"), ("department", "x")),
                              _sLoc.GetString("merits-notice-audit-reprimanded", ("name", "x"), ("department", "x")),
@@ -423,8 +478,29 @@ public sealed class MeritRulesPrototypeTest : GameTest
                     Assert.That(_sLoc.HasString($"merits-issue-fail-{key}"), $"merits-issue-fail-{key}");
                 }
 
+                foreach (var key in DeletedKeys)
+                {
+                    Assert.That(_sLoc.HasString(key), Is.False, $"{key} belongs to a limit that was removed");
+                }
+
+                // No text a player reads speaks of a budget any more.
+                foreach (var file in new[] { LocaleFile, GuidebookFile })
+                {
+                    var text = _sRes.ContentFileReadAllText(file);
+                    Assert.That(text, Is.Not.Empty, file);
+                    Assert.That(text, Does.Not.Contain("budget").IgnoreCase, file);
+                }
+
+                // The owner's answers of 2026-12-22 as players read them: no wait after a move, and a head
+                // demoted at the ID card console loses these rights until the card is written back.
+                var guide = _sRes.ContentFileReadAllText(GuidebookFile);
+                Assert.That(guide, Does.Not.Contain("ten minutes").IgnoreCase.And.Not.Contain("waits"));
+                Assert.That(guide, Does.Contain("as soon as you are moved"));
+                Assert.That(guide, Does.Contain("## Demotion").And.Contain("written back to the job they joined as"));
+
                 foreach (var key in new[]
                          {
+                             "merits-lobby-button", "merits-lobby-button-tooltip",
                              "merits-program-name", "merits-window-title", "merits-tab-record", "merits-tab-issue",
                              "merits-standing-heading", "merits-history-heading", "merits-history-empty",
                              "merits-gates-heading", "merits-gate-open", "merits-issue-ok", "merits-issue-confirm",
@@ -434,9 +510,113 @@ public sealed class MeritRulesPrototypeTest : GameTest
                              "merits-history-giver-admin", "cmd-merits-desc", "cmd-merits-help",
                              "cmd-merits_show-desc", "cmd-merits_grant-desc", "cmd-merits_void-desc",
                              "cmd-merits_stats-desc",
+                             // Limits per person, records of others, reassignment.
+                             "merits-word-merits", "merits-word-demerits", "merits-issue-amount",
+                             "merits-issue-fail-moved", "merits-view-loading", "merits-view-fail", "merits-view-exam-passed",
+                             "merits-view-unavailable", "merits-assign-heading", "merits-assign-confirm",
+                             "merits-assign-fail", "merits-assign-fail-head", "merits-assign-fail-same",
+                             "merits-assign-fail-busy", "cmd-merits_given-desc", "cmd-merits_given-help",
+                             "cmd-merits_pairs-desc", "cmd-merits_pairs-help", "cmd-merits-pairs-none",
+                             // Demotion at the ID card console.
+                             "merits-demote-notice", "merits-demote-restored", "merits-issue-fail-authority",
                          })
                 {
                     Assert.That(_sLoc.HasString(key), key);
+                }
+
+                Assert.That(_sLoc.GetString("merits-tab-issue"), Is.EqualTo("Crew records"));
+
+                // The texts with values: every value is used and none is left as a placeholder.
+                var filled = new Dictionary<string, string>
+                {
+                    ["merits-issue-ok"] = _sLoc.GetString("merits-issue-ok", ("given", 2), ("limit", 3), ("kind", "merits")),
+                    ["merits-issue-fail-limit"] = _sLoc.GetString("merits-issue-fail-limit", ("given", 2), ("limit", 3), ("left", 1)),
+                    ["merits-issue-fail-amount"] = _sLoc.GetString("merits-issue-fail-amount", ("limit", 3)),
+                    ["merits-issue-fail-floor"] = _sLoc.GetString("merits-issue-fail-floor", ("department", "Dept")),
+                    ["merits-issue-limit"] = _sLoc.GetString("merits-issue-limit", ("merits", 3), ("demerits", 4)),
+                    ["merits-issue-given"] = _sLoc.GetString("merits-issue-given",
+                        ("merits", 1), ("meritLimit", 3), ("demerits", 2), ("demeritLimit", 4)),
+                    ["merits-issue-full"] = _sLoc.GetString("merits-issue-full", ("limit", 3), ("kind", "merits")),
+                    ["merits-issue-off"] = _sLoc.GetString("merits-issue-off", ("kind", "merits")),
+                    ["merits-issue-roster-row-given"] = _sLoc.GetString("merits-issue-roster-row-given",
+                        ("name", "Name"), ("job", "Job"), ("department", "Dept"), ("merits", 2), ("demerits", 1)),
+                    ["merits-issue-roster-moved"] = _sLoc.GetString("merits-issue-roster-moved", ("home", "Home")),
+                    ["merits-roundend-line"] = _sLoc.GetString("merits-roundend-line",
+                        ("receiver", "Name"), ("department", "Dept"), ("reason", "Reason"), ("amount", 3), ("job", "Job")),
+                    ["merits-view-heading"] = _sLoc.GetString("merits-view-heading", ("name", "Name")),
+                    ["merits-view-department"] = _sLoc.GetString("merits-view-department", ("department", "Dept")),
+                    ["merits-view-department-moved"] = _sLoc.GetString("merits-view-department-moved",
+                        ("department", "Dept"), ("home", "Home")),
+                    ["merits-view-partial"] = _sLoc.GetString("merits-view-partial", ("departments", "Dept")),
+                    ["merits-record-department"] = _sLoc.GetString("merits-record-department", ("department", "Dept")),
+                    ["merits-record-department-moved"] = _sLoc.GetString("merits-record-department-moved",
+                        ("department", "Dept"), ("home", "Home")),
+                    ["merits-assign-back"] = _sLoc.GetString("merits-assign-back", ("home", "Home")),
+                    ["merits-assign-ok"] = _sLoc.GetString("merits-assign-ok", ("name", "Name"), ("department", "Dept")),
+                    ["merits-assign-notice-app"] = _sLoc.GetString("merits-assign-notice-app",
+                        ("job", "Job"), ("name", "Name"), ("department", "Dept")),
+                    ["merits-assign-notice-console"] = _sLoc.GetString("merits-assign-notice-console", ("department", "Dept")),
+                    ["merits-assign-notice-head"] = _sLoc.GetString("merits-assign-notice-head",
+                        ("name", "Name"), ("old", "Home"), ("new", "Dept"), ("by", string.Empty)),
+                    ["merits-assign-by"] = _sLoc.GetString("merits-assign-by", ("job", "Job"), ("name", "Name")),
+                    ["merits-demote-notice"] = _sLoc.GetString("merits-demote-notice", ("job", "Job"), ("assigner", "false")),
+                    ["merits-demote-restored"] = _sLoc.GetString("merits-demote-restored", ("job", "Job"), ("assigner", "false")),
+                    ["merits-demote-notice-assigner"] = _sLoc.GetString("merits-demote-notice", ("job", "Job"), ("assigner", "true")),
+                    ["merits-demote-restored-assigner"] = _sLoc.GetString("merits-demote-restored", ("job", "Job"), ("assigner", "true")),
+                    ["cmd-merits-show-sum"] = _sLoc.GetString("cmd-merits-show-sum", ("department", "Dept"), ("standing", -3), ("sum", -9)),
+                    ["cmd-merits-stats-round"] = _sLoc.GetString("cmd-merits-stats-round",
+                        ("entries", 1), ("merits", 2), ("demerits", 3), ("givers", 4), ("moves", 5)),
+                    ["cmd-merits-stats-views"] = _sLoc.GetString("cmd-merits-stats-views", ("views", 6), ("viewers", 7)),
+                    ["cmd-merits-stats-giver"] = _sLoc.GetString("cmd-merits-stats-giver",
+                        ("player", "Name"), ("job", "Job"), ("merits", 2), ("demerits", 3), ("people", 4)),
+                    ["cmd-merits-given-entry"] = _sLoc.GetString("cmd-merits-given-entry",
+                        ("id", 1), ("date", "2026-12-22"), ("department", "Dept"), ("amount", "+3"), ("reason", "Reason"),
+                        ("state", "Filed"), ("receiver", "Name"), ("receiverId", "id"), ("note", "note")),
+                    ["cmd-merits-given-total"] = _sLoc.GetString("cmd-merits-given-total",
+                        ("receiver", "Name"), ("receiverId", "id"), ("merits", 2), ("demerits", 3)),
+                    ["cmd-merits-pairs-row"] = _sLoc.GetString("cmd-merits-pairs-row", ("giver", "Name"), ("receiver", "Other"), ("sum", 6)),
+                };
+
+                foreach (var (key, text) in filled)
+                {
+                    Assert.That(text, Does.Not.Contain("{"), key);
+                    Assert.That(text, Does.Not.StartWith("merits-").And.Not.StartWith("cmd-"), key);
+                }
+
+                Assert.That(filled["merits-issue-ok"], Does.Contain("2 of 3 merits"));
+                Assert.That(filled["merits-issue-fail-limit"], Does.Contain("2 of 3").And.Contain("1 left"));
+                Assert.That(filled["merits-roundend-line"], Does.Contain("Reason +3"));
+                Assert.That(filled["merits-assign-notice-console"], Does.Not.Contain("Name"));
+                Assert.That(filled["merits-assign-by"], Does.StartWith(" by "));
+                Assert.That(filled["merits-demote-notice"], Does.Contain("written back to Job"));
+                Assert.That(filled["merits-demote-restored"], Does.Contain("written back to Job"));
+
+                // The two lines name the same rights, and assigning only to a job that could assign.
+                Assert.That(filled["merits-demote-notice"],
+                    Does.EndWith("you cannot record service record entries or open crew records."));
+                Assert.That(filled["merits-demote-restored"],
+                    Does.EndWith("You can record service record entries and open crew records again."));
+                Assert.That(filled["merits-demote-notice-assigner"],
+                    Does.Contain("written back to Job").And.EndWith("you cannot record service record entries, open crew records or assign departments."));
+                Assert.That(filled["merits-demote-restored-assigner"],
+                    Does.Contain("written back to Job").And.EndWith("You can record service record entries, open crew records and assign departments again."));
+                Assert.That(filled["merits-assign-notice-head"], Does.EndWith("to Dept."));
+
+                // Both plural forms of the notices.
+                foreach (var (key, one, many) in new[]
+                         {
+                             ("merits-notice-merit", "a MERIT", "3 MERITS"),
+                             ("merits-notice-demerit", "a DEMERIT", "3 DEMERITS"),
+                         })
+                {
+                    var single = _sLoc.GetString(key,
+                        ("job", "Job"), ("name", "Name"), ("count", 1), ("department", "Dept"), ("reason", "Reason"));
+                    var several = _sLoc.GetString(key,
+                        ("job", "Job"), ("name", "Name"), ("count", 3), ("department", "Dept"), ("reason", "Reason"));
+
+                    Assert.That(single, Does.Contain($"recorded {one} for you in Dept: Reason."), key);
+                    Assert.That(several, Does.Contain($"recorded {many} for you in Dept: Reason."), key);
+                    Assert.That(single + several, Does.Not.Contain("{"), key);
                 }
 
                 var department = _sLoc.GetString("merits-lock-department",

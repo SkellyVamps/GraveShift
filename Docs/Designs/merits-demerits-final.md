@@ -24,12 +24,15 @@ was dropped and why.
 
 ## 0. Summary
 
-Service Record gives every crew account a standing in each department, made of MERITS (+1) and DEMERITS (-1). Only
+Service Record gives every crew account a standing in each department, made of MERITS and DEMERITS (an entry is
+worth 1 to 3 points). Only
 players hand them out: a department head for crew of their own department, and the Captain, Head of Personnel and
 Station AI for anyone. Authority and department come from the job a player joined as, never from the ID card. Each
-entry has a preset reason and an optional short note. Small budgets limit how many a giver has per round, how many
-one player can receive, and how often the same giver can pick the same player; a department's standing cannot fall
-below -3. Entries are filed at the end of the round, and every entry counts: nothing is struck for antagonist rounds
+entry has a preset reason and an optional short note. A giver may record up to 3 merit points and 3 demerit points
+for one person per round, in one entry or several (owner decision of 2026-12-22, which replaces the budgets of D4
+and D6; 11.3); a department's standing cannot read below -3. An authority can also read the record of anyone they
+may record for, and the Head of Personnel, the Captain and the AI can assign a crew member to another department
+for the rest of the round. Entries are filed at the end of the round, and every entry counts: nothing is struck for antagonist rounds
 (owner decision D7; the striking mechanism stays in the code behind a setting that ships switched off). Everything
 is stored in one new database table. Players read their record in a PDA app or with the `merits` command, which also
 works in the lobby and for the AI. Admins can view, grant and void.
@@ -45,9 +48,9 @@ Two extras are built with it (D8). The **command exam** (2.18): ten questions ab
 procedures, taken in the Service Record window from the lobby or in game; passing it once is part of qualifying for
 the seven command jobs. The **department audit** (2.17): an occasional event in which a ghost-role inspector from
 Central Command arrives, is assigned one department at random, and after at least 15 minutes may commend it (+1 for
-each of its crew), reprimand it (-1 each) or report no finding.
+the department's head), reprimand it (-1 for the head) or report no finding.
 
-One module, `_GraveShift/Merits`: about 47 new files counting tests, six small marked edits to existing source files
+One module, `_GraveShift/Merits`: about 47 new files counting tests, seven small marked edits to existing source files
 plus two marked lines in event tables, one migration per database engine (the extras need no second one).
 
 ---
@@ -60,46 +63,97 @@ All numbers are the shipped defaults; each is a CVar (2.4) or a field of the rul
 
 - One standing per account per department, for the seven crew departments: Cargo, Civilian, Engineering, Medical,
   Science, Security, Service. A total is the plain sum of the seven.
-- A merit is +1, a demerit is -1. No other amounts from players.
+- An entry is worth 1 to 3 points: +1 to +3 for a merit, -1 to -3 for a demerit. The giver picks the amount (1.3).
 - Merits never expire. A demerit stops counting 30 days after it was issued (it stays visible in the history, marked
   "lapsed"). Standing may be negative, but a department's standing never reads lower than -3 (the floor), however
   many demerits are on record.
 - Standing changes only when an entry is **filed**, which happens at round end (1.4). Only filed entries count.
 
-### 1.2 Who may issue
+### 1.2 Who may issue, read and reassign
 
-| Giver's job (the job they joined the round as) | May issue to |
+Rewritten on 2026-12-22 for the owner's decisions of that day (11.3). Budgets are gone.
+
+| Giver's job (the job they joined the round as) | May record for, and may read the record of |
 |---|---|
-| Chief Engineer | crew whose job's primary department is Engineering |
+| Chief Engineer | crew who are **currently in** Engineering and are not authorities themselves |
 | Chief Medical Officer | Medical |
 | Research Director | Science |
 | Head of Security | Security |
 | Quartermaster | Cargo |
-| Head of Personnel, Captain, Station AI | anyone who can receive |
+| Head of Personnel, Captain, Station AI | anyone who can receive, the six heads included |
 
-- A department head (the six head jobs) can receive only from a station-wide authority. Nobody issues to themselves.
-- The entry goes to the receiver's primary department (a Station Engineer always earns Engineering standing, also when
-  the Captain issues it).
-- Cannot receive in version 1: Captain (no primary department), silicons, Central Command and response-team jobs,
-  ghost roles, anyone without a job. Blueshield, NT Representative, Career Trainer and Command Maid neither issue nor
+- A department head (the six head jobs) can receive only from a station-wide authority. Nobody records for
+  themselves or for another character of their own account.
+- **Limit:** per giver account, per receiver account, per round: at most **3 merit points** and at most
+  **3 demerit points**, in one entry or several. Never per department and never per character: a second character
+  of either player gets no second allowance, and neither does a move to another department. Both numbers are
+  settings (`per_receiver_merits`, `per_receiver_demerits`, 0 to 10; 0 switches a kind off). There is no budget
+  per giver, no cap on what one person can receive in a round, and no limit across rounds except the 72-hour
+  reciprocal rule. The Station AI has the same limits as everyone.
+- **Current department.** An entry goes to the department the receiver is in **now**: the primary department of
+  the job they joined as, unless they were reassigned this round (below). Entries already recorded keep the
+  department they were recorded under.
+- Cannot receive: Captain (no primary department), silicons, Central Command and response-team jobs, ghost roles,
+  anyone without a job. Blueshield, NT Representative, Career Trainer and Command Maid neither record nor
   receive.
-- A crew member who has been turned into a cyborg, or whose brain sits in a man-machine interface, neither issues nor
-  receives from then on (silicons have no part, 1.7). Entries recorded before that stand.
-- Budget per giver per round: department heads 3 merits and 2 demerits; Captain and Head of Personnel 4 and 2; Station
-  AI 1 and 1.
+- A crew member who has been turned into a cyborg, or whose brain sits in a man-machine interface, neither records
+  nor receives from then on (silicons have no part, 1.7). Entries recorded before that stand.
+
+**Reading another person's record.** Whoever you may record an entry for, you may open; nobody else. A department
+head is shown only their own department's part of a crew member's record (that department's standing and
+entries). The Captain, the Head of Personnel and the AI are shown the whole record. Shown per entry: date,
+department, amount, reason, state, the giver's character name and job, and the note. Never shown to an authority:
+lapsed demerits, entries an admin voided, struck entries, command exam results (only "exam passed"), and the name
+and note on an administrative entry. The person is not told that their record was opened. Nobody can open the
+record of someone who cannot receive entries (the Captain, the AI, cyborgs); admins have `merits_show`. When one
+player has had two characters in a round, only the newest one's record can be opened.
+
+**Reassignment.** A crew member's department for the rest of the round can be changed in two ways:
+
+- At the ID card console: when a job **preset** of another department is written to the ID card the character
+  spawned with, their service record moves with it. A job title typed by hand moves nobody, a replacement or blank
+  card moves nobody, and a job inside the same department moves nobody. Whoever passes the console's own access
+  check can do it; the service record does not look at who that is.
+- With the **Assign department** control on the Crew records tab, which the Head of Personnel, the Captain and
+  the Station AI have. It offers the seven departments and "Back to (their own department)".
+
+A move changes where the person's future entries go and who their head is. It never makes anyone a giver, never
+makes anyone the head an audit answers to, and never moves a head, the Captain or the AI. The moved person is
+told in chat (the console notice names nobody; the app notice names the assigner), and so are the heads of the
+department they left and the one they joined. The old head loses reach at once. There is no wait after a move:
+the head of the department someone was moved into can record for them at once (owner's answer to Q6,
+2026-12-22, 11.5; the 10-minute wait that was first built is still there behind
+`graveshift.merits.moved_in_wait`, off). An assignment ends with the round and does not carry to a new
+character.
+
+**Demotion at the ID card console** (owner's answer to Q3, 2026-12-22, 11.5). A department head, Head of
+Personnel or Captain whose own card, the one they spawned with, is written to another job at the ID card console
+stops being an authority: they cannot record entries, open records or assign, and the Crew records tab leaves
+their window. They are told so in chat, in a line that names nobody. They are not moved: their own record and
+department stay as they were. Only writing that card back to the job they joined as restores it. The console can
+only take authority away: a card written to a head's job makes nobody a head, not even a demoted one. (Switch:
+`graveshift.merits.console_demotes`, on.)
 
 ### 1.3 How it is issued
 
 The giver opens the Service Record (PDA app, the `merits` console command, or for the AI an action button), goes to
-the **Issue** tab, picks a crew member from a list the server builds from real minds (name and job from the mind, not
-from an ID or a face), picks Merit or Demerit, one of four preset reasons, and may add a note of up to 200 characters.
+the **Crew records** tab, and picks a crew member from a list the server builds from real minds (name and job from
+the mind, not from an ID or a face). Picking a name opens that person's record above the form (1.2). The giver
+then picks Merit or Demerit, an **amount** from 1 up to what they have left for that person, one of four preset
+reasons, and may add a note of up to 200 characters.
 
 - Merit reasons: Exemplary work, Above and beyond, Teamwork, Life saved.
 - Demerit reasons: Negligence, Insubordination, Misconduct, Abandoned post.
 
+One entry is one line of the record whatever its amount ("+3"). A giver may make several entries for one person,
+for different reasons, while the points stay within the limit. The tab shows the limit, what the giver has given
+the picked person this shift ("2 of 3 merits, 0 of 3 demerits"), and behind each name on the list what they got
+from this giver ("+2 / -0"). The picked name stays picked after an entry.
+
 The receiver at once gets a private chat line ("Chief Engineer Ada Vance recorded a MERIT for you in Engineering:
-Teamwork. It is filed at the end of the shift."), if they are connected. The giver gets a confirmation with the
-remaining budget. Nothing is announced to anyone else during the round.
+Teamwork. It is filed at the end of the shift.", or "recorded 3 MERITS for you"), if they are connected. The giver
+gets a confirmation that says how much of the limit is used ("You have given them 2 of 3 merits this shift.").
+Nothing is announced to anyone else during the round.
 
 The list is the real crew: every mind that joined with a crew job, with its true character name and true job. This is
 accepted and stated openly: it tells an authority the same thing the crew manifest does at round start (someone
@@ -107,17 +161,18 @@ claiming a job with a forged ID is not on it), and it keeps listing crew who die
 so a name leaving the list never signals anything.
 
 Refusals (each with its own short message to the giver; the messages say nothing about antagonists or about what
-another player is doing now):
+another player is doing now), in the order they are checked:
 
-- the round is not running, or is younger than 10 minutes; the receiver joined less than 10 minutes ago;
+- the round is not running, or is younger than 10 minutes;
+- the giver is dead, a ghost, a cyborg or brain, or not in their own body; the giver has no authority;
+- the receiver cannot receive (1.2), is the giver, or is outside the giver's department as it is now;
+- the receiver joined less than 10 minutes ago;
+- only with `moved_in_wait` on, which it is not as shipped (11.5): for a department head, the receiver was
+  moved into the department less than 10 minutes ago;
 - fewer than 5 living crew are connected;
-- the giver is dead, a ghost, a cyborg or brain, or not in their own body; the giver has no authority or no budget
-  left;
-- the receiver is outside the giver's department, cannot receive (1.2), or is the giver;
-- the giver already issued to this receiver this round;
-- the receiver already has 3 merits (or 3 demerits) recorded this round from all givers. Entries that an admin
-  later voids still use up these slots;
-- pair limit: this giver has already given this account 2 merits, or 1 demerit, in the last 7 days;
+- no such reason, or the note rule is not met;
+- the amount is not between 1 and the limit, or it would take what this giver has given this person this round
+  above the limit (an entry an admin later voids still uses its points for that round);
 - merits only: this receiver gave the giver a merit in the last 72 hours.
 
 ### 1.4 Filing at round end, antagonist rounds
@@ -131,8 +186,8 @@ another player is doing now):
   receiver) held an antagonist role at any moment of that round is **struck** at round end (kept in the ledger,
   worth nothing), nothing is shown as struck before the round has really ended, and a Station AI whose laws were
   changed is not treated as an antagonist (2.5). With the shipped value none of that ever happens.
-- The round-end summary gets a section "Commendations this shift" listing filed merits (receiver, department, reason,
-  giver's job). Demerits are never listed publicly.
+- The round-end summary gets a section "Commendations this shift" listing filed merits (receiver, department, reason
+  with the amount, as in "Teamwork +3", and the giver's job). Demerits are never listed publicly.
 - Playtime and Goob's antagonist roll weighting are not touched: an antagonist round still counts toward hours.
 
 ### 1.5 Job gating
@@ -167,13 +222,16 @@ finished, every gated job is open.
 
 ### 1.6 Looking at the record
 
-- PDA app "Service Record" on every crew PDA given out at spawn, and the console command `merits` (works in the lobby,
-  as a ghost, as a borg). Both show the same thing for whoever is looking: **My record** (standing per department,
-  total, progress toward each gated job, the last 50 entries with date, department, +1/-1, reason, note, giver's name
-  and job, and state: pending, filed, struck, lapsed, voided) and, for authorities in a running round, **Issue**.
+- PDA app "Service Record" on every crew PDA given out at spawn, the **Service Record** button on the lobby screen
+  (owner decision, 2026-12-22; 11.2 item 17), and the console command `merits` (works in the lobby, as a ghost, as
+  a borg; the lobby button runs it). All show the same thing for whoever is looking: **My record** (standing per department,
+  total, progress toward each gated job, the last 50 entries with date, department, amount, reason, note, giver's name
+  and job, and state: pending, filed, struck, lapsed, voided; when the player has a department this round, a first
+  line says which department their entries count toward and, if they were moved, where from) and, for authorities
+  in a running round, **Crew records** (1.2, 1.3).
   Everyone also has the tab **Command exam** (2.18); an audit inspector has the tab **Audit** (2.17).
-- A borrowed or stolen PDA shows the borrower's own record, never the PDA owner's. Nobody but the player and the
-  admins can see a player's history.
+- A borrowed or stolen PDA shows the borrower's own record, never the PDA owner's. Besides the player and the
+  admins, only an authority who may record for the player can read their record, and only the part of 1.2.
 
 ### 1.7 Edge cases
 
@@ -186,7 +244,7 @@ finished, every gated job is open.
 | SSD or disconnected receiver | Allowed (this is what "Abandoned post" is for). The entry is written to the database at once; the chat line is skipped. |
 | Crew mind deleted (admin wipe, respawn) | Not in the list any more. |
 | Clones | Cloning keeps the same mind, so job, authority and record follow the clone. |
-| Disguises, stolen or edited ID cards | No effect in either direction: authority and target come from the mind's job. An in-round promotion at the ID console grants no authority. |
+| Disguises, stolen or edited ID cards | No effect on authority: it comes from the job the mind joined as. An in-round promotion at the ID console grants no authority. A job preset of another department written to the card a character spawned with does move that character's department for the rest of the round (1.2). |
 | Mind swap | Authority follows the mind into the new body: a head whose mind was swapped into another body keeps issuing from there, and whoever now sits in the head's old body gains nothing. |
 | Admin or other player controlling a body temporarily | A mind that is visiting another entity cannot issue. |
 | Head turned into a cyborg, or brain in a man-machine interface | Nothing removes the job from the mind (the only code that removes a job role is an admin command, `Content.Server/Roles/RemoveRoleCommand.cs:48`), so the feature checks the body: a mind whose job is an ordinary crew job and whose body is a cyborg chassis or a borg brain neither issues nor receives. A bare organic brain outside a body was not checked by reading; the play test covers it. |
@@ -194,7 +252,7 @@ finished, every gated job is open.
 | Antagonist rounds | Everything counts (1.4, D7). |
 | Round ends, server restarts without a round end, crash | Round end files. A forced restart files during cleanup. After a crash the leftover entries are filed at the next round start; until then they count for nothing. (Only if `antag_rule` is ever switched on: the antagonist rule is applied in all three cases, after a crash through a mark written to the database, invisibly to players, the moment a party to a pending entry became an antagonist.) |
 | An admin shows the round-end scoreboard mid-round | Nothing is filed or struck and nothing is added to that scoreboard. |
-| Receiver has no stored player row (guest without a fixed id) | The entry cannot be stored; the giver is told and the budget is returned. |
+| Receiver has no stored player row (guest without a fixed id) | The entry cannot be stored; the giver is told and the points are given back. |
 | Several game servers on one database | Supported: a server only ever resolves leftover entries of its own earlier rounds, and pending entries never count anywhere. |
 | Admin as giver | Admins use `merits_grant`, which is not limited and is logged. |
 
@@ -231,7 +289,8 @@ C# - `Content.Goobstation.Shared/_GraveShift/Merits/` (namespace `Content.Goobst
 | File | Contents |
 |---|---|
 | `MeritCVars.cs` | `[CVarDefs] MeritCVars` (2.4) |
-| `MeritRulesPrototype.cs` | `MeritRulesPrototype`, `MeritBudget`, `MeritJobGate` (2.5) |
+| `MeritRulesPrototype.cs` | `MeritRulesPrototype`, `MeritJobGate` (2.5) |
+| `MeritAssignEvents.cs` | `IdCardJobWrittenEvent`, raised by the ID card console (2.6, 2.9.2) |
 | `MeritEvents.cs` | Net events and their data records, `MeritEntryKind`, `MeritEntryStatus`, `MeritJobLockQueryEvent`, `MeritOpenRecordActionEvent` (2.6) |
 | `MeritMath.cs` | Pure static helpers shared by both sides (2.7) |
 
@@ -240,16 +299,19 @@ C# - `Content.Goobstation.Server/_GraveShift/Merits/` (namespace `Content.Goobst
 | File | Contents |
 |---|---|
 | `MeritManager.cs` | IoC manager: per-user cache, database calls (2.8) |
-| `MeritSystem.cs` | Round rules: roster, issue, budgets, antagonist latch, filing, notices, state pushes, PDA install, AI action (2.9) |
+| `MeritSystem.cs` | Round rules: roster, issue, per-person limits, antagonist latch, filing, notices, state pushes, PDA install, AI action (2.9) |
+| `MeritSystem.Viewing.cs` | Opening another crew member's record (2.9.1) |
+| `MeritSystem.Reassignment.cs` | Department per mind: ID card console hook and the Assign control (2.9.2) |
+| `MeritSystem.Watch.cs` | Admin alerts and the running round's numbers (2.9.3) |
 | `MeritGateSystem.cs` | The three job-gate subscriptions (2.10) |
-| `MeritCommands.cs` | `merits_show`, `merits_grant`, `merits_void`, `merits_stats` (2.12) |
+| `MeritCommands.cs` | `merits_show`, `merits_grant`, `merits_void`, `merits_stats`, `merits_given`, `merits_pairs` (2.12) |
 
 C# - `Content.Goobstation.Client/_GraveShift/Merits/` (namespace `Content.Goobstation.Client._GraveShift.Merits`):
 
 | File | Contents |
 |---|---|
 | `MeritClientSystem.cs` | Cached state, requests, lock query answer, window toggle (2.11) |
-| `MeritRecordControl.xaml` + `.xaml.cs` | The two-tab control |
+| `MeritRecordControl.xaml` + `.xaml.cs` | The control with its tabs: My record, Command exam, Audit, Crew records (2.11) |
 | `MeritRecordWindow.cs` | `DefaultWindow` hosting the control |
 | `MeritRecordUi.cs` | `UIFragment` for the PDA hosting the control |
 | `MeritsCommand.cs` | Client console command `merits` |
@@ -295,9 +357,11 @@ none (the existing ones do not).
 | `Content.Client/Players/PlayTimeTracking/JobRequirementsManager.cs`, method `IsAllowed(JobPrototype job, ...)`, between the `CheckRoleRequirements` block (lines 153-155) and `return true;` (line 157) | Add: `// GraveShift - merits gate` / `var meritLock = new MeritJobLockQueryEvent(job.ID);` / `_entManager.EventBus.RaiseEvent(EventSource.Local, ref meritLock);` / `if (meritLock.Reason != null) { reason = meritLock.Reason; return false; }` plus `using Content.Goobstation.Shared._GraveShift.Merits;` | Lock reason in lobby and late-join. `Content.Client` already references `Content.Goobstation.Shared` (`Content.Client/Content.Client.csproj:23`); the by-ref broadcast overload is `RaiseEvent<T>(EventSource, ref T)` (`RobustToolbox/Robust.Shared/GameObjects/EntityEventBus.Broadcast.cs:70`). Hours are checked first, so a new player still sees the hours reason. |
 | Same file, after the `Updated` event (line 36) | Add `public void NotifyUpdated() => Updated?.Invoke(); // GraveShift - lets the merits client refresh job lists` | `Updated` is what the late-join menu and lobby rebuild on (map: `LateJoinGui.cs:67`, `LobbyUIController.cs:70`); an event can only be invoked from inside its class |
 | `Content.Shared.Database/LogType.cs`, after `Paint = 10006, // Goobstation` (line 525) | Add `/// <summary>Merits and demerits issued, filed, struck, granted or voided.</summary>` / `GraveShiftMerits = 20001, // GraveShift` | Own admin-log type. 20001 opens a GraveShift range clear of Goob's 10001-10006. Values are never reused (file line 5). |
+| `Content.Client/Lobby/UI/LobbyGui.xaml`, inside `HeaderContainer`, between the `ServerName` label and `LinksButton` | Add a comment line `<!-- GraveShift: opens the Service Record ... -->` and `<cc:CommandButton Name="ServiceRecordButton" Access="Public" Command="merits" Text="{Loc 'merits-lobby-button'}" ToolTip="{Loc 'merits-lobby-button-tooltip'}" StyleClasses="HullPlate" />` | Lobby button for the Service Record (owner decision, 9.1 item 20; 11.2 item 17). It runs the `merits` console command, so there is no second code path and no code-behind. |
 | `Resources/Prototypes/Guidebook/command.yml`, `children:` of `Command` (today one child, `StationGoals`) | Add `  - ServiceRecord # GraveShift` | Registers the page |
 | `Resources/Prototypes/GameRules/events.yml`, `BasicCalmEventsTable`, after the station-goal selector (lines 39-40) | Add `    - !type:NestedSelector # GraveShift - department audit` / `      tableId: MeritAuditEventsTable` | Module B (2.17): lets the event schedulers pick the audit |
 | `Resources/Prototypes/GameRules/roundstart.yml`, the table that already nests `StationGoalEventsTable` (lines 504-505) | The same two lines | Module B: the same for the dynamic preset. As for the station goal, never the table inside `DynamicRule` (`Resources/Prototypes/_GraveShift/GameRules/station_goals.yml:3-6`) |
+| `Content.Server/Access/Systems/IdCardConsoleSystem.cs`, method `TryWriteToTargetId` (added 2026-12-22, 11.3) | Two blocks marked `GraveShift`: before the job is looked up, remember the job the card stood for (the station record's job, else the job stored on the card, else none); after the job is written to the record or the card and before the access checks, raise `IdCardJobWrittenEvent(card, previousJob, newJob, actor)` | The service record follows a job change made at the console (2.9.2). The console knows nothing about merits; the access checks can return although the job is already written, hence the position |
 | `Content.Server.Database/Migrations/Sqlite/SqliteServerDbContextModelSnapshot.cs` and `.../Postgres/PostgresServerDbContextModelSnapshot.cs` | Two inserted blocks each (2.3) | Written by the migration tool |
 
 No official job YAML, no PDA YAML, no silicon YAML and no map file is edited. "Merits only" (D1) needs no edit to
@@ -363,7 +427,7 @@ synchronously (`Content.Server/Database/ServerDbManager.cs:1339-1375`; on a real
 | Method | Does |
 |---|---|
 | `Task<List<MeritEntry>> GetMeritEntriesAsync(NetUserId receiver, CancellationToken cancel)` | All rows received by the user, newest first |
-| `Task<List<MeritEntry>> GetMeritEntriesGivenAsync(NetUserId giver, DateTime since, CancellationToken cancel)` | Rows the user gave since a time (for the 7-day pair limits) |
+| `Task<List<MeritEntry>> GetMeritEntriesGivenAsync(NetUserId giver, DateTime since, CancellationToken cancel)` | Rows the user gave since a time (for the admin watch window: the pair alert and the pair count in the log line; no limit reads it) |
 | `Task<MeritEntry?> GetMeritEntryAsync(int id)` | One row (admin) |
 | `Task<int?> AddMeritEntryAsync(MeritEntry entry)` | First `await db.DbContext.Player.AnyAsync(p => p.UserId == entry.ReceiverUserId)`; when false return `null` without touching the table. Otherwise `Add`, `SaveChangesAsync`, return the new id. A `try/catch (DbUpdateException)` around the save returns `null` as a last resort only; the normal "no player row" path never reaches it. |
 | `Task SettleMeritEntriesAsync(int roundId, IReadOnlyCollection<int> struckIds)` | Open rows of the round: ids in the list become Struck, the rest Filed (two `ExecuteUpdateAsync` calls, struck first) |
@@ -487,10 +551,16 @@ are `CVar.SERVER | CVar.REPLICATED` like `game.role_whitelist` (map: `CCVars.Gam
 | `graveshift.merits.antag_rule` | `"none"` (D7) | server | `none`, `receiver`, `both`: whose antagonist round strikes an entry. `none` = everything counts |
 | `graveshift.merits.min_crew` | `5` | server | Living connected crew needed to issue |
 | `graveshift.merits.min_round_minutes` | `10` | server | Round age, and receiver's time since joining, needed to issue |
-| `graveshift.merits.receiver_round_cap` | `3` | server | Most merits, and most demerits, one receiver can get in a round |
-| `graveshift.merits.pair_window_days` | `7` | server | Window of the pair limits |
-| `graveshift.merits.pair_window_merits` | `2` | server | Most merits one giver may give one account inside the window |
-| `graveshift.merits.pair_window_demerits` | `1` | server | Most demerits one giver may give one account inside the window (0 = no limit) |
+| `graveshift.merits.per_receiver_merits` | `3` | server | Most merit points one giver account may record for one receiver account in a round. Read as 0 to 10; 0 = nobody can record merits |
+| `graveshift.merits.per_receiver_demerits` | `3` | server | The same for demerit points |
+| `graveshift.merits.watch_window_days` | `7` | server | How far back a connected giver's own entries are kept in memory, for the pair alert and `merits_given`. Limits nothing |
+| `graveshift.merits.watch_pair_merits` | `9` | server | Admin alert: one giver has given one account this many merit points inside the window (0 = off) |
+| `graveshift.merits.watch_round_demerits` | `9` | server | Admin alert: one giver's demerit points this round reach this (0 = off) |
+| `graveshift.merits.watch_receiver_merits` | `9` | server | Admin alert: one account's merit points this round, from all givers, reach this (0 = off) |
+| `graveshift.merits.watch_round_moves` | `6` | server | Admin alert: one player has moved people between departments this many times this round (0 = off) |
+| `graveshift.merits.hard_floor` | `false` | server | Question Q2 (11.3), answered 2026-12-22: the floor is display only, so this stays off. When true, a demerit that would take the receiver's sum in that department below the floor is refused |
+| `graveshift.merits.console_demotes` | `true` | server | Question Q3, answered 2026-12-22 (11.5; it was `false` until then): a head whose own spawn card is rewritten to another job at the ID card console loses authority (recording, opening records, assigning) until it is written back to the job they joined as. When false, authority follows the joined job whatever the card says |
+| `graveshift.merits.moved_in_wait` | `false` | server | Question Q6, answered 2026-12-22 (11.5; it was `true` until then): no wait. When true, a department head waits `min_round_minutes` before recording for someone moved into their department |
 | `graveshift.merits.reciprocal_hours` | `72` | server | A merit is refused if the receiver gave the giver one this recently (0 = off) |
 | `graveshift.merits.demerit_lapse_days` | `30` | server | Demerits older than this stop counting (0 = never lapse) |
 | `graveshift.merits.standing_floor` | `-3` | server | Lowest value one department's standing can read |
@@ -505,9 +575,14 @@ are `CVar.SERVER | CVar.REPLICATED` like `game.role_whitelist` (map: `CCVars.Gam
 | `graveshift.merits.audit_min_minutes` | `15` | server | Module B: time on station before the inspector may commend or reprimand |
 
 The defaults in code are the owner's answers, so a server with no merit lines in its config runs as decided:
-`gate` true (D2), `replace_hours` true (D1), `antag_rule` `none` (D7), `min_crew` 5 (D5), the D4 numbers
-(`receiver_round_cap` 3, `pair_window_days` 7, `pair_window_merits` 2, `pair_window_demerits` 1), and both extras on
-(D8). Why `gate` can be true in code without changing how the integration test pool and `JobTest` behave: a test
+`gate` true (D2), `replace_hours` true (D1), `antag_rule` `none` (D7), `min_crew` 5 (D5), the limits that
+replaced D4 and D6 (`per_receiver_merits` 3, `per_receiver_demerits` 3), and both extras on (D8). The four settings
+of D4 (`receiver_round_cap`, `pair_window_days`, `pair_window_merits`, `pair_window_demerits`) were **deleted**,
+not switched off. A server config file that still names one is harmless as far as the engine's code reads: an
+unknown name is stored as an unregistered value that nothing reads
+(`RobustToolbox/Robust.Shared/Configuration/ConfigurationManager.cs`). That was read, not tried on a running
+server. The two limits are read when an entry is recorded, so a change mid-round applies at once, and a change
+re-sends state to everyone; wherever "left" is shown it is `max(0, limit - given)`. Why `gate` can be true in code without changing how the integration test pool and `JobTest` behave: a test
 server's database is empty, so fewer than `gate_min_qualified` accounts qualify for every gate and the safety valve
 holds all of them open (2.10); before the first count has finished everything is open as well. Tests that want a
 real lock switch the valve off in their body (5.4). The floor is applied on the server only; clients receive
@@ -524,9 +599,7 @@ public sealed partial class MeritRulesPrototype : IPrototype
     [DataField(required: true)] public List<ProtoId<DepartmentPrototype>> Departments = new();
     [DataField] public Dictionary<ProtoId<JobPrototype>, List<ProtoId<DepartmentPrototype>>> Heads = new();
     [DataField] public List<ProtoId<JobPrototype>> StationWide = new();
-    [DataField] public MeritBudget HeadBudget = new();
-    [DataField] public MeritBudget StationWideBudget = new();
-    [DataField] public Dictionary<ProtoId<JobPrototype>, MeritBudget> BudgetOverrides = new();
+    [DataField] public List<ProtoId<JobPrototype>> Assigners = new();   // who gets the Assign department control
     [DataField] public List<MeritJobGate> Gates = new();
     [DataField] public List<string> MeritReasons = new();
     [DataField] public List<string> DemeritReasons = new();
@@ -534,7 +607,6 @@ public sealed partial class MeritRulesPrototype : IPrototype
     [DataField] public List<EntProtoId> IgnoredAntagRoles = new();   // mind role prototypes the antagonist latch skips
     [DataField] public List<ProtoId<DepartmentPrototype>> AuditDepartments = new();   // module B (2.17)
 }
-[DataDefinition] public sealed partial class MeritBudget { [DataField] public int Merits; [DataField] public int Demerits; }
 [DataDefinition] public sealed partial class MeritJobGate
 {
     [DataField(required: true)] public ProtoId<JobPrototype> Job;
@@ -564,11 +636,10 @@ server-only `achievement` kind, `Content.Goobstation.Client/Entry/EntryPoint.cs:
     Quartermaster: [ Cargo ]
     HeadOfPersonnel: [ Service, Civilian ]
   stationWide: [ Captain, HeadOfPersonnel, StationAi ]
-  headBudget: { merits: 3, demerits: 2 }
-  stationWideBudget: { merits: 4, demerits: 2 }
-  budgetOverrides:
-    StationAi: { merits: 1, demerits: 1 }
+  # Who gets the Assign department control. Department heads never do.
+  assigners: [ Captain, HeadOfPersonnel, StationAi ]
   gates:
+  # Question Q1, answered by the owner on 2026-12-22: the thresholds stay 3 / 5 / 8 / 12.
   # Command (owner decision D3: 5 / 8 / 12), each also needs the command exam (D8)
   - { job: ChiefEngineer, department: Engineering, standing: 5, exam: true }
   - { job: ChiefMedicalOfficer, department: Medical, standing: 5, exam: true }
@@ -609,8 +680,13 @@ strike everything the AI recorded that round.
 
 `auditDepartments` leaves out Civilian on purpose: Passengers and Visitors are not a department anyone runs.
 
-A job in `stationWide` uses the station-wide scope and budget even if it is also a key of `heads` (Head of
-Personnel). A job that is a key of `heads` or listed in `stationWide` can receive only from a station-wide giver.
+A job in `stationWide` uses the station-wide scope even if it is also a key of `heads` (Head of Personnel). A job
+that is a key of `heads` or listed in `stationWide` can receive only from a station-wide giver, and is never moved
+to another department (1.2).
+
+The prototype has no budgets any more (`MeritBudget`, `headBudget`, `stationWideBudget` and `budgetOverrides` were
+deleted on 2026-12-22, 11.3): how many points a giver may record is the two settings of 2.4. `assigners` is kept
+apart from `stationWide` so that the two lists can differ later.
 
 ### 2.6 Events and data (`MeritEvents.cs`)
 
@@ -626,20 +702,51 @@ public sealed record MeritEntryData(int Id, string Department, int Amount, Merit
     int RoundId, DateTime IssuedAt);
 
 [Serializable, NetSerializable]
-public sealed record MeritRosterEntry(int Token, string Name, string JobId, string Department);
+public sealed record MeritRosterEntry(int Token, string Name, string JobId, string Department,
+    string? MovedFrom,                       // home department when the person is assigned elsewhere, else null
+    int MeritsGiven, int DemeritsGiven);     // by this viewer's account, this round
 
 [Serializable, NetSerializable]
-public sealed record MeritAuthorityData(bool StationWide, List<string> Departments, int MeritsLeft,
-    int DemeritsLeft, List<MeritRosterEntry> Roster);
+public sealed record MeritAuthorityData(bool StationWide, List<string> Departments,
+    int MeritLimit, int DemeritLimit,        // the two settings, clamped to 0..10
+    bool CanAssign,                          // the job is in rules.Assigners and the viewer is a fit giver
+    List<MeritRosterEntry> Roster);
 
 [Serializable, NetSerializable] public sealed class MeritStateRequestEvent : EntityEventArgs;           // client -> server
 
 [Serializable, NetSerializable]                                                                        // server -> owner
 public sealed class MeritStateEvent(Dictionary<string, int> standing, List<MeritEntryData> history,
-    MeritAuthorityData? authority, List<string> waivedGates) : EntityEventArgs { /* four readonly fields */ }
+    MeritAuthorityData? authority, List<string> waivedGates, MeritExamData exam, MeritAuditData? audit = null,
+    string? department = null, string? movedFrom = null) : EntityEventArgs { /* readonly fields */ }
+// department: where the player's own entries go now (null in the lobby or without a tracked job);
+// movedFrom: their home department when they are assigned elsewhere.
 
 [Serializable, NetSerializable]                                                                        // client -> server
-public sealed class MeritIssueRequestEvent(int token, bool demerit, string reasonId, string? note) : EntityEventArgs { ... }
+public sealed class MeritIssueRequestEvent(int token, bool demerit, string reasonId, string? note, int count = 1)
+    : EntityEventArgs { ... }
+
+// Opening another person's record (2.9.1)
+[Serializable, NetSerializable] public sealed class MeritViewRequestEvent(int token) : EntityEventArgs { ... }   // client -> server
+public enum MeritViewStatus : byte { Ok, Refused, Busy, Unavailable }
+[Serializable, NetSerializable]
+public sealed record MeritViewData(string Name, string JobId, string Department, string? MovedFrom,
+    bool Full,                               // station-wide viewer: every department is in Standing
+    Dictionary<string, int> Standing,        // floor applied; only the departments this viewer may see
+    bool ExamPassed,
+    List<MeritEntryData> History,            // filtered, then cut to 50, newest first; every Id is 0
+    int MeritsGiven, int DemeritsGiven);     // by this viewer's account, this round
+[Serializable, NetSerializable]                                                                        // server -> asker only
+public sealed class MeritViewResultEvent(int token, MeritViewStatus status, MeritViewData? data) : EntityEventArgs { ... }
+
+// Reassignment (2.9.2)
+[Serializable, NetSerializable]                                                                        // client -> server
+public sealed class MeritAssignRequestEvent(int token, string? department) : EntityEventArgs { ... }   // null = back home
+[Serializable, NetSerializable]                                                                        // server -> assigner
+public sealed class MeritAssignResultEvent(bool success, string message) : EntityEventArgs { ... }
+
+// MeritAssignEvents.cs, raised by the ID card console (2.2, 2.9.2)
+[ByRefEvent] public readonly record struct IdCardJobWrittenEvent(
+    EntityUid Card, ProtoId<JobPrototype>? PreviousJob, ProtoId<JobPrototype> NewJob, EntityUid Actor);
 
 [Serializable, NetSerializable]                                                                        // server -> giver
 public sealed class MeritIssueResultEvent(bool success, string message) : EntityEventArgs { ... }
@@ -652,8 +759,8 @@ public sealed class MeritIssueResultEvent(bool success, string message) : Entity
 public sealed partial class MeritOpenRecordActionEvent : InstantActionEvent;                            // action button
 ```
 
-`Token` is an opaque number the server hands out per mind per round (a counter), so account ids of other players are
-never sent. `history` is at most 50 entries, newest first; `standing` has one key per tracked department, floor
+`Token` is an opaque number the server hands out per mind (a counter that is not reset between rounds, so a token
+of an old round never names anyone in a later one), so account ids of other players are never sent. `history` is at most 50 entries, newest first; `standing` has one key per tracked department, floor
 already applied. `waivedGates` lists the job ids whose gate the safety valve currently holds open (2.10).
 `MeritIssueResultEvent.message` is already localised by the server.
 
@@ -695,7 +802,7 @@ State: `Dictionary<NetUserId, PlayerMerits> _players`, where `PlayerMerits` hold
 | `PostInject` | sawmill `merits`; `_userDb.AddOnLoadPlayer(Load)`, `AddOnFinishLoad(FinishLoad)`, `AddOnPlayerDisconnect(Drop)` (`Content.Server/Database/UserDbDataManager.cs:132-145`); then `ApplyHoursOverrideDefault()` |
 | `ApplyHoursOverrideDefault()` | Owner decision D1. If `_cfg.GetCVar(MeritCVars.ReplaceHours)` and `_cfg.GetCVar(CCVars.GameRoleTimerOverride) == ""`: `_cfg.OverrideDefault(CCVars.GameRoleTimerOverride, MeritMath.HoursOverrideId)` (`RobustToolbox/Robust.Shared/Configuration/ConfigurationManager.cs:662-689`: it replaces the default only, so a value set in the server's config file, even an empty one, still wins, and it fires the value-changed callbacks when the effective value changes). Nothing else. See 3.1 for why this is the place. |
 | `bool HasPassedExam(NetUserId)`, `DateTime? LastExamFail(NetUserId)` | Module C, from the cached `Received` rows: a row of kind Exam with status Filed and `ReasonId` `ExamPassed`; the newest `IssuedAt` among rows of kind Exam, status Filed, `ReasonId` `ExamFailed`. False / null when not loaded. |
-| `Load(session, cancel)` | `GetMeritEntriesAsync` and `GetMeritEntriesGivenAsync(since = UtcNow - pair_window_days)`; `cancel.ThrowIfCancellationRequested()`; store. Empty results are normal. It must not throw for any data reason: an exception in a load callback disconnects the player (map: `UserDbDataManager.cs:93-103`). |
+| `Load(session, cancel)` | `GetMeritEntriesAsync` and `GetMeritEntriesGivenAsync(since = UtcNow - watch_window_days)`; `cancel.ThrowIfCancellationRequested()`; store. Empty results are normal. It must not throw for any data reason: an exception in a load callback disconnects the player (map: `UserDbDataManager.cs:93-103`). |
 | `FinishLoad(session)` | `PlayerLoaded?.Invoke(session)` |
 | `Drop(session)` | Remove from `_players`. Nothing to flush: every write went to the database when it happened. |
 | `event Action<ICommonSession>? PlayerLoaded` | The system pushes the first state on it |
@@ -723,17 +830,31 @@ main thread" as an assumption to confirm at the first build (Risk 4).
 `CartridgeLoaderSystem`, `SharedActionsSystem`, `IGameTiming`, `MeritGateSystem`.
 
 "Account" below always means `mind.UserId ?? mind.OriginalOwnerUserId` (`Content.Shared/Mind/MindComponent.cs:38, 45`):
-the player who owns or first owned the mind. Budgets, caps, pair limits and the antagonist latch are all keyed by
-account.
+the player who owns or first owned the mind. The per-person limits, the alerts and the antagonist latch are all
+keyed by account.
+
+The class is `partial` and lives in four files: `MeritSystem.cs` (this section), `MeritSystem.Viewing.cs` (2.9.1),
+`MeritSystem.Reassignment.cs` (2.9.2) and `MeritSystem.Watch.cs` (2.9.3). The text below was rewritten on
+2026-12-22 where the limits, viewing and reassignment changed it (11.3).
 
 Round state (all cleared on `RoundRestartCleanupEvent`):
 
-- `Dictionary<NetUserId, GiverRound> _givers` (`MeritsUsed`, `DemeritsUsed`, `HashSet<NetUserId> Targets`)
-- `Dictionary<NetUserId, (int Merits, int Demerits)> _receivedThisRound`
+- `Dictionary<(NetUserId Giver, NetUserId Receiver), (int Merits, int Demerits)> _pairRound`: the points a giver
+  account has recorded for a receiver account this round. This is the limit.
+- `_givenThisRound` per giver account (merit points, demerit points, the set of receivers): alerts and
+  `merits_stats` only.
+- `Dictionary<NetUserId, (int Merits, int Demerits)> _receivedThisRound`: no longer a cap; it feeds one alert and
+  `merits_stats`.
+- `_alerted`: the alerts already raised this round, so that each is raised once (2.9.3).
+- Viewing: `_viewsThisRound`, `_lastViewRequest`, `_viewInFlight` (2.9.1).
+- Reassignment: `_assigned` (mind to assignment), `_cardToMind` (the ID card a mind spawned with), `_movesOf`,
+  `_movesBy`, `_lastAssignRequest`, `_demoted`, `_movesThisRound` (2.9.2).
 - `HashSet<NetUserId> _antagThisRound`
 - `Dictionary<NetUserId, TimeSpan> _joinedAt`
+- `Dictionary<EntityUid, TimeSpan> _mindJoinedAt` (the same moment by mind; only the audit reads it, 2.17.4)
 - `List<MeritEntry> _roundEntries` (everything issued this round, with database ids)
-- `Dictionary<int, EntityUid> _tokenToMind`, `Dictionary<EntityUid, int> _mindToToken`, `int _nextToken`
+- `Dictionary<int, EntityUid> _tokenToMind`, `Dictionary<EntityUid, int> _mindToToken` (both cleared), and
+  `int _nextToken`, which is **not** reset: a token of an old round never names anyone in a later round.
 - `int _settledRound` (the id of the round whose entries have been settled, 0 when none; exposed as the public
   read-only property `SettledRound` for tests)
 
@@ -747,27 +868,38 @@ Subscriptions:
 | Event | Handler |
 |---|---|
 | `MeritStateRequestEvent` (network) | `SendState(args.SenderSession)` |
-| `MeritIssueRequestEvent` (network) | Resolve the token to a mind, call `TryIssue`, answer with `MeritIssueResultEvent` |
-| `PlayerSpawnCompleteEvent` (`Content.Shared/GameTicking/PlayerSpawnCompleteEvent.cs:16-24`: `Mob`, `Player`, `JobId`) | Record `_joinedAt[user] = RoundDuration()`. If enabled: install the PDA app (below); if `JobId` is in `rules.ActionJobs`, `AddAction(ev.Mob, OpenRecordAction)` (overloads at `Content.Shared/Actions/SharedActionsSystem.cs:770-818`). Then `SendState(ev.Player)`. |
+| `MeritIssueRequestEvent` (network) | Resolve the token to a mind, call `TryIssue` with the request's `Count`, answer with `MeritIssueResultEvent` |
+| `MeritViewRequestEvent` (network) | `HandleView(session, token)` (2.9.1) |
+| `MeritAssignRequestEvent` (network) | `HandleAssign(session, token, department)` (2.9.2) |
+| `IdCardJobWrittenEvent` (by-ref, broadcast; raised by the ID card console, 2.2) | `OnIdJobWritten` (2.9.2) |
+| `PlayerSpawnCompleteEvent` (`Content.Shared/GameTicking/PlayerSpawnCompleteEvent.cs:16-24`: `Mob`, `Player`, `JobId`) | Record `_joinedAt[user] = RoundDuration()` and, for the session's mind, `_mindJoinedAt[mind]` the same. Remember the ID card the character spawned with (`RememberSpawnCard`, 2.9.2). If enabled: install the PDA app (below); if `JobId` is in `rules.ActionJobs`, `AddAction(ev.Mob, OpenRecordAction)` (overloads at `Content.Shared/Actions/SharedActionsSystem.cs:770-818`). Then `SendState(ev.Player)`. |
 | `RoleAddedEvent` (broadcast; raised with `broadcast: true`, `Content.Shared/Roles/SharedRoleSystem.cs:176-177`) | If `HasCountedAntagRole(ev.MindId, ev.Mind)` (below) add the mind's account to `_antagThisRound`, then `FlagEntriesOf(account)` (below). Latching is needed because a removed antagonist role is forgotten (`SharedRoleSystem.cs:393-412`). |
 | `RoundStartingEvent` (`Id`, `Content.Shared/GameTicking/Events/RoundStartingEvent.cs:15`; raised at `Content.Server/GameTicking/ServerGameTicker.RoundFlow.cs:394-395`) | Start `RoundStartHousekeeping(ev.Id)` (not awaited): `await _manager.FileStale(id)`; `await _gate.Recount()`; then `SendState` to every loaded session if either changed anything. |
 | `RoundEndTextAppendEvent` (by-ref; raised inside `ShowRoundEndScoreboard`, `ServerGameTicker.RoundFlow.cs:486-496`) | **Return at once unless `_ticker.RunLevel == GameRunLevel.PostRound`.** The real round end sets PostRound before it shows the scoreboard (`:465-469`); the admin command `throwscoreboard` calls `ShowRoundEndScoreboard()` directly with no run-level change (`Content.Server/Administration/Commands/ThrowScoreboardCommand.cs:27`), and must neither settle nor get the commendation section. Otherwise `Settle()`, then if `roundend_summary` add the heading and one line per filed merit of the round. |
 | `RoundRestartCleanupEvent` (`ServerGameTicker.RoundFlow.cs:733-734`, before entities are flushed) | `Settle()` (it does nothing when no open entry is left), then clear round state |
 | `MeritOpenRecordActionEvent` (broadcast: `SubscribeLocalEvent<MeritOpenRecordActionEvent>`) | The session of `args.Performer` gets `RaiseNetworkEvent(new MeritOpenWindowEvent(), session)`; `args.Handled = true`. The action system raises an instant action's event on the performer (or the action's container) **and always broadcasts it** (`SharedActionsSystem.cs:665-673`), so a broadcast subscription needs no component on the mob. |
 | `MeritManager.PlayerLoaded` (C# event, hooked in `Initialize`, unhooked in `Shutdown`) | `SendState(session)` inside `try/catch` that logs at Info. This runs inside the user-data load, where any exception disconnects the player (`Content.Server/Database/UserDbDataManager.cs:66-103`), and it can run before the session's content data exists: the load is started (`Content.Server/GameTicking/ServerGameTicker.Player.cs:48`) before the content data is assigned (`:52-57`), and in the test pool the load completes synchronously. |
-| `Subs.CVar` for every CVar in 2.4 | Cache the values |
+| `Subs.CVar` for every CVar in 2.4 | Cache the values. A change of `per_receiver_merits`, `per_receiver_demerits` or `console_demotes` re-sends state to everyone. |
 
 Public methods:
 
-- `bool TryGetAuthority(EntityUid mindId, out bool stationWide, out List<ProtoId<DepartmentPrototype>> departments, out MeritBudget budget)`:
+- `bool TryGetAuthority(EntityUid mindId, out bool stationWide, out List<ProtoId<DepartmentPrototype>> departments)`:
   job from `SharedJobSystem.MindTryGetJobId` (`Content.Shared/Roles/Jobs/SharedJobSystem.cs:253-266`); station-wide
-  if in `rules.StationWide`, else head if a key of `rules.Heads`; budget from `BudgetOverrides`, else the scope's.
+  if in `rules.StationWide`, else head if a key of `rules.Heads`. There is no budget. It is decided by the job the
+  mind joined as and is not changed by a move. (With `console_demotes` on, the default since 11.5, a mind whose own spawn
+  card was rewritten to another job has none.)
+- `bool IsFitGiver(EntityUid mindId, out MindComponent? mind, out NetUserId account)`: the mind has a `UserId`, owns
+  an existing body, is not visiting another entity, and that body is not a ghost, not dead and passes the body
+  rule. Recording, viewing and assigning all call it; the network handlers also require that the mind is the
+  sender's own (`session.GetMind()`) and that the account is the sender's.
 - `bool TryGetReceiver(EntityUid mindId, out NetUserId account, out ProtoId<DepartmentPrototype> department)`: the
   mind has an account (`UserId`, else `OriginalOwnerUserId`: a dead crew member who entered a ghost role has had
   `UserId` cleared on the crew mind, `Content.Server/Mind/MindSystem.cs:348-363`, but keeps the original owner,
   `:369`), a job, `SharedJobSystem.TryGetPrimaryDepartment` (`SharedJobSystem.cs:107-125`) returns a department
   listed in `rules.Departments`, and `PassesBodyRule` holds. Never `TryGetDepartment`, which returns `Command` for
-  some heads (map).
+  some heads (map). The **job's own** primary department must be tracked (so the Captain, silicons and Central
+  Command cannot be assigned into receiving); the department returned is the **current** one from
+  `TryGetMeritDepartment` (2.9.2). The roster, the scope check and the department of a new row follow it.
 - `bool PassesBodyRule(EntityUid mindId, MindComponent mind)`: true when the mind's job prototype has a `JobEntity`
   (`Content.Shared/Roles/JobPrototype.cs:103`; Station AI and cyborg jobs spawn as their own entity,
   `Resources/Prototypes/Roles/Jobs/Science/borg.yml:17, 34`), or when the mind owns no entity, or when the owned
@@ -799,48 +931,64 @@ Public methods:
   station-wide job) only when the giver is station-wide. Name = `MindComponent.CharacterName`
   (`MindComponent.cs:70`), else the job name. Sorted by department then name. Tokens are assigned on first sight.
   The roster is deliberately the full, true crew list (1.3). An account that has two crew minds in one round (an
-  admin respawn) appears once per character; caps and limits are per account.
-- `bool TryIssue(EntityUid giverMind, EntityUid receiverMind, bool demerit, string reasonId, string? note, out string message)`
-  (the network handler passes the sender's own mind; tests pass minds directly):
-  runs every check of 1.3 in this order: enabled; `RunLevel == InRound` and `RoundDuration() >= min_round_minutes`
-  (`Content.Shared/GameTicking/GameTicker.cs:60-62, 84-86`); the giver mind has a `UserId` (a giver must be the
-  player currently in that mind; no fallback here), an `OwnedEntity` that exists, is not visiting another entity
-  (`MindComponent.cs:64, 84`), that entity is not a ghost and not dead, and `PassesBodyRule`;
-  authority;
-  `TryGetReceiver` and scope; not self (account comparison); receiver's `_joinedAt` at least
-  `min_round_minutes` ago (a receiver with no recorded join time passes); `CountLivingCrew() >= min_crew`; `reasonId`
-  is in the list for the kind; note per `note_mode` (trim, drop control characters, cut to 200, `off` discards it,
-  `required` needs 10); budget; not already in `Targets`; receiver round cap; the pair window for the kind (rows in
-  `GetGivenRecent` to this account, of kind Award, not Voided, inside `pair_window_days`: for a merit those with
-  `Amount > 0` against `pair_window_merits`, for a demerit those with `Amount < 0` against `pair_window_demerits`,
-  0 = no limit); for merits the reciprocal rule (rows in the giver's own `Received` whose `GiverUserId` is the
-  receiver's account, of kind Award, `Amount > 0`, not Voided, inside the hours). Both counts take kind Award only,
-  because an audit verdict (2.17) also carries its inspector's account as the giver and must not use up or trip a
-  crew member's pair limits.
-  On pass: reserve budget, target and receiver counters; build the row (`Kind = Award`, `Amount = +1/-1`,
+  admin respawn) appears once per character; the limits are per account, so both lines show the same "given"
+  numbers. Each entry carries `MovedFrom` and what this viewer's account has given that account this round. The
+  roster is also the set of people whose record the viewer may open (2.9.1).
+- `bool TryIssue(EntityUid giverMind, EntityUid receiverMind, bool demerit, string reasonId, string? note, out string message, int count = 1)`
+  (the network handler passes the sender's own mind; tests pass minds directly). The checks, in this order:
+  1. enabled, rules loaded;
+  2. `RunLevel == InRound` and `RoundDuration() >= min_round_minutes`
+     (`Content.Shared/GameTicking/GameTicker.cs:60-62, 84-86`);
+  3. `IsFitGiver`;
+  4. authority (the joined job, less a demotion at the ID card console, 11.5);
+  5. `TryGetReceiver`; not the giver and not the giver's account;
+  6. in scope by the receiver's **current** department; a head or station-wide job only from a station-wide giver;
+  7. the receiver's `_joinedAt` at least `min_round_minutes` ago (no recorded join time passes);
+  8. for a department head (not station-wide): the receiver was not moved into the department less than
+     `min_round_minutes` ago (`merits-issue-fail-moved`; switch `moved_in_wait`, Q6: off as shipped, so this
+     check passes everyone unless a server switches it on);
+  9. `CountLivingCrew() >= min_crew`;
+  10. `reasonId` is in the list for the kind; note per `note_mode` (trim, drop control characters, cut to 200,
+      `off` discards it, `required` needs 10);
+  11. `count` is from 1 to the limit of the kind (`merits-issue-fail-amount`), and what the pair has in
+      `_pairRound` plus `count` does not exceed the limit (`merits-issue-fail-limit` with `given`, `limit`,
+      `left`). With `hard_floor` on (Q2) a demerit that would take a connected receiver's sum in that department
+      below the floor is refused (`merits-issue-fail-floor`);
+  12. merits only: the reciprocal rule (rows in the giver's own `Received` whose `GiverUserId` is the receiver's
+      account, of kind Award, `Amount > 0`, not Voided, inside the hours). It tests `Amount > 0`, so a row worth 3
+      blocks like a row worth 1.
+
+  The limit refusal carries numbers about the pair, so it stays after the scope check: a head never learns
+  numbers about a person outside their department (test `LimitRefusalComesAfterScope`).
+  On pass: add `count` to `_pairRound`, `_givenThisRound` and `_receivedThisRound`; build **one row**
+  (`Kind = Award`, `Amount = demerit ? -count : count`, `Department` = the current department,
   `RoundId = ticker.RoundId`, `IssuedAt = DateTime.UtcNow`, `ReceiverUserId` = the receiver's account, names and
-  giver job from the minds, `Status = Flagged` when `RuleStrikes(row)` already holds, else `Pending`);
-  start `FinishIssue` (not awaited) and return true with the confirmation text.
-- `async Task FinishIssue(...)`: `await _manager.AddEntry(row)`. On `null`: give the reservations back and send the
-  giver `merits-issue-fail-storage`. On success: add to `_roundEntries`; **if `_settledRound == row.RoundId`** (the
-  insert finished after the round was settled) settle this one row now:
-  `_ = _manager.SetStatus(row.Id, RuleStrikes(row) ? Struck : Filed)`, so no entry of a properly ended round is ever
-  left open. Then admin log
-  `_adminLog.Add(LogType.GraveShiftMerits, LogImpact.Low, $"{giver:player} issued a {kind} to {receiver} in {department}: {reasonId} / {note}")`
-  (call shape as `StationGoalCommand.cs:94-96`); private chat line to the receiver through
-  `IChatManager.DispatchServerMessage(session, text)` (`Content.Server/Chat/Managers/IChatManager.cs:22`) when
+  giver job from the minds, `Status = Flagged` when `RuleStrikes(row)` already holds, else `Pending`); start
+  `FinishIssue` (not awaited) and return true with `merits-issue-ok` (`given`, `limit`, `kind`). One row per entry
+  needs no schema change: `Amount` was always an integer and every reader sums it. An admin voids an entry whole.
+- `async Task FinishIssue(...)`: `await _manager.AddEntry(row)`. On `null`: give the points back to all three
+  counters (`ReleaseReservation`, floor 0) and send the giver `merits-issue-fail-storage`. Only a failed store
+  gives points back: an entry an admin voids later still uses its points for that round. On success: add to
+  `_roundEntries`; **if `_settledRound == row.RoundId`** (the insert finished after the round was settled) settle
+  this one row now, so no entry of a properly ended round is ever left open. Then the admin log line
+  (`LogType.GraveShiftMerits`, Low) with the amount and the pair's totals ("issued 3 merits to ... (pair this
+  round: 3 of 3; pair in 7 days: 6)"); the alerts of 2.9.3; the private chat line to the receiver
+  (`BuildNotice` passes `Math.Abs(row.Amount)`, the text is plural-aware) when
   `IPlayerManager.TryGetSessionById` finds them; `SendState` to both.
+- `RecordSystemEntry` (audit verdicts, 2.17) stays outside every counter and every alert.
 - `void Settle()`: works per entry, so it may be called any number of times. Takes every row of `_roundEntries` that
   is still Pending or Flagged; if there is none it only records `_settledRound = ticker.RoundId` and returns.
   `struck` = ids of those for which `RuleStrikes` holds, judged now from `_antagThisRound` (the Flagged mark is not
   consulted here; memory is authoritative while the server is up).
   `_ = _manager.Settle(roundId, struck)` (the manager changes the cached rows before it awaits, 2.8, so the next
-  line sends the new state); one admin-log line with counts; `SendState` to every loaded session. Sets
-  `_settledRound`.
+  line sends the new state); one admin-log line with counts ("N entries filed (+M merit points, -D demerit
+  points, G givers, R moves), S struck"); `SendState` to every loaded session. Sets `_settledRound`.
 - `void SendState(ICommonSession session)`: standing from the manager; history = first 50 cached rows mapped to
   `MeritEntryData` (Flagged is sent as Pending; notes passed through as plain text; the client escapes them);
   `waivedGates` from the gate system; authority = null unless enabled, in a running round and `TryGetAuthority`
-  passes for the session's own mind, else scope, remaining budget and `BuildRoster`. The mind is read with the
+  passes for the session's own mind, else scope, the two limits, `CanAssign` and `BuildRoster`; `Department` and
+  `MovedFrom` of the player's own mind (null when it cannot receive). `RefreshAuthorities()` sends state to every
+  authority session after a spawn or a move. The mind is read with the
   null-tolerant `session.GetMind()` (`Content.Shared/Players/PlayerDataExt.cs:28-30`); no mind means no authority.
   `RaiseNetworkEvent(state, session)`.
 - `Task AdminGrant(NetUserId user, ProtoId<DepartmentPrototype> department, int amount, string adminName, string? note)`,
@@ -853,6 +1001,113 @@ PDA install (in the spawn handler): `InventorySystem.TryGetSlotEntity(mob, "id",
 `CartridgeLoaderSystem.InstallProgram((pda, loader), RecordCartridge, deinstallable: false)`
 (`Content.Shared/CartridgeLoader/CartridgeLoaderSystem.Programs.cs:110-125`). It returns false when the PDA's disk is
 full (`UsedDiskSpace >= DiskSpace`, same lines); that is ignored silently, and the `merits` command remains.
+
+#### 2.9.1 Viewing another person's record (`MeritSystem.Viewing.cs`)
+
+Rule: whoever you may record an entry for, you may open; nobody else. The roster the server builds is that set, so
+there is no second permission table. Nothing from the client is trusted but the token.
+
+- `bool CanView(viewerMind, targetMind, out targetAccount, out department, out stationWide, out departments)`: the
+  feature is on; run level `InRound`; `IsFitGiver(viewerMind)`; `TryGetAuthority(viewerMind)`; the target exists;
+  `TryGetReceiver(targetMind)` (open question Q4: this one condition is why the Captain, the AI and cyborgs
+  cannot be opened); the target's account is not the viewer's; `InScope` with the target's current department. The
+  answer is the same for every reason it is false. `CanViewAs` adds the session checks for a network request.
+- `Task<MeritViewResultEvent?> HandleView(session, token)` (the body of the network handler; tests call it):
+  1. At most one request per 0.5 s of real time per player (`ViewInterval`) and one database read in flight; over
+     either the answer is `Busy`. A request is never dropped without an answer.
+  2. No mind, unknown token or `CanView` false: `Refused`, no data. An unknown token, a person outside the
+     department and a person who cannot receive are indistinguishable.
+  3. One record per account: if the account has more than one mind that can receive this round, only the newest
+     (`_mindJoinedAt`, else the higher entity id) is openable; an older character answers `Unavailable`. Two roster
+     lines must not open the same history, which would prove that two characters are one player.
+  4. Rows: a connected receiver's rows are in memory (`MeritManager.TryGetRows`, this round's pending rows
+     included). Otherwise one database read (`MeritManager.GetEntriesOffline`). Nothing of other people's rows is
+     cached.
+  5. Around the read the round id, the viewer's mind, the target mind and the target account are pinned. After it
+     all of these must still hold, the session must still be in that mind, the token must still name that mind,
+     and `CanView` must pass again with the same account; anything else is `Refused`. The in-flight mark is
+     cleared in a `finally`; nothing is sent to a session that has disconnected.
+  6. A database exception is logged at Info and answered `Unavailable`.
+  7. The answer goes to that session only. The view is counted in `_viewsThisRound` (for `merits_stats`); views
+     are not written to the admin log, and the person is not told.
+- `static List<MeritEntryData> ViewableRows(rows, stationWide, departments, nowUtc, lapseDays, max = 50)` is the
+  one place that decides what an authority reads (open question Q7). Order: drop hidden rows; for a head keep only
+  rows of a department they head; cut to 50. Filter first, cut last, so a head is never shown an empty history
+  because the newest 50 rows belong to another department.
+
+| Row | Owner sees | Authority sees |
+|---|---|---|
+| Pending, this round (Flagged is sent as Pending) | yes | yes |
+| Filed and counting | yes | yes |
+| Filed demerit that has lapsed | yes, marked | no |
+| Voided by an admin | yes, marked | no |
+| Struck (only if `antag_rule` is ever on) | yes, marked | no |
+| Command exam rows | yes | no; only `ExamPassed` |
+| Rows of a department the viewer does not head, pending ones included | n/a | no for a head; yes for Captain, HoP, AI |
+
+  Every row is sent with `Id` 0 (the id is a global running number). Administrative rows are sent without the
+  giver's name and without the note: they hold an admin's account name and free text. Standing is computed from
+  all rows and then reduced to the departments the viewer may see. The hidden rows are exactly the rows that do
+  not count, so what is shown adds up to the standing shown (unless the floor applies).
+- There is no unprompted push of a view. After the giver's own entry or a move the viewer gets `SendState`; the
+  client asks again by the rule of 2.11, through the full check.
+
+Cost: a connected person costs nothing. A disconnected person costs one read of their whole received history per
+view, at most two a second per authority. With one row per entry an account gains a handful of rows a round, so
+this is accepted; if the table grows, a "newest N plus sums" query is the follow-up.
+
+#### 2.9.2 Reassignment (`MeritSystem.Reassignment.cs`)
+
+- `bool TryGetMeritDepartment(mindId, out department, out home)`: the department a mind's entries are stored
+  under: the assignment in `_assigned`, else the primary department of its job (`home`). Used by `TryGetReceiver`,
+  `CountLivingCrewByDepartment` (a moved worker counts where they work, for the audit draw) and `DepartmentsOf`
+  (home **and** current: an inspector audits neither). `TryGetAuthority`, `AuditReceivers` and `MeritGateSystem`
+  are untouched: they go by the joined job and by the department column of stored rows.
+- `IsMovable(mindId)`: false for a mind that joined as an authority (the six heads, Captain, AI). One condition
+  for both paths (Q5: not asked, stays as built).
+- **ID card console.** `IdCardConsoleSystem.TryWriteToTargetId` raises `IdCardJobWrittenEvent(card, previousJob,
+  newJob, actor)` when it has written a job preset, before its access checks (which can return although the job is
+  already written). `RememberSpawnCard` stores at spawn which card stands for which mind: the entity in the `id`
+  slot, or the card inside the PDA there. `OnIdJobWritten`, in order: feature on and `InRound`; the card is a
+  known spawn card; `PreviousJob == null`: nobody moves, one Low log line (a card whose station record is gone
+  makes the console's window send its default job with every save, a rename included; the write stores the job on
+  the card, so a second, deliberate change works); `PreviousJob == NewJob`: nothing; the mind is an authority: one
+  Low log line, nothing else; the new job's primary department is not tracked or the mind cannot receive:
+  nothing; else `Assign`. (For a mind that joined as an authority the order is different since 11.6: the
+  authority branch, `OnAuthorityJobWritten`, comes before the two early returns, so that a write-back restores
+  and a hand-picked job demotes also when the card names no previous job.)
+- **Assign control.** `MeritAssignResultEvent HandleAssign(session, token, department)`: at most one request per
+  2 s per player (`merits-assign-fail-busy`); feature on and `InRound`; the sender's own mind is a fit giver whose
+  job is in `rules.Assigners`; the token resolves to a mind that can receive and is not the assigner's account;
+  the target is movable (`merits-assign-fail-head`); `department` is null (back home) or equals, by exact
+  comparison, one id of `rules.Departments` (the raw string is never used as a prototype id, logged or echoed);
+  it differs from the current one (`merits-assign-fail-same`). Every other refusal is `merits-assign-fail`. No
+  round-age rule and no crew minimum; a disconnected target can be assigned.
+- `Assign(mind, to, actor, console)`: sets, replaces or (for the home department) removes the assignment with the
+  round time; counts the move for the person and for the actor; Medium admin log line (who, whom, from, to, the
+  person's move count); the two move alerts of 2.9.3; a chat line to the moved person (`merits-assign-notice-app`
+  names the assigner, `merits-assign-notice-console` names nobody and says how to undo it); a chat line to every
+  connected, living authority who heads the old or the new department (`merits-assign-notice-head`, with a
+  by-clause on the app path; not sent to the assigner, who has the answer in the window); state to the moved
+  person and to every authority.
+- A move to the current department does nothing and tells nobody. A new job that is a head job moves the person to
+  that department as an ordinary member. An assignment is per mind and ends with the round.
+
+#### 2.9.3 Admin alerts and the running round (`MeritSystem.Watch.cs`)
+
+No removed limit came back. What admins get instead, each alert once per key per round, as a Medium admin log line
+and `IChatManager.SendAdminAlert`:
+
+- `watch_pair_merits`: one giver has given one account this many merit points inside `watch_window_days` (kind
+  Award, amount above 0, not voided; audit rows never count);
+- `watch_round_demerits`: one giver's demerit points this round;
+- `watch_receiver_merits`: one account's merit points this round, from all givers;
+- the third move of one person in a round, and `watch_round_moves` moves by one player.
+
+The first three default to 9, three full allowances, so the owner's own example (the best worker 3, the rest 1,
+plus the Captain's 3 for the same person) raises none. Admin logging is switched off in the test pool, so the
+system keeps test-visible copies: `RecentLog` (the last 200 lines it wrote), `AlertsThisRound` and the event
+`NoticeSentForTest`.
 
 ### 2.10 `MeritGateSystem` (server)
 
@@ -896,6 +1151,9 @@ The system only ever removes or blocks; it never re-adds a job another subscribe
 `MeritClientSystem : EntitySystem` (pattern `Content.Goobstation.Client/Achievements/AchievementsSystem.cs:5-30`):
 
 - `MeritStateEvent? State`, `event Action? StateUpdated`, `event Action<bool, string>? IssueResult`.
+- The one crew record an authority has open: `int? ViewToken`, `MeritViewData? Viewed`, `MeritViewStatus? ViewStatus`
+  (null while the first answer is awaited), `event Action? ViewUpdated`; `event Action<bool, string>? AssignResult`;
+  `event Action<int, MeritViewStatus>? ViewAnswered` (every answer as it arrives, for tests).
 - Dependencies: `JobRequirementsManager` (registered as itself, `Content.Client/IoC/ClientContentIoC.cs:62`),
   `IBaseClient`, `IConfigurationManager`, `IPrototypeManager`.
 - `Initialize`: subscribe the three server events and `MeritJobLockQueryEvent` (by-ref, broadcast); hook
@@ -911,16 +1169,66 @@ The system only ever removes or blocks; it never re-adds a job another subscribe
   `Reason = FormattedMessage.FromMarkupPermissive(text)`. The variables are exactly the ones the strings use
   (2.14); a variable the string names but the call does not pass is reported as a localisation error on the
   client.
-- `RequestState()`, `Issue(token, demerit, reasonId, note)`, `ToggleWindow()` (creates or closes
-  `MeritRecordWindow`; `MeritOpenWindowEvent` calls it).
+- `RequestState()`, `Issue(token, demerit, reasonId, note, count = 1)`, `ToggleWindow()` (creates or closes
+  `MeritRecordWindow`; `MeritOpenWindowEvent` calls it, which is how the Station AI's action button opens the same
+  window with everything below).
+- `ViewRecord(token)` makes a token the open record and sends `MeritViewRequestEvent`; asking for the record that
+  is already open fetches it again and leaves what is shown in place. `ClearView()` forgets it.
+  `Assign(token, department)` sends `MeritAssignRequestEvent` (null = back to their own department).
+  `RosterEntry(token)` and `IsAuthorityJob(jobId)` (a key of `heads` or listed in `stationWide`) are helpers for
+  the window.
+- On `MeritViewResultEvent`: an answer whose token is not `ViewToken` is dropped. `Busy`: what is on screen stays
+  and the request is sent again 0.6 s later (`ViewRetryDelay`, from `Update`; the system sets
+  `UpdatesOutsidePrediction`). `Ok`: `Viewed` is the data. `Refused` or `Unavailable`: `Viewed` is null and the
+  status says which.
+- **The held record is cleared** when its token is no longer on the roster of a new state (the person was moved
+  out of reach, or the player is no authority any more, which includes the end of the round), on
+  `RoundRestartCleanupEvent`, when the client leaves the game, and when the window lets go of the name.
+- **Re-ask rule** (`SyncView`, on every state): if a record is open and its roster entry's `Department`,
+  `MeritsGiven` or `DemeritsGiven` differ from the held data, the record is requested again. This covers the
+  giver's own new entry and a move without any server push. Entries by other givers show when the name is picked
+  again.
 
-`MeritRecordControl`: tab **My record** (a row per department with standing, a row per gate "Chief Engineer: 2 / 5",
-for exam gates followed by "exam passed" or "exam not passed", then the history list; notes shown through
-`FormattedMessage.EscapeText`); tab **Command exam** (2.18.6), always present; tab **Audit** (2.17.5), present only
-when `State.Audit != null`; tab **Issue**, present only when
-`State.Authority != null` (remaining budget, roster `ItemList`, Merit/Demerit buttons, reason `OptionButton`, note
-`LineEdit` hidden when `note_mode` is `off`, a Confirm button, a result label). It subscribes to `StateUpdated` and
-`IssueResult` while attached and calls `RequestState()` when shown.
+`MeritRecordControl`: tab **My record** (when the state has a `Department`, first the line
+`merits-record-department` or `-moved`; then a row per department with standing, a row per gate "Chief Engineer:
+2 / 5", for exam gates followed by "exam passed" or "exam not passed", then the history list; notes are plain
+labels and never read as markup); tab **Command exam** (2.18.6), always present; tab **Audit** (2.17.5), present
+only when `State.Audit != null`; tab **Crew records** (it was "Issue"), present only when
+`State.Authority != null`. It subscribes to `StateUpdated`, `IssueResult`, `ViewUpdated` and `AssignResult` while
+attached and calls `RequestState()` when shown.
+
+The Crew records tab is one scroll container holding one column (a PDA window is narrow; nothing is side by side).
+Top to bottom:
+
+1. `LimitLabel`: "Per crew member, each shift: up to 3 merits and 3 demerits from you." (`merits-issue-limit`).
+2. `RosterList`, at least 120 high. A row is name, job and department; "moved from Engineering" is added inside
+   the brackets when `MovedFrom` is set, and the tail "+2 / -0" when either number is above 0. One name is picked
+   at a time. Picking a name calls `ViewRecord`.
+3. `ViewBox`, visible while a name is picked: the heading "Record of (name)"; while the answer is awaited
+   "Fetching the record..."; on a refusal "That record is not open to you." or "That record cannot be opened right
+   now."; else the department line (with "moved from"), "Command exam: passed" when it is, for a department head
+   the line "Showing Engineering only." (`merits-view-partial`), the standing rows (the total only for a
+   station-wide viewer), the gate rows and the history. The same builders as My record fill it
+   (`PopulateStanding`, `PopulateGates`, `PopulateHistory` take a container and the data). Gate progress is drawn
+   only for gates the viewer has numbers for: department gates whose department is in `Standing`, and the two
+   total gates (Head of Personnel, Captain) only when `Full`.
+4. `GivenLabel`: "Given by you this shift: 1 of 3 merits, 0 of 3 demerits." (`merits-issue-given`), for the picked
+   name.
+5. The form: Merit / Demerit; `AmountBox` with one toggle button per point up to the limit of the picked kind,
+   those above what is left greyed out, the lowest one picked by default and again after an entry or a new name;
+   reason; note (hidden when `note_mode` is `off`); `FullLabel` ("You have given them all 3 merits this shift.")
+   and a greyed "Record it" when nothing is left. "Record it" sends the amount.
+6. `AssignBox`, only when `Authority.CanAssign` and the picked person's job is not an authority's: an
+   `OptionButton` with "Back to (home)" first when the person is assigned elsewhere, then the tracked departments
+   without the current one and without the home, and the button "Assign". The entries are rebuilt only when the
+   picked person or their department changes, so a choice survives a new state.
+7. `ResultLabel`: the answer to the last entry or assignment, or the hint "Pick a crew member." It is a wrapping
+   rich-text label filled as plain text (an answer carries a character name).
+
+After a successful entry the name stays picked (the owner's flow is "this one 3, the next one 1"), the note is
+cleared and the amount goes back to 1. A window that is closed lets go of its name and of the open record. If two
+service record windows are open (the PDA program and the `merits` window) they share the one open record: picking
+a name in one makes the other let go of its own.
 
 `MeritRecordUi : UIFragment` (base `Content.Client/UserInterface/Fragments/UIFragment.cs:19-39`; a fragment living in
 the Goob client assembly and referenced from YAML already exists:
@@ -935,18 +1243,27 @@ on the main menu where entity systems are not running. So `Execute` resolves it 
 (`RobustToolbox/Robust.Shared/GameObjects/IEntitySystemManager.cs:95`) and, when that fails, writes
 `cmd-merits-not-connected` to the shell and returns.
 
+Lobby button (owner decision, 2026-12-22): `Content.Client/Lobby/UI/LobbyGui.xaml` gains one marked element in the
+header row of the right-hand panel, before "Links": a `CommandButton` named `ServiceRecordButton` with
+`Command="merits"`, the label `merits-lobby-button` and the tooltip `merits-lobby-button-tooltip`. It has no code of
+its own: `CommandButton` runs the console command, so the button and the command are one code path. (`Content.Client`
+cannot reference `Content.Goobstation.Client`, hence the command's name as text; `MeritLobbyTest` pins that it equals
+`MeritsCommand.Name`.) The lobby menu's Achievements entry is the same pattern.
+
 ### 2.12 Admin commands (`MeritCommands.cs`)
 
-Four `[AdminCommand(AdminFlags.Admin)] sealed partial class ... : LocalizedEntityCommands`, in the style of
+Six `[AdminCommand(AdminFlags.Admin)] sealed partial class ... : LocalizedEntityCommands`, in the style of
 `Content.Goobstation.Server/_GraveShift/StationGoals/StationGoalCommand.cs:18-31`. Offline players are resolved with
 `IPlayerLocator.LookupIdByNameOrIdAsync` (`Content.Server/Administration/PlayerLocator.cs:66`).
 
 | Command | Does |
 |---|---|
-| `merits_show <player>` | Standing per department, total, and the last 30 entries with ids, state, giver name and giver account id |
+| `merits_show <player>` | Standing per department, total, and the last 30 entries with ids, state, giver name and giver account id. When a department's true sum is below the floor the standing line adds "(sum N)" |
 | `merits_grant <player> <department> <amount> <reason...>` | One row: `Kind = AdminGrant`, `Status = Filed`, `GiverUserId = null`, `GiverName` = admin name, `ReasonId = "AdminGrant"`, note = the text. Any non-zero amount from -50 to 50. |
-| `merits_void <entryId>` | Toggles a row between Voided and Filed (a pending row can be voided; restoring makes it Filed) |
-| `merits_stats` | For each of the eleven gates: how many accounts currently qualify (standing from `GetMeritStandingSumsAsync`, and for exam gates the passers) and whether the safety valve is holding it open. With the gate on from day one (D2) this is how the owner sees which jobs have already locked. |
+| `merits_void <entryId>` | Voids a row, or restores a voided one. A restored row is Filed, except an entry of the running round that is not settled yet: that one is open again and is filed with the rest at round end (11.4) |
+| `merits_stats` | For each of the eleven gates: how many accounts currently qualify (standing from `GetMeritStandingSumsAsync`, and for exam gates the passers) and whether the safety valve is holding it open. With the gate on from day one (D2) this is how the owner sees which jobs have already locked. Then the running round from memory: one line with entries, points, givers and moves, one line with record views and how many authorities made them, and up to five lines "Giver (player) (job): +m / -d to k people". |
+| `merits_given <player> [days=30]` | What that account recorded for others, newest first, with a total per receiver (`GetMeritEntriesGivenAsync`) |
+| `merits_pairs [days=30] [min=6]` | Giver and receiver pairs with at least `min` merit points in the period, largest first, at most 20. One grouped query (`GetMeritPairSumsAsync`, no schema change). **It scans the table**: the existing index is `(GiverUserId, IssuedAt)` and cannot be used without a giver. Acceptable for a command an admin runs by hand; it is deliberately not part of `merits_stats`. |
 
 Each logs through `IAdminLogManager.Add(LogType.GraveShiftMerits, LogImpact.Medium, ...)`. The extras add
 `merits_exam` (2.18.9) and `merits_audit` (2.17.7) to the same file's style, in their own files.
@@ -1028,95 +1345,18 @@ an override replaces a job's whole requirement set, and they keep theirs (D1 nam
 
 ### 2.14 Locale - `Resources/Locale/en-US/_GraveShift/merits/merits.ftl`
 
-```ftl
-# SPDX-License-Identifier: AGPL-3.0-or-later
-guide-entry-service-record = Service Record
-merits-program-name = Service Record
-merits-window-title = Service Record
+**The file is authoritative. The first design's listing stood here; it was removed (11.4) because it still
+showed deleted texts.**
+Changed since (11.3): deleted `merits-issue-budget`, `merits-issue-fail-budget`, `-fail-repeat`, `-fail-cap`,
+`-fail-pair`, `-fail-pair-demerit`; rewritten `merits-tab-issue` ("Crew records"), `merits-issue-ok`,
+`merits-notice-merit` and `merits-notice-demerit` (plural on `$count`), `merits-roundend-line` (adds the amount);
+new `merits-word-merits`, `merits-word-demerits`, `merits-issue-limit`, `-given`, `-full`, `-amount`,
+`-roster-row-given`, `-roster-moved`, `merits-issue-fail-amount`, `-fail-limit`, `-fail-moved`, `-fail-floor`,
+`merits-view-*` (heading, department, department-moved, loading, fail, unavailable, partial, exam-passed),
+`merits-record-department`, `-department-moved`, `merits-assign-*` (heading, confirm, back, ok, fail, fail-head,
+fail-same, fail-busy, notice-app, notice-console, notice-head, by), and the command keys of `merits_given`,
+`merits_pairs`, `merits_stats` (round, views, giver) and `merits_show` (sum).
 
-merits-tab-record = My record
-merits-tab-issue = Issue
-merits-standing-heading = Standing
-merits-standing-row = { $department }: { $standing }
-merits-standing-total = Total: { $total }
-merits-gate-row = { $job }: { $have } / { $need }
-merits-history-heading = History
-merits-history-empty = Nothing on record yet.
-merits-history-row = { $date } - { $department } { $amount } - { $reason }
-merits-history-giver = Recorded by { $name } ({ $job })
-merits-history-giver-admin = Recorded by Central Command
-merits-history-note = Note: { $note }
-merits-state-pending = pending, filed at the end of the shift
-merits-state-filed = filed
-merits-state-struck = struck from the record
-merits-state-lapsed = lapsed
-merits-state-voided = voided by an administrator
-
-merits-issue-budget = Left this shift: { $merits } merits, { $demerits } demerits
-merits-issue-merit = Merit
-merits-issue-demerit = Demerit
-merits-issue-reason = Reason
-merits-issue-note = Note (optional)
-merits-issue-note-required = Note (at least 10 characters)
-merits-issue-confirm = Record it
-merits-issue-roster-empty = Nobody you may record an entry for.
-
-merits-reason-ExemplaryWork = Exemplary work
-merits-reason-AboveAndBeyond = Above and beyond
-merits-reason-Teamwork = Teamwork
-merits-reason-LifeSaved = Life saved
-merits-reason-Negligence = Negligence
-merits-reason-Insubordination = Insubordination
-merits-reason-Misconduct = Misconduct
-merits-reason-AbandonedPost = Abandoned post
-merits-reason-AdminGrant = Central Command adjustment
-
-merits-issue-ok = Recorded. It is filed at the end of the shift. Left: { $merits } merits, { $demerits } demerits.
-merits-issue-fail-disabled = The service record is closed.
-merits-issue-fail-round = Entries can be recorded only during a shift that is at least { $minutes } minutes old.
-merits-issue-fail-crew = Too few crew on station to record entries.
-merits-issue-fail-giver = You cannot record entries in your current state.
-merits-issue-fail-authority = You have no authority to record entries.
-merits-issue-fail-scope = That crew member is outside your authority.
-merits-issue-fail-target = That crew member cannot receive entries.
-merits-issue-fail-new = That crew member joined too recently.
-merits-issue-fail-budget = You have none of those left this shift.
-merits-issue-fail-repeat = You already recorded an entry for them this shift.
-merits-issue-fail-cap = They already have as many of those as one shift allows.
-merits-issue-fail-pair = You have commended them too often lately.
-merits-issue-fail-pair-demerit = You have recorded a demerit for them too recently.
-merits-issue-fail-reciprocal = They commended you too recently.
-merits-issue-fail-reason = Pick a reason.
-merits-issue-fail-note = Write a note of at least 10 characters.
-merits-issue-fail-storage = The entry could not be stored.
-
-merits-notice-merit = { $job } { $name } recorded a MERIT for you in { $department }: { $reason }. It is filed at the end of the shift.
-merits-notice-demerit = { $job } { $name } recorded a DEMERIT for you in { $department }: { $reason }. It is filed at the end of the shift.
-merits-notice-note = Note: { $note }
-
-merits-roundend-heading = [color=gold]Commendations this shift[/color]
-merits-roundend-line = { $receiver } ({ $department }): { $reason }, recorded by the { $job }
-
-merits-lock-department = Needs a standing of [color=yellow]{ $need }[/color] in { $department } (you have { $have }).
-merits-lock-total = Needs a total standing of [color=yellow]{ $need }[/color] (you have { $have }).
-
-cmd-merits-desc = Opens your service record.
-cmd-merits-help = Usage: merits
-cmd-merits-not-connected = Join a server first.
-cmd-merits_show-desc = Shows a player's standing and recent service record entries.
-cmd-merits_show-help = Usage: merits_show <player>
-cmd-merits_grant-desc = Adds an administrative entry to a player's service record.
-cmd-merits_grant-help = Usage: merits_grant <player> <department> <amount> <reason...>
-cmd-merits_void-desc = Voids a service record entry, or restores a voided one.
-cmd-merits_void-help = Usage: merits_void <entryId>
-cmd-merits_stats-desc = Shows how many accounts meet each merit requirement.
-cmd-merits_stats-help = Usage: merits_stats
-cmd-merits-no-player = No such player.
-cmd-merits-no-entry = No such entry.
-cmd-merits-bad-department = Not a department that has standing.
-cmd-merits-bad-amount = The amount must be a whole number from -50 to 50, not 0.
-cmd-merits-done = Done.
-```
 
 Player-written notes are inserted into chat and UI only through escaped arguments. The same file also holds the
 keys of the two extras, listed with them (2.17.8 and 2.18.8). `merits-state-struck` stays although nothing is struck
@@ -1124,52 +1364,17 @@ by default (D7): rows can still reach that state when the owner switches the ant
 
 ### 2.15 Guidebook - `Resources/ServerInfo/_GraveShift/Guidebook/Command/ServiceRecord.xml`
 
-```xml
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
-<Document>
-# Service Record
-
-Every crew member has a standing in each department. It goes up with a [bold]merit[/bold] and down with a
-[bold]demerit[/bold]. Only people decide it: nothing is earned automatically.
-
-## Who records entries
-- A department head, for crew of their own department.
-- The Captain, the Head of Personnel and the station AI, for anyone.
-
-What counts is the job you joined the shift as. An ID card says nothing here.
-
-## Recording an entry
-Open the Service Record program on your PDA and go to Issue. Pick the crew member, pick Merit or Demerit, pick a
-reason, and add a short note if you like. You only have a few per shift, so spend them on what you actually saw.
-
-## When it counts
-Entries are filed at the end of the shift and count from then on. Merits stay for good. A demerit stops counting
-after a month, and no department's standing drops below -3.
-
-## What it is for
-Your record is yours to read on your PDA, or with the "merits" console command from the lobby.
-
-Some jobs ask for a good standing:
-- A department head needs a standing of 5 in their own department.
-- The Head of Personnel needs 8 in total, the Captain 12 in total.
-- Warden, Atmospheric Technician, Chemist and Salvage Specialist need 3 in their own department.
-
-The job list tells you what is missing. While fewer than three people on the server qualify for one of these jobs,
-that job is open to everyone, so a station is never left without command.
-
-## The command exam
-Before you can qualify for a command job you also pass the command exam once. Open the Service Record, go to
-Command exam and answer ten questions about how this station is run. Eight right answers pass. Everything it asks is
-in the Standard Operating Procedures in this guidebook, and you may read them while you answer. If you fail, you can
-try again after half an hour.
-
-## Department audits
-Now and then Central Command sends an inspector to look at one department. The inspector watches the department
-work for a while and then commends it, reprimands it, or reports no finding. A commendation is one merit for
-everyone in the department, a reprimand one demerit. The inspector does not pick the department and cannot be
-hurried.
-</Document>
-```
+**The file is authoritative. The first design's listing stood here; it was removed (11.4) because it still
+described budgets.** Since 2026-12-22 (11.3) the page says
+that the department is the one joined in unless reassigned; that an entry has an amount and that up to three
+merits and three demerits may be recorded for one crew member per shift, in one entry or several; that the AI
+opens the same window with its action button; and it has two new sections, "Reading a crew member's record" and
+"Reassignment" (a hand-typed job title moves nobody; a head is never moved; a head waits ten minutes).
+Since the owner's answers to Q3 and Q6 (11.5) the page no longer speaks of a wait ("The head of your new
+department can record entries for you as soon as you are moved."), says that no ID card makes anyone a head, and
+has a section "Demotion": a head whose own card is written to another job at the ID card console can no longer
+record entries, open crew records or assign departments until that card is written back to the job they joined
+as.
 
 ### 2.16 Art and sound
 
@@ -1179,7 +1384,8 @@ None. The cartridge and the action reuse `Objects/Devices/cartridge.rsi` state `
 ### 2.17 Module B - department audit (owner decision D8: built)
 
 An occasional event: Central Command sends one inspector, played by a ghost, to look at one department. The
-inspector's verdict moves the standing of that department's crew by 1. It adds files, two marked event-table lines
+inspector's verdict moves the standing of that department's head by 1 (owner decision, 2026-12-22: the head only;
+as first built it was everyone in the department, see 11.2 item 18). It adds files, two marked event-table lines
 (2.2) and four public methods on `MeritSystem`; the ledger, `Settle` and the gate are used unchanged.
 
 #### 2.17.1 Player-facing behaviour
@@ -1196,25 +1402,51 @@ inspector's verdict moves the standing of that department's crew by 1. It adds f
    and nothing more (no armoury, vault, head offices or AI core). No weapon. At that moment one department is drawn
    at random from Cargo, Engineering, Medical, Science, Security and Service, among those with at least 3 living
    connected crew, and never one the inspector's player belonged to as crew earlier in the round. Everyone hears:
-   "Central Command has sent Inspector NAME to audit DEPARTMENT. Their findings will go on the department's
-   service record." The inspector is told the department and that the verdict cannot be given for 15 minutes.
+   "Central Command has sent Inspector NAME to audit DEPARTMENT. Their findings will go on the service record of
+   the department's head." The inspector is told the department and that the verdict cannot be given for 15 minutes.
 3. **The audit.** The inspector walks the department, watches, asks questions. They have no job, no standing, and
    cannot give ordinary merits or demerits. An action button opens their Service Record window, which has an
    **Audit** tab: the department, a countdown, and three buttons.
-4. **The verdict.** Once, at any time after the 15 minutes while alive: **Commend** (one merit for each member of
-   the department), **Reprimand** (one demerit each) or **No finding** (nothing recorded; this one is also allowed
-   before the 15 minutes, so an inspector who must leave can close the audit). The verdict is announced to
-   everyone ("Central Command audit of DEPARTMENT: commended." / "reprimanded." / "no finding."), each affected
-   crew member gets a private chat line, and the round-end summary carries one line with the result.
-5. **Who is affected.** Every account that joined this round with a job whose primary department is the audited
-   one, the department's head included, provided it joined at least 10 minutes before the verdict. Dead crew and
-   crew who have left are included (they did the work that was inspected); crew turned into cyborgs are not (the
-   body rule, 1.2). The inspector's own account is never affected. One entry per account, even if it had two
-   characters in the department.
+4. **The verdict.** Once, at any time after the 15 minutes while alive: **Commend** (one merit for the head of
+   the department), **Reprimand** (one demerit for the head) or **No finding** (nothing recorded; this one is also
+   allowed before the 15 minutes, so an inspector who must leave can close the audit). The verdict is announced to
+   everyone ("Central Command audit of DEPARTMENT: commended. A merit goes on the service record of the
+   department's head." / "reprimanded. A demerit goes ..." / "no finding."), the head gets a private chat line,
+   and the round-end summary carries one line with the result.
+5. **Who is affected: the head only** (owner decision, 2026-12-22). The head of a department is the job that the
+   rules prototype's `heads` table names for it, the same table that says who may record entries for whom:
+   Chief Engineer for Engineering, Chief Medical Officer for Medical, Research Director for Science, Head of
+   Security for Security, Quartermaster for Cargo, Head of Personnel for Service. Nobody else in the department
+   gets an entry, and the Captain never does (Command is not audited, and the Captain is the head of no audited
+   department). The edge cases, each the simplest rule that holds up:
+   - **No head.** If nobody joined the round as that department's head, the verdict is still given and announced,
+     nothing is recorded, and the announcement, the inspector's answer and the round-end line all say so
+     ("... The department has no head on record this shift, so nothing is recorded."). The audit is not cancelled
+     and not redirected to anyone else: an acting head, the Captain or the crew.
+   - **Head dead, gone or ghosted.** Still receives it, as dead and departed crew did before: the head ran the
+     department that was inspected, and leaving the round must not be a way out of a reprimand.
+   - **Head joined less than 10 minutes before the verdict.** Gets nothing (the rule against collecting an audit
+     merit by joining late); for the announcement this counts as no head. The time is that of the head's own
+     character, not of the account: a head who died and was spawned again as someone else shortly before the
+     verdict (an admin's respawn, a respawn rule) still receives it, in keeping with the rule above.
+   - **Head found, entry cannot be stored** (an account without a player row, or a database failure; rare). The
+     public announcement has gone out by then and says the merit or demerit goes on the head's record. It is
+     not corrected; the inspector's Audit tab, the admin log and the round-end line show that nothing was
+     stored. Accepted: the announcement cannot wait for the database.
+   - **Head turned into a cyborg.** Gets nothing (the body rule, 1.2); counts as no head.
+   - **Head is the inspector's own account.** Cannot happen by the draw (2.17.1 item 2) and is skipped in any
+     case; counts as no head.
+   - **More than one account held the head's job in the round** (one head left, a second was hired): each gets
+     the entry. One entry per account.
+   - **Acting heads** (an ID upgraded during the round) are not heads here: what counts is the job the player
+     joined as, as everywhere in this feature (1.2).
+   - **Service** goes to the Head of Personnel, stored under Service. **Civilian** and **Command** are never
+     audited, so the Head of Personnel's second department and the Captain raise no question.
 6. **How it counts.** The entries are ordinary pending entries: filed at round end, visible in the history as
    "Audit commendation" or "Audit reprimand" with the inspector's name, voidable by an admin. A reprimand is a
-   demerit: it lapses after 30 days and the department floor of -3 applies. They do not use any head's budget, do
-   not use the receiver's 3-per-round slots, and are outside the 7-day pair limits and the 72-hour reciprocal rule.
+   demerit: it lapses after 30 days and the department floor of -3 applies. They stay outside every counter:
+   they use nothing of anyone's per-person limit, count towards no admin alert and no watch window, and are
+   outside the 72-hour reciprocal rule.
 7. **No verdict.** If the inspector dies, leaves or simply never decides, nothing is recorded and nothing further
    is announced.
 
@@ -1275,7 +1507,8 @@ public sealed partial class MeritAuditRuleComponent : Component
     public ProtoId<DepartmentPrototype>? Department;
     public TimeSpan? ArrivedAt;                                          // round time
     public MeritAuditVerdict? Verdict;
-    public int Affected;
+    public int Heads;                                                    // receivers found; 0 = the department had no head
+    public int Affected;                                                 // entries stored
 }
 
 [RegisterComponent] public sealed partial class MeritInspectorComponent : Component
@@ -1307,8 +1540,8 @@ public sealed partial class MeritAuditRuleComponent : Component
 | `List<ProtoId<DepartmentPrototype>> EligibleDepartments(NetUserId? exclude)` | Each id of `rules.AuditDepartments` for which `MeritSystem.CountLivingCrewByDepartment()` has at least `audit_min_department_crew`, minus `MeritSystem.DepartmentsOf(exclude)` when an account is given. |
 | `MeritAuditVerdictRequestEvent` (network) | `TryVerdict(args.SenderSession, ev.Verdict, out var message)`; answer with `MeritIssueResultEvent(success, message)`. |
 | `bool TryVerdict(ICommonSession session, MeritAuditVerdict verdict, out string message)` | Checks in order, each with its own message: feature enabled; the session's attached entity has `MeritInspectorComponent` and its rule still exists with a `Department` (`merits-audit-fail-not-inspector`); the session's user is `InspectorAccount` (the same message: someone else put into the body cannot rule); `Verdict == null` (`merits-audit-fail-done`); run level InRound; the entity is not dead (`merits-issue-fail-giver`). For Commend and Reprimand also: `RoundDuration() >= ArrivedAt + audit_min_minutes` (`merits-audit-fail-early`, with the minutes left) and `CountLivingCrew() >= min_crew` (`merits-issue-fail-crew`). Then `Apply`. |
-| `void Apply(...)` | `Verdict = verdict`. For Commend or Reprimand: for each `(account, mindId)` of `MeritSystem.AuditReceivers(Department, InspectorAccount)` build a row (`Kind = Audit`, `Amount = +1 / -1`, `Department`, `ReasonId = "AuditCommended"` / `"AuditReprimanded"`, `GiverUserId = InspectorAccount`, `GiverName = InspectorName`, `GiverJob = null`, `ReceiverName` from the mind, `RoundId`, `IssuedAt = DateTime.UtcNow`, `Status` Pending, or Flagged when `RuleStrikes` holds) and hand it to `MeritSystem.RecordSystemEntry(row, noticeKey)`, which returns a task saying whether the entry was stored; `Affected` = the number stored (an account without a player row gets none). While the database has not answered `Affected` is the number of receivers, and is corrected, with an admin-log line and a fresh state for the inspector, once every write has returned. Announce `merits-audit-announce-commended` / `-reprimanded` / `-none`. Admin log at `LogImpact.Medium`: the inspector's player, department, verdict, count. `SendState` to the inspector. End the rule. |
-| `AppendRoundEndText` (override) | When `Verdict != null`: one line `merits-audit-roundend` (department, verdict word, count). It is called for ended rules too (`StationGoalRuleSystem.cs:36-43` relies on the same). |
+| `void Apply(...)` | `Verdict = verdict`. For Commend or Reprimand: for each `(account, mindId)` of `MeritSystem.AuditReceivers(Department, InspectorAccount)` build a row (`Kind = Audit`, `Amount = +1 / -1`, `Department`, `ReasonId = "AuditCommended"` / `"AuditReprimanded"`, `GiverUserId = InspectorAccount`, `GiverName = InspectorName`, `GiverJob = null`, `ReceiverName` from the mind, `RoundId`, `IssuedAt = DateTime.UtcNow`, `Status` Pending, or Flagged when `RuleStrikes` holds) and hand it to `MeritSystem.RecordSystemEntry(row, noticeKey)`, which returns a task saying whether the entry was stored; `Heads` = the number of receivers (the department's head; 0 when it has none), `Affected` = the number stored (an account without a player row gets none). While the database has not answered `Affected` is the number of receivers, and is corrected, with an admin-log line and a fresh state for the inspector, once every write has returned. Announce `merits-audit-announce-commended` / `-reprimanded` / `-none`, or `-commended-no-head` / `-reprimanded-no-head` when `Heads` is 0. Admin log at `LogImpact.Medium`: the inspector's player, department, verdict, heads, entries. `SendState` to the inspector. End the rule. |
+| `AppendRoundEndText` (override) | When `Verdict != null`: one line `merits-audit-roundend` (department, verdict word, count), or `merits-audit-roundend-no-head` for a commendation or reprimand with `Heads` 0. It is called for ended rules too (`StationGoalRuleSystem.cs:36-43` relies on the same). |
 | `MeritAuditData? GetAuditData(ICommonSession session)` | For `MeritSystem.SendState`: null unless the session's attached entity has `MeritInspectorComponent` with a living rule that has a `Department` and the session's user is `InspectorAccount`. |
 
 Additions to `MeritSystem` (2.9), all public:
@@ -1319,12 +1552,16 @@ Additions to `MeritSystem` (2.9), all public:
   whose account (2.9) is the given one and which has a job. This is what keeps a dead engineer who wins the role
   from auditing Engineering.
 - `List<(NetUserId Account, EntityUid Mind)> AuditReceivers(ProtoId<DepartmentPrototype> department, NetUserId? inspector)`:
-  every mind for which `TryGetReceiver` returns that department, whose `_joinedAt` is at least `min_round_minutes`
-  ago (no recorded join time passes), whose account is not the inspector's; one entry per account.
+  the head of the department only (owner decision, 2026-12-22): every mind with an account whose job is a key of
+  `rules.Heads` whose department list contains that department, which passes the body rule, whose `_mindJoinedAt` (the
+  join time of that mind, not of the account, so a later spawn of the account does not move it) is
+  at least `min_round_minutes` ago (no recorded join time passes), whose account is not the inspector's; one entry
+  per account. Empty when the department has no head. (As first built: every mind for which `TryGetReceiver`
+  returned that department.)
 - `void RecordSystemEntry(MeritEntry row, string noticeKey)`: the tail of `FinishIssue` without reservations:
   `AddEntry`; on `null` (no player row) skip silently; else add to `_roundEntries`, settle at once if the round was
-  already settled, send the receiver the notice if connected, `SendState` the receiver. No budget, target set,
-  receiver counter or pair limit is read or written.
+  already settled, send the receiver the notice if connected, `SendState` the receiver. No counter is read or
+  written: not the per-person limit, not the giver's or the receiver's round numbers, not an alert.
 - `SendState` fills `MeritStateEvent.Audit` from `MeritAuditRuleSystem.GetAuditData(session)`. The two systems
   depend on each other; entity systems may.
 
@@ -1510,7 +1747,7 @@ Locale, appended to `merits.ftl`:
 
 ```ftl
 ghost-role-information-merit-inspector-name = Department inspector
-ghost-role-information-merit-inspector-description = Central Command has sent you to audit one department of the station. Watch it work, then commend it, reprimand it, or report no finding.
+ghost-role-information-merit-inspector-description = Central Command has sent you to audit one department of the station. Watch it work, then commend it, reprimand it, or report no finding. A commendation or reprimand goes on the record of the department's head.
 ghost-role-information-merit-inspector-rules = You are not an antagonist. You are an impartial official: do not take sides, do not do the crew's work for them, and judge only what you see during your visit.
 merits-inspector-job-title = Department Inspector
 
@@ -1521,19 +1758,31 @@ merits-audit-commend = Commend the department
 merits-audit-reprimand = Reprimand the department
 merits-audit-none = No finding
 merits-audit-done = Your verdict is on record.
-merits-audit-ok = Recorded for { $count } crew.
+merits-audit-ok = { $count ->
+    [0] The verdict is announced, but the entry for the department's head could not be stored.
+    [one] Recorded for the department's head.
+   *[other] Recorded for the department's { $count } heads.
+}
+merits-audit-ok-no-head = The verdict is announced. The department has no head on record this shift, so no entry was recorded.
 merits-audit-ok-none = Recorded: no finding.
 merits-audit-fail-not-inspector = You are not conducting an audit.
 merits-audit-fail-done = You have already given your verdict.
 merits-audit-fail-early = Too early. You may commend or reprimand in { $minutes } min.
 
-merits-audit-brief = You are auditing { $department }. Watch how the department works. After { $minutes } minutes, open your Service Record and give your verdict on the Audit tab. You cannot change it afterwards.
+merits-audit-brief = You are auditing { $department }. Watch how the department works. After { $minutes } minutes, open your Service Record and give your verdict on the Audit tab. A commendation or reprimand goes on the service record of the department's head, and of nobody else. You cannot change it afterwards.
 merits-audit-brief-none = No department can be audited this shift. You are free to look around the station.
-merits-audit-announce-arrival = Central Command has sent Inspector { $name } to audit { $department }. Their findings will go on the department's service record.
-merits-audit-announce-commended = Central Command audit of { $department }: commended.
-merits-audit-announce-reprimanded = Central Command audit of { $department }: reprimanded.
+merits-audit-announce-arrival = Central Command has sent Inspector { $name } to audit { $department }. Their findings will go on the service record of the department's head.
+merits-audit-announce-commended = Central Command audit of { $department }: commended. A merit goes on the service record of the department's head.
+merits-audit-announce-commended-no-head = Central Command audit of { $department }: commended. The department has no head on record this shift, so nothing is recorded.
+merits-audit-announce-reprimanded = Central Command audit of { $department }: reprimanded. A demerit goes on the service record of the department's head.
+merits-audit-announce-reprimanded-no-head = Central Command audit of { $department }: reprimanded. The department has no head on record this shift, so nothing is recorded.
 merits-audit-announce-none = Central Command audit of { $department }: no finding.
-merits-audit-roundend = Audit of { $department }: { $verdict } ({ $count } crew)
+merits-audit-roundend = Audit of { $department }: { $verdict } ({ $count ->
+    [0] nothing recorded
+    [one] recorded for the department's head
+   *[other] recorded for { $count } heads of the department
+})
+merits-audit-roundend-no-head = Audit of { $department }: { $verdict } (no head on record, nothing recorded)
 merits-audit-verdict-commended = commended
 merits-audit-verdict-reprimanded = reprimanded
 merits-audit-verdict-none = no finding
@@ -1541,10 +1790,10 @@ merits-audit-verdict-none = no finding
 merits-reason-AuditCommended = Audit commendation
 merits-reason-AuditReprimanded = Audit reprimand
 merits-history-giver-audit = Recorded by Inspector { $name }, Central Command
-merits-notice-audit-commended = Inspector { $name } commended { $department }. A MERIT is recorded for you; it is filed at the end of the shift.
-merits-notice-audit-reprimanded = Inspector { $name } reprimanded { $department }. A DEMERIT is recorded for you; it is filed at the end of the shift.
+merits-notice-audit-commended = Inspector { $name } commended { $department }. As its head, a MERIT is recorded for you; it is filed at the end of the shift.
+merits-notice-audit-reprimanded = Inspector { $name } reprimanded { $department }. As its head, a DEMERIT is recorded for you; it is filed at the end of the shift.
 
-cmd-merits_audit-desc = Starts a department audit: an inspector ghost role whose verdict moves one department's standing by 1.
+cmd-merits_audit-desc = Starts a department audit: an inspector ghost role whose verdict moves the standing of one department's head by 1.
 cmd-merits_audit-help = Usage: merits_audit [department]
 cmd-merits-audit-running = An audit is already running.
 cmd-merits-audit-no-round = No round is running.
@@ -1554,10 +1803,11 @@ cmd-merits-audit-no-round = No round is running.
 
 | Abuse | Limit |
 |---|---|
-| A friend takes the role to boost a department | The inspector does not choose the department (random draw at arrival); the role is raffled, not first come; the effect is 1 point; at most one audit per round, and only in some rounds |
+| A friend takes the role to boost a department's head | The inspector does not choose the department (random draw at arrival); the role is raffled, not first come; the effect is 1 point for one player (the head); at most one audit per round, and only in some rounds |
 | A crew member of the department dies, takes the role and commends their own department | Departments the inspector's account belonged to this round are never drawn; the inspector's own account is never among the receivers |
 | Drive-by verdict | Commend and Reprimand need 15 minutes on station and 5 living crew |
-| Collecting the audit merit by joining late | Receivers must have joined at least 10 minutes before the verdict |
+| Collecting the audit merit by joining late as the head | The head must have joined at least 10 minutes before the verdict |
+| A head leaving the round to dodge a reprimand | A head who died, left or ghosted still gets the entry |
 | Someone else in the inspector's body (mind swap, admin control) | The verdict is accepted only from the account that took the role |
 | A spiteful reprimand | It is one demerit: lapses in 30 days, floor -3, voidable; every verdict is in the admin log with the inspector's account, which is also stored as the giver of each entry (shown by `merits_show`) |
 | Killing the inspector to dodge a reprimand | Works (no verdict, nothing recorded); it is an ordinary in-round crime against a Central Command official and is left to Security and the server rules |
@@ -1574,8 +1824,8 @@ jobs. It adds files and stores its results in the ledger of 2.3, so there is no 
 #### 2.18.1 Player-facing behaviour
 
 - **Where.** The Service Record window has a tab **Command exam** for everyone. The window opens from the PDA app,
-  from the AI's action button, and with the console command `merits`, which works in the lobby, as a ghost and in
-  game (2.11). So the exam can be taken before ever joining a round. No new art: the tab is text, radio buttons and
+  from the AI's action button, from the lobby screen's **Service Record** button (owner decision, 2026-12-22), and
+  with the console command `merits`, which works in the lobby, as a ghost and in game (2.11). So the exam can be taken before ever joining a round. No new art: the tab is text, radio buttons and
   two buttons.
 - **What.** "Start" draws 10 questions from a pool of 25 (2.18.3), each with four answers in a shuffled order. The
   player picks one answer per question and presses "Hand in". 8 or more right answers pass.
@@ -1930,7 +2180,7 @@ merits-exam-fail-wait = You can try again in { $minutes } min.
 merits-exam-fail-incomplete = Answer every question first.
 merits-exam-fail-storage = Your result could not be stored. You may sit the exam again.
 
-merits-lock-exam = Pass the command exam first (Service Record, or console command: merits).
+merits-lock-exam = Pass the command exam first (Service Record button in the lobby, or console command: merits).
 merits-gate-exam-passed = exam passed
 merits-gate-exam-missing = exam not passed
 merits-reason-ExamPassed = Command exam passed
@@ -2037,40 +2287,69 @@ requirement off is `graveshift.merits.exam_required false`.
 
 ## 4. Balance and anti-abuse
 
-What each rule is for, and what it reads:
+Rewritten on 2026-12-22 for the owner's decisions of that day (11.3): budgets, the one-entry rule, the shared
+receiver cap and the 7-day pair limits are gone; the limit is 3 merit points and 3 demerit points per giver
+account, per receiver account, per round. **No removed limit came back.** What was added instead is admin
+visibility (2.9.3, 2.12) and one reused rule (a head waits 10 minutes before recording for someone just moved
+into their department). **That rule was switched off by the owner on 2026-12-22 (Q6, 11.5),** and a head who is
+demoted at the ID card console now loses authority (Q3, 11.5); the two rows marked below were rewritten for it.
 
-| Abuse | Rule | Data source |
+Shipped thresholds, for reference: senior jobs 3 in one department, department heads 5, Head of Personnel 8 in
+total, Captain 12 in total.
+
+### 4.1 What is now possible
+
+| Pattern | Before | Now |
 |---|---|---|
-| Forged authority (stolen, edited or agent ID; disguise) | Authority and target from the mind's job role; target chosen from a server-built list | `SharedJobSystem.MindTryGetJobId`, `MindComponent` |
-| A head flooding friends in one round | Budget 3+2 (heads), 4+2 (Captain, HoP), 1+1 (AI); one entry per giver per receiver per round; receiver cap 3 of each kind per round | In-memory round state |
-| The same pair every round | At most 2 merits, and at most 1 demerit, per giver per account per 7 days | Giver's recent rows, loaded at connect |
-| One giver using up a good worker's slots | Receiver cap is 3, above any single giver's one entry per receiver, so the Captain and Head of Personnel still fit beside the department head. Entries an admin later voids do use a slot; that is accepted and documented (1.3). | In-memory round state |
-| Trading merits | A merit is refused if the receiver gave the giver one in the last 72 hours | Giver's received rows |
-| Join, collect, leave; dead-hour farming | Round at least 10 minutes old; receiver joined at least 10 minutes ago; at least 5 living crew | Round clock, join times, session list |
-| Instant lobbying ("give me 1 more so I can be CE now") | Nothing counts until round end | Status column |
-| Antagonists buying or framing | **Not defended against by default: owner decision D7 is that everything counts.** An antagonist head's merits and demerits are filed like anyone's, and an antagonist can be commended. What remains: the same budgets, caps and pair limits as for everyone, the ledger (every entry carries its round id, so an admin can check it against that round) and `merits_void`. The stricter behaviour is one CVar away (`antag_rule` `receiver` or `both`): entries are then struck at round end, nothing is revealed during the round, and the rule survives a crash through the hidden Flagged mark. | Latch on `RoleAddedEvent`, status column (both idle while `antag_rule` is `none`) |
-| Grudge demerits (one authority demeriting the same player every round, for example a Station AI player, whose job needs only 5 hours of cyborg time, `Resources/Prototypes/Roles/Jobs/Science/borg.yml:9-12`) | One demerit per giver per account per 7 days; with the 30-day lapse that is at most 5 counting demerits from one giver against one player at any time (it was one per round before, without limit); a department's standing cannot read below -3, so pile-ons in one department cannot drag a player's total (Head of Personnel, Captain) down by more than 3, and all demerits lapse within 30 days; a persistent giver can still push a head who sits just above the requirement below it, which is what the admin log and `merits_void` are for; small demerit budget; demerits lapse after 30 days; demerits never lock ordinary jobs; admin void | Ledger, `MeritMath.Standing` |
-| Command emptied by the gate itself | Safety valve: a gated job is open while fewer than 3 accounts qualify (1.5); everything is open until the first count after a server start has finished | Two grouped queries per round |
-| Farming through the department audit | 2.17.9 | |
-| Cheating the command exam | Not a goal: it is an open-book test (2.18.1). What is prevented is re-rolling for easier questions (one open attempt per account) and hammering it (30-minute wait after a fail). | In-memory attempt, ledger rows |
-| Abusive notes | 200 characters, control characters stripped, shown escaped, visible only to the receiver and admins, in the admin log | Server-side sanitising |
-| Anything else | Every entry is a permanent row with giver, time and round; every issue, filing and admin action is in the admin log; `merits_void` undoes one entry | Ledger, `LogType.GraveShiftMerits` |
+| One head and one friend in the department | 1 a round, 2 per 7 days | **3 a round, every round.** Senior job after 1 round, head gate (5) after 2. |
+| One friend and every giver in reach (head, Captain, HoP, AI) | 3 a round (shared cap) | **12 a round**: the Captain's 12 in a single shift if four players agree; 9 a round for a head. |
+| A head and the whole department | 3 merits a round in all | 3 for every member, every round. A department of 8 can all pass the head gate in 2 rounds; the "fewer than 3 qualify" valve then closes early in a server's life. (Q1) |
+| Rings (A commends B, B commends C, C commends A) | limited by budgets | Not caught: the reciprocal rule sees direct pairs only. Needs three authorities. |
+| Two friends who take turns as head | 2 per 7 days each way, 72-hour rule | 3 per round one way; the other way blocked for 72 hours. **The reciprocal rule is the only cross-round rule left.** |
+| Grudge demerits from one giver | 1 per 7 days | **-3 every round.** One giver holds a department's standing at the floor for good. |
+| Pile-on | 3 demerits a round (shared cap) | Up to -12 a round in one department (four givers). |
+| **Hidden debt** | a few points at most | Standing is `max(sum, -3)`: the floor is how the number reads, the sum keeps falling. Ten rounds of -3 are -30; the person reads -3 and stays there for 30 days whatever they earn. The floor does **not** protect against pile-ons. (Q2; switch `hard_floor`) |
+| Demerits in a department the person never worked in | not possible | A move lets a giver place up to -3 in another department; totals (HoP 8, Captain 12) are the sum of floored departments, so the total drops by up to 3 per department. Bounded by the per-giver limit. |
+| Station AI (5 hours of cyborg time to play) | 1 and 1 a round | 3 and 3 for every person on the station, reads everyone's record, moves anyone. Owner decision; the alerts are the answer. |
+| Fired or angry head | 2 demerits a round | -3 to every member of the department and their records, until someone writes the head's own card to another job at the ID card console: from then on nothing, until it is written back (Q3, answered 2026-12-22; switch `console_demotes`, on). Taking the ID away without rewriting it changes nothing. |
+| Friend carried through departments by a colluding assigner | not possible | Each further head adds 3 in that head's department, at once (the 10-minute wait was removed by the owner on 2026-12-22, Q6; switch `moved_in_wait`), and needs that head to take part. The assigner's own 3 do not renew with a move. What remains is the admin log line of every move and the two move alerts. |
+| Move to dodge a demerit | not possible | An assigner moves a friend out of a head's reach. The old head is told who did it; Captain, HoP and AI still reach the person. Entries already recorded stay. |
+| Move used as griefing (stolen command ID plus the victim's own spawn card) | not possible | Redirects future entries only, grants nothing, the person and both heads are told, the app undoes it, alerts on the third move and on 6 moves by one player. |
+| Move used to tip the audit draw | not possible | Moving three people makes a department eligible or not for an audit (3 living crew). Logged only. |
+| Reading people's records | impossible | A head reads their own department's part of their own crew; Captain, HoP and AI read everyone who can receive. Notes and giver names are shown; lapsed, voided and struck rows, exam failures, admin names and admin notes are not. |
+| Linking two characters to one player | weakly (the old "already recorded for them" answer) | The "+N / -N" tail and the limit follow the account, so a second character shows what the giver gave the first. The history itself is openable for the newest character only (2.9.1). |
 
-Pace: at the default budgets (D4) a head can file 3 merits a round, so a full department gets roughly one merit per
-player every other round from its head, plus the occasional one from Captain, HoP or AI and, rarely, an audit. A
-threshold of 3 (the four senior jobs) is then one to two weeks of regular, noticed play in one department, 5 (a
-department head) two to three weeks, and Captain (12 in total) a long-term goal. Because the gate is on from the
-first day (D2), the first weeks of a new server run with every gated job open; each job locks by itself when its
-third account qualifies.
+### 4.2 What still holds each back
 
-Not defended against, by design (admin judgement instead): a head and several friends rotating within the limits;
-several different authorities each demeriting the same player (each is limited, together they can hold a department
-at the floor); antagonists (D7, see the table); a law-changed AI (1+1 per round at most; with the antagonist rule
-off it is like any other giver, and with it on the feature ignores that one role on purpose, 2.5); coerced heads; alternate
-accounts (address or hardware matching was rejected, section 7). Also accepted: the Issue list is the true crew list
-(1.3).
+| Abuse | What remains |
+|---|---|
+| Forged authority (stolen, edited or agent ID; acting head) | Authority, viewing and assigning from the mind's joined job; targets from a server-built list; every token re-checked; moves never grant authority. The ID card console can only take authority away (11.5), and only from the owner of the card that is written. |
+| Reading a record one should not | `CanView` on every request and again after the database read, with round, viewer mind, target mind and account pinned; one uniform refusal; tokens never reused across rounds. |
+| Flooding one person | 3 per kind per giver per person per round, by account, across departments and characters. |
+| Trading | 72-hour reciprocal rule, unchanged. |
+| Join, collect, leave; dead-hour farming | Round age 10, receiver joined 10 minutes ago, 5 living crew, unchanged. |
+| Collecting from several heads by moving | Every move at Medium in the admin log; two move alerts. (No wait any more: owner's answer to Q6, 11.5. The 10-minute wait per department moved into is behind `moved_in_wait`.) |
+| Instant lobbying | Nothing counts until round end, unchanged. |
+| The same pair every round | **No rule.** Alert `watch_pair_merits`, `merits_given`, `merits_pairs`, `merits_void`. |
+| Grudge and pile-on demerits | 30-day lapse; demerits never lock an ordinary job; the floor on the reading only. **No rate rule.** Alert `watch_round_demerits`; `merits_show` prints the true sum; `merits_void`. |
+| Antagonists buying or framing | Not defended against by default: owner decision D7 is that everything counts. The stricter behaviour is one CVar away (`antag_rule`). |
+| Command emptied by the gate itself | Safety valve: a gated job is open while fewer than 3 accounts qualify (1.5); everything is open until the first count after a server start has finished. |
+| Farming through the department audit | 2.17.9. Audit rows use no counter and raise no alert. |
+| Cheating the command exam | Not a goal: it is an open-book test (2.18.1). |
+| Abusive notes | 200 characters, control characters stripped, shown as plain text, in the admin log. Now also read by the receiver's head and by Captain, HoP and AI; a voided row vanishes for everyone but its owner. |
+| Request flooding | View: one per 0.5 s and one read in flight per player. Assign: one per 2 s. Both answered, never dropped. |
+| Anything else | Every entry is a permanent row with giver, time and round; every issue, move, filing and admin action is in the admin log; `merits_void` undoes one entry. |
 
----
+Pace: a head can now give every member of the department 3 merit points every round. The thresholds were set for
+about one merit every other round and are **unchanged** (Q1, answered 2026-12-22: keep them): a liked regular reaches a senior job
+(3) in one round, a head job (5) in two, and Captain (12) in one round if four givers agree. Because the gate is
+on from the first day (D2), a new server still starts with every gated job open; each job locks by itself when
+its third account qualifies, which now happens much sooner.
+
+Not defended against, by design (admin judgement instead): the same pair every round; several authorities each
+demeriting the same player; rings of three authorities; antagonists (D7); a law-changed AI; coerced heads;
+alternate accounts (address or hardware matching was rejected, section 7). Also accepted: the Crew records list
+is the true crew list (1.3), and an authority reads the notes and giver names on the records in their reach.
 
 ## 5. Tests
 
@@ -2079,16 +2358,16 @@ feature logs only at Info or Debug.
 
 ### 5.1 `MeritRulesPrototypeTest : GameTest`
 
-- `RulesAreConsistent`: `Default` exists; every department id, every job id in `heads`, `stationWide`, `gates`,
-  `budgetOverrides`, `actionJobs` resolves; every department of a head is in `departments`; every head job's primary
+- `RulesAreConsistent`: `Default` exists; every department id, every job id in `heads`, `stationWide`, `assigners`,
+  `gates`, `actionJobs` resolves; every assigner is a real job and is in `stationWide`; every department of a head is in `departments`; every head job's primary
   department (`TryGetPrimaryDepartment`) is among its listed departments; every gate with a department names a
-  listed one, and that department is the gate job's primary department; all budgets and gate standings are
-  positive; reason lists are non-empty and disjoint; every id in `auditDepartments` is in `departments`.
+  listed one, and that department is the gate job's primary department; all gate standings are positive (there are
+  no budgets any more); reason lists are non-empty and disjoint; every id in `auditDepartments` is in `departments`.
 - `DefaultsMatchOwnerDecisions`: pins the owner's answers so a later edit cannot drift from them silently. CVar
   defaults read from the `CVarDef`s: `gate` true (D2), `gate_min_qualified` 3 (D2), `replace_hours` true (D1),
-  `antag_rule` `none` (D7), `min_crew` 5 (D5), `receiver_round_cap` 3, `pair_window_days` 7, `pair_window_merits` 2,
-  `pair_window_demerits` 1 (D4), `exam_required` and `audit_enabled` true (D8). Rules prototype: `headBudget` 3/2,
-  `stationWideBudget` 4/2 (D4), `budgetOverrides.StationAi` 1/1 and `StationAi` in `stationWide` (D6); exactly eleven
+  `antag_rule` `none` (D7), `min_crew` 5 (D5), `per_receiver_merits` 3 and `per_receiver_demerits` 3 (the decision
+  that replaced D4 and D6), the watch defaults (7 days, 9, 9, 9, 6), `exam_required` and `audit_enabled` true (D8).
+  Rules prototype: `assigners` is Captain, HeadOfPersonnel, StationAi; `StationAi` in `stationWide`; exactly eleven
   gates: the five department heads at 5 in their department, `HeadOfPersonnel` at 8 and `Captain` at 12 with no
   department, all seven with `exam`, and `Warden`/Security, `AtmosphericTechnician`/Engineering, `Chemist`/Medical,
   `SalvageSpecialist`/Cargo at 3 without `exam` (D3).
@@ -2105,7 +2384,10 @@ feature logs only at Info or Debug.
   `MaxOccurrences` 1 and `MeritAuditRuleComponent`; its `Spawner` prototype exists and has `GhostRoleComponent` and
   `GhostRoleMobSpawnerComponent` whose prototype exists; `MeritAuditEventsTable` exists.
 - `LocaleIsComplete`: every reason id has `merits-reason-<id>`; every `merits-issue-fail-*` key used by the code
-  resolves; `merits-lock-department` formatted with exactly `need`, `have`, `department` and `merits-lock-total`
+  resolves (`amount`, `limit`, `moved` are new; `budget`, `repeat`, `cap`, `pair`, `pair-demerit` are gone); the
+  six deleted keys are absent and neither the locale file nor the guidebook page contains "budget"; every new key
+  of the limits, the view and the assignment resolves, the texts with values are filled without a leftover
+  placeholder, and the two notices have their forms for 1 and for 3; `merits-lock-department` formatted with exactly `need`, `have`, `department` and `merits-lock-total`
   with exactly `need`, `have` produce text that contains no unresolved `{ $` placeholder and raise no localisation
   error.
 - `OverrideKeepsNonPlaytimeRequirements`: for each job in `GraveShiftMeritHeads`, every requirement of the job
@@ -2174,13 +2456,24 @@ fields for `MeritSystem`, `MeritGateSystem`, `MeritManager`, `ServerGameTicker`,
 | `StationWideIssuesAnywhere` | `Captain` to `MedicalDoctor`: true, department Medical |
 | `HeadOnlyFromStationWide` | A `HeadOfSecurity` receiver mind is refused for a second `HeadOfSecurity` giver mind (and is absent from that giver's roster) and accepted for a `Captain` giver |
 | `NoAuthorityNoSelfNoJoblessTarget` | `Passenger` giver false; giver's own mind false; a mind with no job false; a `Captain` target false |
-| `BudgetAndRepeat` | Three merits to three engineers pass, the fourth fails; a second entry to the same receiver fails; demerit budget is separate |
-| `ReceiverCap` | `OverrideCVar(receiver_round_cap, 2)` in the body: three giver minds made with `MakeCrew` (`Captain`, `HeadOfPersonnel`, `ChiefEngineer`) each issue a merit to the same `StationEngineer`; the first two pass, the third fails with the cap message |
-| `PairWindowAndReciprocal` | Through `MeritManager.AddEntry` (which also updates the loaded caches) add two Filed merits from the giver to the receiver dated inside 7 days: a third merit is refused, a demerit is still accepted. Add one Filed merit from the receiver to the giver inside 72 hours: a merit is refused. |
-| `DemeritPairWindow` | Add one Filed demerit from the giver to the receiver dated 3 days ago: a demerit is refused with `merits-issue-fail-pair-demerit` and the budget is unchanged; a merit to the same receiver passes. With the seeded demerit dated 8 days ago: accepted. With `pair_window_demerits` 0: accepted. |
+| `PerReceiverLimit` (was `BudgetAndRepeat`) | A Chief Engineer records +1 then +2 for one engineer (two rows, amounts 1 and 2); +1 more is refused with `fail-limit`; -3 for the same engineer passes; +3 in one entry for each of four more engineers passes |
+| `GiversHaveSeparateLimits` (was `ReceiverCap`) | Captain, Head of Personnel and Chief Engineer each record +3 for one engineer: nine points pending |
+| `NoWeeklyLimit`, `ReciprocalRuleStillHolds` (were `PairWindowAndReciprocal`) | Two filed +3 rows from the giver inside 7 days: a new +3 passes. A filed merit from the receiver to the giver inside 72 hours blocks a merit; a past row worth +3 blocks like one worth +1 |
+| `DemeritLimitPerReceiver` (was `DemeritPairWindow`) | -3 passes, -1 more is refused; a filed demerit 3 days old does not block |
+| `AmountOutOfRangeIsRefused` | 0, -1 and 4: `fail-amount`, no row |
+| `LimitIsPerAccountNotPerCharacter` | +3; the receiver's account gets a second crew mind; +1 for it is refused |
+| `LimitFollowsCVar` | Limit 1: a second +1 is refused; limit 0: refused at once. Lowered mid-round below what was given: neither the roster entry nor the refusal text carries a negative number |
+| `LimitRefusalComesAfterScope` | With `per_receiver_merits` 0 a Chief Engineer's request for a doctor is answered `fail-scope`, not `fail-amount` or `fail-limit` |
+| `OwnerExample` | A head gives the best engineer 3, four others 1 each, one 2 demerits; after settle the standings are 3, 1, 1, 1, 1 and -2; no alert was raised |
+| `NoticeCarriesAmount` | The receiver's notice is singular for 1 and names "3" for 3 |
+| `WatchAlertsFireOnce` | `watch_round_demerits` 3: the third point writes exactly one alert line, a fourth none; `watch_pair_merits` 2 with one seeded filed merit 3 days old: the next merit alerts |
+| `VoidedEntryKeepsItsPoints` | A pending +3 is voided; +1 more is still refused |
+| `HardFloorSwitch` | The non-default side of question Q2 (`hard_floor` on); the owner chose display only |
 | `RoundAgeAndCrewFloor` | In the body, `OverrideCVar(min_round_minutes, 10)`: refused at round start; back to 0 and `OverrideCVar(min_crew, 5)` on the near-empty test station: refused |
 | `NoteModes` | `off` stores null; `optional` stores the trimmed note; `required` refuses a short note; a 300-character note is cut to 200; control characters are removed |
-| `FilingAtRoundEnd` | After two issues, `MeritSystem.Settle()`: both rows Filed in the database, receivers' standing +1, `SettledRound` equals the round id; a second `Settle()` changes no row and sends nothing new |
+| `FilingAtRoundEnd` | After issues, one of them worth 3, `MeritSystem.Settle()`: the rows are Filed in the database, the receiver's standing is +3, `SettledRound` equals the round id; a second `Settle()` changes no row and sends nothing new |
+| `RoundEndListsCommendations` | The round-end line of an entry worth 3 carries "+3"; demerits are not listed |
+| `StationAiHasSameLimits` (was `StationAiHasSmallBudget`) | The AI records +3 and -3 for one engineer and +3 for a second |
 | `ScoreboardMidRoundDoesNotSettle` | Issue; while the run level is InRound raise a `RoundEndTextAppendEvent` by reference on the server event bus (what `ShowRoundEndScoreboard()` does, `ServerGameTicker.RoundFlow.cs:494-496`): the row is still Pending in the database, `SettledRound` is 0, the event's text has no commendation heading. A further issue afterwards still works, and a later `Settle()` files both. |
 | `AntagonistEntriesCountByDefault` | Owner decision D7. Give the receiver mind (it owns a body) an antagonist mind role, then remove it; issue with the shipped `antag_rule` (`none`): the stored row is Pending, never Flagged; settle: Filed and the receiver's standing is +1. The same with an antagonist **giver**: Filed. |
 | `AntagRuleStrikesWhenSwitchedOn` | The mechanism behind the CVar still works. `OverrideCVar(antag_rule, "both")` in the body, then as above: the stored row is Flagged, and the state sent to the receiver's session shows it as Pending; settle: Struck and standing is 0. With `receiver` and an antagonist **giver**: Filed. |
@@ -2188,7 +2481,7 @@ fields for `MeritSystem`, `MeritGateSystem`, `MeritManager`, `ServerGameTicker`,
 | `GhostRoleReceiver` | A `MakeCrew(StationEngineer)` receiver; then `CreateMind(sameUserId)` moves the user to a second mind, which clears `UserId` on the crew mind. The crew mind is still in a `ChiefEngineer`'s roster; `TryIssue` is true; the row's `ReceiverUserId` is the original account. |
 | `BorgedHeadHasNoAuthority` | A `ChiefEngineer` mind transferred into a spawned cyborg chassis entity: `TryIssue` fails with `merits-issue-fail-giver` and it is absent from a `Captain`'s roster. A `StationAi` mind is not affected by the body rule. (Pick the chassis prototype when writing the test; if spawning one logs warnings on the test map, add `BorgChassisComponent` to the `MobHuman` body instead.) |
 | `OfflineReceiver` | `await Server.RemoveDummySession(session)` (`RobustIntegrationTest.cs:940-948`) on a `MakeCrew` receiver: `TryIssue` true, row stored against the account, no exception |
-| `NoPlayerRow` | `MakeCrew(job, writePlayerRow: false)` receiver: `TryIssue` is true, then after the insert is refused the giver's budget is back, no row exists, and no Warning or Error was logged (the existence check, 2.3) |
+| `NoPlayerRow` | A receiver without a player row: `TryIssue` is true, then after the insert is refused the pair counter (not a budget) is given back: +3 for the same receiver reaches the store again; no row exists, and no Warning or Error was logged |
 | `CrashLeftoversAreResolved` | Insert one Pending and one Flagged row carrying the id of an earlier round of this server (take a real id: the current round's, then `RestartRound`). Before round start neither counts toward standing. After the next round start: Pending is Filed and counts, Flagged is Struck (a Flagged row can only exist if `antag_rule` was on when it was written; the resolution does not depend on the CVar's present value). A Pending row whose round id has no round row, or a higher id than the current round, is untouched. |
 
 ### 5.4 `MeritGateTest : MeritGameTest`
@@ -2233,13 +2526,58 @@ these tests so that standing alone decides; the exam's part in the gate is teste
 - `CartridgeInstalledAtSpawn`: the test player's PDA (inventory slot `id`) contains an entity with prototype
   `MeritRecordCartridge` in `preinstalled-program-container`.
 - `AuthorityShowsRoster`: player set to `ChiefEngineer` with one `StationEngineer` mind: after `RequestState` the
-  state's `Authority.Roster` has exactly that mind and the budget 3 and 2.
+  state's `Authority.Roster` has exactly that mind, `MeritLimit` 3, `DemeritLimit` 3, `MeritsGiven` 0, `CanAssign`
+  false and the player's own `Department`; after an entry worth 2 sent the way the window sends it, the roster
+  entry's `MeritsGiven` is 2.
+- `RoundEndTakesAuthorityAway`, `LateJoinerReachesRoster`: as before.
+- `IssueFormAsksForACrewMember`: the form says "Pick a crew member." until a name is picked; after an entry the
+  name is still picked and "Record it" still works; after the last point it is greyed out.
+- `WindowOpensAndCloses`: the window builds with the record and the form, survives a new state, and the PDA
+  fragment hosts the same control.
+- `PickingANameShowsTheirRecord` (a `ChiefEngineer` and an engineer with one Engineering and one Medical entry):
+  before a name is picked there is no record panel, three amount buttons with "1" picked and the limit line;
+  picking the name shows "Fetching the record..." and then the heading, the department line, one standing row and
+  one history row (Engineering only), the line "Showing Engineering only.", no total, only the two Engineering
+  gates, the given line "0 of 3", and no Assign control. After an entry worth 1, **without a click**, the given
+  line reads 1 of 3, the roster row ends "+1 / -0", the pending row is in the panel (two rows, every id 0) and the
+  third amount is greyed out. After an entry worth 2 every amount and "Record it" are greyed out and the line
+  "You have given them all 3 merits this shift." shows. When the round ends the panel is empty and nothing is held.
+- `TwoQuickSelectionsShowTheSecond`: two names picked in one tick: only the second stays picked; the answers the
+  client got include the first name's `Ok` (dropped) and the second name's `Busy` (asked again), and the last is
+  the second name's `Ok`; the panel shows the second person's record and never stays on "Fetching the record...".
+  Letting go of the name closes the record.
+- `AssignControlOnlyForAssigners`: a `ChiefEngineer` never gets the Assign control. The same player as
+  `HeadOfPersonnel` has the line naming their own department on My record, gets no control with nobody picked and
+  none for a picked head, and for an engineer is offered every tracked department but Engineering. Assigning to
+  Medical through the client system: the answer line is `merits-assign-ok`, the roster row says "moved from
+  Engineering", the open record is fetched again and says so too, and the options now start with the way back
+  and offer neither Medical nor Engineering. Assigning back (null) restores the first list.
+- `MovedCrewLeavesThePanel` (the client half of `MeritViewTest.OldHeadLosesTheRecordAfterAMove`): a head has an
+  engineer's record open; the engineer is moved to Medical at the ID card console: the roster is empty, the panel
+  is hidden and holds no heading, standing or history, nothing is held by the client system, and asking for the
+  record anyway is answered `Refused`.
+- `AiActionOpensCrewRecords`: the test player with the `StationAi` job; the server raises
+  `MeritOpenRecordActionEvent` for their body (what the action button does): the window opens, the state is
+  station-wide with `CanAssign`, picking an engineer shows the Assign control and the whole record (seven standing
+  rows, the total, both rows, no "Showing ... only" line); closing the window lets go of the record. (A station AI
+  that joined the way players do is tested on the server side in `MeritViewTest.StationAiViewsAndAssigns`.)
+- `DemotedHeadLosesCrewRecords` (11.5, default settings): the test player is a Chief Engineer with an engineer's
+  record open on Crew records; their own card is written to Medical Doctor at the ID card console. Without the
+  client asking, its state has no authority part, the Crew records tab is hidden and the window is on My record,
+  the roster and the panel are empty and nothing is held by the client system; the real view and issue messages
+  from the client are answered `Refused` and `merits-issue-fail-authority` and no row is stored. The card is
+  written back: the tab, the roster and the record are there again and an entry is recorded.
+
+Not covered by a test: pressing the amount buttons, "Record it" and "Assign" themselves (the tests send what
+those buttons send, through `MeritClientSystem`), and how the tab looks at a PDA's width.
 
 ### 5.6 `MeritCommandTest : MeritGameTest`
 
 `merits_grant` writes a Filed AdminGrant row and changes standing; `merits_void` on it makes standing drop and a
-second call restores it; `merits_show` and `merits_stats` run without error for a known player; bad department and
-bad amount print the error keys.
+second call restores it; `merits_show` and `merits_stats` run without error for a known player, and `merits_stats`
+prints the round lines; `ShowPrintsTheTrueSum`: a sum below the floor is printed beside the floored standing;
+`GivenAndPairs`: `merits_given` lists a seeded entry, `merits_pairs 30 2` lists a pair with two merit points and
+not one with one, bad arguments print the help; bad department and bad amount print the error keys.
 
 ### 5.7 `MeritDatabaseTest`
 
@@ -2309,18 +2647,84 @@ the same two handlers). "Living crew" in these tests are `MakeCrew` minds with b
 | `ArrivalAssignsDepartment` | After `TakeRole`: the mob has `MeritInspectorComponent`, the inspector's mind has no job, the rule's `Department` is the only eligible one, the session's `State.Audit` names it, the action `ActionMeritsOpenRecord` is on the mob, and `CountLivingCrew()` did not rise |
 | `OwnDepartmentIsNeverDrawn` | The session that takes the role first had a `StationEngineer` crew mind this round; Engineering and Medical are both eligible: the department is Medical. With only Engineering eligible: no department, the rule ends, `State.Audit` is null. |
 | `VerdictTooEarlyAndTooFewCrew` | With `audit_min_minutes` 15: Commend is refused with `merits-audit-fail-early`, No finding is accepted. Separately, with `min_crew` 5: Commend refused with `merits-issue-fail-crew`. No row either time. |
-| `CommendWritesOneRowPerAccount` | Three engineers (one of them the `ChiefEngineer`, one dead, one whose session was removed) and a doctor; Commend: three Pending rows of kind Audit, +1, Engineering, `AuditCommended`, `GiverUserId` the inspector's account; none for the doctor or the inspector. After `Settle()` each engineer's Engineering standing is +1. The heads' budgets, `_receivedThisRound` and the pair-limit counts are unchanged: afterwards a `ChiefEngineer` can still issue 3 merits, and a receiver who already had 3 merits this round still got the audit row. |
-| `ReprimandRespectsFloor` | A receiver at Engineering -3 (admin grant) gets the row, and the standing still reads -3 |
-| `LateJoinerIsSkipped` | With `min_round_minutes` 10: an engineer whose join time is under 10 minutes gets no row |
+| `CommendWritesRowForHeadOnly` (was `CommendWritesOneRowPerAccount`) | A `ChiefEngineer`, a `Captain`, two engineers (one dead, one whose session was removed) and a doctor; Commend of Engineering: exactly one Pending row of kind Audit, +1, Engineering, `AuditCommended`, `GiverUserId` the inspector's account, for the chief; none for the engineers, the doctor, the Captain or the inspector; the test client's chat shows the announcement. The verdict uses none of the chief's allowance as a receiver: the Captain can still record +3 for the chief after it. |
+| `NoHeadRecordsNothing` (both verdicts) | Engineering has two engineers and no chief; the Captain, the Head of Personnel and the Head of Security are aboard. Commend / Reprimand succeeds with `merits-audit-ok-no-head`; no row for anyone; `Heads` and `Affected` 0; the verdict is set and the rule ended; the chat shows the `-no-head` announcement and not the ordinary one; the round-end text has the `merits-audit-roundend-no-head` line; a second verdict is refused |
+| `DeadOrGoneHeadStillReceives` | Two accounts held `ChiefEngineer`, one dead, one whose session was removed: a Reprimand writes a -1 row for each and none for the engineer |
+| `ServiceVerdictGoesToHeadOfPersonnel` | Commend of Service with a `HeadOfPersonnel`, a `Bartender`, a `Captain` and a `ChiefEngineer`: one row, for the Head of Personnel, stored under Service |
+| `EveryAuditedDepartmentHasOneHeadJob` | Each id of `auditDepartments` is in the department list of exactly one key of `heads` |
+| `ReprimandRespectsFloor` | A head at Engineering -3 (admin grant) gets the row, and the standing still reads -3 |
+| `LateJoinerIsSkipped` | With `min_round_minutes` 10: a chief whose join time is under 10 minutes gets no row, and the verdict answers with `merits-audit-ok-no-head` |
 | `OneVerdictOnly` | A second verdict is refused with `merits-audit-fail-done`; the rule has ended; the round-end text contains the `merits-audit-roundend` line |
 | `OnlyTheInspectorAccountRules` | A different session's mind transferred into the inspector's body: `TryVerdict` is refused with `merits-audit-fail-not-inspector` |
 | `DeadInspectorCannotRule` | The inspector's body killed: refused; no row |
-| `AuditRowsDoNotTripPairLimits` | After a Commend by an account that then (new round, as a `ChiefEngineer` crew mind) issues merits to the same engineers: the pair window counts only its Award rows |
+| `RespawnedHeadStillReceives` | With `min_round_minutes` 1: a chief who has been aboard for over a minute is spawned again by `Respawn` as a passenger: a Reprimand still writes the -1 row for the account, `Heads` and `Affected` 1 |
+| `AuditEndedWithoutVerdictIsOver` | An admin ends the rule of an audit that has an inspector: a verdict is refused with `merits-audit-fail-not-inspector`, `GetAuditData` is null, no verdict and no row is recorded, the player keeps the body, and no error is logged |
+| `AuditRowsUseNoCounters` (was `AuditRowsDoNotTripPairLimits`) | With `per_receiver_merits` 1: an audit merit from an account, then an ordinary +1 from the same account as a head, passes; with `watch_pair_merits` 1 the audit row raises no alert |
 | `AdminCommand` | `merits_audit Engineering` starts a rule with `ForcedDepartment`; a second call prints `cmd-merits-audit-running`; an unknown department prints `cmd-merits-bad-department` |
 | `RaffleOutlastsOffer` | With `audit_wait_minutes` 0 a ghost asks for the role in the tick the offer is made, through `GhostRoleSystem.Request` (the real raffle): the offer is still there a second later, and after the raffle's 30 seconds the ghost is in the inspector's body with a department |
 | `AbandonedRaffleLetsOfferExpire` | The same, but the ghost leaves the raffle: the offer is withdrawn and the rule ends |
-| `AffectedCountsStoredEntries` | Two engineers, the writes held open and one of them made to fail: the verdict answers with 2 (crew); once the writes return `Affected` is 1, the round-end line says "(1 crew)" and the inspector's client state says 1 |
+| `AffectedCountsStoredEntries` | Two accounts that held the head's job, the writes held open and one of them made to fail: the verdict answers with 2 (heads); once the writes return `Affected` is 1, the round-end line says "(recorded for the department's head)" and the inspector's client state says 1 |
 | `AffectedLeavesOutFailedEntry` | The same with a database that answers at once: the verdict answers with 1 |
+
+### 5.11 `MeritViewTest : MeritGameTest` (opening another person's record)
+
+Helpers in `MeritGameTest`: `View(session, token)` and `Assign(session, token, department)` call
+`MeritSystem.HandleView` and `HandleAssign`, the bodies of the network handlers, with the session (a dummy session
+has no client to send a message from) and first let the rate limit's real time pass; `HoldView` / `ReleaseView`
+hold a database read open through `MeritManager.BeforeOfflineReadForTest`; `WriteJob(card, previous, job)` raises
+`IdCardJobWrittenEvent`; `MakeRealAi()` joins a player as the Station AI the way the game does.
+
+| Test | Asserts |
+|---|---|
+| `HeadSeesOwnDepartmentOnly` | An engineer with filed rows in Engineering and Medical: `Ok`, `Full` false, `Standing` has only Engineering, the history only the Engineering row |
+| `HeadDoesNotSeePendingRowsOfOtherDepartments` | A pending Medical row of this round is absent for the Chief Engineer |
+| `FilterComesBeforeTheCap` | 60 filed Medical rows newer than one Engineering row: the Chief Engineer's history has exactly that one row |
+| `HeadCannotOpenOutsideDepartment` | A doctor's token, another head's token and an unknown token all answer `Refused` with no data |
+| `StationWideSeesEverything` | Captain: seven departments, both rows, `Full` |
+| `NobodyElseCanView` | Passenger and Station Engineer: `Refused` |
+| `UnfitAuthorityCannotView` | A dead Chief Engineer, a ghost, a head in a cyborg chassis: `Refused` |
+| `HidesLapsedVoidedStruckAndExam` | One of each on the target: none in the view, `ExamPassed` true; the owner's own client state still lists them |
+| `AdminRowsCarryNoNameOrNote` | A `merits_grant` row arrives with its amount, no giver name and no note |
+| `ViewCarriesNoIds` | Every entry id is 0 and the serialised data contains neither user id as text |
+| `PendingRowsAreShownAndFlaggedReadsPending` | |
+| `OfflineReceiverIsReadFromDatabase` | The receiver's session is removed: `Ok` with their rows, including one recorded after they left |
+| `ViewIsRecheckedAfterTheDatabase` and five more (`...RoundEnd`, `...NewRound`, `...ViewerDied`, `...TargetMoved`, `...ViewerLeft`) | With the read held open: unchanged world, `Ok`; the round ended, a new round with a new crew member, the viewer killed, the target moved out of the department: `Refused`; the viewer gone: nothing is sent and nothing throws |
+| `TokensAreNotReusedAcrossRounds` | A token of round N resolves to nobody in round N+1 |
+| `ViewRateLimit` | Two requests at once: the second is `Busy`; a request while a held read is in flight is `Busy`; after release a new request is `Ok` |
+| `OnlyTheNewestCharacterOfAnAccountIsOpenable` | The older mind answers `Unavailable`, the newer `Ok` |
+| `OldHeadLosesTheRecordAfterAMove` | The Chief Engineer has the record open, the person is moved to Medical: the next request is `Refused`, the CMO's is `Ok` with `MovedFrom`, and the old head's client roster no longer holds the token (the window's half is `MeritClientTest.MovedCrewLeavesThePanel`) |
+| `StationAiViewsAndAssigns` | A really spawned Station AI records +3, opens the record (`Full`) and assigns a department; nobody opens the AI's own record |
+
+### 5.12 `MeritAssignTest : MeritGameTest` (reassignment)
+
+| Test | Asserts |
+|---|---|
+| `ConsoleJobChangeMovesTheRecord` | `IdCardJobWrittenEvent(card, StationEngineer, MedicalDoctor)` for a spawned engineer's card: the receiver department is Medical; on the CMO's roster with `MovedFrom`, off the Chief Engineer's; a new entry is stored under Medical; an earlier pending Engineering row is still Engineering; after settle the standings are Engineering 1, Medical 1 |
+| `ConsoleWriteThroughTheRealConsole` | A real console entity with cards in its slots receives `WriteToTargetIdMessage` with a job: the person is moved, also when the access list is rejected (the job is written before that return); with an empty privileged slot: not moved |
+| `NameOrAccessEditMovesNobody` | A write with no job: nothing |
+| `CardWithoutRecordIsNotMovedByARename` | The card's station record is removed; a write carrying the default job with no previous job: nobody moves, one log line; a second write with a real job moves them |
+| `SameJobIsIgnored`, `SameDepartmentIsIgnored` | Atmospheric Technician for an engineer: nothing, nobody told |
+| `UnknownCardMovesNobody`, `UntrackedJobMovesNobody` | A card nobody spawned with; a write to Captain |
+| `HomeDepartmentRestores` | Writing a job of the home department removes the assignment |
+| `HeadsAreNeverMoved` | With `console_demotes` set to off (not the default since 11.5): a Chief Engineer's own card written to Medical Doctor: authority unchanged, no assignment |
+| `ConsoleDemotesSwitch` | The switch of Q3 flipped during a round: off (set by the test), the write changes nothing; switched on, the head is no authority until the card is written back. Pins the default, on |
+| `DemotedHeadLosesAuthorityUntilWrittenBack` | Default settings (11.5). A Chief Engineer's own card written to Medical Doctor: no authority, not moved, no move counted, recording refused with `fail-authority`, opening refused, `GetAuthorityData` null, one chat line to the head that names nobody, one Medium log line; the Captain is unaffected. Written on to Passenger and to Chief Medical Officer: still none (the console never grants). Written back to Chief Engineer: all of it again, with the points given before still counted |
+| `DemotedAssignerCannotAssignUntilWrittenBack` | Default settings (11.5). A Head of Personnel's own card written to Passenger: Assign (to a department and back) refused with `merits-assign-fail`, recording and opening refused, no authority state; the same for a Captain; written back: `CanAssign` again and a move succeeds |
+| `AssignedHeadJobGrantsNoAuthority` | An engineer's card written to Chief Medical Officer: moved to Medical, no authority, not among the audit's receivers for Medical |
+| `AppAssignNeedsAnAssigner` | Chief Engineer and Passenger refused; a dead Head of Personnel refused; HoP, Captain and AI succeed; `CanAssign` true only for those three |
+| `AppAssignRefusesHeadsSelfAndBadDepartments` | A head target; the assigner's own account; department "Command", an empty string, an unknown id and a 10 000 character string: refused, and no log line contains the raw string |
+| `AppAssignBackRestores`, `AssignRateLimit`, `AssignWorksForADisconnectedTarget` | Null department restores; a second request inside 2 s is `fail-busy`; a target whose player left can be assigned |
+| `HeadRecordsForNewlyMovedAtOnce` | Default settings (11.5), in a round 20 minutes old with `min_round_minutes` 10: the head of the new department records at once for someone moved at the console and for someone moved with the Assign control, and opens their record |
+| `MovedInWaitForHeads` | With `moved_in_wait` set to on (not the default since 11.5): right after a move the new head is refused with `fail-moved`, the Captain is not; after the wait the head succeeds; a restore has no wait; switched off again there is no wait (Q6). Pins the default, off |
+| `MoveNearRoundEndDoesNotBlockStationWide` | |
+| `LimitSurvivesAMove` | HoP records +3, moves the person, +1 more is refused |
+| `MoveNotices` | The console notice names no character and says how to undo; the app notice names the assigner; the heads of the old and the new department each hear one line, an uninvolved head none; one Medium log line |
+| `MoveAlerts` | The third move of one person alerts once; with `watch_round_moves` 2 an assigner's second move alerts |
+| `MoveCountsForAuditDraw` | Three engineers moved to Medical change the living-crew count per department; an account's departments hold both |
+| `AssignmentIsPerMind` | A second character of the account has none; a round restart clears all |
+
+Two of these tests age the round by moving the ticker's round start back through reflection (`AgeRound`): nothing
+else makes ten minutes pass in an integration test.
 
 ---
 
@@ -2472,6 +2876,8 @@ CVars) are written in step 1 so that `rules.yml` and `MeritCVars.cs` are final f
     heads are regularly played and use their budget. Until 3 accounts qualify the job is open; after that, a
     department with rarely played heads could keep a senior job closed to newcomers for a long time. Remedies are
     data, not code: the `standing` numbers in `rules.yml`, `gate_min_qualified`, or `merits_grant`.
+    (Written for the first build, when a head had a budget of 3 merits a round. Since 11.3 a head can record up
+    to 3 merit points per person per round, so the threshold is reached sooner; see open question Q1.)
 20. **Exam folded into the valve.** While a command job is held open by the valve nobody is made to take the exam,
     so on a young server heads will play without having sat it. That is the price of "command is never empty" and
     of leaving every existing test untouched (2.18.2). An owner who wants the exam enforced regardless can lower
@@ -2557,8 +2963,14 @@ roles keep their hours (D1 names the command jobs only).
 - *Looser - per round: heads 5 and 3; Captain and Head of Personnel 6 and 3; at most 5 of each received. Same player
   within 7 days: 3 merits and 2 demerits*.
 
-**ANSWERED: standard** (the first option). Unchanged defaults: `headBudget` 3/2, `stationWideBudget` 4/2 (2.5);
+**ANSWERED: standard** (the first option). It shipped as `headBudget` 3/2, `stationWideBudget` 4/2 (2.5);
 `receiver_round_cap` 3, `pair_window_days` 7, `pair_window_merits` 2, `pair_window_demerits` 1 (2.4).
+
+**SUPERSEDED on 2026-12-22 by a later owner decision** (`Docs/pending-decisions.md`, 11.3): a giver may record up
+to 3 merit points and 3 demerit points for one person per round, in one entry or several, and that is the only
+limit on amounts. The budgets per giver, the one-entry rule, the cap on what one person can receive in a round
+and the 7-day pair limits were deleted with their settings and prototype fields. Now: `per_receiver_merits` 3,
+`per_receiver_demerits` 3 (2.4).
 
 **D5. How many crew must be on the station before entries can be recorded?**
 (On a quiet server a high number can switch the feature off for most rounds; a low number makes it easier for two
@@ -2575,8 +2987,13 @@ starting and for a verdict (2.17.1).
 - *No* - Captain and Head of Personnel are the only station-wide authorities.
 - *Yes, with the same budget as the Captain*.
 
-**ANSWERED: yes, small budget.** `StationAi` in `stationWide` and `actionJobs`, `budgetOverrides.StationAi` 1/1
-(2.5).
+**ANSWERED: yes, small budget.** It shipped as `StationAi` in `stationWide` and `actionJobs`,
+`budgetOverrides.StationAi` 1/1 (2.5).
+
+**SUPERSEDED on 2026-12-22 by the same later decision** (11.3): the "yes" stands, the small budget does not.
+There are no budgets any more, so the Station AI has the limits everyone has (3 and 3 per person per round), reads
+the records of everyone who can receive, and has the Assign department control. `StationAi` is in `stationWide`,
+`assigners` and `actionJobs`.
 
 **D7. What happens to entries from a round in which someone was an antagonist?**
 - *Struck if the giver or the receiver was an antagonist that round. A Station AI whose laws were changed (ion
@@ -2609,13 +3026,19 @@ How each answer is set, and how to change it later:
 | D1 | `graveshift.merits.replace_hours` true, which makes `game.role_timer_override` default to `GraveShiftMeritHeads` (2.8, 2.13, 3.1) | `replace_hours` false, or an explicit `game.role_timer_override` in the server config |
 | D2 | `graveshift.merits.gate` true; `gate_min_qualified` 3 (2.4) | `gate` false; another number for the valve |
 | D3 | eleven `gates` in `rules.yml` (2.5): 5, 5, 5, 5, 5, 8, 12 and four at 3 | edit the lines; `merits_stats` shows who qualifies |
-| D4 | `headBudget` 3/2, `stationWideBudget` 4/2 (2.5); `receiver_round_cap` 3, `pair_window_merits` 2, `pair_window_demerits` 1 (2.4) | the same keys |
+| D4 | **Superseded 2026-12-22.** `per_receiver_merits` 3, `per_receiver_demerits` 3 (2.4); no budgets, no receiver cap, no pair window | the two settings (0 to 10; 0 switches a kind off) |
 | D5 | `graveshift.merits.min_crew` 5 | 3, or 0 |
-| D6 | `stationWide` contains `StationAi`, `budgetOverrides.StationAi` 1/1 (2.5) | remove `StationAi` from `stationWide` and `actionJobs`; or remove the override |
+| D6 | **Superseded 2026-12-22** as far as the budget goes. `stationWide`, `assigners` and `actionJobs` contain `StationAi` (2.5) | remove `StationAi` from the three lists |
 | D7 | `antag_rule` `none` (2.4) | `receiver` or `both`; with either, `ignoredAntagRoles` (2.5) decides about a law-changed AI |
 | D8 | `exam_required` true, `audit_enabled` true (2.4) | either CVar false; the code stays |
 
-**Still open:** the confirm-or-veto list in 9.1. The owner has not yet answered it
+**Answered 2026-12-22 (11.5):** Q1 keep the thresholds, Q2 the floor is display only, Q3 the console demotes,
+Q6 no wait after a move. Q4, Q5 and Q7 were not asked and stay as built. The paragraph below is kept as it was
+written while the questions were open.
+
+**Still open:** the seven questions of 11.3 (job thresholds, a real floor, demotion at the console, who can be
+opened, heads never moved, the 10-minute wait, what an authority may read), each built with a stated default
+behind one switch; and the confirm-or-veto list in 9.1. The owner has not yet answered it
 (`Docs/Designs/owner-decisions.md`: "Not yet answered"). Its items 1 to 15 are the core's, 16 to 27 are new with
 the two extras. Building does not wait for it: every item is a default with a setting, or a small data change.
 
@@ -2647,8 +3070,8 @@ was built, and item 28 is new (section 11.2).
    (`graveshift.merits.note_mode`: `off` stores no player text at all, `required` makes the note mandatory)
 9. The list an authority picks from shows every crew member's real name and the job they joined as, including crew
    who have died or left. A person claiming a job they did not join as is not on it.
-10. An entry that an admin later voids still used up one of the receiver's 3 slots for that round. (Nothing is
-    struck for antagonist rounds: answer D7.)
+10. An entry that an admin later voids still uses its points of the giver's allowance for that person that
+    round. (Nothing is struck for antagonist rounds: answer D7.)
 11. A crew member turned into a cyborg, or whose brain is in a man-machine interface, can no longer record or
     receive entries.
 12. A dead crew member can still be given an entry for what they did alive, also after taking a ghost role.
@@ -2670,8 +3093,10 @@ Command exam (2.18):
 19. The exam belongs to the seven command jobs only, and to the same "fewer than 3 qualify" rule as standing:
     while a command job is open to everyone under that rule, nobody needs the exam for it; once 3 players have
     both the standing and the pass, everyone else needs both. (`graveshift.merits.exam_required`)
-20. In the lobby the exam (and the record) is opened with the console command `merits`; the locked job's tooltip
-    says so. There is no lobby button in this version. In game it is also in the PDA app.
+20. In the lobby the exam (and the record) is opened with the **Service Record** button at the top of the lobby
+    screen, or with the console command `merits`; the locked job's tooltip names both. In game it is also in the
+    PDA app. **OWNER, 2026-12-22: add a lobby button** (as first built there was only the command). Built: 11.2
+    item 17.
 21. The wording of the 25 questions and their answers (2.18.3) is ours and is waiting for the owner's read-through.
 22. Leaving mid-exam does not fail it, and "Start" shows the same questions again until they are handed in.
 
@@ -2690,23 +3115,78 @@ Department audit (2.17):
     least 3 living crew; the inspector does not choose it and never gets a department their own player worked
     in that round. Civilian is never audited. (`graveshift.merits.audit_min_department_crew`, `auditDepartments`)
 27. The verdict is possible 15 minutes after arrival, once, and is announced to the whole station, a reprimand
-    included. It gives one merit or one demerit to everyone who joined in that department at least 10 minutes
-    earlier, the head, the dead and the departed included, outside every budget and per-round limit. If the
-    inspector is killed or never decides, nothing is recorded. (`graveshift.merits.audit_min_minutes`)
+    included. It gives one merit or one demerit to **the head of that department only**, provided the head joined
+    at least 10 minutes earlier, a dead or departed head included, outside every limit. A
+    department without a head hears its verdict and nothing is recorded. If the inspector is killed or never
+    decides, nothing is recorded. (`graveshift.merits.audit_min_minutes`)
+    **OWNER, 2026-12-22: head only** (as first built it went to everyone in the department, which was the largest
+    single swing in the system). The edge cases are in 2.17.1 item 5; built: 11.2 item 18.
 28. A hand-in of the exam is refused while the Service Record is switched off; the open attempt is kept.
+
+Limits, reading records and reassignment (owner decisions of 2026-12-22, 11.3; items marked Q are the questions
+of 11.3, of which Q1, Q2, Q3 and Q6 were answered the same day, 11.5; they were open questions
+there, built with the default stated):
+
+29. A giver may record up to 3 merit points and 3 demerit points for one person per round, and nothing else limits
+    amounts. Both numbers are settings; 0 switches a kind off. (`graveshift.merits.per_receiver_merits`,
+    `per_receiver_demerits`)
+30. One entry is worth 1 to 3: one line of the record, one notice. An admin voids an entry whole.
+31. The limits follow accounts, across characters and departments. A second character of a player therefore shows
+    what the giver already gave the first.
+32. The tab is called "Crew records"; the picked name stays picked after an entry.
+33. The round-end list shows the amount ("Teamwork +3"); demerits stay private.
+34. Whoever you may record for, you may read. Nobody can open the record of someone who cannot receive entries:
+    the Captain, the AI, cyborgs. (Q4)
+35. A department head sees only their own department's entries and standing of their crew; Captain, Head of
+    Personnel and AI see the whole record. (Q7)
+36. An authority sees reasons, notes and the names of whoever recorded each entry; not lapsed demerits, voided or
+    struck entries, exam failures, admin names or admin notes. (Q7)
+37. When a player has had two characters in a round, only the newest one's record can be opened.
+38. The person is not told that their record was opened. Views are counted for the admins, not logged one by one.
+39. A dead, ghosted, visiting or cyborged authority can neither read records nor assign, as they cannot record.
+40. ID card console: only a job preset moves someone; a job title typed by hand does not.
+41. ID card console: only the ID card a character spawned with moves them; replacement and blank cards move nobody.
+42. ID card console: any card that passes the console's own access check moves people; the real job of the person
+    at the console is not checked.
+43. ID card console: a card whose station record is gone (cryostorage, a clerical error, deleted) does not move its
+    owner on the first write; the Assign control does.
+44. A job change inside the same department moves nobody; a job without a tracked department moves nobody.
+45. Heads, the Captain and the AI are never moved. (Q5)
+46. A move makes nobody a giver and nobody the head an audit answers to. A head whose own ID card is written to
+    another job at the ID card console loses the right to record entries, open records and assign until that
+    card is written back to the job they joined as; the console never gives these rights to anyone. (Q3,
+    answered 2026-12-22; `graveshift.merits.console_demotes`. Until then this item read: "a fired head keeps
+    authority until the round ends.")
+47. The Assign department control belongs to the Head of Personnel, the Captain and the AI; it offers all seven
+    departments, Civilian included, from minute 0; "Back to ..." is the undo; there is no cap on moves, only two
+    admin alerts.
+48. A department head can record for someone as soon as they are moved into the department; there is no wait.
+    (Q6, answered 2026-12-22; `graveshift.merits.moved_in_wait`. Until then this item read: "A department head
+    waits 10 minutes before recording for someone moved into their department.")
+49. The old head loses reach at once when a person is moved out, and is told who did it when it was done in the
+    app. The console notice names nobody; the app notice names the assigner.
+50. Moved crew count toward the new department for the audit draw; an inspector audits neither of the two.
+51. An assignment ends with the round and does not carry to a new character.
+52. Admins are alerted at 9 merit points from one giver to one person in 7 days, 9 demerit points from one giver in
+    a round, 9 merit points for one person in a round, the third move of a person, and 6 moves by one player.
+    (`graveshift.merits.watch_*`)
+53. Job thresholds (3 / 5 / 8 / 12) and the floor arithmetic are unchanged. (Q1, Q2;
+    `graveshift.merits.hard_floor`)
 
 **9.2 Things players will not notice:**
 
 - Player-facing name "Service Record"; code folder and identifiers `Merits`.
-- One point per entry; no variable amounts from players.
+- An entry is one ledger row whatever its amount (`Amount` +1 to +3 or -1 to -3); no schema change.
 - Head of Personnel covers Service and Civilian and is station-wide. Blueshield, NT Representative, Career Trainer
   and Command Maid have no part.
 - Silicons, Central Command, response teams, ghost roles and jobless minds cannot receive.
-- The entry goes to the receiver's primary department; the giver does not choose.
+- The entry goes to the receiver's current department (the primary department of the joined job, unless
+  reassigned this round); the giver does not choose.
 - SSD and disconnected receivers can be given entries; givers must be alive in their own body.
 - Totals are plain sums of the seven departments.
 - Reciprocal block 72 hours.
-- History is visible only to the player and to admins; 50 entries in the app, 30 in `merits_show`.
+- History is visible to the player, to admins, and in part to an authority who may record for the player (1.2);
+  50 entries in the app, 30 in `merits_show`.
 - Missing data on the server means "not locked".
 - The safety valve counts accounts on record, at each round start; until the first count after a server start has
   finished, every gated job is open.
@@ -2718,7 +3198,9 @@ Department audit (2.17):
 - Exam results are stored as point-less entries in the same table; no second migration. Exam rows show in the
   history and in `merits_show`, and `merits_void` works on them.
 - The exam's answer key ships in the game's text files like all other text; it is not treated as a secret.
-- An audit's entries carry the inspector's account as the giver; they do not count toward anyone's pair limits.
+- An audit's entries carry the inspector's account as the giver; they use no counter and raise no alert.
+- Roster tokens are not restarted at 1 each round, and the entry ids sent with someone else's record are all 0.
+- The removed settings were deleted, not left as switches.
 - The inspector has no job, is not counted as living crew, and cannot receive or issue ordinary entries.
 - The hours of the seven command jobs are dropped by changing a CVar's default from our own code, not by editing
   the official CVar file.
@@ -2937,6 +3419,8 @@ Department audit (module B):
     and is corrected (admin log, inspector's state) when the writes return otherwise. The verdict's own admin-log
     line now says "crew affected". The line the inspector sees ("Recorded for N crew") can therefore be one
     higher than what was stored, for the moment before the correction, when an account has no player row.
+    (Wording superseded by item 18: the admin-log line now reads "N head(s) of the department, N entries
+    recorded", and the inspector's line is "Recorded for the department's head.")
 13. **`TakeRole` in the tests uses the ghost role system's take-over** (as 5.10 allowed), and two new tests drive
     the real raffle: `RaffleOutlastsOffer`, `AbandonedRaffleLetsOfferExpire`. Also new:
     `AffectedCountsStoredEntries`, `AffectedLeavesOutFailedEntry`; `AuditPrototypesAreConsistent` pins the ID's
@@ -2952,7 +3436,294 @@ Core:
 16. No other difference of the core from sections 1 to 5 was reported by its implementer or found in review; the
     core was not compared line by line for this list.
 
+Changes after the owner's answers of 2026-12-22 (morning):
+
+17. **Lobby button** (9.1 item 20; 1.6, 2.11, 2.15 and 2.18.1 corrected). `LobbyGui.xaml` has a `CommandButton`
+    `ServiceRecordButton` in the header row of the right-hand panel that runs the `merits` console command; no
+    code-behind, so there is one code path. New locale keys `merits-lobby-button` and
+    `merits-lobby-button-tooltip`; `merits-lock-exam` and the guidebook page name the button. `MeritsCommand.Name`
+    and `MeritClientSystem.WindowOpen` were added for the test. New test `MeritLobbyTest.LobbyButtonOpensRecord`
+    (a client in the lobby presses the button; the window opens, and closes on a second press). Not looked at in a
+    running game: where the button sits and whether the header row is too crowded at narrow window widths (the
+    server name gives way first: it clips).
+18. **Audit verdict: the head only** (9.1 item 27; 2.17, 2.17.1, 2.17.4, 2.17.8, 2.17.9 and 5.10 corrected).
+    `MeritSystem.AuditReceivers` returns the minds whose job the rules' `heads` table names for the audited
+    department instead of everyone whose primary department it is; nothing else of the write path changed (still
+    `RecordSystemEntry`, outside every budget and limit). `MeritAuditRuleComponent.Heads` is new: the number of
+    receivers found, which tells "no head" (announcement, inspector's answer and round-end line say so) from "head
+    found, entry not stored". Locale: the arrival and verdict announcements, the inspector's brief, the notices,
+    the ghost-role description and the admin command's description now say "the department's head";
+    `merits-audit-ok` and `merits-audit-roundend` no longer say "N crew"; four keys are new
+    (`merits-audit-ok-no-head`, `merits-audit-announce-commended-no-head`,
+    `merits-audit-announce-reprimanded-no-head`, `merits-audit-roundend-no-head`). Tests: every test of
+    `MeritAuditTest` that asserted whole-department entries was rewritten to assert the head-only behaviour (none
+    was removed; `CommendWritesOneRowPerAccount` is now `CommendWritesRowForHeadOnly`), and
+    `NoHeadRecordsNothing` (both verdicts), `DeadOrGoneHeadStillReceives`, `ServiceVerdictGoesToHeadOfPersonnel`
+    and `EveryAuditedDepartmentHasOneHeadJob` are new. The eligibility of a department is unchanged: it still
+    needs 3 living crew and does not need a head, so a headless department can be drawn; its verdict is then
+    announcement only. Whether a headless department should be skipped by the draw instead is left as built
+    (simplest, and the owner was shown this behaviour as the recommendation).
+    Review corrections: the verdict's admin-log line says "N head(s) of the department, N entries recorded"
+    (it said "crew affected", item 12). The 10-minute join rule of the audit is measured per mind
+    (`_mindJoinedAt`) instead of per account, because the account's join time is overwritten by every later
+    spawn and, with a single receiver, a respawned head would have turned the verdict into "no head"; new test
+    `RespawnedHeadStillReceives`. The ordinary entries' join rule stays per account. Known and accepted: the
+    public announcement is chosen from `Heads` alone, so when a head exists and the entry cannot be stored it
+    still says the entry goes on the head's record (2.17.1).
+19. **Ended audit rules are not asked about** (found in the targeted server test, `Docs/overnight-round-test.md`).
+    A game rule that has ended has lost its `GameRuleComponent`, and `GameTicker.IsGameRuleActive` logs an error
+    for such an entity. `MeritAuditRuleSystem` asked it about the rule of an inspector whose audit an admin had
+    ended before the verdict (`endgamerule`), every time that player's service record was sent or they tried a
+    verdict: the answers were right ("You are not conducting an audit", no Audit tab), but each one logged an
+    error with a stack trace. The two calls now go through a private `IsRunning`, which checks for the component
+    first. No behaviour change. New test `AuditEndedWithoutVerdictIsOver`.
+
 Not verified in a running game (all of it is from tests): the inspector's gear and door access, the announcements,
 the look of the Audit and Command exam tabs, and the answer buttons of the exam enabling "Hand in" (the tab test
 checks that it starts disabled and hands in through the client system, not by pressing the buttons). These belong
 to the planned play-test round.
+
+### 11.3 As built: limits per person, reading records, reassignment (2026-12-22, later)
+
+The owner changed three things after the first play-test notes (`Docs/pending-decisions.md`, "Owner answers,
+2026-12-22 (later)"). They **supersede D4 and D6** (section 8):
+
+- Limits are per person per round instead of a budget per giver: 3 merit points and 3 demerit points per giver,
+  per receiver, per round, and nothing else. An entry is worth 1 to 3.
+- Authorities can read other people's records in the app: a head their own department's part of their crew;
+  Captain, Head of Personnel and Station AI everyone who can receive.
+- A person can be moved to another department for the rest of the round, by a job change at the ID card console
+  or by the Assign department control of the Head of Personnel, the Captain and the AI.
+
+Built from a separate specification (limits, viewing, reassignment) in two steps: server, shared code, data and
+tests first, then the window, the guidebook page and this document. The sections rewritten to match the code:
+0 (summary), 1.1, 1.2, 1.3, 1.4, 1.6, 1.7 (three rows), 2.1 (file tables), 2.2 (one new row), 2.4, 2.5, 2.6, 2.9 (with the new 2.9.1
+Viewing, 2.9.2 Reassignment, 2.9.3 Admin alerts), 2.11, 2.12, 4, 5.1, 5.3, 5.5, 5.6, 5.10 (two rows), the new
+5.11 and 5.12, section 8 (D4 and D6 marked superseded), 9.1 (item 10 reworded, items 29 to 53 new) and 9.2. The
+copies of the locale file and of the guidebook page in 2.14 and 2.15 were not re-copied and have since been
+removed (11.4); each section keeps a note listing what changed, and the files are authoritative. Sections 2.8, 6, 7 and 10 were not rewritten: 2.8 does not
+list the manager's additions (item 8 below), and 6, 7 and 10 still speak of budgets where they describe the first
+build.
+
+What exists now, beyond what the rewritten sections say:
+
+1. **Removed, not switched off:** `MeritBudget` and the rules fields `headBudget`, `stationWideBudget`,
+   `budgetOverrides`; the settings `receiver_round_cap`, `pair_window_days`, `pair_window_merits`,
+   `pair_window_demerits`; the giver round state; the locale keys `merits-issue-budget`, `-fail-budget`,
+   `-fail-repeat`, `-fail-cap`, `-fail-pair`, `-fail-pair-demerit`. Kept unchanged: the 72-hour reciprocal rule,
+   minimum crew 5, round age 10 minutes, receiver joined 10 minutes ago, the floor of -3 on the reading, the
+   30-day demerit lapse.
+2. **One row per entry** (`Amount` = +count or -count). No schema change and no migration. Rows of 1 with a count
+   were rejected: three writes per action, a store that can half-fail, three times the rows.
+3. **Counters are round state only.** A server crash mid-round loses them; the next start is a new round anyway.
+4. **No limit came back.** In their place: five admin alerts, `merits_given`, `merits_pairs`, the round lines of
+   `merits_stats`, the true sum in `merits_show`, more detail in the issue and settle log lines (2.9.3, 2.12).
+5. **Viewing is decided on the server on every request** and again after a database read, with round, viewer
+   mind, target mind and account pinned (2.9.1). Roster tokens are no longer restarted at 1 each round.
+6. **One new edit to an official file:** `Content.Server/Access/Systems/IdCardConsoleSystem.cs`,
+   `TryWriteToTargetId`, two blocks marked `GraveShift`: remember the job the card stood for before the write, and
+   raise `IdCardJobWrittenEvent` after the job is written and before the access checks. The event is declared in
+   the new `Content.Goobstation.Shared/_GraveShift/Merits/MeritAssignEvents.cs`. Recorded in
+   `Docs/upstream-sync-review.md`.
+7. **New server files:** `MeritSystem.Viewing.cs`, `MeritSystem.Reassignment.cs`, `MeritSystem.Watch.cs` (the
+   class was already `partial`).
+8. **`MeritManager`:** reads `watch_window_days` for the giver's recent rows (their only reader is now the pair
+   alert and `merits_given`); pass-throughs for the two queries; the test hook `BeforeOfflineReadForTest` beside
+   `BeforeStoreForTest`. No cache of other people's rows. **Database:** one new grouped read,
+   `GetMeritPairSumsAsync(since, min, take)`.
+9. **Three settings that the specification did not have** were added as the single switch of an open question:
+   `hard_floor` (Q2, off), `console_demotes` (Q3, off), `moved_in_wait` (Q6, on), with the text
+   `merits-issue-fail-floor`. The non-default sides are built and tested (`HardFloorSwitch`,
+   `ConsoleDemotesSwitch`, the end of `MovedInWaitForHeads`). The hard floor judges connected receivers only,
+   whose rows are in memory. (The defaults of `console_demotes` and `moved_in_wait` named here are those of
+   this build; the owner's answers changed both the same day, see 11.5.)
+10. **Client** (2.11): `MeritClientSystem` holds the one open record, retries after "busy", drops stale answers
+    and clears the record when its owner leaves the roster; `MeritRecordControl` has the Crew records tab as one
+    scrolling column with the record panel, the amount buttons and the Assign control. One text was added beyond
+    the specification's list: `merits-view-exam-passed`.
+11. **Station AI:** a station AI that joins the way players do (its brain spawned into a core by the game) passes
+    the giver check and records, reads and assigns (`MeritViewTest.StationAiViewsAndAssigns`). Its action button
+    opens the same window (`MeritClientTest.AiActionOpensCrewRecords`).
+
+Differences from the specification, all small:
+
+- `merits_stats` prints the round on two lines (numbers, then record views) and up to five giver lines, where the
+  specification had one round line.
+- The test helpers `View` and `Assign` call `MeritSystem.HandleView` and `HandleAssign`, the bodies of the network
+  handlers, because a dummy session has no client to send a message from. The client tests send the real
+  messages from the real client.
+- `ViewIsRecheckedAfterTheDatabase` is six tests instead of one with five cases: each case destroys the round.
+- "Newest character of an account" falls back to the higher entity id when a mind has no recorded join time.
+- The head notice of a move is not sent to the assigner, who has the answer in the window.
+- The unknown-player answer of `merits_given` is not tested (the lookup had not answered when the test looked).
+- When two service record windows are open they share one open record (2.11).
+- The answer line of the Crew records tab is a wrapping rich-text label (it was a plain label), and
+  `IssueFormAsksForACrewMember` looks it up as one.
+
+**Answered on 2026-12-22, see 11.5:** Q1 keep, Q2 display only, Q3 the console demotes (the default is now
+on), Q6 no wait (the default is now off); Q4, Q5 and Q7 were not asked and stay as built. The table below is
+kept as it was put to the owner; its "Built now" column is no longer current for Q3 and Q6.
+
+**Open questions for the owner** (each built at the default named, behind one switch; nothing waits for them):
+
+| | Question | Recommendation | Built now (the default) | Where to change it |
+|---|---|---|---|---|
+| Q1 | **Job thresholds.** 3 (senior jobs), 5 (heads), 8 (Head of Personnel) and 12 (Captain) were set for about one merit every other round. With 3 per giver per person a liked regular reaches a senior job in one round, a head job in two, and Captain in one round if four givers agree. Raise them? | Keep them for the play-test, look at `merits_stats` and `merits_pairs` after two weeks, and if the gates mean too little double them (6 / 10 / 16 / 24) | Unchanged: 3 / 5 / 8 / 12 | The `standing:` number on each gate line of `Resources/Prototypes/_GraveShift/Merits/rules.yml` (the test `MeritRulesPrototypeTest.DefaultsMatchOwnerDecisions` pins them and changes with them) |
+| Q2 | **Should the floor of -3 be real?** Today -3 is only how the number reads; the sum underneath keeps falling. With up to 3 demerits per giver per round one giver can bury a player (ten rounds are -30), who then reads -3 for a month whatever they earn. | Make it real when a demerit is recorded: refuse a demerit that would take that department's sum below -3, with "Their standing in (department) is already as low as the record goes." No change to stored data | Off: arithmetic unchanged. Admins see the true sum in `merits_show` and get an alert at 9 demerit points from one giver in a round | Setting `graveshift.merits.hard_floor` (true = the recommendation; as built it only judges receivers who are connected) |
+| Q3 | **Should a head who is demoted at the ID card console lose the right to record entries and open records?** Today authority follows the job a player joined as, so a fired head whose ID was taken can still give -3 to every member of the department and read their records until the round ends. | Yes: the console can take authority away but never grant it (a head whose own spawn card is rewritten to another job stops being an authority until it is written back) | No change: the joined job decides | Setting `graveshift.merits.console_demotes` (true = the recommendation; can be flipped during a round) |
+| Q4 | **"Captain, Head of Personnel and AI for everyone": does that include people who cannot receive entries?** As built they open everyone who can receive, the six heads included. Nobody can open the Captain's, the AI's or a cyborg's record in the app. | Keep it that way (those records get no entries in a round; admins have `merits_show`) | Openable = can receive | The one commented condition in `CanView`, `Content.Goobstation.Server/_GraveShift/Merits/MeritSystem.Viewing.cs`. Not a minutes change: such a person has no department in the record, so widening it needs one |
+| Q5 | **Heads, Captain and AI are never moved**, by the console or the Assign control: a Chief Engineer whose card is rewritten to Medical Doctor stays the head of Engineering in the Service Record. Right? | Yes, together with Q3 (a demoted head then loses authority but is still not turned into an ordinary member of another department) | Never moved. The Assign control is not offered for them | `IsMovable` in `MeritSystem.Reassignment.cs` (one condition for both paths); the window follows through `MeritClientSystem.IsAuthorityJob` |
+| Q6 | **The 10-minute wait.** A department head cannot record an entry for someone moved into their department less than 10 minutes ago (Captain, Head of Personnel and AI can). Nobody asked for it; it stops a friend being walked through several departments to collect 3 merits from each head. | Keep it | On, 10 minutes (the existing `graveshift.merits.min_round_minutes`) | Setting `graveshift.merits.moved_in_wait` (false = no wait) |
+| Q7 | **What an authority may read.** The reason, the note and the name of whoever recorded each entry; not lapsed demerits, not entries an admin voided, not exam failures. A department head sees only their own department's entries and standing of a crew member; Captain, Head of Personnel and AI the whole record. The person is not told their record was opened. | As designed | As designed | `ViewableRows` in `MeritSystem.Viewing.cs`, the single place that hides rows and blanks admin names and notes; the head's department filter is there too |
+
+Not looked at in a running game (no live or simulated-client testing, as instructed): how the Crew records tab
+looks at a PDA's width and how tall it gets, and pressing the amount buttons, "Record it" and "Assign" by hand.
+The tests send what those buttons send. A deleted setting left in a live server's config was not tried.
+
+### 11.4 Fixes after the independent review (2026-12-22, later still)
+
+Behaviour that differs from what the sections above say, or that they did not say:
+
+1. **Who is told of a move (2.9.2).** The chat line to the moved person goes only to a player who is that
+   character now. A player who has come back as another character, taken a ghost role or gone to the lobby is not
+   told about the earlier character; their window is still refreshed. The line to the heads of the two
+   departments skips the assigner only on the Assign path (the answer is in their window). A head who makes the
+   transfer at the ID card console is told like any other head, because the console gives no answer.
+2. **Jobs the console cannot show (2.9.2).** The console's window lists only jobs a player can pick
+   (`setPreference`, or `overrideConsoleVisibility`). For a card that stands for any other job (the event jobs
+   Security Clown, Party Maker, Command Maid) the window shows its default job and sends it with every save, as it
+   does for a card with no job. Such a write moves nobody and writes one Low admin log line; the write stores the
+   new job, so a second, deliberate change moves the owner, and the Assign control always works.
+3. **Restoring a voided entry (`merits_void`).** A restored entry of the running round that is not settled yet
+   is open again (Pending, or Flagged under the antagonist rule) and is filed or struck with the rest at round
+   end. Before, it was filed at once and counted in the middle of the round. Entries of earlier rounds, entries of
+   an already settled round and administrative grants are filed at once, as before. The command answers "Entry N
+   is restored."
+4. **Numbers for admins.** The settle log line counts ordinary entries only, like `merits_stats`, and names audit
+   verdicts apart ("N other entries filed (audit verdicts)"). An entry that could not be stored no longer leaves
+   its receiver in the giver's "to k people" count.
+5. **A kind that is switched off** (`per_receiver_merits` or `per_receiver_demerits` = 0): the form hides the
+   Amount row and says "Recording merits is switched off on this server." (`merits-issue-off`) instead of "You
+   have given them all 0 merits this shift."
+6. **Assigners are authorities.** The server gives the Assign control only to a job that is in `assigners` and is
+   also an authority (a head's or a station-wide job), and the control travels in the authority's state. With the
+   shipped rules every assigner is station-wide and a test pins that. A job added to `assigners` alone would get
+   nothing; list it under `stationWide` or `heads` as well.
+7. **2.3, 2.8, 2.17:** the three places that still described the removed pair limits and budgets as current were
+   reworded, and the stale listings in 2.14 and 2.15 were removed.
+
+New tests: `MeritAssignTest.HiddenJobIsNotMovedByARename`, `MeritAssignTest.MoveNoticeFollowsTheCharacter`,
+`MeritIssueTest.RestoredEntryWaitsForRoundEnd`, `MeritIssueTest.FailedStoreGivesThePersonBack`; added
+assertions in `MeritAuditTest.CommendWritesRowForHeadOnly` (settle line) and
+`MeritClientTest.PickingANameShowsTheirRecord` (a limit of 0).
+
+### 11.5 The owner's answers to the questions of 11.3 (2026-12-22)
+
+The owner answered four of the seven questions. The other three were not asked.
+
+| | Question | Answer | What it means in the build |
+|---|---|---|---|
+| Q1 | Raise the job thresholds? | Keep 3 / 5 / 8 / 12 | Nothing changes |
+| Q2 | Should the floor of -3 be real? | Display only | `graveshift.merits.hard_floor` stays `false` |
+| Q3 | Should a head demoted at the ID card console lose authority? | **Yes.** A head demoted at the ID card console loses the right to record entries and to open records (and to assign). The console can take authority away but never grant it. Writing the card back to the head job restores it | `graveshift.merits.console_demotes` is now `true` by default |
+| Q4 | Can the station-wide authorities open people who cannot receive? | Not asked | Stays as built: openable means can receive |
+| Q5 | Heads, Captain and AI are never moved? | Not asked | Stays as built: never moved |
+| Q6 | Keep the 10-minute wait for a head after a move into their department? | **No, remove it** | `graveshift.merits.moved_in_wait` is now `false` by default |
+| Q7 | What an authority may read | Not asked | Stays as built |
+
+Both settings stay switches; only their defaults changed. The other side of each is still built and tested, by
+tests that now set the setting themselves.
+
+What the demotion does, as shipped (2.9.2; all of it was already built behind the switch, see below):
+
+1. It applies to a mind that joined as an authority (the six heads, the Head of Personnel, the Captain; the
+   station AI has no ID card) when the card that mind spawned with is written at the ID card console to any job
+   other than the one the mind joined as. Another head's job counts as "other".
+2. `TryGetAuthority` is then false for that mind. Everything that asks it follows: `TryIssue` answers
+   `merits-issue-fail-authority`; `CanView` refuses (`merits-view-fail`); `CanAssign` is false and the Assign
+   request answers `merits-assign-fail`; `GetAuthorityData` is null, so the state sent to the client has no
+   authority part and the Crew records tab is hidden; the head is no longer told of moves in the department.
+3. State is sent to everyone at the moment of the write and of the write-back, so the tab goes and comes back
+   without the client asking, and an open record is dropped by the client.
+4. The demoted head is **not** moved (Q5): their department, their own record and what they can receive stay.
+   Having no authority, they can now be recorded for by another head of their department, if there is one, as
+   well as by the station-wide authorities.
+5. Only a write of the same card back to the job the mind joined as restores authority. The points the head gave
+   before still count against the per-person limits.
+6. The console never grants authority: a card written to a head's job moves its owner into that department and
+   gives no authority (`AssignedHeadJobGrantsNoAuthority`), and that holds for a demoted head too.
+7. The switch can still be flipped during a round; who was demoted is remembered either way.
+8. Not changed, and not asked: a department audit still answers to the head who joined as one, demoted or not,
+   as it does for a head who has died or left (2.9, `AuditReceivers`).
+
+Was anything of the Q3 path missing? No rule was. Recording, opening, assigning, the client state and the
+write-back were all behind `TryGetAuthority` already. Two things were added because the rule is now what players
+meet by default:
+
+- **The head is told.** One chat line when demoted, `merits-demote-notice` ("Your ID card was written to another
+  job at the ID card console. Until it is written back to (job), you cannot record service record entries or open
+  crew records."; to a Head of Personnel or Captain it ends "..., open crew records or assign departments."),
+  and one when restored, `merits-demote-restored`, which names the same rights (11.6). Like every console
+  notice it names nobody, and it goes only to a player who is that character now. Without it the only sign was a
+  tab that disappeared. Sent only while the switch is on; flipping the switch during a round tells nobody.
+- **The admins are told.** One Medium admin log line for the demotion and one for the write-back, after the
+  existing Low line "an authority's service record does not move".
+
+What removing the wait does: check 8 of `TryIssue` (2.9) passes everyone unless `moved_in_wait` is switched on.
+`merits-issue-fail-moved` is kept for that case. The wait for a new arrival (`merits-issue-fail-new`, the
+receiver joined less than `min_round_minutes` ago) is a different rule and is unchanged. What it gives up: a
+friend can be walked through several departments and collect 3 merits from each head without delay, if each
+head takes part; every move is in the admin log at Medium and the two move alerts are unchanged (4.1, 4.2).
+
+Player-facing text: the guidebook page lost the sentence about waiting ten minutes and gained "The head of your
+new department can record entries for you as soon as you are moved.", a sentence that no ID card makes anyone a
+head, and the section "Demotion". The locale file has the two new texts above and a comment on
+`merits-issue-fail-moved` saying when it is used. No key was removed.
+
+Tests (5.5, 5.12). New, all at default settings: `MeritAssignTest.DemotedHeadLosesAuthorityUntilWrittenBack`,
+`MeritAssignTest.DemotedAssignerCannotAssignUntilWrittenBack`, `MeritAssignTest.HeadRecordsForNewlyMovedAtOnce`,
+`MeritClientTest.DemotedHeadLosesCrewRecords`. Changed to set the setting themselves, with every assertion kept:
+`MeritAssignTest.HeadsAreNeverMoved` (`console_demotes` off), `MeritAssignTest.ConsoleDemotesSwitch` (starts with
+it off, then flips it on), `MeritAssignTest.MovedInWaitForHeads` (`moved_in_wait` on). The pins of the defaults
+in those tests and in `MeritRulesPrototypeTest.DefaultsMatchOwnerDecisions` changed with the defaults;
+`MeritRulesPrototypeTest` also pins the two new texts and the guidebook wording.
+
+Checks: Release build of the whole solution 0 errors; YAML linter "No errors found in 75499 ms."; merit tests
+(`test =~ Merit`, with `GRAVESHIFT_TEST_TIME_LIMIT_MINUTES=60`) 182 of 182 passed in 21 m 26 s (178 before, four
+new). The other GraveShift tests and the full integration suite were not run for this change, and nothing was
+tried in a running game.
+
+### 11.6 Fixes after the review of 11.5 (2026-12-22)
+
+`OnIdJobWritten` (2.11) treated a card with no previous job, and a previous job the console cannot show, as "says
+nothing, return" before it looked at who owns the card. For crew that is right. For a mind that joined as an
+authority it left two holes in Q3, both closed by moving the authority branch (`OnAuthorityJobWritten`) in front
+of those returns:
+
+1. **Write-back with the record gone.** A head demoted while their station record existed has no job on the card
+   itself; if the record is then removed (Clerical Error event, cryostorage, admin erase) the write-back arrives
+   with `PreviousJob == null`. It now restores: a write of the job the mind joined as removes the demotion
+   whatever the card stood for before. Only a demoted mind, so one that joined as an authority, has anything to
+   get back, so this grants nothing.
+2. **Demotion with the record gone.** The window sends its default job (`MeritSystem.ConsoleDefaultJob`,
+   Passenger, the same as `IdCardConsoleWindow._defaultJob`) with every save of such a card. That job therefore
+   still demotes nobody; the log line is Medium while the switch is on and the head is not demoted, and says so.
+   Any other job was picked by hand and demotes at once. Whether Passenger should demote too is open with the
+   owner (`Docs/pending-decisions.md`).
+
+The two chat lines take a second value, `assigner` ("true" for a job listed under `assigners` in the rules), and
+name assigning only then; the restore line names the same rights as the demotion line. `TellDemotion` holds the
+Medium log line, the chat line and the state push for both directions.
+
+Not changed, open with the owner: a crew member built into an AI core gets the Station AI job from the game
+(`StationAiSystem`, `MindAddJobRole`) and with it station-wide authority and the Assign control.
+
+Tests: `MeritAssignTest.DemotedHeadIsRestoredAfterTheRecordIsGone`, `MeritAssignTest.HeadCardWithoutRecord` (new);
+`ConsoleDemotesSwitch` now also switches the setting off while the head is demoted and on again;
+`DemotedHeadLosesAuthorityUntilWrittenBack`, `DemotedAssignerCannotAssignUntilWrittenBack` and
+`MeritRulesPrototypeTest` pin the two variants of the chat lines.
+
+Checks: Release build of the whole solution 0 errors; YAML linter "No errors found in 74769 ms."; merit tests
+(`test =~ Merit`, with `GRAVESHIFT_TEST_TIME_LIMIT_MINUTES=60`) 184 of 184 passed in 21 m 57 s (182 before, two new). The other
+GraveShift tests and the full integration suite were not run for this change, and nothing was tried in a running
+game.

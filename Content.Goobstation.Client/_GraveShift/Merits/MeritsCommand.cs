@@ -6,14 +6,17 @@ using Robust.Shared.Console;
 namespace Content.Goobstation.Client._GraveShift.Merits;
 
 /// <summary>
-/// Opens the player's service record. Works in the lobby, as a ghost and in game.
+/// Opens the player's service record. Works in the lobby, as a ghost and in game. The lobby's Service Record
+/// button runs this command.
 /// </summary>
 [AnyCommand]
 public sealed partial class MeritsCommand : LocalizedCommands
 {
     [Dependency] private IEntitySystemManager _systems = default!;
 
-    public override string Command => "merits";
+    public const string Name = "merits";
+
+    public override string Command => Name;
 
     public override void Execute(IConsoleShell shell, string argStr, string[] args)
     {

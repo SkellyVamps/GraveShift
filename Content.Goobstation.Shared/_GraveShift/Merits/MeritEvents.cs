@@ -54,20 +54,35 @@ public sealed record MeritEntryData(
     DateTime IssuedAt);
 
 /// <summary>
-/// One crew member an authority may record an entry for. The token is an opaque number of this round.
+/// One crew member an authority may record an entry for, and whose record they may open. The token is an
+/// opaque number of this round.
 /// </summary>
+/// <param name="MovedFrom">The home department when the person is assigned elsewhere, else null.</param>
+/// <param name="MeritsGiven">Merit points this viewer's account has recorded for them this round.</param>
+/// <param name="DemeritsGiven">Demerit points this viewer's account has recorded for them this round.</param>
 [Serializable, NetSerializable]
-public sealed record MeritRosterEntry(int Token, string Name, string JobId, string Department);
+public sealed record MeritRosterEntry(
+    int Token,
+    string Name,
+    string JobId,
+    string Department,
+    string? MovedFrom,
+    int MeritsGiven,
+    int DemeritsGiven);
 
 /// <summary>
 /// What the player may do as an authority in the running round.
 /// </summary>
+/// <param name="MeritLimit">Most merit points this giver may record for one person this round.</param>
+/// <param name="DemeritLimit">Most demerit points this giver may record for one person this round.</param>
+/// <param name="CanAssign">Whether this player may assign crew to another department.</param>
 [Serializable, NetSerializable]
 public sealed record MeritAuthorityData(
     bool StationWide,
     List<string> Departments,
-    int MeritsLeft,
-    int DemeritsLeft,
+    int MeritLimit,
+    int DemeritLimit,
+    bool CanAssign,
     List<MeritRosterEntry> Roster);
 
 /// <summary>
@@ -86,7 +101,9 @@ public sealed class MeritStateEvent(
     MeritAuthorityData? authority,
     List<string> waivedGates,
     MeritExamData exam,
-    MeritAuditData? audit = null) : EntityEventArgs
+    MeritAuditData? audit = null,
+    string? department = null,
+    string? movedFrom = null) : EntityEventArgs
 {
     /// <summary>
     /// Standing per tracked department, floor already applied.
@@ -114,18 +131,35 @@ public sealed class MeritStateEvent(
     /// The audit the player is conducting. Null for everyone but a department inspector.
     /// </summary>
     public readonly MeritAuditData? Audit = audit;
+
+    /// <summary>
+    /// The department the player's own entries are stored under now. Null in the lobby, after the round and
+    /// for a character that cannot receive entries.
+    /// </summary>
+    public readonly string? Department = department;
+
+    /// <summary>
+    /// The player's home department when they are assigned to another one, else null.
+    /// </summary>
+    public readonly string? MovedFrom = movedFrom;
 }
 
 /// <summary>
 /// Client to server: record an entry for the crew member behind a roster token.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MeritIssueRequestEvent(int token, bool demerit, string reasonId, string? note) : EntityEventArgs
+public sealed class MeritIssueRequestEvent(int token, bool demerit, string reasonId, string? note, int count = 1)
+    : EntityEventArgs
 {
     public readonly int Token = token;
     public readonly bool Demerit = demerit;
     public readonly string ReasonId = reasonId;
     public readonly string? Note = note;
+
+    /// <summary>
+    /// How many points the entry is worth, 1 up to the giver's limit for one person.
+    /// </summary>
+    public readonly int Count = count;
 }
 
 /// <summary>
@@ -133,6 +167,85 @@ public sealed class MeritIssueRequestEvent(int token, bool demerit, string reaso
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class MeritIssueResultEvent(bool success, string message) : EntityEventArgs
+{
+    public readonly bool Success = success;
+    public readonly string Message = message;
+}
+
+/// <summary>
+/// Client to server: show me the record of the crew member behind a roster token.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class MeritViewRequestEvent(int token) : EntityEventArgs
+{
+    public readonly int Token = token;
+}
+
+/// <summary>
+/// The outcome of a request to open someone's record. Refused is the one answer for every reason the viewer
+/// may not open it; Busy asks the client to try again shortly; Unavailable means it cannot be shown now.
+/// </summary>
+public enum MeritViewStatus : byte
+{
+    Ok,
+    Refused,
+    Busy,
+    Unavailable,
+}
+
+/// <summary>
+/// What an authority is shown of another crew member's record. It carries no account, user name or entity.
+/// </summary>
+/// <param name="MovedFrom">The home department when the person is assigned elsewhere, else null.</param>
+/// <param name="Full">Whether the viewer sees every department (a station-wide authority).</param>
+/// <param name="Standing">Floor applied; only the departments this viewer may see.</param>
+/// <param name="History">Only what this viewer may see, newest first. Every entry id is 0.</param>
+/// <param name="MeritsGiven">Merit points this viewer's account has recorded for them this round.</param>
+/// <param name="DemeritsGiven">Demerit points this viewer's account has recorded for them this round.</param>
+[Serializable, NetSerializable]
+public sealed record MeritViewData(
+    string Name,
+    string JobId,
+    string Department,
+    string? MovedFrom,
+    bool Full,
+    Dictionary<string, int> Standing,
+    bool ExamPassed,
+    List<MeritEntryData> History,
+    int MeritsGiven,
+    int DemeritsGiven);
+
+/// <summary>
+/// Server to the asking client only: the answer to <see cref="MeritViewRequestEvent"/>.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class MeritViewResultEvent(int token, MeritViewStatus status, MeritViewData? data) : EntityEventArgs
+{
+    public readonly int Token = token;
+    public readonly MeritViewStatus Status = status;
+
+    /// <summary>
+    /// Null unless the status is Ok.
+    /// </summary>
+    public readonly MeritViewData? Data = data;
+}
+
+/// <summary>
+/// Client to server: assign the crew member behind a roster token to a department for the rest of the round.
+/// A null department sends them back to their own.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class MeritAssignRequestEvent(int token, string? department) : EntityEventArgs
+{
+    public readonly int Token = token;
+    public readonly string? Department = department;
+}
+
+/// <summary>
+/// Server to the assigner: the outcome, already localised.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class MeritAssignResultEvent(bool success, string message) : EntityEventArgs
 {
     public readonly bool Success = success;
     public readonly string Message = message;

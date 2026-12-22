@@ -55,28 +55,77 @@ public sealed class MeritCVars
         CVarDef.Create("graveshift.merits.min_round_minutes", 10, CVar.SERVERONLY);
 
     /// <summary>
-    /// Most merits, and most demerits, one receiver can get in a round.
+    /// Most merit points one giver may record for one person in a round. 0: nobody can record merits.
+    /// Read clamped to 0..10.
     /// </summary>
-    public static readonly CVarDef<int> ReceiverRoundCap =
-        CVarDef.Create("graveshift.merits.receiver_round_cap", 3, CVar.SERVERONLY);
+    public static readonly CVarDef<int> PerReceiverMerits =
+        CVarDef.Create("graveshift.merits.per_receiver_merits", 3, CVar.SERVERONLY);
 
     /// <summary>
-    /// Window of the pair limits, in days.
+    /// Most demerit points one giver may record for one person in a round. 0: nobody can record demerits.
+    /// Read clamped to 0..10.
     /// </summary>
-    public static readonly CVarDef<int> PairWindowDays =
-        CVarDef.Create("graveshift.merits.pair_window_days", 7, CVar.SERVERONLY);
+    public static readonly CVarDef<int> PerReceiverDemerits =
+        CVarDef.Create("graveshift.merits.per_receiver_demerits", 3, CVar.SERVERONLY);
 
     /// <summary>
-    /// Most merits one giver may give one account inside the window.
+    /// How many days back a connected giver's own entries are kept in memory, for the pair alert. Limits nothing.
     /// </summary>
-    public static readonly CVarDef<int> PairWindowMerits =
-        CVarDef.Create("graveshift.merits.pair_window_merits", 2, CVar.SERVERONLY);
+    public static readonly CVarDef<int> WatchWindowDays =
+        CVarDef.Create("graveshift.merits.watch_window_days", 7, CVar.SERVERONLY);
 
     /// <summary>
-    /// Most demerits one giver may give one account inside the window. 0 means no limit.
+    /// Admin alert: one giver has given one account this many merit points inside the watch window. 0 off.
     /// </summary>
-    public static readonly CVarDef<int> PairWindowDemerits =
-        CVarDef.Create("graveshift.merits.pair_window_demerits", 1, CVar.SERVERONLY);
+    public static readonly CVarDef<int> WatchPairMerits =
+        CVarDef.Create("graveshift.merits.watch_pair_merits", 9, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Admin alert: one giver's demerit points this round reach this. 0 off.
+    /// </summary>
+    public static readonly CVarDef<int> WatchRoundDemerits =
+        CVarDef.Create("graveshift.merits.watch_round_demerits", 9, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Admin alert: one account's merit points this round, from all givers, reach this. 0 off.
+    /// </summary>
+    public static readonly CVarDef<int> WatchReceiverMerits =
+        CVarDef.Create("graveshift.merits.watch_receiver_merits", 9, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Admin alert: one player has moved people between departments this many times this round. 0 off.
+    /// </summary>
+    public static readonly CVarDef<int> WatchRoundMoves =
+        CVarDef.Create("graveshift.merits.watch_round_moves", 6, CVar.SERVERONLY);
+
+    // The three settings below are the switches of questions that were put to the owner. The defaults are the
+    // owner's answers of 2026-12-22; the other side of each stays built and tested. See
+    // Docs/Designs/owner-decisions.md.
+
+    /// <summary>
+    /// Question Q2, answered: display only. False (default): the floor is only how a standing reads, the sum
+    /// underneath keeps falling. True: a demerit that would take the receiver's sum in that department (filed
+    /// and pending, not lapsed) below the floor is refused. Only checked for a receiver who is connected.
+    /// </summary>
+    public static readonly CVarDef<bool> HardFloor =
+        CVarDef.Create("graveshift.merits.hard_floor", false, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Question Q3, answered: the console demotes. True (default): a head whose own spawn card is rewritten
+    /// to another job at the ID card console stops being an authority (no recording, no opening of records,
+    /// no assigning) until the card is written back to the job they joined as. The console only ever takes
+    /// authority away; it never grants it. False: authority follows the job a player joined as, whatever
+    /// happens to their ID card.
+    /// </summary>
+    public static readonly CVarDef<bool> ConsoleDemotes =
+        CVarDef.Create("graveshift.merits.console_demotes", true, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Question Q6, answered: no wait. False (default): a department head can record an entry for someone
+    /// as soon as they are moved into the department. True: not until min_round_minutes after the move.
+    /// </summary>
+    public static readonly CVarDef<bool> MovedInWait =
+        CVarDef.Create("graveshift.merits.moved_in_wait", false, CVar.SERVERONLY);
 
     /// <summary>
     /// A merit is refused if the receiver gave the giver one this many hours ago or less. 0 switches it off.

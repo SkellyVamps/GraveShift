@@ -6,7 +6,8 @@ using Robust.Shared.Prototypes;
 namespace Content.Goobstation.Shared._GraveShift.Merits;
 
 /// <summary>
-/// The rules of the service record: who may record entries for whom, how many, and which jobs need standing.
+/// The rules of the service record: who may record entries for whom, who may reassign crew, and which jobs need
+/// standing. How many points a giver may record is a setting, see <see cref="MeritCVars.PerReceiverMerits"/>.
 /// Code reads the single instance <see cref="MeritMath.RulesId"/>.
 /// </summary>
 [Prototype]
@@ -33,17 +34,12 @@ public sealed partial class MeritRulesPrototype : IPrototype
     [DataField]
     public List<ProtoId<JobPrototype>> StationWide = new();
 
-    [DataField]
-    public MeritBudget HeadBudget = new();
-
-    [DataField]
-    public MeritBudget StationWideBudget = new();
-
     /// <summary>
-    /// Per-job budgets that replace the budget of the job's scope.
+    /// Jobs that may assign a crew member to another department in the service record. Separate from
+    /// <see cref="StationWide"/> so that the two lists can differ. Department heads are never listed.
     /// </summary>
     [DataField]
-    public Dictionary<ProtoId<JobPrototype>, MeritBudget> BudgetOverrides = new();
+    public List<ProtoId<JobPrototype>> Assigners = new();
 
     /// <summary>
     /// Jobs that need standing.
@@ -74,19 +70,6 @@ public sealed partial class MeritRulesPrototype : IPrototype
     /// </summary>
     [DataField]
     public List<ProtoId<DepartmentPrototype>> AuditDepartments = new();
-}
-
-/// <summary>
-/// How many merits and demerits one giver may record in a round.
-/// </summary>
-[DataDefinition]
-public sealed partial class MeritBudget
-{
-    [DataField]
-    public int Merits;
-
-    [DataField]
-    public int Demerits;
 }
 
 /// <summary>

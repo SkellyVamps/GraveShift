@@ -30,7 +30,7 @@ namespace Content.Goobstation.Server._GraveShift.Merits.Audit;
 
 /// <summary>
 /// The department audit: an occasional event in which a ghost plays a Central Command inspector whose verdict
-/// moves the standing of one department's crew by 1.
+/// moves the standing of one department's head by 1.
 /// </summary>
 /// <remarks>
 /// The rule ends itself when the offer runs out, when no department can be audited, or with the verdict. The
@@ -176,6 +176,15 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
     }
 
     /// <summary>
+    /// Whether an audit rule is still running. A rule that has ended has lost its game rule component, and
+    /// asking the game ticker about it would log an error each time.
+    /// </summary>
+    private bool IsRunning(EntityUid rule)
+    {
+        return HasComp<GameRuleComponent>(rule) && GameTicker.IsGameRuleActive(rule);
+    }
+
+    /// <summary>
     /// Where the inspector arrives: one of the station's late-join spawn points, or a random station tile
     /// when the map has none.
     /// </summary>
@@ -252,7 +261,7 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
         if (inspector.Arrived
             || args.Mind.Comp.UserId is not { } account
             || !TryComp<MeritAuditRuleComponent>(inspector.Rule, out var rule)
-            || !GameTicker.IsGameRuleActive(inspector.Rule))
+            || !IsRunning(inspector.Rule))
             return;
 
         inspector.Arrived = true;
@@ -342,7 +351,7 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
             return false;
 
         // An audit that was ended without a verdict (by an admin) is over.
-        if (comp.Verdict == null && !GameTicker.IsGameRuleActive(inspector.Rule))
+        if (comp.Verdict == null && !IsRunning(inspector.Rule))
             return false;
 
         rule = (inspector.Rule, comp);
@@ -407,9 +416,13 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
 
         Apply(rule, session, verdict);
 
-        message = verdict == MeritAuditVerdict.NoFinding
-            ? Loc.GetString("merits-audit-ok-none")
-            : Loc.GetString("merits-audit-ok", ("count", comp.Affected));
+        if (verdict == MeritAuditVerdict.NoFinding)
+            message = Loc.GetString("merits-audit-ok-none");
+        else if (comp.Heads == 0)
+            message = Loc.GetString("merits-audit-ok-no-head");
+        else
+            message = Loc.GetString("merits-audit-ok", ("count", comp.Affected));
+
         return true;
     }
 
@@ -427,7 +440,11 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
             var notice = commended ? "merits-notice-audit-commended" : "merits-notice-audit-reprimanded";
             var now = DateTime.UtcNow;
 
+            // The head of the department answers for it: nobody else gets an entry. A department without a
+            // head still hears its verdict, and nothing is recorded.
             var receivers = _merits.AuditReceivers(department, inspector);
+            comp.Heads = receivers.Count;
+
             var writes = new List<Task<bool>>(receivers.Count);
             foreach (var (account, mindId) in receivers)
             {
@@ -454,8 +471,8 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
                 writes.Add(_merits.RecordSystemEntry(row, notice));
             }
 
-            // The number of entries stored, which can be lower than the number of crew: an account the
-            // database does not know gets none. Until the database has answered it is the number of crew.
+            // The number of entries stored, which can be lower than the number of heads: an account the
+            // database does not know gets none. Until the database has answered it is the number of heads.
             if (writes.All(write => write.IsCompleted))
             {
                 // Every task has finished, and none can fault.
@@ -474,7 +491,9 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
             Filter.Empty().AddWhere(GameTicker.UserHasJoinedGame),
             Loc.GetString(verdict switch
                 {
+                    MeritAuditVerdict.Commended when comp.Heads == 0 => "merits-audit-announce-commended-no-head",
                     MeritAuditVerdict.Commended => "merits-audit-announce-commended",
+                    MeritAuditVerdict.Reprimanded when comp.Heads == 0 => "merits-audit-announce-reprimanded-no-head",
                     MeritAuditVerdict.Reprimanded => "merits-audit-announce-reprimanded",
                     _ => "merits-audit-announce-none",
                 },
@@ -482,14 +501,14 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
 
         AdminLogManager.Add(LogType.GraveShiftMerits,
             LogImpact.Medium,
-            $"Department audit: {session:player} as inspector {comp.InspectorName} gave the verdict {verdict} on {department.Id} in round {_ticker.RoundId}, {comp.Affected} crew affected");
+            $"Department audit: {session:player} as inspector {comp.InspectorName} gave the verdict {verdict} on {department.Id} in round {_ticker.RoundId}, {comp.Heads} head(s) of the department, {comp.Affected} entries recorded");
 
         _merits.SendState(session);
         End(rule);
     }
 
     /// <summary>
-    /// Corrects the number of crew a verdict was recorded for once every write has answered, so that the
+    /// Corrects the number of entries a verdict recorded once every write has answered, so that the
     /// round-end line and the inspector's Audit tab show what was stored.
     /// </summary>
     private async Task CountStored(Entity<MeritAuditRuleComponent> rule, NetUserId inspector, List<Task<bool>> writes)
@@ -518,7 +537,12 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
         if (rule.Comp.Verdict is not { } verdict || rule.Comp.Department is not { } department)
             return;
 
-        args.AddLine(Loc.GetString("merits-audit-roundend",
+        // A commendation or reprimand of a department without a head says so.
+        var line = verdict != MeritAuditVerdict.NoFinding && rule.Comp.Heads == 0
+            ? "merits-audit-roundend-no-head"
+            : "merits-audit-roundend";
+
+        args.AddLine(Loc.GetString(line,
             ("department", DepartmentName(department)),
             ("verdict", Loc.GetString(verdict switch
             {

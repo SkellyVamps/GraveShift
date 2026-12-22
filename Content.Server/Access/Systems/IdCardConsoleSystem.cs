@@ -160,6 +160,14 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         _idCard.TryChangeFullName(targetId, newFullName, player: player);
         _idCard.TryChangeJobTitle(targetId, newJobTitle, player: player);
 
+        // GraveShift: the job this card stood for before this write (station record first, then the card).
+        ProtoId<JobPrototype>? oldJobProto = CompOrNull<IdCardComponent>(targetId)?.JobPrototype;
+        if (TryComp<StationRecordKeyStorageComponent>(targetId, out var oldKeyStorage)
+            && oldKeyStorage.Key is { } oldKey
+            && _record.TryGetRecord<GeneralStationRecord>(oldKey, out var oldRecord)
+            && !string.IsNullOrEmpty(oldRecord.JobPrototype))
+            oldJobProto = oldRecord.JobPrototype;
+
         if (ProtoMan.TryIndex(newJobProto, out var job))
         {
             if (ProtoMan.Resolve(job.Icon, out var jobIcon))
@@ -181,6 +189,14 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
             && newJobProto != null)
         {
             Comp<IdCardComponent>(targetId).JobPrototype = newJobProto;
+        }
+
+        // GraveShift: the service record follows a job change made here. Raised before the access checks below,
+        // which can return although the job is already written.
+        if (newJobProto != null && job != null)
+        {
+            var written = new Content.Goobstation.Shared._GraveShift.Merits.IdCardJobWrittenEvent(targetId, oldJobProto, job.ID, player);
+            RaiseLocalEvent(ref written);
         }
 
         if (!newAccessList.All(component.AccessLevels.Contains))

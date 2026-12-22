@@ -11,18 +11,44 @@ Every crew member has a standing in each department. It goes up with a [bold]mer
 - A department head, for crew of their own department.
 - The Captain, the Head of Personnel and the station AI, for anyone.
 
-What counts is the job you joined the shift as. An ID card says nothing here.
+What counts is the job you joined the shift as. No ID card makes anyone a head: a card written to a head's job,
+or a head's card in someone else's hands, gives no right to record entries. Your department is the one you joined
+in, unless you were reassigned at the ID card console or by the Head of Personnel, Captain or AI.
+
+## Demotion
+The ID card console can take these rights away. A department head, Head of Personnel or Captain whose own card,
+the one they joined with, is written to another job at the ID card console is demoted here too: they can no longer
+record entries, open crew records or assign departments, and Crew records leaves their Service Record. They get
+all of it back when that card is written back to the job they joined as, and in no other way. Their own record
+and their department stay as they were.
 
 ## Recording an entry
-Open the Service Record program on your PDA and go to Issue. Pick the crew member, pick Merit or Demerit, pick a
-reason, and add a short note if you like. You only have a few per shift, so spend them on what you actually saw.
+Open the Service Record program on your PDA and go to Crew records. Pick the crew member, pick Merit or Demerit,
+pick an amount and a reason, and add a short note if you like. You may record up to three merits and three
+demerits for one crew member per shift, in one entry or several. The list shows what you have already given each
+crew member this shift. The station AI has no PDA and opens the same window with its Service Record action button.
+
+## Reading a crew member's record
+Whoever you may record an entry for, you may also read. Pick their name on Crew records and their record opens
+above the form. A department head sees what the crew member has in that head's own department. The Captain, the
+Head of Personnel and the station AI see the whole record. Nobody else can open another person's record. Entries
+that no longer count are not shown, and the crew member is not told that their record was read.
+
+## Reassignment
+When the ID card console changes the job on the card you joined with to a job of another department, your
+service record moves with it: entries from then on count toward the new department, and its head is the one who
+records them. Entries you already have stay where they are. A job title typed by hand moves nobody, and neither
+does a replacement card. The Head of Personnel, the Captain and the station AI can also assign you to a
+department on Crew records, and assign you back. A head of department is never moved, and a move never makes
+anyone a head. The head of your new department can record entries for you as soon as you are moved.
 
 ## When it counts
 Entries are filed at the end of the shift and count from then on. Merits stay for good. A demerit stops counting
 after a month, and no department's standing drops below -3.
 
 ## What it is for
-Your record is yours to read on your PDA, or with the "merits" console command from the lobby.
+Your record is yours to read on your PDA. In the lobby, press the Service Record button at the top of the lobby
+screen; the "merits" console command opens the same window anywhere.
 
 Some jobs ask for a good standing:
 - A department head needs a standing of 5 in their own department.
@@ -33,14 +59,15 @@ The job list tells you what is missing. While fewer than three people on the ser
 that job is open to everyone, so a station is never left without command.
 
 ## The command exam
-Before you can qualify for a command job you also pass the command exam once. Open the Service Record, go to
-Command exam and answer ten questions about how this station is run. Eight right answers pass. Everything it asks is
+Before you can qualify for a command job you also pass the command exam once. Open the Service Record (the button
+in the lobby, or your PDA), go to Command exam and answer ten questions about how this station is run. Eight right answers pass. Everything it asks is
 in the Standard Operating Procedures in this guidebook, and you may read them while you answer. If you fail, you can
 try again after half an hour.
 
 ## Department audits
 Now and then Central Command sends an inspector to look at one department. The inspector watches the department
-work for a while and then commends it, reprimands it, or reports no finding. A commendation is one merit for
-everyone in the department, a reprimand one demerit. The inspector does not pick the department and cannot be
-hurried.
+work for a while and then commends it, reprimands it, or reports no finding. The head of the department answers
+for it: a commendation is one merit for the head, a reprimand one demerit, and nobody else's record changes. A
+head who has died or left still gets it. If the department has no head that shift, the verdict is announced and
+nothing is recorded. The inspector does not pick the department and cannot be hurried.
 </Document>

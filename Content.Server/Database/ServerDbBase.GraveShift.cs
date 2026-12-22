@@ -235,6 +235,40 @@ public abstract partial class ServerDbBase
             .ToListAsync(cancel);
     }
 
+    /// <summary>
+    /// Giver and receiver pairs with at least <paramref name="min"/> merit points since a time, largest first.
+    /// Only ordinary awards that still count (not voided, not struck). There is no index for this: it reads
+    /// every row since that time.
+    /// </summary>
+    public async Task<List<(Guid Giver, Guid Receiver, int Sum)>> GetMeritPairSumsAsync(
+        DateTime since,
+        int min,
+        int take,
+        CancellationToken cancel)
+    {
+        await using var db = await GetDb(cancel);
+
+        const int award = (int) MeritEntryKind.Award;
+        const int voided = (int) MeritEntryStatus.Voided;
+
+        var sums = await db.DbContext.MeritEntry
+            .AsNoTracking()
+            .Where(e => e.Kind == award
+                        && e.Amount > 0
+                        && e.GiverUserId != null
+                        && e.Status != voided
+                        && e.Status != MeritStruck
+                        && e.IssuedAt >= since)
+            .GroupBy(e => new { e.GiverUserId, e.ReceiverUserId })
+            .Select(g => new { g.Key.GiverUserId, g.Key.ReceiverUserId, Sum = g.Sum(e => e.Amount) })
+            .Where(g => g.Sum >= min)
+            .OrderByDescending(g => g.Sum)
+            .Take(take)
+            .ToListAsync(cancel);
+
+        return sums.Select(s => (s.GiverUserId!.Value, s.ReceiverUserId, s.Sum)).ToList();
+    }
+
     private void NormalizeMeritEntries(List<MeritEntry> entries)
     {
         foreach (var entry in entries)

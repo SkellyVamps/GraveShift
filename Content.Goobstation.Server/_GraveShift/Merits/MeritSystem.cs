@@ -7,6 +7,8 @@ using System.Threading.Tasks;
 using Content.Goobstation.Server._GraveShift.Merits.Audit;
 using Content.Goobstation.Shared._GraveShift.Merits;
 using Content.Server.Administration.Logs;
+using Content.Shared.Access.Components;
+using Content.Shared.PDA;
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
@@ -29,17 +31,22 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
 namespace Content.Goobstation.Server._GraveShift.Merits;
 
 /// <summary>
-/// The rules of the service record during a round: who may record an entry for whom, the budgets and limits,
-/// filing at round end, notices, and the state sent to each player.
+/// The rules of the service record during a round: who may record an entry for whom and how many points,
+/// who may open whose record, the department a crew member is assigned to, filing at round end, notices, and
+/// the state sent to each player.
 /// </summary>
 /// <remarks>
-/// "Account" always means the player who owns or first owned a mind. Authority and department come from the
-/// job a mind joined as, never from an ID card.
+/// "Account" always means the player who owns or first owned a mind. Authority comes from the job a mind
+/// joined as, never from an ID card. The department an entry is stored under is the one the receiver is
+/// assigned to (see MeritSystem.Reassignment.cs), else the department of the job they joined as.
+/// Limits are per giver account, per receiver account, per round; nothing limits a pair across rounds except
+/// the reciprocal rule. What replaces the removed limits is in MeritSystem.Watch.cs (admin alerts).
 /// </remarks>
 public sealed partial class MeritSystem : EntitySystem
 {
@@ -57,24 +64,35 @@ public sealed partial class MeritSystem : EntitySystem
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private CartridgeLoaderSystem _cartridgeLoader = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public const string AdminGrantReason = "AdminGrant";
     public const int MaxNoteLength = 200;
     public const int RequiredNoteLength = 10;
     public const int HistoryLength = 50;
+
+    /// <summary>
+    /// The highest value either per-receiver limit is read as: the client builds one button per point.
+    /// </summary>
+    public const int MaxPerReceiverLimit = 10;
     private const int MaxNameLength = 64;
 
     public static readonly EntProtoId OpenRecordAction = "ActionMeritsOpenRecord";
     private static readonly EntProtoId RecordCartridge = "MeritRecordCartridge";
 
     // Round state, all cleared on round restart.
-    private readonly Dictionary<NetUserId, GiverRound> _givers = new();
+    // Points one giver account has recorded for one receiver account: what the two limits are checked against.
+    private readonly Dictionary<(NetUserId Giver, NetUserId Receiver), (int Merits, int Demerits)> _pairRound = new();
+    // Points per giver and per receiver, all receivers or givers together: statistics and alerts, never a limit.
+    private readonly Dictionary<NetUserId, GivenRound> _givenThisRound = new();
     private readonly Dictionary<NetUserId, (int Merits, int Demerits)> _receivedThisRound = new();
     private readonly HashSet<NetUserId> _antagThisRound = new();
     private readonly Dictionary<NetUserId, TimeSpan> _joinedAt = new();
+    private readonly Dictionary<EntityUid, TimeSpan> _mindJoinedAt = new();
     private readonly List<MeritEntry> _roundEntries = new();
     private readonly Dictionary<int, EntityUid> _tokenToMind = new();
     private readonly Dictionary<EntityUid, int> _mindToToken = new();
+    // Never reset: a token of an earlier round then names nobody in a later one.
     private int _nextToken = 1;
 
     // Settings.
@@ -83,10 +101,6 @@ public sealed partial class MeritSystem : EntitySystem
     private string _antagRule = "none";
     private int _minCrew;
     private int _minRoundMinutes;
-    private int _receiverRoundCap;
-    private int _pairWindowDays;
-    private int _pairWindowMerits;
-    private int _pairWindowDemerits;
     private int _reciprocalHours;
     private int _demeritLapseDays;
     private bool _roundEndSummary;
@@ -102,6 +116,9 @@ public sealed partial class MeritSystem : EntitySystem
 
         SubscribeNetworkEvent<MeritStateRequestEvent>(OnStateRequest);
         SubscribeNetworkEvent<MeritIssueRequestEvent>(OnIssueRequest);
+        SubscribeNetworkEvent<MeritViewRequestEvent>(OnViewRequest);
+        SubscribeNetworkEvent<MeritAssignRequestEvent>(OnAssignRequest);
+        SubscribeLocalEvent<IdCardJobWrittenEvent>(OnIdJobWritten);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<RoleAddedEvent>(OnRoleAdded);
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStarting);
@@ -116,10 +133,10 @@ public sealed partial class MeritSystem : EntitySystem
         Subs.CVar(_cfg, MeritCVars.AntagRule, value => _antagRule = value, true);
         Subs.CVar(_cfg, MeritCVars.MinCrew, value => _minCrew = value, true);
         Subs.CVar(_cfg, MeritCVars.MinRoundMinutes, value => _minRoundMinutes = value, true);
-        Subs.CVar(_cfg, MeritCVars.ReceiverRoundCap, value => _receiverRoundCap = value, true);
-        Subs.CVar(_cfg, MeritCVars.PairWindowDays, value => _pairWindowDays = value, true);
-        Subs.CVar(_cfg, MeritCVars.PairWindowMerits, value => _pairWindowMerits = value, true);
-        Subs.CVar(_cfg, MeritCVars.PairWindowDemerits, value => _pairWindowDemerits = value, true);
+        // The limits are read when an entry is recorded; a change only has to reach the open windows.
+        Subs.CVar(_cfg, MeritCVars.PerReceiverMerits, _ => SendStateToAll());
+        Subs.CVar(_cfg, MeritCVars.PerReceiverDemerits, _ => SendStateToAll());
+        Subs.CVar(_cfg, MeritCVars.ConsoleDemotes, _ => SendStateToAll());
         Subs.CVar(_cfg, MeritCVars.ReciprocalHours, value => _reciprocalHours = value, true);
         Subs.CVar(_cfg, MeritCVars.DemeritLapseDays, OnStandingSettingChanged, true);
         Subs.CVar(_cfg, MeritCVars.StandingFloor, _ => SendStateToAll());
@@ -181,17 +198,46 @@ public sealed partial class MeritSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether the job of a mind may record entries, and for whom and how many.
+    /// Most points of a kind one giver may record for one person in a round: the setting, read as 0 to
+    /// <see cref="MaxPerReceiverLimit"/>.
+    /// </summary>
+    public int PerReceiverLimit(bool demerit)
+    {
+        var value = _cfg.GetCVar(demerit ? MeritCVars.PerReceiverDemerits : MeritCVars.PerReceiverMerits);
+        return Math.Clamp(value, 0, MaxPerReceiverLimit);
+    }
+
+    /// <summary>
+    /// Whether a mind may record entries, and for whom. Decided by the job the mind joined as, less a
+    /// demotion at the ID card console.
     /// </summary>
     public bool TryGetAuthority(
         EntityUid mindId,
         out bool stationWide,
-        out List<ProtoId<DepartmentPrototype>> departments,
-        [NotNullWhen(true)] out MeritBudget? budget)
+        out List<ProtoId<DepartmentPrototype>> departments)
+    {
+        // Question Q3 (switch: MeritCVars.ConsoleDemotes, default on): a head whose own spawn card was
+        // rewritten to another job at the ID card console is no authority until it is written back.
+        if (_demoted.Contains(mindId) && _cfg.GetCVar(MeritCVars.ConsoleDemotes))
+        {
+            stationWide = false;
+            departments = new List<ProtoId<DepartmentPrototype>>();
+            return false;
+        }
+
+        return TryGetJobAuthority(mindId, out stationWide, out departments);
+    }
+
+    /// <summary>
+    /// Whether the job a mind joined as is an authority's job, whatever has happened since.
+    /// </summary>
+    private bool TryGetJobAuthority(
+        EntityUid mindId,
+        out bool stationWide,
+        out List<ProtoId<DepartmentPrototype>> departments)
     {
         stationWide = false;
         departments = new List<ProtoId<DepartmentPrototype>>();
-        budget = null;
 
         if (!TryGetRules(out var rules)
             || !_jobs.MindTryGetJobId(mindId, out var jobId)
@@ -202,26 +248,49 @@ public sealed partial class MeritSystem : EntitySystem
         {
             stationWide = true;
             departments.AddRange(rules.Departments);
-            budget = rules.StationWideBudget;
+            return true;
         }
-        else if (rules.Heads.TryGetValue(job, out var headDepartments))
+
+        if (rules.Heads.TryGetValue(job, out var headDepartments))
         {
             departments.AddRange(headDepartments);
-            budget = rules.HeadBudget;
+            return true;
         }
-        else
+
+        return false;
+    }
+
+    /// <summary>
+    /// Whether a mind is played, right now, by someone who may act as a giver: the player is in it, in a
+    /// living body of their own, not visiting another one, not a ghost and not a cyborg. Recording, opening a
+    /// record and assigning all ask this.
+    /// </summary>
+    private bool IsFitGiver(EntityUid mindId, [NotNullWhen(true)] out MindComponent? mind, out NetUserId account)
+    {
+        account = default;
+
+        if (!TryComp(mindId, out mind)
+            || mind.UserId is not { } user
+            || mind.OwnedEntity is not { } body
+            || !Exists(body)
+            || mind.IsVisitingEntity
+            || HasComp<GhostComponent>(body)
+            || _mobState.IsDead(body)
+            || !PassesBodyRule(mindId, mind))
         {
+            mind = null;
             return false;
         }
 
-        if (rules.BudgetOverrides.TryGetValue(job, out var custom))
-            budget = custom;
-
+        account = user;
         return true;
     }
 
     /// <summary>
     /// Whether a mind can be given entries, and for which account and department they would be stored.
+    /// The job the mind joined as must itself belong to a tracked department, so that the Captain, silicons,
+    /// Central Command and the jobless cannot be assigned into receiving. The department returned is the
+    /// current one: the assignment if there is one, else that of the job.
     /// </summary>
     public bool TryGetReceiver(EntityUid mindId, out NetUserId account, out ProtoId<DepartmentPrototype> department)
     {
@@ -239,7 +308,7 @@ public sealed partial class MeritSystem : EntitySystem
             return false;
 
         account = user;
-        department = primary.ID;
+        department = _assigned.TryGetValue(mindId, out var assignment) ? assignment.Department : primary.ID;
         return true;
     }
 
@@ -340,7 +409,8 @@ public sealed partial class MeritSystem : EntitySystem
     }
 
     /// <summary>
-    /// Connected players with a living body and a job, counted by the primary department of the job.
+    /// Connected players with a living body and a job, counted by the department they are in now: a crew
+    /// member who was reassigned counts where they work.
     /// </summary>
     public Dictionary<ProtoId<DepartmentPrototype>, int> CountLivingCrewByDepartment()
     {
@@ -351,20 +421,19 @@ public sealed partial class MeritSystem : EntitySystem
                 || HasComp<GhostComponent>(entity)
                 || _mobState.IsDead(entity)
                 || session.GetMind() is not { } mindId
-                || !_jobs.MindTryGetJobId(mindId, out var job)
-                || job == null
-                || !_jobs.TryGetPrimaryDepartment(job.Value.Id, out var primary))
+                || !TryGetMeritDepartment(mindId, out var department, out _))
                 continue;
 
-            counts[primary.ID] = counts.GetValueOrDefault(primary.ID) + 1;
+            counts[department] = counts.GetValueOrDefault(department) + 1;
         }
 
         return counts;
     }
 
     /// <summary>
-    /// The primary departments of every crew character an account has had this round. This is what keeps a
-    /// dead engineer who becomes the inspector from auditing Engineering.
+    /// The departments of every crew character an account has had this round, the one each joined in and the
+    /// one each is assigned to. This is what keeps a dead engineer who becomes the inspector from auditing
+    /// Engineering, or the department they were moved to.
     /// </summary>
     public HashSet<ProtoId<DepartmentPrototype>> DepartmentsOf(NetUserId account)
     {
@@ -373,38 +442,48 @@ public sealed partial class MeritSystem : EntitySystem
         var query = EntityQueryEnumerator<MindComponent>();
         while (query.MoveNext(out var mindId, out var mind))
         {
-            if (AccountOf(mind) != account
-                || !_jobs.MindTryGetJobId(mindId, out var job)
-                || job == null
-                || !_jobs.TryGetPrimaryDepartment(job.Value.Id, out var primary))
+            if (AccountOf(mind) != account || !TryGetMeritDepartment(mindId, out var department, out var home))
                 continue;
 
-            departments.Add(primary.ID);
+            departments.Add(home);
+            departments.Add(department);
         }
 
         return departments;
     }
 
     /// <summary>
-    /// The crew of a department that an audit verdict is recorded for: everyone who joined with a job of that
-    /// department long enough ago, dead or gone included, one mind per account, never the inspector.
+    /// Who an audit verdict is recorded for: the head of the department, and nobody else (owner decision).
+    /// The head is whoever joined with the job that the rules name as head of that department, long enough
+    /// ago, dead or gone included, one mind per account, never the inspector. Empty when the department has
+    /// no such head this round. More than one only when the head's job was held by several accounts.
+    /// "Long enough ago" is measured for the head's own character, not for the account: a head who died and
+    /// came back as someone else just before the verdict still receives it.
     /// </summary>
     public List<(NetUserId Account, EntityUid Mind)> AuditReceivers(
         ProtoId<DepartmentPrototype> department,
         NetUserId? inspector)
     {
         var receivers = new List<(NetUserId Account, EntityUid Mind)>();
+
+        if (!TryGetRules(out var rules))
+            return receivers;
+
         var seen = new HashSet<NetUserId>();
         var minAge = TimeSpan.FromMinutes(_minRoundMinutes);
         var now = _ticker.RoundDuration();
 
         var query = EntityQueryEnumerator<MindComponent>();
-        while (query.MoveNext(out var mindId, out _))
+        while (query.MoveNext(out var mindId, out var mind))
         {
-            if (!TryGetReceiver(mindId, out var account, out var theirs)
-                || theirs != department
+            if (AccountOf(mind) is not { } account
+                || !_jobs.MindTryGetJobId(mindId, out var jobId)
+                || jobId is not { } job
+                || !rules.Heads.TryGetValue(job, out var headed)
+                || !headed.Contains(department)
+                || !PassesBodyRule(mindId, mind)
                 || account == inspector
-                || _joinedAt.TryGetValue(account, out var joined) && now - joined < minAge
+                || _mindJoinedAt.TryGetValue(mindId, out var joined) && now - joined < minAge
                 || !seen.Add(account))
                 continue;
 
@@ -425,15 +504,16 @@ public sealed partial class MeritSystem : EntitySystem
     }
 
     /// <summary>
-    /// The crew a giver may record entries for: every mind that joined with a crew job, with its true name
-    /// and job. It keeps listing crew who died or left, so a name leaving the list never signals anything.
+    /// The crew a giver may record entries for, and whose record they may open: every mind that joined with a
+    /// crew job, with its true name and job. It keeps listing crew who died or left, so a name leaving the
+    /// list never signals anything.
     /// </summary>
     public List<MeritRosterEntry> BuildRoster(EntityUid giverMind)
     {
         var roster = new List<MeritRosterEntry>();
 
         if (!TryComp<MindComponent>(giverMind, out var giver)
-            || !TryGetAuthority(giverMind, out var stationWide, out var departments, out _))
+            || !TryGetAuthority(giverMind, out var stationWide, out var departments))
             return roster;
 
         var giverAccount = AccountOf(giver);
@@ -450,7 +530,16 @@ public sealed partial class MeritSystem : EntitySystem
             _jobs.MindTryGetJobId(mindId, out var jobId);
             var job = jobId?.Id ?? string.Empty;
 
-            roster.Add(new MeritRosterEntry(GetToken(mindId), CharacterName(mindId, mind), job, department.Id));
+            var given = giverAccount is { } viewer ? _pairRound.GetValueOrDefault((viewer, account)) : default;
+
+            roster.Add(new MeritRosterEntry(
+                GetToken(mindId),
+                CharacterName(mindId, mind),
+                job,
+                department.Id,
+                MovedFromOf(mindId),
+                given.Merits,
+                given.Demerits));
         }
 
         roster.Sort((a, b) =>
@@ -475,10 +564,14 @@ public sealed partial class MeritSystem : EntitySystem
         if (stationWide)
             return true;
 
-        return departments.Contains(department) && !TryGetAuthority(receiverMind, out _, out _, out _);
+        return departments.Contains(department) && !TryGetAuthority(receiverMind, out _, out _);
     }
 
-    private int GetToken(EntityUid mindId)
+    /// <summary>
+    /// The roster token of a mind: an opaque number of this round that stands for it in every request a
+    /// client sends. Made on first use.
+    /// </summary>
+    public int GetToken(EntityUid mindId)
     {
         if (_mindToToken.TryGetValue(mindId, out var token))
             return token;
@@ -502,8 +595,9 @@ public sealed partial class MeritSystem : EntitySystem
     #region Issuing
 
     /// <summary>
-    /// Records an entry from one mind for another, if every rule allows it. The entry is stored in the
-    /// background; <paramref name="message"/> is the localised answer for the giver either way.
+    /// Records an entry from one mind for another, if every rule allows it. The entry is one row worth
+    /// <paramref name="count"/> points. It is stored in the background; <paramref name="message"/> is the
+    /// localised answer for the giver either way.
     /// </summary>
     public bool TryIssue(
         EntityUid giverMind,
@@ -511,7 +605,8 @@ public sealed partial class MeritSystem : EntitySystem
         bool demerit,
         string reasonId,
         string? note,
-        out string message)
+        out string message,
+        int count = 1)
     {
         if (!_enabled || !TryGetRules(out var rules))
         {
@@ -527,20 +622,13 @@ public sealed partial class MeritSystem : EntitySystem
         }
 
         // The giver must be the player who is in that mind now, alive and in their own body.
-        if (!TryComp<MindComponent>(giverMind, out var giver)
-            || giver.UserId is not { } giverAccount
-            || giver.OwnedEntity is not { } giverBody
-            || !Exists(giverBody)
-            || giver.IsVisitingEntity
-            || HasComp<GhostComponent>(giverBody)
-            || _mobState.IsDead(giverBody)
-            || !PassesBodyRule(giverMind, giver))
+        if (!IsFitGiver(giverMind, out var giver, out var giverAccount))
         {
             message = Loc.GetString("merits-issue-fail-giver");
             return false;
         }
 
-        if (!TryGetAuthority(giverMind, out var stationWide, out var departments, out var budget))
+        if (!TryGetAuthority(giverMind, out var stationWide, out var departments))
         {
             message = Loc.GetString("merits-issue-fail-authority");
             return false;
@@ -555,6 +643,7 @@ public sealed partial class MeritSystem : EntitySystem
             return false;
         }
 
+        // By the department the receiver is in now.
         if (!InScope(receiverMind, department, stationWide, departments))
         {
             message = Loc.GetString("merits-issue-fail-scope");
@@ -565,6 +654,13 @@ public sealed partial class MeritSystem : EntitySystem
         if (_joinedAt.TryGetValue(receiverAccount, out var joined) && _ticker.RoundDuration() - joined < minAge)
         {
             message = Loc.GetString("merits-issue-fail-new");
+            return false;
+        }
+
+        // A department head waits before recording for someone who was just moved into their department.
+        if (!stationWide && MovedInTooRecently(receiverMind, department, minAge))
+        {
+            message = Loc.GetString("merits-issue-fail-moved");
             return false;
         }
 
@@ -587,33 +683,35 @@ public sealed partial class MeritSystem : EntitySystem
             return false;
         }
 
-        var round = _givers.GetOrNew(giverAccount);
-        if ((demerit ? round.DemeritsUsed : round.MeritsUsed) >= (demerit ? budget.Demerits : budget.Merits))
+        // The limit: per giver account, per receiver account, per round. These two answers carry numbers
+        // about the pair, so they come after the scope check above.
+        var limit = PerReceiverLimit(demerit);
+        if (count < 1 || count > limit)
         {
-            message = Loc.GetString("merits-issue-fail-budget");
+            message = Loc.GetString("merits-issue-fail-amount", ("limit", limit));
             return false;
         }
 
-        if (round.Targets.Contains(receiverAccount))
+        var pair = _pairRound.GetValueOrDefault((giverAccount, receiverAccount));
+        var given = demerit ? pair.Demerits : pair.Merits;
+        if (given + count > limit)
         {
-            message = Loc.GetString("merits-issue-fail-repeat");
+            message = Loc.GetString("merits-issue-fail-limit",
+                ("given", given),
+                ("limit", limit),
+                ("left", Math.Max(0, limit - given)));
             return false;
         }
 
-        var got = _receivedThisRound.GetValueOrDefault(receiverAccount);
-        if ((demerit ? got.Demerits : got.Merits) >= _receiverRoundCap)
+        // Question Q2 (switch: MeritCVars.HardFloor, default off: display only): with it on, a demerit that
+        // would take the receiver's sum in this department below the floor is refused.
+        if (demerit && _cfg.GetCVar(MeritCVars.HardFloor) && WouldBreakFloor(receiverAccount, department, count))
         {
-            message = Loc.GetString("merits-issue-fail-cap");
+            message = Loc.GetString("merits-issue-fail-floor", ("department", DepartmentName(department)));
             return false;
         }
 
         var now = DateTime.UtcNow;
-        if (PairLimitReached(giverAccount, receiverAccount, demerit, now))
-        {
-            message = Loc.GetString(demerit ? "merits-issue-fail-pair-demerit" : "merits-issue-fail-pair");
-            return false;
-        }
-
         if (!demerit && ReceivedMeritFrom(giverAccount, receiverAccount, now))
         {
             message = Loc.GetString("merits-issue-fail-reciprocal");
@@ -621,22 +719,15 @@ public sealed partial class MeritSystem : EntitySystem
         }
 
         // Everything passed: reserve, then store in the background.
-        if (demerit)
-            round.DemeritsUsed++;
-        else
-            round.MeritsUsed++;
-
-        round.Targets.Add(receiverAccount);
-        _receivedThisRound[receiverAccount] = demerit ? (got.Merits, got.Demerits + 1) : (got.Merits + 1, got.Demerits);
-
         _jobs.MindTryGetJobId(giverMind, out var giverJob);
+        Reserve(giverAccount, receiverAccount, demerit, count, giverJob?.Id);
 
         var row = new MeritEntry
         {
             ReceiverUserId = receiverAccount.UserId,
             GiverUserId = giverAccount.UserId,
             Department = department.Id,
-            Amount = demerit ? -1 : 1,
+            Amount = demerit ? -count : count,
             Kind = (int) MeritEntryKind.Award,
             Status = (int) MeritEntryStatus.Pending,
             ReasonId = reasonId,
@@ -651,12 +742,61 @@ public sealed partial class MeritSystem : EntitySystem
         if (RuleStrikes(row))
             row.Status = (int) MeritEntryStatus.Flagged;
 
-        _ = FinishIssue(row, giverAccount, receiverAccount, demerit);
+        _ = FinishIssue(row, giverAccount, receiverAccount, demerit, count);
 
         message = Loc.GetString("merits-issue-ok",
-            ("merits", budget.Merits - round.MeritsUsed),
-            ("demerits", budget.Demerits - round.DemeritsUsed));
+            ("given", given + count),
+            ("limit", limit),
+            ("kind", Loc.GetString(demerit ? "merits-word-demerits" : "merits-word-merits")));
         return true;
+    }
+
+    /// <summary>
+    /// Counts the points of an accepted entry: for the pair (the limit), and for the giver and the receiver
+    /// (statistics and alerts).
+    /// </summary>
+    private void Reserve(NetUserId giver, NetUserId receiver, bool demerit, int count, string? giverJob)
+    {
+        var pair = _pairRound.GetValueOrDefault((giver, receiver));
+        _pairRound[(giver, receiver)] = demerit ? (pair.Merits, pair.Demerits + count) : (pair.Merits + count, pair.Demerits);
+
+        var by = _givenThisRound.GetOrNew(giver);
+        if (demerit)
+            by.Demerits += count;
+        else
+            by.Merits += count;
+
+        by.Receivers.Add(receiver);
+        by.Job = giverJob ?? by.Job;
+
+        var got = _receivedThisRound.GetValueOrDefault(receiver);
+        _receivedThisRound[receiver] = demerit ? (got.Merits, got.Demerits + count) : (got.Merits + count, got.Demerits);
+    }
+
+    /// <summary>
+    /// Whether <paramref name="count"/> more demerit points would take a connected receiver's sum in a
+    /// department (filed and pending, not lapsed) below the floor. False for a receiver who is not connected:
+    /// their rows are not in memory.
+    /// </summary>
+    private bool WouldBreakFloor(NetUserId receiver, ProtoId<DepartmentPrototype> department, int count)
+    {
+        if (!_manager.TryGetRows(receiver, out var rows))
+            return false;
+
+        var now = DateTime.UtcNow;
+        var sum = 0;
+        foreach (var row in rows)
+        {
+            if (row.Department != department.Id
+                || !MeritMath.CountsForStanding((MeritEntryKind) row.Kind)
+                || row.Status is (int) MeritEntryStatus.Voided or (int) MeritEntryStatus.Struck
+                || MeritMath.HasLapsed(row.Amount, row.IssuedAt, now, _demeritLapseDays))
+                continue;
+
+            sum += row.Amount;
+        }
+
+        return sum - count < _cfg.GetCVar(MeritCVars.StandingFloor);
     }
 
     /// <summary>
@@ -687,9 +827,9 @@ public sealed partial class MeritSystem : EntitySystem
     }
 
     /// <summary>
-    /// Records an entry that no crew member issued (an audit verdict). No budget, receiver counter or pair
-    /// limit is read or written. The receiver is told with <paramref name="noticeKey"/>, which is formatted
-    /// with the giver's name and the department.
+    /// Records an entry that no crew member issued (an audit verdict). It stays outside every counter: no
+    /// per-receiver limit is read or written, and it never counts towards an alert. The receiver is told with
+    /// <paramref name="noticeKey"/>, which is formatted with the giver's name and the department.
     /// </summary>
     /// <returns>Whether the entry was stored, once the database has answered. Never faults.</returns>
     public Task<bool> RecordSystemEntry(MeritEntry row, string noticeKey)
@@ -712,7 +852,7 @@ public sealed partial class MeritSystem : EntitySystem
                 ("name", row.GiverName ?? string.Empty),
                 ("department", DepartmentName(row.Department)));
 
-            _chat.DispatchServerMessage(session, notice, true);
+            Tell(session, notice);
             SendState(session);
             return true;
         }
@@ -723,15 +863,15 @@ public sealed partial class MeritSystem : EntitySystem
         }
     }
 
-    private async Task FinishIssue(MeritEntry row, NetUserId giver, NetUserId receiver, bool demerit)
+    private async Task FinishIssue(MeritEntry row, NetUserId giver, NetUserId receiver, bool demerit, int count)
     {
         var roundId = row.RoundId;
 
         if (!await StoreEntry(row))
         {
-            // Not stored (the receiver has no player row): give the reservations back and tell the giver.
+            // Not stored (the receiver has no player row): give the points back and tell the giver.
             if (roundId == _ticker.RoundId)
-                ReleaseReservation(giver, receiver, demerit);
+                ReleaseReservation(giver, receiver, demerit, count);
 
             if (_player.TryGetSessionById(giver, out var giverSession))
             {
@@ -742,13 +882,20 @@ public sealed partial class MeritSystem : EntitySystem
             return;
         }
 
-        _adminLog.Add(LogType.GraveShiftMerits,
-            LogImpact.Low,
-            $"{PlayerName(giver)} ({row.GiverName}, {row.GiverJob}) issued a {(demerit ? "demerit" : "merit")} to {PlayerName(receiver)} ({row.ReceiverName}) in {row.Department}: {row.ReasonId} / {row.Note ?? "no note"} (entry {row.Id})");
+        var sameRound = roundId == _ticker.RoundId;
+        var pair = sameRound ? _pairRound.GetValueOrDefault((giver, receiver)) : default;
+        var windowDays = Math.Max(_cfg.GetCVar(MeritCVars.WatchWindowDays), 0);
+        var kind = demerit ? "demerit" : "merit";
+
+        AdminLog(LogImpact.Low,
+            $"{PlayerName(giver)} ({row.GiverName}, {row.GiverJob}) issued {count} {kind}{(count == 1 ? string.Empty : "s")} to {PlayerName(receiver)} ({row.ReceiverName}) in {row.Department}: {row.ReasonId} / {row.Note ?? "no note"} (entry {row.Id}; pair this round: {(demerit ? pair.Demerits : pair.Merits)} of {PerReceiverLimit(demerit)}; pair in {windowDays} days: {PairWindowPoints(giver, receiver, demerit, windowDays)})");
+
+        if (sameRound)
+            CheckIssueAlerts(giver, receiver, demerit, windowDays);
 
         if (_player.TryGetSessionById(receiver, out var receiverSession))
         {
-            _chat.DispatchServerMessage(receiverSession, BuildNotice(row, demerit), true);
+            Tell(receiverSession, BuildNotice(row, demerit));
             SendState(receiverSession);
         }
 
@@ -756,23 +903,36 @@ public sealed partial class MeritSystem : EntitySystem
             SendState(session);
     }
 
-    private void ReleaseReservation(NetUserId giver, NetUserId receiver, bool demerit)
+    /// <summary>
+    /// Gives back the points of an entry that could not be stored. Nothing else gives points back: an entry
+    /// an admin voids later still uses its points for that round.
+    /// </summary>
+    private void ReleaseReservation(NetUserId giver, NetUserId receiver, bool demerit, int count)
     {
-        if (_givers.TryGetValue(giver, out var round))
+        if (_pairRound.TryGetValue((giver, receiver), out var pair))
+        {
+            _pairRound[(giver, receiver)] = demerit
+                ? (pair.Merits, Math.Max(0, pair.Demerits - count))
+                : (Math.Max(0, pair.Merits - count), pair.Demerits);
+        }
+
+        if (_givenThisRound.TryGetValue(giver, out var by))
         {
             if (demerit)
-                round.DemeritsUsed = Math.Max(0, round.DemeritsUsed - 1);
+                by.Demerits = Math.Max(0, by.Demerits - count);
             else
-                round.MeritsUsed = Math.Max(0, round.MeritsUsed - 1);
+                by.Merits = Math.Max(0, by.Merits - count);
 
-            round.Targets.Remove(receiver);
+            // Nothing is left for this person: they do not count among the people this giver recorded for.
+            if (_pairRound.GetValueOrDefault((giver, receiver)) is { Merits: 0, Demerits: 0 })
+                by.Receivers.Remove(receiver);
         }
 
         if (_receivedThisRound.TryGetValue(receiver, out var got))
         {
             _receivedThisRound[receiver] = demerit
-                ? (got.Merits, Math.Max(0, got.Demerits - 1))
-                : (Math.Max(0, got.Merits - 1), got.Demerits);
+                ? (got.Merits, Math.Max(0, got.Demerits - count))
+                : (Math.Max(0, got.Merits - count), got.Demerits);
         }
     }
 
@@ -785,6 +945,7 @@ public sealed partial class MeritSystem : EntitySystem
         var text = Loc.GetString(demerit ? "merits-notice-demerit" : "merits-notice-merit",
             ("job", job),
             ("name", row.GiverName ?? string.Empty),
+            ("count", Math.Abs(row.Amount)),
             ("department", DepartmentName(row.Department)),
             ("reason", Loc.GetString($"merits-reason-{row.ReasonId}")));
 
@@ -793,6 +954,21 @@ public sealed partial class MeritSystem : EntitySystem
 
         return text;
     }
+
+    /// <summary>
+    /// Sends a player a service record notice in chat.
+    /// </summary>
+    private void Tell(ICommonSession session, string text)
+    {
+        _chat.DispatchServerMessage(session, text, true);
+        NoticeSentForTest?.Invoke(session, text);
+    }
+
+    /// <summary>
+    /// Test hook: raised with every notice this system sends a player in chat. Most players of a test have no
+    /// client that could show what they were told.
+    /// </summary>
+    public event Action<ICommonSession, string>? NoticeSentForTest;
 
     private string DepartmentName(string id)
     {
@@ -807,34 +983,8 @@ public sealed partial class MeritSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether the giver has already recorded as many entries of this kind for this account as the pair
-    /// window allows. Only ordinary awards count, not audit verdicts.
-    /// </summary>
-    private bool PairLimitReached(NetUserId giver, NetUserId receiver, bool demerit, DateTime now)
-    {
-        var limit = demerit ? _pairWindowDemerits : _pairWindowMerits;
-        if (limit <= 0)
-            return false;
-
-        var since = now - TimeSpan.FromDays(_pairWindowDays);
-        var count = 0;
-        foreach (var row in _manager.GetGivenRecent(giver))
-        {
-            if (row.ReceiverUserId != receiver.UserId
-                || row.Kind != (int) MeritEntryKind.Award
-                || row.Status == (int) MeritEntryStatus.Voided
-                || row.IssuedAt < since
-                || (demerit ? row.Amount >= 0 : row.Amount <= 0))
-                continue;
-
-            count++;
-        }
-
-        return count >= limit;
-    }
-
-    /// <summary>
-    /// Whether the receiver gave the giver a merit recently (trading merits).
+    /// Whether the receiver gave the giver a merit recently (trading merits). A row counts whatever it is
+    /// worth. This is the only rule left that looks past the running round.
     /// </summary>
     private bool ReceivedMeritFrom(NetUserId giver, NetUserId receiver, DateTime now)
     {
@@ -920,9 +1070,11 @@ public sealed partial class MeritSystem : EntitySystem
         // next round assigns jobs.
         _ = RecountAfter(filing);
 
-        _adminLog.Add(LogType.GraveShiftMerits,
-            LogImpact.Low,
-            $"Service record of round {roundId} settled: {open.Count - struck.Count} entries filed, {struck.Count} struck");
+        // Counted like merits_stats: ordinary entries only. Audit verdicts are filed too and named apart.
+        var filed = open.Where(row => !struck.Contains(row.Id)).ToList();
+        var awards = filed.Where(row => row.Kind == (int) MeritEntryKind.Award).ToList();
+        AdminLog(LogImpact.Low,
+            $"Service record of round {roundId} settled: {awards.Count} entries filed (+{awards.Where(row => row.Amount > 0).Sum(row => row.Amount)} merit points, -{awards.Where(row => row.Amount < 0).Sum(row => -row.Amount)} demerit points, {awards.Where(row => row.GiverUserId != null).Select(row => row.GiverUserId).Distinct().Count()} givers, {_movesThisRound} moves), {filed.Count - awards.Count} other entries filed (audit verdicts), {struck.Count} struck");
 
         SendStateToAll();
         return true;
@@ -980,6 +1132,7 @@ public sealed partial class MeritSystem : EntitySystem
                 ("receiver", FormattedMessage.EscapeText(row.ReceiverName ?? string.Empty)),
                 ("department", DepartmentName(row.Department)),
                 ("reason", Loc.GetString($"merits-reason-{row.ReasonId}")),
+                ("amount", row.Amount),
                 ("job", FormattedMessage.EscapeText(job))));
         }
     }
@@ -989,16 +1142,20 @@ public sealed partial class MeritSystem : EntitySystem
         // Does nothing when the round end already filed everything.
         Settle();
 
-        _givers.Clear();
+        _pairRound.Clear();
+        _givenThisRound.Clear();
         _receivedThisRound.Clear();
+        ClearWatch();
+        ClearViewing();
+        ClearReassignment();
         _antagThisRound.Clear();
         _joinedAt.Clear();
+        _mindJoinedAt.Clear();
         _roundEntries.Clear();
         _tokenToMind.Clear();
         _mindToToken.Clear();
-        _nextToken = 1;
 
-        // The budgets and the roster of the old round are gone.
+        // The counters and the roster of the old round are gone.
         SendStateToAll();
     }
 
@@ -1041,7 +1198,7 @@ public sealed partial class MeritSystem : EntitySystem
         else if (!_tokenToMind.TryGetValue(ev.Token, out var receiverMind) || !Exists(receiverMind))
             message = Loc.GetString("merits-issue-fail-target");
         else
-            success = TryIssue(giverMind, receiverMind, ev.Demerit, ev.ReasonId, ev.Note, out message);
+            success = TryIssue(giverMind, receiverMind, ev.Demerit, ev.ReasonId, ev.Note, out message, ev.Count);
 
         RaiseNetworkEvent(new MeritIssueResultEvent(success, message), session);
     }
@@ -1098,19 +1255,17 @@ public sealed partial class MeritSystem : EntitySystem
             }
         }
 
-        MeritAuthorityData? authority = null;
-        if (_enabled
-            && _ticker.RunLevel == GameRunLevel.InRound
-            && session.GetMind() is { } mindId
-            && TryGetAuthority(mindId, out var stationWide, out var departments, out var budget))
+        var authority = GetAuthorityData(session);
+        string? ownDepartment = null;
+        string? movedFrom = null;
+
+        // Where the player's own entries go now.
+        if (_ticker.RunLevel == GameRunLevel.InRound
+            && session.GetMind() is { } ownMind
+            && TryGetReceiver(ownMind, out _, out var current))
         {
-            var used = _givers.GetValueOrDefault(user);
-            authority = new MeritAuthorityData(
-                stationWide,
-                departments.Select(d => d.Id).ToList(),
-                Math.Max(0, budget.Merits - (used?.MeritsUsed ?? 0)),
-                Math.Max(0, budget.Demerits - (used?.DemeritsUsed ?? 0)),
-                BuildRoster(mindId));
+            ownDepartment = current.Id;
+            movedFrom = MovedFromOf(ownMind);
         }
 
         RaiseNetworkEvent(
@@ -1120,8 +1275,31 @@ public sealed partial class MeritSystem : EntitySystem
                 authority,
                 _gate.WaivedJobs(),
                 _exam.GetExamData(user),
-                _audit.GetAuditData(session)),
+                _audit.GetAuditData(session),
+                ownDepartment,
+                movedFrom),
             session);
+    }
+
+    /// <summary>
+    /// What a player may do as an authority in the running round: the part of their state that says so.
+    /// Null for everyone who is not an authority, and for everyone outside a running round.
+    /// </summary>
+    public MeritAuthorityData? GetAuthorityData(ICommonSession session)
+    {
+        if (!_enabled
+            || _ticker.RunLevel != GameRunLevel.InRound
+            || session.GetMind() is not { } mindId
+            || !TryGetAuthority(mindId, out var stationWide, out var departments))
+            return null;
+
+        return new MeritAuthorityData(
+            stationWide,
+            departments.Select(d => d.Id).ToList(),
+            PerReceiverLimit(false),
+            PerReceiverLimit(true),
+            CanAssign(session, mindId),
+            BuildRoster(mindId));
     }
 
     /// <summary>
@@ -1144,6 +1322,13 @@ public sealed partial class MeritSystem : EntitySystem
     {
         _joinedAt[ev.Player.UserId] = _ticker.RoundDuration();
 
+        // An audit asks when the head's own character joined, which a later spawn of the account must not move.
+        if (ev.Player.GetMind() is { } spawnedMind)
+        {
+            _mindJoinedAt[spawnedMind] = _ticker.RoundDuration();
+            RememberSpawnCard(ev.Mob, spawnedMind);
+        }
+
         if (_enabled)
         {
             InstallRecordProgram(ev.Mob);
@@ -1159,12 +1344,20 @@ public sealed partial class MeritSystem : EntitySystem
 
         // The roster is part of an authority's state, so a late joiner would otherwise be missing from an
         // open window until it is reopened.
+        RefreshAuthorities(ev.Player);
+    }
+
+    /// <summary>
+    /// Sends every connected authority their state again, because their roster changed.
+    /// </summary>
+    private void RefreshAuthorities(ICommonSession? except = null)
+    {
         foreach (var session in _player.Sessions)
         {
-            if (session != ev.Player
+            if (session != except
                 && _manager.IsLoaded(session.UserId)
                 && session.GetMind() is { } mindId
-                && TryGetAuthority(mindId, out _, out _, out _))
+                && TryGetAuthority(mindId, out _, out _))
                 SendState(session);
         }
     }
@@ -1235,8 +1428,7 @@ public sealed partial class MeritSystem : EntitySystem
         if (await _manager.AddEntry(row) == null)
             return false;
 
-        _adminLog.Add(LogType.GraveShiftMerits,
-            LogImpact.Medium,
+        AdminLog(LogImpact.Medium,
             $"{adminName} granted {amount} standing in {department.Id} to {PlayerName(user)}: {row.Note ?? "no note"} (entry {row.Id})");
 
         await RecountAndPush();
@@ -1248,7 +1440,9 @@ public sealed partial class MeritSystem : EntitySystem
     }
 
     /// <summary>
-    /// Voids an entry, or restores a voided one as filed. False when there is no such entry.
+    /// Voids an entry, or restores a voided one. A restored entry is filed, except an entry of the running
+    /// round that is not settled yet: that one is open again and is filed (or struck) with the rest at round
+    /// end, so nothing counts before the round is over. False when there is no such entry.
     /// </summary>
     public async Task<bool> AdminSetVoided(int entryId, bool voided, string adminName = "An administrator")
     {
@@ -1257,6 +1451,16 @@ public sealed partial class MeritSystem : EntitySystem
         var entry = await _manager.GetEntry(entryId);
         if (entry == null)
             return false;
+
+        // Only rows that crew or an audit recorded this round are in _roundEntries; an administrative grant
+        // is filed at once and stays filed.
+        if (!voided
+            && entry.RoundId == _ticker.RoundId
+            && SettledRound != entry.RoundId
+            && _roundEntries.FirstOrDefault(row => row.Id == entryId) is { } open)
+        {
+            status = RuleStrikes(open) ? MeritEntryStatus.Flagged : MeritEntryStatus.Pending;
+        }
 
         // The database first: the manager puts its cached rows back when the update fails, and the rows of
         // this round are only touched once it succeeded.
@@ -1271,8 +1475,7 @@ public sealed partial class MeritSystem : EntitySystem
 
         var receiver = new NetUserId(entry.ReceiverUserId);
 
-        _adminLog.Add(LogType.GraveShiftMerits,
-            LogImpact.Medium,
+        AdminLog(LogImpact.Medium,
             $"{adminName} {(voided ? "voided" : "restored")} service record entry {entryId} of {PlayerName(receiver)} ({entry.Amount} in {entry.Department}, {entry.ReasonId})");
 
         await RecountAndPush();
@@ -1297,10 +1500,14 @@ public sealed partial class MeritSystem : EntitySystem
 
     #endregion
 
-    private sealed class GiverRound
+    /// <summary>
+    /// What one giver account has recorded this round, for statistics and alerts.
+    /// </summary>
+    private sealed class GivenRound
     {
-        public int MeritsUsed;
-        public int DemeritsUsed;
-        public readonly HashSet<NetUserId> Targets = new();
+        public int Merits;
+        public int Demerits;
+        public string? Job;
+        public readonly HashSet<NetUserId> Receivers = new();
     }
 }

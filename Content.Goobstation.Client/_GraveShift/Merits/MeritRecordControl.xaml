@@ -7,6 +7,7 @@
         <!-- My record -->
         <ScrollContainer Name="RecordTab" HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
             <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="8">
+                <RichTextLabel Name="RecordDepartmentLabel" HorizontalExpand="True" Margin="0 0 0 6" Visible="False"/>
                 <Label Text="{Loc 'merits-standing-heading'}" StyleClasses="LabelHeading"/>
                 <BoxContainer Name="StandingContainer" Orientation="Vertical" HorizontalExpand="True"/>
                 <Label Name="TotalLabel" Margin="0 2 0 0"/>
@@ -42,22 +43,56 @@
             <Button Name="AuditConfirmButton" Text="{Loc 'merits-issue-confirm'}" HorizontalAlignment="Right" MinWidth="160" Margin="0 4 0 0"/>
             <Label Name="AuditResultLabel" Margin="0 4 0 0"/>
         </BoxContainer>
-        <!-- Issue: only for authorities in a running round -->
-        <BoxContainer Name="IssueTab" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="8">
-            <Label Name="BudgetLabel"/>
-            <Label Name="RosterEmptyLabel" Text="{Loc 'merits-issue-roster-empty'}" Visible="False"/>
-            <ItemList Name="RosterList" SelectMode="Single" HorizontalExpand="True" VerticalExpand="True" MinHeight="120" Margin="0 4 0 4"/>
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                <Button Name="MeritButton" Text="{Loc 'merits-issue-merit'}" ToggleMode="True" HorizontalExpand="True" StyleClasses="OpenRight"/>
-                <Button Name="DemeritButton" Text="{Loc 'merits-issue-demerit'}" ToggleMode="True" HorizontalExpand="True" StyleClasses="OpenLeft"/>
+        <!-- Crew records: only for authorities in a running round. One column, because a PDA is narrow. -->
+        <ScrollContainer Name="IssueTab" HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="8">
+                <RichTextLabel Name="LimitLabel" HorizontalExpand="True"/>
+                <Label Name="RosterEmptyLabel" Text="{Loc 'merits-issue-roster-empty'}" Visible="False"/>
+                <ItemList Name="RosterList" SelectMode="Single" HorizontalExpand="True" MinHeight="120" Margin="0 4 0 4"/>
+                <!-- The picked crew member's record -->
+                <BoxContainer Name="ViewBox" Orientation="Vertical" HorizontalExpand="True" Margin="0 0 0 6" Visible="False">
+                    <Label Name="ViewHeading" StyleClasses="LabelHeading"/>
+                    <Label Name="ViewStatusLabel" Visible="False"/>
+                    <BoxContainer Name="ViewContent" Orientation="Vertical" HorizontalExpand="True" Visible="False">
+                        <Label Name="ViewDepartmentLabel"/>
+                        <Label Name="ViewExamLabel" Text="{Loc 'merits-view-exam-passed'}" Visible="False"/>
+                        <RichTextLabel Name="ViewPartialLabel" HorizontalExpand="True" Visible="False"/>
+                        <Label Text="{Loc 'merits-standing-heading'}" StyleClasses="LabelHeading" Margin="0 6 0 0"/>
+                        <BoxContainer Name="ViewStandingContainer" Orientation="Vertical" HorizontalExpand="True"/>
+                        <Label Name="ViewTotalLabel" Margin="0 2 0 0" Visible="False"/>
+                        <Label Name="ViewGatesHeading" Text="{Loc 'merits-gates-heading'}" StyleClasses="LabelHeading" Margin="0 6 0 0"/>
+                        <BoxContainer Name="ViewGateContainer" Orientation="Vertical" HorizontalExpand="True"/>
+                        <Label Text="{Loc 'merits-history-heading'}" StyleClasses="LabelHeading" Margin="0 6 0 0"/>
+                        <BoxContainer Name="ViewHistoryContainer" Orientation="Vertical" HorizontalExpand="True"/>
+                    </BoxContainer>
+                </BoxContainer>
+                <RichTextLabel Name="GivenLabel" HorizontalExpand="True" Visible="False"/>
+                <!-- The form -->
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 4 0 0">
+                    <Button Name="MeritButton" Text="{Loc 'merits-issue-merit'}" ToggleMode="True" HorizontalExpand="True" StyleClasses="OpenRight"/>
+                    <Button Name="DemeritButton" Text="{Loc 'merits-issue-demerit'}" ToggleMode="True" HorizontalExpand="True" StyleClasses="OpenLeft"/>
+                </BoxContainer>
+                <BoxContainer Name="AmountRow" Orientation="Horizontal" HorizontalExpand="True" Margin="0 4 0 0">
+                    <Label Text="{Loc 'merits-issue-amount'}" Margin="0 0 8 0"/>
+                    <BoxContainer Name="AmountBox" Orientation="Horizontal" HorizontalExpand="True"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 4 0 0">
+                    <Label Text="{Loc 'merits-issue-reason'}" Margin="0 0 8 0"/>
+                    <OptionButton Name="ReasonButton" HorizontalExpand="True"/>
+                </BoxContainer>
+                <LineEdit Name="NoteEdit" HorizontalExpand="True" Margin="0 4 0 0"/>
+                <RichTextLabel Name="FullLabel" HorizontalExpand="True" Margin="0 4 0 0" Visible="False"/>
+                <Button Name="ConfirmButton" Text="{Loc 'merits-issue-confirm'}" HorizontalAlignment="Right" MinWidth="160" Margin="0 4 0 0"/>
+                <!-- Assign department: only for the Head of Personnel, the Captain and the AI -->
+                <BoxContainer Name="AssignBox" Orientation="Vertical" HorizontalExpand="True" Margin="0 8 0 0" Visible="False">
+                    <Label Text="{Loc 'merits-assign-heading'}" StyleClasses="LabelHeading"/>
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 2 0 0">
+                        <OptionButton Name="AssignButton" HorizontalExpand="True"/>
+                        <Button Name="AssignConfirm" Text="{Loc 'merits-assign-confirm'}" MinWidth="100" Margin="4 0 0 0"/>
+                    </BoxContainer>
+                </BoxContainer>
+                <RichTextLabel Name="ResultLabel" HorizontalExpand="True" Margin="0 4 0 0"/>
             </BoxContainer>
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 4 0 0">
-                <Label Text="{Loc 'merits-issue-reason'}" Margin="0 0 8 0"/>
-                <OptionButton Name="ReasonButton" HorizontalExpand="True"/>
-            </BoxContainer>
-            <LineEdit Name="NoteEdit" HorizontalExpand="True" Margin="0 4 0 0"/>
-            <Button Name="ConfirmButton" Text="{Loc 'merits-issue-confirm'}" HorizontalAlignment="Right" MinWidth="160" Margin="0 4 0 0"/>
-            <Label Name="ResultLabel" Margin="0 4 0 0"/>
-        </BoxContainer>
+        </ScrollContainer>
     </TabContainer>
 </BoxContainer>

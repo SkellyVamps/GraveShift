@@ -10,11 +10,10 @@
     Quartermaster: [ Cargo ]
     HeadOfPersonnel: [ Service, Civilian ]
   stationWide: [ Captain, HeadOfPersonnel, StationAi ]
-  headBudget: { merits: 3, demerits: 2 }
-  stationWideBudget: { merits: 4, demerits: 2 }
-  budgetOverrides:
-    StationAi: { merits: 1, demerits: 1 }
+  # Who gets the Assign department control. Department heads never do.
+  assigners: [ Captain, HeadOfPersonnel, StationAi ]
   gates:
+  # Question Q1, answered by the owner on 2026-12-22: the thresholds stay 3 / 5 / 8 / 12.
   # Command (owner decision D3: 5 / 8 / 12), each also needs the command exam (D8)
   - { job: ChiefEngineer, department: Engineering, standing: 5, exam: true }
   - { job: ChiefMedicalOfficer, department: Medical, standing: 5, exam: true }

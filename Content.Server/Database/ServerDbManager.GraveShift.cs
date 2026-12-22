@@ -28,6 +28,12 @@ public partial interface IServerDbManager
         CancellationToken cancel = default);
 
     Task<List<Guid>> GetMeritExamPassersAsync(CancellationToken cancel = default);
+
+    Task<List<(Guid Giver, Guid Receiver, int Sum)>> GetMeritPairSumsAsync(
+        DateTime since,
+        int min,
+        int take,
+        CancellationToken cancel = default);
 }
 
 public sealed partial class ServerDbManager
@@ -86,5 +92,15 @@ public sealed partial class ServerDbManager
     {
         DbReadOpsMetric.Inc();
         return RunDbCommand(() => _db.GetMeritExamPassersAsync(cancel));
+    }
+
+    public Task<List<(Guid Giver, Guid Receiver, int Sum)>> GetMeritPairSumsAsync(
+        DateTime since,
+        int min,
+        int take,
+        CancellationToken cancel = default)
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.GetMeritPairSumsAsync(since, min, take, cancel));
     }
 }
