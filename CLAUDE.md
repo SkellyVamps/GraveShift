@@ -11,8 +11,10 @@ GraveShift is a fork of Goob Station (Space Station 14) that has been brought up
 - Keep licence headers (AGPL/MIT) and asset attribution files intact.
 - Before committing: `dotnet build --configuration Release`, the YAML linter, and `Content.IntegrationTests` must pass.
   Never skip, disable or weaken a test to get green.
-- Ask the owner about gameplay decisions (Goob vs official behaviour, balance, anything players would notice). Record
-  each judgement call and each answer in `Docs/upstream-sync-review.md`.
+- Ask the owner before deciding a balance number, a choice between Goob and official behaviour, or a new or changed
+  player-facing feature or rule. Small details inside something the owner has already agreed (wording, window layout,
+  log text) can go ahead; say what was chosen in the report. Record each judgement call and each answer in
+  `Docs/upstream-sync-review.md`.
 - Keep Goob's deliberate reverts and its paid/Patreon features.
 - **Imperial Space is all rights reserved.** Never copy, port, translate or adapt its code, text, names, numbers or art,
   and do not read its repository when designing or implementing. Features inspired by it are designed only from the
@@ -37,6 +39,11 @@ dotnet build --configuration Release
 dotnet run --project Content.YAMLLinter --configuration Release --no-build
 dotnet test Content.IntegrationTests --configuration Release --no-build -- NUnit.ConsoleOut=0
 ```
+
+The test project stops a run after 20 minutes in total and every later test then fails in set-up with "Pool manager
+has not been initialized". The full suite takes longer than that (the merit tests alone take about 21 minutes), so set
+the environment variable `GRAVESHIFT_TEST_TIME_LIMIT_MINUTES` (for example to `120`) before `dotnet test`:
+`$env:GRAVESHIFT_TEST_TIME_LIMIT_MINUTES = '120'` in PowerShell. The default stays at 20 by the owner's decision.
 
 The `TestEventScheduler` cases load one station each and can exhaust memory in a single process; if the test host
 crashes, run them separately with `-- NUnit.Where="test =~ TestEventScheduler"` and the rest with

@@ -11,7 +11,9 @@ with `CLAUDE.md` (standing rules) and the documents it points to.
 | `Docs/upstream-sync-review.md` | Every judgement call and owner decision, month by month; the follow-up list; known flaky tests. |
 | `Docs/imperial-feature-inventory.md` | Behaviour descriptions (only) of the features that inspired follow-ups 17-22. |
 | `Docs/Designs/*-final.md` | Final designs of the hardsuit injector, station goal event and document printer. |
-| `Docs/Designs/owner-decisions.md` | The owner's answers for those three designs (binding). |
+| `Docs/Designs/merits-demerits-final.md` | Final design of merits and demerits ("Service Record"). |
+| `Docs/Designs/owner-decisions.md` | The owner's answers for those designs (binding). |
+| `Docs/pending-decisions.md` | Open and answered owner decisions from the merits work, and what is still to build. |
 | `Docs/Mapping/hike-editing-guide.md` | How to edit maps for Goob-only jobs. |
 | `Docs/Branding/graveyard-shift-concepts.md` | Rebrand concepts ("The Grave Yard Shift", "Last Light" house style). |
 
@@ -39,18 +41,39 @@ Things only a person in the game can confirm (please play-test and report):
 - Document printer: the window, filling blanks, tick boxes and signatures on printed forms; the reviewer changed three
   rich-text tag handlers under `Content.Client/_Starlight/UserInterface/RichText/` by reading only.
 
+## Built, awaiting the owner's play-test: merits and demerits ("Service Record", follow-up 20)
+
+Code under `Content.Goobstation.{Shared,Server,Client}/_GraveShift/Merits/`, merged into
+`claude/practical-ritchie-wt9twk` on 2026-12-22. Limits are 3 merits and 3 demerits per giver, per person, per round;
+authorities open crew records in the PDA app; the ID card console and an Assign control move people between
+departments. Checks at merge: Release build, YAML linter, 6,660 + 156 integration tests passed, and all 82 migrations
+applied to an empty Postgres 17 database. Nothing has been tried in a running game. Design:
+`Docs/Designs/merits-demerits-final.md`. The owner's answers and the open questions (R1, R2):
+`Docs/pending-decisions.md` and `Docs/Designs/owner-decisions.md`. Read those before changing the feature; do not
+design it again.
+
 ## Next, in the order the owner chose
 
 Design first (clean-room, from `Docs/imperial-feature-inventory.md` only), put the choices to the owner, then build:
 
-1. **Merits and demerits** (follow-up 20): role progression by points other players award or take away.
-2. **Job-based skills** (follow-up 18): skills by job affecting guns, machines, chemistry and piloting; learned from
+1. **Job-based skills** (follow-up 18): skills by job affecting guns, machines, chemistry and piloting; learned from
    the library or from a teacher.
-3. **Voice radio** (follow-up 17): two voice channels at once, per-ear routing, PDA calls, voice through holopads and
+2. **Voice radio** (follow-up 17): two voice channels at once, per-ear routing, PDA calls, voice through holopads and
    announcements. Settings live in a PDA app and open by pressing E on the equipped headset (no extra top tab). Builds
    on Goob's `VoiceRadioSystem`, `VoiceRadioMixer`, `VoiceBroadcastSystem` under `Content.Goobstation.*/VoiceChat`.
-4. **Integrated voice fork features** (follow-up 16, last): from `SkellyVamps/space-station-14`, branch
-   `feature/integrated-voice`.
+3. **Integrated voice fork features** (follow-up 16, last): from `SkellyVamps/space-station-14`, branch
+   `feature/integrated-voice`. The owner named the whisper, talk and shout ranges as the part they want, and on
+   2026-12-22 agreed that this repository of theirs may be read from GitHub (fetch it into a folder outside this
+   repo) and its code ported.
+
+The owner confirmed on 2026-12-22 that the order above stands (skills before the voice work), and restated what the
+voice work is for: move Goob's voice chat settings into a PDA tab, listen to two channels with one in each ear, and
+the whisper, talk and shout ranges.
+
+Added by the owner the same day for the voice work:
+- Bring over the colour coding their voice chat showed for whisper, talk and shout.
+- Build the voice connection (the websocket) into the game client, so no browser has to be opened and everything is
+  controlled in game. Check first how their other repo and Goob's voice chat each connect today.
 
 Then follow-ups 1-15 in `Docs/upstream-sync-review.md` (warnings as errors, predicted batteries, Nubody, vehicles,
 antag selection, weather, ...) and the rebrand (follow-up 8).
@@ -62,9 +85,12 @@ antag selection, weather, ...) and the rebrand (follow-up 8).
   `synchronizedevicelists` before the next save.
 - Hike: a proper office for the NT Representative and Blueshield (their lockers stand in the bridge aisle).
 
-## How the cloud session worked (useful habits)
+## How earlier sessions worked (history, not rules)
 
-- Gameplay choices were always put to the owner as short multiple-choice questions, with a recommendation.
-- Larger tasks were split between helper agents, and every change was checked by a second, independent agent before
-  the build and tests.
-- Map files were only changed mechanically (scripted, verified cell by cell or entity by entity), never by hand.
+The rules are in `CLAUDE.md`. These notes only describe what earlier sessions did:
+
+- Gameplay choices went to the owner as short multiple-choice questions, with a recommendation.
+- Large features were split between helper agents and reviewed by a second agent before the build and tests. Small
+  changes were not.
+- Map files were changed only by script, with the result checked cell by cell or entity by entity, and only after
+  the owner agreed to the change.
