@@ -317,6 +317,7 @@ namespace Content.Server.Database
 
             ModelBan.OnModelCreating(modelBuilder);
             GoobOnModelCreating(modelBuilder); // Goob
+            GraveShiftOnModelCreating(modelBuilder); // GraveShift - merits ledger
 
             // RMC14
             modelBuilder.Entity<RMCLinkedAccount>()

@@ -38,6 +38,8 @@
       tableId: FestiveEventTable
     - !type:NestedSelector # GraveShift - station goal directive
       tableId: StationGoalEventsTable
+    - !type:NestedSelector # GraveShift - department audit
+      tableId: MeritAuditEventsTable
 
 - type: entityTable
   id: BasicAntagEventsTable

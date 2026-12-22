@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+- type: entity
+  parent: BasePDACartridge
+  id: MeritRecordCartridge
+  name: service record cartridge
+  description: A program that shows your merits and demerits.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:MeritRecordUi
+  - type: Cartridge
+    programName: merits-program-name
+    icon:
+      sprite: Objects/Misc/books.rsi
+      state: book_icon
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionMeritsOpenRecord
+  name: Service Record
+  description: Open the crew service record.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    useDelay: 0.5
+  - type: Sprite
+    sprite: Objects/Misc/books.rsi
+    layers:
+    - state: book_icon
+  - type: InstantAction
+    event: !type:MeritOpenRecordActionEvent

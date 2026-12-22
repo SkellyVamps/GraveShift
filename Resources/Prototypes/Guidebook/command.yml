@@ -6,3 +6,4 @@
   text: "/ServerInfo/Guidebook/Command.xml"
   children:
   - StationGoals # GraveShift
+  - ServiceRecord # GraveShift

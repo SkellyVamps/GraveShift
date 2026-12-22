@@ -524,4 +524,9 @@ public enum LogType
     SiliconLaws = 10005, // Goobstation
 
     Paint = 10006, // Goobstation
+
+    /// <summary>
+    /// Merits and demerits issued, filed, struck, granted or voided.
+    /// </summary>
+    GraveShiftMerits = 20001, // GraveShift
 }

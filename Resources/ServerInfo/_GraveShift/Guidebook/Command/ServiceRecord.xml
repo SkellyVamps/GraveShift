@@ -1,0 +1,46 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<Document>
+# Service Record
+
+Every crew member has a standing in each department. It goes up with a [bold]merit[/bold] and down with a
+[bold]demerit[/bold]. Only people decide it: nothing is earned automatically.
+
+## Who records entries
+- A department head, for crew of their own department.
+- The Captain, the Head of Personnel and the station AI, for anyone.
+
+What counts is the job you joined the shift as. An ID card says nothing here.
+
+## Recording an entry
+Open the Service Record program on your PDA and go to Issue. Pick the crew member, pick Merit or Demerit, pick a
+reason, and add a short note if you like. You only have a few per shift, so spend them on what you actually saw.
+
+## When it counts
+Entries are filed at the end of the shift and count from then on. Merits stay for good. A demerit stops counting
+after a month, and no department's standing drops below -3.
+
+## What it is for
+Your record is yours to read on your PDA, or with the "merits" console command from the lobby.
+
+Some jobs ask for a good standing:
+- A department head needs a standing of 5 in their own department.
+- The Head of Personnel needs 8 in total, the Captain 12 in total.
+- Warden, Atmospheric Technician, Chemist and Salvage Specialist need 3 in their own department.
+
+The job list tells you what is missing. While fewer than three people on the server qualify for one of these jobs,
+that job is open to everyone, so a station is never left without command.
+
+## The command exam
+Before you can qualify for a command job you also pass the command exam once. Open the Service Record, go to
+Command exam and answer ten questions about how this station is run. Eight right answers pass. Everything it asks is
+in the Standard Operating Procedures in this guidebook, and you may read them while you answer. If you fail, you can
+try again after half an hour.
+
+## Department audits
+Now and then Central Command sends an inspector to look at one department. The inspector watches the department
+work for a while and then commends it, reprimands it, or reports no finding. A commendation is one merit for
+everyone in the department, a reprimand one demerit. The inspector does not pick the department and cannot be
+hurried.
+</Document>

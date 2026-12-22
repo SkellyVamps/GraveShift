@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+- type: meritRules
+  id: Default
+  departments: [ Cargo, Civilian, Engineering, Medical, Science, Security, Service ]
+  heads:
+    ChiefEngineer: [ Engineering ]
+    ChiefMedicalOfficer: [ Medical ]
+    ResearchDirector: [ Science ]
+    HeadOfSecurity: [ Security ]
+    Quartermaster: [ Cargo ]
+    HeadOfPersonnel: [ Service, Civilian ]
+  stationWide: [ Captain, HeadOfPersonnel, StationAi ]
+  headBudget: { merits: 3, demerits: 2 }
+  stationWideBudget: { merits: 4, demerits: 2 }
+  budgetOverrides:
+    StationAi: { merits: 1, demerits: 1 }
+  gates:
+  # Command (owner decision D3: 5 / 8 / 12), each also needs the command exam (D8)
+  - { job: ChiefEngineer, department: Engineering, standing: 5, exam: true }
+  - { job: ChiefMedicalOfficer, department: Medical, standing: 5, exam: true }
+  - { job: ResearchDirector, department: Science, standing: 5, exam: true }
+  - { job: HeadOfSecurity, department: Security, standing: 5, exam: true }
+  - { job: Quartermaster, department: Cargo, standing: 5, exam: true }
+  - { job: HeadOfPersonnel, standing: 8, exam: true }
+  - { job: Captain, standing: 12, exam: true }
+  # Senior roles (D3: 3 in their own department); they keep their playtime requirements
+  - { job: Warden, department: Security, standing: 3 }
+  - { job: AtmosphericTechnician, department: Engineering, standing: 3 }
+  - { job: Chemist, department: Medical, standing: 3 }
+  - { job: SalvageSpecialist, department: Cargo, standing: 3 }
+  meritReasons: [ ExemplaryWork, AboveAndBeyond, Teamwork, LifeSaved ]
+  demeritReasons: [ Negligence, Insubordination, Misconduct, AbandonedPost ]
+  actionJobs: [ StationAi ]
+  ignoredAntagRoles: [ MindRoleSubvertedSilicon ]
+  auditDepartments: [ Cargo, Engineering, Medical, Science, Security, Service ]

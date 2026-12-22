@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Department audit: the ghost role marker, the inspector and what the inspector carries.
+- type: entity
+  parent: MarkerBase
+  id: MeritInspectorSpawner
+  name: ghost role spawn point
+  suffix: department inspector
+  components:
+  - type: GhostRole
+    name: ghost-role-information-merit-inspector-name
+    description: ghost-role-information-merit-inspector-description
+    rules: ghost-role-information-merit-inspector-rules
+    raffle:
+      settings: default
+  - type: GhostRoleMobSpawner
+    prototype: MobHumanMeritInspector
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - state: centcom
+
+- type: entity
+  parent: MobHuman
+  id: MobHumanMeritInspector
+  name: department inspector
+  suffix: Human
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: true
+  - type: Loadout
+    prototypes: [ MeritInspectorGear ]
+  - type: MindShield
+  - type: AntagImmune
+
+- type: startingGear
+  id: MeritInspectorGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCentcomOfficial
+    shoes: ClothingShoesBootsLaceup
+    head: ClothingHeadHatCentcomcap
+    back: ClothingBackpackSatchelLeather
+    belt: BoxFolderCentComClipboard
+    ears: ClothingHeadsetAltCentCom
+    id: MeritInspectorPDA
+
+- type: entity
+  parent: CentcomPDA
+  id: MeritInspectorPDA
+  name: department inspector's PDA
+  components:
+  - type: Pda
+    id: MeritInspectorIDCard
+
+- type: entity
+  parent: IDCardStandard
+  id: MeritInspectorIDCard
+  name: department inspector's ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: centcom
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Nanotrasen
+  - type: IdCard
+    jobTitle: merits-inspector-job-title
+    jobIcon: JobIconNanotrasen
+  # Department doors and maintenance only. No Command: that tag also opens the communications console and
+  # the teleporter console.
+  - type: Access
+    tags: [ Maintenance, Engineering, Medical, Research, Security, Cargo, Service ]

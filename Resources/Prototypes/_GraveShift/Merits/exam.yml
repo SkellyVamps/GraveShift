@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The command exam. The text of each question is in Resources/Locale/en-US/_GraveShift/merits/merits.ftl:
+# merits-exam-q-<id> is the question, -a1 to -a4 its answers, and -a1 is always the right one.
+- type: meritExam
+  id: Default
+  questionsPerAttempt: 10
+  passMark: 8
+  questions:
+  - succession
+  - vip-command
+  - succession-skip
+  - acting-title
+  - acting-who
+  - acting-approval
+  - vip-promote
+  - new-command
+  - captain-security
+  - disk
+  - captain-leave
+  - local-first
+  - hop-access
+  - hop-security
+  - hop-captain-access
+  - dismiss-id
+  - dismiss-who
+  - heads-arrest
+  - ce-first
+  - cmo-mixtures
+  - qm-weapons
+  - rd-laws
+  - hos-overrule
+  - early-launch
+  - record-scope

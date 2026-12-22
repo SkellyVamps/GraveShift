@@ -963,6 +963,88 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("job", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.MeritEntry", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("gs_merit_entry_id");
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("amount");
+
+                    b.Property<string>("Department")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("department");
+
+                    b.Property<string>("GiverJob")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("giver_job");
+
+                    b.Property<string>("GiverName")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("giver_name");
+
+                    b.Property<Guid?>("GiverUserId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("giver_user_id");
+
+                    b.Property<DateTime>("IssuedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("issued_at");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("kind");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("note");
+
+                    b.Property<string>("ReasonId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("reason_id");
+
+                    b.Property<string>("ReceiverName")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("receiver_name");
+
+                    b.Property<Guid>("ReceiverUserId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("receiver_user_id");
+
+                    b.Property<int>("RoundId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("round_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("status");
+
+                    b.HasKey("Id")
+                        .HasName("PK_gs_merit_entry");
+
+                    b.HasIndex("ReceiverUserId")
+                        .HasDatabaseName("IX_gs_merit_entry_receiver_user_id");
+
+                    b.HasIndex("GiverUserId", "IssuedAt")
+                        .HasDatabaseName("IX_gs_merit_entry_giver_user_id_issued_at");
+
+                    b.HasIndex("RoundId", "Status")
+                        .HasDatabaseName("IX_gs_merit_entry_round_id_status");
+
+                    b.ToTable("gs_merit_entry", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.PlayTime", b =>
                 {
                     b.Property<int>("Id")
@@ -2323,6 +2405,19 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasConstraintName("FK_job_profile_profile_id");
 
                     b.Navigation("Profile");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.MeritEntry", b =>
+                {
+                    b.HasOne("Content.Server.Database.Player", "Receiver")
+                        .WithMany()
+                        .HasForeignKey("ReceiverUserId")
+                        .HasPrincipalKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_gs_merit_entry_player_receiver_user_id");
+
+                    b.Navigation("Receiver");
                 });
 
             modelBuilder.Entity("Content.Server.Database.Player", b =>

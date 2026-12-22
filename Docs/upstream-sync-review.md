@@ -916,3 +916,76 @@ document-printer-final.md, owner-decisions.md). All were designed from behaviour
   (it deliberately sent a bad console command, which the test console host always reports as a failure); that check was
   removed from the test and all 47 feature tests pass on the rebuilt tree. Not play-tested in a running game: see
   Docs/claude-handoff.md for what to try.
+
+## Forensics: DNA time stamps (2026-12-22)
+
+Owner request ("fix it") after a read-through of the forensics code found that Goob's "freshness" time on blood DNA
+never survived. Goob's own tree has the same fault.
+
+- `DnaData.Clone()` did not copy the spill time, and every solution split or transfer clones its reagent data, so blood
+  in puddles always carried time zero. The Bloodtrak then answered "Blood sample is too dry" once the server had been up
+  for eight minutes, and the forensic scanner showed the server's uptime as the age. `Clone()` now copies the time.
+- The scanner used the clock components of the age (`TimeSpan.Seconds` / `.Minutes`), so "minutes ago" started again
+  from zero every hour. It now shows whole seconds or whole minutes; one formatter serves the window and the printout.
+- Judgement call: DNA left by touch (eating and drinking, cigarettes, syringes, implanters, vomit, gibs, autosurgeons)
+  was stored with time zero, so it too showed the uptime. It is now stamped with the time it was left. Blood DNA whose
+  spill time is not known (blood that went from a body into a container without being spilled) is stamped when it
+  reaches a container or a wall; in a puddle it is listed without an age.
+- Judgement call: a forensics component keeps one entry per DNA string, with the newest time (melee hits already did
+  this). Without it, stamped entries would list the same DNA once per sip or per splash.
+- Not changed: Bloodtrak's cooldown (its code sets a delay length but never starts the delay), and blood spilled from a
+  container that was filled straight from a body still cannot be tracked (no spill time).
+- New test: `Content.IntegrationTests/Tests/_GraveShift/Forensics/DnaFreshnessTest.cs`.
+- Result: build 0 errors, YAML linter 0 errors, 6,631 integration tests (4 new), 0 failed, 4 skipped (unchanged set).
+  Not play-tested in a running game.
+
+## Merits and demerits: design and decisions (2026-12-22)
+
+Design in `Docs/Designs/merits-demerits-final.md`, made from a short behaviour description only (four code maps, three
+independent proposals, one synthesis, two critics, one revision: 26 review findings, 25 applied or answered). The
+owner's eight answers are in `Docs/Designs/owner-decisions.md`. Not built yet. Still open: the 15 player-visible
+defaults in section 9.1, and the short design pass for the department audit.
+
+## Merits and demerits: built (2026-12-22)
+
+Built from `Docs/Designs/merits-demerits-final.md`: the service record core, the command exam and the department
+audit. Not committed yet; not play-tested in a running game.
+
+Owner answers (2026-12-22, also in `Docs/Designs/owner-decisions.md`):
+
+- D1 hours: merits only. The seven command jobs drop their playtime requirements; every other job keeps them.
+- D2 job lock: on from day one. A gated job stays open to everyone while fewer than 3 players qualify.
+- D3 thresholds: command at 5 / 8 / 12 (department heads in their own department / Head of Personnel total / Captain
+  total), plus Warden, Atmospheric Technician, Chemist and Salvage Specialist at 3 in their own department.
+- D4 budgets: standard (heads 3 merits and 2 demerits per round; Captain and Head of Personnel 4 and 2; at most 3 of
+  each received per round; same giver to same player within 7 days: 2 merits, 1 demerit).
+- D5 minimum crew: 5 living crew; the round must be 10 minutes old.
+- D6 Station AI: yes, with a small budget (1 merit and 1 demerit per round).
+- D7 antagonist rounds: everything counts; nothing is struck.
+- D8 extras: both built, the command exam and the department audit.
+
+Judgement calls made while building and in review (each is also in section 11.2 of the design):
+
+- The department inspector's ID carries no Command access. The design's YAML listed it, against the design's own
+  wording ("ordinary department doors and nothing more"); with it a raffled ghost role could have used the
+  communications console (announcements, alert level, calling and recalling the evacuation shuttle) and the teleporter
+  console. The inspector therefore cannot enter the bridge. Whether they should is for the owner.
+- The command exam is an honour-system reading check. The answer key ships in the game's text files and the order of
+  the answers is sent to the client, so someone with a modified client can pass every time. This is what the design
+  specified; nothing was built against it. Making it resist a modified client would be a design change (key and answer
+  texts kept on the server). For the owner.
+- A hand-in of the exam is refused while the service record is switched off, and the open attempt is kept.
+- While a hand-in is being written to the database no new attempt is given out. Without this a modified client could
+  skip the 30-minute wait after a fail on a real database.
+- The offer of the inspector role is not withdrawn while a raffle for it is running, so a ghost who joins in the
+  offer's last seconds still gets the role if they win.
+- The number shown for an audit verdict ("Recorded for N crew", the round-end line) is the number of entries stored,
+  not the number of crew in the department; an account the database does not know gets no entry.
+- The exam has 25 questions, not 24 as the design's text said (its own question list always had 25).
+- Two of the feature's own earlier tests each gained one set-up line when the exam was added (`exam_required` false
+  in `MeritClientTest` and `MeritCommandTest`); their assertions are unchanged. No test outside the feature was
+  changed.
+
+Still open for the owner: the 28 player-visible defaults in section 9.1 of the design (15 for the core, 7 for the
+exam, 5 for the audit, 1 added in review), among them the two questions above (bridge access for the inspector, and
+whether the exam must resist a modified client).
