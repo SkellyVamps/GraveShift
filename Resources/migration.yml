@@ -78,7 +78,7 @@ DefaultStationBeaconMantis: null
 DefaultStationBeaconMetempsychosis: null
 DefaultStationBeaconPark: null
 DefaultStationBeaconPsychologist: null
-DefaultStationBeaconVirology: null
+# GraveShift - DefaultStationBeaconVirology exists again (official station_beacon.yml), so it is no longer deleted here
 DrinkBubbleTeaGlass: null
 FishLabeler: null
 FoodLollipop: null
@@ -264,7 +264,7 @@ MagazinePistolHighVelocity: MagazinePistol
 MagazinePistolSubMachineGunHighVelocity: MagazinePistolSubMachineGun
 MagazineRifleHighVelocity: MagazineRifle
 SpeedLoaderMagnumHighVelocity: SpeedLoaderMagnum
-SpeedLoaderPistolHighVelocity: null
+SpeedLoaderPistolHighVelocity: SpeedLoaderPistol # GraveShift - Goob's value, SpeedLoaderPistol is kept
 
 # 2023-08-07
 #If the name is anything to go off of, these are presumably just CEV-Eris versions of the snow rock (which we already have.)
@@ -399,8 +399,7 @@ ActionVehicleHorn: null
 #CrateFunSyndicateSegway: null Goobstation - Re-add vehicles
 MobTaxiBot: null
 # MobSupplyBot: null
-SpawnVehicleMotobike: null
-SpawnVehicleATV: null
+# GraveShift - SpawnVehicleMotobike and SpawnVehicleATV still exist as spawner prototypes, so they are no longer deleted here
 #SpawnVehicleSecway: null Goobstation - Re-add vehicles
 #SpawnVehicleJanicart: null Goobstation - Re-add vehicles
 #VehicleJanicart: null Goobstation - Re-add vehicles
@@ -1008,10 +1007,7 @@ DebugSMES: SMESBasicEmpty
 DebugSubstation: SubstationBasicEmpty
 DebugSubstationWall: BaseSubstationWall
 DebugAPC: BaseAPC
-MagazineCaselessRifle: MagazinePistolCaselessRifle
-MagazineCaselessRiflePractice: MagazinePistolCaselessRiflePractice
-SpeedLoaderPistol: null
-SpeedLoaderPistolPractice: null
+# GraveShift - official #41366 also migrated MagazineCaselessRifle(Practice) and deleted SpeedLoaderPistol(Practice); Goob keeps all four, so those lines are not applied
 
 # 2025-12-05
 GlowstickBase: GlowstickGreen
@@ -1227,27 +1223,8 @@ FloorTileItemIronsandConcreteMono: null
 FloorTileItemIronsandConcreteSmooth: null
 IronSandstone: IronRock
 IronSandstoneMining: IronRock
-AsteroidRockBananium: AsteroidRock
-AsteroidRockBananiumCrab: AsteroidRock
-IronRockBananium: IronRock
-WallRockBananium: WallRock
-WallRockChromiteBananium: WallRockChromite
-WallRockSandBananium: WallRockSand
-WallRockSnowBananium: WallRockSnow
+# GraveShift - the bananium rocks, the WallRockBasalt family and WallRockAndesite are still prototypes here (Walls/asteroid.yml, kept for Goob and Lavaland), so official's migrations for them are not applied
 MeteorRockBananium: AsteroidRock
-WallRockBasalt: WallRock
-WallRockBasaltCoal: WallRockCoal
-WallRockBasaltGold: WallRockGold
-WallRockBasaltDiamond: WallRockDiamond
-WallRockBasaltPlasma: WallRockPlasma
-WallRockBasaltQuartz: WallRockQuartz
-WallRockBasaltSilver: WallRockSilver
-WallRockBasaltBananium: WallRock
-WallRockBasaltTin: WallRockTin
-WallRockBasaltUranium: WallRockUranium
-WallRockBasaltArtifactFragment: WallRockArtifactFragment
-WallRockBasaltSalt: WallRockSalt
-WallRockAndesite: WallRock
 WallRockAndesiteCoal: WallRockCoal
 WallRockAndesiteGold: WallRockGold
 WallRockAndesiteDiamond: WallRockDiamond

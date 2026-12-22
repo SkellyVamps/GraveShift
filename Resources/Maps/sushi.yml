@@ -137276,7 +137276,7 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: 81.5,72.5
+      pos: 86.5,77.5
 - proto: SpawnPointBorg
   entities:
   - uid: 20780
@@ -137544,7 +137544,7 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: 74.5,72.5
+      pos: 82.5,77.5
 - proto: SpawnPointObserver
   entities:
   - uid: 20822
@@ -146191,14 +146191,14 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: 82.5,72.5
+      pos: 84.5,74.5
 - proto: UniqueLockerNanorepFilled
   entities:
   - uid: 25505
     components:
     - type: Transform
       parent: 2
-      pos: 73.5,72.5
+      pos: 82.5,74.5
 - proto: UprightPianoInstrument
   entities:
   - uid: 21885

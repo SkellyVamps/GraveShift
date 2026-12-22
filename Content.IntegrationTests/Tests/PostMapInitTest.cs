@@ -178,12 +178,12 @@ namespace Content.IntegrationTests.Tests
               "Atlas",
               "Bagel",
              //  "Barratry", kill memory concerns
-            //"Box",            // Not in pool
+              "Box",           // GraveShift - in DefaultMapPoolGoob, so test it
               "CentComm",      // CentComm
               "Chloris",
               "Cluster",
               "Cog",
-            //"Core",           // Not in pool.
+              "Core",          // GraveShift - in DefaultMapPoolGoob, so test it
               "Delta",
               "Dev",            // Dev map
             //"dm01-entryway",  // Deathmatch
@@ -212,7 +212,7 @@ namespace Content.IntegrationTests.Tests
               "Tram2",         // GraveShift - official map
 			  "Shoukou",
               "Submarine",
-             // "Snowball", // fuck off not in pool
+              "Snowball",      // GraveShift - in DefaultMapPoolGoob, so test it
         };
         // Goobstation edit end
 

@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/22/2026 00:55:26
-  entityCount: 18652
+  entityCount: 18691
 maps:
 - 1793
 grids:
@@ -8607,55 +8607,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 7.5,81.5
-- proto: ButtonFrameJanitor
-  entities:
-  - uid: 1665
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 57.5,75.5
-  - uid: 1997
-    components:
-    - type: Transform
-      parent: 1
-      pos: 14.5,93.5
-  - uid: 2093
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 22.5,52.5
-  - uid: 5293
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 35.5,39.5
-  - uid: 5296
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 40.5,71.5
-  - uid: 10341
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 69.5,39.5
-  - uid: 18144
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 80.5,83.5
-  - uid: 18145
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 64.5,87.5
 - proto: ButtonFrameWhite
   entities:
   - uid: 2307
@@ -36747,6 +36698,316 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 70.51371,108.6677
+- proto: ChairOfficeDark
+  entities:
+  - uid: 18653
+    components:
+    - type: Transform
+      parent: 1
+      pos: 10.5,80.5
+  - uid: 18654
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 14.5,50.5
+  - uid: 18655
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 81.5,37.5
+  - uid: 18656
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 28.5,33.5
+  - uid: 18657
+    components:
+    - type: Transform
+      parent: 1
+      pos: 69.5,87.5
+  - uid: 18658
+    components:
+    - type: Transform
+      parent: 1
+      pos: 60.5,92.5
+  - uid: 18659
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 89.5,95.5
+  - uid: 18660
+    components:
+    - type: Transform
+      parent: 1
+      pos: 89.5,81.5
+  - uid: 18661
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 57.5,112.5
+  - uid: 18662
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 72.5,87.5
+  - uid: 18663
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 61.5,97.5
+  - uid: 18664
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 70.5,100.5
+  - uid: 18665
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 80.5,81.5
+  - uid: 18666
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 84.5,77.5
+  - uid: 18667
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 80.5,90.5
+  - uid: 18668
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 91.5,83.5
+  - uid: 18669
+    components:
+    - type: Transform
+      parent: 1
+      pos: 60.5,58.5
+  - uid: 18670
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,106.5
+  - uid: 18671
+    components:
+    - type: Transform
+      parent: 1
+      pos: 31.5,106.5
+  - uid: 18672
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 31.5,101.5
+  - uid: 18673
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 30.5,101.5
+  - uid: 18674
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 34.5,47.5
+  - uid: 18675
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 33.5,42.5
+  - uid: 18676
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 36.5,34.5
+  - uid: 18677
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 34.5,30.5
+  - uid: 18678
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 40.5,27.5
+  - uid: 18679
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 49.5,36.5
+  - uid: 18680
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 26.5,32.5
+  - uid: 18681
+    components:
+    - type: Transform
+      parent: 1
+      pos: 47.5,43.5
+  - uid: 18682
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 48.5,41.5
+  - uid: 18683
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 16.5,53.5
+  - uid: 18684
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 14.5,53.5
+  - uid: 18685
+    components:
+    - type: Transform
+      parent: 1
+      pos: 15.5,49.5
+  - uid: 18686
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 16.5,97.5
+  - uid: 18687
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 15.5,89.5
+  - uid: 18688
+    components:
+    - type: Transform
+      parent: 1
+      pos: 17.5,88.5
+  - uid: 18689
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 15.5,72.5
+  - uid: 18690
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 23.5,74.5
+  - uid: 18691
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 53.5,19.5
+- proto: ChairOfficeLight
+  entities:
+  - uid: 18692
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 6.5,94.5
+  - uid: 18693
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 52.5,24.5
+  - uid: 18694
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 49.5,25.5
+  - uid: 18695
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 8.5,95.5
+  - uid: 18696
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 44.5,20.5
+  - uid: 18697
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 73.5,56.5
+  - uid: 18698
+    components:
+    - type: Transform
+      parent: 1
+      pos: 45.5,21.5
+  - uid: 18699
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 71.5,43.5
+  - uid: 18700
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 69.5,54.5
+  - uid: 18701
+    components:
+    - type: Transform
+      parent: 1
+      pos: 54.5,53.5
+  - uid: 18702
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 35.5,63.5
+  - uid: 18703
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 8.5,91.5
+  - uid: 18704
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 21.5,82.5
+  - uid: 18705
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 47.5,20.5
 - proto: ChairWood
   entities:
   - uid: 3062
@@ -95551,45 +95812,6 @@ entities:
           sink: Toggle
     - type: Fixtures
       fixtures: {}
-  - uid: 1632
-    components:
-    - type: MetaData
-      name: service light signal button
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 40.5,71.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 2027
-    components:
-    - type: MetaData
-      name: service light signal button
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 22.5,52.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 2045
-    components:
-    - type: MetaData
-      name: service light signal button
-    - type: Transform
-      parent: 1
-      pos: 14.5,93.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 2104
-    components:
-    - type: MetaData
-      name: service light signal button
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 57.5,75.5
-    - type: Fixtures
-      fixtures: {}
   - uid: 2139
     components:
     - type: MetaData
@@ -95633,16 +95855,6 @@ entities:
         9943:
         - source: Pressed
           sink: DoorBolt
-    - type: Fixtures
-      fixtures: {}
-  - uid: 6656
-    components:
-    - type: MetaData
-      name: service light signal button
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 35.5,39.5
     - type: Fixtures
       fixtures: {}
   - uid: 7025
@@ -95778,16 +95990,6 @@ entities:
         9012:
         - source: Pressed
           sink: Toggle
-    - type: Fixtures
-      fixtures: {}
-  - uid: 10373
-    components:
-    - type: MetaData
-      name: service light signal button
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 69.5,39.5
     - type: Fixtures
       fixtures: {}
   - uid: 10538
@@ -96157,26 +96359,6 @@ entities:
         7307:
         - source: Pressed
           sink: Toggle
-    - type: Fixtures
-      fixtures: {}
-  - uid: 18143
-    components:
-    - type: MetaData
-      name: service light signal button
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 80.5,83.5
-    - type: Fixtures
-      fixtures: {}
-  - uid: 18146
-    components:
-    - type: MetaData
-      name: service light signal button
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 64.5,87.5
     - type: Fixtures
       fixtures: {}
 - proto: SignAnomaly
@@ -104602,6 +104784,20 @@ entities:
     - type: Transform
       parent: 1
       pos: 59.5,32.5
+- proto: VehicleWheelchair
+  entities:
+  - uid: 18706
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 65.5,39.5
+  - uid: 18707
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 64.5,39.5
 - proto: VendingBarDrobe
   entities:
   - uid: 2689

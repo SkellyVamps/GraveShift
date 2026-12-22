@@ -862,3 +862,42 @@ Merged in one step from the September base (989c2caf16) at the owner's direction
 - Tram2: detective slots 2 to 1, as official.
 - Result on this state: build 0 errors; YAML linter no errors; Content.IntegrationTests 6,568 passed, 0 failed (6,418 main with 4 not run, plus 42 + 36 + 76 event-scheduler cases).
 - Tests reported as skipped, for the record: `StationPowerTests` (Goob marked the fixture Explicit before this work), `InnateToolTest`, `FindBadPrototype`, `MouseMoveOverTest` (Explicit), `TestProperty` and `SpawnAndDirtyAllEntities` (ignored by official), `StoreDiscountAndRefundWithClient`, `KillAndReviveTest` (ignored here, follow-up 5), `MaterialSpawnLoopTest("ReagentGrinderIndustrial")` (official's own "cannot reclaim" skip), and `TestSprayingSpaceCleaner`, which is inconclusive because one of official's setup assumptions does not hold here. That last one should be looked at: it may point at a real difference in Goob's spray or puddle code.
+
+## Review of the owner's map commits and follow-up fixes (2026-12-22)
+
+Seven independent reviewers plus a cross-check went through the owner's six commits (8c8a6bf929e..7c19dfa1734: tile
+variants, Hike bridge, vehicle saving, Goob jobs on Exo/Sushi/Tram2/Snowball, three crash fixes). Every commit does what
+its message says; nothing was lost by the saves. Fixes made afterwards, all cross-checked by a second agent:
+
+- Forensic scanner / network configurator / node scanner: shared code opened a predicted UI on the server (debug assert,
+  server crash in Debug builds). Now `predicted: _net.IsClient` (commit ca0403038cd).
+- Exo floor trim: official replaced rotatable Exo corner/trim tiles with fixed ones; our older maps kept rotation bytes
+  the renderer ignores. Converted to the dedicated tiles: exo.yml 323 cells, _Goobstation/exo.yml 323, emergency_exo.yml
+  18, _Goobstation/core.yml 6. FloorExoHull rotations left alone, as official.
+- UseDelaySystem.TryResetDelay: no debug assert on entities that are not map-initialized (mapping maps). Covers prying,
+  switches, storage, welders etc., not only the tool case the owner fixed.
+- bar_sign.yml: 27 `*AlignTile` bar sign prototypes were a merge leftover (official removed them, migration renames them).
+  Removed.
+- migration.yml: removed entries that converted or deleted prototypes this fork keeps: SpawnVehicleATV/Motobike, the
+  official #41366 magazine/speed-loader lines (SpeedLoaderPistolHighVelocity back to Goob's value), the basalt and
+  bananium rock family and WallRockAndesite (about 3,270 map entities were turned into plain rock on load),
+  DefaultStationBeaconVirology. 58 other keys that are still live prototypes are listed in the reviewers' notes and were
+  left alone (benches, old magazines, tacos, etc.; mostly Goob's own).
+- Snowball: 8 dead janitor service-light buttons and frames removed; 55 of 56 lost office chairs/wheelchairs restored
+  from official's copy (one belongs to a ruin Goob's copy lacks). Owner decision: restore.
+- Core: 41 of 44 lost office chairs restored. Not restored: CE and CMO desk chairs (Goob put command holopads on those
+  tiles) and one at a reception desk Goob replaced. Owner decision: restore.
+- Sushi: NTR and Blueshield lockers and spawn points moved from the public bridge lobby into the command meeting room
+  (owner decision).
+- Hike: the bridge fax (FaxMachineCaptain) is named "Bridge" (owner decision).
+- PostMapInitTest: Snowball, Core and Box re-enabled in GameMapsInCurrentPool (all three are in DefaultMapPoolGoob).
+- Result: build 0 errors, YAML linter 0 errors, 6,575 integration tests, 0 failed, 4 skipped (unchanged set).
+
+Left for the owner (not changed): Snowball has 3 ShaftMiner spawn points without a job slot and no parallax/map light
+on its map entity; Snowball device lists were not re-synchronized (`synchronizedevicelists` before the next save);
+Submarine is listed twice in the test list; five unused tile aliases inherited from official point at nothing.
+
+## GraveShift-original features: decisions (2026-12-22)
+
+Designs and the owner's answers are in Docs/Designs/ (hardsuit-injector-final.md, station-goal-final.md,
+document-printer-final.md, owner-decisions.md). All were designed from behaviour descriptions only.

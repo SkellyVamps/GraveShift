@@ -130,6 +130,11 @@ public sealed partial class UseDelaySystem
 
         if (!delayed.Comp.Delays.TryGetValue(id, out var entry))
         {
+            // GraveShift: delays are only created at MapInit. On an uninitialized map (the mapping command) they are
+            // legitimately missing, so do not debug-assert there: it crashed Debug clients and servers while mapping.
+            if (MetaData(delayed).EntityLifeStage < EntityLifeStage.MapInitialized)
+                return false;
+
             DebugTools.Assert($"Attempted to reset the {id} delay of {delayed}, but it's missing.");
             return false;
         }

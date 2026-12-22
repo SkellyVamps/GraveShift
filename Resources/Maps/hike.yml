@@ -36060,6 +36060,8 @@ entities:
     - type: Transform
       parent: 1
       pos: 29.5,23.5
+    - type: FaxMachine
+      name: Bridge
 - proto: FenceMetalBroken
   entities:
   - uid: 11254
