@@ -12,6 +12,7 @@
   - Chef
   - Janitorial
   - Painting # Goobstation
+  - GraveShiftDocumentPrinter # GraveShift
 
 - type: guideEntry
   id: Bartender

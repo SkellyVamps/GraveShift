@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Science forms of the document printer. Text lives in Resources/Locale/en-US/_GraveShift/document-printer/forms-science.ftl.
+
+- type: printedForm
+  id: SciAnomalyReport
+  category: Science
+  number: 1
+  name: graveshift-form-sci-anomaly-report-name
+  description: graveshift-form-sci-anomaly-report-desc
+  content: graveshift-form-sci-anomaly-report-content
+
+- type: printedForm
+  id: SciCyborgConsent
+  category: Science
+  number: 2
+  name: graveshift-form-sci-cyborg-consent-name
+  description: graveshift-form-sci-cyborg-consent-desc
+  content: graveshift-form-sci-cyborg-consent-content
+
+- type: printedForm
+  id: SciMechAuthorisation
+  category: Science
+  number: 3
+  name: graveshift-form-sci-mech-authorisation-name
+  description: graveshift-form-sci-mech-authorisation-desc
+  content: graveshift-form-sci-mech-authorisation-content

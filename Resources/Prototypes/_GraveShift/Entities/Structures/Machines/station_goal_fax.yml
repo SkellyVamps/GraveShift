@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# For mappers: a fax machine that also receives station goal directives.
+# Nothing has to be mapped; fax machines that receive nuke codes (the Captain's) get the directive anyway.
+- type: entity
+  parent: FaxMachineBase
+  id: FaxMachineStationGoal
+  suffix: Station Goals
+  components:
+  - type: FaxMachine
+    name: "Bridge"
+  - type: StationGoalFax

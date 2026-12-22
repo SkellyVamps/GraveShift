@@ -393,7 +393,7 @@
 
 #Security Hardsuit (goob - not used)
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseSecurityContraband]
+  parent: [ClothingOuterHardsuitInjector, ClothingOuterHardsuitBase, BaseSecurityContraband] # GraveShift: injector compartment
   id: ClothingOuterHardsuitSecurity
   name: security hardsuit
   description: A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor.
@@ -439,7 +439,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseSecurityContraband]
+  parent: [ClothingOuterHardsuitInjector, ClothingOuterHardsuitBase, BaseSecurityContraband] # GraveShift: injector compartment
   id: ClothingOuterHardsuitBrigmedic
   name: brigmedic hardsuit # Goob edit
   description: Special hardsuit of the guardian angel of the brig. It is the medical version of the security hardsuit. # Goob edit
@@ -474,10 +474,13 @@
   - type: ModifyDelayedKnockdown # Goobstation
     delayDelta: 1.5
     knockdownTimeDelta: -1.5
+  - type: HardsuitInjector # GraveShift: starts loaded
+    cartridgeSlot:
+      startingItem: CartridgeEpinephrine
 
 #Warden's Hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseWardenContraband]
+  parent: [ClothingOuterHardsuitInjector, ClothingOuterHardsuitBase, BaseWardenContraband] # GraveShift: injector compartment
   id: ClothingOuterHardsuitWarden
   name: warden's hardsuit # Goob edit
   description: A specialized riot suit geared to combat low pressure environments.
@@ -520,7 +523,7 @@
 
 #Captain's Hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseCommandContraband]
+  parent: [ClothingOuterHardsuitInjector, ClothingOuterHardsuitBase, BaseCommandContraband] # GraveShift: injector compartment
   id: ClothingOuterHardsuitCap
   name: captain's parade hardsuit # Goob edit
   description: A formal and slightly armored hardsuit, made for the station's captain. # Goob edit
@@ -570,7 +573,7 @@
     - HeadHardsuit
 
 - type: entity
-  parent: [ TemperatureProtectionGreat, ClothingOuterHardsuitBase, BaseCommandContraband]
+  parent: [ ClothingOuterHardsuitInjector, TemperatureProtectionGreat, ClothingOuterHardsuitBase, BaseCommandContraband] # GraveShift: injector compartment
   id: ClothingOuterHardsuitEngineeringWhite
   name: chief engineer's hardsuit # Goob edit
   description: A special hardsuit that protects against hazardous, low pressure environments, made for the chief engineer of the station. # Goob edit
@@ -622,7 +625,7 @@
 
 #Chief Medical Officer's Hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseCommandContraband]
+  parent: [ClothingOuterHardsuitInjector, ClothingOuterHardsuitBase, BaseCommandContraband] # GraveShift: injector compartment
   id: ClothingOuterHardsuitMedical
   name: chief medical officer's hardsuit # Goob edit
   description: A special suit that protects against hazardous, low pressure environments. Built with lightweight materials for easier movement. # Goob edit
@@ -666,11 +669,14 @@
   - type: StealTarget
     stealGroup:
     - HeadHardsuit
+  - type: HardsuitInjector # GraveShift: starts loaded
+    cartridgeSlot:
+      startingItem: CartridgeEpinephrine
 
 
 #Research Director's Hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseGrandTheftContraband]
+  parent: [ClothingOuterHardsuitInjector, ClothingOuterHardsuitBase, BaseGrandTheftContraband] # GraveShift: injector compartment
   id: ClothingOuterHardsuitRd
   name: experimental research hardsuit # Goob edit
   description: A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor.
@@ -724,7 +730,7 @@
 
 #Head of Security's Hardsuit, heavily edited by goob
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseCommandContraband]
+  parent: [ClothingOuterHardsuitInjector, ClothingOuterHardsuitBase, BaseCommandContraband] # GraveShift: injector compartment
   id: ClothingOuterHardsuitSecurityRed
   name: head of security's hardsuit
   description: Lighter and more protective than the standard security hardsuit, but not by much.
@@ -810,7 +816,7 @@
 #ANTAG HARDSUITS
 #Blood-red Hardsuit
 - type: entity
-  parent: [ ClothingOuterHardsuitBase, BaseSyndicateContraband ]
+  parent: [ ClothingOuterHardsuitInjector, ClothingOuterHardsuitBase, BaseSyndicateContraband ] # GraveShift: injector compartment
   id: ClothingOuterHardsuitSyndie
   name: blood-red hardsuit # Goob edit
   description: A heavily armored hardsuit designed for work in special operations. Property of Gorlex Marauders.
@@ -863,6 +869,10 @@
     knockdownTimeDelta: -3
   - type: StaticPrice
     price: 5000
+  - type: HardsuitInjector # GraveShift: starts loaded, slower for others to open
+    stripDelay: 5
+    cartridgeSlot:
+      startingItem: CartridgeEpinephrine
 
 # Syndicate Medic Hardsuit
 - type: entity
@@ -890,7 +900,7 @@
 
 #Syndicate Elite Hardsuit
 - type: entity
-  parent: [ TemperatureProtectionGreat, ClothingOuterHardsuitBase, BaseSyndicateContraband ]
+  parent: [ ClothingOuterHardsuitInjector, TemperatureProtectionGreat, ClothingOuterHardsuitBase, BaseSyndicateContraband ] # GraveShift: injector compartment
   id: ClothingOuterHardsuitSyndieElite
   name: syndicate elite hardsuit # Goob edit
   description: An elite version of the blood-red hardsuit, with improved mobility and fireproofing. Property of Gorlex Marauders. # Goob edit
@@ -938,9 +948,13 @@
   - type: ToggleableClothing # Goobstation - Modsuits change
     clothingPrototypes:
       head: ClothingHeadHelmetHardsuitSyndieElite
+  - type: HardsuitInjector # GraveShift: starts loaded, slower for others to open
+    stripDelay: 5
+    cartridgeSlot:
+      startingItem: CartridgeEpinephrine
 
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseSyndicateContraband]
+  parent: [ClothingOuterHardsuitInjector, ClothingOuterHardsuitBase, BaseSyndicateContraband] # GraveShift: injector compartment
   id: ClothingOuterHardsuitSyndieCommander
   name: syndicate commander hardsuit # Goob edit
   description: A bulked up version of the blood-red hardsuit, purpose-built for the commander of a syndicate operative squad. Has significantly improved armor for those deadly front-lines firefights. # Goob edit
@@ -985,6 +999,10 @@
     tags:
     - Hardsuit
     - WhitelistChameleon
+  - type: HardsuitInjector # GraveShift: starts loaded, slower for others to open
+    stripDelay: 5
+    cartridgeSlot:
+      startingItem: CartridgeEpinephrine
 
 #Cybersun Juggernaut Hardsuit
 - type: entity
@@ -1353,7 +1371,7 @@
 
 #Deathsquad
 - type: entity # Goobstation - Start
-  parent: [ BaseDeathSquadContraband, ClothingOuterHardsuitBase ]
+  parent: [ ClothingOuterHardsuitInjector, BaseDeathSquadContraband, ClothingOuterHardsuitBase ] # GraveShift: injector compartment
   id: ClothingOuterHardsuitDeathsquad # Todo - This should be a modsuit when those are done.
   name: PI-52 "Lucifer" hardsuit # Goob edit
   description: A famous hardsuit used by Central Command's death-squadrons, often shown in movies by Nanotrasen intended to increase recruitment. # Goob edit
@@ -1413,10 +1431,14 @@
   - type: StealTarget
     stealGroup:
     - HeadHardsuit
+  - type: HardsuitInjector # GraveShift: starts loaded, slower for others to open
+    stripDelay: 5
+    cartridgeSlot:
+      startingItem: CartridgeEpinephrine
 
 #CBURN Hardsuit
 - type: entity
-  parent: [ BaseCBURNContraband, ClothingOuterHardsuitBase ]
+  parent: [ ClothingOuterHardsuitInjector, BaseCBURNContraband, ClothingOuterHardsuitBase ] # GraveShift: injector compartment
   id: ClothingOuterHardsuitCBURN
   name: CBURN exosuit
   description: A lightweight yet strong exosuit used for special cleanup operations.
@@ -1455,6 +1477,10 @@
     knockdownTimeDelta: -3
   - type: StaminaResistance # Goobstation
     damageCoefficient: 0.5
+  - type: HardsuitInjector # GraveShift: starts loaded, slower for others to open
+    stripDelay: 5
+    cartridgeSlot:
+      startingItem: CartridgeEpinephrine
 
 #MISC. HARDSUITS
 #Clown Hardsuit

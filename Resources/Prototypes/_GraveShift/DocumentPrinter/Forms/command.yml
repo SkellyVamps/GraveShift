@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Command forms of the document printer. Text lives in Resources/Locale/en-US/_GraveShift/document-printer/forms-command.ftl.
+
+- type: printedForm
+  id: CmdActingHead
+  category: Command
+  number: 1
+  name: graveshift-form-cmd-acting-head-name
+  description: graveshift-form-cmd-acting-head-desc
+  content: graveshift-form-cmd-acting-head-content
+
+- type: printedForm
+  id: CmdSuccession
+  category: Command
+  number: 2
+  name: graveshift-form-cmd-succession-name
+  description: graveshift-form-cmd-succession-desc
+  content: graveshift-form-cmd-succession-content
+
+- type: printedForm
+  id: CmdNoConfidence
+  category: Command
+  number: 3
+  name: graveshift-form-cmd-no-confidence-name
+  description: graveshift-form-cmd-no-confidence-desc
+  content: graveshift-form-cmd-no-confidence-content
+
+- type: printedForm
+  id: CmdSitrep
+  category: Command
+  number: 4
+  name: graveshift-form-cmd-sitrep-name
+  description: graveshift-form-cmd-sitrep-desc
+  content: graveshift-form-cmd-sitrep-content
+
+- type: printedForm
+  id: CmdAiLawChange
+  category: Command
+  number: 5
+  name: graveshift-form-cmd-ai-law-change-name
+  description: graveshift-form-cmd-ai-law-change-desc
+  content: graveshift-form-cmd-ai-law-change-content

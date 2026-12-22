@@ -104,7 +104,7 @@
 #Paramedic Voidsuit
 #Despite having resistances and looking like a hardsuit, this parents off the EVA suit so it goes here.
 - type: entity
-  parent: [ ClothingOuterEVASuitBase, ClothingOuterBaseToggleable ]
+  parent: [ ClothingOuterHardsuitInjector, ClothingOuterEVASuitBase, ClothingOuterBaseToggleable ] # GraveShift: injector compartment
   id: ClothingOuterHardsuitVoidParamed
   name: paramedic hardsuit # Goob edit - it has high pressure protection and resistances, call it a hardsuit
   description: A hardsuit made for paramedics. # Goob edit
@@ -182,6 +182,7 @@
   - type: ContainerContainer
     containers:
       cell_slot: !type:ContainerSlot
+      hardsuit-injector-cartridge: !type:ContainerSlot {} # GraveShift: injector compartment
       toggleable-clothing: !type:Container {} # Goob's ToggleableClothing keeps its attached pieces in a plain container
       storagebase: !type:Container
         ents: []
@@ -193,3 +194,6 @@
   - type: PowerCellDraw
     drawRate: 8
   - type: ToggleCellDraw
+  - type: HardsuitInjector # GraveShift: starts loaded
+    cartridgeSlot:
+      startingItem: CartridgeEpinephrine

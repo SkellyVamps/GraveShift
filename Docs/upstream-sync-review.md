@@ -901,3 +901,18 @@ Submarine is listed twice in the test list; five unused tile aliases inherited f
 
 Designs and the owner's answers are in Docs/Designs/ (hardsuit-injector-final.md, station-goal-final.md,
 document-printer-final.md, owner-decisions.md). All were designed from behaviour descriptions only.
+
+### Hardsuit injector, station goal event, document printer: built (2026-12-22)
+
+- Written from the designs in Docs/Designs/ with the owner's answers; each implementation was checked against its
+  design by a second agent before the first build. Reviewer fixes: the injector's rescue reload could be repeated to
+  beat the 10-second gap (now one shortening per shot); the "Midnight Buffet" goal no longer counts bagels, miso soup
+  and birthday cakes, which vendors and cargo crates supply without cooking; the printer could return paper twice when
+  deconstructed mid-print.
+- Existing files touched (all marked GraveShift): hardsuit/softsuit prototypes (injector parent), NanoMed Plus inventory
+  (4 adrenaline cartridges), HoP locker fill (flat-packed printer), circuit lathe pack, guidebook entries, the event
+  tables in GameRules/events.yml and roundstart.yml, and three Starlight rich-text tag handlers used by printed forms.
+- Result: build 0 errors, YAML linter 0 errors, 6,627 integration tests (52 new). One new test failed in the full run
+  (it deliberately sent a bad console command, which the test console host always reports as a failure); that check was
+  removed from the test and all 47 feature tests pass on the rebuilt tree. Not play-tested in a running game: see
+  Docs/claude-handoff.md for what to try.

@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Names and descriptions come from Resources/Locale/en-US/_GraveShift/hardsuit-injector/hardsuit-injector.ftl
+- type: entity
+  parent: BaseAction
+  id: ActionHardsuitInjectorToggle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    icon:
+      sprite: _Goobstation/Objects/Specific/Medical/cartridge.rsi
+      state: base
+    useDelay: 1
+  - type: InstantAction
+    event: !type:HardsuitInjectorToggleActionEvent {}
+
+- type: entity
+  parent: BaseAction
+  id: ActionHardsuitInjectorInject
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    icon:
+      sprite: _Goobstation/Actions/modsuit.rsi
+      state: stim
+    useDelay: 60 # overwritten from the suit's cooldown at MapInit
+  - type: InstantAction
+    event: !type:HardsuitInjectorInjectActionEvent {}

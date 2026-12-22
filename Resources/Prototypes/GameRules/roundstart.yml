@@ -501,6 +501,8 @@
       tableId: CargoGiftsTable
     - !type:NestedSelector
       tableId: CalmPestEventsTable
+    - !type:NestedSelector # GraveShift - station goal directive
+      tableId: StationGoalEventsTable
 
 - type: entityTable #Goobstation?
   id: BasicGameRulesTableNoAntag

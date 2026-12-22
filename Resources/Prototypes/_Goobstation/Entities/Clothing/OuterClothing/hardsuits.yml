@@ -60,7 +60,7 @@
 # Blueshield Hardsuit
 
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseCentcommContraband]
+  parent: [ClothingOuterHardsuitInjector, ClothingOuterHardsuitBase, BaseCentcommContraband] # GraveShift: injector compartment
   id: ClothingOuterHardsuitBlueshieldLight
   name: "'praetorian' escort hardsuit"
   description: A hardsuit designed for an elite bodyguard. This particular one is made of a lighter metal, allowing for more maneuverability.
@@ -220,7 +220,7 @@
 
 # Security voidsuit - used this instead of security hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseSecurityContraband]
+  parent: [ClothingOuterHardsuitInjector, ClothingOuterHardsuitBase, BaseSecurityContraband] # GraveShift: injector compartment
   id: ClothingOuterVoidsuitSecurity
   name: security hardsuit
   description: A light hardsuit with an in-built plate carrier to provide moderate protection while remaining mobile.

@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Supply forms of the document printer. Text lives in Resources/Locale/en-US/_GraveShift/document-printer/forms-supply.ftl.
+
+- type: printedForm
+  id: SupRequisition
+  category: Supply
+  number: 1
+  name: graveshift-form-sup-requisition-name
+  description: graveshift-form-sup-requisition-desc
+  content: graveshift-form-sup-requisition-content
+
+- type: printedForm
+  id: SupRestrictedOrder
+  category: Supply
+  number: 2
+  name: graveshift-form-sup-restricted-order-name
+  description: graveshift-form-sup-restricted-order-desc
+  content: graveshift-form-sup-restricted-order-content
+
+- type: printedForm
+  id: SupSalvageLog
+  category: Supply
+  number: 3
+  name: graveshift-form-sup-salvage-log-name
+  description: graveshift-form-sup-salvage-log-desc
+  content: graveshift-form-sup-salvage-log-content

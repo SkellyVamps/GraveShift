@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# General forms of the document printer. Text lives in Resources/Locale/en-US/_GraveShift/document-printer/forms-general.ftl.
+
+- type: printedForm
+  id: GenMemorandum
+  category: General
+  number: 1
+  name: graveshift-form-gen-memorandum-name
+  description: graveshift-form-gen-memorandum-desc
+  content: graveshift-form-gen-memorandum-content
+
+- type: printedForm
+  id: GenFaxCover
+  category: General
+  number: 2
+  name: graveshift-form-gen-fax-cover-name
+  description: graveshift-form-gen-fax-cover-desc
+  content: graveshift-form-gen-fax-cover-content
+
+- type: printedForm
+  id: GenConduct
+  category: General
+  number: 3
+  name: graveshift-form-gen-conduct-name
+  description: graveshift-form-gen-conduct-desc
+  content: graveshift-form-gen-conduct-content
+
+- type: printedForm
+  id: GenHandover
+  category: General
+  number: 4
+  name: graveshift-form-gen-handover-name
+  description: graveshift-form-gen-handover-desc
+  content: graveshift-form-gen-handover-content
+
+- type: printedForm
+  id: GenRosterSheet
+  category: General
+  number: 5
+  name: graveshift-form-gen-roster-sheet-name
+  description: graveshift-form-gen-roster-sheet-desc
+  content: graveshift-form-gen-roster-sheet-content
+
+- type: printedForm
+  id: GenHaunting
+  category: General
+  number: 98
+  name: graveshift-form-gen-haunting-name
+  description: graveshift-form-gen-haunting-desc
+  content: graveshift-form-gen-haunting-content
+
+- type: printedForm
+  id: GenRelief
+  category: General
+  number: 99
+  name: graveshift-form-gen-relief-name
+  description: graveshift-form-gen-relief-desc
+  content: graveshift-form-gen-relief-content

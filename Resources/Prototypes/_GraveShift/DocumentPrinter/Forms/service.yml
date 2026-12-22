@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Service forms of the document printer. Text lives in Resources/Locale/en-US/_GraveShift/document-printer/forms-service.ftl.
+
+- type: printedForm
+  id: SrvKitchenOrder
+  category: Service
+  number: 1
+  name: graveshift-form-srv-kitchen-order-name
+  description: graveshift-form-srv-kitchen-order-desc
+  content: graveshift-form-srv-kitchen-order-content
+
+- type: printedForm
+  id: SrvCropPermit
+  category: Service
+  number: 2
+  name: graveshift-form-srv-crop-permit-name
+  description: graveshift-form-srv-crop-permit-desc
+  content: graveshift-form-srv-crop-permit-content
+
+- type: printedForm
+  id: SrvFuneral
+  category: Service
+  number: 3
+  name: graveshift-form-srv-funeral-name
+  description: graveshift-form-srv-funeral-desc
+  content: graveshift-form-srv-funeral-content
+
+- type: printedForm
+  id: SrvPressAccess
+  category: Service
+  number: 4
+  name: graveshift-form-srv-press-access-name
+  description: graveshift-form-srv-press-access-desc
+  content: graveshift-form-srv-press-access-content

@@ -81,6 +81,7 @@
       CartridgeBicaridine: 4
       CartridgeDermaline: 4
       CartridgeAtropine: 4
+      CartridgeEpinephrine: 4 # GraveShift: adrenaline cartridges for hardsuit injectors
       FoodSnackLollypopWrappedMystery: 10
       FoodSnackLollypopWrappedTricordrazine: 8
     emaggedInventory:

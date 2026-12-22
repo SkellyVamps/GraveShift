@@ -147,6 +147,7 @@
     - id: ServiceTechFabCircuitboard # Goobstation - Service Techfab
     - id: CommandMegaphone # goob - loudspeakers
     - id: ShredderFlatpack # Goob
+    - id: GraveShiftDocumentPrinterFlatpack # GraveShift - document printer
     - id: PlushieLizardJobHeadofpersonnel
       prob: 0.02
 

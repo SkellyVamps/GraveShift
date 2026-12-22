@@ -39,7 +39,7 @@ public sealed class SignatureTagHandler : IMarkupTagHandler
         var root = clickedButton;
 
         // Find the root container
-        while (root.Parent != null)
+        while (root.Parent != null && root is not PaperWindow) // GraveShift - count only inside this paper window
             root = root.Parent;
 
         // Count signature buttons in document order

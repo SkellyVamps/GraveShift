@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: guideEntry
+  id: StationGoals
+  name: guide-entry-station-goals
+  text: "/ServerInfo/_GraveShift/Guidebook/Command/StationGoals.xml"

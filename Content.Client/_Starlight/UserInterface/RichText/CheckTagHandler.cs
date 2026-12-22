@@ -37,7 +37,7 @@ public sealed class CheckTagHandler : IMarkupTagHandler
         var root = clickedButton;
 
         // Find the root container
-        while (root.Parent != null)
+        while (root.Parent != null && root is not PaperWindow) // GraveShift - count only inside this paper window
             root = root.Parent;
 
         // Count check buttons in document order

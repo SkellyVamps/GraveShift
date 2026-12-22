@@ -1,0 +1,207 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Station goals. A goal is an entity: the StationGoal component holds its texts, when it is offered and
+# its reward; the condition components next to it say what the crew must do.
+# Targets scale with the living crew at the moment the directive arrives: base + perPlayer * crew, capped at max.
+#
+# Rule for "sell X" goals: nothing that Cargo can order may count, or the crew buys it and sells it
+# back for the reward. Re-check this whenever a cargo product or a sale goal is added.
+
+- type: entity
+  abstract: true
+  id: BaseStationGoal
+  categories: [ StationGoals ]
+
+# Science
+
+- type: entity
+  parent: BaseStationGoal
+  id: StationGoalMidnightOil
+  components:
+  - type: StationGoal
+    name: station-goal-midnight-oil-name
+    summary: station-goal-midnight-oil-summary
+    briefing: station-goal-midnight-oil-briefing
+    requiredDepartments: [ Science ]
+    rewardAccount: Science
+  - type: StationGoalCounterCondition
+    counter: Technologies
+    task: station-goal-task-technologies
+    status: station-goal-status-technologies
+    target: { base: 6, perPlayer: 0.15, max: 14 }
+
+- type: entity
+  parent: BaseStationGoal
+  id: StationGoalIronWatch
+  components:
+  - type: StationGoal
+    name: station-goal-iron-watch-name
+    summary: station-goal-iron-watch-summary
+    briefing: station-goal-iron-watch-briefing
+    requiredJobs: [ Roboticist, ResearchDirector ]
+    rewardAccount: Science
+  - type: StationGoalExosuitsCondition
+    excluded: [ MechVim, MechVimBattery, MechHamtr, MechHamtrBattery ]
+    task: station-goal-task-exosuits
+    status: station-goal-status-exosuits
+    target: { base: 1, perPlayer: 0.04, max: 3 }
+
+# Engineering
+
+- type: entity
+  parent: BaseStationGoal
+  id: StationGoalLighthouse
+  components:
+  - type: StationGoal
+    name: station-goal-lighthouse-name
+    summary: station-goal-lighthouse-summary
+    briefing: station-goal-lighthouse-briefing
+    requiredDepartments: [ Engineering ]
+    rewardAccount: Engineering
+  - type: StationGoalPowerExportCondition
+    task: station-goal-task-power
+    status: station-goal-status-power
+    # joules: 2 GJ + 0.08 GJ per crew member, at most 6 GJ, in steps of 0.1 GJ
+    target: { base: 2000000000, perPlayer: 80000000, max: 6000000000, step: 100000000 }
+
+- type: entity
+  parent: BaseStationGoal
+  id: StationGoalRareAir
+  components:
+  - type: StationGoal
+    name: station-goal-rare-air-name
+    summary: station-goal-rare-air-summary
+    briefing: station-goal-rare-air-briefing
+    requiredJobs: [ AtmosphericTechnician, ChiefEngineer ]
+    rewardAccount: Engineering
+  - type: StationGoalGasSoldCondition
+    gases: [ Tritium, Frezon, BZ, Healium, Nitrium, Pluoxium ]
+    task: station-goal-task-gas
+    status: station-goal-status-gas
+    target: { base: 800, perPlayer: 16, max: 2400, step: 100 }
+
+# Cargo and the station as a whole
+
+- type: entity
+  parent: BaseStationGoal
+  id: StationGoalFullOrderBook
+  components:
+  - type: StationGoal
+    name: station-goal-full-order-book-name
+    summary: station-goal-full-order-book-summary
+    briefing: station-goal-full-order-book-briefing
+    requiredDepartments: [ Cargo ]
+  - type: StationGoalCounterCondition
+    counter: CargoBounties
+    task: station-goal-task-bounties
+    status: station-goal-status-bounties
+    target: { base: 3, perPlayer: 0.08, max: 8 }
+
+- type: entity
+  parent: BaseStationGoal
+  id: StationGoalRainyDayFund
+  components:
+  - type: StationGoal
+    name: station-goal-rainy-day-fund-name
+    summary: station-goal-rainy-day-fund-summary
+    briefing: station-goal-rainy-day-fund-briefing
+    weight: 0.6 # needs no particular department, so it should not crowd out the others
+  - type: StationGoalCounterCondition
+    counter: StationFunds
+    task: station-goal-task-funds
+    status: station-goal-status-funds
+    # The station earns about 7200 credits an hour by itself, so the floor must stay well above that.
+    target: { base: 15000, perPlayer: 500, max: 40000, step: 1000 }
+
+- type: entity
+  parent: BaseStationGoal
+  id: StationGoalWreckClearance
+  components:
+  - type: StationGoal
+    name: station-goal-wreck-clearance-name
+    summary: station-goal-wreck-clearance-summary
+    briefing: station-goal-wreck-clearance-briefing
+    requiredJobs: [ SalvageSpecialist, ShaftMiner ]
+  - type: StationGoalCounterCondition
+    counter: SalvageJobs
+    task: station-goal-task-salvage-jobs
+    status: station-goal-status-salvage-jobs
+    target: { base: 2, perPlayer: 0.05, max: 5 }
+
+- type: entity
+  parent: BaseStationGoal
+  id: StationGoalHardCurrency
+  components:
+  - type: StationGoal
+    name: station-goal-hard-currency-name
+    summary: station-goal-hard-currency-summary
+    briefing: station-goal-hard-currency-briefing
+    requiredJobs: [ ShaftMiner, SalvageSpecialist ]
+  - type: StationGoalItemsSoldCondition
+    # Gold, silver and plasma are left out on purpose: Cargo sells crates of them.
+    stackTypes: [ Uranium, Diamond, Bananium ]
+    task: station-goal-task-hard-currency
+    status: station-goal-status-hard-currency
+    target: { base: 30, perPlayer: 1.5, max: 120, step: 10 }
+
+- type: entity
+  parent: BaseStationGoal
+  id: StationGoalAshCensus
+  components:
+  - type: StationGoal
+    name: station-goal-ash-census-name
+    summary: station-goal-ash-census-summary
+    briefing: station-goal-ash-census-briefing
+    requiredJobs: [ ShaftMiner, SalvageSpecialist ]
+    requiresLavaland: true
+  - type: StationGoalItemsSoldCondition
+    stackTypes: [ WatcherWing, WatcherMagmaWing, WatcherIceWing, LegionSkull, GoliathHide ]
+    task: station-goal-task-ash-census
+    status: station-goal-status-ash-census
+    target: { base: 6, perPlayer: 0.15, max: 16 }
+
+# Service
+
+- type: entity
+  parent: BaseStationGoal
+  id: StationGoalNightHarvest
+  components:
+  - type: StationGoal
+    name: station-goal-night-harvest-name
+    summary: station-goal-night-harvest-summary
+    briefing: station-goal-night-harvest-briefing
+    requiredJobs: [ Botanist ]
+    rewardAccount: Service
+  - type: StationGoalItemsSoldCondition
+    whitelist:
+      components:
+      - Produce
+    task: station-goal-task-night-harvest
+    status: station-goal-status-night-harvest
+    target: { base: 40, perPlayer: 1.5, max: 120, step: 5 }
+
+- type: entity
+  parent: BaseStationGoal
+  id: StationGoalMidnightBuffet
+  components:
+  - type: StationGoal
+    name: station-goal-midnight-buffet-name
+    summary: station-goal-midnight-buffet-summary
+    briefing: station-goal-midnight-buffet-briefing
+    requiredJobs: [ Chef ]
+    rewardAccount: Service
+  - type: StationGoalItemsSoldCondition
+    # Pizza and pie are left out on purpose: Cargo sells pizza crates and cream pies come in clown kits.
+    whitelist:
+      tags:
+      - Bread
+      - Cake
+      - Soup
+    blacklist:
+      tags:
+      - Slice
+    # Vending machines stock bagels and miso soup, and the party crate holds a birthday cake.
+    excluded: [ FoodBagel, FoodBagelPoppy, FoodSoupMiso, FoodCakeBirthday ]
+    task: station-goal-task-midnight-buffet
+    status: station-goal-status-midnight-buffet
+    target: { base: 10, perPlayer: 0.3, max: 30 }

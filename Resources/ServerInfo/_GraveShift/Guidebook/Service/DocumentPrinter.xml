@@ -1,0 +1,64 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+# Document Printer
+  <Box>
+    <GuideEntityEmbed Entity="GraveShiftDocumentPrinter"/>
+    <GuideEntityEmbed Entity="GraveShiftPrintedForm"/>
+  </Box>
+The document printer is a small tabletop machine that prints ready-made forms: warrants, requisitions, handover notes, death certificates and the rest of the paperwork a station runs on. It needs power, and it needs blank paper.
+
+## Getting one
+- The Head of Personnel's locker holds one flat-packed printer. Use a multitool on a flatpack to unpack it.
+- The circuit imprinter and the service techfab can print the document printer machine board from the start of the shift. Build it in a machine frame like any small machine.
+- Cargo sells a document printer crate: a flat-packed printer and a full stack of paper.
+
+## Loading paper
+  <Box>
+    <GuideEntityEmbed Entity="SheetPaper"/>
+    <GuideEntityEmbed Entity="Paper"/>
+  </Box>
+Click the printer with paper in your hand to fill its tray. The tray holds 60 sheets, and one form costs one sheet. Loading works without power.
+- A stack of paper sheets is worth four printable sheets each. The printer takes as many as fit and leaves the rest in your hand.
+- A single blank sheet of paper counts as one.
+- Paper with writing or a stamp on it is refused. So are scraps, books, folders and envelopes.
+
+Examine the printer to see how much paper is left. Paper only comes back out when the printer is taken apart. If the printer is smashed, the paper inside is lost.
+
+## Printing
+Click the printer with an empty hand to open its window.
+- Pick a department on the left, or type in the search box to look through every department at once.
+- Pick a form from the list. Its purpose is shown underneath, along with who is meant to print it.
+- Tick [bold]Fill in my name and job from my ID[/bold] if the form is about you. The printer reads the ID in your active hand first, then the one you wear. Without an ID, name and job are left blank.
+- Press [bold]Print[/bold]. The form drops out next to the machine a moment later.
+
+Every form is printed with the station's name, the shift number, the date and the station clock time. Some also carry the current alert level.
+
+## Filling in a form
+Use the printed form to read it. No pen is needed for any of this:
+- A [bold]Fill button[/bold] is a blank. Click it, type your answer, and the text replaces the button.
+- A [bold]Sign button[/bold] is a signature line. Clicking it writes your name and role.
+- A [bold]tick box[/bold] can be answered once: left blank, checked or crossed.
+
+The printed wording itself is tamper-proof and cannot be rewritten with a pen.
+
+[color=#F2A33A][bold]Fill first, sign on the lines, stamp last.[/bold][/color] A rubber stamp, or signing with the pen's Sign verb, finalises the sheet: any blank or signature line still empty disappears, and tick boxes can no longer be changed. If that happens too early, print another copy.
+
+Printed forms are ordinary paper. They can be stamped, faxed, filed in folders and clipboards, and shredded.
+
+## The departments
+- [bold]General:[/bold] memorandum, fax cover sheet, shift handover note, roster sign-in sheet.
+- [bold]Command:[/bold] appointment of an acting head of staff, command succession record, situation report to Central Command.
+- [bold]Personnel:[/bold] hiring and transfer request, access change request, notice of dismissal or demotion.
+- [bold]Legal:[/bold] witness statement, request for legal representation, sentence review request.
+- [bold]Security:[/bold] incident report, arrest and sentencing record, search warrant, arrest warrant.
+- [bold]Medical:[/bold] patient treatment record, surgery consent, prescription, death certificate.
+- [bold]Science:[/bold] anomaly and artifact report, cyborgification consent, combat mech authorisation.
+- [bold]Engineering:[/bold] work order, building permit, condemned area notice, engine inspection log.
+- [bold]Supply:[/bold] requisition slip, restricted order authorisation, salvage expedition log.
+- [bold]Service:[/bold] kitchen and bar order, controlled crop permit, funeral and final wishes record.
+
+A form is only paper until somebody signs it.
+</Document>
