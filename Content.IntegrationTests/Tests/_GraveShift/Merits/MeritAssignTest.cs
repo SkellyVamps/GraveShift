@@ -17,6 +17,7 @@ using Content.Shared.Mind;
 using Content.Shared.PDA;
 using Content.Shared.Players;
 using Content.Shared.Roles;
+using Content.Shared.Roles.Jobs;
 using Content.Shared.StationRecords;
 using Content.Shared.StationRecords.Components;
 using Content.Shared.StationRecords.Systems;
@@ -28,8 +29,8 @@ using Robust.Shared.Prototypes;
 namespace Content.IntegrationTests.Tests._GraveShift.Merits;
 
 /// <summary>
-/// Reassignment: a department per character for the rest of the round, set by a job change at the ID card
-/// console or by the Assign control of the Head of Personnel, the Captain and the station AI.
+/// Job changes: the job a character holds in the service record for the rest of the round, set with the crew
+/// ledger of a rank holder or following a job written to the character's own card at the ID card console.
 /// </summary>
 [TestOf(typeof(MeritSystem))]
 public sealed class MeritAssignTest : MeritGameTest
@@ -38,7 +39,50 @@ public sealed class MeritAssignTest : MeritGameTest
     private static readonly EntProtoId CaptainCard = "CaptainIDCard";
     private static readonly EntProtoId PassengerCard = "PassengerIDCard";
 
-    private const string Quartermaster = "Quartermaster";
+    private const string Chemist = "Chemist";
+    private const string Janitor = "Janitor";
+
+    /// <summary>
+    /// The history lines of job changes an account has, newest first.
+    /// </summary>
+    private async Task<List<Content.Server.Database.StandingChange>> MoveRows(NetUserId user)
+    {
+        return (await Rows(user)).Where(row => row.Kind == (int) StandingChangeKind.JobChange).ToList();
+    }
+
+    /// <summary>
+    /// The awards and deductions an account has, newest first, as department and amount.
+    /// </summary>
+    private async Task<List<(string Department, int Amount)>> PointRows(NetUserId user)
+    {
+        return (await Rows(user))
+            .Where(row => row.Kind is (int) StandingChangeKind.Award or (int) StandingChangeKind.Deduction)
+            .Select(row => (row.Department, row.Amount))
+            .ToList();
+    }
+
+    private EntityUid PlayerMindNow()
+    {
+        return ServerSession!.GetMind()!.Value;
+    }
+
+    /// <summary>
+    /// Deletes the station record of a card, as cryostorage, a clerical error or an admin does, and checks
+    /// that the card then stands for no job at all. Must run on the server thread.
+    /// </summary>
+    private void RemoveRecordOf(EntityUid card)
+    {
+        var key = SEntMan.GetComponent<StationRecordKeyStorageComponent>(card).Key;
+        Assert.That(key, Is.Not.Null);
+        Assert.That(_records.RemoveRecord(key!.Value), Is.True);
+        Assert.That(RecordJob(card), Is.Null);
+    }
+
+    private static void AssertNoView(MeritViewResultEvent answer)
+    {
+        Assert.That(answer.Status, Is.EqualTo(MeritViewStatus.Refused));
+        Assert.That(answer.Data, Is.Null);
+    }
 
     [SidedDependency(Side.Server)] private ItemSlotsSystem _slots = default!;
     [SidedDependency(Side.Server)] private StationRecordsSystem _records = default!;
@@ -60,7 +104,7 @@ public sealed class MeritAssignTest : MeritGameTest
     private async Task<bool> IsAuthority(EntityUid mind)
     {
         var authority = false;
-        await Server.WaitPost(() => authority = Merits.TryGetAuthority(mind, out _, out _));
+        await Server.WaitPost(() => authority = Merits.TryGetRank(mind, out _));
         return authority;
     }
 
@@ -72,7 +116,7 @@ public sealed class MeritAssignTest : MeritGameTest
     }
 
     /// <summary>
-    /// The admin log lines the service record has written about moves between departments.
+    /// The admin log lines the service record has written about job changes.
     /// </summary>
     private List<(LogImpact Impact, string Text)> MoveLog()
     {
@@ -142,8 +186,10 @@ public sealed class MeritAssignTest : MeritGameTest
             : null;
     }
 
+    #region ID card console
+
     [Test]
-    [Description("A job change at the ID card console moves the person: who their head is, and where entries from now on are stored.")]
+    [Description("A job written to a character's own card at the ID card console moves them in the service record: the job, who their head is, where points go from then on, and one history line.")]
     public async Task ConsoleJobChangeMovesTheRecord()
     {
         await OpenIssuing();
@@ -161,6 +207,7 @@ public sealed class MeritAssignTest : MeritGameTest
 
         await WriteJob(await Card(engineer.Mind), StationEngineer, MedicalDoctor);
 
+        Assert.That(await JobOf(engineer.Mind), Is.EqualTo(MedicalDoctor));
         Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Medical));
         Assert.That(await Moves(), Is.EqualTo(1));
 
@@ -168,17 +215,17 @@ public sealed class MeritAssignTest : MeritGameTest
         using (Assert.EnterMultipleScope())
         {
             Assert.That(line, Is.Not.Null, "The new head is not offered the person.");
-            Assert.That(line!.Department, Is.EqualTo(Medical));
-            Assert.That(line.MovedFrom, Is.EqualTo(Engineering));
-            Assert.That(line.JobId, Is.EqualTo(StationEngineer));
+            Assert.That(line!.Departments.FirstOrDefault(), Is.EqualTo(Medical));
+            Assert.That(line.MovedFrom, Is.EqualTo(StationEngineer));
+            Assert.That(line.JobId, Is.EqualTo(MedicalDoctor));
             Assert.That(await RosterLine(chief.Session, engineer.Mind), Is.Null, "The old head is still offered the person.");
 
             var own = await RosterLine(ServerSession!, engineer.Mind);
-            Assert.That(own?.Department, Is.EqualTo(Medical));
-            Assert.That(own?.MovedFrom, Is.EqualTo(Engineering));
+            Assert.That(own?.Departments.FirstOrDefault(), Is.EqualTo(Medical));
+            Assert.That(own?.MovedFrom, Is.EqualTo(StationEngineer));
         }
 
-        // The old head can no longer record for them; the Captain's entry goes to the new department.
+        // The old head can no longer change their points; the Captain's go to the new department.
         (success, message) = await Issue(chief.Mind, engineer.Mind);
         Assert.That(success, Is.False);
         Assert.That(message, Is.EqualTo(Text("merits-issue-fail-scope")));
@@ -186,16 +233,26 @@ public sealed class MeritAssignTest : MeritGameTest
         (success, message) = await Issue(captain, engineer.Mind);
         Assert.That(success, Is.True, message);
 
-        Assert.That((await Rows(engineer.User)).Select(row => (row.Department, row.Amount)),
+        Assert.That(await PointRows(engineer.User),
             Is.EqualTo(new[] { (Medical, 1), (Engineering, 1) }),
             "The entry of before the move must stay where it was recorded.");
-
-        await Settle();
 
         using (Assert.EnterMultipleScope())
         {
             Assert.That(await Standing(engineer.User, Engineering), Is.EqualTo(1));
             Assert.That(await Standing(engineer.User, Medical), Is.EqualTo(1));
+
+            // The history line: from, to, and the console in place of a name.
+            var moves = await MoveRows(engineer.User);
+            Assert.That(moves, Has.Count.EqualTo(1));
+            Assert.That(moves[0].JobFrom, Is.EqualTo(StationEngineer));
+            Assert.That(moves[0].JobTo, Is.EqualTo(MedicalDoctor));
+            Assert.That(moves[0].Department, Is.EqualTo(Medical));
+            Assert.That(moves[0].Amount, Is.Zero);
+            Assert.That(moves[0].Applied, Is.Zero);
+            Assert.That(moves[0].AuthorName, Is.EqualTo(Text("merits-move-author-console")));
+            Assert.That(moves[0].AuthorJob, Is.Null);
+            Assert.That(moves[0].Reason, Is.EqualTo(Text("merits-move-reason-console")));
         }
     }
 
@@ -222,7 +279,7 @@ public sealed class MeritAssignTest : MeritGameTest
         });
         await RunTicksSync(2);
 
-        Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Engineering), "A write without an authorised card moved someone.");
+        Assert.That(await JobOf(engineer.Mind), Is.EqualTo(StationEngineer), "A write without an authorised card moved someone.");
         Assert.That(await Moves(), Is.Zero);
 
         await Server.WaitAssertion(() =>
@@ -237,12 +294,17 @@ public sealed class MeritAssignTest : MeritGameTest
         });
         await RunTicksSync(2);
 
+        var doctorText = await JobText(MedicalDoctor);
         using (Assert.EnterMultipleScope())
         {
+            Assert.That(await JobOf(engineer.Mind), Is.EqualTo(MedicalDoctor));
             Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Medical));
             Assert.That(await Moves(), Is.EqualTo(1));
             Assert.That(NoticesOf(engineer.Session),
-                Is.EqualTo(new[] { SLoc.GetString("merits-assign-notice-console", ("department", DepartmentText(Medical))) }));
+                Is.EqualTo(new[]
+                {
+                    SLoc.GetString("merits-move-notice-console", ("job", doctorText), ("department", DepartmentText(Medical))),
+                }));
         }
 
         // Saving again with the same job moves nobody and tells nobody.
@@ -251,11 +313,28 @@ public sealed class MeritAssignTest : MeritGameTest
         Assert.That(await Moves(), Is.EqualTo(1));
         Assert.That(NoticesOf(engineer.Session), Has.Count.EqualTo(1));
 
-        // And back to a job of the department they joined in.
+        // Another job of the department they joined in: a job change like any other.
         await Server.WaitPost(() => Save(console, AtmosphericTechnician));
         await RunTicksSync(2);
+        Assert.That(await JobOf(engineer.Mind), Is.EqualTo(AtmosphericTechnician));
         Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Engineering));
-        Assert.That((await RosterLine(ServerSession!, engineer.Mind))?.MovedFrom, Is.Null);
+        Assert.That((await RosterLine(ServerSession!, engineer.Mind))?.MovedFrom, Is.Null, "A Passenger is sent no roster.");
+
+        // And back to the job they joined as.
+        await Server.WaitPost(() => Save(console, StationEngineer));
+        await RunTicksSync(2);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(await JobOf(engineer.Mind), Is.EqualTo(StationEngineer));
+            Assert.That(await Moves(), Is.EqualTo(3));
+            Assert.That((await MoveRows(engineer.User)).Select(row => (row.JobFrom, row.JobTo)),
+                Is.EqualTo(new[]
+                {
+                    (AtmosphericTechnician, StationEngineer),
+                    (MedicalDoctor, AtmosphericTechnician),
+                    (StationEngineer, MedicalDoctor),
+                }));
+        }
     }
 
     [Test]
@@ -285,11 +364,12 @@ public sealed class MeritAssignTest : MeritGameTest
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Engineering));
+            Assert.That(await JobOf(engineer.Mind), Is.EqualTo(StationEngineer));
             Assert.That(await Moves(), Is.Zero);
             Assert.That(NoticesOf(engineer.Session), Is.Empty);
             Assert.That(MoveLog(), Has.Count.EqualTo(logged));
             Assert.That((await RosterLine(ServerSession!, engineer.Mind))?.MovedFrom, Is.Null);
+            Assert.That(await MoveRows(engineer.User), Is.Empty);
         }
     }
 
@@ -313,10 +393,7 @@ public sealed class MeritAssignTest : MeritGameTest
             Authorise(console, comp, CaptainCard);
 
             // As cryostorage or a deleted record leaves it.
-            var key = SEntMan.GetComponent<StationRecordKeyStorageComponent>(card).Key;
-            Assert.That(key, Is.Not.Null);
-            Assert.That(_records.RemoveRecord(key!.Value), Is.True);
-            Assert.That(RecordJob(card), Is.Null);
+            RemoveRecordOf(card);
             Assert.That(SEntMan.GetComponent<IdCardComponent>(card).JobPrototype, Is.Null,
                 "The card holds a job of its own, so this test proves nothing.");
 
@@ -328,7 +405,7 @@ public sealed class MeritAssignTest : MeritGameTest
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Engineering), "A rename moved someone to Civilian.");
+            Assert.That(await JobOf(engineer.Mind), Is.EqualTo(StationEngineer), "A rename moved someone.");
             Assert.That(await Moves(), Is.Zero);
             Assert.That(NoticesOf(engineer.Session), Is.Empty);
 
@@ -342,7 +419,7 @@ public sealed class MeritAssignTest : MeritGameTest
         await Server.WaitPost(() => Save(console, MedicalDoctor));
         await RunTicksSync(2);
 
-        Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Medical));
+        Assert.That(await JobOf(engineer.Mind), Is.EqualTo(MedicalDoctor));
         Assert.That(await Moves(), Is.EqualTo(1));
         Assert.That(NoticesOf(engineer.Session), Has.Count.EqualTo(1));
     }
@@ -366,7 +443,7 @@ public sealed class MeritAssignTest : MeritGameTest
         });
 
         var home = await DepartmentOf(clown.Mind);
-        Assert.That(home, Is.Not.Null.And.Not.EqualTo(Civilian), "The job needs a tracked department of its own.");
+        Assert.That(home, Is.Not.Null, "The job needs a tracked department of its own.");
 
         var card = await Card(clown.Mind);
         var logged = MoveLog().Count;
@@ -376,7 +453,8 @@ public sealed class MeritAssignTest : MeritGameTest
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(await DepartmentOf(clown.Mind), Is.EqualTo(home), "A rename moved someone to Civilian.");
+            Assert.That(await JobOf(clown.Mind), Is.EqualTo(securityClown), "A rename moved someone.");
+            Assert.That(await DepartmentOf(clown.Mind), Is.EqualTo(home));
             Assert.That(await Moves(), Is.Zero);
             Assert.That(NoticesOf(clown.Session), Is.Empty);
 
@@ -410,7 +488,7 @@ public sealed class MeritAssignTest : MeritGameTest
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Engineering));
+            Assert.That(await JobOf(engineer.Mind), Is.EqualTo(StationEngineer));
             Assert.That(await Moves(), Is.Zero);
             Assert.That(Notices, Is.Empty);
             Assert.That(MoveLog(), Has.Count.EqualTo(logged));
@@ -419,30 +497,31 @@ public sealed class MeritAssignTest : MeritGameTest
     }
 
     [Test]
-    [Description("A new job in the department the person is in already is no move, and nobody is told.")]
-    public async Task SameDepartmentIsIgnored()
+    [Description("A new job in the department the person is in already is a job change too: the service record names the new job, and the head keeps them.")]
+    public async Task JobInTheSameDepartmentIsAJobChange()
     {
         await OpenIssuing();
         await ListenForNotices();
         await PlayerAs(Captain);
         var engineer = await MakeCrew(StationEngineer);
         var chief = await MakeCrew(ChiefEngineer);
-        var logged = MoveLog().Count;
 
         await WriteJob(await Card(engineer.Mind), StationEngineer, AtmosphericTechnician);
 
         using (Assert.EnterMultipleScope())
         {
             Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Engineering));
-            Assert.That(await Moves(), Is.Zero);
-            Assert.That(Notices, Is.Empty);
-            Assert.That(MoveLog(), Has.Count.EqualTo(logged));
-            Assert.That(Merits.AlertsThisRound, Is.Empty);
+            Assert.That(await Moves(), Is.EqualTo(1));
+            Assert.That(NoticesOf(engineer.Session), Has.Count.EqualTo(1));
 
             var line = await RosterLine(chief.Session, engineer.Mind);
-            Assert.That(line?.MovedFrom, Is.Null);
-            Assert.That(line?.JobId, Is.EqualTo(StationEngineer), "The service record names the job they joined as.");
+            Assert.That(line?.MovedFrom, Is.EqualTo(StationEngineer));
+            Assert.That(line?.JobId, Is.EqualTo(AtmosphericTechnician));
+            Assert.That(line?.Departments, Is.EqualTo(new[] { Engineering }));
         }
+
+        var (success, message) = await Issue(chief.Mind, engineer.Mind);
+        Assert.That(success, Is.True, message);
     }
 
     [Test]
@@ -472,7 +551,7 @@ public sealed class MeritAssignTest : MeritGameTest
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Engineering));
+            Assert.That(await JobOf(engineer.Mind), Is.EqualTo(StationEngineer));
             Assert.That(await Moves(), Is.Zero);
             Assert.That(Notices, Is.Empty);
             Assert.That(MoveLog(), Has.Count.EqualTo(logged));
@@ -480,110 +559,164 @@ public sealed class MeritAssignTest : MeritGameTest
     }
 
     [Test]
-    [Description("A job outside the tracked departments moves nobody: a card written to Captain makes no Captain in the service record.")]
-    public async Task UntrackedJobMovesNobody()
+    [Description("A job the crew ledger could not give moves no ordinary crew member at the console either: a card written to Captain, to a head's job, to the station AI or to Passenger changes nothing in the service record and makes nobody a head.")]
+    public async Task JobsThatAreNeverGivenMoveNobody()
     {
         await OpenIssuing();
         await ListenForNotices();
         await PlayerAs(HeadOfPersonnel);
         var engineer = await MakeCrew(StationEngineer);
+        var cmo = await MakeCrew(ChiefMedicalOfficer);
+        var doctor = await MakeCrew(MedicalDoctor);
+        var card = await Card(engineer.Mind);
 
-        await WriteJob(await Card(engineer.Mind), StationEngineer, Captain);
-        await WriteJob(await Card(engineer.Mind), Captain, StationAi);
+        await WriteJob(card, StationEngineer, Captain);
+        await WriteJob(card, Captain, StationAi);
+        await WriteJob(card, StationAi, ChiefMedicalOfficer);
+        await WriteJob(card, ChiefMedicalOfficer, Passenger);
 
         using (Assert.EnterMultipleScope())
         {
+            Assert.That(await JobOf(engineer.Mind), Is.EqualTo(StationEngineer));
             Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Engineering));
             Assert.That(await Moves(), Is.Zero);
             Assert.That(await IsAuthority(engineer.Mind), Is.False);
             Assert.That(NoticesOf(engineer.Session), Is.Empty);
             Assert.That(await RosterLine(ServerSession!, engineer.Mind), Is.Not.Null, "They are still crew to the Head of Personnel.");
+            Assert.That(await RosterLine(cmo.Session, engineer.Mind), Is.Null);
+            Assert.That(await MoveRows(engineer.User), Is.Empty);
         }
 
-        await Server.WaitAssertion(() => Assert.That(Merits.GetAuthorityData(engineer.Session), Is.Null));
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Merits.GetAuthorityData(engineer.Session), Is.Null);
+
+            // Medical has the head who joined as one, and nobody else.
+            Assert.That(Merits.TryGetRank(cmo.Mind, out var rank), Is.True);
+            Assert.That(rank.Department?.Id, Is.EqualTo(Medical));
+        });
+
+        var (success, message) = await Issue(engineer.Mind, doctor.Mind);
+        Assert.That(success, Is.False);
+        Assert.That(message, Is.EqualTo(Text("merits-issue-fail-authority")));
+
+        AssertNoView(await View(engineer.Session, await Token(doctor.Mind)));
+
+        var moved = await Move(engineer.Session, await Token(doctor.Mind), Chemist, wait: false);
+        Assert.That(moved.Success, Is.False);
+        Assert.That(moved.Message, Is.EqualTo(Text("merits-move-fail")));
     }
 
     [Test]
-    [Description("Writing a job of the department the person joined in ends the assignment.")]
-    public async Task HomeDepartmentRestores()
+    [Description("A Passenger earns nothing and is in nobody's crew ledger. Hired at the ID card console they hold the new job in the service record, earn there, and can then be moved with the ledger, also back to Passenger.")]
+    public async Task PassengerIsHiredAtTheConsole()
     {
         await OpenIssuing();
-        await PlayerAs(Captain);
-        var engineer = await MakeCrew(StationEngineer);
-        var chief = await MakeCrew(ChiefEngineer);
-        var card = await Card(engineer.Mind);
+        var hop = await PlayerAs(HeadOfPersonnel);
+        var passenger = await MakeCrew(Passenger);
+        var token = await Token(passenger.Mind);
 
-        await WriteJob(card, StationEngineer, MedicalDoctor);
-        Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Medical));
-        Assert.That(await RosterLine(chief.Session, engineer.Mind), Is.Null);
+        Assert.That(await RosterLine(ServerSession!, passenger.Mind), Is.Null);
+        Assert.That(await DepartmentsOf(passenger.Mind), Is.Empty);
 
-        // Not the job they joined as, but one of the same department.
-        await WriteJob(card, MedicalDoctor, AtmosphericTechnician);
+        var refused = await Move(ServerSession!, token, CargoTechnician, wait: false);
+        Assert.That(refused.Success, Is.False);
+        Assert.That(refused.Message, Is.EqualTo(Text("merits-move-fail")));
+
+        await WriteJob(await Card(passenger.Mind), Passenger, CargoTechnician);
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Engineering));
-            Assert.That(await Moves(), Is.EqualTo(2));
+            Assert.That(await JobOf(passenger.Mind), Is.EqualTo(CargoTechnician));
+            Assert.That(await DepartmentsOf(passenger.Mind), Is.EqualTo(new[] { Cargo }));
 
-            var line = await RosterLine(chief.Session, engineer.Mind);
+            var line = await RosterLine(ServerSession!, passenger.Mind);
             Assert.That(line, Is.Not.Null);
-            Assert.That(line!.Department, Is.EqualTo(Engineering));
-            Assert.That(line.MovedFrom, Is.Null);
+            Assert.That(line!.MovedFrom, Is.EqualTo(Passenger));
+            Assert.That(line.Movable, Is.True);
         }
 
-        // Home again, the head records at once.
-        var (success, message) = await Issue(chief.Mind, engineer.Mind);
+        var (success, message) = await Issue(hop, passenger.Mind);
         Assert.That(success, Is.True, message);
-        Assert.That((await Rows(engineer.User)).Single().Department, Is.EqualTo(Engineering));
+        Assert.That(await Standing(passenger.User, Cargo), Is.EqualTo(1));
+
+        // Back to the job they joined as, with the ledger: they earn nothing again.
+        var back = await Move(ServerSession!, token, Passenger);
+        Assert.That(back.Success, Is.True, back.Message);
+        Assert.That(await JobOf(passenger.Mind), Is.EqualTo(Passenger));
+        Assert.That(await DepartmentsOf(passenger.Mind), Is.Empty);
+        Assert.That(await RosterLine(ServerSession!, passenger.Mind), Is.Null);
+        Assert.That(await Standing(passenger.User, Cargo), Is.EqualTo(1), "What was earned stays.");
     }
 
     [Test]
-    [Description("An authority's service record never moves. With console_demotes off (not the default), a head's own card written to another job changes nothing here.")]
-    public async Task HeadsAreNeverMoved()
+    [Description("Program first, console afterwards: a job given with the crew ledger and then written to the card writes one history line, not two.")]
+    public async Task ProgramFirstConsoleAfterwardsWritesOneLine()
+    {
+        await OpenIssuing();
+        await ListenForNotices();
+        await PlayerAs(HeadOfPersonnel);
+        var engineer = await MakeCrew(StationEngineer);
+        var card = await Card(engineer.Mind);
+
+        var moved = await Move(ServerSession!, await Token(engineer.Mind), MedicalDoctor, wait: false);
+        Assert.That(moved.Success, Is.True, moved.Message);
+
+        await Server.WaitAssertion(() => Assert.That(RecordJob(card), Is.EqualTo(MedicalDoctor), "The crew manifest did not follow the job change."));
+
+        // The console reads the previous job from the station record, which names the new job already.
+        // And a console that still read the old job says the same thing.
+        await WriteJob(card, MedicalDoctor, MedicalDoctor);
+        await WriteJob(card, StationEngineer, MedicalDoctor);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(await Moves(), Is.EqualTo(1));
+            Assert.That(await MoveRows(engineer.User), Has.Count.EqualTo(1));
+            Assert.That(NoticesOf(engineer.Session), Has.Count.EqualTo(1));
+        }
+    }
+
+    #endregion
+
+    #region Rank holders at the console
+
+    [Test]
+    [Description("With console_demotes off (not the default) a head who is moved to another job keeps the rank; the service record still follows the job.")]
+    public async Task WithTheSwitchOffAMovedHeadKeepsTheRank()
     {
         await OpenIssuing();
 
-        // The side the owner did not choose: authority follows the joined job whatever the card says.
+        // The side the owner did not choose: the rank follows the joined job whatever happens since.
         await OverrideCVar(Side.Server, MeritCVars.ConsoleDemotes, false);
         await ListenForNotices();
         await PlayerAs(Captain);
         var chief = await MakeCrew(ChiefEngineer);
         var engineer = await MakeCrew(StationEngineer);
-        var logged = MoveLog().Count;
 
         await WriteJob(await Card(chief.Mind), ChiefEngineer, MedicalDoctor);
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(await DepartmentOf(chief.Mind), Is.EqualTo(Engineering));
-            Assert.That(await Moves(), Is.Zero);
+            Assert.That(await JobOf(chief.Mind), Is.EqualTo(MedicalDoctor));
+            Assert.That(await Moves(), Is.EqualTo(1));
             Assert.That(await IsAuthority(chief.Mind), Is.True);
             Assert.That(await RosterLine(chief.Session, engineer.Mind), Is.Not.Null);
-            Assert.That(NoticesOf(chief.Session), Is.Empty);
-
-            var lines = MoveLog().Skip(logged).ToList();
-            Assert.That(lines, Has.Count.EqualTo(1));
-            Assert.That(lines[0].Impact, Is.EqualTo(LogImpact.Low));
-            Assert.That(lines[0].Text, Does.Contain("does not move"));
+            Assert.That(NoticesOf(chief.Session), Has.Count.EqualTo(1), "Told of the move, and of no lost rank.");
+            Assert.That(Merits.AlertsThisRound, Is.Empty);
         }
 
         var (success, message) = await Issue(chief.Mind, engineer.Mind);
         Assert.That(success, Is.True, message);
 
-        // The same for the Captain, the Head of Personnel and the station AI.
-        var captainCard = await Card(await PlayerAs(Captain));
+        // The same for the Captain.
+        var captainCard = await Card(PlayerMindNow());
         await WriteJob(captainCard, Captain, Passenger);
         Assert.That(await IsAuthority(PlayerMindNow()), Is.True);
-        Assert.That(await Moves(), Is.Zero);
-    }
-
-    private EntityUid PlayerMindNow()
-    {
-        return ServerSession!.GetMind()!.Value;
     }
 
     [Test]
-    [Description("The switch of question Q3, flipped during a round: with console_demotes off a head whose own card is written to another job stays an authority; switched on, they are none until it is written back.")]
+    [Description("The switch flipped during a round: with console_demotes off a head who was moved to another job keeps the rank; switched on, they have none until they are moved back.")]
     public async Task ConsoleDemotesSwitch()
     {
         await OpenIssuing();
@@ -598,14 +731,14 @@ public sealed class MeritAssignTest : MeritGameTest
         var card = await Card(chief.Mind);
 
         await WriteJob(card, ChiefEngineer, MedicalDoctor);
-        Assert.That(await IsAuthority(chief.Mind), Is.True, "With the switch off, the write changes nothing.");
+        Assert.That(await IsAuthority(chief.Mind), Is.True, "With the switch off, the write takes no rank away.");
 
         await OverrideCVar(Side.Server, MeritCVars.ConsoleDemotes, true);
 
         using (Assert.EnterMultipleScope())
         {
             Assert.That(await IsAuthority(chief.Mind), Is.False);
-            Assert.That(await DepartmentOf(chief.Mind), Is.EqualTo(Engineering), "Demoted, not moved.");
+            Assert.That(await DepartmentOf(chief.Mind), Is.EqualTo(Medical));
 
             var (success, message) = await Issue(chief.Mind, engineer.Mind);
             Assert.That(success, Is.False);
@@ -614,23 +747,23 @@ public sealed class MeritAssignTest : MeritGameTest
 
         await Server.WaitAssertion(() => Assert.That(Merits.GetAuthorityData(chief.Session), Is.Null));
 
-        // Switched off again while the head is demoted, as a server owner would to undo it: the head has
+        // Switched off again while the head is moved, as a server owner would to undo it: the head has
         // everything back at once, without a write.
         await OverrideCVar(Side.Server, MeritCVars.ConsoleDemotes, false);
 
-        Assert.That(await IsAuthority(chief.Mind), Is.True, "Switching console_demotes off did not give a demoted head authority back.");
+        Assert.That(await IsAuthority(chief.Mind), Is.True, "Switching console_demotes off did not give a moved head the rank back.");
         await Server.WaitAssertion(() =>
         {
             var data = Merits.GetAuthorityData(chief.Session);
             Assert.That(data, Is.Not.Null);
-            Assert.That(data!.Departments, Is.EqualTo(new[] { Engineering }));
+            Assert.That(data!.Department, Is.EqualTo(Engineering));
         });
         Assert.That(await RosterLine(chief.Session, engineer.Mind), Is.Not.Null);
 
         var (allowed, why) = await Issue(chief.Mind, engineer.Mind);
         Assert.That(allowed, Is.True, why);
 
-        // And on once more: who was demoted is remembered either way.
+        // And on once more: who was moved is remembered either way.
         await OverrideCVar(Side.Server, MeritCVars.ConsoleDemotes, true);
         Assert.That(await IsAuthority(chief.Mind), Is.False);
         await Server.WaitAssertion(() => Assert.That(Merits.GetAuthorityData(chief.Session), Is.Null));
@@ -641,20 +774,8 @@ public sealed class MeritAssignTest : MeritGameTest
         Assert.That((await Issue(chief.Mind, engineer.Mind)).Success, Is.True);
     }
 
-    /// <summary>
-    /// Deletes the station record of a card, as cryostorage, a clerical error or an admin does, and checks
-    /// that the card then stands for no job at all. Must run on the server thread.
-    /// </summary>
-    private void RemoveRecordOf(EntityUid card)
-    {
-        var key = SEntMan.GetComponent<StationRecordKeyStorageComponent>(card).Key;
-        Assert.That(key, Is.Not.Null);
-        Assert.That(_records.RemoveRecord(key!.Value), Is.True);
-        Assert.That(RecordJob(card), Is.Null);
-    }
-
     [Test]
-    [Description("The real console: a head demoted while their station record existed is restored by writing the card back to the job they joined as, also when the record has gone since and the card names no previous job.")]
+    [Description("The real console: a head moved while their station record existed is restored by writing the card back to the job they joined as, also when the record has gone since and the card names no previous job.")]
     public async Task DemotedHeadIsRestoredAfterTheRecordIsGone()
     {
         await OpenIssuing();
@@ -663,8 +784,7 @@ public sealed class MeritAssignTest : MeritGameTest
         var chief = await MakeCrew(ChiefEngineer);
         var engineer = await MakeCrew(StationEngineer);
 
-        var chiefJob = string.Empty;
-        await Server.WaitPost(() => chiefJob = SProtoMan.Index<JobPrototype>(ChiefEngineer).LocalizedName);
+        var chiefJob = await JobText(ChiefEngineer);
 
         var console = EntityUid.Invalid;
         var card = EntityUid.Invalid;
@@ -683,12 +803,10 @@ public sealed class MeritAssignTest : MeritGameTest
         });
         await RunTicksSync(2);
 
-        Assert.That(await IsAuthority(chief.Mind), Is.False, "The demotion did not take.");
+        Assert.That(await IsAuthority(chief.Mind), Is.False, "The head kept the rank.");
         var (success, message) = await Issue(chief.Mind, engineer.Mind);
         Assert.That(success, Is.False);
         Assert.That(message, Is.EqualTo(Text("merits-issue-fail-authority")));
-
-        var logged = MoveLog().Count;
 
         await Server.WaitAssertion(() =>
         {
@@ -701,24 +819,22 @@ public sealed class MeritAssignTest : MeritGameTest
         });
         await RunTicksSync(2);
 
+        var took = SLoc.GetString("merits-demote-notice", ("job", chiefJob));
+        var gave = SLoc.GetString("merits-demote-restored", ("job", chiefJob));
+
         using (Assert.EnterMultipleScope())
         {
             Assert.That(await IsAuthority(chief.Mind), Is.True, "A write back to the head's own job did not restore a head whose station record was gone.");
             Assert.That(await RosterLine(chief.Session, engineer.Mind), Is.Not.Null);
-            Assert.That(await DepartmentOf(chief.Mind), Is.EqualTo(Engineering));
-            Assert.That(await Moves(), Is.Zero);
-            Assert.That(NoticesOf(chief.Session), Is.EqualTo(new[]
-            {
-                SLoc.GetString("merits-demote-notice", ("job", chiefJob), ("assigner", "false")),
-                SLoc.GetString("merits-demote-restored", ("job", chiefJob), ("assigner", "false")),
-            }));
+            Assert.That(await JobOf(chief.Mind), Is.EqualTo(ChiefEngineer));
+            Assert.That(await Moves(), Is.EqualTo(2));
+            Assert.That(NoticesOf(chief.Session).Where(text => text == took || text == gave), Is.EqualTo(new[] { took, gave }));
+            Assert.That(took, Does.Contain(chiefJob).And.Contain("cannot change standing points"));
 
-            var lines = MoveLog().Skip(logged).ToList();
-            Assert.That(lines, Has.Count.EqualTo(2));
-            Assert.That(lines[0].Impact, Is.EqualTo(LogImpact.Low));
-            Assert.That(lines[0].Text, Does.Contain("had no job on record"));
-            Assert.That(lines[1].Impact, Is.EqualTo(LogImpact.Medium));
-            Assert.That(lines[1].Text, Does.Contain("is restored"));
+            // Every move of a rank holder tells the admins.
+            Assert.That(Merits.AlertsThisRound, Has.Count.EqualTo(2));
+            Assert.That(Merits.AlertsThisRound[0], Does.Contain("lost the rank"));
+            Assert.That(Merits.AlertsThisRound[1], Does.Contain("is restored"));
         }
 
         await Server.WaitAssertion(() => Assert.That(Merits.GetAuthorityData(chief.Session), Is.Not.Null));
@@ -726,14 +842,15 @@ public sealed class MeritAssignTest : MeritGameTest
         Assert.That(success, Is.True, message);
 
         // The same write again says nothing more.
+        var told = NoticesOf(chief.Session).Count;
         await Server.WaitPost(() => Save(console, ChiefEngineer));
         await RunTicksSync(2);
         Assert.That(await IsAuthority(chief.Mind), Is.True);
-        Assert.That(NoticesOf(chief.Session), Has.Count.EqualTo(2));
+        Assert.That(NoticesOf(chief.Session), Has.Count.EqualTo(told));
     }
 
     [Test]
-    [Description("The real console, a head's card whose station record is gone. The job the console's window sends with every save of such a card (a rename included) demotes nobody and tells the admins; any other job was picked by hand and demotes at once. The console never grants: the head's own job on such a card changes nothing for a head who was not demoted.")]
+    [Description("The real console, a head's card whose station record is gone. The job the console's window sends with every save of such a card (a rename included) moves nobody and tells the admins; any other job was picked by hand and takes the rank at once. The console never grants: the head's own job on such a card changes nothing for a head who was not moved.")]
     public async Task HeadCardWithoutRecord()
     {
         await OpenIssuing();
@@ -771,7 +888,7 @@ public sealed class MeritAssignTest : MeritGameTest
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(await IsAuthority(chief.Mind), Is.True, "A rename demoted a head.");
+            Assert.That(await IsAuthority(chief.Mind), Is.True, "A rename took a head's rank.");
             Assert.That(await Moves(), Is.Zero);
             Assert.That(NoticesOf(chief.Session), Is.Empty);
 
@@ -798,11 +915,12 @@ public sealed class MeritAssignTest : MeritGameTest
         using (Assert.EnterMultipleScope())
         {
             Assert.That(await IsAuthority(chief.Mind), Is.False);
-            Assert.That(NoticesOf(chief.Session), Has.Count.EqualTo(1));
-            Assert.That(await DepartmentOf(chief.Mind), Is.EqualTo(Engineering), "Demoted, not moved.");
+            Assert.That(await JobOf(chief.Mind), Is.EqualTo(MedicalDoctor));
+            Assert.That(await Moves(), Is.EqualTo(1));
         }
 
-        // Another head, the same missing record, and a job that the window never sends by itself.
+        // Another head, the same missing record: the head's own job on a card with no record has nothing
+        // to take and nothing to give.
         logged = MoveLog().Count;
         await Server.WaitAssertion(() =>
         {
@@ -812,7 +930,6 @@ public sealed class MeritAssignTest : MeritGameTest
             RemoveRecordOf(card);
             Assert.That(SEntMan.GetComponent<IdCardComponent>(card).JobPrototype, Is.Null);
 
-            // The head's own job on a card with no record: nothing to take and nothing to give.
             Save(console, ChiefMedicalOfficer);
         });
         await RunTicksSync(2);
@@ -820,16 +937,17 @@ public sealed class MeritAssignTest : MeritGameTest
         using (Assert.EnterMultipleScope())
         {
             Assert.That(await IsAuthority(cmo.Mind), Is.True);
-            Assert.That(NoticesOf(cmo.Session), Is.Empty);
+            Assert.That(NoticesOf(cmo.Session), Has.None.Contain("your post").And.None.Contain("moved back to"),
+                "A head who lost nothing was told of a lost or restored rank.");
+            Assert.That(await Moves(), Is.EqualTo(1));
             var lines = MoveLog().Skip(logged).ToList();
             Assert.That(lines, Has.Count.EqualTo(1));
             Assert.That(lines[0].Impact, Is.EqualTo(LogImpact.Low));
         }
 
-        // A second head whose record-less card names no job: a hand-picked job demotes at once.
+        // A third head whose record-less card names no job: a hand-picked job takes the rank at once.
         var hos = await MakeCrew(HeadOfSecurity);
-        Assert.That(await IsAuthority(hos.Mind), Is.True, "The Head of Security must be an authority for this test.");
-        logged = MoveLog().Count;
+        Assert.That(await IsAuthority(hos.Mind), Is.True, "The Head of Security must hold a rank for this test.");
 
         await Server.WaitAssertion(() =>
         {
@@ -845,16 +963,9 @@ public sealed class MeritAssignTest : MeritGameTest
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(await IsAuthority(hos.Mind), Is.False, "A hand-picked job on a card with no record did not demote the head.");
-            Assert.That(await Moves(), Is.Zero);
-            Assert.That(NoticesOf(hos.Session), Has.Count.EqualTo(1));
-
-            var lines = MoveLog().Skip(logged).ToList();
-            Assert.That(lines, Has.Count.EqualTo(2));
-            Assert.That(lines[0].Impact, Is.EqualTo(LogImpact.Low));
-            Assert.That(lines[0].Text, Does.Contain("had no job on record").And.Contain("does not move"));
-            Assert.That(lines[1].Impact, Is.EqualTo(LogImpact.Medium));
-            Assert.That(lines[1].Text, Does.Contain("lost the authority"));
+            Assert.That(await IsAuthority(hos.Mind), Is.False, "A hand-picked job on a card with no record did not take the head's rank.");
+            Assert.That(await Moves(), Is.EqualTo(2));
+            Assert.That(Merits.AlertsThisRound.Last(), Does.Contain("lost the rank"));
         }
 
         await Server.WaitAssertion(() => Assert.That(Merits.GetAuthorityData(hos.Session), Is.Null));
@@ -863,14 +974,13 @@ public sealed class MeritAssignTest : MeritGameTest
         await Server.WaitPost(() => Save(console, HeadOfSecurity));
         await RunTicksSync(2);
         Assert.That(await IsAuthority(hos.Mind), Is.True);
-        Assert.That(NoticesOf(hos.Session), Has.Count.EqualTo(2));
 
         // Nobody else became anything.
         Assert.That(await IsAuthority(engineer.Mind), Is.False);
     }
 
     [Test]
-    [Description("As shipped: a department head whose own card is written to another job at the ID card console can no longer record, open a record or be sent the Crew records state, and is not moved. Only writing the card back to the job they joined as restores it.")]
+    [Description("As shipped: a department head whose own card is written to another job at the ID card console can no longer change points, open a record or be sent the crew records, and is listed under the new job. Only the job they joined as restores it.")]
     public async Task DemotedHeadLosesAuthorityUntilWrittenBack()
     {
         await OpenIssuing();
@@ -883,10 +993,7 @@ public sealed class MeritAssignTest : MeritGameTest
 
         var card = await Card(chief);
         var token = await Token(engineer.Mind);
-        var logged = MoveLog().Count;
-
-        var chiefJob = string.Empty;
-        await Server.WaitPost(() => chiefJob = SProtoMan.Index<JobPrototype>(ChiefEngineer).LocalizedName);
+        var chiefJob = await JobText(ChiefEngineer);
         Assert.That(chiefJob, Is.Not.Empty);
 
         // Before: a head like any other.
@@ -902,27 +1009,22 @@ public sealed class MeritAssignTest : MeritGameTest
 
         await WriteJob(card, ChiefEngineer, MedicalDoctor);
 
+        var demoteNotice = SLoc.GetString("merits-demote-notice", ("job", chiefJob));
         using (Assert.EnterMultipleScope())
         {
             Assert.That(await IsAuthority(chief), Is.False);
-            Assert.That(await DepartmentOf(chief), Is.EqualTo(Engineering), "Demoted, not moved.");
-            Assert.That(await Moves(), Is.Zero);
+            Assert.That(await JobOf(chief), Is.EqualTo(MedicalDoctor));
+            Assert.That(await Moves(), Is.EqualTo(1));
             Assert.That(await RosterLine(ServerSession!, engineer.Mind), Is.Null);
 
-            // The head is told what happened and how it ends; nobody else is told anything.
-            var demoteNotice = SLoc.GetString("merits-demote-notice", ("job", chiefJob), ("assigner", "false"));
-            Assert.That(demoteNotice, Does.Contain(chiefJob));
-            Assert.That(demoteNotice, Does.Not.Contain("assign"), "A department head never could assign.");
-            Assert.That(NoticesOf(ServerSession!), Is.EqualTo(new[] { demoteNotice }));
+            // The head is told what happened and how it ends; a console notice names nobody.
+            Assert.That(NoticesOf(ServerSession!), Has.Count.EqualTo(2));
+            Assert.That(NoticesOf(ServerSession!).Last(), Is.EqualTo(demoteNotice));
             Assert.That(NoticesOf(captain.Session), Is.Empty);
-            Assert.That(demoteNotice, Does.Contain("cannot record").And.Contain("written back"));
-            Assert.That(demoteNotice, Does.Not.Contain(ServerSession!.Name), "A console notice names nobody.");
-
-            var lines = MoveLog().Skip(logged).ToList();
-            Assert.That(lines, Has.Count.EqualTo(2));
-            Assert.That(lines[0].Text, Does.Contain("does not move"));
-            Assert.That(lines[1].Impact, Is.EqualTo(LogImpact.Medium));
-            Assert.That(lines[1].Text, Does.Contain("lost the authority"));
+            Assert.That(demoteNotice, Does.Contain("cannot change standing points").And.Contain("moved back"));
+            Assert.That(string.Concat(NoticesOf(ServerSession!)), Does.Not.Contain(ServerSession!.Name));
+            Assert.That(Merits.AlertsThisRound, Has.Count.EqualTo(1));
+            Assert.That(Merits.AlertsThisRound[0], Does.Contain("lost the rank"));
         }
 
         await Server.WaitAssertion(() => Assert.That(Merits.GetAuthorityData(ServerSession!), Is.Null));
@@ -933,23 +1035,29 @@ public sealed class MeritAssignTest : MeritGameTest
 
         AssertNoView(await View(ServerSession!, token));
 
-        // The rest of the station is untouched: the Captain still records for and opens the engineer.
+        var refused = await Move(ServerSession!, token, AtmosphericTechnician, wait: false);
+        Assert.That(refused.Success, Is.False);
+        Assert.That(refused.Message, Is.EqualTo(Text("merits-move-fail")));
+
+        // The rest of the station is untouched: the Captain still changes the engineer's points and opens
+        // their record.
         (success, message) = await Issue(captain.Mind, engineer.Mind);
         Assert.That(success, Is.True, message);
         Assert.That((await View(captain.Session, token)).Status, Is.EqualTo(MeritViewStatus.Ok));
 
         // Another ordinary job, and another head's job: neither is the job they joined as, so neither
-        // restores anything. The console never grants authority, not even to someone who was a head.
+        // restores anything. The console never grants a rank, not even to someone who was a head.
         await WriteJob(card, MedicalDoctor, Passenger);
         Assert.That(await IsAuthority(chief), Is.False);
 
+        var told = NoticesOf(ServerSession!).Count(text => text == demoteNotice);
         await WriteJob(card, Passenger, ChiefMedicalOfficer);
         using (Assert.EnterMultipleScope())
         {
             Assert.That(await IsAuthority(chief), Is.False, "A card written to another head's job made a head.");
-            Assert.That(await DepartmentOf(chief), Is.EqualTo(Engineering));
-            Assert.That(await Moves(), Is.Zero);
-            Assert.That(NoticesOf(ServerSession!), Has.Count.EqualTo(1), "Told once, not with every further write.");
+            Assert.That(NoticesOf(ServerSession!).Count(text => text == demoteNotice), Is.EqualTo(told).And.EqualTo(1),
+                "Told of the lost rank once, not with every further write.");
+            Assert.That(Merits.AlertsThisRound.Count(alert => alert.Contains("lost the rank")), Is.EqualTo(1));
         }
 
         await Server.WaitAssertion(() => Assert.That(Merits.GetAuthorityData(ServerSession!), Is.Null));
@@ -958,26 +1066,24 @@ public sealed class MeritAssignTest : MeritGameTest
         Assert.That(message, Is.EqualTo(Text("merits-issue-fail-authority")));
 
         // Written back to the job they joined as: everything is theirs again.
-        logged = MoveLog().Count;
         await WriteJob(card, ChiefMedicalOfficer, ChiefEngineer);
 
         using (Assert.EnterMultipleScope())
         {
             Assert.That(await IsAuthority(chief), Is.True);
+            Assert.That(await JobOf(chief), Is.EqualTo(ChiefEngineer));
             Assert.That(await RosterLine(ServerSession!, engineer.Mind), Is.Not.Null);
-            Assert.That(await Moves(), Is.Zero);
-            Assert.That(MoveLog().Skip(logged).Select(line => line.Text), Has.Some.Contain("is restored"));
+            Assert.That(Merits.AlertsThisRound.Last(), Does.Contain("is restored"));
             Assert.That(NoticesOf(ServerSession!).Last(),
-                Is.EqualTo(SLoc.GetString("merits-demote-restored", ("job", chiefJob), ("assigner", "false"))));
-            Assert.That(NoticesOf(ServerSession!), Has.Count.EqualTo(2));
+                Is.EqualTo(SLoc.GetString("merits-demote-restored", ("job", chiefJob))));
         }
 
         await Server.WaitAssertion(() =>
         {
             var data = Merits.GetAuthorityData(ServerSession!);
             Assert.That(data, Is.Not.Null);
-            Assert.That(data!.Departments, Is.EqualTo(new[] { Engineering }));
-            Assert.That(data.StationWide, Is.False);
+            Assert.That(data!.Department, Is.EqualTo(Engineering));
+            Assert.That(data.Rank, Is.EqualTo(MeritRankKind.Head));
         });
 
         (success, message) = await Issue(chief, engineer.Mind);
@@ -985,28 +1091,23 @@ public sealed class MeritAssignTest : MeritGameTest
 
         var answer = await View(ServerSession!, token);
         Assert.That(answer.Status, Is.EqualTo(MeritViewStatus.Ok));
-        Assert.That(answer.Data!.MeritsGiven, Is.EqualTo(2), "The points given before the demotion still count against the limit.");
+        Assert.That(answer.Data!.PlusLeft, Is.EqualTo(5), "The points given before the rank was lost still count against the round's pool of seven.");
     }
 
     [Test]
-    [Description("As shipped: a Head of Personnel whose own card is written to another job at the ID card console loses the Assign control with everything else, and has it again once the card is written back.")]
-    public async Task DemotedAssignerCannotAssignUntilWrittenBack()
+    [Description("As shipped: a Head of Personnel whose own card is written to another job loses the job change form with everything else, and has it again once the card is written back. The same for the Captain.")]
+    public async Task DemotedMoverCannotMoveUntilWrittenBack()
     {
         await OpenIssuing();
-        await ListenForNotices();
         var hop = await PlayerAs(HeadOfPersonnel);
         var engineer = await MakeCrew(StationEngineer);
         var captain = await MakeCrew(Captain);
         var card = await Card(hop);
         var token = await Token(engineer.Mind);
 
-        var hopJob = string.Empty;
-        await Server.WaitPost(() => hopJob = SProtoMan.Index<JobPrototype>(HeadOfPersonnel).LocalizedName);
-
-        // Proof that this assigner may assign at all.
-        var moved = await Assign(ServerSession!, token, Medical, wait: false);
+        // Proof that this rank holder may move people at all.
+        var moved = await Move(ServerSession!, token, MedicalDoctor, wait: false);
         Assert.That(moved.Success, Is.True, moved.Message);
-        await Server.WaitAssertion(() => Assert.That(Merits.GetAuthorityData(ServerSession!)?.CanAssign, Is.True));
 
         await WriteJob(card, HeadOfPersonnel, Passenger);
 
@@ -1014,17 +1115,16 @@ public sealed class MeritAssignTest : MeritGameTest
         {
             Assert.That(await IsAuthority(hop), Is.False);
 
-            var refused = await Assign(ServerSession!, token, Science);
+            var refused = await Move(ServerSession!, token, Scientist);
             Assert.That(refused.Success, Is.False);
-            Assert.That(refused.Message, Is.EqualTo(Text("merits-assign-fail")));
+            Assert.That(refused.Message, Is.EqualTo(Text("merits-move-fail")));
 
             // Not to send them home either.
-            var back = await Assign(ServerSession!, token, null);
+            var back = await Move(ServerSession!, token, StationEngineer);
             Assert.That(back.Success, Is.False);
-            Assert.That(back.Message, Is.EqualTo(Text("merits-assign-fail")));
+            Assert.That(back.Message, Is.EqualTo(Text("merits-move-fail")));
 
-            Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Medical));
-            Assert.That(await Moves(), Is.EqualTo(1));
+            Assert.That(await JobOf(engineer.Mind), Is.EqualTo(MedicalDoctor));
 
             var (success, message) = await Issue(hop, engineer.Mind);
             Assert.That(success, Is.False);
@@ -1034,91 +1134,154 @@ public sealed class MeritAssignTest : MeritGameTest
         AssertNoView(await View(ServerSession!, token));
         await Server.WaitAssertion(() => Assert.That(Merits.GetAuthorityData(ServerSession!), Is.Null));
 
-        // The same for the Captain: station-wide authority is taken away like any other.
+        // The same for the Captain: the highest rank is taken away like any other.
         await WriteJob(await Card(captain.Mind), Captain, Passenger);
         Assert.That(await IsAuthority(captain.Mind), Is.False);
-        var captainRefused = await Assign(captain.Session, token, Science, wait: false);
+        var captainRefused = await Move(captain.Session, token, Scientist, wait: false);
         Assert.That(captainRefused.Success, Is.False);
-        Assert.That(captainRefused.Message, Is.EqualTo(Text("merits-assign-fail")));
+        Assert.That(captainRefused.Message, Is.EqualTo(Text("merits-move-fail")));
         await Server.WaitAssertion(() => Assert.That(Merits.GetAuthorityData(captain.Session), Is.Null));
 
         // Written back.
         await WriteJob(card, Passenger, HeadOfPersonnel);
         Assert.That(await IsAuthority(hop), Is.True);
 
-        // An assigner is told that assigning went and came back with the rest.
-        var took = SLoc.GetString("merits-demote-notice", ("job", hopJob), ("assigner", "true"));
-        var gave = SLoc.GetString("merits-demote-restored", ("job", hopJob), ("assigner", "true"));
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(took, Does.Contain("or assign departments."));
-            Assert.That(gave, Does.Contain("and assign departments again."));
-            Assert.That(NoticesOf(ServerSession!).Where(text => text == took || text == gave), Is.EqualTo(new[] { took, gave }));
-        }
-        await Server.WaitAssertion(() => Assert.That(Merits.GetAuthorityData(ServerSession!)?.CanAssign, Is.True));
-
-        var again = await Assign(ServerSession!, token, Science);
+        var again = await Move(ServerSession!, token, Scientist);
         Assert.That(again.Success, Is.True, again.Message);
         Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Science));
         Assert.That((await View(ServerSession!, token)).Status, Is.EqualTo(MeritViewStatus.Ok));
         Assert.That((await Issue(hop, engineer.Mind)).Success, Is.True);
     }
 
+    #endregion
+
+    #region Crew ledger
+
     [Test]
-    [Description("A card written to a head's job moves its owner into that department and makes nobody a head: authority comes from the job a character joined as.")]
-    public async Task AssignedHeadJobGrantsNoAuthority()
+    [Description("A job change with the crew ledger: the crew manifest and the service record show the new job, the ID card is not touched, a history line is written, and the head of the new department can change the person's points at once.")]
+    public async Task JobChangeMovesManifestAndRecordAndLeavesTheCard()
     {
         await OpenIssuing();
-        await OverrideCVar(Side.Server, MeritCVars.AuditMinMinutes, 0);
-        await PlayerAs(Captain);
+        await ListenForNotices();
+        var hop = await PlayerAs(HeadOfPersonnel);
         var engineer = await MakeCrew(StationEngineer);
+        var chief = await MakeCrew(ChiefEngineer);
         var cmo = await MakeCrew(ChiefMedicalOfficer);
-        var doctor = await MakeCrew(MedicalDoctor);
+        var card = await Card(engineer.Mind);
+        var token = await Token(engineer.Mind);
 
-        await WriteJob(await Card(engineer.Mind), StationEngineer, ChiefMedicalOfficer);
+        var hopName = string.Empty;
+        await Server.WaitPost(() => hopName = SEntMan.GetComponent<MindComponent>(hop).CharacterName);
+
+        // The card as it is before.
+        var title = string.Empty;
+        var cardName = string.Empty;
+        string cardJob = null;
+        var icon = string.Empty;
+        List<string> access = null;
+        await Server.WaitAssertion(() =>
+        {
+            var id = SEntMan.GetComponent<IdCardComponent>(card);
+            title = id.LocalizedJobTitle;
+            cardJob = id.JobPrototype?.Id;
+            icon = id.JobIcon.Id;
+            cardName = SEntMan.GetComponent<MetaDataComponent>(card).EntityName;
+            access = SEntMan.GetComponent<AccessComponent>(card).Tags.Select(tag => tag.Id).OrderBy(tag => tag).ToList();
+            Assert.That(RecordJob(card), Is.Not.Null.And.Not.EqualTo(MedicalDoctor), "The card needs a station record naming another job.");
+        });
+
+        // A round twenty minutes old with the rule for new arrivals in force, so that a wait after the
+        // move would show.
+        await OverrideCVar(Side.Server, MeritCVars.MinRoundMinutes, 10);
+        await AgeRound(TimeSpan.FromMinutes(20));
+
+        var moved = await Move(ServerSession!, token, MedicalDoctor, wait: false, reason: "Needed in the medical bay");
+        var doctorText = await JobText(MedicalDoctor);
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Medical));
-            Assert.That(await IsAuthority(engineer.Mind), Is.False);
+            Assert.That(moved.Success, Is.True, moved.Message);
+            Assert.That(moved.Message, Is.EqualTo(SLoc.GetString("merits-move-ok",
+                ("name", "Crew Member 1"),
+                ("job", doctorText),
+                ("left", 9),
+                ("overturns", 1))));
 
+            // The service record.
+            Assert.That(await JobOf(engineer.Mind), Is.EqualTo(MedicalDoctor));
+            Assert.That(await DepartmentsOf(engineer.Mind), Is.EqualTo(new[] { Medical }));
+            Assert.That(await RosterLine(chief.Session, engineer.Mind), Is.Null);
             var line = await RosterLine(cmo.Session, engineer.Mind);
-            Assert.That(line, Is.Not.Null, "To the real head they are a member of the department.");
-            Assert.That(line!.JobId, Is.EqualTo(StationEngineer));
+            Assert.That(line?.JobId, Is.EqualTo(MedicalDoctor));
+            Assert.That(line?.MovedFrom, Is.EqualTo(StationEngineer));
+            Assert.That(await Moves(), Is.EqualTo(1));
         }
 
         await Server.WaitAssertion(() =>
         {
-            Assert.That(Merits.GetAuthorityData(engineer.Session), Is.Null);
+            using (Assert.EnterMultipleScope())
+            {
+                // The crew manifest.
+                var storage = SEntMan.GetComponent<StationRecordKeyStorageComponent>(card);
+                Assert.That(_records.TryGetRecord<GeneralStationRecord>(storage.Key!.Value, out var record), Is.True);
+                Assert.That(record!.JobPrototype, Is.EqualTo(MedicalDoctor));
+                Assert.That(record.JobTitle, Is.EqualTo(doctorText));
+                Assert.That(record.JobIcon, Is.EqualTo(SProtoMan.Index<JobPrototype>(MedicalDoctor).Icon.Id));
 
-            // An audit of Medical is recorded for the head who joined as one, and for nobody else.
-            var receivers = Merits.AuditReceivers(Medical, null);
-            Assert.That(receivers.Select(receiver => receiver.Mind), Is.EqualTo(new[] { cmo.Mind }));
+                // The ID card: title, icon, job, name and access as they were.
+                var id = SEntMan.GetComponent<IdCardComponent>(card);
+                Assert.That(id.LocalizedJobTitle, Is.EqualTo(title));
+                Assert.That(id.JobPrototype?.Id, Is.EqualTo(cardJob));
+                Assert.That(id.JobIcon.Id, Is.EqualTo(icon));
+                Assert.That(SEntMan.GetComponent<MetaDataComponent>(card).EntityName, Is.EqualTo(cardName));
+                Assert.That(SEntMan.GetComponent<AccessComponent>(card).Tags.Select(tag => tag.Id).OrderBy(tag => tag).ToList(),
+                    Is.EqualTo(access));
+
+                // The mind's own job is the one the character joined with.
+                Assert.That(SEntMan.System<SharedJobSystem>().MindTryGetJobId(engineer.Mind, out var mindJob), Is.True);
+                Assert.That(mindJob?.Id, Is.EqualTo(StationEngineer));
+            }
         });
 
-        var (success, message) = await Issue(engineer.Mind, doctor.Mind);
+        // The history line, in the person's own record.
+        var rows = await MoveRows(engineer.User);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(rows, Has.Count.EqualTo(1));
+            Assert.That(rows[0].JobFrom, Is.EqualTo(StationEngineer));
+            Assert.That(rows[0].JobTo, Is.EqualTo(MedicalDoctor));
+            Assert.That(rows[0].Department, Is.EqualTo(Medical));
+            Assert.That(rows[0].AuthorUserId, Is.EqualTo(PlayerUser.UserId));
+            Assert.That(rows[0].AuthorName, Is.EqualTo(hopName));
+            Assert.That(rows[0].AuthorJob, Is.EqualTo(HeadOfPersonnel));
+            Assert.That(rows[0].Reason, Is.EqualTo("Needed in the medical bay"));
+            Assert.That(rows[0].Amount, Is.Zero);
+            Assert.That(rows[0].Status, Is.EqualTo((int) StandingChangeStatus.Applied));
+            Assert.That(rows[0].Antag, Is.False);
+            Assert.That(rows[0].AuthorAntag, Is.False);
+        }
+
+        // The new head changes their points at once and opens the record; the old one does neither.
+        var (success, message) = await Issue(cmo.Mind, engineer.Mind);
+        Assert.That(success, Is.True, message);
+        Assert.That((await View(cmo.Session, token)).Status, Is.EqualTo(MeritViewStatus.Ok));
+
+        (success, message) = await Issue(chief.Mind, engineer.Mind);
         Assert.That(success, Is.False);
-        Assert.That(message, Is.EqualTo(Text("merits-issue-fail-authority")));
+        Assert.That(message, Is.EqualTo(Text("merits-issue-fail-scope")));
 
-        AssertNoView(await View(engineer.Session, await Token(doctor.Mind)));
-
-        var assigned = await Assign(engineer.Session, await Token(doctor.Mind), Engineering, wait: false);
-        Assert.That(assigned.Success, Is.False);
-        Assert.That(assigned.Message, Is.EqualTo(Text("merits-assign-fail")));
-    }
-
-    private static void AssertNoView(MeritViewResultEvent answer)
-    {
-        Assert.That(answer.Status, Is.EqualTo(MeritViewStatus.Refused));
-        Assert.That(answer.Data, Is.Null);
+        // And the station ranks as before.
+        (success, message) = await Issue(hop, engineer.Mind);
+        Assert.That(success, Is.True, message);
+        Assert.That(await PointRows(engineer.User), Is.EqualTo(new[] { (Medical, 1), (Medical, 1) }));
     }
 
     [Test]
-    [Description("The Assign control belongs to the Head of Personnel, the Captain and the station AI, and to nobody else. The server decides.")]
-    public async Task AppAssignNeedsAnAssigner()
+    [Description("The Captain, the station AI and the Head of Personnel pick a department and then a job. Nobody without a rank moves anyone, and a dead officer does not either. The server decides.")]
+    public async Task StationRanksPickAnyDepartment()
     {
         await OpenIssuing();
-        await PlayerAs(ChiefEngineer);
+        await PlayerAs(ChiefMedicalOfficer);
         var passenger = await MakeCrew(Passenger);
         var deadHop = await MakeCrew(HeadOfPersonnel);
         var hop = await MakeCrew(HeadOfPersonnel);
@@ -1132,148 +1295,363 @@ public sealed class MeritAssignTest : MeritGameTest
 
         foreach (var (session, what) in new[]
                  {
-                     (ServerSession!, "a department head"), (passenger.Session, "a passenger"),
+                     (ServerSession!, "the head of another department"), (passenger.Session, "a passenger"),
                      (deadHop.Session, "a dead Head of Personnel"), (engineer.Session, "the person themselves"),
                  })
         {
-            var refused = await Assign(session, token, Medical, wait: false);
+            var refused = await Move(session, token, MedicalDoctor, wait: false);
             Assert.That(refused.Success, Is.False, what);
-            Assert.That(refused.Message, Is.EqualTo(Text("merits-assign-fail")), what);
+            Assert.That(refused.Message, Is.EqualTo(Text("merits-move-fail")), what);
         }
 
-        Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Engineering));
+        Assert.That(await JobOf(engineer.Mind), Is.EqualTo(StationEngineer));
         Assert.That(await Moves(), Is.Zero);
 
-        var expected = Engineering;
-        foreach (var (session, department) in new[] { (hop.Session, Medical), (captain.Session, Science), (ai.Session, Cargo) })
+        foreach (var (session, job, department) in new[]
+                 {
+                     (hop.Session, MedicalDoctor, Medical), (captain.Session, Scientist, Science),
+                     (ai.Session, CargoTechnician, Cargo), (hop.Session, Janitor, Service),
+                     (captain.Session, SecurityOfficer, Security),
+                 })
         {
-            var answer = await Assign(session, token, department, wait: false);
+            var answer = await Move(session, token, job);
             Assert.That(answer.Success, Is.True, answer.Message);
-            Assert.That(answer.Message, Is.EqualTo(SLoc.GetString("merits-assign-ok",
-                ("name", "Crew Member 6"),
-                ("department", DepartmentText(department)))));
-
-            expected = department;
-            Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(expected));
+            Assert.That(await JobOf(engineer.Mind), Is.EqualTo(job));
+            Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(department));
         }
 
-        Assert.That(await Moves(), Is.EqualTo(3));
+        Assert.That(await Moves(), Is.EqualTo(5));
 
         await Server.WaitAssertion(() =>
         {
-            Assert.That(Merits.GetAuthorityData(hop.Session)?.CanAssign, Is.True);
-            Assert.That(Merits.GetAuthorityData(captain.Session)?.CanAssign, Is.True);
-            Assert.That(Merits.GetAuthorityData(ai.Session)?.CanAssign, Is.True);
-            Assert.That(Merits.GetAuthorityData(ServerSession!)?.CanAssign, Is.False, "A department head records entries and assigns nobody.");
-            Assert.That(Merits.GetAuthorityData(passenger.Session), Is.Null);
-            Assert.That(Merits.GetAuthorityData(deadHop.Session)?.CanAssign, Is.Not.True);
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(Merits.GetAuthorityData(hop.Session)?.MovesLeft, Is.EqualTo(8));
+                Assert.That(Merits.GetAuthorityData(captain.Session)?.MovesLeft, Is.EqualTo(8));
+                Assert.That(Merits.GetAuthorityData(ai.Session)?.MovesLeft, Is.EqualTo(9));
+                Assert.That(Merits.GetAuthorityData(ServerSession!)?.MovesLeft, Is.EqualTo(10));
+                Assert.That(Merits.GetAuthorityData(passenger.Session), Is.Null);
+            }
         });
     }
 
     [Test]
-    [Description("Assign refuses heads, the assigner's own account, and every department that is not one of the tracked seven. What the client typed is never logged.")]
-    public async Task AppAssignRefusesHeadsSelfAndBadDepartments()
+    [Description("A department head picks a job inside their own department for a member of their own department, and nothing else. Warden, Atmospheric Technician, Chemist and Salvage Specialist may be given without the points, and the roster marks them.")]
+    public async Task HeadMovesOnlyInsideTheirOwnDepartment()
+    {
+        await OpenIssuing();
+        var chief = await PlayerAs(ChiefEngineer);
+        var engineer = await MakeCrew(StationEngineer);
+        var doctor = await MakeCrew(MedicalDoctor);
+        var hop = await MakeCrew(HeadOfPersonnel);
+        var token = await Token(engineer.Mind);
+
+        var line = await RosterLine(ServerSession!, engineer.Mind);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(line, Is.Not.Null);
+            Assert.That(line!.Movable, Is.True);
+            Assert.That(line.MoveCostsOverturn, Is.False);
+            Assert.That(line.JobsShort, Is.EquivalentTo(new[] { Warden, AtmosphericTechnician, Chemist, "SalvageSpecialist" }),
+                "The four senior jobs are marked for someone without the points.");
+            Assert.That(await RosterLine(ServerSession!, doctor.Mind), Is.Null);
+        }
+
+        // Another department's job, a command job, a job that does not exist.
+        foreach (var job in new[] { MedicalDoctor, Chemist, ChiefEngineer, Captain, "NoSuchJob" })
+        {
+            var refused = await Move(ServerSession!, token, job);
+            Assert.That(refused.Success, Is.False, job);
+            Assert.That(refused.Message, Is.EqualTo(Text("merits-move-fail-job")), job);
+        }
+
+        // Someone of another department.
+        var other = await Move(ServerSession!, await Token(doctor.Mind), StationEngineer);
+        Assert.That(other.Success, Is.False);
+        Assert.That(other.Message, Is.EqualTo(Text("merits-move-fail")));
+
+        // A senior job of their own department, without the points.
+        Assert.That(await Standing(engineer.User, Engineering), Is.Zero);
+        var moved = await Move(ServerSession!, token, AtmosphericTechnician);
+        Assert.That(moved.Success, Is.True, moved.Message);
+        Assert.That(await JobOf(engineer.Mind), Is.EqualTo(AtmosphericTechnician));
+
+        // With the points the mark goes.
+        await SetPoints(engineer.User, Engineering, 100);
+        Assert.That((await RosterLine(ServerSession!, engineer.Mind))?.JobsShort, Does.Not.Contain(AtmosphericTechnician));
+
+        // And back.
+        var back = await Move(ServerSession!, token, StationEngineer);
+        Assert.That(back.Success, Is.True, back.Message);
+        Assert.That((await RosterLine(ServerSession!, engineer.Mind))?.MovedFrom, Is.Null);
+
+        // Moved out of the department by the Head of Personnel, the head cannot pull them back in.
+        var away = await Move(hop.Session, token, MedicalDoctor, wait: false);
+        Assert.That(away.Success, Is.True, away.Message);
+        var pull = await Move(ServerSession!, token, StationEngineer);
+        Assert.That(pull.Success, Is.False);
+        Assert.That(pull.Message, Is.EqualTo(Text("merits-move-fail")));
+        Assert.That(await JobOf(engineer.Mind), Is.EqualTo(MedicalDoctor));
+
+        // The Head of Personnel gives the senior jobs of every department the same way.
+        foreach (var job in new[] { Warden, Chemist, "SalvageSpecialist" })
+        {
+            var senior = await Move(hop.Session, token, job);
+            Assert.That(senior.Success, Is.True, $"{job}: {senior.Message}");
+        }
+
+        Assert.That(await IsAuthority(chief), Is.True);
+    }
+
+    [Test]
+    [Description("A command job is never given, the station AI and cyborgs are never moved and nobody is made one, and what the client typed is never logged. A job change needs a reason and is refused for one's own account.")]
+    public async Task CommandJobsAndSyntheticsAreNeverMoved()
     {
         await OpenIssuing();
 
-        // The test client joined as an engineer and is now, as a second character, the Head of Personnel.
+        // The test client joined as an engineer and is now, as a second character, the Captain.
         var earlier = await PlayerAs(StationEngineer);
         await Server.WaitAssertion(() =>
         {
-            var boss = MakeSecondCharacter(PlayerUser, "The Boss", HeadOfPersonnel);
+            var boss = MakeSecondCharacter(PlayerUser, "The Boss", Captain);
             Assert.That(ServerSession!.GetMind(), Is.EqualTo(boss));
-            Assert.That(Merits.TryGetReceiver(earlier, out var account, out _), Is.True);
-            Assert.That(account, Is.EqualTo(PlayerUser));
         });
         await RunTicksSync(2);
 
-        var chief = await MakeCrew(ChiefEngineer);
-        var engineer = await MakeCrew(StationEngineer);
-        var logged = Merits.RecentLog.Count;
-
-        // Proof that this assigner may assign at all.
-        var ok = await Assign(ServerSession!, await Token(engineer.Mind), Medical, wait: false);
-        Assert.That(ok.Success, Is.True, ok.Message);
-
-        var head = await Assign(ServerSession!, await Token(chief.Mind), Medical);
-        Assert.That(head.Success, Is.False);
-        Assert.That(head.Message, Is.EqualTo(Text("merits-assign-fail-head")));
-
-        var self = await Assign(ServerSession!, await Token(earlier), Medical);
-        Assert.That(self.Success, Is.False);
-        Assert.That(self.Message, Is.EqualTo(Text("merits-assign-fail")));
-
-        var unknownToken = await Assign(ServerSession!, 987654, Medical);
-        Assert.That(unknownToken.Success, Is.False);
-        Assert.That(unknownToken.Message, Is.EqualTo(Text("merits-assign-fail")));
-
-        var huge = new string('x', 10000);
-        foreach (var department in new[] { "Command", string.Empty, "NoSuchDepartment", "engineering", " Engineering", "Silicon", huge })
-        {
-            var answer = await Assign(ServerSession!, await Token(engineer.Mind), department);
-            Assert.That(answer.Success, Is.False, department);
-            Assert.That(answer.Message, Is.EqualTo(Text("merits-assign-fail")), department);
-            Assert.That(answer.Message, Does.Not.Contain("xxxx"));
-        }
-
-        var same = await Assign(ServerSession!, await Token(engineer.Mind), Medical);
-        Assert.That(same.Success, Is.False);
-        Assert.That(same.Message, Is.EqualTo(Text("merits-assign-fail-same")));
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Medical));
-            Assert.That(await DepartmentOf(chief.Mind), Is.EqualTo(Engineering));
-            Assert.That(await DepartmentOf(earlier), Is.EqualTo(Engineering));
-            Assert.That(await Moves(), Is.EqualTo(1));
-
-            var lines = Merits.RecentLog.Skip(logged).Select(line => line.Text).ToList();
-            Assert.That(lines, Has.Count.EqualTo(1), "A refused request writes no log line.");
-            Assert.That(string.Concat(lines), Does.Not.Contain("xxxx").And.Not.Contain("NoSuchDepartment").And.Not.Contain("Command"));
-        }
-    }
-
-    [Test]
-    [Description("Assign with no department sends the person back to the department they joined in.")]
-    public async Task AppAssignBackRestores()
-    {
-        await OpenIssuing();
-        await PlayerAs(HeadOfPersonnel);
+        var ai = await MakeRealAi();
+        var borg = await MakeCrew(Borg);
         var engineer = await MakeCrew(StationEngineer);
         var token = await Token(engineer.Mind);
 
-        var nowhere = await Assign(ServerSession!, token, null, wait: false);
-        Assert.That(nowhere.Success, Is.False);
-        Assert.That(nowhere.Message, Is.EqualTo(Text("merits-assign-fail-same")));
-
-        var moved = await Assign(ServerSession!, token, Science);
-        Assert.That(moved.Success, Is.True, moved.Message);
-        Assert.That((await RosterLine(ServerSession!, engineer.Mind))?.MovedFrom, Is.EqualTo(Engineering));
-
-        var back = await Assign(ServerSession!, token, null);
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(back.Success, Is.True, back.Message);
-            Assert.That(back.Message, Is.EqualTo(SLoc.GetString("merits-assign-ok",
-                ("name", "Crew Member 1"),
-                ("department", DepartmentText(Engineering)))));
-            Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Engineering));
-
-            var line = await RosterLine(ServerSession!, engineer.Mind);
-            Assert.That(line?.Department, Is.EqualTo(Engineering));
-            Assert.That(line?.MovedFrom, Is.Null);
-            Assert.That(await Moves(), Is.EqualTo(2));
+            var aiLine = await RosterLine(ServerSession!, ai.Mind);
+            Assert.That(aiLine, Is.Not.Null, "The Captain changes the station AI's points.");
+            Assert.That(aiLine!.Movable, Is.False);
+            var borgLine = await RosterLine(ServerSession!, borg.Mind);
+            Assert.That(borgLine, Is.Not.Null);
+            Assert.That(borgLine!.Movable, Is.False);
+            Assert.That((await RosterLine(ServerSession!, engineer.Mind))?.Movable, Is.True);
         }
 
-        // Naming the home department does the same as naming none.
-        Assert.That((await Assign(ServerSession!, token, Medical)).Success, Is.True);
-        Assert.That((await Assign(ServerSession!, token, Engineering)).Success, Is.True);
-        Assert.That((await RosterLine(ServerSession!, engineer.Mind))?.MovedFrom, Is.Null);
+        foreach (var synthetic in new[] { ai.Mind, borg.Mind })
+        {
+            var refused = await Move(ServerSession!, await Token(synthetic), StationEngineer);
+            Assert.That(refused.Success, Is.False);
+            Assert.That(refused.Message, Is.EqualTo(Text("merits-move-fail-synthetic")));
+        }
+
+        var logged = Merits.RecentLog.Count;
+        var huge = new string('x', 10000);
+        foreach (var job in new[]
+                 {
+                     Captain, HeadOfPersonnel, HeadOfSecurity, ChiefEngineer, ChiefMedicalOfficer, ResearchDirector,
+                     Quartermaster, StationAi, Borg, Passenger, string.Empty, "NoSuchJob", "medicaldoctor", " MedicalDoctor", huge,
+                 })
+        {
+            var answer = await Move(ServerSession!, token, job);
+            Assert.That(answer.Success, Is.False, job);
+            Assert.That(answer.Message, Is.EqualTo(Text("merits-move-fail-job")), job);
+            Assert.That(answer.Message, Does.Not.Contain("xxxx"));
+        }
+
+        var self = await Move(ServerSession!, await Token(earlier), MedicalDoctor);
+        Assert.That(self.Success, Is.False);
+        Assert.That(self.Message, Is.EqualTo(Text("merits-move-fail")));
+
+        var unknownToken = await Move(ServerSession!, 987654, MedicalDoctor);
+        Assert.That(unknownToken.Success, Is.False);
+        Assert.That(unknownToken.Message, Is.EqualTo(Text("merits-move-fail")));
+
+        var same = await Move(ServerSession!, token, StationEngineer);
+        Assert.That(same.Success, Is.False);
+        Assert.That(same.Message, Is.EqualTo(Text("merits-move-fail-same")));
+
+        var noReason = await Move(ServerSession!, token, MedicalDoctor, reason: "  x ");
+        Assert.That(noReason.Success, Is.False);
+        Assert.That(noReason.Message, Is.EqualTo(SLoc.GetString("merits-issue-fail-reason", ("min", MeritMath.MinReasonLength))));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(await JobOf(engineer.Mind), Is.EqualTo(StationEngineer));
+            Assert.That(await JobOf(ai.Mind), Is.EqualTo(StationAi));
+            Assert.That(await JobOf(borg.Mind), Is.EqualTo(Borg));
+            Assert.That(await Moves(), Is.Zero);
+
+            var lines = Merits.RecentLog.Skip(logged).Select(line => line.Text).ToList();
+            Assert.That(string.Concat(lines), Does.Not.Contain("xxxx").And.Not.Contain("NoSuchJob"));
+        }
+
+        await Server.WaitAssertion(() =>
+        {
+            // The jobs offered: no command job, no synthetic, in any department.
+            var rules = SProtoMan.Index(MeritMath.Rules);
+            var offered = rules.Assignable.SelectMany(department => MeritMath.JobsOffered(rules, SProtoMan, department)).ToList();
+            Assert.That(offered, Is.Not.Empty);
+            Assert.That(offered.Where(job => rules.IsRankJob(job)), Is.Empty);
+            Assert.That(offered.Where(job => SProtoMan.Index(job).JobEntity != null), Is.Empty);
+            Assert.That(offered.Select(job => job.Id), Does.Contain(Warden).And.Contain(Chemist).And.Contain(AtmosphericTechnician).And.Contain("SalvageSpecialist"));
+            Assert.That(MeritMath.JobsOffered(rules, SProtoMan, Command), Is.Empty);
+            Assert.That(MeritMath.JobsOffered(rules, SProtoMan, Silicon), Is.Empty);
+        });
     }
 
     [Test]
-    [Description("One assign request per two seconds, per player.")]
-    public async Task AssignRateLimit()
+    [Description("Moving a head out of their job ends their powers until they are moved back, and costs the mover one overturn: the Head of Personnel can do it once, the Captain three times, a department head never. The Head of Personnel cannot move the Captain.")]
+    public async Task MovingARankHolderCostsAnOverturn()
+    {
+        await OpenIssuing();
+        await ListenForNotices();
+        await PlayerAs(HeadOfPersonnel);
+        var chief = await MakeCrew(ChiefEngineer);
+        var cmo = await MakeCrew(ChiefMedicalOfficer);
+        var captain = await MakeCrew(Captain);
+        var engineer = await MakeCrew(StationEngineer);
+        var chiefToken = await Token(chief.Mind);
+        var chiefJob = await JobText(ChiefEngineer);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That((await RosterLine(ServerSession!, chief.Mind))?.MoveCostsOverturn, Is.True);
+            Assert.That((await RosterLine(ServerSession!, engineer.Mind))?.MoveCostsOverturn, Is.False);
+            Assert.That(await RosterLine(ServerSession!, captain.Mind), Is.Null, "The Head of Personnel does not reach the Captain.");
+        }
+
+        var top = await Move(ServerSession!, await Token(captain.Mind), Janitor, wait: false);
+        Assert.That(top.Success, Is.False);
+        Assert.That(top.Message, Is.EqualTo(Text("merits-move-fail")));
+
+        // A department head cannot move a rank holder: none is within their reach.
+        var byHead = await Move(cmo.Session, chiefToken, Chemist, wait: false);
+        Assert.That(byHead.Success, Is.False);
+        Assert.That(byHead.Message, Is.EqualTo(Text("merits-move-fail")));
+
+        var moved = await Move(ServerSession!, chiefToken, StationEngineer);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(moved.Success, Is.True, moved.Message);
+            Assert.That(moved.Message, Is.EqualTo(SLoc.GetString("merits-move-ok-overturn",
+                ("name", "Crew Member 1"),
+                ("job", await JobText(StationEngineer)),
+                ("left", 9),
+                ("overturns", 0))));
+            Assert.That(await IsAuthority(chief.Mind), Is.False);
+            Assert.That(await JobOf(chief.Mind), Is.EqualTo(StationEngineer));
+            Assert.That(NoticesOf(chief.Session).Last(), Is.EqualTo(SLoc.GetString("merits-demote-notice", ("job", chiefJob))));
+            Assert.That(Merits.AlertsThisRound, Has.Count.EqualTo(1));
+            Assert.That(Merits.AlertsThisRound[0], Does.Contain("lost the rank").And.Contain(ServerSession!.Name));
+        }
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Merits.GetAuthorityData(chief.Session), Is.Null);
+            Assert.That(Merits.GetAuthorityData(ServerSession!)?.OverturnsLeft, Is.Zero);
+        });
+
+        var (success, message) = await Issue(chief.Mind, engineer.Mind);
+        Assert.That(success, Is.False);
+        Assert.That(message, Is.EqualTo(Text("merits-issue-fail-authority")));
+
+        // The single overturn is gone: a second head stays.
+        var second = await Move(ServerSession!, await Token(cmo.Mind), Chemist);
+        Assert.That(second.Success, Is.False);
+        Assert.That(second.Message, Is.EqualTo(SLoc.GetString("merits-move-fail-overturn", ("limit", 1))));
+        Assert.That(await IsAuthority(cmo.Mind), Is.True);
+
+        // Someone who was moved already holds no rank: moving them on costs nothing.
+        var onward = await Move(ServerSession!, chiefToken, AtmosphericTechnician);
+        Assert.That(onward.Success, Is.True, onward.Message);
+
+        // Moved back: the rank is restored. That is a move like any other and gives no overturn back.
+        var back = await Move(ServerSession!, chiefToken, ChiefEngineer);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(back.Success, Is.True, back.Message);
+            Assert.That(await IsAuthority(chief.Mind), Is.True);
+            Assert.That(NoticesOf(chief.Session).Last(), Is.EqualTo(SLoc.GetString("merits-demote-restored", ("job", chiefJob))));
+            Assert.That(Merits.AlertsThisRound, Has.Some.Contain("is restored"));
+            Assert.That(await Moves(), Is.EqualTo(3));
+        }
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Merits.GetAuthorityData(ServerSession!)?.OverturnsLeft, Is.Zero);
+            Assert.That(Merits.GetAuthorityData(ServerSession!)?.MovesLeft, Is.EqualTo(7));
+        });
+        Assert.That((await Issue(chief.Mind, engineer.Mind)).Success, Is.True);
+
+        // The Captain has three.
+        var byCaptain = await Move(captain.Session, await Token(cmo.Mind), Chemist, wait: false);
+        Assert.That(byCaptain.Success, Is.True, byCaptain.Message);
+        Assert.That(await IsAuthority(cmo.Mind), Is.False);
+        await Server.WaitAssertion(() => Assert.That(Merits.GetAuthorityData(captain.Session)?.OverturnsLeft, Is.EqualTo(2)));
+
+        // The job-change lines are part of the moved person's history.
+        Assert.That((await MoveRows(chief.User)).Select(row => (row.JobFrom, row.JobTo)),
+            Is.EqualTo(new[]
+            {
+                (AtmosphericTechnician, ChiefEngineer),
+                (StationEngineer, AtmosphericTechnician),
+                (ChiefEngineer, StationEngineer),
+            }));
+    }
+
+    [Test]
+    [Description("One seat makes at most moves_per_round job changes in a round (10 as shipped). The count belongs to the seat; another seat has its own.")]
+    public async Task MovesPerRoundAreCapped()
+    {
+        await OpenIssuing();
+        Assert.That(MeritCVars.MovesPerRound.DefaultValue, Is.EqualTo(10));
+        await OverrideCVar(Side.Server, MeritCVars.MovesPerRound, 2);
+
+        await PlayerAs(HeadOfPersonnel);
+        var captain = await MakeCrew(Captain);
+        var engineer = await MakeCrew(StationEngineer);
+        var token = await Token(engineer.Mind);
+        var logged = Merits.RecentLog.Count;
+
+        Assert.That((await Move(ServerSession!, token, MedicalDoctor, wait: false)).Success, Is.True);
+        Assert.That((await Move(ServerSession!, token, Scientist)).Success, Is.True);
+
+        var third = await Move(ServerSession!, token, CargoTechnician);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(third.Success, Is.False);
+            Assert.That(third.Message, Is.EqualTo(SLoc.GetString("merits-move-fail-limit", ("limit", 2))));
+            Assert.That(await JobOf(engineer.Mind), Is.EqualTo(Scientist));
+            Assert.That(await Moves(), Is.EqualTo(2));
+            Assert.That(Merits.RecentLog.Skip(logged).Select(line => line.Text), Has.Some.Contain("was refused"),
+                "A refusal for the limit is written to the admin log.");
+        }
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Merits.GetAuthorityData(ServerSession!)?.MovesLeft, Is.Zero);
+            Assert.That(Merits.GetAuthorityData(captain.Session)?.MovesLeft, Is.EqualTo(2));
+
+            var report = Merits.GetLimitsReport(PlayerUser);
+            Assert.That(report, Is.Not.Null);
+            Assert.That(report!.MoveLimit, Is.EqualTo(2));
+            Assert.That(report.MovesLeft, Is.Zero);
+        });
+
+        // Not the way back either: it is a move.
+        var back = await Move(ServerSession!, token, StationEngineer);
+        Assert.That(back.Success, Is.False);
+
+        // Another seat has its own count.
+        var other = await Move(captain.Session, token, CargoTechnician, wait: false);
+        Assert.That(other.Success, Is.True, other.Message);
+
+        // Raised during the round, the seat moves again.
+        await OverrideCVar(Side.Server, MeritCVars.MovesPerRound, 3);
+        Assert.That((await Move(ServerSession!, token, StationEngineer)).Success, Is.True);
+        Assert.That(await Moves(), Is.EqualTo(4));
+    }
+
+    [Test]
+    [Description("One job change request per two seconds, per player.")]
+    public async Task MoveRateLimit()
     {
         await OpenIssuing();
         await PlayerAs(HeadOfPersonnel);
@@ -1281,28 +1659,28 @@ public sealed class MeritAssignTest : MeritGameTest
         var engineer = await MakeCrew(StationEngineer);
         var token = await Token(engineer.Mind);
 
-        var first = await Assign(ServerSession!, token, Medical, wait: false);
+        var first = await Move(ServerSession!, token, MedicalDoctor, wait: false);
         Assert.That(first.Success, Is.True, first.Message);
 
-        var second = await Assign(ServerSession!, token, Science, wait: false);
+        var second = await Move(ServerSession!, token, Scientist, wait: false);
         Assert.That(second.Success, Is.False);
-        Assert.That(second.Message, Is.EqualTo(Text("merits-assign-fail-busy")));
-        Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Medical));
+        Assert.That(second.Message, Is.EqualTo(Text("merits-move-fail-busy")));
+        Assert.That(await JobOf(engineer.Mind), Is.EqualTo(MedicalDoctor));
 
         // The limit is per player.
-        var other = await Assign(captain.Session, token, Cargo, wait: false);
+        var other = await Move(captain.Session, token, CargoTechnician, wait: false);
         Assert.That(other.Success, Is.True, other.Message);
 
         // After the two seconds the first player is heard again.
-        var third = await Assign(ServerSession!, token, Science);
+        var third = await Move(ServerSession!, token, Scientist);
         Assert.That(third.Success, Is.True, third.Message);
-        Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Science));
+        Assert.That(await JobOf(engineer.Mind), Is.EqualTo(Scientist));
         Assert.That(await Moves(), Is.EqualTo(3));
     }
 
     [Test]
-    [Description("Someone who has disconnected can be assigned; their entries from then on go to the new department.")]
-    public async Task AssignWorksForADisconnectedTarget()
+    [Description("Someone who has disconnected can be moved; their points from then on go to the new department.")]
+    public async Task MoveWorksForADisconnectedTarget()
     {
         await OpenIssuing();
         var hop = await PlayerAs(HeadOfPersonnel);
@@ -1312,72 +1690,26 @@ public sealed class MeritAssignTest : MeritGameTest
         await Server.RemoveDummySession(engineer.Session);
         await RunTicksSync(5);
 
-        var answer = await Assign(ServerSession!, token, Medical, wait: false);
+        var answer = await Move(ServerSession!, token, MedicalDoctor, wait: false);
         Assert.That(answer.Success, Is.True, answer.Message);
         Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Medical));
 
         var (success, message) = await Issue(hop, engineer.Mind, count: 2);
         Assert.That(success, Is.True, message);
 
-        var row = (await Rows(engineer.User)).Single();
-        Assert.That((row.Department, row.Amount), Is.EqualTo((Medical, 2)));
+        Assert.That(await PointRows(engineer.User), Is.EqualTo(new[] { (Medical, 2) }));
+        Assert.That(await MoveRows(engineer.User), Has.Count.EqualTo(1));
     }
 
     [Test]
-    [Description("As shipped there is no wait after a move: the head of the department someone was just moved into records for them at once, whether the move was made at the console or with the Assign control.")]
-    public async Task HeadRecordsForNewlyMovedAtOnce()
-    {
-        await OpenIssuing();
-
-        var hop = await PlayerAs(HeadOfPersonnel);
-        var engineer = await MakeCrew(StationEngineer);
-        var second = await MakeCrew(StationEngineer);
-        var cmo = await MakeCrew(ChiefMedicalOfficer);
-
-        // A round twenty minutes old with the ten minute rule for new arrivals in force, so that a wait
-        // after the move would show.
-        await OverrideCVar(Side.Server, MeritCVars.MinRoundMinutes, 10);
-        await AgeRound(TimeSpan.FromMinutes(20));
-
-        // At the console.
-        await WriteJob(await Card(engineer.Mind), StationEngineer, MedicalDoctor);
-        Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Medical));
-
-        var (success, message) = await Issue(cmo.Mind, engineer.Mind);
-        Assert.That(success, Is.True, message);
-
-        // With the Assign control.
-        var moved = await Assign(ServerSession!, await Token(second.Mind), Medical, wait: false);
-        Assert.That(moved.Success, Is.True, moved.Message);
-
-        (success, message) = await Issue(cmo.Mind, second.Mind, demerit: true);
-        Assert.That(success, Is.True, message);
-
-        // The head may open the record at once as well.
-        Assert.That((await View(cmo.Session, await Token(second.Mind))).Status, Is.EqualTo(MeritViewStatus.Ok));
-
-        // And the station-wide authorities as before.
-        (success, message) = await Issue(hop, engineer.Mind);
-        Assert.That(success, Is.True, message);
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That((await Rows(engineer.User)).Select(row => (row.Department, row.Amount)),
-                Is.EqualTo(new[] { (Medical, 1), (Medical, 1) }));
-            Assert.That((await Rows(second.User)).Select(row => (row.Department, row.Amount)),
-                Is.EqualTo(new[] { (Medical, -1) }));
-        }
-    }
-
-    [Test]
-    [Description("With moved_in_wait on (not the default) a department head waits before recording for someone just moved into the department; the Captain does not, and nobody waits after a restore.")]
+    [Description("With moved_in_wait set (not the default) a department head waits that many minutes before changing the points of someone just moved into the department; the Captain does not, and nobody waits after a move back.")]
     public async Task MovedInWaitForHeads()
     {
         await OpenIssuing();
-        Assert.That(MeritCVars.MovedInWait.DefaultValue, Is.False);
+        Assert.That(MeritCVars.MovedInWait.DefaultValue, Is.Zero);
 
         // The side the owner did not choose.
-        await OverrideCVar(Side.Server, MeritCVars.MovedInWait, true);
+        await OverrideCVar(Side.Server, MeritCVars.MovedInWait, 10);
 
         var captain = await PlayerAs(Captain);
         var engineer = await MakeCrew(StationEngineer);
@@ -1386,8 +1718,7 @@ public sealed class MeritAssignTest : MeritGameTest
         var cmo = await MakeCrew(ChiefMedicalOfficer);
         var card = await Card(engineer.Mind);
 
-        // A round twenty minutes old, with the ten minute wait that also applies to new arrivals.
-        await OverrideCVar(Side.Server, MeritCVars.MinRoundMinutes, 10);
+        // A round twenty minutes old, so that the wait is the one after the move and not the round's age.
         await AgeRound(TimeSpan.FromMinutes(20));
 
         await WriteJob(card, StationEngineer, MedicalDoctor);
@@ -1396,7 +1727,7 @@ public sealed class MeritAssignTest : MeritGameTest
         Assert.That(success, Is.False);
         Assert.That(message, Is.EqualTo(Text("merits-issue-fail-moved")));
 
-        // Station-wide authorities do not wait.
+        // The station ranks do not wait.
         (success, message) = await Issue(captain, engineer.Mind);
         Assert.That(success, Is.True, message);
 
@@ -1409,23 +1740,24 @@ public sealed class MeritAssignTest : MeritGameTest
         (success, message) = await Issue(cmo.Mind, engineer.Mind);
         Assert.That(success, Is.True, message);
 
-        // Sent home: their own head records at once.
+        // Moved back: their own head changes their points at once.
         await WriteJob(card, MedicalDoctor, StationEngineer);
         (success, message) = await Issue(chief.Mind, engineer.Mind);
         Assert.That(success, Is.True, message);
 
-        Assert.That((await Rows(engineer.User)).Select(row => row.Department),
+        Assert.That((await PointRows(engineer.User)).Select(row => row.Department),
             Is.EqualTo(new[] { Engineering, Medical, Medical }));
 
         // Switched off again during the round, as shipped: there is no wait.
-        await OverrideCVar(Side.Server, MeritCVars.MovedInWait, false);
-        await WriteJob(await Card(second.Mind), StationEngineer, MedicalDoctor);
+        await OverrideCVar(Side.Server, MeritCVars.MovedInWait, 0);
+        var moved = await Move(ServerSession!, await Token(second.Mind), MedicalDoctor, wait: false);
+        Assert.That(moved.Success, Is.True, moved.Message);
         (success, message) = await Issue(cmo.Mind, second.Mind);
         Assert.That(success, Is.True, message);
     }
 
     [Test]
-    [Description("A move late in the round does not keep the Captain or the Head of Personnel from recording for the person.")]
+    [Description("A move late in the round does not keep the Captain or the Head of Personnel from changing the person's points.")]
     public async Task MoveNearRoundEndDoesNotBlockStationWide()
     {
         await OpenIssuing();
@@ -1436,15 +1768,13 @@ public sealed class MeritAssignTest : MeritGameTest
         await OverrideCVar(Side.Server, MeritCVars.MinRoundMinutes, 10);
         await AgeRound(TimeSpan.FromMinutes(90));
 
-        var moved = await Assign(ServerSession!, await Token(engineer.Mind), Service, wait: false);
+        var moved = await Move(ServerSession!, await Token(engineer.Mind), Janitor, wait: false);
         Assert.That(moved.Success, Is.True, moved.Message);
 
         var (success, message) = await Issue(hop, engineer.Mind, count: 2);
         Assert.That(success, Is.True, message);
         (success, message) = await Issue(captain.Mind, engineer.Mind);
         Assert.That(success, Is.True, message);
-
-        await Settle();
 
         using (Assert.EnterMultipleScope())
         {
@@ -1454,33 +1784,70 @@ public sealed class MeritAssignTest : MeritGameTest
     }
 
     [Test]
-    [Description("The per-person limit belongs to the giver and the account: moving the person gives no second allowance.")]
+    [Description("The per-employee limit belongs to the seat and the account: moving the person gives no second allowance.")]
     public async Task LimitSurvivesAMove()
+    {
+        await OpenIssuing();
+
+        // The round's pool out of the way: this is about the limit per employee.
+        await OverrideCVar(Side.Server, MeritCVars.StationPoolPlusPerX, 100);
+        await OverrideCVar(Side.Server, MeritCVars.StationPoolMinusPerX, 100);
+
+        var hop = await PlayerAs(HeadOfPersonnel);
+        var engineer = await MakeCrew(StationEngineer);
+
+        var (success, message) = await Issue(hop, engineer.Mind, count: 12);
+        Assert.That(success, Is.True, message);
+
+        var moved = await Move(ServerSession!, await Token(engineer.Mind), MedicalDoctor, wait: false);
+        Assert.That(moved.Success, Is.True, moved.Message);
+
+        (success, message) = await Issue(hop, engineer.Mind);
+        Assert.That(success, Is.False);
+        Assert.That(message, Is.EqualTo(LimitText("merits-issue-fail-employee", 0, true)));
+
+        var line = await RosterLine(ServerSession!, engineer.Mind);
+        Assert.That(line?.PlusLeft, Is.Zero);
+        Assert.That(line?.Departments, Is.EqualTo(new[] { Medical }));
+
+        // Taking is its own count, here as everywhere. Nothing can be taken from an empty counter, so the
+        // new department gets points first.
+        Assert.That(await Grant(engineer.User, Medical, 20), Is.True);
+        (success, message) = await Issue(hop, engineer.Mind, demerit: true, count: 10);
+        Assert.That(success, Is.True, message);
+        Assert.That(await PointRows(engineer.User), Is.EqualTo(new[] { (Medical, -10), (Engineering, 12) }));
+    }
+
+    [Test]
+    [Description("Job-change lines survive the undo for antagonists at round end: they move no points.")]
+    public async Task JobChangeLinesSurviveTheAntagonistUndo()
     {
         await OpenIssuing();
         var hop = await PlayerAs(HeadOfPersonnel);
         var engineer = await MakeCrew(StationEngineer);
 
-        var (success, message) = await Issue(hop, engineer.Mind, count: 3);
-        Assert.That(success, Is.True, message);
+        await MakeAntagonist(engineer.Mind);
 
-        var moved = await Assign(ServerSession!, await Token(engineer.Mind), Medical, wait: false);
+        var moved = await Move(ServerSession!, await Token(engineer.Mind), MedicalDoctor, wait: false);
         Assert.That(moved.Success, Is.True, moved.Message);
-
-        (success, message) = await Issue(hop, engineer.Mind);
-        Assert.That(success, Is.False);
-        Assert.That(message, Is.EqualTo(LimitText(3, 3)));
-
-        var line = await RosterLine(ServerSession!, engineer.Mind);
-        Assert.That(line?.MeritsGiven, Is.EqualTo(3));
-        Assert.That(line?.Department, Is.EqualTo(Medical));
-
-        // Demerits are their own count, here as everywhere.
-        (success, message) = await Issue(hop, engineer.Mind, demerit: true, count: 3);
+        var (success, message) = await Issue(hop, engineer.Mind, count: 2);
         Assert.That(success, Is.True, message);
-        Assert.That((await Rows(engineer.User)).Select(row => (row.Department, row.Amount)),
-            Is.EqualTo(new[] { (Medical, -3), (Engineering, 3) }));
+
+        await EndRound();
+
+        var rows = await Rows(engineer.User);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(rows.Single(row => row.Kind == (int) StandingChangeKind.Award).Status,
+                Is.EqualTo((int) StandingChangeStatus.Undone), "The award an antagonist received was not undone, so this test proves nothing.");
+            Assert.That(rows.Single(row => row.Kind == (int) StandingChangeKind.JobChange).Status,
+                Is.EqualTo((int) StandingChangeStatus.Applied));
+        }
     }
+
+    #endregion
+
+    #region Notices, alerts and what a move counts for
 
     [Test]
     [Description("Who is told of a move: the person, and the heads of the department they left and the one they joined. A console move names nobody.")]
@@ -1497,7 +1864,6 @@ public sealed class MeritAssignTest : MeritGameTest
         var bystander = await MakeCrew(StationEngineer);
 
         var hopName = string.Empty;
-        var hopJob = string.Empty;
         var hopBody = EntityUid.Invalid;
         await Server.WaitPost(() =>
         {
@@ -1505,20 +1871,23 @@ public sealed class MeritAssignTest : MeritGameTest
             mind.CharacterName = "Harriet Personnel";
             hopName = mind.CharacterName;
             hopBody = mind.OwnedEntity!.Value;
-            hopJob = SProtoMan.Index<JobPrototype>(HeadOfPersonnel).LocalizedName;
         });
 
+        var hopJob = await JobText(HeadOfPersonnel);
+        var engineerText = await JobText(StationEngineer);
+        var doctorText = await JobText(MedicalDoctor);
+        var cargoText = await JobText(CargoTechnician);
         Assert.That(hopJob, Is.Not.Empty);
         var logged = MoveLog().Count;
 
         // At the console, by the Head of Personnel's hands.
         await WriteJob(await Card(engineer.Mind), StationEngineer, MedicalDoctor, hopBody);
 
-        var consoleNotice = SLoc.GetString("merits-assign-notice-console", ("department", DepartmentText(Medical)));
-        var headNotice = SLoc.GetString("merits-assign-notice-head",
+        var consoleNotice = SLoc.GetString("merits-move-notice-console", ("job", doctorText), ("department", DepartmentText(Medical)));
+        var headNotice = SLoc.GetString("merits-move-notice-head",
             ("name", "Crew Member 1"),
-            ("old", DepartmentText(Engineering)),
-            ("new", DepartmentText(Medical)),
+            ("old", engineerText),
+            ("new", doctorText),
             ("by", string.Empty));
 
         using (Assert.EnterMultipleScope())
@@ -1526,11 +1895,11 @@ public sealed class MeritAssignTest : MeritGameTest
             Assert.That(NoticesOf(engineer.Session), Is.EqualTo(new[] { consoleNotice }));
             Assert.That(consoleNotice, Does.Not.Contain(hopName).And.Not.Contain(ServerSession!.Name),
                 "A console move must not name whoever used the console.");
-            Assert.That(consoleNotice, Does.Contain("can assign you back"));
+            Assert.That(consoleNotice, Does.Contain("can move you back"));
 
             Assert.That(NoticesOf(chief.Session), Is.EqualTo(new[] { headNotice }));
             Assert.That(NoticesOf(cmo.Session), Is.EqualTo(new[] { headNotice }));
-            Assert.That(headNotice, Does.EndWith($"to {DepartmentText(Medical)}."));
+            Assert.That(headNotice, Does.EndWith($"to {doctorText}."));
             Assert.That(headNotice, Does.Not.Contain(hopName));
 
             Assert.That(NoticesOf(quartermaster.Session), Is.Empty, "A head of neither department was told.");
@@ -1541,44 +1910,53 @@ public sealed class MeritAssignTest : MeritGameTest
             Assert.That(lines, Has.Count.EqualTo(1));
             Assert.That(lines[0].Impact, Is.EqualTo(LogImpact.Medium));
             Assert.That(lines[0].Text, Does.Contain("ID card console").And.Contain(ServerSession!.Name));
-            Assert.That(lines[0].Text, Does.Contain("from Engineering to Medical"));
+            Assert.That(lines[0].Text, Does.Contain($"from {StationEngineer} to {MedicalDoctor}"));
+
+            // The history line names the console and no person; the account is kept for the admins.
+            var row = (await MoveRows(engineer.User)).Single();
+            Assert.That(row.AuthorName, Is.EqualTo(Text("merits-move-author-console")));
+            Assert.That(row.AuthorJob, Is.Null);
+            Assert.That(row.AuthorUserId, Is.EqualTo(PlayerUser.UserId));
         }
 
-        // With the Assign control: the assigner is named.
+        // With the crew ledger: the mover is named.
         Notices.Clear();
         logged = MoveLog().Count;
 
-        var answer = await Assign(ServerSession!, await Token(engineer.Mind), Cargo, wait: false);
+        var answer = await Move(ServerSession!, await Token(engineer.Mind), CargoTechnician, wait: false, reason: "Cargo is short of hands");
         Assert.That(answer.Success, Is.True, answer.Message);
 
-        var appNotice = SLoc.GetString("merits-assign-notice-app",
-            ("job", hopJob),
+        var appNotice = SLoc.GetString("merits-move-notice-app",
+            ("by", hopJob),
             ("name", hopName),
-            ("department", DepartmentText(Cargo)));
-        var namedNotice = SLoc.GetString("merits-assign-notice-head",
+            ("job", cargoText),
+            ("department", DepartmentText(Cargo)),
+            ("reason", "Cargo is short of hands"));
+        var namedNotice = SLoc.GetString("merits-move-notice-head",
             ("name", "Crew Member 1"),
-            ("old", DepartmentText(Medical)),
-            ("new", DepartmentText(Cargo)),
-            ("by", SLoc.GetString("merits-assign-by", ("job", hopJob), ("name", hopName))));
+            ("old", doctorText),
+            ("new", cargoText),
+            ("by", SLoc.GetString("merits-move-by", ("job", hopJob), ("name", hopName))));
 
         using (Assert.EnterMultipleScope())
         {
             Assert.That(NoticesOf(engineer.Session), Is.EqualTo(new[] { appNotice }));
-            Assert.That(appNotice, Does.StartWith($"{hopJob} {hopName} assigned you to {DepartmentText(Cargo)}."));
+            Assert.That(appNotice, Does.StartWith($"{hopJob} {hopName} moved you to {cargoText}"));
+            Assert.That(appNotice, Does.Contain("Your ID card is unchanged").And.Contain("Cargo is short of hands"));
 
             Assert.That(NoticesOf(cmo.Session), Is.EqualTo(new[] { namedNotice }));
             Assert.That(NoticesOf(quartermaster.Session), Is.EqualTo(new[] { namedNotice }));
-            Assert.That(namedNotice, Does.EndWith($"to {DepartmentText(Cargo)} by {hopJob} {hopName}."));
+            Assert.That(namedNotice, Does.EndWith($"to {cargoText} by {hopJob} {hopName}."));
 
             Assert.That(NoticesOf(chief.Session), Is.Empty, "The head of a department that is no part of this move was told.");
             Assert.That(NoticesOf(bystander.Session), Is.Empty);
-            Assert.That(NoticesOf(ServerSession!), Is.Empty, "The assigner has the answer in the window.");
+            Assert.That(NoticesOf(ServerSession!), Is.Empty, "The mover has the answer in the window.");
 
             var lines = MoveLog().Skip(logged).ToList();
             Assert.That(lines, Has.Count.EqualTo(1));
             Assert.That(lines[0].Impact, Is.EqualTo(LogImpact.Medium));
-            Assert.That(lines[0].Text, Does.Contain(hopName).And.Contain("from Medical to Cargo"));
-            Assert.That(lines[0].Text, Does.Contain("move 2 of this person"));
+            Assert.That(lines[0].Text, Does.Contain(hopName).And.Contain($"from {MedicalDoctor} to {CargoTechnician}"));
+            Assert.That(lines[0].Text, Does.Contain("move 2 of this person").And.Contain("Cargo is short of hands"));
         }
     }
 
@@ -1612,10 +1990,10 @@ public sealed class MeritAssignTest : MeritGameTest
         // At the console, by the hands of the head of the department the earlier character leaves.
         await WriteJob(card, StationEngineer, MedicalDoctor, chiefBody);
 
-        var headNotice = SLoc.GetString("merits-assign-notice-head",
+        var headNotice = SLoc.GetString("merits-move-notice-head",
             ("name", name),
-            ("old", DepartmentText(Engineering)),
-            ("new", DepartmentText(Medical)),
+            ("old", await JobText(StationEngineer)),
+            ("new", await JobText(MedicalDoctor)),
             ("by", string.Empty));
 
         using (Assert.EnterMultipleScope())
@@ -1628,9 +2006,9 @@ public sealed class MeritAssignTest : MeritGameTest
                 "A head who used the console must be told of the move like any other head.");
         }
 
-        // With the Assign control: the same.
+        // With the crew ledger: the same.
         Notices.Clear();
-        var answer = await Assign(ServerSession!, token, Cargo, wait: false);
+        var answer = await Move(ServerSession!, token, CargoTechnician, wait: false);
         Assert.That(answer.Success, Is.True, answer.Message);
 
         using (Assert.EnterMultipleScope())
@@ -1655,11 +2033,11 @@ public sealed class MeritAssignTest : MeritGameTest
         var card = await Card(engineer.Mind);
         var token = await Token(engineer.Mind);
 
-        Assert.That((await Assign(ServerSession!, token, Medical, wait: false)).Success, Is.True);
+        Assert.That((await Move(ServerSession!, token, MedicalDoctor, wait: false)).Success, Is.True);
         Assert.That(Merits.AlertsThisRound, Is.Empty);
 
-        // The assigner's second move of the round.
-        Assert.That((await Assign(ServerSession!, await Token(doctor.Mind), Science)).Success, Is.True);
+        // The mover's second move of the round.
+        Assert.That((await Move(ServerSession!, await Token(doctor.Mind), Scientist)).Success, Is.True);
         Assert.That(Merits.AlertsThisRound, Has.Count.EqualTo(1));
         Assert.That(Merits.AlertsThisRound[0], Does.Contain(ServerSession!.Name).And.Contain("2 times"));
 
@@ -1674,7 +2052,7 @@ public sealed class MeritAssignTest : MeritGameTest
 
         // Neither alert comes twice.
         await WriteJob(card, StationEngineer, MedicalDoctor);
-        Assert.That((await Assign(ServerSession!, token, Cargo)).Success, Is.True);
+        Assert.That((await Move(ServerSession!, token, CargoTechnician)).Success, Is.True);
         Assert.That(Merits.AlertsThisRound, Has.Count.EqualTo(2));
         Assert.That(await Moves(), Is.EqualTo(6));
     }
@@ -1699,7 +2077,7 @@ public sealed class MeritAssignTest : MeritGameTest
             var counts = Merits.CountLivingCrewByDepartment();
             Assert.That(counts.GetValueOrDefault(Engineering), Is.EqualTo(4));
             Assert.That(counts.GetValueOrDefault(Medical), Is.Zero);
-            Assert.That(Merits.DepartmentsOf(engineers[0].User).Select(d => d.Id), Is.EquivalentTo(new[] { Engineering }));
+            Assert.That(Merits.DepartmentsOfAccount(engineers[0].User).Select(d => d.Id), Is.EquivalentTo(new[] { Engineering }));
         });
 
         foreach (var engineer in engineers)
@@ -1714,15 +2092,15 @@ public sealed class MeritAssignTest : MeritGameTest
             Assert.That(counts.GetValueOrDefault(Medical), Is.EqualTo(3));
 
             // Neither the department they came from nor the one they work in may be audited by them.
-            Assert.That(Merits.DepartmentsOf(engineers[0].User).Select(d => d.Id),
+            Assert.That(Merits.DepartmentsOfAccount(engineers[0].User).Select(d => d.Id),
                 Is.EquivalentTo(new[] { Engineering, Medical }));
-            Assert.That(Merits.DepartmentsOf(stays.User).Select(d => d.Id), Is.EquivalentTo(new[] { Engineering }));
+            Assert.That(Merits.DepartmentsOfAccount(stays.User).Select(d => d.Id), Is.EquivalentTo(new[] { Engineering }));
         });
     }
 
     [Test]
-    [Description("An assignment belongs to one character and one round.")]
-    public async Task AssignmentIsPerMind()
+    [Description("A job change belongs to one character and one round.")]
+    public async Task JobChangeIsPerMind()
     {
         await OpenIssuing();
         await PlayerAs(Captain);
@@ -1740,7 +2118,7 @@ public sealed class MeritAssignTest : MeritGameTest
             Assert.That(await DepartmentOf(second), Is.EqualTo(Engineering), "The player's next character inherited the move.");
             Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Medical));
             Assert.That((await RosterLine(ServerSession!, second))?.MovedFrom, Is.Null);
-            Assert.That((await RosterLine(ServerSession!, engineer.Mind))?.MovedFrom, Is.EqualTo(Engineering));
+            Assert.That((await RosterLine(ServerSession!, engineer.Mind))?.MovedFrom, Is.EqualTo(StationEngineer));
         }
 
         await Server.WaitPost(() => Ticker.RestartRound());
@@ -1766,5 +2144,14 @@ public sealed class MeritAssignTest : MeritGameTest
             Assert.That(await Moves(), Is.Zero);
             Assert.That(Merits.AlertsThisRound, Is.Empty);
         }
+
+        await Server.WaitAssertion(() =>
+        {
+            var data = Merits.GetAuthorityData(ServerSession!);
+            Assert.That(data, Is.Not.Null);
+            Assert.That(data!.MovesLeft, Is.EqualTo(10), "The moves of the last round were carried over.");
+        });
     }
+
+    #endregion
 }

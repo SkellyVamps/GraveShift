@@ -9,25 +9,26 @@ using Robust.Shared.Network;
 namespace Content.Goobstation.Server._GraveShift.Merits;
 
 /// <summary>
-/// What one giver has recorded in the running round, for <c>merits_stats</c>.
+/// What one author has given and taken in the running round, for <c>merits_stats</c>.
 /// </summary>
-public readonly record struct MeritGiverStats(string Player, string Job, int Merits, int Demerits, int People);
+public readonly record struct MeritGiverStats(string Player, string Job, int Given, int Taken, int People);
 
 /// <summary>
 /// The running round in numbers, for <c>merits_stats</c>. From memory only.
 /// </summary>
 public sealed record MeritRoundStats(
     int Entries,
-    int Merits,
-    int Demerits,
+    int Given,
+    int Taken,
     int Givers,
+    int Overturns,
     int Moves,
     int Views,
     int Viewers,
     List<MeritGiverStats> TopGivers);
 
-// What admins get instead of the removed limits: alerts, the admin log, and the numbers of the running round.
-// Nothing in this file refuses anything.
+// What admins are told: alerts, the admin log, and the numbers of the running round. Nothing in this file
+// refuses anything.
 public sealed partial class MeritSystem
 {
     private const int RecentLogLength = 200;
@@ -76,6 +77,14 @@ public sealed partial class MeritSystem
         if (!_alerted.Add((key, a, b)))
             return;
 
+        AlertAlways(text);
+    }
+
+    /// <summary>
+    /// Tells the admins something every time: a line in the admin log and an admin alert in chat.
+    /// </summary>
+    private void AlertAlways(string text)
+    {
         text = "Service record: " + text;
         _alerts.Add(text);
         AdminLog(LogImpact.Medium, text);
@@ -83,60 +92,54 @@ public sealed partial class MeritSystem
     }
 
     /// <summary>
-    /// The points of one kind a connected giver has recorded for one account inside the watch window, this
-    /// round included: ordinary awards that are not voided. Audit verdicts never count.
+    /// The alerts a change can raise, checked once it is stored.
     /// </summary>
-    private int PairWindowPoints(NetUserId giver, NetUserId receiver, bool demerit, int windowDays)
+    private void CheckChangeAlerts(MeritRank rank, NetUserId author, NetUserId receiver)
     {
-        var since = DateTime.UtcNow - TimeSpan.FromDays(windowDays);
-        var points = 0;
-        foreach (var row in _manager.GetGivenRecent(giver))
+        // A seat that has used most of a pool.
+        var percent = _cfg.GetCVar(MeritCVars.WatchPoolPercent);
+        if (percent > 0)
         {
-            if (row.ReceiverUserId != receiver.UserId
-                || row.Kind != (int) MeritEntryKind.Award
-                || row.Status == (int) MeritEntryStatus.Voided
-                || row.IssuedAt < since
-                || (demerit ? row.Amount >= 0 : row.Amount <= 0))
-                continue;
+            var limit = PoolLimit(rank);
+            var used = _poolUsed.GetValueOrDefault(rank.Seat);
 
-            points += Math.Abs(row.Amount);
-        }
-
-        return points;
-    }
-
-    /// <summary>
-    /// The alerts an entry can raise, checked once it is stored.
-    /// </summary>
-    private void CheckIssueAlerts(NetUserId giver, NetUserId receiver, bool demerit, int windowDays)
-    {
-        if (!demerit)
-        {
-            var pairWatch = _cfg.GetCVar(MeritCVars.WatchPairMerits);
-            var pairPoints = PairWindowPoints(giver, receiver, false, windowDays);
-            if (pairWatch > 0 && pairPoints >= pairWatch)
+            if (limit.Plus > 0 && used.Plus * 100 >= limit.Plus * percent)
             {
-                Alert("pair", giver, receiver,
-                    $"{PlayerName(giver)} has given {PlayerName(receiver)} {pairPoints} merit points in {windowDays} days.");
+                Alert("pool-plus", author, default,
+                    $"{PlayerName(author)} ({rank.Seat}) has given {used.Plus} of the {limit.Plus} points of this round's pool.");
             }
 
-            var receiverWatch = _cfg.GetCVar(MeritCVars.WatchReceiverMerits);
-            var received = _receivedThisRound.GetValueOrDefault(receiver).Merits;
-            if (receiverWatch > 0 && received >= receiverWatch)
+            if (limit.Minus > 0 && used.Minus * 100 >= limit.Minus * percent)
             {
-                Alert("received", receiver, default,
-                    $"{PlayerName(receiver)} has received {received} merit points this round.");
+                Alert("pool-minus", author, default,
+                    $"{PlayerName(author)} ({rank.Seat}) has taken {used.Minus} of the {limit.Minus} points of this round's pool.");
             }
-
-            return;
         }
 
-        var demeritWatch = _cfg.GetCVar(MeritCVars.WatchRoundDemerits);
-        var demerits = _givenThisRound.TryGetValue(giver, out var by) ? by.Demerits : 0;
-        if (demeritWatch > 0 && demerits >= demeritWatch)
+        // A pair that has reached the limit on one author and one player.
+        var pairLimit = PairLimit();
+        var pair = PairUsed(author, receiver);
+        var hours = _cfg.GetCVar(MeritCVars.PairHours);
+
+        if (pairLimit.Plus > 0 && pair.Plus >= pairLimit.Plus)
         {
-            Alert("demerits", giver, default,
-                $"{PlayerName(giver)} has recorded {demerits} demerit points this round.");
+            Alert("pair-plus", author, receiver,
+                $"{PlayerName(author)} has given {PlayerName(receiver)} {pair.Plus} points in {hours} hours, the most allowed.");
+        }
+
+        if (pairLimit.Minus > 0 && pair.Minus >= pairLimit.Minus)
+        {
+            Alert("pair-minus", author, receiver,
+                $"{PlayerName(author)} has taken {pair.Minus} points from {PlayerName(receiver)} in {hours} hours, the most allowed.");
+        }
+
+        // An account that has gained a lot in one round, from everyone together. Nothing is refused.
+        var watch = _cfg.GetCVar(MeritCVars.WatchReceiverRound);
+        var gained = _gainedThisRound.GetValueOrDefault(receiver);
+        if (watch > 0 && gained >= watch)
+        {
+            Alert("gained", receiver, default,
+                $"{PlayerName(receiver)} has gained {gained} standing points this round.");
         }
     }
 
@@ -146,24 +149,25 @@ public sealed partial class MeritSystem
     public MeritRoundStats GetRoundStats()
     {
         var top = _givenThisRound
-            .Where(pair => pair.Value.Merits > 0 || pair.Value.Demerits > 0)
-            .OrderByDescending(pair => pair.Value.Merits + pair.Value.Demerits)
+            .Where(pair => pair.Value.Used.Plus > 0 || pair.Value.Used.Minus > 0)
+            .OrderByDescending(pair => pair.Value.Used.Plus + pair.Value.Used.Minus)
             .Take(TopGiversShown)
             .Select(pair => new MeritGiverStats(
                 PlayerName(pair.Key),
                 pair.Value.Job != null && ProtoMan.TryIndex<JobPrototype>(pair.Value.Job, out var job)
                     ? job.LocalizedName
                     : pair.Value.Job ?? string.Empty,
-                pair.Value.Merits,
-                pair.Value.Demerits,
+                pair.Value.Used.Plus,
+                pair.Value.Used.Minus,
                 pair.Value.Receivers.Count))
             .ToList();
 
         return new MeritRoundStats(
-            _roundEntries.Count(row => row.Kind == (int) MeritEntryKind.Award),
-            _givenThisRound.Values.Sum(by => by.Merits),
-            _givenThisRound.Values.Sum(by => by.Demerits),
-            _givenThisRound.Values.Count(by => by.Merits > 0 || by.Demerits > 0),
+            _roundRows.Count,
+            _givenThisRound.Values.Sum(by => by.Used.Plus),
+            _givenThisRound.Values.Sum(by => by.Used.Minus),
+            _givenThisRound.Values.Count(by => by.Used.Plus > 0 || by.Used.Minus > 0),
+            _overturnsUsed.Values.Sum(),
             _movesThisRound,
             _viewsThisRound.Values.Sum(),
             _viewsThisRound.Count,

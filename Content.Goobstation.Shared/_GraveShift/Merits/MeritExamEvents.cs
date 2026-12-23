@@ -9,11 +9,14 @@ namespace Content.Goobstation.Shared._GraveShift.Merits;
 /// </summary>
 /// <param name="Required">Whether a passed exam is part of qualifying for the command jobs.</param>
 /// <param name="Passed">Whether the player has passed.</param>
+/// <param name="Offered">
+/// Whether the player may sit the exam: they have the points for at least one job that needs it.
+/// </param>
 /// <param name="RetrySeconds">Seconds until the next attempt is possible after a fail. 0 when there is no wait.</param>
 /// <param name="Questions">How many questions one attempt has.</param>
 /// <param name="PassMark">Right answers needed to pass.</param>
 [Serializable, NetSerializable]
-public sealed record MeritExamData(bool Required, bool Passed, int RetrySeconds, int Questions, int PassMark);
+public sealed record MeritExamData(bool Required, bool Passed, bool Offered, int RetrySeconds, int Questions, int PassMark);
 
 /// <summary>
 /// One question of an attempt. <see cref="Order"/> holds the four answer numbers (1 to 4) in the order they

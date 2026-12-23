@@ -1,10 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
+using Content.Client._GraveShift.Lobby;
 using Content.Client.Players.PlayTimeTracking;
 using Content.Goobstation.Shared._GraveShift.Merits;
 using Content.Shared.GameTicking;
 using Content.Shared.Roles;
+using Content.Shared.StatusIcon;
 using Robust.Client;
+using Robust.Client.GameObjects;
+using Robust.Client.Graphics;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -14,8 +19,8 @@ namespace Content.Goobstation.Client._GraveShift.Merits;
 
 /// <summary>
 /// Holds the player's own service record as the server last sent it, sends the player's requests, and
-/// answers the job list's question whether a job is locked by standing. For an authority it also holds the
-/// one crew record they have open.
+/// answers the job list's question whether a job is locked by standing points. For a rank holder it also
+/// holds the one crew record they have open.
 /// </summary>
 public sealed partial class MeritClientSystem : EntitySystem
 {
@@ -23,8 +28,18 @@ public sealed partial class MeritClientSystem : EntitySystem
     [Dependency] private IBaseClient _client = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+
+    public static readonly ProtoId<JobIconPrototype> CentralCommandIcon = "JobIconNanotrasen";
+    public static readonly ProtoId<JobIconPrototype> AdminIcon = "JobIconAdmin";
+    public static readonly ProtoId<JobIconPrototype> UnknownIcon = "JobIconUnknown";
 
     private MeritRecordWindow? _window;
+
+    /// <summary>
+    /// The small crew ledger window the right-click option opens. Null when it never was.
+    /// </summary>
+    private MeritRecordWindow? _fieldWindow;
 
     /// <summary>
     /// The record as the server last sent it. Null until the first state arrives.
@@ -37,9 +52,14 @@ public sealed partial class MeritClientSystem : EntitySystem
     public event Action? StateUpdated;
 
     /// <summary>
-    /// Raised with the server's answer to a request to record an entry.
+    /// Raised with the server's answer to a request to change someone's points.
     /// </summary>
-    public event Action<bool, string>? IssueResult;
+    public event Action<bool, string>? ChangeResult;
+
+    /// <summary>
+    /// Raised with the server's answer to a request to overturn a decision.
+    /// </summary>
+    public event Action<bool, string>? OverturnResult;
 
     /// <summary>
     /// Raised with the questions of the player's open command exam attempt.
@@ -55,12 +75,6 @@ public sealed partial class MeritClientSystem : EntitySystem
     /// The real time at which a failed exam may be tried again. Null when there is no wait.
     /// </summary>
     public TimeSpan? ExamRetryAt { get; private set; }
-
-    /// <summary>
-    /// The real time from which an inspector may commend or reprimand. Null when the player conducts no
-    /// audit or there is no wait.
-    /// </summary>
-    public TimeSpan? AuditVerdictAt { get; private set; }
 
     /// <summary>
     /// How long the client waits before it asks again after the server answered that it is busy. A little
@@ -96,9 +110,15 @@ public sealed partial class MeritClientSystem : EntitySystem
     public event Action<int, MeritViewStatus>? ViewAnswered;
 
     /// <summary>
-    /// Raised with the server's answer to a request to assign a crew member to a department.
+    /// Raised with the server's answer to a request to move a crew member to another job.
     /// </summary>
-    public event Action<bool, string>? AssignResult;
+    public event Action<bool, string>? JobChangeResult;
+
+    /// <summary>
+    /// The PDA the player's requests as a rank holder name: the one the server says was issued to them.
+    /// The server answers only while the player has that PDA open. Null for a rank without a PDA.
+    /// </summary>
+    public NetEntity? Ledger => State?.Authority?.Pda;
 
     /// <summary>
     /// The real time at which the open record is asked for again after a busy answer.
@@ -113,14 +133,16 @@ public sealed partial class MeritClientSystem : EntitySystem
         UpdatesOutsidePrediction = true;
 
         SubscribeNetworkEvent<MeritStateEvent>(OnState);
-        SubscribeNetworkEvent<MeritIssueResultEvent>(OnIssueResult);
+        SubscribeNetworkEvent<MeritChangeResultEvent>(ev => ChangeResult?.Invoke(ev.Success, ev.Message));
+        SubscribeNetworkEvent<MeritOverturnResultEvent>(ev => OverturnResult?.Invoke(ev.Success, ev.Message));
         SubscribeNetworkEvent<MeritOpenWindowEvent>(OnOpenWindow);
         SubscribeNetworkEvent<MeritExamQuestionsEvent>(OnExamQuestions);
         SubscribeNetworkEvent<MeritExamResultEvent>(OnExamResult);
         SubscribeNetworkEvent<MeritViewResultEvent>(OnViewResult);
-        SubscribeNetworkEvent<MeritAssignResultEvent>(OnAssignResult);
+        SubscribeNetworkEvent<MeritJobChangeResultEvent>(ev => JobChangeResult?.Invoke(ev.Success, ev.Message));
         SubscribeNetworkEvent<RoundRestartCleanupEvent>(_ => ClearView());
         SubscribeLocalEvent<MeritJobLockQueryEvent>(OnJobLockQuery);
+        SubscribeLocalEvent<JobTabCountersEvent>(OnJobTabCounters);
 
         Subs.CVar(_cfg, MeritCVars.Gate, _ => _jobRequirements.NotifyUpdated());
         Subs.CVar(_cfg, MeritCVars.Enabled, _ => _jobRequirements.NotifyUpdated());
@@ -139,9 +161,10 @@ public sealed partial class MeritClientSystem : EntitySystem
 
         _window?.Close();
         _window = null;
+        _fieldWindow?.Close();
+        _fieldWindow = null;
         State = null;
         ExamRetryAt = null;
-        AuditVerdictAt = null;
         ViewToken = null;
         Viewed = null;
         ViewStatus = null;
@@ -158,15 +181,19 @@ public sealed partial class MeritClientSystem : EntitySystem
         _viewRetryAt = null;
 
         if (ViewToken is { } token && Connected)
-            RaiseNetworkEvent(new MeritViewRequestEvent(token));
+            RaiseNetworkEvent(new MeritViewRequestEvent(token, Ledger));
     }
 
     private void OnRunLevelChanged(object? sender, RunLevelChangedEventArgs args)
     {
         if (args.NewLevel == ClientRunLevel.InGame)
+        {
             RequestState();
-        else
-            ClearView();
+            return;
+        }
+
+        ClearView();
+        _fieldWindow?.Close();
     }
 
     private bool Connected => _client.RunLevel is ClientRunLevel.InGame or ClientRunLevel.Connected;
@@ -181,13 +208,23 @@ public sealed partial class MeritClientSystem : EntitySystem
     }
 
     /// <summary>
-    /// Asks the server to record an entry worth <paramref name="count"/> points for the crew member behind a
-    /// roster token.
+    /// Asks the server to change the points of the crew member behind a roster token in one department by
+    /// a signed amount. The answer arrives as <see cref="ChangeResult"/>.
     /// </summary>
-    public void Issue(int token, bool demerit, string reasonId, string? note, int count = 1)
+    public void Change(int token, string department, int amount, string reason)
     {
         if (Connected)
-            RaiseNetworkEvent(new MeritIssueRequestEvent(token, demerit, reasonId, note, count));
+            RaiseNetworkEvent(new MeritChangeRequestEvent(token, department, amount, reason, Ledger));
+    }
+
+    /// <summary>
+    /// Asks the server to overturn the decision behind a handle. The answer arrives as
+    /// <see cref="OverturnResult"/>.
+    /// </summary>
+    public void Overturn(int handle, string reason, bool investigated)
+    {
+        if (Connected)
+            RaiseNetworkEvent(new MeritOverturnRequestEvent(handle, reason, investigated, Ledger));
     }
 
     /// <summary>
@@ -209,7 +246,7 @@ public sealed partial class MeritClientSystem : EntitySystem
         }
 
         _viewRetryAt = null;
-        RaiseNetworkEvent(new MeritViewRequestEvent(token));
+        RaiseNetworkEvent(new MeritViewRequestEvent(token, Ledger));
 
         if (changed)
             ViewUpdated?.Invoke();
@@ -232,13 +269,64 @@ public sealed partial class MeritClientSystem : EntitySystem
     }
 
     /// <summary>
-    /// Asks the server to assign the crew member behind a roster token to a department for the rest of the
-    /// round; a null department sends them back to their own. The answer arrives as <see cref="AssignResult"/>.
+    /// Asks the server to move the crew member behind a roster token to another job in the service record
+    /// for the rest of the round. The answer arrives as <see cref="JobChangeResult"/>.
     /// </summary>
-    public void Assign(int token, string? department)
+    public void ChangeJob(int token, string job, string reason)
     {
         if (Connected)
-            RaiseNetworkEvent(new MeritAssignRequestEvent(token, department));
+            RaiseNetworkEvent(new MeritJobChangeRequestEvent(token, job, reason, Ledger));
+    }
+
+    /// <summary>
+    /// The departments the player may pick a job from for a crew member: their own for a department head,
+    /// else every department people can be moved to.
+    /// </summary>
+    public List<string> MoveDepartments()
+    {
+        var departments = new List<string>();
+        if (State?.Authority is not { } authority || !ProtoMan.TryIndex(MeritMath.Rules, out var rules))
+            return departments;
+
+        foreach (var department in rules.Assignable)
+        {
+            if (authority.Rank != MeritRankKind.Head || authority.Department == department.Id)
+                departments.Add(department.Id);
+        }
+
+        return departments;
+    }
+
+    /// <summary>
+    /// The jobs of a department the player may give a crew member: every job offered there but the one
+    /// the person holds already.
+    /// </summary>
+    public List<string> MoveJobs(MeritRosterEntry entry, string department)
+    {
+        var jobs = new List<string>();
+        if (!ProtoMan.TryIndex(MeritMath.Rules, out var rules))
+            return jobs;
+
+        foreach (var job in MeritMath.JobsOffered(rules, ProtoMan, department))
+        {
+            if (job.Id != entry.JobId)
+                jobs.Add(job.Id);
+        }
+
+        return jobs;
+    }
+
+    /// <summary>
+    /// Whether the player may put a crew member back into the job they joined as although no department
+    /// offers it: the ranks above the department heads may, and only the Captain and the station AI put
+    /// anyone back into one of their own two jobs.
+    /// </summary>
+    public bool MayMoveBack(MeritRosterEntry entry)
+    {
+        return entry.MovedFrom is { } home
+               && State?.Authority is { } authority
+               && authority.Rank != MeritRankKind.Head
+               && (authority.Rank == MeritRankKind.Top || !IsTopJob(home));
     }
 
     /// <summary>
@@ -259,13 +347,21 @@ public sealed partial class MeritClientSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether a job is one of the authorities of the service record (a department head, or a job that
-    /// records for anyone). The server never moves such a person to another department.
+    /// Whether a job comes with a rank of the service record (a department head, the Head of Personnel,
+    /// the Captain, the station AI).
     /// </summary>
     public bool IsAuthorityJob(string jobId)
     {
-        return ProtoMan.TryIndex(MeritMath.Rules, out var rules)
-               && (rules.Heads.ContainsKey(jobId) || rules.StationWide.Contains(jobId));
+        return ProtoMan.TryIndex(MeritMath.Rules, out var rules) && rules.IsRankJob(jobId);
+    }
+
+    /// <summary>
+    /// Whether a job holds the highest rank (the Captain, the station AI): overturning its decision asks
+    /// for the confirmation that the matter was investigated.
+    /// </summary>
+    public bool IsTopJob(string? jobId)
+    {
+        return jobId != null && ProtoMan.TryIndex(MeritMath.Rules, out var rules) && rules.Top.Contains(jobId);
     }
 
     /// <summary>
@@ -284,27 +380,6 @@ public sealed partial class MeritClientSystem : EntitySystem
     {
         if (Connected)
             RaiseNetworkEvent(new MeritExamSubmitEvent(chosen));
-    }
-
-    /// <summary>
-    /// Sends the verdict of the audit the player is conducting. The answer arrives as <see cref="IssueResult"/>.
-    /// </summary>
-    public void AuditVerdict(MeritAuditVerdict verdict)
-    {
-        if (Connected)
-            RaiseNetworkEvent(new MeritAuditVerdictRequestEvent(verdict));
-    }
-
-    /// <summary>
-    /// Whole minutes left until an inspector may commend or reprimand, rounded up. 0 when there is no wait.
-    /// </summary>
-    public int AuditWaitMinutes()
-    {
-        if (AuditVerdictAt is not { } at)
-            return 0;
-
-        var left = at - _timing.RealTime;
-        return left <= TimeSpan.Zero ? 0 : (int) Math.Ceiling(left.TotalMinutes);
     }
 
     /// <summary>
@@ -335,22 +410,42 @@ public sealed partial class MeritClientSystem : EntitySystem
             return;
         }
 
-        _window ??= new MeritRecordWindow();
+        // A new window each time: a closed one has let go of everything it held.
+        _window = new MeritRecordWindow();
         _window.OpenCentered();
     }
 
     private void OnState(MeritStateEvent ev)
     {
+        var locksChanged = LocksDiffer(State, ev);
         State = ev;
         ExamRetryAt = ev.Exam.RetrySeconds > 0
             ? _timing.RealTime + TimeSpan.FromSeconds(ev.Exam.RetrySeconds)
             : null;
-        AuditVerdictAt = ev.Audit is { SecondsUntilVerdict: > 0 } audit
-            ? _timing.RealTime + TimeSpan.FromSeconds(audit.SecondsUntilVerdict)
-            : null;
         SyncView();
         StateUpdated?.Invoke();
-        _jobRequirements.NotifyUpdated();
+
+        // The lobby rebuilds its whole job list on this, and the server sends a state for many reasons that
+        // have nothing to do with which jobs are locked.
+        if (locksChanged)
+            _jobRequirements.NotifyUpdated();
+    }
+
+    /// <summary>
+    /// Whether two states can lock different jobs: the points, the exam, or what the round decided.
+    /// </summary>
+    private static bool LocksDiffer(MeritStateEvent? before, MeritStateEvent after)
+    {
+        if (before == null)
+            return true;
+
+        return before.RoundDecided != after.RoundDecided
+               || before.Loaded != after.Loaded
+               || before.Exam.Required != after.Exam.Required
+               || before.Exam.Passed != after.Exam.Passed
+               || !before.OpenJobs.SequenceEqual(after.OpenJobs)
+               || before.Standing.Count != after.Standing.Count
+               || before.Standing.Any(pair => !after.Standing.TryGetValue(pair.Key, out var value) || value != pair.Value);
     }
 
     /// <summary>
@@ -362,7 +457,7 @@ public sealed partial class MeritClientSystem : EntitySystem
         if (ViewToken is not { } token)
             return;
 
-        // The person left the roster (moved out of reach, gone, round over) or the player is no authority
+        // The person left the roster (moved out of reach, gone, round over) or the player holds no rank
         // any more: the record that was open is forgotten at once.
         if (RosterEntry(token) is not { } entry)
         {
@@ -370,12 +465,26 @@ public sealed partial class MeritClientSystem : EntitySystem
             return;
         }
 
-        // The giver's own new entry, or a move: fetch it again.
-        if (Viewed is { } viewed
-            && (viewed.Department != entry.Department
-                || viewed.MeritsGiven != entry.MeritsGiven
-                || viewed.DemeritsGiven != entry.DemeritsGiven))
+        // A change of their points, the viewer's own or someone else's, or a move: fetch it again.
+        if (Viewed is { } viewed && Differs(viewed, entry))
             ViewRecord(token);
+    }
+
+    private static bool Differs(MeritViewData viewed, MeritRosterEntry entry)
+    {
+        if (viewed.PlusLeft != entry.PlusLeft
+            || viewed.MinusLeft != entry.MinusLeft
+            || viewed.MovedFrom != entry.MovedFrom
+            || !viewed.Changeable.SequenceEqual(entry.Departments))
+            return true;
+
+        foreach (var (department, points) in entry.Points)
+        {
+            if (viewed.Standing.GetValueOrDefault(department) != points)
+                return true;
+        }
+
+        return false;
     }
 
     private void OnViewResult(MeritViewResultEvent ev)
@@ -407,16 +516,6 @@ public sealed partial class MeritClientSystem : EntitySystem
         ViewUpdated?.Invoke();
     }
 
-    private void OnAssignResult(MeritAssignResultEvent ev)
-    {
-        AssignResult?.Invoke(ev.Success, ev.Message);
-    }
-
-    private void OnIssueResult(MeritIssueResultEvent ev)
-    {
-        IssueResult?.Invoke(ev.Success, ev.Message);
-    }
-
     private void OnExamQuestions(MeritExamQuestionsEvent ev)
     {
         ExamQuestions?.Invoke(ev.Questions);
@@ -429,8 +528,117 @@ public sealed partial class MeritClientSystem : EntitySystem
 
     private void OnOpenWindow(MeritOpenWindowEvent ev)
     {
-        ToggleWindow();
+        if (ev.Token is { } token)
+            OpenField(token);
+        else
+            ToggleWindow();
     }
+
+    /// <summary>
+    /// Whether the small crew ledger window of the right-click option is open.
+    /// </summary>
+    public bool FieldWindowOpen => _fieldWindow is { IsOpen: true };
+
+    /// <summary>
+    /// The small crew ledger window, or null when it is not open.
+    /// </summary>
+    public MeritRecordWindow? FieldWindow => FieldWindowOpen ? _fieldWindow : null;
+
+    /// <summary>
+    /// Opens the small crew ledger window on the profile of the crew member behind a roster token, with the
+    /// change form open. A window that is open for someone else is replaced.
+    /// </summary>
+    public void OpenField(int token)
+    {
+        _fieldWindow?.Close();
+        _fieldWindow = new MeritRecordWindow(token);
+        _fieldWindow.OpenCentered();
+    }
+
+    #region Pictures and short names
+
+    /// <summary>
+    /// The badge of a department, or null when the rules name none.
+    /// </summary>
+    public Texture? BadgeTexture(string department)
+    {
+        if (!ProtoMan.TryIndex(MeritMath.Rules, out var rules)
+            || !rules.Badges.TryGetValue(department, out var state))
+            return null;
+
+        return _sprite.Frame0(new SpriteSpecifier.Rsi(rules.BadgeSprite, state));
+    }
+
+    /// <summary>
+    /// The icon of a job, or the icon for an unknown job.
+    /// </summary>
+    public Texture JobIconTexture(string? jobId)
+    {
+        return jobId != null
+               && ProtoMan.TryIndex<JobPrototype>(jobId, out var job)
+               && ProtoMan.TryIndex(job.Icon, out var icon)
+            ? _sprite.Frame0(icon.Icon)
+            : IconTexture(UnknownIcon);
+    }
+
+    public Texture IconTexture(ProtoId<JobIconPrototype> id)
+    {
+        return _sprite.Frame0(ProtoMan.Index(id).Icon);
+    }
+
+    /// <summary>
+    /// The short tag of a department, as the history and the lobby row show it.
+    /// </summary>
+    public string DepartmentTag(string id)
+    {
+        return Loc.TryGetString($"merits-tag-{id}", out var tag)
+            ? tag
+            : id[..Math.Min(3, id.Length)].ToUpperInvariant();
+    }
+
+    /// <summary>
+    /// The colour of a department, white when it is unknown.
+    /// </summary>
+    public Color DepartmentColor(string id)
+    {
+        return ProtoMan.TryIndex<DepartmentPrototype>(id, out var department) ? department.Color : Color.White;
+    }
+
+    /// <summary>
+    /// The tracked departments in the order they are shown.
+    /// </summary>
+    public List<string> DepartmentOrder()
+    {
+        return ProtoMan.TryIndex(MeritMath.Rules, out var rules)
+            ? rules.Departments.Select(department => department.Id).ToList()
+            : new List<string>();
+    }
+
+    #endregion
+
+    #region Lobby
+
+    /// <summary>
+    /// Fills the row above the job list of the character editor with the player's standing points: one chip
+    /// per department. The row is hidden while there is nothing to show.
+    /// </summary>
+    private void OnJobTabCounters(ref JobTabCountersEvent ev)
+    {
+        ev.Row.RemoveAllChildren();
+        ev.Row.Visible = false;
+
+        if (!_cfg.GetCVar(MeritCVars.Enabled) || State is not { Loaded: true } state)
+            return;
+
+        foreach (var department in DepartmentOrder())
+        {
+            ev.Row.AddChild(new StandingLobbyChip(this, department, state.Standing.GetValueOrDefault(department), state.Max));
+        }
+
+        ev.Row.Visible = ev.Row.ChildCount > 0;
+    }
+
+    #endregion
 
     /// <summary>
     /// Whether the job lock is switched on at all.
@@ -439,24 +647,26 @@ public sealed partial class MeritClientSystem : EntitySystem
 
     private void OnJobLockQuery(ref MeritJobLockQueryEvent ev)
     {
+        // Nothing is locked until a round has decided which jobs are on points, and a job that no ready
+        // player qualified for is open to everyone for that round.
+        // A state without the player's record carries zeroes that mean nothing: the server locks no job
+        // for such a player, and neither does the lobby.
         if (!GateActive
-            || State is not { } state
+            || State is not { RoundDecided: true, Loaded: true } state
             || !ProtoMan.TryIndex(MeritMath.Rules, out var rules)
             || !MeritMath.TryGetGate(rules, ev.Job, out var gate)
-            || state.WaivedGates.Contains(ev.Job.Id))
+            || state.OpenJobs.Contains(ev.Job.Id))
             return;
 
-        // Up to two lines: the standing that is missing, and the exam that is missing.
+        // One line per requirement that is not met, then the exam that is missing.
         var lines = new List<string>();
 
-        if (!MeritMath.MeetsGate(gate, state.Standing, out var have))
+        foreach (var (department, have, need) in StandingMath.Unmet(gate.Points, state.Standing))
         {
-            lines.Add(gate.Department is { } department
-                ? Loc.GetString("merits-lock-department",
-                    ("need", gate.Standing),
-                    ("have", have),
-                    ("department", DepartmentName(department)))
-                : Loc.GetString("merits-lock-total", ("need", gate.Standing), ("have", have)));
+            lines.Add(Loc.GetString("merits-lock-points",
+                ("department", DepartmentName(department)),
+                ("have", have),
+                ("need", need)));
         }
 
         if (NeedsExam(gate, state))

@@ -16,9 +16,11 @@ GraveShift is a fork of Goob Station (Space Station 14) that has been brought up
   log text) can go ahead; say what was chosen in the report. Record each judgement call and each answer in
   `Docs/upstream-sync-review.md`.
 - Keep Goob's deliberate reverts and its paid/Patreon features.
-- **Imperial Space is all rights reserved.** Never copy, port, translate or adapt its code, text, names, numbers or art,
-  and do not read its repository when designing or implementing. Features inspired by it are designed only from the
-  behaviour descriptions in `Docs/imperial-feature-inventory.md`, with our own code, names, numbers and art.
+- **Imperial Space is all rights reserved.** Never copy, port, translate or adapt its code, text, names or art, and do
+  not read its repository when designing or implementing. Features inspired by it are designed only from behaviour
+  descriptions: `Docs/imperial-feature-inventory.md`, and summaries we write in our own words from its public wiki
+  (for example `Docs/Designs/standing-points-behaviour.md`). By the owner's decision (2026-12-22) gameplay numbers
+  published on that wiki (scales, thresholds, limits) may be used. Code, wording, names and art are always our own.
 - No model identifiers in commits, code or docs.
 
 ## Conventions for GraveShift-original code

@@ -11,7 +11,7 @@ namespace Content.Goobstation.Client._GraveShift.Merits;
 /// </summary>
 public sealed partial class MeritRecordUi : UIFragment
 {
-    private MeritRecordControl? _control;
+    private StandingRecordControl? _control;
 
     public override Control GetUIFragmentRoot()
     {
@@ -20,7 +20,7 @@ public sealed partial class MeritRecordUi : UIFragment
 
     public override void Setup(BoundUserInterface userInterface, EntityUid? fragmentOwner)
     {
-        _control = new MeritRecordControl();
+        _control = new StandingRecordControl();
     }
 
     public override void UpdateState(BoundUserInterfaceState state)

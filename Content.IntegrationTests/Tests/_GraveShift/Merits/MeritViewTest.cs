@@ -35,7 +35,7 @@ public sealed class MeritViewTest : MeritGameTest
 
     private static readonly string[] AllDepartments =
     {
-        Cargo, Civilian, Engineering, Medical, Science, Security, Service,
+        Command, Security, Engineering, Medical, Science, Silicon, Cargo, Service,
     };
 
     private static void AssertRefused(MeritViewResultEvent answer, string what)
@@ -53,8 +53,8 @@ public sealed class MeritViewTest : MeritGameTest
         await PlayerAs(ChiefEngineer);
         var engineer = await MakeCrew(StationEngineer);
 
-        await Seed(engineer.User, null, 2, Engineering, ageDays: 3);
-        await Seed(engineer.User, null, -1, Medical, ageDays: 2);
+        await Seed(engineer.User, null, 2, Engineering, ageHours: 24 * (3));
+        await Seed(engineer.User, null, 1, Medical, ageHours: 24 * (2));
 
         var token = await Token(engineer.Mind);
         var answer = await View(ServerSession!, token);
@@ -68,7 +68,8 @@ public sealed class MeritViewTest : MeritGameTest
             var data = answer.Data!;
             Assert.That(data.Name, Is.EqualTo("Crew Member 1"));
             Assert.That(data.JobId, Is.EqualTo(StationEngineer));
-            Assert.That(data.Department, Is.EqualTo(Engineering));
+            Assert.That(data.Departments, Is.EqualTo(new[] { Engineering }));
+            Assert.That(data.Changeable, Is.EqualTo(new[] { Engineering }));
             Assert.That(data.MovedFrom, Is.Null);
             Assert.That(data.Full, Is.False);
             Assert.That(data.Standing.Keys, Is.EquivalentTo(new[] { Engineering }));
@@ -77,21 +78,20 @@ public sealed class MeritViewTest : MeritGameTest
             Assert.That(data.History[0].Department, Is.EqualTo(Engineering));
             Assert.That(data.History[0].Amount, Is.EqualTo(2));
             Assert.That(data.ExamPassed, Is.False);
-            Assert.That(data.MeritsGiven, Is.Zero);
-            Assert.That(data.DemeritsGiven, Is.Zero);
+            Assert.That((data.PlusLeft, data.MinusLeft), Is.EqualTo((7, 2)), "What the head may still give and take: the pool at X = 1.");
         }
     }
 
     [Test]
-    [Description("A pending row of another department, recorded this round, is not shown to a department head.")]
-    public async Task HeadDoesNotSeePendingRowsOfOtherDepartments()
+    [Description("A change in another department, made this round, is not shown to a department head.")]
+    public async Task HeadDoesNotSeeChangesOfOtherDepartments()
     {
         await OpenIssuing();
         var chief = await PlayerAs(ChiefEngineer);
         var engineer = await MakeCrew(StationEngineer);
         var captain = await MakeCrew(Captain);
 
-        await Seed(engineer.User, null, 1, Medical, MeritEntryStatus.Pending, ageDays: 0, roundId: Ticker.RoundId);
+        await Seed(engineer.User, null, 1, Medical, ageHours: 0, roundId: Ticker.RoundId);
         Assert.That((await Issue(chief, engineer.Mind, count: 2)).Success, Is.True);
 
         var token = await Token(engineer.Mind);
@@ -101,16 +101,16 @@ public sealed class MeritViewTest : MeritGameTest
         {
             Assert.That(answer.Status, Is.EqualTo(MeritViewStatus.Ok));
             Assert.That(answer.Data!.History.Select(row => (row.Department, row.Amount, row.Status)),
-                Is.EqualTo(new[] { (Engineering, 2, MeritEntryStatus.Pending) }));
+                Is.EqualTo(new[] { (Engineering, 2, StandingChangeStatus.Applied) }));
             Assert.That(answer.Data.Standing.Keys, Is.EquivalentTo(new[] { Engineering }));
-            Assert.That(answer.Data.MeritsGiven, Is.EqualTo(2));
+            Assert.That(answer.Data.PlusLeft, Is.EqualTo(5), "Two of the seven points of the pool are used.");
         }
 
         // The Captain is shown both.
         var all = await View(captain.Session, token);
         Assert.That(all.Status, Is.EqualTo(MeritViewStatus.Ok));
         Assert.That(all.Data!.History.Select(row => row.Department), Is.EquivalentTo(new[] { Engineering, Medical }));
-        Assert.That(all.Data.MeritsGiven, Is.Zero, "The Captain gave nothing; the chief's points are not the Captain's.");
+        Assert.That(all.Data.PlusLeft, Is.EqualTo(4), "The Captain gave nothing; the chief's points are not the Captain's.");
     }
 
     [Test]
@@ -122,10 +122,10 @@ public sealed class MeritViewTest : MeritGameTest
         var engineer = await MakeCrew(StationEngineer);
         var captain = await MakeCrew(Captain);
 
-        await Seed(engineer.User, null, 1, Engineering, ageDays: 20);
+        await Seed(engineer.User, null, 1, Engineering, ageHours: 24 * (20));
         for (var i = 0; i < 60; i++)
         {
-            await Seed(engineer.User, null, 1, Medical, ageDays: 1 + i / 100.0);
+            await Seed(engineer.User, null, 1, Medical, ageHours: 24 * (1 + i / 100.0));
         }
 
         var token = await Token(engineer.Mind);
@@ -186,8 +186,8 @@ public sealed class MeritViewTest : MeritGameTest
         var chief = await MakeCrew(ChiefEngineer);
         var hop = await MakeCrew(HeadOfPersonnel);
 
-        await Seed(engineer.User, null, 2, Engineering, ageDays: 3);
-        await Seed(engineer.User, null, -1, Medical, ageDays: 2);
+        await Seed(engineer.User, null, 2, Engineering, ageHours: 24 * (3));
+        await Seed(engineer.User, null, 1, Medical, ageHours: 24 * (2));
 
         var token = await Token(engineer.Mind);
 
@@ -200,9 +200,9 @@ public sealed class MeritViewTest : MeritGameTest
                 Assert.That(answer.Data!.Full, Is.True);
                 Assert.That(answer.Data.Standing.Keys, Is.EquivalentTo(AllDepartments));
                 Assert.That(answer.Data.Standing[Engineering], Is.EqualTo(2));
-                Assert.That(answer.Data.Standing[Medical], Is.EqualTo(-1));
+                Assert.That(answer.Data.Standing[Medical], Is.EqualTo(1));
                 Assert.That(answer.Data.History.Select(row => (row.Department, row.Amount)),
-                    Is.EqualTo(new[] { (Medical, -1), (Engineering, 2) }));
+                    Is.EqualTo(new[] { (Medical, 1), (Engineering, 2) }));
             }
         }
 
@@ -278,8 +278,8 @@ public sealed class MeritViewTest : MeritGameTest
     }
 
     [Test]
-    [Description("Rows that do not count are not shown to others: lapsed demerits, voided and struck entries, exam results. The owner still sees them.")]
-    public async Task HidesLapsedVoidedStruckAndExam()
+    [Description("Entries that no longer count are not shown to others: voided ones and those undone at a round end. The exam is a flag, not an entry. The owner still sees their own entries.")]
+    public async Task HidesVoidedAndUndone()
     {
         await OpenIssuing();
 
@@ -287,33 +287,25 @@ public sealed class MeritViewTest : MeritGameTest
         var target = await PlayerAs(StationEngineer);
         var chief = await MakeCrew(ChiefEngineer);
 
-        await Seed(PlayerUser, null, 2, Engineering, ageDays: 5);
-        await Seed(PlayerUser, null, -1, Engineering, ageDays: 40);
-        await Seed(PlayerUser, null, 1, Engineering, MeritEntryStatus.Voided, ageDays: 4);
-        await Seed(PlayerUser, null, 1, Engineering, MeritEntryStatus.Struck, ageDays: 3);
+        await Seed(PlayerUser, null, 2, Engineering, ageHours: 24 * 5);
+        var voided = await Seed(PlayerUser, null, 1, Engineering, ageHours: 24 * 4);
+        var undone = await Seed(PlayerUser, null, 1, Engineering, ageHours: 24 * 3);
 
-        var exam = new MeritEntry
-        {
-            ReceiverUserId = PlayerUser.UserId,
-            Department = MeritMath.ExamDepartment,
-            Amount = 0,
-            Kind = (int) MeritEntryKind.Exam,
-            Status = (int) MeritEntryStatus.Filed,
-            ReasonId = MeritMath.ExamPassedReason,
-            RoundId = 0,
-            IssuedAt = DateTime.UtcNow - TimeSpan.FromDays(2),
-        };
-        Assert.That(await RunOnServer(() => Manager.AddEntry(exam)), Is.Not.Null);
+        Assert.That(await RunOnServer(() => Merits.AdminToggleVoided(voided.Id)), Is.True);
+        var result = await RunOnServer(() => Manager.SetStatus(PlayerUser, new[] { undone.Id }, StandingChangeStatus.Undone, StandingChangeStatus.Applied));
+        Assert.That(result?.Changed, Has.Count.EqualTo(1));
+
+        Assert.That(await RunOnServer(() => SEntMan.System<MeritExamSystem>().AdminPass(PlayerUser, "Test Admin")), Is.True);
 
         var answer = await View(chief.Session, await Token(target));
 
         using (Assert.EnterMultipleScope())
         {
             Assert.That(answer.Status, Is.EqualTo(MeritViewStatus.Ok));
-            Assert.That(answer.Data!.History.Select(row => (row.Amount, row.Kind, row.Status, row.Lapsed)),
-                Is.EqualTo(new[] { (2, MeritEntryKind.Award, MeritEntryStatus.Filed, false) }));
+            Assert.That(answer.Data!.History.Select(row => (row.Amount, row.Kind, row.Status)),
+                Is.EqualTo(new[] { (2, StandingChangeKind.Award, StandingChangeStatus.Applied) }));
             Assert.That(answer.Data.ExamPassed, Is.True);
-            Assert.That(answer.Data.Standing[Engineering], Is.EqualTo(2), "What is shown adds up to the standing.");
+            Assert.That(answer.Data.Standing[Engineering], Is.EqualTo(2), "What is shown adds up to the points.");
         }
 
         // The owner's own record lists all of them.
@@ -324,17 +316,17 @@ public sealed class MeritViewTest : MeritGameTest
         Assert.That(own, Is.Not.Null);
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(own!.History, Has.Count.EqualTo(5));
-            Assert.That(own.History.Count(row => row.Lapsed), Is.EqualTo(1));
-            Assert.That(own.History.Count(row => row.Status == MeritEntryStatus.Voided), Is.EqualTo(1));
-            Assert.That(own.History.Count(row => row.Status == MeritEntryStatus.Struck), Is.EqualTo(1));
-            Assert.That(own.History.Count(row => row.Kind == MeritEntryKind.Exam), Is.EqualTo(1));
+            Assert.That(own!.History, Has.Count.EqualTo(3));
+            Assert.That(own.History.Count(row => row.Status == StandingChangeStatus.Voided), Is.EqualTo(1));
+            Assert.That(own.History.Count(row => row.Status == StandingChangeStatus.Undone), Is.EqualTo(1));
+            Assert.That(own.Exam.Passed, Is.True);
+            Assert.That(own.Standing[Engineering], Is.EqualTo(2));
         }
     }
 
     [Test]
-    [Description("An administrative entry is shown with its amount, without the admin's name and without the note.")]
-    public async Task AdminRowsCarryNoNameOrNote()
+    [Description("An administrative entry is shown with its amount and without the admin's name.")]
+    public async Task AdminRowsCarryNoName()
     {
         await OpenIssuing();
         await PlayerAs(ChiefEngineer);
@@ -343,8 +335,7 @@ public sealed class MeritViewTest : MeritGameTest
         Assert.That(await Grant(engineer.User, Engineering, 4), Is.True);
 
         var stored = (await Rows(engineer.User)).Single();
-        Assert.That(stored.GiverName, Is.EqualTo("Test Admin"), "The stored row must hold a name, or this test proves nothing.");
-        Assert.That(stored.Note, Is.EqualTo("test"));
+        Assert.That(stored.AuthorName, Is.EqualTo("Test Admin"), "The stored row must hold a name, or this test proves nothing.");
 
         var answer = await View(ServerSession!, await Token(engineer.Mind));
         Assert.That(answer.Status, Is.EqualTo(MeritViewStatus.Ok));
@@ -352,11 +343,10 @@ public sealed class MeritViewTest : MeritGameTest
         var row = answer.Data!.History.Single();
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(row.Kind, Is.EqualTo(MeritEntryKind.AdminGrant));
+            Assert.That(row.Kind, Is.EqualTo(StandingChangeKind.Admin));
             Assert.That(row.Amount, Is.EqualTo(4));
             Assert.That(row.Department, Is.EqualTo(Engineering));
-            Assert.That(row.GiverName, Is.Null);
-            Assert.That(row.Note, Is.Null);
+            Assert.That(row.AuthorName, Is.Null);
             Assert.That(answer.Data.Standing[Engineering], Is.EqualTo(4));
         }
     }
@@ -370,13 +360,13 @@ public sealed class MeritViewTest : MeritGameTest
         var engineer = await MakeCrew(StationEngineer);
         var captain = await MakeCrew(Captain);
 
-        var (success, message) = await Issue(captain.Mind, engineer.Mind, note: "kept the engine running", count: 2);
+        var (success, message, _) = await Change(captain.Mind, engineer.Mind, Engineering, 2, "kept the engine running");
         Assert.That(success, Is.True, message);
-        await Seed(engineer.User, captain.User, 1, Engineering, ageDays: 2);
+        await Seed(engineer.User, captain.User, 1, Engineering, ageHours: 24 * (2));
 
         var stored = await Rows(engineer.User);
         Assert.That(stored.Select(row => row.Id), Is.All.Positive);
-        Assert.That(stored.Select(row => row.GiverUserId), Is.All.EqualTo(captain.User.UserId));
+        Assert.That(stored.Select(row => row.AuthorUserId), Is.All.EqualTo(captain.User.UserId));
 
         var answer = await View(ServerSession!, await Token(engineer.Mind));
         Assert.That(answer.Status, Is.EqualTo(MeritViewStatus.Ok));
@@ -385,8 +375,8 @@ public sealed class MeritViewTest : MeritGameTest
         Assert.That(data.History, Has.Count.EqualTo(2));
         Assert.That(data.History.Select(row => row.Id), Is.All.Zero);
         var noted = data.History.Single(row => row.Amount == 2);
-        Assert.That(noted.Note, Is.EqualTo("kept the engine running"));
-        Assert.That(noted.GiverName, Is.Not.Null.And.Not.Empty, "The giver's character name is part of an entry.");
+        Assert.That(noted.Reason, Is.EqualTo("kept the engine running"));
+        Assert.That(noted.AuthorName, Is.Not.Null.And.Not.Empty, "The author's character name is part of an entry.");
 
         var text = JsonSerializer.Serialize(data, new JsonSerializerOptions { IncludeFields = true })
                    + data
@@ -404,14 +394,14 @@ public sealed class MeritViewTest : MeritGameTest
     }
 
     [Test]
-    [Description("Pending rows are shown, and a row the round-end check has marked reads as pending: the mark never leaves the server.")]
-    public async Task PendingRowsAreShownAndFlaggedReadsPending()
+    [Description("A change that carries an antagonist mark reads like any other until the round ends: the mark never leaves the server.")]
+    public async Task MarkedRowsReadLikeAnyOther()
     {
         await OpenIssuing();
         var chief = await PlayerAs(ChiefEngineer);
         var engineer = await MakeCrew(StationEngineer);
 
-        await Seed(engineer.User, null, 1, Engineering, MeritEntryStatus.Flagged, ageDays: 0, roundId: Ticker.RoundId);
+        await Seed(engineer.User, null, 5, Engineering, ageHours: 0, roundId: Ticker.RoundId, antag: true);
         Assert.That((await Issue(chief, engineer.Mind, demerit: true, count: 2)).Success, Is.True);
 
         var answer = await View(ServerSession!, await Token(engineer.Mind));
@@ -419,11 +409,13 @@ public sealed class MeritViewTest : MeritGameTest
         using (Assert.EnterMultipleScope())
         {
             Assert.That(answer.Status, Is.EqualTo(MeritViewStatus.Ok));
-            Assert.That(answer.Data!.History.Select(row => row.Amount), Is.EquivalentTo(new[] { -2, 1 }));
-            Assert.That(answer.Data.History.Select(row => row.Status), Is.All.EqualTo(MeritEntryStatus.Pending));
-            Assert.That(answer.Data.Standing[Engineering], Is.Zero, "A pending entry does not count yet.");
-            Assert.That(answer.Data.DemeritsGiven, Is.EqualTo(2));
-            Assert.That(answer.Data.MeritsGiven, Is.Zero);
+            Assert.That(answer.Data!.History.Select(row => row.Amount), Is.EquivalentTo(new[] { -2, 5 }));
+            Assert.That(answer.Data.History.Select(row => row.Status), Is.All.EqualTo(StandingChangeStatus.Applied));
+            Assert.That(answer.Data.Standing[Engineering], Is.EqualTo(3), "A change counts at once.");
+            Assert.That((answer.Data.PlusLeft, answer.Data.MinusLeft), Is.EqualTo((7, 0)));
+
+            var text = JsonSerializer.Serialize(answer.Data, new JsonSerializerOptions { IncludeFields = true });
+            Assert.That(text, Does.Not.Contain("ntag"), "Nothing about antagonists is part of what a viewer is sent.");
         }
     }
 
@@ -435,8 +427,8 @@ public sealed class MeritViewTest : MeritGameTest
         var chief = await PlayerAs(ChiefEngineer);
         var engineer = await MakeCrew(StationEngineer);
 
-        await Seed(engineer.User, null, 2, Engineering, ageDays: 3);
-        await Seed(engineer.User, null, 1, Medical, ageDays: 2);
+        await Seed(engineer.User, null, 2, Engineering, ageHours: 24 * (3));
+        await Seed(engineer.User, null, 1, Medical, ageHours: 24 * (2));
 
         await Server.RemoveDummySession(engineer.Session);
         await RunTicksSync(5);
@@ -451,10 +443,10 @@ public sealed class MeritViewTest : MeritGameTest
         {
             Assert.That(answer.Status, Is.EqualTo(MeritViewStatus.Ok));
             Assert.That(answer.Data!.History.Select(row => (row.Amount, row.Status)),
-                Is.EqualTo(new[] { (1, MeritEntryStatus.Pending), (2, MeritEntryStatus.Filed) }));
+                Is.EqualTo(new[] { (1, StandingChangeStatus.Applied), (2, StandingChangeStatus.Applied) }));
             Assert.That(answer.Data.Standing.Keys, Is.EquivalentTo(new[] { Engineering }));
-            Assert.That(answer.Data.Standing[Engineering], Is.EqualTo(2));
-            Assert.That(answer.Data.MeritsGiven, Is.EqualTo(1));
+            Assert.That(answer.Data.Standing[Engineering], Is.EqualTo(3));
+            Assert.That(answer.Data.PlusLeft, Is.EqualTo(6));
         }
 
         // Nothing of it was kept.
@@ -737,10 +729,12 @@ public sealed class MeritViewTest : MeritGameTest
         using (Assert.EnterMultipleScope())
         {
             Assert.That(answer.Status, Is.EqualTo(MeritViewStatus.Ok));
-            Assert.That(answer.Data!.Department, Is.EqualTo(Medical));
-            Assert.That(answer.Data.MovedFrom, Is.EqualTo(Engineering));
-            Assert.That(answer.Data.JobId, Is.EqualTo(StationEngineer), "The job they joined as is what the record names.");
-            Assert.That(answer.Data.History.Select(row => row.Department), Is.EqualTo(new[] { Medical }));
+            Assert.That(MeritMath.HeaderDepartment(answer.Data!.Departments), Is.EqualTo(Medical));
+            Assert.That(answer.Data.MovedFrom, Is.EqualTo(StationEngineer), "The record names the job they joined as.");
+            Assert.That(answer.Data.JobId, Is.EqualTo(MedicalDoctor), "The record names the job they hold now.");
+            // The award in the new department and the line of the job change; nothing of Engineering.
+            Assert.That(answer.Data.History.Select(row => row.Department), Is.EqualTo(new[] { Medical, Medical }));
+            Assert.That(answer.Data.History.Count(row => row.Kind == StandingChangeKind.JobChange), Is.EqualTo(1));
         }
 
         // The old head's roster no longer offers them: that is what empties the window.
@@ -757,8 +751,8 @@ public sealed class MeritViewTest : MeritGameTest
     }
 
     [Test]
-    [Description("A station AI that joined the way players do records entries, opens records and assigns departments.")]
-    public async Task StationAiViewsAndAssigns()
+    [Description("A station AI that joined the way players do changes points, opens records and changes jobs, without a PDA, and the Captain reaches the AI.")]
+    public async Task StationAiViewsAndMoves()
     {
         await OpenIssuing();
         await PlayerAs(Passenger);
@@ -768,12 +762,14 @@ public sealed class MeritViewTest : MeritGameTest
 
         await Server.WaitAssertion(() =>
         {
-            Assert.That(Merits.TryGetAuthority(ai.Mind, out var stationWide, out _), Is.True);
-            Assert.That(stationWide, Is.True);
+            Assert.That(Merits.TryGetRank(ai.Mind, out var rank), Is.True);
+            Assert.That(rank.Kind, Is.EqualTo(MeritRankKind.Top));
 
             var authority = Merits.GetAuthorityData(ai.Session);
             Assert.That(authority, Is.Not.Null, "A real station AI is not offered the crew.");
-            Assert.That(authority!.CanAssign, Is.True);
+            Assert.That(authority!.MovesLeft, Is.EqualTo(10));
+            Assert.That(authority.NeedsPda, Is.False, "The station AI has no PDA to be bound to.");
+            Assert.That(authority.Pda, Is.Null);
             Assert.That(authority.Roster.Select(row => row.Token), Does.Contain(Merits.GetToken(engineer.Mind)));
         });
 
@@ -787,15 +783,18 @@ public sealed class MeritViewTest : MeritGameTest
             Assert.That(answer.Status, Is.EqualTo(MeritViewStatus.Ok));
             Assert.That(answer.Data!.Full, Is.True);
             Assert.That(answer.Data.History, Has.Count.EqualTo(2));
-            Assert.That(answer.Data.MeritsGiven, Is.EqualTo(3));
+            Assert.That(answer.Data.PlusLeft, Is.EqualTo(1), "Three of the four points of the pool are used.");
         }
 
-        var assigned = await Assign(ai.Session, token, Medical);
-        Assert.That(assigned.Success, Is.True, assigned.Message);
+        var moved = await Move(ai.Session, token, MedicalDoctor, wait: false);
+        Assert.That(moved.Success, Is.True, moved.Message);
         Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Medical));
+        Assert.That(await JobOf(engineer.Mind), Is.EqualTo(MedicalDoctor));
 
-        // Nobody opens the AI's record: it cannot receive entries.
+        // The Captain reaches the AI: it has points of its own, in Silicon.
         await Server.WaitPost(() => SetJob(PlayerMind(), Captain));
-        AssertRefused(await View(ServerSession!, await Token(ai.Mind)), "the AI's own record");
+        var aiRecord = await View(ServerSession!, await Token(ai.Mind));
+        Assert.That(aiRecord.Status, Is.EqualTo(MeritViewStatus.Ok));
+        Assert.That(aiRecord.Data!.Departments, Does.Contain(Silicon));
     }
 }

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Shared._GraveShift.Merits;
 using Content.Shared.Roles;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -9,8 +8,8 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 namespace Content.Goobstation.Server._GraveShift.Merits.Audit;
 
 /// <summary>
-/// Game rule of the department audit: offers the inspector ghost role, and once someone plays the inspector
-/// holds the department under audit until the verdict.
+/// Game rule of the department audit: offers the ghost role of the Central Command representative, and once
+/// someone plays it holds the department that was drawn.
 /// </summary>
 [RegisterComponent, AutoGenerateComponentPause]
 [Access(typeof(MeritAuditRuleSystem))]
@@ -56,7 +55,7 @@ public sealed partial class MeritAuditRuleComponent : Component
     public EntityUid? Inspector;
 
     /// <summary>
-    /// The player who took the role. Only this account may give the verdict.
+    /// The player who took the role.
     /// </summary>
     public NetUserId? InspectorAccount;
 
@@ -71,17 +70,4 @@ public sealed partial class MeritAuditRuleComponent : Component
     /// The round time at which the inspector arrived.
     /// </summary>
     public TimeSpan? ArrivedAt;
-
-    public MeritAuditVerdict? Verdict;
-
-    /// <summary>
-    /// How many heads of the department a commendation or reprimand was meant for. 0 when the department
-    /// had no head: the verdict was announced and nothing was recorded.
-    /// </summary>
-    public int Heads;
-
-    /// <summary>
-    /// How many entries the verdict stored: one for each head of the department the database knows.
-    /// </summary>
-    public int Affected;
 }

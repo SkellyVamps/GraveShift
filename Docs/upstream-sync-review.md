@@ -1428,3 +1428,68 @@ game.
   instead of from the game server (the repository is public). `.github/workflows/graveshift-release.yml` has a
   `client_download` choice (`github` default, `server`); with `github` it publishes `SS14.Client.zip` and writes a
   `build.json` (download address, hash, version, fork id, engine version) into the server zip. Not run yet.
+
+## Power solver crash on a freed APC battery (2026-12-22)
+
+- **What crashed.** The owner's Debug server died seconds into a round on Sushi (restarted from Dev with a forced
+  map) with `KeyNotFoundException` in `BatteryRampPegSolver.ValidateNetworkGroups`, reading a battery id from a
+  network's `BatterySupplies`, right after a small explosion.
+- **Cause.** Official code, from upstream "Predict Apc interaction" (#46895); not a GraveShift or Goob edit, and
+  upstream master still has it. `ApcNet.RemovePowerProvider` only dropped an APC's cached battery if it could look the
+  battery component up again. When an APC entity is deleted that component is already gone, so the battery stayed in
+  `ApcNet.Apcs` and the next reconnect put its freed id back into the solver's network. Normally the node group is
+  remade first and the old net is skipped; while an explosion is being processed node group updates are paused
+  (`explosion.node_sleep`), so the old net is reconnected and the solver throws. Any APC deleted during an explosion
+  does it (destroyed by it or not). Release and Tools builds do not die: the power update throws and is skipped every
+  tick until the explosion ends, with an error logged per tick.
+- **Fix.** `ApcNet.RemovePowerProvider` removes the battery by owner, with no lookup. Marked `GraveShift`. No
+  behaviour choice or balance number involved.
+- **Hardening after review.** Taking only `PowerNetworkBatteryComponent` off a live APC, SMES or substation (nothing
+  in the code does it; an admin can) freed the id and queued no reconnect, so the id stayed in the network and the
+  solver threw; a later node group remake then threw in `PowerNet.AddCharger`/`AddDischarger` and
+  `DoReconnectPowerNet`. Now `PowerNetSystem.BatteryShutdown` takes the id out of the battery's linked networks
+  before freeing it (new non-throwing `GenIdStorage.TryGet` in `PowerState.cs`), `PowerNet.AddCharger`/`AddDischarger`
+  and `DoReconnectPowerNet` tolerate a missing battery component, and `DoReconnectApcNet` drops a cached battery
+  that is no longer running (no log; it is only reached after such a removal). All marked `GraveShift`. The same
+  component-only removal of a consumer, supplier or APC receiver is not hardened.
+- **Round restart.** Not the cause: the test restarts from Dev into forced Sushi with explosions still running and
+  the ticks after the restart were clean before the fix; only the explosion phases failed. The owner reports no
+  battery blew up; what exploded, and which APC was deleted while it was being processed, seconds into the owner's
+  round is not known, so the link to that incident is inferred from the code and the stack trace. If the crash comes
+  back on a Debug build with this fix, it is a different path.
+- **Tests.** New `Tests/_GraveShift/Power/`: `PowerNetBatteryRemovalTest` (every prototype with a network battery,
+  deleted, queue-deleted and destroyed by damage, with node group updates running and paused; a real multi-tick
+  explosion centred on an APC, an SMES and a substation, all three relying on the APC next to the device being
+  destroyed; only the battery component removed, at once and deferred, from an APC, an SMES and a substation, then
+  the nets remade), `PowerNetRoundRestartTest` (Dev, explosions, forced restart into Sushi, explosions; asserts the
+  selected map and the loaded station each time) and the test-only `PowerSolverProbeSystem`, which checks every id
+  in every network right before the solver runs. The first five fail without the `ApcNet` fix and the three
+  component-removal cases fail without the hardening. Release build 0 errors;
+  `test =~ Power or test =~ Apc or test =~ Battery or test =~ Explosion or test =~ NodeGroup` 128 of 128 passed in
+  Release, and the eight new tests also pass in Debug. The full integration suite was not run for this change.
+  Worth reporting upstream.
+
+## Standing points rebuild of the Service Record: owner answers (2026-12-22)
+
+Answers given by the owner on 2026-12-22 to the sixteen questions in `Docs/Designs/standing-points-design.md`:
+
+1. Seats nobody qualifies for: the job is OPEN TO EVERYONE that round (not the playtime fallback). A player with the points still gets it first.
+2. Late heads: round-start holders plus the first person to take a seat that was empty until then.
+3. Station AI: gate the AI job (Command 200, Synthetics 200, Security 100) with the same rule as answer 1.
+4. X: fixed at round start, never less than 1.
+5. Antagonist undo: only changes received while that character was an antagonist.
+6. Points an antagonist gave: their deductions are undone at round end; their awards stand.
+7. Passenger and Visitor: earn nothing.
+8. Audit numbers: accepted as proposed (+2 / 0 / -2 / -4 / 0; report 5 minutes after the order; verdict 2 minutes plus 2 per later report, up to 10).
+9. Auditor power: at most 3 audits a round; a report that takes points away counts only when an admin accepts it; others go through.
+10. Auditor access: full access.
+11. Job moves: accepted as proposed.
+12. Old safeguards: off by default (0 minutes, 1 crew), settings kept.
+13. Dropping below a threshold mid-round: keep the job for that round.
+14. Overturning the Captain or AI: the Head of Personnel may too, with their single overturn.
+15. Total gain per round: no cap; admin alert at 25.
+16. Badges: existing department sign sprites.
+
+Earlier the same day: use the wiki's numbers; points gate only the command jobs plus Warden, Atmospheric Technician, Chemist and Salvage Specialist (and now the AI); existing jobs only; drop the command exam; keep the ghost-role inspector, restyled as a CentCom representative, with an audit console.
+
+17. THE EXAM IS KEPT (owner, later on 2026-12-22; this overrides every part of this document that says the exam is removed, including section 1 "Deleted: the exam, completely", build stage 1 and the test deletions). It works as the behaviour file describes: it is needed for Captain, Head of Personnel, the five department heads and the station AI (not for Warden, Atmospheric Technician, Chemist or Salvage Specialist); it is offered in the Service Record once the player has the points for at least one of those jobs; one pass covers all of them and is never retaken; the existing question pool, 10 questions with 8 to pass, and the 30-minute retry stay. In a round where a seat is open to everyone because no ready player qualifies, neither points nor the exam are needed. A pass or fail must be stored in the new storage, since the old entry table that held exam rows is dropped. The authority powers of a head do not depend on the exam separately: whoever holds the seat under the rank rules has them.

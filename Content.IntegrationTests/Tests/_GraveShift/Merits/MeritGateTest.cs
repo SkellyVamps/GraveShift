@@ -17,24 +17,19 @@ using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Merits;
 
+/// <summary>
+/// The job gate: which jobs need standing points, and the decision each round makes about them.
+/// </summary>
 [TestOf(typeof(MeritGateSystem))]
 public sealed class MeritGateTest : MeritGameTest
 {
     private static readonly string[] GatedJobs =
     {
-        "ChiefEngineer", "ChiefMedicalOfficer", "ResearchDirector", "HeadOfSecurity", "Quartermaster",
-        "HeadOfPersonnel", "Captain", "Warden", "AtmosphericTechnician", "Chemist", "SalvageSpecialist",
+        "Captain", "HeadOfPersonnel", "HeadOfSecurity", "ChiefMedicalOfficer", "ResearchDirector", "ChiefEngineer",
+        "Quartermaster", "StationAi", "Warden", "AtmosphericTechnician", "Chemist", "SalvageSpecialist",
     };
 
-    /// <summary>
-    /// Switches the safety valve to a value and recounts. The exam is off so that standing alone decides.
-    /// </summary>
-    private async Task GateOn(int minQualified = 0, bool exam = false)
-    {
-        await OverrideCVar(Side.Server, MeritCVars.GateMinQualified, minQualified);
-        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, exam);
-        await RunOnServer(() => Gate.Recount());
-    }
+    [SidedDependency(Side.Server)] private MeritExamSystem _exam = default!;
 
     private async Task<List<string>> Candidates(NetUserId user, params string[] jobs)
     {
@@ -80,196 +75,248 @@ public sealed class MeritGateTest : MeritGameTest
         return locked;
     }
 
-    [Test]
-    [Description("With the valve off, standing decides who may take a gated job.")]
-    public async Task GateRemovesAndAllows()
+    private async Task<bool> Qualifies(NetUserId user, string job)
     {
-        await GateOn();
-
-        Assert.That(await Candidates(PlayerUser, ChiefEngineer, StationEngineer), Is.EqualTo(new[] { StationEngineer }));
-        Assert.That(await Allowed(ChiefEngineer), Is.False);
-        Assert.That(await Allowed(StationEngineer), Is.True);
-        Assert.That(await Disallowed(), Is.SupersetOf(GatedJobs));
-
-        Assert.That(await Grant(PlayerUser, Engineering, 5), Is.True);
-
-        var disallowed = await Disallowed();
-        using (Assert.EnterMultipleScope())
+        var qualifies = false;
+        await Server.WaitPost(() =>
         {
-            Assert.That(await Candidates(PlayerUser, ChiefEngineer, StationEngineer),
-                Is.EqualTo(new[] { ChiefEngineer, StationEngineer }));
-            Assert.That(await Allowed(ChiefEngineer), Is.True);
-            Assert.That(disallowed, Does.Not.Contain(ChiefEngineer));
-            Assert.That(disallowed, Does.Not.Contain("AtmosphericTechnician"));
-
-            Assert.That(await Candidates(PlayerUser, Captain), Is.Empty);
-            Assert.That(await Allowed(Captain), Is.False);
-            Assert.That(disallowed, Does.Contain(Captain));
-            Assert.That(await Allowed(HeadOfPersonnel), Is.False, "A total of 5 is below the 8 the job needs.");
-        }
-
-        // 5 + 2 = 7: the warden needs 3 in Security.
-        Assert.That(await Grant(PlayerUser, Security, 2), Is.True);
-        Assert.That(await Allowed(Warden), Is.False);
-        Assert.That(await Candidates(PlayerUser, Warden), Is.Empty);
-
-        // 5 + 3 = 8.
-        Assert.That(await Grant(PlayerUser, Security, 1), Is.True);
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(await Allowed(Warden), Is.True);
-            Assert.That(await Candidates(PlayerUser, Warden), Is.EqualTo(new[] { Warden }));
-            Assert.That(await Allowed(HeadOfPersonnel), Is.True);
-            Assert.That(await Allowed(Captain), Is.False);
-        }
-
-        // 8 + 4 = 12.
-        Assert.That(await Grant(PlayerUser, Medical, 4), Is.True);
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(await Allowed(Captain), Is.True);
-            Assert.That(await Candidates(PlayerUser, Captain), Is.EqualTo(new[] { Captain }));
-            Assert.That(await Disallowed(), Does.Not.Contain(Captain));
-        }
+            Assert.That(Gate.TryGetGate(job, out var gate), Is.True);
+            qualifies = Gate.Qualifies(user, gate);
+        });
+        return qualifies;
     }
 
     [Test]
-    [Description("With every setting at its shipped value a fresh server locks nothing: the state all other tests run in.")]
-    public async Task DefaultsLockNothingOnAFreshServer()
+    [Description("Owner answer 1: on a server where nobody has points yet, the round that started opened every gated job to everyone.")]
+    public async Task FreshServerOpensEveryGatedJob()
     {
-        await RunOnServer(() => Gate.Recount());
-
-        var disallowed = await Disallowed();
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(await Candidates(PlayerUser, GatedJobs), Is.EqualTo(GatedJobs));
-
-            foreach (var job in GatedJobs)
-            {
-                Assert.That(await Allowed(job), Is.True, job);
-                Assert.That(disallowed, Does.Not.Contain(job));
-            }
-        }
-
-        await Server.WaitAssertion(() => Assert.That(Gate.WaivedJobs(), Is.EquivalentTo(GatedJobs)));
-    }
-
-    [Test]
-    [Description("Until the first count has finished the valve holds every job open.")]
-    public async Task NothingIsLockedBeforeTheFirstCount()
-    {
-        await OverrideCVar(Side.Server, MeritCVars.GateMinQualified, 3);
-        await Server.WaitPost(() => Gate.ResetCountForTest());
-
-        Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.False);
-        Assert.That(await Allowed(ChiefEngineer), Is.True);
-
-        await OverrideCVar(Side.Server, MeritCVars.GateMinQualified, 0);
-        await Server.WaitPost(() => Gate.ResetCountForTest());
-
-        Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.True);
-        Assert.That(await Allowed(ChiefEngineer), Is.False);
-    }
-
-    [Test]
-    public async Task GateOffChangesNothing()
-    {
-        await GateOn();
-        await OverrideCVar(Side.Server, MeritCVars.Gate, false);
-
-        var disallowed = await Disallowed();
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(await Candidates(PlayerUser, GatedJobs), Is.EqualTo(GatedJobs));
-            Assert.That(await Allowed(ChiefEngineer), Is.True);
-            Assert.That(await Allowed(Captain), Is.True);
-            Assert.That(disallowed.Intersect(GatedJobs), Is.Empty);
-        }
-
-        // The whole feature switched off does the same.
-        await OverrideCVar(Side.Server, MeritCVars.Gate, true);
-        Assert.That(await Allowed(ChiefEngineer), Is.False);
-        await OverrideCVar(Side.Server, MeritCVars.Enabled, false);
-        Assert.That(await Allowed(ChiefEngineer), Is.True);
-        Assert.That(await Candidates(PlayerUser, GatedJobs), Is.EqualTo(GatedJobs));
-    }
-
-    [Test]
-    [Description("A job stays open to everyone while fewer accounts than the valve qualify for it.")]
-    public async Task ValveHoldsGateOpenWhileFewQualify()
-    {
-        await GateOn(minQualified: 2);
-
-        Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.False);
-        await Server.WaitAssertion(() => Assert.That(Gate.WaivedJobs(), Does.Contain(ChiefEngineer)));
-
-        var first = await MakeCrew(Passenger);
-        var second = await MakeCrew(Passenger);
-
-        Assert.That(await Grant(first.User, Engineering, 5), Is.True);
-        Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.False, "One qualified account is below the valve.");
-
-        Assert.That(await Grant(second.User, Engineering, 5), Is.True);
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.True);
-            Assert.That(await Locked(first.User, ChiefEngineer), Is.False);
-            Assert.That(await Locked(second.User, ChiefEngineer), Is.False);
-            Assert.That(await Candidates(PlayerUser, ChiefEngineer, HeadOfSecurity), Is.EqualTo(new[] { HeadOfSecurity }));
-            Assert.That(await Locked(PlayerUser, HeadOfSecurity), Is.False);
-        }
-
         await Server.WaitAssertion(() =>
         {
-            var waived = Gate.WaivedJobs();
-            Assert.That(waived, Does.Not.Contain(ChiefEngineer));
-            Assert.That(waived, Does.Contain(HeadOfSecurity));
-            Assert.That(Gate.QualifiedCount(ChiefEngineer), Is.EqualTo(2));
+            Assert.That(Gate.Gates.Select(gate => gate.Job.Id), Is.EquivalentTo(GatedJobs));
+            Assert.That(Gate.RoundDecided, Is.True, "The round start did not decide.");
+            Assert.That(Gate.OpenJobs(), Is.EquivalentTo(GatedJobs));
+        });
 
-            // The senior job of the same department needs 3, which both accounts have too.
-            Assert.That(waived, Does.Not.Contain("AtmosphericTechnician"));
+        Assert.That(await Disallowed(), Is.Empty);
+        Assert.That(await Allowed(Captain), Is.True);
+        Assert.That(await Candidates(PlayerUser, Captain, ChiefEngineer, Warden), Is.EqualTo(new[] { Captain, ChiefEngineer, Warden }));
+    }
+
+    [Test]
+    [Description("A job that a ready player qualifies for and has switched on is on points for the round: the qualified player may take it, everyone else may not. The other gated jobs stay open.")]
+    public async Task QualifiedReadyPlayerPutsTheJobOnPoints()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        var other = await MakeCrew(Passenger);
+
+        await SetPoints(PlayerUser, Engineering, 200);
+        await Decide((PlayerUser, new[] { ChiefEngineer, Captain }), (other.User, new[] { ChiefEngineer, Captain }));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.False);
+            Assert.That(await Locked(other.User, ChiefEngineer), Is.True);
+            Assert.That(await Candidates(other.User, ChiefEngineer, StationEngineer), Is.EqualTo(new[] { StationEngineer }));
+            Assert.That(await Candidates(PlayerUser, ChiefEngineer, StationEngineer), Is.EqualTo(new[] { ChiefEngineer, StationEngineer }));
+            Assert.That(await Allowed(ChiefEngineer), Is.True);
+
+            // 200 in Engineering also covers the Atmospheric Technician, but the player did not ask for it.
+            Assert.That(Gate.IsOpen(AtmosphericTechnician), Is.True);
+            Assert.That(await Locked(other.User, AtmosphericTechnician), Is.False);
+
+            // Nobody qualifies for Captain: open to everyone, the unqualified included.
+            Assert.That(Gate.IsOpen(Captain), Is.True);
+            Assert.That(await Locked(other.User, Captain), Is.False);
+            Assert.That(await Candidates(other.User, Captain), Is.EqualTo(new[] { Captain }));
+            Assert.That(Gate.OpenJobs(), Is.EquivalentTo(GatedJobs.Except(new[] { ChiefEngineer })));
+        }
+
+        // The player's own list: what they lack is locked only where the job is on points.
+        await SetPoints(PlayerUser, Engineering, 199);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(await Allowed(ChiefEngineer), Is.False);
+            Assert.That(await Disallowed(), Is.EquivalentTo(new[] { ChiefEngineer }));
+            Assert.That(await Allowed(Captain), Is.True);
+        }
+    }
+
+    [Test]
+    [Description("A player who qualifies but has not switched the job on does not put it on points.")]
+    public async Task QualifiedPlayerWhoDoesNotWantTheJob()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        var other = await MakeCrew(Passenger);
+
+        await SetPoints(PlayerUser, Engineering, 200);
+        await Decide((PlayerUser, new[] { StationEngineer }), (other.User, new[] { ChiefEngineer }));
+
+        Assert.That(Gate.IsOpen(ChiefEngineer), Is.True);
+        Assert.That(await Locked(other.User, ChiefEngineer), Is.False);
+
+        // And a qualified player who is not ready decides nothing either.
+        await Decide((other.User, new[] { ChiefEngineer }));
+        Assert.That(Gate.IsOpen(ChiefEngineer), Is.True);
+    }
+
+    [Test]
+    [Description("The thresholds: a job with several departments needs every one of them.")]
+    public async Task EveryListedDepartmentIsNeeded()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+
+        await GivePointsFor(PlayerUser, Captain);
+        Assert.That(await Qualifies(PlayerUser, Captain), Is.True);
+        Assert.That(await Qualifies(PlayerUser, HeadOfPersonnel), Is.True, "The Captain's points cover the Head of Personnel.");
+        Assert.That(await Qualifies(PlayerUser, StationAi), Is.False, "The station AI also needs Silicon.");
+        Assert.That(await Qualifies(PlayerUser, ChiefEngineer), Is.False);
+
+        await SetPoints(PlayerUser, Cargo, 29);
+        Assert.That(await Qualifies(PlayerUser, Captain), Is.False, "One point short in one department.");
+        Assert.That(await Qualifies(PlayerUser, HeadOfPersonnel), Is.False);
+
+        await SetPoints(PlayerUser, Cargo, 30);
+        await SetPoints(PlayerUser, Command, 199);
+        Assert.That(await Qualifies(PlayerUser, Captain), Is.False);
+        Assert.That(await Qualifies(PlayerUser, HeadOfPersonnel), Is.True, "150 in Command is enough there.");
+
+        await SetPoints(PlayerUser, Silicon, 200);
+        await SetPoints(PlayerUser, Command, 200);
+        Assert.That(await Qualifies(PlayerUser, StationAi), Is.True);
+    }
+
+    [Test]
+    [Description("Owner answer 17: the exam is part of qualifying for the seven command jobs and the station AI only, and is not needed for a job that is open to everyone that round.")]
+    public async Task ExamIsPartOfQualifyingForCommandOnly()
+    {
+        var other = await MakeCrew(Passenger);
+
+        await SetPoints(PlayerUser, Engineering, 200);
+        await SetPoints(PlayerUser, Security, 150);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(await Qualifies(PlayerUser, ChiefEngineer), Is.False, "The points alone do not qualify for a command job.");
+            Assert.That(await Qualifies(PlayerUser, Warden), Is.True, "The Warden needs no exam.");
+            Assert.That(await Qualifies(PlayerUser, AtmosphericTechnician), Is.True);
+        }
+
+        // Nobody ready has both: the seat is open, and nobody is asked for the exam.
+        await Decide((PlayerUser, new[] { ChiefEngineer, Warden }), (other.User, new[] { ChiefEngineer, Warden }));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Gate.IsOpen(ChiefEngineer), Is.True);
+            Assert.That(await Locked(other.User, ChiefEngineer), Is.False);
+            Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.False);
+            Assert.That(Gate.IsOpen(Warden), Is.False);
+            Assert.That(await Locked(other.User, Warden), Is.True);
+        }
+
+        // With the exam passed the same player puts the seat on points.
+        Assert.That(await RunOnServer(() => _exam.AdminPass(PlayerUser, "Test Admin")), Is.True);
+        Assert.That(await Qualifies(PlayerUser, ChiefEngineer), Is.True);
+
+        await Decide((PlayerUser, new[] { ChiefEngineer }), (other.User, new[] { ChiefEngineer }));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Gate.IsOpen(ChiefEngineer), Is.False);
+            Assert.That(await Locked(other.User, ChiefEngineer), Is.True);
+            Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.False);
+        }
+
+        // Which gates ask for the exam.
+        await Server.WaitAssertion(() =>
+        {
+            var exam = Gate.Gates.Where(gate => Gate.NeedsExam(gate)).Select(gate => gate.Job.Id);
+            Assert.That(exam, Is.EquivalentTo(new[]
+            {
+                "Captain", "HeadOfPersonnel", "HeadOfSecurity", "ChiefMedicalOfficer", "ResearchDirector", "ChiefEngineer",
+                "Quartermaster", "StationAi",
+            }));
         });
     }
 
     [Test]
-    [Description("Entries filed at the end of a round count towards the job lock at once, without waiting for the next round start.")]
-    public async Task FilingRecounts()
+    [Description("Owner answer 13: a head whose points drop below the threshold in the middle of a round keeps the job and the rank for that round; the gate only keeps them out of taking it anew.")]
+    public async Task DroppingBelowTheThresholdKeepsTheJobThisRound()
     {
-        await GateOn(minQualified: 1);
-        await OpenIssuing();
-        var giver = await PlayerAs(ChiefEngineer);
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        var chief = await PlayerAs(ChiefEngineer);
+        var captain = await MakeCrew(Captain);
         var engineer = await MakeCrew(StationEngineer);
 
-        // One short of the requirement, from earlier rounds.
-        await Seed(engineer.User, null, 4);
-        await RunOnServer(() => Gate.Recount());
+        await SetPoints(PlayerUser, Engineering, 200);
+        await Decide((PlayerUser, new[] { ChiefEngineer }));
+        Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.False);
+
+        var (success, message, _) = await Change(captain.Mind, chief, Engineering, -1);
+        Assert.That(success, Is.True, message);
+        Assert.That(await Standing(PlayerUser, Engineering), Is.EqualTo(199));
+
         await Server.WaitAssertion(() =>
         {
-            Assert.That(Gate.QualifiedCount(ChiefEngineer), Is.Zero);
-            Assert.That(Gate.WaivedJobs(), Does.Contain(ChiefEngineer));
+            Assert.That(Merits.TryGetRank(chief, out var rank), Is.True, "The rank must stay for the round.");
+            Assert.That(rank.Seat.Id, Is.EqualTo(ChiefEngineer));
+            Assert.That(Merits.CrewJob(chief)?.Id, Is.EqualTo(ChiefEngineer));
         });
 
-        var (success, message) = await Issue(giver, engineer.Mind);
+        (success, message, _) = await Change(chief, engineer.Mind, Engineering, 1);
         Assert.That(success, Is.True, message);
 
-        // Nothing recounts by hand from here on.
-        await Settle();
-
-        await Server.WaitAssertion(() =>
-        {
-            Assert.That(Gate.QualifiedCount(ChiefEngineer), Is.EqualTo(1));
-            Assert.That(Gate.WaivedJobs(), Does.Not.Contain(ChiefEngineer));
-        });
-        Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.True);
-        Assert.That(await Locked(engineer.User, ChiefEngineer), Is.False);
+        Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.True, "Taking the job anew needs the points again.");
     }
 
     [Test]
-    [Description("An account whose record is not loaded is never locked: a job is not taken away on missing data.")]
+    [Description("Before a round has decided, as in the lobby, nothing is locked; the decision is forgotten when the round is cleaned up.")]
+    public async Task NothingIsLockedBeforeTheDecision()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        var other = await MakeCrew(Passenger);
+
+        await SetPoints(PlayerUser, Engineering, 200);
+        await Decide((PlayerUser, new[] { ChiefEngineer }));
+        Assert.That(await Locked(other.User, ChiefEngineer), Is.True);
+
+        await Server.WaitPost(() => Gate.Undecide());
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Gate.RoundDecided, Is.False);
+            Assert.That(await Locked(other.User, ChiefEngineer), Is.False);
+            Assert.That(Gate.OpenJobs(), Is.Empty);
+            Assert.That(await Candidates(other.User, ChiefEngineer), Is.EqualTo(new[] { ChiefEngineer }));
+        }
+    }
+
+    [Test]
+    [Description("With the gate or the whole feature switched off nothing is locked.")]
+    public async Task GateOffChangesNothing()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        var other = await MakeCrew(Passenger);
+
+        await SetPoints(PlayerUser, Engineering, 200);
+        await Decide((PlayerUser, new[] { ChiefEngineer }));
+        Assert.That(await Candidates(other.User, ChiefEngineer), Is.Empty);
+
+        await OverrideCVar(Side.Server, MeritCVars.Gate, false);
+        Assert.That(await Locked(other.User, ChiefEngineer), Is.False);
+        Assert.That(await Candidates(other.User, ChiefEngineer), Is.EqualTo(new[] { ChiefEngineer }));
+
+        await OverrideCVar(Side.Server, MeritCVars.Gate, true);
+        Assert.That(await Locked(other.User, ChiefEngineer), Is.True);
+
+        await OverrideCVar(Side.Server, MeritCVars.Enabled, false);
+        Assert.That(await Locked(other.User, ChiefEngineer), Is.False);
+    }
+
+    [Test]
+    [Description("An account whose record is not loaded is never locked.")]
     public async Task UnknownUserIsNotLocked()
     {
-        await GateOn();
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        await SetPoints(PlayerUser, Engineering, 200);
+        await Decide((PlayerUser, new[] { ChiefEngineer }));
 
         var stranger = new NetUserId(Guid.NewGuid());
         Assert.That(await Locked(stranger, ChiefEngineer), Is.False);
@@ -279,7 +326,10 @@ public sealed class MeritGateTest : MeritGameTest
     [Test]
     public async Task AntagListsAreIgnored()
     {
-        await GateOn();
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        var other = await MakeCrew(Passenger);
+        await SetPoints(other.User, Engineering, 200);
+        await Decide((other.User, new[] { ChiefEngineer }));
 
         var cancelled = true;
         await Server.WaitPost(() =>

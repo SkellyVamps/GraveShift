@@ -9,80 +9,83 @@ using Robust.Shared.Utility;
 namespace Content.Goobstation.Shared._GraveShift.Merits;
 
 /// <summary>
-/// What kind of ledger row an entry is. Stored as a number in the database: never renumber.
+/// One line of a standing points history.
 /// </summary>
-public enum MeritEntryKind : byte
-{
-    Award = 0,
-    AdminGrant = 1,
-    Audit = 2,
-    Exam = 3,
-}
-
-/// <summary>
-/// State of a ledger row. Stored as a number in the database: never renumber.
-/// </summary>
-/// <remarks>
-/// Flagged means pending, with a party that became an antagonist this round. It exists on the server and in the
-/// database only: every <see cref="MeritEntryData"/> sent to a client carries Pending instead.
-/// </remarks>
-public enum MeritEntryStatus : byte
-{
-    Pending = 0,
-    Filed = 1,
-    Struck = 2,
-    Voided = 3,
-    Flagged = 4,
-}
-
-/// <summary>
-/// One entry of a player's own history.
-/// </summary>
+/// <param name="Id">The row id, in the player's own history. 0 in anyone else's.</param>
+/// <param name="Handle">
+/// An opaque number of this round that stands for the row in an overturn request. 0 when the viewer may not
+/// overturn it.
+/// </param>
+/// <param name="Amount">What was asked for, signed.</param>
+/// <param name="Applied">What the row moved the counter by.</param>
 [Serializable, NetSerializable]
 public sealed record MeritEntryData(
     int Id,
+    int Handle,
     string Department,
     int Amount,
-    MeritEntryKind Kind,
-    MeritEntryStatus Status,
-    bool Lapsed,
-    string ReasonId,
-    string? Note,
-    string? GiverName,
-    string? GiverJob,
+    int Applied,
+    StandingChangeKind Kind,
+    StandingChangeStatus Status,
+    string Reason,
+    string? AuthorName,
+    string? AuthorJob,
+    string? JobFrom,
+    string? JobTo,
     int RoundId,
     DateTime IssuedAt);
 
 /// <summary>
-/// One crew member an authority may record an entry for, and whose record they may open. The token is an
+/// One crew member a rank holder may change the points of, and whose record they may open. The token is an
 /// opaque number of this round.
 /// </summary>
-/// <param name="MovedFrom">The home department when the person is assigned elsewhere, else null.</param>
-/// <param name="MeritsGiven">Merit points this viewer's account has recorded for them this round.</param>
-/// <param name="DemeritsGiven">Demerit points this viewer's account has recorded for them this round.</param>
+/// <param name="JobId">The job the person holds in the service record now.</param>
+/// <param name="Departments">The departments of this person whose counter the viewer may change.</param>
+/// <param name="MovedFrom">The job the person joined as when they were moved to another one, else null.</param>
+/// <param name="Points">The person's points in those departments. A department is missing when unknown.</param>
+/// <param name="PlusLeft">How many points the viewer may still give this person now.</param>
+/// <param name="MinusLeft">How many points the viewer may still take from this person now.</param>
+/// <param name="Movable">Whether the viewer may move this person to another job.</param>
+/// <param name="MoveCostsOverturn">Whether moving this person uses up one of the viewer's overturns.</param>
+/// <param name="JobsShort">The point-gated jobs this person may be given although they lack the points.</param>
 [Serializable, NetSerializable]
 public sealed record MeritRosterEntry(
     int Token,
     string Name,
     string JobId,
-    string Department,
+    List<string> Departments,
     string? MovedFrom,
-    int MeritsGiven,
-    int DemeritsGiven);
+    Dictionary<string, int> Points,
+    int PlusLeft,
+    int MinusLeft,
+    bool Movable,
+    bool MoveCostsOverturn,
+    List<string> JobsShort);
 
 /// <summary>
-/// What the player may do as an authority in the running round.
+/// What the player may do as a rank holder in the running round.
 /// </summary>
-/// <param name="MeritLimit">Most merit points this giver may record for one person this round.</param>
-/// <param name="DemeritLimit">Most demerit points this giver may record for one person this round.</param>
-/// <param name="CanAssign">Whether this player may assign crew to another department.</param>
+/// <param name="Department">The department of a department head, else null.</param>
+/// <param name="X">The number of players the round's pool was multiplied by.</param>
+/// <param name="MovesLeft">How many job changes the player's seat may still make this round.</param>
+/// <param name="NeedsPda">
+/// Whether the server answers this player's requests only when they come from the PDA issued to them.
+/// False for a rank that has no PDA (the station AI) and when the rule is switched off.
+/// </param>
+/// <param name="Pda">The PDA issued to the player, if any.</param>
 [Serializable, NetSerializable]
 public sealed record MeritAuthorityData(
-    bool StationWide,
-    List<string> Departments,
-    int MeritLimit,
-    int DemeritLimit,
-    bool CanAssign,
+    MeritRankKind Rank,
+    string? Department,
+    int X,
+    int PoolPlusLeft,
+    int PoolMinusLeft,
+    int EmployeePlus,
+    int EmployeeMinus,
+    int OverturnsLeft,
+    int MovesLeft,
+    bool NeedsPda,
+    NetEntity? Pda,
     List<MeritRosterEntry> Roster);
 
 /// <summary>
@@ -97,18 +100,35 @@ public sealed class MeritStateRequestEvent : EntityEventArgs;
 [Serializable, NetSerializable]
 public sealed class MeritStateEvent(
     Dictionary<string, int> standing,
+    Dictionary<string, int> roundNet,
     List<MeritEntryData> history,
     MeritAuthorityData? authority,
-    List<string> waivedGates,
+    bool roundDecided,
+    List<string> openJobs,
     MeritExamData exam,
-    MeritAuditData? audit = null,
-    string? department = null,
-    string? movedFrom = null) : EntityEventArgs
+    int max,
+    int roundId,
+    string? job = null,
+    List<string>? departments = null,
+    int roundsWorked = 0,
+    string? movedFrom = null,
+    bool loaded = true) : EntityEventArgs
 {
     /// <summary>
-    /// Standing per tracked department, floor already applied.
+    /// Whether the server has the player's record in memory. When it has not, the counters here are all
+    /// zero and mean nothing: the server then locks no job, and neither may the client.
+    /// </summary>
+    public readonly bool Loaded = loaded;
+
+    /// <summary>
+    /// Points per tracked department.
     /// </summary>
     public readonly Dictionary<string, int> Standing = standing;
+
+    /// <summary>
+    /// What the running round has moved each counter by, departments without a change left out.
+    /// </summary>
+    public readonly Dictionary<string, int> RoundNet = roundNet;
 
     /// <summary>
     /// The newest entries, newest first.
@@ -118,9 +138,16 @@ public sealed class MeritStateEvent(
     public readonly MeritAuthorityData? Authority = authority;
 
     /// <summary>
-    /// Jobs whose gate is currently held open for everyone.
+    /// Whether the running round has decided which jobs are on points. False in the lobby before a round
+    /// and after it: nothing is locked then.
     /// </summary>
-    public readonly List<string> WaivedGates = waivedGates;
+    public readonly bool RoundDecided = roundDecided;
+
+    /// <summary>
+    /// Jobs that are open to everyone in the running round, because no ready player qualified for them
+    /// when it started.
+    /// </summary>
+    public readonly List<string> OpenJobs = openJobs;
 
     /// <summary>
     /// The player's command exam. Never null.
@@ -128,45 +155,104 @@ public sealed class MeritStateEvent(
     public readonly MeritExamData Exam = exam;
 
     /// <summary>
-    /// The audit the player is conducting. Null for everyone but a department inspector.
+    /// The highest value of a counter.
     /// </summary>
-    public readonly MeritAuditData? Audit = audit;
+    public readonly int Max = max;
 
     /// <summary>
-    /// The department the player's own entries are stored under now. Null in the lobby, after the round and
-    /// for a character that cannot receive entries.
+    /// The id of the running round, 0 when none.
     /// </summary>
-    public readonly string? Department = department;
+    public readonly int RoundId = roundId;
 
     /// <summary>
-    /// The player's home department when they are assigned to another one, else null.
+    /// The job the player's character holds in the service record. Null in the lobby, after the round and
+    /// for a character that is not crew.
+    /// </summary>
+    public readonly string? Job = job;
+
+    /// <summary>
+    /// The tracked departments the player's character belongs to now. Empty when it belongs to none.
+    /// </summary>
+    public readonly List<string> Departments = departments ?? new List<string>();
+
+    /// <summary>
+    /// How many rounds the account has worked in <see cref="Job"/>.
+    /// </summary>
+    public readonly int RoundsWorked = roundsWorked;
+
+    /// <summary>
+    /// The job the player's character joined as when it was moved to another one, else null.
     /// </summary>
     public readonly string? MovedFrom = movedFrom;
-}
-
-/// <summary>
-/// Client to server: record an entry for the crew member behind a roster token.
-/// </summary>
-[Serializable, NetSerializable]
-public sealed class MeritIssueRequestEvent(int token, bool demerit, string reasonId, string? note, int count = 1)
-    : EntityEventArgs
-{
-    public readonly int Token = token;
-    public readonly bool Demerit = demerit;
-    public readonly string ReasonId = reasonId;
-    public readonly string? Note = note;
 
     /// <summary>
-    /// How many points the entry is worth, 1 up to the giver's limit for one person.
+    /// The department named in the header of the record. Null when the character belongs to none.
     /// </summary>
-    public readonly int Count = count;
+    public string? Department => MeritMath.HeaderDepartment(Departments);
 }
 
 /// <summary>
-/// Server to the giver: the outcome, already localised.
+/// Client to server: change the points of the crew member behind a roster token.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MeritIssueResultEvent(bool success, string message) : EntityEventArgs
+public sealed class MeritChangeRequestEvent(int token, string department, int amount, string reason, NetEntity? pda = null) : EntityEventArgs
+{
+    public readonly int Token = token;
+
+    /// <summary>
+    /// The PDA whose crew ledger the request comes from. Null from a window without one (the station AI).
+    /// </summary>
+    public readonly NetEntity? Pda = pda;
+
+    /// <summary>
+    /// The counter to change: a department the person belongs to.
+    /// </summary>
+    public readonly string Department = department;
+
+    /// <summary>
+    /// Signed, never 0.
+    /// </summary>
+    public readonly int Amount = amount;
+
+    public readonly string Reason = reason;
+}
+
+/// <summary>
+/// Server to the author: the outcome of a change, already localised.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class MeritChangeResultEvent(bool success, string message) : EntityEventArgs
+{
+    public readonly bool Success = success;
+    public readonly string Message = message;
+}
+
+/// <summary>
+/// Client to server: overturn the decision behind a handle.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class MeritOverturnRequestEvent(int handle, string reason, bool investigated, NetEntity? pda = null) : EntityEventArgs
+{
+    public readonly int Handle = handle;
+
+    /// <summary>
+    /// The PDA whose crew ledger the request comes from. Null from a window without one (the station AI).
+    /// </summary>
+    public readonly NetEntity? Pda = pda;
+    public readonly string Reason = reason;
+
+    /// <summary>
+    /// The confirmation that the matter was investigated, asked for when the decision was made by the
+    /// Captain or the station AI.
+    /// </summary>
+    public readonly bool Investigated = investigated;
+}
+
+/// <summary>
+/// Server to the overturning player: the outcome, already localised.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class MeritOverturnResultEvent(bool success, string message) : EntityEventArgs
 {
     public readonly bool Success = success;
     public readonly string Message = message;
@@ -176,9 +262,14 @@ public sealed class MeritIssueResultEvent(bool success, string message) : Entity
 /// Client to server: show me the record of the crew member behind a roster token.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MeritViewRequestEvent(int token) : EntityEventArgs
+public sealed class MeritViewRequestEvent(int token, NetEntity? pda = null) : EntityEventArgs
 {
     public readonly int Token = token;
+
+    /// <summary>
+    /// The PDA whose crew ledger the request comes from. Null from a window without one (the station AI).
+    /// </summary>
+    public readonly NetEntity? Pda = pda;
 }
 
 /// <summary>
@@ -194,26 +285,36 @@ public enum MeritViewStatus : byte
 }
 
 /// <summary>
-/// What an authority is shown of another crew member's record. It carries no account, user name or entity.
+/// What a rank holder is shown of another crew member's record. It carries no account and no user name.
 /// </summary>
-/// <param name="MovedFrom">The home department when the person is assigned elsewhere, else null.</param>
-/// <param name="Full">Whether the viewer sees every department (a station-wide authority).</param>
-/// <param name="Standing">Floor applied; only the departments this viewer may see.</param>
+/// <param name="Departments">The tracked departments the person belongs to now.</param>
+/// <param name="MovedFrom">The job the person joined as when they were moved to another one, else null.</param>
+/// <param name="Full">Whether the viewer sees every department (Captain, station AI, Head of Personnel).</param>
+/// <param name="Standing">Only the departments this viewer may see.</param>
 /// <param name="History">Only what this viewer may see, newest first. Every entry id is 0.</param>
-/// <param name="MeritsGiven">Merit points this viewer's account has recorded for them this round.</param>
-/// <param name="DemeritsGiven">Demerit points this viewer's account has recorded for them this round.</param>
+/// <param name="Changeable">The departments of this person whose counter the viewer may change.</param>
+/// <param name="PlusLeft">How many points the viewer may still give this person now.</param>
+/// <param name="MinusLeft">How many points the viewer may still take from this person now.</param>
+/// <param name="RoundsWorked">How many rounds the account has worked in that job.</param>
+/// <param name="Body">
+/// The body the person joined the round in, for the portrait. It is sent whatever has become of that body,
+/// so that it says nothing about the person; the client shows it only when it knows that body already.
+/// </param>
 [Serializable, NetSerializable]
 public sealed record MeritViewData(
     string Name,
     string JobId,
-    string Department,
+    List<string> Departments,
     string? MovedFrom,
     bool Full,
     Dictionary<string, int> Standing,
     bool ExamPassed,
     List<MeritEntryData> History,
-    int MeritsGiven,
-    int DemeritsGiven);
+    List<string> Changeable,
+    int PlusLeft,
+    int MinusLeft,
+    int RoundsWorked,
+    NetEntity? Body = null);
 
 /// <summary>
 /// Server to the asking client only: the answer to <see cref="MeritViewRequestEvent"/>.
@@ -231,31 +332,46 @@ public sealed class MeritViewResultEvent(int token, MeritViewStatus status, Meri
 }
 
 /// <summary>
-/// Client to server: assign the crew member behind a roster token to a department for the rest of the round.
-/// A null department sends them back to their own.
+/// Client to server: move the crew member behind a roster token to another job in the service record for the
+/// rest of the round. The ID card is not touched.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MeritAssignRequestEvent(int token, string? department) : EntityEventArgs
+public sealed class MeritJobChangeRequestEvent(int token, string job, string reason, NetEntity? pda = null) : EntityEventArgs
 {
     public readonly int Token = token;
-    public readonly string? Department = department;
+
+    /// <summary>
+    /// The job to move to: one of the jobs the roster line offers.
+    /// </summary>
+    public readonly string Job = job;
+
+    public readonly string Reason = reason;
+
+    /// <summary>
+    /// The PDA whose crew ledger the request comes from. Null from a window without one (the station AI).
+    /// </summary>
+    public readonly NetEntity? Pda = pda;
 }
 
 /// <summary>
-/// Server to the assigner: the outcome, already localised.
+/// Server to the mover: the outcome, already localised.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MeritAssignResultEvent(bool success, string message) : EntityEventArgs
+public sealed class MeritJobChangeResultEvent(bool success, string message) : EntityEventArgs
 {
     public readonly bool Success = success;
     public readonly string Message = message;
 }
 
 /// <summary>
-/// Server to one client: open the service record window.
+/// Server to one client: open the service record window. With a roster token, open the small crew ledger
+/// window on the profile of the crew member behind it, with the change form open.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MeritOpenWindowEvent : EntityEventArgs;
+public sealed class MeritOpenWindowEvent(int? token = null) : EntityEventArgs
+{
+    public readonly int? Token = token;
+}
 
 /// <summary>
 /// Client-local: asks whether the service record locks a job. A subscriber sets the reason.

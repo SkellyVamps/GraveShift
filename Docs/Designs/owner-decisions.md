@@ -100,3 +100,28 @@ of `Docs/Designs/merits-demerits-final.md`. The owner answered four; three were 
 
 Both settings remain settings. The defaults are the owner's answers; `MeritRulesPrototypeTest.DefaultsMatchOwnerDecisions`
 pins them. Built the same day; see `Docs/pending-decisions.md` and `Docs/upstream-sync-review.md`.
+
+## Standing points rebuild: owner answers (2026-12-22)
+
+Answers given by the owner on 2026-12-22 to the sixteen questions in `Docs/Designs/standing-points-design.md`:
+
+1. Seats nobody qualifies for: the job is OPEN TO EVERYONE that round (not the playtime fallback). A player with the points still gets it first.
+2. Late heads: round-start holders plus the first person to take a seat that was empty until then.
+3. Station AI: gate the AI job (Command 200, Synthetics 200, Security 100) with the same rule as answer 1.
+4. X: fixed at round start, never less than 1.
+5. Antagonist undo: only changes received while that character was an antagonist.
+6. Points an antagonist gave: their deductions are undone at round end; their awards stand.
+7. Passenger and Visitor: earn nothing.
+8. Audit numbers: accepted as proposed (+2 / 0 / -2 / -4 / 0; report 5 minutes after the order; verdict 2 minutes plus 2 per later report, up to 10).
+9. Auditor power: at most 3 audits a round; a report that takes points away counts only when an admin accepts it; others go through.
+10. Auditor access: full access.
+11. Job moves: accepted as proposed.
+12. Old safeguards: off by default (0 minutes, 1 crew), settings kept.
+13. Dropping below a threshold mid-round: keep the job for that round.
+14. Overturning the Captain or AI: the Head of Personnel may too, with their single overturn.
+15. Total gain per round: no cap; admin alert at 25.
+16. Badges: existing department sign sprites.
+
+Earlier the same day: use the wiki's numbers; points gate only the command jobs plus Warden, Atmospheric Technician, Chemist and Salvage Specialist (and now the AI); existing jobs only; drop the command exam; keep the ghost-role inspector, restyled as a CentCom representative, with an audit console.
+
+17. THE EXAM IS KEPT (owner, later on 2026-12-22; this overrides every part of this document that says the exam is removed, including section 1 "Deleted: the exam, completely", build stage 1 and the test deletions). It works as the behaviour file describes: it is needed for Captain, Head of Personnel, the five department heads and the station AI (not for Warden, Atmospheric Technician, Chemist or Salvage Specialist); it is offered in the Service Record once the player has the points for at least one of those jobs; one pass covers all of them and is never retaken; the existing question pool, 10 questions with 8 to pass, and the 30-minute retry stay. In a round where a seat is open to everyone because no ready player qualifies, neither points nor the exam are needed. A pass or fail must be stored in the new storage, since the old entry table that held exam rows is dropped. The authority powers of a head do not depend on the exam separately: whoever holds the seat under the rank rules has them.

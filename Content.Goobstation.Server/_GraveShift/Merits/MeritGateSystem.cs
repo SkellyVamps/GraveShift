@@ -2,10 +2,13 @@
 
 using System.Collections.Immutable;
 using System.Linq;
-using System.Threading.Tasks;
 using Content.Goobstation.Shared._GraveShift.Merits;
+using Content.Server.Administration.Managers;
+using Content.Server.GameTicking;
 using Content.Server.GameTicking.Events;
 using Content.Server.Station.Events;
+using Content.Shared.GameTicking;
+using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
@@ -15,37 +18,48 @@ using Robust.Shared.Utility;
 namespace Content.Goobstation.Server._GraveShift.Merits;
 
 /// <summary>
-/// Locks the jobs that need standing. It stands beside the playtime gate and the job whitelist and, like
-/// them, only ever removes or blocks a job; it never adds one back.
+/// Locks the jobs that need standing points. It stands beside the playtime gate and the job whitelist and,
+/// like them, only ever removes or blocks a job; it never adds one back.
 /// </summary>
+/// <remarks>
+/// The decision is made once per round and job, when the round's first jobs are about to be handed out: a
+/// job that no ready player both qualifies for and has switched on is open to everyone for that round, at
+/// round start and for late joiners. Otherwise the job is on points for the round. Before a round has decided
+/// (in the lobby) nothing is locked: nobody can be given a job there anyway.
+/// A player is judged every time a job is chosen, from the live counters; someone who drops below a
+/// threshold during a round keeps the job they are playing.
+/// </remarks>
 public sealed partial class MeritGateSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private MeritManager _manager = default!;
+    [Dependency] private MeritSystem _merits = default!;
+    [Dependency] private IBanManager _bans = default!;
 
     private ImmutableArray<MeritJobGate> _gates = [];
 
     /// <summary>
-    /// How many accounts on record qualify for each gated job, as of the last count.
+    /// The gated jobs that are open to everyone in the running round.
     /// </summary>
-    private readonly Dictionary<ProtoId<JobPrototype>, int> _qualified = new();
+    private readonly HashSet<ProtoId<JobPrototype>> _open = new();
 
     /// <summary>
-    /// Whether a count has finished since the server started.
+    /// Whether the running round has decided which jobs are on points.
     /// </summary>
-    private bool _counted;
+    public bool RoundDecided { get; private set; }
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
+        SubscribeLocalEvent<RulePlayerSpawningEvent>(OnPlayerSpawning);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
         SubscribeLocalEvent<StationJobsGetCandidatesEvent>(OnStationJobsGetCandidates);
         SubscribeLocalEvent<IsRoleAllowedEvent>(OnIsRoleAllowed);
         SubscribeLocalEvent<GetDisallowedJobsEvent>(OnGetDisallowedJobs);
 
         CacheGates();
-        _ = Recount();
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs ev)
@@ -92,23 +106,25 @@ public sealed partial class MeritGateSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether a connected user qualifies for a gate: the standing and, where the gate asks for it, a
-    /// passed command exam.
+    /// Whether a connected user qualifies for a gate: every listed counter and, where the gate asks for it,
+    /// a passed command exam.
     /// </summary>
     public bool Qualifies(NetUserId user, MeritJobGate gate)
     {
-        return MeritMath.MeetsGate(gate, _manager.GetStanding(user), out _)
+        return StandingMath.MeetsGate(gate.Points, _manager.GetStanding(user))
                && (!NeedsExam(gate) || _manager.HasPassedExam(user));
     }
 
     /// <summary>
-    /// Whether the service record keeps this user out of this job. Missing data never locks.
+    /// Whether the service record keeps this user out of this job right now. Missing data never locks, and
+    /// neither does a round that has not decided yet.
     /// </summary>
     public bool IsLocked(NetUserId user, ProtoId<JobPrototype> job)
     {
         if (!GateActive
+            || !RoundDecided
             || !TryGetGate(job, out var gate)
-            || IsWaived(job)
+            || _open.Contains(job)
             || !_manager.IsLoaded(user))
             return false;
 
@@ -116,104 +132,89 @@ public sealed partial class MeritGateSystem : EntitySystem
     }
 
     /// <summary>
-    /// Safety valve: whether the gate of this job is held open for everyone, because too few accounts on
-    /// record qualify for it or because nothing has been counted yet.
+    /// Whether a gated job is open to everyone in the running round.
     /// </summary>
-    public bool IsWaived(ProtoId<JobPrototype> job)
+    public bool IsOpen(ProtoId<JobPrototype> job)
     {
-        var minimum = _cfg.GetCVar(MeritCVars.GateMinQualified);
-        return minimum > 0 && (!_counted || _qualified.GetValueOrDefault(job) < minimum);
+        return RoundDecided && _open.Contains(job);
     }
 
     /// <summary>
-    /// The gated jobs that are currently held open for everyone.
+    /// The gated jobs that are open to everyone in the running round, in the order of the rules.
     /// </summary>
-    public List<string> WaivedJobs()
+    public List<string> OpenJobs()
     {
-        var waived = new List<string>();
+        var open = new List<string>();
         foreach (var gate in _gates)
         {
-            if (IsWaived(gate.Job))
-                waived.Add(gate.Job.Id);
+            if (IsOpen(gate.Job))
+                open.Add(gate.Job.Id);
         }
 
-        return waived;
+        return open;
+    }
+
+    private void OnPlayerSpawning(RulePlayerSpawningEvent ev)
+    {
+        Decide(ev.PlayerPool.Select(session => session.UserId), ev.Profiles);
     }
 
     /// <summary>
-    /// How many accounts on record qualified for a gated job at the last count.
+    /// Decides, for the round that is starting, which gated jobs are on points: those that at least one
+    /// ready player both qualifies for and has switched on in the character they readied with. Every other
+    /// gated job is open to everyone for the round. The decision stands until the round is over.
     /// </summary>
-    public int QualifiedCount(ProtoId<JobPrototype> job)
+    public void Decide(IEnumerable<NetUserId> ready, IReadOnlyDictionary<NetUserId, HumanoidCharacterProfile> profiles)
     {
-        return _qualified.GetValueOrDefault(job);
-    }
+        _open.Clear();
+        RoundDecided = true;
 
-    /// <summary>
-    /// Counts, from the database, how many accounts qualify for each gated job.
-    /// </summary>
-    /// <returns>Whether the set of jobs held open changed.</returns>
-    public async Task<bool> Recount()
-    {
-        var before = WaivedJobs();
+        var players = ready.ToList();
 
-        // Read before the first await, so that one count never mixes two settings.
-        var examRequired = _cfg.GetCVar(MeritCVars.ExamRequired);
-
-        List<(Guid User, string Department, int Sum)> sums;
-        var passers = new HashSet<Guid>();
-        try
-        {
-            sums = await _manager.GetStandingSums();
-
-            if (examRequired)
-                passers.UnionWith(await _manager.GetExamPassers());
-        }
-        catch (Exception e)
-        {
-            Log.Error($"Could not count the accounts that meet the merit requirements: {e}");
-            return false;
-        }
-
-        var tracked = ProtoMan.TryIndex(MeritMath.Rules, out var rules)
-            ? rules.Departments.Select(d => d.Id).ToHashSet()
-            : new HashSet<string>();
-        var floor = _cfg.GetCVar(MeritCVars.StandingFloor);
-
-        var standing = new Dictionary<Guid, Dictionary<string, int>>();
-        foreach (var (user, department, sum) in sums)
-        {
-            if (!tracked.Contains(department))
-                continue;
-
-            standing.GetOrNew(user)[department] = Math.Max(sum, floor);
-        }
-
-        _qualified.Clear();
         foreach (var gate in _gates)
         {
-            var count = 0;
-            foreach (var (user, departments) in standing)
+            var wanted = false;
+            foreach (var user in players)
             {
-                if (MeritMath.MeetsGate(gate, departments, out _)
-                    && (!examRequired || !gate.Exam || passers.Contains(user)))
-                    count++;
+                if (!_manager.IsLoaded(user)
+                    || !profiles.TryGetValue(user, out var profile)
+                    || !profile.JobPriorities.TryGetValue(gate.Job, out var priority)
+                    || priority == JobPriority.Never
+                    || !Qualifies(user, gate)
+                    // Someone who is banned from the job cannot take it, so they do not put it on points
+                    // and keep everyone else out of it for the round.
+                    || _bans.GetJobBans(user) is { } bans && bans.Contains(gate.Job))
+                    continue;
+
+                wanted = true;
+                break;
             }
 
-            _qualified[gate.Job] = count;
+            if (!wanted)
+                _open.Add(gate.Job);
         }
 
-        _counted = true;
+        _merits.SendStateToAll();
+    }
 
-        return !before.SequenceEqual(WaivedJobs());
+    private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
+    {
+        // The service record sends everyone their state when a round is cleaned up; this runs first or
+        // second, so it sends again to be sure the lobby shows nothing as decided.
+        Undecide();
     }
 
     /// <summary>
-    /// Test hook: forgets that a count has finished, as on a freshly started server.
+    /// Forgets the round's decision, as in the lobby before a round.
     /// </summary>
-    public void ResetCountForTest()
+    public void Undecide()
     {
-        _counted = false;
-        _qualified.Clear();
+        if (!RoundDecided && _open.Count == 0)
+            return;
+
+        _open.Clear();
+        RoundDecided = false;
+        _merits.SendStateToAll();
     }
 
     private void OnStationJobsGetCandidates(ref StationJobsGetCandidatesEvent ev)

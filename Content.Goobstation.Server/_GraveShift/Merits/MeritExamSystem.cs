@@ -15,11 +15,13 @@ using Robust.Shared.Random;
 namespace Content.Goobstation.Server._GraveShift.Merits;
 
 /// <summary>
-/// The command exam: draws the questions of an attempt, marks a hand-in and stores the result as a row of the
-/// service record ledger. A pass is part of qualifying for the command jobs.
+/// The command exam: draws the questions of an attempt, marks a hand-in and stores the result on the
+/// account's exam record. A pass is part of qualifying for the command jobs and the station AI; one pass
+/// covers them all and is never retaken.
 /// </summary>
 /// <remarks>
-/// It works at any run level and needs no mind, so it can be sat in the lobby. The client gets the answers in a
+/// It is offered once the account has the standing points for at least one job that needs it. It works at
+/// any run level and needs no mind, so it can be sat in the lobby. The client gets the answers in a
 /// shuffled order and sends back positions; marking happens here. The exam is an open-book reading check, not
 /// a secret: the answer texts and their order ship in the locale files, so a modified client could work out
 /// the right positions.
@@ -28,13 +30,10 @@ public sealed partial class MeritExamSystem : EntitySystem
 {
     [Dependency] private MeritManager _manager = default!;
     [Dependency] private MeritSystem _merits = default!;
-    [Dependency] private ServerGameTicker _ticker = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IAdminLogManager _adminLog = default!;
-
-    private const int MaxNameLength = 64;
 
     /// <summary>
     /// The note of a pass an administrator wrote.
@@ -48,8 +47,8 @@ public sealed partial class MeritExamSystem : EntitySystem
     private readonly Dictionary<NetUserId, List<MeritExamQuestion>> _attempts = new();
 
     /// <summary>
-    /// The accounts whose hand-in is on its way to the database. The result only reaches the cached rows when
-    /// the write returns, which is a later tick, so until then the retry wait cannot be read from the rows:
+    /// The accounts whose hand-in is on its way to the database. The result only reaches the cached record
+    /// when the write returns, which is a later tick, so until then the retry wait cannot be read from it:
     /// no new attempt is given out meanwhile.
     /// </summary>
     private readonly HashSet<NetUserId> _storing = new();
@@ -109,8 +108,7 @@ public sealed partial class MeritExamSystem : EntitySystem
         if (wait <= TimeSpan.Zero || _manager.LastExamFail(user) is not { } failed)
             return TimeSpan.Zero;
 
-        var left = failed + wait - DateTime.UtcNow;
-        return left > TimeSpan.Zero ? left : TimeSpan.Zero;
+        return StandingMath.ExamRetryLeft(failed, DateTime.UtcNow, (int) wait.TotalMinutes);
     }
 
     /// <summary>
@@ -144,6 +142,14 @@ public sealed partial class MeritExamSystem : EntitySystem
         if (left > TimeSpan.Zero)
         {
             message = Loc.GetString("merits-exam-fail-wait", ("minutes", (int) Math.Ceiling(left.TotalMinutes)));
+            return false;
+        }
+
+        // Offered only to an account that has the points for at least one job that needs the exam. An
+        // attempt that is open already may be finished.
+        if (!_attempts.ContainsKey(user) && !IsOffered(user))
+        {
+            message = Loc.GetString("merits-exam-fail-points");
             return false;
         }
 
@@ -186,7 +192,7 @@ public sealed partial class MeritExamSystem : EntitySystem
     /// </summary>
     /// <returns>
     /// False when the hand-in was refused; the attempt then stays open and the result says why. True when the
-    /// attempt ended; the result is there once the row has been stored.
+    /// attempt ended; the result is there once it has been stored.
     /// </returns>
     public bool TrySubmit(NetUserId user, IReadOnlyList<byte> chosen, out Task<MeritExamResultEvent> result)
     {
@@ -240,8 +246,7 @@ public sealed partial class MeritExamSystem : EntitySystem
         var passMark = ProtoMan.TryIndex(MeritMath.Exam, out var exam) ? exam.PassMark : questions.Count;
         var passed = score >= passMark;
 
-        var row = BuildRow(user, passed, $"{score}/{questions.Count}", null);
-        result = Finish(user, row, passed, score, questions.Count);
+        result = Finish(user, passed, score, questions.Count);
         return true;
     }
 
@@ -259,41 +264,16 @@ public sealed partial class MeritExamSystem : EntitySystem
         return true;
     }
 
-    private MeritEntry BuildRow(NetUserId user, bool passed, string note, string? adminName)
+    private async Task<MeritExamResultEvent> Finish(NetUserId user, bool passed, int score, int total)
     {
-        return new MeritEntry
-        {
-            ReceiverUserId = user.UserId,
-            GiverUserId = null,
-            Department = MeritMath.ExamDepartment,
-            Amount = 0,
-            Kind = (int) MeritEntryKind.Exam,
-            Status = (int) MeritEntryStatus.Filed,
-            ReasonId = passed ? MeritMath.ExamPassedReason : MeritMath.ExamFailedReason,
-            Note = note,
-            GiverName = adminName == null ? null : Truncate(adminName),
-            GiverJob = null,
-            ReceiverName = _player.TryGetSessionById(user, out var session) ? Truncate(session.Name) : null,
-            RoundId = _ticker.RoundId,
-            IssuedAt = DateTime.UtcNow,
-        };
-    }
-
-    private static string Truncate(string text)
-    {
-        return text.Length <= MaxNameLength ? text : text[..MaxNameLength];
-    }
-
-    private async Task<MeritExamResultEvent> Finish(NetUserId user, MeritEntry row, bool passed, int score, int total)
-    {
-        int? stored;
+        StandingExam? stored;
         try
         {
-            stored = await _manager.AddEntry(row);
+            stored = await _manager.RecordExam(user, passed, $"{score}/{total}");
         }
         finally
         {
-            // From here on the cached rows say whether the account has passed or must wait.
+            // From here on the cached record says whether the account has passed or must wait.
             _storing.Remove(user);
         }
 
@@ -305,15 +285,12 @@ public sealed partial class MeritExamSystem : EntitySystem
 
         _adminLog.Add(LogType.GraveShiftMerits,
             LogImpact.Low,
-            $"{PlayerName(user)} {(passed ? "passed" : "failed")} the command exam, {score}/{total} (entry {row.Id})");
+            $"{PlayerName(user)} {(passed ? "passed" : "failed")} the command exam, {score}/{total} (attempt {stored.Attempts})");
 
         string message;
         if (passed)
         {
             message = Loc.GetString("merits-exam-passed", ("score", score), ("total", total));
-
-            // One more account may now qualify for the command jobs.
-            await _merits.RecountAndPush();
         }
         else
         {
@@ -335,6 +312,17 @@ public sealed partial class MeritExamSystem : EntitySystem
     }
 
     /// <summary>
+    /// Whether the exam is offered to a connected account: it has the standing points for at least one job
+    /// that needs the exam.
+    /// </summary>
+    public bool IsOffered(NetUserId user)
+    {
+        return ProtoMan.TryIndex(MeritMath.Rules, out var rules)
+               && _manager.IsLoaded(user)
+               && MeritMath.ExamOffered(rules, _manager.GetStanding(user));
+    }
+
+    /// <summary>
     /// The exam part of a player's record.
     /// </summary>
     public MeritExamData GetExamData(NetUserId user)
@@ -347,6 +335,7 @@ public sealed partial class MeritExamSystem : EntitySystem
         return new MeritExamData(
             _cfg.GetCVar(MeritCVars.ExamRequired),
             passed,
+            passed || HasOpenAttempt(user) || IsOffered(user),
             retry,
             exam == null ? 0 : Math.Min(exam.QuestionsPerAttempt, exam.Questions.Count),
             exam?.PassMark ?? 0);
@@ -363,58 +352,47 @@ public sealed partial class MeritExamSystem : EntitySystem
     #region Administration
 
     /// <summary>
-    /// Marks the exam as passed for an account, connected or not. Nothing is written when it has already
-    /// passed.
+    /// Marks the exam as passed for an account, connected or not, whatever its points. Nothing is written
+    /// when it has already passed.
     /// </summary>
     /// <returns>False when the pass could not be stored (the account has no player row).</returns>
     public async Task<bool> AdminPass(NetUserId user, string adminName)
     {
-        if (MeritManager.HasPassedExam(await _manager.GetEntriesOffline(user)))
+        if (await _manager.GetExamOffline(user) is { Passed: true })
             return true;
 
-        var row = BuildRow(user, true, AdminNote, adminName);
-        if (await _manager.AddEntry(row) == null)
+        if (await _manager.RecordExam(user, true, AdminNote) == null)
             return false;
 
         _attempts.Remove(user);
 
         _adminLog.Add(LogType.GraveShiftMerits,
             LogImpact.Medium,
-            $"{adminName} marked the command exam as passed for {PlayerName(user)} (entry {row.Id})");
+            $"{adminName} marked the command exam as passed for {PlayerName(user)}");
 
-        await AfterAdminChange(user);
+        AfterAdminChange(user);
         return true;
     }
 
     /// <summary>
-    /// Voids every exam result of an account, passes and fails alike, so that it may sit the exam again at
-    /// once.
+    /// Removes the exam record of an account, a pass and the fails alike, so that it may sit the exam again
+    /// at once.
     /// </summary>
-    /// <returns>How many rows were voided.</returns>
-    public async Task<int> AdminReset(NetUserId user, string adminName = "An administrator")
+    /// <returns>False when the account had no exam record.</returns>
+    public async Task<bool> AdminReset(NetUserId user, string adminName = "An administrator")
     {
-        var voided = 0;
-        foreach (var row in await _manager.GetEntriesOffline(user))
-        {
-            if (row.Kind != (int) MeritEntryKind.Exam || row.Status == (int) MeritEntryStatus.Voided)
-                continue;
-
-            if (await _manager.SetStatus(row.Id, MeritEntryStatus.Voided))
-                voided++;
-        }
+        var removed = await _manager.ResetExam(user);
 
         _adminLog.Add(LogType.GraveShiftMerits,
             LogImpact.Medium,
-            $"{adminName} cleared the command exam results of {PlayerName(user)} ({voided} entries)");
+            $"{adminName} cleared the command exam record of {PlayerName(user)}{(removed ? string.Empty : " (there was none)")}");
 
-        await AfterAdminChange(user);
-        return voided;
+        AfterAdminChange(user);
+        return removed;
     }
 
-    private async Task AfterAdminChange(NetUserId user)
+    private void AfterAdminChange(NetUserId user)
     {
-        await _merits.RecountAndPush();
-
         if (_player.TryGetSessionById(user, out var session))
             _merits.SendState(session);
     }

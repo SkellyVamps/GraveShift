@@ -15,6 +15,7 @@ using Content.Shared.Roles;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Console;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -68,17 +69,51 @@ public sealed class MeritExamTest : MeritGameTest
     }
 
     /// <summary>
-    /// Switches the safety valve to a value and recounts, with the exam as part of qualifying or not.
+    /// The job with the lowest threshold among those that need the exam: its points are what makes the exam
+    /// available.
     /// </summary>
-    private async Task GateOn(int minQualified = 0, bool exam = true)
+    private const string CheapestExamJob = "Quartermaster";
+
+    /// <summary>
+    /// Gives an account the points from which the exam is offered, unless it has them.
+    /// </summary>
+    private async Task Offer(NetUserId user)
     {
-        await OverrideCVar(Side.Server, MeritCVars.GateMinQualified, minQualified);
-        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, exam);
-        await RunOnServer(() => Gate.Recount());
+        var offered = false;
+        await Server.WaitPost(() => offered = _exam.IsOffered(user));
+        if (!offered)
+            await GivePointsFor(user, CheapestExamJob);
     }
 
-    private async Task<(bool Started, List<MeritExamQuestion> Questions, string Message)> Start(NetUserId user)
+    /// <summary>
+    /// The exam record of an account as the database has it. Null when it never handed in.
+    /// </summary>
+    private Task<StandingExam> Record(NetUserId user)
     {
+        return RunOnServer(() => Db.GetStandingExamAsync(user));
+    }
+
+    /// <summary>
+    /// How many attempts an account has handed in.
+    /// </summary>
+    private async Task<int> Attempts(NetUserId user)
+    {
+        return (await Record(user))?.Attempts ?? 0;
+    }
+
+    /// <summary>
+    /// Asks for an attempt.
+    /// </summary>
+    /// <param name="offer">
+    /// Whether to give the account the points from which the exam is offered first. Every test but the one
+    /// about that rule wants an attempt, not the rule.
+    /// </param>
+    private async Task<(bool Started, List<MeritExamQuestion> Questions, string Message)> Start(NetUserId user, bool offer = true)
+    {
+        if (offer)
+            await Offer(user);
+
+
         var started = false;
         List<MeritExamQuestion> questions = null!;
         var message = string.Empty;
@@ -147,13 +182,6 @@ public sealed class MeritExamTest : MeritGameTest
         return locked;
     }
 
-    private async Task<bool> Waived(string job)
-    {
-        var waived = false;
-        await Server.WaitPost(() => waived = Gate.IsWaived(job));
-        return waived;
-    }
-
     private async Task<(bool Allowed, string Reason)> ClientAllowed(string job)
     {
         var allowed = false;
@@ -209,10 +237,12 @@ public sealed class MeritExamTest : MeritGameTest
     }
 
     [Test]
-    [Description("A pass is a filed row without points; it reaches the client and never moves standing.")]
-    public async Task PassStoresRowAndState()
+    [Description("A pass is stored on the exam record, not as a history entry; it reaches the client and never moves points.")]
+    public async Task PassStoresRecordAndState()
     {
         Assert.That(await Grant(PlayerUser, Engineering, 2), Is.True);
+        await Offer(PlayerUser);
+        var entries = (await Rows(PlayerUser)).Count;
 
         Dictionary<string, int> before = null!;
         await Server.WaitPost(() => before = Manager.GetStanding(PlayerUser));
@@ -220,7 +250,7 @@ public sealed class MeritExamTest : MeritGameTest
         var result = await Pass(PlayerUser);
         var total = Exam.QuestionsPerAttempt;
 
-        var row = (await Rows(PlayerUser)).First();
+        var record = await Record(PlayerUser);
         Dictionary<string, int> after = null!;
         await Server.WaitPost(() => after = Manager.GetStanding(PlayerUser));
 
@@ -231,19 +261,15 @@ public sealed class MeritExamTest : MeritGameTest
             Assert.That(result.Total, Is.EqualTo(total));
             Assert.That(result.Message, Is.EqualTo(SLoc.GetString("merits-exam-passed", ("score", total), ("total", total))));
 
-            Assert.That(row.Kind, Is.EqualTo((int) MeritEntryKind.Exam));
-            Assert.That(row.ReasonId, Is.EqualTo(MeritMath.ExamPassedReason));
-            Assert.That(row.Status, Is.EqualTo((int) MeritEntryStatus.Filed));
-            Assert.That(row.Amount, Is.Zero);
-            Assert.That(row.Department, Is.EqualTo(MeritMath.ExamDepartment));
-            Assert.That(row.GiverUserId, Is.Null);
-            Assert.That(row.GiverName, Is.Null);
-            Assert.That(row.Note, Is.EqualTo($"{total}/{total}"));
-            Assert.That(row.ReceiverName, Is.EqualTo(ServerSession!.Name));
+            Assert.That(record, Is.Not.Null);
+            Assert.That(record!.Passed, Is.True);
+            Assert.That(record.PassedAt, Is.Not.Null);
+            Assert.That(record.PassedNote, Is.EqualTo($"{total}/{total}"));
+            Assert.That(record.Attempts, Is.EqualTo(1));
+            Assert.That(await Rows(PlayerUser), Has.Count.EqualTo(entries), "An exam result is no history entry.");
 
             Assert.That(await Passed(PlayerUser), Is.True);
-            Assert.That(after, Is.EqualTo(before), "A pass must not move standing.");
-            Assert.That(after.Keys, Does.Not.Contain(MeritMath.ExamDepartment));
+            Assert.That(after, Is.EqualTo(before), "A pass must not move points.");
 
             var state = _clientMerits.State;
             Assert.That(state, Is.Not.Null);
@@ -252,8 +278,8 @@ public sealed class MeritExamTest : MeritGameTest
             Assert.That(state.Exam.RetrySeconds, Is.Zero);
             Assert.That(state.Exam.Questions, Is.EqualTo(total));
             Assert.That(state.Exam.PassMark, Is.EqualTo(Exam.PassMark));
-            Assert.That(state.History[0].Kind, Is.EqualTo(MeritEntryKind.Exam));
-            Assert.That(state.History[0].Note, Is.EqualTo($"{total}/{total}"));
+            Assert.That(state.Exam.Offered, Is.True);
+            Assert.That(state.History, Has.Count.EqualTo(entries));
         }
 
         var again = await Start(PlayerUser);
@@ -288,7 +314,8 @@ public sealed class MeritExamTest : MeritGameTest
             Assert.That(result.Passed, Is.False);
             Assert.That(result.Score, Is.EqualTo(exam.PassMark - 1));
             Assert.That(await Passed(other.User), Is.False);
-            Assert.That((await Rows(other.User)).First().Note, Is.EqualTo($"{exam.PassMark - 1}/{exam.QuestionsPerAttempt}"));
+            Assert.That((await Record(other.User))?.Passed, Is.False);
+            Assert.That((await Record(other.User))?.LastFailedAt, Is.Not.Null);
         }
     }
 
@@ -300,7 +327,7 @@ public sealed class MeritExamTest : MeritGameTest
         Assert.That(started, Is.True, message);
 
         var (accepted, result) = await Submit(PlayerUser, WrongAnswers(questions));
-        var row = (await Rows(PlayerUser)).Single();
+        var record = await Record(PlayerUser);
         using (Assert.EnterMultipleScope())
         {
             Assert.That(accepted, Is.True);
@@ -308,10 +335,10 @@ public sealed class MeritExamTest : MeritGameTest
             Assert.That(result.Passed, Is.False);
             Assert.That(result.Score, Is.Zero);
             Assert.That(result.Message, Does.Contain("30"));
-            Assert.That(row.Kind, Is.EqualTo((int) MeritEntryKind.Exam));
-            Assert.That(row.ReasonId, Is.EqualTo(MeritMath.ExamFailedReason));
-            Assert.That(row.Status, Is.EqualTo((int) MeritEntryStatus.Filed));
-            Assert.That(row.Amount, Is.Zero);
+            Assert.That(record, Is.Not.Null);
+            Assert.That(record!.Passed, Is.False);
+            Assert.That(record.LastFailedAt, Is.Not.Null);
+            Assert.That(record.Attempts, Is.EqualTo(1));
             Assert.That(await Passed(PlayerUser), Is.False);
 
             Assert.That(_clientMerits.State!.Exam.Passed, Is.False);
@@ -347,7 +374,7 @@ public sealed class MeritExamTest : MeritGameTest
         {
             await Server.WaitAssertion(() =>
             {
-                Manager.BeforeStoreForTest = _ => gate.Task;
+                Manager.BeforeExamStoreForTest = () => gate.Task;
 
                 Assert.That(_exam.TrySubmit(PlayerUser, WrongAnswers(questions), out first), Is.True);
                 Assert.That(first.IsCompleted, Is.False, "The write was not held open, so this test proves nothing.");
@@ -367,7 +394,7 @@ public sealed class MeritExamTest : MeritGameTest
             var during = await Start(PlayerUser);
             Assert.That(during.Started, Is.False);
             Assert.That(during.Message, Is.EqualTo(Text("merits-exam-fail-loading")));
-            Assert.That(await Rows(PlayerUser), Is.Empty);
+            Assert.That(await Attempts(PlayerUser), Is.Zero);
 
             await Server.WaitPost(() => gate.SetResult());
             await RunTicksSync(5);
@@ -375,7 +402,7 @@ public sealed class MeritExamTest : MeritGameTest
         finally
         {
             gate.TrySetResult();
-            await Server.WaitPost(() => Manager.BeforeStoreForTest = null);
+            await Server.WaitPost(() => Manager.BeforeExamStoreForTest = null);
         }
 
         var result = await first;
@@ -383,7 +410,7 @@ public sealed class MeritExamTest : MeritGameTest
         {
             Assert.That(result.Finished, Is.True);
             Assert.That(result.Passed, Is.False);
-            Assert.That(await Rows(PlayerUser), Has.Count.EqualTo(1));
+            Assert.That(await Attempts(PlayerUser), Is.EqualTo(1));
         }
 
         // Stored: from here on the fail row itself blocks.
@@ -405,18 +432,7 @@ public sealed class MeritExamTest : MeritGameTest
         Assert.That(started, Is.True, message);
 
         // A fail lands on the record while the attempt is open (not possible through the exam itself).
-        var fail = new MeritEntry
-        {
-            ReceiverUserId = PlayerUser.UserId,
-            Department = MeritMath.ExamDepartment,
-            Amount = 0,
-            Kind = (int) MeritEntryKind.Exam,
-            Status = (int) MeritEntryStatus.Filed,
-            ReasonId = MeritMath.ExamFailedReason,
-            RoundId = Ticker.RoundId,
-            IssuedAt = DateTime.UtcNow,
-        };
-        Assert.That(await RunOnServer(() => Manager.AddEntry(fail)), Is.Not.Null);
+        Assert.That(await RunOnServer(() => Manager.RecordExam(PlayerUser, false, "0/10")), Is.Not.Null);
 
         var (accepted, result) = await Submit(PlayerUser, RightAnswers(questions));
         using (Assert.EnterMultipleScope())
@@ -424,31 +440,20 @@ public sealed class MeritExamTest : MeritGameTest
             Assert.That(accepted, Is.False);
             Assert.That(result.Finished, Is.False);
             Assert.That(result.Message, Is.EqualTo(SLoc.GetString("merits-exam-fail-wait", ("minutes", 30))));
-            Assert.That(await Rows(PlayerUser), Has.Count.EqualTo(1));
+            Assert.That(await Attempts(PlayerUser), Is.EqualTo(1));
         }
 
         await Server.WaitAssertion(() => Assert.That(_exam.HasOpenAttempt(PlayerUser), Is.True));
 
         // And a pass.
-        var pass = new MeritEntry
-        {
-            ReceiverUserId = PlayerUser.UserId,
-            Department = MeritMath.ExamDepartment,
-            Amount = 0,
-            Kind = (int) MeritEntryKind.Exam,
-            Status = (int) MeritEntryStatus.Filed,
-            ReasonId = MeritMath.ExamPassedReason,
-            RoundId = Ticker.RoundId,
-            IssuedAt = DateTime.UtcNow,
-        };
-        Assert.That(await RunOnServer(() => Manager.AddEntry(pass)), Is.Not.Null);
+        Assert.That(await RunOnServer(() => Manager.RecordExam(PlayerUser, true, "test")), Is.Not.Null);
 
         (accepted, result) = await Submit(PlayerUser, RightAnswers(questions));
         using (Assert.EnterMultipleScope())
         {
             Assert.That(accepted, Is.False);
             Assert.That(result.Message, Is.EqualTo(Text("merits-exam-fail-passed")));
-            Assert.That(await Rows(PlayerUser), Has.Count.EqualTo(2));
+            Assert.That(await Attempts(PlayerUser), Is.EqualTo(2));
         }
     }
 
@@ -473,7 +478,7 @@ public sealed class MeritExamTest : MeritGameTest
             }
         }
 
-        Assert.That(await Rows(PlayerUser), Is.Empty);
+        Assert.That(await Attempts(PlayerUser), Is.Zero);
         await Server.WaitAssertion(() => Assert.That(_exam.HasOpenAttempt(PlayerUser), Is.True));
 
         var again = await Start(PlayerUser);
@@ -483,82 +488,86 @@ public sealed class MeritExamTest : MeritGameTest
         var stranger = await MakeCrew(Passenger);
         var (strangerAccepted, _) = await Submit(stranger.User, right);
         Assert.That(strangerAccepted, Is.False);
-        Assert.That(await Rows(stranger.User), Is.Empty);
+        Assert.That(await Attempts(stranger.User), Is.Zero);
     }
 
     [Test]
-    [Description("For the command jobs qualifying means the standing and a passed exam; the senior jobs need no exam.")]
-    public async Task ExamIsPartOfQualifying()
+    [Description("Owner answer 17: the exam is offered once the account has the points for at least one job that needs it, and one pass covers all of them.")]
+    public async Task OfferedWithThePointsForACommandJob()
     {
-        await GateOn();
-
-        Assert.That(await Grant(PlayerUser, Engineering, 5), Is.True);
-        Assert.That(await Grant(PlayerUser, Security, 3), Is.True);
-
+        // Nothing yet.
+        var refused = await Start(PlayerUser, offer: false);
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.True, "Standing without the exam must not open a command job.");
-            Assert.That(await Locked(PlayerUser, Warden), Is.False, "The warden's gate asks for no exam.");
+            Assert.That(refused.Started, Is.False);
+            Assert.That(refused.Message, Is.EqualTo(Text("merits-exam-fail-points")));
+            Assert.That(_clientMerits.State!.Exam.Offered, Is.False);
+            Assert.That(_clientMerits.State.Exam.Required, Is.True);
         }
 
-        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
-        Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.False);
+        // The points for a job that needs no exam do not offer it.
+        await GivePointsFor(PlayerUser, Warden);
+        refused = await Start(PlayerUser, offer: false);
+        Assert.That(refused.Started, Is.False);
+        Assert.That(refused.Message, Is.EqualTo(Text("merits-exam-fail-points")));
 
-        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, true);
-        Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.True);
+        // One point short of the cheapest command job.
+        await SetPoints(PlayerUser, Cargo, 99);
+        Assert.That((await Start(PlayerUser, offer: false)).Started, Is.False);
 
-        await Pass(PlayerUser);
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.False);
-            Assert.That(await Locked(PlayerUser, HeadOfSecurity), Is.True, "The exam alone opens nothing.");
-            Assert.That(await Locked(PlayerUser, Captain), Is.True);
-        }
-    }
-
-    [Test]
-    [Description("The safety valve counts accounts that have both the standing and the pass.")]
-    public async Task ValveCountsExam()
-    {
-        await GateOn(minQualified: 2);
-
-        var first = await MakeCrew(Passenger);
-        var second = await MakeCrew(Passenger);
-        Assert.That(await Grant(first.User, Engineering, 5), Is.True);
-        Assert.That(await Grant(second.User, Engineering, 5), Is.True);
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(await Waived(ChiefEngineer), Is.True, "Nobody has passed the exam yet.");
-            Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.False);
-        }
-
-        await Pass(first.User);
-        Assert.That(await Waived(ChiefEngineer), Is.True, "One qualifying account is below the valve of two.");
-
-        await Pass(second.User);
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(await Waived(ChiefEngineer), Is.False);
-            Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.True);
-            Assert.That(await Locked(first.User, ChiefEngineer), Is.False);
-            Assert.That(await Locked(second.User, ChiefEngineer), Is.False);
-            Assert.That(await Waived(HeadOfSecurity), Is.True);
-            Assert.That(_clientMerits.State!.WaivedGates, Does.Not.Contain(ChiefEngineer), "Each pass recounts and tells the clients.");
-        }
-
-        // With the exam switched off both still qualify, by standing alone.
-        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        await SetPoints(PlayerUser, Cargo, 100);
         await RunTicksSync(5);
-        Assert.That(await Waived(ChiefEngineer), Is.False);
+        Assert.That(_clientMerits.State!.Exam.Offered, Is.True);
+
+        var (started, questions, message) = await Start(PlayerUser, offer: false);
+        Assert.That(started, Is.True, message);
+
+        // An attempt that is open may be finished, whatever happens to the points meanwhile.
+        await SetPoints(PlayerUser, Cargo, 0);
+        var open = await Start(PlayerUser, offer: false);
+        Assert.That(open.Started, Is.True, open.Message);
+        Assert.That(open.Questions, Is.SameAs(questions));
+
+        var (accepted, result) = await Submit(PlayerUser, RightAnswers(questions));
+        Assert.That(accepted, Is.True, result.Message);
+        Assert.That(result.Passed, Is.True);
+
+        // One pass covers every job that asks for the exam: only the points are missing now.
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var gate in Gate.Gates.Where(gate => gate.Exam))
+            {
+                Assert.That(Gate.Qualifies(PlayerUser, gate), Is.False, gate.Job.Id);
+            }
+        });
+
+        foreach (var job in new[] { Captain, StationAi, ChiefEngineer })
+        {
+            await GivePointsFor(PlayerUser, job);
+        }
+
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var job in new[] { Captain, HeadOfPersonnel, StationAi, ChiefEngineer })
+            {
+                Assert.That(Gate.TryGetGate(job, out var gate), Is.True);
+                Assert.That(Gate.Qualifies(PlayerUser, gate), Is.True, job);
+            }
+        });
     }
 
     [Test]
-    [Description("The lobby's job list says that the exam is what is missing.")]
+    [Description("The lobby's job list says that the exam is what is missing, for a job that is on points this round; a job that is open to everyone asks for nothing.")]
     public async Task LobbyLockReasonNamesExam()
     {
-        await GateOn();
-        Assert.That(await Grant(PlayerUser, Engineering, 5), Is.True);
+        // Another player has the points and the exam and wants these jobs: they are on points this round.
+        var holder = await MakeCrew(Passenger);
+        await SetPoints(holder.User, Engineering, 200);
+        await SetPoints(holder.User, Security, 200);
+        Assert.That(await RunOnServer(() => _exam.AdminPass(holder.User, "Test Admin")), Is.True);
+
+        await SetPoints(PlayerUser, Engineering, 200);
+        await Decide((holder.User, new[] { ChiefEngineer, HeadOfSecurity, Warden }), (PlayerUser, new[] { ChiefEngineer }));
         await RunTicksSync(5);
 
         var examLine = Text("merits-lock-exam");
@@ -570,13 +579,13 @@ public sealed class MeritExamTest : MeritGameTest
             Assert.That(reason, Is.EqualTo(examLine));
         }
 
-        // No standing and no exam: both lines.
+        // No points and no exam: both lines.
         (allowed, reason) = await ClientAllowed(HeadOfSecurity);
         using (Assert.EnterMultipleScope())
         {
             Assert.That(allowed, Is.False);
             Assert.That(reason, Does.EndWith("\n" + examLine));
-            Assert.That(reason, Does.Contain("5"));
+            Assert.That(reason, Does.Contain("0 / 200"));
             Assert.That(reason, Does.Not.Contain("{"));
         }
 
@@ -585,8 +594,18 @@ public sealed class MeritExamTest : MeritGameTest
         using (Assert.EnterMultipleScope())
         {
             Assert.That(allowed, Is.False);
+            Assert.That(reason, Does.Contain("0 / 150"));
             Assert.That(reason, Does.Not.Contain(examLine));
         }
+
+        // Nobody ready qualified for Quartermaster: open to everyone, without points and without the exam.
+        await Server.WaitAssertion(() => Assert.That(Gate.IsOpen("Quartermaster"), Is.True));
+        await Client.WaitAssertion(() =>
+        {
+            var ev = new MeritJobLockQueryEvent("Quartermaster");
+            CEntMan.EventBus.RaiseEvent(EventSource.Local, ref ev);
+            Assert.That(ev.Reason, Is.Null, "A job that is open to everyone must not be locked by the service record.");
+        });
 
         await Pass(PlayerUser);
         using (Assert.EnterMultipleScope())
@@ -603,6 +622,7 @@ public sealed class MeritExamTest : MeritGameTest
     [Description("The requests the exam tab sends: start, then hand in positions.")]
     public async Task ClientRoundTrip()
     {
+        await Offer(PlayerUser);
         await RunTicksSync(5);
 
         List<MeritExamQuestion> received = null;
@@ -668,19 +688,39 @@ public sealed class MeritExamTest : MeritGameTest
     }
 
     [Test]
-    [Description("The exam tab shows the questions with four answers each, and goes back to idle with the result.")]
+    [Description("The exam's entry point is on the record only once the exam is on offer. The questions, four answers each, take the place of the page; the page comes back with the result and stays marked as passed.")]
     public async Task ExamTabShowsAttempt()
     {
         await RunTicksSync(5);
 
-        MeritRecordControl control = null!;
+        StandingRecordControl control = null!;
         await Client.WaitAssertion(() =>
         {
-            control = new MeritRecordControl();
+            control = new StandingRecordControl();
             _ui.WindowRoot.AddChild(control);
 
-            Assert.That(control.FindControl<Button>("ExamStartButton").Visible, Is.True);
-            Assert.That(control.FindControl<ScrollContainer>("ExamScroll").Visible, Is.False);
+            // Without the points for a command job the exam is not on offer, and the page says nothing about it.
+            Assert.That(_clientMerits.State!.Exam.Offered, Is.False);
+            Assert.That(control.ExamBox.Visible, Is.False);
+            Assert.That(control.ExamScreen.Visible, Is.False);
+            Assert.That(control.PageScroll.Visible, Is.True);
+        });
+
+        await Offer(PlayerUser);
+        await RunTicksSync(5);
+
+        await Client.WaitAssertion(() =>
+        {
+            Assert.That(control.ExamBox.Visible, Is.True);
+            Assert.That(control.ExamStartButton.Visible, Is.True);
+            Assert.That(control.ExamStatusLabel.Visible, Is.False);
+            Assert.That(control.ExamIntroLabel.Visible, Is.True);
+            Assert.That(control.ExamIntroLabel.Text,
+                Is.EqualTo(_cLoc.GetString("merits-exam-intro",
+                    ("questions", _clientMerits.State!.Exam.Questions),
+                    ("pass", _clientMerits.State.Exam.PassMark))));
+            Assert.That(control.ExamRunning, Is.False);
+            Assert.That(control.ExamScreen.Visible, Is.False);
 
             _clientMerits.StartExam();
         });
@@ -692,15 +732,18 @@ public sealed class MeritExamTest : MeritGameTest
         {
             await Client.WaitAssertion(() =>
             {
-                var container = control.FindControl<BoxContainer>("ExamQuestionContainer");
-                var submit = control.FindControl<Button>("ExamSubmitButton");
+                var container = control.ExamQuestionContainer;
+                var submit = control.ExamSubmitButton;
 
+                // The question screen takes the place of the page.
+                Assert.That(control.ExamRunning, Is.True);
+                Assert.That(control.ExamScreen.Visible, Is.True);
+                Assert.That(control.PageScroll.Visible, Is.False);
                 Assert.That(container.ChildCount, Is.EqualTo(open.Questions.Count));
                 Assert.That(container.GetChild(0).ChildCount, Is.EqualTo(1 + MeritExamPrototype.Answers));
-                Assert.That(control.FindControl<ScrollContainer>("ExamScroll").Visible, Is.True);
-                Assert.That(control.FindControl<BoxContainer>("ExamIdleBox").Visible, Is.False);
                 Assert.That(submit.Visible, Is.True);
                 Assert.That(submit.Disabled, Is.True, "Nothing is answered yet.");
+                Assert.That(control.ExamScreenResultLabel.Visible, Is.False);
 
                 _clientMerits.SubmitExam(RightAnswers(open.Questions));
             });
@@ -708,13 +751,30 @@ public sealed class MeritExamTest : MeritGameTest
 
             await Client.WaitAssertion(() =>
             {
-                Assert.That(control.FindControl<ScrollContainer>("ExamScroll").Visible, Is.False);
-                Assert.That(control.FindControl<BoxContainer>("ExamIdleBox").Visible, Is.True);
-                Assert.That(control.FindControl<Button>("ExamStartButton").Visible, Is.False);
-                Assert.That(control.FindControl<RichTextLabel>("ExamResultLabel").Visible, Is.True);
-                Assert.That(control.FindControl<Label>("ExamStatusLabel").Text,
-                    Is.EqualTo(_cLoc.GetString("merits-exam-status-passed")));
-                Assert.That(control.FindControl<BoxContainer>("ExamQuestionContainer").ChildCount, Is.Zero);
+                // Back on the page, with the result; the entry point stays, marked as passed.
+                Assert.That(control.ExamRunning, Is.False);
+                Assert.That(control.ExamScreen.Visible, Is.False);
+                Assert.That(control.PageScroll.Visible, Is.True);
+                Assert.That(control.ExamBox.Visible, Is.True);
+                Assert.That(control.ExamStartButton.Visible, Is.False);
+                Assert.That(control.ExamIntroLabel.Visible, Is.False);
+                Assert.That(control.ExamResultLabel.Visible, Is.True);
+                Assert.That(control.ExamStatusLabel.Visible, Is.True);
+                Assert.That(control.ExamStatusLabel.Text, Is.EqualTo(_cLoc.GetString("merits-exam-status-passed")));
+                Assert.That(control.ExamQuestionContainer.ChildCount, Is.Zero);
+            });
+
+            // The points go, the pass stays: so does the entry point.
+            foreach (var department in new[] { Command, Security, Engineering, Medical, Science, Silicon, Cargo, Service })
+            {
+                await SetPoints(PlayerUser, department, 0);
+            }
+            await RunTicksSync(5);
+            await Client.WaitAssertion(() =>
+            {
+                Assert.That(_clientMerits.State!.Exam.Passed, Is.True);
+                Assert.That(control.ExamBox.Visible, Is.True);
+                Assert.That(control.ExamStartButton.Visible, Is.False);
             });
         }
         finally
@@ -724,12 +784,12 @@ public sealed class MeritExamTest : MeritGameTest
     }
 
     [Test]
-    [Description("merits_exam passes a player or clears their results; merits_void works on a single exam row.")]
+    [Description("merits_exam passes a player, with or without the points, or clears their exam record.")]
     public async Task AdminPassAndReset()
     {
         var name = ServerSession!.Name;
 
-        // A fail first, so that the reset has a pass and a fail to clear.
+        // A fail first, so that the reset has something to clear besides the pass.
         var (_, questions, _) = await Start(PlayerUser);
         var (accepted, _) = await Submit(PlayerUser, WrongAnswers(questions));
         Assert.That(accepted, Is.True);
@@ -739,51 +799,43 @@ public sealed class MeritExamTest : MeritGameTest
         Assert.That(shell.Lines, Does.Contain(Text("cmd-merits-exam-passed")));
         Assert.That(await Passed(PlayerUser), Is.True);
 
-        var pass = (await Rows(PlayerUser)).First();
+        var record = await Record(PlayerUser);
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(pass.Kind, Is.EqualTo((int) MeritEntryKind.Exam));
-            Assert.That(pass.ReasonId, Is.EqualTo(MeritMath.ExamPassedReason));
-            Assert.That(pass.Status, Is.EqualTo((int) MeritEntryStatus.Filed));
-            Assert.That(pass.GiverName, Is.EqualTo("Server"));
-            Assert.That(pass.Note, Is.EqualTo(MeritExamSystem.AdminNote));
+            Assert.That(record!.Passed, Is.True);
+            Assert.That(record.PassedNote, Is.EqualTo(MeritExamSystem.AdminNote));
+            Assert.That(record.Attempts, Is.EqualTo(2));
             Assert.That(_clientMerits.State!.Exam.Passed, Is.True);
         }
 
         // A second pass writes nothing.
         shell = await Run("merits_exam", name, "pass");
         Assert.That(shell.Lines, Does.Contain(Text("cmd-merits-exam-already")));
-        Assert.That(await Rows(PlayerUser), Has.Count.EqualTo(2));
+        Assert.That(await Attempts(PlayerUser), Is.EqualTo(2));
+
+        // merits_show says how the exam stands.
+        shell = await Run("merits_show", name);
+        Assert.That(shell.Lines, Does.Contain($"Command exam: passed ({MeritExamSystem.AdminNote}), 2 attempts"));
 
         shell = await Run("merits_exam", name, "reset");
         Assert.That(shell.Errors, Is.Empty);
-        Assert.That(shell.Lines, Does.Contain(SLoc.GetString("cmd-merits-exam-reset", ("count", 2))));
+        Assert.That(shell.Lines, Does.Contain(Text("cmd-merits-exam-reset")));
 
-        var rows = await Rows(PlayerUser);
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(rows, Has.Count.EqualTo(2));
-            Assert.That(rows.Select(row => row.Status), Is.All.EqualTo((int) MeritEntryStatus.Voided));
+            Assert.That(await Record(PlayerUser), Is.Null);
             Assert.That(await Passed(PlayerUser), Is.False);
             Assert.That(_clientMerits.State!.Exam.Passed, Is.False);
-            Assert.That(_clientMerits.State.Exam.RetrySeconds, Is.Zero, "A voided fail has no wait.");
+            Assert.That(_clientMerits.State.Exam.RetrySeconds, Is.Zero, "A cleared fail has no wait.");
         }
 
-        // At once: the voided fail no longer blocks.
+        shell = await Run("merits_exam", name, "reset");
+        Assert.That(shell.Errors, Is.Empty);
+        Assert.That(shell.Lines, Does.Contain(Text("cmd-merits-exam-reset-none")));
+
+        // At once: the cleared fail no longer blocks.
         await Pass(PlayerUser);
-        var earned = (await Rows(PlayerUser)).First();
-
-        shell = await Run("merits_void", earned.Id.ToString());
-        Assert.That(shell.Errors, Is.Empty);
-        Assert.That(await Passed(PlayerUser), Is.False);
-
-        shell = await Run("merits_void", earned.Id.ToString());
-        Assert.That(shell.Errors, Is.Empty);
         Assert.That(await Passed(PlayerUser), Is.True);
-
-        // merits_show lists exam rows with their ids.
-        shell = await Run("merits_show", name);
-        Assert.That(string.Join('\n', shell.Lines), Does.Contain($"#{earned.Id} ").And.Contain(MeritMath.ExamPassedReason));
 
         shell = await Run("merits_exam", name, "fail");
         Assert.That(shell.Errors, Is.EqualTo(new[] { Text("cmd-merits-exam-bad-action") }));
@@ -798,13 +850,14 @@ public sealed class MeritExamTest : MeritGameTest
     {
         var stranger = new NetUserId(Guid.NewGuid());
 
-        var unknown = await Start(stranger);
+        var unknown = await Start(stranger, offer: false);
         Assert.That(unknown.Started, Is.False);
         Assert.That(unknown.Message, Is.EqualTo(Text("merits-exam-fail-loading")));
 
-        await Server.WaitPost(() => Manager.LoadEmptyForTest(stranger));
+        // Connected and with the points, but without a player row: nothing can be stored for it.
+        await Server.WaitPost(() => Manager.LoadEmptyForTest(stranger, new Dictionary<string, int> { [Cargo] = 100 }));
 
-        var (started, questions, message) = await Start(stranger);
+        var (started, questions, message) = await Start(stranger, offer: false);
         Assert.That(started, Is.True, message);
 
         var (accepted, result) = await Submit(stranger, RightAnswers(questions));
@@ -813,12 +866,12 @@ public sealed class MeritExamTest : MeritGameTest
             Assert.That(accepted, Is.True);
             Assert.That(result.Passed, Is.False);
             Assert.That(result.Message, Is.EqualTo(Text("merits-exam-fail-storage")));
-            Assert.That(await Rows(stranger), Is.Empty);
+            Assert.That(await Attempts(stranger), Is.Zero);
             Assert.That(await Passed(stranger), Is.False);
         }
 
         // Nothing stands in the way of sitting it again.
-        var again = await Start(stranger);
+        var again = await Start(stranger, offer: false);
         Assert.That(again.Started, Is.True, again.Message);
     }
 
@@ -848,7 +901,7 @@ public sealed class MeritExamTest : MeritGameTest
             Assert.That(accepted, Is.False);
             Assert.That(result.Finished, Is.False);
             Assert.That(result.Message, Is.EqualTo(Text("merits-issue-fail-disabled")));
-            Assert.That(await Rows(PlayerUser), Is.Empty);
+            Assert.That(await Attempts(PlayerUser), Is.Zero);
             Assert.That(await Passed(PlayerUser), Is.False);
         }
 
@@ -879,28 +932,22 @@ public sealed class MeritExamTest : MeritGameTest
         Assert.That(shell.Errors, Is.Empty);
         Assert.That(shell.Lines, Does.Contain(Text("cmd-merits-exam-passed")));
 
-        var rows = await Rows(gone.User);
+        var record = await Record(gone.User);
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(rows, Has.Count.EqualTo(1));
-            Assert.That(MeritManager.HasPassedExam(rows), Is.True);
-            Assert.That(rows[0].Note, Is.EqualTo(MeritExamSystem.AdminNote));
-            Assert.That(rows[0].ReceiverName, Is.Null, "Nobody is connected to take a name from.");
+            Assert.That(record, Is.Not.Null);
+            Assert.That(record!.Passed, Is.True, "An admin's pass needs no points.");
+            Assert.That(record.PassedNote, Is.EqualTo(MeritExamSystem.AdminNote));
+            Assert.That(await Rows(gone.User), Is.Empty, "An exam result is no history entry.");
         }
 
         shell = await Run("merits_exam", name, "pass");
         Assert.That(shell.Lines, Does.Contain(Text("cmd-merits-exam-already")));
-        Assert.That(await Rows(gone.User), Has.Count.EqualTo(1));
+        Assert.That(await Attempts(gone.User), Is.EqualTo(1));
 
         shell = await Run("merits_exam", name, "reset");
         Assert.That(shell.Errors, Is.Empty);
-        Assert.That(shell.Lines, Does.Contain(SLoc.GetString("cmd-merits-exam-reset", ("count", 1))));
-
-        rows = await Rows(gone.User);
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(rows.Single().Status, Is.EqualTo((int) MeritEntryStatus.Voided));
-            Assert.That(MeritManager.HasPassedExam(rows), Is.False);
-        }
+        Assert.That(shell.Lines, Does.Contain(Text("cmd-merits-exam-reset")));
+        Assert.That(await Record(gone.User), Is.Null);
     }
 }

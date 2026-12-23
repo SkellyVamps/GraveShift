@@ -161,6 +161,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Control HorizontalExpand="True" />
                 <Button Name="HideLockedJobsCheck" ToggleMode="True" StyleClasses="HullTab" Text="{Loc 'humanoid-profile-editor-hide-locked-jobs'}" />
             </BoxContainer>
+            <!-- GraveShift: the player's standing points per department, filled by the service record client -->
+            <BoxContainer Name="StandingRow" Access="Public" Orientation="Horizontal" HorizontalExpand="True" Visible="False" />
             <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                 <BoxContainer Name="JobList" Orientation="Vertical" />
             </ScrollContainer>

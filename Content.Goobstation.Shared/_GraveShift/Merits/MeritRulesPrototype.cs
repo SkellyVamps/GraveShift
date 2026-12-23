@@ -2,13 +2,14 @@
 
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Goobstation.Shared._GraveShift.Merits;
 
 /// <summary>
-/// The rules of the service record: who may record entries for whom, who may reassign crew, and which jobs need
-/// standing. How many points a giver may record is a setting, see <see cref="MeritCVars.PerReceiverMerits"/>.
-/// Code reads the single instance <see cref="MeritMath.RulesId"/>.
+/// The rules of the service record: which departments have a counter, which jobs hold which rank, and which
+/// jobs need how many standing points. How many points a rank may hand out is in the settings, see
+/// <see cref="MeritCVars"/>. Code reads the single instance <see cref="MeritMath.RulesId"/>.
 /// </summary>
 [Prototype]
 public sealed partial class MeritRulesPrototype : IPrototype
@@ -17,41 +18,52 @@ public sealed partial class MeritRulesPrototype : IPrototype
     public string ID { get; private set; } = default!;
 
     /// <summary>
-    /// Departments that have a standing.
+    /// Departments that have a counter, in the order they are shown.
     /// </summary>
     [DataField(required: true)]
     public List<ProtoId<DepartmentPrototype>> Departments = new();
 
     /// <summary>
-    /// Head jobs and the departments they may record entries for.
+    /// The sprite that holds the department badges.
     /// </summary>
     [DataField]
-    public Dictionary<ProtoId<JobPrototype>, List<ProtoId<DepartmentPrototype>>> Heads = new();
+    public ResPath BadgeSprite = new("/Textures/Structures/Wallmounts/signs.rsi");
 
     /// <summary>
-    /// Jobs that may record entries for anyone. Wins over <see cref="Heads"/>.
+    /// The state of <see cref="BadgeSprite"/> that is the badge of each department.
     /// </summary>
     [DataField]
-    public List<ProtoId<JobPrototype>> StationWide = new();
+    public Dictionary<ProtoId<DepartmentPrototype>, string> Badges = new();
 
     /// <summary>
-    /// Jobs that may assign a crew member to another department in the service record. Separate from
-    /// <see cref="StationWide"/> so that the two lists can differ. Department heads are never listed.
+    /// Jobs of the highest rank: they may change the points of everyone, each other included.
     /// </summary>
     [DataField]
-    public List<ProtoId<JobPrototype>> Assigners = new();
+    public List<ProtoId<JobPrototype>> Top = new();
 
     /// <summary>
-    /// Jobs that need standing.
+    /// Jobs that may change the points of everyone except the highest rank.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<JobPrototype>> Personnel = new();
+
+    /// <summary>
+    /// Department heads and the one department whose members' points each may change.
+    /// </summary>
+    [DataField]
+    public Dictionary<ProtoId<JobPrototype>, ProtoId<DepartmentPrototype>> Heads = new();
+
+    /// <summary>
+    /// Departments whose jobs a crew member may be moved to with the crew ledger.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<DepartmentPrototype>> Assignable = new();
+
+    /// <summary>
+    /// Jobs that need standing points.
     /// </summary>
     [DataField]
     public List<MeritJobGate> Gates = new();
-
-    [DataField]
-    public List<string> MeritReasons = new();
-
-    [DataField]
-    public List<string> DemeritReasons = new();
 
     /// <summary>
     /// Jobs that get an action button opening the service record (they have no PDA).
@@ -60,7 +72,7 @@ public sealed partial class MeritRulesPrototype : IPrototype
     public List<ProtoId<JobPrototype>> ActionJobs = new();
 
     /// <summary>
-    /// Mind role prototypes the antagonist latch skips.
+    /// Mind role prototypes that do not count as an antagonist role.
     /// </summary>
     [DataField]
     public List<EntProtoId> IgnoredAntagRoles = new();
@@ -70,10 +82,18 @@ public sealed partial class MeritRulesPrototype : IPrototype
     /// </summary>
     [DataField]
     public List<ProtoId<DepartmentPrototype>> AuditDepartments = new();
+
+    /// <summary>
+    /// Whether a job holds any rank.
+    /// </summary>
+    public bool IsRankJob(ProtoId<JobPrototype> job)
+    {
+        return Top.Contains(job) || Personnel.Contains(job) || Heads.ContainsKey(job);
+    }
 }
 
 /// <summary>
-/// One job that needs standing.
+/// One job that needs standing points: every listed counter must be at or above its number.
 /// </summary>
 [DataDefinition]
 public sealed partial class MeritJobGate
@@ -82,17 +102,35 @@ public sealed partial class MeritJobGate
     public ProtoId<JobPrototype> Job;
 
     /// <summary>
-    /// The department whose standing counts. Null means the total over all departments.
+    /// The points needed, per department.
     /// </summary>
-    [DataField]
-    public ProtoId<DepartmentPrototype>? Department;
-
     [DataField(required: true)]
-    public int Standing;
+    public Dictionary<string, int> Points = new();
 
     /// <summary>
     /// Whether qualifying also needs a passed command exam.
     /// </summary>
     [DataField]
     public bool Exam;
+}
+
+/// <summary>
+/// The ranks that may change standing points.
+/// </summary>
+public enum MeritRankKind : byte
+{
+    /// <summary>
+    /// A department head.
+    /// </summary>
+    Head = 0,
+
+    /// <summary>
+    /// The Head of Personnel.
+    /// </summary>
+    Personnel = 1,
+
+    /// <summary>
+    /// The Captain and the station AI.
+    /// </summary>
+    Top = 2,
 }

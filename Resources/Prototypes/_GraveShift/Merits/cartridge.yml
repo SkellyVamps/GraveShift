@@ -3,7 +3,7 @@
   parent: BasePDACartridge
   id: MeritRecordCartridge
   name: service record cartridge
-  description: A program that shows your merits and demerits.
+  description: A program that shows your standing points and their history.
   components:
   - type: Sprite
     state: cart-y
@@ -14,6 +14,23 @@
     icon:
       sprite: Objects/Misc/books.rsi
       state: book_icon
+
+# The authority program. It is only ever installed in code, on the PDA issued to a rank holder.
+- type: entity
+  parent: BasePDACartridge
+  id: MeritLedgerCartridge
+  name: crew ledger cartridge
+  description: A program for officers that lists the crew and changes their standing points and jobs.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:MeritLedgerUi
+  - type: Cartridge
+    programName: merits-ledger-program-name
+    icon:
+      sprite: Objects/Misc/bureaucracy.rsi
+      state: paper
 
 - type: entity
   parent: BaseMentalAction

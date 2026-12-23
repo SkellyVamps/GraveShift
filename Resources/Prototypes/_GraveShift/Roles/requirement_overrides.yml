@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Owner decision D1: the seven command jobs need merits only, so their playtime requirements are dropped.
+# Owner decision: the seven command jobs, Warden, Atmospheric Technician, Chemist and Salvage Specialist need
+# standing points in place of playtime, so their playtime requirements are dropped.
 # Live by default: the server makes this id the default of game.role_timer_override at start
 # (graveshift.merits.replace_hours, MeritManager). Another id, or an empty value, set for
 # game.role_timer_override in the server config wins over it.
@@ -43,3 +44,11 @@
       inverted: true
       species:
       - Felinid
+    Warden:
+    - !type:SpeciesRequirement
+      inverted: true
+      species:
+      - Felinid
+    AtmosphericTechnician: []
+    Chemist: []
+    SalvageSpecialist: []

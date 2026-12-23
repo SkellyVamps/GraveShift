@@ -6,7 +6,8 @@ using Robust.Shared.Prototypes;
 namespace Content.Goobstation.Shared._GraveShift.Merits;
 
 /// <summary>
-/// Pure helpers of the service record, shared by server and client.
+/// The fixed ids of the service record and helpers that read its rules prototype. The arithmetic of
+/// standing points is in <see cref="StandingMath"/>.
 /// </summary>
 public static class MeritMath
 {
@@ -16,7 +17,7 @@ public static class MeritMath
     public const string RulesId = "Default";
 
     /// <summary>
-    /// Id of the job requirement override that drops the playtime requirements of the command jobs.
+    /// Id of the job requirement override that drops the playtime requirements of the jobs that need points.
     /// </summary>
     public const string HoursOverrideId = "GraveShiftMeritHeads";
 
@@ -30,78 +31,14 @@ public static class MeritMath
     public static readonly ProtoId<MeritExamPrototype> Exam = ExamId;
 
     /// <summary>
-    /// The department text of a command exam row. Text only: it is not a tracked department.
+    /// The shortest and longest reason of a change, after trimming.
     /// </summary>
-    public const string ExamDepartment = "Command";
+    public const int MinReasonLength = 3;
 
-    public const string ExamPassedReason = "ExamPassed";
-
-    public const string ExamFailedReason = "ExamFailed";
+    public const int MaxReasonLength = 200;
 
     /// <summary>
-    /// Whether rows of this kind move standing.
-    /// </summary>
-    public static bool CountsForStanding(MeritEntryKind kind)
-    {
-        return kind is MeritEntryKind.Award or MeritEntryKind.AdminGrant or MeritEntryKind.Audit;
-    }
-
-    /// <summary>
-    /// Whether a row no longer counts because it is an old demerit.
-    /// </summary>
-    public static bool HasLapsed(int amount, DateTime issuedAt, DateTime nowUtc, int lapseDays)
-    {
-        return amount < 0 && lapseDays > 0 && issuedAt < nowUtc - TimeSpan.FromDays(lapseDays);
-    }
-
-    /// <summary>
-    /// Standing in one department: the sum of filed rows that have not lapsed, never below the floor.
-    /// </summary>
-    public static int Standing(
-        IEnumerable<(string Department, int Amount, MeritEntryKind Kind, MeritEntryStatus Status, DateTime IssuedAt)> rows,
-        string department,
-        DateTime nowUtc,
-        int lapseDays,
-        int floor)
-    {
-        var sum = 0;
-        foreach (var row in rows)
-        {
-            if (row.Department != department
-                || row.Status != MeritEntryStatus.Filed
-                || !CountsForStanding(row.Kind)
-                || HasLapsed(row.Amount, row.IssuedAt, nowUtc, lapseDays))
-                continue;
-
-            sum += row.Amount;
-        }
-
-        return Math.Max(sum, floor);
-    }
-
-    /// <summary>
-    /// Whether the standing meets a gate. <paramref name="have"/> is the number the gate compares.
-    /// </summary>
-    public static bool MeetsGate(MeritJobGate gate, IReadOnlyDictionary<string, int> standing, out int have)
-    {
-        have = 0;
-        if (gate.Department is { } department)
-        {
-            have = standing.GetValueOrDefault(department.Id);
-        }
-        else
-        {
-            foreach (var value in standing.Values)
-            {
-                have += value;
-            }
-        }
-
-        return have >= gate.Standing;
-    }
-
-    /// <summary>
-    /// Finds the first gate of a job.
+    /// Finds the gate of a job.
     /// </summary>
     public static bool TryGetGate(MeritRulesPrototype rules, ProtoId<JobPrototype> job, out MeritJobGate gate)
     {
@@ -115,6 +52,99 @@ public static class MeritMath
         }
 
         gate = default!;
+        return false;
+    }
+
+    /// <summary>
+    /// The gates as <see cref="StandingMath.NextUnlock"/> reads them.
+    /// </summary>
+    public static IEnumerable<(string Job, IReadOnlyDictionary<string, int> Required)> GateList(MeritRulesPrototype rules)
+    {
+        foreach (var gate in rules.Gates)
+        {
+            yield return (gate.Job.Id, gate.Points);
+        }
+    }
+
+    /// <summary>
+    /// The tracked departments a job belongs to: every one whose role list holds the job, in the order of
+    /// the rules.
+    /// </summary>
+    public static List<ProtoId<DepartmentPrototype>> DepartmentsOf(
+        MeritRulesPrototype rules,
+        IPrototypeManager prototypes,
+        ProtoId<JobPrototype> job)
+    {
+        var departments = new List<ProtoId<DepartmentPrototype>>();
+        foreach (var id in rules.Departments)
+        {
+            if (prototypes.TryIndex(id, out var department) && department.Roles.Contains(job))
+                departments.Add(id);
+        }
+
+        return departments;
+    }
+
+    /// <summary>
+    /// The department shown in the header of a record: the first one that is not Command, or Command when
+    /// there is no other. Null for a job in no tracked department.
+    /// </summary>
+    public static string? HeaderDepartment(IReadOnlyList<string> departments)
+    {
+        foreach (var department in departments)
+        {
+            if (department != CommandDepartment)
+                return department;
+        }
+
+        return departments.Count > 0 ? departments[0] : null;
+    }
+
+    public const string CommandDepartment = "Command";
+
+    /// <summary>
+    /// The jobs of a department a crew member may be moved to with the crew ledger: those the ID card
+    /// console lists too, less every job that comes with a rank (the seven command jobs and the station AI)
+    /// and every job that is its own kind of body (a cyborg). In the order of the department's role list.
+    /// Empty for a department nobody may be moved to.
+    /// </summary>
+    public static List<ProtoId<JobPrototype>> JobsOffered(
+        MeritRulesPrototype rules,
+        IPrototypeManager prototypes,
+        ProtoId<DepartmentPrototype> department)
+    {
+        var jobs = new List<ProtoId<JobPrototype>>();
+
+        if (!rules.Assignable.Contains(department) || !prototypes.TryIndex(department, out var proto))
+            return jobs;
+
+        foreach (var id in proto.Roles)
+        {
+            if (rules.IsRankJob(id)
+                || !prototypes.TryIndex(id, out var job)
+                || job.JobEntity != null
+                || !(job.OverrideConsoleVisibility ?? job.SetPreference)
+                || jobs.Contains(id))
+                continue;
+
+            jobs.Add(id);
+        }
+
+        return jobs;
+    }
+
+    /// <summary>
+    /// Whether a counter set holds the points of at least one job that needs the command exam: from then on
+    /// the exam is offered.
+    /// </summary>
+    public static bool ExamOffered(MeritRulesPrototype rules, IReadOnlyDictionary<string, int> counters)
+    {
+        foreach (var gate in rules.Gates)
+        {
+            if (gate.Exam && StandingMath.MeetsGate(gate.Points, counters))
+                return true;
+        }
+
         return false;
     }
 }

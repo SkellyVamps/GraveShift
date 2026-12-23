@@ -3,7 +3,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Content.Goobstation.Client._GraveShift.Merits;
 using Content.Goobstation.Server._GraveShift.Merits;
 using Content.Goobstation.Shared._GraveShift.Merits;
 using Content.IntegrationTests.Fixtures;
@@ -18,7 +17,6 @@ namespace Content.IntegrationTests.Tests._GraveShift.Merits;
 public sealed class MeritCommandTest : MeritGameTest
 {
     [SidedDependency(Side.Server)] private IConsoleHost _console = default!;
-    [SidedDependency(Side.Client)] private MeritClientSystem _clientMerits = default!;
 
     /// <summary>
     /// A console that keeps what a command printed.
@@ -54,43 +52,67 @@ public sealed class MeritCommandTest : MeritGameTest
     }
 
     [Test]
-    [Description("merits_grant writes a filed administrative row; merits_void takes it away and gives it back.")]
-    public async Task GrantVoidAndRestore()
+    [Description("merits_grant adds to a counter and merits_set sets it, both as administrative entries; merits_void takes an entry away and gives it back.")]
+    public async Task GrantSetVoidAndRestore()
     {
         var name = ServerSession!.Name;
 
         var shell = await Run("merits_grant", name, Engineering, "4", "rebuilt", "the", "engine");
         Assert.That(shell.Errors, Is.Empty);
-        Assert.That(shell.Lines, Does.Contain(Text("cmd-merits-done")));
+        Assert.That(shell.Lines, Is.EqualTo(new[]
+        {
+            SLoc.GetString("cmd-merits-changed", ("department", Engineering), ("applied", "+4"), ("points", 4)),
+        }));
 
         var row = (await Rows(PlayerUser)).Single();
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(row.Kind, Is.EqualTo((int) MeritEntryKind.AdminGrant));
-            Assert.That(row.Status, Is.EqualTo((int) MeritEntryStatus.Filed));
-            Assert.That(row.Amount, Is.EqualTo(4));
+            Assert.That(row.Kind, Is.EqualTo((int) StandingChangeKind.Admin));
+            Assert.That(row.Status, Is.EqualTo((int) StandingChangeStatus.Applied));
+            Assert.That((row.Amount, row.Applied), Is.EqualTo((4, 4)));
             Assert.That(row.Department, Is.EqualTo(Engineering));
-            Assert.That(row.GiverUserId, Is.Null);
-            Assert.That(row.GiverName, Is.EqualTo("Server"));
-            Assert.That(row.ReasonId, Is.EqualTo(MeritSystem.AdminGrantReason));
-            Assert.That(row.Note, Is.EqualTo("rebuilt the engine"));
+            Assert.That(row.AuthorUserId, Is.Null);
+            Assert.That(row.Reason, Is.EqualTo("rebuilt the engine"));
             Assert.That(await Standing(PlayerUser, Engineering), Is.EqualTo(4));
         }
 
         shell = await Run("merits_void", row.Id.ToString());
         Assert.That(shell.Errors, Is.Empty);
-        Assert.That((await Rows(PlayerUser)).Single().Status, Is.EqualTo((int) MeritEntryStatus.Voided));
+        Assert.That(shell.Lines, Is.EqualTo(new[] { SLoc.GetString("cmd-merits-voided", ("id", row.Id)) }));
+        Assert.That((await Rows(PlayerUser)).Single().Status, Is.EqualTo((int) StandingChangeStatus.Voided));
         Assert.That(await Standing(PlayerUser, Engineering), Is.Zero);
 
         shell = await Run("merits_void", row.Id.ToString());
         Assert.That(shell.Errors, Is.Empty);
-        Assert.That((await Rows(PlayerUser)).Single().Status, Is.EqualTo((int) MeritEntryStatus.Filed));
+        Assert.That(shell.Lines, Is.EqualTo(new[] { SLoc.GetString("cmd-merits-restored", ("id", row.Id)) }));
+        Assert.That((await Rows(PlayerUser)).Single().Status, Is.EqualTo((int) StandingChangeStatus.Applied));
         Assert.That(await Standing(PlayerUser, Engineering), Is.EqualTo(4));
 
-        // A negative grant is a demerit.
         shell = await Run("merits_grant", name, Engineering, "-1", "left", "the", "airlock", "open");
         Assert.That(shell.Errors, Is.Empty);
         Assert.That(await Standing(PlayerUser, Engineering), Is.EqualTo(3));
+
+        // A correction stops at the limits of the counter like any change.
+        shell = await Run("merits_grant", name, Engineering, "-10", "too", "much");
+        Assert.That(shell.Errors, Is.Empty);
+        Assert.That(await Standing(PlayerUser, Engineering), Is.Zero);
+
+        shell = await Run("merits_set", name, Security, "150", "moved", "from", "another", "server");
+        Assert.That(shell.Errors, Is.Empty);
+        Assert.That(shell.Lines, Is.EqualTo(new[]
+        {
+            SLoc.GetString("cmd-merits-changed", ("department", Security), ("applied", "+150"), ("points", 150)),
+        }));
+        Assert.That(await Standing(PlayerUser, Security), Is.EqualTo(150));
+        Assert.That(await StoredStanding(PlayerUser, Security), Is.EqualTo(150));
+
+        var set = (await Rows(PlayerUser)).First();
+        Assert.That((set.Kind, set.SetValue, set.Applied), Is.EqualTo(((int) StandingChangeKind.Admin, (int?) 150, 150)));
+
+        // The history replays to what the counters read.
+        shell = await Run("merits_recount", name);
+        Assert.That(shell.Errors, Is.Empty);
+        Assert.That(shell.Lines, Is.EqualTo(new[] { Text("cmd-merits-recount-same") }));
     }
 
     [Test]
@@ -104,11 +126,12 @@ public sealed class MeritCommandTest : MeritGameTest
         using (Assert.EnterMultipleScope())
         {
             Assert.That(shell.Errors, Is.Empty);
-            Assert.That(text, Does.Contain("Medical: 2"));
-            Assert.That(text, Does.Contain("Engineering: 0"));
-            Assert.That(text, Does.Contain("Total: 2"));
+            Assert.That(shell.Lines, Does.Contain("Medical: 2"));
+            Assert.That(shell.Lines, Does.Contain("Engineering: 0"));
+            Assert.That(shell.Lines, Does.Contain("Silicon: 0"));
+            Assert.That(shell.Lines, Does.Contain("Command exam: not passed, 0 attempts"));
             Assert.That(text, Does.Contain("note [bold]with markup[/bold]"));
-            Assert.That(text, Does.Contain(MeritSystem.AdminGrantReason));
+            Assert.That(text, Does.Contain("Admin [Applied]"));
         }
 
         shell = await Run("merits_stats");
@@ -117,70 +140,85 @@ public sealed class MeritCommandTest : MeritGameTest
         {
             Assert.That(shell.Errors, Is.Empty);
 
-            // Eleven gates, then the running round and the record views.
-            Assert.That(shell.Lines, Has.Count.EqualTo(13));
-            Assert.That(text, Does.Contain("ChiefEngineer: 0 qualify, needs 5 Engineering"));
-            Assert.That(text, Does.Contain("Captain: 0 qualify, needs 12 in total"));
-            Assert.That(text, Does.Contain(Text("cmd-merits-stats-waived")));
-            Assert.That(shell.Lines[11], Is.EqualTo("This round: 0 entries, +0 / -0 points, 0 givers, 0 moves"));
-            Assert.That(shell.Lines[12], Is.EqualTo("Record views this round: 0 by 0 authorities"));
+            // Twelve gates, then the running round and the record views.
+            Assert.That(shell.Lines, Has.Count.EqualTo(14));
+            Assert.That(text, Does.Contain("ChiefEngineer: 0 accounts qualify, needs Engineering 200 and the exam - " + Text("cmd-merits-stats-open")));
+            Assert.That(text, Does.Contain("Warden: 0 accounts qualify, needs Security 150 - " + Text("cmd-merits-stats-open")));
+            Assert.That(shell.Lines[12], Is.EqualTo("This round: 0 entries, +0 / -0 points, 0 authors, 0 overturns, 0 moves"));
+            Assert.That(shell.Lines[13], Is.EqualTo("Record views this round: 0 by 0 rank holders"));
         }
 
-        // With the valve off the jobs read as locked, and a qualifying account is counted.
-        await OverrideCVar(Side.Server, MeritCVars.GateMinQualified, 0);
-        await Run("merits_grant", name, Medical, "1", "more");
+        // An account with the points is counted; for a command job only with the exam.
+        await SetPoints(PlayerUser, Security, 200);
         shell = await Run("merits_stats");
         text = string.Join('\n', shell.Lines);
-        Assert.That(text, Does.Contain("Chemist: 1 qualify, needs 3 Medical - " + Text("cmd-merits-stats-locked")));
+        Assert.That(text, Does.Contain("Warden: 1 accounts qualify"));
+        Assert.That(text, Does.Contain("HeadOfSecurity: 0 accounts qualify"));
 
-        // The running round: what was recorded, by whom, the moves and the record views.
+        await Run("merits_exam", name, "pass");
+        shell = await Run("merits_stats");
+        Assert.That(string.Join('\n', shell.Lines), Does.Contain("HeadOfSecurity: 1 accounts qualify"));
+
+        // The running round: what was changed, by whom, the moves and the record views.
         await OpenIssuing();
         var captain = await PlayerAs(Captain);
         var engineer = await MakeCrew(StationEngineer);
         var doctor = await MakeCrew(MedicalDoctor);
+        await SetPoints(doctor.User, Medical, 5);
 
-        Assert.That((await Issue(captain, engineer.Mind, count: 3)).Success, Is.True);
-        Assert.That((await Issue(captain, doctor.Mind, demerit: true, count: 2)).Success, Is.True);
+        Assert.That((await Change(captain, engineer.Mind, Engineering, 3)).Success, Is.True);
+        Assert.That((await Change(captain, doctor.Mind, Medical, -1)).Success, Is.True);
         Assert.That((await View(ServerSession!, await Token(engineer.Mind))).Status, Is.EqualTo(MeritViewStatus.Ok));
         Assert.That((await View(ServerSession!, await Token(doctor.Mind))).Status, Is.EqualTo(MeritViewStatus.Ok));
-        Assert.That((await Assign(ServerSession!, await Token(doctor.Mind), Engineering)).Success, Is.True);
+        Assert.That((await Move(ServerSession!, await Token(doctor.Mind), StationEngineer, wait: false)).Success, Is.True);
 
         shell = await Run("merits_stats");
         using (Assert.EnterMultipleScope())
         {
             Assert.That(shell.Errors, Is.Empty);
-            Assert.That(shell.Lines, Has.Count.EqualTo(14));
-            Assert.That(shell.Lines[11], Is.EqualTo("This round: 2 entries, +3 / -2 points, 1 givers, 1 moves"));
-            Assert.That(shell.Lines[12], Is.EqualTo("Record views this round: 2 by 1 authorities"));
-            Assert.That(shell.Lines[13], Does.StartWith($"Giver {name} ("));
-            Assert.That(shell.Lines[13], Does.EndWith("): +3 / -2 to 2 people"));
+            Assert.That(shell.Lines, Has.Count.EqualTo(15));
+            Assert.That(shell.Lines[12], Is.EqualTo("This round: 2 entries, +3 / -1 points, 1 authors, 0 overturns, 1 moves"));
+            Assert.That(shell.Lines[13], Is.EqualTo("Record views this round: 2 by 1 rank holders"));
+            Assert.That(shell.Lines[14], Does.StartWith($"{name} ("));
+            Assert.That(shell.Lines[14], Does.EndWith("): +3 / -1 to 2 people"));
         }
-    }
 
-    [Test]
-    [Description("merits_show prints the true sum when it is below what the standing reads.")]
-    public async Task ShowPrintsTheTrueSum()
-    {
-        var name = ServerSession!.Name;
-        await Run("merits_grant", name, Engineering, "-9", "buried");
-        await Run("merits_grant", name, Medical, "-2", "above the floor");
-
-        var shell = await Run("merits_show", name);
-        var text = string.Join('\n', shell.Lines);
-
+        // What the Captain's seat has left.
+        shell = await Run("merits_limits", name);
+        text = string.Join('\n', shell.Lines);
         using (Assert.EnterMultipleScope())
         {
             Assert.That(shell.Errors, Is.Empty);
-            Assert.That(shell.Lines, Does.Contain("Engineering: -3 (sum -9)"));
-            Assert.That(shell.Lines, Does.Contain("Medical: -2"));
-            Assert.That(shell.Lines, Does.Contain("Security: 0"));
-            Assert.That(text, Does.Contain("Total: -5"));
-            Assert.That(await Standing(PlayerUser, Engineering), Is.EqualTo(-3));
+            Assert.That(text, Does.Contain("seat Captain"));
+            Assert.That(text, Does.Contain("Pool: +3 of 4 given, -1 of 1 taken"));
+            Assert.That(text, Does.Contain("Overturns left: 3 of 3"));
+            Assert.That(text, Does.Contain("Job changes left: 9 of 10"));
         }
+
+        // A lost PDA: the one the player carries becomes the one issued to them.
+        var carried = await IssuedPda(captain);
+        shell = await Run("merits_rebind", name);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(shell.Errors, Is.Empty);
+            Assert.That(shell.Lines, Has.Count.EqualTo(1));
+            Assert.That(shell.Lines[0], Does.Contain(name).And.Contain("is now the PDA issued to"));
+            Assert.That(await IssuedPda(captain), Is.EqualTo(carried));
+        }
+
+        shell = await Run("merits_rebind", "nobody-by-this-name");
+        Assert.That(shell.Errors, Is.EqualTo(new[] { Text("cmd-merits-no-player") }));
+
+        // Everything that author did in the round, taken back in one go.
+        shell = await Run("merits_void_given", name, Ticker.RoundId.ToString());
+        Assert.That(shell.Errors, Is.Empty);
+        Assert.That(shell.Lines, Is.EqualTo(new[] { SLoc.GetString("cmd-merits-void-given-done", ("count", 2), ("round", Ticker.RoundId)) }));
+        Assert.That(await Standing(engineer.User, Engineering), Is.Zero);
+        Assert.That(await Standing(doctor.User, Medical), Is.EqualTo(5));
     }
 
     [Test]
-    [Description("merits_given lists what an account recorded for others; merits_pairs lists the pairs with the most merit points.")]
+    [Description("merits_given lists what an account gave and took; merits_pairs lists the pairs with the most points given.")]
     public async Task GivenAndPairs()
     {
         var name = ServerSession!.Name;
@@ -188,16 +226,18 @@ public sealed class MeritCommandTest : MeritGameTest
         var one = await MakeCrew(StationEngineer);
         var none = await MakeCrew(StationEngineer);
 
-        // The test player gave one account two merit points in two entries, another one, and a third only a
-        // demerit and a merit that was voided.
-        await Seed(two.User, PlayerUser, 1, ageDays: 2);
-        await Seed(two.User, PlayerUser, 1, ageDays: 1);
-        await Seed(one.User, PlayerUser, 1, ageDays: 3);
-        await Seed(none.User, PlayerUser, -3, ageDays: 1);
-        await Seed(none.User, PlayerUser, 3, status: MeritEntryStatus.Voided, ageDays: 1);
+        // The test player gave one account sixteen points in two entries, another one, and a third only a
+        // deduction and an award that was voided.
+        await Seed(two.User, PlayerUser, 8, ageHours: 48);
+        await Seed(two.User, PlayerUser, 8, ageHours: 24);
+        await Seed(one.User, PlayerUser, 1, ageHours: 72);
+        await Seed(none.User, null, 5, ageHours: 30);
+        await Seed(none.User, PlayerUser, -3, ageHours: 24);
+        var voided = await Seed(none.User, PlayerUser, 3, ageHours: 23);
+        Assert.That((await Run("merits_void", voided.Id.ToString())).Errors, Is.Empty);
 
         // Outside the default 30 days.
-        await Seed(one.User, PlayerUser, 3, ageDays: 40);
+        await Seed(one.User, PlayerUser, 3, ageHours: 40 * 24);
 
         var shell = await Run("merits_given", name);
         var text = string.Join('\n', shell.Lines);
@@ -209,8 +249,7 @@ public sealed class MeritCommandTest : MeritGameTest
             Assert.That(shell.Lines, Has.Count.EqualTo(8));
             Assert.That(shell.Lines.Take(5), Is.All.StartWith("#"));
             Assert.That(shell.Lines.Skip(5), Is.All.StartWith("Total for "));
-            Assert.That(text, Does.Contain(two.User.UserId.ToString()));
-            Assert.That(text, Does.Contain($"({two.User.UserId}): +2 / -0"));
+            Assert.That(text, Does.Contain($"({two.User.UserId}): +16 / -0"));
             Assert.That(text, Does.Contain($"({one.User.UserId}): +1 / -0"));
             Assert.That(text, Does.Contain($"({none.User.UserId}): +0 / -3"), "A voided entry is no part of a total.");
         }
@@ -220,7 +259,7 @@ public sealed class MeritCommandTest : MeritGameTest
         Assert.That(shell.Errors, Is.Empty);
         Assert.That(string.Join('\n', shell.Lines), Does.Contain($"({one.User.UserId}): +4 / -0"));
 
-        // Someone who recorded nothing. Looked up after they left: the player lookup of a connected player
+        // Someone who gave nothing. Looked up after they left: the player lookup of a connected player
         // reads connection data that a test session does not have.
         var twoName = two.Session.Name;
         var oneName = one.Session.Name;
@@ -231,17 +270,15 @@ public sealed class MeritCommandTest : MeritGameTest
         Assert.That(shell.Errors, Is.Empty);
         Assert.That(shell.Lines, Is.EqualTo(new[] { Text("cmd-merits-show-none") }));
 
-        // Pairs with at least two merit points: one pair, and not the pair with one point.
-        shell = await Run("merits_pairs", "30", "2");
+        // The default minimum of fifteen finds the one pair that has reached the limit on a pair.
+        shell = await Run("merits_pairs");
         using (Assert.EnterMultipleScope())
         {
             Assert.That(shell.Errors, Is.Empty);
-            Assert.That(shell.Lines, Has.Count.EqualTo(1));
-            Assert.That(shell.Lines[0], Is.EqualTo($"{name} -> {twoName}: 2 merit points"));
+            Assert.That(shell.Lines, Is.EqualTo(new[] { $"{name} -> {twoName}: 16 points" }));
         }
 
-        // The default minimum of six finds nobody.
-        shell = await Run("merits_pairs");
+        shell = await Run("merits_pairs", "30", "17");
         Assert.That(shell.Errors, Is.Empty);
         Assert.That(shell.Lines, Is.EqualTo(new[] { Text("cmd-merits-pairs-none") }));
 
@@ -250,8 +287,8 @@ public sealed class MeritCommandTest : MeritGameTest
         Assert.That(shell.Errors, Is.Empty);
         Assert.That(shell.Lines, Is.EqualTo(new[]
         {
-            $"{name} -> {oneName}: 4 merit points",
-            $"{name} -> {twoName}: 2 merit points",
+            $"{name} -> {twoName}: 16 points",
+            $"{name} -> {oneName}: 4 points",
         }));
 
         // Bad arguments print the help.
@@ -261,6 +298,9 @@ public sealed class MeritCommandTest : MeritGameTest
                      new[] { "merits_pairs", "0" }, new[] { "merits_pairs", "30", "2", "x" },
                      new[] { "merits_given" }, new[] { "merits_given", name, "soon" },
                      new[] { "merits_given", name, "0" }, new[] { "merits_given", name, "30", "x" },
+                     new[] { "merits_void_given", name }, new[] { "merits_void_given", name, "x" },
+                     new[] { "merits_recount" }, new[] { "merits_limits" }, new[] { "merits_stats", "x" },
+                     new[] { "merits_rebind" }, new[] { "merits_rebind", name, "x" },
                  })
         {
             shell = await Run(args[0], args.Skip(1).ToArray());
@@ -270,46 +310,25 @@ public sealed class MeritCommandTest : MeritGameTest
     }
 
     [Test]
-    [Description("merits_stats recounts, and clients are told when that opens or locks a job.")]
-    public async Task StatsTellsClientsWhatChanged()
-    {
-        // Standing alone decides here; the exam's part in the count is tested in MeritExamTest.
-        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
-        await OverrideCVar(Side.Server, MeritCVars.GateMinQualified, 1);
-        await RunOnServer(() => Merits.RecountAndPush());
-        await RunTicksSync(5);
-        Assert.That(_clientMerits.State!.WaivedGates, Does.Contain(ChiefEngineer));
-
-        // A filed row that nothing has counted yet.
-        await Seed(PlayerUser, null, 5);
-        await RunTicksSync(5);
-        Assert.That(_clientMerits.State!.WaivedGates, Does.Contain(ChiefEngineer));
-
-        var shell = await Run("merits_stats");
-        await RunTicksSync(5);
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(shell.Errors, Is.Empty);
-            Assert.That(string.Join('\n', shell.Lines),
-                Does.Contain("ChiefEngineer: 1 qualify, needs 5 Engineering - " + Text("cmd-merits-stats-locked")));
-            Assert.That(_clientMerits.State!.WaivedGates, Does.Not.Contain(ChiefEngineer));
-            Assert.That(_clientMerits.State.WaivedGates, Does.Contain(HeadOfSecurity));
-        }
-    }
-
-    [Test]
     public async Task BadArguments()
     {
         var name = ServerSession!.Name;
 
-        var shell = await Run("merits_grant", name, "Silicon", "1", "x");
+        var shell = await Run("merits_grant", name, "Civilian", "1", "x");
         Assert.That(shell.Errors, Is.EqualTo(new[] { Text("cmd-merits-bad-department") }));
 
-        foreach (var amount in new[] { "0", "51", "-51", "many" })
+        var badAmount = SLoc.GetString("cmd-merits-bad-amount", ("max", 230));
+        foreach (var amount in new[] { "0", "231", "-231", "many" })
         {
             shell = await Run("merits_grant", name, Engineering, amount, "x");
-            Assert.That(shell.Errors, Is.EqualTo(new[] { Text("cmd-merits-bad-amount") }), amount);
+            Assert.That(shell.Errors, Is.EqualTo(new[] { badAmount }), amount);
+        }
+
+        var badValue = SLoc.GetString("cmd-merits-bad-value", ("max", 230));
+        foreach (var value in new[] { "-1", "231", "many" })
+        {
+            shell = await Run("merits_set", name, Engineering, value, "x");
+            Assert.That(shell.Errors, Is.EqualTo(new[] { badValue }), value);
         }
 
         shell = await Run("merits_grant", name, Engineering, "1");

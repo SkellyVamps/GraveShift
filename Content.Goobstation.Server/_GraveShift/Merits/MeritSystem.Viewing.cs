@@ -15,9 +15,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Server._GraveShift.Merits;
 
-// Opening another crew member's record. The rule: whoever you may record an entry for, you may open, and
-// nobody else. Everything is decided here, on every request, from the viewer's own mind and the job it joined
-// as; nothing from the client is trusted but the roster token.
+// Opening another crew member's record. The rule: whoever's points you may change, you may open, and nobody
+// else. Everything is decided here, on every request, from the viewer's own mind and the job it joined as;
+// nothing from the client is trusted but the roster token.
 public sealed partial class MeritSystem
 {
     /// <summary>
@@ -39,7 +39,16 @@ public sealed partial class MeritSystem
 
     private void OnViewRequest(MeritViewRequestEvent ev, EntitySessionEventArgs args)
     {
-        _ = HandleView(args.SenderSession, ev.Token);
+        var session = args.SenderSession;
+
+        // Not from the crew ledger of the PDA issued to the player: the one answer for every refusal.
+        if (session.GetMind() is not { } mind || !PassesPdaRule(session, mind, ev.Pda, ev.Token))
+        {
+            AnswerView(session, ev.Token, MeritViewStatus.Refused);
+            return;
+        }
+
+        _ = HandleView(session, ev.Token);
     }
 
     /// <summary>
@@ -76,7 +85,7 @@ public sealed partial class MeritSystem
         // by nothing.
         if (session.GetMind() is not { } viewerMind
             || !_tokenToMind.TryGetValue(token, out var targetMind)
-            || !CanViewAs(session, viewerMind, targetMind, out var targetAccount, out _, out _, out _))
+            || !CanViewAs(session, viewerMind, targetMind, out var targetAccount, out _, out _))
             return AnswerView(session, token, MeritViewStatus.Refused);
 
         // One record per account: two roster lines must not open the same history, which would prove that
@@ -84,21 +93,32 @@ public sealed partial class MeritSystem
         if (!IsNewestReceivingMind(targetMind, targetAccount))
             return AnswerView(session, token, MeritViewStatus.Unavailable);
 
-        IReadOnlyList<MeritEntry> rows;
+        IReadOnlyList<StandingChange> rows;
+        Dictionary<string, int> counters;
+        bool examPassed;
+        var roundsWorked = 0;
+        var targetJob = CurrentJob(targetMind)?.Id ?? string.Empty;
+
         if (_manager.TryGetRows(targetAccount, out var loaded))
         {
-            // Connected: in memory, this round's pending rows included.
+            // Connected: in memory.
             rows = loaded;
+            counters = _manager.GetStanding(targetAccount);
+            examPassed = _manager.HasPassedExam(targetAccount);
+            roundsWorked = _manager.GetJobRounds(targetAccount, targetJob);
         }
         else
         {
-            // Not connected: one read by the receiver index. Every write is immediate, so this too includes
-            // the pending rows. Nothing of other people's rows is kept afterwards.
+            // Not connected: read by the receiver index. Every write is immediate, so this is the whole
+            // record. Nothing of other people's rows is kept afterwards.
             var roundId = _ticker.RoundId;
             _viewInFlight.Add(viewer);
             try
             {
                 rows = await _manager.GetEntriesOffline(targetAccount);
+                counters = await _manager.GetStandingOffline(targetAccount);
+                examPassed = await _manager.GetExamOffline(targetAccount) is { Passed: true };
+                roundsWorked = (await _manager.GetJobRoundsOffline(targetAccount)).GetValueOrDefault(targetJob);
             }
             catch (Exception e)
             {
@@ -116,36 +136,44 @@ public sealed partial class MeritSystem
                 || session.GetMind() != viewerMind
                 || !_tokenToMind.TryGetValue(token, out var targetAgain)
                 || targetAgain != targetMind
-                || !CanViewAs(session, viewerMind, targetMind, out var accountAgain, out _, out _, out _)
+                || !CanViewAs(session, viewerMind, targetMind, out var accountAgain, out _, out _)
                 || accountAgain != targetAccount
                 || !IsNewestReceivingMind(targetMind, targetAccount))
                 return AnswerView(session, token, MeritViewStatus.Refused);
         }
 
         // Asked again here, after any waiting, so that the data is built from what is true now.
-        if (!CanViewAs(session, viewerMind, targetMind, out _, out var department, out var stationWide, out var departments)
-            || !TryComp<MindComponent>(targetMind, out var target))
+        if (!CanViewAs(session, viewerMind, targetMind, out _, out var rank, out var changeable)
+            || !TryComp<MindComponent>(targetMind, out var target)
+            || !TryGetReceiver(targetMind, out _, out var departments))
             return AnswerView(session, token, MeritViewStatus.Refused);
 
-        var allowed = departments.Select(d => d.Id).ToHashSet();
-        var standing = _manager.ComputeStanding(rows)
-            .Where(pair => stationWide || allowed.Contains(pair.Key))
+        // A department head sees the own department and nothing else.
+        var full = rank.StationWide;
+        var visible = full
+            ? counters.Keys.ToHashSet()
+            : new HashSet<string> { rank.Department?.Id ?? string.Empty };
+
+        var standing = counters
+            .Where(pair => visible.Contains(pair.Key))
             .ToDictionary(pair => pair.Key, pair => pair.Value);
 
-        _jobs.MindTryGetJobId(targetMind, out var jobId);
-        var given = _pairRound.GetValueOrDefault((viewer, targetAccount));
+        var left = RemainingFor(rank, viewer, targetAccount);
 
         var data = new MeritViewData(
             CharacterName(targetMind, target),
-            jobId?.Id ?? string.Empty,
-            department.Id,
+            targetJob,
+            departments.Select(department => department.Id).ToList(),
             MovedFromOf(targetMind),
-            stationWide,
+            full,
             standing,
-            MeritManager.HasPassedExam(rows),
-            ViewableRows(rows, stationWide, allowed, DateTime.UtcNow, _demeritLapseDays),
-            given.Merits,
-            given.Demerits);
+            examPassed,
+            ViewableRows(rows, visible, row => MayOverturn(rank, viewer, row) ? GetHandle(row.Id) : 0),
+            changeable.Select(department => department.Id).ToList(),
+            left.Plus,
+            left.Minus,
+            roundsWorked,
+            _spawnBody.TryGetValue(targetMind, out var body) ? body : null);
 
         var answer = AnswerView(session, token, MeritViewStatus.Ok, data);
         if (answer != null)
@@ -182,65 +210,59 @@ public sealed partial class MeritSystem
         EntityUid viewerMind,
         EntityUid targetMind,
         out NetUserId targetAccount,
-        out ProtoId<DepartmentPrototype> department,
-        out bool stationWide,
-        out List<ProtoId<DepartmentPrototype>> departments)
+        out MeritRank rank,
+        out List<ProtoId<DepartmentPrototype>> changeable)
     {
         targetAccount = default;
-        department = default;
-        stationWide = false;
-        departments = new List<ProtoId<DepartmentPrototype>>();
+        rank = default;
+        changeable = new List<ProtoId<DepartmentPrototype>>();
 
         return session.GetMind() == viewerMind
                && IsFitGiver(viewerMind, out _, out var account)
                && account == session.UserId
-               && CanView(viewerMind, targetMind, out targetAccount, out department, out stationWide, out departments);
+               && CanView(viewerMind, targetMind, out targetAccount, out rank, out changeable);
     }
 
     /// <summary>
     /// True when <paramref name="viewerMind"/> may open the record of <paramref name="targetMind"/> right
-    /// now. The answer is the same for every reason it is false.
+    /// now: whoever's points a rank holder may change, they may open, and nobody else. The answer is the
+    /// same for every reason it is false.
     /// </summary>
     private bool CanView(
         EntityUid viewerMind,
         EntityUid targetMind,
         out NetUserId targetAccount,
-        out ProtoId<DepartmentPrototype> department,
-        out bool stationWide,
-        out List<ProtoId<DepartmentPrototype>> departments)
+        out MeritRank rank,
+        out List<ProtoId<DepartmentPrototype>> changeable)
     {
         targetAccount = default;
-        department = default;
-        stationWide = false;
-        departments = new List<ProtoId<DepartmentPrototype>>();
+        rank = default;
+        changeable = new List<ProtoId<DepartmentPrototype>>();
 
         if (!_enabled
             || _ticker.RunLevel != GameRunLevel.InRound
             || !IsFitGiver(viewerMind, out _, out var viewerAccount)
-            || !TryGetAuthority(viewerMind, out stationWide, out departments)
+            || !TryGetRank(viewerMind, out rank)
             || !Exists(targetMind))
             return false;
 
-        // Question Q4 (not asked, stays as built): a record can be opened only when its owner can receive
-        // entries. The Captain, the station AI, cyborgs, Central Command and ghost roles fail TryGetReceiver
-        // and so cannot be opened by anyone; widening that means replacing this one condition (and giving
-        // such a mind a department).
-        if (!TryGetReceiver(targetMind, out targetAccount, out department))
+        // A record can be opened only when its owner can receive points: ghost roles, Central Command and
+        // jobs outside every tracked department cannot be opened by anyone.
+        if (!TryGetReceiver(targetMind, out targetAccount, out _))
             return false;
 
-        // Scope is judged by the department the person is in now.
-        return targetAccount != viewerAccount && InScope(targetMind, department, stationWide, departments);
+        return targetAccount != viewerAccount && InScope(rank, targetMind, out changeable);
     }
 
     /// <summary>
-    /// Whether a mind is the newest character of its account that can receive entries this round.
+    /// Whether a mind is the newest character of its account that can receive points this round.
     /// </summary>
     private bool IsNewestReceivingMind(EntityUid mindId, NetUserId account)
     {
-        var query = EntityQueryEnumerator<MindComponent>();
-        while (query.MoveNext(out var otherId, out var other))
+        foreach (var otherId in _crew.Keys)
         {
             if (otherId == mindId
+                || !TryComp<MindComponent>(otherId, out var other)
                 || AccountOf(other) != account
                 || !TryGetReceiver(otherId, out _, out _))
                 continue;
@@ -253,41 +275,38 @@ public sealed partial class MeritSystem
     }
 
     /// <summary>
-    /// Whether mind <paramref name="a"/> joined the round after mind <paramref name="b"/>. A mind that was
-    /// not spawned as a player (no join time) is ordered by when it was created.
+    /// Whether mind <paramref name="a"/> joined the round after mind <paramref name="b"/>. Minds that joined
+    /// at the same moment are ordered by when they were created.
     /// </summary>
     private bool IsNewerMind(EntityUid a, EntityUid b)
     {
-        if (_mindJoinedAt.TryGetValue(a, out var joinedA)
-            && _mindJoinedAt.TryGetValue(b, out var joinedB)
-            && joinedA != joinedB)
-            return joinedA > joinedB;
+        if (_crew.TryGetValue(a, out var recordA)
+            && _crew.TryGetValue(b, out var recordB)
+            && recordA.JoinedAt != recordB.JoinedAt)
+            return recordA.JoinedAt > recordB.JoinedAt;
 
         return a.Id > b.Id;
     }
 
     /// <summary>
-    /// What an authority is shown of someone else's history. Hidden rows are dropped first, then (for a
-    /// department head) the rows of departments they do not head, and only then is the list cut to
-    /// <paramref name="max"/>: a head is never shown an empty history because the newest rows belong to
-    /// another department.
+    /// What a rank holder is shown of someone else's history. Hidden rows are dropped first, then the rows
+    /// of departments the viewer may not see, and only then is the list cut to <paramref name="max"/>: a
+    /// head is never shown an empty history because the newest rows belong to another department.
     /// </summary>
     /// <remarks>
-    /// Question Q7 (not asked, stays as built): this method is the one place that decides what an authority
-    /// may read of another person's entries. Shown: pending and filed entries that count, with reason, note and the giver's
-    /// character name and job. Not shown: lapsed demerits, voided and struck entries, command exam results,
-    /// and the name and note on an administrative entry (they hold an admin's account name and free text).
-    /// The hidden rows are exactly the rows that do not count, so what is shown adds up to the standing.
+    /// This method is the one place that decides what a rank holder may read of another person's history.
+    /// Shown: entries that count and overturned ones (with their label), with the reason and the author's
+    /// character name and job. Not shown: entries an admin voided, entries undone at a round end (they would
+    /// tell that the person was an antagonist), the auditor's own report lines, and the name on an admin
+    /// correction (it is an admin's account name). No row id is ever sent.
     /// </remarks>
     /// <param name="rows">Every row the person received, newest first.</param>
-    /// <param name="stationWide">Whether the viewer sees every department.</param>
-    /// <param name="departments">The departments a viewer who is not station-wide heads.</param>
+    /// <param name="departments">The departments the viewer may see.</param>
+    /// <param name="handle">Gives the overturn handle of a row, 0 when the viewer may not overturn it.</param>
     public static List<MeritEntryData> ViewableRows(
-        IReadOnlyList<MeritEntry> rows,
-        bool stationWide,
+        IReadOnlyList<StandingChange> rows,
         IReadOnlyCollection<string> departments,
-        DateTime nowUtc,
-        int lapseDays,
+        Func<StandingChange, int>? handle = null,
         int max = HistoryLength)
     {
         var shown = new List<MeritEntryData>();
@@ -297,37 +316,16 @@ public sealed partial class MeritSystem
             if (shown.Count >= max)
                 break;
 
-            var status = (MeritEntryStatus) row.Status;
-            var kind = (MeritEntryKind) row.Kind;
+            var status = (StandingChangeStatus) row.Status;
+            var kind = (StandingChangeKind) row.Kind;
 
-            if (kind == MeritEntryKind.Exam
-                || status is MeritEntryStatus.Voided or MeritEntryStatus.Struck
-                || MeritMath.HasLapsed(row.Amount, row.IssuedAt, nowUtc, lapseDays))
+            if (kind == StandingChangeKind.AuditReport
+                || status is StandingChangeStatus.Voided or StandingChangeStatus.Undone
+                || !departments.Contains(row.Department))
                 continue;
 
-            if (!stationWide && !departments.Contains(row.Department))
-                continue;
-
-            // The Flagged mark never leaves the server.
-            if (status == MeritEntryStatus.Flagged)
-                status = MeritEntryStatus.Pending;
-
-            var admin = kind == MeritEntryKind.AdminGrant;
-
-            shown.Add(new MeritEntryData(
-                // The row id is a global running number and means nothing to anyone but the owner.
-                0,
-                row.Department,
-                row.Amount,
-                kind,
-                status,
-                false,
-                row.ReasonId,
-                admin ? null : row.Note,
-                admin ? null : row.GiverName,
-                row.GiverJob,
-                row.RoundId,
-                row.IssuedAt));
+            // The row id is a global running number and means nothing to anyone but the owner.
+            shown.Add(EntryData(row, 0, handle?.Invoke(row) ?? 0, hideAuthor: kind == StandingChangeKind.Admin));
         }
 
         return shown;

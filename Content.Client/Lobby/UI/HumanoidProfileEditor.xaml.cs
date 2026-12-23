@@ -929,6 +929,10 @@ namespace Content.Client.Lobby.UI
         /// </summary>
         public void RefreshJobs()
         {
+            // GraveShift - the standing points row above the job list
+            var counters = new Content.Client._GraveShift.Lobby.JobTabCountersEvent(StandingRow);
+            _entManager.EventBus.RaiseEvent(EventSource.Local, ref counters);
+
             JobList.RemoveAllChildren();
             _jobCategories.Clear();
             _jobPriorities.Clear();

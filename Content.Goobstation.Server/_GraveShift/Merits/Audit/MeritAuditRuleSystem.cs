@@ -1,19 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
-using System.Threading.Tasks;
 using Content.Goobstation.Shared._GraveShift.Merits;
 using Content.Server.Chat.Managers;
-using Content.Server.Database;
 using Content.Server.GameTicking;
 using Content.Server.Ghost.Roles.Components;
-using Content.Shared.Actions;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Mind.Components;
-using Content.Shared.Mobs.Systems;
 using Content.Shared.Roles;
 using Content.Shared.Spawners.Components;
 using Content.Shared.Station.Components;
@@ -29,13 +24,13 @@ using Robust.Shared.Random;
 namespace Content.Goobstation.Server._GraveShift.Merits.Audit;
 
 /// <summary>
-/// The department audit: an occasional event in which a ghost plays a Central Command inspector whose verdict
-/// moves the standing of one department's head by 1.
+/// The department audit: an occasional event in which a ghost plays a Central Command representative sent to
+/// look over one department. For now the event ends with the arrival: the representative is announced and
+/// briefed, and gives no verdict. The audit terminal and its reports come with a later build stage.
 /// </summary>
 /// <remarks>
-/// The rule ends itself when the offer runs out, when no department can be audited, or with the verdict. The
-/// rule entity stays for the rest of the round, so an ended rule still knows its verdict. A rule that cannot
-/// begin is marked abandoned and ends on its next update; it still counts as the round's one audit.
+/// The rule ends itself when the offer runs out, when no department can be audited, or once the
+/// representative has arrived. A rule that cannot begin is marked abandoned and ends on its next update.
 /// </remarks>
 public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAuditRuleComponent>
 {
@@ -44,11 +39,7 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IChatManager _chatManager = default!;
-    [Dependency] private SharedActionsSystem _actions = default!;
-    [Dependency] private MobStateSystem _mobState = default!;
 
-    public const string CommendedReason = "AuditCommended";
-    public const string ReprimandedReason = "AuditReprimanded";
     private const int MaxNameLength = 64;
 
     public static readonly EntProtoId Rule = "MeritDepartmentAudit";
@@ -59,7 +50,6 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
 
         SubscribeLocalEvent<GhostRoleSpawnerUsedEvent>(OnSpawnerUsed);
         SubscribeLocalEvent<MeritInspectorComponent, MindAddedMessage>(OnInspectorMindAdded);
-        SubscribeNetworkEvent<MeritAuditVerdictRequestEvent>(OnVerdictRequest);
     }
 
     #region Starting
@@ -225,7 +215,7 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
             return eligible;
 
         var living = _merits.CountLivingCrewByDepartment();
-        var own = exclude is { } account ? _merits.DepartmentsOf(account) : null;
+        var own = exclude is { } account ? _merits.DepartmentsOfAccount(account) : null;
         var needed = _cfg.GetCVar(MeritCVars.AuditMinDepartmentCrew);
 
         foreach (var department in rules.AuditDepartments)
@@ -311,269 +301,15 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
             LogImpact.Low,
             $"Department audit: {ToPrettyString(mob)} arrived to audit {drawn.Id}");
 
-        _actions.AddAction(mob, MeritSystem.OpenRecordAction);
-
-        if (session == null)
-            return;
-
-        _chatManager.DispatchServerMessage(session,
-            Loc.GetString("merits-audit-brief",
-                ("department", departmentName),
-                ("minutes", _cfg.GetCVar(MeritCVars.AuditMinMinutes))),
-            true);
-
-        _merits.SendState(session);
-    }
-
-    #endregion
-
-    #region Verdict
-
-    private void OnVerdictRequest(MeritAuditVerdictRequestEvent ev, EntitySessionEventArgs args)
-    {
-        var success = TryVerdict(args.SenderSession, ev.Verdict, out var message);
-        RaiseNetworkEvent(new MeritIssueResultEvent(success, message), args.SenderSession);
-    }
-
-    /// <summary>
-    /// Whether a session is the inspector of an audit that has a department, and which.
-    /// </summary>
-    private bool TryGetAudit(ICommonSession session, out Entity<MeritAuditRuleComponent> rule, out EntityUid body)
-    {
-        rule = default;
-        body = default;
-
-        if (session.AttachedEntity is not { } attached
-            || !TryComp<MeritInspectorComponent>(attached, out var inspector)
-            || !TryComp<MeritAuditRuleComponent>(inspector.Rule, out var comp)
-            || comp.Department == null
-            || comp.InspectorAccount != session.UserId)
-            return false;
-
-        // An audit that was ended without a verdict (by an admin) is over.
-        if (comp.Verdict == null && !IsRunning(inspector.Rule))
-            return false;
-
-        rule = (inspector.Rule, comp);
-        body = attached;
-        return true;
-    }
-
-    /// <summary>
-    /// Gives the verdict of the audit a session is conducting, if every rule allows it.
-    /// <paramref name="message"/> is the localised answer for the inspector either way.
-    /// </summary>
-    public bool TryVerdict(ICommonSession session, MeritAuditVerdict verdict, out string message)
-    {
-        if (!_cfg.GetCVar(MeritCVars.Enabled))
+        if (session != null)
         {
-            message = Loc.GetString("merits-issue-fail-disabled");
-            return false;
+            _chatManager.DispatchServerMessage(session,
+                Loc.GetString("merits-audit-brief", ("department", departmentName)),
+                true);
         }
 
-        // Also when someone else was put into the inspector's body: only the account that took the role rules.
-        if (!Enum.IsDefined(verdict) || !TryGetAudit(session, out var rule, out var body))
-        {
-            message = Loc.GetString("merits-audit-fail-not-inspector");
-            return false;
-        }
-
-        var comp = rule.Comp;
-
-        if (comp.Verdict != null)
-        {
-            message = Loc.GetString("merits-audit-fail-done");
-            return false;
-        }
-
-        if (_ticker.RunLevel != GameRunLevel.InRound)
-        {
-            message = Loc.GetString("merits-issue-fail-round", ("minutes", _cfg.GetCVar(MeritCVars.MinRoundMinutes)));
-            return false;
-        }
-
-        if (_mobState.IsDead(body))
-        {
-            message = Loc.GetString("merits-issue-fail-giver");
-            return false;
-        }
-
-        if (verdict != MeritAuditVerdict.NoFinding)
-        {
-            var seconds = SecondsUntilVerdict(comp);
-            if (seconds > 0)
-            {
-                message = Loc.GetString("merits-audit-fail-early", ("minutes", (seconds + 59) / 60));
-                return false;
-            }
-
-            if (_merits.CountLivingCrew() < _cfg.GetCVar(MeritCVars.MinCrew))
-            {
-                message = Loc.GetString("merits-issue-fail-crew");
-                return false;
-            }
-        }
-
-        Apply(rule, session, verdict);
-
-        if (verdict == MeritAuditVerdict.NoFinding)
-            message = Loc.GetString("merits-audit-ok-none");
-        else if (comp.Heads == 0)
-            message = Loc.GetString("merits-audit-ok-no-head");
-        else
-            message = Loc.GetString("merits-audit-ok", ("count", comp.Affected));
-
-        return true;
-    }
-
-    private void Apply(Entity<MeritAuditRuleComponent> rule, ICommonSession session, MeritAuditVerdict verdict)
-    {
-        var comp = rule.Comp;
-        if (comp.Department is not { } department || comp.InspectorAccount is not { } inspector)
-            return;
-
-        comp.Verdict = verdict;
-
-        if (verdict != MeritAuditVerdict.NoFinding)
-        {
-            var commended = verdict == MeritAuditVerdict.Commended;
-            var notice = commended ? "merits-notice-audit-commended" : "merits-notice-audit-reprimanded";
-            var now = DateTime.UtcNow;
-
-            // The head of the department answers for it: nobody else gets an entry. A department without a
-            // head still hears its verdict, and nothing is recorded.
-            var receivers = _merits.AuditReceivers(department, inspector);
-            comp.Heads = receivers.Count;
-
-            var writes = new List<Task<bool>>(receivers.Count);
-            foreach (var (account, mindId) in receivers)
-            {
-                var row = new MeritEntry
-                {
-                    ReceiverUserId = account.UserId,
-                    GiverUserId = inspector.UserId,
-                    Department = department.Id,
-                    Amount = commended ? 1 : -1,
-                    Kind = (int) MeritEntryKind.Audit,
-                    Status = (int) MeritEntryStatus.Pending,
-                    ReasonId = commended ? CommendedReason : ReprimandedReason,
-                    Note = null,
-                    GiverName = comp.InspectorName,
-                    GiverJob = null,
-                    ReceiverName = _merits.EntryName(mindId),
-                    RoundId = _ticker.RoundId,
-                    IssuedAt = now,
-                };
-
-                if (_merits.RuleStrikes(row))
-                    row.Status = (int) MeritEntryStatus.Flagged;
-
-                writes.Add(_merits.RecordSystemEntry(row, notice));
-            }
-
-            // The number of entries stored, which can be lower than the number of heads: an account the
-            // database does not know gets none. Until the database has answered it is the number of heads.
-            if (writes.All(write => write.IsCompleted))
-            {
-                // Every task has finished, and none can fault.
-#pragma warning disable RA0004
-                comp.Affected = writes.Count(write => write.Result);
-#pragma warning restore RA0004
-            }
-            else
-            {
-                comp.Affected = receivers.Count;
-                _ = CountStored(rule, inspector, writes);
-            }
-        }
-
-        ChatSystem.DispatchFilteredAnnouncement(
-            Filter.Empty().AddWhere(GameTicker.UserHasJoinedGame),
-            Loc.GetString(verdict switch
-                {
-                    MeritAuditVerdict.Commended when comp.Heads == 0 => "merits-audit-announce-commended-no-head",
-                    MeritAuditVerdict.Commended => "merits-audit-announce-commended",
-                    MeritAuditVerdict.Reprimanded when comp.Heads == 0 => "merits-audit-announce-reprimanded-no-head",
-                    MeritAuditVerdict.Reprimanded => "merits-audit-announce-reprimanded",
-                    _ => "merits-audit-announce-none",
-                },
-                ("department", DepartmentName(department))));
-
-        AdminLogManager.Add(LogType.GraveShiftMerits,
-            LogImpact.Medium,
-            $"Department audit: {session:player} as inspector {comp.InspectorName} gave the verdict {verdict} on {department.Id} in round {_ticker.RoundId}, {comp.Heads} head(s) of the department, {comp.Affected} entries recorded");
-
-        _merits.SendState(session);
+        // Nothing follows the arrival yet, so the event is over.
         End(rule);
-    }
-
-    /// <summary>
-    /// Corrects the number of entries a verdict recorded once every write has answered, so that the
-    /// round-end line and the inspector's Audit tab show what was stored.
-    /// </summary>
-    private async Task CountStored(Entity<MeritAuditRuleComponent> rule, NetUserId inspector, List<Task<bool>> writes)
-    {
-        // The writes never fault.
-        var stored = (await Task.WhenAll(writes)).Count(written => written);
-
-        if (TerminatingOrDeleted(rule) || rule.Comp.Affected == stored)
-            return;
-
-        AdminLogManager.Add(LogType.GraveShiftMerits,
-            LogImpact.Medium,
-            $"Department audit: {stored} of the {rule.Comp.Affected} entries of the verdict could be stored");
-
-        rule.Comp.Affected = stored;
-
-        if (_player.TryGetSessionById(inspector, out var session))
-            _merits.SendState(session);
-    }
-
-    protected override void AppendRoundEndText(Entity<MeritAuditRuleComponent> rule, ref RoundEndTextAppendEvent args)
-    {
-        base.AppendRoundEndText(rule, ref args);
-
-        // Called for ended rules too.
-        if (rule.Comp.Verdict is not { } verdict || rule.Comp.Department is not { } department)
-            return;
-
-        // A commendation or reprimand of a department without a head says so.
-        var line = verdict != MeritAuditVerdict.NoFinding && rule.Comp.Heads == 0
-            ? "merits-audit-roundend-no-head"
-            : "merits-audit-roundend";
-
-        args.AddLine(Loc.GetString(line,
-            ("department", DepartmentName(department)),
-            ("verdict", Loc.GetString(verdict switch
-            {
-                MeritAuditVerdict.Commended => "merits-audit-verdict-commended",
-                MeritAuditVerdict.Reprimanded => "merits-audit-verdict-reprimanded",
-                _ => "merits-audit-verdict-none",
-            })),
-            ("count", rule.Comp.Affected)));
-    }
-
-    /// <summary>
-    /// The audit a session is conducting, for its service record. Null for everyone but the inspector.
-    /// </summary>
-    public MeritAuditData? GetAuditData(ICommonSession session)
-    {
-        if (!TryGetAudit(session, out var rule, out _) || rule.Comp.Department is not { } department)
-            return null;
-
-        return new MeritAuditData(department.Id, SecondsUntilVerdict(rule.Comp), rule.Comp.Verdict, rule.Comp.Affected);
-    }
-
-    /// <summary>
-    /// Whole seconds until the inspector may commend or reprimand, rounded up. 0 when they may.
-    /// </summary>
-    private int SecondsUntilVerdict(MeritAuditRuleComponent comp)
-    {
-        if (comp.ArrivedAt is not { } arrived)
-            return 0;
-
-        var left = arrived + TimeSpan.FromMinutes(_cfg.GetCVar(MeritCVars.AuditMinMinutes)) - _ticker.RoundDuration();
-        return left <= TimeSpan.Zero ? 0 : (int) Math.Ceiling(left.TotalSeconds);
     }
 
     #endregion

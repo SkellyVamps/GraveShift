@@ -1,34 +1,67 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 - type: meritRules
   id: Default
-  departments: [ Cargo, Civilian, Engineering, Medical, Science, Security, Service ]
+  # The eight counters, in the order they are shown. Silicon is shown to players as "Synthetics".
+  departments: [ Command, Security, Engineering, Medical, Science, Silicon, Cargo, Service ]
+  # Department badges: states of the department signs that are already in the game.
+  badgeSprite: /Textures/Structures/Wallmounts/signs.rsi
+  badges:
+    Command: bridge
+    Security: security
+    Engineering: eng
+    Medical: medbay
+    Science: sci
+    Silicon: ai
+    Cargo: cargo
+    Service: bar
+  # Who may change points. Top: everyone, each other included. Personnel: everyone except the top rank.
+  # Heads: members of the one department named here who hold no rank themselves.
+  top: [ Captain, StationAi ]
+  personnel: [ HeadOfPersonnel ]
   heads:
-    ChiefEngineer: [ Engineering ]
-    ChiefMedicalOfficer: [ Medical ]
-    ResearchDirector: [ Science ]
-    HeadOfSecurity: [ Security ]
-    Quartermaster: [ Cargo ]
-    HeadOfPersonnel: [ Service, Civilian ]
-  stationWide: [ Captain, HeadOfPersonnel, StationAi ]
-  # Who gets the Assign department control. Department heads never do.
-  assigners: [ Captain, HeadOfPersonnel, StationAi ]
+    ChiefEngineer: Engineering
+    ChiefMedicalOfficer: Medical
+    ResearchDirector: Science
+    HeadOfSecurity: Security
+    Quartermaster: Cargo
+  # The departments whose jobs a crew member may be moved to with the crew ledger. Command jobs and the
+  # jobs of the synthetics are never given this way.
+  assignable: [ Cargo, Engineering, Medical, Science, Security, Service ]
+  # Jobs that need standing points: every listed counter must be at or above its number.
+  # "exam: true" also asks for the command exam (the seven command jobs and the station AI).
   gates:
-  # Question Q1, answered by the owner on 2026-12-22: the thresholds stay 3 / 5 / 8 / 12.
-  # Command (owner decision D3: 5 / 8 / 12), each also needs the command exam (D8)
-  - { job: ChiefEngineer, department: Engineering, standing: 5, exam: true }
-  - { job: ChiefMedicalOfficer, department: Medical, standing: 5, exam: true }
-  - { job: ResearchDirector, department: Science, standing: 5, exam: true }
-  - { job: HeadOfSecurity, department: Security, standing: 5, exam: true }
-  - { job: Quartermaster, department: Cargo, standing: 5, exam: true }
-  - { job: HeadOfPersonnel, standing: 8, exam: true }
-  - { job: Captain, standing: 12, exam: true }
-  # Senior roles (D3: 3 in their own department); they keep their playtime requirements
-  - { job: Warden, department: Security, standing: 3 }
-  - { job: AtmosphericTechnician, department: Engineering, standing: 3 }
-  - { job: Chemist, department: Medical, standing: 3 }
-  - { job: SalvageSpecialist, department: Cargo, standing: 3 }
-  meritReasons: [ ExemplaryWork, AboveAndBeyond, Teamwork, LifeSaved ]
-  demeritReasons: [ Negligence, Insubordination, Misconduct, AbandonedPost ]
+  - job: Captain
+    exam: true
+    points: { Command: 200, Security: 100, Medical: 30, Science: 30, Engineering: 30, Cargo: 30 }
+  - job: HeadOfPersonnel
+    exam: true
+    points: { Command: 150, Security: 30, Medical: 30, Science: 30, Engineering: 30, Cargo: 30 }
+  - job: HeadOfSecurity
+    exam: true
+    points: { Security: 200 }
+  - job: ChiefMedicalOfficer
+    exam: true
+    points: { Medical: 200 }
+  - job: ResearchDirector
+    exam: true
+    points: { Science: 200 }
+  - job: ChiefEngineer
+    exam: true
+    points: { Engineering: 200 }
+  - job: Quartermaster
+    exam: true
+    points: { Cargo: 100 }
+  - job: StationAi
+    exam: true
+    points: { Command: 200, Silicon: 200, Security: 100 }
+  - job: Warden
+    points: { Security: 150 }
+  - job: AtmosphericTechnician
+    points: { Engineering: 100 }
+  - job: Chemist
+    points: { Medical: 110 }
+  - job: SalvageSpecialist
+    points: { Cargo: 30 }
   actionJobs: [ StationAi ]
   ignoredAntagRoles: [ MindRoleSubvertedSilicon ]
   auditDepartments: [ Cargo, Engineering, Medical, Science, Security, Service ]
