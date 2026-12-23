@@ -69,10 +69,19 @@ namespace Content.Server.Power.NodeGroups
         {
             Providers.Remove(provider);
 
-            if (TryGetApcBattery(provider.Owner, out var netBattery))
+            // GraveShift - drop the APC's battery by owner instead of looking it up again. When the APC is being
+            // deleted its battery component is already gone by the time this provider is removed, so the lookup
+            // failed, the battery stayed listed and its freed id went back into the solver's network. That threw
+            // in the power solver whenever the net outlived the APC, as it does while an explosion pauses node
+            // group updates.
+            var owner = provider.Owner;
+            for (var i = Apcs.Count - 1; i >= 0; i--)
             {
-                netBattery.NetworkBattery.LinkedNetworkDischarging = default;
-                Apcs.Remove(netBattery);
+                if (Apcs[i].Owner != owner)
+                    continue;
+
+                Apcs[i].NetworkBattery.LinkedNetworkDischarging = default;
+                Apcs.RemoveAt(i);
             }
 
             QueueNetworkReconnect();
