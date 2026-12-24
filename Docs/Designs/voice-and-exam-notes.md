@@ -66,6 +66,32 @@ Record all voice answers in Docs/upstream-sync-review.md + Docs/Designs/owner-de
 2 (owner, final): show the ear via the existing speaker line's fill animation: voice in LEFT ear -> fill animates toward the right; RIGHT ear -> fill animates toward the left; BOTH ears -> fills from the centre outward to both sides like a wave. (Existing level bars in VoiceSpeakerList / VoiceSpeakingOverlay; no separate label.)
 Clarified by owner: the animation goes on the little card shown in the BOTTOM RIGHT that indicates who is talking over radio (not the nearby-speaker display). Find which client control that is (VoiceSpeakerList / radio speaker card) when building step 2.
 
+## Owner's decisions on the other fork (2026-12-23)
+The owner's fork `SkellyVamps/space-station-14`, branch `claude/quirky-ritchie-a91d6f`, was read. Decided:
+1 Port its pieces onto Goob's voice chat (do not replace Goob's).
+2 Where it differs from the locked plan above, the locked plan wins.
+3 Also bring its wall and door acoustics.
+4 Also bring its handheld radio and intercom features (with step 2, radio).
+The build plan for step 1 is `voice-step1-plan.md`; its open choices are for the owner.
+
+## Owner's answers on the step 1 plan (2026-12-24)
+1 Walls block voice completely; closed doors and windows let some through, muffled and over a shorter distance (step 1b).
+2 In vacuum voice needs a radio (step 1b).
+3 Default key J; from Talk the first press goes to Shout, the second to Whisper, the third back to Talk.
+4 Someone on the speaker's channel who is also near hears them in person within the mode's distance (10 tiles at most),
+  over the radio otherwise, never both.
+The smaller choices in section 6 of `voice-step1-plan.md` follow its recommendations; say so if any should differ.
+
+## Rule for step 2: when a headset opens the channels menu (owner, 2026-12-24)
+Only the headset you are WEARING opens the menu, by pressing E with the mouse over it in its ear slot. Using a headset
+that is in your hand must swap it on, as with any clothing (example: a thief quickly puts on a stolen headset).
+Cause of the bug in the fork: `Content.Server/Voice/VoiceChannelsMenuSystem.cs` handles `UseInHandEvent` on every
+headset and marks it handled, so `ClothingSystem.OnUseInHand` (quick equip) never swaps it; its `OnActivate` also accepts
+a held headset. When porting: no `UseInHandEvent` handler; `OnActivate` only for the headset in the user's ear slot; E on
+a held headset swaps it on too. The fork's test `UsingYourHeadsetOpensTheMenu` expects the old behaviour: replace it
+with one that swaps a held headset with a worn one and checks that no menu opens. GraveShift itself does not have the
+bug, because the menu is not in it yet.
+
 # Department exams: owner's answers
 
 # Department exams (owner, 2026-12-22, to do AFTER the standing points build workflow whkys2cpu ends)
