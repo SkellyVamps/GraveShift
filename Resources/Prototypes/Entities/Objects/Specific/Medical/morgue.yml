@@ -6,6 +6,8 @@
   name: body bag
   description: A plastic bag designed for the storage and transportation of cadavers to stop body decomposition.
   components:
+  - type: VoiceContainerAcoustics # GraveShift - voice acoustics
+    penalty: 1
   - type: Item
     size: Small
     heldPrefix: bag

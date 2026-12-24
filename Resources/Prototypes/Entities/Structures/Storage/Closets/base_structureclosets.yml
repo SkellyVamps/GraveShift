@@ -7,6 +7,8 @@
   name: closet
   description: A standard-issue Nanotrasen storage unit.
   components:
+  - type: VoiceContainerAcoustics # GraveShift - voice acoustics
+    penalty: 1.5
   - type: Animateable
   - type: ResistLocker
   - type: Transform
@@ -127,6 +129,8 @@
   name: wall closet
   description: A standard-issue Nanotrasen storage unit, now on walls.
   components:
+  - type: VoiceContainerAcoustics # GraveShift - voice acoustics
+    penalty: 1.5
   - type: ResistLocker
   - type: Weldable
   - type: StaticPrice

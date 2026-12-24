@@ -11,6 +11,9 @@
     snap:
     - Window
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 2.5
+    muffle: 0.6
   - type: Anchorable
     flags:
     - Anchorable
@@ -214,6 +217,9 @@
     snap:
     - Window
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 1.5
+    muffle: 0.45
   - type: WallMount
     arc: 360 # interact despite grilles
   - type: Tag

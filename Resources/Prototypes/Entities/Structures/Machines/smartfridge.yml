@@ -6,6 +6,9 @@
   name: SmartFridge
   description: A refrigerated storage unit for keeping items cold and fresh.
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 2.5
+    muffle: 0.6
   - type: StationAiWhitelist
   - type: Vocalizer
     hideChat: true

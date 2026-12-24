@@ -11,29 +11,40 @@ using Content.Goobstation.Shared.VoiceChat;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.Atmos.Components;
+using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
+using Content.Shared.Atmos;
+using Content.Shared.Inventory;
+using Content.Shared.Radio;
+using Content.Shared.Radio.Components;
 using Robust.Server.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using ClientVoiceManager = Content.Goobstation.Client.VoiceChat.VoiceChatManager;
 using ServerVoiceSystem = Content.Goobstation.Server.VoiceChat.VoiceChatSystem;
 
 namespace Content.IntegrationTests.Tests._GraveShift.VoiceChat;
 
 /// <summary>
-/// Players standing at known distances on an empty map. Extra players are dummy sessions, whose messages the
+/// Players standing at known distances on an empty map filled with air, since voice does not carry in vacuum. Extra players are dummy sessions, whose messages the
 /// server drops, so anything that has to be received is received by the test client.
 /// </summary>
 public abstract class VoiceGameTest : GameTest
 {
     protected const string Human = "MobHuman";
+    protected const string Ghost = "MobObserver";
+    protected const string Headset = "ClothingHeadsetEngineering";
+    protected const string Channel = "Engineering";
 
     [SidedDependency(Side.Server)] protected ServerVoiceSystem Voice = default!;
     [SidedDependency(Side.Server)] protected IPlayerManager Players = default!;
     [SidedDependency(Side.Server)] protected SharedTransformSystem Transforms = default!;
     [SidedDependency(Side.Client)] protected ClientVoiceManager ClientVoice = default!;
+    [SidedDependency(Side.Server)] private AtmosphereSystem _atmosphere = default!;
+    [SidedDependency(Side.Server)] private InventorySystem _inventory = default!;
 
     private readonly List<MsgVoiceFrame> _frames = new();
     private Action<MsgVoiceFrame>? _onFrame;
@@ -48,6 +59,7 @@ public abstract class VoiceGameTest : GameTest
         await OverrideCVar(Side.Server, GoobCVars.VoiceLogEnabled, false);
 
         Map = (await Pair.CreateTestMap()).MapId;
+        await Server.WaitPost(() => SetAir(Map));
         _onFrame = frame => _frames.Add(frame);
         await Client.WaitPost(() => ClientVoice.FrameReceived += _onFrame);
     }
@@ -65,7 +77,26 @@ public abstract class VoiceGameTest : GameTest
     }
 
     /// <summary>
-    /// A body that stays healthy on an airless map for as long as a test needs it. Server thread.
+    /// Fills the map with breathable air, or with a fraction of it. Server thread.
+    /// </summary>
+    protected void SetAir(MapId map, float fraction = 1f)
+    {
+        var air = new GasMixture(Atmospherics.CellVolume) { Temperature = Atmospherics.T20C };
+        air.AdjustMoles(Gas.Oxygen, Atmospherics.OxygenMolesStandard * fraction);
+        air.AdjustMoles(Gas.Nitrogen, Atmospherics.NitrogenMolesStandard * fraction);
+        _atmosphere.SetMapAtmosphere(SEntMan.System<SharedMapSystem>().GetMap(map), false, air);
+    }
+
+    /// <summary>
+    /// Takes all the air off the map. Server thread.
+    /// </summary>
+    protected void SetVacuum(MapId map)
+    {
+        _atmosphere.SetMapAtmosphere(SEntMan.System<SharedMapSystem>().GetMap(map), true, GasMixture.SpaceGas);
+    }
+
+    /// <summary>
+    /// A body that stays healthy, air or no air, for as long as a test needs it. Server thread.
     /// </summary>
     protected EntityUid SpawnBody(string prototype, float x, float y = 0f, MapId? map = null)
     {
@@ -161,5 +192,41 @@ public abstract class VoiceGameTest : GameTest
         var frames = new List<MsgVoiceFrame>();
         await Client.WaitPost(() => frames = _frames.ToList());
         return frames;
+    }
+
+    protected async Task StartVoiceRadio()
+    {
+        // Any free port: other test servers may be running beside this one.
+        await OverrideCVar(Side.Server, GoobCVars.VoiceChatWebSocketBind, "127.0.0.1:0");
+        await OverrideCVar(Side.Server, GoobCVars.VoiceChatEnabled, true);
+    }
+
+    protected async Task WearHeadsets(EntityUid speaker, EntityUid listener)
+    {
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var body in new[] { speaker, listener })
+            {
+                var headset = SpawnBody(Headset, 0f);
+                // The map has no telecommunications server.
+                SEntMan.EnsureComponent<TelecomExemptComponent>(headset);
+                Assert.That(_inventory.TryEquip(body, headset, "ears", silent: true, force: true), Is.True);
+            }
+        });
+    }
+
+    /// <summary>
+    /// Selects the headset channel once the server has noticed the headset, which it does once a second.
+    /// </summary>
+    protected async Task Tune(EntityUid speaker)
+    {
+        await RunTicksSync(90);
+        await Server.WaitAssertion(() =>
+        {
+            var radio = SEntMan.GetComponent<VoiceRadioComponent>(speaker);
+            Assert.That(radio.Channels, Does.Contain((ProtoId<RadioChannelPrototype>) Channel));
+            radio.Active = Channel;
+        });
+        await RunTicksSync(5);
     }
 }

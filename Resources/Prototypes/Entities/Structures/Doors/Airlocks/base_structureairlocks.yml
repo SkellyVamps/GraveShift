@@ -11,6 +11,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 3
+    muffle: 0.7
   - type: Anchorable
     flags:
     - Anchorable
@@ -256,6 +259,9 @@
   id: AirlockGlass
   name: glass airlock
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 2
+    muffle: 0.55
   - type: MeleeSound
     soundGroups:
       Brute:

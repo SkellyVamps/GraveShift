@@ -5,6 +5,9 @@
   id: ReinforcedWindow
   name: reinforced window
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 3.5
+    muffle: 0.7
   - type: Sprite
     sprite: Structures/Windows/window-base-reinf.rsi
   - type: Icon
@@ -84,6 +87,9 @@
   id: WindowReinforcedDirectional
   name: directional reinforced window
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 2
+    muffle: 0.55
   - type: Sprite
     sprite: Structures/Windows/directional.rsi
     state: reinforced_window

@@ -69,6 +69,8 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private const float AirlockWeight = 0.8f;
     private const float WallWeight = 1f;
     private const float WindowWeight = 0.25f;
+    // GraveShift - the server's muffling runs from 0 to 1; ours adds up obstacle weights, where a door is 0.8
+    private const float AcousticMuffleWeight = 1.15f;
     private static readonly TimeSpan ObstructionInterval = TimeSpan.FromMilliseconds(100);
     private const float SelfActivityRelease = 0.3f;
 
@@ -424,6 +426,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         stream.Global = message.Global;
         stream.Range = message.Range > 0f ? message.Range : _range;
         stream.FallbackPosition = message.FallbackPosition; // GraveShift
+        stream.Acoustic = message.Acoustic; // GraveShift
         stream.AddFrame(message.Sequence, message.Flags, pcm, _timing.RealTime);
     }
 
@@ -439,7 +442,12 @@ public sealed partial class VoiceChatSystem : EntitySystem
         var gain = MathF.Min(volume, 1f);
         var boost = MathF.Max(volume, 1f);
 
-        stream.Muffle = 0f;
+        // GraveShift start: when the server judged walls and air, apply that and do not judge them again here
+        var acousticGain = stream.Acoustic?.GainFactor ?? 1f;
+        var acousticMuffle = (stream.Acoustic?.MuffleFactor ?? 0f) * AcousticMuffleWeight;
+        gain *= acousticGain;
+        stream.Muffle = acousticMuffle;
+        // GraveShift end
         if (stream.Global)
             return new VoicePlaybackParams(Vector2.Zero, gain, 0f, referenceDistance, maxDistance, boost, true, 1f);
 
@@ -465,10 +473,14 @@ public sealed partial class VoiceChatSystem : EntitySystem
         if (audioDistance > maxDistance)
             return new VoicePlaybackParams(coordinates.Position, 0f, 0f, referenceDistance, maxDistance, boost, false, 0f);
 
-        var obstruction = GetObstruction(stream, listener, delta, distance, source); // GraveShift: the source may be unknown
-        stream.Muffle = obstruction;
+        // GraveShift start
+        var obstruction = stream.Acoustic != null
+            ? 0f
+            : GetObstruction(stream, listener, delta, distance, source); // the source may be unknown
+        stream.Muffle = stream.Acoustic != null ? acousticMuffle : obstruction;
 
-        var audibility = GetAudibility(audioDistance, referenceDistance, maxDistance, obstruction);
+        var audibility = GetAudibility(audioDistance, referenceDistance, maxDistance, stream.Muffle) * acousticGain;
+        // GraveShift end
         var obstructedGain = gain * MathF.Exp(-obstruction * ObstructionGain);
         return new VoicePlaybackParams(coordinates.Position, obstructedGain, 0f, referenceDistance, maxDistance, boost, false, audibility);
     }

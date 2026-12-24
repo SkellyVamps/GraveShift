@@ -10,6 +10,8 @@
     snap:
     - Disposal
   components:
+  - type: VoiceContainerAcoustics # GraveShift - voice acoustics
+    penalty: 2
   - type: DisposalUnit
     container:
       occludes: true

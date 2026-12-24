@@ -1,10 +1,11 @@
 using System.Text;
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Robust.Shared.Network;
 
 namespace Content.Goobstation.Server.VoiceChat;
 
-public readonly record struct VoiceMixTarget(NetEntity Source, VoiceRoute Route, bool Global, float Range);
+public readonly record struct VoiceMixTarget(NetEntity Source, VoiceRoute Route, bool Global, float Range, VoiceAcoustic? Acoustic = null); // GraveShift - acoustics
 
 public sealed class VoiceRadioMixer(string channel, IServerNetManager net, Func<ushort> allocateStreamId)
 {
@@ -252,6 +253,7 @@ public sealed class VoiceRadioMixer(string channel, IServerNetManager net, Func<
                 Format = format,
                 Global = target.Global,
                 Range = target.Range,
+                Acoustic = target.Acoustic, // GraveShift
                 Payload = payload,
                 Contributors = contributors,
             }, recipients);

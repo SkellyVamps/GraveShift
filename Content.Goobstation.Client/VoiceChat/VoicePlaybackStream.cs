@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Robust.Client.Audio;
 using Robust.Shared.Audio.Sources;
@@ -71,6 +72,7 @@ public sealed class VoicePlaybackStream : IDisposable
     public bool Global;
     public float Range;
     public Vector2? FallbackPosition; // GraveShift
+    public VoiceAcoustic? Acoustic; // GraveShift
     public TimeSpan LastActivity;
     public VoiceLevels Levels;
     public float Activity;

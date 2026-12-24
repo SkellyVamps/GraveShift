@@ -11,15 +11,11 @@ using Content.Server.Administration.Managers;
 using Content.Shared.Administration;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Inventory;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.Radio;
-using Content.Shared.Radio.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 using ServerVoiceSystem = Content.Goobstation.Server.VoiceChat.VoiceChatSystem;
 
 namespace Content.IntegrationTests.Tests._GraveShift.VoiceChat;
@@ -30,11 +26,6 @@ namespace Content.IntegrationTests.Tests._GraveShift.VoiceChat;
 [TestOf(typeof(ServerVoiceSystem))]
 public sealed class VoiceTalkModeRoutingTest : VoiceGameTest
 {
-    private const string Ghost = "MobObserver";
-    private const string Headset = "ClothingHeadsetEngineering";
-    private const string Channel = "Engineering";
-
-    [SidedDependency(Side.Server)] private InventorySystem _inventory = default!;
     [SidedDependency(Side.Server)] private SharedHandsSystem _hands = default!;
     [SidedDependency(Side.Server)] private MobStateSystem _mobState = default!;
     [SidedDependency(Side.Server)] private SleepingSystem _sleeping = default!;
@@ -70,7 +61,12 @@ public sealed class VoiceTalkModeRoutingTest : VoiceGameTest
 
         // Nothing carries to another map.
         var other = MapId.Nullspace;
-        await Server.WaitPost(() => _maps.CreateMap(out other));
+        await Server.WaitPost(() =>
+        {
+            _maps.CreateMap(out other);
+            // With air there too, so that only the map itself is in the way.
+            SetAir(other);
+        });
         await Move(listenerBody, 1f, map: other);
         foreach (var mode in Enum.GetValues<VoiceTalkMode>())
         {
@@ -284,41 +280,5 @@ public sealed class VoiceTalkModeRoutingTest : VoiceGameTest
 
         Assert.That(frames, Is.Not.Empty, "Nothing came over the radio.");
         Assert.That(frames, Has.All.Matches<MsgVoiceFrame>(frame => frame.Route == VoiceRoute.Radio));
-    }
-
-    private async Task StartVoiceRadio()
-    {
-        // Any free port: other test servers may be running beside this one.
-        await OverrideCVar(Side.Server, GoobCVars.VoiceChatWebSocketBind, "127.0.0.1:0");
-        await OverrideCVar(Side.Server, GoobCVars.VoiceChatEnabled, true);
-    }
-
-    private async Task WearHeadsets(EntityUid speaker, EntityUid listener)
-    {
-        await Server.WaitAssertion(() =>
-        {
-            foreach (var body in new[] { speaker, listener })
-            {
-                var headset = SpawnBody(Headset, 0f);
-                // The map has no telecommunications server.
-                SEntMan.EnsureComponent<TelecomExemptComponent>(headset);
-                Assert.That(_inventory.TryEquip(body, headset, "ears", silent: true, force: true), Is.True);
-            }
-        });
-    }
-
-    /// <summary>
-    /// Selects the headset channel once the server has noticed the headset, which it does once a second.
-    /// </summary>
-    private async Task Tune(EntityUid speaker)
-    {
-        await RunTicksSync(90);
-        await Server.WaitAssertion(() =>
-        {
-            var radio = SEntMan.GetComponent<VoiceRadioComponent>(speaker);
-            Assert.That(radio.Channels, Does.Contain((ProtoId<RadioChannelPrototype>) Channel));
-            radio.Active = Channel;
-        });
-        await RunTicksSync(5);
     }
 }

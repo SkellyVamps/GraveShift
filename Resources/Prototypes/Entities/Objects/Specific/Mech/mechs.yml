@@ -6,6 +6,8 @@
   id: BaseMech
   save: false
   components:
+  - type: VoiceContainerAcoustics # GraveShift - voice acoustics
+    penalty: 0.5
   - type: MobMover
   - type: Mech
     baseState: base

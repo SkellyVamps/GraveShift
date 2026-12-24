@@ -6,6 +6,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 1.5
+    muffle: 0.45
   - type: Anchorable
     flags:
     - Anchorable

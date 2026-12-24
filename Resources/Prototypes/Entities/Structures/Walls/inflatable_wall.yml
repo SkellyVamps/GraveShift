@@ -50,6 +50,9 @@
   name: inflatable door
   description: An inflated membrane. Activate to deflate. Now with a door. Do not puncture.
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 2.5
+    muffle: 0.65
   - type: Clickable
   - type: InteractionOutline
   - type: Sprite

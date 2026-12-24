@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Goobstation.Common.CCVar;
+using Content.Goobstation.Server._GraveShift.VoiceChat.Acoustics; // GraveShift
 using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.Components;
 using Content.Goobstation.Shared.Loudspeaker.Components;
@@ -45,11 +46,13 @@ using Content.Shared.Ghost.Components;
 namespace Content.Goobstation.Server.VoiceChat;
 
 // GraveShift - one listener in GetAudience. Range is 0 where the frame carries none (headset radio, broadcast).
-public readonly record struct VoiceAudienceEntry(NetUserId Listener, VoiceRoute Route, float Range);
+// Acoustic is null when nothing was judged: headset radio, broadcast, or acoustics switched off.
+public readonly record struct VoiceAudienceEntry(NetUserId Listener, VoiceRoute Route, float Range, VoiceAcoustic? Acoustic = null);
 
 public sealed partial class VoiceChatSystem : EntitySystem
 {
     [Dependency] private VoiceChatManager _voice = default!;
+    [Dependency] private VoiceAudibilitySystem _acoustics = default!; // GraveShift
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IServerNetManager _net = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -78,6 +81,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private static readonly TimeSpan StateRefreshInterval = TimeSpan.FromMilliseconds(500);
     private const float ListenerMargin = 0.5f; // GraveShift - was 2, which sent whispers to clients well out of earshot
     private const float WhisperRange = 3f;
+    // GraveShift - when thin air would cut in-person voice below this share of its volume (under about 40 kPa with
+    // both people in the same air), someone on the channel gets the radio copy instead
+    private const float ClearPressure = 0.25f;
     private static readonly ProtoId<TagPrototype> MuzzleTag = "Muzzle";
 
     private readonly Dictionary<NetUserId, Speaker> _speakers = new();
@@ -185,6 +191,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
         var now = _timing.RealTime;
         _routes.Clear();
+        _acoustics.ResetPositions(); // GraveShift
         _sessions = null;
         _lobbyCollected = false;
 
@@ -338,6 +345,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
                 Global = group.Global,
                 Range = group.Range,
                 FallbackPosition = group.Position, // GraveShift
+                Acoustic = group.Acoustic, // GraveShift
                 Payload = payload,
             }, group.Channels);
         }
@@ -586,13 +594,14 @@ public sealed partial class VoiceChatSystem : EntitySystem
         var mode = VoiceTalkModes.Resolve(speaker.TalkMode, detected, HasActiveMegaphone(uid));
 
         _sessions = null;
+        _acoustics.ResetPositions();
         var route = BuildRoute(speakerSession, uid, speaker, GetDirectRange(mode));
 
         foreach (var group in route.Groups)
         {
             foreach (var channel in group.Channels)
             {
-                audience.Add(new VoiceAudienceEntry(channel.UserId, group.Route, group.Range));
+                audience.Add(new VoiceAudienceEntry(channel.UserId, group.Route, group.Range, group.Acoustic));
             }
         }
 
@@ -600,7 +609,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         {
             foreach (var (channel, target) in transmission.Targets)
             {
-                audience.Add(new VoiceAudienceEntry(channel.UserId, target.Route, target.Range));
+                audience.Add(new VoiceAudienceEntry(channel.UserId, target.Route, target.Range, target.Acoustic));
             }
         }
 
@@ -669,32 +678,43 @@ public sealed partial class VoiceChatSystem : EntitySystem
             var primary = GetListenerCoordinates(listener);
             MapCoordinates? secondary = _aiHeldQuery.HasComp(listener) ? _transform.GetMapCoordinates(listener) : null;
 
-            if (direct is { } emitter && CanHear(directOrigin, nearRange, 0f, primary, secondary, out var global)) // GraveShift
+            // GraveShift start - walls and air. Ghosts, and hearing yourself, go by distance alone. A station
+            // broadcast is heard clearly by all its recipients, so a muffled voice does not take its place.
+            var plain = ghostSpeaker || session == speakerSession || _ghostQuery.HasComp(listener);
+            var ear = new Ear(listener, primary, secondary, plain);
+            var broadcast = _broadcastRecipients.Contains(session);
+            VoiceAcoustic? acoustic;
+
+            if (direct is { } emitter &&
+                HearsInPerson(emitter, directOrigin, directRange, nearRange, ClearPressure, ear, out var global, out acoustic) &&
+                (!broadcast || IsClean(acoustic)))
             {
-                route.Add(GetNetEntity(emitter), directRoute, global, directRange, session.Channel, fallbackPosition);
+                route.Add(GetNetEntity(emitter), directRoute, global, directRange, session.Channel, fallbackPosition, acoustic);
             }
-            else if (TryHearRelay(_relays, primary, secondary, out var relay, out global))
+            else if (TryHearRelay(_relays, ear, out var relay, out global, out acoustic) && (!broadcast || IsClean(acoustic)))
             {
-                route.Add(GetNetEntity(relay.Emitter), relay.Route, global, relay.Range, session.Channel);
+                route.Add(GetNetEntity(relay.Emitter), relay.Route, global, relay.Range, session.Channel, acoustic: acoustic);
             }
-            else if (_broadcastRecipients.Contains(session))
+            else if (broadcast)
             {
                 route.Add(broadcastSource, VoiceRoute.Broadcast, true, 0f, session.Channel);
             }
-            // GraveShift - radio comes before the rest of a shout, so nobody gets both and no channel member gets neither
-            else if (AssignRadio(session, primary, secondary, route))
+            // Radio comes before the rest of a shout, so nobody gets both and no channel member gets neither
+            else if (AssignRadio(session, ear, route))
             {
             }
-            else if (direct is { } far && CanHear(directOrigin, directRange, ListenerMargin, primary, secondary, out global))
+            else if (direct is { } far &&
+                     HearsInPerson(far, directOrigin, directRange, directRange + ListenerMargin, 0f, ear, out global, out acoustic))
             {
-                route.Add(GetNetEntity(far), directRoute, global, directRange, session.Channel, fallbackPosition);
+                route.Add(GetNetEntity(far), directRoute, global, directRange, session.Channel, fallbackPosition, acoustic);
             }
+            // GraveShift end
         }
 
         return route;
     }
 
-    private bool AssignRadio(ICommonSession session, MapCoordinates primary, MapCoordinates? secondary, Route route)
+    private bool AssignRadio(ICommonSession session, Ear ear, Route route) // GraveShift
     {
         foreach (var transmission in route.Radio)
         {
@@ -707,9 +727,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
                 return true; // GraveShift
             }
 
-            if (TryHearRelay(transmission.Relays, primary, secondary, out var relay, out var global))
+            if (TryHearRelay(transmission.Relays, ear, out var relay, out var global, out var acoustic)) // GraveShift
             {
-                transmission.Targets[session.Channel] = new VoiceMixTarget(GetNetEntity(relay.Emitter), VoiceRoute.RadioSpeaker, global, relay.Range);
+                transmission.Targets[session.Channel] = new VoiceMixTarget(GetNetEntity(relay.Emitter), VoiceRoute.RadioSpeaker, global, relay.Range, acoustic);
                 return true; // GraveShift
             }
         }
@@ -789,6 +809,10 @@ public sealed partial class VoiceChatSystem : EntitySystem
                 continue;
 
             if (speakerXform.ParentUid != uid && !_interaction.InRangeUnobstructed(speaker, uid, range))
+                continue;
+
+            // GraveShift - a phone is not a radio: it picks nothing up through vacuum
+            if (_acoustics.Enabled && speakerXform.ParentUid != uid && (!_acoustics.HasAir(speaker) || !_acoustics.HasAir(uid)))
                 continue;
 
             route.Telephones.Add(entity);
@@ -909,20 +933,21 @@ public sealed partial class VoiceChatSystem : EntitySystem
         route.Radio.Add(transmission);
     }
 
-    private static bool TryHearRelay(List<Relay> relays, MapCoordinates primary, MapCoordinates? secondary, out Relay relay, out bool global)
+    private bool TryHearRelay(List<Relay> relays, Ear ear, out Relay relay, out bool global, out VoiceAcoustic? acoustic) // GraveShift
     {
         relay = default;
         global = false;
+        acoustic = null;
 
         var bestDistance = float.MaxValue;
         foreach (var candidate in relays)
         {
             // GraveShift - no margin: the client is silent past the range, and a silent loudspeaker or phone copy
             // must not take the place of the radio or a shout the listener could hear
-            if (!CanHear(candidate.Origin, candidate.Range, 0f, primary, secondary, out var candidateGlobal))
+            if (!HearsInPerson(candidate.Emitter, candidate.Origin, candidate.Range, candidate.Range, 0f, ear, out var candidateGlobal, out var candidateAcoustic))
                 continue;
 
-            var position = candidateGlobal && secondary is { } fallback ? fallback : primary;
+            var position = candidateGlobal && ear.Secondary is { } fallback ? fallback : ear.Primary;
             var distance = Vector2.DistanceSquared(candidate.Origin.Position, position.Position);
             if (distance >= bestDistance)
                 continue;
@@ -930,10 +955,81 @@ public sealed partial class VoiceChatSystem : EntitySystem
             bestDistance = distance;
             relay = candidate;
             global = candidateGlobal;
+            acoustic = candidateAcoustic;
         }
 
         return bestDistance < float.MaxValue;
     }
+
+    // GraveShift start - voice acoustics
+    /// <summary>
+    /// Whether a listener hears a voice source in person: in range of their eyes or, for the AI, its core, and with
+    /// nothing in the way that stops it.
+    /// </summary>
+    /// <param name="range">How far the voice carries in open air.</param>
+    /// <param name="limit">How far it has to reach to count here.</param>
+    /// <param name="minPressure">How well the air has to carry it, from 0 to 1.</param>
+    private bool HearsInPerson(
+        EntityUid source,
+        MapCoordinates origin,
+        float range,
+        float limit,
+        float minPressure,
+        Ear ear,
+        out bool global,
+        out VoiceAcoustic? acoustic)
+    {
+        acoustic = null;
+
+        if (!_acoustics.Enabled || ear.Plain)
+        {
+            if (_acoustics.Enabled)
+                acoustic = VoiceAcoustic.Clean;
+
+            return CanHear(origin, limit, 0f, ear.Primary, ear.Secondary, out global);
+        }
+
+        global = false;
+        if (CanHear(origin, limit, 0f, ear.Primary, null, out _) &&
+            _acoustics.TryGetAcoustic(source, GetEarEntity(ear.Listener), range, limit, out var heard, out var pressure) &&
+            pressure >= minPressure)
+        {
+            acoustic = heard;
+            return true;
+        }
+
+        global = true;
+        if (ear.Secondary is not { } secondary ||
+            !CanHear(origin, limit, 0f, secondary, null, out _) ||
+            !_acoustics.TryGetAcoustic(source, ear.Listener, range, limit, out heard, out pressure) ||
+            pressure < minPressure)
+        {
+            return false;
+        }
+
+        acoustic = heard;
+        return true;
+    }
+
+    private EntityUid GetEarEntity(EntityUid listener)
+    {
+        if (!_eyeQuery.TryComp(listener, out var eye) || eye.Target is not { } target || !Exists(target))
+            return listener;
+
+        // The AI's eye can hover inside a wall, where nothing is heard; it listens through the camera there instead.
+        if (_aiHeldQuery.HasComp(listener) && !_acoustics.IsOpenAir(target))
+            return FindCamera(target) ?? target;
+
+        return target;
+    }
+
+    private static bool IsClean(VoiceAcoustic? acoustic)
+    {
+        return acoustic is not { } value || value == VoiceAcoustic.Clean;
+    }
+
+    private readonly record struct Ear(EntityUid Listener, MapCoordinates Primary, MapCoordinates? Secondary, bool Plain);
+    // GraveShift end
 
     private static bool CanHear(MapCoordinates origin, float range, float margin, MapCoordinates primary, MapCoordinates? secondary, out bool global)
     {
@@ -1190,18 +1286,18 @@ public sealed partial class VoiceChatSystem : EntitySystem
         public bool Broadcasting;
 
         // GraveShift - position is the same for every listener of a source, so it does not split groups
-        public void Add(NetEntity source, VoiceRoute voiceRoute, bool global, float range, INetChannel channel, Vector2? position = null)
+        public void Add(NetEntity source, VoiceRoute voiceRoute, bool global, float range, INetChannel channel, Vector2? position = null, VoiceAcoustic? acoustic = null)
         {
             foreach (var group in Groups)
             {
-                if (group.Source == source && group.Route == voiceRoute && group.Global == global && group.Range.Equals(range))
+                if (group.Source == source && group.Route == voiceRoute && group.Global == global && group.Range.Equals(range) && group.Acoustic == acoustic)
                 {
                     group.Channels.Add(channel);
                     return;
                 }
             }
 
-            var created = new RouteGroup(source, voiceRoute, global, range) { Position = position }; // GraveShift
+            var created = new RouteGroup(source, voiceRoute, global, range) { Position = position, Acoustic = acoustic }; // GraveShift
             created.Channels.Add(channel);
             Groups.Add(created);
         }
@@ -1222,6 +1318,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         public readonly bool Global = global;
         public readonly float Range = range;
         public Vector2? Position; // GraveShift
+        public VoiceAcoustic? Acoustic; // GraveShift
         public readonly List<INetChannel> Channels = new();
     }
 

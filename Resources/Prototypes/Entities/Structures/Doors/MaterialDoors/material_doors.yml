@@ -7,6 +7,9 @@
   name: door
   description: A door, where will it lead?
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 2.5
+    muffle: 0.65
   - type: Anchorable
     flags:
     - Anchorable

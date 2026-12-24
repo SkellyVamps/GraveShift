@@ -6,6 +6,8 @@
   name: blast door
   description: Blast-retardant AND fire-retardant!
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    blocks: true
   - type: AccessReader
     containerAccessProvider: board
   - type: Sprite

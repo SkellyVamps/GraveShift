@@ -471,7 +471,7 @@ public sealed partial class GoobCVars
         CVarDef.Create("voice.enabled", false, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE, "Whether proximity voice chat is enabled.");
 
     public static readonly CVarDef<float> VoiceChatRange =
-        CVarDef.Create("voice.range", 10f, CVar.SERVER | CVar.REPLICATED, "Distance in tiles at which voice chat fades out completely.");
+        CVarDef.Create("voice.range", 10f, CVar.SERVER | CVar.REPLICATED, "Distance in tiles over open floor at which talking fades out completely. Closed doors and windows shorten it."); // GraveShift
 
     public static readonly CVarDef<string> VoiceChatWebSocketBind =
         CVarDef.Create("voice.ws_bind", "127.0.0.1:1213", CVar.SERVERONLY, "Address and port the voice chat WebSocket listens on. Expose it through the reverse proxy in front of the status port at /voice/ws.");
@@ -510,10 +510,10 @@ public sealed partial class GoobCVars
         CVarDef.Create("voice.dynamic_range", false, CVar.SERVERONLY | CVar.ARCHIVE, "Whether shouting carries further and whispering stays close, based on each speaker's own normal loudness. Only used while the player is on the normal talking mode."); // GraveShift - off by default, the player picks the mode
 
     public static readonly CVarDef<float> VoiceChatShoutRange =
-        CVarDef.Create("voice.shout_range", 16f, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE, "Distance in tiles that shouted voice carries."); // GraveShift - was 15, replicated for the range circle
+        CVarDef.Create("voice.shout_range", 16f, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE, "Distance in tiles over open floor that shouted voice carries."); // GraveShift - was 15, replicated for the range circle
 
     public static readonly CVarDef<float> VoiceChatWhisperRange =
-        CVarDef.Create("voice.whisper_range", 3f, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE, "Distance in tiles that whispered voice carries."); // GraveShift - replicated for the range circle
+        CVarDef.Create("voice.whisper_range", 3f, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE, "Distance in tiles over open floor that whispered voice carries."); // GraveShift - replicated for the range circle
 
     public static readonly CVarDef<float> VoiceChatShoutThreshold =
         CVarDef.Create("voice.shout_threshold", 14f, CVar.SERVERONLY | CVar.ARCHIVE, "How many dB above a speaker's normal loudness counts as shouting.");
@@ -539,6 +539,23 @@ public sealed partial class GoobCVars
     // GraveShift
     public static readonly CVarDef<bool> VoiceChatRangeCircle =
         CVarDef.Create("voice.range_circle", true, CVar.CLIENTONLY | CVar.ARCHIVE, "Show a circle around you for how far your voice carries, after you change talking mode and while whispering.");
+
+    // GraveShift start - voice acoustics
+    public static readonly CVarDef<bool> VoiceChatAcoustics =
+        CVarDef.Create("voice.acoustics", true, CVar.SERVERONLY | CVar.ARCHIVE, "Whether walls and vacuum stop voice heard in person and closed doors and windows muffle it. Radio is not affected. If off, voice goes by distance alone.");
+
+    public static readonly CVarDef<float> VoiceChatMinPressure =
+        CVarDef.Create("voice.min_pressure", 10f, CVar.SERVERONLY | CVar.ARCHIVE, "Air pressure in kPa below which voice does not carry at all. Used with voice.acoustics.");
+
+    public static readonly CVarDef<float> VoiceChatFullPressure =
+        CVarDef.Create("voice.full_pressure", 70f, CVar.SERVERONLY | CVar.ARCHIVE, "Air pressure in kPa from which voice is at full volume. Between voice.min_pressure and this it gets quieter.");
+
+    public static readonly CVarDef<float> VoiceChatDefaultBarrierPenalty =
+        CVarDef.Create("voice.default_barrier_penalty", -1f, CVar.SERVERONLY | CVar.ARCHIVE, "Extra distance in tiles to get through something air tight that has no voice setting of its own, such as a wall. Negative means voice does not get through.");
+
+    public static readonly CVarDef<float> VoiceChatDefaultBarrierMuffle =
+        CVarDef.Create("voice.default_barrier_muffle", 0.8f, CVar.SERVERONLY | CVar.ARCHIVE, "Muffling from 0 to 1 of such a structure, when voice.default_barrier_penalty lets voice through.");
+    // GraveShift end
 
     #endregion
 

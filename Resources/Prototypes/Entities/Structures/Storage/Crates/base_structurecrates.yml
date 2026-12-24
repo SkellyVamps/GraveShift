@@ -7,6 +7,8 @@
   name: crate
   description: A large container for items.
   components:
+  - type: VoiceContainerAcoustics # GraveShift - voice acoustics
+    penalty: 2
   - type: Animateable
   - type: Transform
     noRot: true

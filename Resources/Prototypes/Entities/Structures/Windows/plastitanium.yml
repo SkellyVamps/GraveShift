@@ -11,6 +11,9 @@
     snap:
     - Window
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 3.5
+    muffle: 0.7
   - type: RCDDeconstructable
     deconstructable: false
   - type: MeleeSound

@@ -103,6 +103,9 @@
   name: airtight energy gate
   suffix: Airtight
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 0.1 # not zero: the barrier, not the tile's own air, decides
+    muffle: 0
   - type: Airtight
   - type: RadiationBlocker
     resistance: 4

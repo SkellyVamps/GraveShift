@@ -125,6 +125,9 @@
     snap:
     - Wall
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 2.5
+    muffle: 0.6
   - type: CosmicCultExamine
     cultistText: cosmic-examine-text-forthecult
   - type: Sprite

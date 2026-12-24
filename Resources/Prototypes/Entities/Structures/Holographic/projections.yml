@@ -43,6 +43,9 @@
   name: holofan
   description: A barrier of hard light that blocks air, but nothing else.
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 0.1 # not zero: the barrier, not the tile's own air, decides
+    muffle: 0
   - type: Sprite
     sprite: Structures/Holo/holofan.rsi
     state: icon

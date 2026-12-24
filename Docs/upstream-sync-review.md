@@ -1665,3 +1665,32 @@ Judgement calls made during the build, for review:
 | Wording | Key entry "Voice Talking Mode (Talk, Shout, Whisper)"; tooltip "Your voice carries {range} tiles in person. Press {key} to change."; the voice chat news page rewritten for the key, label and circle |
 
 A live server with an old saved config can still hold `voice.shout_range` 15 or `voice.dynamic_range` true.
+
+## Voice step 1b, walls, doors and air (2026-12-24)
+
+The owner's answers: walls block voice completely; closed doors and windows let some through, muffled and over a
+shorter distance; in vacuum voice needs a radio. Critical and sleeping listeners hear as before. The outline is section
+5 of `Docs/Designs/voice-step1-plan.md`; the propagation code and values are ported from the owner's other fork (MIT).
+
+Judgement calls made during the build and review, for the owner to confirm or change:
+
+| Topic | Choice |
+|---|---|
+| Door and window values | As the other fork (airlock 3/0.7, glass airlock 2/0.55, high security 6/0.9, firelock 3/0.75, shutter 4/0.8, window 2.5/0.6, reinforced 3.5/0.7; extra tiles / muffling). Blast doors block. A whisper practically never passes a closed door or window |
+| Values the fork did not have | Windoor 1.5/0.45, inflatable door 2.5/0.65, plastitanium window 3.5/0.7, plastic flaps 1/0.35, smart fridge 2.5/0.6, flock door and window as airlock and window, xeno resin doors 3/0.7, diagonal cosmic window as a window, holofans, energy gate and tiny fans let sound pass |
+| Secret doors | Sound like walls, so they do not give themselves away. Inflatable walls, force walls, blob tiles and rock block too |
+| Pressure | Silent below 10 kPa, full from 70 kPa. The volume is the speaker's factor times the listener's, as in the fork: two people in a 40 kPa room hear each other at about a quarter volume |
+| Radio instead of faint voice | Someone on the speaker's channel gets the radio copy when thin air would leave under a quarter of the in-person volume (under about 40 kPa with both in the same air). Others still hear the faint voice |
+| Containers | Never block; they shorten the reach (body bag 1, closet 1.5, crate and disposal unit 2, cryo pod 2.5, mech 0.5 tiles), but someone about 1.5 tiles off still hears |
+| Vacuum and containers | Judged by the air around the outermost container, so a spacewalking mech pilot is silent in person |
+| Loudspeakers in vacuum | A radio or phone speaker you carry is heard anywhere; intercoms and others' devices in vacuum are silent. Phones and holopads pick nothing up through vacuum |
+| Radio microphones | Handheld radios and intercoms with the microphone on still pick up by their own listen rules, walls and vacuum ignored. To settle in step 2 |
+| Station broadcast | A recipient who would hear the speaker muffled or quieter gets the clear broadcast instead |
+| Around corners | Only over the floor of one grid. Between grids, or off grid, the voice goes in a straight line. On a station grid, a gap with no floor tile does not carry sound |
+| Station AI | Listens at its eye, or through the nearest camera when the eye is over a wall, closed door or airless tile |
+| Standing in flaps or a holofan | The air of a neighbouring tile counts, so the person is not silent |
+| Range circle and wording | The circle shows the open-floor distance and does not bend at walls; the label tooltip and news page say "over open floor" and describe walls, doors, containers and vacuum |
+
+Server settings added: `voice.acoustics` (on; off restores distance only), `voice.min_pressure`, `voice.full_pressure`,
+`voice.default_barrier_penalty`, `voice.default_barrier_muffle`. The voice frame message changed, so client and server
+must be updated together. Not yet heard by ear: the muffling strength, and the server cost with many speakers.
