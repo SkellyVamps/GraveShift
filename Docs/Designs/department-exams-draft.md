@@ -7,6 +7,9 @@ How to review: write next to a question to change or drop it, or just say the nu
 M12"). The **bold** answer is the right one; the game shuffles the order. Every question was written from the file named
 under it and then checked by a second reader, who tried to argue for the wrong answers.
 
+All questions were compared with the current game on 2026-12-24. Questions marked *(changed)* were outdated and have been
+rewritten; dropped ones keep their number so the others do not move. Se6 and M8 wait for the owner's answer.
+
 
 ## Security (Head of Security), 25 questions
 
@@ -346,14 +349,14 @@ under it and then checked by a second reader, who tried to argue for the wrong a
 
 <sub>`eng-tesla-field`, from Guidebook/Engineering/TeslaEngine.xml</sub>
 
-**E13. A particle accelerator is assembled, wired and closed up, but it will not function. Which step is easy to forget?**
+**E13. Which cable must run under a particle accelerator's power box to feed it?** *(changed)*
 
-- **Scanning the parts from its control computer**
-- Filling each of its parts with plasma gas
-- Running a high voltage cable under every part
-- Locking each emitter part with an engineering ID
+- **A medium voltage cable**
+- A high voltage cable
+- A low voltage cable
+- A cable terminal pointing at it
 
-<sub>`eng-pa-scan`, from Guidebook/Engineering/SingularityTeslaEngine.xml</sub>
+<sub>`eng-pa-scan`, from the game (particle accelerator power box)</sub>
 
 **E14. You need an SMES to start charging. How is power fed into it?**
 
@@ -382,12 +385,12 @@ under it and then checked by a second reader, who tried to argue for the wrong a
 
 <sub>`eng-sm-frezon`, from _Goobstation/Guidebook/Engineering/Supermatter.xml</sub>
 
-**E17. The supermatter has completely delaminated. What should happen with the station?**
+**E17. The supermatter has completely delaminated. What does the procedure say about the evacuation shuttle?** *(changed)*
 
-- **Delta Alert is set and the evacuation shuttle is called**
-- Yellow Alert is set and the shift carries on as normal
-- Green Alert stays up until Engineering has a full report
-- Blue Alert is set and the crew waits in the dormitories
+- **It is called**
+- It is held until Engineering has filed a report
+- It is recalled if it is already on its way
+- It is called only if Central Command orders it
 
 <sub>`eng-delam-alert`, from _Goobstation/Guidebook/SoP/Emergencies/SupermatterDelam.xml</sub>
 
@@ -583,14 +586,14 @@ under it and then checked by a second reader, who tried to argue for the wrong a
 
 <sub>`med-clone-release`, from _Goobstation/Guidebook/SoP/Jobs/Medical/DoctorInternSOP.xml</sub>
 
-**M13. What must the Chemist keep the Medical Fridge stocked to handle?**
+**M13. How is brain damage repaired?** *(changed)*
 
-- **Brute, burn, breathing, toxin and brain damage**
-- Only brute and burn damage
-- Radiation and disease, as doctors cover the rest
-- Whatever the Chemist expects to be asked for
+- **With surgery on the head**
+- With a dose of Mannitol
+- With a cryo pod filled with Cryoxadone
+- With a defibrillator
 
-<sub>`med-chemist-fridge`, from _Goobstation/Guidebook/SoP/Jobs/Medical/ChemistSOP.xml</sub>
+<sub>`med-chemist-fridge`, from the game (surgery list)</sub>
 
 **M14. When may a Chemist produce narcotics?**
 
@@ -719,7 +722,7 @@ under it and then checked by a second reader, who tried to argue for the wrong a
 <sub>`med-suit-injector-crit`, from _GraveShift/Guidebook/Medical/HardsuitInjector.xml</sub>
 
 
-## Science (Research Director), 27 questions
+## Science (Research Director), 24 questions
 
 **Sc1. On green alert the Research Director must see that research is being done. What must they also monitor?**
 
@@ -757,10 +760,10 @@ under it and then checked by a second reader, who tried to argue for the wrong a
 
 <sub>`sci-rd-cyborg-computer`, from _Goobstation/Guidebook/SoP/Jobs/Command/ResearchDirectorSOP.xml</sub>
 
-**Sc5. On an ordinary red alert, what more may the Research Director carry, and on whose permission?**
+**Sc5. On an ordinary red alert, what more may the Research Director carry, and on whose permission?** *(changed)*
 
-- **One Protolathe weapon, cleared by the Captain, Head of Security or Warden**
-- Any number of Protolathe weapons, with no permission needed from anyone
+- **One weapon made on Science's own lathes, cleared by the Captain, Head of Security or Warden**
+- Any number of Science weapons, with no permission needed from anyone
 - One armory rifle, cleared by the Head of Personnel or Quartermaster
 - One combat mech, cleared by any other head of staff aboard
 
@@ -793,32 +796,11 @@ under it and then checked by a second reader, who tried to argue for the wrong a
 
 <sub>`sci-ai-boards`, from _Goobstation/Guidebook/SoP/Jobs/Science/ScientistSOP.xml</sub>
 
-**Sc9. On blue alert, where may scientists take toxin bombs outside the department?**
+*Sc9. Dropped: the game has no toxin bomb. (`sci-toxin-bomb-blue`)*
 
-- **Only to the armory, or to Cargo for salvage work**
-- Only to Engineering, for clearing wrecked rooms
-- Anywhere, if they give a reason when asked
-- To the bridge, to be held by the Captain
+*Sc10. Dropped: crew can no longer build combat mechs. (`sci-combat-mech-green`)*
 
-<sub>`sci-toxin-bomb-blue`, from _Goobstation/Guidebook/SoP/Jobs/Science/ScientistSOP.xml</sub>
-
-**Sc10. On green alert, when may a combat mech be built?**
-
-- **Only with express permission from the Captain or Head of Security**
-- Whenever the Research Director orders it for the department
-- Once the technology is researched and materials are in stock
-- When any security officer asks for one over the radio
-
-<sub>`sci-combat-mech-green`, from _Goobstation/Guidebook/SoP/Jobs/Science/RoboticistSOP.xml</sub>
-
-**Sc11. A combat mech is finished during an ordinary blue alert. What happens next?**
-
-- **It is delivered to the armory for storage**
-- It stays in robotics until red alert is called
-- The roboticist pilots it to guard Science
-- It goes to Cargo to be lent to salvagers
-
-<sub>`sci-combat-mech-blue`, from _Goobstation/Guidebook/SoP/Jobs/Science/RoboticistSOP.xml</sub>
+*Sc11. Dropped: crew can no longer build combat mechs. (`sci-combat-mech-blue`)*
 
 **Sc12. What is needed before a crew member's MMI is put into a cyborg?**
 
@@ -829,14 +811,14 @@ under it and then checked by a second reader, who tried to argue for the wrong a
 
 <sub>`sci-mmi-consent`, from _Goobstation/Guidebook/SoP/Jobs/Science/RoboticistSOP.xml</sub>
 
-**Sc13. How much of a discipline's current tier must be researched to open the next tier?**
+**Sc13. What do you need before you can unlock a technology on the R&D console?** *(changed)*
 
-- **Three quarters of it**
-- Half of it
-- One third of it
-- Every last part of it
+- **The technologies linked before it in the tree, and enough research points**
+- Three quarters of the tier below it, and enough research points
+- Half of the tier below it, and enough research points
+- Every technology of the tier below it, in all of the disciplines
 
-<sub>`sci-tier-unlock`, from Guidebook/Science/Science.xml</sub>
+<sub>`sci-tier-unlock`, from the game (R&D console)</sub>
 
 **Sc14. How do you link an anomaly to an empty anomaly vessel?**
 
@@ -946,7 +928,7 @@ under it and then checked by a second reader, who tried to argue for the wrong a
 
 <sub>`sci-borg-retype`, from Guidebook/Science/Cyborgs.xml</sub>
 
-**Sc26. In xenobiology, how do you get a slime core from a dead slime?**
+**Sc26. In xenobiology, how do you get the slime extract from a dead slime?** *(changed)*
 
 - **Drag it onto a slime grinder and wait**
 - Cut it open on a surgery table with a scalpel
@@ -955,17 +937,17 @@ under it and then checked by a second reader, who tried to argue for the wrong a
 
 <sub>`sci-slime-grinder`, from _Goobstation/Guidebook/Science/Xenobiology.xml</sub>
 
-**Sc27. What does the xenobiology guide advise so that a slime you are keeping is less likely to latch onto you?**
+**Sc27. What makes a baby slime you are keeping leave you alone when it looks for something to latch onto?** *(changed)*
 
-- **Pet it to tame it**
-- Keep it underfed
-- Scan it with the slime scanner again and again
-- Inject a slime core with blood nearby
+- **Petting it until it is tamed**
+- Keeping it underfed
+- Scanning it with the slime scanner again and again
+- Injecting a slime core with blood nearby
 
-<sub>`sci-slime-taming`, from _Goobstation/Guidebook/Science/Xenobiology.xml</sub>
+<sub>`sci-slime-taming`, from the game (slime taming)</sub>
 
 
-## Cargo (Quartermaster), 27 questions
+## Cargo (Quartermaster), 26 questions
 
 **C1. An order has been placed and approved. How soon must Cargo have it delivered?**
 
@@ -985,14 +967,7 @@ under it and then checked by a second reader, who tried to argue for the wrong a
 
 <sub>`car-crisis-paperwork`, from _Goobstation/Guidebook/SoP/Jobs/Command/QuartermasterSOP.xml</sub>
 
-**C3. May the Quartermaster hack the autolathe, or have a Cargo Technician do it?**
-
-- **Yes, as long as nothing illegal is produced**
-- No, only Engineering may touch its wiring
-- Yes, and anything it can then make is fine
-- Only with the Head of Security present
-
-<sub>`car-autolathe`, from _Goobstation/Guidebook/SoP/Jobs/Command/QuartermasterSOP.xml</sub>
+*C3. Dropped: the autolathe has no wires to hack; only an emag unlocks more, all of it weapons, ammunition and explosives. (`car-autolathe`)*
 
 **C4. A doctor asks Cargo for insulated gloves. What may the Quartermaster do?**
 
@@ -1075,11 +1050,11 @@ under it and then checked by a second reader, who tried to argue for the wrong a
 
 <sub>`car-verify-request`, from _Goobstation/Guidebook/SoP/Jobs/Cargo/CargoTechSOP.xml</sub>
 
-**C13. What should happen to the paper order form while an order is in progress?**
+**C13. A department hands Cargo a requisition slip. What should happen to Cargo's copy?** *(changed)*
 
-- **Cargo keeps at least one copy until it is finished**
+- **Cargo keeps it until the order is finished**
 - It is faxed to Central Command and then shredded
-- It goes back to the requester as soon as it is approved
+- It goes back to the requester as soon as the order is approved
 - The Head of Personnel files the only copy in their office
 
 <sub>`car-order-form-copy`, from _Goobstation/Guidebook/SoP/Jobs/Cargo/CargoTechSOP.xml</sub>
@@ -1210,7 +1185,6 @@ under it and then checked by a second reader, who tried to argue for the wrong a
 
 <sub>`car-goal-goods`, from _GraveShift/Guidebook/Command/StationGoals.xml</sub>
 
-
 ## Where the guidebook is unclear or out of date
 
 Found while writing. None of these is asked in an exam. They are the writers' findings; not all were traced fully in code.
@@ -1278,3 +1252,16 @@ Found while writing. None of these is asked in an exam. They are the writers' fi
 - The SOPs say 'Ore Silo' while the prototype found is named 'material silo' (MachineMaterialSilo). The salvage question uses the SOP wording; a separately named Ore Silo may exist but none was found.
 - ShaftMinerSOP.xml rule 5 is missing a word ('not permitted to any of the Salvage Specialists locker equipment').
 - The 15-minute delivery, 7,500 speso and other SOP rules are policy only and have no code counterpart. Magnet timing (6 minutes), bounty count (6) and skip cooldown (15 minutes) match the code defaults.
+
+### Found in the comparison with the game (2026-12-24)
+
+- The Particle Accelerator page says it will not work unless you scan it; it now assembles itself and the button is a backup.
+- The Supermatter delamination page tells the crew to set Delta Alert; crew cannot select Delta, the game sets the alert itself.
+- The Chemist SOP asks for brain damage medicine and Mannitol's description promises it; only surgery repairs brain damage.
+- The Doctor SOP names internal bleeding; the game has no such patient condition that surgery treats.
+- The Research Director SOP names Protolathe weapons; Science weapons are now made on the science techfab.
+- The SOPs mention toxin bombs and building combat mechs; the game has neither for the crew.
+- The Science page says 75% of a tier opens the next; the R&D console now goes by the technologies linked in the tree.
+- The Quartermaster SOP allows hacking the autolathe; it has no wires.
+- The Cargo Technician SOP names order forms from the Requests Console; orders there are digital now.
+- The Green Alert page contradicts itself and the Searches page on who may approve a search, and how.
