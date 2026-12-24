@@ -6,6 +6,10 @@
   - type: Action
     useDelay: 300
     itemIconStyle: BigAction
-    icon: { sprite: Mobs/Species/Slime/parts.rsi, state: r_arm }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Mobs/Species/Slime/parts.rsi
+      state: r_arm
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SlimeRegrowLimbActionEvent

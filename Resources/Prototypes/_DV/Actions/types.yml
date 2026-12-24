@@ -9,9 +9,11 @@
   - type: Action
     itemIconStyle: BigAction
     priority: -20
-    icon:
-      sprite: Clothing/Ears/Headsets/base.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Clothing/Ears/Headsets/base.rsi
       state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:OpenStorageImplantEvent
 
@@ -24,7 +26,10 @@
   - type: Action
     itemIconStyle: BigAction
     priority: -10
-    icon: _DV/Interface/Actions/mouthStorageOpen.png
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - texture: _DV/Interface/Actions/mouthStorageOpen.png
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:OpenStorageImplantEvent
 
@@ -37,9 +42,11 @@
   - type: Action
     itemIconStyle: BigAction
     useDelay: 3
-    icon:
-      sprite: Structures/Furniture/Tables/generic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Structures/Furniture/Tables/generic.rsi
       state: full
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleCrawlingStateEvent
 
@@ -50,9 +57,11 @@
   components:
   - type: Action
     enabled: false
-    icon:
-      sprite: _DV/Objects/Specific/Species/chitinid.rsi
-      state: chitzite
     useDelay: 120
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/Objects/Specific/Species/chitinid.rsi
+      state: chitzite
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:CoughItemActionEvent

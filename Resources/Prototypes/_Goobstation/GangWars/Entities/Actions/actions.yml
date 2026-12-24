@@ -8,7 +8,11 @@
     raiseOnUser: true
     useDelay: 1
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Gangs/actions.rsi, state: toggle_overlay }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Gangs/actions.rsi
+      state: toggle_overlay
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:GangMemberToggleOverlayEvent
 
@@ -22,7 +26,11 @@
     raiseOnUser: true
     useDelay: 900 # 15 minutes
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Gangs/actions.rsi, state: set_base }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Gangs/actions.rsi
+      state: set_base
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:GangLeaderSummonLockerEvent
 
@@ -34,7 +42,11 @@
   - type: Action
     useDelay: 5
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Gangs/actions.rsi, state: invite }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Gangs/actions.rsi
+      state: invite
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 3.5
     interactOnMiss: false

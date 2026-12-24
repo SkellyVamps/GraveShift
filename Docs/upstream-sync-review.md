@@ -916,3 +916,26 @@ document-printer-final.md, owner-decisions.md). All were designed from behaviour
   (it deliberately sent a bad console command, which the test console host always reports as a failure); that check was
   removed from the test and all 47 feature tests pass on the rebuilt tree. Not play-tested in a running game: see
   Docs/claude-handoff.md for what to try.
+
+## Live play-test of the three GraveShift features (2026-12-24)
+
+One Release server (Box, sandbox) and four clients (two with a rendered window under a virtual display, two headless)
+were run in the cloud container and driven by keyboard and mouse. The server log had no errors in either session.
+
+- Station goal: `stationgoal send random` issued Rainy Day Fund; the station-wide announcement appeared for every
+  client; the stamped directive arrived at the Captain's fax; its text, stamp and live status strip (examine) were
+  correct; firing the event rule a second time did not replace the goal; `stationgoal send` by an admin does replace it.
+  Completion and the 15000-credit payout were not exercised live (covered by the integration tests only).
+- Document printer: window, categories, form list, ID tick box and Print worked; the printed SEC-02 form carried the
+  station name, shift number, date +1000 years and the printer's name and job; a fill-in blank, a tick box and a
+  signature button all worked without a pen.
+- Hardsuit injector: both action buttons were granted on equip; manual injection consumed the cartridge and started
+  the cooldown; the wearer could reload through the open compartment; the suit fired by itself on entering critical
+  condition; a second player opened the worn suit's compartment through the verb (the wearer was warned), loaded a
+  cartridge, and the suit fired it about ten seconds later.
+- Bug found and fixed: every action button whose icon was still written as `icon:` / `iconOn:` on the Action component
+  was blank (335 actions in 70 files: Goob's, the other forks' and our two injector actions). Official's action icon
+  refactor (#44681) moved the icon to the action entity's Sprite component and removed those fields; the YAML linter
+  does not report the leftover fields. All 335 were converted mechanically to Sprite layers mapped to
+  `enum.ActionVisuals.Icon` / `IconToggled`, the same form official uses; fifteen actions that carried a duplicate
+  plain Sprite ("for guidebook") had it folded into the new one. Verified in the client on the moth wing-dash action.

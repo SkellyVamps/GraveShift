@@ -8,9 +8,11 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wraith/Mobs/ghostbreath.ogg
     useDelay: 60
-    icon:
-      sprite: _Goobstation/Wraith/Mobs/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/Mobs/actions.rsi
       state: rally
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:RallyEvent
 
@@ -24,9 +26,11 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wraith/Mobs/ghostbreath.ogg
     useDelay: 30
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: skeleton
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 2
   - type: WorldTargetAction
@@ -47,9 +51,11 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Misc/Hastur/tentacle_hit.ogg
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/Mobs/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/Mobs/actions.rsi
       state: hook
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 15
   - type: EntityTargetAction
@@ -66,9 +72,11 @@
   components:
   - type: Action
     useDelay: 50
-    icon:
-      sprite: _Goobstation/Wraith/Mobs/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/Mobs/actions.rsi
       state: shuffle
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SpikerShuffleEvent
 
@@ -80,9 +88,11 @@
   - type: Action
     useDelay: 50
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/Mobs/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/Mobs/actions.rsi
       state: lash
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 2
   - type: EntityTargetAction
@@ -98,9 +108,11 @@
   components:
   - type: Action
     useDelay: 40
-    icon:
-      sprite: _Goobstation/Wraith/Mobs/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/Mobs/actions.rsi
       state: pounce
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:RushdownEvent
 
@@ -111,9 +123,11 @@
   components:
   - type: Action
     useDelay: 40
-    icon:
-      sprite: _Goobstation/Wraith/Mobs/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/Mobs/actions.rsi
       state: cloak
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:CloakEvent
 
@@ -129,9 +143,11 @@
       path: /Audio/_Goobstation/Heretic/eatfood.ogg #Why is this generic eating sound stored in the heretic folder?
     useDelay: 2
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/Mobs/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/Mobs/actions.rsi
       state: eatfilth
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     deselectOnMiss: true
   - type: EntityTargetAction
@@ -148,9 +164,11 @@
       path: /Audio/_Goobstation/Wraith/Attack/handcuffs.ogg
     useDelay: 5
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/Mobs/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/Mobs/actions.rsi
       state: ratbite
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     deselectOnMiss: true
   - type: EntityTargetAction
@@ -168,9 +186,11 @@
   - type: Action
     itemIconStyle: BigAction
     useDelay: 40
-    icon:
-      sprite: _Goobstation/Wraith/Mobs/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/Mobs/actions.rsi
       state: ratden
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 2
   - type: WorldTargetAction
@@ -183,9 +203,11 @@
   components:
   - type: Action
     useDelay: 40
-    icon:
-      sprite: _Goobstation/Wraith/Mobs/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/Mobs/actions.rsi
       state: ratrush
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:RushdownEvent
 
@@ -196,8 +218,10 @@
   description: Choose one of the three void creatures to spawn in.
   components:
   - type: Action
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: summon_creature
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ChooseVoidCreatureEvent

@@ -11,9 +11,11 @@
     useDelay: 60
     raiseOnUser: true
     itemIconStyle: BigAction
-    icon:
-      sprite: /Textures/_Goobstation/Actions/syndicateswap.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: /Textures/_Goobstation/Actions/syndicateswap.rsi
       state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
     range: 15
@@ -41,9 +43,11 @@
     useDelay: 20
     itemIconStyle: BigAction
     raiseOnUser: true
-    icon:
-      sprite: /Textures/_Goobstation/Actions/implants/nanitemend.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: /Textures/_Goobstation/Actions/implants/nanitemend.rsi
       state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction

@@ -11,9 +11,11 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: engage_hatch
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:HatchEvent {}
   - type: ConfirmableAction
@@ -29,9 +31,11 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: enthrall
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 0.5
     interactOnMiss: false
@@ -49,9 +53,11 @@
   - type: Action
     itemIconStyle: NoItem
     useDelay: 30
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: glare
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
     range: 10
@@ -69,11 +75,13 @@
   - type: Action
     itemIconStyle: NoItem
     useDelay: 30
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
-      state: veil
     checkCanInteract: false
     checkConsciousness: false
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+      state: veil
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VeilEvent { }
 
@@ -86,9 +94,11 @@
   - type: Action
     itemIconStyle: NoItem
     useDelay: 60
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: rehatch
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:RapidRehatchEvent { }
 
@@ -102,9 +112,11 @@
   - type: Action
     itemIconStyle: NoItem
     useDelay: 45
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: shadow_walk
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ShadowWalkEvent { }
 
@@ -117,9 +129,11 @@
   - type: Action
     itemIconStyle: NoItem
     useDelay: 50
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: icy_veins
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:IcyVeinsEvent { }
 
@@ -132,9 +146,11 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: destroy_engines
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:DestroyEnginesEvent { }
 
@@ -146,9 +162,11 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: collective_mind
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:CollectiveMindEvent { }
 
@@ -164,9 +182,11 @@
   - type: Action
     itemIconStyle: NoItem
     useDelay: 60
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: blindness_smoke
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:BlindnessSmokeEvent { }
 
@@ -179,9 +199,11 @@
   - type: Action
     itemIconStyle: NoItem
     useDelay: 60
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: null_charge
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:NullChargeEvent
 
@@ -195,9 +217,11 @@
   - type: Action
     itemIconStyle: NoItem
     useDelay: 30
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: sonic_screech
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SonicScreechEvent
 
@@ -210,9 +234,11 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: black_recuperation
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 1
     interactOnMiss: false
@@ -230,9 +256,11 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: emp_enthrall
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 1
     interactOnMiss: false
@@ -249,9 +277,11 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: nox_imperii
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:NoxImperiiEvent
 
@@ -265,9 +295,11 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: ascendance
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:AscendanceEvent
 
@@ -281,9 +313,11 @@
   - type: Action
     itemIconStyle: NoItem
     useDelay: 1
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: annihilate
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 12
     interactOnMiss: false
@@ -301,9 +335,11 @@
   - type: Action
     itemIconStyle: NoItem
     useDelay: 1
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: enthrall
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 12
     interactOnMiss: false
@@ -321,9 +357,11 @@
   - type: Action
     itemIconStyle: NoItem
     useDelay: 2
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: shadow_walk
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:TogglePlaneShiftEvent
 
@@ -338,9 +376,11 @@
   - type: Action
     itemIconStyle: NoItem
     useDelay: 30
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: lightning_storm
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:LightningStormEvent
 
@@ -353,8 +393,10 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: broadcast
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:AscendantBroadcastEvent

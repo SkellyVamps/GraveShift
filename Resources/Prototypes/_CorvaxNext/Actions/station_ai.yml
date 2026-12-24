@@ -11,9 +11,11 @@
     checkCanInteract: false
     priority: -9
     itemIconStyle: BigAction
-    icon:
-      sprite: Interface/Actions/actions_ai.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Interface/Actions/actions_ai.rsi
       state: ai_core
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ReturnMindIntoAiEvent
 
@@ -28,8 +30,10 @@
     checkCanInteract: false
     priority: -9
     itemIconStyle: BigAction
-    icon:
-      sprite: Interface/Actions/actions_ai.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Interface/Actions/actions_ai.rsi
       state: borg_control
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleRemoteDevicesScreenEvent

@@ -10,9 +10,11 @@
     raiseOnUser: true
     useDelay: 30
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: mime
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -45,9 +47,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundCollectionSpecifier
       collection: CluwneHorn
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: cluwne
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -81,9 +85,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundCollectionSpecifier
       collection: BikeHorn
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: clown
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -119,9 +125,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wizard/magic_missile.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: missile
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:MagicMissileEvent
   - type: SpeakOnAction
@@ -148,9 +156,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wizard/disable_tech.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: emp
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:DisableTechEvent
   - type: SpeakOnAction
@@ -179,9 +189,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wizard/smoke.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: smoke
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SmokeSpellEvent
   - type: Magic
@@ -204,9 +216,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wizard/repulse.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: repulse
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:RepulseEvent
   - type: SpeakOnAction
@@ -244,9 +258,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wizard/timeparadox2.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: time
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:StopTimeEvent
   - type: SpeakOnAction
@@ -273,9 +289,11 @@
     raiseOnUser: true
     useDelay: 10
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: corpse_explosion
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 15
     interactOnMiss: false
@@ -309,9 +327,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wizard/blind.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: blind
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
     range: 15
@@ -346,9 +366,11 @@
     allowGhostAction: true
     useDelay: 1
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: skeleton
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:BindSoulEvent
       sound: !type:SoundPathSpecifier
@@ -390,9 +412,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wizard/mutate.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: mutate
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:MutateSpellEvent
   - type: SpeakOnAction
@@ -416,9 +440,11 @@
     checkCanInteract: false
     useDelay: 30
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: tesla
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:TeslaBlastEvent
       sound: !type:SoundPathSpecifier
@@ -446,9 +472,11 @@
     raiseOnUser: true
     useDelay: 8
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: lightning
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
     range: 15
@@ -483,9 +511,11 @@
     itemIconStyle: BigAction
     sound:
       path: /Audio/Weapons/smash.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: toolbox
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
     interactOnMiss: false
@@ -523,9 +553,11 @@
     itemIconStyle: BigAction
     sound:
       path: /Audio/Magic/staff_healing.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: spellcard
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
     repeat: true
@@ -561,9 +593,11 @@
     raiseOnUser: true
     useDelay: 60
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: arcane_barrage
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ArcaneBarrageEvent
   - type: Magic
@@ -580,16 +614,15 @@
   name: Lesser Summon Guns
   description: Summon an unending stream of bolt action rifles.
   components:
-  - type: Sprite # For apprentices
-    sprite: _Goobstation/Wizard/actions.rsi
-    state: bolt_action
   - type: Action
     raiseOnUser: true
     useDelay: 60
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: bolt_action
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:LesserSummonGunsEvent
   - type: Magic
@@ -611,9 +644,11 @@
     checkCanInteract: false
     useDelay: 15
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: barn
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
     range: 15
@@ -664,18 +699,17 @@
   name: Scream For Me
   description: This wicked spell inflicts many severe wounds on your target, causing them to likely bleed to death unless they receive immediate medical attention.
   components:
-  - type: Sprite # For apprentices
-    sprite: _Goobstation/Wizard/actions.rsi
-    state: scream_for_me
   - type: Action
     raiseOnUser: true
     useDelay: 60
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wizard/exit_blood.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: scream_for_me
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -707,9 +741,11 @@
     raiseOnUser: true
     useDelay: 10
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: summons
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:InstantSummonsEvent
       summonSound:
@@ -735,9 +771,11 @@
     checkCanInteract: false
     useDelay: 60
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: teleport
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:WizardTeleportEvent
   - type: Magic
@@ -762,9 +800,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/Items/welder.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: the_traps
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:TrapsSpellEvent
   - type: SpeakOnAction
@@ -786,9 +826,6 @@
   name: Lesser Summon Bees
   description: This spell magically kicks a transdimensional beehive, instantly summoning a swarm of bees to your location.
   components:
-  - type: Sprite # For apprentices
-    sprite: _Goobstation/Wizard/actions.rsi
-    state: bee
   - type: Action
     raiseOnUser: true
     checkCanInteract: false
@@ -796,9 +833,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wizard/bee.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: bee
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SummonMobsEvent
       collisionMask:
@@ -843,9 +882,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wizard/monkey.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: monkey
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SummonSimiansEvent
       mobs: SummonSimiansMobTable
@@ -874,9 +915,11 @@
     checkCanInteract: false
     useDelay: 1
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: return_to_monkey
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:PolymorphSpellEvent
       protoId: WizardGorilla
@@ -902,9 +945,11 @@
     raiseOnUser: true
     useDelay: 15
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: exsanguinating_strike
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ExsanguinatingStrikeEvent
   - type: SpeakOnAction
@@ -931,9 +976,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wizard/bamf.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: chuuni
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ChuuniInvocationsEvent
   - type: SpeakOnAction
@@ -955,9 +1002,11 @@
     checkCanInteract: false
     useDelay: 25
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: swap
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
     interactOnMiss: false
@@ -989,9 +1038,11 @@
     checkCanInteract: false
     useDelay: 1
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: soultap
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SoulTapEvent
   - type: SpeakOnAction
@@ -1011,9 +1062,11 @@
     raiseOnUser: true
     useDelay: 1
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: thrown_lightning
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ThrownLightningEvent
       sound:
@@ -1034,9 +1087,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/Magic/blink.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: blink
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:BlinkSpellEvent
   - type: Magic
@@ -1060,9 +1115,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wizard/summon_magic.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: art_summon
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SummonMobsEvent
       factionIgnoreSummoner: true
@@ -1087,9 +1144,11 @@
     checkCanInteract: false
     useDelay: 10
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: tile
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 40
   - type: EntityTargetAction
@@ -1149,9 +1208,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundCollectionSpecifier
       collection: SuperFart
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: rathen
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:RathenEvent
   - type: SpeakOnAction
@@ -1170,16 +1231,15 @@
   name: Summon Supermatter
   description: Summons an active supermatter crystal. Imbues you with some supermatter, giving you resistance to its ashing and radiation immunity.
   components:
-  - type: Sprite # For apprentices
-    sprite: _Goobstation/Wizard/actions.rsi
-    state: summon_supermatter
   - type: Action
     raiseOnUser: true
     useDelay: 300
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: summon_supermatter
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SummonSupermatterEvent
   - type: SpeakOnAction

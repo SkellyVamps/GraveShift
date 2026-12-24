@@ -11,6 +11,10 @@
     checkCanInteract: false
     useDelay: 5
     itemIconStyle: BigAction
-    icon: { sprite: _Obelisk/Actions/hydrakin_cooldown.rsi, state: hydra_cooldown }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Obelisk/Actions/hydrakin_cooldown.rsi
+      state: hydra_cooldown
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:HydrakinCoolOffActionEvent

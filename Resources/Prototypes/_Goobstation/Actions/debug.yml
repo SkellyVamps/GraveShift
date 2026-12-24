@@ -6,7 +6,11 @@
   components:
   - type: Action
     useDelay: 1
-    icon: { sprite: Objects/Fun/bikehorn.rsi, state: icon }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Objects/Fun/bikehorn.rsi
+      state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ScreamActionEvent
   - type: InternalResourcesAction

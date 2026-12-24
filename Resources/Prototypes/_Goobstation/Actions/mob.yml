@@ -5,10 +5,12 @@
   description: Call nearby mice to your location.
   components:
   - type: Action
-    icon:
-      sprite: _Goobstation/Actions/call.rsi
-      state: icon
     useDelay: 15
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/call.rsi
+      state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:MobCallActionEvent
 
@@ -19,10 +21,12 @@
   description: Absorb a nearby mouse into your swarm.
   components:
   - type: Action
-    icon:
-      sprite: Mobs/Animals/Rodents/mouse.rsi
-      state: mouse-0
     useDelay: 2
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Mobs/Animals/Rodents/mouse.rsi
+      state: mouse-0
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 1.5
     interactOnMiss: false

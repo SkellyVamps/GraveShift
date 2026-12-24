@@ -7,12 +7,14 @@
   description: Uses hunger to multiply.
   components:
   - type: Action
-    icon:
-      sprite: Objects/Consumable/Food/ingredients.rsi
-      state: cheesewedge
     useDelay: 120
     sound: !type:SoundPathSpecifier
       path: /Audio/Effects/pop.ogg
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Objects/Consumable/Food/ingredients.rsi
+      state: cheesewedge
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EntityProductionActionEvent
 

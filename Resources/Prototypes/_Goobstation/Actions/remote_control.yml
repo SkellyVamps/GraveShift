@@ -6,8 +6,10 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: Mobs/Silicon/drone.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Mobs/Silicon/drone.rsi
       state: drone
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:RemoteControlReturnEvent

@@ -12,9 +12,11 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: evolution_menu
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:OpenEvolutionMenuEvent {}
   - type: ChangelingAction
@@ -32,9 +34,11 @@
   - type: Action
     useDelay: 5
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: absorb_dna
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -59,9 +63,11 @@
   - type: Action
     checkCanInteract: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: sting_extractdna
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -86,9 +92,11 @@
   - type: Action
     itemIconStyle: NoItem
     checkCanInteract: false
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: transform_cycle
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ChangelingTransformCycleEvent {}
   - type: ChangelingAction
@@ -106,9 +114,11 @@
     useDelay: 5
     itemIconStyle: NoItem
     checkCanInteract: true
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: transform
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ChangelingTransformEvent {}
   - type: ChangelingAction
@@ -128,12 +138,15 @@
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: stasis_enter
-    iconOn:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+      map: ["enum.ActionVisuals.Icon"]
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: stasis_exit
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
   - type: InstantAction
     event: !type:ChangelingStasisEvent {}
   - type: ChangelingAction
@@ -153,9 +166,11 @@
   - type: Action
     checkCanInteract: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: regrow
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ChangelingRegenerateEvent {}
   - type: ChangelingAction
@@ -174,9 +189,11 @@
   - type: Action
     useDelay: 2
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: armblade
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleArmbladeEvent {}
   - type: ChangelingAction
@@ -194,9 +211,11 @@
   - type: Action
     useDelay: 2
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: hammer
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleArmHammerEvent {}
   - type: ChangelingAction
@@ -214,9 +233,11 @@
   - type: Action
     useDelay: 2
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: claw
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleArmClawEvent {}
   - type: ChangelingAction
@@ -234,9 +255,11 @@
   - type: Action
     useDelay: 2
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: dartgun
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleDartGunEvent {}
   - type: ChangelingAction
@@ -254,9 +277,11 @@
   - type: Action
     useDelay: 1
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: bone_shard
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:CreateBoneShardEvent {}
   - type: ChangelingAction
@@ -274,9 +299,11 @@
   - type: Action
     useDelay: 2
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: chitinous_armor
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleChitinousArmorEvent {}
   - type: ChangelingAction
@@ -295,9 +322,11 @@
   - type: Action
     useDelay: 2
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: organic_shield
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleOrganicShieldEvent {}
   - type: ChangelingAction
@@ -317,9 +346,11 @@
     useDelay: 45
     itemIconStyle: NoItem
     checkCanInteract: false
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: shriek_dissonant
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ShriekDissonantEvent {}
   - type: ChangelingAction
@@ -341,9 +372,11 @@
     useDelay: 45
     itemIconStyle: NoItem
     checkCanInteract: false
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: shriek_resonant
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ShriekResonantEvent {}
   - type: ChangelingAction
@@ -365,9 +398,11 @@
     useDelay: 1
     itemIconStyle: NoItem
     checkCanInteract: false
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: strained_muscles
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleStrainedMusclesEvent {}
   - type: ChangelingAction
@@ -386,9 +421,11 @@
     useDelay: 1.5
     itemIconStyle: NoItem
     checkCanInteract: false
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: sting_blind
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -417,9 +454,11 @@
     useDelay: 1.5
     itemIconStyle: NoItem
     checkCanInteract: false
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: sting_cryo
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -448,9 +487,11 @@
     useDelay: 1.5
     itemIconStyle: NoItem
     checkCanInteract: false
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: sting_lethargic
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -479,9 +520,11 @@
     useDelay: 1.5
     itemIconStyle: NoItem
     checkCanInteract: false
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: sting_mute
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -510,9 +553,11 @@
     useDelay: 1.5
     itemIconStyle: NoItem
     checkCanInteract: false
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: sting_armblade
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -537,9 +582,11 @@
   - type: Action
     itemIconStyle: NoItem
     checkCanInteract: false
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: sting_transform
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -563,9 +610,11 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: lay_egg
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -590,9 +639,11 @@
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: anatomic_panacea
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ActionAnatomicPanaceaEvent {}
   - type: ChangelingAction
@@ -612,9 +663,11 @@
     useDelay: 1
     checkCanInteract: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: augmented_eyesight
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ActionAugmentedEyesightEvent {}
   - type: ChangelingAction
@@ -634,9 +687,11 @@
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: biodegrade
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ActionBiodegradeEvent {}
   - type: ChangelingAction
@@ -657,9 +712,11 @@
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: chameleon_skin
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ActionChameleonSkinEvent {}
   - type: ChangelingAction
@@ -679,9 +736,11 @@
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: darkness_adaption
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ActionDarknessAdaptionEvent {}
   - type: ChangelingAction
@@ -702,9 +761,11 @@
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: epinephrine_overdose
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ActionAdrenalineReservesEvent {}
   - type: ChangelingAction
@@ -726,9 +787,11 @@
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: fleshmend
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ActionFleshmendEvent {}
   - type: ChangelingAction
@@ -748,9 +811,11 @@
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: last_resort
+      map: ["enum.ActionVisuals.Icon"]
   - type: ConfirmableAction
     popup: changeling-lastresort-activate
   - type: InstantAction
@@ -774,9 +839,11 @@
     useDelay: 5
     checkCanInteract: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: lesser_form
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ActionLesserFormEvent {}
   - type: ChangelingAction
@@ -795,9 +862,11 @@
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: hivemind_access
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ActionHivemindAccessEvent {}
   - type: ChangelingAction
@@ -813,9 +882,11 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Changeling/changeling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Changeling/changeling_abilities.rsi
       state: absorb_biomatter
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction

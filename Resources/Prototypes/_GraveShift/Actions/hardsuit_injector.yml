@@ -8,10 +8,12 @@
   components:
   - type: Action
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Objects/Specific/Medical/cartridge.rsi
-      state: base
     useDelay: 1
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Objects/Specific/Medical/cartridge.rsi
+      state: base
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:HardsuitInjectorToggleActionEvent {}
 
@@ -22,9 +24,11 @@
   components:
   - type: Action
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Actions/modsuit.rsi
-      state: stim
     useDelay: 60 # overwritten from the suit's cooldown at MapInit
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/modsuit.rsi
+      state: stim
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:HardsuitInjectorInjectActionEvent {}

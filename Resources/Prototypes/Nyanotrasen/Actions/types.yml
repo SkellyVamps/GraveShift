@@ -8,7 +8,10 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: Nyanotrasen/Icons/verbiconfangs.png
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - texture: Nyanotrasen/Icons/verbiconfangs.png
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EatMouseActionEvent
 
@@ -20,7 +23,11 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: { sprite: Nyanotrasen/Objects/Specific/Species/felinid.rsi, state: icon }
     useDelay: 30
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Nyanotrasen/Objects/Specific/Species/felinid.rsi
+      state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:HairballActionEvent

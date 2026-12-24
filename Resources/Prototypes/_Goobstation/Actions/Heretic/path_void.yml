@@ -11,9 +11,11 @@
     checkCanInteract: false
     useDelay: 15
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: void_blast
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:HereticVoidBlastEvent
   - type: HereticAction
@@ -32,11 +34,13 @@
     checkCanInteract: false
     useDelay: 20
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
-      state: void_phase
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Heretic/voidblink.ogg
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
+      state: void_phase
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
     range: 16
@@ -59,9 +63,11 @@
     checkCanInteract: false
     useDelay: 30
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: voidball
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 3
   - type: EntityTargetAction
@@ -86,11 +92,13 @@
     useDelay: 30
     itemIconStyle: NoItem
     checkCanInteract: false
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
-      state: void_pull
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Heretic/voidblink.ogg
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
+      state: void_pull
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:HereticVoidPullEvent
   - type: HereticAction
@@ -109,9 +117,11 @@
     useDelay: 60
     itemIconStyle: NoItem
     checkCanInteract: false
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: void_rift
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:HereticVoidConduitEvent
   - type: HereticAction
