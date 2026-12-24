@@ -1738,3 +1738,6 @@ The owner decided the six rules listed in `Docs/guidebook-corrections.md`: impla
 Security; processing 10 minutes, 5 on blue or higher; brig cut to 10 minutes with the permanent brig possible above 20
 stacked; refusing a legal search is Failure to Comply at any level; scientists' grenades on red as on blue; the Research
 Director's harmful chemicals on red only for Security. No exam answer changed.
+
+The exam migration was also run on a scratch Postgres 16 database (2026-12-24): a pass stored before it stayed, as a
+command exam pass, and a second row for the same account and exam is refused.

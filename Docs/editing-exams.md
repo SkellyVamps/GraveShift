@@ -108,12 +108,18 @@ Then the YAML linter. It should end with `No errors found`. A mistake in a quest
 dotnet run --project Content.YAMLLinter --configuration Release --no-build
 ```
 
-Then the tests of the Service Record, which include the exams. They take a while (an hour or more), so raise
-the test time limit first:
+Then the test that reads every exam file. It takes a few minutes and names the file and question to fix:
+
+```
+dotnet test Content.IntegrationTests --configuration Release --no-build -- NUnit.ConsoleOut=0 NUnit.Where="test =~ MeritExamDataTest"
+```
+
+That is enough for changed questions, answers and numbers. If you changed which exam a job needs, run all exam tests
+instead. They take about half an hour or more, so raise the test time limit first:
 
 ```
 $env:GRAVESHIFT_TEST_TIME_LIMIT_MINUTES = '120'
-dotnet test Content.IntegrationTests --configuration Release --no-build -- NUnit.ConsoleOut=0 NUnit.Where="test =~ MeritExam"
+dotnet test Content.IntegrationTests --configuration Release --no-build -- NUnit.ConsoleOut=0 NUnit.Where="test =~ Merit"
 ```
 
 The linter does not check `questionsPerAttempt` and `passMark`; the tests do, and the server also writes a warning to
