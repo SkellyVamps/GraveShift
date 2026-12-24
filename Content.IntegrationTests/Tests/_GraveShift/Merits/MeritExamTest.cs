@@ -1293,6 +1293,7 @@ public sealed class MeritExamTest : MeritGameTest
     }
 
     [Test]
+    [PairConfig(nameof(PsOwnServer))]
     [Description("An attempt that is open when its questions are removed from the file is still shown and marked.")]
     public async Task RemovedQuestionsKeepTheOpenAttempt()
     {
@@ -1311,6 +1312,7 @@ public sealed class MeritExamTest : MeritGameTest
     }
 
     [Test]
+    [PairConfig(nameof(PsOwnServer))]
     [Description("With fewer questions than an attempt asks for, all are asked and the pass mark is held to their number.")]
     public async Task TooFewQuestions()
     {
@@ -1337,6 +1339,7 @@ public sealed class MeritExamTest : MeritGameTest
     }
 
     [Test]
+    [PairConfig(nameof(PsOwnServer))]
     [Description("A pass mark above the number of questions asked means all of them.")]
     public async Task PassMarkTooHigh()
     {
@@ -1360,6 +1363,7 @@ public sealed class MeritExamTest : MeritGameTest
     }
 
     [Test]
+    [PairConfig(nameof(PsOwnServer))]
     [Description("An exam without any question cannot be sat, and no job asks for it; the other exams are still asked for.")]
     public async Task ExamWithoutQuestions()
     {
@@ -1382,6 +1386,7 @@ public sealed class MeritExamTest : MeritGameTest
     }
 
     [Test]
+    [PairConfig(nameof(PsOwnServer))]
     [Description("A line left empty in an exam file costs that question only, never the whole exam.")]
     public async Task AnEmptyLineLosesOneQuestionOnly()
     {
@@ -1412,6 +1417,7 @@ public sealed class MeritExamTest : MeritGameTest
     }
 
     [Test]
+    [PairConfig(nameof(PsOwnServer))]
     [Description("The YAML linter's check reports a question that cannot be asked, naming it; the game leaves it out.")]
     public async Task BadQuestionsAreReported()
     {
@@ -1468,6 +1474,7 @@ public sealed class MeritExamTest : MeritGameTest
     }
 
     [Test]
+    [PairConfig(nameof(PsOwnServer))]
     [Description("Markup characters in a question or an answer are shown as written and do not break the window.")]
     public async Task MarkupInQuestionsIsPlainText()
     {

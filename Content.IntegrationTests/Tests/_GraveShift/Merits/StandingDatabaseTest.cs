@@ -19,11 +19,11 @@ namespace Content.IntegrationTests.Tests._GraveShift.Merits;
 [TestFixture]
 public sealed class StandingDatabaseTest : GameTest
 {
-    // Fresh and destructive: these tests count rows, and their rows must not reach other tests.
+    // Dirty: these tests count rows, and their rows must not reach other tests. A dirty pair has its
+    // service record emptied before it is used again (TestPair.ClearStanding).
     public override PoolSettings PoolSettings => new()
     {
-        Fresh = true,
-        Destructive = true,
+        Dirty = true,
         Connected = true,
     };
 

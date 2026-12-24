@@ -271,8 +271,10 @@ public sealed class MeritAuditTest : MeritGameTest
         MeritAuditStatusMessage status = null;
         await Server.WaitPost(() =>
         {
+            // An answer given earlier, by another test on this server even, is not the answer to this message.
+            var before = _audit.LastStatusForTest;
             Send(terminal, mob, message);
-            status = _audit.LastStatusForTest;
+            status = ReferenceEquals(before, _audit.LastStatusForTest) ? null : _audit.LastStatusForTest;
         });
         await RunTicksSync(2);
         return status;

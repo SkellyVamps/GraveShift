@@ -51,6 +51,14 @@ public sealed partial class MeritSystem
     /// </summary>
     public IReadOnlyList<(LogImpact Impact, string Text)> RecentLog => _recentLog;
 
+    /// <summary>
+    /// Test hook: empties <see cref="RecentLog"/>, which is not cleared with the round.
+    /// </summary>
+    public void ForgetLogForTest()
+    {
+        _recentLog.Clear();
+    }
+
     private void ClearWatch()
     {
         _alerted.Clear();

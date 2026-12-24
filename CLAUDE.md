@@ -43,7 +43,7 @@ dotnet test Content.IntegrationTests --configuration Release --no-build -- NUnit
 ```
 
 The test project stops a run after 20 minutes in total and every later test then fails in set-up with "Pool manager
-has not been initialized". The full suite takes longer than that (the merit tests alone take about 21 minutes), so set
+has not been initialized". The full suite takes longer than that (the GraveShift tests alone take about 7 minutes), so set
 the environment variable `GRAVESHIFT_TEST_TIME_LIMIT_MINUTES` (for example to `120`) before `dotnet test`:
 `$env:GRAVESHIFT_TEST_TIME_LIMIT_MINUTES = '120'` in PowerShell. The default stays at 20 by the owner's decision.
 

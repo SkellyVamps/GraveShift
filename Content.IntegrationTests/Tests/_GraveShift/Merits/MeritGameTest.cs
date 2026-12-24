@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Content.Client.UserInterface.Systems.Chat;
 using Content.Goobstation.Server._GraveShift.Merits;
 using Content.Goobstation.Shared._GraveShift.Merits;
 using Content.IntegrationTests.Fixtures;
@@ -23,6 +24,7 @@ using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared.Roles.Jobs;
+using Robust.Client.UserInterface;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Network;
@@ -37,10 +39,22 @@ namespace Content.IntegrationTests.Tests._GraveShift.Merits;
 /// </summary>
 public abstract class MeritGameTest : GameTest
 {
-    // Fresh: a returned pair keeps its database, and these tests count rows and qualifying accounts.
-    // Destructive: a fresh pair that went back to the pool would stay alive for the rest of the test run
-    // (memory), and its database with service record rows would reach other tests.
+    // The server is shared with other tests: making a new one takes far longer than most of these tests run.
+    // Dirty: the round is restarted and the service record emptied before the pair is used again
+    // (TestPair.ClearStanding), so every test starts with no points on record. DoSetup checks that.
     public override PoolSettings PoolSettings => new()
+    {
+        Dirty = true,
+        DummyTicker = false,
+        Connected = true,
+        Map = PoolManager.TestStation,
+    };
+
+    /// <summary>
+    /// For a test that changes prototypes, which no round restart puts back: a server of its own that is
+    /// thrown away afterwards. Use it with <see cref="PairConfigAttribute"/>.
+    /// </summary>
+    protected static PoolSettings PsOwnServer => new()
     {
         Fresh = true,
         Destructive = true,
@@ -50,14 +64,49 @@ public abstract class MeritGameTest : GameTest
         Map = PoolManager.TestStation,
     };
 
+    public override async Task DoSetup()
+    {
+        await base.DoSetup();
+
+        // The client keeps its chat lines across a reconnect, and tests look for lines in them.
+        await Client.WaitPost(() => Client.ResolveDependency<IUserInterfaceManager>()
+            .GetUIController<ChatUIController>()
+            .History
+            .Clear());
+
+        // A shared server must not carry anything over from the test before.
+        var rows = await Rows(PlayerUser);
+        var stored = await RunOnServer(() => Db.GetStandingAsync(PlayerUser));
+        var exams = await RunOnServer(() => Db.GetStandingExamsAsync(PlayerUser));
+        await Server.WaitAssertion(() =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(rows, Is.Empty, "The test starts with changes on record.");
+                Assert.That(stored.Values, Is.All.Zero, "The test starts with points on record.");
+                Assert.That(exams, Is.Empty, "The test starts with exams on record.");
+                Assert.That(Manager.IsLoaded(PlayerUser), Is.True, "The service record of the test client is not loaded.");
+                Assert.That(Manager.GetStanding(PlayerUser).Values, Is.All.Zero, "The test starts with points in memory.");
+            }
+        });
+    }
+
     /// <summary>
     /// A killed pair is only garbage, and the runtime is in no hurry to collect it: measured, the test host
-    /// grew by about 0.3 GB per test until the machine ran short. Collecting after each return keeps it flat.
+    /// grew by about 0.3 GB per killed pair until the machine ran short. Collecting then keeps it flat.
     /// </summary>
     public override async Task DoTeardown()
     {
+        if (_noticeListener != null)
+        {
+            await Server.WaitPost(() => Merits.NoticeSentForTest -= _noticeListener);
+            _noticeListener = null;
+        }
+
         await base.DoTeardown();
-        GC.Collect();
+
+        if (Pair?.Settings.MustNotBeReused == true)
+            GC.Collect();
     }
 
     protected const string Engineering = "Engineering";
@@ -112,6 +161,8 @@ public abstract class MeritGameTest : GameTest
     /// What the service record told players in chat, once <see cref="ListenForNotices"/> was called.
     /// </summary>
     protected readonly List<(ICommonSession Session, string Text)> Notices = new();
+
+    private Action<ICommonSession, string> _noticeListener;
 
     private int _crewMade;
 
@@ -418,7 +469,9 @@ public abstract class MeritGameTest : GameTest
     /// </summary>
     protected async Task ListenForNotices()
     {
-        await Server.WaitPost(() => Merits.NoticeSentForTest += (session, text) => Notices.Add((session, text)));
+        Assert.That(_noticeListener, Is.Null, "Already listening.");
+        _noticeListener = (session, text) => Notices.Add((session, text));
+        await Server.WaitPost(() => Merits.NoticeSentForTest += _noticeListener);
     }
 
     protected List<string> NoticesOf(ICommonSession session)

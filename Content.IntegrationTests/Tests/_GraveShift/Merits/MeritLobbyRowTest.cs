@@ -31,11 +31,10 @@ namespace Content.IntegrationTests.Tests._GraveShift.Merits;
 [TestOf(typeof(StandingLobbyChip))]
 public sealed class MeritLobbyRowTest : GameTest
 {
-    // Fresh and destructive: the test gives the player points, and a returned pair keeps its database.
+    // Dirty: the test gives the player points. A dirty pair has its service record emptied before it is
+    // used again (TestPair.ClearStanding).
     public override PoolSettings PoolSettings => new()
     {
-        Fresh = true,
-        Destructive = true,
         DummyTicker = false,
         Connected = true,
         InLobby = true,

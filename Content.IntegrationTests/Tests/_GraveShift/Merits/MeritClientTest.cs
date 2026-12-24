@@ -620,7 +620,9 @@ public sealed class MeritClientTest : MeritGameTest
 
         // Oldest first: an entry of an earlier round that an administrator voided since, a counter at the
         // maximum, two points from the head this round, and a move to another job.
-        var old = await Seed(PlayerUser, null, 3, Engineering, ageHours: 72, roundId: 7);
+        // The round is one this server never reaches: round numbers go on counting when tests share it.
+        var otherRound = Ticker.RoundId + 1000;
+        var old = await Seed(PlayerUser, null, 3, Engineering, ageHours: 72, roundId: otherRound);
         Assert.That(await RunOnServer(() => Merits.AdminToggleVoided(old.Id)), Is.True);
         await SetPoints(PlayerUser, Medical, 230);
         var (changed, answer, _) = await Change(chief.Mind, mind, Engineering, 2);
@@ -771,7 +773,7 @@ public sealed class MeritClientTest : MeritGameTest
                     Assert.That(voided.Modulate, Is.EqualTo(StandingUi.Dim));
                     Assert.That(voided.StateLabel.Visible, Is.True);
                     Assert.That(voided.StateLabel.Text, Is.EqualTo(_cLoc.GetString("merits-state-voided")));
-                    Assert.That(voided.RoundLabel.Text, Is.EqualTo(_cLoc.GetString("merits-history-round", ("round", 7))));
+                    Assert.That(voided.RoundLabel.Text, Is.EqualTo(_cLoc.GetString("merits-history-round", ("round", otherRound))));
                 }
             });
         }

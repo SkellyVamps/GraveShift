@@ -481,4 +481,13 @@ public sealed partial class MeritExamSystem : EntitySystem
     }
 
     #endregion
+
+    /// <summary>
+    /// Test hook: drops every open attempt, as a server restart does.
+    /// </summary>
+    public void ForgetAttemptsForTest()
+    {
+        _attempts.Clear();
+        _storing.Clear();
+    }
 }

@@ -1741,3 +1741,17 @@ Director's harmful chemicals on red only for Security. No exam answer changed.
 
 The exam migration was also run on a scratch Postgres 16 database (2026-12-24): a pass stored before it stayed, as a
 command exam pass, and a second row for the same account and exam is refused.
+
+## Service Record tests share servers (2026-12-24)
+
+Each Service Record test used to make a server and a client of its own, about a minute each. They now take a pair from
+the pool like other tests. The checks themselves are the same.
+
+- `TestPair.ClearStanding` (`Content.IntegrationTests/Pair/TestPair.GraveShift.cs`) empties the four standing tables,
+  the open exam attempts and the test copy of the admin log each time a pair is recycled, while no player is connected.
+  One marked line in `TestPair.Recycle.cs` calls it. The round restart already clears the rest.
+- `MeritGameTest` fails a test at once if its player starts with points, history or exams, and empties the client's
+  chat history first.
+- The seven tests that rewrite exam files keep a server of their own (`PsOwnServer`), because no round restart puts
+  prototypes back. A new test that changes prototypes needs the same.
+- A test must not assume a round number: it keeps counting on a shared server.

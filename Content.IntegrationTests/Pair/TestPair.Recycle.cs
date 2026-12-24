@@ -178,6 +178,7 @@ public sealed partial class TestPair
             await Server.WaitPost(gameTicker.RestartRound);
         }
 
+        await ClearStanding(); // GraveShift: the database outlives the round
         await RunTicksSync(1);
     }
 
