@@ -68,6 +68,20 @@ public sealed partial class CartridgeLoaderSystem
         return ret;
     }
 
+    // GraveShift: a PDA refuses a program without a word once its disk is full. A system that installs a
+    // program in code (the crew ledger of a rank holder) makes room for it first.
+    /// <summary>
+    /// Grows the disk of a cartridge loader to at least <paramref name="space"/> programs. It never shrinks.
+    /// </summary>
+    public void EnsureDiskSpace(Entity<CartridgeLoaderComponent> ent, int space)
+    {
+        if (ent.Comp.DiskSpace >= space)
+            return;
+
+        ent.Comp.DiskSpace = space;
+        Dirty(ent);
+    }
+
     private bool HasProgram(EntityUid uid, EntityUid program)
     {
         return GetAllPrograms(uid).Contains(program);

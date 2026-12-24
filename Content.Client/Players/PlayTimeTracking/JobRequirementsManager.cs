@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using Content.Goobstation.Shared._GraveShift.Merits; // GraveShift
 using Content.Shared.CCVar;
 using Content.Shared.Players;
 using Content.Shared.Players.JobWhitelist;
@@ -34,6 +35,8 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
     private ISawmill _sawmill = default!;
 
     public event Action? Updated;
+
+    public void NotifyUpdated() => Updated?.Invoke(); // GraveShift - lets the merits client refresh job lists
 
     public void Initialize()
     {
@@ -136,7 +139,8 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
     public bool IsAllowed(
         JobPrototype job,
         HumanoidCharacterProfile? profile,
-        [NotNullWhen(false)] out FormattedMessage? reason)
+        [NotNullWhen(false)] out FormattedMessage? reason,
+        bool meritGate = true) // GraveShift - the character editor shows a note instead of this lock
     {
         // Check the player's bans
         if (_jobBans.Contains(job.ID))
@@ -153,6 +157,16 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
         var reqs = _entManager.System<SharedRoleSystem>().GetRoleRequirements(job);
         if (!CheckRoleRequirements(reqs, profile, out reason))
             return false;
+
+        // GraveShift - merits gate
+        var meritLock = new MeritJobLockQueryEvent(job.ID);
+        if (meritGate)
+            _entManager.EventBus.RaiseEvent(EventSource.Local, ref meritLock);
+        if (meritLock.Reason != null)
+        {
+            reason = meritLock.Reason;
+            return false;
+        }
 
         return true;
     }

@@ -3,7 +3,9 @@ using Content.Goobstation.Client.Polls;
 using Content.Goobstation.Client.VoiceChat;
 using Content.Goobstation.Client.JoinQueue;
 using Content.Goobstation.Client.News;
+using Content.Goobstation.Client._GraveShift.Network; // GraveShift
 using Content.Goobstation.Common.ServerCurrency;
+using Robust.Shared.Configuration; // GraveShift
 using Robust.Shared.ContentPack;
 using Robust.Shared.Prototypes;
 
@@ -17,6 +19,7 @@ public sealed partial class EntryPoint : GameClient
     [Dependency] private PollManager _pollManager = default!;
     [Dependency] private ICommonCurrencyManager _currMan = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IConfigurationManager _cfg = default!; // GraveShift
 
     public override void Init()
     {
@@ -31,6 +34,8 @@ public sealed partial class EntryPoint : GameClient
     public override void PostInit()
     {
         base.PostInit();
+
+        ClientNetworkDefaults.Apply(_cfg); // GraveShift - client defaults for engine network settings
 
         _voiceManager.Initialize();
         _joinQueue.Initialize();

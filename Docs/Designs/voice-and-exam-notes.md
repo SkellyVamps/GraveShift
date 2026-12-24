@@ -1,0 +1,78 @@
+# Voice plan: owner's instructions and answers (working notes, 2026-12-22)
+
+# Voice for GraveShift: owner's instruction (2026-12-22), to start once the merit system is done
+Process: (1) read existing voice/radio/mask/implant code, extend Goob's, don't rebuild; (2) tell owner briefly what exists / missing / difficult;
+(3) ask clarifying questions, most important first, each with suggested answer, nothing the code answers; (4) wait, give short plan, code only after approval.
+New important thing later -> stop and ask. Do not change the merit system unless voice truly needs it, and ask first.
+"some of this may contradict what i said earlier so ask me which option to go with" (order skills-vs-voice, PDA tab, other-repo ranges+colours, websocket in client vs web page, one-per-ear vs left/right/both).
+Wants: talking modes whisper/talk/shout (range), a switch, on-screen sign. Radio: two channels at once, each to left/right/both, choose which to talk on.
+Disguiser: radio with antag channel includes one; toggled on = everything disguised nearby and over radio; same as implant; both share one setting+toggle;
+must change the actual sound; mods can still tell who spoke.
+Build order: talking modes -> radio -> disguiser; after each: build, tests, tell owner how to try in game and what was not tested, wait for OK.
+Survey workflow launched read-only: task w9la73nnz, run wf_a048e618-48c (returns brief + corrections). Merit build still running: whkys2cpu.
+
+## Survey done (run wf_a048e618-48c). Area reports + brief + corrections saved in this scratchpad as voice_*.md.
+## Owner answers 2026-12-22 (not yet in Docs/; record in Docs/upstream-sync-review.md + owner-decisions.md after merit build ends)
+1 Microphone: keep the web page for now (no engine change). All other controls move in game.
+2 Order: voice next (modes, radio, disguiser), Job-based skills afterwards.
+3 Mode switch: key only; one key cycles whisper/talk/shout; default talk; loudness detection off; megaphone still forces shout.
+4 Ranges/colours: other repo branch `quirky` (not feature/integrated-voice): 3/10/16 tiles; blue #3D7BE0, off-white #EDEDED, orange #F2994A.
+5 Sign: coloured label on chat bar always + range circle ~2.5 s after switching and always while whispering.
+6 Mode has no effect on radio.
+7 Two channels: owner will SEND A RECORDING of look and behaviour. Words: "Talk with your colleagues on two channels at once: a primary and a secondary one. Fine-tune the channels, the volume and the ear you hear each broadcast in." -> primary + secondary slot, each with channel, volume, ear.
+8 Ears: left/right/both per slot; default slot 1 left, slot 2 right.
+(Not asked yet, wait for recording: how to choose which slot to talk on; where settings live (PDA app vs popup); voice on Common on/off.)
+9 Antag radio = EVERY antagonist channel (not only Syndicate) -> need list of channels from code, confirm in plan.
+10 Implant = existing identity mask implant (20 TC) becomes the disguiser.
+11 Radio and implant identical; player picks a voice in game AND can type a fake name.
+12 Losing source: disguise stops, setting remembered and resumes; with both, losing one changes nothing.
+13 Mods: recordings get disguised mark + shown name (recording format change needed, flags byte full); log every toggle and voice choice; admins see real name beside fake in live speaker list.
+14 Disguiser covers typed chat too (fake name in text).
+15 Old masks (craftable, chrono, voice mask) keep unlocking effects; picker moves in game, shared.
+16 Built-in species voice (borg, xeno) WINS over a disguise (change from today: today selected effect overrides).
+
+A PDA program for headset channels (it is another server's UI: rebuild behaviour and arrangement only, own wording/art/names).
+Layout: two mirrored halves. Left = primary channel with its talk key shown as a badge; right = secondary channel with its talk key badge.
+Each half: chosen channel's icon + name + an X to clear it; a row of four ear buttons (left ear / both ears / right ear / muted; mirrored order on the right half);
+a scrollable channel list (department icon, name, a number at the row's right, "*" on Common rows; chosen row highlighted green);
+two vertical volume sliders in the centre, one per half. Clicking a row makes it that half's channel; clicking an ear button switches the ear; dragging a slider sets volume.
+The list shows SEVERAL numbered channels per department (security command/coordination/investigation/tactical 1-4, common 1-4, bridge, head of personnel, command 1-2).
+Talk keys in the recording: one key for primary, a key combination for secondary.
+=> answers earlier open questions: settings live in a PDA program; talk choice = one talk key per slot.
+
+## Owner answers after the recording (2026-12-22)
+17 Sub-channels: from the start; I propose the list (departments, how many each) in the plan for approval.
+18 Row number = how many people are tuned to that channel. The icon on each row is the department/job icon (as security sees on job icons), showing which group has access. (I misread a "star".)
+19 Talk keys: each slot gets a button in the program to quickly bind whatever key the player wants (click, press key).
+20 Common: "leave both channels unselected so people are not constantly hearing the chatter" -> both slots start EMPTY; nothing heard by voice until the player picks. (Assume Common voice is enabled; confirm in plan.)
+
+## Owner on sub-channels (2026-12-22, later): "for each department give them 2 general channels to use but also role specific ones, for example atmos has a dedicated channel, medical has one for chemist, sci has one for robtics, one for anomly, etc."
+Proposed (awaiting approval): Common 1-4; Command 1-2; Security 1-2 + Brig + Investigation; Engineering 1-2 + Atmospherics; Medical 1-2 + Chemistry + Paramedics;
+Science 1-2 + Robotics + Anomalies + Artifacts; Supply 1-2 + Salvage; Service 1-2 + Kitchen and Bar + Botany. Open: who may use role channels (whole department vs role only).
+Plan otherwise as presented; owner has NOT yet approved the plan or the antagonist list (Syndicate, Gang, Cosmic Cult, Xenoborg, Mothership; Freelance/Future left out pending owner).
+Owner: role channels open to the WHOLE department ("easy way to phone a sub-department"). Channel table not objected to. Still pending: explicit plan approval + antagonist list (Freelance/Future).
+Owner (2026-12-22): antagonist list = Syndicate, Gang, Cosmic Cult (CosmicRadio), Xenoborg, Mothership; Freelance and Future NOT now, but make adding a channel an easy data change.
+"the plan sounds perfect to me, if you have any other suggestions for it lets hear it before we lock it in." -> plan approved in substance; I offered 5 suggestions (speaker label, hear-myself test, disguise-on sign, eavesdropper count, remember ear/volume/keys not channels); await answer, then lock. Coding still waits for the merit build.
+
+## PLAN LOCKED (owner, 2026-12-22). Suggestions answered:
+1 Tuned-in count counts EVERYONE on the channel (eavesdroppers included).
+2 Slot/speaker label: do it only if there is a clean way that does not break the current voice display; otherwise skip and report.
+3 "Hear myself" disguiser test: yes.
+4 NO on-screen disguise sign. Instead a bindable quick action (action-bar toggle, keybindable) to switch the disguise on/off; its toggle state is the only indicator.
+5 Remember ear, volume, talk keys per player; channels not remembered, slots start empty each round.
+Also: sub-channels are voice only, typed radio unchanged; add automated who-hears-whom tests per step.
+Coding starts when merit build (whkys2cpu) ends and its review is done. Step order: talking modes -> radio -> disguiser; stop for owner OK after each.
+Record all voice answers in Docs/upstream-sync-review.md + Docs/Designs/owner-decisions.md once the merit build no longer edits docs.
+2 (owner, final): show the ear via the existing speaker line's fill animation: voice in LEFT ear -> fill animates toward the right; RIGHT ear -> fill animates toward the left; BOTH ears -> fills from the centre outward to both sides like a wave. (Existing level bars in VoiceSpeakerList / VoiceSpeakingOverlay; no separate label.)
+Clarified by owner: the animation goes on the little card shown in the BOTTOM RIGHT that indicates who is talking over radio (not the nearby-speaker display). Find which client control that is (VoiceSpeakerList / radio speaker card) when building step 2.
+
+# Department exams: owner's answers
+
+# Department exams (owner, 2026-12-22, to do AFTER the standing points build workflow whkys2cpu ends)
+Owner: "make the exams specific to the department they are working in to make sure they have full comprehension of their job."
+Answers:
+- Who: heads only. Warden, Atmos Tech, Chemist, Salvage need points only.
+- Captain, HoP, station AI: existing 25-question command exam only. A department head (HoS, CE, CMO, RD, QM) passes ONLY their own department's exam (not the command exam).
+- Questions: I write ~25 each for Security, Engineering, Medical, Science, Cargo from the repo guidebook/SOP; list them with answers for the owner to review BEFORE they go live.
+- Format unchanged: 10 drawn, 8 to pass, 30-min retry, offered once the player has the points for a job needing it, pass permanent. Not needed in open rounds (answer 17).
+Not yet recorded in Docs/upstream-sync-review.md or owner-decisions.md (build agents are editing docs); record after the build.

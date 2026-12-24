@@ -1,10 +1,21 @@
 # GraveShift: build a Linux server with the client bundled (Hybrid ACZ)
 # and publish it as a GitHub Release for the Pelican egg to install.
+# By default the release also carries the client zip and the server sends
+# players to download it from GitHub; choose "server" to have the game
+# server hand out its bundled client instead.
 
 name: GraveShift release
 
 on:
   workflow_dispatch:
+    inputs:
+      client_download:
+        description: "Where players download the client: github (release file) or server (the game server itself)"
+        type: choice
+        default: github
+        options:
+          - github
+          - server
 
 permissions:
   contents: write
@@ -37,6 +48,44 @@ jobs:
       - name: Package server with bundled client
         run: dotnet run --project Content.Packaging server --hybrid-acz --platform linux-x64
 
+      # With client_download = github the server tells the launcher to fetch the client zip from this
+      # release instead of serving it itself. The address, hash and version go into build.json inside the
+      # server zip, which the server reads at start, so each release carries its own matching values.
+      - name: Point the server at the GitHub client download
+        if: ${{ inputs.client_download == 'github' }}
+        env:
+          RELEASE_TAG: graveshift-${{ github.run_number }}
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, zipfile
+          client = "release/SS14.Client.zip"
+          server = "release/SS14.Server_linux-x64.zip"
+          h = hashlib.sha256()
+          with open(client, "rb") as f:
+              for chunk in iter(lambda: f.read(1 << 20), b""):
+                  h.update(chunk)
+          props = open("RobustToolbox/MSBuild/Robust.Engine.Version.props", encoding="utf-8").read()
+          engine = re.search(r"<Version>([^<]+)</Version>", props).group(1)
+          tag, repo = os.environ["RELEASE_TAG"], os.environ["REPO"]
+          info = {
+              "engine_version": engine,
+              "fork_id": "graveshift",
+              "version": tag,
+              "download": f"https://github.com/{repo}/releases/download/{tag}/SS14.Client.zip",
+              "hash": h.hexdigest().upper(),
+              "built_on_source_url": f"https://github.com/{repo}",
+              "built_on_commit_id": os.environ["COMMIT"],
+              "built_on_branch_name": os.environ["BRANCH"],
+          }
+          with zipfile.ZipFile(server, "a", compression=zipfile.ZIP_DEFLATED) as z:
+              assert "build.json" not in z.namelist(), "server zip already has a build.json"
+              z.writestr("build.json", json.dumps(info, indent=2))
+          print(json.dumps(info, indent=2))
+          PY
+
       - name: Show what was built
         run: ls -lh release/
 
@@ -46,5 +95,7 @@ jobs:
           tag_name: graveshift-${{ github.run_number }}
           name: GraveShift build ${{ github.run_number }}
           body: "Built from ${{ github.sha }} on ${{ github.ref_name }}."
-          files: release/SS14.Server_linux-x64.zip
+          files: |
+            release/SS14.Server_linux-x64.zip
+            release/SS14.Client.zip
           make_latest: true

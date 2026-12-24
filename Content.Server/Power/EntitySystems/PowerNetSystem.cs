@@ -119,7 +119,26 @@ namespace Content.Server.Power.EntitySystems
 
         private void BatteryShutdown(EntityUid uid, PowerNetworkBatteryComponent component, ref ComponentShutdown args)
         {
-            _powerState.Batteries.Free(component.NetworkBattery.Id);
+            // GraveShift - take the battery out of the networks it is linked to before its id is freed. Nothing
+            // else does when this component goes without its connectors leaving their nets (the component alone
+            // removed from a live device), and the solver throws on a freed id.
+            var battery = component.NetworkBattery;
+            if (_powerState.Networks.TryGet(battery.LinkedNetworkDischarging, out var discharging)
+                && discharging.BatterySupplies.Remove(battery.Id))
+            {
+                _powerState.GroupedNets = null;
+            }
+
+            if (_powerState.Networks.TryGet(battery.LinkedNetworkCharging, out var charging)
+                && charging.BatteryLoads.Remove(battery.Id))
+            {
+                _powerState.GroupedNets = null;
+            }
+
+            battery.LinkedNetworkDischarging = default;
+            battery.LinkedNetworkCharging = default;
+
+            _powerState.Batteries.Free(battery.Id);
         }
 
         private static void BatteryPaused(EntityUid uid, PowerNetworkBatteryComponent component, ref EntityPausedEvent args)
@@ -487,6 +506,16 @@ namespace Content.Server.Power.EntitySystems
 
             DoReconnectBasePowerNet(net, netNode);
 
+            // GraveShift - a battery that was shut down has had its id freed, and the solver throws on a freed id.
+            // ApcNet drops an APC's battery together with its provider and BatteryShutdown takes the id out of the
+            // network, so what is left here is the cache entry of a battery component that was taken off a live
+            // APC on its own. Drop it so this reconnect does not put the freed id back.
+            for (var i = net.Apcs.Count - 1; i >= 0; i--)
+            {
+                if (net.Apcs[i].LifeStage > ComponentLifeStage.Running)
+                    net.Apcs.RemoveAt(i);
+            }
+
             foreach (var netBattery in net.Apcs)
             {
                 netNode.BatterySupplies.Add(netBattery.NetworkBattery.Id);
@@ -505,16 +534,29 @@ namespace Content.Server.Power.EntitySystems
 
             DoReconnectBasePowerNet(net, netNode);
 
+            // GraveShift - both loops below skip a device whose battery component is gone or shut down, instead
+            // of throwing (which left the reconnect queue uncleared, so it threw again every tick) or listing a
+            // freed id.
             foreach (var charger in net.Chargers)
             {
-                var battery = _powerNetworkBatteryQuery.GetComponent(charger.Owner);
+                if (!_powerNetworkBatteryQuery.TryComp(charger.Owner, out var battery)
+                    || battery.LifeStage > ComponentLifeStage.Running)
+                {
+                    continue;
+                }
+
                 netNode.BatteryLoads.Add(battery.NetworkBattery.Id);
                 battery.NetworkBattery.LinkedNetworkCharging = netNode.Id;
             }
 
             foreach (var discharger in net.Dischargers)
             {
-                var battery = _powerNetworkBatteryQuery.GetComponent(discharger.Owner);
+                if (!_powerNetworkBatteryQuery.TryComp(discharger.Owner, out var battery)
+                    || battery.LifeStage > ComponentLifeStage.Running)
+                {
+                    continue;
+                }
+
                 netNode.BatterySupplies.Add(battery.NetworkBattery.Id);
                 battery.NetworkBattery.LinkedNetworkDischarging = netNode.Id;
             }

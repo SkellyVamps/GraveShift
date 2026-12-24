@@ -1,4 +1,4 @@
-# Handoff: where the GraveShift work stands (2026-12-22)
+# Handoff: where the GraveShift work stands (2026-12-23)
 
 This file lets a new Claude Code session (for example on the owner's own computer) continue the work. Read it together
 with `CLAUDE.md` (standing rules) and the documents it points to.
@@ -11,7 +11,11 @@ with `CLAUDE.md` (standing rules) and the documents it points to.
 | `Docs/upstream-sync-review.md` | Every judgement call and owner decision, month by month; the follow-up list; known flaky tests. |
 | `Docs/imperial-feature-inventory.md` | Behaviour descriptions (only) of the features that inspired follow-ups 17-22. |
 | `Docs/Designs/*-final.md` | Final designs of the hardsuit injector, station goal event and document printer. |
-| `Docs/Designs/owner-decisions.md` | The owner's answers for those three designs (binding). |
+| `Docs/Designs/standing-points-design.md`, `standing-points-behaviour.md` | Design and target behaviour of standing points ("Service Record"). |
+| `Docs/Designs/merits-demerits-final.md` | Superseded design of merits and demerits. |
+| `Docs/Designs/voice-and-exam-notes.md` | The owner's answers for the voice work and the department exams. |
+| `Docs/Designs/owner-decisions.md` | The owner's answers for those designs (binding). |
+| `Docs/pending-decisions.md` | Open owner questions and checks. |
 | `Docs/Mapping/hike-editing-guide.md` | How to edit maps for Goob-only jobs. |
 | `Docs/Branding/graveyard-shift-concepts.md` | Rebrand concepts ("The Grave Yard Shift", "Last Light" house style). |
 
@@ -39,18 +43,68 @@ Things only a person in the game can confirm (please play-test and report):
 - Document printer: the window, filling blanks, tick boxes and signatures on printed forms; the reviewer changed three
   rich-text tag handlers under `Content.Client/_Starlight/UserInterface/RichText/` by reading only.
 
+## Built, awaiting the owner's play-test: standing points ("Service Record", follow-up 20)
+
+The merits and demerits system was rebuilt as standing points. Code is still under
+`Content.Goobstation.{Shared,Server,Client}/_GraveShift/Merits/` (the class prefix `Merit` and the
+`graveshift.merits.` settings were kept). Eight department counters from 0 to 230, officers change them under
+per-round and 48-hour limits, points and the command exam gate the jobs, officers move people between jobs with the
+Crew Ledger, and a CentCom Auditor audits departments. The migrations `GraveShiftStanding` and
+`GraveShiftStandingDropMerits` exist for both database providers; old merit rows are dropped, not converted.
+
+- Design: `Docs/Designs/standing-points-design.md`; its "Owner answers" section (17 answers, the exam is kept) is
+  binding, as are all the answers of 2026-12-23 in `Docs/Designs/owner-decisions.md` (three sets: eight, five, then
+  four on S14-S17). Target behaviour:
+  `Docs/Designs/standing-points-behaviour.md`. `merits-demerits-final.md` is superseded.
+- Judgement calls made while building: `Docs/upstream-sync-review.md`, from "Standing points rebuild: judgement calls
+  made during the build" to the end of the file (the three sets of 2026-12-23 answers and their calls follow it).
+- Open questions: `Docs/pending-decisions.md`.
+- Not done: the Postgres proof of the new migrations, and any look at it in a running game.
+- Owner's follow-on: a separate exam for each department head (`Docs/Designs/voice-and-exam-notes.md`).
+
+## To do first on 2026-12-24
+
+1. **Build the two standing points answers the owner gave on the night of 2026-12-23** (`Docs/pending-decisions.md`;
+   all four answers are in `Docs/Designs/owner-decisions.md`, fourth set):
+   - **S18:** an undone or voided change still counts against its author's 48-hour limit for that person.
+   - **S19:** on an ID card console save with no job picked, the station record takes the card's title only when
+     that save changes the card's title, for every card.
+   - S8 (auditor numbers) and R1 (Passenger does not demote) were accepted as built.
+2. **Department exams** (`Docs/Designs/voice-and-exam-notes.md`): write the questions for Security, Engineering,
+   Medical, Science and Cargo from the guidebook; the owner reviews them before they go live.
+3. **Voice** after that. On 2026-12-23 the owner's other fork was read (`SkellyVamps/space-station-14`, branch
+   `claude/quirky-ritchie-a91d6f`) and the owner decided: port its pieces onto Goob's voice chat; where it differs
+   from the locked plan, the locked plan wins; also bring its wall and door acoustics and its handheld radio and
+   intercom features. Record these in `Docs/Designs/voice-and-exam-notes.md` before starting.
+
+The standing points work is committed and pushed (full checks green; both new migrations applied on an empty
+Postgres 17 database). It has not been tried in a running game.
+
 ## Next, in the order the owner chose
+
+**Later answer, recorded in `Docs/Designs/voice-and-exam-notes.md`:** voice comes next (talking modes, radio,
+disguiser) and job-based skills after it. That file holds the locked voice plan and overrides the order below.
 
 Design first (clean-room, from `Docs/imperial-feature-inventory.md` only), put the choices to the owner, then build:
 
-1. **Merits and demerits** (follow-up 20): role progression by points other players award or take away.
-2. **Job-based skills** (follow-up 18): skills by job affecting guns, machines, chemistry and piloting; learned from
+1. **Job-based skills** (follow-up 18): skills by job affecting guns, machines, chemistry and piloting; learned from
    the library or from a teacher.
-3. **Voice radio** (follow-up 17): two voice channels at once, per-ear routing, PDA calls, voice through holopads and
+2. **Voice radio** (follow-up 17): two voice channels at once, per-ear routing, PDA calls, voice through holopads and
    announcements. Settings live in a PDA app and open by pressing E on the equipped headset (no extra top tab). Builds
    on Goob's `VoiceRadioSystem`, `VoiceRadioMixer`, `VoiceBroadcastSystem` under `Content.Goobstation.*/VoiceChat`.
-4. **Integrated voice fork features** (follow-up 16, last): from `SkellyVamps/space-station-14`, branch
-   `feature/integrated-voice`.
+3. **Integrated voice fork features** (follow-up 16, last): from `SkellyVamps/space-station-14`, branch
+   `feature/integrated-voice`. The owner named the whisper, talk and shout ranges as the part they want, and on
+   2026-12-22 agreed that this repository of theirs may be read from GitHub (fetch it into a folder outside this
+   repo) and its code ported.
+
+The owner confirmed on 2026-12-22 that the order above stands (skills before the voice work), and restated what the
+voice work is for: move Goob's voice chat settings into a PDA tab, listen to two channels with one in each ear, and
+the whisper, talk and shout ranges.
+
+Added by the owner the same day for the voice work:
+- Bring over the colour coding their voice chat showed for whisper, talk and shout.
+- Build the voice connection (the websocket) into the game client, so no browser has to be opened and everything is
+  controlled in game. Check first how their other repo and Goob's voice chat each connect today.
 
 Then follow-ups 1-15 in `Docs/upstream-sync-review.md` (warnings as errors, predicted batteries, Nubody, vehicles,
 antag selection, weather, ...) and the rebrand (follow-up 8).
@@ -62,9 +116,12 @@ antag selection, weather, ...) and the rebrand (follow-up 8).
   `synchronizedevicelists` before the next save.
 - Hike: a proper office for the NT Representative and Blueshield (their lockers stand in the bridge aisle).
 
-## How the cloud session worked (useful habits)
+## How earlier sessions worked (history, not rules)
 
-- Gameplay choices were always put to the owner as short multiple-choice questions, with a recommendation.
-- Larger tasks were split between helper agents, and every change was checked by a second, independent agent before
-  the build and tests.
-- Map files were only changed mechanically (scripted, verified cell by cell or entity by entity), never by hand.
+The rules are in `CLAUDE.md`. These notes only describe what earlier sessions did:
+
+- Gameplay choices went to the owner as short multiple-choice questions, with a recommendation.
+- Large features were split between helper agents and reviewed by a second agent before the build and tests. Small
+  changes were not.
+- Map files were changed only by script, with the result checked cell by cell or entity by entity, and only after
+  the owner agreed to the change.

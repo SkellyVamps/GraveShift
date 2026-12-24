@@ -74,10 +74,14 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
             if (_tag.HasTag(args.Args.Target.Value, DNASolutionScannableTag))
             {
                 // Goobstation - DNA freshness: don't list solution DNA that was already found as touch DNA
-                foreach (var dna in _forensicsSystem.GetSolutionsDNA(args.Args.Target.Value))
+                foreach (var (dna, leftAt) in _forensicsSystem.GetSolutionsDNA(args.Args.Target.Value))
                 {
-                    if (!scanner.Comp.DNAs.Contains(dna))
-                        scanner.Comp.DNAs.Add(dna);
+                    // GraveShift - one line per DNA string, keeping the newest time
+                    var index = scanner.Comp.DNAs.FindIndex(x => x.Item1 == dna);
+                    if (index < 0)
+                        scanner.Comp.DNAs.Add((dna, leftAt));
+                    else if (scanner.Comp.DNAs[index].Item2 < leftAt)
+                        scanner.Comp.DNAs[index] = (dna, leftAt);
                 }
             }
 
@@ -176,6 +180,31 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
         UpdateUi(scanner);
     }
 
+    // GraveShift - one formatter for the scanner window and the printed report
+    /// <summary>
+    /// The line shown for one DNA entry: the DNA string followed by how long ago it was left.
+    /// </summary>
+    /// <param name="dna">The DNA string.</param>
+    /// <param name="leftAt">When the DNA was left. <see cref="TimeSpan.Zero"/> means the time is not known.</param>
+    /// <param name="now">The current game time.</param>
+    public static string FormatDnaLine(string dna, TimeSpan leftAt, TimeSpan now)
+    {
+        if (leftAt == TimeSpan.Zero)
+            return dna;
+
+        var timePassed = now - leftAt;
+        if (timePassed < TimeSpan.Zero)
+            timePassed = TimeSpan.Zero;
+
+        // Whole seconds or whole minutes since the DNA was left. TimeSpan.Seconds and TimeSpan.Minutes are only the
+        // clock components (0-59), so they started again from zero every hour.
+        if (timePassed < TimeSpan.FromMinutes(1))
+            return Robust.Shared.Localization.Loc.GetString("forensic-scanner-interface-message-below-minute", ("dna", dna), ("time-in-seconds", (int) timePassed.TotalSeconds));
+
+        return Robust.Shared.Localization.Loc.GetString("forensic-scanner-interface-message-over-minute", ("dna", dna), ("time-in-minutes", (int) timePassed.TotalMinutes));
+    }
+    // GraveShift end
+
     private void OpenUserInterface(EntityUid user, Entity<ForensicScannerComponent> scanner)
     {
         // GraveShift: only predict on the client. Asking the server to open a UI "predictively" raises a predictive event there, which is a debug assert (server crash in Debug builds).
@@ -227,15 +256,7 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
         // Goobstation Start - DNA freshness
         foreach (var (dna, freshnessTimestamp) in scanner.Comp.DNAs)
         {
-            var timePassed = _gameTiming.CurTime - freshnessTimestamp;
-            if (timePassed < TimeSpan.FromMinutes(1f))
-            {
-                text.AppendLine(Loc.GetString("forensic-scanner-interface-message-below-minute", ("dna", dna), ("time-in-seconds", timePassed.Seconds)));
-            }
-            else
-            {
-                text.AppendLine(Loc.GetString("forensic-scanner-interface-message-over-minute", ("dna", dna), ("time-in-minutes", timePassed.Minutes)));
-            }
+            text.AppendLine(FormatDnaLine(dna, freshnessTimestamp, _gameTiming.CurTime)); // GraveShift
         }
         // Goobstation End
         text.AppendLine();

@@ -917,6 +917,698 @@ document-printer-final.md, owner-decisions.md). All were designed from behaviour
   removed from the test and all 47 feature tests pass on the rebuilt tree. Not play-tested in a running game: see
   Docs/claude-handoff.md for what to try.
 
+## Forensics: DNA time stamps (2026-12-22)
+
+Owner request ("fix it") after a read-through of the forensics code found that Goob's "freshness" time on blood DNA
+never survived. Goob's own tree has the same fault.
+
+- `DnaData.Clone()` did not copy the spill time, and every solution split or transfer clones its reagent data, so blood
+  in puddles always carried time zero. The Bloodtrak then answered "Blood sample is too dry" once the server had been up
+  for eight minutes, and the forensic scanner showed the server's uptime as the age. `Clone()` now copies the time.
+- The scanner used the clock components of the age (`TimeSpan.Seconds` / `.Minutes`), so "minutes ago" started again
+  from zero every hour. It now shows whole seconds or whole minutes; one formatter serves the window and the printout.
+- Judgement call: DNA left by touch (eating and drinking, cigarettes, syringes, implanters, vomit, gibs, autosurgeons)
+  was stored with time zero, so it too showed the uptime. It is now stamped with the time it was left. Blood DNA whose
+  spill time is not known (blood that went from a body into a container without being spilled) is stamped when it
+  reaches a container or a wall; in a puddle it is listed without an age.
+- Judgement call: a forensics component keeps one entry per DNA string, with the newest time (melee hits already did
+  this). Without it, stamped entries would list the same DNA once per sip or per splash.
+- Not changed: Bloodtrak's cooldown (its code sets a delay length but never starts the delay), and blood spilled from a
+  container that was filled straight from a body still cannot be tracked (no spill time).
+- New test: `Content.IntegrationTests/Tests/_GraveShift/Forensics/DnaFreshnessTest.cs`.
+- Result: build 0 errors, YAML linter 0 errors, 6,631 integration tests (4 new), 0 failed, 4 skipped (unchanged set).
+  Not play-tested in a running game.
+
+## Merits and demerits: design and decisions (2026-12-22)
+
+Design in `Docs/Designs/merits-demerits-final.md`, made from a short behaviour description only (four code maps, three
+independent proposals, one synthesis, two critics, one revision: 26 review findings, 25 applied or answered). The
+owner's eight answers are in `Docs/Designs/owner-decisions.md`. Not built yet. Still open: the 15 player-visible
+defaults in section 9.1, and the short design pass for the department audit.
+
+## Merits and demerits: built (2026-12-22)
+
+Built from `Docs/Designs/merits-demerits-final.md`: the service record core, the command exam and the department
+audit. Not committed yet; not play-tested in a running game.
+
+Owner answers (2026-12-22, also in `Docs/Designs/owner-decisions.md`):
+
+- D1 hours: merits only. The seven command jobs drop their playtime requirements; every other job keeps them.
+- D2 job lock: on from day one. A gated job stays open to everyone while fewer than 3 players qualify.
+- D3 thresholds: command at 5 / 8 / 12 (department heads in their own department / Head of Personnel total / Captain
+  total), plus Warden, Atmospheric Technician, Chemist and Salvage Specialist at 3 in their own department.
+- D4 budgets: standard (heads 3 merits and 2 demerits per round; Captain and Head of Personnel 4 and 2; at most 3 of
+  each received per round; same giver to same player within 7 days: 2 merits, 1 demerit).
+- D5 minimum crew: 5 living crew; the round must be 10 minutes old.
+- D6 Station AI: yes, with a small budget (1 merit and 1 demerit per round).
+- D7 antagonist rounds: everything counts; nothing is struck.
+- D8 extras: both built, the command exam and the department audit.
+
+Judgement calls made while building and in review (each is also in section 11.2 of the design):
+
+- The department inspector's ID carries no Command access. The design's YAML listed it, against the design's own
+  wording ("ordinary department doors and nothing more"); with it a raffled ghost role could have used the
+  communications console (announcements, alert level, calling and recalling the evacuation shuttle) and the teleporter
+  console. The inspector therefore cannot enter the bridge. Whether they should is for the owner.
+- The command exam is an honour-system reading check. The answer key ships in the game's text files and the order of
+  the answers is sent to the client, so someone with a modified client can pass every time. This is what the design
+  specified; nothing was built against it. Making it resist a modified client would be a design change (key and answer
+  texts kept on the server). For the owner.
+- A hand-in of the exam is refused while the service record is switched off, and the open attempt is kept.
+- While a hand-in is being written to the database no new attempt is given out. Without this a modified client could
+  skip the 30-minute wait after a fail on a real database.
+- The offer of the inspector role is not withdrawn while a raffle for it is running, so a ghost who joins in the
+  offer's last seconds still gets the role if they win.
+- The number shown for an audit verdict ("Recorded for N crew", the round-end line) is the number of entries stored,
+  not the number of crew in the department; an account the database does not know gets no entry.
+- The exam has 25 questions, not 24 as the design's text said (its own question list always had 25).
+- Two of the feature's own earlier tests each gained one set-up line when the exam was added (`exam_required` false
+  in `MeritClientTest` and `MeritCommandTest`); their assertions are unchanged. No test outside the feature was
+  changed.
+
+Still open for the owner: the 28 player-visible defaults in section 9.1 of the design (15 for the core, 7 for the
+exam, 5 for the audit, 1 added in review), among them the two questions above (bridge access for the inspector, and
+whether the exam must resist a modified client).
+
+## Merits defaults, exam wording, DNA stamps, engine connect crash: owner answers (2026-12-22)
+
+Item numbers refer to `Docs/pending-decisions.md`.
+
+| Item | Answer |
+|---|---|
+| 1, default 2 (round-end listing) | Merits public, demerits private (as built) |
+| 1, default 5 (demerit life) | 30 days (as built) |
+| 1, default 6 (standing floor) | -3 (as built) |
+| 1, default 13 (round delay) | 10 minutes (as built) |
+| 1, default 18 (exam retry) | 30 minutes (as built) |
+| 1, default 20 (exam in the lobby) | **Change:** add a Service Record button to the lobby |
+| 1, default 23 (audit rate) | As built |
+| 1, default 27 (audit verdict) | **Change:** only the department head receives the merit or demerit |
+| 1, the other 20 defaults | Accepted as built |
+| 2, exam wording | Ship as written |
+| 3, DNA time stamps | Keep for all sources |
+| 4, committing | Play-test first on `test/overnight-recommended`; merge and push afterwards |
+| 6, engine connect crash | **Change:** ship the client setting workaround (`net.happy_eyeballs_delay`); no engine patch |
+
+To build: the lobby button, the head-only audit verdict, the client setting default.
+
+## Lobby button, head-only audit verdict, client connect setting: built (2026-12-22)
+
+The three changes the owner chose in the section above, built on `test/overnight-recommended`. Judgement calls:
+
+### Lobby Service Record button (merits default 20)
+
+- One marked element in `Content.Client/Lobby/UI/LobbyGui.xaml` (a Goob-restyled official file): a `CommandButton`
+  named `ServiceRecordButton` in the header row of the right-hand panel, before "Links", with `Command="merits"`.
+  No code-behind was added, so the button and the console command are the same code path
+  (`MeritsCommand` -> `MeritClientSystem.ToggleWindow`). The lobby menu's Achievements entry already works this way.
+- Placed in the header, not under "Observe": the Ready/Observe block is re-parented into the character editor while
+  that is open, and a third button there would change the editor's layout.
+- `Content.Client` cannot reference `Content.Goobstation.Client`, so the XAML carries the command name as text;
+  `MeritLobbyTest` asserts it equals `MeritsCommand.Name`.
+- Text: new keys `merits-lobby-button` ("Service Record") and `merits-lobby-button-tooltip`; `merits-lock-exam` (the
+  locked job's tooltip) and the guidebook page now name the button and keep the command.
+- Not checked in a running game: the look of the header row with five buttons at narrow window widths.
+
+### Audit verdict: the department's head only (merits default 27)
+
+- `MeritSystem.AuditReceivers` now returns only minds whose job the rules prototype's `heads` table names for the
+  audited department (the table that already decides who may record entries for whom), instead of every mind whose
+  primary department it is. Service therefore goes to the Head of Personnel. Nothing else in the write path
+  changed: still outside every budget, per-round cap and pair limit.
+- Edge cases, each decided for the simplest rule that holds up (full list in the design, 2.17.1 item 5, and in
+  `Docs/pending-decisions.md`): no head -> the verdict is announced, nothing is recorded, and the announcement,
+  the inspector's answer and the round-end line say so; a dead, departed or ghosted head still receives it; a head
+  who joined under 10 minutes before the verdict or was turned into a cyborg gets nothing (existing rules, kept);
+  two accounts that both held the head's job each get it; acting heads do not count; the Captain never receives
+  one (Command is not audited).
+- A department without a head can still be drawn for an audit. Not changed: it is the behaviour the owner was
+  shown; the alternative (only draw departments with a head) is noted in `Docs/pending-decisions.md`.
+- `MeritAuditRuleComponent.Heads` is new (how many heads the verdict was meant for), so that "no head" and "head
+  found but the entry could not be stored" are told apart.
+- Announcement text now says where the entry goes, so crew do not read a reprimand of the department as a demerit
+  for each of them. Four locale keys are new; `merits-audit-ok` and `merits-audit-roundend` changed from
+  "N crew" to wording about the head.
+- Tests: every `MeritAuditTest` case that asserted whole-department entries was rewritten for the new behaviour,
+  none was dropped. `CommendWritesOneRowPerAccount` became `CommendWritesRowForHeadOnly`. New:
+  `NoHeadRecordsNothing` (both verdicts), `DeadOrGoneHeadStillReceives`, `ServiceVerdictGoesToHeadOfPersonnel`,
+  `EveryAuditedDepartmentHasOneHeadJob`. Tests that only needed "someone in the department who would get an entry"
+  now use a Chief Engineer where they used an engineer, so their "nothing was recorded" assertions still mean
+  something.
+- Design updated: 2.17, 2.17.1, 2.17.4, 2.17.8, 2.17.9, 5.10, 9.1 items 20 and 27, 11.2 items 17 and 18.
+
+### Client connect setting: `net.happy_eyeballs_delay` default 5 seconds (engine connect crash)
+
+- Engine CVar `CVars.NetHappyEyeballsDelay` = `net.happy_eyeballs_delay`, float, **seconds**, `CLIENTONLY`, engine
+  default `0.025`. Read in `RobustToolbox/Robust.Shared/Network/NetManager.ClientConnect.cs` (`CCHappyEyeballs`) and
+  `HappyEyeballsHttp.ParallelTask`; the engine was not modified.
+- How it is used: the first address (IPv6 when the host name has one) is tried at once. The second (IPv4) is
+  started when the delay runs out with the first attempt still undecided, or as soon as the first attempt fails. In
+  both cases `ParallelTask` continues after `ConfigureAwait(false)` and calls `AttemptConnection` on a thread-pool
+  thread, where `_netPeers.Add` races the main thread's `foreach` in `ProcessPackets`.
+- So a larger delay does not remove the race. It removes the *occasion* for it for every player whose first
+  address answers within the delay: no second attempt, no off-thread `Add`. Players whose first address is dead or
+  slow are as exposed as before (one off-thread `Add` per connect).
+- Chosen value: **5 seconds**. One resend of the first attempt's opening packet happens at 3 seconds
+  (`net.handshake_interval`), so 5 lets a single lost packet be repeated and answered; the first attempt gives up
+  by itself after 15 seconds (`net.handshake_attempts` 5), so IPv4 still starts well before that. Cost: a player
+  with a dead IPv6 route waits 5 seconds per connect before IPv4 is tried (was 25 ms).
+- Implemented as the codebase already overrides engine defaults (`Content.Shared/Entry/EntryPoint.cs` uses
+  `IConfigurationManager.OverrideDefault` for the fake-lag CVars): new
+  `Content.Goobstation.Client/_GraveShift/Network/ClientNetworkDefaults.cs`, called from
+  `Content.Goobstation.Client/Entry/EntryPoint.cs` `PostInit` (three marked lines). `OverrideDefault` changes only
+  the default, so a player's config file, `--cvar` or console value wins.
+- Test: `ClientNetworkDefaultsTest.ClientDefaultIsRaised`.
+- **The engine bug itself remains** and is not reported upstream yet; the report text is in
+  `Docs/pending-decisions.md`, section 6.1. When an engine update fixes it, remove `ClientNetworkDefaults` (the test
+  pins the engine's default at 0.025 so that an engine-side change is noticed).
+- The simulation driver's own workaround (connecting to `127.0.0.1`) is separate and was not touched.
+
+### Test for the `ESForcedFacingSystem` round-restart fix
+
+- New `Content.IntegrationTests/Tests/_GraveShift/ForcedFacing/ForcedFacingDeletionTest.cs`. The fault was a Debug
+  assert ("add a component to a terminating entity"); the required checks run in Release, where there is no such
+  assert and the faulty add passes silently. The test therefore does not wait for an exception: it listens on
+  `IEntityManager.ComponentAdded` and fails if any component is added to an entity that is already terminating
+  while a mob in combat mode with a forced-facing component is deleted (directly and through the delete queue).
+- Checked that the test means something: with the guard taken out for one build, all three cases failed in Release
+  ("NoRotateOnMoveComponent on Urist McHands ... while it was being deleted"); the guard was then put back
+  byte-identical and they pass.
+
+### Checks run for this section
+
+- `dotnet build --configuration Release`: 0 errors. YAML linter: no errors.
+- `dotnet test Content.IntegrationTests ... NUnit.Where="test =~ GraveShift"` (all 161 GraveShift tests, the 25
+  audit cases among them): 160 passed; the one failure was the new `ClientNetworkDefaultsTest` asking the server
+  for a client-only CVar (a mistake in the test, corrected), which then passed on its own run together with the
+  forced-facing and lobby tests (5 of 5). The test host stayed between 5.3 and 7.1 GB throughout.
+- The full `Content.IntegrationTests` suite was not run for this section, on the owner's instruction to test only
+  the new work. Nothing was looked at in a running game.
+
+## Merits: limits per person, viewing records, reassignment: owner answers (2026-12-22)
+
+Owner request: limits should be per person per round instead of a budget per giver ("if the entire team does a good
+job, you give the best 3 merits, and everyone else 1, and if someone just sat at the bar the whole shift they get a
+few demerits"), and authorities should be able to look at other people's records in the PDA app.
+
+| Question | Answer |
+|---|---|
+| Who may open another crew member's record in the PDA app | Authorities only: heads their own department; Captain, Head of Personnel and Station AI everyone |
+| Giver budgets per round | Removed |
+| Merit limit | 3 per person per round, separate for each giver |
+| Demerit limit | 3 per person per round, separate for each giver |
+| One entry per giver per receiver per round | Removed (a giver may give one person up to 3 of each) |
+| Shared receiver cap of 3 per round from all givers | Removed (replaced by the per-giver limit) |
+| 7-day limit for the same giver and receiver | Removed |
+| Station AI | Same limits as everyone (replaces the earlier small budget, D6) |
+| Moving someone to another department | Both: a job change at the ID card console moves them, and Head of Personnel, Captain and AI get an Assign department control in the app |
+| Entries after a move | Count toward the new department; earlier entries stay where they were |
+
+This replaces answer D4 (budgets) and D6 (AI budget) above. Not asked, kept as built unless the owner says otherwise:
+the rule that a merit cannot be given to someone who gave the giver a merit in the last 72 hours.
+
+## Merits: limits per person, viewing records, reassignment: server side built (2026-12-22)
+
+Built from the owner's answers above: the server, the shared messages, the data and the tests. The PDA and lobby
+window for it is the next step; the client only compiles against the new messages.
+
+### Edit to an official file: `Content.Server/Access/Systems/IdCardConsoleSystem.cs`
+
+Two blocks in `TryWriteToTargetId`, each marked `GraveShift`, nothing else in official code:
+
+1. Before the job is looked up: remember the job the card stood for before this write (the station record's job
+   if the card has a record, else the job stored on the card, else none).
+2. After the job has been written to the record or the card, and before the access checks (which can return
+   although the job is already written): raise `IdCardJobWrittenEvent(card, previousJob, newJob, actor)`.
+
+The service record listens to that event; the console knows nothing about merits. A write that names no job, or
+a job that does not exist, raises nothing. On an upstream change to that method, keep the two blocks around the
+job write.
+
+### Judgement calls
+
+| Call | Chosen | Why |
+|---|---|---|
+| Who is moved by a console write | Only the owner of the card a character spawned with | A blank or copied card, or a job title typed by hand, must move nobody |
+| A card whose station record is gone | The first write moves nobody and is logged; the next job change moves the owner | The console's window sends its default job with every save, so such a write says nothing about a transfer |
+| Heads, Captain, AI | Never moved, by either path; a write to their own card is logged | Open question Q5 |
+| A card written to a head's job | The owner is moved into that department and gets no authority | Authority comes from the job a character joined as |
+| Wait after a move | A department head waits `min_round_minutes` before recording for someone moved into the department; station-wide authorities do not; no wait after a restore. **Removed by the owner on 2026-12-22, see "Merits: owner answers to the seven questions"** | Open question Q6; stops walking a friend through departments |
+| Notice to the moved person | Console: names nobody. Assign control: names the assigner | A stolen ID must not unmask its user |
+| Second character of an account | Only the newest can be opened | Two roster lines must not show one history |
+| What others are shown | Entries that count; no lapsed, voided or struck entries, no exam results, no admin name or note | Open question Q7 |
+| Record opened | The owner is not told; `merits_stats` counts views | Open question Q7 |
+| Removed limits | Replaced by admin alerts and two commands, not by new limits | Owner answers above |
+
+Open questions Q1 to Q7 are listed with their switches in `Docs/pending-decisions.md`. Three of the switches are
+settings added for that purpose and are off or on as the design's default says: `graveshift.merits.hard_floor`
+(off), `graveshift.merits.console_demotes` (off), `graveshift.merits.moved_in_wait` (on).
+**Since the owner's answers of 2026-12-22 the defaults are: `hard_floor` off, `console_demotes` on,
+`moved_in_wait` off.** See "Merits: owner answers to the seven questions" below.
+
+### Things the tests settled
+
+- A station AI that joins the way players do (brain spawned into a core by the game) records entries, opens
+  records and assigns: `MeritViewTest.StationAiViewsAndAssigns`.
+- The spawn card is found for crew at spawn time: every console test moves a really spawned character.
+- No existing test relied on roster tokens starting at 1 after a round restart.
+
+### Not done here
+
+- The window (amount buttons, the record panel, the Assign control) and its client tests.
+- `Docs/Designs/merits-demerits-final.md` still describes budgets; it is to be rewritten with the window.
+- Nothing was looked at in a running game. A deleted setting left in a live server's config was not tried.
+
+## Merits: limits per person, viewing records, reassignment: window and documents built (2026-12-22)
+
+The client side of the section above, with the guidebook page and the design document. No official or Goob file
+was touched for it: every change is in `Content.Goobstation.Client/_GraveShift/Merits`, the merit locale file,
+the guidebook page, the merit tests and `Docs`.
+
+### What was built
+
+- **Crew records tab** (it was "Issue"): one column that scrolls. Top to bottom: the limit line ("Per crew member,
+  each shift: up to 3 merits and 3 demerits from you."), the crew list, the picked person's record, "Given by you
+  this shift: 1 of 3 merits, 0 of 3 demerits.", the form (Merit or Demerit, amount, reason, note, "Record it"), the
+  Assign department control, and the answer line.
+- **No budgets anywhere.** A name on the list gets the tail "+2 / -0" once this giver has given them something, and
+  "moved from Engineering" when they were reassigned.
+- **Amount:** one button per point up to the limit (1, 2, 3). Those above what is left for the picked person are
+  greyed out; 1 is picked to begin with and again after each entry and each new name. With nothing left "Record
+  it" is greyed out and a line says "You have given them all 3 merits this shift."
+- **The picked person's record** opens above the form when a name is picked: "Fetching the record...", then their
+  department, "Command exam: passed" when it is, standing, progress toward the jobs that need standing, and the
+  history. A department head is told "Showing Engineering only." and sees no total and only that department's
+  gates. After the giver's own entry, and after a move, the record is fetched again without a click. It is cleared
+  the moment the person leaves the list (moved out of the department, round over), when the name is let go, and
+  when the window closes.
+- **Assign department** (Head of Personnel, Captain, AI): a drop-down with "Back to (their own department)" first
+  when the person is assigned elsewhere, then the other departments, and the button "Assign". It is not offered
+  for a picked head. The answer ("(name) now counts toward Medical.", or why not) appears in the answer line.
+- **My record** gets a first line "Entries this shift count toward: Medical (moved from Engineering)" when the
+  player has a department this round.
+- **Station AI:** nothing separate. Its action button opens the same window, so it has the list, the records and
+  the Assign control.
+
+`MeritClientSystem` holds the one open record (`ViewToken`, `Viewed`, `ViewStatus`), asks again 0.6 s after a
+"busy" answer, drops an answer for a name that is no longer picked, and clears the record when its owner leaves
+the roster, on round restart and on leaving the game. The server pushes no record by itself: the client asks
+again, through the server's full check, when the roster says that the picked person's department or the giver's
+own numbers changed.
+
+### Judgement calls
+
+1. The amount goes back to 1 after every entry and every newly picked name.
+2. The Assign control offers the person's own department only as "Back to ...", never a second time in the list.
+3. The record panel shows "Command exam: passed" only when it is; it never says "not passed" (an authority is not
+   shown exam failures).
+4. A department head's panel has no "Total" line: they are shown one department, and a total of one would mislead.
+5. When two service record windows are open at once (the PDA program and the `merits` window) they share one open
+   record: picking a name in one makes the other let go of its own.
+6. A closed window lets go of the picked name; reopening starts with nobody picked.
+7. The answer line is now a wrapping text line, because the new answers are long and a PDA is narrow.
+8. One new text: `merits-view-exam-passed` ("Command exam: passed").
+
+### The seven open questions (owner is being asked)
+
+**Answered 2026-12-22**, see "Merits: owner answers to the seven questions" below. The table is kept as it was
+put to the owner; its "Built now" column is out of date for Q3 (now on) and Q6 (now off).
+
+| | Question | Recommendation | Built now (the default) | Where to change it |
+|---|---|---|---|---|
+| Q1 | **Job thresholds.** 3 (senior jobs), 5 (heads), 8 (Head of Personnel) and 12 (Captain) were set for about one merit every other round. With 3 per giver per person a liked regular reaches a senior job in one round, a head job in two, and Captain in one round if four givers agree. Raise them? | Keep them for the play-test, look at `merits_stats` and `merits_pairs` after two weeks, and if the gates mean too little double them (6 / 10 / 16 / 24) | Unchanged: 3 / 5 / 8 / 12 | The `standing:` number on each gate line of `Resources/Prototypes/_GraveShift/Merits/rules.yml` (the test `MeritRulesPrototypeTest.DefaultsMatchOwnerDecisions` pins them and changes with them) |
+| Q2 | **Should the floor of -3 be real?** Today -3 is only how the number reads; the sum underneath keeps falling. With up to 3 demerits per giver per round one giver can bury a player (ten rounds are -30), who then reads -3 for a month whatever they earn. | Make it real when a demerit is recorded: refuse a demerit that would take that department's sum below -3, with "Their standing in (department) is already as low as the record goes." No change to stored data | Off: arithmetic unchanged. Admins see the true sum in `merits_show` and get an alert at 9 demerit points from one giver in a round | Setting `graveshift.merits.hard_floor` (true = the recommendation; as built it only judges receivers who are connected) |
+| Q3 | **Should a head who is demoted at the ID card console lose the right to record entries and open records?** Today authority follows the job a player joined as, so a fired head whose ID was taken can still give -3 to every member of the department and read their records until the round ends. | Yes: the console can take authority away but never grant it (a head whose own spawn card is rewritten to another job stops being an authority until it is written back) | No change: the joined job decides | Setting `graveshift.merits.console_demotes` (true = the recommendation; can be flipped during a round) |
+| Q4 | **"Captain, Head of Personnel and AI for everyone": does that include people who cannot receive entries?** As built they open everyone who can receive, the six heads included. Nobody can open the Captain's, the AI's or a cyborg's record in the app. | Keep it that way (those records get no entries in a round; admins have `merits_show`) | Openable = can receive | The one commented condition in `CanView`, `Content.Goobstation.Server/_GraveShift/Merits/MeritSystem.Viewing.cs`. Not a minutes change: such a person has no department in the record, so widening it needs one |
+| Q5 | **Heads, Captain and AI are never moved**, by the console or the Assign control: a Chief Engineer whose card is rewritten to Medical Doctor stays the head of Engineering in the Service Record. Right? | Yes, together with Q3 (a demoted head then loses authority but is still not turned into an ordinary member of another department) | Never moved. The Assign control is not offered for them | `IsMovable` in `MeritSystem.Reassignment.cs` (one condition for both paths); the window follows through `MeritClientSystem.IsAuthorityJob` |
+| Q6 | **The 10-minute wait.** A department head cannot record an entry for someone moved into their department less than 10 minutes ago (Captain, Head of Personnel and AI can). Nobody asked for it; it stops a friend being walked through several departments to collect 3 merits from each head. | Keep it | On, 10 minutes (the existing `graveshift.merits.min_round_minutes`) | Setting `graveshift.merits.moved_in_wait` (false = no wait) |
+| Q7 | **What an authority may read.** The reason, the note and the name of whoever recorded each entry; not lapsed demerits, not entries an admin voided, not exam failures. A department head sees only their own department's entries and standing of a crew member; Captain, Head of Personnel and AI the whole record. The person is not told their record was opened. | As designed | As designed | `ViewableRows` in `MeritSystem.Viewing.cs`, the single place that hides rows and blanks admin names and notes; the head's department filter is there too |
+
+### Tests
+
+New in `MeritClientTest`: `PickingANameShowsTheirRecord`, `TwoQuickSelectionsShowTheSecond`,
+`AssignControlOnlyForAssigners`, `MovedCrewLeavesThePanel` (the window's half of
+`MeritViewTest.OldHeadLosesTheRecordAfterAMove`) and `AiActionOpensCrewRecords`. Changed:
+`IssueFormAsksForACrewMember` looks the answer line up as a rich-text label (the control changed type; the
+assertions are the same). `MeritRulesPrototypeTest.LocaleIsComplete` also checks the one new text. No test was
+removed, skipped or weakened.
+
+Checks run for this section: Release build of the whole solution 0 errors; YAML linter "No errors found"; merit tests
+(`test =~ Merit`) 174 of 174 passed in 20 m 23 s; the other GraveShift tests (`test =~ GraveShift and
+test !~ Merit`) 57 of 57 passed. The merit tests now run a little over the test project's 20-minute limit for one
+run (`PoolManagerTestEventHandler`): two earlier runs were cut off there (6 and 13 tests failed in set-up with
+"Pool manager has not been initialized", none on an assertion), and the passing run was made with the existing
+switch `GRAVESHIFT_TEST_TIME_LIMIT_MINUTES=60`. Run the merit tests with that variable set, or in two parts.
+The full integration suite was not run.
+
+### Not done here
+
+- Not looked at in a running game (no live or simulated-client testing, as instructed): how the Crew records tab
+looks at a PDA's width and how tall it gets, and pressing the amount buttons, "Record it" and "Assign" by hand.
+The tests send what those buttons send. A deleted setting left in a live server's config was not tried.
+- `Docs/Designs/merits-demerits-final.md` was rewritten where the three answers changed it (sections 1.2 to 1.4,
+  2.4 to 2.6, 2.9 with new 2.9.1 to 2.9.3, 2.11, 2.12, 4, 5, the notes on D4 and D6, 9.1 items 29 to 53, and the
+  new 11.3). Its copies of the locale file and of the guidebook page (2.14, 2.15) were not re-copied; a note there
+  says that the files are authoritative and lists what changed.
+- Nothing was committed.
+
+## Merits: fixes after the independent review (2026-12-22)
+
+No official or Goob file was touched: `IdCardConsoleSystem.cs` is unchanged since the two marked edits, and
+`PoolManagerTestEventHandler.cs`, `CLAUDE.md` and the engine are as they were. Details for players are in
+`Docs/pending-decisions.md`, "Fixes after the independent review"; the design document has a new 11.4.
+
+### Judgement calls
+
+1. A move tells the moved person only when that player is that character now; otherwise nobody is told in chat
+   (the window is still refreshed). The alternative, a line naming the earlier character, was not taken: the
+   player cannot act on it.
+2. A head who uses the ID card console to transfer someone gets the same one line as the other head. The console
+   path still names nobody.
+3. A card that stands for a job the console cannot list (`setPreference: false` without
+   `overrideConsoleVisibility`) is treated like a card with no job: the first write moves nobody, the next does.
+   This also means a deliberate first change away from such a job at the console moves nobody; the Assign control
+   does it.
+4. `merits_void` restoring an entry of the running, unsettled round reopens it (Pending, or Flagged under the
+   antagonist rule) instead of filing it. This follows the agreed rule that nothing counts before round end. The
+   answer text changed from "is now filed" to "is restored".
+5. The settle log line reads "N entries filed (...), M other entries filed (audit verdicts), K struck".
+6. Text for a switched-off kind: "Recording merits is switched off on this server." (`merits-issue-off`).
+7. Not changed: `CanAssign` still requires an authority as well as a job in `assigners` (see the other document).
+8. Not changed, owner's call: the 20-minute limit of the test project against merit tests that now take 21 m 26 s.
+
+### Tests
+
+Release build of the whole solution: 0 errors. YAML linter: "No errors found in 74279 ms." Merit tests
+(`test =~ Merit`, `GRAVESHIFT_TEST_TIME_LIMIT_MINUTES=60`): 178 of 178 passed, 21 m 26 s. Other GraveShift tests
+(`test =~ GraveShift and test !~ Merit`): 57 of 57 passed, 40 s. Four tests added and two extended; none removed,
+skipped or weakened. The full integration suite was not run.
+
+## Merits: owner answers to the seven questions, and what was built for them (2026-12-22)
+
+### Answers
+
+| | Question | Answer | Effect |
+|---|---|---|---|
+| Q1 | Job thresholds | Keep 3 / 5 / 8 / 12 | None |
+| Q2 | A real floor of -3 | Display only | `graveshift.merits.hard_floor` stays `false` |
+| Q3 | Demotion at the ID card console | Yes: the demoted head loses the right to record entries, to open records and to assign; the console can take authority away but never grant it; writing the card back to the head job restores it | Default of `graveshift.merits.console_demotes` changed from `false` to `true` |
+| Q4 | Opening people who cannot receive | Not asked | Stays as built |
+| Q5 | Heads, Captain and AI are never moved | Not asked | Stays as built |
+| Q6 | The 10-minute wait for a head after a move into their department | Remove it | Default of `graveshift.merits.moved_in_wait` changed from `true` to `false` |
+| Q7 | What an authority may read | Not asked | Stays as built |
+
+### What changed
+
+- `Content.Goobstation.Shared/_GraveShift/Merits/MeritCVars.cs`: the two defaults and the comments on the three
+  switches. Both stay settings.
+- `Content.Goobstation.Server/_GraveShift/Merits/MeritSystem.Reassignment.cs`, `OnIdJobWritten`: when a
+  demotion or a write-back takes effect, one Medium admin log line and one chat line to the head. Comments in
+  `MeritSystem.cs` and `MeritSystem.Viewing.cs` no longer call the questions open. No rule was added: recording,
+  opening records, assigning and the authority state sent to the client were already behind `TryGetAuthority`,
+  and the write-back already restored them.
+- `Resources/Locale/en-US/_GraveShift/merits/merits.ftl`: two new texts, `merits-demote-notice` and
+  `merits-demote-restored`; a comment on `merits-issue-fail-moved` (kept for the non-default setting). No key
+  removed.
+- `Resources/ServerInfo/_GraveShift/Guidebook/Command/ServiceRecord.xml`: the ten-minute sentence removed, a
+  sentence that the new head records at once, a sentence that no ID card makes anyone a head, and a new section
+  "Demotion".
+- `Resources/Prototypes/_GraveShift/Merits/rules.yml`: the comment above the gates (Q1 answered: unchanged).
+- No official or Goob file was touched for this. No map, no database change.
+
+### Judgement calls
+
+| Call | Chosen | Why |
+|---|---|---|
+| Is the demoted head told | Yes, one chat line that names nobody, and one when restored; only to a player who is that character now | Otherwise the only sign is a tab that disappears. Same shape as the existing console notice |
+| What "written back to the head job" means | The job the character joined as, on the card they spawned with | Any other reading would let the console grant authority, which the owner ruled out. Another head's job does not restore |
+| Admin log | One Medium line for the demotion, one for the write-back, after the existing Low line | Admins could not otherwise see why a head stopped recording |
+| Demoted head as a receiver | Not moved; can be given entries by another head of their department if there is one | Follows from "no authority"; Q5 (never moved) was not asked and stays |
+| Department audit | Still answers to the head who joined as one, demoted or not | Not asked; the same as for a head who died or left |
+| Flipping `console_demotes` during a round | Windows update, nobody is told in chat | The chat line belongs to the write, not to the setting |
+| The refusal texts | Unchanged: "You have no authority to record entries.", "That record is not open to you.", "That crew member cannot be assigned." | The chat line explains the cause; the answers stay uniform |
+
+### Tests
+
+New, all at the default settings: `MeritAssignTest.DemotedHeadLosesAuthorityUntilWrittenBack` (a Chief Engineer:
+recording, opening and the authority state refused, not moved, told once, never restored by another job, restored
+by the write-back), `MeritAssignTest.DemotedAssignerCannotAssignUntilWrittenBack` (Head of Personnel and
+Captain: Assign refused, then restored), `MeritAssignTest.HeadRecordsForNewlyMovedAtOnce` (no wait after a console
+move or an Assign move), `MeritClientTest.DemotedHeadLosesCrewRecords` (a real client: the Crew records tab and
+the open record go without a request, the client's own view and issue messages are refused, the write-back brings
+the tab back).
+
+Changed so that the non-default side is set by the test itself, every assertion kept:
+`MeritAssignTest.HeadsAreNeverMoved` (`console_demotes` off), `MeritAssignTest.ConsoleDemotesSwitch` (off, then
+flipped on during the round), `MeritAssignTest.MovedInWaitForHeads` (`moved_in_wait` on, then flipped off). The
+pins of the two defaults changed with them (`DefaultsMatchOwnerDecisions`, `ConsoleDemotesSwitch`,
+`MovedInWaitForHeads`). `MeritRulesPrototypeTest` also pins the two new texts and the guidebook wording. None
+removed, skipped or weakened.
+
+Checks: Release build of the whole solution 0 errors; YAML linter "No errors found in 75499 ms."; merit tests
+(`test =~ Merit`, with `GRAVESHIFT_TEST_TIME_LIMIT_MINUTES=60`) 182 of 182 passed in 21 m 26 s (178 before, four
+new). The other GraveShift tests and the full integration suite were not run for this change, and nothing was
+tried in a running game.
+
+## Merits: fixes after the review of the Q3 and Q6 change (2026-12-22)
+
+Reviewers read the change above and reported six findings. What was done with each:
+
+| Finding | Outcome | What changed |
+|---|---|---|
+| A demoted head whose station record went missing afterwards (Clerical Error event, cryostorage, admin erase) could not be restored by the write-back: the card then names no previous job and the handler returned early | Fixed | `MeritSystem.Reassignment.cs`: for a mind that joined as an authority the Q3 branch (`OnAuthorityJobWritten`) now runs before the early returns. A write of the job the mind joined as restores a demoted head whatever the card stood for before |
+| A head whose station record is gone could be "demoted" at the console and keep everything, with no sign to anyone | Fixed in part, rest is a question for the owner (below) | A job other than the console window's default job, written to such a card, was picked by hand and now demotes at once. The default job (Passenger) still demotes nobody, because the window sends it with every save of such a card, a rename included; the admin log line for it is now Medium and says that nobody lost any authority |
+| A crew member whose brain is built into an AI core becomes a station-wide authority and an assigner (not from this change, not a console path) | Not changed; question for the owner (below) | Nothing |
+| The two chat lines did not match: every demoted head was told about "assign departments", and a restored Head of Personnel or Captain was not told that Assign is back | Fixed | `merits.ftl`: both texts take `assigner` and name assigning only to a job listed under `assigners` in the rules; the restore line names the same rights as the demotion line |
+| `console_demotes` switched off during a round while a head is demoted was not tested | Fixed (test only) | `MeritAssignTest.ConsoleDemotesSwitch` now also switches it off while the head is demoted (authority, state, roster and recording are back at once) and on again |
+| "No test removed" cannot be proven from `git diff HEAD` | Nothing to change | The seven test methods missing against HEAD belong to the earlier removal of budgets (`Docs/Designs/owner-decisions.md`), not to this change |
+
+### Judgement calls
+
+| Call | Chosen | Why |
+|---|---|---|
+| A head's card with no station record, written to a job that is not Passenger | Demotes at once | The owner's answer to Q3 is that a head demoted at the console loses the rights. The window never sends such a job by itself, so it was chosen |
+| The same card written to Passenger | Demotes nobody; one Medium admin log line; a later write to another job demotes | The server cannot tell it from a rename. A rename must never demote a head |
+| The head's own job written to a card with no record, head not demoted | Nothing, one Low log line | Nothing to take, and the console never grants |
+| Where the default job is known to the server | `MeritSystem.ConsoleDefaultJob`, compared by a test with the client window's private `_defaultJob` | The client field cannot be referenced from server code |
+| Chat lines | Department head: "...you cannot record service record entries or open crew records." Head of Personnel, Captain: "..., open crew records or assign departments." The restore lines mirror them | Wording inside the agreed notice |
+
+### Open with the owner
+
+1. **A head's card with no station record, written to Passenger.** Today this takes nothing away (see above); the
+   person at the console has to write any other job to demote. Should the default job demote too? It would mean
+   that renaming such a card, or changing its access, demotes the head as well.
+2. **A crew member built into an AI core** has their job changed to Station AI by the game and so becomes a
+   station-wide authority and an assigner here, although they did not join as one. Their old ID card can then
+   demote the AI at the console, and a demoted head built into a core stays demoted. Should a crew member who
+   becomes the AI this way have the AI's rights in the service record?
+
+### Tests
+
+New: `MeritAssignTest.DemotedHeadIsRestoredAfterTheRecordIsGone` (the real console: demoted with a record, record
+removed, written back: authority, roster, state, both chat lines, both log lines), `MeritAssignTest.HeadCardWithoutRecord`
+(the real console, three heads without a record: Passenger demotes nobody and logs Medium, a later change demotes;
+the head's own job does nothing; a hand-picked job demotes at once and the write-back restores; the server's
+default job equals the client window's). Extended, every earlier assertion kept: `ConsoleDemotesSwitch` (the
+switch-off transition), `DemotedHeadLosesAuthorityUntilWrittenBack` (a department head's line does not name
+assigning), `DemotedAssignerCannotAssignUntilWrittenBack` (the Head of Personnel is sent exactly the two assigner
+lines), `MeritRulesPrototypeTest` (both variants of both texts). None removed, skipped or weakened.
+
+Checks: Release build of the whole solution 0 errors; YAML linter "No errors found in 74769 ms."; merit tests
+(`test =~ Merit`, with `GRAVESHIFT_TEST_TIME_LIMIT_MINUTES=60`) 184 of 184 passed in 21 m 57 s (182 before, two new). The other
+GraveShift tests and the full integration suite were not run for this change, and nothing was tried in a running
+game.
+
+## Test time limit and client download: owner answers (2026-12-22)
+
+- **Test time limit.** The merit tests alone now take about 21 minutes, past the test project's 20-minute total limit.
+  Owner's answer: keep the default at 20 and document the setting. `CLAUDE.md` (Checks) now says to set
+  `GRAVESHIFT_TEST_TIME_LIMIT_MINUTES` before `dotnet test`. `PoolManagerTestEventHandler.cs` is unchanged.
+- **Client download.** The owner's server sits behind a relay, so players download the client from the GitHub release
+  instead of from the game server (the repository is public). `.github/workflows/graveshift-release.yml` has a
+  `client_download` choice (`github` default, `server`); with `github` it publishes `SS14.Client.zip` and writes a
+  `build.json` (download address, hash, version, fork id, engine version) into the server zip. Not run yet.
+
+## Power solver crash on a freed APC battery (2026-12-22)
+
+- **What crashed.** The owner's Debug server died seconds into a round on Sushi (restarted from Dev with a forced
+  map) with `KeyNotFoundException` in `BatteryRampPegSolver.ValidateNetworkGroups`, reading a battery id from a
+  network's `BatterySupplies`, right after a small explosion.
+- **Cause.** Official code, from upstream "Predict Apc interaction" (#46895); not a GraveShift or Goob edit, and
+  upstream master still has it. `ApcNet.RemovePowerProvider` only dropped an APC's cached battery if it could look the
+  battery component up again. When an APC entity is deleted that component is already gone, so the battery stayed in
+  `ApcNet.Apcs` and the next reconnect put its freed id back into the solver's network. Normally the node group is
+  remade first and the old net is skipped; while an explosion is being processed node group updates are paused
+  (`explosion.node_sleep`), so the old net is reconnected and the solver throws. Any APC deleted during an explosion
+  does it (destroyed by it or not). Release and Tools builds do not die: the power update throws and is skipped every
+  tick until the explosion ends, with an error logged per tick.
+- **Fix.** `ApcNet.RemovePowerProvider` removes the battery by owner, with no lookup. Marked `GraveShift`. No
+  behaviour choice or balance number involved.
+- **Hardening after review.** Taking only `PowerNetworkBatteryComponent` off a live APC, SMES or substation (nothing
+  in the code does it; an admin can) freed the id and queued no reconnect, so the id stayed in the network and the
+  solver threw; a later node group remake then threw in `PowerNet.AddCharger`/`AddDischarger` and
+  `DoReconnectPowerNet`. Now `PowerNetSystem.BatteryShutdown` takes the id out of the battery's linked networks
+  before freeing it (new non-throwing `GenIdStorage.TryGet` in `PowerState.cs`), `PowerNet.AddCharger`/`AddDischarger`
+  and `DoReconnectPowerNet` tolerate a missing battery component, and `DoReconnectApcNet` drops a cached battery
+  that is no longer running (no log; it is only reached after such a removal). All marked `GraveShift`. The same
+  component-only removal of a consumer, supplier or APC receiver is not hardened.
+- **Round restart.** Not the cause: the test restarts from Dev into forced Sushi with explosions still running and
+  the ticks after the restart were clean before the fix; only the explosion phases failed. The owner reports no
+  battery blew up; what exploded, and which APC was deleted while it was being processed, seconds into the owner's
+  round is not known, so the link to that incident is inferred from the code and the stack trace. If the crash comes
+  back on a Debug build with this fix, it is a different path.
+- **Tests.** New `Tests/_GraveShift/Power/`: `PowerNetBatteryRemovalTest` (every prototype with a network battery,
+  deleted, queue-deleted and destroyed by damage, with node group updates running and paused; a real multi-tick
+  explosion centred on an APC, an SMES and a substation, all three relying on the APC next to the device being
+  destroyed; only the battery component removed, at once and deferred, from an APC, an SMES and a substation, then
+  the nets remade), `PowerNetRoundRestartTest` (Dev, explosions, forced restart into Sushi, explosions; asserts the
+  selected map and the loaded station each time) and the test-only `PowerSolverProbeSystem`, which checks every id
+  in every network right before the solver runs. The first five fail without the `ApcNet` fix and the three
+  component-removal cases fail without the hardening. Release build 0 errors;
+  `test =~ Power or test =~ Apc or test =~ Battery or test =~ Explosion or test =~ NodeGroup` 128 of 128 passed in
+  Release, and the eight new tests also pass in Debug. The full integration suite was not run for this change.
+  Worth reporting upstream.
+
+## Standing points rebuild of the Service Record: owner answers (2026-12-22)
+
+Answers given by the owner on 2026-12-22 to the sixteen questions in `Docs/Designs/standing-points-design.md`:
+
+1. Seats nobody qualifies for: the job is OPEN TO EVERYONE that round (not the playtime fallback). A player with the points still gets it first.
+2. Late heads: round-start holders plus the first person to take a seat that was empty until then.
+3. Station AI: gate the AI job (Command 200, Synthetics 200, Security 100) with the same rule as answer 1.
+4. X: fixed at round start, never less than 1.
+5. Antagonist undo: only changes received while that character was an antagonist.
+6. Points an antagonist gave: their deductions are undone at round end; their awards stand.
+7. Passenger and Visitor: earn nothing.
+8. Audit numbers: accepted as proposed (+2 / 0 / -2 / -4 / 0; report 5 minutes after the order; verdict 2 minutes plus 2 per later report, up to 10).
+9. Auditor power: at most 3 audits a round; a report that takes points away counts only when an admin accepts it; others go through.
+10. Auditor access: full access.
+11. Job moves: accepted as proposed.
+12. Old safeguards: off by default (0 minutes, 1 crew), settings kept.
+13. Dropping below a threshold mid-round: keep the job for that round.
+14. Overturning the Captain or AI: the Head of Personnel may too, with their single overturn.
+15. Total gain per round: no cap; admin alert at 25.
+16. Badges: existing department sign sprites.
+
+Earlier the same day: use the wiki's numbers; points gate only the command jobs plus Warden, Atmospheric Technician, Chemist and Salvage Specialist (and now the AI); existing jobs only; drop the command exam; keep the ghost-role inspector, restyled as a CentCom representative, with an audit console.
+
+17. THE EXAM IS KEPT (owner, later on 2026-12-22; this overrides every part of this document that says the exam is removed, including section 1 "Deleted: the exam, completely", build stage 1 and the test deletions). It works as the behaviour file describes: it is needed for Captain, Head of Personnel, the five department heads and the station AI (not for Warden, Atmospheric Technician, Chemist or Salvage Specialist); it is offered in the Service Record once the player has the points for at least one of those jobs; one pass covers all of them and is never retaken; the existing question pool, 10 questions with 8 to pass, and the 30-minute retry stay. In a round where a seat is open to everyone because no ready player qualifies, neither points nor the exam are needed. A pass or fail must be stored in the new storage, since the old entry table that held exam rows is dropped. The authority powers of a head do not depend on the exam separately: whoever holds the seat under the rank rules has them.
+
+## Standing points rebuild: judgement calls made during the build (2026-12-23)
+
+Made while building, not decided by the design. Say so if any should be different; questions that need an answer
+are in `Docs/pending-decisions.md`.
+
+| Call | Chosen |
+|---|---|
+| Names kept | The `Merits` folder, `Merit*` classes, `graveshift.merits.` settings and admin log type |
+| Edits outside our folders | A counters row in the character editor's job tab (`HumanoidProfileEditor`), and `EnsureDiskSpace` in `CartridgeLoaderSystem.Programs.cs` so the Crew Ledger fits on a full PDA; both marked GraveShift |
+| Who counts for "a ready player qualifies" | Only loaded accounts with the job switched on in the character they readied with; a job ban does not count. Before round start nothing is locked |
+| Record of another person | Officers see the last 50 entries; voided entries and entries undone at a round end stay with their label (design 2.6, owner 2026-12-23); a department head sees their own department only; an admin correction shows no admin name, the owner's own record included |
+| Round-end summary | Lists points awarded and marks undone ones; deductions are not read out (the earlier "awards public, penalties private" answer was kept) |
+| Request limits | Record view: one per 0.5 s. Job change: one per 2 s. State, change and overturn requests: 30 per 5 s per player |
+| Right-click option | Removed by the owner on 2026-12-23, with its window and field permission |
+| Audit | A department is audited at most once a round; a department named in `merits_audit` applies to the first order only; verdicts are announced to everyone; the shuttle flies with `FTLToCoordinates` to the chosen non-priority dock (the design named `FTLToDock`); the rule runs until the auditor is gone and no verdict waits |
+| Auditor | Role name "CentCom Auditor", access groups `AllAccess` plus `CentralCommand`, terminal in the pocket using the sprite of Goob's handheld fax |
+| Guidebook | "Service Record" rewritten in our own words from the built rules; it states that the station AI asks for points like the other gated jobs |
+| Who puts a job on points | Only a player job assignment could give it to: role requirements and playtime, whitelist, ban and a pre-selected antagonist role are checked (final review) |
+| Author record not loaded | A change is refused with the "could not be stored" message, because the 48 hour limit cannot be checked |
+| `merits_audit <department>` | If the drawn auditor belonged to that department, it is not used for them (another is drawn if one is eligible) and the admins are told once by admin log and chat alert (design 6.3 says never their own) |
+| Auditor shuttle | Ghosts do not count as aboard; an empty shuttle is looked for once a second; a shuttle that ends up at a priority dock leaves at once |
+| Gain alert at 25 | Counts officers' changes and audit points; admin corrections are not counted |
+
+
+## Standing points: owner answers (2026-12-23)
+
+1. The right-click "change standing points" option is removed. Points are changed only from the PDA Crew Ledger.
+2. The station AI job no longer needs 5 hours as a cyborg: the same rule as the other gated jobs.
+3. The character editor keeps a point-gated job selectable and shows a note: the points needed, the player's own,
+   and that without them they get the job only in a round where no qualified player takes it.
+4. Entries undone at a round end and entries voided by an admin are both visible, with a label, to officers who may
+   see that history and to the person.
+5. Each ready player counts for one gated job only: their highest-priority one that they could be assigned.
+6. An award an antagonist officer overturned is restored at round end, under the setting for an antagonist's
+   deductions.
+7. A department named in the audit command never overrides that the auditor's own department is not drawn.
+8. An overturn is refused unless the person the decision concerns is one the overturning officer may view. So the
+   Head of Personnel cannot overturn a decision about the Captain or the AI, and can still overturn a decision the
+   Captain or AI made about crew they may view.
+
+Calls made while building these answers. Say so if any should be different.
+
+| Call | Chosen |
+|---|---|
+| Order of a player's gated jobs | The priority the player set; a round-start seat only breaks a tie between equal priorities; then the order of `rules.yml` (most senior first). Owner answer on S14, 2026-12-23 |
+| Lobby note | Shown under every point-gated job, met or not, with an exam sentence when the exam is still needed. The character editor no longer locks a priority because of points; the late-join list still does |
+| Antagonist overturn | Follows `antag_given`: "deductions" restores an overturned award, "all" also an overturned deduction, "stand" neither. A restored decision that is to be undone for its own receiver is marked undone instead. A crashed round's overturns are taken back at the next round start |
+| "May view" for an overturn | The same test as opening the record: the character the account's record is shown under. People who left or ghosted stay viewable, so their decisions can still be overturned; a receiver since made into a cyborg or AI core, or whose mind is deleted, cannot be opened and so cannot be overturned about. The test is per account: a later character of the same account decides |
+
+## Standing points: further owner answers (2026-12-23)
+
+1. The limit of one author on one receiver within 48 hours counts what was ASKED for, not what the change moved
+   after the counter limits or a later recount. As built, an overturned change keeps counting; an undone or voided one
+   is not counted (open question S18 in `Docs/pending-decisions.md`).
+2. An antagonist who writes a job onto their own ID card at the console changes the card (title, icon, access)
+   only: the station record and the Service Record keep the old job and department, nothing else happens to them,
+   and an admin log line says so. Everyone else, and an antagonist writing another card, is as before.
+3. When more qualified ready players count for a gated job than it has round-start seats, the extra ones count for
+   their next gated job, so that job stays reserved for a runner-up. A player still reserves one job at most.
+4. Accepted: "may view" for an overturn is per account, so a former Captain who rejoins the same round as an
+   ordinary crew member can have the earlier decision overturned by the Head of Personnel.
+5. Confirmed as built: a demoted Captain or AI is an ordinary member; the ID card console stays free (no overturn,
+   no job move); moving someone who is in no department stays console only; the record portrait is unchanged.
+
+Calls made while building these answers. Say so if any should be different.
+
+| Call | Chosen |
+|---|---|
+| 48 hours: which entries count | As before: Applied and Overturned entries count, Undone and Voided ones do not |
+| Round pools and the per-employee limit | Unchanged: they count what a change moved when it was made (in memory, never recounted); a change still on its way counts what was asked |
+| `merits_pairs` | Unchanged: it sums what was moved; only its code comment changed |
+| Who keeps a contested seat | The one who set it higher; among equals the one with fewer gated jobs left after it; then the lowest account id |
+| Seats | All stations' round-start slots added up; a job no station has a slot for still keeps one player, as before |
+| "Own card" for an antagonist | The card the operator's character joined with, and any card linked to that character's own station record (owner answer on S16, 2026-12-23) |
+| Guidebook | One sentence on runners-up added. The sentence that a job written to your own card moves you was left as it is, so the antagonist case is not advertised |
+
+## Standing points: third set of owner answers (2026-12-23)
+
+The numbers in brackets are those the questions had in `Docs/pending-decisions.md`.
+
+1. (S14) The job a ready player counts for is their highest-priority gated job, even if it has no seat at round
+   start. A round-start seat only breaks ties between equal priority, then the order of the rules.
+2. (S15) Accepted as built: a contested seat goes to the lowest account id when all else is equal; the server does
+   not search for the choice that reserves the most jobs.
+3. (S16) The antagonist card-only rule covers any ID card in the antagonist's own name: any card linked to their own
+   station record, replacement cards included, not only the card they joined with.
+4. (S17) Accepted as built: only a current antagonist's own-card write is held back; a former antagonist's write
+   moves them as usual.
+
+Fixes from an independent verification and the calls made with them. Say so if any should be different.
+
+| Call | Chosen |
+|---|---|
+| Station record key of "own card" | Remembered when the character spawns; the service record's spawn handler now runs after the station records' |
+| Card an antagonist wrote to themselves, later saved with no job | The record keeps its title, also against a title typed by hand (open question S19). The name is written |
+| The record's job changes (console write or Crew Ledger move) | The console shows the record's job again for every card linked to that record, replacement cards included |
+| Named audit department replaced | An admin alert in chat as well as the log line, once per auditor |
+| Auditor's reward line | Hidden from other rank holders like the report lines; the account and admins see it. The point itself still shows in the Command counter |
+| Crew Ledger roster | One line per account: the newest character that can receive points. An earlier character drops off the list, even if the newest one is out of the viewer's reach |
+| Cutting long names and reasons | One shared helper that never splits a surrogate pair |
+
+## Standing points: fourth set of owner answers (2026-12-23)
+
+The numbers in brackets are those the questions had in `Docs/pending-decisions.md`.
+
+1. (S8) Accepted as built: the auditor's shuttle leaves 3 minutes after docking if empty and 10 minutes at the
+   latest; a report is 40 to 1000 characters.
+2. (R1) Accepted as built: writing Passenger at the ID card console onto a head's card that has no station record
+   does not demote.
+3. (S18) A change that was undone or voided still counts against its author's 48-hour limit for that person, for
+   the amount asked. **Not built yet:** the code still counts only applied and overturned changes.
+4. (S19) On an ID card console save with no job picked, the station record takes the card's title only when that
+   save changes the card's title. This holds for every card, a card an antagonist wrote to themselves included.
+   **Not built yet:** the code still writes the title always, except on such an antagonist's card, never.
+
 ## Live play-test of the three GraveShift features (2026-12-24)
 
 One Release server (Box, sandbox) and four clients (two with a rendered window under a virtual display, two headless)

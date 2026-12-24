@@ -53,9 +53,14 @@ namespace Content.Server.Power.NodeGroups
             if (EntMan == null)
                 return;
 
-            var battery = EntMan.GetComponent<PowerNetworkBatteryComponent>(discharger.Owner);
-            DebugTools.Assert(battery.NetworkBattery.LinkedNetworkDischarging == default);
-            battery.NetworkBattery.LinkedNetworkDischarging = default;
+            // GraveShift - the battery component can have been taken off the device; do not throw in the middle
+            // of a node group update for that.
+            if (EntMan.TryGetComponent(discharger.Owner, out PowerNetworkBatteryComponent? battery))
+            {
+                DebugTools.Assert(battery.NetworkBattery.LinkedNetworkDischarging == default);
+                battery.NetworkBattery.LinkedNetworkDischarging = default;
+            }
+
             Dischargers.Add(discharger);
             QueueNetworkReconnect();
         }
@@ -82,9 +87,13 @@ namespace Content.Server.Power.NodeGroups
             if (EntMan == null)
                 return;
 
-            var battery = EntMan.GetComponent<PowerNetworkBatteryComponent>(charger.Owner);
-            DebugTools.Assert(battery.NetworkBattery.LinkedNetworkCharging == default);
-            battery.NetworkBattery.LinkedNetworkCharging = default;
+            // GraveShift - as in AddDischarger.
+            if (EntMan.TryGetComponent(charger.Owner, out PowerNetworkBatteryComponent? battery))
+            {
+                DebugTools.Assert(battery.NetworkBattery.LinkedNetworkCharging == default);
+                battery.NetworkBattery.LinkedNetworkCharging = default;
+            }
+
             Chargers.Add(charger);
             QueueNetworkReconnect();
         }

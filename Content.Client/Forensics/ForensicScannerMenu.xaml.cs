@@ -6,6 +6,7 @@ using Robust.Client.UserInterface.CustomControls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Timing;
 using Content.Shared.Forensics.Components;
+using Content.Shared.Forensics.Systems; // GraveShift
 
 namespace Content.Client.Forensics;
 
@@ -66,15 +67,7 @@ public sealed partial class ForensicScannerMenu : DefaultWindow
         // Goobstation Start - DNA freshness
         foreach (var (dna, freshnessTimestamp) in scanner.DNAs)
         {
-            var timePassed = _gameTiming.CurTime - freshnessTimestamp;
-            if (timePassed < TimeSpan.FromMinutes(1f))
-            {
-                text.AppendLine(Loc.GetString("forensic-scanner-interface-message-below-minute", ("dna", dna), ("time-in-seconds", timePassed.Seconds)));
-            }
-            else
-            {
-                text.AppendLine(Loc.GetString("forensic-scanner-interface-message-over-minute", ("dna", dna), ("time-in-minutes", timePassed.Minutes)));
-            }
+            text.AppendLine(SharedForensicScannerSystem.FormatDnaLine(dna, freshnessTimestamp, _gameTiming.CurTime)); // GraveShift
         }
         // Goobstation End
         text.AppendLine();
