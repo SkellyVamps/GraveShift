@@ -101,4 +101,9 @@ Answers:
 - Captain, HoP, station AI: existing 25-question command exam only. A department head (HoS, CE, CMO, RD, QM) passes ONLY their own department's exam (not the command exam).
 - Questions: I write ~25 each for Security, Engineering, Medical, Science, Cargo from the repo guidebook/SOP; list them with answers for the owner to review BEFORE they go live.
 - Format unchanged: 10 drawn, 8 to pass, 30-min retry, offered once the player has the points for a job needing it, pass permanent. Not needed in open rounds (answer 17).
-Not yet recorded in Docs/upstream-sync-review.md or owner-decisions.md (build agents are editing docs); record after the build.
+
+## Owner's answers while reviewing the draft (2026-12-24)
+- Se6: a search on green alert without suspicion needs a SIGNED AND STAMPED WARRANT from the CAPTAIN or HEAD OF PERSONNEL
+  (not the Head of Security, not over the radio). The question and the Searches page follow the Green Alert page.
+- M8 (internal bleeding): dropped.
+- The outdated places in the guidebook are to be corrected to match the game, with every change listed for the owner.

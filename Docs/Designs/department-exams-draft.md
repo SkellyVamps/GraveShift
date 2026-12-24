@@ -8,7 +8,7 @@ M12"). The **bold** answer is the right one; the game shuffles the order. Every 
 under it and then checked by a second reader, who tried to argue for the wrong answers.
 
 All questions were compared with the current game on 2026-12-24. Questions marked *(changed)* were outdated and have been
-rewritten; dropped ones keep their number so the others do not move. Se6 and M8 wait for the owner's answer.
+rewritten; dropped ones keep their number so the others do not move.
 
 
 ## Security (Head of Security), 25 questions
@@ -58,14 +58,14 @@ rewritten; dropped ones keep their number so the others do not move. Se6 and M8 
 
 <sub>`sec-max-time`, from Guidebook/ServerRules/SpaceLaw/SLCrimeList.xml</sub>
 
-**Se6. On green alert, an officer has no probable cause but wants to search someone. What would allow it?**
+**Se6. On green alert, officers have no reason to suspect someone but want to search them. What do they need?** *(changed)*
 
-- **Approval from the Captain or the Head of Security, even over radio**
+- **A signed and stamped warrant from the Captain or the Head of Personnel**
+- Approval over the radio from the Head of Security
 - A second officer standing by as a witness
 - Nothing more, officers may search anyone they like
-- A vote by the department the person works in
 
-<sub>`sec-green-search`, from _Goobstation/Guidebook/SoP/Legal/SearchesSOP.xml</sub>
+<sub>`sec-green-search`, from _Goobstation/Guidebook/SoP/AlertLevels/GreenAlertSOP.xml</sub>
 
 **Se7. Security suspects someone carries an illegal implant but has no other case against them. What permits a surgical search?**
 
@@ -476,7 +476,7 @@ rewritten; dropped ones keep their number so the others do not move. Se6 and M8 
 <sub>`eng-solar-sheets`, from Guidebook/Engineering/SolarPanels.xml</sub>
 
 
-## Medical (Chief Medical Officer), 27 questions
+## Medical (Chief Medical Officer), 26 questions
 
 **M1. A virologist wants to release a helpful virus on the crew. What must be true before the Chief Medical Officer allows it?**
 
@@ -541,14 +541,7 @@ rewritten; dropped ones keep their number so the others do not move. Se6 and M8 
 
 <sub>`med-doctor-defib`, from _Goobstation/Guidebook/SoP/Jobs/Medical/DoctorInternSOP.xml</sub>
 
-**M8. A patient arrives with internal bleeding. What should the doctor do?**
-
-- **Take them to Surgery as fast as possible**
-- Put them in a cryo pod until it stops
-- Bandage them with gauze and keep watch
-- Give them a blood pack and send them back to work
-
-<sub>`med-internal-bleeding`, from _Goobstation/Guidebook/SoP/Jobs/Medical/DoctorInternSOP.xml</sub>
+*M8. Dropped: the game has no such patient condition for surgery to treat. (`med-internal-bleeding`)*
 
 **M9. A doctor chooses to treat a patient who has been deliberately hurting themselves. What should happen next?**
 
