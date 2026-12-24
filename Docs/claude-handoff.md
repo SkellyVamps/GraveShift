@@ -64,17 +64,12 @@ Crew Ledger, and a CentCom Auditor audits departments. The migrations `GraveShif
 
 ## To do first on 2026-12-24
 
-1. **Put the four open standing points questions to the owner** (full text in `Docs/pending-decisions.md`), record
-   the answers in `Docs/Designs/owner-decisions.md` and `Docs/upstream-sync-review.md`, and build any that change
-   behaviour:
-   - **S8:** the auditor's shuttle leaves 3 minutes after docking if empty and 10 at the latest; a report is 40 to
-     1000 characters. Accept these numbers?
-   - **R1:** should writing Passenger at the ID card console onto a head's card with no station record demote them?
-     Built: no.
-   - **S18:** should an undone or voided change still count against its author's 48-hour limit for that person?
-     Built: no.
-   - **S19:** on an ID card console save with no job picked, when should the card's title go into the station
-     record? Built: always, except on a card an antagonist wrote to themselves.
+1. **Build the two standing points answers the owner gave on the night of 2026-12-23** (`Docs/pending-decisions.md`;
+   all four answers are in `Docs/Designs/owner-decisions.md`, fourth set):
+   - **S18:** an undone or voided change still counts against its author's 48-hour limit for that person.
+   - **S19:** on an ID card console save with no job picked, the station record takes the card's title only when
+     that save changes the card's title, for every card.
+   - S8 (auditor numbers) and R1 (Passenger does not demote) were accepted as built.
 2. **Department exams** (`Docs/Designs/voice-and-exam-notes.md`): write the questions for Security, Engineering,
    Medical, Science and Cargo from the guidebook; the owner reviews them before they go live.
 3. **Voice** after that. On 2026-12-23 the owner's other fork was read (`SkellyVamps/space-station-14`, branch

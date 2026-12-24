@@ -5,19 +5,17 @@ demerits no longer apply: that system was replaced. Its answered questions are r
 `Docs/Designs/owner-decisions.md` and `Docs/upstream-sync-review.md`, and the earlier text of this file is in the git
 history.
 
-## Standing points: open
+## Standing points: answered on 2026-12-23, still to build
 
-Each row says what the code does now. If a question has already been answered, record the answer here and build it.
+The owner answered S8, R1, S18 and S19 (`Docs/Designs/owner-decisions.md`, fourth set). S8 and R1 stay as built.
+Two answers change behaviour and are not built yet:
 
-| # | Question | Built now |
+| # | Answer | Built now |
 |---|---|---|
-| S8 | Proposed numbers used as written: the auditor's shuttle leaves 3 minutes after docking if empty and 10 at the latest; a report is 40 to 1000 characters. Accept? | As proposed |
-| S18 | Should an undone or voided change still count against its author's 48-hour limit for that person? | No: only applied and overturned changes count |
-| S19 | An ID card console save with no job picked (access change, rename, title edit): when should the card's title go into the station record? One option is "only when that save changes the card's title", for every card. That lets typed titles through, and stops an access change after a Crew Ledger move from putting the old card title back into the manifest. | A card an antagonist wrote to themselves: never, so a typed title stays on the card only. Every other card: always, as the game did before, so such a save after a Crew Ledger move puts the old title back |
+| S18 | An undone or voided change still counts against its author's 48-hour limit for that person | Only applied and overturned changes count |
+| S19 | On an ID card console save with no job picked, the station record takes the card's title only when that save changes the card's title, for every card | Always for ordinary cards; never for a card an antagonist wrote to themselves |
 
-**R1 (from the merits build, still relevant).** A head's card whose station record is gone, written to Passenger at
-the ID card console, takes no authority away, because the console sends Passenger with every save of such a card, a
-rename included. Writing any other job demotes. Should Passenger demote too? Built: no.
+No standing points question is open.
 
 ## Command exams per department (owner, 2026-12-22): to do
 

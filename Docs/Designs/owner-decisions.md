@@ -169,3 +169,17 @@ The numbers in brackets are those the questions had in `Docs/pending-decisions.m
    station record, replacement cards included, not only the card they joined with.
 4. (S17) Accepted as built: only a current antagonist's own-card write is held back; a former antagonist's write
    moves them as usual.
+
+## Standing points: fourth set of owner answers (2026-12-23)
+
+The numbers in brackets are those the questions had in `Docs/pending-decisions.md`.
+
+1. (S8) Accepted as built: the auditor's shuttle leaves 3 minutes after docking if empty and 10 minutes at the
+   latest; a report is 40 to 1000 characters.
+2. (R1) Accepted as built: writing Passenger at the ID card console onto a head's card that has no station record
+   does not demote.
+3. (S18) A change that was undone or voided still counts against its author's 48-hour limit for that person, for
+   the amount asked. **Not built yet:** the code still counts only applied and overturned changes.
+4. (S19) On an ID card console save with no job picked, the station record takes the card's title only when that
+   save changes the card's title. This holds for every card, a card an antagonist wrote to themselves included.
+   **Not built yet:** the code still writes the title always, except on such an antagonist's card, never.
