@@ -53,6 +53,5 @@
 
 # These toys belong to the clown, give them back or get honked
 - type: contrabandSeverity
-  id: Honkraband 
+  id: Honkraband
   examineText: contraband-examine-text-Clown
-  

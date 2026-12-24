@@ -81,4 +81,3 @@ traitor-role-allegiances =
 
 traitor-role-notes =
     Additional notes:
-

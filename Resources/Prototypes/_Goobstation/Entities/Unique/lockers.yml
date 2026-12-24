@@ -10,7 +10,7 @@
     damageModifierSet: StructuralMetallic
   - type: ConditionalSpawner
     prototypes:
-    - UniqueMarkerNanorepLocker 
+    - UniqueMarkerNanorepLocker
 
 - type: entity
   id: UniqueLockerBlueshieldOfficerFilled

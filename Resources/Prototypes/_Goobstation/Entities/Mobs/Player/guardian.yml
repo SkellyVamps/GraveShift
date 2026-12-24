@@ -19,7 +19,7 @@
   parent: ActionTelepathy
   id: ActionTelepathyGuardian
   name: Guardian's Telepathy
-  description: 
+  description:
   components:
   - type: TelepathyAction
     dialogueTitle: telepathic-whisper-title

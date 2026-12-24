@@ -1,4 +1,4 @@
-﻿using Content.Shared.Lathe;
+using Content.Shared.Lathe;
 
 namespace Content.Server.Lathe;
 

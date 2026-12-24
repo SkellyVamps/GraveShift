@@ -69,7 +69,7 @@
 
 - files: ["delta.yml", "chloris.yml"]
   authors: Corvax team, pheenty
-  
+
 - files: ["convex.yml"]
   authors: Spacemann
 

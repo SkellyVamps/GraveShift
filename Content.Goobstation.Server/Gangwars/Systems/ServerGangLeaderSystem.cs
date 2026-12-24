@@ -67,5 +67,3 @@ public sealed partial class ServerGangLeaderSystem : EntitySystem
         }
     }
 }
-
-

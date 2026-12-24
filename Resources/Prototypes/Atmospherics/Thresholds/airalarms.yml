@@ -101,7 +101,7 @@
   id: danger # just any gas you don't want at all
   upperBound: !type:AlarmThresholdSetting
     threshold: 0.0001
-    
+
 # Goobstation Start
 - type: alarmThreshold
   id: stationBZ

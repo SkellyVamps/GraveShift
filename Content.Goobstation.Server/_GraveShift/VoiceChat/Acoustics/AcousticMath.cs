@@ -43,4 +43,3 @@ public static class AcousticMath
         return (pressure - min) / (full - min);
     }
 }
-

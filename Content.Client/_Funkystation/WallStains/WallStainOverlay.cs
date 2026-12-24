@@ -153,7 +153,7 @@ public sealed partial class WallStainOverlay : Overlay
 
             // Finally, make sure the entity is one of the following:
             if (!_entityManager.HasComponent<WallComponent>(uid) && // GraveShift - official replaced the Wall tag with WallComponent
-               
+
                 !_tagSystem.HasTag(uid, WindowTag) &&
                 !_tagSystem.HasTag(uid, AirlockTag))
             {

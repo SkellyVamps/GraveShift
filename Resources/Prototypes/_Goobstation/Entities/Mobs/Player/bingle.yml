@@ -216,4 +216,3 @@
     - map: [ "enum.BingleVisual.Combat" ]
       state: combat
       visible: false
-

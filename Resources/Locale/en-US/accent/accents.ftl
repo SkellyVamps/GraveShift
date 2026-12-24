@@ -87,7 +87,7 @@ accent-words-zombie-dwarf-1 = Beeersss
 accent-words-zombie-dwarf-2 = Ruum
 accent-words-zombie-dwarf-3 = Boooozze
 accent-words-zombie-dwarf-4 = Piintsss
- 
+
 # Generic Aggressive
 accent-words-generic-aggressive-1 = Grr
 accent-words-generic-aggressive-2 = Rrrr

@@ -85,4 +85,3 @@ public sealed partial class VoiceMaskComponent : Component
     [DataField]
     public bool ChangeIDName = false;
 }
-

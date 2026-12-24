@@ -20,7 +20,7 @@ public sealed class VentSpawnRule : StationEventSystem<VentSpawnRuleComponent>
 
         SubscribeLocalEvent<VentSpawnRuleComponent, AntagSelectLocationEvent>(OnSelectLocation);
     }
-    
+
     private void OnSelectLocation(Entity<VentSpawnRuleComponent> ent, ref AntagSelectLocationEvent args)
     {
         // Null once the rule has ended: its GameRuleComponent is removed then.

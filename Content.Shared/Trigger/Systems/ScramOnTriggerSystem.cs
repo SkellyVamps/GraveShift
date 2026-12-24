@@ -62,7 +62,7 @@ public sealed partial class ScramOnTriggerSystem : XOnTriggerSystem<ScramOnTrigg
 
         // Goobstation - start.
         // Being in a locker any container set your coordinate to the locker with 0 x,y
-        // So get the outer container's coordinate in case if you are a rat inside a backpack 
+        // So get the outer container's coordinate in case if you are a rat inside a backpack
         if (_container.IsEntityOrParentInContainer(uid))
         {
             if (!_container.TryGetOuterContainer(uid, Transform(uid), out var container))

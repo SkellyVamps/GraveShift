@@ -20,7 +20,7 @@
     range: 15
     checkCanAccess: false
   - type: WorldTargetAction
-    event: !type:ThrowFishingLureActionEvent  
+    event: !type:ThrowFishingLureActionEvent
 
 - type: entity
   parent: BaseAction

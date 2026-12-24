@@ -47,7 +47,7 @@
           type: ModSuitBoundUserInterface
     - type: ExplosionResistance
       damageCoefficient: 0.1
- 
+
 - type: entity
   parent: [ClothingModsuitGauntletsStandard, BaseSyndicateContraband]
   id: ClothingModsuitGauntletsContractor

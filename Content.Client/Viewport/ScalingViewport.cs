@@ -161,7 +161,7 @@ namespace Content.Client.Viewport
             EnsureViewportCreated();
 
             DebugTools.AssertNotNull(_viewport);
-            var transform = handle.DrawingHandleScreen.GetTransform(); //goobstation 
+            var transform = handle.DrawingHandleScreen.GetTransform(); //goobstation
             _viewport!.Render();
 
             if (_queuedScreenshots.Count != 0)

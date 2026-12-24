@@ -214,4 +214,3 @@ public sealed partial class ServerGangwarRuleSystem : GameRuleSystem<GangwarRule
     private bool PdaHasNanoChat(EntityUid pdaUid) =>
         _cartridgeLoader.HasProgram<NanoChatCartridgeComponent>(pdaUid);
 }
-

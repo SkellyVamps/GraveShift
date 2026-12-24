@@ -1199,7 +1199,7 @@
 - type: entity
   parent: BaseAction
   id: ActionRathenSpell
-  name: Rathen's Secret 
+  name: Rathen's Secret
   description: Blast off any nearby victims ass.
   components:
   - type: Action

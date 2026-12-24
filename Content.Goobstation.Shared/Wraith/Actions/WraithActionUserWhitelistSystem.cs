@@ -8,7 +8,7 @@ public sealed partial class WraithActionUserWhitelistSystem : EntitySystem
 {
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    
+
     public override void Initialize()
     {
         base.Initialize();

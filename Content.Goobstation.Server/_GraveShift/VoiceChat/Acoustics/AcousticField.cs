@@ -178,4 +178,3 @@ public sealed class AcousticField
         return (AcousticDirection) (((int) dir + 2) % 4);
     }
 }
-

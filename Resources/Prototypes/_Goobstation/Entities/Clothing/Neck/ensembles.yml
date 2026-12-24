@@ -44,7 +44,7 @@
 
 - type: entity
   parent: [ClothingNeckBase, BaseCommandContraband]
-  id: ClothingNeckEnsembleChiefEngineerWhite 
+  id: ClothingNeckEnsembleChiefEngineerWhite
   name: chief engineer's white ensemble
   description: In the event of a delamination, this won't protect you from the radiation. With how long you've been doing this, that wouldn't happen. Right?
   suffix: DO NOT MAP

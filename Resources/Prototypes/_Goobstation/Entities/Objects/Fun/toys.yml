@@ -1085,7 +1085,7 @@
         Slash: 5
     biteSound:
       collection: VulpkaninSnarls
-      
+
 - type: entity
   parent: BasePlushieSmall # GraveShift - official moved the secret stash onto the sized bases
   id: PlushieRouge
@@ -1386,7 +1386,7 @@
   parent: PlushieRedstonewolf
   id: EvilPlushieRedstonewolf
   suffix: Evil
-  
+
 - type: entity
   name: evil Rouge plush
   parent: PlushieRouge

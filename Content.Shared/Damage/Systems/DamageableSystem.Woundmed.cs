@@ -175,7 +175,7 @@ public sealed partial class DamageableSystem
     /// <summary>
     ///     [Woundmed]
     ///     Gets a List[BodyPartComponent, DamageableComponent]
-    ///     from an Entity[BodyComponent] using a <see cref="TargetBodyPart"/> as a mask. 
+    ///     from an Entity[BodyComponent] using a <see cref="TargetBodyPart"/> as a mask.
     /// </summary>
     /// <param name="body"></param>
     /// <param name="mask"></param>
@@ -495,7 +495,7 @@ public sealed partial class DamageableSystem
 
     /// <summary>
     ///     [Woundmed]
-    ///     Applies the provided <see cref="SplitDamageBehavior"/> onto the given body parts with the provided <see cref="DamageSpecifier"/>  
+    ///     Applies the provided <see cref="SplitDamageBehavior"/> onto the given body parts with the provided <see cref="DamageSpecifier"/>
     /// </summary>
     /// <param name="splitDamageBehavior"></param>
     /// <param name="damage"></param>

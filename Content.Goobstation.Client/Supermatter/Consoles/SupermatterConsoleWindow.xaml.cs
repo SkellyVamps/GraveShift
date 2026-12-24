@@ -209,7 +209,7 @@ public sealed partial class SupermatterConsoleWindow : FancyWindow
             return false;
 
         var container = scroll.Children.ElementAt(0) as BoxContainer;
-        if (container == null 
+        if (container == null
             || container.Children.Count() == 0)
             return false;
 
@@ -221,7 +221,7 @@ public sealed partial class SupermatterConsoleWindow : FancyWindow
 
         foreach (var control in container.Children)
         {
-            if (control == null 
+            if (control == null
                 || control is not SupermatterEntryContainer)
                 continue;
 

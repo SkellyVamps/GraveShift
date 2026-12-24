@@ -375,4 +375,3 @@
             min: 20
           - !type:RoundDurationCondition
             min: 3000 # 50 minutes
-

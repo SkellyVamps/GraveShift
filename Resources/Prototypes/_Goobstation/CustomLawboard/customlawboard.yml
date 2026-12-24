@@ -34,7 +34,7 @@
       lawString: law-antimov-2
     - order: 3
       lawString: law-antimov-3
-        
+
 - type: entity
   id: NTCustomLawboard
   parent: [BaseCustomLawboard, BaseCommandContraband]

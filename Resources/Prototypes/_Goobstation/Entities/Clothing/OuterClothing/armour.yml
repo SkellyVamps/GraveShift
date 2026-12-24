@@ -524,7 +524,7 @@
   - type: ToggleableClothing
     clothingPrototypes:
       head: ClothingHeadHatHoodSchemaMonk
-      
+
 #senior security
 - type: entity
   parent: ClothingOuterArmorBase

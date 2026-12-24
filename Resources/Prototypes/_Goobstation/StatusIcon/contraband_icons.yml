@@ -12,11 +12,10 @@
   icon:
     sprite: /Textures/_Goobstation/Interface/Misc/security_icons.rsi
     state: hud_contraband
-    
+
 - type: statusIcon
   parent: ContrabandIcon
   id: ContrabandIconNone
   icon:
     sprite: /Textures/_Goobstation/Interface/Misc/security_icons.rsi
     state: hud_none
-    

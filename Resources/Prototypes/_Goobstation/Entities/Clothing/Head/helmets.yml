@@ -321,7 +321,7 @@
     - WhitelistChameleon
   - type: HideLayerClothing
     layers: {}
-    
+
 - type: entity
   parent: ClothingHeadHatHelmetTemplar
   id: ClothingHeadHatHoodSchemaMonk

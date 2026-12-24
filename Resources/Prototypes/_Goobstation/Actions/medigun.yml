@@ -16,4 +16,3 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:MediGunUberActivateActionEvent
-    

@@ -12,7 +12,7 @@
   - type: Sprite
     sprite: Objects/Misc/monkeycube.rsi
     state: box_variant
-    
+
 - type: entity
   parent: BoxCardboard
   name: syndicate slime cube box

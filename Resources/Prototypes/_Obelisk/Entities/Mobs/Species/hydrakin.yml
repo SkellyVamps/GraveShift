@@ -141,7 +141,7 @@
   - type: HumanoidAppearance
     species: Hydrakin
   - type: Inventory
-    speciesId: hydrakin 
+    speciesId: hydrakin
     templateId: hydrakin
     displacements:
       jumpsuit:

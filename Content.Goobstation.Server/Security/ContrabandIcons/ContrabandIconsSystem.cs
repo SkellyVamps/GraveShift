@@ -12,7 +12,7 @@ public sealed class ContrabandIconsSystem : SharedContrabandIconsSystem
 
         SubscribeLocalEvent<VisibleContrabandComponent, MapInitEvent>(OnMapInit);
     }
-    
+
     private void OnMapInit(EntityUid uid, VisibleContrabandComponent component, MapInitEvent args)
     {
         ContrabandDetect(uid, component, SlotFlags.WITHOUT_POCKET);

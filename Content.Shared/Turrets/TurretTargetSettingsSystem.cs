@@ -15,7 +15,7 @@ public sealed partial class TurretTargetSettingsSystem : EntitySystem
 {
     [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private ItemToggleSystem _toggle = default!; // goob edit dont target disabled borgs
-    
+
     private ProtoId<AccessLevelPrototype> _accessLevelBorg = "Borg";
     private ProtoId<AccessLevelPrototype> _accessLevelBasicSilicon = "BasicSilicon";
 
@@ -131,7 +131,7 @@ public sealed partial class TurretTargetSettingsSystem : EntitySystem
 
         if (!_toggle.IsActivated(target)) // goob edit dont target disabled borgs
             return !HasAccessLevelExemption(ent, _accessLevelBorg); // goob edit dont target disabled borgs
-  
+
         return !HasAnyAccessLevelExemption(ent, accessLevels);
     }
 }

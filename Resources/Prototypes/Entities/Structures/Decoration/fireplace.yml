@@ -52,8 +52,8 @@
   - type: AlwaysHot
   - type: Construction # Frontier
     graph: FiresGraph # Frontier
-    node: FireplaceNode # Frontier  
-    
+    node: FireplaceNode # Frontier
+
   - type: IgnitionSource
     temperature: 700
     ignited: true
