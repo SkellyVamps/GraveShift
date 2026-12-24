@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client.UserInterface.Systems.Chat.Controls;
+using Content.Goobstation.Client._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Client.News.UI;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Shared.VoiceChat;
@@ -15,6 +16,7 @@ public sealed partial class ChatVoiceControls : IChatVoiceControls
 {
     public IEnumerable<Control> CreateControls()
     {
+        yield return new VoiceModeLabel(); // GraveShift
         yield return new VoiceMicButton();
         yield return new VoiceDeafenButton();
     }

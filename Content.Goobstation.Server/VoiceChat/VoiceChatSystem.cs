@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Goobstation.Common.CCVar;
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.Components;
 using Content.Goobstation.Shared.Loudspeaker.Components;
 using Content.Goobstation.Shared.VoiceChat;
@@ -43,6 +44,9 @@ using Content.Shared.Ghost.Components;
 
 namespace Content.Goobstation.Server.VoiceChat;
 
+// GraveShift - one listener in GetAudience. Range is 0 where the frame carries none (headset radio, broadcast).
+public readonly record struct VoiceAudienceEntry(NetUserId Listener, VoiceRoute Route, float Range);
+
 public sealed partial class VoiceChatSystem : EntitySystem
 {
     [Dependency] private VoiceChatManager _voice = default!;
@@ -72,7 +76,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private static readonly TimeSpan PermissionRecheck = TimeSpan.FromSeconds(2);
     private static readonly TimeSpan RefusalDisplay = TimeSpan.FromSeconds(3);
     private static readonly TimeSpan StateRefreshInterval = TimeSpan.FromMilliseconds(500);
-    private const float ListenerMargin = 2f;
+    private const float ListenerMargin = 0.5f; // GraveShift - was 2, which sent whispers to clients well out of earshot
     private const float WhisperRange = 3f;
     private static readonly ProtoId<TagPrototype> MuzzleTag = "Muzzle";
 
@@ -130,6 +134,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
         _voice.PushToTalkReceived += OnPushToTalk;
         _voice.MicMuteReceived += OnMicMute;
+        _voice.TalkModeReceived += SetTalkMode; // GraveShift
         InitializeGod();
     }
 
@@ -139,6 +144,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
         _voice.PushToTalkReceived -= OnPushToTalk;
         _voice.MicMuteReceived -= OnMicMute;
+        _voice.TalkModeReceived -= SetTalkMode; // GraveShift
         ShutdownGod();
     }
 
@@ -156,6 +162,21 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
         speaker.SelfMuted = muted;
         SendState(user, false);
+    }
+
+    // GraveShift - talking modes. The choice is kept per user; the client resets it on joining and at round start.
+    public void SetTalkMode(NetUserId user, VoiceTalkMode mode)
+    {
+        // Talk is the default, so there is nothing to remember for a player who has never spoken or switched.
+        if (mode == VoiceTalkMode.Talk && !_speakers.ContainsKey(user))
+            return;
+
+        GetSpeaker(user).TalkMode = mode;
+    }
+
+    public VoiceTalkMode GetTalkMode(NetUserId user)
+    {
+        return _speakers.TryGetValue(user, out var speaker) ? speaker.TalkMode : VoiceTalkMode.Talk;
     }
 
     public override void Update(float frameTime)
@@ -210,7 +231,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         return muted;
     }
 
-    private void HandleFrame(VoiceWebFrame frame, TimeSpan now)
+    public void HandleFrame(VoiceWebFrame frame, TimeSpan now) // GraveShift - public so tests can feed frames
     {
         if (!_player.TryGetSessionById(frame.User, out var session) ||
             session.Status != SessionStatus.InGame)
@@ -259,11 +280,13 @@ public sealed partial class VoiceChatSystem : EntitySystem
             speaker.Loudness.Reset();
         }
 
-        var loudness = _dynamicRange
-            ? speaker.Loudness.Update(db, _shoutThreshold, _whisperThreshold)
-            : VoiceLoudness.Normal;
+        // GraveShift - the player's chosen mode sets the range; loudness detection only counts on Talk
+        var detected = _dynamicRange
+            ? ToTalkMode(speaker.Loudness.Update(db, _shoutThreshold, _whisperThreshold))
+            : VoiceTalkMode.Talk;
         var megaphone = HasActiveMegaphone(uid);
-        var directRange = megaphone ? GetDirectRange(VoiceLoudness.Shout) : GetDirectRange(loudness);
+        var mode = VoiceTalkModes.Resolve(speaker.TalkMode, detected, megaphone);
+        var directRange = GetDirectRange(mode);
 
         if (!_routes.TryGetValue(frame.User, out var route))
         {
@@ -285,9 +308,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
             selfFlags |= VoiceSelfFlags.Broadcast;
         if (megaphone)
             selfFlags |= VoiceSelfFlags.Megaphone;
-        else if (loudness == VoiceLoudness.Shout)
+        else if (mode == VoiceTalkMode.Shout) // GraveShift
             selfFlags |= VoiceSelfFlags.Shout;
-        else if (loudness == VoiceLoudness.Whisper)
+        else if (mode == VoiceTalkMode.Whisper) // GraveShift
             selfFlags |= VoiceSelfFlags.Whisper;
 
         SendSelf(session, speaker, levels, selfFlags);
@@ -314,6 +337,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
                 Format = _format,
                 Global = group.Global,
                 Range = group.Range,
+                FallbackPosition = group.Position, // GraveShift
                 Payload = payload,
             }, group.Channels);
         }
@@ -531,14 +555,56 @@ public sealed partial class VoiceChatSystem : EntitySystem
         return nameEv.VoiceName;
     }
 
-    private float GetDirectRange(VoiceLoudness loudness)
+    // GraveShift - talking modes
+    private float GetDirectRange(VoiceTalkMode mode)
+    {
+        return VoiceTalkModes.GetRange(mode, _whisperRange, _range, _shoutRange);
+    }
+
+    private static VoiceTalkMode ToTalkMode(VoiceLoudness loudness)
     {
         return loudness switch
         {
-            VoiceLoudness.Shout => MathF.Max(_shoutRange, _range),
-            VoiceLoudness.Whisper => MathF.Min(_whisperRange, _range),
-            _ => _range,
+            VoiceLoudness.Shout => VoiceTalkMode.Shout,
+            VoiceLoudness.Whisper => VoiceTalkMode.Whisper,
+            _ => VoiceTalkMode.Talk,
         };
+    }
+
+    /// <summary>
+    /// GraveShift - for tests: who the next frame from this player would reach, and by which path.
+    /// Routing only: it does not check whether the speaker is able to speak, admin muted or in the lobby.
+    /// </summary>
+    public List<VoiceAudienceEntry> GetAudience(ICommonSession speakerSession)
+    {
+        var audience = new List<VoiceAudienceEntry>();
+        if (speakerSession.AttachedEntity is not { } uid)
+            return audience;
+
+        var speaker = GetSpeaker(speakerSession.UserId);
+        var detected = _dynamicRange ? ToTalkMode(speaker.Loudness.Mode) : VoiceTalkMode.Talk;
+        var mode = VoiceTalkModes.Resolve(speaker.TalkMode, detected, HasActiveMegaphone(uid));
+
+        _sessions = null;
+        var route = BuildRoute(speakerSession, uid, speaker, GetDirectRange(mode));
+
+        foreach (var group in route.Groups)
+        {
+            foreach (var channel in group.Channels)
+            {
+                audience.Add(new VoiceAudienceEntry(channel.UserId, group.Route, group.Range));
+            }
+        }
+
+        foreach (var transmission in route.Radio)
+        {
+            foreach (var (channel, target) in transmission.Targets)
+            {
+                audience.Add(new VoiceAudienceEntry(channel.UserId, target.Route, target.Range));
+            }
+        }
+
+        return audience;
     }
 
     private Route BuildRoute(ICommonSession speakerSession, EntityUid speakerUid, Speaker speaker, float directRange)
@@ -575,6 +641,12 @@ public sealed partial class VoiceChatSystem : EntitySystem
             CollectRadio(speakerUid, route, speaker);
         }
 
+        // GraveShift - in person only within the mode's distance and never past the talking range, so that someone on
+        // the speaker's channel who is further off gets the radio copy instead of losing it to a distant shout
+        var nearRange = MathF.Min(directRange, _range);
+        // The client may not know a source that is past the talking range, so tell it where that is
+        Vector2? fallbackPosition = direct != null && directRange > _range ? directOrigin.Position : null;
+
         _sessions ??= _player.Sessions;
         foreach (var session in _sessions)
         {
@@ -597,9 +669,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
             var primary = GetListenerCoordinates(listener);
             MapCoordinates? secondary = _aiHeldQuery.HasComp(listener) ? _transform.GetMapCoordinates(listener) : null;
 
-            if (direct is { } emitter && CanHear(directOrigin, directRange, primary, secondary, out var global))
+            if (direct is { } emitter && CanHear(directOrigin, nearRange, 0f, primary, secondary, out var global)) // GraveShift
             {
-                route.Add(GetNetEntity(emitter), directRoute, global, directRange, session.Channel);
+                route.Add(GetNetEntity(emitter), directRoute, global, directRange, session.Channel, fallbackPosition);
             }
             else if (TryHearRelay(_relays, primary, secondary, out var relay, out global))
             {
@@ -609,16 +681,20 @@ public sealed partial class VoiceChatSystem : EntitySystem
             {
                 route.Add(broadcastSource, VoiceRoute.Broadcast, true, 0f, session.Channel);
             }
-            else
+            // GraveShift - radio comes before the rest of a shout, so nobody gets both and no channel member gets neither
+            else if (AssignRadio(session, primary, secondary, route))
             {
-                AssignRadio(session, primary, secondary, route);
+            }
+            else if (direct is { } far && CanHear(directOrigin, directRange, ListenerMargin, primary, secondary, out global))
+            {
+                route.Add(GetNetEntity(far), directRoute, global, directRange, session.Channel, fallbackPosition);
             }
         }
 
         return route;
     }
 
-    private void AssignRadio(ICommonSession session, MapCoordinates primary, MapCoordinates? secondary, Route route)
+    private bool AssignRadio(ICommonSession session, MapCoordinates primary, MapCoordinates? secondary, Route route)
     {
         foreach (var transmission in route.Radio)
         {
@@ -628,15 +704,17 @@ public sealed partial class VoiceChatSystem : EntitySystem
             if (transmission.Recipients.Contains(session))
             {
                 transmission.Targets[session.Channel] = new VoiceMixTarget(NetEntity.Invalid, VoiceRoute.Radio, true, 0f);
-                return;
+                return true; // GraveShift
             }
 
             if (TryHearRelay(transmission.Relays, primary, secondary, out var relay, out var global))
             {
                 transmission.Targets[session.Channel] = new VoiceMixTarget(GetNetEntity(relay.Emitter), VoiceRoute.RadioSpeaker, global, relay.Range);
-                return;
+                return true; // GraveShift
             }
         }
+
+        return false; // GraveShift
     }
 
     private EntityUid? GetDirectEmitter(EntityUid speaker)
@@ -839,7 +917,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
         var bestDistance = float.MaxValue;
         foreach (var candidate in relays)
         {
-            if (!CanHear(candidate.Origin, candidate.Range, primary, secondary, out var candidateGlobal))
+            // GraveShift - no margin: the client is silent past the range, and a silent loudspeaker or phone copy
+            // must not take the place of the radio or a shout the listener could hear
+            if (!CanHear(candidate.Origin, candidate.Range, 0f, primary, secondary, out var candidateGlobal))
                 continue;
 
             var position = candidateGlobal && secondary is { } fallback ? fallback : primary;
@@ -855,9 +935,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
         return bestDistance < float.MaxValue;
     }
 
-    private static bool CanHear(MapCoordinates origin, float range, MapCoordinates primary, MapCoordinates? secondary, out bool global)
+    private static bool CanHear(MapCoordinates origin, float range, float margin, MapCoordinates primary, MapCoordinates? secondary, out bool global)
     {
-        var maxDistance = range + ListenerMargin;
+        var maxDistance = range + margin; // GraveShift
         var maxDistanceSquared = maxDistance * maxDistance;
 
         global = false;
@@ -1109,7 +1189,8 @@ public sealed partial class VoiceChatSystem : EntitySystem
         public string? RadioChannel;
         public bool Broadcasting;
 
-        public void Add(NetEntity source, VoiceRoute voiceRoute, bool global, float range, INetChannel channel)
+        // GraveShift - position is the same for every listener of a source, so it does not split groups
+        public void Add(NetEntity source, VoiceRoute voiceRoute, bool global, float range, INetChannel channel, Vector2? position = null)
         {
             foreach (var group in Groups)
             {
@@ -1120,7 +1201,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
                 }
             }
 
-            var created = new RouteGroup(source, voiceRoute, global, range);
+            var created = new RouteGroup(source, voiceRoute, global, range) { Position = position }; // GraveShift
             created.Channels.Add(channel);
             Groups.Add(created);
         }
@@ -1140,6 +1221,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         public readonly VoiceRoute Route = route;
         public readonly bool Global = global;
         public readonly float Range = range;
+        public Vector2? Position; // GraveShift
         public readonly List<INetChannel> Channels = new();
     }
 
@@ -1150,6 +1232,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         public bool PushToTalk;
         public bool PushToTalkRadio;
         public bool SelfMuted;
+        public VoiceTalkMode TalkMode; // GraveShift
         public bool Allowed;
         public EntityUid? CheckedEntity;
         public TimeSpan CheckedAt;

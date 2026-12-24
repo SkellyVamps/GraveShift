@@ -507,13 +507,13 @@ public sealed partial class GoobCVars
         CVarDef.Create("voice.lobby", true, CVar.SERVERONLY | CVar.ARCHIVE, "Whether players in the lobby can talk to everyone else in the lobby.");
 
     public static readonly CVarDef<bool> VoiceChatDynamicRange =
-        CVarDef.Create("voice.dynamic_range", true, CVar.SERVERONLY | CVar.ARCHIVE, "Whether shouting carries further and whispering stays close, based on each speaker's own normal loudness.");
+        CVarDef.Create("voice.dynamic_range", false, CVar.SERVERONLY | CVar.ARCHIVE, "Whether shouting carries further and whispering stays close, based on each speaker's own normal loudness. Only used while the player is on the normal talking mode."); // GraveShift - off by default, the player picks the mode
 
     public static readonly CVarDef<float> VoiceChatShoutRange =
-        CVarDef.Create("voice.shout_range", 15f, CVar.SERVERONLY | CVar.ARCHIVE, "Distance in tiles that shouted voice carries.");
+        CVarDef.Create("voice.shout_range", 16f, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE, "Distance in tiles that shouted voice carries."); // GraveShift - was 15, replicated for the range circle
 
     public static readonly CVarDef<float> VoiceChatWhisperRange =
-        CVarDef.Create("voice.whisper_range", 3f, CVar.SERVERONLY | CVar.ARCHIVE, "Distance in tiles that whispered voice carries.");
+        CVarDef.Create("voice.whisper_range", 3f, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE, "Distance in tiles that whispered voice carries."); // GraveShift - replicated for the range circle
 
     public static readonly CVarDef<float> VoiceChatShoutThreshold =
         CVarDef.Create("voice.shout_threshold", 14f, CVar.SERVERONLY | CVar.ARCHIVE, "How many dB above a speaker's normal loudness counts as shouting.");
@@ -535,6 +535,10 @@ public sealed partial class GoobCVars
 
     public static readonly CVarDef<bool> VoiceChatHearSelf =
         CVarDef.Create("voice.hear_self", false, CVar.CLIENTONLY | CVar.ARCHIVE, "Play your own voice back to you in game.");
+
+    // GraveShift
+    public static readonly CVarDef<bool> VoiceChatRangeCircle =
+        CVarDef.Create("voice.range_circle", true, CVar.CLIENTONLY | CVar.ARCHIVE, "Show a circle around you for how far your voice carries, after you change talking mode and while whispering.");
 
     #endregion
 

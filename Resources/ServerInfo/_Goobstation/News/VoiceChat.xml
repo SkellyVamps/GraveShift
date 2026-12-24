@@ -4,13 +4,16 @@
   ## Talking
   The further away someone is, the quieter you get. Anything in the way, like a wall, a door or a window, muffles you.
 
-  Talk louder than you normally do and you'll shout, which can be heard further away. Whispers can only be heard by people a few tiles away.
+  Press [bold][keybind="VoiceCycleMode"][/bold] to switch how loud you speak: Talk, then Shout, then Whisper, then back to Talk. A shout can be heard further away, and a whisper only by people a few tiles away. You start each round on Talk.
+
+  The label next to the chat box shows your mode. A circle around your character shows how far your voice reaches, all the time while you whisper and for a moment after you switch. Only you can see it.
+
   Any situations in which you normally wouldn't be able to type in chat in SS14, like when you are muted, dead, etc, you will not be able to speak out loud.
 
   Hold [bold][keybind="VoicePushToTalk"][/bold] to talk. If you'd rather not use PTT, switch to voice activation on the voice chat page.
 
   ## Radio
-  Hold [bold][keybind="VoicePushToTalkRadio"][/bold] to talk over the radio. Anyone nearby can still hear you as if you are speaking normally.
+  Hold [bold][keybind="VoicePushToTalkRadio"][/bold] to talk over the radio. Anyone nearby can still hear you at your current whisper, talk or shout distance. Your mode does not change how you sound over the radio: someone on your channel hears you in person when they are close enough, and over the radio otherwise.
 
   The radio button in chat is used to select your channel. If it's set to Local, [bold][keybind="VoicePushToTalkRadio"][/bold] uses the first channel on your headset. The same menu lets you mute channels you don't care about and turn the radio volume down.
 

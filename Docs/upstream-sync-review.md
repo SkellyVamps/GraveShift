@@ -1646,3 +1646,22 @@ were run in the cloud container and driven by keyboard and mouse. The server log
 
 "Simplify all test going forward so they are only testing what is necessary". Each change runs only the tests it can
 affect; the whole suite is kept for engine updates and merges from official or Goob. No test was removed.
+
+## Voice step 1, talking modes (2026-12-24)
+
+The owner's answers are in `Docs/Designs/voice-and-exam-notes.md`; the build plan is
+`Docs/Designs/voice-step1-plan.md`. The choices of the plan's section 6 follow its recommendations.
+
+Judgement calls made during the build, for review:
+
+| Topic | Choice |
+|---|---|
+| Phones, holopads, radio loudspeakers | Matched only inside their range (no listener margin), so a copy the client would play silently cannot replace the radio or a shout. Departs from plan 2.4 |
+| Station AI | The fallback position is also sent for a far shout from a camera |
+| Megaphone | The label reads "Megaphone" in the shout colour (tooltip: shout distance); the range circle is hidden while speaking into it |
+| Whisper circle | Full strength whenever speaking and not blocked, radio included |
+| Range circle switch | No options-menu entry; only the `voice.range_circle` setting. "Controls" has the key entry |
+| Speaker colours | The existing speaker line and list use the mode colours (whisper #3D7BE0, talk #EDEDED, shout #F2994A) |
+| Wording | Key entry "Voice Talking Mode (Talk, Shout, Whisper)"; tooltip "Your voice carries {range} tiles in person. Press {key} to change."; the voice chat news page rewritten for the key, label and circle |
+
+A live server with an old saved config can still hold `voice.shout_range` 15 or `voice.dynamic_range` true.

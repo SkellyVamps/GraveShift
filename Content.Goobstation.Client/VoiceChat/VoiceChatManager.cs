@@ -1,10 +1,12 @@
 using System.Net;
 using System.Net.Sockets;
 using Content.Goobstation.Common.CCVar;
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Robust.Client.UserInterface;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
+using Robust.Shared.Timing; // GraveShift
 
 namespace Content.Goobstation.Client.VoiceChat;
 
@@ -14,6 +16,7 @@ public sealed partial class VoiceChatManager
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IUriOpener _uriOpener = default!;
     [Dependency] private ILogManager _logManager = default!;
+    [Dependency] private IGameTiming _timing = default!; // GraveShift
 
     private readonly List<ushort> _mutedSpeakers = new();
 
@@ -35,6 +38,14 @@ public sealed partial class VoiceChatManager
 
     public bool Deafened { get; private set; }
 
+    // GraveShift: talking modes
+    public VoiceTalkMode TalkMode { get; private set; }
+
+    /// <summary>
+    /// GraveShift: the real time the player last switched mode, or zero if they have not since it was reset.
+    /// </summary>
+    public TimeSpan TalkModeChangedAt { get; private set; }
+
     public string? PageUrl { get; private set; }
 
     public string? LinkCode { get; private set; }
@@ -54,6 +65,7 @@ public sealed partial class VoiceChatManager
         _net.RegisterNetMessage<MsgVoiceSelf>(message => SelfReceived?.Invoke(message));
         _net.RegisterNetMessage<MsgVoicePushToTalk>();
         _net.RegisterNetMessage<MsgVoiceMicMute>();
+        _net.RegisterNetMessage<MsgVoiceTalkMode>(); // GraveShift
 
         _net.Connected += OnConnected;
         _cfg.OnValueChanged(GoobCVars.VoiceChatHearSelf, OnHearSelfChanged);
@@ -112,6 +124,39 @@ public sealed partial class VoiceChatManager
         DeafenedChanged?.Invoke(deafened);
     }
 
+    // GraveShift start: talking modes
+    public void SetTalkMode(VoiceTalkMode mode)
+    {
+        if (TalkMode == mode)
+            return;
+
+        TalkMode = mode;
+        TalkModeChangedAt = _timing.RealTime;
+        SendTalkMode();
+    }
+
+    public void CycleTalkMode()
+    {
+        SetTalkMode(VoiceTalkModes.Next(TalkMode));
+    }
+
+    /// <summary>
+    /// Goes back to Talk. Always tells the server, which keeps the choice across reconnects.
+    /// </summary>
+    public void ResetTalkMode()
+    {
+        TalkMode = VoiceTalkMode.Talk;
+        TalkModeChangedAt = TimeSpan.Zero;
+        SendTalkMode();
+    }
+
+    public void SendTalkMode()
+    {
+        if (_net.IsConnected)
+            _net.ClientSendMessage(new MsgVoiceTalkMode { Mode = TalkMode });
+    }
+    // GraveShift end
+
     public bool RequestLink()
     {
         if (!_net.IsConnected || !_cfg.GetCVar(GoobCVars.VoiceChatEnabled))
@@ -145,6 +190,7 @@ public sealed partial class VoiceChatManager
         SetWebConnected(false);
         SendSettings();
         SendMicMute();
+        ResetTalkMode(); // GraveShift
     }
 
     private void SendMicMute()

@@ -70,6 +70,7 @@ public sealed class VoicePlaybackStream : IDisposable
     public VoiceRoute Route;
     public bool Global;
     public float Range;
+    public Vector2? FallbackPosition; // GraveShift
     public TimeSpan LastActivity;
     public VoiceLevels Levels;
     public float Activity;

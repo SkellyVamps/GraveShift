@@ -58,6 +58,9 @@ binds:
 - function: VoicePushToTalkRadio # Goobstation - Voice chat
   type: State
   key: M
+- function: VoiceCycleMode # GraveShift
+  type: State
+  key: J
 - function: NamePeek # Goob
   type: State
   key: Alt

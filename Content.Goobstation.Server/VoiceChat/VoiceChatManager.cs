@@ -7,6 +7,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Content.Goobstation.Common.CCVar;
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Robust.Server.Player;
 using Robust.Server.ServerStatus;
@@ -50,6 +51,7 @@ public sealed partial class VoiceChatManager
 
     public event Action<NetUserId, bool, bool>? PushToTalkReceived;
     public event Action<NetUserId, bool>? MicMuteReceived;
+    public event Action<NetUserId, VoiceTalkMode>? TalkModeReceived; // GraveShift
 
     public void Initialize()
     {
@@ -64,6 +66,7 @@ public sealed partial class VoiceChatManager
         _net.RegisterNetMessage<MsgVoiceSelf>();
         _net.RegisterNetMessage<MsgVoicePushToTalk>(message => PushToTalkReceived?.Invoke(message.MsgChannel.UserId, message.Pressed, message.Radio));
         _net.RegisterNetMessage<MsgVoiceMicMute>(message => MicMuteReceived?.Invoke(message.MsgChannel.UserId, message.Muted));
+        _net.RegisterNetMessage<MsgVoiceTalkMode>(OnTalkMode); // GraveShift
         _net.Disconnect += OnDisconnect;
 
         LoadWebFiles();
@@ -81,6 +84,13 @@ public sealed partial class VoiceChatManager
         _cfg.UnsubValueChanged(GoobCVars.VoiceChatEnabled, OnEnabledChanged);
         _net.Disconnect -= OnDisconnect;
         StopServer();
+    }
+
+    // GraveShift - the byte comes from the client, so check it; the user comes from the connection, never the payload
+    private void OnTalkMode(MsgVoiceTalkMode message)
+    {
+        if (Enum.IsDefined(message.Mode))
+            TalkModeReceived?.Invoke(message.MsgChannel.UserId, message.Mode);
     }
 
     public bool TryDequeueEvent(out VoiceWebEvent ev)

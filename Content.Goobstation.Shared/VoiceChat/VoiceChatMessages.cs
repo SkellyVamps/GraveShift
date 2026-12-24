@@ -1,3 +1,4 @@
+using System.Numerics; // GraveShift
 using Lidgren.Network;
 using Robust.Shared.Network;
 using Robust.Shared.Serialization;
@@ -21,6 +22,7 @@ public sealed class MsgVoiceFrame : NetMessage
     public VoiceFormat Format;
     public bool Global;
     public float Range;
+    public Vector2? FallbackPosition; // GraveShift - where the source is, for a client that cannot see it
     public byte[] Payload = Array.Empty<byte>();
     public List<VoiceContributor>? Contributors;
 
@@ -34,6 +36,8 @@ public sealed class MsgVoiceFrame : NetMessage
         Format = (VoiceFormat) buffer.ReadByte();
         Global = buffer.ReadBoolean();
         Range = buffer.ReadFloat();
+        if (buffer.ReadBoolean()) // GraveShift
+            FallbackPosition = new Vector2(buffer.ReadFloat(), buffer.ReadFloat());
         var length = buffer.ReadVariableInt32();
         Payload = length is > 0 and <= VoiceCodec.FrameBytes ? buffer.ReadBytes(length) : Array.Empty<byte>();
 
@@ -58,6 +62,13 @@ public sealed class MsgVoiceFrame : NetMessage
         buffer.Write((byte) Format);
         buffer.Write(Global);
         buffer.Write(Range);
+        buffer.Write(FallbackPosition.HasValue); // GraveShift
+        if (FallbackPosition is { } fallback)
+        {
+            buffer.Write(fallback.X);
+            buffer.Write(fallback.Y);
+        }
+
         buffer.WriteVariableInt32(Payload.Length);
         buffer.Write(Payload);
 
