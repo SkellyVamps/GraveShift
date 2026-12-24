@@ -1493,3 +1493,104 @@ Answers given by the owner on 2026-12-22 to the sixteen questions in `Docs/Desig
 Earlier the same day: use the wiki's numbers; points gate only the command jobs plus Warden, Atmospheric Technician, Chemist and Salvage Specialist (and now the AI); existing jobs only; drop the command exam; keep the ghost-role inspector, restyled as a CentCom representative, with an audit console.
 
 17. THE EXAM IS KEPT (owner, later on 2026-12-22; this overrides every part of this document that says the exam is removed, including section 1 "Deleted: the exam, completely", build stage 1 and the test deletions). It works as the behaviour file describes: it is needed for Captain, Head of Personnel, the five department heads and the station AI (not for Warden, Atmospheric Technician, Chemist or Salvage Specialist); it is offered in the Service Record once the player has the points for at least one of those jobs; one pass covers all of them and is never retaken; the existing question pool, 10 questions with 8 to pass, and the 30-minute retry stay. In a round where a seat is open to everyone because no ready player qualifies, neither points nor the exam are needed. A pass or fail must be stored in the new storage, since the old entry table that held exam rows is dropped. The authority powers of a head do not depend on the exam separately: whoever holds the seat under the rank rules has them.
+
+## Standing points rebuild: judgement calls made during the build (2026-12-23)
+
+Made while building, not decided by the design. Say so if any should be different; questions that need an answer
+are in `Docs/pending-decisions.md`.
+
+| Call | Chosen |
+|---|---|
+| Names kept | The `Merits` folder, `Merit*` classes, `graveshift.merits.` settings and admin log type |
+| Edits outside our folders | A counters row in the character editor's job tab (`HumanoidProfileEditor`), and `EnsureDiskSpace` in `CartridgeLoaderSystem.Programs.cs` so the Crew Ledger fits on a full PDA; both marked GraveShift |
+| Who counts for "a ready player qualifies" | Only loaded accounts with the job switched on in the character they readied with; a job ban does not count. Before round start nothing is locked |
+| Record of another person | Officers see the last 50 entries; voided entries and entries undone at a round end stay with their label (design 2.6, owner 2026-12-23); a department head sees their own department only; an admin correction shows no admin name, the owner's own record included |
+| Round-end summary | Lists points awarded and marks undone ones; deductions are not read out (the earlier "awards public, penalties private" answer was kept) |
+| Request limits | Record view: one per 0.5 s. Job change: one per 2 s. State, change and overturn requests: 30 per 5 s per player |
+| Right-click option | Removed by the owner on 2026-12-23, with its window and field permission |
+| Audit | A department is audited at most once a round; a department named in `merits_audit` applies to the first order only; verdicts are announced to everyone; the shuttle flies with `FTLToCoordinates` to the chosen non-priority dock (the design named `FTLToDock`); the rule runs until the auditor is gone and no verdict waits |
+| Auditor | Role name "CentCom Auditor", access groups `AllAccess` plus `CentralCommand`, terminal in the pocket using the sprite of Goob's handheld fax |
+| Guidebook | "Service Record" rewritten in our own words from the built rules; it states that the station AI asks for points like the other gated jobs |
+| Who puts a job on points | Only a player job assignment could give it to: role requirements and playtime, whitelist, ban and a pre-selected antagonist role are checked (final review) |
+| Author record not loaded | A change is refused with the "could not be stored" message, because the 48 hour limit cannot be checked |
+| `merits_audit <department>` | If the drawn auditor belonged to that department, it is not used for them (another is drawn if one is eligible) and the admins are told once by admin log and chat alert (design 6.3 says never their own) |
+| Auditor shuttle | Ghosts do not count as aboard; an empty shuttle is looked for once a second; a shuttle that ends up at a priority dock leaves at once |
+| Gain alert at 25 | Counts officers' changes and audit points; admin corrections are not counted |
+
+
+## Standing points: owner answers (2026-12-23)
+
+1. The right-click "change standing points" option is removed. Points are changed only from the PDA Crew Ledger.
+2. The station AI job no longer needs 5 hours as a cyborg: the same rule as the other gated jobs.
+3. The character editor keeps a point-gated job selectable and shows a note: the points needed, the player's own,
+   and that without them they get the job only in a round where no qualified player takes it.
+4. Entries undone at a round end and entries voided by an admin are both visible, with a label, to officers who may
+   see that history and to the person.
+5. Each ready player counts for one gated job only: their highest-priority one that they could be assigned.
+6. An award an antagonist officer overturned is restored at round end, under the setting for an antagonist's
+   deductions.
+7. A department named in the audit command never overrides that the auditor's own department is not drawn.
+8. An overturn is refused unless the person the decision concerns is one the overturning officer may view. So the
+   Head of Personnel cannot overturn a decision about the Captain or the AI, and can still overturn a decision the
+   Captain or AI made about crew they may view.
+
+Calls made while building these answers. Say so if any should be different.
+
+| Call | Chosen |
+|---|---|
+| Order of a player's gated jobs | The priority the player set; a round-start seat only breaks a tie between equal priorities; then the order of `rules.yml` (most senior first). Owner answer on S14, 2026-12-23 |
+| Lobby note | Shown under every point-gated job, met or not, with an exam sentence when the exam is still needed. The character editor no longer locks a priority because of points; the late-join list still does |
+| Antagonist overturn | Follows `antag_given`: "deductions" restores an overturned award, "all" also an overturned deduction, "stand" neither. A restored decision that is to be undone for its own receiver is marked undone instead. A crashed round's overturns are taken back at the next round start |
+| "May view" for an overturn | The same test as opening the record: the character the account's record is shown under. People who left or ghosted stay viewable, so their decisions can still be overturned; a receiver since made into a cyborg or AI core, or whose mind is deleted, cannot be opened and so cannot be overturned about. The test is per account: a later character of the same account decides |
+
+## Standing points: further owner answers (2026-12-23)
+
+1. The limit of one author on one receiver within 48 hours counts what was ASKED for, not what the change moved
+   after the counter limits or a later recount. As built, an overturned change keeps counting; an undone or voided one
+   is not counted (open question S18 in `Docs/pending-decisions.md`).
+2. An antagonist who writes a job onto their own ID card at the console changes the card (title, icon, access)
+   only: the station record and the Service Record keep the old job and department, nothing else happens to them,
+   and an admin log line says so. Everyone else, and an antagonist writing another card, is as before.
+3. When more qualified ready players count for a gated job than it has round-start seats, the extra ones count for
+   their next gated job, so that job stays reserved for a runner-up. A player still reserves one job at most.
+4. Accepted: "may view" for an overturn is per account, so a former Captain who rejoins the same round as an
+   ordinary crew member can have the earlier decision overturned by the Head of Personnel.
+5. Confirmed as built: a demoted Captain or AI is an ordinary member; the ID card console stays free (no overturn,
+   no job move); moving someone who is in no department stays console only; the record portrait is unchanged.
+
+Calls made while building these answers. Say so if any should be different.
+
+| Call | Chosen |
+|---|---|
+| 48 hours: which entries count | As before: Applied and Overturned entries count, Undone and Voided ones do not |
+| Round pools and the per-employee limit | Unchanged: they count what a change moved when it was made (in memory, never recounted); a change still on its way counts what was asked |
+| `merits_pairs` | Unchanged: it sums what was moved; only its code comment changed |
+| Who keeps a contested seat | The one who set it higher; among equals the one with fewer gated jobs left after it; then the lowest account id |
+| Seats | All stations' round-start slots added up; a job no station has a slot for still keeps one player, as before |
+| "Own card" for an antagonist | The card the operator's character joined with, and any card linked to that character's own station record (owner answer on S16, 2026-12-23) |
+| Guidebook | One sentence on runners-up added. The sentence that a job written to your own card moves you was left as it is, so the antagonist case is not advertised |
+
+## Standing points: third set of owner answers (2026-12-23)
+
+The numbers in brackets are those the questions had in `Docs/pending-decisions.md`.
+
+1. (S14) The job a ready player counts for is their highest-priority gated job, even if it has no seat at round
+   start. A round-start seat only breaks ties between equal priority, then the order of the rules.
+2. (S15) Accepted as built: a contested seat goes to the lowest account id when all else is equal; the server does
+   not search for the choice that reserves the most jobs.
+3. (S16) The antagonist card-only rule covers any ID card in the antagonist's own name: any card linked to their own
+   station record, replacement cards included, not only the card they joined with.
+4. (S17) Accepted as built: only a current antagonist's own-card write is held back; a former antagonist's write
+   moves them as usual.
+
+Fixes from an independent verification and the calls made with them. Say so if any should be different.
+
+| Call | Chosen |
+|---|---|
+| Station record key of "own card" | Remembered when the character spawns; the service record's spawn handler now runs after the station records' |
+| Card an antagonist wrote to themselves, later saved with no job | The record keeps its title, also against a title typed by hand (open question S19). The name is written |
+| The record's job changes (console write or Crew Ledger move) | The console shows the record's job again for every card linked to that record, replacement cards included |
+| Named audit department replaced | An admin alert in chat as well as the log line, once per auditor |
+| Auditor's reward line | Hidden from other rank holders like the report lines; the account and admins see it. The point itself still shows in the Command counter |
+| Crew Ledger roster | One line per account: the newest character that can receive points. An earlier character drops off the list, even if the newest one is out of the viewer's reach |
+| Cutting long names and reasons | One shared helper that never splits a surrogate pair |

@@ -322,3 +322,7 @@ config.json
 
 # C# Dev Kit cache file
 *.lscache
+
+# GraveShift: local agent tooling state (holds conversation text), never commit
+.claude-flow/
+.swarm/

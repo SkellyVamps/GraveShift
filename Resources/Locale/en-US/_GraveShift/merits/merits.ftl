@@ -65,6 +65,7 @@ merits-issue-fail-round = Points can be changed only during a shift{ $minutes ->
 }
 merits-issue-fail-crew = Too few crew on station to change points.
 merits-issue-fail-giver = You cannot do that in your current state.
+merits-request-fail-busy = Too many requests at once. Wait a moment.
 merits-issue-fail-authority = You hold no rank that may change points.
 merits-issue-fail-scope = That crew member is outside your authority.
 merits-issue-fail-target = That crew member cannot receive points.
@@ -137,11 +138,6 @@ merits-ledger-row-job = ({ $job })
 merits-ledger-row-own = { $name } (you)
 merits-ledger-row-link = profile
 merits-ledger-row-own-link = my record
-
-# The right-click option on a person
-merits-verb-change = Change standing points
-merits-verb-change-tooltip = Open this person's profile in your crew ledger.
-merits-verb-fail = Your crew ledger has nobody on record who looks like this.
 
 # Moving a crew member to another job
 merits-move-heading = Change job
@@ -412,18 +408,77 @@ merits-exam-q-record-scope-a3 = Print a commendation form; the paper counts as p
 merits-exam-q-record-scope-a4 = It cannot; only the AI changes points
 
 # Department audit
-ghost-role-information-merit-inspector-name = Central Command representative
-ghost-role-information-merit-inspector-description = Central Command has sent you to look over one department of the station. Watch it work and talk to its people.
-ghost-role-information-merit-inspector-rules = You are not an antagonist. You are an impartial official: do not take sides, do not do the crew's work for them, and judge only what you see during your visit.
-merits-inspector-job-title = Central Command Representative
+ghost-role-information-merit-inspector-name = CentCom Auditor
+ghost-role-information-merit-inspector-description = CentCom has sent you to audit the station. Your audit terminal names the department; watch it work, talk to its people and file your report.
+ghost-role-information-merit-inspector-rules = You are not an antagonist. You are an impartial official: do not take sides, do not do the crew's work for them, and report only what you saw during your visit. Your reports change people's standing points and are read by administrators.
+merits-inspector-job-title = CentCom Auditor
 
-merits-audit-brief = You are here to look over { $department }. Watch how the department works and talk to its people. You have no report to file on this visit.
-merits-audit-brief-none = No department can be audited this shift. You are free to look around the station.
-merits-audit-announce-arrival = Central Command has sent { $name } to look over { $department }.
+merits-audit-brief = You are here to audit the station. Use the audit terminal in your pocket to order an audit, visit the department it names, then file your report on the same terminal.
+merits-audit-announce-arrival = CentCom Auditor { $name } has arrived to inspect the station.
+merits-audit-announce-order = { $department } is now under audit by CentCom Auditor { $name }.
+merits-audit-announce-verdict = CentCom has ruled on the audit of { $department }: { $verdict }.
 
-cmd-merits_audit-desc = Starts a department audit: a Central Command representative ghost role that arrives to look over one department.
+merits-audit-terminal-title = Audit terminal
+merits-audit-terminal-locked = Authorisation required.
+merits-audit-terminal-none = No audit is open.
+merits-audit-terminal-open = Under audit: { $department }
+merits-audit-terminal-wait = The report can be filed in { $time }.
+merits-audit-terminal-left = Audits left this shift: { $left }
+merits-audit-terminal-start = Start audit
+merits-audit-terminal-send = Send report
+merits-audit-terminal-hint = Report, { $min } to { $max } characters
+merits-audit-terminal-pending = { $department }: verdict in { $time }
+
+merits-audit-outcome-clean = No violations
+merits-audit-outcome-minor = Minor violations
+merits-audit-outcome-serious = Serious violations
+merits-audit-outcome-obstructed = Department obstructed the inspection
+merits-audit-outcome-impossible = Inspection impossible
+
+merits-audit-result-upheld = { $outcome }
+merits-audit-result-noted = { $outcome }, noted with no change
+merits-audit-result-returned = the report was returned
+
+merits-audit-start-ok = Audit ordered. The order is printing.
+merits-audit-start-open = File the report on the open audit first.
+merits-audit-start-limit = No more audits may be ordered this shift.
+merits-audit-start-none = No department can be audited right now.
+merits-audit-report-ok = Report sent. CentCom will return a verdict.
+merits-audit-report-none = There is no audit to report on.
+merits-audit-report-early = It is too soon to file this report.
+merits-audit-report-length = The report must be { $min } to { $max } characters.
+
+merits-audit-order-name = audit order
+merits-audit-order-text = [head=2]CentCom audit order { $id }[/head]
+    Auditor: { $name }
+    Department under audit: [bold]{ $department }[/bold]
+    Visit the department, then file your report on the audit terminal.
+merits-audit-verdict-name = audit verdict
+merits-audit-verdict-text = [head=2]CentCom verdict on audit { $id }[/head]
+    Department: [bold]{ $department }[/bold]
+    Ruling: { $verdict }
+    Points for each member: { $points }
+
+merits-audit-reason = Audit: { $outcome }
+merits-audit-report-reason = Audit report accepted
+merits-audit-reward-reason = Reward for accepted audit reports
+merits-audit-notice = CentCom audit of { $department }: { $amount } standing points ({ $reason }). You now have { $points }.
+
+cmd-merits_audit_review-desc = Accepts or rejects a CentCom audit report that is waiting for its verdict.
+cmd-merits_audit_review-help = Usage: merits_audit_review <id> <accept|reject>
+cmd-merits-audit-review-bad = Give a report number and "accept" or "reject".
+cmd-merits-audit-review-gone = No report with that number is waiting for a verdict.
+cmd-merits-audit-review-hint-id = <id>
+cmd-merits-audit-review-hint-answer = <accept|reject>
+
+cmd-merits_audit-desc = Starts a department audit: a CentCom Auditor ghost role. A named department is the one of the first order.
 cmd-merits_audit-help = Usage: merits_audit [department]
 cmd-merits-audit-running = An audit is already running.
 cmd-merits-audit-no-round = No round is running.
 cmd-merits-audit-failed = The audit could not start: the representative has nowhere to arrive.
 cmd-merits-audit-hint = [department]
+
+# The note under a point-gated job in the character editor
+merits-lobby-note = Needs { $needs }. Without these points you only get this job in a round where no qualified player takes it.
+merits-lobby-note-need = { $need } { $department } points (you have { $have })
+merits-lobby-note-exam = The command exam is needed too.

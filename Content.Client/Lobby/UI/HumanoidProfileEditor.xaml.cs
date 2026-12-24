@@ -1033,7 +1033,8 @@ namespace Content.Client.Lobby.UI
                     selector.Setup(items, job.LocalizedName, 200, job.LocalizedDescription, icon, job.Guides);
                     selector.SelectedColors = JobPriorityColors; // Goob
 
-                    if (!_requirements.IsAllowed(job, (HumanoidCharacterProfile?) _preferencesManager.Preferences?.SelectedCharacter, out var reason))
+                    // GraveShift - the standing points never lock a priority here, a note says what they ask
+                    if (!_requirements.IsAllowed(job, (HumanoidCharacterProfile?) _preferencesManager.Preferences?.SelectedCharacter, out var reason, meritGate: false))
                     {
                         selector.LockRequirements(reason);
                     }
@@ -1113,6 +1114,12 @@ namespace Content.Client.Lobby.UI
                     jobContainer.AddChild(selector);
                     jobContainer.AddChild(loadoutWindowBtn);
                     category.AddChild(jobContainer);
+
+                    // GraveShift - what a point-gated job asks for, under its row
+                    var pointNote = new Content.Client._GraveShift.Lobby.JobPointNoteEvent(job.ID);
+                    _entManager.EventBus.RaiseEvent(EventSource.Local, ref pointNote);
+                    if (pointNote.Note is { } noteText)
+                        category.AddChild(new Content.Client._GraveShift.Lobby.JobPointNoteLabel(job.ID, noteText));
                 }
             }
 

@@ -413,6 +413,9 @@ public sealed partial class MeritManager : IPostInjectInit
             List<StandingChange> rows;
             try
             {
+                if (BeforeStatusForTest is { } hook)
+                    await hook(ids);
+
                 result = await _db.SetStandingChangeStatusAsync(ids, (int) status, (int?) fromStatus, max, record);
                 if (result.Changed.Count == 0)
                     return result;
@@ -765,6 +768,11 @@ public sealed partial class MeritManager : IPostInjectInit
     /// how a test holds a write open the way a real database does, or (by throwing) makes it fail.
     /// </summary>
     public Func<StandingChange, Task>? BeforeStoreForTest;
+
+    /// <summary>
+    /// Test hook: awaited before the status of stored changes is rewritten; by throwing, a test makes it fail.
+    /// </summary>
+    public Func<IReadOnlyCollection<int>, Task>? BeforeStatusForTest;
 
     /// <summary>
     /// Test hook: awaited before a command exam result is stored. The test database answers within the call,

@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Content.Goobstation.Client._GraveShift.Merits;
 using Content.Goobstation.Server._GraveShift.Merits;
 using Content.Goobstation.Shared._GraveShift.Merits;
 using Content.IntegrationTests.Fixtures;
+using Content.IntegrationTests.Fixtures.Attributes;
 using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Merits;
@@ -15,6 +18,39 @@ namespace Content.IntegrationTests.Tests._GraveShift.Merits;
 [TestOf(typeof(MeritSystem))]
 public sealed class MeritOverturnTest : MeritGameTest
 {
+    [SidedDependency(Side.Client)] private MeritClientSystem _client = default!;
+
+    [Test]
+    [Description("A reversal that recounts a later entry gives its author none of the 48 hour limit back.")]
+    public async Task RecountAfterAReversalGivesNoPairAllowanceBack()
+    {
+        await OpenIssuing();
+        // The round's pool is not what is tested here, and it is smaller than the award.
+        await OverrideCVar(Side.Server, MeritCVars.StationPoolPlusPerX, 100);
+        var captain = await PlayerAs(Captain);
+        var personnel = await MakeCrew(HeadOfPersonnel);
+        var chief = await MakeCrew(ChiefEngineer);
+        var engineer = await MakeCrew(StationEngineer);
+
+        var (success, message, award) = await Change(personnel.Mind, engineer.Mind, Engineering, 10);
+        Assert.That(success, Is.True, message);
+        (success, message, var deduction) = await Change(chief.Mind, engineer.Mind, Engineering, -2);
+        Assert.That(success, Is.True, message);
+        Assert.That(deduction.Applied, Is.EqualTo(-2));
+
+        // Without the award the counter is at 0, so the later deduction now moves nothing.
+        (success, message) = await Overturn(captain, award.Id);
+        Assert.That(success, Is.True, message);
+        Assert.That((await Rows(engineer.User)).Single(row => row.Id == deduction.Id).Applied, Is.Zero);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Merits.PairUsed(chief.User, engineer.User), Is.EqualTo(new StandingAllowance(0, 2)));
+            Assert.That(Merits.PairUsed(personnel.User, engineer.User), Is.EqualTo(new StandingAllowance(10, 0)),
+                "An overturned decision still counts.");
+        });
+    }
+
     [Test]
     [Description("The Captain overturns a head's decision: the counter is replayed, a history line records it, and the head gets nothing back.")]
     public async Task CaptainOverturnsAHead()
@@ -234,5 +270,53 @@ public sealed class MeritOverturnTest : MeritGameTest
         // The head who made the decision is offered nothing.
         var own = (await View(chief.Session, token)).Data!;
         Assert.That(own.History.Select(row => row.Handle), Is.All.Zero);
+    }
+
+    [Test]
+    [Description("An overturn about someone the officer may not open is refused by the server, however it is asked for: the Head of Personnel cannot touch a decision about the Captain, and can one of the station AI about an engineer.")]
+    public async Task HeadOfPersonnelCannotOverturnAboutTheCaptain()
+    {
+        await OpenIssuing();
+        var personnel = await PlayerAs(HeadOfPersonnel);
+        var pda = await IssuedPda(personnel);
+        await OpenPda(ServerSession!, pda);
+        var captain = await MakeCrew(Captain);
+        var ai = await MakeCrew(StationAi);
+        var engineer = await MakeCrew(StationEngineer);
+
+        var (_, _, aboutCaptain) = await Change(ai.Mind, captain.Mind, Command, 1);
+        var (_, _, aboutEngineer) = await Change(ai.Mind, engineer.Mind, Engineering, 3);
+
+        var results = new List<(bool Success, string Message)>();
+        void OnResult(bool success, string message) => results.Add((success, message));
+        await Client.WaitPost(() => _client.OverturnResult += OnResult);
+
+        // The request a modified client would send: a handle it was never offered.
+        async Task Send(int rowId)
+        {
+            var handle = 0;
+            NetEntity named = default;
+            await Server.WaitPost(() =>
+            {
+                handle = Merits.GetHandle(rowId);
+                named = SEntMan.GetNetEntity(pda);
+            });
+            await Client.WaitPost(() => CEntMan.EntityNetManager.SendSystemNetworkMessage(
+                new MeritOverturnRequestEvent(handle, Reason, true, named)));
+            await RunTicksSync(30);
+        }
+
+        await Send(aboutCaptain.Id);
+        await Send(aboutEngineer.Id);
+        await Client.WaitPost(() => _client.OverturnResult -= OnResult);
+
+        Assert.That(results, Has.Count.EqualTo(2));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(results[0], Is.EqualTo((false, Text("merits-overturn-fail-row"))));
+            Assert.That(results[1].Success, Is.True, results[1].Message);
+            Assert.That(await Standing(captain.User, Command), Is.EqualTo(1));
+            Assert.That(await Standing(engineer.User, Engineering), Is.Zero);
+        }
     }
 }

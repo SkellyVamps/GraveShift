@@ -614,7 +614,7 @@ public abstract partial class ServerDbBase
 
     /// <summary>
     /// Author and receiver pairs with at least <paramref name="min"/> points given since a time, largest
-    /// first. Ordinary awards only, counted as the limit on a pair counts them. There is no index for this:
+    /// first. Ordinary awards only, with what they moved (the limit on a pair counts what was asked). There is no index for this:
     /// it reads every row since that time.
     /// </summary>
     public async Task<List<(Guid Author, Guid Receiver, int Sum)>> GetStandingPairSumsAsync(

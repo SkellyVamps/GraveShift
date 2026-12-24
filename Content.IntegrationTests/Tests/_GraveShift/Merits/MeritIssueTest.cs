@@ -379,7 +379,8 @@ public sealed class MeritIssueTest : MeritGameTest
         {
             Assert.That(Merits.EmployeeUsed(Captain, engineer.User), Is.EqualTo(new StandingAllowance(3, 0)), "Only what moved is used.");
             Assert.That(Merits.PoolUsed(Captain), Is.EqualTo(new StandingAllowance(3, 0)));
-            Assert.That(Merits.PairUsed(PlayerUser, engineer.User), Is.EqualTo(new StandingAllowance(3, 0)));
+            Assert.That(Merits.PairUsed(PlayerUser, engineer.User), Is.EqualTo(new StandingAllowance(10, 0)),
+                "The limit per author and player counts what was asked.");
         });
 
         var before = (await Rows(engineer.User)).Count;
@@ -454,6 +455,70 @@ public sealed class MeritIssueTest : MeritGameTest
         await OverrideCVar(Side.Server, MeritCVars.RankLateJoin, "round_start");
         var lateQuartermaster = await MakeCrew(Quartermaster, lateJoin: true);
         await Server.WaitAssertion(() => Assert.That(Merits.TryGetRank(lateQuartermaster.Mind, out _), Is.False));
+    }
+
+    [Test]
+    [Description("A change cut by 0 or the maximum uses the whole asked amount of the limit per author and player.")]
+    public async Task PairLimitCountsAClampedChangeInFull()
+    {
+        await OpenIssuing();
+        await WidePools();
+        var captain = await PlayerAs(Captain);
+        var high = await MakeCrew(StationEngineer);
+        var low = await MakeCrew(StationEngineer);
+
+        await SetPoints(high.User, Engineering, 227);
+        await SetPoints(low.User, Engineering, 2);
+
+        var (success, message, result) = await Change(captain, high.Mind, Engineering, 10);
+        Assert.That(success, Is.True, message);
+        Assert.That(result.Applied, Is.EqualTo(3));
+
+        (success, message, result) = await Change(captain, low.Mind, Engineering, -8);
+        Assert.That(success, Is.True, message);
+        Assert.That(result.Applied, Is.EqualTo(-2));
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Merits.PairUsed(PlayerUser, high.User), Is.EqualTo(new StandingAllowance(10, 0)));
+            Assert.That(Merits.PairUsed(PlayerUser, low.User), Is.EqualTo(new StandingAllowance(0, 8)));
+        });
+
+        // The limit per employee counts what moved (9 and 8 are left), so only the pair refuses these.
+        (success, message, _) = await Change(captain, high.Mind, Engineering, 6);
+        Assert.That(success, Is.False);
+        Assert.That(message, Is.EqualTo(LimitText("merits-issue-fail-pair", 5, true)));
+
+        (success, message, _) = await Change(captain, low.Mind, Engineering, -3);
+        Assert.That(success, Is.False);
+        Assert.That(message, Is.EqualTo(LimitText("merits-issue-fail-pair", 2, false)));
+    }
+
+    [Test]
+    [Description("The limit per author and player keeps what was asked when a reversal recounts a later change to less.")]
+    public async Task ReversalGivesNoneOfThePairLimitBack()
+    {
+        await OpenIssuing();
+        await WidePools();
+        await OverrideCVar(Side.Server, MeritCVars.StationEmployeeMinus, 100);
+        var captain = await PlayerAs(Captain);
+        var engineer = await MakeCrew(StationEngineer);
+
+        var earlier = await Seed(engineer.User, new NetUserId(Guid.NewGuid()), 5);
+        var (success, message, _) = await Change(captain, engineer.Mind, Engineering, -5);
+        Assert.That(success, Is.True, message);
+
+        Assert.That(await RunOnServer(() => Merits.AdminToggleVoided(earlier.Id)), Is.True);
+        await RunTicksSync(2);
+
+        var later = (await Rows(engineer.User)).Single(row => row.AuthorUserId == PlayerUser.UserId);
+        Assert.That((later.Amount, later.Applied), Is.EqualTo((-5, 0)), "The reversal recounts the later change.");
+        await Server.WaitAssertion(() =>
+            Assert.That(Merits.PairUsed(PlayerUser, engineer.User), Is.EqualTo(new StandingAllowance(0, 5))));
+
+        (success, message, _) = await Change(captain, engineer.Mind, Engineering, -6);
+        Assert.That(success, Is.False);
+        Assert.That(message, Is.EqualTo(LimitText("merits-issue-fail-pair", 5, false)));
     }
 
     [Test]
@@ -553,6 +618,112 @@ public sealed class MeritIssueTest : MeritGameTest
 
         Assert.That(await Standing(traitor.User, Engineering), Is.Zero, "Received before the role, undone under 'whole_round'.");
         Assert.That(await Standing(clean.User, Engineering), Is.Zero, "An antagonist's award, undone under 'all'.");
+    }
+
+    [TestCase("deductions", 13, StandingChangeStatus.Applied)]
+    [TestCase("all", 11, StandingChangeStatus.Applied)]
+    [TestCase("stand", 10, StandingChangeStatus.Overturned)]
+    [Description("What an antagonist officer overturned is taken back at round end as their deductions are: an overturned award under 'deductions', an overturned deduction only under 'all'.")]
+    public async Task AntagonistOverturnIsTakenBack(string setting, int expected, StandingChangeStatus awardStatus)
+    {
+        await OpenIssuing();
+        await WidePools();
+        await OverrideCVar(Side.Server, MeritCVars.AntagGiven, setting);
+
+        var captain = await PlayerAs(Captain);
+        var personnel = await MakeCrew(HeadOfPersonnel);
+        var ai = await MakeCrew(StationAi);
+        var engineer = await MakeCrew(StationEngineer);
+
+        await SetPoints(engineer.User, Engineering, 10);
+        var (_, _, award) = await Change(captain, engineer.Mind, Engineering, 3);
+        var (_, _, deduction) = await Change(captain, engineer.Mind, Engineering, -2);
+
+        await MakeAntagonist(personnel.Mind);
+        await MakeAntagonist(ai.Mind);
+        Assert.That((await Overturn(personnel.Mind, award.Id, investigated: true)).Success, Is.True);
+        Assert.That((await Overturn(ai.Mind, deduction.Id, investigated: true)).Success, Is.True);
+        Assert.That(await Standing(engineer.User, Engineering), Is.EqualTo(10));
+
+        await EndRound();
+        await Server.WaitPost(() =>
+        {
+            var ev = new RoundEndTextAppendEvent();
+            SEntMan.EventBus.RaiseEvent(EventSource.Local, ref ev);
+        });
+        await RunTicksSync(5);
+
+        var rows = await Rows(engineer.User);
+        var overturns = rows.Where(row => row.Kind == (int) StandingChangeKind.Overturn).ToList();
+        var ofAward = overturns.Single(row => row.RelatedId == award.Id);
+        var ofDeduction = overturns.Single(row => row.RelatedId == deduction.Id);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(await Standing(engineer.User, Engineering), Is.EqualTo(expected));
+            Assert.That(await StoredStanding(engineer.User, Engineering), Is.EqualTo(expected));
+            Assert.That(rows.Single(row => row.Id == award.Id).Status, Is.EqualTo((int) awardStatus));
+            Assert.That(ofAward.Status, Is.EqualTo((int) (setting == "stand"
+                ? StandingChangeStatus.Applied
+                : StandingChangeStatus.Undone)));
+            Assert.That(ofDeduction.Status, Is.EqualTo((int) (setting == "all"
+                ? StandingChangeStatus.Undone
+                : StandingChangeStatus.Applied)));
+            Assert.That(overturns.Select(row => row.AuthorAntag && row.Status == (int) StandingChangeStatus.Applied),
+                Is.All.False, "A judged overturn keeps no mark.");
+        }
+    }
+
+    [Test]
+    [Description("A restore that could not be stored at round end keeps its mark through the clean-up, and the next round start takes the overturn back.")]
+    public async Task FailedRestoreIsTriedAgain()
+    {
+        await OpenIssuing();
+        await OverrideCVar(Side.Server, MeritCVars.AntagGiven, "deductions");
+
+        var captain = await PlayerAs(Captain);
+        var personnel = await MakeCrew(HeadOfPersonnel);
+        var engineer = await MakeCrew(StationEngineer);
+
+        var (_, _, award) = await Change(captain, engineer.Mind, Engineering, 3);
+        await MakeAntagonist(personnel.Mind);
+        Assert.That((await Overturn(personnel.Mind, award.Id, investigated: true)).Success, Is.True);
+
+        // The refused writes are logged as errors, which is expected here and nowhere else.
+        bool Refused(string sawmill, Serilog.Events.LogEvent log) =>
+            log.RenderMessage().Contains("test: the database is away");
+
+        Pair.ServerLogHandler.JudgeLog += Refused;
+        try
+        {
+            await Server.WaitPost(() => Manager.BeforeStatusForTest = _ => throw new InvalidOperationException("test: the database is away"));
+
+            // The round end, then the clean-up, which goes over the same overturns again.
+            await Server.WaitPost(() => Merits.UndoForAntagonists());
+            await RunTicksSync(5);
+            await Server.WaitPost(() => Merits.UndoForAntagonists());
+            await RunTicksSync(5);
+        }
+        finally
+        {
+            await Server.WaitPost(() => Manager.BeforeStatusForTest = null);
+            Pair.ServerLogHandler.JudgeLog -= Refused;
+        }
+
+        var overturn = (await Rows(engineer.User)).Single(row => row.Kind == (int) StandingChangeKind.Overturn);
+        Assert.That((overturn.AuthorAntag, overturn.Status), Is.EqualTo((true, (int) StandingChangeStatus.Applied)),
+            "The restore is still owed.");
+
+        await RunOnServer(() => Merits.RoundStartHousekeeping(overturn.RoundId + 1));
+        await RunTicksSync(5);
+
+        var rows = (await Rows(engineer.User)).ToDictionary(row => row.Id);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(rows[award.Id].Status, Is.EqualTo((int) StandingChangeStatus.Applied));
+            Assert.That(rows[overturn.Id].Status, Is.EqualTo((int) StandingChangeStatus.Undone));
+            Assert.That(await StoredStanding(engineer.User, Engineering), Is.EqualTo(3));
+        }
     }
 
     [Test]
@@ -774,6 +945,25 @@ public sealed class MeritIssueTest : MeritGameTest
         });
 
         Assert.That(await Standing(engineer.User, Engineering), Is.EqualTo(30));
+    }
+
+    [Test]
+    [Description("An author whose record is not in memory has no history for the limit per pair, so their change is refused.")]
+    public async Task AuthorWithoutRecordCannotChange()
+    {
+        await OpenIssuing();
+        var chief = await PlayerAs(ChiefEngineer);
+        var engineer = await MakeCrew(StationEngineer);
+        await Server.WaitPost(() => Manager.UnloadForTest(PlayerUser));
+
+        var (success, message, _) = await Change(chief, engineer.Mind, Engineering, 1);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(success, Is.False);
+            Assert.That(message, Is.EqualTo(SLoc.GetString("merits-issue-fail-storage")));
+            Assert.That(await Standing(engineer.User, Engineering), Is.Zero);
+        }
     }
 
     [Test]

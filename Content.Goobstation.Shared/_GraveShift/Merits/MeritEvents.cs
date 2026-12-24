@@ -364,13 +364,18 @@ public sealed class MeritJobChangeResultEvent(bool success, string message) : En
 }
 
 /// <summary>
-/// Server to one client: open the service record window. With a roster token, open the small crew ledger
-/// window on the profile of the crew member behind it, with the change form open.
+/// Server to one client: open the service record window.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MeritOpenWindowEvent(int? token = null) : EntityEventArgs
+public sealed class MeritOpenWindowEvent : EntityEventArgs;
+
+/// <summary>
+/// Server to a mover: something was added to the history of this person, so an open profile is fetched again.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class MeritViewStaleEvent(int token) : EntityEventArgs
 {
-    public readonly int? Token = token;
+    public readonly int Token = token;
 }
 
 /// <summary>

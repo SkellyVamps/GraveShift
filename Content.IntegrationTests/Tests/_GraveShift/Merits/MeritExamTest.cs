@@ -567,7 +567,15 @@ public sealed class MeritExamTest : MeritGameTest
         Assert.That(await RunOnServer(() => _exam.AdminPass(holder.User, "Test Admin")), Is.True);
 
         await SetPoints(PlayerUser, Engineering, 200);
-        await Decide((holder.User, new[] { ChiefEngineer, HeadOfSecurity, Warden }), (PlayerUser, new[] { ChiefEngineer }));
+        // One ready player counts for one job only, so each job has a holder of its own.
+        var second = await MakeCrew(Passenger);
+        var third = await MakeCrew(Passenger);
+        await SetPoints(second.User, Security, 200);
+        await SetPoints(third.User, Security, 200);
+        Assert.That(await RunOnServer(() => _exam.AdminPass(second.User, "Test Admin")), Is.True);
+
+        await Decide((holder.User, new[] { ChiefEngineer }), (second.User, new[] { HeadOfSecurity }),
+            (third.User, new[] { Warden }), (PlayerUser, new[] { ChiefEngineer }));
         await RunTicksSync(5);
 
         var examLine = Text("merits-lock-exam");

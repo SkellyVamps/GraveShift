@@ -12,16 +12,11 @@ namespace Content.Goobstation.Server._GraveShift.Merits;
 
 // The crew ledger and the PDA it is bound to. A rank holder's requests are answered only when they come from
 // the crew ledger of the PDA that was issued to them when they joined, while they have that PDA open. Someone
-// else's PDA, a PDA picked up later and a PDA that is closed all get the same refusal. The one exception is
-// the right-click option on a person (MeritSystem.Verbs.cs).
+// else's PDA, a PDA picked up later and a PDA that is closed all get the same refusal.
 public sealed partial class MeritSystem
 {
     // The PDA each mind was issued when it spawned. Round state, cleared on round restart.
     private readonly Dictionary<EntityUid, EntityUid> _issuedPda = new();
-
-    // The one crew member each rank holder last picked with the right-click option, by roster token. For
-    // that person the small window answers while the issued PDA is carried, open or not.
-    private readonly Dictionary<EntityUid, int> _fieldGrant = new();
 
     // The body each mind joined the round in, for the portrait of a record.
     private readonly Dictionary<EntityUid, NetEntity> _spawnBody = new();
@@ -29,20 +24,7 @@ public sealed partial class MeritSystem
     private void ClearLedger()
     {
         _issuedPda.Clear();
-        _fieldGrant.Clear();
         _spawnBody.Clear();
-    }
-
-    /// <summary>
-    /// Whether a body carries the PDA that was issued to a mind: in the PDA slot, a hand or a pocket, not
-    /// inside a bag.
-    /// </summary>
-    public bool CarriesIssuedPda(EntityUid mindId, EntityUid body)
-    {
-        return _issuedPda.TryGetValue(mindId, out var issued)
-               && Exists(issued)
-               && _containers.IsEntityInContainer(issued)
-               && Transform(issued).ParentUid == body;
     }
 
     /// <summary>
@@ -81,11 +63,7 @@ public sealed partial class MeritSystem
     /// must come from: the PDA is the one issued to the mind, and the player has that PDA open right now.
     /// Everything else a request needs (the rank, a living body of one's own) is asked where it is handled.
     /// </summary>
-    /// <param name="token">
-    /// The roster token the request is about, if it is about one person. A request about the person the
-    /// player last picked with the right-click option is also answered while the PDA is carried but closed.
-    /// </param>
-    public bool PassesPdaRule(ICommonSession session, EntityUid mindId, NetEntity? pda, int? token = null)
+    public bool PassesPdaRule(ICommonSession session, EntityUid mindId, NetEntity? pda)
     {
         // Someone without a rank is refused for that, where the request is handled, and not for a PDA.
         if (!NeedsPda(mindId) || !TryGetRank(mindId, out _))
@@ -97,11 +75,7 @@ public sealed partial class MeritSystem
                && issued == uid
                && session.GetMind() == mindId
                && session.AttachedEntity is { } actor
-               && (_ui.IsUiOpen(issued, PdaUiKey.Key, actor)
-                   || token is { } about
-                   && _fieldGrant.TryGetValue(mindId, out var granted)
-                   && granted == about
-                   && CarriesIssuedPda(mindId, actor));
+               && _ui.IsUiOpen(issued, PdaUiKey.Key, actor);
     }
 
     private bool HasProgram(EntityUid pda, EntProtoId program)

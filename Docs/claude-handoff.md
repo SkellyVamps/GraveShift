@@ -1,4 +1,4 @@
-# Handoff: where the GraveShift work stands (2026-12-22)
+# Handoff: where the GraveShift work stands (2026-12-23)
 
 This file lets a new Claude Code session (for example on the owner's own computer) continue the work. Read it together
 with `CLAUDE.md` (standing rules) and the documents it points to.
@@ -11,9 +11,11 @@ with `CLAUDE.md` (standing rules) and the documents it points to.
 | `Docs/upstream-sync-review.md` | Every judgement call and owner decision, month by month; the follow-up list; known flaky tests. |
 | `Docs/imperial-feature-inventory.md` | Behaviour descriptions (only) of the features that inspired follow-ups 17-22. |
 | `Docs/Designs/*-final.md` | Final designs of the hardsuit injector, station goal event and document printer. |
-| `Docs/Designs/merits-demerits-final.md` | Final design of merits and demerits ("Service Record"). |
+| `Docs/Designs/standing-points-design.md`, `standing-points-behaviour.md` | Design and target behaviour of standing points ("Service Record"). |
+| `Docs/Designs/merits-demerits-final.md` | Superseded design of merits and demerits. |
+| `Docs/Designs/voice-and-exam-notes.md` | The owner's answers for the voice work and the department exams. |
 | `Docs/Designs/owner-decisions.md` | The owner's answers for those designs (binding). |
-| `Docs/pending-decisions.md` | Open and answered owner decisions from the merits work, and what is still to build. |
+| `Docs/pending-decisions.md` | Open owner questions and checks. |
 | `Docs/Mapping/hike-editing-guide.md` | How to edit maps for Goob-only jobs. |
 | `Docs/Branding/graveyard-shift-concepts.md` | Rebrand concepts ("The Grave Yard Shift", "Last Light" house style). |
 
@@ -41,18 +43,29 @@ Things only a person in the game can confirm (please play-test and report):
 - Document printer: the window, filling blanks, tick boxes and signatures on printed forms; the reviewer changed three
   rich-text tag handlers under `Content.Client/_Starlight/UserInterface/RichText/` by reading only.
 
-## Built, awaiting the owner's play-test: merits and demerits ("Service Record", follow-up 20)
+## Built, awaiting the owner's play-test: standing points ("Service Record", follow-up 20)
 
-Code under `Content.Goobstation.{Shared,Server,Client}/_GraveShift/Merits/`, merged into
-`claude/practical-ritchie-wt9twk` on 2026-12-22. Limits are 3 merits and 3 demerits per giver, per person, per round;
-authorities open crew records in the PDA app; the ID card console and an Assign control move people between
-departments. Checks at merge: Release build, YAML linter, 6,660 + 156 integration tests passed, and all 82 migrations
-applied to an empty Postgres 17 database. Nothing has been tried in a running game. Design:
-`Docs/Designs/merits-demerits-final.md`. The owner's answers and the open questions (R1, R2):
-`Docs/pending-decisions.md` and `Docs/Designs/owner-decisions.md`. Read those before changing the feature; do not
-design it again.
+The merits and demerits system was rebuilt as standing points. Code is still under
+`Content.Goobstation.{Shared,Server,Client}/_GraveShift/Merits/` (the class prefix `Merit` and the
+`graveshift.merits.` settings were kept). Eight department counters from 0 to 230, officers change them under
+per-round and 48-hour limits, points and the command exam gate the jobs, officers move people between jobs with the
+Crew Ledger, and a CentCom Auditor audits departments. The migrations `GraveShiftStanding` and
+`GraveShiftStandingDropMerits` exist for both database providers; old merit rows are dropped, not converted.
+
+- Design: `Docs/Designs/standing-points-design.md`; its "Owner answers" section (17 answers, the exam is kept) is
+  binding, as are all the answers of 2026-12-23 in `Docs/Designs/owner-decisions.md` (three sets: eight, five, then
+  four on S14-S17). Target behaviour:
+  `Docs/Designs/standing-points-behaviour.md`. `merits-demerits-final.md` is superseded.
+- Judgement calls made while building: `Docs/upstream-sync-review.md`, from "Standing points rebuild: judgement calls
+  made during the build" to the end of the file (the three sets of 2026-12-23 answers and their calls follow it).
+- Open questions: `Docs/pending-decisions.md`.
+- Not done: the Postgres proof of the new migrations, and any look at it in a running game.
+- Owner's follow-on: a separate exam for each department head (`Docs/Designs/voice-and-exam-notes.md`).
 
 ## Next, in the order the owner chose
+
+**Later answer, recorded in `Docs/Designs/voice-and-exam-notes.md`:** voice comes next (talking modes, radio,
+disguiser) and job-based skills after it. That file holds the locked voice plan and overrides the order below.
 
 Design first (clean-room, from `Docs/imperial-feature-inventory.md` only), put the choices to the owner, then build:
 

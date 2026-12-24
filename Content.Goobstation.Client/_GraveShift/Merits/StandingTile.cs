@@ -161,8 +161,8 @@ public sealed class StandingLedgerRow : BoxContainer
         JobLabel = new Label
         {
             Text = Loc.GetString("merits-ledger-row-job", ("job", merits.JobName(job))),
+            // Never clipped: a clipped label asks for no width and would get none beside the name.
             StyleClasses = { "LabelSubText" },
-            ClipText = true,
         };
         if (movedFrom != null)
             JobLabel.ToolTip = Loc.GetString("merits-issue-roster-moved", ("home", merits.JobName(movedFrom)));

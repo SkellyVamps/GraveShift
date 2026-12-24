@@ -42,7 +42,7 @@ public sealed partial class MeritSystem
         var session = args.SenderSession;
 
         // Not from the crew ledger of the PDA issued to the player: the one answer for every refusal.
-        if (session.GetMind() is not { } mind || !PassesPdaRule(session, mind, ev.Pda, ev.Token))
+        if (session.GetMind() is not { } mind || !PassesPdaRule(session, mind, ev.Pda))
         {
             AnswerView(session, ev.Token, MeritViewStatus.Refused);
             return;
@@ -255,6 +255,22 @@ public sealed partial class MeritSystem
     }
 
     /// <summary>
+    /// Whether a mind may open the record of an account: of the character that record is shown under.
+    /// </summary>
+    private bool MayViewAccount(EntityUid viewerMind, NetUserId account)
+    {
+        foreach (var mindId in _crew.Keys)
+        {
+            if (CanView(viewerMind, mindId, out var target, out _, out _)
+                && target == account
+                && IsNewestReceivingMind(mindId, account))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
     /// Whether a mind is the newest character of its account that can receive points this round.
     /// </summary>
     private bool IsNewestReceivingMind(EntityUid mindId, NetUserId account)
@@ -295,10 +311,11 @@ public sealed partial class MeritSystem
     /// </summary>
     /// <remarks>
     /// This method is the one place that decides what a rank holder may read of another person's history.
-    /// Shown: entries that count and overturned ones (with their label), with the reason and the author's
-    /// character name and job. Not shown: entries an admin voided, entries undone at a round end (they would
-    /// tell that the person was an antagonist), the auditor's own report lines, and the name on an admin
-    /// correction (it is an admin's account name). No row id is ever sent.
+    /// Shown: entries that count, and overturned ones, those undone at a round end and those an admin voided
+    /// (the last three with their label), with the reason and the author's character name and job. Not shown:
+    /// the auditor's own report lines and the reward line for them (either would tie this crew character to
+    /// the account that played the auditor), and the name on an admin correction (it is an admin's account
+    /// name). No row id is ever sent.
     /// </remarks>
     /// <param name="rows">Every row the person received, newest first.</param>
     /// <param name="departments">The departments the viewer may see.</param>
@@ -316,12 +333,13 @@ public sealed partial class MeritSystem
             if (shown.Count >= max)
                 break;
 
-            var status = (StandingChangeStatus) row.Status;
             var kind = (StandingChangeKind) row.Kind;
 
-            if (kind == StandingChangeKind.AuditReport
-                || status is StandingChangeStatus.Voided or StandingChangeStatus.Undone
-                || !departments.Contains(row.Department))
+            // An audit line that points at another line is the auditor's reward; a verdict's points at none.
+            var auditors = kind == StandingChangeKind.AuditReport
+                           || kind == StandingChangeKind.Audit && row.RelatedId != null;
+
+            if (auditors || !departments.Contains(row.Department))
                 continue;
 
             // The row id is a global running number and means nothing to anyone but the owner.

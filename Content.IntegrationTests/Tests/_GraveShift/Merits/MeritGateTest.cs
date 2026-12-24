@@ -10,7 +10,10 @@ using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.GameTicking.Events;
 using Content.Server.Station.Events;
+using Content.Shared.Preferences;
+using Content.Shared.CCVar;
 using Content.Shared.Roles;
+using Content.Shared.Station.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -139,6 +142,232 @@ public sealed class MeritGateTest : MeritGameTest
             Assert.That(await Disallowed(), Is.EquivalentTo(new[] { ChiefEngineer }));
             Assert.That(await Allowed(Captain), Is.True);
         }
+    }
+
+    [Test]
+    [Description("A player who has the points but could not be given the job (here: without the playtime it asks for where the point override is off) does not put it on points.")]
+    public async Task PlayerWhoCannotBeAssignedDoesNotLockTheJob()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        await OverrideCVar(Side.Server, CCVars.GameRoleTimerOverride, "");
+        await SetPoints(PlayerUser, Engineering, 200);
+
+        // With role timers off assignment would take them: the job is on points.
+        await OverrideCVar(Side.Server, CCVars.GameRoleTimers, false);
+        await Decide((PlayerUser, new[] { ChiefEngineer }));
+        await Server.WaitAssertion(() => Assert.That(Gate.IsOpen(ChiefEngineer), Is.False));
+
+        await OverrideCVar(Side.Server, CCVars.GameRoleTimers, true);
+        await Decide((PlayerUser, new[] { ChiefEngineer }));
+        await Server.WaitAssertion(() => Assert.That(Gate.IsOpen(ChiefEngineer), Is.True));
+    }
+
+    [Test]
+    [Description("The station AI asks for points and the exam like the other command jobs, and for no playtime as a cyborg.")]
+    public async Task StationAiNeedsNoCyborgHours()
+    {
+        await OverrideCVar(Side.Server, CCVars.GameRoleTimers, true);
+        var other = await MakeCrew(Passenger);
+        await GivePointsFor(PlayerUser, StationAi);
+        Assert.That(await RunOnServer(() => _exam.AdminPass(PlayerUser, "Test Admin")), Is.True);
+
+        await Decide((PlayerUser, new[] { StationAi }), (other.User, new[] { StationAi }));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Gate.IsOpen(StationAi), Is.False, "The player has no playtime and still counts.");
+            Assert.That(await Candidates(PlayerUser, StationAi), Is.EqualTo(new[] { StationAi }));
+            Assert.That(await Allowed(StationAi), Is.True);
+            Assert.That(await Candidates(other.User, StationAi), Is.Empty);
+        }
+
+        // Nobody qualifies: open to everyone, without playtime either.
+        await Decide((other.User, new[] { StationAi }));
+        Assert.That(await Candidates(other.User, StationAi), Is.EqualTo(new[] { StationAi }));
+    }
+
+    [Test]
+    [Description("A ready player counts for one gated job only, so their other gated jobs stay open to the others. Of two set equally high the one listed first in the rules is counted.")]
+    public async Task OnePlayerPutsOneJobOnPoints()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        var other = await MakeCrew(Passenger);
+        await SetPoints(PlayerUser, Engineering, 200);
+        await SetPoints(PlayerUser, Security, 150);
+
+        await Decide((PlayerUser, new[] { Warden, ChiefEngineer }), (other.User, new[] { Warden, ChiefEngineer }));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Gate.IsOpen(ChiefEngineer), Is.False, "Chief Engineer comes before Warden in the rules.");
+            Assert.That(Gate.IsOpen(Warden), Is.True);
+            Assert.That(await Candidates(other.User, ChiefEngineer, Warden), Is.EqualTo(new[] { Warden }));
+        }
+
+        // The one set higher is counted, wherever it stands in the rules.
+        await Server.WaitPost(() =>
+        {
+            var profile = new HumanoidCharacterProfile()
+                .WithJobPriority(Warden, JobPriority.High)
+                .WithJobPriority(ChiefEngineer, JobPriority.Medium);
+            Gate.Decide(new[] { PlayerUser }, new Dictionary<NetUserId, HumanoidCharacterProfile> { [PlayerUser] = profile });
+        });
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Gate.IsOpen(Warden), Is.False);
+            Assert.That(Gate.IsOpen(ChiefEngineer), Is.True);
+        }
+    }
+
+    [Test]
+    [Description("Two players who qualify for Captain and Head of Personnel and rank them alike: the Captain has one seat, so the second counts for Head of Personnel and both jobs are on points.")]
+    public async Task RunnerUpCountsForTheirNextJob()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        var other = await MakeCrew(Passenger);
+        await GivePointsFor(PlayerUser, Captain);
+        await GivePointsFor(other.User, Captain);
+
+        await DecideRanked(
+            (PlayerUser, new[] { Captain, HeadOfPersonnel }),
+            (other.User, new[] { Captain, HeadOfPersonnel }));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Gate.IsOpen(Captain), Is.False);
+            Assert.That(Gate.IsOpen(HeadOfPersonnel), Is.False);
+        }
+    }
+
+    [Test]
+    [Description("Of two players who rank Captain first only one ranks Head of Personnel too: that one is the runner-up whichever of the two it is, so Head of Personnel stays on points.")]
+    public async Task RunnerUpIsTheOneWithAnotherJob()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        var other = await MakeCrew(Passenger);
+        await GivePointsFor(PlayerUser, Captain);
+        await GivePointsFor(other.User, Captain);
+
+        foreach (var (both, captainOnly) in new[] { (PlayerUser, other.User), (other.User, PlayerUser) })
+        {
+            await DecideRanked((captainOnly, new[] { Captain }), (both, new[] { Captain, HeadOfPersonnel }));
+
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(Gate.IsOpen(Captain), Is.False);
+                Assert.That(Gate.IsOpen(HeadOfPersonnel), Is.False);
+            }
+        }
+
+        // One player alone still reserves one job only.
+        await DecideRanked((PlayerUser, new[] { Captain, HeadOfPersonnel }));
+        Assert.That(Gate.IsOpen(HeadOfPersonnel), Is.True);
+    }
+
+    [Test]
+    [Description("A ready player counts for the gated job they set highest, even one no station has a place for at round start.")]
+    public async Task PriorityComesBeforeARoundStartSeat()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        await GiveRoundStartSeats(ChiefEngineer, 1);
+        await GivePointsFor(PlayerUser, ChiefEngineer);
+        await GivePointsFor(PlayerUser, Warden);
+
+        await DecideRanked((PlayerUser, new[] { Warden, ChiefEngineer }));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Gate.IsOpen(Warden), Is.False, "The job set highest has no seat and is still the one counted.");
+            Assert.That(Gate.IsOpen(ChiefEngineer), Is.True);
+        }
+    }
+
+    [Test]
+    [Description("Of two gated jobs set equally high, the one with a place at round start is counted, ahead of one listed earlier in the rules.")]
+    public async Task RoundStartSeatBreaksATieOfPriorities()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        await GiveRoundStartSeats(Warden, 1);
+        await GivePointsFor(PlayerUser, ChiefEngineer);
+        await GivePointsFor(PlayerUser, Warden);
+
+        await Server.WaitPost(() =>
+        {
+            var profile = new HumanoidCharacterProfile()
+                .WithJobPriority(ChiefEngineer, JobPriority.Medium)
+                .WithJobPriority(Warden, JobPriority.Medium);
+            Gate.Decide(new[] { PlayerUser }, new Dictionary<NetUserId, HumanoidCharacterProfile> { [PlayerUser] = profile });
+        });
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Gate.IsOpen(Warden), Is.False);
+            Assert.That(Gate.IsOpen(ChiefEngineer), Is.True);
+        }
+    }
+
+    [Test]
+    [Description("A job with two round-start seats keeps two of the players who rank it first; only a third one counts for their next job.")]
+    public async Task RunnerUpOfAJobWithTwoSeats()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        await GiveRoundStartSeats(Captain, 2);
+        var second = await MakeCrew(Passenger);
+        var third = await MakeCrew(Passenger);
+        foreach (var user in new[] { PlayerUser, second.User, third.User })
+        {
+            await GivePointsFor(user, Captain);
+        }
+
+        var both = new[] { Captain, HeadOfPersonnel };
+        await DecideRanked((PlayerUser, both), (second.User, both));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Gate.IsOpen(Captain), Is.False);
+            Assert.That(Gate.IsOpen(HeadOfPersonnel), Is.True, "Both players have a Captain seat.");
+        }
+
+        await DecideRanked((PlayerUser, both), (second.User, both), (third.User, both));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Gate.IsOpen(Captain), Is.False);
+            Assert.That(Gate.IsOpen(HeadOfPersonnel), Is.False, "The third player counts for their next job.");
+        }
+    }
+
+    /// <summary>
+    /// Gives the test station round-start seats for a job, as a map that lists it does.
+    /// </summary>
+    private async Task GiveRoundStartSeats(string job, int seats)
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var station = Ticker.GetSpawnableStations().Single();
+#pragma warning disable RA0002 // The test station's map lists no gated job; this stands in for one that does.
+            SEntMan.GetComponent<StationJobsComponent>(station).SetupAvailableJobs[job] = new[] { seats, seats };
+#pragma warning restore RA0002
+        });
+    }
+
+    /// <summary>
+    /// Has the round decide from these ready players, each ranking their first job high and the rest medium.
+    /// </summary>
+    private async Task DecideRanked(params (NetUserId User, string[] Jobs)[] ready)
+    {
+        await Server.WaitPost(() =>
+        {
+            var profiles = ready.ToDictionary(
+                player => player.User,
+                player => player.Jobs.Skip(1).Aggregate(
+                    new HumanoidCharacterProfile().WithJobPriority(player.Jobs[0], JobPriority.High),
+                    (profile, job) => profile.WithJobPriority(job, JobPriority.Medium)));
+
+            Gate.Decide(ready.Select(player => player.User), profiles);
+        });
+        await RunTicksSync(2);
     }
 
     [Test]

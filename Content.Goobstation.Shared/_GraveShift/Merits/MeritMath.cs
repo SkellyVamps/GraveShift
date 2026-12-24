@@ -38,6 +38,21 @@ public static class MeritMath
     public const int MaxReasonLength = 200;
 
     /// <summary>
+    /// Cuts a text to at most <paramref name="length"/> UTF-16 units, one fewer where the cut would fall
+    /// between the two halves of a surrogate pair.
+    /// </summary>
+    public static string Truncate(string text, int length)
+    {
+        if (text.Length <= length)
+            return text;
+
+        if (length > 0 && char.IsHighSurrogate(text[length - 1]))
+            length--;
+
+        return text[..length];
+    }
+
+    /// <summary>
     /// Finds the gate of a job.
     /// </summary>
     public static bool TryGetGate(MeritRulesPrototype rules, ProtoId<JobPrototype> job, out MeritJobGate gate)

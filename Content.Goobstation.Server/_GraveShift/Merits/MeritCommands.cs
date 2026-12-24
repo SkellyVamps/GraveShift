@@ -705,8 +705,8 @@ public sealed partial class MeritsGivenCommand : LocalizedEntityCommands
             .Select(group => (
                 Receiver: group.Key,
                 Name: group.First().ReceiverName ?? "-",
-                Given: group.Where(row => row.Applied > 0).Sum(row => row.Applied),
-                Taken: group.Where(row => row.Applied < 0).Sum(row => -row.Applied)))
+                Given: group.Where(row => row.Amount > 0).Sum(row => row.Amount),
+                Taken: group.Where(row => row.Amount < 0).Sum(row => -row.Amount)))
             .OrderByDescending(total => total.Given + total.Taken);
 
         foreach (var total in totals)

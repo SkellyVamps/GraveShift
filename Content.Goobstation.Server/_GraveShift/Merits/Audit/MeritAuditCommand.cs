@@ -74,3 +74,43 @@ public sealed partial class MeritAuditCommand : LocalizedEntityCommands
             Loc.GetString("cmd-merits-audit-hint"));
     }
 }
+
+/// <summary>
+/// Accepts or rejects an audit report that waits for its verdict.
+/// </summary>
+[AdminCommand(AdminFlags.Admin)]
+public sealed partial class MeritAuditReviewCommand : LocalizedEntityCommands
+{
+    [Dependency] private MeritAuditRuleSystem _audit = default!;
+
+    public override string Command => "merits_audit_review";
+
+    public override void Execute(IConsoleShell shell, string argStr, string[] args)
+    {
+        if (args.Length != 2 || !int.TryParse(args[0], out var id) || args[1] is not ("accept" or "reject"))
+        {
+            shell.WriteError(Loc.GetString("cmd-merits-audit-review-bad"));
+            shell.WriteLine(Help);
+            return;
+        }
+
+        if (!_audit.Review(id, args[1] == "accept", shell.Player?.Name ?? "Server"))
+        {
+            shell.WriteError(Loc.GetString("cmd-merits-audit-review-gone"));
+            return;
+        }
+
+        shell.WriteLine(Loc.GetString("cmd-merits-done"));
+    }
+
+    public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
+    {
+        return args.Length switch
+        {
+            1 => CompletionResult.FromHint(Loc.GetString("cmd-merits-audit-review-hint-id")),
+            2 => CompletionResult.FromHintOptions(new[] { "accept", "reject" },
+                Loc.GetString("cmd-merits-audit-review-hint-answer")),
+            _ => CompletionResult.Empty,
+        };
+    }
+}

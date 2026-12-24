@@ -8,8 +8,7 @@ namespace Content.Goobstation.Client._GraveShift.Merits;
 
 /// <summary>
 /// The service record as a window of its own, for players without a PDA (the lobby, ghosts, the station AI).
-/// A rank that is not bound to a PDA (the station AI) has the crew ledger on a second tab. The right-click
-/// option on a person opens the same window small, with the crew ledger on that person's profile alone.
+/// A rank that is not bound to a PDA (the station AI) has the crew ledger on a second tab.
 /// </summary>
 public sealed class MeritRecordWindow : DefaultWindow
 {
@@ -17,44 +16,18 @@ public sealed class MeritRecordWindow : DefaultWindow
     private MeritClientSystem? _merits;
 
     /// <summary>
-    /// The player's own record. Null in the small window of the right-click option.
+    /// The player's own record.
     /// </summary>
-    public readonly StandingRecordControl? Record;
+    public readonly StandingRecordControl Record;
 
     public readonly StandingLedgerControl Ledger;
 
-    /// <summary>
-    /// The two tabs. Null in the small window of the right-click option.
-    /// </summary>
-    public readonly TabContainer? Tabs;
+    public readonly TabContainer Tabs;
 
-    /// <summary>
-    /// The roster token the small window is about, null for the service record window.
-    /// </summary>
-    public readonly int? Field;
-
-    public MeritRecordWindow() : this(null)
-    {
-    }
-
-    /// <param name="field">The roster token of the person the right-click option was used on.</param>
-    public MeritRecordWindow(int? field)
+    public MeritRecordWindow()
     {
         _systems = IoCManager.Resolve<IEntitySystemManager>();
-        Field = field;
         Resizable = true;
-
-        if (field != null)
-        {
-            Title = Loc.GetString("merits-ledger-program-name");
-            MinSize = new Vector2(380, 320);
-            SetSize = new Vector2(440, 460);
-
-            Ledger = new StandingLedgerControl(null, field);
-            Contents.AddChild(Ledger);
-            return;
-        }
-
         Title = Loc.GetString("merits-window-title");
         MinSize = new Vector2(440, 360);
         SetSize = new Vector2(540, 600);
@@ -99,9 +72,6 @@ public sealed class MeritRecordWindow : DefaultWindow
     /// </summary>
     private void UpdateTabs()
     {
-        if (Tabs == null || Record == null)
-            return;
-
         _systems.TryGetEntitySystem(out MeritClientSystem? merits);
         var ledger = merits?.State?.Authority is { NeedsPda: false };
 

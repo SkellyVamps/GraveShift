@@ -24,13 +24,13 @@ using Robust.Shared.Random;
 namespace Content.Goobstation.Server._GraveShift.Merits.Audit;
 
 /// <summary>
-/// The department audit: an occasional event in which a ghost plays a Central Command representative sent to
-/// look over one department. For now the event ends with the arrival: the representative is announced and
-/// briefed, and gives no verdict. The audit terminal and its reports come with a later build stage.
+/// The department audit: an occasional event in which a ghost plays a CentCom Auditor. The auditor arrives
+/// by shuttle, orders audits and files reports on the audit terminal, and CentCom answers with a verdict that
+/// moves the standing points of the department.
 /// </summary>
 /// <remarks>
-/// The rule ends itself when the offer runs out, when no department can be audited, or once the
-/// representative has arrived. A rule that cannot begin is marked abandoned and ends on its next update.
+/// The rule ends itself when the offer runs out, or once the auditor is gone and no verdict is pending. A
+/// rule that cannot begin is marked abandoned and ends on its next update.
 /// </remarks>
 public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAuditRuleComponent>
 {
@@ -50,6 +50,22 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
 
         SubscribeLocalEvent<GhostRoleSpawnerUsedEvent>(OnSpawnerUsed);
         SubscribeLocalEvent<MeritInspectorComponent, MindAddedMessage>(OnInspectorMindAdded);
+        InitializeShuttle();
+        InitializeTerminal();
+        _merits.RoundClosing += OnRoundClosing;
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        _merits.RoundClosing -= OnRoundClosing;
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        SettleDueReports();
+        PrintDue();
     }
 
     #region Starting
@@ -117,6 +133,9 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
             return;
         }
 
+        if (_cfg.GetCVar(MeritCVars.AuditShuttle) && TryLoadShuttle(comp, out var aboard))
+            coordinates = aboard;
+
         comp.SpawnerEntity = SpawnAtPosition(comp.Spawner, coordinates);
         comp.OfferEnds = Timing.CurTime + TimeSpan.FromMinutes(_cfg.GetCVar(MeritCVars.AuditWaitMinutes));
 
@@ -136,7 +155,17 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
             return;
         }
 
-        if (comp.Inspector != null || Timing.CurTime < comp.OfferEnds)
+        if (comp.Inspector != null)
+        {
+            UpdateShuttle(comp);
+
+            if (AuditorGone(comp) && !VerdictPending())
+                End(uid);
+
+            return;
+        }
+
+        if (Timing.CurTime < comp.OfferEnds)
             return;
 
         // A raffle for the role is under way: whoever joined in the offer's last seconds is not robbed of
@@ -158,6 +187,19 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
             QueueDel(spawner);
 
         rule.Comp.SpawnerEntity = null;
+        RemoveShuttle(rule.Comp);
+    }
+
+    /// <summary>
+    /// Whether the body of an auditor who arrived is deleted or has no player's mind in it any more.
+    /// </summary>
+    private bool AuditorGone(MeritAuditRuleComponent comp)
+    {
+        return comp.ArrivedAt != null
+               && (comp.Inspector is not { } body
+                   || TerminatingOrDeleted(body)
+                   || !TryComp<MindContainerComponent>(body, out var container)
+                   || container.Mind == null);
     }
 
     private void End(EntityUid rule)
@@ -261,55 +303,35 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
     private void Arrive(Entity<MeritAuditRuleComponent> rule, EntityUid mob, NetUserId account)
     {
         var comp = rule.Comp;
-        _player.TryGetSessionById(account, out var session);
-
-        var department = comp.ForcedDepartment;
-        if (department == null)
-        {
-            var eligible = EligibleDepartments(account);
-            if (eligible.Count > 0)
-                department = RobustRandom.Pick(eligible);
-        }
-
-        if (department is not { } drawn)
-        {
-            // The player keeps the body as a plain visitor.
-            if (session != null)
-                _chatManager.DispatchServerMessage(session, Loc.GetString("merits-audit-brief-none"), true);
-
-            AdminLogManager.Add(LogType.GraveShiftMerits,
-                LogImpact.Low,
-                $"Department audit: no department could be audited when {ToPrettyString(mob)} arrived");
-
-            End(rule);
-            return;
-        }
-
-        comp.Department = drawn;
         comp.InspectorAccount = account;
         comp.InspectorName = Truncate(Name(mob));
         comp.ArrivedAt = _ticker.RoundDuration();
 
-        var departmentName = DepartmentName(drawn);
-
-        // To everyone in the round, wherever they are: a station announcement would miss crew off the station.
-        ChatSystem.DispatchFilteredAnnouncement(
-            Filter.Empty().AddWhere(GameTicker.UserHasJoinedGame),
-            Loc.GetString("merits-audit-announce-arrival", ("name", comp.InspectorName), ("department", departmentName)));
-
         AdminLogManager.Add(LogType.GraveShiftMerits,
             LogImpact.Low,
-            $"Department audit: {ToPrettyString(mob)} arrived to audit {drawn.Id}");
+            $"Department audit: {ToPrettyString(mob)} took the auditor role");
 
-        if (session != null)
-        {
-            _chatManager.DispatchServerMessage(session,
-                Loc.GetString("merits-audit-brief", ("department", departmentName)),
-                true);
-        }
+        if (_player.TryGetSessionById(account, out var session))
+            _chatManager.DispatchServerMessage(session, Loc.GetString("merits-audit-brief"), true);
 
-        // Nothing follows the arrival yet, so the event is over.
-        End(rule);
+        // A shuttle announces the auditor when it docks.
+        if (comp.Shuttle == null)
+            AnnounceArrival(comp);
+        else
+            SendShuttle(comp, mob);
+    }
+
+    private void AnnounceArrival(MeritAuditRuleComponent comp)
+    {
+        Announce(Loc.GetString("merits-audit-announce-arrival", ("name", comp.InspectorName)));
+    }
+
+    /// <summary>
+    /// To everyone in the round, wherever they are: a station announcement would miss crew off the station.
+    /// </summary>
+    private void Announce(string message)
+    {
+        ChatSystem.DispatchFilteredAnnouncement(Filter.Empty().AddWhere(GameTicker.UserHasJoinedGame), message);
     }
 
     #endregion
@@ -321,6 +343,6 @@ public sealed partial class MeritAuditRuleSystem : StationEventSystem<MeritAudit
 
     private static string Truncate(string text)
     {
-        return text.Length <= MaxNameLength ? text : text[..MaxNameLength];
+        return MeritMath.Truncate(text, MaxNameLength);
     }
 }

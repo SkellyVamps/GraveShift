@@ -278,8 +278,8 @@ public sealed class MeritViewTest : MeritGameTest
     }
 
     [Test]
-    [Description("Entries that no longer count are not shown to others: voided ones and those undone at a round end. The exam is a flag, not an entry. The owner still sees their own entries.")]
-    public async Task HidesVoidedAndUndone()
+    [Description("Others see voided entries and entries undone at a round end, each with its status. The exam is a flag, not an entry. The owner still sees their own entries.")]
+    public async Task ShowsVoidedAndUndone()
     {
         await OpenIssuing();
 
@@ -303,9 +303,14 @@ public sealed class MeritViewTest : MeritGameTest
         {
             Assert.That(answer.Status, Is.EqualTo(MeritViewStatus.Ok));
             Assert.That(answer.Data!.History.Select(row => (row.Amount, row.Kind, row.Status)),
-                Is.EqualTo(new[] { (2, StandingChangeKind.Award, StandingChangeStatus.Applied) }));
+                Is.EquivalentTo(new[]
+                {
+                    (2, StandingChangeKind.Award, StandingChangeStatus.Applied),
+                    (1, StandingChangeKind.Award, StandingChangeStatus.Voided),
+                    (1, StandingChangeKind.Award, StandingChangeStatus.Undone),
+                }));
             Assert.That(answer.Data.ExamPassed, Is.True);
-            Assert.That(answer.Data.Standing[Engineering], Is.EqualTo(2), "What is shown adds up to the points.");
+            Assert.That(answer.Data.Standing[Engineering], Is.EqualTo(2), "What counts among the shown adds up to the points.");
         }
 
         // The owner's own record lists all of them.
@@ -349,6 +354,12 @@ public sealed class MeritViewTest : MeritGameTest
             Assert.That(row.AuthorName, Is.Null);
             Assert.That(answer.Data.Standing[Engineering], Is.EqualTo(4));
         }
+
+        // Nor is the name sent to the person the entry is about.
+        Assert.That(await Grant(PlayerUser, Engineering, 2), Is.True);
+        await Client.WaitPost(() => _clientMerits.RequestState());
+        await RunTicksSync(5);
+        Assert.That(_clientMerits.State!.History.Single().AuthorName, Is.Null);
     }
 
     [Test]
@@ -673,7 +684,33 @@ public sealed class MeritViewTest : MeritGameTest
     }
 
     [Test]
-    [Description("Two characters of one account must not open the same history: only the newest can be opened.")]
+    [Description("The auditor's reward line is shown to the account that earned it and to no other rank holder, as the report lines are; a verdict's line is shown as before.")]
+    public async Task AuditorRewardLineIsNotShownToOfficers()
+    {
+        await OpenIssuing();
+        await OverrideCVar(Side.Server, MeritCVars.AuditReportsPerPoint, 1);
+        var mind = await PlayerAs(StationEngineer);
+        var captain = await MakeCrew(Captain);
+
+        await RunOnServer(async () =>
+        {
+            await Merits.RecordAuditReport(PlayerUser, "Auditor", "accepted report", "reward line");
+            await Merits.ApplyAuditVerdict(new[] { (mind, PlayerUser) }, Engineering, 2, "Auditor", "verdict line");
+            return true;
+        });
+
+        var answer = await View(captain.Session, await Token(mind));
+        Assert.That(answer.Status, Is.EqualTo(MeritViewStatus.Ok));
+        Assert.That(answer.Data!.History.Select(row => row.Reason), Is.EqualTo(new[] { "verdict line" }));
+
+        await Client.WaitPost(() => _clientMerits.RequestState());
+        await RunTicksSync(5);
+        Assert.That(_clientMerits.State!.History.Select(row => row.Reason),
+            Is.EquivalentTo(new[] { "accepted report", "reward line", "verdict line" }));
+    }
+
+    [Test]
+    [Description("Two characters of one account must not open the same history or stand in the roster with the same points: only the newest is listed and can be opened.")]
     public async Task OnlyTheNewestCharacterOfAnAccountIsOpenable()
     {
         await OpenIssuing();
@@ -692,6 +729,14 @@ public sealed class MeritViewTest : MeritGameTest
             Assert.That(account, Is.EqualTo(engineer.User));
         });
         await RunTicksSync(2);
+
+        var newToken = await Token(second);
+        await Server.WaitAssertion(() =>
+        {
+            var listed = Merits.GetAuthorityData(ServerSession!)!.Roster.Select(row => row.Token).ToList();
+            Assert.That(listed, Does.Contain(newToken));
+            Assert.That(listed, Does.Not.Contain(oldToken), "One roster line per account.");
+        });
 
         var older = await View(ServerSession!, oldToken);
         Assert.That(older.Status, Is.EqualTo(MeritViewStatus.Unavailable));

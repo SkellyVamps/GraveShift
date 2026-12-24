@@ -4,12 +4,13 @@ using Content.Shared.Roles;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
+using Robust.Shared.Utility;
 
 namespace Content.Goobstation.Server._GraveShift.Merits.Audit;
 
 /// <summary>
-/// Game rule of the department audit: offers the ghost role of the Central Command representative, and once
-/// someone plays it holds the department that was drawn.
+/// Game rule of the department audit: offers the ghost role of the CentCom Auditor, brings the auditor to
+/// the station and stays while there is one. Orders and reports are the round's, not the rule's.
 /// </summary>
 [RegisterComponent, AutoGenerateComponentPause]
 [Access(typeof(MeritAuditRuleSystem))]
@@ -22,7 +23,8 @@ public sealed partial class MeritAuditRuleComponent : Component
     public EntProtoId Spawner = "MeritInspectorSpawner";
 
     /// <summary>
-    /// Set by the admin command before the rule starts. Null means a random eligible department.
+    /// Set by the admin command before the rule starts: the department of the first order. Null means a
+    /// random eligible department.
     /// </summary>
     [DataField]
     public ProtoId<DepartmentPrototype>? ForcedDepartment;
@@ -62,12 +64,47 @@ public sealed partial class MeritAuditRuleComponent : Component
     public string InspectorName = string.Empty;
 
     /// <summary>
-    /// The department under audit, drawn when the inspector arrives.
-    /// </summary>
-    public ProtoId<DepartmentPrototype>? Department;
-
-    /// <summary>
     /// The round time at which the inspector arrived.
     /// </summary>
     public TimeSpan? ArrivedAt;
+
+    /// <summary>
+    /// The shuttle the auditor arrives on: an existing shuttle file, no map is changed for it.
+    /// </summary>
+    [DataField]
+    public ResPath ShuttlePath = new("/Maps/Shuttles/AdminSpawn/ERT-Small-Base.yml");
+
+    /// <summary>
+    /// How long after docking an empty shuttle leaves.
+    /// </summary>
+    [DataField, Access(Other = AccessPermissions.ReadWriteExecute)]
+    public TimeSpan ShuttleEmptyStay = TimeSpan.FromMinutes(3);
+
+    /// <summary>
+    /// How long after docking the shuttle leaves in any case.
+    /// </summary>
+    [DataField, Access(Other = AccessPermissions.ReadWriteExecute)]
+    public TimeSpan ShuttleLongestStay = TimeSpan.FromMinutes(10);
+
+    /// <summary>
+    /// The arrival shuttle while it exists.
+    /// </summary>
+    public EntityUid? Shuttle;
+
+    /// <summary>
+    /// The map the shuttle waits on until someone takes the role.
+    /// </summary>
+    public EntityUid? ShuttleMap;
+
+    /// <summary>
+    /// When an empty shuttle is looked for next.
+    /// </summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextAboardCheck;
+
+    /// <summary>
+    /// When the shuttle docked, null before that.
+    /// </summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan? DockedAt;
 }

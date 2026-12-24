@@ -2,8 +2,11 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using Content.Client._GraveShift.Lobby;
 using Content.Client.Lobby;
 using Content.Client.Lobby.UI;
+using Content.Client.Players.PlayTimeTracking;
+using Content.Client.Lobby.UI.Roles;
 using Content.Goobstation.Client._GraveShift.Merits;
 using Content.Goobstation.Server._GraveShift.Merits;
 using Content.Goobstation.Shared._GraveShift.Merits;
@@ -12,9 +15,13 @@ using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.Database;
 using Content.Server.GameTicking;
 using Content.Shared.GameTicking;
+using Content.Shared.Preferences;
+using Content.Shared.Roles;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Localization;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Merits;
 
@@ -40,6 +47,9 @@ public sealed class MeritLobbyRowTest : GameTest
     [SidedDependency(Side.Client)] private IUserInterfaceManager _ui = default!;
     [SidedDependency(Side.Client)] private ILocalizationManager _loc = default!;
     [SidedDependency(Side.Client)] private MeritClientSystem _merits = default!;
+    [SidedDependency(Side.Server)] private MeritGateSystem _gate = default!;
+    [SidedDependency(Side.Server)] private MeritExamSystem _exam = default!;
+    [SidedDependency(Side.Client)] private JobRequirementsManager _requirements = default!;
 
     private const string Medical = "Medical";
     private const string Engineering = "Engineering";
@@ -135,6 +145,89 @@ public sealed class MeritLobbyRowTest : GameTest
         {
             Assert.That(editor.StandingRow.Visible, Is.False);
             Assert.That(editor.StandingRow.ChildCount, Is.Zero);
+        });
+    }
+
+    [Test]
+    [Description("While the command exam is still needed, the note of a command job says so; a job that needs no exam does not.")]
+    public async Task GatedJobNoteNamesTheMissingExam()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, true);
+        await SetPoints(Engineering, 12);
+        await RunTicksSync(5);
+
+        await Client.WaitAssertion(() =>
+        {
+            var setup = _ui.GetUIController<LobbyUIController>().ReloadCharacterSetup();
+            var editor = Descendants(setup).OfType<HumanoidProfileEditor>().Single();
+            editor.RefreshJobs();
+
+            var exam = _loc.GetString("merits-lobby-note-exam");
+            var notes = Descendants(editor).OfType<JobPointNoteLabel>().ToList();
+            var command = notes.Where(label => label.Job == "ChiefEngineer").Select(label => label.Note).ToList();
+            var other = notes.Where(label => label.Job == "AtmosphericTechnician").Select(label => label.Note).ToList();
+
+            Assert.That(command, Is.Not.Empty.And.All.EndsWith(exam));
+            Assert.That(other, Is.Not.Empty.And.None.Contains(exam));
+        });
+    }
+
+    [Test]
+    [Description("A point-gated job in the character editor carries a note with the points it needs and the player's own, and stays selectable even in a round where the job is locked for them.")]
+    public async Task GatedJobShowsANote()
+    {
+        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
+        await SetPoints(Engineering, 12);
+        await RunTicksSync(5);
+
+        const string job = "ChiefEngineer";
+        HumanoidProfileEditor editor = null;
+        await Client.WaitAssertion(() =>
+        {
+            var setup = _ui.GetUIController<LobbyUIController>().ReloadCharacterSetup();
+            editor = Descendants(setup).OfType<HumanoidProfileEditor>().Single();
+            editor.RefreshJobs();
+
+            // A job of two departments is listed under both, with the same note.
+            var notes = Descendants(editor).OfType<JobPointNoteLabel>().Where(label => label.Job == job).ToList();
+            Assert.That(notes, Is.Not.Empty);
+            var need = _loc.GetString("merits-lobby-note-need",
+                ("department", _merits.DepartmentName(Engineering)),
+                ("need", 200),
+                ("have", 12));
+            var text = _loc.GetString("merits-lobby-note", ("needs", need));
+            Assert.That(notes.Select(note => note.Note), Is.All.EqualTo(text));
+            Assert.That(Descendants(editor).OfType<JobPointNoteLabel>().Select(label => label.Job).Distinct().Count(),
+                Is.EqualTo(12));
+        });
+
+        // A qualified player puts the job on points: joining it is locked, the editor's priority stays free.
+        var holder = await Server.AddDummySession();
+        await RunTicksSync(5);
+        Task<StandingApplyResult?> grant = null!;
+        await Server.WaitPost(() => grant = _serverMerits.AdminGrant(holder.UserId, Engineering, 0, "Test Admin", "test", 200));
+        Assert.That(await grant, Is.Not.Null);
+        await Server.WaitPost(() => _gate.Decide(new[] { holder.UserId },
+            new Dictionary<NetUserId, HumanoidCharacterProfile>
+            {
+                [holder.UserId] = new HumanoidCharacterProfile().WithJobPriority(job, JobPriority.High),
+            }));
+        await RunTicksSync(5);
+
+        await Client.WaitAssertion(() =>
+        {
+            editor.RefreshJobs();
+            var chiefEngineer = CProtoMan.Index<JobPrototype>(job);
+
+            Assert.That(_requirements.IsAllowed(chiefEngineer, null, out _), Is.False, "The job is not on points.");
+            Assert.That(_requirements.IsAllowed(chiefEngineer, null, out _, meritGate: false), Is.True);
+
+            var rows = Descendants(editor).OfType<JobPointNoteLabel>()
+                .Where(label => label.Job == job)
+                .Select(note => note.Parent!.GetChild(note.GetPositionInParent() - 1))
+                .ToList();
+            Assert.That(rows, Is.Not.Empty);
+            Assert.That(rows.Select(row => Descendants(row).OfType<RequirementsSelector>().Single().Locked), Is.All.False);
         });
     }
 }

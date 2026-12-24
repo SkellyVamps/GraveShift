@@ -15,6 +15,21 @@ namespace Content.IntegrationTests.Tests._GraveShift.Merits;
 public sealed class MeritMathTest
 {
     [Test]
+    [Description("A cut text never ends in half of a surrogate pair.")]
+    public void TruncateKeepsSurrogatePairsWhole()
+    {
+        const string text = "ab\U0001F600cd";
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(MeritMath.Truncate(text, 3), Is.EqualTo("ab"));
+            Assert.That(MeritMath.Truncate(text, 4), Is.EqualTo("ab\U0001F600"));
+            Assert.That(MeritMath.Truncate(text, text.Length), Is.EqualTo(text));
+            Assert.That(MeritMath.Truncate(text, 0), Is.Empty);
+        }
+    }
+
+    [Test]
     public void HeaderDepartmentPrefersTheWorkDepartment()
     {
         using (Assert.EnterMultipleScope())

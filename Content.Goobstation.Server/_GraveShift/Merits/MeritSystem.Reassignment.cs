@@ -13,6 +13,7 @@ using Content.Shared.Players;
 using Content.Shared.Roles;
 using Content.Shared.StationRecords;
 using Content.Shared.StationRecords.Components;
+using Robust.Shared.Enums;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -41,6 +42,10 @@ public sealed partial class MeritSystem
     private readonly Dictionary<EntityUid, MeritAssignment> _assigned = new();
     private readonly Dictionary<EntityUid, EntityUid> _cardToMind = new();
     private readonly Dictionary<EntityUid, EntityUid> _spawnCard = new();
+    // The station record each character spawned with: every card linked to it is in that character's name.
+    private readonly Dictionary<EntityUid, StationRecordKey> _spawnRecord = new();
+    // Cards written by the console that their station record did not follow: what the card was given.
+    private readonly Dictionary<EntityUid, (string? Job, string Title)> _keptCards = new();
     private readonly Dictionary<EntityUid, int> _movesOf = new();
     private readonly Dictionary<NetUserId, int> _movesBy = new();
     private readonly Dictionary<ProtoId<JobPrototype>, int> _movesBySeat = new();
@@ -58,6 +63,8 @@ public sealed partial class MeritSystem
         _assigned.Clear();
         _cardToMind.Clear();
         _spawnCard.Clear();
+        _spawnRecord.Clear();
+        _keptCards.Clear();
         _movesOf.Clear();
         _movesBy.Clear();
         _movesBySeat.Clear();
@@ -210,10 +217,11 @@ public sealed partial class MeritSystem
     }
 
     /// <summary>
-    /// The point-gated jobs below command that an account lacks the points for. A rank holder may give
-    /// them all the same; the list only marks them.
+    /// The point-gated jobs below command that a rank holder may give a person and that the person lacks the
+    /// points for. They may be given all the same; the list only marks them. Jobs the viewer cannot give are
+    /// left out: a department head must not learn about the points of other departments.
     /// </summary>
-    private List<string> JobsShort(NetUserId account)
+    private List<string> JobsShort(MeritRank rank, EntityUid mindId, NetUserId account)
     {
         var missing = new List<string>();
         if (!TryGetRules(out var rules) || !_manager.IsLoaded(account))
@@ -222,7 +230,9 @@ public sealed partial class MeritSystem
         var standing = _manager.GetStanding(account);
         foreach (var gate in rules.Gates)
         {
-            if (!rules.IsRankJob(gate.Job) && !StandingMath.MeetsGate(gate.Points, standing))
+            if (!rules.IsRankJob(gate.Job)
+                && MayGive(rank, mindId, gate.Job)
+                && !StandingMath.MeetsGate(gate.Points, standing))
                 missing.Add(gate.Job.Id);
         }
 
@@ -250,6 +260,24 @@ public sealed partial class MeritSystem
 
         _cardToMind[found] = mindId;
         _spawnCard[mindId] = found;
+
+        if (TryComp<StationRecordKeyStorageComponent>(found, out var storage) && storage.Key is { } key)
+            _spawnRecord[mindId] = key;
+    }
+
+    /// <summary>
+    /// Whether a card is in a character's own name: the card they joined with, or any card linked to their
+    /// own station record, a replacement card included.
+    /// </summary>
+    private bool IsOwnCard(EntityUid card, EntityUid mindId)
+    {
+        if (_cardToMind.TryGetValue(card, out var owner) && owner == mindId)
+            return true;
+
+        return _spawnRecord.TryGetValue(mindId, out var own)
+               && TryComp<StationRecordKeyStorageComponent>(card, out var storage)
+               && storage.Key is { } key
+               && key.Equals(own);
     }
 
     #region ID card console
@@ -259,6 +287,94 @@ public sealed partial class MeritSystem
     /// such a card. The same as <c>IdCardConsoleWindow._defaultJob</c> in the client; a test compares them.
     /// </summary>
     public static readonly ProtoId<JobPrototype> ConsoleDefaultJob = "Passenger";
+
+    /// <summary>
+    /// An antagonist who writes a card in their own name (see <see cref="IsOwnCard"/>) changes the card only:
+    /// the crew manifest and the service record keep the job they had.
+    /// </summary>
+    private void OnIdJobRecording(ref IdCardJobRecordAttemptEvent ev)
+    {
+        if (!_enabled
+            || _ticker.RunLevel != GameRunLevel.InRound
+            || !_player.TryGetSessionByEntity(ev.Actor, out var actor)
+            || actor.GetMind() is not { } mindId
+            || !IsOwnCard(ev.Card, mindId)
+            || !TryComp<MindComponent>(mindId, out var mind)
+            || !HasCountedAntagRole(mindId, mind))
+        {
+            FollowWrite(ref ev);
+            return;
+        }
+
+        ev.KeepRecordJob = true;
+        RememberKeptWrite(ev, mindId, actor);
+    }
+
+    /// <summary>
+    /// A write the records follow. One that names a job changes it: the card, and every other card linked to
+    /// the same record, stands for the record again. One that names none (an access change, a rename) still
+    /// carries the title on the card; on a card an antagonist wrote to themselves that title is not the
+    /// record's, so the record keeps its own.
+    /// </summary>
+    private void FollowWrite(ref IdCardJobRecordAttemptEvent ev)
+    {
+        if (ev.NewJob == null)
+        {
+            ev.KeepRecordJob |= _keptCards.ContainsKey(ev.Card);
+            return;
+        }
+
+        _keptCards.Remove(ev.Card);
+        if (TryComp<StationRecordKeyStorageComponent>(ev.Card, out var storage) && storage.Key is { } key)
+            ShowRecordJob(key);
+    }
+
+    /// <summary>
+    /// The job in a station record changed: the console shows it again for every card linked to that record.
+    /// Their titles stay remembered, so that a later save that only sends one along does not undo the record's.
+    /// </summary>
+    private void ShowRecordJob(StationRecordKey key)
+    {
+        foreach (var (card, kept) in _keptCards.ToList())
+        {
+            if (TryComp<StationRecordKeyStorageComponent>(card, out var storage)
+                && storage.Key is { } linked
+                && linked.Equals(key))
+                _keptCards[card] = (null, kept.Title);
+        }
+    }
+
+    private void OnIdJobShown(ref IdCardJobShownEvent ev)
+    {
+        if (_keptCards.TryGetValue(ev.Card, out var kept) && kept.Job != null)
+            ev.Job = kept.Job;
+    }
+
+    /// <summary>
+    /// Remembers what a card was given that the records did not follow, and writes the admin log line for it.
+    /// Nothing is logged when the write changes neither the job nor the title of the card.
+    /// </summary>
+    private void RememberKeptWrite(IdCardJobRecordAttemptEvent ev, EntityUid mindId, ICommonSession actor)
+    {
+        GeneralStationRecord? record = null;
+        if (TryComp<StationRecordKeyStorageComponent>(ev.Card, out var storage) && storage.Key is { } key)
+            _records.TryGetRecord(key, out record);
+
+        var recorded = record?.JobPrototype ?? CurrentJob(mindId)?.Id;
+        var before = _keptCards.TryGetValue(ev.Card, out var last)
+            ? last
+            : (Job: recorded, Title: record?.JobTitle ?? ev.NewJobTitle);
+        var now = (Job: ev.NewJob?.Id ?? before.Job, Title: ev.NewJobTitle);
+        _keptCards[ev.Card] = now;
+
+        if (now == before)
+            return;
+
+        // The title was typed by a player, so it is not written to the log.
+        var written = ev.NewJob?.Id ?? "a job title";
+        AdminLog(LogImpact.Medium,
+            $"ID card console: {actor.Name} ({EntryName(mindId)}), an antagonist, wrote {written} to their own card; the card changed, the station record and the service record keep {recorded ?? "no job"}");
+    }
 
     private void OnIdJobWritten(ref IdCardJobWrittenEvent ev)
     {
@@ -383,7 +499,7 @@ public sealed partial class MeritSystem
         bool success;
         string message;
 
-        if (session.GetMind() is not { } mind || !PassesPdaRule(session, mind, pda, token))
+        if (session.GetMind() is not { } mind || !PassesPdaRule(session, mind, pda))
         {
             success = false;
             message = Loc.GetString("merits-ledger-fail-pda");
@@ -529,6 +645,7 @@ public sealed partial class MeritSystem
             || !_records.TryGetRecord<GeneralStationRecord>(key, out var record))
             return;
 
+        ShowRecordJob(key);
         record.JobTitle = proto.LocalizedName;
         record.JobPrototype = proto.ID;
         record.JobIcon = proto.Icon;
@@ -650,7 +767,7 @@ public sealed partial class MeritSystem
                 IssuedAt = DateTime.UtcNow,
             };
 
-            _ = StoreMove(row, receiver);
+            _ = StoreMove(row, receiver, console ? null : actor, mindId);
         }
 
         // The person. Only a player who is this character now is told: someone who has since come back as
@@ -722,7 +839,7 @@ public sealed partial class MeritSystem
     /// Stores the history line of a job change. It moves no counter. The move itself stands whatever the
     /// database says: it is round state.
     /// </summary>
-    private async Task StoreMove(StandingChange row, NetUserId receiver)
+    private async Task StoreMove(StandingChange row, NetUserId receiver, ICommonSession? mover, EntityUid mindId)
     {
         var result = await _manager.Apply(row);
         if (result?.Id == null)
@@ -734,5 +851,9 @@ public sealed partial class MeritSystem
 
         if (_player.TryGetSessionById(receiver, out var session))
             SendState(session);
+
+        // The mover's ledger may have fetched the profile again before the line was stored.
+        if (mover != null && mover.Status != SessionStatus.Disconnected)
+            RaiseNetworkEvent(new MeritViewStaleEvent(GetToken(mindId)), mover);
     }
 }

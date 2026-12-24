@@ -124,16 +124,23 @@ public sealed partial class MeritSystem
         if (pairLimit.Plus > 0 && pair.Plus >= pairLimit.Plus)
         {
             Alert("pair-plus", author, receiver,
-                $"{PlayerName(author)} has given {PlayerName(receiver)} {pair.Plus} points in {hours} hours, the most allowed.");
+                $"{PlayerName(author)} has reached the limit of points given to {PlayerName(receiver)}: {pair.Plus} asked for in {hours} hours.");
         }
 
         if (pairLimit.Minus > 0 && pair.Minus >= pairLimit.Minus)
         {
             Alert("pair-minus", author, receiver,
-                $"{PlayerName(author)} has taken {pair.Minus} points from {PlayerName(receiver)} in {hours} hours, the most allowed.");
+                $"{PlayerName(author)} has reached the limit of points taken from {PlayerName(receiver)}: {pair.Minus} asked for in {hours} hours.");
         }
 
-        // An account that has gained a lot in one round, from everyone together. Nothing is refused.
+        CheckGainAlert(receiver);
+    }
+
+    /// <summary>
+    /// An account that has gained a lot in one round, from officers and audits together. Nothing is refused.
+    /// </summary>
+    private void CheckGainAlert(NetUserId receiver)
+    {
         var watch = _cfg.GetCVar(MeritCVars.WatchReceiverRound);
         var gained = _gainedThisRound.GetValueOrDefault(receiver);
         if (watch > 0 && gained >= watch)

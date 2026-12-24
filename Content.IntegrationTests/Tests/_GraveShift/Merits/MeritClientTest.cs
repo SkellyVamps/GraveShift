@@ -161,20 +161,6 @@ public sealed class MeritClientTest : MeritGameTest
         return row!;
     }
 
-    /// <summary>
-    /// Gives a character's body the name of the character, so that it looks like who it is. The test crew
-    /// are given a name on the mind only.
-    /// </summary>
-    private async Task NameBody(EntityUid mind)
-    {
-        await Server.WaitPost(() =>
-        {
-            var name = SEntMan.GetComponent<MindComponent>(mind).CharacterName;
-            SEntMan.System<MetaDataSystem>().SetEntityName(Body(mind), name!);
-        });
-        await RunTicksSync(5);
-    }
-
     [Test]
     public async Task StateReachesClient()
     {
@@ -215,7 +201,11 @@ public sealed class MeritClientTest : MeritGameTest
         // In this order: the counters are set, and the Captain needs fewer Engineering points than the Chief Engineer.
         await GivePointsFor(holder.User, Captain);
         await GivePointsFor(holder.User, ChiefEngineer);
-        await Decide((holder.User, new[] { ChiefEngineer, Captain }), (PlayerUser, new[] { ChiefEngineer }));
+        // One ready player counts for one job only: the Captain's seat has a holder of its own.
+        var captainHolder = await MakeCrew(Passenger);
+        await GivePointsFor(captainHolder.User, Captain);
+        await Decide((holder.User, new[] { ChiefEngineer }), (captainHolder.User, new[] { Captain }),
+            (PlayerUser, new[] { ChiefEngineer }));
         await Refresh();
 
         var department = string.Empty;
@@ -597,7 +587,6 @@ public sealed class MeritClientTest : MeritGameTest
             Assert.That(_clientMerits.WindowOpen, Is.True);
             var window = _ui.WindowRoot.Children.OfType<MeritRecordWindow>().Single();
 
-            Assert.That(window.Field, Is.Null);
             Assert.That(window.Record, Is.Not.Null);
             Assert.That(window.Record!.HistoryContainer.ChildCount, Is.EqualTo(2));
             Assert.That(window.Record.LedgerHintLabel.Visible, Is.True);
@@ -1476,183 +1465,80 @@ public sealed class MeritClientTest : MeritGameTest
     }
 
     [Test]
-    [Description("The right-click option on a person: offered to a rank holder who carries their issued PDA, on everyone alike; it opens a small crew ledger window on that person's profile with the change form open, and the server answers for that one person while the PDA is carried but closed. Someone who does not look like anyone on record opens nothing, and without the PDA there is no option.")]
-    public async Task RightClickOpensTheProfile()
+    [Description("In the ledger list the job beside a name has room, and pressing Apply twice sends one change.")]
+    public async Task JobShowsAndApplySendsOnce()
     {
         await OpenIssuing();
-
-        // The PDA stays in the ID slot, closed, for the whole test.
-        await PlayerAs(ChiefEngineer);
+        await OfficerAs(ChiefEngineer);
         var engineer = await MakeCrew(StationEngineer);
-        var other = await MakeCrew(StationEngineer);
-        var masked = await MakeCrew(StationEngineer);
-        await NameBody(engineer.Mind);
-        await NameBody(other.Mind);
         var token = await Token(engineer.Mind);
-        var otherToken = await Token(other.Mind);
         await Refresh();
 
-        var results = new List<(bool Success, string Message)>();
-        void OnResult(bool success, string message) => results.Add((success, message));
-
-        var user = EntityUid.Invalid;
-        var target = EntityUid.Invalid;
-        var text = string.Empty;
-
+        var control = await AddLedger();
         try
         {
-            await Server.WaitAssertion(() =>
-            {
-                var verbs = SEntMan.System<SharedVerbSystem>();
-                user = ServerSession!.AttachedEntity!.Value;
-                target = Body(engineer.Mind);
-                var stranger = Body(masked.Mind);
-                text = SLoc.GetString("merits-verb-change");
-
-                int Offered(EntityUid on, EntityUid by) => verbs.GetLocalVerbs(on, by, typeof(Verb)).Count(verb => verb.Text == text);
-
-                Assert.That(text, Is.Not.Empty.And.Not.StartWith("merits-"));
-                Assert.That(Merits.MayUseVerb(ServerSession, user), Is.True);
-                Assert.That(Merits.CarriesIssuedPda(PlayerMind(), user), Is.True);
-                Assert.That(Offered(target, user), Is.EqualTo(1));
-
-                // Offered on everyone alike: the menu does not tell who is on record.
-                Assert.That(Offered(stranger, user), Is.EqualTo(1));
-
-                // Not on oneself, and not to someone without a rank.
-                Assert.That(Offered(user, user), Is.Zero);
-                Assert.That(Offered(user, target), Is.Zero);
-                Assert.That(Merits.MayUseVerb(engineer.Session, target), Is.False);
-
-                // Someone who does not look like the person the ledger lists opens nothing.
-                Assert.That(Identity.Name(stranger, SEntMan, user),
-                    Is.Not.EqualTo(SEntMan.GetComponent<MindComponent>(masked.Mind).CharacterName));
-                Assert.That(Merits.OpenField(ServerSession, user, stranger), Is.False);
-            });
-            await RunTicksSync(5);
-            await Client.WaitAssertion(() => Assert.That(_clientMerits.FieldWindowOpen, Is.False));
-
-            // Choosing the option on someone who looks like who they are.
-            await Server.WaitAssertion(() =>
-            {
-                Assert.That(Identity.Name(target, SEntMan, user),
-                    Is.EqualTo(SEntMan.GetComponent<MindComponent>(engineer.Mind).CharacterName));
-
-                var verb = SEntMan.System<SharedVerbSystem>().GetLocalVerbs(target, user, typeof(Verb)).Single(verb => verb.Text == text);
-                Assert.That(verb.Message, Is.EqualTo(SLoc.GetString("merits-verb-change-tooltip")));
-                verb.Act!.Invoke();
-            });
-            await RunTicksSync(5);
-
-            StandingLedgerControl ledger = null;
+            await RunTicksSync(10);
             await Client.WaitAssertion(() =>
             {
-                Assert.That(_clientMerits.FieldWindowOpen, Is.True, "The option did not open the window.");
-                Assert.That(_clientMerits.WindowOpen, Is.False);
+                var row = Row(control, token);
+                Assert.That(row.JobLabel.Size.X, Is.GreaterThan(0), "The job beside the name is not visible.");
 
-                // The small window: the crew ledger on this one profile, and no service record.
-                var window = _clientMerits.FieldWindow!;
-                Assert.That(window.Field, Is.EqualTo(token));
-                Assert.That(window.Record, Is.Null);
-                Assert.That(window.Tabs, Is.Null);
-                Assert.That(window.Title, Is.EqualTo(_cLoc.GetString("merits-ledger-program-name")));
-
-                ledger = window.Ledger;
-                Assert.That(ledger.Body.Visible, Is.True);
-                Assert.That(ledger.Current, Is.EqualTo(StandingLedgerControl.Screen.Profile));
-                Assert.That(ledger.BackButton.Visible, Is.False, "The small window has no list to go back to.");
-                Assert.That(_clientMerits.ViewToken, Is.EqualTo(token));
-
-                _clientMerits.ChangeResult += OnResult;
+                control.OpenProfile(token);
             });
-
-            // The PDA is closed: the record is answered because it is this person's and the PDA is carried.
-            await WaitForClient(() => _clientMerits.Viewed != null, "The record of the chosen person never arrived.");
+            await WaitForClient(() => _clientMerits.Viewed != null, "The record never arrived.");
 
             await Client.WaitAssertion(() =>
             {
-                Assert.That(ledger.Header.NameLabel.Text, Is.EqualTo(_clientMerits.RosterEntry(token)!.Name));
-
-                // The change form is open by itself.
-                Assert.That(ledger.Open, Is.EqualTo(StandingLedgerControl.Dialog.Change));
-                Assert.That(ledger.ChangeDepartment, Is.EqualTo(Engineering));
-                Assert.That(ledger.ChangeNameLabel.Text, Is.EqualTo(_clientMerits.RosterEntry(token)!.Name));
-
-                ledger.Back();
-                Assert.That(ledger.Current, Is.EqualTo(StandingLedgerControl.Screen.Profile));
-
-                ledger.Step(1);
-                ledger.ReasonEdit.SetText(Reason, true);
-                Assert.That(ledger.ApplyButton.Disabled, Is.False);
+                control.OpenChange(Engineering);
+                control.Step(1);
+                control.ReasonEdit.SetText(Reason, true);
+                Assert.That(control.ApplyButton.Disabled, Is.False);
             });
 
-            await Press(ledger.ApplyButton);
-            await WaitForClient(() => results.Count == 1, "The change was never answered.");
-            Assert.That(results[0].Success, Is.True, results[0].Message);
-            Assert.That((await Rows(engineer.User)).Single().Amount, Is.EqualTo(1));
-
-            await Client.WaitAssertion(() =>
+            await Client.WaitPost(() =>
             {
-                // Closed after the change, and not opened by itself a second time.
-                Assert.That(ledger.Open, Is.EqualTo(StandingLedgerControl.Dialog.None));
-                Assert.That(ledger.ResultLabel.Visible, Is.True);
-
-                // Anyone else still needs the PDA open.
-                _clientMerits.Change(otherToken, Engineering, 1, Reason);
+                Invoke(control.ApplyButton);
+                Assert.That(control.ApplyButton.Disabled, Is.True, "Apply stays open until the answer arrives.");
+                Invoke(control.ApplyButton);
             });
-            await WaitForClient(() => results.Count == 2, "The request about someone else was never answered.");
-            Assert.That(results[1], Is.EqualTo((false, _cLoc.GetString("merits-ledger-fail-pda"))));
-            Assert.That(await Rows(other.User), Is.Empty);
+            await WaitForClient(() => control.Open == StandingLedgerControl.Dialog.None, "The change was never answered.");
+            await RunTicksSync(10);
 
-            // The option on someone else moves the window, and the permission, to them.
-            await Server.WaitAssertion(() => Assert.That(Merits.OpenField(ServerSession!, user, Body(other.Mind)), Is.True));
-            await RunTicksSync(5);
-            await Client.WaitAssertion(() =>
-            {
-                Assert.That(_clientMerits.FieldWindow!.Field, Is.EqualTo(otherToken));
-                Assert.That(_ui.WindowRoot.Children.OfType<MeritRecordWindow>().Count(), Is.EqualTo(1));
-                _clientMerits.Change(token, Engineering, 1, Reason);
-            });
-            await WaitForClient(() => results.Count == 3, "The request about the first person was never answered.");
-            Assert.That(results[2], Is.EqualTo((false, _cLoc.GetString("merits-ledger-fail-pda"))));
-
-            await Client.WaitPost(() => _clientMerits.Change(otherToken, Engineering, 1, Reason));
-            await WaitForClient(() => results.Count == 4, "The request about the second person was never answered.");
-            Assert.That(results[3].Success, Is.True, results[3].Message);
-
-            // The PDA leaves the officer: no option, and nothing is answered any more.
-            await Server.WaitAssertion(() =>
-            {
-                Assert.That(_inventory.TryUnequip(user, "id", force: true), Is.True);
-                Assert.That(Merits.CarriesIssuedPda(PlayerMind(), user), Is.False);
-                Assert.That(Merits.MayUseVerb(ServerSession!, user), Is.False);
-                Assert.That(SEntMan.System<SharedVerbSystem>().GetLocalVerbs(target, user, typeof(Verb)).Any(verb => verb.Text == text), Is.False);
-                Assert.That(Merits.OpenField(ServerSession, user, target), Is.False);
-            });
-            await RunTicksSync(5);
-
-            await Client.WaitPost(() => _clientMerits.Change(otherToken, Engineering, 1, Reason));
-            await WaitForClient(() => results.Count == 5, "The request without the PDA was never answered.");
-            Assert.That(results[4], Is.EqualTo((false, _cLoc.GetString("merits-ledger-fail-pda"))));
-            Assert.That(await Rows(other.User), Has.Count.EqualTo(1));
-
-            // Closing the window lets go of the record.
-            await Client.WaitPost(() => _clientMerits.FieldWindow?.Close());
-            await RunTicksSync(2);
-            await Client.WaitAssertion(() =>
-            {
-                Assert.That(_clientMerits.FieldWindowOpen, Is.False);
-                Assert.That(_clientMerits.ViewToken, Is.Null);
-            });
+            Assert.That(await Rows(engineer.User), Has.Count.EqualTo(1));
         }
         finally
         {
-            await Client.WaitPost(() =>
-            {
-                _clientMerits.ChangeResult -= OnResult;
-                _clientMerits.FieldWindow?.Close();
-            });
+            await RemoveControl(control);
         }
+    }
+
+    private static void Invoke(Button button)
+    {
+        var field = typeof(BaseButton).GetField("OnPressed",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        var handler = (Action<BaseButton.ButtonEventArgs>) field!.GetValue(button);
+        handler!.Invoke(new BaseButton.ButtonEventArgs(button, null!));
+    }
+
+    [Test]
+    [Description("A player who floods the service record with requests is refused for a moment.")]
+    public async Task RequestsAreRateLimited()
+    {
+        await OpenIssuing();
+
+        await Server.WaitAssertion(() =>
+        {
+            var user = ServerSession!.UserId;
+            var allowed = 0;
+            for (var i = 0; i < MeritSystem.RequestBurst * 2; i++)
+            {
+                if (Merits.AllowRequest(user))
+                    allowed++;
+            }
+
+            Assert.That(allowed, Is.LessThanOrEqualTo(MeritSystem.RequestBurst));
+            Assert.That(allowed, Is.GreaterThan(0));
+        });
     }
 
     [Test]
@@ -1846,7 +1732,6 @@ public sealed class MeritClientTest : MeritGameTest
             await Client.WaitAssertion(() =>
             {
                 Assert.That(_clientMerits.WindowOpen, Is.True, "The action did not open the service record.");
-                Assert.That(_clientMerits.FieldWindowOpen, Is.False);
 
                 var window = _ui.WindowRoot.Children.OfType<MeritRecordWindow>().Single();
                 control = window.Ledger;

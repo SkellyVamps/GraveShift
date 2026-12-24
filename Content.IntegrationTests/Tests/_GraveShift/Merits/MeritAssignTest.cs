@@ -161,16 +161,41 @@ public sealed class MeritAssignTest : MeritGameTest
     /// </summary>
     private void Save(EntityUid console, string job, params string[] access)
     {
+        SaveAs(ServerSession!.AttachedEntity!.Value, console, job, access);
+    }
+
+    private void SaveAs(EntityUid actor, EntityUid console, string job, params string[] access)
+    {
+        SaveTitled(actor, console, "Some Title", job, access);
+    }
+
+    /// <summary>
+    /// The same with a job title of the test's choice.
+    /// </summary>
+    private void SaveTitled(EntityUid actor, EntityUid console, string title, string job, params string[] access)
+    {
         var message = new IdCardConsoleComponent.WriteToTargetIdMessage(
             "Some Name",
-            "Some Title",
+            title,
             access.Select(tag => new ProtoId<AccessLevelPrototype>(tag)).ToList(),
             job == null ? (ProtoId<JobPrototype>?) null : new ProtoId<JobPrototype>(job))
         {
-            Actor = ServerSession!.AttachedEntity!.Value,
+            Actor = actor,
         };
 
         SEntMan.EventBus.RaiseLocalEvent(console, message);
+    }
+
+    /// <summary>
+    /// The job the console's window is told the card stands for. Must run on the server thread.
+    /// </summary>
+    private string ShownJob(EntityUid console)
+    {
+        var ui = SEntMan.System<SharedUserInterfaceSystem>();
+        Assert.That(ui.TryGetUiState<IdCardConsoleComponent.IdCardConsoleBoundUserInterfaceState>(console,
+            IdCardConsoleComponent.IdCardConsoleUiKey.Key,
+            out var state), Is.True, "The console sent its window nothing.");
+        return state!.TargetIdJobPrototype.Id;
     }
 
     /// <summary>
@@ -183,6 +208,18 @@ public sealed class MeritAssignTest : MeritGameTest
                && storage.Key is { } key
                && _records.TryGetRecord<GeneralStationRecord>(key, out var record)
             ? record.JobPrototype
+            : null;
+    }
+
+    /// <summary>
+    /// The job title the station record of a card shows. Must run on the server thread.
+    /// </summary>
+    private string RecordTitle(EntityUid card)
+    {
+        return SEntMan.TryGetComponent<StationRecordKeyStorageComponent>(card, out var storage)
+               && storage.Key is { } key
+               && _records.TryGetRecord<GeneralStationRecord>(key, out var record)
+            ? record.JobTitle
             : null;
     }
 
@@ -334,6 +371,300 @@ public sealed class MeritAssignTest : MeritGameTest
                     (MedicalDoctor, AtmosphericTechnician),
                     (StationEngineer, MedicalDoctor),
                 }));
+        }
+    }
+
+    [Test]
+    [Description("An antagonist writing their own card at the console: the card changes, the crew manifest and the service record keep the old job, and the admin log says so.")]
+    public async Task AntagonistWritingTheirOwnCardKeepsTheRecords()
+    {
+        await OpenIssuing();
+        var mind = await PlayerAs(StationEngineer);
+        await MakeAntagonist(mind);
+
+        var console = EntityUid.Invalid;
+        var card = EntityUid.Invalid;
+        IdCardConsoleComponent comp = null;
+        string job = null;
+        string title = null;
+
+        await Server.WaitAssertion(() =>
+        {
+            (console, comp, card) = ConsoleWithCardOf(mind);
+            job = RecordJob(card);
+            title = RecordTitle(card);
+            Assert.That(job, Is.Not.Null.And.Not.EqualTo(MedicalDoctor), "The card needs a station record naming another job.");
+            Authorise(console, comp, CaptainCard);
+            Save(console, MedicalDoctor, "Medical");
+
+            var id = SEntMan.GetComponent<IdCardComponent>(card);
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(id.LocalizedJobTitle, Is.EqualTo("Some Title"));
+                Assert.That(id.JobIcon, Is.EqualTo(SProtoMan.Index<JobPrototype>(MedicalDoctor).Icon));
+                Assert.That(SEntMan.GetComponent<AccessComponent>(card).Tags.Select(tag => tag.Id), Does.Contain("Medical"));
+                Assert.That(RecordJob(card), Is.EqualTo(job));
+                Assert.That(RecordTitle(card), Is.EqualTo(title));
+            }
+
+            // The window shows what was written to the card, as after any other write.
+            Assert.That(ShownJob(console), Is.EqualTo(MedicalDoctor));
+
+            // A later save without a job, as a rename or an access change sends it, keeps them too, and
+            // changes nothing that needs another log line.
+            Save(console, null, "Medical");
+            Assert.That(RecordTitle(card), Is.EqualTo(title));
+            Assert.That(ShownJob(console), Is.EqualTo(MedicalDoctor));
+            Assert.That(MoveLog().Count(line => line.Text.Contains("their own card")), Is.EqualTo(1));
+
+            // Picking the old job again is a change in the window, so the card gets its icon and department back.
+            Save(console, job);
+            var old = SProtoMan.Index<JobPrototype>(job!);
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(id.JobIcon, Is.EqualTo(old.Icon));
+                Assert.That(id.JobDepartments.Select(department => department.Id),
+                    Is.EquivalentTo(SProtoMan.EnumeratePrototypes<DepartmentPrototype>()
+                        .Where(department => department.Roles.Contains(job!))
+                        .Select(department => department.ID)));
+                Assert.That(RecordJob(card), Is.EqualTo(job));
+                Assert.That(ShownJob(console), Is.EqualTo(job));
+            }
+        });
+        await RunTicksSync(2);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(await JobOf(mind), Is.EqualTo(StationEngineer));
+            Assert.That(await DepartmentOf(mind), Is.EqualTo(Engineering));
+            Assert.That(await Moves(), Is.Zero);
+            Assert.That(await MoveRows(PlayerUser), Is.Empty);
+            Assert.That(MoveLog().Count(line => line.Text.Contains("their own card")), Is.EqualTo(2));
+        }
+    }
+
+    [Test]
+    [Description("Any card linked to an antagonist's own station record is in their own name: a second card they write changes that card only.")]
+    public async Task AntagonistWritingTheirReplacementCardKeepsTheRecords()
+    {
+        await OpenIssuing();
+        var mind = await PlayerAs(StationEngineer);
+        await MakeAntagonist(mind);
+
+        await Server.WaitAssertion(() =>
+        {
+            var (console, comp, card) = ConsoleWithCardOf(mind);
+            var job = RecordJob(card);
+            var title = RecordTitle(card);
+            var key = SEntMan.GetComponent<StationRecordKeyStorageComponent>(card).Key;
+            Assert.That(key, Is.Not.Null);
+            Assert.That(job, Is.Not.Null.And.Not.EqualTo(MedicalDoctor));
+
+            Assert.That(_slots.TryEject(console, comp.TargetIdSlot, null, out _), Is.True);
+            var replacement = SSpawnAtPosition(PassengerCard, SEntMan.GetComponent<TransformComponent>(console).Coordinates);
+            _records.SetIdKey(replacement, key!.Value);
+            Assert.That(_slots.TryInsert(console, comp.TargetIdSlot, replacement, null), Is.True);
+
+            Authorise(console, comp, CaptainCard);
+            Save(console, MedicalDoctor, "Medical");
+
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(ShownJob(console), Is.EqualTo(MedicalDoctor), "The console did not write the card.");
+                Assert.That(RecordJob(replacement), Is.EqualTo(job));
+                Assert.That(RecordTitle(replacement), Is.EqualTo(title));
+            }
+        });
+        await RunTicksSync(2);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(await JobOf(mind), Is.EqualTo(StationEngineer));
+            Assert.That(await Moves(), Is.Zero);
+            Assert.That(MoveLog().Count(line => line.Text.Contains("their own card")), Is.EqualTo(1));
+        }
+    }
+
+    [Test]
+    [Description("A card an antagonist wrote to themselves stays shown with that job until the records follow a write: someone else's access change keeps it, someone else's job change replaces it and the card can be restored.")]
+    public async Task SomeoneElseRestoresTheCardOfAnAntagonist()
+    {
+        await OpenIssuing();
+        var mind = await PlayerAs(StationEngineer);
+        await MakeAntagonist(mind);
+        var other = await MakeCrew(Passenger);
+
+        await Server.WaitAssertion(() =>
+        {
+            var (console, comp, card) = ConsoleWithCardOf(mind);
+            var actor = other.Session.AttachedEntity!.Value;
+            var title = RecordTitle(card);
+            Assert.That(title, Is.Not.Null.And.Not.EqualTo("Some Title"));
+            Authorise(console, comp, CaptainCard);
+            Save(console, MedicalDoctor);
+
+            // An access change or a rename by someone else sends the card's title along; the record keeps its own.
+            SaveAs(actor, console, null, "Medical");
+            Assert.That(ShownJob(console), Is.EqualTo(MedicalDoctor));
+            Assert.That(RecordTitle(card), Is.EqualTo(title));
+
+            // Nor does any other title sent without a job (typed, or the fallback of an emptied card).
+            SaveTitled(actor, console, "Another Title", null, "Medical");
+            Assert.That(RecordTitle(card), Is.EqualTo(title));
+
+            SaveAs(actor, console, StationEngineer);
+            Assert.That(RecordTitle(card), Is.EqualTo("Some Title"), "A write that changes the job is followed.");
+            var id = SEntMan.GetComponent<IdCardComponent>(card);
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(ShownJob(console), Is.EqualTo(StationEngineer));
+                Assert.That(RecordJob(card), Is.EqualTo(StationEngineer));
+                Assert.That(id.JobIcon, Is.EqualTo(SProtoMan.Index<JobPrototype>(StationEngineer).Icon));
+            }
+
+            Save(console, MedicalDoctor);
+            SaveAs(actor, console, AtmosphericTechnician);
+            Assert.That(ShownJob(console), Is.EqualTo(AtmosphericTechnician), "A write the records followed did not replace the card's job.");
+        });
+        await RunTicksSync(2);
+
+        Assert.That(await JobOf(mind), Is.EqualTo(AtmosphericTechnician));
+    }
+
+    [Test]
+    [Description("A move with the crew ledger after an antagonist's card-only write: the window follows the record again, and a later access change does not copy the card's title over the new one.")]
+    public async Task LedgerMoveAfterAnAntagonistsWriteKeepsTheNewTitle()
+    {
+        await OpenIssuing();
+        var mind = await PlayerAs(StationEngineer);
+        await MakeAntagonist(mind);
+        var captain = await MakeCrew(Captain);
+
+        var console = EntityUid.Invalid;
+        var card = EntityUid.Invalid;
+        await Server.WaitAssertion(() =>
+        {
+            IdCardConsoleComponent comp;
+            (console, comp, card) = ConsoleWithCardOf(mind);
+            Authorise(console, comp, CaptainCard);
+            Save(console, MedicalDoctor);
+        });
+
+        var answer = await Move(captain.Session, await Token(mind), CargoTechnician);
+        Assert.That(answer.Success, Is.True, answer.Message);
+
+        await Server.WaitAssertion(() =>
+        {
+            var title = SProtoMan.Index<JobPrototype>(CargoTechnician).LocalizedName;
+            Assert.That(RecordTitle(card), Is.EqualTo(title));
+
+            SaveAs(captain.Session.AttachedEntity!.Value, console, null, "Medical");
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(RecordTitle(card), Is.EqualTo(title));
+                Assert.That(ShownJob(console), Is.EqualTo(CargoTechnician));
+            }
+        });
+    }
+
+    [Test]
+    [Description("Every card linked to an antagonist's record shows the record's job again once it changes, a replacement card they wrote included.")]
+    public async Task ReplacementCardShowsTheRecordAgainAfterAMove()
+    {
+        await OpenIssuing();
+        var mind = await PlayerAs(StationEngineer);
+        await MakeAntagonist(mind);
+        var captain = await MakeCrew(Captain);
+
+        var console = EntityUid.Invalid;
+        var card = EntityUid.Invalid;
+        var replacement = EntityUid.Invalid;
+        IdCardConsoleComponent comp = null;
+
+        await Server.WaitAssertion(() =>
+        {
+            (console, comp, card) = ConsoleWithCardOf(mind);
+            var key = SEntMan.GetComponent<StationRecordKeyStorageComponent>(card).Key;
+            Assert.That(_slots.TryEject(console, comp.TargetIdSlot, null, out _), Is.True);
+            replacement = SSpawnAtPosition(PassengerCard, SEntMan.GetComponent<TransformComponent>(console).Coordinates);
+            _records.SetIdKey(replacement, key!.Value);
+            Assert.That(_slots.TryInsert(console, comp.TargetIdSlot, replacement, null), Is.True);
+            Authorise(console, comp, CaptainCard);
+            Save(console, MedicalDoctor);
+            Assert.That(ShownJob(console), Is.EqualTo(MedicalDoctor));
+        });
+
+        var answer = await Move(captain.Session, await Token(mind), CargoTechnician);
+        Assert.That(answer.Success, Is.True, answer.Message);
+
+        await Server.WaitAssertion(() =>
+        {
+            var title = RecordTitle(replacement);
+            SaveAs(captain.Session.AttachedEntity!.Value, console, null, "Medical");
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(ShownJob(console), Is.EqualTo(CargoTechnician));
+                Assert.That(RecordTitle(replacement), Is.EqualTo(title));
+            }
+
+            // The same after a console write to another card of the record.
+            Save(console, MedicalDoctor);
+            Assert.That(_slots.TryEject(console, comp.TargetIdSlot, null, out _), Is.True);
+            Assert.That(_slots.TryInsert(console, comp.TargetIdSlot, card, null), Is.True);
+            SaveAs(captain.Session.AttachedEntity!.Value, console, AtmosphericTechnician);
+            Assert.That(_slots.TryEject(console, comp.TargetIdSlot, null, out _), Is.True);
+            Assert.That(_slots.TryInsert(console, comp.TargetIdSlot, replacement, null), Is.True);
+            Assert.That(ShownJob(console), Is.EqualTo(AtmosphericTechnician));
+        });
+    }
+
+    [Test]
+    [Description("Someone who is no antagonist and writes their own card at the console is moved, manifest and service record alike.")]
+    public async Task WritingOnesOwnCardMovesEveryoneElse()
+    {
+        await OpenIssuing();
+        var mind = await PlayerAs(StationEngineer);
+
+        await Server.WaitAssertion(() =>
+        {
+            var (console, comp, card) = ConsoleWithCardOf(mind);
+            Authorise(console, comp, CaptainCard);
+            Save(console, MedicalDoctor);
+            Assert.That(RecordJob(card), Is.EqualTo(MedicalDoctor));
+            Assert.That(RecordTitle(card), Is.EqualTo("Some Title"));
+        });
+        await RunTicksSync(2);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(await JobOf(mind), Is.EqualTo(MedicalDoctor));
+            Assert.That(await DepartmentOf(mind), Is.EqualTo(Medical));
+            Assert.That(await Moves(), Is.EqualTo(1));
+        }
+    }
+
+    [Test]
+    [Description("An antagonist writing another person's card moves that person like anyone else would.")]
+    public async Task AntagonistWritingAnotherCardMovesThatPerson()
+    {
+        await OpenIssuing();
+        var antagonist = await PlayerAs(Passenger);
+        await MakeAntagonist(antagonist);
+        var engineer = await MakeCrew(StationEngineer);
+
+        await Server.WaitAssertion(() =>
+        {
+            var (console, comp, card) = ConsoleWithCardOf(engineer.Mind);
+            Authorise(console, comp, CaptainCard);
+            Save(console, MedicalDoctor);
+            Assert.That(RecordJob(card), Is.EqualTo(MedicalDoctor));
+        });
+        await RunTicksSync(2);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(await JobOf(engineer.Mind), Is.EqualTo(MedicalDoctor));
+            Assert.That(await Moves(), Is.EqualTo(1));
         }
     }
 
@@ -1352,8 +1683,8 @@ public sealed class MeritAssignTest : MeritGameTest
             Assert.That(line, Is.Not.Null);
             Assert.That(line!.Movable, Is.True);
             Assert.That(line.MoveCostsOverturn, Is.False);
-            Assert.That(line.JobsShort, Is.EquivalentTo(new[] { Warden, AtmosphericTechnician, Chemist, "SalvageSpecialist" }),
-                "The four senior jobs are marked for someone without the points.");
+            Assert.That(line.JobsShort, Is.EquivalentTo(new[] { AtmosphericTechnician }),
+                "Only the senior job the head may give is marked: a head learns nothing about other departments.");
             Assert.That(await RosterLine(ServerSession!, doctor.Mind), Is.Null);
         }
 
@@ -2118,7 +2449,7 @@ public sealed class MeritAssignTest : MeritGameTest
             Assert.That(await DepartmentOf(second), Is.EqualTo(Engineering), "The player's next character inherited the move.");
             Assert.That(await DepartmentOf(engineer.Mind), Is.EqualTo(Medical));
             Assert.That((await RosterLine(ServerSession!, second))?.MovedFrom, Is.Null);
-            Assert.That((await RosterLine(ServerSession!, engineer.Mind))?.MovedFrom, Is.EqualTo(StationEngineer));
+            Assert.That(await RosterLine(ServerSession!, engineer.Mind), Is.Null, "One roster line per account.");
         }
 
         await Server.WaitPost(() => Ticker.RestartRound());

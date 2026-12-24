@@ -1,5 +1,9 @@
 # Merits and demerits ("Service Record") - FINAL design
 
+> **Superseded (2026-12-23).** The merits-and-demerits rules below were replaced by the standing points rebuild:
+> `Docs/Designs/standing-points-design.md` (its "Owner answers" section is binding), written from
+> `Docs/Designs/standing-points-behaviour.md`. This file is kept as history. Do not build from it.
+
 Target: GraveShift working tree at `B:\SS14\Graveshift` as read on 2026-12-22, engine RobustToolbox 299.2.1.
 
 Status: design only, revised once after review and a second time after the owner answered the eight decisions

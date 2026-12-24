@@ -125,3 +125,47 @@ Answers given by the owner on 2026-12-22 to the sixteen questions in `Docs/Desig
 Earlier the same day: use the wiki's numbers; points gate only the command jobs plus Warden, Atmospheric Technician, Chemist and Salvage Specialist (and now the AI); existing jobs only; drop the command exam; keep the ghost-role inspector, restyled as a CentCom representative, with an audit console.
 
 17. THE EXAM IS KEPT (owner, later on 2026-12-22; this overrides every part of this document that says the exam is removed, including section 1 "Deleted: the exam, completely", build stage 1 and the test deletions). It works as the behaviour file describes: it is needed for Captain, Head of Personnel, the five department heads and the station AI (not for Warden, Atmospheric Technician, Chemist or Salvage Specialist); it is offered in the Service Record once the player has the points for at least one of those jobs; one pass covers all of them and is never retaken; the existing question pool, 10 questions with 8 to pass, and the 30-minute retry stay. In a round where a seat is open to everyone because no ready player qualifies, neither points nor the exam are needed. A pass or fail must be stored in the new storage, since the old entry table that held exam rows is dropped. The authority powers of a head do not depend on the exam separately: whoever holds the seat under the rank rules has them.
+
+## Standing points: owner answers (2026-12-23)
+
+1. The right-click "change standing points" option is removed. Points are changed only from the PDA Crew Ledger.
+2. The station AI job no longer needs 5 hours as a cyborg: the same rule as the other gated jobs.
+3. The character editor keeps a point-gated job selectable and shows a note: the points needed, the player's own,
+   and that without them they get the job only in a round where no qualified player takes it.
+4. Entries undone at a round end and entries voided by an admin are both visible, with a label, to officers who may
+   see that history and to the person.
+5. Each ready player counts for one gated job only: their highest-priority one that they could be assigned.
+6. An award an antagonist officer overturned is restored at round end, under the setting for an antagonist's
+   deductions.
+7. A department named in the audit command never overrides that the auditor's own department is not drawn.
+8. An overturn is refused unless the person the decision concerns is one the overturning officer may view. So the
+   Head of Personnel cannot overturn a decision about the Captain or the AI, and can still overturn a decision the
+   Captain or AI made about crew they may view.
+
+## Standing points: further owner answers (2026-12-23)
+
+1. The limit of one author on one receiver within 48 hours counts what was ASKED for, not what the change moved
+   after the counter limits or a later recount. As built, an overturned change keeps counting; an undone or voided one
+   is not counted (open question S18 in `Docs/pending-decisions.md`).
+2. An antagonist who writes a job onto their own ID card at the console changes the card (title, icon, access)
+   only: the station record and the Service Record keep the old job and department, nothing else happens to them,
+   and an admin log line says so. Everyone else, and an antagonist writing another card, is as before.
+3. When more qualified ready players count for a gated job than it has round-start seats, the extra ones count for
+   their next gated job, so that job stays reserved for a runner-up. A player still reserves one job at most.
+4. Accepted: "may view" for an overturn is per account, so a former Captain who rejoins the same round as an
+   ordinary crew member can have the earlier decision overturned by the Head of Personnel.
+5. Confirmed as built: a demoted Captain or AI is an ordinary member; the ID card console stays free (no overturn,
+   no job move); moving someone who is in no department stays console only; the record portrait is unchanged.
+
+## Standing points: third set of owner answers (2026-12-23)
+
+The numbers in brackets are those the questions had in `Docs/pending-decisions.md`.
+
+1. (S14) The job a ready player counts for is their highest-priority gated job, even if it has no seat at round
+   start. A round-start seat only breaks ties between equal priority, then the order of the rules.
+2. (S15) Accepted as built: a contested seat goes to the lowest account id when all else is equal; the server does
+   not search for the choice that reserves the most jobs.
+3. (S16) The antagonist card-only rule covers any ID card in the antagonist's own name: any card linked to their own
+   station record, replacement cards included, not only the card they joined with.
+4. (S17) Accepted as built: only a current antagonist's own-card write is held back; a former antagonist's write
+   moves them as usual.

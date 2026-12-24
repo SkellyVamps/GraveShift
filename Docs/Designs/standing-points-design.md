@@ -46,7 +46,7 @@ The price is that "merit" stays in identifiers although players never see the wo
 | `Audit/*` | Rule and ghost role kept, verdict path replaced by the terminal |
 | `MeritClientSystem.cs`, `MeritRecordUi.cs`, `MeritRecordWindow.cs`, `MeritsCommand.cs` | State and requests change shape |
 | `IdCardJobWrittenEvent`, `MeritJobLockQueryEvent` | Unchanged |
-| `MeritOpenWindowEvent` | Gains an optional roster token (5.3) |
+| `MeritOpenWindowEvent` | Unchanged (the right-click option of 5.3 was removed, owner 2026-12-23) |
 | `MeritDatabaseTest.PostgresSnapshotMatchesModel` | Unchanged; it catches a missing migration |
 
 ### Changed heavily or replaced
@@ -220,10 +220,11 @@ Allowances are reserved in memory before the database call and released if it fa
 pattern); the author is told when storing failed.
 
 A change that would move nothing (an award at the maximum, a deduction at 0) is refused with a message and uses no
-allowance. A change that is partly cut by the 0 or 230 limit is accepted and **uses allowance for the applied amount
-only**. The asked amount must fit inside every allowance (per employee, pool, 48 hours); the limits of the counter
-are the only thing that can cut it. Worked case: counter 227, ask +10, all allowances have room for 10: accepted,
-applied 3, 3 used from each allowance.
+allowance. A change that is partly cut by the 0 or 230 limit is accepted. The asked amount must fit inside every
+allowance (per employee, pool, 48 hours); the limits of the counter are the only thing that can cut it. The per
+employee and pool allowances of the round count **what was applied**; the 48-hour limit counts **what was asked**
+(2.5; owner, 2026-12-23). Worked case: counter 227, ask +10, all allowances have room for 10: accepted, applied 3,
+3 used from the employee and pool allowances, 10 from the 48-hour limit.
 
 ### 2.5 Limits, and where each number comes from
 
@@ -237,7 +238,7 @@ applied 3, 3 used from each allowance.
   department, not counting the head. Whether X may rise with late joiners is owner question 4; setting
   `x_mode` (`round_start` or `peak`).
 - **48 hours to the same player**: per author account and receiver account, plus and minus separately, kinds Award
-  and Deduction only, summed from `applied`. Rows with status Applied or Overturned count; Undone and Voided do not.
+  and Deduction only, summed from `amount`, what was asked (owner, 2026-12-23; was `applied`). Rows with status Applied or Overturned count; Undone and Voided do not.
   The manager loads the author's given rows since the larger of `pair_hours` and the watch window (today it loads
   since `watch_window_days` alone, which would shorten the rule if that setting were below 2 days), and adds what
   is given during the round, so the rule survives a restart.
@@ -320,11 +321,12 @@ How it is made safe against races and crashes:
 | Personnel | Head of Personnel | everyone except Captain and AI | +12 / -10 | +4X / -X, X = station | 1 |
 | Department head | CE, CMO, RD, HoS, QM | members of own department who hold no rank | +10 / -8 | +7X / -2X, X = department without head | 0 |
 
-Everyone: at most +15 and -10 to the same player within 48 hours. Nobody can change their own points or those of
+Everyone: at most +15 and -10, counted as asked, to the same player within 48 hours (undone and voided changes are
+not counted, 2.5). Nobody can change their own points or those of
 another character on their own account; "own" is always judged by account.
 
-Whether the Station AI holds the Top rank at all is owner question 3 (setting `ai_rank`), because the AI job needs
-only five hours as a cyborg today.
+The Station AI holds the Top rank. Its job asks for points and the exam like the other gated jobs, and no playtime
+(owner, 2026-12-23).
 
 Which counter is changed: a department the target belongs to. A department head can only use their own department's
 counter. Top and Personnel choose among the target's departments; for a head that is "own department" or "Command",
@@ -353,8 +355,8 @@ authorities together (a head +10 and three station ranks +12 each make 46 in one
   request names the PDA it came from (the fragment knows it as the owner of its interface); the server accepts it
   only if that PDA is the one issued to the requesting mind, the mind is in its own living body, and this session
   has that PDA's interface open (`UserInterfaceSystem.IsUiOpen` with `PdaUiKey.Key`). On anyone else's PDA the
-  program shows one line saying it answers only to the officer it was issued to. The right-click option needs the
-  issued PDA on the person (PDA slot, hands or pockets).
+  program shows one line saying it answers only to the officer it was issued to. Points are changed from this PDA
+  and nowhere else (the station AI has no PDA and uses its action).
 - **Disk space**: a PDA holds 8 programs by default and refuses an install when full, silently. The Head of
   Security's PDA ships with 7, so with the Service Record it is full and the ledger would not install; the CMO,
   Warden and Detective PDAs are at 8 with the Service Record. So before installing, the system raises that PDA's
@@ -372,7 +374,8 @@ authorities together (a head +10 and three station ranks +12 each make 46 in one
 Anyone whose current job (spawn job, or the job they were moved to) is in at least one tracked department's job
 list (2.1) and who did not enter as a ghost role. This now includes the Captain, the AI and cyborgs (today they
 cannot receive). The roster keeps listing dead and departed crew of the round, and offline receivers still work
-through the account queue.
+through the account queue. An account with several characters is listed once, as its newest character that can
+receive points, the same one whose profile can be opened.
 
 ### 3.4 The change itself, in order
 
@@ -390,14 +393,17 @@ through the account queue.
 - What can be overturned: an Award or Deduction of the **running round** that is still Applied and was made by a
   lower rank (Top over Personnel and heads; Personnel over heads). Captain and AI can also overturn each other's
   decisions; the dialog then asks them to confirm that the matter was investigated, and the confirmation is logged.
-  Whether Head of Personnel may do the same to a Captain's or AI's decision is owner question 14 (the design
-  assumes not).
+  The Head of Personnel may too (owner answer 14). In every case the person the decision concerns must be someone
+  the overturning officer may view, checked by the server: the Head of Personnel cannot overturn a decision about
+  the Captain or the AI (owner, 2026-12-23).
 - Refused: one's own decision; **any decision whose receiver is the overturner's own account** (so a Captain cannot
   lift the AI's deduction of the Captain); an audit; an admin correction; a job change; an Overturn row.
 - Effect: the decision's status becomes Overturned and the counter is replayed (2.3); a new history row of kind
   Overturn (with `related_id`, the overturner as author and a required reason) records it. The Overturn row has
   amount 0.
 - The original author's allowances are not given back (2.5). Both people are notified. Admins get an alert.
+- An overturn made by an antagonist is taken back at round end under the setting that undoes an antagonist's
+  deductions (`antag_given`): the decision counts again and the Overturn row is marked undone (owner, 2026-12-23).
 
 ### 3.6 Changing a job
 
@@ -441,6 +447,12 @@ The existing code this replaces or keeps:
   their rank until they are put back into the job they spawned with.
 - **Department-only reassignment** (`MeritAssignRequestEvent`, the Assign control, `rules.assigners`): removed; the
   job change covers it.
+- **An antagonist's own cards** (owner, 2026-12-23): a job an antagonist writes to a card in their own name, which
+  is the card they joined with or any card linked to their own station record, changes the card only (title, icon,
+  access). The station record and the Service Record keep the old job and department, and an admin log line says
+  so. A later write by someone else that names no job (an access change, a rename, a typed title) leaves the
+  title in the station record alone. A write that names a job is followed, and so is a job change made in the
+  program; after either, the console shows the record's job again for every card linked to that record.
 
 ---
 
@@ -474,8 +486,8 @@ now that the AI also holds the highest rank. If it does, the row "Station AI: Co
   on the server, `MeritJobLockQueryEvent` in the lobby. The lobby tooltip lists each requirement that is not met as
   "Security 40 / 100", one per line.
 - Points replace playtime for all eleven jobs: `GraveShiftMeritHeads` in `requirement_overrides.yml` gains Warden
-  (repeating its no-Felinid rule, which is one of the job's own requirements), Atmospheric Technician, Chemist and
-  Salvage Specialist (empty lists, which the override type accepts).
+  (repeating its no-Felinid rule, which is one of the job's own requirements), the station AI, Atmospheric
+  Technician, Chemist and Salvage Specialist (empty lists, which the override type accepts).
 - **Losing a job**: the gate is evaluated every time a job is chosen, at round start and at late join, from the live
   counter. A player who drops below a threshold cannot take the job again from the next selection on. The design
   does not remove someone from the job they are playing in the middle of a round (owner question 13).
@@ -513,6 +525,23 @@ close a job for good: three accounts qualify once, stop playing, and the job is 
 
 Other values of the setting: `none` (the seat stays empty when nobody qualifies; needs admins to seed points with
 `merits_grant` or the server stalls) and `open` (open to everyone, as the old safeguard did). Owner question 1.
+
+---
+
+**Built (owner answers 1 and 2026-12-23), in place of the recommendation above:**
+
+- A job that nobody counts for when the round starts is open to everyone that round, without points or the exam.
+- Each ready player counts for one gated job only, out of those they have switched on, qualify for and could be
+  given: the one they set highest, whether or not a station has a place for it at round start. Of two set equally
+  high, one with such a place comes before one with none, then the one listed first in `rules.yml` (the most
+  senior) is counted.
+- When more players count for a job than it has round-start seats (all stations added up; a job with none keeps
+  one player), the extra ones count for their next gated job instead, so that job stays reserved for a runner-up.
+  The seats go to those who set the job highest, then to those with the fewest gated jobs left after it, then to
+  the lowest account id. A player reserves one job at most.
+- The character editor never locks a priority because of points. Under each gated job it shows a note with the
+  points needed, the player's own, and that without them the job is theirs only when no qualified player takes it.
+  The late-join list locks the job in a round where it is on points.
 
 ---
 
@@ -577,7 +606,8 @@ rows use `JobIconNanotrasen` (`Nanotrasen.png`), admin corrections use the `Admi
 
 Job changes are listed in the same list: no amount, the tag of the new department, "old job to new job", the author
 and the reason. Overturned and undone entries are **dimmed and carry a short label** ("overturned", "undone at round
-end"); the engine has no strikethrough text tag and none is added. Overturn rows read "overturned by" with the
+end", "voided by an administrator"); the engine has no strikethrough text tag and none is added. Officers who may
+see a person's history see the undone and voided entries too, as the person does (owner, 2026-12-23). Overturn rows read "overturned by" with the
 reason. The auditor's accepted-report rows read "report accepted".
 
 ### 5.2 Crew Ledger (rank holders)
@@ -617,13 +647,9 @@ confirmation when Captain and AI overturn each other.
 **Job screen**: for station-wide ranks a department list, then the job list of the chosen department; for a
 department head the job list only; a reason box and Confirm. Moving a rank holder shows that it costs an overturn.
 
-### 5.3 Right-click option
+### 5.3 Right-click option (removed)
 
-"Change standing points" on a person, added by a server system subscribing to `GetVerbsEvent<Verb>` (the pattern in
-`GoobAdminVerbSystem`). Shown when the user passes 3.2 (with the issued PDA on them) and the target's mind is in
-scope. Choosing it makes the server send `MeritOpenWindowEvent` with the roster token to the client, which opens a
-small ledger window (`MeritRecordWindow` hosting the ledger control) directly on that person's profile with the
-change dialog open.
+Removed by the owner on 2026-12-23: points are changed only from the Crew Ledger.
 
 ### 5.4 Lobby counters row
 
@@ -746,6 +772,8 @@ Captain's whole pool. So (**proposed**, owner question 9):
   reports after a void. The count carries across rounds.
 - The full report text goes to the admin log; the history row keeps only the short outcome. AuditReport rows
   survive the antagonist undo.
+- The auditor's report and reward rows are shown to the account that played the auditor and to admins only, never
+  in the profile another rank holder opens: they would tie that crew character to the auditor.
 
 Removed: the Audit tab, `MeritAuditVerdictRequestEvent`, the Commended/Reprimanded verdict, head-only rows,
 `MeritSystem.AuditReceivers`. `merits_audit [department]` stays; the department argument now fixes the first order.
@@ -827,7 +855,7 @@ changes and marks undone ones.
 
 `Resources/ServerInfo/_GraveShift/Guidebook/Command/ServiceRecord.xml` is rewritten in our own words. Sections:
 what standing points are and the eight departments; where to see them (PDA, lobby); which jobs need how many (the
-table in 4.1) and when a job is offered on playtime instead; who can change points and the limits; how to give
+table in 4.1) and when a job is open to everyone instead; who can change points and the limits; how to give
 points well, written from the conduct guidance (reward on the spot, the amount shows how good the work was; deduct
 only for deliberate misconduct, never for inexperience or honest mistakes; short specific reasons; one standard for
 everyone; hear the other side first; superiors deduct Command before department points from a head); overturning;
@@ -847,7 +875,8 @@ first, loses its exam and pending helpers and gains "set counter", "make head", 
 - `MeritIssueTest`: each rank's scope (Captain and AI each other, Head of Personnel not them, heads own department
   only); per-employee, pool and 48-hour limits; the 48-hour rule with the watch window set to 0; X modes and the
   floor, X when nobody readied; pools per seat (a second account in the seat gets no new pool); immediate counter
-  and history; refused zero-effect change; partial clamp uses applied; failed store releases allowance; refused
+  and history; refused zero-effect change; a partial clamp uses the applied amount of the round allowances and the
+  asked amount of the 48-hour limit; failed store releases allowance; refused
   outside a running round; own account refused; own-PDA rule, stolen PDA, promoted head, late-join head under both
   settings, **brain built into an AI core has no rank**; borged head; offline receiver; reconnect during a change
   shows the new value; antagonist undo under each setting, run in both orders, after a crash at the next round
@@ -862,7 +891,7 @@ first, loses its exam and pending helpers and gains "set counter", "make head", 
   locked either way; decision fixed for the round), the other fallback settings, gate off, unknown user.
 - `MeritViewTest`: Captain and AI as targets, heads' limited view, hidden statuses, no ids, offline read.
 - `MeritClientTest` and `MeritLobbyTest`: state reaches client, tiles and header values, ledger only on the issued
-  PDA, **every rank job's spawn PDA holds both programs**, right-click option opens the dialog, lobby counters row,
+  PDA, **every rank job's spawn PDA holds both programs**, lobby counters row, the note on a gated job,
   lock tooltip lines.
 - `MeritAuditTest`, on the default test map: terminal only for the auditor, order draw, member list fixed at the
   order, five outcomes and their points, negative outcome without review moves nothing, growing timer, cap per
@@ -898,7 +927,7 @@ change always ships with its migration in the same stage.
 | 2 | Storage, additive | Three new tables, queries, migration pair `GraveShiftStanding`, pure `StandingMath` beside the old code. Old code and old tests untouched | medium | new math tests, SQLite round trip, snapshot test |
 | 3 | Core swap | Move `MeritGameTest` to its own file. Engine (spawn-record ranks, scope, receivers, limits per seat, X, immediate apply through the account queue, replay, antagonist undo, overturn), job gate with thresholds, override entries and per-round fallback, admin commands, CVars, a plain Service Record page and a plain roster with a change form, audit rule cut down to "the ghost role arrives, no verdict". Delete `MeritEntry`; migration pair `GraveShiftStandingDropMerits`. Rewrite the Issue, Overturn, View, Gate, Command, Math, Rules, Client and Lobby tests; cut the Audit tests to arrival only | very large | those tests |
 | 4 | Own PDA and job change | Issued-PDA binding and disk space, ledger cartridge install, job change with station record, console follow, rank loss, move limits | medium | job-change tests, PDA tests |
-| 5 | Full interface | Service Record page, Crew Ledger, dialogs, right-click option, lobby row, locale | large | client tests, then a look in the running game by the owner |
+| 5 | Full interface | Service Record page, Crew Ledger, dialogs, lobby row, locale | large | client tests, then a look in the running game by the owner |
 | 6 | Auditor | Restyle, access, shuttle arrival, terminal, reports, timer, review, reward | large | `MeritAuditTest`, then one admin-started audit in the running game |
 | 7 | Finish | Guidebook, document updates, full test run, Postgres proof (2.7) | small | full suite with the raised time limit |
 
@@ -1020,3 +1049,19 @@ Answers given by the owner on 2026-12-22 to the sixteen questions in `Docs/Desig
 Earlier the same day: use the wiki's numbers; points gate only the command jobs plus Warden, Atmospheric Technician, Chemist and Salvage Specialist (and now the AI); existing jobs only; drop the command exam; keep the ghost-role inspector, restyled as a CentCom representative, with an audit console.
 
 17. THE EXAM IS KEPT (owner, later on 2026-12-22; this overrides every part of this document that says the exam is removed, including section 1 "Deleted: the exam, completely", build stage 1 and the test deletions). It works as the behaviour file describes: it is needed for Captain, Head of Personnel, the five department heads and the station AI (not for Warden, Atmospheric Technician, Chemist or Salvage Specialist); it is offered in the Service Record once the player has the points for at least one of those jobs; one pass covers all of them and is never retaken; the existing question pool, 10 questions with 8 to pass, and the 30-minute retry stay. In a round where a seat is open to everyone because no ready player qualifies, neither points nor the exam are needed. A pass or fail must be stored in the new storage, since the old entry table that held exam rows is dropped. The authority powers of a head do not depend on the exam separately: whoever holds the seat under the rank rules has them.
+
+## Owner answers (2026-12-23)
+
+1. The right-click "change standing points" option is removed. Points are changed only from the PDA Crew Ledger.
+2. The station AI job no longer needs 5 hours as a cyborg: the same rule as the other gated jobs.
+3. The character editor keeps a point-gated job selectable and shows a note: the points needed, the player's own,
+   and that without them they get the job only in a round where no qualified player takes it.
+4. Entries undone at a round end and entries voided by an admin are both visible, with a label, to officers who may
+   see that history and to the person.
+5. Each ready player counts for one gated job only: their highest-priority one that they could be assigned.
+6. An award an antagonist officer overturned is restored at round end, under the setting for an antagonist's
+   deductions.
+7. A department named in the audit command never overrides that the auditor's own department is not drawn.
+8. An overturn is refused unless the person the decision concerns is one the overturning officer may view. So the
+   Head of Personnel cannot overturn a decision about the Captain or the AI, and can still overturn a decision the
+   Captain or AI made about crew they may view.

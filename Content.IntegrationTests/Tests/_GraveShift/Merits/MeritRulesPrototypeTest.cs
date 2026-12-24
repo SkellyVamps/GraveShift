@@ -215,6 +215,18 @@ public sealed class MeritRulesPrototypeTest : GameTest
             Assert.That(MeritCVars.ConsoleDemotes.DefaultValue, Is.True);
             Assert.That(MeritCVars.ExamRequired.DefaultValue, Is.True);
             Assert.That(MeritCVars.AuditEnabled.DefaultValue, Is.True);
+
+            // The audit: owner answers 8 and 9.
+            Assert.That(MeritCVars.AuditPointsClean.DefaultValue, Is.EqualTo(2));
+            Assert.That(MeritCVars.AuditPointsSerious.DefaultValue, Is.EqualTo(2));
+            Assert.That(MeritCVars.AuditPointsObstructed.DefaultValue, Is.EqualTo(4));
+            Assert.That(MeritCVars.AuditReportMinMinutes.DefaultValue, Is.EqualTo(5));
+            Assert.That((MeritCVars.AuditVerdictBaseSeconds.DefaultValue, MeritCVars.AuditVerdictStepSeconds.DefaultValue,
+                MeritCVars.AuditVerdictMaxSeconds.DefaultValue), Is.EqualTo((120, 120, 600)));
+            Assert.That(MeritCVars.AuditMaxPerRound.DefaultValue, Is.EqualTo(3));
+            Assert.That(MeritCVars.AuditNegativeNeedsReview.DefaultValue, Is.True);
+            Assert.That(MeritCVars.AuditReportsPerPoint.DefaultValue, Is.EqualTo(3));
+            Assert.That(MeritCVars.AuditShuttle.DefaultValue, Is.True);
         }
 
         // The settings of the system this one replaced are gone, not left behind as switches.
@@ -339,8 +351,7 @@ public sealed class MeritRulesPrototypeTest : GameTest
 
                 Assert.That(SProtoMan.HasIndex<EntityTablePrototype>("MeritAuditEventsTable"), Is.True);
 
-                // The inspector opens department doors and nothing more. Command access would also work the
-                // communications console (announcements, alert level, the evacuation shuttle).
+                // The auditor has access everywhere, by the owner's decision.
                 Assert.That(SProtoMan.TryIndex<EntityPrototype>("MeritInspectorPDA", out var pda), Is.True);
                 PdaComponent pdaComp = null;
                 Assert.That(pda?.TryComp(out pdaComp, factory), Is.True);
@@ -349,10 +360,13 @@ public sealed class MeritRulesPrototypeTest : GameTest
                 Assert.That(SProtoMan.TryIndex<EntityPrototype>("MeritInspectorIDCard", out var card), Is.True);
                 AccessComponent access = null;
                 Assert.That(card?.TryComp(out access, factory), Is.True);
-                Assert.That(access?.Tags.Select(tag => tag.Id),
-                    Is.EquivalentTo(new[] { "Maintenance", "Engineering", "Medical", "Research", "Security", "Cargo", "Service" }));
-                Assert.That(access?.Groups, Is.Empty);
-                Assert.That(access?.Tags.Select(tag => tag.Id), Does.Not.Contain("Command"));
+                Assert.That(access?.Groups.Select(group => group.Id), Is.EquivalentTo(new[] { "AllAccess" }));
+                Assert.That(access?.Tags.Select(tag => tag.Id), Is.EquivalentTo(new[] { "CentralCommand" }));
+
+                Assert.That(SProtoMan.TryIndex<EntityPrototype>("MeritAuditTerminal", out var terminal), Is.True);
+                Assert.That(terminal?.TryComp<MeritAuditTerminalComponent>(out _, factory), Is.True);
+                Assert.That(SProtoMan.Index<StartingGearPrototype>("MeritInspectorGear").Equipment.Values.Select(item => item.Id),
+                    Does.Contain("MeritAuditTerminal"));
 
                 // Nor does anything else the inspector wears carry access.
                 Assert.That(SProtoMan.TryIndex<StartingGearPrototype>("MeritInspectorGear", out var gear), Is.True);
@@ -370,7 +384,9 @@ public sealed class MeritRulesPrototypeTest : GameTest
                              "ghost-role-information-merit-inspector-name",
                              "ghost-role-information-merit-inspector-description",
                              "ghost-role-information-merit-inspector-rules", "merits-inspector-job-title",
-                             "merits-audit-brief-none",
+                             "merits-audit-brief",
+                             "cmd-merits_audit_review-desc", "cmd-merits_audit_review-help",
+                             "cmd-merits-audit-review-bad", "cmd-merits-audit-review-gone",
                              "cmd-merits_audit-desc", "cmd-merits_audit-help", "cmd-merits-audit-running",
                              "cmd-merits-audit-no-round", "cmd-merits-audit-failed", "cmd-merits-audit-hint",
                          })
@@ -380,8 +396,8 @@ public sealed class MeritRulesPrototypeTest : GameTest
 
                 foreach (var text in new[]
                          {
-                             _sLoc.GetString("merits-audit-brief", ("department", "x")),
-                             _sLoc.GetString("merits-audit-announce-arrival", ("name", "x"), ("department", "x")),
+                             _sLoc.GetString("merits-audit-announce-arrival", ("name", "x")),
+                             _sLoc.GetString("merits-audit-announce-order", ("name", "x"), ("department", "x")),
                              _sLoc.GetString("merits-history-giver-audit", ("name", "x")),
                          })
                 {
@@ -531,11 +547,11 @@ public sealed class MeritRulesPrototypeTest : GameTest
                              "merits-header-hint-progress", "merits-history-asked", "merits-history-report",
                              "merits-history-round", "merits-history-round-now", "merits-history-overturn",
                              "merits-lobby-chip-tooltip", "merits-lobby-chip-max", "merits-record-job-none",
-                             // The crew ledger's list, profile and forms, and the right-click option.
+                             // The crew ledger's list, profile and forms.
                              "merits-ledger-back", "merits-ledger-nobody", "merits-ledger-points-unknown",
                              "merits-ledger-row-job", "merits-ledger-row-own", "merits-ledger-row-link",
                              "merits-ledger-row-own-link", "merits-move-who", "merits-view-partial",
-                             "merits-verb-change", "merits-verb-change-tooltip", "merits-verb-fail",
+                             "merits-lobby-note", "merits-lobby-note-need", "merits-lobby-note-exam",
                              "merits-state-undone", "merits-state-voided", "merits-history-giver-admin",
                              "merits-hint-max", "merits-hint-nothing", "merits-hint-none",
                              "merits-overturn-link", "merits-overturn-heading", "merits-overturn-investigated",
@@ -563,7 +579,7 @@ public sealed class MeritRulesPrototypeTest : GameTest
                          {
                              "merits_show", "merits_grant", "merits_set", "merits_void", "merits_void_given",
                              "merits_recount", "merits_limits", "merits_stats", "merits_given", "merits_pairs",
-                             "merits_exam", "merits_audit", "merits_rebind",
+                             "merits_exam", "merits_audit", "merits_audit_review", "merits_rebind",
                          })
                 {
                     Assert.That(_sLoc.HasString($"cmd-{command}-desc"), command);
@@ -672,7 +688,7 @@ public sealed class MeritRulesPrototypeTest : GameTest
 
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(overrides.Jobs.Keys.Select(job => job.Id), Is.EquivalentTo(CommandJobs.Concat(SeniorJobs)));
+                Assert.That(overrides.Jobs.Keys.Select(job => job.Id), Is.EquivalentTo(CommandJobs.Concat(SeniorJobs).Append("StationAi")));
 
                 // Every job in the override is point-gated: no job loses its hours without getting a threshold.
                 Assert.That(overrides.Jobs.Keys.Select(job => job.Id), Is.SubsetOf(Rules.Gates.Select(gate => gate.Job.Id).ToList()));

@@ -405,13 +405,13 @@ public sealed class StandingMathTest
 
     #region The 48 hours to the same player
 
-    private static (StandingChangeKind Kind, StandingChangeStatus Status, int Applied, DateTime IssuedAt) Given(
-        int applied,
+    private static (StandingChangeKind Kind, StandingChangeStatus Status, int Amount, DateTime IssuedAt) Given(
+        int asked,
         double hoursAgo = 1,
         StandingChangeStatus status = StandingChangeStatus.Applied,
         StandingChangeKind? kind = null)
     {
-        return (kind ?? StandingMath.KindOf(applied), status, applied, Now - TimeSpan.FromHours(hoursAgo));
+        return (kind ?? StandingMath.KindOf(asked), status, asked, Now - TimeSpan.FromHours(hoursAgo));
     }
 
     [Test]
@@ -452,11 +452,11 @@ public sealed class StandingMathTest
     }
 
     [Test]
-    public void PairCapCountsWhatWasMovedNotWhatWasAsked()
+    public void PairCapCountsWhatWasAsked()
     {
-        // An award of +10 at 227 moved 3: only 3 count.
-        var used = StandingMath.PairUsed(new[] { Given(3) }, Now - TimeSpan.FromHours(48));
-        Assert.That(used, Is.EqualTo(new StandingAllowance(3, 0)));
+        // An award of +10 at 227 moved 3, a deduction of -8 at 2 moved 2: both count in full.
+        var used = StandingMath.PairUsed(new[] { Given(10), Given(-8) }, Now - TimeSpan.FromHours(48));
+        Assert.That(used, Is.EqualTo(new StandingAllowance(10, 8)));
     }
 
     [Test]

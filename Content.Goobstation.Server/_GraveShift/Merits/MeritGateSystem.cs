@@ -4,12 +4,15 @@ using System.Collections.Immutable;
 using System.Linq;
 using Content.Goobstation.Shared._GraveShift.Merits;
 using Content.Server.Administration.Managers;
+using Content.Server.Antag;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Events;
 using Content.Server.Station.Events;
+using Content.Server.Station.Systems;
 using Content.Shared.GameTicking;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
+using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -22,9 +25,10 @@ namespace Content.Goobstation.Server._GraveShift.Merits;
 /// like them, only ever removes or blocks a job; it never adds one back.
 /// </summary>
 /// <remarks>
-/// The decision is made once per round and job, when the round's first jobs are about to be handed out: a
-/// job that no ready player both qualifies for and has switched on is open to everyone for that round, at
-/// round start and for late joiners. Otherwise the job is on points for the round. Before a round has decided
+/// The decision is made once per round and job, when the round's first jobs are about to be handed out. Each
+/// ready player counts for one gated job only (see <see cref="Decide"/>). A job that nobody counts for is open
+/// to everyone for that round, at round start and for late joiners. Otherwise the job is on points for the
+/// round. Before a round has decided
 /// (in the lobby) nothing is locked: nobody can be given a job there anyway.
 /// A player is judged every time a job is chosen, from the live counters; someone who drops below a
 /// threshold during a round keeps the job they are playing.
@@ -35,6 +39,10 @@ public sealed partial class MeritGateSystem : EntitySystem
     [Dependency] private MeritManager _manager = default!;
     [Dependency] private MeritSystem _merits = default!;
     [Dependency] private IBanManager _bans = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private ServerAntagSelectionSystem _antag = default!;
+    [Dependency] private ServerStationJobsSystem _stationJobs = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
 
     private ImmutableArray<MeritJobGate> _gates = [];
 
@@ -53,7 +61,8 @@ public sealed partial class MeritGateSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
-        SubscribeLocalEvent<RulePlayerSpawningEvent>(OnPlayerSpawning);
+        // After antagonist selection: who is pre-selected decides who can take a job that may not be one.
+        SubscribeLocalEvent<RulePlayerSpawningEvent>(OnPlayerSpawning, after: new[] { typeof(ServerAntagSelectionSystem) });
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
         SubscribeLocalEvent<StationJobsGetCandidatesEvent>(OnStationJobsGetCandidates);
         SubscribeLocalEvent<IsRoleAllowedEvent>(OnIsRoleAllowed);
@@ -160,41 +169,148 @@ public sealed partial class MeritGateSystem : EntitySystem
     }
 
     /// <summary>
-    /// Decides, for the round that is starting, which gated jobs are on points: those that at least one
-    /// ready player both qualifies for and has switched on in the character they readied with. Every other
-    /// gated job is open to everyone for the round. The decision stands until the round is over.
+    /// Decides, for the round that is starting, which gated jobs are on points. Each ready player counts
+    /// for one of them only: among the gated jobs they have switched on, qualify for and could be given, the
+    /// one they set highest, whether or not a station has a place for it at round start. Of two jobs set
+    /// equally high, one with such a place comes before one with none, and then the one listed first in the
+    /// rules comes first. When more players count for a job
+    /// than it has round-start seats, the extra ones count for their next job instead (see
+    /// <see cref="CountedJobs"/>). Every gated job nobody counts for is open to everyone for the round. The
+    /// decision stands until the round is over.
     /// </summary>
     public void Decide(IEnumerable<NetUserId> ready, IReadOnlyDictionary<NetUserId, HumanoidCharacterProfile> profiles)
     {
         _open.Clear();
         RoundDecided = true;
 
-        var players = ready.ToList();
-
+        var seats = new Dictionary<ProtoId<JobPrototype>, int>();
         foreach (var gate in _gates)
         {
-            var wanted = false;
-            foreach (var user in players)
-            {
-                if (!_manager.IsLoaded(user)
-                    || !profiles.TryGetValue(user, out var profile)
-                    || !profile.JobPriorities.TryGetValue(gate.Job, out var priority)
-                    || priority == JobPriority.Never
-                    || !Qualifies(user, gate)
-                    // Someone who is banned from the job cannot take it, so they do not put it on points
-                    // and keep everyone else out of it for the round.
-                    || _bans.GetJobBans(user) is { } bans && bans.Contains(gate.Job))
-                    continue;
+            seats[gate.Job] = RoundStartSeats(gate.Job);
+        }
 
-                wanted = true;
-                break;
-            }
+        var wanted = new Dictionary<NetUserId, List<(ProtoId<JobPrototype> Job, JobPriority Priority)>>();
+        foreach (var user in ready)
+        {
+            wanted[user] = WantedJobs(user, profiles, seats);
+        }
 
-            if (!wanted)
+        var counted = CountedJobs(wanted, seats);
+        foreach (var gate in _gates)
+        {
+            if (!counted.Contains(gate.Job))
                 _open.Add(gate.Job);
         }
 
         _merits.SendStateToAll();
+    }
+
+    /// <summary>
+    /// The gated jobs a ready player could count for, the one they would rather have first.
+    /// </summary>
+    private List<(ProtoId<JobPrototype> Job, JobPriority Priority)> WantedJobs(
+        NetUserId user,
+        IReadOnlyDictionary<NetUserId, HumanoidCharacterProfile> profiles,
+        IReadOnlyDictionary<ProtoId<JobPrototype>, int> seats)
+    {
+        if (!_manager.IsLoaded(user) || !profiles.TryGetValue(user, out var profile))
+            return new List<(ProtoId<JobPrototype>, JobPriority)>();
+
+        // The sort is stable: what is left equal stays in the order of the rules.
+        return _gates
+            .Where(gate => Wants(user, gate, profile))
+            .OrderByDescending(gate => profile.JobPriorities[gate.Job])
+            .ThenByDescending(gate => seats[gate.Job] > 0)
+            .Select(gate => (gate.Job, profile.JobPriorities[gate.Job]))
+            .ToList();
+    }
+
+    /// <summary>
+    /// The jobs that end up with a player counting for them, one job per player. Every player asks for their
+    /// first job; a job keeps as many as it has seats and passes the rest on to their next one. It keeps those
+    /// who set it highest, among equals those with the fewest jobs left after it (someone with nowhere else to
+    /// go stays), and then the lowest account id. The result does not depend on the order the players are
+    /// listed in, nor on who is given a job later. A job no station has a seat for keeps one. This does not
+    /// look further ahead than one job: in longer chains another choice could sometimes reserve one job more.
+    /// </summary>
+    private HashSet<ProtoId<JobPrototype>> CountedJobs(
+        IReadOnlyDictionary<NetUserId, List<(ProtoId<JobPrototype> Job, JobPriority Priority)>> wanted,
+        IReadOnlyDictionary<ProtoId<JobPrototype>, int> seats)
+    {
+        var holders = new Dictionary<ProtoId<JobPrototype>, List<(NetUserId User, int Index)>>();
+        var asking = new Queue<(NetUserId User, int Index)>(wanted.Keys.Select(user => (user, 0)));
+
+        while (asking.TryDequeue(out var claim))
+        {
+            if (claim.Index >= wanted[claim.User].Count)
+                continue;
+
+            var job = wanted[claim.User][claim.Index].Job;
+            var held = holders.GetOrNew(job);
+            held.Add(claim);
+            if (held.Count <= Math.Max(seats[job], 1))
+                continue;
+
+            var extra = held
+                .OrderByDescending(other => wanted[other.User][other.Index].Priority)
+                .ThenBy(other => wanted[other.User].Count - other.Index)
+                .ThenBy(other => other.User.UserId)
+                .Last();
+            held.Remove(extra);
+            asking.Enqueue((extra.User, extra.Index + 1));
+        }
+
+        return holders.Keys.ToHashSet();
+    }
+
+    /// <summary>
+    /// Whether a ready player has a gated job switched on and could be given it.
+    /// </summary>
+    private bool Wants(NetUserId user, MeritJobGate gate, HumanoidCharacterProfile profile)
+    {
+        return profile.JobPriorities.TryGetValue(gate.Job, out var priority)
+               && priority != JobPriority.Never
+               && Qualifies(user, gate)
+               && CanBeAssigned(user, gate.Job);
+    }
+
+    /// <summary>
+    /// How many seats the stations have for the job at round start together.
+    /// </summary>
+    private int RoundStartSeats(ProtoId<JobPrototype> job)
+    {
+        long seats = 0;
+        foreach (var station in _ticker.GetSpawnableStations())
+        {
+            // A null slot count means the station takes any number.
+            if (_stationJobs.GetRoundStartJobs(station).TryGetValue(job, out var slots))
+                seats += slots ?? int.MaxValue;
+        }
+
+        return (int) Math.Min(seats, int.MaxValue);
+    }
+
+    /// <summary>
+    /// The checks job assignment makes (role requirements, whitelist, bans, pre-selected antagonist): someone
+    /// who could not be given the job does not keep everyone else out of it for the round.
+    /// </summary>
+    private bool CanBeAssigned(NetUserId user, ProtoId<JobPrototype> job)
+    {
+        if (!_players.TryGetSessionById(user, out var session)
+            || _bans.GetJobBans(user) is { } bans && bans.Contains(job))
+            return false;
+
+        var jobs = new List<ProtoId<JobPrototype>> { job };
+        var ev = new StationJobsGetCandidatesEvent(user, jobs);
+        RaiseLocalEvent(ref ev);
+        if (!jobs.Contains(job))
+            return false;
+
+        if (_antag.GetPreSelectedAntagSessionsWithBlacklist().TryGetValue(session, out var blacklist)
+            && blacklist.Contains(job))
+            return false;
+
+        return ProtoMan.Index(job).CanBeAntag || !_antag.GetPreSelectedAntagSessions().Contains(session);
     }
 
     private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)

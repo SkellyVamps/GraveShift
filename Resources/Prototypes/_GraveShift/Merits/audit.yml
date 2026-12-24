@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Department audit: the ghost role marker, the inspector and what the inspector carries.
+# Department audit: the ghost role marker, the inspector, what the inspector carries and the audit terminal.
 - type: entity
   parent: MarkerBase
   id: MeritInspectorSpawner
@@ -44,6 +44,7 @@
     belt: BoxFolderCentComClipboard
     ears: ClothingHeadsetAltCentCom
     id: MeritInspectorPDA
+    pocket1: MeritAuditTerminal
 
 - type: entity
   parent: CentcomPDA
@@ -67,7 +68,29 @@
   - type: IdCard
     jobTitle: merits-inspector-job-title
     jobIcon: JobIconNanotrasen
-  # Department doors and maintenance only. No Command: that tag also opens the communications console and
-  # the teleporter console.
+  # Access everywhere (owner decision). The auditor cannot be an antagonist and every report is logged.
   - type: Access
-    tags: [ Maintenance, Engineering, Medical, Research, Security, Cargo, Service ]
+    groups: [ AllAccess ]
+    tags: [ CentralCommand ]
+
+# The sprite is Goob's handheld fax, referenced where it is so that its attribution stays with it.
+- type: entity
+  parent: BaseItem
+  id: MeritAuditTerminal
+  name: audit terminal
+  description: A handheld CentCom terminal that issues audit orders and takes the auditor's reports.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Tools/official_fax.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: _Goobstation/Objects/Tools/official_fax.rsi
+  - type: MeritAuditTerminal
+  - type: ActivatableUI
+    key: enum.MeritAuditTerminalUiKey.Key
+    inHandsOnly: true
+  - type: UserInterface
+    interfaces:
+      enum.MeritAuditTerminalUiKey.Key:
+        type: MeritAuditTerminalBoundUserInterface

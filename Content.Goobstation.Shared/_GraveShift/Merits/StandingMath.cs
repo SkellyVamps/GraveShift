@@ -265,10 +265,11 @@ public static class StandingMath
     }
 
     /// <summary>
-    /// What one author has given one player since a time, from what the rows moved.
+    /// What one author has given one player since a time, from the amounts the rows asked for. What a row ended
+    /// up moving does not count, so a later recount (after a reversal) never gives any of the limit back.
     /// </summary>
     public static StandingAllowance PairUsed(
-        IEnumerable<(StandingChangeKind Kind, StandingChangeStatus Status, int Applied, DateTime IssuedAt)> rows,
+        IEnumerable<(StandingChangeKind Kind, StandingChangeStatus Status, int Amount, DateTime IssuedAt)> rows,
         DateTime since)
     {
         var used = StandingAllowance.None;
@@ -277,7 +278,7 @@ public static class StandingMath
             if (row.IssuedAt < since || !CountsForPair(row.Kind, row.Status))
                 continue;
 
-            used = Use(used, row.Applied);
+            used = Use(used, row.Amount);
         }
 
         return used;

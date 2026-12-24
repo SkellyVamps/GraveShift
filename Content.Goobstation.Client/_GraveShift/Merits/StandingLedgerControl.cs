@@ -19,7 +19,6 @@ namespace Content.Goobstation.Client._GraveShift.Merits;
 /// <remarks>
 /// A rank holder's crew ledger answers on the PDA that was issued to them and nowhere else: on any other PDA
 /// this control shows one line. A rank without a PDA (the station AI) has it in the service record window.
-/// The right-click option on a person opens it in a small window, on that person's profile alone.
 /// </remarks>
 public sealed class StandingLedgerControl : BoxContainer
 {
@@ -49,11 +48,6 @@ public sealed class StandingLedgerControl : BoxContainer
     /// </summary>
     private readonly NetEntity? _ledger;
 
-    /// <summary>
-    /// The roster token of the one person a small window of the right-click option is about. Null otherwise.
-    /// </summary>
-    private readonly int? _field;
-
     private readonly IEntitySystemManager _systems;
     private readonly IEntityManager _entities;
     private readonly IPrototypeManager _prototypes;
@@ -72,17 +66,15 @@ public sealed class StandingLedgerControl : BoxContainer
     private int? _overturn;
 
     /// <summary>
-    /// Whether the change form of a small window has been opened by itself once.
-    /// </summary>
-    private bool _fieldOpened;
-
-    /// <summary>
     /// What the entries of the job form were built for, so that a choice survives a new state.
     /// </summary>
     private (int Token, string JobId, string? MovedFrom, string Short)? _moveBuiltFor;
 
     public Screen Current { get; private set; } = Screen.List;
     public Dialog Open { get; private set; } = Dialog.None;
+
+    // The form whose request is on its way. Until it is answered nothing is sent again.
+    private Dialog _sent = Dialog.None;
 
     // A crew ledger that does not answer to whoever is looking.
     public readonly Label LockedLabel;
@@ -162,11 +154,9 @@ public sealed class StandingLedgerControl : BoxContainer
     }
 
     /// <param name="ledger">The PDA this is the crew ledger of, null in a window.</param>
-    /// <param name="field">The roster token a small window of the right-click option is about.</param>
-    public StandingLedgerControl(NetEntity? ledger, int? field = null)
+    public StandingLedgerControl(NetEntity? ledger)
     {
         _ledger = ledger;
-        _field = field;
 
         _systems = IoCManager.Resolve<IEntitySystemManager>();
         _entities = IoCManager.Resolve<IEntityManager>();
@@ -472,12 +462,6 @@ public sealed class StandingLedgerControl : BoxContainer
 
         #endregion
 
-        if (_field is { } about)
-        {
-            _selectedToken = about;
-            Current = Screen.Profile;
-        }
-
         Populate();
     }
 
@@ -520,9 +504,6 @@ public sealed class StandingLedgerControl : BoxContainer
         _merits.JobChangeResult += OnJobChangeResult;
         _merits.RequestState();
 
-        if (_field is { } about)
-            _merits.ViewRecord(about);
-
         Populate();
     }
 
@@ -549,28 +530,24 @@ public sealed class StandingLedgerControl : BoxContainer
         if (_selectedToken is { } token && _merits.ViewToken == token)
             _merits.ClearView();
 
-        if (_field == null)
-        {
-            _selectedToken = null;
-            Current = Screen.List;
-        }
-
+        _selectedToken = null;
+        Current = Screen.List;
         Open = Dialog.None;
+        _sent = Dialog.None;
     }
 
     #region Screens
 
     /// <summary>
     /// Whether this control shows the crew records of the player: the crew ledger of the PDA that was issued
-    /// to them; for a rank that is not bound to a PDA, a window; and the small window of the right-click
-    /// option, which the server answers while that PDA is carried.
+    /// to them; and for a rank that is not bound to a PDA, a window.
     /// </summary>
     public bool Shows(MeritAuthorityData? authority)
     {
         if (authority == null)
             return false;
 
-        if (!authority.NeedsPda || _field != null)
+        if (!authority.NeedsPda)
             return true;
 
         return _ledger != null && authority.Pda == _ledger;
@@ -610,10 +587,6 @@ public sealed class StandingLedgerControl : BoxContainer
     /// </summary>
     public void Back()
     {
-        // A small window is about one person and has no list to go back to.
-        if (_field != null)
-            return;
-
         LetGo();
         Current = Screen.List;
         Refresh();
@@ -708,8 +681,7 @@ public sealed class StandingLedgerControl : BoxContainer
         {
             // Nobody is picked and nobody's record stays on screen.
             LetGo();
-            if (_field == null)
-                Current = Screen.List;
+            Current = Screen.List;
 
             Rows.Clear();
             Headings.Clear();
@@ -722,8 +694,7 @@ public sealed class StandingLedgerControl : BoxContainer
         if (_selectedToken is { } token && _merits.RosterEntry(token) == null)
         {
             LetGo();
-            if (_field == null)
-                Current = Screen.List;
+            Current = Screen.List;
         }
 
         PopulateList(authority);
@@ -866,7 +837,7 @@ public sealed class StandingLedgerControl : BoxContainer
     {
         // The record that is open is no longer the one picked here: the person left the roster, or another
         // ledger picked someone else. This one lets go of its name.
-        if (_selectedToken != null && _merits?.ViewToken != _selectedToken && _field == null)
+        if (_selectedToken != null && _merits?.ViewToken != _selectedToken)
         {
             _selectedToken = null;
             _overturn = null;
@@ -879,8 +850,6 @@ public sealed class StandingLedgerControl : BoxContainer
 
     private void PopulateProfile()
     {
-        BackButton.Visible = _field == null;
-
         var show = Current == Screen.Profile
                    && _merits != null
                    && _selectedToken is { } picked
@@ -896,7 +865,7 @@ public sealed class StandingLedgerControl : BoxContainer
             ViewTiles.Visible = false;
             ViewHistoryContainer.RemoveAllChildren();
 
-            // A small window whose person is out of reach says so.
+            // A profile whose person is out of reach says so.
             ViewStatusLabel.Visible = Current == Screen.Profile;
             ViewStatusLabel.Text = Loc.GetString("merits-view-fail");
             return;
@@ -971,9 +940,8 @@ public sealed class StandingLedgerControl : BoxContainer
             }
         }
 
-        // The small window overturns nothing: that is done from the ledger itself.
         var authority = _merits.State?.Authority;
-        int? overturns = _field == null && authority != null && authority.Rank != MeritRankKind.Head
+        int? overturns = authority != null && authority.Rank != MeritRankKind.Head
             ? authority.OverturnsLeft
             : null;
 
@@ -992,17 +960,6 @@ public sealed class StandingLedgerControl : BoxContainer
             });
         }
 
-        // The right-click option opens the change form by itself, once, as soon as there is someone to change.
-        if (_field != null && !_fieldOpened && entry != null && Open == Dialog.None)
-        {
-            _fieldOpened = true;
-            if (MeritMath.HeaderDepartment(entry.Departments) is { } department)
-            {
-                _changeDepartment = department;
-                _amount = 0;
-                Open = Dialog.Change;
-            }
-        }
     }
 
     /// <summary>
@@ -1110,15 +1067,27 @@ public sealed class StandingLedgerControl : BoxContainer
         UpdateChange();
     }
 
+    /// <summary>
+    /// The answer to a request is here: its form may be sent again.
+    /// </summary>
+    private void Answered(Dialog dialog)
+    {
+        if (_sent == dialog)
+            _sent = Dialog.None;
+    }
+
     private void Apply()
     {
         if (_merits == null
+            || _sent != Dialog.None
             || Open != Dialog.Change
             || _selectedToken is not { } token
             || _amount == 0
             || _changeDepartment is not { } department)
             return;
 
+        _sent = Dialog.Change;
+        ApplyButton.Disabled = true;
         _merits.Change(token, department, _amount, ReasonEdit.Text.Trim());
     }
 
@@ -1149,18 +1118,34 @@ public sealed class StandingLedgerControl : BoxContainer
         }
 
         ChangeNameLabel.Text = entry.Name;
+        // The roster does not carry the points of someone who is not connected; the open profile does.
         ChangeCurrentLabel.Text = Loc.GetString("merits-header-points",
             ("department", _merits.DepartmentName(department)),
-            ("points", entry.Points.GetValueOrDefault(department)));
+            ("points", CurrentPoints(entry, department)));
         LeftLabel.SetMessage(Loc.GetString("merits-issue-left", ("plus", plus), ("minus", minus)));
 
-        ApplyButton.Disabled = _amount == 0
+        ApplyButton.Disabled = _sent != Dialog.None
+                               || _amount == 0
                                || !entry.Departments.Contains(department)
                                || ReasonEdit.Text.Trim().Length < MeritMath.MinReasonLength;
     }
 
+    private string CurrentPoints(MeritRosterEntry entry, string department)
+    {
+        if (_merits?.Viewed is { } viewed
+            && _merits.ViewToken == entry.Token
+            && viewed.Standing.TryGetValue(department, out var shown))
+            return shown.ToString();
+
+        return entry.Points.TryGetValue(department, out var listed)
+            ? listed.ToString()
+            : Loc.GetString("merits-ledger-points-unknown");
+    }
+
     private void OnChangeResult(bool success, string message)
     {
+        Answered(Dialog.Change);
+
         if (success)
         {
             ReasonEdit.Text = string.Empty;
@@ -1209,7 +1194,8 @@ public sealed class StandingLedgerControl : BoxContainer
 
     private void UpdateOverturn()
     {
-        OverturnConfirmButton.Disabled = Open != Dialog.Overturn
+        OverturnConfirmButton.Disabled = _sent != Dialog.None
+                                         || Open != Dialog.Overturn
                                          || OverturnEntry() == null
                                          || OverturnReasonEdit.Text.Trim().Length < MeritMath.MinReasonLength
                                          || OverturnInvestigatedBox.Visible && !OverturnInvestigatedBox.Pressed;
@@ -1217,14 +1203,18 @@ public sealed class StandingLedgerControl : BoxContainer
 
     private void ConfirmOverturn()
     {
-        if (_merits == null || Open != Dialog.Overturn || OverturnEntry() is not { } entry)
+        if (_merits == null || _sent != Dialog.None || Open != Dialog.Overturn || OverturnEntry() is not { } entry)
             return;
 
+        _sent = Dialog.Overturn;
+        OverturnConfirmButton.Disabled = true;
         _merits.Overturn(entry.Handle, OverturnReasonEdit.Text.Trim(), OverturnInvestigatedBox.Pressed);
     }
 
     private void OnOverturnResult(bool success, string message)
     {
+        Answered(Dialog.Overturn);
+
         if (success)
             _overturn = null;
 
@@ -1350,7 +1340,8 @@ public sealed class StandingLedgerControl : BoxContainer
         var entry = Entry();
         var authority = _merits?.State?.Authority;
 
-        MoveConfirm.Disabled = Open != Dialog.Job
+        MoveConfirm.Disabled = _sent != Dialog.None
+                               || Open != Dialog.Job
                                || entry == null
                                || authority == null
                                || string.IsNullOrEmpty(PickedMoveJob())
@@ -1362,16 +1353,21 @@ public sealed class StandingLedgerControl : BoxContainer
     private void ConfirmMove()
     {
         if (_merits == null
+            || _sent != Dialog.None
             || Open != Dialog.Job
             || _selectedToken is not { } token
             || PickedMoveJob() is not { Length: > 0 } job)
             return;
 
+        _sent = Dialog.Job;
+        MoveConfirm.Disabled = true;
         _merits.ChangeJob(token, job, MoveReasonEdit.Text.Trim());
     }
 
     private void OnJobChangeResult(bool success, string message)
     {
+        Answered(Dialog.Job);
+
         if (success)
             MoveReasonEdit.Text = string.Empty;
 

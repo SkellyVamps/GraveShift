@@ -37,11 +37,6 @@ public sealed partial class MeritClientSystem : EntitySystem
     private MeritRecordWindow? _window;
 
     /// <summary>
-    /// The small crew ledger window the right-click option opens. Null when it never was.
-    /// </summary>
-    private MeritRecordWindow? _fieldWindow;
-
-    /// <summary>
     /// The record as the server last sent it. Null until the first state arrives.
     /// </summary>
     public MeritStateEvent? State { get; private set; }
@@ -135,7 +130,8 @@ public sealed partial class MeritClientSystem : EntitySystem
         SubscribeNetworkEvent<MeritStateEvent>(OnState);
         SubscribeNetworkEvent<MeritChangeResultEvent>(ev => ChangeResult?.Invoke(ev.Success, ev.Message));
         SubscribeNetworkEvent<MeritOverturnResultEvent>(ev => OverturnResult?.Invoke(ev.Success, ev.Message));
-        SubscribeNetworkEvent<MeritOpenWindowEvent>(OnOpenWindow);
+        SubscribeNetworkEvent<MeritOpenWindowEvent>(_ => ToggleWindow());
+        SubscribeNetworkEvent<MeritViewStaleEvent>(OnViewStale);
         SubscribeNetworkEvent<MeritExamQuestionsEvent>(OnExamQuestions);
         SubscribeNetworkEvent<MeritExamResultEvent>(OnExamResult);
         SubscribeNetworkEvent<MeritViewResultEvent>(OnViewResult);
@@ -143,6 +139,7 @@ public sealed partial class MeritClientSystem : EntitySystem
         SubscribeNetworkEvent<RoundRestartCleanupEvent>(_ => ClearView());
         SubscribeLocalEvent<MeritJobLockQueryEvent>(OnJobLockQuery);
         SubscribeLocalEvent<JobTabCountersEvent>(OnJobTabCounters);
+        SubscribeLocalEvent<JobPointNoteEvent>(OnJobPointNote);
 
         Subs.CVar(_cfg, MeritCVars.Gate, _ => _jobRequirements.NotifyUpdated());
         Subs.CVar(_cfg, MeritCVars.Enabled, _ => _jobRequirements.NotifyUpdated());
@@ -161,8 +158,6 @@ public sealed partial class MeritClientSystem : EntitySystem
 
         _window?.Close();
         _window = null;
-        _fieldWindow?.Close();
-        _fieldWindow = null;
         State = null;
         ExamRetryAt = null;
         ViewToken = null;
@@ -193,7 +188,6 @@ public sealed partial class MeritClientSystem : EntitySystem
         }
 
         ClearView();
-        _fieldWindow?.Close();
     }
 
     private bool Connected => _client.RunLevel is ClientRunLevel.InGame or ClientRunLevel.Connected;
@@ -472,7 +466,8 @@ public sealed partial class MeritClientSystem : EntitySystem
 
     private static bool Differs(MeritViewData viewed, MeritRosterEntry entry)
     {
-        if (viewed.PlusLeft != entry.PlusLeft
+        if (viewed.JobId != entry.JobId
+            || viewed.PlusLeft != entry.PlusLeft
             || viewed.MinusLeft != entry.MinusLeft
             || viewed.MovedFrom != entry.MovedFrom
             || !viewed.Changeable.SequenceEqual(entry.Departments))
@@ -485,6 +480,12 @@ public sealed partial class MeritClientSystem : EntitySystem
         }
 
         return false;
+    }
+
+    private void OnViewStale(MeritViewStaleEvent ev)
+    {
+        if (ViewToken == ev.Token)
+            ViewRecord(ev.Token);
     }
 
     private void OnViewResult(MeritViewResultEvent ev)
@@ -524,35 +525,6 @@ public sealed partial class MeritClientSystem : EntitySystem
     private void OnExamResult(MeritExamResultEvent ev)
     {
         ExamResult?.Invoke(ev);
-    }
-
-    private void OnOpenWindow(MeritOpenWindowEvent ev)
-    {
-        if (ev.Token is { } token)
-            OpenField(token);
-        else
-            ToggleWindow();
-    }
-
-    /// <summary>
-    /// Whether the small crew ledger window of the right-click option is open.
-    /// </summary>
-    public bool FieldWindowOpen => _fieldWindow is { IsOpen: true };
-
-    /// <summary>
-    /// The small crew ledger window, or null when it is not open.
-    /// </summary>
-    public MeritRecordWindow? FieldWindow => FieldWindowOpen ? _fieldWindow : null;
-
-    /// <summary>
-    /// Opens the small crew ledger window on the profile of the crew member behind a roster token, with the
-    /// change form open. A window that is open for someone else is replaced.
-    /// </summary>
-    public void OpenField(int token)
-    {
-        _fieldWindow?.Close();
-        _fieldWindow = new MeritRecordWindow(token);
-        _fieldWindow.OpenCentered();
     }
 
     #region Pictures and short names
@@ -636,6 +608,31 @@ public sealed partial class MeritClientSystem : EntitySystem
         }
 
         ev.Row.Visible = ev.Row.ChildCount > 0;
+    }
+
+    /// <summary>
+    /// The note under a point-gated job in the character editor: what it needs, what the player has, and
+    /// what happens without that. The editor does not lock these jobs: whether one is on points is decided
+    /// when a round starts, and the choice here is made for that.
+    /// </summary>
+    private void OnJobPointNote(ref JobPointNoteEvent ev)
+    {
+        if (!GateActive
+            || State is not { Loaded: true } state
+            || !ProtoMan.TryIndex(MeritMath.Rules, out var rules)
+            || !MeritMath.TryGetGate(rules, ev.Job, out var gate))
+            return;
+
+        var needs = gate.Points.Select(pair => Loc.GetString("merits-lobby-note-need",
+            ("department", DepartmentName(pair.Key)),
+            ("need", pair.Value),
+            ("have", state.Standing.GetValueOrDefault(pair.Key))));
+
+        var note = Loc.GetString("merits-lobby-note", ("needs", string.Join(", ", needs)));
+        if (NeedsExam(gate, state))
+            note = $"{note} {Loc.GetString("merits-lobby-note-exam")}";
+
+        ev.Note = note;
     }
 
     #endregion

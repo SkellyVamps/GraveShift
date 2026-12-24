@@ -139,7 +139,8 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
     public bool IsAllowed(
         JobPrototype job,
         HumanoidCharacterProfile? profile,
-        [NotNullWhen(false)] out FormattedMessage? reason)
+        [NotNullWhen(false)] out FormattedMessage? reason,
+        bool meritGate = true) // GraveShift - the character editor shows a note instead of this lock
     {
         // Check the player's bans
         if (_jobBans.Contains(job.ID))
@@ -159,7 +160,8 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
 
         // GraveShift - merits gate
         var meritLock = new MeritJobLockQueryEvent(job.ID);
-        _entManager.EventBus.RaiseEvent(EventSource.Local, ref meritLock);
+        if (meritGate)
+            _entManager.EventBus.RaiseEvent(EventSource.Local, ref meritLock);
         if (meritLock.Reason != null)
         {
             reason = meritLock.Reason;

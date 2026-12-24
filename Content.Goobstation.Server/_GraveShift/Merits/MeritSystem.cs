@@ -20,17 +20,14 @@ using Content.Shared.Inventory;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Players;
-using Content.Shared.Popups;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.StationRecords.Systems;
-using Content.Shared.Verbs;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
-using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -102,8 +99,6 @@ public sealed partial class MeritSystem : EntitySystem
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private StationRecordsSystem _records = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
-    [Dependency] private SharedContainerSystem _containers = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
 
     public const int HistoryLength = 50;
     private const int MaxNameLength = 64;
@@ -169,15 +164,18 @@ public sealed partial class MeritSystem : EntitySystem
         SubscribeNetworkEvent<MeritOverturnRequestEvent>(OnOverturnRequest);
         SubscribeNetworkEvent<MeritViewRequestEvent>(OnViewRequest);
         SubscribeNetworkEvent<MeritJobChangeRequestEvent>(OnJobChangeRequest);
+        SubscribeLocalEvent<IdCardJobRecordAttemptEvent>(OnIdJobRecording);
+        SubscribeLocalEvent<IdCardJobShownEvent>(OnIdJobShown);
         SubscribeLocalEvent<IdCardJobWrittenEvent>(OnIdJobWritten);
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
+        // After the station records, so that the card in the id slot carries the key of its record already.
+        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete,
+            after: new[] { typeof(StationRecordsSystem) });
         SubscribeLocalEvent<RoleAddedEvent>(OnRoleAdded);
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStarting);
         SubscribeLocalEvent<RulePlayerJobsAssignedEvent>(OnJobsAssigned);
         SubscribeLocalEvent<RoundEndTextAppendEvent>(OnRoundEndText);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
         SubscribeLocalEvent<MeritOpenRecordActionEvent>(OnOpenRecordAction);
-        SubscribeLocalEvent<GetVerbsEvent<Verb>>(OnGetVerbs);
 
         Subs.CVar(_cfg, MeritCVars.Enabled, OnEnabledChanged, true);
         Subs.CVar(_cfg, MeritCVars.Gate, _ => SendStateToAll());
@@ -602,8 +600,9 @@ public sealed partial class MeritSystem : EntitySystem
 
     /// <summary>
     /// The crew a rank holder may change the points of, and whose record they may open: every mind that
-    /// spawned as crew and is in scope, with its true name and job. It keeps listing crew who died or left,
-    /// so a name leaving the list never signals anything.
+    /// spawned as crew and is in scope, with its true name and job. It keeps listing crew who died or left.
+    /// An account with several characters is listed once, as its newest character that can receive points,
+    /// the one whose record can be opened: two lines with the same points would show that they are one player.
     /// </summary>
     public List<MeritRosterEntry> BuildRoster(EntityUid authorMind)
     {
@@ -620,7 +619,8 @@ public sealed partial class MeritSystem : EntitySystem
                 || !TryComp<MindComponent>(mindId, out var mind)
                 || !TryGetReceiver(mindId, out var account, out _)
                 || account == authorAccount
-                || !InScope(rank, mindId, out var changeable))
+                || !InScope(rank, mindId, out var changeable)
+                || !IsNewestReceivingMind(mindId, account))
                 continue;
 
             var points = new Dictionary<string, int>();
@@ -645,7 +645,7 @@ public sealed partial class MeritSystem : EntitySystem
                 left.Minus,
                 IsMovable(rank, mindId),
                 MoveCostsOverturn(mindId),
-                JobsShort(account)));
+                JobsShort(rank, mindId, account)));
         }
 
         roster.Sort((a, b) =>
@@ -806,7 +806,7 @@ public sealed partial class MeritSystem : EntitySystem
 
     /// <summary>
     /// What one author account has given one receiver account inside the window of the pair limit, from what
-    /// the rows moved, changes on their way included. Overturned decisions still count; undone and voided
+    /// the rows asked for, changes on their way included. Overturned decisions still count; undone and voided
     /// ones do not.
     /// </summary>
     public StandingAllowance PairUsed(NetUserId author, NetUserId receiver)
@@ -816,7 +816,7 @@ public sealed partial class MeritSystem : EntitySystem
         var used = StandingMath.PairUsed(
             _manager.GetGiven(author)
                 .Where(row => row.ReceiverUserId == receiver.UserId)
-                .Select(row => ((StandingChangeKind) row.Kind, (StandingChangeStatus) row.Status, row.Applied, row.IssuedAt)),
+                .Select(row => ((StandingChangeKind) row.Kind, (StandingChangeStatus) row.Status, row.Amount, row.IssuedAt)),
             since);
 
         foreach (var reservation in _reserved)
@@ -960,6 +960,10 @@ public sealed partial class MeritSystem : EntitySystem
                 ("sign", amount > 0 ? "plus" : "minus")));
         }
 
+        // Without the author's record the limit per pair cannot be checked.
+        if (!_manager.IsLoaded(authorAccount))
+            return Refuse("the author's record is not loaded", Loc.GetString("merits-issue-fail-storage"));
+
         var pairLeft = StandingMath.Remaining(PairLimit(), PairUsed(authorAccount, receiverAccount));
         if (!StandingMath.Fits(amount, pairLeft))
         {
@@ -980,7 +984,6 @@ public sealed partial class MeritSystem : EntitySystem
         var reservation = new Reservation(rank.Seat, authorAccount, receiverAccount, amount, _generation);
         _reserved.Add(reservation);
 
-        var antagUndo = _cfg.GetCVar(MeritCVars.AntagUndo);
         var row = new StandingChange
         {
             ReceiverUserId = receiverAccount.UserId,
@@ -990,12 +993,7 @@ public sealed partial class MeritSystem : EntitySystem
             Kind = (int) StandingMath.KindOf(amount),
             Status = (int) StandingChangeStatus.Applied,
             // Decided now, written with the row, never sent to a client.
-            Antag = antagUndo switch
-            {
-                "while_antag" => HasCountedAntagRole(receiverMind, receiver),
-                "whole_round" => _antagAccounts.Contains(receiverAccount),
-                _ => false,
-            },
+            Antag = AntagMark(receiverMind, receiverAccount),
             AuthorAntag = HasCountedAntagRole(authorMind, author),
             Reason = text,
             AuthorName = Truncate(CharacterName(authorMind, author), MaxNameLength),
@@ -1057,7 +1055,8 @@ public sealed partial class MeritSystem : EntitySystem
             var sameRound = row.RoundId == _ticker.RoundId && reservation.Generation == _generation;
             if (sameRound)
             {
-                // Only what the change really moved uses an allowance.
+                // Only what the change really moved uses the round's allowances. The 48 hour limit is counted
+                // from the asked amounts (StandingMath.PairUsed).
                 Use(rank.Seat, author, receiver, stored.Applied, row.AuthorJob);
                 _roundRows[row.Id] = row;
             }
@@ -1110,6 +1109,11 @@ public sealed partial class MeritSystem : EntitySystem
         by.Receivers.Add(receiver);
         by.Job = authorJob ?? by.Job;
 
+        Gain(receiver, applied);
+    }
+
+    private void Gain(NetUserId receiver, int applied)
+    {
         if (applied > 0)
             _gainedThisRound[receiver] = _gainedThisRound.GetValueOrDefault(receiver) + applied;
     }
@@ -1196,7 +1200,7 @@ public sealed partial class MeritSystem : EntitySystem
 
     private static string Truncate(string text, int length)
     {
-        return text.Length <= length ? text : text[..length];
+        return MeritMath.Truncate(text, length);
     }
 
     #endregion
@@ -1229,14 +1233,16 @@ public sealed partial class MeritSystem : EntitySystem
 
         // One answer for everything that cannot be overturned at all: an unknown row, a row of another
         // round, an audit, an admin correction, a job change, an overturn, a decision that no longer counts,
-        // the overturner's own decision, and any decision about the overturner's own account.
+        // the overturner's own decision, any decision about the overturner's own account, and a decision
+        // about someone whose record the overturner may not open (the Head of Personnel and the Captain).
         if (!_roundRows.TryGetValue(rowId, out var row)
             || row.RoundId != _ticker.RoundId
             || row.Kind is not ((int) StandingChangeKind.Award or (int) StandingChangeKind.Deduction)
             || row.Status != (int) StandingChangeStatus.Applied
             || row.AuthorUserId == account.UserId
             || row.ReceiverUserId == account.UserId
-            || !TryGetJobRank(row.AuthorJob, out var authorRank))
+            || !TryGetJobRank(row.AuthorJob, out var authorRank)
+            || !MayViewAccount(overturnerMind, new NetUserId(row.ReceiverUserId)))
             return Refused(Loc.GetString("merits-overturn-fail-row"));
 
         // A lower rank's decision; or, with an investigation, one of the Captain or the station AI
@@ -1273,6 +1279,8 @@ public sealed partial class MeritSystem : EntitySystem
             Reason = text,
             AuthorName = Truncate(CharacterName(overturnerMind, overturner), MaxNameLength),
             AuthorJob = CrewJob(overturnerMind)?.Id,
+            // Read at round end: an antagonist's overturn may be taken back then.
+            AuthorAntag = HasCountedAntagRole(overturnerMind, overturner),
             ReceiverName = row.ReceiverName,
             ReceiverJob = row.ReceiverJob,
             RoundId = _ticker.RoundId,
@@ -1310,6 +1318,12 @@ public sealed partial class MeritSystem : EntitySystem
             }
 
             row.Status = (int) StandingChangeStatus.Overturned;
+
+            if (record.AuthorAntag && result.RecordId is { } recordId)
+            {
+                record.Id = recordId;
+                await RememberAntagOverturn(record, row, generation);
+            }
 
             var points = result.Counters.FirstOrDefault(counter => counter.Department == row.Department).Points;
             var who = $"{PlayerName(overturner)} ({record.AuthorName}, {record.AuthorJob})";
@@ -1427,7 +1441,8 @@ public sealed partial class MeritSystem : EntitySystem
         var roundId = _ticker.RoundId;
         UndoneRound = roundId;
 
-        var work = new List<Task>();
+        // Taken back first: an award that counts again is then listed like any other.
+        var work = RestoreOverturned();
         foreach (var group in _roundRows.Values
                      .Where(row => row.Status == (int) StandingChangeStatus.Applied && ShouldUndo(row))
                      .GroupBy(row => row.ReceiverUserId)
@@ -1494,6 +1509,8 @@ public sealed partial class MeritSystem : EntitySystem
         if (_ticker.RunLevel != GameRunLevel.PostRound)
             return;
 
+        // Audit verdicts still waiting are settled first, so that the undo below covers them too.
+        RoundClosing?.Invoke(false);
         _ = UndoForAntagonists();
 
         // The round is over, so nobody holds a rank any more: every client is told.
@@ -1541,6 +1558,7 @@ public sealed partial class MeritSystem : EntitySystem
     private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
     {
         // Does nothing when the round end already undid everything.
+        RoundClosing?.Invoke(true);
         _ = UndoForAntagonists();
 
         // From here on a change of the old round that is still on its way counts for no round.
@@ -1556,10 +1574,13 @@ public sealed partial class MeritSystem : EntitySystem
         _givenThisRound.Clear();
         _antagAccounts.Clear();
         _roundRows.Clear();
+        _antagOverturns.Clear();
         _tokenToMind.Clear();
         _mindToToken.Clear();
         _handleToRow.Clear();
         _rowToHandle.Clear();
+        _requests.Clear();
+        _auditRewarded.Clear();
         _departmentX.Clear();
         _stationX = 0;
         ClearWatch();
@@ -1597,6 +1618,9 @@ public sealed partial class MeritSystem : EntitySystem
         {
             var stale = await _manager.GetStaleMarked(roundId);
             var undone = 0;
+
+            var owed = await RestoreStaleOverturns(stale);
+            stale.RemoveAll(row => row.Kind == (int) StandingChangeKind.Overturn && owed.Contains(row.Id));
 
             foreach (var group in stale.Where(ShouldUndo).GroupBy(row => row.ReceiverUserId))
             {
@@ -1661,9 +1685,35 @@ public sealed partial class MeritSystem : EntitySystem
 
     #region State
 
+    /// <summary>
+    /// How many requests a player may make inside <see cref="RequestWindow"/>. A person at a window stays far
+    /// below this; a client that floods is refused and nothing is logged.
+    /// </summary>
+    public const int RequestBurst = 30;
+
+    private static readonly TimeSpan RequestWindow = TimeSpan.FromSeconds(5);
+
+    private readonly Dictionary<NetUserId, (TimeSpan Since, int Count)> _requests = new();
+
+    /// <summary>
+    /// Counts one state, change or overturn request of a player and says whether it may be answered.
+    /// </summary>
+    public bool AllowRequest(NetUserId user)
+    {
+        var now = _timing.RealTime;
+        var (since, count) = _requests.GetValueOrDefault(user);
+
+        if (count == 0 || now - since >= RequestWindow)
+            (since, count) = (now, 0);
+
+        _requests[user] = (since, count + 1);
+        return count < RequestBurst;
+    }
+
     private void OnStateRequest(MeritStateRequestEvent ev, EntitySessionEventArgs args)
     {
-        SendState(args.SenderSession);
+        if (AllowRequest(args.SenderSession.UserId))
+            SendState(args.SenderSession);
     }
 
     private void OnChangeRequest(MeritChangeRequestEvent ev, EntitySessionEventArgs args)
@@ -1671,9 +1721,11 @@ public sealed partial class MeritSystem : EntitySystem
         var session = args.SenderSession;
 
         MeritChangeAttempt attempt;
-        if (session.GetMind() is not { } authorMind)
+        if (!AllowRequest(session.UserId))
+            attempt = Refused(Loc.GetString("merits-request-fail-busy"));
+        else if (session.GetMind() is not { } authorMind)
             attempt = Refused(Loc.GetString("merits-issue-fail-giver"));
-        else if (!PassesPdaRule(session, authorMind, ev.Pda, ev.Token))
+        else if (!PassesPdaRule(session, authorMind, ev.Pda))
             attempt = Refused(Loc.GetString("merits-ledger-fail-pda"));
         else if (!_tokenToMind.TryGetValue(ev.Token, out var receiverMind) || !Exists(receiverMind))
             attempt = Refused(Loc.GetString("merits-issue-fail-target"));
@@ -1688,7 +1740,9 @@ public sealed partial class MeritSystem : EntitySystem
         var session = args.SenderSession;
 
         MeritChangeAttempt attempt;
-        if (session.GetMind() is not { } mind)
+        if (!AllowRequest(session.UserId))
+            attempt = Refused(Loc.GetString("merits-request-fail-busy"));
+        else if (session.GetMind() is not { } mind)
             attempt = Refused(Loc.GetString("merits-issue-fail-giver"));
         else if (!PassesPdaRule(session, mind, ev.Pda))
             attempt = Refused(Loc.GetString("merits-ledger-fail-pda"));
@@ -1762,7 +1816,7 @@ public sealed partial class MeritSystem : EntitySystem
             foreach (var row in rows)
             {
                 if (history.Count < HistoryLength)
-                    history.Add(EntryData(row, row.Id, 0));
+                    history.Add(EntryData(row, row.Id, 0, hideAuthor: row.Kind == (int) StandingChangeKind.Admin));
 
                 if (roundId != 0
                     && row.RoundId == roundId

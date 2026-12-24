@@ -256,5 +256,73 @@ public sealed class MeritCVars
     public static readonly CVarDef<int> AuditWaitMinutes =
         CVarDef.Create("graveshift.merits.audit_wait_minutes", 10, CVar.SERVERONLY);
 
+    /// <summary>
+    /// Department audit: whether the auditor arrives on a shuttle. When off, or when the shuttle cannot be
+    /// loaded or finds no free dock, the auditor appears at an arrivals spawn point.
+    /// </summary>
+    public static readonly CVarDef<bool> AuditShuttle =
+        CVarDef.Create("graveshift.merits.audit_shuttle", true, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Department audit: how many audits may be ordered in a round.
+    /// </summary>
+    public static readonly CVarDef<int> AuditMaxPerRound =
+        CVarDef.Create("graveshift.merits.audit_max_per_round", 3, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Department audit: whether a report that takes points away counts only when an administrator accepts it.
+    /// </summary>
+    public static readonly CVarDef<bool> AuditNegativeNeedsReview =
+        CVarDef.Create("graveshift.merits.audit_negative_needs_review", true, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Department audit: minutes between an order and the earliest report on it.
+    /// </summary>
+    public static readonly CVarDef<int> AuditReportMinMinutes =
+        CVarDef.Create("graveshift.merits.audit_report_min_minutes", 5, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Department audit: points each member gains on a "no violations" report.
+    /// </summary>
+    public static readonly CVarDef<int> AuditPointsClean =
+        CVarDef.Create("graveshift.merits.audit_points_clean", 2, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Department audit: points each member loses on a "serious violations" report.
+    /// </summary>
+    public static readonly CVarDef<int> AuditPointsSerious =
+        CVarDef.Create("graveshift.merits.audit_points_serious", 2, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Department audit: points each member loses when the department obstructed the inspection.
+    /// </summary>
+    public static readonly CVarDef<int> AuditPointsObstructed =
+        CVarDef.Create("graveshift.merits.audit_points_obstructed", 4, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Department audit: seconds until the verdict on the first report of a round.
+    /// </summary>
+    public static readonly CVarDef<int> AuditVerdictBaseSeconds =
+        CVarDef.Create("graveshift.merits.audit_verdict_base_seconds", 120, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Department audit: seconds each earlier report of the round adds to the wait.
+    /// </summary>
+    public static readonly CVarDef<int> AuditVerdictStepSeconds =
+        CVarDef.Create("graveshift.merits.audit_verdict_step_seconds", 120, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Department audit: the longest wait for a verdict, in seconds.
+    /// </summary>
+    public static readonly CVarDef<int> AuditVerdictMaxSeconds =
+        CVarDef.Create("graveshift.merits.audit_verdict_max_seconds", 600, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Department audit: accepted reports, not counting "inspection impossible", that earn the auditor one
+    /// Command point.
+    /// </summary>
+    public static readonly CVarDef<int> AuditReportsPerPoint =
+        CVarDef.Create("graveshift.merits.audit_reports_per_point", 3, CVar.SERVERONLY);
+
     #endregion
 }

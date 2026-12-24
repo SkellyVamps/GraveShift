@@ -4,70 +4,127 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <Document>
 # Service Record
 
-Every crew member has a standing in each department. It goes up with a [bold]merit[/bold] and down with a
-[bold]demerit[/bold]. Only people decide it: nothing is earned automatically.
+Standing points show what the officers of this station think of your work. Only people give and take them; nothing
+is earned automatically. Enough of them opens the command jobs and a few senior posts.
 
-## Who records entries
-- A department head, for crew of their own department.
-- The Captain, the Head of Personnel and the station AI, for anyone.
+## The points
+Every account has one counter for each of eight departments: Command, Security, Engineering, Medical, Science,
+Synthetics, Cargo and Service. All your characters share them. A counter runs from 0 to 230; points past 230 are
+lost.
 
-What counts is the job you joined the shift as. No ID card makes anyone a head: a card written to a head's job,
-or a head's card in someone else's hands, gives no right to record entries. Your department is the one you joined
-in, unless you were reassigned at the ID card console or by the Head of Personnel, Captain or AI.
+You earn points in the departments your job belongs to. A department head belongs to their own department and to
+Command. Passengers, visitors and ghost roles earn nothing. A change counts from the moment it is made.
 
-## Demotion
-The ID card console can take these rights away. A department head, Head of Personnel or Captain whose own card,
-the one they joined with, is written to another job at the ID card console is demoted here too: they can no longer
-record entries, open crew records or assign departments, and Crew records leaves their Service Record. They get
-all of it back when that card is written back to the job they joined as, and in no other way. Their own record
-and their department stay as they were.
+## Where to see them
+- The Service Record program on your PDA: your points, the next job they open, the rounds you have worked in your
+  job, and your history. An entry that no longer counts stays there with a label, such as overturned, undone at
+  round end or voided by an administrator, and officers who may open your record see it too.
+- The Service Record button in the lobby, or the "merits" console command.
+- The top of the job list in the character editor.
 
-## Recording an entry
-Open the Service Record program on your PDA and go to Crew records. Pick the crew member, pick Merit or Demerit,
-pick an amount and a reason, and add a short note if you like. You may record up to three merits and three
-demerits for one crew member per shift, in one entry or several. The list shows what you have already given each
-crew member this shift. The station AI has no PDA and opens the same window with its Service Record action button.
+## Jobs that need points
+- Captain: Command 200, Security 100, Medical 30, Science 30, Engineering 30, Cargo 30
+- Head of Personnel: Command 150, Security 30, Medical 30, Science 30, Engineering 30, Cargo 30
+- Head of Security: Security 200
+- Chief Medical Officer: Medical 200
+- Research Director: Science 200
+- Chief Engineer: Engineering 200
+- Quartermaster: Cargo 100
+- Station AI: Command 200, Synthetics 200, Security 100
+- Warden: Security 150
+- Atmospheric Technician: Engineering 100
+- Chemist: Medical 110
+- Salvage Specialist: Cargo 30
 
-## Reading a crew member's record
-Whoever you may record an entry for, you may also read. Pick their name on Crew records and their record opens
-above the form. A department head sees what the crew member has in that head's own department. The Captain, the
-Head of Personnel and the station AI see the whole record. Nobody else can open another person's record. Entries
-that no longer count are not shown, and the crew member is not told that their record was read.
+These jobs ask for points in place of playtime, the station AI included.
 
-## Reassignment
-When the ID card console changes the job on the card you joined with to a job of another department, your
-service record moves with it: entries from then on count toward the new department, and its head is the one who
-records them. Entries you already have stay where they are. A job title typed by hand moves nobody, and neither
-does a replacement card. The Head of Personnel, the Captain and the station AI can also assign you to a
-department on Crew records, and assign you back. A head of department is never moved, and a move never makes
-anyone a head. The head of your new department can record entries for you as soon as you are moved.
+When a round starts, each ready player counts for one of these jobs only, out of those they have switched on,
+qualify for and could be given: the one they set highest, even if it has no place at the start of the round. When
+two are set equally high, one with such a place comes first, then the one higher in the list above. When more players count for a job than it has places
+at the start of the round, the extra ones count for their next job instead. A job
+that nobody counts for is open to everyone for that round, without points and without the exam. Otherwise only those
+who qualify can take it, whether they start the round or join later. If your points drop during a round you keep the
+job you are playing.
 
-## When it counts
-Entries are filed at the end of the shift and count from then on. Merits stay for good. A demerit stops counting
-after a month, and no department's standing drops below -3.
-
-## What it is for
-Your record is yours to read on your PDA. In the lobby, press the Service Record button at the top of the lobby
-screen; the "merits" console command opens the same window anywhere.
-
-Some jobs ask for a good standing:
-- A department head needs a standing of 5 in their own department.
-- The Head of Personnel needs 8 in total, the Captain 12 in total.
-- Warden, Atmospheric Technician, Chemist and Salvage Specialist need 3 in their own department.
-
-The job list tells you what is missing. While fewer than three people on the server qualify for one of these jobs,
-that job is open to everyone, so a station is never left without command.
+The job list in the character editor shows on each of these jobs the points it needs and your own.
 
 ## The command exam
-Before you can qualify for a command job you also pass the command exam once. Open the Service Record (the button
-in the lobby, or your PDA), go to Command exam and answer ten questions about how this station is run. Eight right answers pass. Everything it asks is
-in the Standard Operating Procedures in this guidebook, and you may read them while you answer. If you fail, you can
-try again after half an hour.
+The Captain, the Head of Personnel, the five department heads and the station AI also need the command exam. It
+appears in your Service Record once you have the points for one of those jobs. It asks ten questions from the
+Standard Operating Procedures, which you may read while you answer, and eight right answers pass. One pass covers
+all of those jobs for good. After a fail you can try again in half an hour.
 
-## Department audits
-Now and then Central Command sends an inspector to look at one department. The inspector watches the department
-work for a while and then commends it, reprimands it, or reports no finding. The head of the department answers
-for it: a commendation is one merit for the head, a reprimand one demerit, and nobody else's record changes. A
-head who has died or left still gets it. If the department has no head that shift, the verdict is announced and
-nothing is recorded. The inspector does not pick the department and cannot be hurried.
+## Who may change points
+- The Captain and the station AI: everyone, each other included.
+- The Head of Personnel: everyone except the Captain and the station AI.
+- A department head: members of their own department who hold no command post, in that department only.
+
+You hold this authority if you had the job when the round started, or if you were the first to take a post that
+stood empty until then. Being promoted or made acting head gives none. Nobody changes their own points.
+
+## Giving and taking points
+The officers above get a second program, the Crew Ledger, on the PDA they were issued when they joined. It answers
+only to them, on that PDA; a stolen or borrowed one does nothing. Points are changed there and nowhere else. The station
+AI has no PDA and uses its Service Record action.
+
+Pick the person, set the amount, write a reason and apply.
+
+## Limits
+For one person in one round:
+- A department head: up to 10 given and 8 taken.
+- Captain, station AI and Head of Personnel: up to 12 given and 10 taken.
+
+For everyone together in one round, where X is counted when the round starts and is never less than 1:
+- A department head: 7 times X given and 2 times X taken. X is the number of department members besides the head.
+- Captain, station AI and Head of Personnel: 4 times X given and X taken. X is the number of players.
+
+Also, one officer may give one player at most 15 points and take at most 10 within 48 hours, over any number of
+rounds.
+
+## Using points well
+- Reward good work when you see it. It does not have to be remarkable; let the amount say how good it was.
+- Take points only for deliberate misconduct. Inexperience and honest mistakes are not misconduct.
+- Write a short reason that says what happened.
+- Hold everyone to the same standard, friends included.
+- Hear the person out before you take anything from them.
+- When you supervise a department head, reward good leadership in Command points, and take Command points before
+  department points, so that a smaller fault does not cost them their post.
+
+## Overturning a decision
+The Captain and the station AI may each overturn three decisions a round, the Head of Personnel one. You can
+overturn points given or taken this round by a lower rank. A decision of the Captain or the station AI can also be
+overturned, after an investigation. You cannot overturn your own decisions or one about yourself, and only a decision
+about someone whose record you may open: the Head of Personnel cannot overturn one about the Captain or the station
+AI. The overturned decision still counts against its author's limits.
+
+## Changing a job
+From the Crew Ledger, the Captain, the station AI and the Head of Personnel can move a person to another
+department and job; a department head can move their own people within the department. Command posts cannot be
+handed out this way, and the station AI and cyborgs cannot be moved. From then on the person earns points in the
+new department, and its head can change them.
+
+The move does not change the ID card: access and title still need the ID card console. A job written to someone's
+own card at the console moves them in the record too.
+
+Moving an officer out of their post ends their authority until they are moved back, and costs the mover one
+overturn. A department head cannot do it.
+
+## Antagonists
+At the end of a round, changes that a character received while an antagonist are undone, and so are points that an
+antagonist took from others, an award they overturned among them. Points an antagonist gave stand.
+
+## CentCom audits
+On some busy shifts CentCom sends an Auditor, who arrives to inspect the station with access everywhere. The
+Auditor uses an audit terminal to order an audit of one department, visits it and files a written report. A shift
+has at most three audits, and CentCom answers a few minutes after each report:
+
+- No violations: every member of the department gains 2 points.
+- Minor violations: no change.
+- Serious violations: every member loses 2 points.
+- The department obstructed the inspection: every member loses 4 points.
+- Inspection impossible: no change.
+
+The members are those in the department when the audit was ordered, its head included. A report that takes points
+away counts only if an administrator accepts it. The Auditor earns a Command point for every three accepted
+reports, at most one a shift.
 </Document>

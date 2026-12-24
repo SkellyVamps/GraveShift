@@ -113,6 +113,11 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
                 jobProto = record.JobPrototype;
             }
 
+            // GraveShift: the card may carry a job the station record did not follow.
+            var shown = new Content.Goobstation.Shared._GraveShift.Merits.IdCardJobShownEvent(targetId, jobProto);
+            RaiseLocalEvent(ref shown);
+            jobProto = shown.Job;
+
             newState = new IdCardConsoleBoundUserInterfaceState(
                 component.PrivilegedIdSlot.HasItem,
                 PrivilegedIdIsAuthorized(uid, component, out _),
@@ -182,7 +187,13 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
             newJobProto = null;
         }
 
-        UpdateStationRecord(uid, targetId, newFullName, newJobTitle, job);
+        // GraveShift: the station record may have to keep its job (an antagonist writing their own card).
+        var recording = new Content.Goobstation.Shared._GraveShift.Merits.IdCardJobRecordAttemptEvent(
+            targetId, job == null ? (ProtoId<JobPrototype>?) null : job.ID, newJobTitle, player);
+        RaiseLocalEvent(ref recording);
+        var keepJob = recording.KeepRecordJob;
+
+        UpdateStationRecord(uid, targetId, newFullName, keepJob ? null : newJobTitle, keepJob ? null : job);
         if ((!TryComp<StationRecordKeyStorageComponent>(targetId, out var keyStorage)
             || keyStorage.Key is not { } key
             || !_record.TryGetRecord<GeneralStationRecord>(key, out _))
@@ -193,7 +204,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
 
         // GraveShift: the service record follows a job change made here. Raised before the access checks below,
         // which can return although the job is already written.
-        if (newJobProto != null && job != null)
+        if (!keepJob && newJobProto != null && job != null)
         {
             var written = new Content.Goobstation.Shared._GraveShift.Merits.IdCardJobWrittenEvent(targetId, oldJobProto, job.ID, player);
             RaiseLocalEvent(ref written);
@@ -256,7 +267,8 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         return _accessReader.IsAllowed(id.Value, uid, reader);
     }
 
-    private void UpdateStationRecord(EntityUid uid, EntityUid targetId, string newFullName, string newJobTitle, JobPrototype? newJobProto)
+    // GraveShift: the job title is optional; null keeps the one the record has.
+    private void UpdateStationRecord(EntityUid uid, EntityUid targetId, string newFullName, string? newJobTitle, JobPrototype? newJobProto)
     {
         if (!TryComp<StationRecordKeyStorageComponent>(targetId, out var keyStorage)
             || keyStorage.Key is not { } key
@@ -266,7 +278,8 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         }
 
         record.Name = newFullName;
-        record.JobTitle = newJobTitle;
+        if (newJobTitle != null) // GraveShift
+            record.JobTitle = newJobTitle;
 
         if (newJobProto != null)
         {
