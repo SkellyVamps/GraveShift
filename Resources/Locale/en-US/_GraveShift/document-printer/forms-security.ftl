@@ -96,7 +96,7 @@ graveshift-form-sec-search-warrant-content =
     {"["}check] A search for implants, by surgery
 
     {"["}bold]2. GROUNDS[/bold]
-    {"["}italic]On Green alert a search needs probable cause or the approval of the Captain or Head of Security, and a crew member may refuse a search made without a warrant. On Blue alert and above no warrant is needed.[/italic]
+    {"["}italic]On Green alert a search without reasonable suspicion of a crime needs a warrant signed and stamped by the Captain or Head of Personnel, and a crew member may refuse it without one. On Blue alert and above no warrant is needed.[/italic]
     Alert level when issued: { $alert }
     Reason to suspect a crime: [form]
 
@@ -112,7 +112,7 @@ graveshift-form-sec-search-warrant-content =
 
     {"["}bold]5. SIGNATURES[/bold]
     Requested by: { $name }, { $job }
-    Captain or Head of Security: [signature]
+    Captain or Head of Personnel (implant search: Captain or Head of Security): [signature]
     Searching officer: [signature]
 
     {"["}italic]Show this to the person being searched. The Warden files it afterwards.[/italic]

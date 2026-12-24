@@ -67,34 +67,3 @@ graveshift-form-sci-cyborg-consent-content =
     Witness: [signature]
 
     {"["}italic]Robotics keeps this form safe for as long as the cyborg is in service.[/italic]
-
-graveshift-form-sci-mech-authorisation-name = Combat mech authorisation
-graveshift-form-sci-mech-authorisation-desc = Permission to build a combat mech, with the promise to deliver it to the Armory. Printed by the scientist who will build it.
-graveshift-form-sci-mech-authorisation-content =
-    {"["}bold]1. THE MECH[/bold]
-    Model: [form]
-    Weapons and equipment: [form]
-    Built by: { $name }, { $job }
-
-    {"["}bold]2. WHY IT IS NEEDED[/bold]
-    Alert level: { $alert }
-    Reason: [form]
-    Who will pilot it: [form]
-
-    {"["}bold]3. PERMISSION[/bold]
-    {"["}italic]On Green alert no combat mech is built without the express permission of the Captain or Head of Security. On Blue alert and above it may be built, but it goes to the Armory. The Research Director is bound by the same rule.[/italic]
-    {"["}check] Permission given to build
-    {"["}check] Refused
-    Captain or Head of Security: [signature]
-
-    {"["}bold]4. DELIVERY[/bold]
-    {"["}italic]A combat mech that is not delivered to the Armory will be destroyed.[/italic]
-    {"["}check] I will deliver the finished mech to the Armory
-    {"["}check] Delivered (time): [form]
-    Received for the Armory by: [signature]
-
-    {"["}bold]5. SIGNATURES[/bold]
-    Builder: [signature]
-    Research Director: [signature]
-
-    {"["}italic]Robotics keeps the original. The Warden keeps a copy, and the mech.[/italic]

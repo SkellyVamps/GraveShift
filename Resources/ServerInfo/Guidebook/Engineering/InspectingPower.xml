@@ -31,7 +31,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   For example:
   - If the total generator output is lower than the total network load, the station is in a power deficit.
   - If the total battery usage is high, the station is drawing power from batteries to make up the difference.
-  - If it is zero with the generator load below the total network load, then the station is actively in a brownout, as the batteries are fully discharged.
+  - If the total battery usage is zero while the total generator output is below the total network load, then the station is actively in a brownout, as the batteries are fully discharged.
   - If the total generator output is higher than the total network load, the SMESes are charging.
 
   ## Device Tabs

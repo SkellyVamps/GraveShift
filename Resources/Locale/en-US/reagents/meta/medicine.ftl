@@ -187,7 +187,8 @@ reagent-name-aloxadone = aloxadone
 reagent-desc-aloxadone = A cryogenics chemical. Used to treat severe burns and frostbite via regeneration of the affected tissue. Works regardless of the patient being alive or dead.
 
 reagent-name-mannitol = mannitol
-reagent-desc-mannitol = Efficiently restores brain damage.
+# GraveShift - Mannitol does not heal brain damage
+reagent-desc-mannitol = Used to make other medicines. It does not repair brain damage.
 
 reagent-name-psicodine = psicodine
 reagent-desc-psicodine = Suppresses anxiety and other various forms of mental distress. Overdose causes hallucinations and minor toxin damage.

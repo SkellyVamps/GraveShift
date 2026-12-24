@@ -19,13 +19,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   - The criminal records themselves
 
-  - The filter button below the crew list can be used to show only wanted, detained, or paroled crew.
+  - The filter button below the crew list can be used to show only crew with a chosen security status.
   In the record section you can:
     - See security-related information about a crewmember like their name, fingerprints and DNA.
 
-    - Change the security status between [color=gray]None[/color], [color=yellow]Wanted[/color] and [color=red]Detained[/color]. When setting it to Wanted you will be asked to write a reason.
+    - Change the security status between [color=gray]None[/color], Suspect, [color=yellow]Wanted[/color], Hostile, [color=red]Detained[/color], Paroled, Discharged, Eliminated, Search, Perma, Dangerous and Demote. When setting it to Suspect, Wanted, Hostile, Search, Dangerous or Demote you will be asked to write a reason.
 
-    - If they are wanted, you can see the reason given below the status dropdown.
+    - If a reason was given, you can see it below the status dropdown.
 
     - Once someone has been arrested, update their status on the console so everyone knows they no longer need to be captured.
 
@@ -34,7 +34,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     - Open the Crime History window to check or modify it.
 
   The Crime History window lists someone's crimes and can be modified in multiple ways:
-    - Automatically, just by setting someone's status to arrested. The reason will be added to "ARRESTED:" so it's easy to see the automated entries.
+    - Automatically, just by setting someone's status to Detained. The reason will be added to "ARRESTED:" so it's easy to see the automated entries.
 
     - Adding a new line by clicking "Add" and writing something in the input box. When adding a record, remember to mention their crime and sentence, the console will automatically insert the shift's time so you don't need to!
 

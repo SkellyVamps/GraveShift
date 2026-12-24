@@ -4,7 +4,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <Document>
 # Supermatter Delamination Procedures
-In the event of the supermatter crystal completely delaminating, the station alert should be set to [color=#a40484]Delta Alert[/color] and the evacuation shuttle should be called.
+In the event of the supermatter crystal completely delaminating, the evacuation shuttle should be called. Crew cannot select [color=#a40484]Delta Alert[/color]; the alert level is set automatically when delamination begins.
 
 1. If the Supermatter Crystal integrity is rapidly declining, Engineering personnel should vent the atmosphere in an attempt to stabilize it.
 

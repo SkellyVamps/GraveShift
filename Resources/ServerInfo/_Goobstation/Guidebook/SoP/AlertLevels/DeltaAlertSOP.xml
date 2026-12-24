@@ -6,7 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   # Station Alert - Delta
 
   <Box>
-    [italic]Called by: Anyone with Command-Level Access at a working Communications Console, Malfunctioning AI Units, the Supermatter Delaminating, or a Nuclear Fission Device Activating On-Board.[/italic]
+    [italic]Called by: Set automatically, not from a Communications Console. Triggers include the Supermatter Delaminating or a Nuclear Fission Device Activating On-Board.[/italic]
   </Box>
 
   [bold]Conditions:[/bold]

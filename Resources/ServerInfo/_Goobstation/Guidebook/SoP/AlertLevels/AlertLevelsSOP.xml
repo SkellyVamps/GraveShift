@@ -135,6 +135,21 @@ The [color=#db7093]Gamma Alert[/color] is rare and often only used in extreme ca
 
 The [color=#cc74fc]Violet Alert[/color] is set for viral outbreaks when a zombie infection or other disease occurs.
 
+<Table Columns="1">
+  <ColorBox Color="#8a3324">
+    <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="10">
+      [bold][color=#ffffff][head=1]Amber Alert[/head][/color][/bold]
+    </Box>
+  </ColorBox>
+  <ColorBox>
+    <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="10">
+      Attention! Station alert level is now amber! There is an immediate station ending threat. All crewmembers are to be armed by any means and all non-essential personnel must assist Security and the Heads of Staff in the defence of the station.
+    </Box>
+  </ColorBox>
+</Table>
+
+The [color=#8a3324]Amber Alert[/color] is locked until certain station-ending threats appear, or until it is unlocked at a Communications Console: first a Captain or Head of Security ID, then a second, different command ID within a few seconds.
+
 These alerts can be found in entries listed below:
 - [textlink="Green Alert" link="GreenAlert SOP"]
 - [textlink="Blue Alert" link="BlueAlert SOP"]
@@ -144,5 +159,6 @@ These alerts can be found in entries listed below:
 - [textlink="Epsilon Alert" link="EpsilonAlert SOP"]
 - [textlink="Gamma Alert" link="GammaAlert SOP"]
 - [textlink="Violet Alert" link="VioletAlert SOP"]
+- [textlink="Omicron Alert" link="OmicronAlertSOP"]
 
 </Document>

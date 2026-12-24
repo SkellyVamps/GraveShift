@@ -36,10 +36,10 @@ graveshift-form-sup-requisition-content =
     Quartermaster: [signature]
     Received by: [signature]
 
-    {"["}italic]Cargo keeps a copy until the order is finished. Security gear and engine crates take form SUP-02 as well.[/italic]
+    {"["}italic]Cargo keeps a copy until the order is finished. Security gear takes form SUP-02 as well.[/italic]
 
 graveshift-form-sup-restricted-order-name = Restricted order authorisation
-graveshift-form-sup-restricted-order-desc = Approval for an order Cargo may not place on its own word, such as security gear or an engine crate. Printed by the person asking for the order.
+graveshift-form-sup-restricted-order-desc = Approval for an order Cargo may not place on its own word, such as security gear. Printed by the person asking for the order.
 graveshift-form-sup-restricted-order-content =
     {"["}bold]1. THE ORDER[/bold]
     Crate or item: [form]
@@ -48,9 +48,8 @@ graveshift-form-sup-restricted-order-content =
     Reason: [form]
 
     {"["}bold]2. WHAT KIND OF ORDER[/bold]
-    {"["}italic]Security equipment needs the express permission of the Head of Security or Captain. A Supermatter crate needs the Chief Engineer's. In an extreme emergency security gear may be ordered at once, and goes straight to Security.[/italic]
+    {"["}italic]Security equipment needs the express permission of the Head of Security or Captain. In an extreme emergency security gear may be ordered at once, and goes straight to Security.[/italic]
     {"["}check] Security equipment or gear
-    {"["}check] Supermatter crate
     {"["}check] Other restricted crate: [form]
     {"["}check] Extreme emergency, ordered before approval
 
@@ -58,7 +57,6 @@ graveshift-form-sup-restricted-order-content =
     {"["}check] Approved
     {"["}check] Refused
     Head of Security or Captain (security gear): [signature]
-    Chief Engineer (Supermatter crate): [signature]
 
     {"["}bold]4. HANDLING[/bold]
     {"["}italic]Cargo Technicians are not permitted to handle restricted crates, meaning crates for Security or Command.[/italic]

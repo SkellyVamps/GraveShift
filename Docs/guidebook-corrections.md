@@ -4,7 +4,7 @@ The owner asked for the outdated places in the guidebook to be corrected to matc
 the department exams), and decided that a search on green alert without suspicion needs a signed and stamped warrant from
 the Captain or Head of Personnel. Texts below are summaries, not quotes.
 
-**Status:** written and reviewed; the guidebook files themselves follow in a later commit, once the full checks pass.
+**Status:** in the game files since 2026-12-24.
 
 | File | Before | Now |
 |---|---|---|

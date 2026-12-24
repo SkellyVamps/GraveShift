@@ -6,8 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 # Execution Procedures
 These are the procedures that [bold]must[/bold] be followed by Security and Command when performing executions on any personnel on the station.
 
-1. Prisoner's security status must be set to "*Execute*", and their relevant crimes entered into their sec record.
-<Box>If they are crew but do not have a sec record, create a record in their name then set it as before. If they are not crew, this step can be skipped.</Box>
+1. Prisoner's relevant crimes must be entered into their sec record.
+<Box>If they are crew but do not have a sec record, create a record in their name then enter them as before. If they are not crew, this step can be skipped.</Box>
 
 2. Prisoners must be cuffed, and their ID must be terminated. Refer to [bold]Dismissal/Demotion Policies[/bold].
 

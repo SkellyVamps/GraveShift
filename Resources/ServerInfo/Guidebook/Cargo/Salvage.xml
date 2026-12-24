@@ -31,7 +31,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   - [color=cyan]Spationaut Hardsuit[/color]: This keeps you alive in space. [italic]Remember to activate the helmet so you can breathe and turn on its built-in flashlight[/italic].
   - [color=cyan]Magboots[/color]: These provide you with gravity when exploring space debris while also making you slip-proof.
-  - [color=cyan]Oxygen/Nitrogen[/color]: Depending on your species, you will need [color=cyan]Nitrogen[/color] (slimes & vox) or [color=cyan]Oxygen[/color] (every other species). The [color=cyan]Gas Tank Dispenser[/color] has all the tanks needed, so stock up.
+  - [color=cyan]Oxygen/Nitrogen[/color]: Depending on your species, you will need [color=cyan]Nitrogen[/color] (slimes & vox), [color=cyan]Plasma[/color] (plasmamen) or [color=cyan]Oxygen[/color] (most other species). The [color=cyan]Gas Tank Dispenser[/color] has all the tanks needed, so stock up.
 
   <Box>
     <GuideEntityEmbed Entity="WeaponProtoKineticAccelerator"/>
@@ -176,7 +176,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   - [color=cyan]Mining Gear[/color]: Science can provide you with [color=yellow]Mining Drills and Mineral Scanners[/color], which make mining faster and easier. They can also build you an [color=yellow]Industrial Ore Processor[/color], which processes ore into finished materials at a much better rate.
   - [color=cyan]Handheld Mass Scanner[/color]: A pocket-portable Mass Scanner Computer. Though it requires a battery to use, it lets you view your position anywhere in space.
-  - [color=cyan]PKA Upgrades[/color]: You can upgrade your PKA with up to two unique upgrades from a pool of three: [color=red]Damage,[/color] [color=yellow]Fire Rate,[/color] and [color=green]Range[/color].
+  - [color=cyan]PKA Upgrades[/color]: You can upgrade your PKA with up to four modkits, such as [color=red]Damage,[/color] [color=yellow]Fire Rate,[/color] [color=green]Range,[/color] and [color=cyan]Space[/color].
 
   ## The Mining Asteroid
 
