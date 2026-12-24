@@ -62,6 +62,29 @@ Crew Ledger, and a CentCom Auditor audits departments. The migrations `GraveShif
 - Not done: the Postgres proof of the new migrations, and any look at it in a running game.
 - Owner's follow-on: a separate exam for each department head (`Docs/Designs/voice-and-exam-notes.md`).
 
+## To do first on 2026-12-24
+
+1. **Put the four open standing points questions to the owner** (full text in `Docs/pending-decisions.md`), record
+   the answers in `Docs/Designs/owner-decisions.md` and `Docs/upstream-sync-review.md`, and build any that change
+   behaviour:
+   - **S8:** the auditor's shuttle leaves 3 minutes after docking if empty and 10 at the latest; a report is 40 to
+     1000 characters. Accept these numbers?
+   - **R1:** should writing Passenger at the ID card console onto a head's card with no station record demote them?
+     Built: no.
+   - **S18:** should an undone or voided change still count against its author's 48-hour limit for that person?
+     Built: no.
+   - **S19:** on an ID card console save with no job picked, when should the card's title go into the station
+     record? Built: always, except on a card an antagonist wrote to themselves.
+2. **Department exams** (`Docs/Designs/voice-and-exam-notes.md`): write the questions for Security, Engineering,
+   Medical, Science and Cargo from the guidebook; the owner reviews them before they go live.
+3. **Voice** after that. On 2026-12-23 the owner's other fork was read (`SkellyVamps/space-station-14`, branch
+   `claude/quirky-ritchie-a91d6f`) and the owner decided: port its pieces onto Goob's voice chat; where it differs
+   from the locked plan, the locked plan wins; also bring its wall and door acoustics and its handheld radio and
+   intercom features. Record these in `Docs/Designs/voice-and-exam-notes.md` before starting.
+
+The standing points work is committed and pushed (full checks green; both new migrations applied on an empty
+Postgres 17 database). It has not been tried in a running game.
+
 ## Next, in the order the owner chose
 
 **Later answer, recorded in `Docs/Designs/voice-and-exam-notes.md`:** voice comes next (talking modes, radio,

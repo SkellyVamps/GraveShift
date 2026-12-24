@@ -29,7 +29,8 @@ Recorded in `Docs/Designs/voice-and-exam-notes.md`. The owner reviews the new qu
   nothing of the rebuild has been looked at on screen.
 - The auditor's shuttle docking on the real station maps. It is tested only on a dock added to the test station; a
   map with no free dock that is not a priority dock uses the arrivals spawn point instead.
-- The new migrations on a real Postgres database (tests run SQLite only).
+- A change, an overturn and a void written to a real Postgres database. The new migrations themselves were applied
+  on an empty Postgres 17 database on 2026-12-23 (tests run SQLite only).
 
 ## Answered, still to be done: post the engine crash report upstream
 
