@@ -9,15 +9,16 @@ history.
 
 No question is open. The answers on S18 and S19 were built on 2026-12-24.
 
-## Department exams: questions to review
+## Department exams
 
-`Docs/Designs/department-exams-draft.md` holds 127 draft questions with their answers (Security 25, Engineering 26,
-Medical 26, Science 24, Cargo 26), compared with the game. They are not in the game. Which to change or drop?
+No question is open. The 127 questions were approved and the exams built on 2026-12-24 (`Docs/editing-exams.md`).
 
 ## To check in a running game
 
 - The Service Record and Crew Ledger pages, the lobby counters row, the notes on gated jobs and the audit terminal:
   nothing of the rebuild has been looked at on screen.
+- The Exams tab: taking an exam on screen. Voice steps 1 and 1b with real microphones.
+- The exam migration (`GraveShiftStandingExams`) on a real Postgres database; the tests run it on SQLite only.
 - The auditor's shuttle docking on the real station maps. It is tested only on a dock added to the test station; a
   map with no free dock that is not a priority dock uses the arrivals spawn point instead.
 - A change, an overturn and a void written to a real Postgres database. The new migrations themselves were applied

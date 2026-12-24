@@ -105,7 +105,7 @@ public sealed class MeritStateEvent(
     MeritAuthorityData? authority,
     bool roundDecided,
     List<string> openJobs,
-    MeritExamData exam,
+    List<MeritExamData> exams,
     int max,
     int roundId,
     string? job = null,
@@ -150,9 +150,9 @@ public sealed class MeritStateEvent(
     public readonly List<string> OpenJobs = openJobs;
 
     /// <summary>
-    /// The player's command exam. Never null.
+    /// The exams that a job asks for or that the player has passed, in the order of the rules. Never null.
     /// </summary>
-    public readonly MeritExamData Exam = exam;
+    public readonly List<MeritExamData> Exams = exams;
 
     /// <summary>
     /// The highest value of a counter.
@@ -291,6 +291,7 @@ public enum MeritViewStatus : byte
 /// <param name="MovedFrom">The job the person joined as when they were moved to another one, else null.</param>
 /// <param name="Full">Whether the viewer sees every department (Captain, station AI, Head of Personnel).</param>
 /// <param name="Standing">Only the departments this viewer may see.</param>
+/// <param name="ExamsPassed">The ids of the passed exams this viewer may see.</param>
 /// <param name="History">Only what this viewer may see, newest first. Every entry id is 0.</param>
 /// <param name="Changeable">The departments of this person whose counter the viewer may change.</param>
 /// <param name="PlusLeft">How many points the viewer may still give this person now.</param>
@@ -308,7 +309,7 @@ public sealed record MeritViewData(
     string? MovedFrom,
     bool Full,
     Dictionary<string, int> Standing,
-    bool ExamPassed,
+    List<string> ExamsPassed,
     List<MeritEntryData> History,
     List<string> Changeable,
     int PlusLeft,

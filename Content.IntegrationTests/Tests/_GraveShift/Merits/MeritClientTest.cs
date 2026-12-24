@@ -705,9 +705,11 @@ public sealed class MeritClientTest : MeritGameTest
 
                     // A counter at the maximum is enough for a head's job: the exam is on offer, and the page
                     // has its entry point. No crew records line for someone without a rank.
-                    Assert.That(state.Exam.Offered, Is.True);
+                    Assert.That(state.Exams.Where(exam => exam.Offered).Select(exam => exam.Exam),
+                        Is.EqualTo(new[] { Medical }));
                     Assert.That(control.ExamBox.Visible, Is.True);
-                    Assert.That(control.ExamStartButton.Visible, Is.True);
+                    Assert.That(control.ExamRows.Select(row => row.Exam), Is.EqualTo(new[] { Medical }));
+                    Assert.That(control.ExamRows.Single().StartButton.Visible, Is.True);
                     Assert.That(control.ExamScreen.Visible, Is.False);
                     Assert.That(control.LedgerHintLabel.Visible, Is.False);
                     Assert.That(control.PageScroll.Visible, Is.True);

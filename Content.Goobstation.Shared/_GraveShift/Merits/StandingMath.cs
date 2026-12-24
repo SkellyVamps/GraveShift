@@ -385,7 +385,7 @@ public static class StandingMath
     #region Exam
 
     /// <summary>
-    /// How long an account still has to wait after a failed command exam. Zero when it need not wait.
+    /// How long an account still has to wait after a failed exam. Zero when it need not wait.
     /// </summary>
     public static TimeSpan ExamRetryLeft(DateTime? lastFailedUtc, DateTime nowUtc, int retryMinutes)
     {

@@ -1694,3 +1694,47 @@ Judgement calls made during the build and review, for the owner to confirm or ch
 Server settings added: `voice.acoustics` (on; off restores distance only), `voice.min_pressure`, `voice.full_pressure`,
 `voice.default_barrier_penalty`, `voice.default_barrier_muffle`. The voice frame message changed, so client and server
 must be updated together. Not yet heard by ear: the muffling strength, and the server cost with many speakers.
+
+## Department exams (2026-12-24)
+
+Built from `Docs/Designs/department-exams-draft.md`. How to edit an exam: `Docs/editing-exams.md`. Not yet play-tested
+in a running game.
+
+Owner's decisions (2026-12-22 and 2026-12-24, see also `Docs/Designs/voice-and-exam-notes.md`):
+
+- Department heads sit only their own department's exam: Security (Head of Security), Engineering (Chief Engineer),
+  Medical (Chief Medical Officer), Science (Research Director), Cargo (Quartermaster).
+- Captain, Head of Personnel and station AI sit only the command exam. It keeps the id `Default`, so passes stored
+  earlier stay valid as command exam passes.
+- Every other job that needs points (Warden and so on) needs points only.
+- Each exam: 10 questions drawn, 8 right to pass, 30 minutes before another try, a pass is permanent, offered once the
+  account has the points for a job that needs that exam. Not needed where a job is open to everyone for the round.
+- Question review: M8 (internal bleeding) dropped. Se6: a search on green alert without suspicion needs a signed and
+  stamped warrant from the Captain or Head of Personnel. The exams are good as they are.
+- The exams must be easy for the owner to edit later.
+- An exam that cannot be loaded (broken file, or no usable question): its jobs need points only until it is fixed, and
+  the server writes a warning to its log. Nobody is locked out by a typing mistake.
+
+Judgement calls made while building. Say so if any should be different.
+
+| Call | Chosen |
+|---|---|
+| Where the texts live | One file per exam with questions and answers in plain text, no locale keys; the server sends the texts with each attempt |
+| Bad numbers in a file | Questions drawn are held between 1 and the usable count, the pass mark between 1 and the number drawn |
+| Incomplete or repeated questions | Left out of the draw |
+| Editing during an open attempt | The attempt keeps the texts, answer order and pass mark it was drawn with |
+| Reporting mistakes | Question mistakes by the YAML linter (file and line); all mistakes by `MeritExamPrototype.Problems()` and a server log warning |
+| Who is told of a passed exam in a crew record | Captain, Head of Personnel and AI: every passed exam. A department head: the command exam and exams of jobs that need their department's points |
+| Admin command | `merits_exam <player> <pass\|reset> [exam]`; without an exam it is the command exam |
+| Storage | `gs_exam` gains an `exam` column, one row per account and exam. Undoing the migration deletes the department exam rows |
+| Wording and layout | Tab title "Exams"; one block per exam with name, question count, status, Start button and "Needed for: <jobs>" |
+
+Players who passed the command exam earlier must pass their department's exam before they qualify as that department's
+head again.
+
+## Contradicting guidebook rules (2026-12-24)
+
+The owner decided the six rules listed in `Docs/guidebook-corrections.md`: implant warrants from the Captain or Head of
+Security; processing 10 minutes, 5 on blue or higher; brig cut to 10 minutes with the permanent brig possible above 20
+stacked; refusing a legal search is Failure to Comply at any level; scientists' grenades on red as on blue; the Research
+Director's harmful chemicals on red only for Security. No exam answer changed.

@@ -2025,6 +2025,12 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("integer")
                         .HasColumnName("attempts");
 
+                    b.Property<string>("Exam")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("exam");
+
                     b.Property<DateTime?>("LastFailedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("last_failed_at");
@@ -2049,9 +2055,9 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.HasKey("Id")
                         .HasName("PK_gs_exam");
 
-                    b.HasIndex("PlayerUserId")
+                    b.HasIndex("PlayerUserId", "Exam")
                         .IsUnique()
-                        .HasDatabaseName("IX_gs_exam_player_user_id");
+                        .HasDatabaseName("IX_gs_exam_player_user_id_exam");
 
                     b.ToTable("gs_exam", (string)null);
                 });

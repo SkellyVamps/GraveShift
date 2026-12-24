@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using Content.Client.Lobby;
 using Content.Goobstation.Shared._GraveShift.Merits;
 using Content.Shared.Ghost.Components;
@@ -15,7 +16,7 @@ namespace Content.Goobstation.Client._GraveShift.Merits;
 /// <summary>
 /// The service record: the player's own record on one page. Top to bottom the header block (portrait, name,
 /// department and points with this round's net change, job and rounds worked, the next job the points
-/// unlock), the department tiles four to a row, the command exam once it is on offer, and the history,
+/// unlock), the department tiles four to a row, the exams once one is on offer, and the history,
 /// newest first. While an exam attempt is open its questions take the place of the page.
 /// Used by the PDA program, by the window of players without a PDA (the lobby, ghosts, the station AI) and
 /// by the crew ledger for the viewer's own row.
@@ -38,32 +39,32 @@ public sealed class StandingRecordControl : BoxContainer
     public readonly Label HistoryEmptyLabel;
     public readonly BoxContainer HistoryContainer;
 
-    // The command exam: the entry point on the page, and the question screen that replaces the page.
+    // The exams: the entry points on the page, and the question screen that replaces the page.
     public readonly PanelContainer ExamBox;
-    public readonly RichTextLabel ExamIntroLabel;
-    public readonly Label ExamStatusLabel;
-    public readonly Button ExamStartButton;
-    public readonly RichTextLabel ExamNeedLabel;
+    public readonly RichTextLabel ExamGuideLabel;
+    public readonly BoxContainer ExamList;
+    public readonly List<ExamRow> ExamRows = new();
     public readonly RichTextLabel ExamResultLabel;
     public readonly BoxContainer ExamScreen;
+    public readonly Label ExamScreenTitle;
     public readonly RichTextLabel ExamScreenResultLabel;
     public readonly BoxContainer ExamQuestionContainer;
     public readonly Button ExamSubmitButton;
 
     /// <summary>
-    /// The questions of the command exam attempt on screen. Null when none is.
+    /// The questions of the exam attempt on screen. Null when none is.
     /// </summary>
     private List<MeritExamQuestion>? _examQuestions;
+
+    /// <summary>
+    /// The id of the exam whose attempt is on screen.
+    /// </summary>
+    private string _runningExam = string.Empty;
 
     /// <summary>
     /// The answer buttons of each question on screen, in the order shown.
     /// </summary>
     private readonly List<CheckBox[]> _examButtons = new();
-
-    /// <summary>
-    /// The minutes of waiting the exam box last showed, so that it is only rebuilt when they change.
-    /// </summary>
-    private int _examMinutesShown = -1;
 
     /// <summary>
     /// The stand-in body that shows the selected character in the lobby, and the profile it was built from.
@@ -121,22 +122,11 @@ public sealed class StandingRecordControl : BoxContainer
         var exam = new BoxContainer { Orientation = LayoutOrientation.Vertical, HorizontalExpand = true };
         ExamBox.AddChild(exam);
         exam.AddChild(new Label { Text = Loc.GetString("merits-tab-exam"), StyleClasses = { "LabelHeading" } });
-        ExamIntroLabel = new RichTextLabel { HorizontalExpand = true };
-        exam.AddChild(ExamIntroLabel);
-        ExamStatusLabel = new Label { Margin = new Thickness(0, 4, 0, 0), Visible = false };
-        exam.AddChild(ExamStatusLabel);
-        ExamStartButton = new Button
-        {
-            Text = Loc.GetString("merits-exam-start"),
-            HorizontalAlignment = HAlignment.Left,
-            MinWidth = 160,
-            Margin = new Thickness(0, 4, 0, 0),
-            Visible = false,
-        };
-        ExamStartButton.OnPressed += _ => _merits?.StartExam();
-        exam.AddChild(ExamStartButton);
-        ExamNeedLabel = new RichTextLabel { HorizontalExpand = true, Margin = new Thickness(0, 4, 0, 0) };
-        exam.AddChild(ExamNeedLabel);
+        ExamGuideLabel = new RichTextLabel { HorizontalExpand = true };
+        ExamGuideLabel.SetMessage(Loc.GetString("merits-exam-guidebook"));
+        exam.AddChild(ExamGuideLabel);
+        ExamList = new BoxContainer { Orientation = LayoutOrientation.Vertical, HorizontalExpand = true };
+        exam.AddChild(ExamList);
         ExamResultLabel = new RichTextLabel { HorizontalExpand = true, Margin = new Thickness(0, 4, 0, 0), Visible = false };
         exam.AddChild(ExamResultLabel);
 
@@ -156,7 +146,8 @@ public sealed class StandingRecordControl : BoxContainer
             Visible = false,
         };
         AddChild(ExamScreen);
-        ExamScreen.AddChild(new Label { Text = Loc.GetString("merits-tab-exam"), StyleClasses = { "LabelHeading" } });
+        ExamScreenTitle = new Label { StyleClasses = { "LabelHeading" } };
+        ExamScreen.AddChild(ExamScreenTitle);
         var questions = new ScrollContainer { HScrollEnabled = false, HorizontalExpand = true, VerticalExpand = true };
         ExamScreen.AddChild(questions);
         ExamQuestionContainer = new BoxContainer { Orientation = LayoutOrientation.Vertical, HorizontalExpand = true };
@@ -330,21 +321,22 @@ public sealed class StandingRecordControl : BoxContainer
 
     #endregion
 
-    #region Command exam
+    #region Exams
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
 
         // Counts the wait after a failed attempt down without asking the server.
-        if (_merits?.State is { } state && _examMinutesShown > 0 && _merits.ExamRetryMinutes() != _examMinutesShown)
+        if (_merits?.State is { } state
+            && ExamRows.Any(row => row.MinutesShown > 0 && _merits.ExamRetryMinutes(row.Exam) != row.MinutesShown))
             PopulateExam(state);
     }
 
     /// <summary>
-    /// The exam's entry point on the page. It is there once the exam is on offer (the player has the points
-    /// for at least one job that needs it) and stays once it is passed; before that the page says nothing
-    /// about it.
+    /// The exams' entry points on the page, one for each exam that matters to the player: it is on offer
+    /// (they have the points for at least one job that needs it), passed, or waiting after a fail. Before
+    /// there is one the page says nothing about exams.
     /// </summary>
     private void PopulateExam(MeritStateEvent? state)
     {
@@ -356,44 +348,82 @@ public sealed class StandingRecordControl : BoxContainer
         if (state == null || _merits == null)
         {
             ExamBox.Visible = false;
-            _examMinutesShown = -1;
+            ExamRows.Clear();
+            ExamList.RemoveAllChildren();
             return;
         }
 
-        var exam = state.Exam;
+        var exams = state.Exams
+            .Where(exam => exam.Passed || exam.Offered || exam.RetrySeconds > 0)
+            .ToList();
+
+        // The rows are kept while the same exams are listed, so that a button is not replaced under a click.
+        if (!exams.Select(exam => exam.Exam).SequenceEqual(ExamRows.Select(row => row.Exam)))
+        {
+            ExamRows.Clear();
+            ExamList.RemoveAllChildren();
+
+            foreach (var exam in exams)
+            {
+                var row = new ExamRow(exam.Exam);
+                row.StartButton.OnPressed += _ => _merits?.StartExam(row.Exam);
+                ExamRows.Add(row);
+                ExamList.AddChild(row);
+            }
+        }
+
+        for (var i = 0; i < exams.Count; i++)
+        {
+            SetExamRow(ExamRows[i], exams[i], _merits);
+        }
+
+        ExamGuideLabel.Visible = exams.Any(exam => !exam.Passed);
 
         // The answer to the last attempt stays readable although the points may be gone since.
-        ExamBox.Visible = exam.Passed || exam.Offered || ExamResultLabel.Visible;
+        ExamBox.Visible = exams.Count > 0 || ExamResultLabel.Visible;
+    }
 
-        ExamIntroLabel.Visible = !exam.Passed;
-        ExamIntroLabel.SetMessage(Loc.GetString("merits-exam-intro",
+    private static void SetExamRow(ExamRow row, MeritExamData exam, MeritClientSystem merits)
+    {
+        var name = merits.ExamName(exam.Exam);
+        row.NameLabel.Text = name;
+
+        row.IntroLabel.Visible = !exam.Passed && exam.Questions > 0;
+        row.IntroLabel.SetMessage(Loc.GetString("merits-exam-intro",
             ("questions", exam.Questions),
             ("pass", exam.PassMark)));
 
-        var minutes = exam.Passed ? 0 : _merits.ExamRetryMinutes();
-        _examMinutesShown = minutes;
+        var minutes = exam.Passed ? 0 : merits.ExamRetryMinutes(exam.Exam);
+        row.MinutesShown = minutes;
 
         if (exam.Passed)
-            ExamStatusLabel.Text = Loc.GetString("merits-exam-status-passed");
+            row.StatusLabel.Text = Loc.GetString("merits-exam-status-passed");
         else if (minutes > 0)
-            ExamStatusLabel.Text = Loc.GetString("merits-exam-status-wait", ("minutes", minutes));
+            row.StatusLabel.Text = Loc.GetString("merits-exam-status-wait", ("minutes", minutes));
         else if (!exam.Offered)
-            ExamStatusLabel.Text = Loc.GetString("merits-exam-status-points");
+            row.StatusLabel.Text = Loc.GetString("merits-exam-status-points");
+        else if (exam.Questions <= 0)
+            row.StatusLabel.Text = Loc.GetString("merits-exam-fail-empty", ("exam", name));
+        else
+            row.StatusLabel.Text = Loc.GetString("merits-exam-status-ready");
 
-        ExamStatusLabel.Visible = exam.Passed || minutes > 0 || !exam.Offered;
-        ExamStartButton.Visible = !exam.Passed && exam.Offered && minutes <= 0 && exam.Questions > 0;
+        row.StartButton.Visible = !exam.Passed && exam.Offered && minutes <= 0 && exam.Questions > 0;
 
-        ExamNeedLabel.Visible = !exam.Passed;
-        ExamNeedLabel.SetMessage(Loc.GetString(exam.Required ? "merits-exam-status-need" : "merits-exam-status-optional"));
+        row.NeedLabel.Visible = !exam.Passed;
+        row.NeedLabel.SetMessage(exam.Required
+            ? Loc.GetString("merits-exam-status-need", ("jobs", string.Join(", ", merits.ExamJobs(exam.Exam))))
+            : Loc.GetString("merits-exam-status-optional"));
     }
 
-    private void OnExamQuestions(List<MeritExamQuestion> questions)
+    private void OnExamQuestions(string exam, List<MeritExamQuestion> questions)
     {
         _examQuestions = questions;
+        _runningExam = exam;
         _examButtons.Clear();
         ExamQuestionContainer.RemoveAllChildren();
         ExamResultLabel.Visible = false;
         ExamScreenResultLabel.Visible = false;
+        ExamScreenTitle.Text = _merits?.ExamName(exam) ?? exam;
 
         for (var i = 0; i < questions.Count; i++)
         {
@@ -406,15 +436,16 @@ public sealed class StandingRecordControl : BoxContainer
                 Margin = new Thickness(0, 0, 0, 10),
             };
 
+            // The texts are plain: SetMessage(string) shows markup characters as they are written.
             var title = new RichTextLabel { HorizontalExpand = true };
-            title.SetMessage($"{i + 1}. {Loc.GetString($"merits-exam-q-{question.Id}")}");
+            title.SetMessage($"{i + 1}. {question.Question}");
             box.AddChild(title);
 
             // One answer per question; a pressed answer can be taken back.
             var group = new ButtonGroup();
-            var buttons = new CheckBox[question.Order.Length];
+            var buttons = new CheckBox[question.Answers.Length];
 
-            for (var position = 0; position < question.Order.Length; position++)
+            for (var position = 0; position < question.Answers.Length; position++)
             {
                 var row = new BoxContainer
                 {
@@ -430,7 +461,7 @@ public sealed class StandingRecordControl : BoxContainer
 
                 // The answer is a wrapping label beside the button: a button's own text would not wrap.
                 var answer = new RichTextLabel { HorizontalExpand = true };
-                answer.SetMessage(Loc.GetString($"merits-exam-q-{question.Id}-a{question.Order[position]}"));
+                answer.SetMessage(question.Answers[position]);
                 row.AddChild(answer);
 
                 box.AddChild(row);
@@ -473,13 +504,17 @@ public sealed class StandingRecordControl : BoxContainer
             return;
 
         ExamSubmitButton.Disabled = true;
-        _merits.SubmitExam(chosen);
+        _merits.SubmitExam(_runningExam, chosen);
     }
 
     private void OnExamResult(MeritExamResultEvent result)
     {
         ExamResultLabel.Visible = true;
         ExamResultLabel.SetMessage(result.Message);
+
+        // The answer to another exam than the one on screen leaves that one as it is.
+        if (_examQuestions != null && result.Exam != _runningExam)
+            return;
 
         // A refused hand-in leaves the attempt on screen, and says why there; a refused start has none to leave.
         if (!result.Finished && _examQuestions != null)
@@ -499,4 +534,47 @@ public sealed class StandingRecordControl : BoxContainer
     }
 
     #endregion
+
+    /// <summary>
+    /// One exam on the page: its name, what it asks, where the player stands and the button to sit it.
+    /// </summary>
+    public sealed class ExamRow : BoxContainer
+    {
+        public readonly string Exam;
+        public readonly Label NameLabel;
+        public readonly RichTextLabel IntroLabel;
+        public readonly Label StatusLabel;
+        public readonly Button StartButton;
+        public readonly RichTextLabel NeedLabel;
+
+        /// <summary>
+        /// The minutes of waiting the row last showed, so that it is only rewritten when they change.
+        /// </summary>
+        public int MinutesShown;
+
+        public ExamRow(string exam)
+        {
+            Exam = exam;
+            Orientation = LayoutOrientation.Vertical;
+            HorizontalExpand = true;
+            Margin = new Thickness(0, 8, 0, 0);
+
+            NameLabel = new Label { StyleClasses = { "LabelKeyText" } };
+            AddChild(NameLabel);
+            IntroLabel = new RichTextLabel { HorizontalExpand = true };
+            AddChild(IntroLabel);
+            StatusLabel = new Label { Margin = new Thickness(0, 4, 0, 0) };
+            AddChild(StatusLabel);
+            StartButton = new Button
+            {
+                Text = Loc.GetString("merits-exam-start"),
+                HorizontalAlignment = HAlignment.Left,
+                MinWidth = 160,
+                Margin = new Thickness(0, 4, 0, 0),
+            };
+            AddChild(StartButton);
+            NeedLabel = new RichTextLabel { HorizontalExpand = true, Margin = new Thickness(0, 4, 0, 0) };
+            AddChild(NeedLabel);
+        }
+    }
 }

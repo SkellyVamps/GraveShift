@@ -1,7 +1,9 @@
 # Department exams: draft questions for the owner's review
 
-**Not live.** Nothing in the game uses these yet. Each department head will sit only their own department's exam
-(answers in `voice-and-exam-notes.md`): 10 questions drawn from the pool, 8 to pass, 30 minutes before another try.
+**Now in the game.** This is the review copy; the live questions are in
+`Resources/Prototypes/_GraveShift/Merits/Exams/`, so edit them there (see `Docs/editing-exams.md`). Each department head
+sits only their own department's exam (answers in `voice-and-exam-notes.md`): 10 questions drawn from the pool, 8 to
+pass, 30 minutes before another try.
 
 How to review: write next to a question to change or drop it, or just say the numbers (for example "drop S4, reword
 M12"). The **bold** answer is the right one; the game shuffles the order. Every question was written from the file named

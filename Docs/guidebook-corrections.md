@@ -50,16 +50,16 @@ the Captain or Head of Personnel. Texts below are summaries, not quotes.
 | `ScientistSOP.xml` | Green 1 names Toxin bombs with an exception box; Blue 4 about Toxin bombs. | Toxin bomb text and Blue 4 (the last rule) removed. |
 | `RoboticistSOP.xml` | Green 1-4 and Blue 1-2, including two combat mech rules. | Mech rules and their boxes removed; Green 1-3; Blue 1 carries over 1, 2 and 3. |
 
-## Rules that contradict each other (not changed, for the owner)
+## Rules that contradicted each other (decided by the owner, 2026-12-24)
 
-- **Who signs an implant search warrant:** the Searches page says the Captain or Head of Security; ordinary searches now
-  need the Captain or Head of Personnel.
-- **Processing time limit:** Punishments says 10 minutes, the Detective page 5 on blue alert.
-- **Brig time:** Space Law shortens anything above 10 minutes to 10, yet allows the permanent brig above 20.
-- **Refusing a search:** the Searches page counts it as resisting arrest only on blue or higher; Space Law at any level.
-- **Grenades made by scientists on red alert:** the green rule bans taking them out, the blue rule allows it, red carries
-  over both.
-- **Research Director on red alert:** the list of carried-over rules leaves out green rule 3.
+- **Implant search warrant:** the Captain or Head of Security signs it. Ordinary searches need the Captain or Head of
+  Personnel. The Searches page now says the two differ.
+- **Processing time without evidence:** 10 minutes, and 5 on blue alert or higher (Punishments and Detective pages).
+- **Permanent brig:** sentences are cut to 10 minutes, but charges that add up to more than 20 minutes before that cut may
+  mean the permanent brig (all three Space Law pages).
+- **Refusing a legal search:** Failure to Comply at any alert level (Searches page; Space Law already said so).
+- **Grenades made by scientists on red alert:** allowed outside Science with a reason, as on blue.
+- **Research Director on red alert:** harmful chemicals stay in Science, except when they are for Security.
 
 ## Also removed
 

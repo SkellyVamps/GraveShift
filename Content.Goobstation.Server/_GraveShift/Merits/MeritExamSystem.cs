@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using System.Threading.Tasks;
 using Content.Goobstation.Shared._GraveShift.Merits;
 using Content.Server.Administration.Logs;
@@ -10,21 +11,22 @@ using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Goobstation.Server._GraveShift.Merits;
 
 /// <summary>
-/// The command exam: draws the questions of an attempt, marks a hand-in and stores the result on the
-/// account's exam record. A pass is part of qualifying for the command jobs and the station AI; one pass
-/// covers them all and is never retaken.
+/// The exams: draws the questions of an attempt, marks a hand-in and stores the result on the account's
+/// record of that exam. A job may ask for a passed exam as part of qualifying; one pass covers every job that
+/// names the exam and is never retaken. Attempts, passes and the wait after a fail are kept per exam.
 /// </summary>
 /// <remarks>
-/// It is offered once the account has the standing points for at least one job that needs it. It works at
-/// any run level and needs no mind, so it can be sat in the lobby. The client gets the answers in a
-/// shuffled order and sends back positions; marking happens here. The exam is an open-book reading check, not
-/// a secret: the answer texts and their order ship in the locale files, so a modified client could work out
-/// the right positions.
+/// An exam is offered once the account has the standing points for at least one job that needs it. It works
+/// at any run level and needs no mind, so it can be sat in the lobby. The client gets the answers in a
+/// shuffled order and sends back positions; marking happens here. The exams are an open-book reading check,
+/// not a secret: every answer ships with the prototypes, so a modified client could work out the right
+/// positions.
 /// </remarks>
 public sealed partial class MeritExamSystem : EntitySystem
 {
@@ -41,17 +43,20 @@ public sealed partial class MeritExamSystem : EntitySystem
     public const string AdminNote = "admin";
 
     /// <summary>
-    /// The open attempt of each account. Kept across round restarts on purpose: an attempt begun in the
-    /// lobby survives the round starting. An entry leaves when it is handed in.
+    /// The open attempt of each account at each exam. Kept across round restarts on purpose: an attempt begun
+    /// in the lobby survives the round starting. An entry leaves when it is handed in. It holds everything
+    /// needed to show and mark it, so changing the exam file does not break it.
     /// </summary>
-    private readonly Dictionary<NetUserId, List<MeritExamQuestion>> _attempts = new();
+    private readonly Dictionary<(NetUserId User, string Exam), Attempt> _attempts = new();
 
     /// <summary>
-    /// The accounts whose hand-in is on its way to the database. The result only reaches the cached record
-    /// when the write returns, which is a later tick, so until then the retry wait cannot be read from it:
-    /// no new attempt is given out meanwhile.
+    /// The hand-ins that are on their way to the database. The result only reaches the cached record when the
+    /// write returns, which is a later tick, so until then the retry wait cannot be read from it: no new
+    /// attempt at that exam is given out meanwhile.
     /// </summary>
-    private readonly HashSet<NetUserId> _storing = new();
+    private readonly HashSet<(NetUserId User, string Exam)> _storing = new();
+
+    private sealed record Attempt(List<MeritExamQuestion> Questions, int PassMark);
 
     public override void Initialize()
     {
@@ -59,21 +64,51 @@ public sealed partial class MeritExamSystem : EntitySystem
 
         SubscribeNetworkEvent<MeritExamStartRequestEvent>(OnStartRequest);
         SubscribeNetworkEvent<MeritExamSubmitEvent>(OnSubmit);
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
+
+        ReportProblems();
+    }
+
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs ev)
+    {
+        if (!ev.WasModified<MeritExamPrototype>() && !ev.WasModified<MeritRulesPrototype>())
+            return;
+
+        ReportProblems();
+        _merits.SendStateToAll();
+    }
+
+    /// <summary>
+    /// Says in the server log what is wrong in the exam files.
+    /// </summary>
+    private void ReportProblems()
+    {
+        foreach (var exam in ProtoMan.EnumeratePrototypes<MeritExamPrototype>())
+        {
+            foreach (var problem in exam.Problems())
+            {
+                Log.Warning(problem);
+            }
+        }
     }
 
     private void OnStartRequest(MeritExamStartRequestEvent ev, EntitySessionEventArgs args)
     {
         var session = args.SenderSession;
+        var exam = ev.Exam ?? string.Empty;
 
-        if (TryStart(session.UserId, out var questions, out var message))
-            RaiseNetworkEvent(new MeritExamQuestionsEvent(questions), session);
+        if (TryStart(session.UserId, exam, out var questions, out var message))
+            RaiseNetworkEvent(new MeritExamQuestionsEvent(exam, questions), session);
         else
-            RaiseNetworkEvent(Refusal(message), session);
+            RaiseNetworkEvent(Refusal(exam, message), session);
     }
 
     private void OnSubmit(MeritExamSubmitEvent ev, EntitySessionEventArgs args)
     {
-        TrySubmit(args.SenderSession.UserId, ev.Chosen ?? Array.Empty<byte>(), out var result);
+        TrySubmit(args.SenderSession.UserId,
+            ev.Exam ?? string.Empty,
+            ev.Chosen ?? Array.Empty<byte>(),
+            out var result);
         _ = SendResult(args.SenderSession.UserId, result);
     }
 
@@ -88,80 +123,99 @@ public sealed partial class MeritExamSystem : EntitySystem
         }
         catch (Exception e)
         {
-            Log.Error($"Could not finish the command exam of {user}: {e}");
+            Log.Error($"Could not finish an exam of {user}: {e}");
         }
     }
 
-    private static MeritExamResultEvent Refusal(string message)
+    private static MeritExamResultEvent Refusal(string exam, string message)
     {
-        return new MeritExamResultEvent(false, false, 0, 0, message);
+        return new MeritExamResultEvent(exam, false, false, 0, 0, message);
+    }
+
+    /// <summary>
+    /// The name of an exam, or its id when there is no such exam.
+    /// </summary>
+    public string ExamName(string exam)
+    {
+        return ProtoMan.TryIndex<MeritExamPrototype>(exam, out var proto) ? proto.DisplayName : exam;
     }
 
     private TimeSpan RetryWait => TimeSpan.FromMinutes(Math.Max(_cfg.GetCVar(MeritCVars.ExamRetryMinutes), 0));
 
     /// <summary>
-    /// How long a user still has to wait after a failed attempt. Zero when they need not wait.
+    /// How long a user still has to wait after a failed attempt at an exam. Zero when they need not wait.
     /// </summary>
-    private TimeSpan WaitLeft(NetUserId user)
+    private TimeSpan WaitLeft(NetUserId user, string exam)
     {
         var wait = RetryWait;
-        if (wait <= TimeSpan.Zero || _manager.LastExamFail(user) is not { } failed)
+        if (wait <= TimeSpan.Zero || _manager.LastExamFail(user, exam) is not { } failed)
             return TimeSpan.Zero;
 
         return StandingMath.ExamRetryLeft(failed, DateTime.UtcNow, (int) wait.TotalMinutes);
+    }
+
+    private string WaitMessage(TimeSpan left)
+    {
+        return Loc.GetString("merits-exam-fail-wait", ("minutes", (int) Math.Ceiling(left.TotalMinutes)));
     }
 
     /// <summary>
     /// Starts an attempt, or returns the open one: a player cannot draw again for easier questions.
     /// </summary>
     /// <returns>False when there is no attempt to show; the message says why.</returns>
-    public bool TryStart(NetUserId user, out List<MeritExamQuestion> questions, out string message)
+    public bool TryStart(NetUserId user, string exam, out List<MeritExamQuestion> questions, out string message)
     {
         questions = new List<MeritExamQuestion>();
         message = string.Empty;
 
-        if (!_cfg.GetCVar(MeritCVars.Enabled) || !ProtoMan.TryIndex(MeritMath.Exam, out var exam))
+        if (!_cfg.GetCVar(MeritCVars.Enabled) || !ProtoMan.TryIndex<MeritExamPrototype>(exam, out var proto))
         {
             message = Loc.GetString("merits-issue-fail-disabled");
             return false;
         }
 
-        if (!_manager.IsLoaded(user) || _storing.Contains(user))
+        if (!_manager.IsLoaded(user) || _storing.Contains((user, exam)))
         {
             message = Loc.GetString("merits-exam-fail-loading");
             return false;
         }
 
-        if (_manager.HasPassedExam(user))
+        if (_manager.HasPassedExam(user, exam))
         {
             message = Loc.GetString("merits-exam-fail-passed");
             return false;
         }
 
-        var left = WaitLeft(user);
+        var left = WaitLeft(user, exam);
         if (left > TimeSpan.Zero)
         {
-            message = Loc.GetString("merits-exam-fail-wait", ("minutes", (int) Math.Ceiling(left.TotalMinutes)));
+            message = WaitMessage(left);
             return false;
         }
 
-        // Offered only to an account that has the points for at least one job that needs the exam. An
-        // attempt that is open already may be finished.
-        if (!_attempts.ContainsKey(user) && !IsOffered(user))
+        // An attempt that is open already may be finished, whatever has become of the points since.
+        if (_attempts.TryGetValue((user, exam), out var open))
         {
-            message = Loc.GetString("merits-exam-fail-points");
-            return false;
-        }
-
-        if (_attempts.TryGetValue(user, out var open))
-        {
-            questions = open;
+            questions = open.Questions;
             return true;
         }
 
-        // A partial shuffle: the first few of a shuffled copy are distinct by construction.
-        var pool = new List<string>(exam.Questions);
-        var count = Math.Min(exam.QuestionsPerAttempt, pool.Count);
+        // Offered only to an account that has the points for at least one job that needs the exam.
+        if (!IsOffered(user, exam))
+        {
+            message = Loc.GetString("merits-exam-fail-points", ("exam", proto.DisplayName));
+            return false;
+        }
+
+        // A partial shuffle: the first few of a shuffled list are distinct by construction.
+        var pool = proto.Usable();
+        var count = proto.Drawn;
+        if (count == 0)
+        {
+            message = Loc.GetString("merits-exam-fail-empty", ("exam", proto.DisplayName));
+            return false;
+        }
+
         for (var i = 0; i < count; i++)
         {
             var pick = _random.Next(i, pool.Count);
@@ -179,74 +233,80 @@ public sealed partial class MeritExamSystem : EntitySystem
                 (order[answer], order[swap]) = (order[swap], order[answer]);
             }
 
-            questions.Add(new MeritExamQuestion(pool[i], order));
+            var entry = pool[i];
+            var texts = new string[order.Length];
+            for (var position = 0; position < order.Length; position++)
+            {
+                texts[position] = order[position] == 1 ? entry.Right : entry.Wrong[order[position] - 2];
+            }
+
+            questions.Add(new MeritExamQuestion(entry.Id, order, entry.Question, texts));
         }
 
-        _attempts[user] = questions;
+        _attempts[(user, exam)] = new Attempt(questions, proto.Needed(count));
         return true;
     }
 
     /// <summary>
-    /// Hands in the open attempt. <paramref name="chosen"/> holds, per question, the position (0 to 3) of
-    /// the answer picked.
+    /// Hands in the open attempt at an exam. <paramref name="chosen"/> holds, per question, the position (0 to
+    /// 3) of the answer picked.
     /// </summary>
     /// <returns>
     /// False when the hand-in was refused; the attempt then stays open and the result says why. True when the
     /// attempt ended; the result is there once it has been stored.
     /// </returns>
-    public bool TrySubmit(NetUserId user, IReadOnlyList<byte> chosen, out Task<MeritExamResultEvent> result)
+    public bool TrySubmit(NetUserId user, string exam, IReadOnlyList<byte> chosen, out Task<MeritExamResultEvent> result)
     {
         // An attempt opened before the feature was switched off stays open, and is not marked.
         if (!_cfg.GetCVar(MeritCVars.Enabled))
         {
-            result = Task.FromResult(Refusal(Loc.GetString("merits-issue-fail-disabled")));
+            result = Task.FromResult(Refusal(exam, Loc.GetString("merits-issue-fail-disabled")));
             return false;
         }
 
-        if (_storing.Contains(user))
+        if (_storing.Contains((user, exam)))
         {
-            result = Task.FromResult(Refusal(Loc.GetString("merits-exam-fail-loading")));
+            result = Task.FromResult(Refusal(exam, Loc.GetString("merits-exam-fail-loading")));
             return false;
         }
 
         // Neither should be possible with an open attempt; checked again so that no path around TryStart
         // can hand in twice.
-        if (_manager.HasPassedExam(user))
+        if (_manager.HasPassedExam(user, exam))
         {
-            _attempts.Remove(user);
-            result = Task.FromResult(Refusal(Loc.GetString("merits-exam-fail-passed")));
+            _attempts.Remove((user, exam));
+            result = Task.FromResult(Refusal(exam, Loc.GetString("merits-exam-fail-passed")));
             return false;
         }
 
-        var left = WaitLeft(user);
+        var left = WaitLeft(user, exam);
         if (left > TimeSpan.Zero)
         {
-            result = Task.FromResult(Refusal(
-                Loc.GetString("merits-exam-fail-wait", ("minutes", (int) Math.Ceiling(left.TotalMinutes)))));
+            result = Task.FromResult(Refusal(exam, WaitMessage(left)));
             return false;
         }
 
-        if (!_attempts.TryGetValue(user, out var questions) || !IsComplete(questions, chosen))
+        if (!_attempts.TryGetValue((user, exam), out var attempt) || !IsComplete(attempt.Questions, chosen))
         {
-            result = Task.FromResult(Refusal(Loc.GetString("merits-exam-fail-incomplete")));
+            result = Task.FromResult(Refusal(exam, Loc.GetString("merits-exam-fail-incomplete")));
             return false;
         }
 
-        _attempts.Remove(user);
-        _storing.Add(user);
+        _attempts.Remove((user, exam));
+        _storing.Add((user, exam));
 
+        var questions = attempt.Questions;
         var score = 0;
         for (var i = 0; i < questions.Count; i++)
         {
-            // The first answer of every question is the right one.
+            // Answer number 1 of every question is the right one.
             if (questions[i].Order[chosen[i]] == 1)
                 score++;
         }
 
-        var passMark = ProtoMan.TryIndex(MeritMath.Exam, out var exam) ? exam.PassMark : questions.Count;
-        var passed = score >= passMark;
+        var passed = score >= attempt.PassMark;
 
-        result = Finish(user, passed, score, questions.Count);
+        result = Finish(user, exam, passed, score, questions.Count);
         return true;
     }
 
@@ -264,46 +324,52 @@ public sealed partial class MeritExamSystem : EntitySystem
         return true;
     }
 
-    private async Task<MeritExamResultEvent> Finish(NetUserId user, bool passed, int score, int total)
+    private async Task<MeritExamResultEvent> Finish(NetUserId user, string exam, bool passed, int score, int total)
     {
         StandingExam? stored;
         try
         {
-            stored = await _manager.RecordExam(user, passed, $"{score}/{total}");
+            stored = await _manager.RecordExam(user, exam, passed, $"{score}/{total}");
         }
         finally
         {
             // From here on the cached record says whether the account has passed or must wait.
-            _storing.Remove(user);
+            _storing.Remove((user, exam));
         }
 
         if (stored == null)
         {
             // Not stored (the account has no player row). The attempt is gone, and nothing counts.
-            return new MeritExamResultEvent(true, false, score, total, Loc.GetString("merits-exam-fail-storage"));
+            return new MeritExamResultEvent(exam, true, false, score, total, Loc.GetString("merits-exam-fail-storage"));
         }
+
+        var name = ExamName(exam);
 
         _adminLog.Add(LogType.GraveShiftMerits,
             LogImpact.Low,
-            $"{PlayerName(user)} {(passed ? "passed" : "failed")} the command exam, {score}/{total} (attempt {stored.Attempts})");
+            $"{PlayerName(user)} {(passed ? "passed" : "failed")} the {name} ({exam}), {score}/{total} (attempt {stored.Attempts})");
 
         string message;
         if (passed)
         {
-            message = Loc.GetString("merits-exam-passed", ("score", score), ("total", total));
+            message = Loc.GetString("merits-exam-passed", ("exam", name), ("score", score), ("total", total));
         }
         else
         {
             var minutes = (int) Math.Ceiling(RetryWait.TotalMinutes);
             message = minutes > 0
-                ? Loc.GetString("merits-exam-failed", ("score", score), ("total", total), ("minutes", minutes))
-                : Loc.GetString("merits-exam-failed-now", ("score", score), ("total", total));
+                ? Loc.GetString("merits-exam-failed",
+                    ("exam", name),
+                    ("score", score),
+                    ("total", total),
+                    ("minutes", minutes))
+                : Loc.GetString("merits-exam-failed-now", ("exam", name), ("score", score), ("total", total));
         }
 
         if (_player.TryGetSessionById(user, out var session))
             _merits.SendState(session);
 
-        return new MeritExamResultEvent(true, passed, score, total, message);
+        return new MeritExamResultEvent(exam, true, passed, score, total, message);
     }
 
     private string PlayerName(NetUserId user)
@@ -312,80 +378,97 @@ public sealed partial class MeritExamSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether the exam is offered to a connected account: it has the standing points for at least one job
-    /// that needs the exam.
+    /// Whether an exam is offered to a connected account: it has the standing points for at least one job
+    /// that needs this exam.
     /// </summary>
-    public bool IsOffered(NetUserId user)
+    public bool IsOffered(NetUserId user, string exam)
     {
         return ProtoMan.TryIndex(MeritMath.Rules, out var rules)
                && _manager.IsLoaded(user)
-               && MeritMath.ExamOffered(rules, _manager.GetStanding(user));
+               && MeritMath.ExamOffered(rules, exam, _manager.GetStanding(user));
     }
 
     /// <summary>
-    /// The exam part of a player's record.
+    /// The exam part of a player's record: every exam a job asks for, then any other the player has passed.
     /// </summary>
-    public MeritExamData GetExamData(NetUserId user)
+    public List<MeritExamData> GetExamData(NetUserId user)
     {
-        var passed = _manager.HasPassedExam(user);
-        var retry = passed ? 0 : (int) Math.Ceiling(WaitLeft(user).TotalSeconds);
+        var ids = new List<string>();
 
-        ProtoMan.TryIndex(MeritMath.Exam, out var exam);
+        if (ProtoMan.TryIndex(MeritMath.Rules, out var rules))
+            ids.AddRange(MeritMath.Exams(rules).Select(exam => exam.Id));
 
-        return new MeritExamData(
-            _cfg.GetCVar(MeritCVars.ExamRequired),
-            passed,
-            passed || HasOpenAttempt(user) || IsOffered(user),
-            retry,
-            exam == null ? 0 : Math.Min(exam.QuestionsPerAttempt, exam.Questions.Count),
-            exam?.PassMark ?? 0);
+        ids.AddRange(_manager.GetPassedExams(user).Where(exam => !ids.Contains(exam)).ToList());
+
+        var data = new List<MeritExamData>();
+
+        foreach (var id in ids)
+        {
+            if (!ProtoMan.TryIndex<MeritExamPrototype>(id, out var proto))
+                continue;
+
+            var passed = _manager.HasPassedExam(user, id);
+            var retry = passed ? 0 : (int) Math.Ceiling(WaitLeft(user, id).TotalSeconds);
+            var questions = proto.Drawn;
+
+            data.Add(new MeritExamData(
+                id,
+                _cfg.GetCVar(MeritCVars.ExamRequired) && questions > 0,
+                passed,
+                passed || HasOpenAttempt(user, id) || IsOffered(user, id),
+                retry,
+                questions,
+                proto.Needed(questions)));
+        }
+
+        return data;
     }
 
     /// <summary>
-    /// Whether an account has an attempt that was started and not yet handed in.
+    /// Whether an account has an attempt at an exam that was started and not yet handed in.
     /// </summary>
-    public bool HasOpenAttempt(NetUserId user)
+    public bool HasOpenAttempt(NetUserId user, string exam)
     {
-        return _attempts.ContainsKey(user);
+        return _attempts.ContainsKey((user, exam));
     }
 
     #region Administration
 
     /// <summary>
-    /// Marks the exam as passed for an account, connected or not, whatever its points. Nothing is written
-    /// when it has already passed.
+    /// Marks an exam as passed for an account, connected or not, whatever its points. Nothing is written when
+    /// it has already passed.
     /// </summary>
     /// <returns>False when the pass could not be stored (the account has no player row).</returns>
-    public async Task<bool> AdminPass(NetUserId user, string adminName)
+    public async Task<bool> AdminPass(NetUserId user, string exam, string adminName)
     {
-        if (await _manager.GetExamOffline(user) is { Passed: true })
+        if (await _manager.GetExamOffline(user, exam) is { Passed: true })
             return true;
 
-        if (await _manager.RecordExam(user, true, AdminNote) == null)
+        if (await _manager.RecordExam(user, exam, true, AdminNote) == null)
             return false;
 
-        _attempts.Remove(user);
+        _attempts.Remove((user, exam));
 
         _adminLog.Add(LogType.GraveShiftMerits,
             LogImpact.Medium,
-            $"{adminName} marked the command exam as passed for {PlayerName(user)}");
+            $"{adminName} marked the {ExamName(exam)} ({exam}) as passed for {PlayerName(user)}");
 
         AfterAdminChange(user);
         return true;
     }
 
     /// <summary>
-    /// Removes the exam record of an account, a pass and the fails alike, so that it may sit the exam again
-    /// at once.
+    /// Removes the record of one exam of an account, a pass and the fails alike, so that it may sit that exam
+    /// again at once.
     /// </summary>
-    /// <returns>False when the account had no exam record.</returns>
-    public async Task<bool> AdminReset(NetUserId user, string adminName = "An administrator")
+    /// <returns>False when the account had no record of the exam.</returns>
+    public async Task<bool> AdminReset(NetUserId user, string exam, string adminName = "An administrator")
     {
-        var removed = await _manager.ResetExam(user);
+        var removed = await _manager.ResetExam(user, exam);
 
         _adminLog.Add(LogType.GraveShiftMerits,
             LogImpact.Medium,
-            $"{adminName} cleared the command exam record of {PlayerName(user)}{(removed ? string.Empty : " (there was none)")}");
+            $"{adminName} cleared the {ExamName(exam)} ({exam}) record of {PlayerName(user)}{(removed ? string.Empty : " (there was none)")}");
 
         AfterAdminChange(user);
         return removed;

@@ -95,7 +95,7 @@ public sealed partial class MeritSystem
 
         IReadOnlyList<StandingChange> rows;
         Dictionary<string, int> counters;
-        bool examPassed;
+        List<string> passedExams;
         var roundsWorked = 0;
         var targetJob = CurrentJob(targetMind)?.Id ?? string.Empty;
 
@@ -104,7 +104,7 @@ public sealed partial class MeritSystem
             // Connected: in memory.
             rows = loaded;
             counters = _manager.GetStanding(targetAccount);
-            examPassed = _manager.HasPassedExam(targetAccount);
+            passedExams = _manager.GetPassedExams(targetAccount);
             roundsWorked = _manager.GetJobRounds(targetAccount, targetJob);
         }
         else
@@ -117,7 +117,11 @@ public sealed partial class MeritSystem
             {
                 rows = await _manager.GetEntriesOffline(targetAccount);
                 counters = await _manager.GetStandingOffline(targetAccount);
-                examPassed = await _manager.GetExamOffline(targetAccount) is { Passed: true };
+                passedExams = (await _manager.GetExamsOffline(targetAccount))
+                    .Where(record => record.Passed)
+                    .Select(record => record.Exam)
+                    .Order()
+                    .ToList();
                 roundsWorked = (await _manager.GetJobRoundsOffline(targetAccount)).GetValueOrDefault(targetJob);
             }
             catch (Exception e)
@@ -167,7 +171,7 @@ public sealed partial class MeritSystem
             MovedFromOf(targetMind),
             full,
             standing,
-            examPassed,
+            ViewableExams(passedExams, full, rank.Department?.Id),
             ViewableRows(rows, visible, row => MayOverturn(rank, viewer, row) ? GetHandle(row.Id) : 0),
             changeable.Select(department => department.Id).ToList(),
             left.Plus,
@@ -180,6 +184,24 @@ public sealed partial class MeritSystem
             _viewsThisRound[viewer] = _viewsThisRound.GetValueOrDefault(viewer) + 1;
 
         return answer;
+    }
+
+    /// <summary>
+    /// Which passed exams a rank holder is told of. Who sees every department sees every exam; a department
+    /// head sees the command exam and the exams of jobs that need points of their own department.
+    /// </summary>
+    private List<string> ViewableExams(List<string> passed, bool full, string? department)
+    {
+        if (full)
+            return passed;
+
+        var rules = ProtoMan.Index(MeritMath.Rules);
+
+        return passed
+            .Where(exam => exam == MeritMath.ExamId
+                           || department != null
+                           && rules.Gates.Any(gate => gate.Exam?.Id == exam && gate.Points.ContainsKey(department)))
+            .ToList();
     }
 
     /// <summary>

@@ -1930,6 +1930,12 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("attempts");
 
+                    b.Property<string>("Exam")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("exam");
+
                     b.Property<DateTime?>("LastFailedAt")
                         .HasColumnType("TEXT")
                         .HasColumnName("last_failed_at");
@@ -1954,9 +1960,9 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.HasKey("Id")
                         .HasName("PK_gs_exam");
 
-                    b.HasIndex("PlayerUserId")
+                    b.HasIndex("PlayerUserId", "Exam")
                         .IsUnique()
-                        .HasDatabaseName("IX_gs_exam_player_user_id");
+                        .HasDatabaseName("IX_gs_exam_player_user_id_exam");
 
                     b.ToTable("gs_exam", (string)null);
                 });

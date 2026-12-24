@@ -28,31 +28,32 @@
   # jobs of the synthetics are never given this way.
   assignable: [ Cargo, Engineering, Medical, Science, Security, Service ]
   # Jobs that need standing points: every listed counter must be at or above its number.
-  # "exam: true" also asks for the command exam (the seven command jobs and the station AI).
+  # "exam: <id>" also asks for a passed exam: Default (the command exam), Security, Engineering, Medical,
+  # Science or Cargo. The exams are the files in the Exams folder beside this one.
   gates:
   - job: Captain
-    exam: true
+    exam: Default
     points: { Command: 200, Security: 100, Medical: 30, Science: 30, Engineering: 30, Cargo: 30 }
   - job: HeadOfPersonnel
-    exam: true
+    exam: Default
     points: { Command: 150, Security: 30, Medical: 30, Science: 30, Engineering: 30, Cargo: 30 }
   - job: HeadOfSecurity
-    exam: true
+    exam: Security
     points: { Security: 200 }
   - job: ChiefMedicalOfficer
-    exam: true
+    exam: Medical
     points: { Medical: 200 }
   - job: ResearchDirector
-    exam: true
+    exam: Science
     points: { Science: 200 }
   - job: ChiefEngineer
-    exam: true
+    exam: Engineering
     points: { Engineering: 200 }
   - job: Quartermaster
-    exam: true
+    exam: Cargo
     points: { Cargo: 100 }
   - job: StationAi
-    exam: true
+    exam: Default
     points: { Command: 200, Silicon: 200, Security: 100 }
   - job: Warden
     points: { Security: 150 }

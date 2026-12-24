@@ -24,7 +24,8 @@ public static class MeritMath
     public static readonly ProtoId<MeritRulesPrototype> Rules = RulesId;
 
     /// <summary>
-    /// Id of the one <see cref="MeritExamPrototype"/> the code reads.
+    /// Id of the command exam. Stored passes carry it, and the administrator command means it when none is
+    /// named.
     /// </summary>
     public const string ExamId = "Default";
 
@@ -149,14 +150,33 @@ public static class MeritMath
     }
 
     /// <summary>
-    /// Whether a counter set holds the points of at least one job that needs the command exam: from then on
-    /// the exam is offered.
+    /// The exams that jobs ask for, each once, in the order of the gates.
     /// </summary>
-    public static bool ExamOffered(MeritRulesPrototype rules, IReadOnlyDictionary<string, int> counters)
+    public static List<ProtoId<MeritExamPrototype>> Exams(MeritRulesPrototype rules)
+    {
+        var exams = new List<ProtoId<MeritExamPrototype>>();
+
+        foreach (var gate in rules.Gates)
+        {
+            if (gate.Exam is { } exam && !exams.Contains(exam))
+                exams.Add(exam);
+        }
+
+        return exams;
+    }
+
+    /// <summary>
+    /// Whether a counter set holds the points of at least one job that needs this exam: from then on the exam
+    /// is offered.
+    /// </summary>
+    public static bool ExamOffered(
+        MeritRulesPrototype rules,
+        ProtoId<MeritExamPrototype> exam,
+        IReadOnlyDictionary<string, int> counters)
     {
         foreach (var gate in rules.Gates)
         {
-            if (gate.Exam && StandingMath.MeetsGate(gate.Points, counters))
+            if (gate.Exam == exam && StandingMath.MeetsGate(gate.Points, counters))
                 return true;
         }
 

@@ -17,7 +17,7 @@ namespace Content.Goobstation.Server._GraveShift.Merits;
 
 /// <summary>
 /// Keeps the standing points of every connected player in memory (counters, history, what they gave, the
-/// command exam, rounds worked) and talks to the database. Every write goes to the database when it happens.
+/// exams, rounds worked) and talks to the database. Every write goes to the database when it happens.
 /// </summary>
 /// <remarks>
 /// Everything that reads or writes the counters of one account runs through one queue for that account, in
@@ -164,7 +164,7 @@ public sealed partial class MeritManager : IPostInjectInit
                     await _db.GetStandingAsync(user, cancel),
                     await _db.GetStandingChangesAsync(user, cancel),
                     await _db.GetStandingChangesGivenAsync(user, since, cancel),
-                    await _db.GetStandingExamAsync(user, cancel),
+                    await _db.GetStandingExamsAsync(user, cancel),
                     await _db.GetStandingJobRoundsAsync(user, cancel));
             }
             catch (OperationCanceledException)
@@ -303,21 +303,35 @@ public sealed partial class MeritManager : IPostInjectInit
     }
 
     /// <summary>
-    /// Whether a connected user has passed the command exam. False when they are not loaded.
+    /// Whether a connected user has passed an exam. False when they are not loaded.
     /// </summary>
-    public bool HasPassedExam(NetUserId user)
+    public bool HasPassedExam(NetUserId user, string exam)
     {
-        return _players.TryGetValue(user, out var data) && data.Exam is { Passed: true };
+        return _players.TryGetValue(user, out var data)
+               && data.Exams.TryGetValue(exam, out var record)
+               && record.Passed;
     }
 
     /// <summary>
-    /// When a connected user last failed the command exam. Null when they never did, have passed since, or
-    /// are not loaded.
+    /// The ids of the exams a connected user has passed. Empty when they are not loaded.
     /// </summary>
-    public DateTime? LastExamFail(NetUserId user)
+    public List<string> GetPassedExams(NetUserId user)
     {
-        return _players.TryGetValue(user, out var data) && data.Exam is { Passed: false } exam
-            ? exam.LastFailedAt
+        return _players.TryGetValue(user, out var data)
+            ? data.Exams.Values.Where(record => record.Passed).Select(record => record.Exam).Order().ToList()
+            : new List<string>();
+    }
+
+    /// <summary>
+    /// When a connected user last failed an exam. Null when they never did, have passed it since, or are not
+    /// loaded.
+    /// </summary>
+    public DateTime? LastExamFail(NetUserId user, string exam)
+    {
+        return _players.TryGetValue(user, out var data)
+               && data.Exams.TryGetValue(exam, out var record)
+               && !record.Passed
+            ? record.LastFailedAt
             : null;
     }
 
@@ -588,45 +602,45 @@ public sealed partial class MeritManager : IPostInjectInit
     }
 
     /// <summary>
-    /// Stores the result of a command exam attempt.
+    /// Stores the result of an exam attempt.
     /// </summary>
-    /// <returns>The record afterwards. Null when it could not be stored.</returns>
-    public Task<StandingExam?> RecordExam(NetUserId user, bool passed, string? note)
+    /// <returns>The record of that exam afterwards. Null when it could not be stored.</returns>
+    public Task<StandingExam?> RecordExam(NetUserId user, string exam, bool passed, string? note)
     {
         return Enqueue(user, async () =>
         {
-            StandingExam? exam;
+            StandingExam? record;
             try
             {
                 if (BeforeExamStoreForTest is { } hook)
                     await hook();
 
-                exam = await _db.RecordStandingExamAsync(user, passed, note, DateTime.UtcNow);
+                record = await _db.RecordStandingExamAsync(user, exam, passed, note, DateTime.UtcNow);
             }
             catch (Exception e)
             {
-                _sawmill.Info($"Could not store a command exam result for {user}: {e}");
+                _sawmill.Info($"Could not store an exam result for {user}: {e}");
                 return null;
             }
 
-            if (exam != null && _players.TryGetValue(user, out var data))
-                data.Exam = exam;
+            if (record != null && _players.TryGetValue(user, out var data))
+                data.Exams[exam] = record;
 
-            return exam;
+            return record;
         });
     }
 
     /// <summary>
-    /// Removes the command exam record of an account. False when there was none.
+    /// Removes the record of one exam of an account. False when there was none.
     /// </summary>
-    public Task<bool> ResetExam(NetUserId user)
+    public Task<bool> ResetExam(NetUserId user, string exam)
     {
         return Enqueue(user, async () =>
         {
-            var removed = await _db.ResetStandingExamAsync(user);
+            var removed = await _db.ResetStandingExamAsync(user, exam);
 
             if (_players.TryGetValue(user, out var data))
-                data.Exam = null;
+                data.Exams.Remove(exam);
 
             return removed;
         });
@@ -682,9 +696,21 @@ public sealed partial class MeritManager : IPostInjectInit
         return _db.GetStandingChangesGivenAsync(user, since);
     }
 
-    public Task<StandingExam?> GetExamOffline(NetUserId user)
+    /// <summary>
+    /// The record of one exam of an account, straight from the database. Null when it never handed that exam
+    /// in.
+    /// </summary>
+    public async Task<StandingExam?> GetExamOffline(NetUserId user, string exam)
     {
-        return _db.GetStandingExamAsync(user);
+        return (await _db.GetStandingExamsAsync(user)).FirstOrDefault(record => record.Exam == exam);
+    }
+
+    /// <summary>
+    /// The records of every exam of an account, straight from the database.
+    /// </summary>
+    public Task<List<StandingExam>> GetExamsOffline(NetUserId user)
+    {
+        return _db.GetStandingExamsAsync(user);
     }
 
     public Task<Dictionary<string, int>> GetJobRoundsOffline(NetUserId user)
@@ -728,9 +754,9 @@ public sealed partial class MeritManager : IPostInjectInit
     }
 
     /// <summary>
-    /// Every account on record that has passed the command exam.
+    /// Every pass on record: the account and the exam.
     /// </summary>
-    public Task<List<Guid>> GetExamPassers()
+    public Task<List<(Guid User, string Exam)>> GetExamPassers()
     {
         return _db.GetStandingExamPassersAsync();
     }
@@ -775,7 +801,7 @@ public sealed partial class MeritManager : IPostInjectInit
     public Func<IReadOnlyCollection<int>, Task>? BeforeStatusForTest;
 
     /// <summary>
-    /// Test hook: awaited before a command exam result is stored. The test database answers within the call,
+    /// Test hook: awaited before an exam result is stored. The test database answers within the call,
     /// so this is how a test gets to act while a real database would still be storing.
     /// </summary>
     public Func<Task>? BeforeExamStoreForTest;
@@ -790,7 +816,7 @@ public sealed partial class MeritManager : IPostInjectInit
             counters ?? new Dictionary<string, int>(),
             new List<StandingChange>(),
             new List<StandingChange>(),
-            null,
+            new List<StandingExam>(),
             new Dictionary<string, int>());
     }
 
@@ -828,13 +854,13 @@ public sealed partial class MeritManager : IPostInjectInit
         Dictionary<string, int> counters,
         List<StandingChange> received,
         List<StandingChange> given,
-        StandingExam? exam,
+        List<StandingExam> exams,
         Dictionary<string, int> jobRounds)
     {
         public readonly Dictionary<string, int> Counters = counters;
         public readonly List<StandingChange> Received = received;
         public readonly List<StandingChange> Given = given;
-        public StandingExam? Exam = exam;
+        public readonly Dictionary<string, StandingExam> Exams = exams.ToDictionary(record => record.Exam);
         public readonly Dictionary<string, int> JobRounds = jobRounds;
     }
 }

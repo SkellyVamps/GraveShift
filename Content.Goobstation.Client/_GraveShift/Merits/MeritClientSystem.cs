@@ -57,9 +57,9 @@ public sealed partial class MeritClientSystem : EntitySystem
     public event Action<bool, string>? OverturnResult;
 
     /// <summary>
-    /// Raised with the questions of the player's open command exam attempt.
+    /// Raised with the id of an exam and the questions of the player's open attempt at it.
     /// </summary>
-    public event Action<List<MeritExamQuestion>>? ExamQuestions;
+    public event Action<string, List<MeritExamQuestion>>? ExamQuestions;
 
     /// <summary>
     /// Raised with the outcome of a hand-in, or with the reason an exam request was refused.
@@ -67,9 +67,9 @@ public sealed partial class MeritClientSystem : EntitySystem
     public event Action<MeritExamResultEvent>? ExamResult;
 
     /// <summary>
-    /// The real time at which a failed exam may be tried again. Null when there is no wait.
+    /// The real time at which each failed exam may be tried again. An exam without a wait is not in it.
     /// </summary>
-    public TimeSpan? ExamRetryAt { get; private set; }
+    private readonly Dictionary<string, TimeSpan> _examRetryAt = new();
 
     /// <summary>
     /// How long the client waits before it asks again after the server answered that it is busy. A little
@@ -159,7 +159,7 @@ public sealed partial class MeritClientSystem : EntitySystem
         _window?.Close();
         _window = null;
         State = null;
-        ExamRetryAt = null;
+        _examRetryAt.Clear();
         ViewToken = null;
         Viewed = null;
         ViewStatus = null;
@@ -359,29 +359,47 @@ public sealed partial class MeritClientSystem : EntitySystem
     }
 
     /// <summary>
-    /// Asks the server for the questions of the command exam: a new attempt, or the open one again.
+    /// Asks the server for the questions of an exam: a new attempt, or the open one again.
     /// </summary>
-    public void StartExam()
+    public void StartExam(string exam)
     {
         if (Connected)
-            RaiseNetworkEvent(new MeritExamStartRequestEvent());
+            RaiseNetworkEvent(new MeritExamStartRequestEvent(exam));
     }
 
     /// <summary>
-    /// Hands in the open attempt. For each question the position (0 to 3) of the answer picked.
+    /// Hands in the open attempt at an exam. For each question the position (0 to 3) of the answer picked.
     /// </summary>
-    public void SubmitExam(byte[] chosen)
+    public void SubmitExam(string exam, byte[] chosen)
     {
         if (Connected)
-            RaiseNetworkEvent(new MeritExamSubmitEvent(chosen));
+            RaiseNetworkEvent(new MeritExamSubmitEvent(exam, chosen));
+    }
+
+    /// <summary>
+    /// The name of an exam, or its id when there is no such exam.
+    /// </summary>
+    public string ExamName(string exam)
+    {
+        return ProtoMan.TryIndex<MeritExamPrototype>(exam, out var proto) ? proto.DisplayName : exam;
+    }
+
+    /// <summary>
+    /// The names of the jobs that ask for an exam.
+    /// </summary>
+    public List<string> ExamJobs(string exam)
+    {
+        return ProtoMan.TryIndex(MeritMath.Rules, out var rules)
+            ? rules.Gates.Where(gate => gate.Exam?.Id == exam).Select(gate => JobName(gate.Job)).ToList()
+            : new List<string>();
     }
 
     /// <summary>
     /// Whole minutes left until a failed exam may be tried again, rounded up. 0 when there is no wait.
     /// </summary>
-    public int ExamRetryMinutes()
+    public int ExamRetryMinutes(string exam)
     {
-        if (ExamRetryAt is not { } at)
+        if (!_examRetryAt.TryGetValue(exam, out var at))
             return 0;
 
         var left = at - _timing.RealTime;
@@ -413,9 +431,13 @@ public sealed partial class MeritClientSystem : EntitySystem
     {
         var locksChanged = LocksDiffer(State, ev);
         State = ev;
-        ExamRetryAt = ev.Exam.RetrySeconds > 0
-            ? _timing.RealTime + TimeSpan.FromSeconds(ev.Exam.RetrySeconds)
-            : null;
+        _examRetryAt.Clear();
+        foreach (var exam in ev.Exams)
+        {
+            if (exam.RetrySeconds > 0)
+                _examRetryAt[exam.Exam] = _timing.RealTime + TimeSpan.FromSeconds(exam.RetrySeconds);
+        }
+
         SyncView();
         StateUpdated?.Invoke();
 
@@ -426,7 +448,7 @@ public sealed partial class MeritClientSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether two states can lock different jobs: the points, the exam, or what the round decided.
+    /// Whether two states can lock different jobs: the points, the exams, or what the round decided.
     /// </summary>
     private static bool LocksDiffer(MeritStateEvent? before, MeritStateEvent after)
     {
@@ -435,8 +457,8 @@ public sealed partial class MeritClientSystem : EntitySystem
 
         return before.RoundDecided != after.RoundDecided
                || before.Loaded != after.Loaded
-               || before.Exam.Required != after.Exam.Required
-               || before.Exam.Passed != after.Exam.Passed
+               || !before.Exams.Select(exam => (exam.Exam, exam.Required, exam.Passed))
+                   .SequenceEqual(after.Exams.Select(exam => (exam.Exam, exam.Required, exam.Passed)))
                || !before.OpenJobs.SequenceEqual(after.OpenJobs)
                || before.Standing.Count != after.Standing.Count
                || before.Standing.Any(pair => !after.Standing.TryGetValue(pair.Key, out var value) || value != pair.Value);
@@ -519,7 +541,7 @@ public sealed partial class MeritClientSystem : EntitySystem
 
     private void OnExamQuestions(MeritExamQuestionsEvent ev)
     {
-        ExamQuestions?.Invoke(ev.Questions);
+        ExamQuestions?.Invoke(ev.Exam, ev.Questions);
     }
 
     private void OnExamResult(MeritExamResultEvent ev)
@@ -630,7 +652,7 @@ public sealed partial class MeritClientSystem : EntitySystem
 
         var note = Loc.GetString("merits-lobby-note", ("needs", string.Join(", ", needs)));
         if (NeedsExam(gate, state))
-            note = $"{note} {Loc.GetString("merits-lobby-note-exam")}";
+            note = $"{note} {Loc.GetString("merits-lobby-note-exam", ("exam", ExamName(gate.Exam!.Value)))}";
 
         ev.Note = note;
     }
@@ -667,7 +689,11 @@ public sealed partial class MeritClientSystem : EntitySystem
         }
 
         if (NeedsExam(gate, state))
-            lines.Add(Loc.GetString("merits-lock-exam"));
+        {
+            // The lock reason is read as markup; the name is plain text.
+            var name = FormattedMessage.EscapeText(ExamName(gate.Exam!.Value));
+            lines.Add(Loc.GetString("merits-lock-exam", ("exam", name)));
+        }
 
         if (lines.Count == 0)
             return;
@@ -676,11 +702,12 @@ public sealed partial class MeritClientSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether a gate asks for the command exam and the player has not passed it.
+    /// Whether a gate asks for an exam that the player has not passed.
     /// </summary>
     public static bool NeedsExam(MeritJobGate gate, MeritStateEvent state)
     {
-        return gate.Exam && state.Exam is { Required: true, Passed: false };
+        return gate.Exam is { } id
+               && state.Exams.Any(exam => exam.Exam == id.Id && exam is { Required: true, Passed: false });
     }
 
     /// <summary>

@@ -149,7 +149,7 @@ public sealed class MeritLobbyRowTest : GameTest
     }
 
     [Test]
-    [Description("While the command exam is still needed, the note of a command job says so; a job that needs no exam does not.")]
+    [Description("While the exam of a job is still needed, the note of a command job says so; a job that needs no exam does not.")]
     public async Task GatedJobNoteNamesTheMissingExam()
     {
         await OverrideCVar(Side.Server, MeritCVars.ExamRequired, true);
@@ -162,7 +162,7 @@ public sealed class MeritLobbyRowTest : GameTest
             var editor = Descendants(setup).OfType<HumanoidProfileEditor>().Single();
             editor.RefreshJobs();
 
-            var exam = _loc.GetString("merits-lobby-note-exam");
+            var exam = _loc.GetString("merits-lobby-note-exam", ("exam", CProtoMan.Index<MeritExamPrototype>("Engineering").DisplayName));
             var notes = Descendants(editor).OfType<JobPointNoteLabel>().ToList();
             var command = notes.Where(label => label.Job == "ChiefEngineer").Select(label => label.Note).ToList();
             var other = notes.Where(label => label.Job == "AtmosphericTechnician").Select(label => label.Note).ToList();

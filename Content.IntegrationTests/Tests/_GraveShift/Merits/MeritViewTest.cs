@@ -77,7 +77,7 @@ public sealed class MeritViewTest : MeritGameTest
             Assert.That(data.History, Has.Count.EqualTo(1));
             Assert.That(data.History[0].Department, Is.EqualTo(Engineering));
             Assert.That(data.History[0].Amount, Is.EqualTo(2));
-            Assert.That(data.ExamPassed, Is.False);
+            Assert.That(data.ExamsPassed, Is.Empty);
             Assert.That((data.PlusLeft, data.MinusLeft), Is.EqualTo((7, 2)), "What the head may still give and take: the pool at X = 1.");
         }
     }
@@ -295,7 +295,7 @@ public sealed class MeritViewTest : MeritGameTest
         var result = await RunOnServer(() => Manager.SetStatus(PlayerUser, new[] { undone.Id }, StandingChangeStatus.Undone, StandingChangeStatus.Applied));
         Assert.That(result?.Changed, Has.Count.EqualTo(1));
 
-        Assert.That(await RunOnServer(() => SEntMan.System<MeritExamSystem>().AdminPass(PlayerUser, "Test Admin")), Is.True);
+        Assert.That(await RunOnServer(() => SEntMan.System<MeritExamSystem>().AdminPass(PlayerUser, MeritMath.ExamId, "Test Admin")), Is.True);
 
         var answer = await View(chief.Session, await Token(target));
 
@@ -309,7 +309,7 @@ public sealed class MeritViewTest : MeritGameTest
                     (1, StandingChangeKind.Award, StandingChangeStatus.Voided),
                     (1, StandingChangeKind.Award, StandingChangeStatus.Undone),
                 }));
-            Assert.That(answer.Data.ExamPassed, Is.True);
+            Assert.That(answer.Data.ExamsPassed, Is.EqualTo(new[] { MeritMath.ExamId }));
             Assert.That(answer.Data.Standing[Engineering], Is.EqualTo(2), "What counts among the shown adds up to the points.");
         }
 
@@ -324,8 +324,35 @@ public sealed class MeritViewTest : MeritGameTest
             Assert.That(own!.History, Has.Count.EqualTo(3));
             Assert.That(own.History.Count(row => row.Status == StandingChangeStatus.Voided), Is.EqualTo(1));
             Assert.That(own.History.Count(row => row.Status == StandingChangeStatus.Undone), Is.EqualTo(1));
-            Assert.That(own.Exam.Passed, Is.True);
+            Assert.That(own.Exams.Where(exam => exam.Passed).Select(exam => exam.Exam), Is.EqualTo(new[] { MeritMath.ExamId }));
             Assert.That(own.Standing[Engineering], Is.EqualTo(2));
+        }
+    }
+
+    [Test]
+    [Description("A department head is told of the command exam and the exams of their own department only; the Captain of all of them.")]
+    public async Task PassedExamsShownByRank()
+    {
+        await OpenIssuing();
+
+        var target = await PlayerAs(StationEngineer);
+        var chief = await MakeCrew(ChiefEngineer);
+        var captain = await MakeCrew(Captain);
+
+        foreach (var exam in new[] { MeritMath.ExamId, "Engineering", "Security" })
+        {
+            Assert.That(await RunOnServer(() => SEntMan.System<MeritExamSystem>().AdminPass(PlayerUser, exam, "Test Admin")), Is.True);
+        }
+
+        var forChief = await View(chief.Session, await Token(target));
+        var forCaptain = await View(captain.Session, await Token(target));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(forChief.Status, Is.EqualTo(MeritViewStatus.Ok));
+            Assert.That(forChief.Data!.ExamsPassed, Is.EqualTo(new[] { MeritMath.ExamId, "Engineering" }));
+            Assert.That(forCaptain.Status, Is.EqualTo(MeritViewStatus.Ok));
+            Assert.That(forCaptain.Data!.ExamsPassed, Is.EqualTo(new[] { MeritMath.ExamId, "Engineering", "Security" }));
         }
     }
 

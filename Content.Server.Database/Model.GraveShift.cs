@@ -11,7 +11,7 @@ namespace Content.Server.Database;
 // cannot span assemblies.
 public abstract partial class ServerDbContext
 {
-    // Standing points: counters, history, rounds worked and the command exam.
+    // Standing points: counters, history, rounds worked and the exams.
     public DbSet<StandingCounter> StandingCounter { get; set; } = default!;
     public DbSet<StandingChange> StandingChange { get; set; } = default!;
     public DbSet<StandingJobRounds> StandingJobRounds { get; set; } = default!;
@@ -217,11 +217,11 @@ public sealed class StandingJobRounds
 }
 
 /// <summary>
-/// The command exam of one account: at most one row. A pass is permanent; a fail keeps its time for the
-/// retry wait.
+/// One exam of one account: at most one row per account and exam. A pass is permanent; a fail keeps its time
+/// for the retry wait.
 /// </summary>
 [Table("gs_exam")]
-[Index(nameof(PlayerUserId), IsUnique = true)]
+[Index(nameof(PlayerUserId), nameof(Exam), IsUnique = true)]
 public sealed class StandingExam
 {
     [Key]
@@ -231,6 +231,12 @@ public sealed class StandingExam
     public Guid PlayerUserId { get; set; }
 
     public Player Player { get; set; } = default!;
+
+    /// <summary>
+    /// An exam prototype id. "Default" is the command exam.
+    /// </summary>
+    [Required, StringLength(64)]
+    public string Exam { get; set; } = default!;
 
     public bool Passed { get; set; }
 

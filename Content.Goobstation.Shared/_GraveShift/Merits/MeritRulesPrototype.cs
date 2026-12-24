@@ -108,10 +108,10 @@ public sealed partial class MeritJobGate
     public Dictionary<string, int> Points = new();
 
     /// <summary>
-    /// Whether qualifying also needs a passed command exam.
+    /// The exam that must be passed to qualify as well, if any.
     /// </summary>
     [DataField]
-    public bool Exam;
+    public ProtoId<MeritExamPrototype>? Exam;
 }
 
 /// <summary>

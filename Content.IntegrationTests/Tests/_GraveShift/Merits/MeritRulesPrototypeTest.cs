@@ -166,10 +166,19 @@ public sealed class MeritRulesPrototypeTest : GameTest
                     Is.EqualTo(new[] { "Command", "Engineering" }));
                 Assert.That(MeritMath.DepartmentsOf(rules, SProtoMan, "StationAi").Select(d => d.Id), Is.EqualTo(new[] { "Silicon" }));
 
-                // The exam is offered from the points of the cheapest job that needs it.
-                Assert.That(MeritMath.ExamOffered(rules, new Dictionary<string, int>()), Is.False);
-                Assert.That(MeritMath.ExamOffered(rules, new Dictionary<string, int> { ["Security"] = 199 }), Is.False);
-                Assert.That(MeritMath.ExamOffered(rules, new Dictionary<string, int> { ["Cargo"] = 100 }), Is.True);
+                // An exam is offered from the points of the cheapest job that needs it, and only that exam.
+                Assert.That(MeritMath.Exams(rules).Select(exam => exam.Id),
+                    Is.EquivalentTo(new[] { MeritMath.ExamId, "Security", "Engineering", "Medical", "Science", "Cargo" }));
+                foreach (var exam in MeritMath.Exams(rules))
+                {
+                    Assert.That(MeritMath.ExamOffered(rules, exam, new Dictionary<string, int>()), Is.False, exam.Id);
+                    Assert.That(MeritMath.ExamOffered(rules, exam, new Dictionary<string, int> { ["Cargo"] = 100 }),
+                        Is.EqualTo(exam.Id == "Cargo"),
+                        exam.Id);
+                }
+
+                Assert.That(MeritMath.ExamOffered(rules, "Security", new Dictionary<string, int> { ["Security"] = 199 }), Is.False);
+                Assert.That(MeritMath.ExamOffered(rules, "Security", new Dictionary<string, int> { ["Security"] = 200 }), Is.True);
 
                 Assert.That(rules.AuditDepartments, Is.SubsetOf(rules.Departments));
 
@@ -285,28 +294,28 @@ public sealed class MeritRulesPrototypeTest : GameTest
                 Assert.That(rules.Gates, Has.Count.EqualTo(12));
 
                 var gates = rules.Gates.ToDictionary(gate => gate.Job.Id);
-                var expected = new Dictionary<string, (Dictionary<string, int> Points, bool Exam)>
+                var expected = new Dictionary<string, (Dictionary<string, int> Points, string Exam)>
                 {
                     ["Captain"] = (new()
                     {
                         ["Command"] = 200, ["Security"] = 100, ["Medical"] = 30, ["Science"] = 30, ["Engineering"] = 30,
                         ["Cargo"] = 30,
-                    }, true),
+                    }, MeritMath.ExamId),
                     ["HeadOfPersonnel"] = (new()
                     {
                         ["Command"] = 150, ["Security"] = 30, ["Medical"] = 30, ["Science"] = 30, ["Engineering"] = 30,
                         ["Cargo"] = 30,
-                    }, true),
-                    ["HeadOfSecurity"] = (new() { ["Security"] = 200 }, true),
-                    ["ChiefMedicalOfficer"] = (new() { ["Medical"] = 200 }, true),
-                    ["ResearchDirector"] = (new() { ["Science"] = 200 }, true),
-                    ["ChiefEngineer"] = (new() { ["Engineering"] = 200 }, true),
-                    ["Quartermaster"] = (new() { ["Cargo"] = 100 }, true),
-                    ["StationAi"] = (new() { ["Command"] = 200, ["Silicon"] = 200, ["Security"] = 100 }, true),
-                    ["Warden"] = (new() { ["Security"] = 150 }, false),
-                    ["AtmosphericTechnician"] = (new() { ["Engineering"] = 100 }, false),
-                    ["Chemist"] = (new() { ["Medical"] = 110 }, false),
-                    ["SalvageSpecialist"] = (new() { ["Cargo"] = 30 }, false),
+                    }, MeritMath.ExamId),
+                    ["HeadOfSecurity"] = (new() { ["Security"] = 200 }, "Security"),
+                    ["ChiefMedicalOfficer"] = (new() { ["Medical"] = 200 }, "Medical"),
+                    ["ResearchDirector"] = (new() { ["Science"] = 200 }, "Science"),
+                    ["ChiefEngineer"] = (new() { ["Engineering"] = 200 }, "Engineering"),
+                    ["Quartermaster"] = (new() { ["Cargo"] = 100 }, "Cargo"),
+                    ["StationAi"] = (new() { ["Command"] = 200, ["Silicon"] = 200, ["Security"] = 100 }, MeritMath.ExamId),
+                    ["Warden"] = (new() { ["Security"] = 150 }, null),
+                    ["AtmosphericTechnician"] = (new() { ["Engineering"] = 100 }, null),
+                    ["Chemist"] = (new() { ["Medical"] = 110 }, null),
+                    ["SalvageSpecialist"] = (new() { ["Cargo"] = 30 }, null),
                 };
 
                 foreach (var (job, (points, exam)) in expected)
@@ -316,7 +325,7 @@ public sealed class MeritRulesPrototypeTest : GameTest
                         continue;
 
                     Assert.That(gate.Points, Is.EquivalentTo(points), job);
-                    Assert.That(gate.Exam, Is.EqualTo(exam), job);
+                    Assert.That(gate.Exam?.Id, Is.EqualTo(exam), job);
                 }
             }
         });
@@ -409,38 +418,15 @@ public sealed class MeritRulesPrototypeTest : GameTest
     }
 
     [Test]
-    [Description("The command exam has enough well-formed questions, and each has its text and four different answers.")]
-    public async Task ExamIsConsistent()
+    [Description("The exam texts of the game exist. The questions themselves are checked by MeritExamDataTest.")]
+    public async Task ExamTextsExist()
     {
         await Server.WaitAssertion(() =>
         {
-            Assert.That(SProtoMan.TryIndex(MeritMath.Exam, out var exam), Is.True, "No meritExam prototype \"Default\".");
-
             using (Assert.EnterMultipleScope())
             {
-                Assert.That(exam!.Questions, Is.Unique);
-                Assert.That(exam.Questions, Has.Count.GreaterThanOrEqualTo(exam.QuestionsPerAttempt));
-                Assert.That(exam.QuestionsPerAttempt, Is.Positive);
-                Assert.That(exam.PassMark, Is.InRange(1, exam.QuestionsPerAttempt));
-
-                // Owner-facing numbers of the design: ten questions, eight to pass.
-                Assert.That(exam.QuestionsPerAttempt, Is.EqualTo(10));
-                Assert.That(exam.PassMark, Is.EqualTo(8));
-
-                foreach (var id in exam.Questions)
-                {
-                    Assert.That(_sLoc.HasString($"merits-exam-q-{id}"), $"merits-exam-q-{id}");
-
-                    var answers = new List<string>();
-                    for (var answer = 1; answer <= MeritExamPrototype.Answers; answer++)
-                    {
-                        var key = $"merits-exam-q-{id}-a{answer}";
-                        Assert.That(_sLoc.HasString(key), key);
-                        answers.Add(_sLoc.GetString(key));
-                    }
-
-                    Assert.That(answers, Is.Unique, $"The answers of {id} are not all different.");
-                }
+                // Questions and answers are in the exam files, not in the locale file.
+                Assert.That(_sRes.ContentFileReadAllText(LocaleFile), Does.Not.Contain("merits-exam-q-"));
 
                 foreach (var key in new[]
                          {
@@ -449,6 +435,9 @@ public sealed class MeritRulesPrototypeTest : GameTest
                              "merits-exam-fail-loading", "merits-exam-fail-passed", "merits-exam-fail-incomplete",
                              "merits-exam-fail-storage", "merits-lock-exam",
                              "merits-exam-status-points", "merits-exam-fail-points",
+                             "merits-exam-status-ready", "merits-exam-fail-empty", "merits-exam-guidebook",
+                             "cmd-merits-exam-bad-exam", "cmd-merits-exam-hint-exam",
+                             "cmd-merits-stats-need-exam", "cmd-merits-stats-exam",
                              "merits-view-exam-passed", "cmd-merits-exam-reset", "cmd-merits-exam-reset-none",
                              "cmd-merits_exam-desc", "cmd-merits_exam-help", "cmd-merits-exam-bad-action",
                              "cmd-merits-exam-passed", "cmd-merits-exam-already",
@@ -462,10 +451,11 @@ public sealed class MeritRulesPrototypeTest : GameTest
                              _sLoc.GetString("merits-exam-intro", ("questions", 10), ("pass", 8)),
                              _sLoc.GetString("merits-exam-status-wait", ("minutes", 30)),
                              _sLoc.GetString("merits-exam-fail-wait", ("minutes", 30)),
-                             _sLoc.GetString("merits-exam-passed", ("score", 9), ("total", 10)),
-                             _sLoc.GetString("merits-exam-failed", ("score", 3), ("total", 10), ("minutes", 30)),
-                             _sLoc.GetString("merits-exam-failed-now", ("score", 3), ("total", 10)),
-                             _sLoc.GetString("cmd-merits-exam-reset", ("count", 2)),
+                             _sLoc.GetString("merits-exam-status-need", ("jobs", "x")),
+                             _sLoc.GetString("merits-exam-passed", ("exam", "x"), ("score", 9), ("total", 10)),
+                             _sLoc.GetString("merits-exam-failed", ("exam", "x"), ("score", 3), ("total", 10), ("minutes", 30)),
+                             _sLoc.GetString("merits-exam-failed-now", ("exam", "x"), ("score", 3), ("total", 10)),
+                             _sLoc.GetString("cmd-merits-exam-reset", ("exam", "x")),
                          })
                 {
                     Assert.That(text, Does.Not.Contain("{"));

@@ -4,7 +4,7 @@ merits-program-name = Service Record
 merits-ledger-program-name = Crew Ledger
 merits-window-title = Service Record
 merits-lobby-button = Service Record
-merits-lobby-button-tooltip = Your standing points and the command exam.
+merits-lobby-button-tooltip = Your standing points and your exams.
 merits-lobby-chip-tooltip = { $department }: { $points } of { $max } standing points
 merits-lobby-chip-max = MAX
 
@@ -125,7 +125,7 @@ merits-view-loading = Fetching the record...
 merits-view-fail = That record is not open to you.
 merits-view-unavailable = That record cannot be opened right now.
 merits-view-partial = Showing { $departments } only.
-merits-view-exam-passed = Command exam: passed
+merits-view-exam-passed = { $exam }: passed
 
 # The crew ledger: the officers' program on the PDA that was issued to them
 merits-ledger-not-yours = This crew ledger answers only to the officer it was issued to.
@@ -172,7 +172,7 @@ merits-demote-notice = You were moved out of your post in the service record. Un
 merits-demote-restored = You were moved back to { $job }. You can change standing points, open crew records and change jobs again.
 
 merits-lock-points = Needs [color=yellow]{ $department } { $have } / { $need }[/color] standing points.
-merits-lock-exam = Pass the command exam first (Service Record button in the lobby, or console command: merits).
+merits-lock-exam = Pass the { $exam } first (Service Record button in the lobby, or console command: merits).
 
 cmd-merits-desc = Opens your service record.
 cmd-merits-help = Usage: merits
@@ -210,8 +210,8 @@ cmd-merits-done = Done.
 cmd-merits-changed = { $department }: { $applied }, now { $points }.
 cmd-merits-error = The command failed. The server log has the details.
 cmd-merits-show-standing = { $department }: { $standing }
-cmd-merits-show-exam-passed = Command exam: passed ({ $note }), { $attempts } attempts
-cmd-merits-show-exam-not = Command exam: not passed, { $attempts } attempts
+cmd-merits-show-exam-passed = { $exam }: passed ({ $note }), { $attempts } attempts
+cmd-merits-show-exam-not = { $exam }: not passed, { $attempts } attempts
 cmd-merits-show-entry = #{ $id } { $date } { $department } { $amount } (applied { $applied }) { $kind } [{ $state }] by { $giver } ({ $giverId }): { $reason }
 cmd-merits-show-none = No entries.
 cmd-merits-voided = Entry { $id } is now voided.
@@ -226,10 +226,9 @@ cmd-merits-limits-person = Per person: +{ $plus } / -{ $minus } a round; per pla
 cmd-merits-limits-overturns = Overturns left: { $left } of { $limit }
 cmd-merits-limits-moves = Job changes left: { $left } of { $limit }
 cmd-merits-limits-row = { $player }: +{ $plus } / -{ $minus } this round; +{ $pairPlus } / -{ $pairMinus } in the pair window
-cmd-merits-stats-row = { $job }: { $count } accounts qualify, needs { $need }{ $exam ->
-    [true] { " " }and the exam
-   *[false] { "" }
-} - { $state }
+cmd-merits-stats-row = { $job }: { $count } accounts qualify, needs { $need }{ $exam } - { $state }
+cmd-merits-stats-need-exam = { " " }and the { $exam }
+cmd-merits-stats-exam = { $exam }: passed by { $count } accounts
 cmd-merits-stats-open = open to everyone this round
 cmd-merits-stats-locked = on points this round
 cmd-merits-stats-undecided = no round has decided yet
@@ -242,170 +241,39 @@ cmd-merits-given-total = Total for { $receiver } ({ $receiverId }): +{ $given } 
 cmd-merits-pairs-row = { $giver } -> { $receiver }: { $sum } points
 cmd-merits-pairs-none = No pair has that many.
 
-# Command exam
-merits-tab-exam = Command exam
-merits-exam-intro = { $questions } questions on how this station is commanded. { $pass } right answers pass. Everything asked is in the Standard Operating Procedures of the guidebook, and you may read them while you answer.
-merits-exam-status-passed = You have passed the command exam. One pass covers every command job and the station AI.
-merits-exam-status-wait = You can try again in { $minutes } min.
-merits-exam-status-need = A passed exam is part of qualifying for the Captain, the Head of Personnel, the five department heads and the station AI.
+# Exams. The questions and answers are not here: each exam is one file in
+# Resources/Prototypes/_GraveShift/Merits/Exams.
+merits-tab-exam = Exams
+merits-exam-guidebook = You may read the guidebook while you answer. A pass is kept for good.
+merits-exam-intro = { $questions } questions. { $pass } right answers pass.
+merits-exam-status-passed = Passed.
+merits-exam-status-ready = Not passed yet.
+merits-exam-status-wait = Not passed. You can try again in { $minutes } min.
+merits-exam-status-need = Needed for: { $jobs }.
 merits-exam-status-optional = The exam is not required at present.
-merits-exam-status-points = The exam is offered once you have the standing points for at least one of those jobs.
+merits-exam-status-points = The exam is offered once you have the standing points for a job that needs it.
 merits-exam-start = Start
 merits-exam-submit = Hand in
-merits-exam-passed = Passed: { $score } of { $total }.
-merits-exam-failed = Not passed: { $score } of { $total }. You can try again in { $minutes } min.
-merits-exam-failed-now = Not passed: { $score } of { $total }. You can try again at once.
+merits-exam-passed = { $exam } passed: { $score } of { $total }.
+merits-exam-failed = { $exam } not passed: { $score } of { $total }. You can try again in { $minutes } min.
+merits-exam-failed-now = { $exam } not passed: { $score } of { $total }. You can try again at once.
 merits-exam-fail-loading = Your record is still loading. Try again in a moment.
 merits-exam-fail-passed = You have already passed.
 merits-exam-fail-wait = You can try again in { $minutes } min.
-merits-exam-fail-points = The exam is offered once you have the standing points for a command job or the station AI.
+merits-exam-fail-points = The { $exam } is offered once you have the standing points for a job that needs it.
+merits-exam-fail-empty = The { $exam } has no questions at present.
 merits-exam-fail-incomplete = Answer every question first.
 merits-exam-fail-storage = Your result could not be stored. You may sit the exam again.
 
-cmd-merits_exam-desc = Marks the command exam as passed for a player, or clears their exam record.
-cmd-merits_exam-help = Usage: merits_exam <player> <pass|reset>
+cmd-merits_exam-desc = Marks an exam as passed for a player, or clears their record of it. Without an exam it is the command exam.
+cmd-merits_exam-help = Usage: merits_exam <player> <pass|reset> [exam]
+cmd-merits-exam-hint-exam = [exam]
 cmd-merits-exam-bad-action = The action must be pass or reset.
-cmd-merits-exam-passed = The exam now counts as passed.
-cmd-merits-exam-already = That player has already passed.
-cmd-merits-exam-reset = The exam record is cleared.
-cmd-merits-exam-reset-none = That player had no exam record.
-
-# Command exam questions. The first answer (-a1) of every question is the right one; the game shuffles them.
-# Each question restates the guidebook page named above it. If that page changes, change the question with it.
-# [StandardProcedures/CommandSuccession.xml]
-merits-exam-q-succession = The Captain is lost for good. Who is first in line to become Acting Captain?
-merits-exam-q-succession-a1 = The Head of Personnel
-merits-exam-q-succession-a2 = The Head of Security
-merits-exam-q-succession-a3 = The Nanotrasen Representative
-merits-exam-q-succession-a4 = Whoever reaches the bridge first
-merits-exam-q-vip-command = May the Nanotrasen Representative or the Blueshield Officer take command of the station?
-merits-exam-q-vip-command-a1 = No. They never hold a command position here
-merits-exam-q-vip-command-a2 = Yes, whenever there is no Captain
-merits-exam-q-vip-command-a3 = Only the Blueshield Officer, and only on red alert
-merits-exam-q-vip-command-a4 = Yes, if the heads vote for it
-merits-exam-q-succession-skip = You are next in line for Acting Captain but do not want the post. What applies?
-merits-exam-q-succession-skip-a1 = You may decline, with a valid reason, and the next in line is asked
-merits-exam-q-succession-skip-a2 = You must accept; the list cannot be skipped
-merits-exam-q-succession-skip-a3 = You pick anyone you like to take your place
-merits-exam-q-succession-skip-a4 = The post stays empty until Central Command sends a Captain
-# [StandardProcedures/HiringTransfers.xml, Jobs/Command/CaptainSOP.xml]
-merits-exam-q-acting-title = With no Chief Engineer aboard, an engineer is promoted to lead Engineering. What is their title?
-merits-exam-q-acting-title-a1 = Acting Chief Engineer
-merits-exam-q-acting-title-a2 = Chief Engineer
-merits-exam-q-acting-title-a3 = Senior Engineer
-merits-exam-q-acting-title-a4 = Their old title; only the access changes
-merits-exam-q-acting-who = Who should be appointed Acting Head of a department that has no head?
-merits-exam-q-acting-who-a1 = A member of that department
-merits-exam-q-acting-who-a2 = A Security Officer, to keep order
-merits-exam-q-acting-who-a3 = The Nanotrasen Representative
-merits-exam-q-acting-who-a4 = The first crew member who asks
-merits-exam-q-acting-approval = Who approves a promotion to Acting Head of a department?
-merits-exam-q-acting-approval-a1 = The Captain or Acting Captain
-merits-exam-q-acting-approval-a2 = The Head of Personnel alone, since they print the ID
-merits-exam-q-acting-approval-a3 = A vote of the department
-merits-exam-q-acting-approval-a4 = Nobody; the most senior member simply takes over
-merits-exam-q-vip-promote = Can the Captain promote a crew member to Nanotrasen Representative or Blueshield Officer?
-merits-exam-q-vip-promote-a1 = Not without authorisation from Central Command
-merits-exam-q-vip-promote-a2 = Yes, the Captain may fill any post on the station
-merits-exam-q-vip-promote-a3 = Yes, if the Head of Personnel agrees
-merits-exam-q-vip-promote-a4 = Only when the post has been empty for the whole shift
-merits-exam-q-new-command = Someone is newly hired into Security or Command. What should happen before they start?
-merits-exam-q-new-command-a1 = They are mindshielded and checked for implants and contraband
-merits-exam-q-new-command-a2 = They are issued a weapon from the armoury
-merits-exam-q-new-command-a3 = They are announced over the station's communications console
-merits-exam-q-new-command-a4 = Nothing; the new ID is all they need
-# [Jobs/Command/CaptainSOP.xml]
-merits-exam-q-captain-security = A Captain spends the shift patrolling and making arrests like an officer. Is that correct conduct?
-merits-exam-q-captain-security-a1 = No. The Captain manages the station; acting as Security without good reason can cost them the post
-merits-exam-q-captain-security-a2 = Yes. The Captain is the highest-ranking security officer
-merits-exam-q-captain-security-a3 = Yes, as long as the Head of Security is told
-merits-exam-q-captain-security-a4 = Only on green alert
-merits-exam-q-disk = Where does the nuclear authentication disk belong?
-merits-exam-q-disk-a1 = On the Captain's person, at all times
-merits-exam-q-disk-a2 = Locked in the vault
-merits-exam-q-disk-a3 = With the Head of Security
-merits-exam-q-disk-a4 = In the Captain's locker
-merits-exam-q-captain-leave = When may the Captain leave the station?
-merits-exam-q-captain-leave-a1 = Only with specific permission from Central Command
-merits-exam-q-captain-leave-a2 = Whenever the Head of Personnel is left in charge
-merits-exam-q-captain-leave-a3 = For salvage trips, if they carry a radio
-merits-exam-q-captain-leave-a4 = Never, under any circumstances
-merits-exam-q-local-first = Two heads are in a dispute that is disrupting the shift. What does the Captain do first?
-merits-exam-q-local-first-a1 = Try to settle it on the station before involving Central Command
-merits-exam-q-local-first-a2 = Fax Central Command at once and wait
-merits-exam-q-local-first-a3 = Dismiss both heads
-merits-exam-q-local-first-a4 = Call the evacuation shuttle
-# [Jobs/Command/HeadOfPersonnelSOP.xml]
-merits-exam-q-hop-access = A scientist asks the Head of Personnel for access to Engineering. What is needed?
-merits-exam-q-hop-access-a1 = The Chief Engineer's authorisation
-merits-exam-q-hop-access-a2 = Nothing; access is the Head of Personnel's to give
-merits-exam-q-hop-access-a3 = The Research Director's authorisation
-merits-exam-q-hop-access-a4 = A fee paid into the station account
-merits-exam-q-hop-security = No Head of Security is aboard. Who may authorise a transfer into Security?
-merits-exam-q-hop-security-a1 = The Captain or the Warden
-merits-exam-q-hop-security-a2 = The Head of Personnel, on their own judgement
-merits-exam-q-hop-security-a3 = Any Security Officer
-merits-exam-q-hop-security-a4 = Nobody until a Head of Security arrives
-merits-exam-q-hop-captain-access = Who may the Head of Personnel give Captain-level access?
-merits-exam-q-hop-captain-access-a1 = Only the Acting Captain
-merits-exam-q-hop-captain-access-a2 = Any head of staff who asks
-merits-exam-q-hop-captain-access-a3 = Themselves, for emergencies
-merits-exam-q-hop-captain-access-a4 = The Blueshield Officer
-# [StandardProcedures/FiringDemotion.xml]
-merits-exam-q-dismiss-id = A crew member is fully dismissed. What happens to their ID?
-merits-exam-q-dismiss-id-a1 = It is marked Terminated and cut down to maintenance access
-merits-exam-q-dismiss-id-a2 = It is destroyed and they get none
-merits-exam-q-dismiss-id-a3 = Nothing; they are simply told to stop working
-merits-exam-q-dismiss-id-a4 = It keeps its access but loses the job title
-merits-exam-q-dismiss-who = Who authorises a dismissal or demotion in ordinary circumstances?
-merits-exam-q-dismiss-who-a1 = The relevant head of staff or the Captain
-merits-exam-q-dismiss-who-a2 = Any two members of the department
-merits-exam-q-dismiss-who-a3 = Security, after an arrest
-merits-exam-q-dismiss-who-a4 = The Head of Personnel alone
-# [Jobs/Command/CommandSOP.xml]
-merits-exam-q-heads-arrest = A head who is not the Head of Security is attacked and overpowers the attacker. What may they do?
-merits-exam-q-heads-arrest-a1 = Detain the attacker and hand them to Security; sentencing is not theirs
-merits-exam-q-heads-arrest-a2 = Set a brig time themselves
-merits-exam-q-heads-arrest-a3 = Nothing; only Security may restrain anyone
-merits-exam-q-heads-arrest-a4 = Search the whole department for accomplices
-# [Jobs/Command/ChiefEngineerSOP.xml, ChiefMedicalOfficerSOP.xml, QuartermasterSOP.xml, ResearchDirectorSOP.xml, HeadOfSecuritySOP.xml]
-merits-exam-q-ce-first = The shift has just started and you are Chief Engineer. What comes before anything else?
-merits-exam-q-ce-first-a1 = Getting the station's engine set up and supplying power
-merits-exam-q-ce-first-a2 = Handing out building permits
-merits-exam-q-ce-first-a3 = Setting up atmospherics yourself
-merits-exam-q-ce-first-a4 = Taking the fire axe out of its case
-merits-exam-q-cmo-mixtures = A chemist wants to make an explosive mixture. When may the Chief Medical Officer allow it?
-merits-exam-q-cmo-mixtures-a1 = With the Captain's consent, or in a clear and urgent danger to the station
-merits-exam-q-cmo-mixtures-a2 = Whenever the chemist promises to be careful
-merits-exam-q-cmo-mixtures-a3 = Never, whatever the situation
-merits-exam-q-cmo-mixtures-a4 = If Science asks for it in writing
-merits-exam-q-qm-weapons = On a quiet shift someone asks Cargo to order Security weapons. Whose permission does the Quartermaster need?
-merits-exam-q-qm-weapons-a1 = The Head of Security's or the Captain's
-merits-exam-q-qm-weapons-a2 = None; the Quartermaster decides all orders
-merits-exam-q-qm-weapons-a3 = The Head of Personnel's
-merits-exam-q-qm-weapons-a4 = The person paying for it
-merits-exam-q-rd-laws = The Research Director wants to change the station AI's laws. What approval is needed?
-merits-exam-q-rd-laws-a1 = The Captain's and another head's; the Captain's alone if there is no other head
-merits-exam-q-rd-laws-a2 = None; the AI belongs to Science
-merits-exam-q-rd-laws-a3 = The AI's own agreement
-merits-exam-q-rd-laws-a4 = A majority of the Science department
-merits-exam-q-hos-overrule = May the Head of Security overrule the Captain?
-merits-exam-q-hos-overrule-a1 = Only when the Captain's decision plainly breaks procedure or Space Law, and Central Command is then told
-merits-exam-q-hos-overrule-a2 = Always, in matters of security
-merits-exam-q-hos-overrule-a3 = Never, whatever the order
-merits-exam-q-hos-overrule-a4 = Only on red alert
-# [StandardProcedures/EarlyEvacuationSOP.xml]
-merits-exam-q-early-launch = When may the evacuation shuttle be launched early?
-merits-exam-q-early-launch-a1 = Only when there is an immediate threat to the shuttle itself
-merits-exam-q-early-launch-a2 = As soon as all heads are aboard
-merits-exam-q-early-launch-a3 = When most of the crew ask for it
-merits-exam-q-early-launch-a4 = Whenever the Captain is tired of waiting
-# [Resources/ServerInfo/_GraveShift/Guidebook/Command/ServiceRecord.xml, this design]
-merits-exam-q-record-scope = You are Chief Engineer and saw outstanding work by a doctor. How can it earn them standing points?
-merits-exam-q-record-scope-a1 = Tell the Captain, the Head of Personnel or the Chief Medical Officer; you can only change the points of Engineering
-merits-exam-q-record-scope-a2 = Award the points yourself; any head may reward anyone
-merits-exam-q-record-scope-a3 = Print a commendation form; the paper counts as points
-merits-exam-q-record-scope-a4 = It cannot; only the AI changes points
+cmd-merits-exam-bad-exam = There is no exam "{ $exam }". The exams are: { $exams }.
+cmd-merits-exam-passed = The { $exam } now counts as passed.
+cmd-merits-exam-already = That player has already passed the { $exam }.
+cmd-merits-exam-reset = The { $exam } record is cleared.
+cmd-merits-exam-reset-none = That player had no { $exam } record.
 
 # Department audit
 ghost-role-information-merit-inspector-name = CentCom Auditor
@@ -481,4 +349,4 @@ cmd-merits-audit-hint = [department]
 # The note under a point-gated job in the character editor
 merits-lobby-note = Needs { $needs }. Without these points you only get this job in a round where no qualified player takes it.
 merits-lobby-note-need = { $need } { $department } points (you have { $have })
-merits-lobby-note-exam = The command exam is needed too.
+merits-lobby-note-exam = The { $exam } is needed too.

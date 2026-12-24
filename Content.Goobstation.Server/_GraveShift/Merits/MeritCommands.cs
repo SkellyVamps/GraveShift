@@ -24,6 +24,7 @@ public sealed partial class MeritsShowCommand : LocalizedEntityCommands
     [Dependency] private MeritManager _manager = default!;
     [Dependency] private IPlayerLocator _locator = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private MeritExamSystem _exam = default!;
 
     private const int Shown = 30;
 
@@ -40,7 +41,7 @@ public sealed partial class MeritsShowCommand : LocalizedEntityCommands
 
         List<StandingChange> rows;
         Dictionary<string, int> standing;
-        StandingExam? exam;
+        List<StandingExam> exams;
         try
         {
             var located = await _locator.LookupIdByNameOrIdAsync(args[0]);
@@ -52,7 +53,7 @@ public sealed partial class MeritsShowCommand : LocalizedEntityCommands
 
             rows = await _manager.GetEntriesOffline(located.UserId);
             standing = await _manager.GetStandingOffline(located.UserId);
-            exam = await _manager.GetExamOffline(located.UserId);
+            exams = await _manager.GetExamsOffline(located.UserId);
         }
         catch (Exception e)
         {
@@ -70,10 +71,22 @@ public sealed partial class MeritsShowCommand : LocalizedEntityCommands
             }
         }
 
-        shell.WriteLine(Loc.GetString(
-            exam is { Passed: true } ? "cmd-merits-show-exam-passed" : "cmd-merits-show-exam-not",
-            ("note", exam?.PassedNote ?? string.Empty),
-            ("attempts", exam?.Attempts ?? 0)));
+        // Every exam a job asks for, then any other the account has a record of.
+        var names = rules != null
+            ? MeritMath.Exams(rules).Select(exam => exam.Id).ToList()
+            : new List<string>();
+        names.AddRange(exams.Select(record => record.Exam).Where(exam => !names.Contains(exam)).Order().ToList());
+
+        foreach (var id in names)
+        {
+            var record = exams.FirstOrDefault(row => row.Exam == id);
+
+            shell.WriteLine(Loc.GetString(
+                record is { Passed: true } ? "cmd-merits-show-exam-passed" : "cmd-merits-show-exam-not",
+                ("exam", _exam.ExamName(id)),
+                ("note", record?.PassedNote ?? string.Empty),
+                ("attempts", record?.Attempts ?? 0)));
+        }
 
         if (rows.Count == 0)
         {
@@ -548,6 +561,7 @@ public sealed partial class MeritsRebindCommand : LocalizedEntityCommands
 [AdminCommand(AdminFlags.Admin)]
 public sealed partial class MeritsStatsCommand : LocalizedEntityCommands
 {
+    [Dependency] private MeritExamSystem _exam = default!;
     [Dependency] private MeritGateSystem _gate = default!;
     [Dependency] private MeritSystem _merits = default!;
     [Dependency] private MeritManager _manager = default!;
@@ -565,7 +579,7 @@ public sealed partial class MeritsStatsCommand : LocalizedEntityCommands
         }
 
         var counters = new Dictionary<Guid, Dictionary<string, int>>();
-        var passers = new HashSet<Guid>();
+        var passers = new HashSet<(Guid User, string Exam)>();
         try
         {
             foreach (var (user, department, points) in await _manager.GetAllCounters())
@@ -587,7 +601,7 @@ public sealed partial class MeritsStatsCommand : LocalizedEntityCommands
         {
             var needsExam = _gate.NeedsExam(gate);
             var count = counters.Count(pair =>
-                StandingMath.MeetsGate(gate.Points, pair.Value) && (!needsExam || passers.Contains(pair.Key)));
+                StandingMath.MeetsGate(gate.Points, pair.Value) && (!needsExam || passers.Contains((pair.Key, gate.Exam!.Value.Id))));
 
             var state = !gateOn
                 ? "cmd-merits-stats-off"
@@ -601,8 +615,21 @@ public sealed partial class MeritsStatsCommand : LocalizedEntityCommands
                 ("job", gate.Job.Id),
                 ("count", count),
                 ("need", string.Join(", ", gate.Points.Select(pair => $"{pair.Key} {pair.Value}"))),
-                ("exam", needsExam ? "true" : "false"),
+                ("exam", needsExam
+                    ? Loc.GetString("cmd-merits-stats-need-exam", ("exam", _exam.ExamName(gate.Exam!.Value)))
+                    : string.Empty),
                 ("state", Loc.GetString(state))));
+        }
+
+        // Each exam a job asks for, then any other with a pass on record.
+        var exams = _gate.Gates.Where(gate => gate.Exam != null).Select(gate => gate.Exam!.Value.Id).Distinct().ToList();
+        exams.AddRange(passers.Select(pass => pass.Exam).Distinct().Where(exam => !exams.Contains(exam)).Order().ToList());
+
+        foreach (var exam in exams)
+        {
+            shell.WriteLine(Loc.GetString("cmd-merits-stats-exam",
+                ("exam", _exam.ExamName(exam)),
+                ("count", passers.Count(pass => pass.Exam == exam))));
         }
 
         // The running round, from memory only.
@@ -783,7 +810,8 @@ public sealed partial class MeritsPairsCommand : LocalizedEntityCommands
 }
 
 /// <summary>
-/// Marks the command exam as passed for a player, or clears their exam record.
+/// Marks an exam as passed for a player, or clears their record of it. Without an exam id it is the command
+/// exam.
 /// </summary>
 [AdminCommand(AdminFlags.Admin)]
 public sealed partial class MeritsExamCommand : LocalizedEntityCommands
@@ -791,6 +819,7 @@ public sealed partial class MeritsExamCommand : LocalizedEntityCommands
     [Dependency] private MeritExamSystem _exam = default!;
     [Dependency] private MeritManager _manager = default!;
     [Dependency] private IPlayerLocator _locator = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     private static readonly string[] Actions = { "pass", "reset" };
 
@@ -798,7 +827,7 @@ public sealed partial class MeritsExamCommand : LocalizedEntityCommands
 
     public override async void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        if (args.Length != 2)
+        if (args.Length is not (2 or 3))
         {
             shell.WriteError(Loc.GetString("shell-wrong-arguments-number"));
             shell.WriteLine(Help);
@@ -812,6 +841,17 @@ public sealed partial class MeritsExamCommand : LocalizedEntityCommands
             return;
         }
 
+        var wanted = args.Length == 3 ? args[2] : MeritMath.ExamId;
+        var exam = ExamIds().FirstOrDefault(id => string.Equals(id, wanted, StringComparison.OrdinalIgnoreCase));
+        if (exam == null)
+        {
+            shell.WriteError(Loc.GetString("cmd-merits-exam-bad-exam",
+                ("exam", wanted),
+                ("exams", string.Join(", ", ExamIds()))));
+            return;
+        }
+
+        var name = _exam.ExamName(exam);
         var admin = shell.Player?.Name ?? "Server";
 
         try
@@ -825,18 +865,20 @@ public sealed partial class MeritsExamCommand : LocalizedEntityCommands
 
             if (!pass)
             {
-                var removed = await _exam.AdminReset(located.UserId, admin);
-                shell.WriteLine(Loc.GetString(removed ? "cmd-merits-exam-reset" : "cmd-merits-exam-reset-none"));
+                var removed = await _exam.AdminReset(located.UserId, exam, admin);
+                shell.WriteLine(Loc.GetString(
+                    removed ? "cmd-merits-exam-reset" : "cmd-merits-exam-reset-none",
+                    ("exam", name)));
                 return;
             }
 
-            if (await _manager.GetExamOffline(located.UserId) is { Passed: true })
+            if (await _manager.GetExamOffline(located.UserId, exam) is { Passed: true })
             {
-                shell.WriteLine(Loc.GetString("cmd-merits-exam-already"));
+                shell.WriteLine(Loc.GetString("cmd-merits-exam-already", ("exam", name)));
                 return;
             }
 
-            if (!await _exam.AdminPass(located.UserId, admin))
+            if (!await _exam.AdminPass(located.UserId, exam, admin))
             {
                 shell.WriteError(Loc.GetString("cmd-merits-no-player"));
                 return;
@@ -848,7 +890,12 @@ public sealed partial class MeritsExamCommand : LocalizedEntityCommands
             return;
         }
 
-        shell.WriteLine(Loc.GetString("cmd-merits-exam-passed"));
+        shell.WriteLine(Loc.GetString("cmd-merits-exam-passed", ("exam", name)));
+    }
+
+    private IEnumerable<string> ExamIds()
+    {
+        return _prototypes.EnumeratePrototypes<MeritExamPrototype>().Select(exam => exam.ID).Order();
     }
 
     public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
@@ -857,6 +904,7 @@ public sealed partial class MeritsExamCommand : LocalizedEntityCommands
         {
             1 => CompletionResult.FromHintOptions(CompletionHelper.SessionNames(), Loc.GetString("shell-argument-username-hint")),
             2 => CompletionResult.FromOptions(Actions),
+            3 => CompletionResult.FromHintOptions(ExamIds(), Loc.GetString("cmd-merits-exam-hint-exam")),
             _ => CompletionResult.Empty,
         };
     }

@@ -1,0 +1,203 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Science exam, for the Research Director.
+# To change it, edit this file: every question stands with its answers. "right" is the right answer and "wrong" the three
+# wrong ones; the game shuffles them. How to edit: Docs/editing-exams.md.
+
+- type: meritExam
+  id: Science
+  name: Science exam
+  questionsPerAttempt: 10
+  passMark: 8
+  questions:
+
+  - id: sci-rd-green-duty
+    question: "On green alert the Research Director must see that research is being done. What must they also monitor?"
+    right: "Anomaly and artifact progress, and robotics"
+    wrong:
+    - "Salvage expeditions and what they bring back"
+    - "The power supply feeding the Science lathes"
+    - "Cargo orders paid for from Science funds"
+
+  - id: sci-rd-green-arms
+    question: "What weapons is the Research Director permitted to carry on green alert?"
+    right: "A telescopic baton and a flash"
+    wrong:
+    - "A stun baton and a disabler"
+    - "A flash and a Protolathe gun"
+    - "A disabler and pepper spray"
+
+  - id: sci-rd-hardsuit
+    question: "How should the Research Director treat their Experimental Hardsuit on green alert?"
+    right: "They may wear or carry it, but keep it inactive unless needed"
+    wrong:
+    - "They must leave it in their locker until red alert is declared"
+    - "They should keep it active all shift as a precaution"
+    - "They may wear it only with the Captain's written permission"
+
+  - id: sci-rd-cyborg-computer
+    question: "What does procedure ask of the Research Director regarding the cyborg computer?"
+    right: "Keep it safe and see it is used properly, without needless harm"
+    wrong:
+    - "Hand it to Security so that officers can manage the cyborgs"
+    - "Leave it open to any scientist so that faults are fixed quickly"
+    - "Keep it switched off until Central Command asks for its use"
+
+  - id: sci-rd-red-weapon
+    question: "On an ordinary red alert, what more may the Research Director carry, and on whose permission?"
+    right: "One weapon made on Science's own lathes, cleared by the Captain, Head of Security or Warden"
+    wrong:
+    - "Any number of Science weapons, with no permission needed from anyone"
+    - "One armory rifle, cleared by the Head of Personnel or Quartermaster"
+    - "One combat mech, cleared by any other head of staff aboard"
+
+  - id: sci-rd-red-silicons
+    question: "On red alert, what should the Research Director do about the AI and the cyborgs?"
+    right: "Do their best to keep them uncorrupted and under crew control"
+    wrong:
+    - "Shut all of them down until the alert level drops to blue"
+    - "Place all of them under the personal command of Security"
+    - "Wipe their lawsets so that they cannot be turned against crew"
+
+  - id: sci-anomaly-warning
+    question: "Before generating an anomaly, what should a scientist do?"
+    right: "Warn both the Common and Science radio channels"
+    wrong:
+    - "Get a signed permit from the Head of Security"
+    - "Tell only the Research Director face to face"
+    - "Ask Engineering to raise the alert to yellow"
+
+  - id: sci-ai-boards
+    question: "A scientist wants to make an AI control board on a green alert shift. What do they need?"
+    right: "Permission from the Research Director or the Captain"
+    wrong:
+    - "Permission from the Chief Engineer or the Warden"
+    - "Nothing, as long as the technology is researched"
+    - "Permission from the station AI and one scientist"
+
+  - id: sci-mmi-consent
+    question: "What is needed before a crew member's MMI is put into a cyborg?"
+    right: "That person's own consent, written or spoken"
+    wrong:
+    - "The consent of the Chief Medical Officer alone"
+    - "A signed order from any head of staff aboard"
+    - "Nothing, provided their body cannot be revived"
+
+  - id: sci-tier-unlock
+    question: "What do you need before you can unlock a technology on the R&D console?"
+    right: "The technologies linked before it in the tree, and enough research points"
+    wrong:
+    - "Three quarters of the tier below it, and enough research points"
+    - "Half of the tier below it, and enough research points"
+    - "Every technology of the tier below it, in all of the disciplines"
+
+  - id: sci-vessel-sync
+    question: "How do you link an anomaly to an empty anomaly vessel?"
+    right: "Scan the anomaly, then use that anomaly scanner on the vessel"
+    wrong:
+    - "Link the vessel to the particle emitter with a multitool"
+    - "Drag the vessel next to the anomaly and wrench it in place"
+    - "Select the anomaly from a list on the research console"
+
+  - id: sci-particle-types
+    question: "How do you find out which particle type has which effect on a particular anomaly?"
+    right: "Scan the anomaly with the anomaly scanner"
+    wrong:
+    - "Read it from the label on the particle emitter"
+    - "Look it up in the list on the research console"
+    - "Use the same mapping as the previous anomaly"
+
+  - id: sci-containment-collapse
+    question: "What happens if an anomaly is hit with too many containment particles?"
+    right: "It collapses and leaves an anomaly core behind"
+    wrong:
+    - "It goes supercritical and destroys its vessel"
+    - "It freezes in place and yields points forever"
+    - "It moves to another random spot on the station"
+
+  - id: sci-supercritical
+    question: "An anomaly linked to a vessel reaches full severity. What should you expect?"
+    right: "A catastrophic event, and the linked vessel explodes"
+    wrong:
+    - "A harmless collapse that leaves a core in the vessel"
+    - "A stronger pulse, after which severity starts again"
+    - "A safe shutdown of the vessel and a lasting point bonus"
+
+  - id: sci-ape-lock
+    question: "What does locking a particle emitter (A.P.E.) prevent?"
+    right: "Taking it apart, switching it, or changing its particle type"
+    wrong:
+    - "Anyone outside Science from scanning the anomaly it faces"
+    - "The anomaly from pulsing or reaching a supercritical state"
+    - "The linked vessel from losing points when severity drops"
+
+  - id: sci-analysis-console-link
+    question: "A new analysis console shows nothing. How is it connected to the artifact analyzer?"
+    right: "Link the two with a multitool"
+    wrong:
+    - "Run cable to it with a cable coil"
+    - "Scan both with the node scanner"
+    - "Swipe the Research Director's ID"
+
+  - id: sci-node-scanner
+    question: "You are inside the artifact chamber, away from the console. What does the hand-held node scanner show?"
+    right: "Which node is being triggered and whether the artifact is ready"
+    wrong:
+    - "The research points held by every server on the station"
+    - "The severity and particle reactions of the artifact"
+    - "The list of crew who have handled the artifact this shift"
+
+  - id: sci-manual-activation
+    question: "What does manually activating an artifact do?"
+    right: "Fires its active nodes at once and uses up durability"
+    wrong:
+    - "Unlocks one new node on the next layer at no cost"
+    - "Fires one node of your choice and restores durability"
+    - "Converts every locked node into points and breaks it"
+
+  - id: sci-fragments
+    question: "How many artifact fragments does it take to build a new artifact?"
+    right: "Four"
+    wrong:
+    - "Two"
+    - "Six"
+    - "Eight"
+
+  - id: sci-lathe-no-recipes
+    question: "Where does a lathe such as the exosuit fabricator get the recipes that Science has researched?"
+    right: "From the R&D server it is connected to"
+    wrong:
+    - "From a disk that each lathe has to be fed by hand"
+    - "From its circuit board, fixed when the board is printed"
+    - "From whichever materials have been loaded into it"
+
+  - id: sci-ripley-boards
+    question: "Besides its frame, limbs, wiring and tool work, which circuit boards does a Ripley need?"
+    right: "A central controls module and a peripherals control module"
+    wrong:
+    - "A central controls module and a targeting control module"
+    - "A peripherals control module and a cyborg endoskeleton board"
+    - "A circuit imprinter board and an exosuit fabricator board"
+
+  - id: sci-borg-retype
+    question: "A cyborg already specialised for engineering is needed in Medical. What must robotics do?"
+    right: "Build a new chassis and move the brain and power cell across"
+    wrong:
+    - "Swap its engineering modules for medical ones in the old chassis"
+    - "Reset its chassis type on the research and development console"
+    - "Upload a new medical lawset so that it can pick a new type"
+
+  - id: sci-slime-grinder
+    question: "In xenobiology, how do you get the slime extract from a dead slime?"
+    right: "Drag it onto a slime grinder and wait"
+    wrong:
+    - "Cut it open on a surgery table with a scalpel"
+    - "Feed it to a larger slime and wait for it to split"
+    - "Inject it with plasma and collect what is left"
+
+  - id: sci-slime-taming
+    question: "What makes a baby slime you are keeping leave you alone when it looks for something to latch onto?"
+    right: "Petting it until it is tamed"
+    wrong:
+    - "Keeping it underfed"
+    - "Scanning it with the slime scanner again and again"
+    - "Injecting a slime core with blood nearby"

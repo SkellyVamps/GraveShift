@@ -220,16 +220,16 @@ public sealed class MeritCVars
 
     #endregion
 
-    #region Command exam
+    #region Exams
 
     /// <summary>
-    /// Command exam: whether a passed exam is part of qualifying for the gates marked "exam".
+    /// Exams: whether a passed exam is part of qualifying for the gates that name one.
     /// </summary>
     public static readonly CVarDef<bool> ExamRequired =
         CVarDef.Create("graveshift.merits.exam_required", true, CVar.SERVERONLY);
 
     /// <summary>
-    /// Command exam: minutes to wait after a failed attempt. 0 means none.
+    /// Exams: minutes to wait after a failed attempt at an exam. 0 means none.
     /// </summary>
     public static readonly CVarDef<int> ExamRetryMinutes =
         CVarDef.Create("graveshift.merits.exam_retry_minutes", 30, CVar.SERVERONLY);

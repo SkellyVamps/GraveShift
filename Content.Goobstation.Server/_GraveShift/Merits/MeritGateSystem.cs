@@ -107,21 +107,25 @@ public sealed partial class MeritGateSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether the command exam is part of qualifying for this gate at present.
+    /// Whether a passed exam is part of qualifying for this gate at present. An exam that cannot be sat (it
+    /// is missing, or has no usable question) is not asked for.
     /// </summary>
     public bool NeedsExam(MeritJobGate gate)
     {
-        return gate.Exam && _cfg.GetCVar(MeritCVars.ExamRequired);
+        return gate.Exam is { } exam
+               && _cfg.GetCVar(MeritCVars.ExamRequired)
+               && ProtoMan.TryIndex(exam, out var proto)
+               && proto.Drawn > 0;
     }
 
     /// <summary>
     /// Whether a connected user qualifies for a gate: every listed counter and, where the gate asks for it,
-    /// a passed command exam.
+    /// the exam it names, passed.
     /// </summary>
     public bool Qualifies(NetUserId user, MeritJobGate gate)
     {
         return StandingMath.MeetsGate(gate.Points, _manager.GetStanding(user))
-               && (!NeedsExam(gate) || _manager.HasPassedExam(user));
+               && (!NeedsExam(gate) || _manager.HasPassedExam(user, gate.Exam!.Value));
     }
 
     /// <summary>

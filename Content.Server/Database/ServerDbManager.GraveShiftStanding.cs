@@ -6,7 +6,7 @@ using Robust.Shared.Network;
 
 namespace Content.Server.Database;
 
-// GraveShift: storage of standing points (counters, history, rounds worked, command exam).
+// GraveShift: storage of standing points (counters, history, rounds worked, exams).
 public partial interface IServerDbManager
 {
     Task<Dictionary<string, int>> GetStandingAsync(NetUserId user, CancellationToken cancel = default);
@@ -37,11 +37,16 @@ public partial interface IServerDbManager
 
     Task<int?> AddStandingJobRoundAsync(NetUserId user, string job, int roundId);
 
-    Task<StandingExam?> GetStandingExamAsync(NetUserId user, CancellationToken cancel = default);
+    Task<List<StandingExam>> GetStandingExamsAsync(NetUserId user, CancellationToken cancel = default);
 
-    Task<StandingExam?> RecordStandingExamAsync(NetUserId user, bool passed, string? note, DateTime atUtc);
+    Task<StandingExam?> RecordStandingExamAsync(
+        NetUserId user,
+        string exam,
+        bool passed,
+        string? note,
+        DateTime atUtc);
 
-    Task<bool> ResetStandingExamAsync(NetUserId user);
+    Task<bool> ResetStandingExamAsync(NetUserId user, string exam);
 
     Task MarkStandingChangesAsync(IReadOnlyCollection<int> ids);
 
@@ -55,7 +60,7 @@ public partial interface IServerDbManager
 
     Task<List<(Guid User, string Department, int Points)>> GetStandingCountersAllAsync(CancellationToken cancel = default);
 
-    Task<List<Guid>> GetStandingExamPassersAsync(CancellationToken cancel = default);
+    Task<List<(Guid User, string Exam)>> GetStandingExamPassersAsync(CancellationToken cancel = default);
 }
 
 public sealed partial class ServerDbManager
@@ -128,22 +133,27 @@ public sealed partial class ServerDbManager
         return RunDbCommand(() => _db.AddStandingJobRoundAsync(user, job, roundId));
     }
 
-    public Task<StandingExam?> GetStandingExamAsync(NetUserId user, CancellationToken cancel = default)
+    public Task<List<StandingExam>> GetStandingExamsAsync(NetUserId user, CancellationToken cancel = default)
     {
         DbReadOpsMetric.Inc();
-        return RunDbCommand(() => _db.GetStandingExamAsync(user, cancel));
+        return RunDbCommand(() => _db.GetStandingExamsAsync(user, cancel));
     }
 
-    public Task<StandingExam?> RecordStandingExamAsync(NetUserId user, bool passed, string? note, DateTime atUtc)
+    public Task<StandingExam?> RecordStandingExamAsync(
+        NetUserId user,
+        string exam,
+        bool passed,
+        string? note,
+        DateTime atUtc)
     {
         DbWriteOpsMetric.Inc();
-        return RunDbCommand(() => _db.RecordStandingExamAsync(user, passed, note, atUtc));
+        return RunDbCommand(() => _db.RecordStandingExamAsync(user, exam, passed, note, atUtc));
     }
 
-    public Task<bool> ResetStandingExamAsync(NetUserId user)
+    public Task<bool> ResetStandingExamAsync(NetUserId user, string exam)
     {
         DbWriteOpsMetric.Inc();
-        return RunDbCommand(() => _db.ResetStandingExamAsync(user));
+        return RunDbCommand(() => _db.ResetStandingExamAsync(user, exam));
     }
 
     public Task MarkStandingChangesAsync(IReadOnlyCollection<int> ids)
@@ -174,7 +184,7 @@ public sealed partial class ServerDbManager
         return RunDbCommand(() => _db.GetStandingCountersAllAsync(cancel));
     }
 
-    public Task<List<Guid>> GetStandingExamPassersAsync(CancellationToken cancel = default)
+    public Task<List<(Guid User, string Exam)>> GetStandingExamPassersAsync(CancellationToken cancel = default)
     {
         DbReadOpsMetric.Inc();
         return RunDbCommand(() => _db.GetStandingExamPassersAsync(cancel));

@@ -42,17 +42,27 @@ When a round starts, each ready player counts for one of these jobs only, out of
 qualify for and could be given: the one they set highest, even if it has no place at the start of the round. When
 two are set equally high, one with such a place comes first, then the one higher in the list above. When more players count for a job than it has places
 at the start of the round, the extra ones count for their next job instead. A job
-that nobody counts for is open to everyone for that round, without points and without the exam. Otherwise only those
+that nobody counts for is open to everyone for that round, without points and without an exam. Otherwise only those
 who qualify can take it, whether they start the round or join later. If your points drop during a round you keep the
 job you are playing.
 
 The job list in the character editor shows on each of these jobs the points it needs and your own.
 
-## The command exam
-The Captain, the Head of Personnel, the five department heads and the station AI also need the command exam. It
-appears in your Service Record once you have the points for one of those jobs. It asks ten questions from the
-Standard Operating Procedures, which you may read while you answer, and eight right answers pass. One pass covers
-all of those jobs for good. After a fail you can try again in half an hour.
+## Exams
+Some jobs also need an exam, one for each post or group of posts:
+- Command exam: Captain, Head of Personnel and station AI
+- Security exam: Head of Security
+- Engineering exam: Chief Engineer
+- Medical exam: Chief Medical Officer
+- Science exam: Research Director
+- Cargo exam: Quartermaster
+
+The other jobs in the list above need points only. A department head needs only their own department's exam, not the
+command exam.
+
+An exam appears in your Service Record once you have the points for a job that needs it. It says there how many questions
+it asks and how many right answers pass. You may read the guidebook while you answer, and a pass is kept for good.
+After a fail you can try that exam again in half an hour; your other exams are not held up.
 
 ## Who may change points
 - The Captain and the station AI: everyone, each other included.

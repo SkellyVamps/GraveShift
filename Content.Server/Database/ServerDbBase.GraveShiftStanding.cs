@@ -31,7 +31,7 @@ public sealed record StandingReplayResult(
     List<(Guid User, string Department, int Points)> Counters,
     int? RecordId);
 
-// GraveShift: storage of standing points (counters, history, rounds worked, command exam).
+// GraveShift: storage of standing points (counters, history, rounds worked, exams).
 public abstract partial class ServerDbBase
 {
     private const int StandingApplied = (int) StandingChangeStatus.Applied;
@@ -473,30 +473,40 @@ public abstract partial class ServerDbBase
 
     #endregion
 
-    #region Command exam
+    #region Exams
 
     /// <summary>
-    /// The command exam record of an account. Null when it never handed in an attempt.
+    /// The exam records of an account: one per exam it has handed in.
     /// </summary>
-    public async Task<StandingExam?> GetStandingExamAsync(NetUserId user, CancellationToken cancel)
+    public async Task<List<StandingExam>> GetStandingExamsAsync(NetUserId user, CancellationToken cancel)
     {
         await using var db = await GetDb(cancel);
 
-        var row = await db.DbContext.StandingExam
+        var rows = await db.DbContext.StandingExam
             .AsNoTracking()
-            .SingleOrDefaultAsync(e => e.PlayerUserId == user.UserId, cancel);
+            .Where(e => e.PlayerUserId == user.UserId)
+            .ToListAsync(cancel);
 
-        NormalizeStandingExam(row);
-        return row;
+        foreach (var row in rows)
+        {
+            NormalizeStandingExam(row);
+        }
+
+        return rows;
     }
 
     /// <summary>
-    /// Stores the result of a command exam attempt. A pass is permanent: a later fail never clears it. A fail
+    /// Stores the result of an exam attempt. A pass is permanent: a later fail never clears it. A fail
     /// keeps its time, for the retry wait.
     /// </summary>
     /// <param name="note">Kept with a pass: the score, or who marked it as passed.</param>
-    /// <returns>The record afterwards. Null when the account has no player row.</returns>
-    public async Task<StandingExam?> RecordStandingExamAsync(NetUserId user, bool passed, string? note, DateTime atUtc)
+    /// <returns>The record of that exam afterwards. Null when the account has no player row.</returns>
+    public async Task<StandingExam?> RecordStandingExamAsync(
+        NetUserId user,
+        string exam,
+        bool passed,
+        string? note,
+        DateTime atUtc)
     {
         await using var db = await GetDb();
 
@@ -506,11 +516,11 @@ public abstract partial class ServerDbBase
         for (var attempt = 0; ; attempt++)
         {
             var row = await db.DbContext.StandingExam
-                .SingleOrDefaultAsync(e => e.PlayerUserId == user.UserId);
+                .SingleOrDefaultAsync(e => e.PlayerUserId == user.UserId && e.Exam == exam);
 
             if (row == null)
             {
-                row = new StandingExam { PlayerUserId = user.UserId };
+                row = new StandingExam { PlayerUserId = user.UserId, Exam = exam };
                 db.DbContext.StandingExam.Add(row);
             }
 
@@ -544,16 +554,16 @@ public abstract partial class ServerDbBase
     }
 
     /// <summary>
-    /// Removes the command exam record of an account, pass and fails alike, so that it may sit the exam again
+    /// Removes the record of one exam of an account, pass and fails alike, so that it may sit that exam again
     /// at once. For administrators.
     /// </summary>
     /// <returns>False when there was nothing to remove.</returns>
-    public async Task<bool> ResetStandingExamAsync(NetUserId user)
+    public async Task<bool> ResetStandingExamAsync(NetUserId user, string exam)
     {
         await using var db = await GetDb();
 
         var removed = await db.DbContext.StandingExam
-            .Where(e => e.PlayerUserId == user.UserId)
+            .Where(e => e.PlayerUserId == user.UserId && e.Exam == exam)
             .ExecuteDeleteAsync();
 
         return removed > 0;
@@ -661,17 +671,19 @@ public abstract partial class ServerDbBase
     }
 
     /// <summary>
-    /// The accounts that have passed the command exam.
+    /// Every pass on record: the account and the exam.
     /// </summary>
-    public async Task<List<Guid>> GetStandingExamPassersAsync(CancellationToken cancel)
+    public async Task<List<(Guid User, string Exam)>> GetStandingExamPassersAsync(CancellationToken cancel)
     {
         await using var db = await GetDb(cancel);
 
-        return await db.DbContext.StandingExam
+        var rows = await db.DbContext.StandingExam
             .AsNoTracking()
             .Where(e => e.Passed)
-            .Select(e => e.PlayerUserId)
+            .Select(e => new { e.PlayerUserId, e.Exam })
             .ToListAsync(cancel);
+
+        return rows.Select(row => (row.PlayerUserId, row.Exam)).ToList();
     }
 
     #endregion

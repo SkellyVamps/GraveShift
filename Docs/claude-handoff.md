@@ -1,4 +1,4 @@
-# Handoff: where the GraveShift work stands (2026-12-23)
+# Handoff: where the GraveShift work stands (2026-12-24)
 
 This file lets a new Claude Code session (for example on the owner's own computer) continue the work. Read it together
 with `CLAUDE.md` (standing rules) and the documents it points to.
@@ -65,11 +65,12 @@ Crew Ledger, and a CentCom Auditor audits departments. The migrations `GraveShif
 ## Goals of 2026-12-24
 
 1. **Done:** S18 and S19 are built (calls made: `Docs/upstream-sync-review.md`, end of the fourth set of answers).
-2. **Waiting for the owner:** the department exam questions are drafted in `Docs/Designs/department-exams-draft.md`.
-   They are not in the game. After the owner's review: one exam per department, heads sit only their own.
-3. **Voice:** the decisions and the owner's answers on step 1 are in `Docs/Designs/voice-and-exam-notes.md`; the build
-   plan is `Docs/Designs/voice-step1-plan.md`. Step 1 (whisper, talk, shout) is being built first, then step 1b (walls,
-   doors, vacuum), then the owner tries it before step 2 (radio).
+2. **Department exams:** built (one exam per department, heads sit only their own; how to edit:
+   `Docs/editing-exams.md`). Not yet play-tested in a running game.
+3. **Voice:** steps 1 (whisper, talk, shout) and 1b (walls, doors, windows, vacuum, in person or radio) are built and
+   wait for the owner to try them with two microphones. Do not start step 2 (radio, handheld radio and intercom,
+   channels menu, headset rule) before the owner's go-ahead. Answers: `Docs/Designs/voice-and-exam-notes.md`; plan:
+   `Docs/Designs/voice-step1-plan.md`.
 
 The standing points work is committed and pushed (full checks green; both new migrations applied on an empty
 Postgres 17 database). It has not been tried in a running game.

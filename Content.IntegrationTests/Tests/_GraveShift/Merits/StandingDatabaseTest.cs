@@ -14,7 +14,7 @@ namespace Content.IntegrationTests.Tests._GraveShift.Merits;
 
 /// <summary>
 /// Round trips of the standing points storage through the test database (SQLite): counters, history, the
-/// replay after a reversal, rounds worked and the command exam record.
+/// replay after a reversal, rounds worked and the exam records.
 /// </summary>
 [TestFixture]
 public sealed class StandingDatabaseTest : GameTest
@@ -210,7 +210,7 @@ public sealed class StandingDatabaseTest : GameTest
 
         var result = await RunOnServer(() => _db.ApplyStandingChangeAsync(change, Max));
         var rounds = await RunOnServer(() => _db.AddStandingJobRoundAsync(new NetUserId(stranger), "Captain", 1));
-        var exam = await RunOnServer(() => _db.RecordStandingExamAsync(new NetUserId(stranger), true, "8/10", Now));
+        var exam = await RunOnServer(() => _db.RecordStandingExamAsync(new NetUserId(stranger), MeritMath.ExamId, true, "8/10", Now));
 
         using (Assert.EnterMultipleScope())
         {
@@ -396,9 +396,9 @@ public sealed class StandingDatabaseTest : GameTest
     [Description("A fail keeps its time for the retry wait; a pass is permanent; an administrator can clear the record.")]
     public async Task ExamRecordKeepsFailTimeAndAPermanentPass()
     {
-        Assert.That(await RunOnServer(() => _db.GetStandingExamAsync(User)), Is.Null, "No attempt yet.");
+        Assert.That(await ExamRecord(), Is.Null, "No attempt yet.");
 
-        var failed = await RunOnServer(() => _db.RecordStandingExamAsync(User, false, "5/10", Now));
+        var failed = await RunOnServer(() => _db.RecordStandingExamAsync(User, MeritMath.ExamId, false, "5/10", Now));
         using (Assert.EnterMultipleScope())
         {
             Assert.That(failed, Is.Not.Null);
@@ -408,9 +408,9 @@ public sealed class StandingDatabaseTest : GameTest
         }
 
         var later = Now + TimeSpan.FromMinutes(31);
-        await RunOnServer(() => _db.RecordStandingExamAsync(User, false, "7/10", later));
+        await RunOnServer(() => _db.RecordStandingExamAsync(User, MeritMath.ExamId, false, "7/10", later));
 
-        var read = await RunOnServer(() => _db.GetStandingExamAsync(User));
+        var read = await ExamRecord();
         using (Assert.EnterMultipleScope())
         {
             Assert.That(read!.LastFailedAt, Is.EqualTo(later), "The newest fail sets the wait.");
@@ -420,13 +420,13 @@ public sealed class StandingDatabaseTest : GameTest
         }
 
         var passedAt = later + TimeSpan.FromMinutes(31);
-        await RunOnServer(() => _db.RecordStandingExamAsync(User, true, "8/10", passedAt));
+        await RunOnServer(() => _db.RecordStandingExamAsync(User, MeritMath.ExamId, true, "8/10", passedAt));
 
         // Neither a later fail nor a second pass changes a pass.
-        await RunOnServer(() => _db.RecordStandingExamAsync(User, false, "0/10", passedAt + TimeSpan.FromHours(1)));
-        await RunOnServer(() => _db.RecordStandingExamAsync(User, true, "admin", passedAt + TimeSpan.FromHours(2)));
+        await RunOnServer(() => _db.RecordStandingExamAsync(User, MeritMath.ExamId, false, "0/10", passedAt + TimeSpan.FromHours(1)));
+        await RunOnServer(() => _db.RecordStandingExamAsync(User, MeritMath.ExamId, true, "admin", passedAt + TimeSpan.FromHours(2)));
 
-        read = await RunOnServer(() => _db.GetStandingExamAsync(User));
+        read = await ExamRecord();
         using (Assert.EnterMultipleScope())
         {
             Assert.That(read!.Passed, Is.True);
@@ -438,9 +438,40 @@ public sealed class StandingDatabaseTest : GameTest
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(await RunOnServer(() => _db.ResetStandingExamAsync(User)), Is.True);
-            Assert.That(await RunOnServer(() => _db.GetStandingExamAsync(User)), Is.Null);
-            Assert.That(await RunOnServer(() => _db.ResetStandingExamAsync(User)), Is.False);
+            Assert.That(await RunOnServer(() => _db.ResetStandingExamAsync(User, MeritMath.ExamId)), Is.True);
+            Assert.That(await ExamRecord(), Is.Null);
+            Assert.That(await RunOnServer(() => _db.ResetStandingExamAsync(User, MeritMath.ExamId)), Is.False);
         }
+    }
+
+    [Test]
+    [Description("Every exam has its own row: attempts, passes, fails and a reset of one leave the others alone.")]
+    public async Task ExamRecordsAreKeptPerExam()
+    {
+        await RunOnServer(() => _db.RecordStandingExamAsync(User, MeritMath.ExamId, true, "8/10", Now));
+        await RunOnServer(() => _db.RecordStandingExamAsync(User, "Security", false, "3/10", Now));
+
+        var command = await ExamRecord();
+        var security = await ExamRecord("Security");
+        var passers = await RunOnServer(() => _db.GetStandingExamPassersAsync(default));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That((command!.Passed, command.Attempts, command.LastFailedAt), Is.EqualTo((true, 1, (DateTime?) null)));
+            Assert.That((security!.Passed, security.Attempts, security.LastFailedAt), Is.EqualTo((false, 1, (DateTime?) Now)));
+            Assert.That(passers, Is.EqualTo(new[] { (User.UserId, MeritMath.ExamId) }));
+        }
+
+        Assert.That(await RunOnServer(() => _db.ResetStandingExamAsync(User, "Security")), Is.True);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(await ExamRecord("Security"), Is.Null);
+            Assert.That((await ExamRecord())?.Passed, Is.True);
+        }
+    }
+
+    private async Task<StandingExam> ExamRecord(string exam = MeritMath.ExamId)
+    {
+        var records = await RunOnServer(() => _db.GetStandingExamsAsync(User, default));
+        return records.SingleOrDefault(record => record.Exam == exam);
     }
 }

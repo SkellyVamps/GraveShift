@@ -1,0 +1,219 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Medical exam, for the Chief Medical Officer.
+# To change it, edit this file: every question stands with its answers. "right" is the right answer and "wrong" the three
+# wrong ones; the game shuffles them. How to edit: Docs/editing-exams.md.
+
+- type: meritExam
+  id: Medical
+  name: Medical exam
+  questionsPerAttempt: 10
+  passMark: 8
+  questions:
+
+  - id: med-cmo-virus-release
+    question: "A virologist wants to release a helpful virus on the crew. What must be true before the Chief Medical Officer allows it?"
+    right: "All symptoms are listed and a vaccine is on hand"
+    wrong:
+    - "The Head of Personnel has signed off on it"
+    - "It was tested on a volunteer from the department"
+    - "Half of the crew has agreed to be infected"
+
+  - id: med-cmo-virus-symptoms
+    question: "Which symptoms may a virus have if the Chief Medical Officer is to allow its release?"
+    right: "Only neutral or harmless ones"
+    wrong:
+    - "Mild damage that medicine can treat"
+    - "Any at all, as long as a vaccine exists"
+    - "Harmful ones that wear off within the shift"
+
+  - id: med-cmo-syringe-gun
+    question: "When may the Chief Medical Officer's syringe gun be loaded with harmful chemicals?"
+    right: "Only in emergencies such as Blob or Delta Alert"
+    wrong:
+    - "Whenever a patient in Medbay turns violent"
+    - "At any time, since it is part of the post"
+    - "On blue alert and above, to defend Medbay"
+
+  - id: med-cmo-clone-exception
+    question: "The Chief Medical Officer must see that cloneable corpses are cloned. Which case is the exception?"
+    right: "The person has had a successful brain transplant"
+    wrong:
+    - "The person died while breaking Space Law"
+    - "The body has been lying in the morgue a long while"
+    - "The person held no post in a department"
+
+  - id: med-cmo-priority
+    question: "A member of Command and a regular doctor both need the Chief Medical Officer's treatment. Whom should the CMO work on when possible?"
+    right: "The member of Command"
+    wrong:
+    - "The regular doctor, to keep Medbay staffed"
+    - "Whoever arrived at Medbay first"
+    - "Neither; a head does not treat patients"
+
+  - id: med-cmo-cloning-setup
+    question: "Who is responsible for setting up the cloning devices where Medical staff can reach them?"
+    right: "The Chief Medical Officer"
+    wrong:
+    - "The Chief Engineer"
+    - "Whichever Chemist is on duty"
+    - "The Research Director"
+
+  - id: med-doctor-defib
+    question: "What must Medical Doctors make sure is always available in the main treatment area?"
+    right: "At least one defibrillator"
+    wrong:
+    - "At least one full set of surgery tools"
+    - "At least one stocked cryo pod"
+    - "At least one filled oxygen tank"
+
+  - id: med-self-harm
+    question: "A doctor chooses to treat a patient who has been deliberately hurting themselves. What should happen next?"
+    right: "Refer them to the on-station Psychologist"
+    wrong:
+    - "Report them to Security for an arrest"
+    - "Keep them strapped to a bed until shift end"
+    - "Ask the Captain to have them demoted"
+
+  - id: med-intern-role
+    question: "What should a Medical Intern concentrate on?"
+    right: "Helping doctors and paramedics, and light care"
+    wrong:
+    - "Mixing the medicine stock in Chemistry"
+    - "Doing the surgeries so doctors are free"
+    - "Running the cloning equipment on their own"
+
+  - id: med-paramedic-cover
+    question: "There are no active Medical Doctors or Interns. What is expected of the Paramedics?"
+    right: "They take on the duties of regular doctors"
+    wrong:
+    - "They only collect the wounded and wait"
+    - "They close Medbay until a doctor arrives"
+    - "They hand patients over to the Chemists"
+
+  - id: med-clone-release
+    question: "A crew member has just been cloned. When may they be released?"
+    right: "Once fully healed, with damage and organs fixed"
+    wrong:
+    - "As soon as they are out of the cloning pod"
+    - "Once Security has checked them for implants"
+    - "After the Head of Personnel prints a new ID"
+
+  - id: med-chemist-fridge
+    question: "How is brain damage repaired?"
+    right: "With surgery on the head"
+    wrong:
+    - "With a dose of Mannitol"
+    - "With a cryo pod filled with Cryoxadone"
+    - "With a defibrillator"
+
+  - id: med-chemist-narcotics
+    question: "When may a Chemist produce narcotics?"
+    right: "When there is a fair backstock of wound medicine"
+    wrong:
+    - "Whenever a crew member pays for them"
+    - "During the first half hour of the shift"
+    - "Only when the Head of Security orders them"
+
+  - id: med-chemist-leave
+    question: "The Medical Fridge is empty of medicine. Which of these still allows the Chemist to leave Chemistry?"
+    right: "They need to go and collect fungus"
+    wrong:
+    - "They want a break at the bar"
+    - "A friend in Cargo asks for a hand"
+    - "Nobody has asked for medicine yet"
+
+  - id: med-razorium
+    question: "Why should a patient finish metabolizing one brute medicine before getting a different one, such as Puncturase after Bicaridine?"
+    right: "The two can mix into harmful Razorium"
+    wrong:
+    - "The second one cancels all the healing"
+    - "The patient falls into a long deep sleep"
+    - "The mix turns into a strong narcotic"
+
+  - id: med-stasis-bed
+    question: "A patient is on a stasis bed. What must happen before swallowed or injected medicine works properly?"
+    right: "Take them off the stasis bed"
+    wrong:
+    - "Turn the bed's power up higher"
+    - "Give them double the normal dose"
+    - "Cover them to keep them warm"
+
+  - id: med-rotting-body
+    question: "A dead crew member's body has started to rot. You use a defibrillator on it straight away. What happens?"
+    right: "It fails to revive them while the body is rotting"
+    wrong:
+    - "They come back in a critical condition"
+    - "It works if brute packs and ointment were used first"
+    - "It works if they were injected with epinephrine first"
+
+  - id: med-cryo-clothing
+    question: "What should you do before placing a patient in a cryo pod?"
+    right: "Remove winter clothing and hardsuits"
+    wrong:
+    - "Dress them warmly against the cold"
+    - "Give them a large dose of Leporazine"
+    - "Strap them to a stasis bed for a while"
+
+  - id: med-cryo-opporozidone
+    question: "What is the warmest a patient in a cryo pod can be for Opporozidone to work?"
+    right: "150K"
+    wrong:
+    - "100K"
+    - "213K"
+    - "273K"
+
+  - id: med-plague-source
+    question: "Diseases on the station most often come from which source?"
+    right: "A plague mouse"
+    wrong:
+    - "Spoiled food from the kitchen"
+    - "A leak in the air supply"
+    - "Dirty tools in the surgery room"
+
+  - id: med-vaccine-limit
+    question: "A crew member is already sick. What can a vaccine for that disease do for them?"
+    right: "It will not cure the infection they have"
+    wrong:
+    - "It cures them within a few seconds"
+    - "It halves the strength of their symptoms"
+    - "It stops them passing it to other people"
+
+  - id: med-vaccinator-input
+    question: "What does the virologist put into the vaccinator to make a vaccine?"
+    right: "A swab carrying the disease"
+    wrong:
+    - "A beaker of Spaceacilin"
+    - "A blood pack from a healthy person"
+    - "A printout from the health analyzer"
+
+  - id: med-surgery-protection
+    question: "What should a surgeon wear so the patient is not harmed by contamination?"
+    right: "A mask and gloves"
+    wrong:
+    - "A hardsuit and helmet"
+    - "A lab coat and goggles"
+    - "A winter coat and boots"
+
+  - id: med-surgery-sedation
+    question: "What happens if you operate on a patient who has not been sedated?"
+    right: "They feel much pain and the wounds get worse"
+    wrong:
+    - "The surgery cannot be started on them"
+    - "Their organs are rejected when put back"
+    - "They recover faster but lose their memory"
+
+  - id: med-rapid-patch
+    question: "How much medicine does a rapid patch pass into a patient each second?"
+    right: "2 units"
+    wrong:
+    - "0.5 units"
+    - "1 unit"
+    - "4 units"
+
+  - id: med-suit-injector-crit
+    question: "A crew member goes critical while their hardsuit's suit injector holds a cartridge. What happens?"
+    right: "The suit fires the cartridge on its own"
+    wrong:
+    - "A medic must open the suit and fire it"
+    - "Nothing until the wearer presses the button"
+    - "The suit calls Medbay but holds the dose"

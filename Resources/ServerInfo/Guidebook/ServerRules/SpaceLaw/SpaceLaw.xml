@@ -56,7 +56,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   # YOU MAY NOT EXCEED 10 MINUTES AS A BRIG TIME
 
-  Perma may be given to exceptionally problematic crewmembers within reason, even if the maximum crime does not allow for perma.
+  Perma may be given to exceptionally problematic crewmembers within reason, even if the maximum crime does not allow for perma. It may also be given when the charges add up to more than 20 minutes before the sentence is cut to 10.
 
 
   # Execution

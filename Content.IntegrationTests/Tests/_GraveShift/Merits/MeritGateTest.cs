@@ -169,7 +169,7 @@ public sealed class MeritGateTest : MeritGameTest
         await OverrideCVar(Side.Server, CCVars.GameRoleTimers, true);
         var other = await MakeCrew(Passenger);
         await GivePointsFor(PlayerUser, StationAi);
-        Assert.That(await RunOnServer(() => _exam.AdminPass(PlayerUser, "Test Admin")), Is.True);
+        Assert.That(await RunOnServer(() => _exam.AdminPass(PlayerUser, MeritMath.ExamId, "Test Admin")), Is.True);
 
         await Decide((PlayerUser, new[] { StationAi }), (other.User, new[] { StationAi }));
 
@@ -442,7 +442,7 @@ public sealed class MeritGateTest : MeritGameTest
         }
 
         // With the exam passed the same player puts the seat on points.
-        Assert.That(await RunOnServer(() => _exam.AdminPass(PlayerUser, "Test Admin")), Is.True);
+        Assert.That(await RunOnServer(() => _exam.AdminPass(PlayerUser, "Engineering", "Test Admin")), Is.True);
         Assert.That(await Qualifies(PlayerUser, ChiefEngineer), Is.True);
 
         await Decide((PlayerUser, new[] { ChiefEngineer }), (other.User, new[] { ChiefEngineer }));

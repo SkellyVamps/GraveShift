@@ -271,7 +271,6 @@ public sealed class StandingLedgerControl : BoxContainer
 
         ViewExamLabel = new Label
         {
-            Text = Loc.GetString("merits-view-exam-passed"),
             StyleClasses = { "LabelSubText" },
             Margin = new Thickness(0, 4, 0, 0),
             Visible = false,
@@ -917,7 +916,9 @@ public sealed class StandingLedgerControl : BoxContainer
             max,
             null));
 
-        ViewExamLabel.Visible = data.ExamPassed;
+        ViewExamLabel.Visible = data.ExamsPassed.Count > 0;
+        ViewExamLabel.Text = string.Join('\n', data.ExamsPassed.Select(exam =>
+            Loc.GetString("merits-view-exam-passed", ("exam", _merits.ExamName(exam)))));
 
         // A department head is shown their own department's part only, and is told so.
         ViewPartialLabel.Visible = !data.Full && data.Standing.Count > 0;
