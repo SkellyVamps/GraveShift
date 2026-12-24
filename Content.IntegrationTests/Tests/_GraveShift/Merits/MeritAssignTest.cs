@@ -223,6 +223,17 @@ public sealed class MeritAssignTest : MeritGameTest
             : null;
     }
 
+    /// <summary>
+    /// Gives the station record of a card a job title of its own. Must run on the server thread.
+    /// </summary>
+    private void SetRecordTitle(EntityUid card, string title)
+    {
+        var key = SEntMan.GetComponent<StationRecordKeyStorageComponent>(card).Key!.Value;
+        Assert.That(_records.TryGetRecord<GeneralStationRecord>(key, out var record), Is.True);
+        record!.JobTitle = title;
+        _records.Synchronize(key);
+    }
+
     #region ID card console
 
     [Test]
@@ -486,7 +497,7 @@ public sealed class MeritAssignTest : MeritGameTest
     }
 
     [Test]
-    [Description("A card an antagonist wrote to themselves stays shown with that job until the records follow a write: someone else's access change keeps it, someone else's job change replaces it and the card can be restored.")]
+    [Description("A card an antagonist wrote to themselves stays shown with that job until the records follow a write: someone else's access change keeps it and the record's title, a changed title alone is taken by the record, and someone else's job change replaces the job so that the card can be restored.")]
     public async Task SomeoneElseRestoresTheCardOfAnAntagonist()
     {
         await OpenIssuing();
@@ -508,9 +519,10 @@ public sealed class MeritAssignTest : MeritGameTest
             Assert.That(ShownJob(console), Is.EqualTo(MedicalDoctor));
             Assert.That(RecordTitle(card), Is.EqualTo(title));
 
-            // Nor does any other title sent without a job (typed, or the fallback of an emptied card).
+            // A save that changes the card's title gives the record that title, job picked or not.
             SaveTitled(actor, console, "Another Title", null, "Medical");
-            Assert.That(RecordTitle(card), Is.EqualTo(title));
+            Assert.That(RecordTitle(card), Is.EqualTo("Another Title"));
+            Assert.That(ShownJob(console), Is.EqualTo(MedicalDoctor));
 
             SaveAs(actor, console, StationEngineer);
             Assert.That(RecordTitle(card), Is.EqualTo("Some Title"), "A write that changes the job is followed.");
@@ -529,6 +541,89 @@ public sealed class MeritAssignTest : MeritGameTest
         await RunTicksSync(2);
 
         Assert.That(await JobOf(mind), Is.EqualTo(AtmosphericTechnician));
+    }
+
+    [Test]
+    [Description("Owner answer S19: a save with no job picked gives the station record the card's title only when it changes that title. It holds with the service record switched off too.")]
+    public async Task SaveWithoutAJobTakesOnlyAChangedTitle()
+    {
+        await OpenIssuing();
+        var mind = await PlayerAs(StationEngineer);
+
+        EntityUid console = default;
+        EntityUid card = default;
+        await Server.WaitAssertion(() =>
+        {
+            IdCardConsoleComponent comp;
+            (console, comp, card) = ConsoleWithCardOf(mind);
+            Authorise(console, comp, CaptainCard);
+        });
+
+        foreach (var enabled in new[] { true, false })
+        {
+            await OverrideCVar(Side.Server, MeritCVars.Enabled, enabled);
+            await RunTicksSync(2);
+
+            await Server.WaitAssertion(() =>
+            {
+                var me = ServerSession!.AttachedEntity!.Value;
+                var id = SEntMan.GetComponent<IdCardComponent>(card);
+                var job = RecordJob(card);
+
+                SetRecordTitle(card, "Record Title");
+                var cardTitle = id.LocalizedJobTitle;
+                SaveTitled(me, console, cardTitle, null, "Medical");
+                Assert.That(RecordTitle(card), Is.EqualTo("Record Title"), "The title was not changed.");
+
+                // Spaces around it are trimmed off again, so this changes nothing either.
+                SaveTitled(me, console, $"  {cardTitle} ", null, "Medical");
+                Assert.That(RecordTitle(card), Is.EqualTo("Record Title"));
+
+                var changed = $"Changed {enabled}";
+                SaveTitled(me, console, changed, null, "Medical");
+                Assert.That(RecordTitle(card), Is.EqualTo(changed));
+                Assert.That(RecordJob(card), Is.EqualTo(job));
+
+                // An emptied title falls back to the card's own; that is what the record takes.
+                SaveTitled(me, console, string.Empty, null, "Medical");
+                Assert.That(id.LocalizedJobTitle, Is.Not.EqualTo(changed));
+                Assert.That(RecordTitle(card), Is.EqualTo(id.LocalizedJobTitle));
+
+                SetRecordTitle(card, "Record Title");
+                SaveTitled(me, console, id.LocalizedJobTitle, null, "Medical");
+                Assert.That(RecordTitle(card), Is.EqualTo("Record Title"));
+            });
+        }
+    }
+
+    [Test]
+    [Description("Owner answer S19 on a card an antagonist wrote to themselves: their own save with the title unchanged leaves the record's title, one that changes it gives the record the new title.")]
+    public async Task AntagonistsOwnCardTakesOnlyAChangedTitle()
+    {
+        await OpenIssuing();
+        var mind = await PlayerAs(StationEngineer);
+        await MakeAntagonist(mind);
+
+        await Server.WaitAssertion(() =>
+        {
+            var (console, comp, card) = ConsoleWithCardOf(mind);
+            var job = RecordJob(card);
+            var title = RecordTitle(card);
+            Authorise(console, comp, CaptainCard);
+            Save(console, MedicalDoctor);
+            Assert.That(RecordTitle(card), Is.EqualTo(title));
+
+            Save(console, null, "Medical");
+            Assert.That(RecordTitle(card), Is.EqualTo(title), "The title was not changed.");
+
+            SaveTitled(ServerSession!.AttachedEntity!.Value, console, "Another Title", null, "Medical");
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(RecordTitle(card), Is.EqualTo("Another Title"));
+                Assert.That(RecordJob(card), Is.EqualTo(job));
+                Assert.That(ShownJob(console), Is.EqualTo(MedicalDoctor));
+            }
+        });
     }
 
     [Test]

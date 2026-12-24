@@ -255,13 +255,12 @@ public static class StandingMath
 
     /// <summary>
     /// Whether a row counts against the limit on what one author may give one player within a time.
-    /// Ordinary awards and deductions only. An overturned decision still counts; one undone at round end or
-    /// voided by an administrator does not.
+    /// Ordinary awards and deductions only, whatever became of them since: one that was overturned, undone at
+    /// round end or voided by an administrator still counts.
     /// </summary>
-    public static bool CountsForPair(StandingChangeKind kind, StandingChangeStatus status)
+    public static bool CountsForPair(StandingChangeKind kind)
     {
-        return kind is StandingChangeKind.Award or StandingChangeKind.Deduction
-               && status is StandingChangeStatus.Applied or StandingChangeStatus.Overturned;
+        return kind is StandingChangeKind.Award or StandingChangeKind.Deduction;
     }
 
     /// <summary>
@@ -269,13 +268,13 @@ public static class StandingMath
     /// up moving does not count, so a later recount (after a reversal) never gives any of the limit back.
     /// </summary>
     public static StandingAllowance PairUsed(
-        IEnumerable<(StandingChangeKind Kind, StandingChangeStatus Status, int Amount, DateTime IssuedAt)> rows,
+        IEnumerable<(StandingChangeKind Kind, int Amount, DateTime IssuedAt)> rows,
         DateTime since)
     {
         var used = StandingAllowance.None;
         foreach (var row in rows)
         {
-            if (row.IssuedAt < since || !CountsForPair(row.Kind, row.Status))
+            if (row.IssuedAt < since || !CountsForPair(row.Kind))
                 continue;
 
             used = Use(used, row.Amount);

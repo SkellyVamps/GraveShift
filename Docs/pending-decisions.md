@@ -1,25 +1,18 @@
 # Pending decisions for the owner
 
-Last revised 2026-12-23, after the standing points rebuild of the Service Record. The questions about merits and
+Last revised 2026-12-24. The questions about merits and
 demerits no longer apply: that system was replaced. Its answered questions are recorded in
 `Docs/Designs/owner-decisions.md` and `Docs/upstream-sync-review.md`, and the earlier text of this file is in the git
 history.
 
-## Standing points: answered on 2026-12-23, still to build
+## Standing points
 
-The owner answered S8, R1, S18 and S19 (`Docs/Designs/owner-decisions.md`, fourth set). S8 and R1 stay as built.
-Two answers change behaviour and are not built yet:
+No question is open. The answers on S18 and S19 were built on 2026-12-24.
 
-| # | Answer | Built now |
-|---|---|---|
-| S18 | An undone or voided change still counts against its author's 48-hour limit for that person | Only applied and overturned changes count |
-| S19 | On an ID card console save with no job picked, the station record takes the card's title only when that save changes the card's title, for every card | Always for ordinary cards; never for a card an antagonist wrote to themselves |
+## Department exams: questions to review
 
-No standing points question is open.
-
-## Command exams per department (owner, 2026-12-22): to do
-
-Recorded in `Docs/Designs/voice-and-exam-notes.md`. The owner reviews the new questions before they go live.
+`Docs/Designs/department-exams-draft.md` holds 127 draft questions with their answers (Security 25, Engineering 26,
+Medical 26, Science 24, Cargo 26), compared with the game. They are not in the game. Which to change or drop?
 
 ## To check in a running game
 

@@ -179,7 +179,7 @@ The numbers in brackets are those the questions had in `Docs/pending-decisions.m
 2. (R1) Accepted as built: writing Passenger at the ID card console onto a head's card that has no station record
    does not demote.
 3. (S18) A change that was undone or voided still counts against its author's 48-hour limit for that person, for
-   the amount asked. **Not built yet:** the code still counts only applied and overturned changes.
+   the amount asked. Built on 2026-12-24.
 4. (S19) On an ID card console save with no job picked, the station record takes the card's title only when that
    save changes the card's title. This holds for every card, a card an antagonist wrote to themselves included.
-   **Not built yet:** the code still writes the title always, except on such an antagonist's card, never.
+   Built on 2026-12-24.

@@ -163,6 +163,8 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
             newJobTitle = newJobTitle[..maxIdJobLength];
 
         _idCard.TryChangeFullName(targetId, newFullName, player: player);
+        // GraveShift: the card's title before this save, to tell whether the save changes it.
+        var titleBefore = CompOrNull<IdCardComponent>(targetId)?.LocalizedJobTitle?.Trim() ?? string.Empty;
         _idCard.TryChangeJobTitle(targetId, newJobTitle, player: player);
 
         // GraveShift: the job this card stood for before this write (station record first, then the card).
@@ -188,12 +190,23 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         }
 
         // GraveShift: the station record may have to keep its job (an antagonist writing their own card).
-        var recording = new Content.Goobstation.Shared._GraveShift.Merits.IdCardJobRecordAttemptEvent(
-            targetId, job == null ? (ProtoId<JobPrototype>?) null : job.ID, newJobTitle, player);
-        RaiseLocalEvent(ref recording);
-        var keepJob = recording.KeepRecordJob;
+        var keepJob = false;
+        if (job != null)
+        {
+            var recording = new Content.Goobstation.Shared._GraveShift.Merits.IdCardJobRecordAttemptEvent(targetId, job.ID, player);
+            RaiseLocalEvent(ref recording);
+            keepJob = recording.KeepRecordJob;
+        }
 
-        UpdateStationRecord(uid, targetId, newFullName, keepJob ? null : newJobTitle, keepJob ? null : job);
+        // GraveShift: with no job picked, the record takes the card's title only if this save changed it.
+        var recordTitle = keepJob ? null : newJobTitle;
+        if (job == null)
+        {
+            var titleAfter = CompOrNull<IdCardComponent>(targetId)?.LocalizedJobTitle ?? string.Empty;
+            recordTitle = titleAfter.Trim() == titleBefore ? null : titleAfter;
+        }
+
+        UpdateStationRecord(uid, targetId, newFullName, recordTitle, keepJob ? null : job);
         if ((!TryComp<StationRecordKeyStorageComponent>(targetId, out var keyStorage)
             || keyStorage.Key is not { } key
             || !_record.TryGetRecord<GeneralStationRecord>(key, out _))

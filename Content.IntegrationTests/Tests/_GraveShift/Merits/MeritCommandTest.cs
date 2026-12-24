@@ -218,6 +218,33 @@ public sealed class MeritCommandTest : MeritGameTest
     }
 
     [Test]
+    [Description("Voided and undone entries count against the limit on a pair, but are still no part of what merits_pairs and the merits_given totals show.")]
+    public async Task PairsAndTotalsLeaveOutVoidedAndUndone()
+    {
+        var name = ServerSession!.Name;
+        var other = await MakeCrew(StationEngineer);
+
+        await Seed(other.User, PlayerUser, 1, ageHours: 24);
+        var voided = await Seed(other.User, PlayerUser, 8, ageHours: 23);
+        var undone = await Seed(other.User, PlayerUser, 4, ageHours: 22);
+        Assert.That((await Run("merits_void", voided.Id.ToString())).Errors, Is.Empty);
+        var result = await RunOnServer(() => Manager.SetStatus(other.User, new[] { undone.Id }, StandingChangeStatus.Undone, StandingChangeStatus.Applied));
+        Assert.That(result?.Changed, Has.Count.EqualTo(1));
+
+        await Server.WaitAssertion(() =>
+            Assert.That(Merits.PairUsed(PlayerUser, other.User), Is.EqualTo(new StandingAllowance(13, 0))));
+
+        var shell = await Run("merits_pairs", "30", "1");
+        Assert.That(shell.Errors, Is.Empty);
+        Assert.That(shell.Lines, Is.EqualTo(new[] { $"{name} -> {other.Session.Name}: 1 points" }));
+
+        shell = await Run("merits_given", name);
+        Assert.That(shell.Errors, Is.Empty);
+        Assert.That(shell.Lines, Has.Count.EqualTo(4));
+        Assert.That(shell.Lines[3], Does.Contain($"({other.User.UserId}): +1 / -0"));
+    }
+
+    [Test]
     [Description("merits_given lists what an account gave and took; merits_pairs lists the pairs with the most points given.")]
     public async Task GivenAndPairs()
     {

@@ -21,18 +21,17 @@ public readonly record struct IdCardJobWrittenEvent(
     EntityUid Actor);
 
 /// <summary>
-/// Raised on the server before the ID card console writes a job to the station record of a card. The card is
-/// written either way.
+/// Raised on the server before the ID card console writes a picked job to the station record of a card. The
+/// card is written either way. Not raised for a save with no job picked: such a save gives the record the
+/// card's title only when it changes that title, whoever makes it.
 /// </summary>
 /// <param name="Card">The card being written.</param>
-/// <param name="NewJob">The job being written. Null when the write names none.</param>
-/// <param name="NewJobTitle">The job title being written.</param>
+/// <param name="NewJob">The job being written.</param>
 /// <param name="Actor">Whoever is using the console.</param>
 [ByRefEvent]
 public record struct IdCardJobRecordAttemptEvent(
     EntityUid Card,
-    ProtoId<JobPrototype>? NewJob,
-    string NewJobTitle,
+    ProtoId<JobPrototype> NewJob,
     EntityUid Actor)
 {
     /// <summary>

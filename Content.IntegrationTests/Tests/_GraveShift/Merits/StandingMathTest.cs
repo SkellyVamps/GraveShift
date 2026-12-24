@@ -405,13 +405,12 @@ public sealed class StandingMathTest
 
     #region The 48 hours to the same player
 
-    private static (StandingChangeKind Kind, StandingChangeStatus Status, int Amount, DateTime IssuedAt) Given(
+    private static (StandingChangeKind Kind, int Amount, DateTime IssuedAt) Given(
         int asked,
         double hoursAgo = 1,
-        StandingChangeStatus status = StandingChangeStatus.Applied,
         StandingChangeKind? kind = null)
     {
-        return (kind ?? StandingMath.KindOf(asked), status, asked, Now - TimeSpan.FromHours(hoursAgo));
+        return (kind ?? StandingMath.KindOf(asked), asked, Now - TimeSpan.FromHours(hoursAgo));
     }
 
     [Test]
@@ -460,29 +459,15 @@ public sealed class StandingMathTest
     }
 
     [Test]
-    public void PairCapKeepsOverturnedRowsAndDropsUndoneAndVoidedOnes()
+    public void PairCapCountsEveryAwardAndDeductionRow()
     {
-        var since = Now - TimeSpan.FromHours(48);
-
-        var rows = new[]
-        {
-            Given(5),
-            Given(4, status: StandingChangeStatus.Overturned),
-            Given(3, status: StandingChangeStatus.Undone),
-            Given(2, status: StandingChangeStatus.Voided),
-            Given(-5, status: StandingChangeStatus.Overturned),
-            Given(-3, status: StandingChangeStatus.Undone),
-        };
-
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(StandingMath.PairUsed(rows, since), Is.EqualTo(new StandingAllowance(9, 5)),
-                "An overturned decision still counts, or its author could repeat it at once.");
-
-            Assert.That(StandingMath.CountsForPair(StandingChangeKind.Award, StandingChangeStatus.Applied), Is.True);
-            Assert.That(StandingMath.CountsForPair(StandingChangeKind.Deduction, StandingChangeStatus.Overturned), Is.True);
-            Assert.That(StandingMath.CountsForPair(StandingChangeKind.Award, StandingChangeStatus.Undone), Is.False);
-            Assert.That(StandingMath.CountsForPair(StandingChangeKind.Deduction, StandingChangeStatus.Voided), Is.False);
+            // What became of a row (overturned, undone, voided) is no input: only its kind is.
+            Assert.That(StandingMath.CountsForPair(StandingChangeKind.Award), Is.True);
+            Assert.That(StandingMath.CountsForPair(StandingChangeKind.Deduction), Is.True);
+            Assert.That(StandingMath.CountsForPair(StandingChangeKind.Admin), Is.False);
+            Assert.That(StandingMath.CountsForPair(StandingChangeKind.Audit), Is.False);
         }
     }
 

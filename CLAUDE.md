@@ -9,8 +9,10 @@ GraveShift is a fork of Goob Station (Space Station 14) that has been brought up
 
 - Work on branch `claude/practical-ritchie-wt9twk`. Never commit to or force-push `master`.
 - Keep licence headers (AGPL/MIT) and asset attribution files intact.
-- Before committing: `dotnet build --configuration Release`, the YAML linter, and `Content.IntegrationTests` must pass.
-  Never skip, disable or weaken a test to get green.
+- Before committing: `dotnet build --configuration Release`, the YAML linter (when data files changed) and the tests the
+  change can affect must pass. By the owner's decision (2026-12-24) run only those tests, picked with `NUnit.Where`, not
+  the whole of `Content.IntegrationTests`. Run the whole suite only for an engine update or a merge from official or Goob.
+  Do not repeat a test that already passed on the same code. Never skip, disable or weaken a failing test to get green.
 - Ask the owner before deciding a balance number, a choice between Goob and official behaviour, or a new or changed
   player-facing feature or rule. Small details inside something the owner has already agreed (wording, window layout,
   log text) can go ahead; say what was chosen in the report. Record each judgement call and each answer in
@@ -39,8 +41,12 @@ GraveShift is a fork of Goob Station (Space Station 14) that has been brought up
 ```
 dotnet build --configuration Release
 dotnet run --project Content.YAMLLinter --configuration Release --no-build
-dotnet test Content.IntegrationTests --configuration Release --no-build -- NUnit.ConsoleOut=0
+dotnet test Content.IntegrationTests --configuration Release --no-build -- NUnit.ConsoleOut=0 NUnit.Where="test =~ Merit"
 ```
+
+Change the word after `=~` to what the change touches (`VoiceChat`, `Guide`, `PostMapInitTest` for maps, ...). Without
+`NUnit.Where` the whole suite runs. Run one test process at a time: two at once are many times slower and can run out of
+memory.
 
 The test project stops a run after 20 minutes in total and every later test then fails in set-up with "Pool manager
 has not been initialized". The full suite takes longer than that (the merit tests alone take about 21 minutes), so set

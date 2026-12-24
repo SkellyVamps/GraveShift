@@ -1604,10 +1604,20 @@ The numbers in brackets are those the questions had in `Docs/pending-decisions.m
 2. (R1) Accepted as built: writing Passenger at the ID card console onto a head's card that has no station record
    does not demote.
 3. (S18) A change that was undone or voided still counts against its author's 48-hour limit for that person, for
-   the amount asked. **Not built yet:** the code still counts only applied and overturned changes.
+   the amount asked. Built on 2026-12-24.
 4. (S19) On an ID card console save with no job picked, the station record takes the card's title only when that
    save changes the card's title. This holds for every card, a card an antagonist wrote to themselves included.
-   **Not built yet:** the code still writes the title always, except on such an antagonist's card, never.
+   Built on 2026-12-24.
+
+Calls made while building S18 and S19 (2026-12-24). Say so if any should be different.
+
+| Call | Chosen |
+|---|---|
+| S18, admin reports | `merits_given` totals and `merits_pairs` still leave undone and voided points out, so they can show less than the limit has used |
+| S19 with the Service Record switched off | The rule holds as well: it is a rule of the ID card console |
+| What counts as a changed title | The title shown on the card before and after the save, without spaces at the ends. Clearing a custom title makes the card fall back to its preset title, and the record takes that one |
+| Antagonist admin log line | Written only for saves with a job picked, since a title-only save now reaches the record |
+| Guidebook | One sentence added: overturned, undone and voided points still count toward the 48-hour limit |
 
 ## Live play-test of the three GraveShift features (2026-12-24)
 
@@ -1631,3 +1641,8 @@ were run in the cloud container and driven by keyboard and mouse. The server log
   does not report the leftover fields. All 335 were converted mechanically to Sprite layers mapped to
   `enum.ActionVisuals.Icon` / `IconToggled`, the same form official uses; fifteen actions that carried a duplicate
   plain Sprite ("for guidebook") had it folded into the new one. Verified in the client on the moth wing-dash action.
+
+## Which tests to run (owner's decision, 2026-12-24)
+
+"Simplify all test going forward so they are only testing what is necessary". Each change runs only the tests it can
+affect; the whole suite is kept for engine updates and merges from official or Goob. No test was removed.

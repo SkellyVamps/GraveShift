@@ -26,10 +26,10 @@ with `CLAUDE.md` (standing rules) and the documents it points to.
   reviewed; follow-up fixes are in `7b1640c874f` (see the last sections of the review document).
 - Debug-build crash fixes: forensic scanner / network configurator / node scanner UI, and delay resets on mapping maps.
 
-## Built, awaiting play-test: three GraveShift-original features
+## Built and play-tested once: three GraveShift-original features
 
-Built and committed: build 0 errors, YAML linter 0 errors, 6,627 integration tests passing (52 of them new). They
-have NOT been play-tested in a running game; that is the next step for these three.
+Built and committed. Tried on 2026-12-24 with one server and four clients (log in `Docs/upstream-sync-review.md`, "Live
+play-test"). Not seen live: a station goal being completed and paid out. The list below is what the owner may still check.
 
 1. **Hardsuit injector** (follow-up 22): `Content.Goobstation.{Shared,Server}/_GraveShift/HardsuitInjector/`.
 2. **Station goal event** (follow-up 21): `Content.Goobstation.Server/_GraveShift/StationGoals/`.
@@ -62,20 +62,14 @@ Crew Ledger, and a CentCom Auditor audits departments. The migrations `GraveShif
 - Not done: the Postgres proof of the new migrations, and any look at it in a running game.
 - Owner's follow-on: a separate exam for each department head (`Docs/Designs/voice-and-exam-notes.md`).
 
-## To do first on 2026-12-24
+## Goals of 2026-12-24
 
-1. **Build the two standing points answers the owner gave on the night of 2026-12-23** (`Docs/pending-decisions.md`;
-   all four answers are in `Docs/Designs/owner-decisions.md`, fourth set):
-   - **S18:** an undone or voided change still counts against its author's 48-hour limit for that person.
-   - **S19:** on an ID card console save with no job picked, the station record takes the card's title only when
-     that save changes the card's title, for every card.
-   - S8 (auditor numbers) and R1 (Passenger does not demote) were accepted as built.
-2. **Department exams** (`Docs/Designs/voice-and-exam-notes.md`): write the questions for Security, Engineering,
-   Medical, Science and Cargo from the guidebook; the owner reviews them before they go live.
-3. **Voice** after that. On 2026-12-23 the owner's other fork was read (`SkellyVamps/space-station-14`, branch
-   `claude/quirky-ritchie-a91d6f`) and the owner decided: port its pieces onto Goob's voice chat; where it differs
-   from the locked plan, the locked plan wins; also bring its wall and door acoustics and its handheld radio and
-   intercom features. Record these in `Docs/Designs/voice-and-exam-notes.md` before starting.
+1. **Done:** S18 and S19 are built (calls made: `Docs/upstream-sync-review.md`, end of the fourth set of answers).
+2. **Waiting for the owner:** the department exam questions are drafted in `Docs/Designs/department-exams-draft.md`.
+   They are not in the game. After the owner's review: one exam per department, heads sit only their own.
+3. **Voice:** the decisions and the owner's answers on step 1 are in `Docs/Designs/voice-and-exam-notes.md`; the build
+   plan is `Docs/Designs/voice-step1-plan.md`. Step 1 (whisper, talk, shout) is being built first, then step 1b (walls,
+   doors, vacuum), then the owner tries it before step 2 (radio).
 
 The standing points work is committed and pushed (full checks green; both new migrations applied on an empty
 Postgres 17 database). It has not been tried in a running game.

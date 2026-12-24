@@ -351,6 +351,41 @@ public sealed class MeritIssueTest : MeritGameTest
     }
 
     [Test]
+    [Description("Owner answer S18: a change an admin voided and one that was undone still count against their author's 48 hour limit for that person, for the amount asked.")]
+    public async Task VoidedAndUndoneChangesStillCountForThePair()
+    {
+        await OpenIssuing();
+        await WidePools();
+        var captain = await PlayerAs(Captain);
+        var engineer = await MakeCrew(StationEngineer);
+
+        var voided = await Seed(engineer.User, PlayerUser, 10, ageHours: 24, authorJob: Captain);
+        var undone = await Seed(engineer.User, PlayerUser, -8, ageHours: 23, authorJob: Captain);
+
+        Assert.That(await RunOnServer(() => Merits.AdminToggleVoided(voided.Id)), Is.True);
+        var result = await RunOnServer(() => Manager.SetStatus(engineer.User, new[] { undone.Id }, StandingChangeStatus.Undone, StandingChangeStatus.Applied));
+        Assert.That(result?.Changed, Has.Count.EqualTo(1));
+        await RunTicksSync(2);
+
+        Assert.That((await Rows(engineer.User)).Select(row => row.Status), Is.EquivalentTo(new[]
+        {
+            (int) StandingChangeStatus.Voided,
+            (int) StandingChangeStatus.Undone,
+        }));
+
+        await Server.WaitAssertion(() =>
+            Assert.That(Merits.PairUsed(PlayerUser, engineer.User), Is.EqualTo(new StandingAllowance(10, 8))));
+
+        var (success, message, _) = await Change(captain, engineer.Mind, Engineering, 6);
+        Assert.That(success, Is.False);
+        Assert.That(message, Is.EqualTo(LimitText("merits-issue-fail-pair", 5, true)));
+
+        (success, message, _) = await Change(captain, engineer.Mind, Engineering, -3);
+        Assert.That(success, Is.False);
+        Assert.That(message, Is.EqualTo(LimitText("merits-issue-fail-pair", 2, false)));
+    }
+
+    [Test]
     [Description("A counter stops at 230 and at 0. A change that is cut uses only what it moved; one that would move nothing is refused and stores nothing.")]
     public async Task CounterLimits()
     {
@@ -592,6 +627,16 @@ public sealed class MeritIssueTest : MeritGameTest
             Assert.That(text, Does.Contain("(undone)"));
             Assert.That(text, Does.Not.Contain("-1"), "Deductions are never listed publicly.");
         }
+
+        // What was undone still counts against its author's limit for that person.
+        await Server.WaitAssertion(() =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(Merits.PairUsed(PlayerUser, traitor.User), Is.EqualTo(new StandingAllowance(5, 1)));
+                Assert.That(Merits.PairUsed(traitorChief.User, clean.User), Is.EqualTo(new StandingAllowance(4, 2)));
+            }
+        });
     }
 
     [Test]

@@ -698,9 +698,11 @@ public sealed partial class MeritsGivenCommand : LocalizedEntityCommands
                 ("reason", row.Reason)));
         }
 
-        // Every row of the period, not only the ones listed, counted as the limit on a pair counts them.
+        // Every row of the period, not only the ones listed. The totals are of awards and deductions that
+        // stand or were overturned; unlike the limit on a pair, they leave out undone and voided ones.
         var totals = rows
-            .Where(row => StandingMath.CountsForPair((StandingChangeKind) row.Kind, (StandingChangeStatus) row.Status))
+            .Where(row => (StandingChangeKind) row.Kind is StandingChangeKind.Award or StandingChangeKind.Deduction
+                          && (StandingChangeStatus) row.Status is StandingChangeStatus.Applied or StandingChangeStatus.Overturned)
             .GroupBy(row => row.ReceiverUserId)
             .Select(group => (
                 Receiver: group.Key,

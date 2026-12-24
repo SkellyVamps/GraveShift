@@ -44,8 +44,8 @@ public sealed partial class MeritSystem
     private readonly Dictionary<EntityUid, EntityUid> _spawnCard = new();
     // The station record each character spawned with: every card linked to it is in that character's name.
     private readonly Dictionary<EntityUid, StationRecordKey> _spawnRecord = new();
-    // Cards written by the console that their station record did not follow: what the card was given.
-    private readonly Dictionary<EntityUid, (string? Job, string Title)> _keptCards = new();
+    // Cards written by the console that their station record did not follow: the job the card was given.
+    private readonly Dictionary<EntityUid, string> _keptCards = new();
     private readonly Dictionary<EntityUid, int> _movesOf = new();
     private readonly Dictionary<NetUserId, int> _movesBy = new();
     private readonly Dictionary<ProtoId<JobPrototype>, int> _movesBySeat = new();
@@ -289,8 +289,9 @@ public sealed partial class MeritSystem
     public static readonly ProtoId<JobPrototype> ConsoleDefaultJob = "Passenger";
 
     /// <summary>
-    /// An antagonist who writes a card in their own name (see <see cref="IsOwnCard"/>) changes the card only:
-    /// the crew manifest and the service record keep the job they had.
+    /// An antagonist who writes a job onto a card in their own name (see <see cref="IsOwnCard"/>) changes the
+    /// card only: the crew manifest and the service record keep the job they had. Only saves with a job picked
+    /// come here; what a save without one does to the record's title is the console's rule for everyone.
     /// </summary>
     private void OnIdJobRecording(ref IdCardJobRecordAttemptEvent ev)
     {
@@ -302,7 +303,7 @@ public sealed partial class MeritSystem
             || !TryComp<MindComponent>(mindId, out var mind)
             || !HasCountedAntagRole(mindId, mind))
         {
-            FollowWrite(ref ev);
+            FollowWrite(ev.Card);
             return;
         }
 
@@ -311,48 +312,39 @@ public sealed partial class MeritSystem
     }
 
     /// <summary>
-    /// A write the records follow. One that names a job changes it: the card, and every other card linked to
-    /// the same record, stands for the record again. One that names none (an access change, a rename) still
-    /// carries the title on the card; on a card an antagonist wrote to themselves that title is not the
-    /// record's, so the record keeps its own.
+    /// A job write the records follow: the card, and every other card linked to the same record, stands for
+    /// the record again.
     /// </summary>
-    private void FollowWrite(ref IdCardJobRecordAttemptEvent ev)
+    private void FollowWrite(EntityUid card)
     {
-        if (ev.NewJob == null)
-        {
-            ev.KeepRecordJob |= _keptCards.ContainsKey(ev.Card);
-            return;
-        }
-
-        _keptCards.Remove(ev.Card);
-        if (TryComp<StationRecordKeyStorageComponent>(ev.Card, out var storage) && storage.Key is { } key)
+        _keptCards.Remove(card);
+        if (TryComp<StationRecordKeyStorageComponent>(card, out var storage) && storage.Key is { } key)
             ShowRecordJob(key);
     }
 
     /// <summary>
     /// The job in a station record changed: the console shows it again for every card linked to that record.
-    /// Their titles stay remembered, so that a later save that only sends one along does not undo the record's.
     /// </summary>
     private void ShowRecordJob(StationRecordKey key)
     {
-        foreach (var (card, kept) in _keptCards.ToList())
+        foreach (var card in _keptCards.Keys.ToList())
         {
             if (TryComp<StationRecordKeyStorageComponent>(card, out var storage)
                 && storage.Key is { } linked
                 && linked.Equals(key))
-                _keptCards[card] = (null, kept.Title);
+                _keptCards.Remove(card);
         }
     }
 
     private void OnIdJobShown(ref IdCardJobShownEvent ev)
     {
-        if (_keptCards.TryGetValue(ev.Card, out var kept) && kept.Job != null)
-            ev.Job = kept.Job;
+        if (_keptCards.TryGetValue(ev.Card, out var job))
+            ev.Job = job;
     }
 
     /// <summary>
-    /// Remembers what a card was given that the records did not follow, and writes the admin log line for it.
-    /// Nothing is logged when the write changes neither the job nor the title of the card.
+    /// Remembers the job a card was given that the records did not follow, and writes the admin log line for
+    /// it. Nothing is logged when the card already stood for that job.
     /// </summary>
     private void RememberKeptWrite(IdCardJobRecordAttemptEvent ev, EntityUid mindId, ICommonSession actor)
     {
@@ -361,17 +353,13 @@ public sealed partial class MeritSystem
             _records.TryGetRecord(key, out record);
 
         var recorded = record?.JobPrototype ?? CurrentJob(mindId)?.Id;
-        var before = _keptCards.TryGetValue(ev.Card, out var last)
-            ? last
-            : (Job: recorded, Title: record?.JobTitle ?? ev.NewJobTitle);
-        var now = (Job: ev.NewJob?.Id ?? before.Job, Title: ev.NewJobTitle);
-        _keptCards[ev.Card] = now;
+        var before = _keptCards.TryGetValue(ev.Card, out var last) ? last : recorded;
+        var written = ev.NewJob.Id;
+        _keptCards[ev.Card] = written;
 
-        if (now == before)
+        if (written == before)
             return;
 
-        // The title was typed by a player, so it is not written to the log.
-        var written = ev.NewJob?.Id ?? "a job title";
         AdminLog(LogImpact.Medium,
             $"ID card console: {actor.Name} ({EntryName(mindId)}), an antagonist, wrote {written} to their own card; the card changed, the station record and the service record keep {recorded ?? "no job"}");
     }

@@ -61,9 +61,13 @@ the Captain or Head of Personnel. Texts below are summaries, not quotes.
   over both.
 - **Research Director on red alert:** the list of carried-over rules leaves out green rule 3.
 
+## Also removed
+
+- The document printer's "Combat mech authorisation" form (SCI-03), at the owner's request: crew cannot build combat mechs
+  any more. The printer now has 47 forms.
+
 ## Left as they are
 
-- The document printer's "Combat mech authorisation" form, although crew cannot build combat mechs any more.
 - The Head of Security's energy gun rules: the locker does not hold those guns, but the rules are weapon permissions.
 - Internal bleeding in the Doctor page; the malfunctioning AI parts of the Delta Alert page; Geneticists in two pages.
 - The Searches page tells officers to set the status "Released"; the console calls it Discharged.

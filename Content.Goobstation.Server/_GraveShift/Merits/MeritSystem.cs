@@ -806,8 +806,7 @@ public sealed partial class MeritSystem : EntitySystem
 
     /// <summary>
     /// What one author account has given one receiver account inside the window of the pair limit, from what
-    /// the rows asked for, changes on their way included. Overturned decisions still count; undone and voided
-    /// ones do not.
+    /// the rows asked for, changes on their way included. Overturned, undone and voided rows count too.
     /// </summary>
     public StandingAllowance PairUsed(NetUserId author, NetUserId receiver)
     {
@@ -816,7 +815,7 @@ public sealed partial class MeritSystem : EntitySystem
         var used = StandingMath.PairUsed(
             _manager.GetGiven(author)
                 .Where(row => row.ReceiverUserId == receiver.UserId)
-                .Select(row => ((StandingChangeKind) row.Kind, (StandingChangeStatus) row.Status, row.Amount, row.IssuedAt)),
+                .Select(row => ((StandingChangeKind) row.Kind, row.Amount, row.IssuedAt)),
             since);
 
         foreach (var reservation in _reserved)

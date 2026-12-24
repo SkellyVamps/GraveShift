@@ -107,3 +107,6 @@ Answers:
   (not the Head of Security, not over the radio). The question and the Searches page follow the Green Alert page.
 - M8 (internal bleeding): dropped.
 - The outdated places in the guidebook are to be corrected to match the game, with every change listed for the owner.
+- "The exams should be all good but make sure the exam is easily editable if I need to change it in the future": the 127
+  questions are approved. One file per exam in `Resources/Prototypes/_GraveShift/Merits/Exams/`, each question with its
+  right and wrong answers next to it; no second file to keep in step. How-to: `Docs/editing-exams.md`.
