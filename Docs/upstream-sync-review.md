@@ -2353,3 +2353,12 @@ How the Christmas edition (`0aaa96d0d99`) was taken off the maps:
   were taken out (377 objects). The owner's Brigmedic spawn point and locker are still there.
 - Exo was not affected: the game uses the official map. Goob's decorated copy in `Maps/_Goobstation/exo.yml` isn't used.
 - Core, Cog and Kettle only had their one tree swapped for another, and keep it.
+
+## Owner's answers after the rebrand (2026-12-25)
+
+| Question | Answer |
+|---|---|
+| Roleplay level | Light on weekdays and medium at weekends, as first planned. The rules page switches by day and the lobby tells players which level applies |
+| Rules | A short summary of every rule first; the owner then says which to keep, change or drop. Until then the text stays Goob's |
+| Security warnings in Pow3r | Update its packages; if newer ones don't work with it, ask again |
+| What comes next | More voice features: windows for handheld radios and intercoms, and voices for characters |
