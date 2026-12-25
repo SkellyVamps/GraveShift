@@ -172,7 +172,8 @@ public sealed partial class StatusEffectsSystem : EntitySystem
         return true;
     }
 
-    public bool CanAddStatusEffect(EntityUid uid, EntProtoId effectProto)
+    /// <param name="forKnockdown">GraveShift - see <see cref="BeforeStatusEffectAddedEvent.ForKnockdown"/>.</param>
+    public bool CanAddStatusEffect(EntityUid uid, EntProtoId effectProto, bool forKnockdown = false) // GraveShift - forKnockdown
     {
         if (!ProtoMan.Resolve(effectProto, out var effectProtoData))
             return false;
@@ -183,7 +184,7 @@ public sealed partial class StatusEffectsSystem : EntitySystem
         if (!_whitelist.CheckBoth(uid, effectProtoComp.Blacklist, effectProtoComp.Whitelist))
             return false;
 
-        var ev = new BeforeStatusEffectAddedEvent(effectProto);
+        var ev = new BeforeStatusEffectAddedEvent(effectProto, ForKnockdown: forKnockdown); // GraveShift
         RaiseLocalEvent(uid, ref ev);
 
         if (ev.Cancelled)
@@ -375,8 +376,10 @@ public readonly record struct StatusEffectRemovedEvent(EntityUid Target);
 /// <summary>
 /// Raised on an entity before a status effect is added to determine if adding it should be cancelled.
 /// </summary>
+/// <param name="ForKnockdown">GraveShift - nothing is being added: the caller only asks about a stun to find out whether
+/// the entity can be knocked down.</param>
 [ByRefEvent]
-public record struct BeforeStatusEffectAddedEvent(EntProtoId Effect, bool Cancelled = false);
+public record struct BeforeStatusEffectAddedEvent(EntProtoId Effect, bool Cancelled = false, bool ForKnockdown = false);
 
 /// <summary>
 /// Raised on an effect entity when its <see cref="StatusEffectComponent.EndEffectTime"/> is updated in any way.

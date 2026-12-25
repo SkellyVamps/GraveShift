@@ -112,7 +112,6 @@
           Bloodloss:
             0
     - type: InjectableSolution
-    - type: SolutionContainerManager
     - type: Dna
     - type: Absorbable
     - type: Fingerprint

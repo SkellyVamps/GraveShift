@@ -12,12 +12,7 @@
       - Ruminant
       - Wheat
       - BananaPeel
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 80
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach80
+    - SolutionOrganFlesh

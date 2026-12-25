@@ -29,7 +29,7 @@ namespace Content.IntegrationTests.Tests.Body
   name: HumanLungDummy
   id: HumanLungDummy
   components:
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - was the old format
   - type: Body
     prototype: Human
   - type: MobState

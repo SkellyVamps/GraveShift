@@ -28,17 +28,10 @@
   - type: Edible
   - type: Extractable
     grindableSolutionName: organ
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionOrgan
+    - SolutionOrganFlesh
   - type: FlavorProfile
     flavors:
       - people
@@ -98,25 +91,10 @@
     - Meat
     - Organ
     - Brain
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: UncookedAnimalProteins #Goob
-          Quantity: 10
-        - ReagentId: Cognizine # goob edit
-          Quantity: 5 # goob edit
-        - ReagentId: GreyMatter # goob edit
-          Quantity: 5 # goob edit
-      food:
-        maxVol: 15 # goob edit
-        reagents:
-        - ReagentId: UncookedAnimalProteins #Goob
-          Quantity: 5 #Goob
-        - ReagentId: GreyMatter
-          Quantity: 5
-        - ReagentId: Cognizine # goob edit
-          Quantity: 5 # goob edit
+    - SolutionBrain
+    - SolutionBrainFlesh
   - type: FlavorProfile
     flavors:
       - people
@@ -227,20 +205,11 @@
     groups:
     - id: Gas
       rateModifier: 100.0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      Lung:
-        maxVol: 100.0
-        canReact: false
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionOrgan
+    - SolutionLung
+    - SolutionOrganFlesh
   - type: Tag # goob edit
     tags:
     - Meat
@@ -302,15 +271,10 @@
   - type: Item
     size: Small
     heldPrefix: stomach
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach50
+    - SolutionOrganFlesh
   - type: Stomach
   # The stomach metabolizes stuff like foods and drinks.
   # TODO: Have it work off of the ent's solution container, and move this

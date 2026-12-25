@@ -8,10 +8,9 @@
     damage:
       types:
         Piercing: 5
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      ammo:
-        maxVol: 3.5
+    - SolutionBulletTranquilizer
   - type: RefillableSolution
     solution: ammo
   - type: DrainableSolution
@@ -34,10 +33,9 @@
     damage:
       types:
         Piercing: 10
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      ammo:
-        maxVol: 2.5
+    - SolutionBulletPoison
   - type: RefillableSolution
     solution: ammo
   - type: DrainableSolution

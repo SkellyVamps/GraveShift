@@ -193,13 +193,9 @@
   - type: ExplosionResistance
     damageCoefficient: 0.2
   - type: Insulated
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      melee:
-        maxVol: 30
-        reagents:
-        - ReagentId: CarpoToxin
-          Quantity: 30
+    - SolutionMeleeNukieCarp
   - type: SolutionRegeneration
     solution: melee
     generated:

@@ -13,15 +13,10 @@
       - Crayon
       - Paper
     isSpecialDigestibleExclusive: false # goob edit
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 80 # Bigger Body = Bigger Stomach
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach80
+    - SolutionOrganFlesh
   - type: Metabolizer
     metabolizerTypes: [Oni, Animal]
 

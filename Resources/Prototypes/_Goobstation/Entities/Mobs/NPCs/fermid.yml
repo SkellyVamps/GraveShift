@@ -79,12 +79,9 @@
       types:
         Piercing: 3
         Poison: 3
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      melee:
-        reagents:
-        - ReagentId: SulfuricAcid
-          Quantity: 80
+    - SolutionMeleeFermid
   - type: MeleeChemicalInjector
     solution: melee
     transferAmount: 2

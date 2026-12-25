@@ -13,15 +13,9 @@
     intensity: 0.5
   - type: Extractable
     grindableSolutionName: chitzite
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      chitzite:
-        maxVol: 5
-        reagents:
-        - ReagentId: Uranium
-          Quantity: 2.5
-        - ReagentId: Radium
-          Quantity: 2.5
+    - SolutionChitzite
   - type: MeleeWeapon
     damage:
       types:

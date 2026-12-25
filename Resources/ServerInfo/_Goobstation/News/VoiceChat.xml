@@ -19,7 +19,7 @@
   ## Radio
   You can use two radio channels at once: a [bold]primary[/bold] and a [bold]secondary[/bold] one. You hear voice on those two and on no other channel. Typed radio messages are not affected: you still read every channel your headset receives.
 
-  Hold [bold][keybind="VoicePushToTalkRadio"][/bold] to talk on your primary channel. Your secondary channel has a key of its own. It isn't set at first: choose one in the Headset channels panel, or in Options under Controls.
+  Hold [bold][keybind="VoicePushToTalkRadio"][/bold] to talk on your primary channel. Hold [bold][keybind="VoicePushToTalkRadio2"][/bold] to talk on your secondary channel. A button on the side of the mouse does the same, if your mouse has one. You can choose other keys in the Headset channels panel, or in Options under Controls.
 
   Each round, your primary channel starts as your headset's default channel and your secondary one starts empty.
 

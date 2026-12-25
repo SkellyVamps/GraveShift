@@ -30,13 +30,9 @@
     maxFillLevels: 1
     changeColor: false
     emptySpriteName: empty
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      pen:
-        maxVol: 10
-        reagents:
-        - ReagentId: AntiEntropy
-          Quantity: 10
+    - SolutionCosmicMedipen
   - type: Injector
     solutionName: pen
     currentTransferAmount: null

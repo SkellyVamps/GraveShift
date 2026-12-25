@@ -253,7 +253,7 @@ public sealed class CrewSkillGunTest : CrewSkillGameTest
     }
 
     [Test]
-    [Description("Tools, toys, wands and bows have no penalty and give no message. Neither have the guns of ships, turrets and creatures.")]
+    [Description("Tools, toys, wands and the nail gun have no penalty and give no message. Neither have the guns of ships, turrets and creatures.")]
     public async Task NotRealGuns()
     {
         await MakeShooter();
@@ -268,7 +268,7 @@ public sealed class CrewSkillGunTest : CrewSkillGameTest
                              "WeaponProtoKineticAccelerator", "WeaponProtoKineticShotgun", "WeaponPlasmaCutter", "WeaponSuperPlasmaCutter",
                              "WeaponPistolCHIMP", "WeaponParticleDecelerator", "WeaponGrapplingGun", "SyringeGun", "RapidSyringeGun",
                              "WeaponWaterPistol", "RevolverCapGun", "WeaponRifleFoam", "WeaponSprayNozzle", "FirefighterNozzle",
-                             "LauncherCreamPie", "WeaponStaffHealing", "WeaponWandFireball", "BowImprovised", "HolyClaymore", "WeaponNailgun",
+                             "LauncherCreamPie", "WeaponStaffHealing", "WeaponWandFireball", "HolyClaymore", "WeaponNailgun",
                          })
                 {
                     var gun = SpawnBody(prototype);
@@ -298,6 +298,37 @@ public sealed class CrewSkillGunTest : CrewSkillGameTest
                     var gun = SpawnBody(prototype);
                     Assert.That(Aim(SEntMan, _user, gun), Is.EqualTo(1.3f).Within(0.0001f), prototype);
                     Assert.That(Fan(SEntMan, _user, gun), Is.EqualTo(1.3).Within(Close), prototype);
+                }
+            }
+        });
+    }
+
+    [Test]
+    [Description("Bows stray 30% further when Unfamiliar, like guns, and as before at every other level.")]
+    [TestCase("BowImprovised")]
+    [TestCase("BowHardlight")]
+    public async Task Bows(string prototype)
+    {
+        await MakeShooter();
+        await Server.WaitAssertion(() =>
+        {
+            var bow = SpawnBody(prototype);
+
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(SEntMan.HasComponent<CrewSkillToolGunComponent>(bow), Is.False, "The bow is marked as a tool.");
+
+                foreach (var level in Enum.GetValues<CrewSkillLevel>())
+                {
+                    SetLevel(level);
+                    if (level != CrewSkillLevel.Unfamiliar)
+                    {
+                        AssertNoPenalty(bow, $"{level}");
+                        continue;
+                    }
+
+                    Assert.That(Aim(SEntMan, _user, bow), Is.EqualTo(1.3f).Within(0.0001f));
+                    Assert.That(Fan(SEntMan, _user, bow), Is.EqualTo(1.3).Within(Close));
                 }
             }
         });

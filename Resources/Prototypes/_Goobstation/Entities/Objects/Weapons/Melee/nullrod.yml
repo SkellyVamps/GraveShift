@@ -796,10 +796,9 @@
   - type: Tool
     qualities:
     - Slicing
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      melee:
-        maxVol: 5 # Goobstation
+    - SolutionMelee5
   - type: MeleeChemicalInjector
     transferAmount: 1 # Goobstation
     solution: melee

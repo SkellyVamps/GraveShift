@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: Paper
+  id: PaperCodewordFax
+  name: codeword intercept
+  description: A stamped list from Central Command's Signals Desk. It names the words that Syndicate agents know each other by.
+  categories: [ HideSpawnMenu ]

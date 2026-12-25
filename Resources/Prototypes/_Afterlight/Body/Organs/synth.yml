@@ -4,17 +4,10 @@
   components:
   - type: Sprite
     sprite: _Afterlight/Species/Synth/organs.rsi
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nanites
-          Quantity: 10
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Iron
-          Quantity: 5
+    - SolutionOrganSynth
+    - SolutionOrganFleshSynth
   - type: FlavorProfile
     flavors:
     - metallic
@@ -32,17 +25,10 @@
   - type: Sprite
     state: brain
     scale: 0.65, 0.65
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nanites
-          Quantity: 10
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Iron
-          Quantity: 5
+    - SolutionOrganSynth
+    - SolutionOrganFleshSynth
   - type: BorgBrain
   - type: Tag
     tags:
@@ -118,20 +104,11 @@
   - type: Sprite
     layers:
     - state: lungs
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nanites
-          Quantity: 10
-      Lung:
-        maxVol: 100.0
-        canReact: false
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Iron
-          Quantity: 5
+    - SolutionOrganSynth
+    - SolutionLung
+    - SolutionOrganFleshSynth
   - type: Metabolizer
     metabolizerTypes: [ Synth ]
   - type: Tag
@@ -169,19 +146,11 @@
   components:
   - type: Sprite
     state: stomach
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 50
-      organ:
-        reagents:
-        - ReagentId: Nanites
-          Quantity: 10
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Iron
-          Quantity: 5
+    - SolutionStomach50
+    - SolutionOrganSynth
+    - SolutionOrganFleshSynth
   - type: Stomach
     specialDigestible:
       tags:

@@ -48,6 +48,8 @@
   id: KingRatMigration
   parent: BaseStationEventShortDelay
   components:
+  - type: DynamicRuleCost # GraveShift - price in the Dynamic game mode
+    cost: 10
   - type: StationEvent
     earliestStart: 15
     weight: 6

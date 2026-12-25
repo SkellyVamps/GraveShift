@@ -342,13 +342,14 @@ public sealed class TimedStatusEffectTest : GameTest
     }
 
     [Test]
-    [Description("Haunt flashes those who have had another status effect, but not those who only had one of these.")]
-    public async Task HauntFlashesTheSameEntitiesAsBefore()
+    [Description("Haunt flashes everyone nearby who can be flashed, whatever effects they had before, and nobody else.")]
+    public async Task HauntFlashesEveryoneNearby()
     {
         var map = await MakeMap();
         EntityUid none = default;
         EntityUid timed = default;
         EntityUid other = default;
+        EntityUid far = default;
         EntityUid wraith = default;
 
         await Server.WaitAssertion(() =>
@@ -356,6 +357,7 @@ public sealed class TimedStatusEffectTest : GameTest
             none = SpawnTarget(map);
             timed = SpawnTarget(map);
             other = SpawnTarget(map);
+            far = SSpawnAtPosition(Human, map.Coordinates.Offset(new System.Numerics.Vector2(10f, 0f)));
             wraith = SSpawnAtPosition("MobWraith", map.Coordinates);
 
             Assert.That(_status.TryUpdateStatusEffectDuration(timed, TimedStatusEffects.Jitter, Second * 10), Is.True);
@@ -372,9 +374,11 @@ public sealed class TimedStatusEffectTest : GameTest
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(Has(wraith, "Corporeal"), Is.True, "Haunt did not run.");
-                Assert.That(_status.HasStatusEffect(none, "StatusEffectFlashed"), Is.False);
-                Assert.That(_status.HasStatusEffect(timed, "StatusEffectFlashed"), Is.False);
-                Assert.That(_status.HasStatusEffect(other, "StatusEffectFlashed"), Is.True);
+                Assert.That(_status.HasStatusEffect(none, "StatusEffectFlashed"), Is.True, "Never had an effect.");
+                Assert.That(_status.HasStatusEffect(timed, "StatusEffectFlashed"), Is.True, "Had a timed effect.");
+                Assert.That(_status.HasStatusEffect(other, "StatusEffectFlashed"), Is.True, "Had another effect.");
+                Assert.That(_status.HasStatusEffect(far, "StatusEffectFlashed"), Is.False, "Too far away.");
+                Assert.That(_status.HasStatusEffect(wraith, "StatusEffectFlashed"), Is.False, "The wraith flashed itself.");
             }
         });
     }

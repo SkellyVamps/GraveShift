@@ -7,6 +7,8 @@ using Content.Goobstation.Client._GraveShift.VoiceChat;
 using Content.Goobstation.Common.CCVar;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
+using Content.Shared.Input;
+using Robust.Client.Input;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Configuration;
@@ -25,6 +27,7 @@ public sealed class VoiceOptionsTabTest : GameTest
     private const int AdminTab = 5;
 
     [SidedDependency(Side.Client)] private IConfigurationManager _cfg = default!;
+    [SidedDependency(Side.Client)] private IInputManager _input = default!;
     [SidedDependency(Side.Client)] private ILocalizationManager _loc = default!;
     [SidedDependency(Side.Client)] private VoiceChannelsMenuSystem _panel = default!;
 
@@ -57,7 +60,8 @@ public sealed class VoiceOptionsTabTest : GameTest
         {
             Assert.That(tab.VisibleInTree, Is.True);
             Assert.That(tab.StatusLabel.Text, Is.Not.Empty);
-            Assert.That(tab.KeysLabel.Text, Does.Contain(_loc.GetString("voice-channels-key-unbound")), "The secondary key has no default.");
+            Assert.That(tab.KeysLabel.Text, Does.Contain(_input.GetKeyBinding(ContentKeyFunctions.VoicePushToTalkRadio2).GetKeyString()));
+            Assert.That(tab.KeysLabel.Text, Does.Not.Contain(_loc.GetString("voice-channels-key-unbound")));
 
             // Changed and never applied: opening the menu again shows what is in use.
             tab.RadioVolumeSlider.Slider.Value = 1.5f;

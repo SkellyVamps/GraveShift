@@ -78,9 +78,9 @@ The handbooks are in `Resources/Prototypes/_GraveShift/Skills/handbooks.yml` and
 often a bookshelf holds a handbook is the `prob:` line marked `GraveShift` in
 `Resources/Prototypes/Catalog/Fills/Books/bookshelf.yml`: `0.2` means one shelf in five.
 
-A gun that should shoot the same for everyone, such as a tool or a toy, gets the line `- type: CrewSkillToolGun` among its
+A gun that should shoot the same for everyone, such as a tool, a toy or the nail gun, gets the line `- type: CrewSkillToolGun` among its
 components, in its own file. Everything based on it follows. A real gun that is based on such a gun gets the same line with
-`exempt: false` under it, as `RevolverCapGunFake` has.
+`exempt: false` under it, as `RevolverCapGunFake` has. Bows count as real guns, so they do not have the line.
 
 ## Settings that need no file change
 

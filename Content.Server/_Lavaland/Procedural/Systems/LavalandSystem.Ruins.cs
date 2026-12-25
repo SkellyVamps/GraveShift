@@ -5,6 +5,7 @@ using System.Linq;
 using Content.Server.Procedural;
 using Content.Shared._Lavaland.Procedural.Components;
 using Content.Shared._Lavaland.Procedural.Prototypes;
+using Content.Shared.Decals;
 using Content.Shared.Maps;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -342,10 +343,10 @@ public sealed partial class LavalandSystem
 
     /// <summary>
     /// Tricky and sneaky method that patches some grid to a lavaland planet
-    /// by teleporting all entities and copying all tiles. Decals are not carried over.
+    /// by teleporting all entities and copying all tiles and decals.
     /// Of course, it deletes the grid right after.
     /// </summary>
-    private void PatchToPlanet(
+    internal void PatchToPlanet( // GraveShift - internal for the tests
         Entity<MapGridComponent> grid,
         Entity<MapGridComponent> lavaland,
         Vector2i offset)
@@ -373,6 +374,19 @@ public sealed partial class LavalandSystem
 
             if (anchored)
                 _transform.AnchorEntity(teleportEnt);
+        }
+
+        // GraveShift - copy all decals. They live in chunk entities of their own, which go away with the grid.
+        foreach (var chunk in _chunks.GetChunks(grid.Owner))
+        {
+            if (!TryComp<DecalChunkComponent>(chunk, out var decals))
+                continue;
+
+            foreach (var decal in decals.Decals.Values)
+            {
+                var position = decal.Coordinates + offset;
+                _decals.TryAddDecal(decal.WithCoordinates(position), new EntityCoordinates(lavaland.Owner, position), out _);
+            }
         }
 
         Del(grid);

@@ -2,6 +2,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Goobstation.Common._GraveShift.StatusEffects;
+using Content.Shared.Stunnable;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.StatusEffectNew;
@@ -10,7 +11,7 @@ public sealed partial class StatusEffectsSystem
 {
     /// <summary>
     /// Finds the effect that a second use should prolong. False means that a new one has to be added.
-    /// Only effects with <see cref="TimedComponentsStatusEffectComponent"/> differ from <see cref="TryGetStatusEffect"/>.
+    /// Only stuns and effects with <see cref="TimedComponentsStatusEffectComponent"/> differ from <see cref="TryGetStatusEffect"/>.
     /// </summary>
     private bool TryReapplyStatusEffect(
         EntityUid target,
@@ -22,7 +23,14 @@ public sealed partial class StatusEffectsSystem
             return false;
 
         if (!HasComp<TimedComponentsStatusEffectComponent>(effect))
-            return true;
+        {
+            // Whoever became immune to stuns while stunned stays stunned, but not for longer.
+            if (effectProto != SharedStunSystem.StunId || CanAddStatusEffect(target, effectProto))
+                return true;
+
+            effect = null;
+            return false;
+        }
 
         // It ended earlier in this tick and is about to be deleted, so prolonging it would be lost.
         if (EntityManager.IsQueuedForDeletion(effect.Value))

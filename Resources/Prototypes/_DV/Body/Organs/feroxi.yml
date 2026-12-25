@@ -18,15 +18,10 @@
       - Paper
   - type: Metabolizer
     metabolizerTypes: [ Feroxi, Animal ]
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach50
+    - SolutionOrganFlesh
 
 - type: entity
   parent: BaseHumanOrgan
@@ -60,21 +55,11 @@
     groups:
     - id: Gas
       rateModifier: 100.0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      Lung:
-        maxVol: 100
-        canReact: False
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionOrgan
+    - SolutionLung
+    - SolutionOrganFlesh
   - type: Tag # Goob
     tags:
       - Meat

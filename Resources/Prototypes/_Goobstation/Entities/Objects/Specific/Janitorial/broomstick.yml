@@ -27,10 +27,9 @@
     size: Large
     #sprite: _Goobstation/Objects/Specific/Janitorial/broomstick.rsi
   - type: Absorbent
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      absorbed:
-        maxVol: 60
+    - SolutionBroomstick
   - type: UseDelay
     delay: 0.5
   - type: PhysicalComposition #Goobstation - Recycle update

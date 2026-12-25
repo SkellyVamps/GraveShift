@@ -262,8 +262,12 @@ public sealed class VoicePanelTest : VoiceTuningGameTest
         var (listener, _) = await AddWearer(Far);
         await Pick(listener, VoiceRadioSlot.Primary, SubChannel);
 
-        var unbound = _loc.GetString("voice-channels-key-unbound");
-        await Client.WaitAssertion(() => Assert.That(Panel.Secondary.Key.Text, Is.EqualTo(unbound)));
+        var before = string.Empty;
+        await Client.WaitAssertion(() =>
+        {
+            before = _input.GetKeyBinding(ContentKeyFunctions.VoicePushToTalkRadio2).GetKeyString();
+            Assert.That(Panel.Secondary.Key.Text, Is.EqualTo(before), "The panel does not show the default key.");
+        });
 
         await Press(Panel.Secondary.Key);
         await Client.WaitAssertion(() => Assert.That(Panel.Secondary.Key.Listening, Is.True));
@@ -272,7 +276,7 @@ public sealed class VoicePanelTest : VoiceTuningGameTest
         await Client.WaitAssertion(() =>
         {
             Assert.That(Panel.Secondary.Key.Listening, Is.False);
-            Assert.That(Panel.Secondary.Key.Text, Is.EqualTo(unbound), "Escape was bound.");
+            Assert.That(Panel.Secondary.Key.Text, Is.EqualTo(before), "Escape was bound.");
             Assert.That(_menu.WindowOpen, Is.True, "Escape closed the panel.");
         });
 
@@ -293,6 +297,39 @@ public sealed class VoicePanelTest : VoiceTuningGameTest
         await PressKey(NewKey, true);
         Assert.That(await Routes(client, listener), Is.EqualTo(new[] { VoiceRoute.Radio }), "While the key is held.");
         await PressKey(NewKey, false);
+        Assert.That(await Routes(client, listener), Is.Empty, "After letting go.");
+    }
+
+    /// <summary>
+    /// M alone talks on the primary channel, Alt+M only on the secondary one.
+    /// </summary>
+    [Test]
+    public async Task AltAndThePrimaryKeyTalksOnTheSecondaryChannelOnly()
+    {
+        await OpenPanel();
+        var client = ServerSession!;
+        await Pick(client, VoiceRadioSlot.Primary, SubChannel);
+        await Pick(client, VoiceRadioSlot.Secondary, null);
+        var (listener, _) = await AddWearer(Far);
+        await Pick(listener, VoiceRadioSlot.Primary, SubChannel);
+        await Client.WaitPost(() => _menu.CloseWindow());
+
+        await PressKey(Keyboard.Key.M, true);
+        Assert.That(await Routes(client, listener), Is.EqualTo(new[] { VoiceRoute.Radio }), "M, on the primary channel.");
+        await PressKey(Keyboard.Key.M, false);
+        await PressKey(Keyboard.Key.Alt, true);
+        await PressKey(Keyboard.Key.M, true);
+        Assert.That(await Routes(client, listener), Is.Empty, "Alt+M also talks on the primary channel.");
+        await PressKey(Keyboard.Key.M, false);
+        await PressKey(Keyboard.Key.Alt, false);
+
+        await Pick(client, VoiceRadioSlot.Primary, null);
+        await Pick(client, VoiceRadioSlot.Secondary, SubChannel);
+        await PressKey(Keyboard.Key.Alt, true);
+        await PressKey(Keyboard.Key.M, true);
+        Assert.That(await Routes(client, listener), Is.EqualTo(new[] { VoiceRoute.Radio }), "Alt+M, on the secondary channel.");
+        await PressKey(Keyboard.Key.M, false);
+        await PressKey(Keyboard.Key.Alt, false);
         Assert.That(await Routes(client, listener), Is.Empty, "After letting go.");
     }
 

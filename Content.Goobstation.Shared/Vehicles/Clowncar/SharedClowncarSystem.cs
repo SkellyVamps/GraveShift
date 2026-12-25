@@ -105,11 +105,24 @@ public abstract partial class SharedClowncarSystem : EntitySystem
                 _actionsSystem.RemoveAction(actionId);
             }
         }
+
+        ToggleCannon(uid, component, args.Buckle.Owner, false); // GraveShift
     }
 
+    // GraveShift - the look and the sound of fire mode. The car has no working cannon.
     private void ToggleCannon(EntityUid uid, ClowncarComponent component, EntityUid user, bool activated)
     {
+        if (IsFireModeEnabled(uid) == activated)
+            return;
 
+        AppearanceSystem.SetData(uid, ClowncarVisuals.FireModeEnabled, activated);
+        _audioSystem.PlayPredicted(activated ? component.CannonActivateSound : component.CannonDeactivateSound, uid, user);
+    }
+
+    // GraveShift
+    private bool IsFireModeEnabled(EntityUid uid)
+    {
+        return AppearanceSystem.TryGetData<bool>(uid, ClowncarVisuals.FireModeEnabled, out var enabled) && enabled;
     }
 
     /// <summary>

@@ -38,6 +38,7 @@ public sealed partial class HereticAbilitySystem
         RemCompDeferred<DelayedKnockdownComponent>(ent);
 
         _statusNew.TryRemoveStatusEffect(ent, SleepingSystem.StatusEffectForcedSleeping);
+        _statusNew.TryRemoveStatusEffect(ent, SharedStunSystem.StunId); // GraveShift
 
         if (TryComp<StaminaComponent>(ent, out var stam))
         {

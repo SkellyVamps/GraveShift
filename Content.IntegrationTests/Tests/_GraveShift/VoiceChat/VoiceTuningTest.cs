@@ -34,7 +34,7 @@ public sealed class VoiceTuningTest : VoiceTuningGameTest
             {
                 Assert.That(tuning.Default, Is.EqualTo(Channel));
                 Assert.That(tuning.Channels, Does.Contain(SubChannel).And.Contain(OtherSubChannel));
-                Assert.That(tuning.Channels, Does.Not.Contain(Common).And.Not.Contain("VoiceCommon1"));
+                Assert.That(tuning.Channels, Does.Contain(Common).And.Contain("VoiceCommon1"), "Voice on Common is on by default.");
                 Assert.That(tuning.Channels, Has.None.EqualTo("VoiceSecurity1"));
             });
         });
@@ -48,6 +48,18 @@ public sealed class VoiceTuningTest : VoiceTuningGameTest
         await Pick(session, VoiceRadioSlot.Primary, null);
         await Pick(session, VoiceRadioSlot.Secondary, null);
         await AssertTuning(body, Channel, false, null, "after clearing");
+    }
+
+    /// <summary>
+    /// A headset with nothing but Common, such as a passenger's, has voice radio without any change of settings.
+    /// </summary>
+    [Test]
+    public async Task APassengersHeadsetTalksOnCommon()
+    {
+        var (session, body) = await AddWearer(0f, "ClothingHeadsetGrey");
+        await AssertTuning(body, Common, false, null, "at the start");
+        await Pick(session, VoiceRadioSlot.Secondary, "VoiceCommon1");
+        await AssertTuning(body, Common, false, "VoiceCommon1", "after picking");
     }
 
     [Test]
@@ -194,6 +206,7 @@ public sealed class VoiceTuningTest : VoiceTuningGameTest
     [Test]
     public async Task ChannelsTheRadioCannotUseAreRefused()
     {
+        await OverrideCVar(Side.Server, GoobCVars.VoiceChatRadioCommon, false);
         var (session, body) = await AddWearer(0f);
         await Server.WaitAssertion(() =>
         {

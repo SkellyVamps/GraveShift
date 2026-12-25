@@ -1,10 +1,10 @@
-using Content.Goobstation.Shared._GraveShift.StatusEffects; // GraveShift
 using Content.Goobstation.Shared.Wraith.Components;
 using Content.Goobstation.Shared.Wraith.Events;
 using Content.Goobstation.Shared.Wraith.WraithPoints;
 using Content.Shared.Interaction;
 using Robust.Shared.Timing;
 using Content.Shared.Actions;
+using Content.Shared.Eye.Blinding.Components; // GraveShift
 using Content.Shared.Flash.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Mobs.Systems;
@@ -28,7 +28,7 @@ public sealed partial class HauntSystem : EntitySystem
     private EntityQuery<WraithAbsorbableComponent> _wraithAbsorbableQuery;
 
     private readonly HashSet<Entity<HumanoidAppearanceComponent>> _humanoid = new();
-    private readonly HashSet<Entity<HauntFlashTargetComponent>> _statusEffects = new(); // GraveShift
+    private readonly HashSet<Entity<BlindableComponent>> _flashTargets = new(); // GraveShift
     public override void Initialize()
     {
         base.Initialize();
@@ -110,10 +110,16 @@ public sealed partial class HauntSystem : EntitySystem
         _popupSystem.PopupEntity(Loc.GetString("wraith-haunt-show"), ent.Owner, ent.Owner, PopupType.MediumCaution);
         // flash people nearby
 
-        _statusEffects.Clear();
-        _lookup.GetEntitiesInRange(Transform(ent.Owner).Coordinates, 3f, _statusEffects);
-        foreach (var entity in _statusEffects)
+        // GraveShift - everyone who can be flashed, not only those who had a status effect before
+        _flashTargets.Clear();
+        _lookup.GetEntitiesInRange(Transform(ent.Owner).Coordinates, 3f, _flashTargets);
+        foreach (var entity in _flashTargets)
+        {
+            if (entity.Owner == ent.Owner)
+                continue;
+
             _statusEffectsNew.TryUpdateStatusEffectDuration(entity, ent.Comp.FlashedId, ent.Comp.HauntFlashDuration); // Goob - new-style flash
+        }
 
         // we don't have corporeal so add it
         _statusEffectsNew.TryUpdateStatusEffectDuration(ent.Owner, ent.Comp.CorporealEffect, ent.Comp.HauntCorporealDuration); // GraveShift

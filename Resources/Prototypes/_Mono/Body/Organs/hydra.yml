@@ -10,19 +10,10 @@
   components:
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi # Placeholder.
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Fat
-          Quantity: 10
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fat
-          Quantity: 5
-        - ReagentId: AmmoniaBlood
-          Quantity: 5
+    - SolutionOrganHydrakin
+    - SolutionOrganFleshHydrakin
 
 - type: entity
   id: OrganHydrakinStomach
@@ -36,15 +27,10 @@
     slotId: stomach
   - type: Metabolizer
     metabolizerTypes: [ Hydrakin, Animal ]
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 30 # Their body is thin as fuck.
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach30
+    - SolutionOrganFlesh
   - type: Item
     size: Small
     heldPrefix: stomach
@@ -114,19 +100,8 @@
     groups:
     - id: Gas
       rateModifier: 100.0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      Lung:
-        maxVol: 100.0
-        canReact: false
-      organ:
-        reagents:
-        - ReagentId: Fat
-          Quantity: 10
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fat
-          Quantity: 5
-        - ReagentId: AmmoniaBlood
-          Quantity: 5
+    - SolutionLung
+    - SolutionOrganHydrakin
+    - SolutionOrganFleshHydrakin

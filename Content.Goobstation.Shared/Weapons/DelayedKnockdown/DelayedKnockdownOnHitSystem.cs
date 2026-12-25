@@ -136,7 +136,7 @@ public sealed partial class DelayedKnockdownOnHitSystem : EntitySystem
 
         foreach (var (hit, _) in args.HitEntities)
         {
-            if (!_status.CanAddStatusEffect(hit, "StatusEffectStunned")) // holy fucking slop
+            if (!_status.CanAddStatusEffect(hit, "StatusEffectStunned", forKnockdown: true)) // GraveShift - forKnockdown // holy fucking slop
                 continue;
 
             var ev = new DelayedKnockdownAttemptEvent();

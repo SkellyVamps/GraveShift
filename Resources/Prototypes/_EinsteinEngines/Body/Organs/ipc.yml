@@ -12,12 +12,9 @@
   # - type: Food
   # - type: Extractable
   #   grindableSolutionName: organ
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Oil
-          Quantity: 10
+    - SolutionOrganIPC
 
 - type: entity
   id: OrganIPCEyes

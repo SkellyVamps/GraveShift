@@ -15,19 +15,10 @@
   - type: Edible
   - type: Extractable
     grindableSolutionName: organ
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: SulfuricAcid
-          Quantity: 10
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 3
-        - ReagentId: SulfuricAcid
-          Quantity: 2
+    - SolutionOrganXenomorph
+    - SolutionOrganFleshXenomorph
   - type: FlavorProfile
     flavors:
     - people
@@ -41,21 +32,10 @@
   name: xenomorph brain
   description: We barely understand the brains of terrestial animals. Who knows what we may find in the brain of such an advanced species?
   components:
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: FluorosulfuricAcid #Goob
-          Quantity: 10
-        - ReagentId: GreyMatter #Goob
-          Quantity: 5 #Goob
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: FluorosulfuricAcid #goob
-          Quantity: 5 #goob
-        - ReagentId: GreyMatter
-          Quantity: 5
+    - SolutionBrainXenomorph
+    - SolutionBrainFleshXenomorph
 
 - type: entity
   parent: [BaseXenomorphOrgan, OrganHumanEyes]

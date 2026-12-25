@@ -229,12 +229,9 @@
     solution: ammo
   - type: InjectableSolution
     solution: ammo
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      ammo:
-        reagents:
-        - ReagentId: Haloperidol
-          Quantity: 1.5
+    - SolutionBulletSleepshot
   - type: BlurOnCollide
 
 - type: entity

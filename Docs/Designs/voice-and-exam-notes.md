@@ -131,11 +131,11 @@ Seen in a real client on a test server (panel, PDA program, options tab). Not ye
 - Opens as a PDA program on every PDA, with E on the worn headset (a held one swaps on), from the chat bar's radio menu, the Voice
   options tab, or a console command.
 - Primary starts on the headset's default channel in the left ear, secondary empty in the right ear. If the default is Common and voice
-  on Common is off, the first usable channel is taken. Channels start fresh each round; ear, volume and keys are remembered.
+  on Common is off (it is on by default since 2026-12-25), the first usable channel is taken. Channels start fresh each round; ear, volume and keys are remembered.
 - Radio voice is sent only to people tuned to the channel with that ear on. The same channel may be in both slots; the primary
   side counts unless its ear is off. Loudspeakers and ghosts work as before; voice-only channels never play on loudspeakers.
 - Whole department channels are listed too, and channels a headset can only hear can be picked to listen.
-- The second talk key has no default. Holding both keys talks on both channels, and the voice log names both.
+- The second talk key had no default at first; since the answers of 2026-12-25 it is Alt+M, and also Mouse 4, a button on the side of the mouse. Holding both keys talks on both channels, and the voice log names both.
 - The always-on channel of the chat bar is always one of the two slots. If a new headset lacks it, the microphone goes back to
   local talking instead of moving to another channel.
 - Privacy: listener counts name only channels the asker's own radio has, and bystanders are no longer told which channel a speaker

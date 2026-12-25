@@ -102,7 +102,7 @@
   - type: GrabIntent
   - type: Grabbable
   - type: Carriable
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
   - type: Bloodstream
     bloodlossDamage:
       types:

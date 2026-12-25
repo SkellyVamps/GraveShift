@@ -15,15 +15,10 @@
   - type: Appearance
   - type: Extractable
     grindableSolutionName: food
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      extract:
-        maxVol: 100
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Slime
-          Quantity: 5
+    - SolutionSlimeExtract
+    - SolutionSlimeExtractFlesh
   - type: InjectableSolution
     solution: extract
   - type: DrawableSolution

@@ -92,10 +92,9 @@
     state: icon
   - type: Item
     size: Small
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      injector:
-        maxVol: 5
+    - SolutionCombatInjector
   - type: Injector
     activeModeProtoId: CombatInjectorDynamicMode # SyringeDrawMode #Goob start
     allowedModes:

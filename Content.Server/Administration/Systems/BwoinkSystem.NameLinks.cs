@@ -67,9 +67,10 @@ public sealed partial class BwoinkSystem
         return null;
     }
 
-    private async Task<string> GenerateNameLinks(string unEscapedMessage)
+    internal async Task<string> GenerateNameLinks(string unEscapedMessage) // GraveShift - was private, for the test
     {
         var nameMatchOptions = GetNameMatchOptions();
+        var startWordMinSize = _config.GetCVar(CCVars.AhelpQuickInfoStartWordSize); // GraveShift - was never read
 
         // Can't be arsed to optimize this matching code? Multithread it!
 
@@ -81,9 +82,7 @@ public sealed partial class BwoinkSystem
             for (var i = 0; i < words.Length; i++)
             {
                 var word = words[i];
-                // GraveShift - words of any length can start a name. The minimum length was never read from
-                // ahelp.quick_info_start_word_size, so it was always 0.
-                if (IgnoredWordRegex().IsMatch(word))
+                if (word.Length < startWordMinSize || IgnoredWordRegex().IsMatch(word))
                 {
                     output.AppendText(word);
                     continue;

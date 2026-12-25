@@ -37,7 +37,6 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Specific/Hydroponics/nevcotta.rsi
     state: icon
-  - type: SolutionContainerManager
   - type: Produce
     plantId: TowercapPlants # Shhh, I don't want to make this an actual plant yet!
   - type: ToolRefinable
@@ -57,15 +56,9 @@
     state: bark
   - type: Extractable
     grindableSolutionName: food
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: NevcottaPowder
-          Quantity: 5
-        - ReagentId: Fiber
-          Quantity: 4
+    - SolutionNevcottaBark
 
 
 - type: entity

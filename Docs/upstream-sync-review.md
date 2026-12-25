@@ -96,6 +96,8 @@ The full integration suite is run every month. When only these tests fail, they 
 If they pass, the month counts as green.
 - `SpawnAndDeleteAllEntitiesInTheSameSpot`: an intermittent engine physics error ("An item with the same key has already been added. Key: Fixture"). It started with the v299 engine.
 - Test-pool shutdown errors ("CleanReturnAsync: Unexpected state" or a crash in `TestPair.DisposeAsync`): seen once each on `ConstructionComponentValid` and `ValidateMobThresholds("SantaClaus")` in March. Both passed when rerun.
+- `AllRecipeIngredientsMakeRecipe` (seen once, on `RecipeMuffinCherry`, 2026-12-25): "Channel is not connected" from the engine while a test pair is put away. The same test passed in the four other runs on the same code.
+- `VoiceOptionsTabTest.TheButtonOpensThePanel` (seen once, 2026-12-25): failed in a run of 1,503 tests without saying which check. It passed in the three other runs on the same code, one of them the same group. The cause is not known; it may be the fixed wait for the server to tell the client that voice is on.
 - `SpawnAndDeleteEntityCountTest`: the client sometimes deletes Goob's `WallStain` (Funkystation) one tick late. This is worth a proper fix later.
 
 ## Judgement calls made overnight (review these)
@@ -1819,13 +1821,13 @@ the job's own speed and the skill, never both.
   themselves have none, whoever fires them.
 - Besides the exemptions of the design (mining tools, anomaly particle guns, grappling guns, syringe guns, water guns,
   toys) these have none either, because they are not real guns: spray nozzles, the resin launcher, the particle
-  decelerator, the nail gun, pie and pneumatic cannons, bows, wands and staves, crushers, and the melee weapons that can
+  decelerator, the nail gun, pie and pneumatic cannons, wands and staves, crushers, and the melee weapons that can
   also shoot (holy claymore, Terminus, cosmic scythe). They carry the marker `CrewSkillToolGun`.
 - The cap gun that is loaded with real bullets (`RevolverCapGunFake`) counts as a real gun, although it is based on the
   toy. The harmless cap gun has no penalty.
 - Disablers, tasers, energy crossbows, dart guns, flare guns and launchers do count as real guns.
 - The line that explains the penalty comes with a shot, at most every 30 seconds, and not for a gun that never strays.
-- **Open question:** should bows and nail guns get the penalty too? Until the owner says so they play as before.
+- Bows have the penalty and the nail gun does not (owner, 2026-12-25).
 
 ### Step 5, shuttles and mechs: judgement calls (2026-12-25)
 
@@ -2045,7 +2047,7 @@ Not decided by the owner yet. Official has no replacement for any of the three, 
 | Call | Chosen |
 |---|---|
 | Solutions created by name | Created from solution prototypes (`_GraveShift/Entities/Objects/solutions.yml`). Things that can be eaten or are filled at random list their solution themselves |
-| Old `SolutionContainerManager` data | Still read, and official's obsolete mark stays, so one compiler warning about it is left. 138 prototypes and some station maps use the old format. Removing the warning means moving those prototypes to the new format. For 25 things (mice, the syndicate cigarette, and the organs of cake cats, bread dogs and banana people) the old data currently hides a newer list, so moving them needs an answer to which of the two is right |
+| Old `SolutionContainerManager` data | Still read, and official's obsolete mark stays, so one compiler warning about it is left. 138 prototypes and some station maps use the old format. Removing the warning means moving those prototypes to the new format. For 25 things (mice, the syndicate cigarette, and the organs of cake cats, bread dogs and banana people) the old data currently hides a newer list, so moving them needs an answer to which of the two is right. Converted since then, see "Answers of 2026-12-25 as built" |
 | Crafting and starting a structure | An ordinary do-after with an event in place of the awaited one. Skills still do not change its length, as before |
 | Admin ghosts and others whose actions take no time | Crafting now finishes at once. Before, it never finished |
 | Criminal records console | The selected person is shown at once instead of after the server's answer. The selection is still shared by everyone at the console |
@@ -2081,8 +2083,8 @@ Collected from four rounds on Box, Cog, Origin and Delta with one server and one
 - Map faults are listed in `Docs/map-faults.md` for the owner; no map file was changed.
 - Not fixed: the rat king event has no cost for the Dynamic mode (see `Docs/pending-decisions.md`), and one warning about the pet
   Paperwork when a map is deleted, seen once.
-- Two warnings are left in our own projects, both waiting for the owner: the old solution format and `CosmicGlyphSystem`.
-- Warnings now stop a Release build in our own projects, with official's list of exceptions plus `RA0028` for now. Checked: a
+- Two warnings were left in our own projects at that time: the old solution format and `CosmicGlyphSystem`. Both have an answer below.
+- Warnings now stop a Release build in our own projects, with official's list of exceptions. Checked: a
   full build, a test warning that did stop the build, packaging for Linux and Windows, and starting the Linux package.
 
 ## Owner's answers of 2026-12-25
@@ -2108,3 +2110,66 @@ Collected from four rounds on Box, Cog, Origin and Delta with one server and one
 | Dart monkey cube | Gets its unwrap sound |
 | Engine crash report | Not posted |
 | What comes next | Voice step 3, the disguiser, without waiting for the play-test of the panel |
+
+## Answers of 2026-12-25 as built
+
+What was built from the table above, and the calls made on the way. Not yet looked at in a running game with players.
+
+Checked: the Release build, the YAML linter, the tests that these changes can affect, and one server round on Box without
+players, whose log had no errors. In that round the codeword fax, moved forward to the second minute, was printed once by a fax
+machine on the real Central Command map. Not checked: links against the real Discord, and the full test suite.
+
+Players and antagonists:
+
+| Subject | As built |
+|---|---|
+| Bows | Shots of untrained people stray 30% wider, as with guns. The nail gun, tools and toys stay as before |
+| Hulk, Rust heretic standing on rust, Realignment | Stop stuns, paralysis and knockdowns. Lying down on purpose and falling from loss of power still work |
+| Spellblade shield | Stops stuns and paralysis, but not a plain knockdown, slipping, or the delayed knockdown of the blueshield's mace: it was written against stuns only |
+| Rust Charge | Stops every kind of falling, but not stuns. A fall that it stops no longer turns into a stun |
+| Becoming immune while stunned | The stun runs on but cannot get longer. Realignment is the exception: it ends a running stun |
+| Dirty Kill | Stuns a target who is already down for 7 seconds (its existing number), but no longer than the knockdown has left. It adds no knockdown, so nobody can be kept down forever |
+| Haunt | Flashes everyone with eyes within its old range of 3 tiles, except the wraith. Flash protection does not help, as before |
+| Changeling screech | Shakes the screens of the players nearby, not the changeling's own. All three meaty sounds can play |
+| Cosmic glyph | Only cult members see how many people it needs; crew and ghosts do not |
+| Outer clothing penalty | The message shows only if the clothing did damage |
+| Clown car | Switching fire mode plays the fold-out or fold-in animation and the two sounds the car already had, and it folds in when the driver leaves. No button for it has ever existed and none was added, so players do not see it yet |
+| Mime assassin | Starts with the freedom and death acidifier implants. It was the only role that named the injecting tools instead of the implants |
+| Dart monkey cube | Makes the unwrap sound |
+| Rat king event | Costs 10 in the Dynamic mode and can be chosen there. The derelict cyborg event has a related fault and still cannot be chosen: it is a list inside the list, whose price is not read. Official has the same |
+
+Server, voice and admin:
+
+| Subject | As built |
+|---|---|
+| Voice on Common | On by default. Goob's own presets goobSigma and goobDiadem still switch it off. A server whose own config file says `radio_common = false` keeps it off |
+| Second talk key | Alt+M (M alone is the primary channel), and also Mouse 4, a button on the side of the mouse: no other default uses either, and the mouse button can be held while moving and aiming. The panel shows and changes the first one. A key that a player already set stays |
+| Codeword fax | One stamped paper at a random moment 30 to 40 minutes in, to one `FaxMachineCentcom` on Central Command's own grid (some stations and shuttles have that machine too). Nothing goes over the fax network. It is tried once per round, and also sent in rounds without traitors, so it does not tell whether there are any. Settings: `graveshift.codeword_fax.enabled`, `.min_minutes`, `.max_minutes` |
+| Codeword registry paper | Says that the words follow by fax. With the fax switched off it keeps the old text. Papers with made-up words are unchanged |
+| Admin help on Discord | All three links are back, also for a custom address that answers like Discord. Otherwise messages go out without links and a warning is logged. A failed or late answer from Discord no longer costs other players their links or stops the relay for a player, and after a change of the address nothing links to the old one. Webhook addresses are taken out of server answers before those are logged |
+| Admin help window, name links | Words shorter than `ahelp.quick_info_start_word_size` (4) start no link. The links are not shown at all today, because nothing calls official's code for them; switching them on is a follow-up |
+
+Old solution format:
+
+- All 138 prototypes use the new format. Compared with inheritance resolved, exactly 25 things changed what they hold, all by
+  the answer that the newer list wins:
+
+| Thing | Before | Now |
+|---|---|---|
+| Syndicate cigarette | 10 nicotine and 30 omnizine, 5 more omnizine when ground | 15 nicotine |
+| 10 mice | 3 uncooked protein, 3 mouse bites | 15 uncooked protein |
+| Cancer mouse | 5 uncooked protein, 10 uranium | The same, with more room (30 instead of 15) |
+| 4 cake cat organs | 5 uncooked protein | 7.5 nutriment, 1.25 vitamin, 1.25 sugar |
+| 4 bread dog organs | 5 uncooked protein | 12.5 nutriment, 1.25 protein |
+| 5 banana people organs | 5 uncooked protein | 8 nutriment, 2 vitamin, 5 banana juice |
+
+- Maps were not changed. 15 map files still have the old data, which our small `MapSolutionsComponent` reads under the old name.
+  Official's obsolete component and its loader are deleted; if a later merge brings a conflict in those two files, keep them
+  deleted. No CS0612 warning is left in our own projects.
+- The old loader emptied a container whose saved liquid had the same name as the one of its prototype. Ours copies the liquid
+  first, so such containers on maps now load full.
+- Things that only had the old format now also count in the chemistry guide's list of what can be ground, and in prices worked
+  out from prototypes.
+
+The floor decals of Lavaland ruins are now copied to the planet together with the tiles. Older faults that were
+found on the way and left alone are in `Docs/older-bugs-found.md`; the questions for the owner are in `Docs/pending-decisions.md`.

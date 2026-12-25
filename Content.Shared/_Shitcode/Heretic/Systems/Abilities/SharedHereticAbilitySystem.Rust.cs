@@ -7,6 +7,8 @@ using Content.Shared.Electrocution;
 using Content.Shared.Explosion;
 using Content.Shared.Maps;
 using Content.Shared.Slippery;
+using Content.Shared.StatusEffectNew; // GraveShift
+using Content.Shared.Stunnable; // GraveShift
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Map;
 
@@ -19,6 +21,9 @@ public abstract partial class SharedHereticAbilitySystem
     protected virtual void SubscribeRust()
     {
         SubscribeLocalEvent<RustbringerComponent, BeforeStaminaDamageEvent>(OnBeforeStaminaDamage);
+        // GraveShift
+        SubscribeLocalEvent<RustbringerComponent, BeforeStatusEffectAddedEvent>(OnBeforeStatusEffect);
+        SubscribeLocalEvent<RustbringerComponent, KnockDownAttemptEvent>(OnKnockDownAttempt);
         SubscribeLocalEvent<RustbringerComponent, SlipAttemptEvent>(OnSlipAttempt);
         SubscribeLocalEvent<RustbringerComponent, GetExplosionResistanceEvent>(OnGetExplosionResists);
         SubscribeLocalEvent<RustbringerComponent, ElectrocutionAttemptEvent>(OnElectrocuteAttempt);
@@ -67,6 +72,25 @@ public abstract partial class SharedHereticAbilitySystem
             return;
 
         args.NoSlip = true;
+    }
+
+    // GraveShift
+    private void OnBeforeStatusEffect(Entity<RustbringerComponent> ent, ref BeforeStatusEffectAddedEvent args)
+    {
+        if (args.Effect != SharedStunSystem.StunId || !IsTileRust(Transform(ent).Coordinates, out _))
+            return;
+
+        args.Cancelled = true;
+    }
+
+    // GraveShift
+    private void OnKnockDownAttempt(Entity<RustbringerComponent> ent, ref KnockDownAttemptEvent args)
+    {
+        // Without AutoStand it is no knockdown: they lie down on purpose or lost power.
+        if (!args.AutoStand || !IsTileRust(Transform(ent).Coordinates, out _))
+            return;
+
+        args.Cancelled = true;
     }
 
     private void OnBeforeStaminaDamage(Entity<RustbringerComponent> ent, ref BeforeStaminaDamageEvent args)

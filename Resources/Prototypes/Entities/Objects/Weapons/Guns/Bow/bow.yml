@@ -7,7 +7,6 @@
   description: The original rooty tooty point and shooty.
   abstract: true
   components:
-  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: Sprite
     sprite: Objects/Weapons/Guns/Bow/bow.rsi
   - type: Item

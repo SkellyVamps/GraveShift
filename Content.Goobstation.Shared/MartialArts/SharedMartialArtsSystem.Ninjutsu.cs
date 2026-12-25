@@ -220,6 +220,13 @@ public abstract partial class SharedMartialArtsSystem
             return;
         }
 
+        // GraveShift - a stun for no longer than the knockdown lasts. No new knockdown, that would keep the target down forever.
+        if (TryComp<KnockedDownComponent>(target, out var knockedDown) && knockedDown.NextUpdate > _timing.CurTime)
+        {
+            var left = knockedDown.NextUpdate - _timing.CurTime;
+            _stun.TryUpdateStunDuration(target, proto.ParalyzeTime < left ? proto.ParalyzeTime : left);
+        }
+
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage * GetDamageMultiplier(ent), out _);
         _audio.PlayPvs(args.Sound, target);
         ComboPopup(ent, target, proto.Name);

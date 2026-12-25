@@ -53,6 +53,7 @@ namespace Content.Server.Administration.Systems
         private static partial Regex DiscordRegex();
 
         private string _webhookUrl = string.Empty;
+        private WebhookData? _webhookData;
 
         private string _onCallUrl = string.Empty;
         private WebhookData? _onCallData;
@@ -66,6 +67,7 @@ namespace Content.Server.Administration.Systems
 
         private readonly Dictionary<NetUserId, DiscordRelayInteraction> _relayMessages = new();
 
+        private Dictionary<NetUserId, string> _oldMessageIds = new();
         private readonly Dictionary<NetUserId, Queue<DiscordRelayedData>> _messageQueues = new();
         private readonly HashSet<NetUserId> _processingChannels = new();
         private readonly Dictionary<NetUserId, (TimeSpan Timestamp, bool Typing)> _typingUpdateTimestamps = new();
@@ -294,12 +296,15 @@ namespace Content.Server.Administration.Systems
                 return;
             }
 
-            // GraveShift - the IDs were only stored for links to the previous round, which were never sent (see OnWebhookChanged).
-            // Embeds that Discord has not confirmed yet still keep the list from being cleared.
-            foreach (var interaction in _relayMessages.Values)
+            // Store the Discord message IDs of the previous round
+            _oldMessageIds = new Dictionary<NetUserId, string>();
+            foreach (var (user, interaction) in _relayMessages)
             {
-                if (interaction.Id == null)
-                    return;
+                var id = interaction.Id;
+                if (id == null)
+                    continue; // GraveShift, was return - one message without an answer must not cost the others their links
+
+                _oldMessageIds[user] = id;
             }
 
             _relayMessages.Clear();
@@ -338,6 +343,9 @@ namespace Content.Server.Administration.Systems
         private async void OnWebhookChanged(string url)
         {
             _webhookUrl = url;
+            _webhookData = null; // GraveShift - links to messages of another address would lead nowhere
+            _oldMessageIds.Clear(); // GraveShift
+            _relayMessages.Clear(); // GraveShift
 
             RaiseNetworkEvent(new BwoinkDiscordRelayUpdated(!string.IsNullOrWhiteSpace(url)));
 
@@ -351,7 +359,7 @@ namespace Content.Server.Administration.Systems
             {
                 // TODO: Ideally, CVar validation during setting should be better integrated
                 Log.Warning("Webhook URL does not appear to be valid. Using anyways...");
-                await GetWebhookData(url); // Frontier - Support for Custom URLS, we still want to see if theres Webhook data available
+                await UpdateWebhookData(url, true); // GraveShift, was GetWebhookData // Frontier - Support for Custom URLS, we still want to see if theres Webhook data available
                 return;
             }
 
@@ -362,20 +370,18 @@ namespace Content.Server.Administration.Systems
             }
 
             // Fire and forget
-            // GraveShift - this only checks the address and logs an error if it does not answer. The support for custom
-            // addresses stopped storing the answer, so the links to older embeds that needed it were removed.
-            await GetWebhookData(url); // Frontier - Support for Custom URLS
+            await UpdateWebhookData(url, false); // GraveShift, was GetWebhookData // Frontier - Support for Custom URLS
         }
 
-        private async Task<WebhookData?> GetWebhookData(string url)
+        private async Task<WebhookData?> GetWebhookData(string url, LogLevel failure = LogLevel.Error) // GraveShift - level
         {
             var response = await _httpClient.GetAsync(url);
 
             var content = await response.Content.ReadAsStringAsync();
             if (!response.IsSuccessStatusCode)
             {
-                _sawmill.Log(LogLevel.Error,
-                    $"Webhook returned bad status code when trying to get webhook data (perhaps the webhook URL is invalid?): {response.StatusCode}\nResponse: {content}");
+                _sawmill.Log(failure, // GraveShift - level
+                    $"Webhook returned bad status code when trying to get webhook data (perhaps the webhook URL is invalid?): {response.StatusCode}\nResponse: {HideAddresses(content)}");
                 return null;
             }
 
@@ -392,7 +398,7 @@ namespace Content.Server.Administration.Systems
             _avatarUrl = url;
         }
 
-        private async void ProcessQueue(NetUserId userId, Queue<DiscordRelayedData> messages)
+        private async Task ProcessQueue(NetUserId userId, Queue<DiscordRelayedData> messages) // GraveShift, was void: call RelayQueue
         {
             // Whether an embed already exists for this player
             var exists = _relayMessages.TryGetValue(userId, out var existingEmbed);
@@ -414,12 +420,15 @@ namespace Content.Server.Administration.Systems
                     return;
                 }
 
+                // GraveShift - a link to the embed that was too long, or to the one of the previous round
+                var linkToPrevious = GetPreviousLink(_webhookData, tooLong && _relayMessages.ContainsKey(userId) ? existingEmbed?.Id : null, _oldMessageIds.GetValueOrDefault(userId));
+
                 var characterName = _minds.GetCharacterName(userId);
                 existingEmbed = new DiscordRelayInteraction()
                 {
                     Id = null,
                     CharacterName = characterName,
-                    Description = string.Empty, // GraveShift - see OnWebhookChanged
+                    Description = linkToPrevious,
                     Username = lookup.Username,
                     LastRunLevel = _gameTicker.RunLevel,
                 };
@@ -466,18 +475,20 @@ namespace Content.Server.Administration.Systems
                 userId.UserId, // Frontier, this is used to identify the players in the webhook
                 existingEmbed.CharacterName);
 
+            var url = _webhookUrl; // GraveShift - it can change while waiting for the answer
+
             // If there is no existing embed, create a new one
             // Otherwise patch (edit) it
             if (existingEmbed.Id == null)
             {
-                var request = await _httpClient.PostAsync($"{_webhookUrl}?wait=true",
+                var request = await _httpClient.PostAsync($"{url}?wait=true",
                     new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json"));
 
                 var content = await request.Content.ReadAsStringAsync();
                 if (!request.IsSuccessStatusCode)
                 {
                     _sawmill.Log(LogLevel.Error,
-                        $"Discord returned bad status code when posting message (perhaps the message is too long?): {request.StatusCode}\nResponse: {content}");
+                        $"Discord returned bad status code when posting message (perhaps the message is too long?): {request.StatusCode}\nResponse: {HideAddresses(content)}");
                     _relayMessages.Remove(userId);
                     return;
                 }
@@ -486,7 +497,7 @@ namespace Content.Server.Administration.Systems
                 if (id == null)
                 {
                     _sawmill.Log(LogLevel.Error,
-                        $"Could not find id in json-content returned from discord webhook: {content}");
+                        $"Could not find id in json-content returned from discord webhook: {HideAddresses(content)}");
                     _relayMessages.Remove(userId);
                     return;
                 }
@@ -495,20 +506,20 @@ namespace Content.Server.Administration.Systems
             }
             else
             {
-                var request = await _httpClient.PatchAsync($"{_webhookUrl}/messages/{existingEmbed.Id}",
+                var request = await _httpClient.PatchAsync($"{url}/messages/{existingEmbed.Id}",
                     new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json"));
 
                 if (!request.IsSuccessStatusCode)
                 {
                     var content = await request.Content.ReadAsStringAsync();
                     _sawmill.Log(LogLevel.Error,
-                        $"Discord returned bad status code when patching message (perhaps the message is too long?): {request.StatusCode}\nResponse: {content}");
+                        $"Discord returned bad status code when patching message (perhaps the message is too long?): {request.StatusCode}\nResponse: {HideAddresses(content)}");
                     _relayMessages.Remove(userId);
                     return;
                 }
             }
 
-            _relayMessages[userId] = existingEmbed;
+            KeepAnswered(userId, existingEmbed, url); // GraveShift, was _relayMessages[userId] = existingEmbed
 
             // Actually do the on call relay last, we just need to grab it before we dequeue every message above.
             if (onCallRelay &&
@@ -519,11 +530,8 @@ namespace Content.Server.Administration.Systems
 
                 if (!string.IsNullOrEmpty(roleMention))
                 {
-                    var message = new StringBuilder();
-                    message.AppendLine($"<@&{roleMention}>");
-                    message.AppendLine("Unanswered SOS");
-
-                    payload = GeneratePayload(message.ToString(), existingEmbed.Username, userId, existingEmbed.CharacterName);
+                    // GraveShift - with a link to the conversation
+                    payload = GeneratePayload(GetOnCallText(roleMention, _webhookData, _webhookUrl == url ? existingEmbed.Id : null), existingEmbed.Username, userId, existingEmbed.CharacterName);
 
                     var request = await _httpClient.PostAsync($"{_onCallUrl}?wait=true",
                         new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json"));
@@ -531,7 +539,7 @@ namespace Content.Server.Administration.Systems
                     var content = await request.Content.ReadAsStringAsync();
                     if (!request.IsSuccessStatusCode)
                     {
-                        _sawmill.Log(LogLevel.Error, $"Discord returned bad status code when posting relay message (perhaps the message is too long?): {request.StatusCode}\nResponse: {content}");
+                        _sawmill.Log(LogLevel.Error, $"Discord returned bad status code when posting relay message (perhaps the message is too long?): {request.StatusCode}\nResponse: {HideAddresses(content)}");
                     }
                 }
             }
@@ -539,8 +547,6 @@ namespace Content.Server.Administration.Systems
             {
                 existingEmbed.OnCall = false;
             }
-
-            _processingChannels.Remove(userId);
         }
 
         private WebhookPayload GeneratePayload(string messages, string username, Guid userId, string? characterName = null) // Frontier: added Guid
@@ -603,7 +609,7 @@ namespace Content.Server.Administration.Systems
 
                 _processingChannels.Add(userId);
 
-                ProcessQueue(userId, queue);
+                RelayQueue(userId, queue); // GraveShift, was ProcessQueue
             }
         }
 

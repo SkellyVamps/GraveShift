@@ -45,13 +45,9 @@
   components:
   - type: Sprite
     state: vialtickles
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      liquid:
-        maxVol: 15
-        reagents:
-        - ReagentId: Laughter
-          Quantity: 15
+    - SolutionBottleOfTickles
   - type: Destructible
     thresholds:
     - trigger:
@@ -69,13 +65,9 @@
   components:
   - type: Sprite
     state: vial
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      liquid:
-        maxVol: 15
-        reagents:
-        - ReagentId: Blood
-          Quantity: 15
+    - SolutionBottleOfBlood
   - type: Destructible
     thresholds:
     - trigger:

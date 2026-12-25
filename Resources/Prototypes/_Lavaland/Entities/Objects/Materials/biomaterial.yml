@@ -34,13 +34,9 @@
   - type: FlavorProfile
     flavors:
     - fiber
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      food:
-        maxVol: 2
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 2
+    - SolutionFlowersAsh
 
 - type: entity
   parent: MaterialFlowersAsh
@@ -94,13 +90,9 @@
   - type: FlavorProfile
     flavors:
     - fiber
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 5
+    - SolutionFlowersPale
 
 - type: entity
   parent: MaterialFlowersPale

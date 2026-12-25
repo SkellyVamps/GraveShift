@@ -147,12 +147,9 @@
     damage:
       types:
         Slash: 4 #Very weak damage, but makes target sleep on attack. I'm not sure if our balance fits with Goon's balance, because 4 damage is pathetically weak, but this creature might be only for kidnapping.
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      melee:
-        reagents:
-        - ReagentId: Nocturine
-          Quantity: 100
+    - SolutionMeleeVoidSpiker
   - type: MeleeChemicalInjector
     solution: melee
     transferAmount: 4

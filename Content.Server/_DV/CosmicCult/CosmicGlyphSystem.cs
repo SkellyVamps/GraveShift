@@ -34,6 +34,8 @@ public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
 
     public override void Initialize()
     {
+        base.Initialize(); // GraveShift - cultists see how many of them the glyph needs
+
         SubscribeLocalEvent<CosmicGlyphComponent, ActivateInWorldEvent>(OnUseGlyph);
         SubscribeLocalEvent<CosmicGlyphComponent, ComponentStartup>(OnGlyphCreated);
     }

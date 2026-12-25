@@ -28,6 +28,7 @@ using Content.Shared.Jittering;
 using Content.Shared.Speech.EntitySystems;
 using Content.Goobstation.Common.Stunnable;
 using Content.Shared.Bed.Sleep;
+using Content.Shared._Shitcode.Heretic.Components; // GraveShift
 using Content.Shared.Interaction;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -226,7 +227,11 @@ public abstract partial class SharedStunSystem : EntitySystem
     /// </summary>
     public bool KnockdownOrStun(EntityUid uid, TimeSpan time, bool refresh = true) // todo goobstation kill this shit
     {
-        return TryKnockdown(uid, time, refresh) || TryUpdateStunDuration(uid, time);
+        if (TryKnockdown(uid, time, refresh))
+            return true;
+
+        // GraveShift - Rust Charge prevents the knockdown, it must not turn it into a stun
+        return !HasComp<RustChargeComponent>(uid) && TryUpdateStunDuration(uid, time);
     }
 
     /// <summary>

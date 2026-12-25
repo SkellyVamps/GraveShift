@@ -579,10 +579,9 @@
         pipeDirection: South
   - type: Transform
     noRot: false
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      tank:
-        maxVol: 400
+    - SolutionTankGasCondenser
   - type: MixableSolution
     solution: tank
   - type: DrainableSolution

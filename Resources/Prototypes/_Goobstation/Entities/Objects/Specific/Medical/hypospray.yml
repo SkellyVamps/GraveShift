@@ -14,10 +14,9 @@
     maxFillLevels: 1
     fillBaseName: cartridge
   - type: Appearance
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      hypospray:
-        maxVol: 10
+    - SolutionCartridgeAutoinjector
   - type: ExaminableSolution
     solution: hypospray
   - type: Injector
@@ -86,10 +85,9 @@
   - type: UseDelay
     delay: 3
   - type: Appearance
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      hypospray:
-        maxVol: 10
+    - SolutionCartridgeAutoinjector
   - type: ExaminableSolution
     solution: hypospray
   - type: Injector
@@ -469,10 +467,9 @@
     state: hypo
   - type: Item
     sprite: _Goobstation/Objects/Specific/Medical/centcomm_hypo.rsi
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      hypospray:
-        maxVol: 50
+    - SolutionCentCommHypo
   - type: RefillableSolution
     solution: hypospray
   - type: ExaminableSolution

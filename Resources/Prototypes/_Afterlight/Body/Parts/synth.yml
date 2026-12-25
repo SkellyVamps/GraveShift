@@ -19,15 +19,9 @@
         Quantity: 3
       - ReagentId: SynthBlood
         Quantity: 10
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Iron
-          Quantity: 10
-        - ReagentId: Carbon
-          Quantity: 5
+    - SolutionBodyPartSynth
   - type: FlavorProfile
     flavors:
     - metallic

@@ -178,13 +178,9 @@
     solutionId: tank
     proto: AtmosResin
     fireCost: 25
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      tank:
-        maxVol: 1200
-        reagents:
-        - ReagentId: Water
-          Quantity: 1200
+    - SolutionTankFirefighter
   - type: DrawableSolution
     solution: tank
   - type: DrainableSolution

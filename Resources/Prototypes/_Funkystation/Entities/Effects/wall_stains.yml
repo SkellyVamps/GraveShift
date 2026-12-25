@@ -9,10 +9,9 @@
     sprite: _Funkystation/Effects/wallstain.rsi
     state: splatter
   - type: WallStain
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stain:
-        maxVol: 5
+    - SolutionWallStain
   - type: Forensics
   - type: Appearance
 

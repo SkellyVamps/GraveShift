@@ -28,10 +28,9 @@
   - type: Unremoveable
   - type: DisarmMalus
     malus: 0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      melee:
-        maxVol: 30
+    - SolutionMelee30
   - type: SolutionRegeneration
     solution: melee
     generated:

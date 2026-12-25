@@ -23,13 +23,7 @@
   - type: SolutionManager # GraveShift - Goob's 15u riggable battery solution, replacing the inherited 5u one
     solutions:
     - SolutionRiggableVolatileOrgan
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Slime
-          Quantity: 15
+    - SolutionVolatileOrganFlesh
   - type: Extractable
     juiceSolution:
       reagents:

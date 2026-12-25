@@ -1,8 +1,8 @@
 # Older bugs found during the warnings clean-up (2026-12-24)
 
 Found by reading the code, not by playing. They were there before the clean-up (from official, Goob or another fork).
-Nothing here is decided yet: fixes that players would notice need the owner's answer first. "Fixed" says where the
-clean-up already solved one. Line numbers are from the time of the clean-up.
+Fixes that players would notice need the owner's answer first. "Fixed" says where the clean-up already solved one;
+with a date, it was repaired after the owner's answer. Line numbers are from the time of the clean-up.
 
 ## Official client code
 
@@ -37,12 +37,12 @@ clean-up already solved one. Line numbers are from the time of the clean-up.
 
 ## Goobstation server and shared code
 
-- Content.Goobstation.Server/Penalties/Systems/OuterSlotPenaltySystem.cs:32 - TryChangeDamage returns a bool, so the old '!= null' was always true: the penalty popup shows even when no damage was applied, and the warning branch could never run. Probably meant to test the bool. The popup still always shows; the unreachable warning was removed.
+- Content.Goobstation.Server/Penalties/Systems/OuterSlotPenaltySystem.cs:32 - TryChangeDamage returns a bool, so the old '!= null' was always true: the penalty popup shows even when no damage was applied, and the warning branch could never run. Probably meant to test the bool. The popup still always shows; the unreachable warning was removed. Fixed 2026-12-25: the popup only shows if the clothing did damage.
 - Content.Goobstation.Server/StationReport/StationReportDiscordIntergration.cs and StationReportDiscordIntergrationSystem.cs - two near-identical systems both handle StationReportEvent, so each station report is probably sent to Discord twice. One was probably meant to be deleted.
 - Content.Goobstation.Server/Supermatter/Consoles/SupermatterConsoleSystem.cs:23-26 (original lines) - an update timer and a 1 second interval were declared but never used. A periodic console refresh was probably intended. The dead fields were removed.
-- Content.Goobstation.Client/Vehicles/Clowncar/ClowncarSystem.cs:21-31 - the appearance handler reads the fire mode and the layer state and then does nothing, and PlayAnimation is never called. A fire-mode animation was probably intended.
-- Content.Goobstation.Server/Changeling/ChangelingSystem.cs:356 - the screech loops over nearby players but kicks the camera of 'uid' (the changeling) each time. Probably meant gamer.AttachedEntity.
-- Content.Goobstation.Server/Changeling/ChangelingSystem.cs:333 - Next(0, SoundPool.Count - 1) has an exclusive upper bound, so the last sound is never played. Probably meant Next(0, Count).
+- Content.Goobstation.Client/Vehicles/Clowncar/ClowncarSystem.cs:21-31 - the appearance handler reads the fire mode and the layer state and then does nothing, and PlayAnimation is never called. A fire-mode animation was probably intended. Fixed 2026-12-25: switching fire mode plays the animation and the sounds that the car already had. No button switches it yet, so players do not see it.
+- Content.Goobstation.Server/Changeling/ChangelingSystem.cs:356 - the screech loops over nearby players but kicks the camera of 'uid' (the changeling) each time. Probably meant gamer.AttachedEntity. Fixed 2026-12-25: every victim's screen shakes, the changeling's own does not.
+- Content.Goobstation.Server/Changeling/ChangelingSystem.cs:333 - Next(0, SoundPool.Count - 1) has an exclusive upper bound, so the last sound is never played. Probably meant Next(0, Count). Fixed 2026-12-25: all three sounds can play.
 - Content.Goobstation.Shared/Factory/Filters/AutomationFilterSystem.cs:182 - the pattern 'NameFilterMode.End | NameFilterMode.Match' is a bitwise OR giving one combined value. It probably should be 'End or Match'.
 - Content.Goobstation.Server/Changeling/ChangelingSystem.Abilities.cs:732 - 'parent != null' on an EntityUid was always true. Probably meant IsValid(); harmless, because TryComp fails on an invalid entity.
 - Content.Goobstation.Server/NPC/HTN/PrimitiveTasks/Operators/Specific/PlantBotServiceOperator.cs:33-34 (original lines) - DamageableSystem and TagSystem fields had no [Dependency], so they were always null. They were unused and have been removed.
@@ -50,16 +50,16 @@ clean-up already solved one. Line numbers are from the time of the clean-up.
 
 ## Official server and tests
 
-- Content.Server/Administration/Systems/BwoinkSystem.NameLinks.cs:20: _startWordMinSize is never set, so it is 0 and every word counts as a starting word. The setting CCVars.AhelpQuickInfoStartWordSize (default 4, Content.Shared/CCVar/CCVars.Admin.Ahelp.cs:41) is defined but read nowhere; it was probably meant to fill this field.
-- Content.Server/Administration/Systems/BwoinkSystem.cs:56: _webhookData is never set, so the checks at L423 and L547 that use its guild and channel ids never pass. OnWebhookChanged awaits GetWebhookData(url) twice and throws the result away; OnCallChanged stores its result in _onCallData, so storing it here was probably intended too.
+- Content.Server/Administration/Systems/BwoinkSystem.NameLinks.cs:20: _startWordMinSize is never set, so it is 0 and every word counts as a starting word. The setting CCVars.AhelpQuickInfoStartWordSize (default 4, Content.Shared/CCVar/CCVars.Admin.Ahelp.cs:41) is defined but read nowhere; it was probably meant to fill this field. Fixed 2026-12-25: the setting is read for every message. The links themselves are not shown yet: nothing calls GenerateNameLinks, because Goob's admin help was kept when official added them.
+- Content.Server/Administration/Systems/BwoinkSystem.cs:56: _webhookData is never set, so the checks at L423 and L547 that use its guild and channel ids never pass. OnWebhookChanged awaits GetWebhookData(url) twice and throws the result away; OnCallChanged stores its result in _onCallData, so storing it here was probably intended too. Fixed 2026-12-25: the answer is kept, also for custom addresses, and the links to earlier messages are back.
 - Content.Goobstation.UIKit/UserInterface/Controls/StaticSpriteView.cs, Draw: used the sprite field _cachedSprite, which was never set, so any view with SpriteOffset = false would have crashed when drawn. It now uses the displayed sprite's own offset, which was probably intended.
 - Content.Server/Power/EntitySystems/PowerNetConnectorSystem.cs:32: OnPowerSupplierInit exists but is not subscribed to anything, unlike the matching battery charger handler. It was probably meant to be subscribed to ComponentInit for PowerSupplierComponent.
 - Content.IntegrationTests/Tests/DoAfter/DoAfterCancellationTests.cs, CancelRepeatedTilePry: a Goob edit returned early, so the cancel-on-second-use half never ran. The clean-up removed that unreachable half; what the test actually checks is unchanged, but the behaviour named in its title is not covered.
 
 ## Fork server code
 
-- Content.Server/_Lavaland/Procedural/Systems/LavalandSystem.Ruins.cs (PatchToPlanet, original lines 384-455): ruin decals never reach the planet. The block needed DecalGridComponent, which DecalSystem now removes at startup. Even when it ran, it placed decals and fallback tiles on the temporary `grid`, which is deleted right after. The source grid was also searched with a box already shifted by the offset. Probably intended: copy the decals to `lavaland`.
-- Content.Server/_DV/CosmicCult/CosmicGlyphSystem.cs:35, Initialize does not call base.Initialize(), so the shared examine text (required cultist count) is never subscribed on the server. Probably intended: call the base.
+- Content.Server/_Lavaland/Procedural/Systems/LavalandSystem.Ruins.cs (PatchToPlanet, original lines 384-455): ruin decals never reach the planet. The block needed DecalGridComponent, which DecalSystem now removes at startup. Even when it ran, it placed decals and fallback tiles on the temporary `grid`, which is deleted right after. The source grid was also searched with a box already shifted by the offset. Probably intended: copy the decals to `lavaland`. Fixed 2026-12-25: that is what it does now.
+- Content.Server/_DV/CosmicCult/CosmicGlyphSystem.cs:35, Initialize does not call base.Initialize(), so the shared examine text (required cultist count) is never subscribed on the server. Probably intended: call the base. Fixed 2026-12-25: the base is called; only cult members see the count.
 - Content.Server/Power/EntitySystems/PowerNetConnectorSystem.cs:52-57, BaseNetConnectorInit only looks for a net when NeedsNet is true, and NeedsNet means `_net != null`. That looks inverted; probably intended: search when there is no net yet. The node groups connect everything anyway.
 - Content.Server/Power/EntitySystems/PowerNetConnectorSystem.cs, OnPowerSupplierInit appears never to be subscribed. Probably intended: subscribe it like the other init handlers.
 - Content.Server/_Shitmed/Antags/Abductor/AbductorSystem.Vest.cs:27 and :35, `args.EquipTarget != null` on a non-nullable EntityUid was always true. Probably intended: a validity check, or nothing.
@@ -87,9 +87,15 @@ the same.
 - Humans and most mobs never stutter from the roughly 17 reagents that should cause it, because the species base does not
   allow Stutter.
 - Realignment, Rustbringer, Rust Charge and the Spellblade shield were meant to block stuns, and Hulk's anti-stun only
-  listens for the old ones. None blocks today's stuns.
+  listens for the old ones. None blocked today's stuns. Fixed 2026-12-25 for all five.
 - FeastOfOwls was meant to end the stun after the last step, the Flesh mimic to copy the original's knockdown, Ninjutsu's Dirty
   Kill to paralyse, and LeechingWalkComponent.StunReduction to shorten stuns. None ever worked.
+  Dirty Kill fixed 2026-12-25; the other three are open.
+- SharedSuperAdrenalineSystem: the changeling's Super Adrenaline stops knockdowns but not stuns, because BeforeStunEvent is only
+  raised after the stun has been added.
+- SlipperySystem.cs:113 and DelayedKnockdownOnHitSystem.cs:139 ask whether someone can be stunned before they knock them down. Since
+  the stun protections work (2026-12-25), they say so in the question, so that the Spellblade shield does not stop slipping and
+  falling and a Hulk does not roar at soap. Hulk, the Rust heretic on rust and Realignment stop falls themselves and are skipped.
 - Content.Client/Revenant/RevenantSystem.cs: the revenant's stunned sprite is never switched on.
 - Harpies: being muted does not close their music window.
 - The status part of the "help up" and "shake" interactions never runs.
@@ -98,6 +104,20 @@ the same.
 - ShadowlingCollectiveMindSystem, around line 104: `return` instead of `continue`, so one thrall that cannot get status effects
   makes the ability skip the remaining thralls.
 - CosmicCultSystem: a non-cultist with two cosmic items loses the debuff when one of them is put down.
-- HauntSystem: flashes only people who have had some status effect before.
+- HauntSystem: flashes only people who have had some status effect before. Fixed 2026-12-25: it flashes everyone nearby.
 - StatusEffectsSystem (official): a refresh in the same tick in which an effect ends is lost. Fixed for the converted effects
   only.
+
+## Found while building the answers of 2026-12-25
+
+By reading the code. Not changed, except where it says so.
+
+- Content.Server/Administration/Systems/BwoinkSystem.cs, ProcessQueue: when posting or editing a Discord message failed, that
+  player's later admin help messages were not relayed to Discord until the server restarted. A message that never got an answer
+  also kept every player's messages of the next rounds in the old embeds. Official has both. Fixed 2026-12-25.
+- The derelict cyborg event can never be chosen in the Dynamic mode: it is a list inside the list, whose price is not read.
+  Official has the same.
+- Some containers on maps hold their liquid under a name that the item no longer uses, so players probably cannot reach it: the
+  spray bottle of bees on both Exo maps, vials on Chloris and in the displaced telescience ruin, and jugs on the Consul shuttle.
+- Content.IntegrationTests/Tests/Chemistry/SprayVaporTests.cs, TestSprayingSpaceCleaner (official): has ended without a result
+  since at least 2026-12-20, because one of its assumptions does not hold here. It checks nothing until that is looked into.

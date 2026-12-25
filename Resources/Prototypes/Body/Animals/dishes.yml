@@ -9,6 +9,9 @@
   - type: Sprite
     layers:
     - state: plain-slice # because of the use of layers for those sprites it conflicts with the lung; we thus have to set layers manually. Bread dogs dont have this problem
+  - type: SolutionManager # GraveShift - it is food itself, so the organ's own food solution is left out
+    solutions:
+    - SolutionLung
 
 - type: entity
   parent: [ FoodCakeCheeseSlice, OrganAnimalStomach ]
@@ -18,6 +21,9 @@
   - type: Sprite
     layers:
     - state: cheese-slice
+  - type: SolutionManager # GraveShift - it is food itself, so the organ's own food solution is left out
+    solutions:
+    - SolutionStomach40
 
 - type: entity
   parent: [ FoodCakeOrangeSlice, OrganAnimalLiver ]
@@ -29,11 +35,16 @@
     - state: plain-slice
     - state: alpha-slice-filling
       color: "#ff9900"
+  - type: SolutionManager # GraveShift - it is food itself, so the organ's own food solution is left out
+    solutions: []
 
 - type: entity
   parent: [ FoodCakeLimeSlice, OrganAnimalKidneys ]
   id: OrganCakKidneys
   suffix: Kidneys
+  components:
+  - type: SolutionManager # GraveShift - it is food itself, so the organ's own food solution is left out
+    solutions: []
 
 # bread dog
 
@@ -41,18 +52,32 @@
   parent: [ FoodBreadSausageSlice, OrganAnimalLungs ]
   id: OrganBreadDogLungs
   suffix: Lungs
+  components:
+  - type: SolutionManager # GraveShift - it is food itself, so the organ's own food solution is left out
+    solutions:
+    - SolutionLung
 
 - type: entity
   parent: [ FoodBreadSausageSlice, OrganAnimalStomach ]
   id: OrganBreadDogStomach
   suffix: Stomach
+  components:
+  - type: SolutionManager # GraveShift - it is food itself, so the organ's own food solution is left out
+    solutions:
+    - SolutionStomach40
 
 - type: entity
   parent: [ FoodBreadSausageSlice, OrganAnimalLiver ]
   id: OrganBreadDogLiver
   suffix: Liver
+  components:
+  - type: SolutionManager # GraveShift - it is food itself, so the organ's own food solution is left out
+    solutions: []
 
 - type: entity
   parent: [ FoodBreadSausageSlice, OrganAnimalKidneys ]
   id: OrganBreadDogKidneys
   suffix: Kidneys
+  components:
+  - type: SolutionManager # GraveShift - it is food itself, so the organ's own food solution is left out
+    solutions: []

@@ -10,6 +10,9 @@
   - type: Sprite
     sprite: _Goobstation/Mobs/Species/BananaMen/organs.rsi
     state: organ
+  - type: SolutionManager # GraveShift - it is food itself, so the organ's own food solution is left out
+    solutions:
+    - SolutionStomach50
 
 - type: entity
   id: OrganBananaMenLiver
@@ -23,6 +26,9 @@
     state: organ
   - type: Metabolizer
     metabolizerTypes: [Human]
+  - type: SolutionManager # GraveShift - it is food itself, so the organ's own food solution is left out
+    solutions:
+    - SolutionOrgan
 
 - type: entity
   id: OrganBananaMenHeart
@@ -36,6 +42,9 @@
     state: organ
   - type: Metabolizer
     metabolizerTypes: [Human]
+  - type: SolutionManager # GraveShift - it is food itself, so the organ's own food solution is left out
+    solutions:
+    - SolutionOrgan
 
 - type: entity
   id: OrganBananaMenLungs
@@ -48,8 +57,12 @@
     sprite: _Goobstation/Mobs/Species/BananaMen/organs.rsi
     layers:
       - state: organ
-          
-   
+  - type: SolutionManager # GraveShift - it is food itself, so the organ's own food solution is left out
+    solutions:
+    - SolutionOrgan
+    - SolutionLung
+
+
 - type: entity
   id: OrganBananaMenKidneys
   parent: [ OrganHumanKidneys, FoodBanana ]
@@ -61,3 +74,6 @@
     sprite: _Goobstation/Mobs/Species/BananaMen/organs.rsi
     layers:
       - state: organ
+  - type: SolutionManager # GraveShift - it is food itself, so the organ's own food solution is left out
+    solutions:
+    - SolutionOrgan

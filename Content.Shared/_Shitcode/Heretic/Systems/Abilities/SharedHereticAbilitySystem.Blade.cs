@@ -9,6 +9,8 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Slippery;
 using Content.Shared.Standing;
 using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
+using Content.Shared.StatusEffectNew; // GraveShift
+using Content.Shared.Stunnable; // GraveShift
 using Content.Shared.Weapons.Melee.Events;
 
 namespace Content.Shared._Shitcode.Heretic.Systems.Abilities;
@@ -32,6 +34,9 @@ public abstract partial class SharedHereticAbilitySystem
         // SubscribeLocalEvent<SilverMaelstromComponent, BeforeHarmfulActionEvent>(OnBladeHarmfulAction);
 
         SubscribeLocalEvent<RealignmentComponent, BeforeStaminaDamageEvent>(OnBeforeBladeStaminaDamage);
+        // GraveShift
+        SubscribeLocalEvent<RealignmentComponent, BeforeStatusEffectAddedEvent>(OnBeforeBladeStatusEffect);
+        SubscribeLocalEvent<RealignmentComponent, KnockDownAttemptEvent>(OnBladeKnockDownAttempt);
         SubscribeLocalEvent<RealignmentComponent, SlipAttemptEvent>(OnBladeSlipAttempt);
         SubscribeLocalEvent<RealignmentComponent, BeforeHarmfulActionEvent>(OnBladeHarmfulAction);
         SubscribeLocalEvent<RealignmentComponent, TimedStatusEffectEndedEvent>(OnStatusEnded);
@@ -71,6 +76,21 @@ public abstract partial class SharedHereticAbilitySystem
     private void OnBladeSlipAttempt(EntityUid uid, Component component, SlipAttemptEvent args)
     {
         args.NoSlip = true;
+    }
+
+    // GraveShift
+    private void OnBeforeBladeStatusEffect(Entity<RealignmentComponent> ent, ref BeforeStatusEffectAddedEvent args)
+    {
+        if (args.Effect == SharedStunSystem.StunId)
+            args.Cancelled = true;
+    }
+
+    // GraveShift
+    private void OnBladeKnockDownAttempt(Entity<RealignmentComponent> ent, ref KnockDownAttemptEvent args)
+    {
+        // Without AutoStand it is no knockdown: they lie down on purpose or lost power.
+        if (args.AutoStand)
+            args.Cancelled = true;
     }
 
     private void OnBeforeBladeStaminaDamage(EntityUid uid, Component component, ref BeforeStaminaDamageEvent args)

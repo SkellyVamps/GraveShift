@@ -18,8 +18,6 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Nutrition.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.Manager;
-using Robust.Shared.Serialization.Markdown.Mapping;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Solutions;
 
@@ -30,45 +28,24 @@ namespace Content.IntegrationTests.Tests._GraveShift.Solutions;
 [TestFixture, TestOf(typeof(SharedSolutionContainerSystem))]
 public sealed class SolutionPrototypeTest : GameTest
 {
-    private const string OldFormat = "GraveShiftOldFormatSolutions";
-    private const string OldComponent = "SolutionContainerManager";
     private const string Lung = "GraveShiftTestLung";
 
     [TestPrototypes]
     private const string Prototypes = $@"
-- type: entity
-  id: {OldFormat}
-  components:
-  - type: {OldComponent}
-    solutions:
-      food:
-        maxVol: 17
-        reagents:
-        - ReagentId: Water
-          Quantity: 5
-
 - type: entity
   id: {Lung}
   components:
   - type: Lung
 ";
 
-    [SidedDependency(Side.Server)] private ISerializationManager _serialization = default!;
     [SidedDependency(Side.Server)] private SharedSolutionContainerSystem _solutions = default!;
 
     /// <summary>
-    /// Whether the prototype itself gives the solution, in the new format or in the old one.
+    /// Whether the prototype itself gives the solution.
     /// </summary>
     private bool Lists(EntityPrototype prototype, string name)
     {
-        if (_solutions.TryGetSolution(prototype, name, out Solution? _))
-            return true;
-
-        if (!prototype.Components.TryGetValue(OldComponent, out var old))
-            return false;
-
-        var data = (MappingDataNode) _serialization.WriteValue(old.Component.GetType(), old.Component);
-        return data.TryGet<MappingDataNode>("solutions", out var solutions) && solutions.Has(name);
+        return _solutions.TryGetSolution(prototype, name, out Solution? _);
     }
 
     private string NameOf(EntProtoId<SolutionComponent> prototype)
@@ -177,22 +154,6 @@ public sealed class SolutionPrototypeTest : GameTest
             Assert.That(food.Owner, Is.Not.EqualTo(created.Owner));
             Assert.That(_solutions.TryGetSolution(uid, "Lung", out _), Is.True);
             Assert.That(_solutions.TryGetSolution(uid, "food", out _), Is.True);
-        });
-    }
-
-    /// <summary>
-    /// Goob's prototypes and the station maps still have their solutions in the old format.
-    /// </summary>
-    [Test]
-    public async Task OldFormatIsRead()
-    {
-        var map = await Pair.CreateTestMap();
-        await Server.WaitAssertion(() =>
-        {
-            var uid = SEntMan.SpawnAttachedTo(OldFormat, map.GridCoords);
-            Assert.That(_solutions.EnsureSolution(uid, ProduceComponent.ProduceSolution, out var food), Is.True);
-            Assert.That(food.Comp.Solution.MaxVolume, Is.EqualTo(FixedPoint2.New(17)));
-            Assert.That(food.Comp.Solution.Volume, Is.EqualTo(FixedPoint2.New(5)));
         });
     }
 

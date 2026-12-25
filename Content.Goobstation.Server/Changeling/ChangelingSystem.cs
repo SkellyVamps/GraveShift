@@ -330,7 +330,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
 
     public void PlayMeatySound(EntityUid uid, ChangelingIdentityComponent comp)
     {
-        var rand = _rand.Next(0, comp.SoundPool.Count - 1);
+        var rand = _rand.Next(0, comp.SoundPool.Count); // GraveShift - the upper bound is exclusive
         var sound = comp.SoundPool.ToArray()[rand];
         _audio.PlayPvs(sound, uid, AudioParams.Default.WithVolume(-3f));
     }
@@ -344,16 +344,17 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
 
         foreach (var gamer in gamers.Recipients)
         {
-            if (gamer.AttachedEntity == null)
+            // GraveShift - shake the screens of the victims, not the changeling's once per victim
+            if (gamer.AttachedEntity is not { } victim || victim == uid)
                 continue;
 
-            var pos = _transform.GetWorldPosition(gamer.AttachedEntity!.Value);
+            var pos = _transform.GetWorldPosition(victim);
             var delta = center.Position - pos;
 
             if (delta.EqualsApprox(Vector2.Zero))
                 delta = new(.01f, 0);
 
-            _recoil.KickCamera(uid, -delta.Normalized());
+            _recoil.KickCamera(victim, -delta.Normalized()); // GraveShift
         }
     }
 

@@ -12,6 +12,8 @@
   - type: SpawnTableOnUse
     table:
       id: MonkeyTurretDartBase
+    sound: # GraveShift
+      path: /Audio/Effects/unwrap.ogg
 
 
 - type: entity

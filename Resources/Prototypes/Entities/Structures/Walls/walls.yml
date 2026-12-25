@@ -710,15 +710,9 @@
   - type: Penetratable
     penetrateDamage: 100
     damagePenalty: 0.25
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      food:
-        maxVol: 40
-        reagents:
-        - ReagentId: Iron
-          Quantity: 33
-        - ReagentId: Carbon
-          Quantity: 7
+    - SolutionWallReinforced
   # </Goobstation>
   - type: CosmicCorruptible # DeltaV - Cosmic Cult
     convertTo: WallCosmicCult
@@ -1129,15 +1123,9 @@
       base: wall
   - type: CosmicCorruptible # DeltaV - Cosmic Cult
     convertTo: WallCosmicCult
-  - type: SolutionContainerManager # Goobstation
+  - type: SolutionManager # Goobstation, converted from the old format by GraveShift
     solutions:
-      food:
-        maxVol: 30
-        reagents:
-        - ReagentId: Iron
-          Quantity: 28
-        - ReagentId: Carbon
-          Quantity: 2
+    - SolutionWallSolid
 
 - type: entity
   parent: [ WallDiagonalBase, StructureHealthWall ]

@@ -1131,13 +1131,9 @@
   - type: Item
     sprite: Objects/Weapons/Guns/Basic/extinguishernozzle.rsi
     size: Normal
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      spray:
-        maxVol: 100
-        reagents:
-        - ReagentId: Water
-          Quantity: 100
+    - SolutionModsuitMister
   - type: SolutionRegeneration
     solution: spray
     generated:
@@ -1171,13 +1167,9 @@
   - type: Item
     sprite: Objects/Weapons/Guns/Basic/spraynozzle.rsi
     size: Normal
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      spray:
-        maxVol: 100
-        reagents:
-        - ReagentId: SpaceCleaner
-          Quantity: 100
+    - SolutionModsuitJanitorMister
   - type: SolutionRegeneration
     solution: spray
     generated:

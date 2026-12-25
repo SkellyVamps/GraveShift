@@ -29,8 +29,9 @@ public sealed partial class OuterSlotPenaltySystem : EntitySystem
         if (args.Clothing.Comp.Slots == SlotFlags.OUTERCLOTHING)
         {
             comp.OuterLayerEquipped = true;
-            _damageableSystem.TryChangeDamage(uid, comp.Damage, true);
-            _popupSystem.PopupEntity(Loc.GetString("equipped-outer-slot-with-penalty-message", ("entity", Name(args.Clothing))), uid, uid, PopupType.SmallCaution);
+            // GraveShift - no message if nothing hurt
+            if (_damageableSystem.TryChangeDamage(uid, comp.Damage, out var done, true) && done.AnyPositive())
+                _popupSystem.PopupEntity(Loc.GetString("equipped-outer-slot-with-penalty-message", ("entity", Name(args.Clothing))), uid, uid, PopupType.SmallCaution);
         }
         _movementSpeedModifierSystem.RefreshMovementSpeedModifiers(uid);
     }

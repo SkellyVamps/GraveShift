@@ -98,17 +98,39 @@ public sealed class VoiceChannelDataTest : GameTest
         });
     }
 
+    /// <summary>
+    /// Alt+M comes first, because that is the one the panel shows. The mouse button must not be a default of anything else,
+    /// not even together with another key.
+    /// </summary>
     [Test]
-    public async Task TheSecondKeyIsKnownAndHasNoDefault()
+    public async Task TheSecondKeyIsKnownAndHasADefaultOfItsOwn()
     {
         await Client.WaitAssertion(() =>
         {
             var key = ContentKeyFunctions.VoicePushToTalkRadio2;
+            Assert.That(_input.GetKeyBindings(key), Has.Count.EqualTo(2));
+            var combination = _input.GetKeyBindings(key)[0];
+            var binding = _input.GetKeyBindings(key)[1];
+            var sharing = _input.AllBindings
+                .Where(other => other.Function != key &&
+                                new[] { other.BaseKey, other.Mod1, other.Mod2, other.Mod3 }.Contains(binding.BaseKey))
+                .Select(other => other.Function.FunctionName);
+            var sharingCombination = _input.AllBindings
+                .Where(other => other.Function != key &&
+                                other.BaseKey == combination.BaseKey &&
+                                new[] { other.Mod1, other.Mod2, other.Mod3 }.Contains(combination.Mod1))
+                .Select(other => other.Function.FunctionName);
             Assert.Multiple(() =>
             {
+                Assert.That(combination.BaseKey, Is.EqualTo(Keyboard.Key.M));
+                Assert.That(combination.Mod1, Is.EqualTo(Keyboard.Key.Alt));
+                Assert.That(combination.Mod2, Is.EqualTo(Keyboard.Key.Unknown));
+                Assert.That(sharingCombination, Is.Empty);
                 Assert.That(_input.Contexts.GetContext("common").FunctionExists(key), Is.True);
                 Assert.That(_input.IsKeyFunctionModified(key), Is.False);
-                Assert.That(_input.GetKeyBindings(key), Is.Empty);
+                Assert.That(binding.BaseKey, Is.EqualTo(Keyboard.Key.MouseButton4));
+                Assert.That(binding.Mod1, Is.EqualTo(Keyboard.Key.Unknown));
+                Assert.That(sharing, Is.Empty);
                 Assert.That(_loc.HasString("ui-options-function-voice-push-to-talk-radio2"), Is.True);
             });
         });

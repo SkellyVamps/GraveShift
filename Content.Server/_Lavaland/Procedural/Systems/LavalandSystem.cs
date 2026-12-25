@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.EntitySystems;
+using Content.Server.Decals; // GraveShift
 using Content.Server.GameTicking;
 using Content.Server.Parallax;
 using Content.Server.Procedural;
@@ -12,6 +13,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Maps;
 using Robust.Shared.Configuration;
 using Robust.Shared.EntitySerialization.Systems;
+using Robust.Shared.GameStates; // GraveShift
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
@@ -33,6 +35,8 @@ public sealed partial class LavalandSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly AtmosphereSystem _atmos = default!;
     [Dependency] private readonly BiomeSystem _biome = default!;
+    [Dependency] private readonly ChunkEntitySystem _chunks = default!; // GraveShift
+    [Dependency] private readonly DecalSystem _decals = default!; // GraveShift
     [Dependency] private readonly DungeonSystem _dungeon = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly MetaDataSystem _metaData = default!;

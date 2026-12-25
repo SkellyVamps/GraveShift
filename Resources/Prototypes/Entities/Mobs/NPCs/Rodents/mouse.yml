@@ -172,16 +172,9 @@
     enterDelay: 0.5
   - type: Body
     prototype: Mouse
-  - type: SolutionContainerManager # GraveShift - kept in the old format: the mouse has two solutions (food and melee)
+  - type: SolutionManager # GraveShift - converted from the old format. The food solution is SolutionVermin's
     solutions:
-      food:
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 3
-        - ReagentId: MouseBites
-          Quantity: 3
-      melee:
-        maxVol: 5
+    - SolutionMelee5
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Mouse
@@ -376,14 +369,10 @@
   - type: RadiationSource
     intensity: 0.5
     #slope: 0.3 # Goobstation custom rad system
-  - type: SolutionContainerManager # GraveShift - MobMouse keeps the old format (food and melee solutions)
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
-        - ReagentId: Uranium
-          Quantity: 10
-      melee:
-        maxVol: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 5
+      - ReagentId: Uranium
+        Quantity: 10

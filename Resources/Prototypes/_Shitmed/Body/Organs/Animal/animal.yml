@@ -44,19 +44,10 @@
       - Meat
       - Organ
       - Brain
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-        - ReagentId: GreyMatter #goob edit
-          Quantity: 5 #goob edit
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: GreyMatter
-          Quantity: 5
+    - SolutionBrainAnimal
+    - SolutionOrganGreyMatter
   - type: FlavorProfile
     flavors:
       - people

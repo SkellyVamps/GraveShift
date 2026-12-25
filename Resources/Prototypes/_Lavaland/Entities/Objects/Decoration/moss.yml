@@ -59,12 +59,9 @@
   - type: FlavorProfile
     flavors:
     - fiber
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      food:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 2
+    - SolutionMossPale
   - type: Reactive
     groups:
       Flammable: [ Touch ]

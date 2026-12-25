@@ -127,14 +127,9 @@
           prototype: GoobCarpThirst
     - type: Extractable
       grindableSolutionName: food
-    - type: SolutionContainerManager
+    - type: SolutionManager # GraveShift - converted from the old format
       solutions:
-        food:
-          reagents:
-          - ReagentId: UncookedAnimalProteins
-            Quantity: 3
-          - ReagentId: CarpoToxin
-            Quantity: 3
+      - SolutionCarpGoldfish
     - type: Clothing
       quickEquip: false
       clothingVisuals:

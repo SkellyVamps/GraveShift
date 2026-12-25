@@ -7,6 +7,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Slippery;
 using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.StatusEffectNew;
+using Content.Shared.Stunnable; // GraveShift
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Prototypes;
 
@@ -24,6 +25,7 @@ public abstract class SharedHulkSystem : EntitySystem
 
         SubscribeLocalEvent<HulkComponent, BeforeStaminaDamageEvent>(OnBeforeStaminaDamage);
         SubscribeLocalEvent<HulkComponent, BeforeStatusEffectAddedEvent>(OnBeforeStatusEffect);
+        SubscribeLocalEvent<HulkComponent, KnockDownAttemptEvent>(OnKnockDownAttempt); // GraveShift
         SubscribeLocalEvent<HulkComponent, SlipAttemptEvent>(OnSlipAttempt);
         SubscribeLocalEvent<HulkComponent, MeleeHitEvent>(OnMeleeHit);
         SubscribeLocalEvent<HulkComponent, ComponentStartup>(OnStartup);
@@ -56,8 +58,24 @@ public abstract class SharedHulkSystem : EntitySystem
 
     private void OnBeforeStatusEffect(Entity<HulkComponent> ent, ref BeforeStatusEffectAddedEvent args)
     {
-        // GraveShift - no one can get these two, but trying to apply them still makes the hulk roar
-        if (args.Effect != TimedStatusEffects.KnockedDown && args.Effect != TimedStatusEffects.Stun)
+        // GraveShift - no one can get the last two, but trying to apply them still makes the hulk roar
+        if (args.Effect != SharedStunSystem.StunId
+            && args.Effect != TimedStatusEffects.KnockedDown
+            && args.Effect != TimedStatusEffects.Stun)
+            return;
+
+        args.Cancelled = true;
+
+        // GraveShift - silent when nobody tries to stun them, such as while running over soap
+        if (!args.ForKnockdown)
+            Roar(ent);
+    }
+
+    // GraveShift - knockdowns are not status effects anymore
+    private void OnKnockDownAttempt(Entity<HulkComponent> ent, ref KnockDownAttemptEvent args)
+    {
+        // Nobody is knocked down without standing up again by themselves: this one lies down on purpose or lost power.
+        if (!args.AutoStand)
             return;
 
         Roar(ent);
