@@ -92,6 +92,15 @@ a held headset swaps it on too. The fork's test `UsingYourHeadsetOpensTheMenu` e
 with one that swaps a held headset with a worn one and checks that no menu opens. GraveShift itself does not have the
 bug, because the menu is not in it yet.
 
+## Step 2 go-ahead (owner, 2026-12-24 evening)
+Voice was tested in game on GraveShift and works. The owner wants the voice panel of `claude/quirky-ritchie-a91d6f` in
+GraveShift too, beside Goob's own voice controls. Answers, which replace the older ones where they differ:
+1 A round starts as on the other build: primary = the headset's default channel, secondary = empty (replaces answer 20).
+2 You hear radio voice only on your primary and secondary channel, each in the ear chosen for it. Typed radio unchanged.
+3 The who's-talking list stays Goob's, bottom right; the other build's draggable box does not come over. The animation of
+  a talking person starts at the RIGHT and runs left for the right ear, starts at the LEFT and runs right for the left
+  ear, and for both ears looks like today's but starts at the centre (replaces the directions given under suggestion 2).
+
 # Department exams: owner's answers
 
 # Department exams (owner, 2026-12-22, to do AFTER the standing points build workflow whkys2cpu ends)
