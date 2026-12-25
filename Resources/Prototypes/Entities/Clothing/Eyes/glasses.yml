@@ -81,6 +81,8 @@
     - WhitelistChameleon
     - PetWearable # Goobstation?
   - type: TRayScanner # Goob
+  - type: ItemToggle # GraveShift: the scanner's on/off state lives here since official's scanner modes
+    onUse: false # GraveShift: using them in hand puts them on
   - type: TrayScannerToggle # Goob
     soundOn: # Goob
       path: /Audio/Items/flashlight_on.ogg # Goob

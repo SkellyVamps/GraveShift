@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+#nullable enable
+using Content.Client.SubFloor;
+using Content.IntegrationTests.Tests.Interaction;
+using Content.Shared._Funkystation.Clothing.Components;
+using Content.Shared.Actions;
+using Content.Shared.Actions.Components;
+using Content.Shared.Inventory;
+using Content.Shared.SubFloor;
+using Robust.Shared.GameObjects;
+
+namespace Content.IntegrationTests.Tests._GraveShift.SubFloor;
+
+/// <summary>
+/// Goob's meson goggles are a t-ray scanner that is worn on the eyes and switched with an action.
+/// </summary>
+[TestOf(typeof(SharedTRayScannerSystem))]
+public sealed class WornTRayScannerTest : InteractionTest
+{
+    private const string Goggles = "ClothingEyesGlassesMeson";
+    private const string Helmet = "ClothingHeadHatHardhatYellow";
+    private const string Cable = "CableApcExtension";
+
+    // The player needs an inventory and eyes.
+    protected override string PlayerPrototype => "MobHuman";
+
+    private InventorySystem Inventory => SEntMan.System<InventorySystem>();
+    private SharedActionsSystem Actions => SEntMan.System<SharedActionsSystem>();
+
+    private async Task PressAction(EntityUid goggles)
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var uid = SEntMan.GetComponent<TrayScannerToggleComponent>(goggles).ActionEntity;
+            Assert.That(uid, Is.Not.Null, "The goggles have no action.");
+            Assert.That(SEntMan.GetComponent<ActionComponent>(uid!.Value).AttachedEntity, Is.EqualTo(SPlayer),
+                "The wearer was not given the action.");
+            Actions.PerformAction(SPlayer, (uid.Value, SEntMan.GetComponent<ActionComponent>(uid.Value)));
+        });
+        await RunTicks(60);
+    }
+
+    private async Task AssertRevealed(NetEntity cable, bool revealed, string when)
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var known = CEntMan.TryGetEntity(cable, out var uid);
+            Assert.That(known && CEntMan.HasComponent<TrayRevealedComponent>(uid), Is.EqualTo(revealed), when);
+        });
+    }
+
+    [Test]
+    [Description("Worn meson goggles show the cable under the floor while they are switched on, and only then.")]
+    public async Task WornGogglesScan()
+    {
+        await SetTile(Floor);
+        var cable = await Spawn(Cable);
+        var goggles = ToServer(await Spawn(Goggles));
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.GetComponent<SubFloorHideComponent>(ToServer(cable)).IsUnderCover, Is.True,
+                "The cable is not under the floor.");
+            Assert.That(Inventory.TryEquip(SPlayer, goggles, "eyes", silent: true, force: true), Is.True);
+        });
+        await RunTicks(60);
+
+        await AssertRevealed(cable, false, "The goggles scan although they start switched off.");
+
+        await PressAction(goggles);
+        Assert.That(ItemToggleSys.IsActivated(goggles), Is.True, "The action did not switch the goggles on.");
+        await AssertRevealed(cable, true, "Worn goggles that are switched on do not show the cable.");
+
+        await PressAction(goggles);
+        Assert.That(ItemToggleSys.IsActivated(goggles), Is.False, "The action did not switch the goggles off.");
+        await AssertRevealed(cable, false, "Worn goggles that are switched off still show the cable.");
+    }
+
+    [Test]
+    [Description("The modsuit's t-ray module puts a scanner on the worn helmet: a scanner worn on the head works.")]
+    public async Task ScannerOnTheHeadScans()
+    {
+        await SetTile(Floor);
+        var cable = await Spawn(Cable);
+        var helmet = ToServer(await Spawn(Helmet));
+
+        await Server.WaitAssertion(() =>
+        {
+            SEntMan.RemoveComponent<Content.Shared.Item.ItemToggle.Components.ItemToggleComponent>(helmet);
+            SEntMan.EnsureComponent<TRayScannerComponent>(helmet);
+            Assert.That(Inventory.TryEquip(SPlayer, helmet, "head", silent: true, force: true), Is.True);
+        });
+        await RunTicks(60);
+
+        await AssertRevealed(cable, true, "A scanner on the worn helmet does not show the cable.");
+    }
+}
