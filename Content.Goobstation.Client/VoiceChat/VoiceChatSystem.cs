@@ -50,6 +50,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private VoiceRadioDeviceSystem _devices = default!; // GraveShift
 
     private static readonly TimeSpan IdleTimeout = TimeSpan.FromSeconds(10);
     private static readonly float[] VolumeLevels = { 0.25f, 0.5f, 1f, 1.5f, 2f };
@@ -133,8 +134,8 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
         _input.SetInputCommand(ContentKeyFunctions.VoicePushToTalk,
             InputCmdHandler.FromDelegate(
-                _ => _manager.SendPushToTalk(true, false),
-                _ => _manager.SendPushToTalk(false, false)));
+                _ => HoldLocalKey(true), // GraveShift
+                _ => HoldLocalKey(false))); // GraveShift
         _input.SetInputCommand(ContentKeyFunctions.VoicePushToTalkRadio,
             InputCmdHandler.FromDelegate(
                 _ => _manager.SendPushToTalk(true, true),
@@ -147,6 +148,13 @@ public sealed partial class VoiceChatSystem : EntitySystem
         // GraveShift end
         _input.SetInputCommand(ContentKeyFunctions.VoiceCycleMode, // GraveShift
             InputCmdHandler.FromDelegate(_ => _manager.CycleTalkMode()));
+    }
+
+    // GraveShift - a radio in the hand hears what is said around it, so it needs no key of its own
+    private void HoldLocalKey(bool held)
+    {
+        _manager.SendPushToTalk(held, false);
+        _devices.HoldLocalKey(held);
     }
 
     public override void Shutdown()

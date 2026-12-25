@@ -1489,7 +1489,8 @@ public sealed partial class VoiceChatSystem : EntitySystem
         public bool PushToTalkRadio;
         public bool PushToTalkSecondary; // GraveShift
         public EntityUid? HeldDevice; // GraveShift - the handheld radio or intercom they talk into
-        public bool RadioKeyHeld => PushToTalkRadio || PushToTalkSecondary || HeldDevice != null; // GraveShift
+        // GraveShift - with the key for local talk, a radio in the hand only listens in: a call still gets the voice
+        public bool RadioKeyHeld => PushToTalkRadio || PushToTalkSecondary || HeldDevice != null && !PushToTalk;
         public bool SelfMuted;
         public VoiceTalkMode TalkMode; // GraveShift
         public bool Allowed;

@@ -11,6 +11,7 @@ using Content.Goobstation.Shared.VoiceChat;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.Chat.Systems;
 using Content.Shared.Chat;
+using Content.Shared.Hands.EntitySystems;
 using Robust.Client.UserInterface;
 using Robust.Shared.GameObjects;
 
@@ -112,6 +113,38 @@ public sealed class NanoChatCallSpeechTest : NanoChatGameTest
         await HoldRadioKey(true);
         Assert.That((await Audience(client.Session!, callee.Session!)).Select(entry => entry.Route), Is.EqualTo(new[] { VoiceRoute.Radio }));
         await HoldRadioKey(false);
+    }
+
+    [Test]
+    public async Task ARadioInTheHandOnlyListensInOnTheCall()
+    {
+        var client = await AddClientPerson(0f, "Mara Caller");
+        var callee = await AddPerson(30f, "Adam Called");
+        await Connect(client, callee);
+        await StartVoiceRadio();
+        var radio = EntityUid.Invalid;
+        await Server.WaitAssertion(() =>
+        {
+            radio = SEntMan.SpawnAtPosition("RadioHandheld", SEntMan.GetComponent<TransformComponent>(client.Body).Coordinates);
+            Assert.That(SEntMan.System<SharedHandsSystem>().TryPickupAnyHand(client.Body, radio), Is.True);
+        });
+        await RunTicksSync(5);
+
+        // The key for local talk also reaches the radio, and the call still gets the voice.
+        await Client.WaitPost(() => ClientVoice.SendPushToTalk(true, false));
+        await RunTicksSync(10);
+        await Server.WaitAssertion(() =>
+        {
+            Voice.HoldDevice(client.Session!, radio);
+            Assert.That(Voice.GetLogChannel(client.Session!).Split('\n'), Is.EqualTo(new[] { "Handheld", SEntMan.GetComponent<MetaDataComponent>(callee.Body).EntityName }));
+        });
+        Assert.That((await Audience(client.Session!, callee.Session!)).Select(entry => entry.Route), Is.EqualTo(new[] { VoiceRoute.Call }));
+
+        // The radio's own key keeps it out.
+        await Client.WaitPost(() => ClientVoice.SendPushToTalk(false, false));
+        await RunTicksSync(10);
+        Assert.That(await Audience(client.Session!, callee.Session!), Is.Empty);
+        await Server.WaitPost(() => Voice.HoldDevice(client.Session!, null));
     }
 
     private async Task HoldRadioKey(bool held)

@@ -17,6 +17,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
+using Robust.Shared.Map;
 using ClientDeviceSystem = Content.Goobstation.Client._GraveShift.VoiceChat.VoiceRadioDeviceSystem;
 
 namespace Content.IntegrationTests.Tests._GraveShift.VoiceChat;
@@ -28,6 +29,7 @@ namespace Content.IntegrationTests.Tests._GraveShift.VoiceChat;
 public sealed class VoiceRadioWindowTest : VoiceRadioDeviceGameTest
 {
     private const Keyboard.Key TalkKey = Keyboard.Key.NumpadNum7;
+    private const Keyboard.Key LocalKey = Keyboard.Key.N;
 
     [SidedDependency(Side.Client)] private IInputManager _bindings = default!;
     [SidedDependency(Side.Client)] private IUserInterfaceManager _interface = default!;
@@ -37,6 +39,7 @@ public sealed class VoiceRadioWindowTest : VoiceRadioDeviceGameTest
     public async Task ForgetKey()
     {
         await PressKey(TalkKey, false);
+        await PressKey(LocalKey, false);
         await Client.WaitPost(() => _bindings.ResetBindingsFor(ContentKeyFunctions.VoicePushToTalkDevice));
         await Talk(ServerSession!, null);
     }
@@ -83,6 +86,35 @@ public sealed class VoiceRadioWindowTest : VoiceRadioDeviceGameTest
     }
 
     [Test]
+    public async Task TheLocalKeyTalksIntoARadioInTheHands()
+    {
+        var body = await EmbodyClient(0f);
+        var radio = await AddHandheld(0f);
+        await Give(body, radio);
+        Assert.That(await SentOn(ServerSession!), Is.Empty);
+
+        await PressKey(LocalKey, true);
+        Assert.That(await SentOn(ServerSession!), Is.EqualTo(HandheldChannel));
+        await PressKey(LocalKey, false);
+        Assert.That(await SentOn(ServerSession!), Is.Empty);
+
+        await Server.WaitAssertion(() =>
+        {
+            var clothes = SEntMan.Spawn("ClothingUniformJumpsuitColorGrey", new MapCoordinates(0f, 0f, Map));
+            Assert.That(Inventory.TryEquip(body, clothes, "jumpsuit", silent: true, force: true), Is.True);
+            Assert.That(Hands.TryDrop(body, radio), Is.True);
+            Assert.That(Inventory.TryEquip(body, radio, "pocket1", silent: true, force: true), Is.True);
+        });
+        await RunTicksSync(5);
+        await PressKey(LocalKey, true);
+        Assert.That(await SentOn(ServerSession!), Is.Empty, "A radio in a pocket needs its own key.");
+        await PressKey(LocalKey, false);
+
+        await Client.WaitAssertion(() => Assert.That(_talk.FindDevice(false), Is.Null));
+        await Client.WaitAssertion(() => Assert.That(_talk.FindDevice(), Is.EqualTo(ToClientUid(radio))));
+    }
+
+    [Test]
     public async Task TheSliderGoesBackIfTheVolumeIsRefused()
     {
         await BuildCorridor();
@@ -118,6 +150,11 @@ public sealed class VoiceRadioWindowTest : VoiceRadioDeviceGameTest
         await RunTicksSync(5);
         await Client.WaitAssertion(() =>
             Assert.That(_talk.FindDevice(), Is.EqualTo(ToClientUid(intercom)), "The open window comes before the radio."));
+
+        await PressKey(LocalKey, true);
+        Assert.That(await SentOn(ServerSession!), Is.EqualTo(SecurityChannel), "The local key.");
+        await PressKey(LocalKey, false);
+        Assert.That(await SentOn(ServerSession!), Is.Empty);
 
         var hold = (await Controls<IntercomMenu>()).Hold!;
         await Click(hold, BoundKeyState.Down);

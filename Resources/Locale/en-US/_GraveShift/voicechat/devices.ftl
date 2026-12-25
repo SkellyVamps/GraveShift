@@ -6,5 +6,5 @@ voice-device-volume-tooltip = How loud voices come out of the speaker. Typed mes
 voice-device-volume-off = 0%: no voices from the speaker.
 voice-device-volume-whisper = { $percent }%: carries as far as a whisper.
 voice-device-volume-talk = { $percent }%: carries as far as talking.
-voice-device-key = Talk key
-voice-device-key-tooltip = The key you hold to talk into this. It works for a radio in your hands, on your body or in a pocket, and for an intercom while its window is open. Click, then press a new key. Escape or a click cancels.
+voice-device-key = Extra talk key
+voice-device-key-tooltip = The key for local talk already reaches a radio in your hands and an intercom whose window is open. This extra key also works for a radio you wear or keep in a pocket. Click, then press a new key. Escape or a click cancels.

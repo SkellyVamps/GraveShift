@@ -40,7 +40,7 @@ Entries:
   - type: Add
     message: "Weekdays are light roleplay and weekends medium roleplay. The lobby and the rules show which level this round has."
   - type: Add
-    message: "Handheld radios and intercoms have a voice volume and a talk key. Pick the key in their window or under Controls. Intercoms also have a Hold to talk button."
+    message: "Handheld radios and intercoms have a voice volume, and your key for local talk also reaches a radio in your hands or an open intercom window. For a radio in a pocket, pick an extra talk key. Intercoms also have a Hold to talk button."
   - type: Tweak
     message: "Voices on handheld radios and intercoms follow the frequency, and the microphones no longer hear through walls or vacuum."
   - type: Tweak

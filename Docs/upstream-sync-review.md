@@ -2364,7 +2364,7 @@ How the Christmas edition (`0aaa96d0d99`) was taken off the maps:
 | Security warnings in Pow3r | Update its packages; if newer ones don't work with it, ask again |
 | Character voices | Six answers, at the top of `Docs/Designs/character-voices-design.md`. The one that differs from the recommendation: every kind of mask and helmet gets its own sound |
 | What comes next | More voice features: windows for handheld radios and intercoms, and voices for characters |
-| Radio talk key | No default key. Players set it in the radio or intercom window, or under Controls |
+| Radio talk key | First answer: no default key. Later the same day: "can be the same as local talk as it will have the same effect". So the local key (N) also talks into a radio in the hands or an intercom whose window is open. Our choices: a worn or pocketed radio still needs the extra key, so that private talk doesn't go out by accident; during a NanoChat call the local key reaches both the call and the radio |
 | Starting volume of handheld radio and intercom speakers | 50 %, heard as far as talking (about 10 tiles) |
 | Security handheld radio | Starts on 135.9, the frequency of the Security headsets, instead of 133.0 |
 | Speaker volume and typed radio messages | The volume counts for voices only |
