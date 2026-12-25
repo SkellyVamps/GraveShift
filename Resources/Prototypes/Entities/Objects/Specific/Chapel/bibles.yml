@@ -229,7 +229,7 @@
     whitelist:
       tags:
       - WeakToSalt
-    statusEffect: Corporeal
+    statusEffect: GraveShiftStatusEffectCorporeal # GraveShift
     duration: 5
 
 - type: entity

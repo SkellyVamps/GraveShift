@@ -2,7 +2,6 @@
 
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Content.Shared.StatusEffect;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Shitmed.BodyEffects.Subsystems;
@@ -15,7 +14,7 @@ public sealed partial class RandomStatusActivationComponent : Component
     /// List of status effects to roll while the organ is installed.
     /// </summary>
     [DataField(required: true)]
-    public Dictionary<ProtoId<StatusEffectPrototype>, string> StatusEffects = new();
+    public List<EntProtoId> StatusEffects = new();
 
     /// <summary>
     ///     How long the status effect should last for.

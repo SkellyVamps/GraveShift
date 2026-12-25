@@ -20,7 +20,6 @@ using Content.Shared.Projectiles;
 using Content.Shared.Rejuvenate;
 using Content.Shared.Rounding;
 using Content.Shared.Speech.EntitySystems;
-using Content.Shared.StatusEffect;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
@@ -598,8 +597,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
 
         if (!hardStun)
         {
-            if (!_status.HasStatusEffect(uid, "KnockedDown"))
-                StunSystem.TryKnockdown(uid, component.StunTime, true);
+            StunSystem.TryKnockdown(uid, component.StunTime, true);
             return;
         }
 

@@ -39,25 +39,24 @@
         effectProto: StatusEffectStunned
         time: 3
         type: Remove
-      - !type:GenericStatusEffect
-        key: KnockedDown
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectKnockedDown
         time: 3
         type: Remove
-      - !type:GenericStatusEffect
-        key: StaminaModifierStatusEffect
-        component: StaminaModifierStatusEffect
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectStaminaModifier
         time: 3
         type: Add
       - !type:ModifyStatusEffect
         effectProto: StatusEffectForcedSleeping
         time: 3
         type: Remove
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
         conditions:
         - !type:ReagentCondition
           reagent: Haloperidol
           max: 0.01
-        key: Drowsiness
+        effectProto: GraveShiftStatusEffectDrowsiness
         time: 10
         type: Remove
     Medicine:

@@ -1,4 +1,4 @@
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift - new status effects
 using Robust.Shared.GameStates;
 
 namespace Content.Shared.Trigger.Components.Effects;
@@ -8,8 +8,7 @@ namespace Content.Shared.Trigger.Components.Effects;
 /// If TargetUser is true the user will jitter instead.
 /// </summary>
 /// <summary>
-/// The target requires <see cref="StatusEffectsComponent"/>.
-/// TODO: Convert jitter to the new status effects system.
+/// The target requires <see cref="StatusEffectReceiverComponent"/>.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class JitterOnTriggerComponent : BaseXOnTriggerComponent
@@ -44,4 +43,3 @@ public sealed partial class JitterOnTriggerComponent : BaseXOnTriggerComponent
     [DataField, AutoNetworkedField]
     public bool ForceValueChange;
 }
-

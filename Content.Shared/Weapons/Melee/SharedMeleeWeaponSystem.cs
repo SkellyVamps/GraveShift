@@ -37,7 +37,7 @@ using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift - new status effects
 using Content.Shared.Throwing;
 using Content.Shared.Tag;
 using Content.Shared.Weapons.Melee.Components;
@@ -1142,8 +1142,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
 
         if (!TryComp<HandsComponent>(target, out var targetHandsComponent))
         {
-            if (!TryComp<StatusEffectsComponent>(target, out var status) ||
-                !status.AllowedEffects.Contains("KnockedDown"))
+            if (!TryComp<StatusEffectReceiverComponent>(target, out var receiver) || // GraveShift
+                !receiver.Allowed.Contains("StatusEffectKnockdown"))
             {
                 return true;
             }

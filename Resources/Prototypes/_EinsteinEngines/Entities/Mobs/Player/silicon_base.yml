@@ -306,22 +306,12 @@
         - Piercing
         - Heat
         - Shock
-    - type: StatusEffects
+    - type: StatusEffectReceiver
       allowed:
-        - Stun
-        - KnockedDown
-        - SlowedDown
-        - Stutter
-        - SeeingRainbows
-        - Electrocution
-        # - Drunk
-        - SlurredSpeech
-        - PressureImmunity
-        # - ForcedSleep
-        - Pacified
-        # - PsionicsDisabled
-        # - PsionicallyInsulated
-        - Flashed # Goobstation
+        - StatusEffectKnockdown
+        - GraveShiftStatusEffectStutter
+        - GraveShiftStatusEffectElectrocution
+        - GraveShiftStatusEffectPacified
     - type: Blindable
     - type: FireVisuals
       alternateState: Standing

@@ -402,7 +402,7 @@
     whitelist:
       requireAll: true
       components:
-      - StatusEffects
+      - StatusEffectReceiver
       - Body
     canTargetSelf: false
     event: !type:ApplyCurseActionEvent

@@ -113,9 +113,8 @@
       0: 1.0 # it's an unstoppable flesh abomination
   - type: Damageable
     damageContainer: Biological
-  - type: StatusEffects
-    allowed:
-    - RadiationProtection
+  - type: StatusEffectReceiver
+    allowed: []
   - type: MeleeWeapon
     hidden: false
     altDisarm: false

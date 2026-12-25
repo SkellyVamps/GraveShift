@@ -37,7 +37,7 @@
           types:
             Asphyxiation: 10
             Poison: 2.5
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
         conditions:
         - !type:ReagentCondition
           reagent: BZ
@@ -47,8 +47,7 @@
           - Slime
           - Hydrakin # Go fuck yourself
           inverted: true
-        key: SeeingRainbows
-        component: SeeingRainbows
+        effectProto: GraveShiftStatusEffectSeeingRainbows
         type: Add
         time: 150
       - !type:Emote
@@ -154,7 +153,7 @@
           types:
             Cellular: -0.5
             Poison: -2.0
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
         conditions:
         - !type:ReagentCondition
           reagent: BZ
@@ -163,8 +162,7 @@
           type:
           - Slime
           - Hydrakin # Go fuck yourself
-        key: SeeingRainbows
-        component: SeeingRainbows
+        effectProto: GraveShiftStatusEffectSeeingRainbows
         type: Add
         time: 150
       - !type:Emote
@@ -391,13 +389,12 @@
           min: 6
         reagent: NitrosylPlasmide
         amount: 2.5
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
         conditions:
         - !type:ReagentCondition
           reagent: Nitrium
           min: 8
-        key: Stutter
-        component: StutteringAccent
+        effectProto: GraveShiftStatusEffectStutter
         time: 8
       - !type:HealthChange
         conditions:
@@ -444,13 +441,12 @@
           min: 6
         reagent: NitrosylPlasmide
         amount: 2.5
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
         conditions:
         - !type:ReagentCondition
           reagent: Nitrium
           min: 8
-        key: Stutter
-        component: StutteringAccent
+        effectProto: GraveShiftStatusEffectStutter
         time: 8
       - !type:HealthChange
         conditions:

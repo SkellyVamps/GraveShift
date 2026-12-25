@@ -6,7 +6,7 @@ using Content.Server.Electrocution;
 using Content.Shared._Goobstation.Wizard.Projectiles;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Magic.Components;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.Throwing;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
@@ -58,10 +58,10 @@ public sealed class ThrownLightningSystem : EntitySystem
         if (Deleting(ent))
             return;
 
-        if (!TryComp(args.Target, out StatusEffectsComponent? status))
+        if (!HasComp<StatusEffectReceiverComponent>(args.Target))
             return;
 
-        _electrocution.TryDoElectrocution(args.Target, ent, 1, ent.Comp.StunTime, true, 1f, status, true);
+        _electrocution.TryDoElectrocution(args.Target, ent, 1, ent.Comp.StunTime, true, 1f, ignoreInsulation: true);
         _sparks.DoSparks(Transform(ent).Coordinates);
     }
 

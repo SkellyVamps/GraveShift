@@ -298,13 +298,6 @@ public sealed partial class HereticAbilitySystem
 
         AddComp(clone.Value, ghoul);
 
-        if (_statusEffect.TryGetTime(uid, "KnockedDown", out var knockdownStartEnd))
-        {
-            var time = knockdownStartEnd.Value.Item2 - Timing.CurTime;
-            if (time > TimeSpan.Zero)
-                _stun.TryKnockdown(clone.Value, time, true, true, false);
-        }
-
         var damage = EnsureComp<DamageOverTimeComponent>(clone.Value);
         damage.Damage = new DamageSpecifier
         {

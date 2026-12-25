@@ -76,3 +76,28 @@ clean-up already solved one. Line numbers are from the time of the clean-up.
 - Content.Shared/_DV/CosmicCult/Components/CosmicPurifiableComponent.cs:7: pause handling requested with no field to pause. It holds only durations, so this is probably a harmless leftover.
 - Content.Shared/_DV/CosmicCult/SharedMonumentSystem.cs:134: args.Actor == null can never be true because it is a non-nullable EntityUid. Probably meant to check for an invalid actor; the earlier TryComp on the actor already covers that.
 - Content.Shared/_Shitcode/Weapons/DodgeWideswing/DodgeWideswingSystem.cs: the whole feature is commented out, so items or mobs with DodgeWideswingComponent get no dodge. Probably waiting for a port to the current damage event.
+
+## Status effects
+
+Found while moving everything to the new status effect system (2026-12-25). All of them were there before and still play
+the same.
+
+- Reagents that name Adrenaline, SeeingRainbows, Drowsiness, KnockedDown, RadiationProtection, StaminaModifier or Stunned: that
+  part of the reagent does nothing. The old keys never existed; they now point at effects that do nothing.
+- Humans and most mobs never stutter from the roughly 17 reagents that should cause it, because the species base does not
+  allow Stutter.
+- Realignment, Rustbringer, Rust Charge and the Spellblade shield were meant to block stuns, and Hulk's anti-stun only
+  listens for the old ones. None blocks today's stuns.
+- FeastOfOwls was meant to end the stun after the last step, the Flesh mimic to copy the original's knockdown, Ninjutsu's Dirty
+  Kill to paralyse, and LeechingWalkComponent.StunReduction to shorten stuns. None ever worked.
+- Content.Client/Revenant/RevenantSystem.cs: the revenant's stunned sprite is never switched on.
+- Harpies: being muted does not close their music window.
+- The status part of the "help up" and "shake" interactions never runs.
+- Content.Goobstation.Shared/Xenobiology/Systems/EatCorpseSystem.cs:119 removes an effect "Jitter" that does not exist, so
+  the target keeps shaking after eating is cancelled. TimedStatusEffects.Jitter would fix it.
+- ShadowlingCollectiveMindSystem, around line 104: `return` instead of `continue`, so one thrall that cannot get status effects
+  makes the ability skip the remaining thralls.
+- CosmicCultSystem: a non-cultist with two cosmic items loses the debuff when one of them is put down.
+- HauntSystem: flashes only people who have had some status effect before.
+- StatusEffectsSystem (official): a refresh in the same tick in which an effect ends is lost. Fixed for the converted effects
+  only.

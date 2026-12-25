@@ -1,3 +1,4 @@
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift - new status effects
 using Content.Shared.StatusEffectNew;
 using Robust.Shared.Prototypes;
 
@@ -47,8 +48,22 @@ public sealed partial class ModifyStatusEffect : BaseStatusEntityEffect<ModifySt
     [DataField(required: true)]
     public EntProtoId EffectProto;
 
-    public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) =>
-        Time == null
+    public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+    {
+        // GraveShift start - these effects take hold at once, so do not say so.
+        var effect = prototype.Index(EffectProto);
+        if (Time != null && effect.HasComp<TimedComponentsStatusEffectComponent>(IoCManager.Resolve<IComponentFactory>()))
+        {
+            return Loc.GetString(
+                "entity-effect-guidebook-status-effect-old",
+                ("chance", Probability),
+                ("type", Type),
+                ("time", Time.Value.TotalSeconds),
+                ("key", effect.Name));
+        }
+        // GraveShift end
+
+        return Time == null
             ? Loc.GetString(
                 "entity-effect-guidebook-status-effect-indef",
                 ("chance", Probability),
@@ -62,4 +77,5 @@ public sealed partial class ModifyStatusEffect : BaseStatusEntityEffect<ModifySt
                 ("time", Time.Value.TotalSeconds),
                 ("key", prototype.Index(EffectProto).Name),
                 ("delay", Delay.TotalSeconds));
+    }
 }

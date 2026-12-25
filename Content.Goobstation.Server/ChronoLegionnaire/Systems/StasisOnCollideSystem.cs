@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Goobstation.Server.ChronoLegionnaire.Components;
-using Content.Shared.StatusEffect;
 using Content.Shared.Throwing;
 using JetBrains.Annotations;
 using Robust.Shared.Physics.Events;
@@ -22,9 +22,9 @@ public sealed partial class StasisOnCollideSystem : EntitySystem
 
     private void TryCollideStasis(Entity<StasisOnCollideComponent> projectile, EntityUid target)
     {
-        if (TryComp<StatusEffectsComponent>(target, out var status))
+        if (TryComp<StatusEffectReceiverComponent>(target, out var receiver)) // GraveShift
         {
-            _stasisSystem.TryStasis((target, status), true, projectile.Comp.StasisTime);
+            _stasisSystem.TryStasis((target, receiver), true, projectile.Comp.StasisTime);
         }
     }
 

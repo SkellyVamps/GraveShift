@@ -27,7 +27,8 @@ using Content.Shared.NodeContainer;
 using Content.Shared.NodeContainer.NodeGroups;
 using Content.Shared.Popups;
 using Content.Shared.Speech.EntitySystems;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift - new status effects
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Content.Shared.Weapons.Melee.Events;
@@ -66,7 +67,6 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private SparksSystem _sparks = default!; // goob edit - finally visual fucking effects
 
-    private static readonly ProtoId<StatusEffectPrototype> StatusKeyIn = "Electrocution";
     private static readonly ProtoId<DamageTypePrototype> DamageType = "Shock";
     private static readonly ProtoId<TagPrototype> WindowTag = "Window";
 
@@ -367,10 +367,10 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
     /// <inheritdoc/>
     public override bool TryDoElectrocution(
         EntityUid uid, EntityUid? sourceUid, int shockDamage, TimeSpan time, bool refresh, float siemensCoefficient = 1f,
-        StatusEffectsComponent? statusEffects = null, bool ignoreInsulation = false)
+        bool ignoreInsulation = false)
     {
         if (!DoCommonElectrocutionAttempt(uid, sourceUid, ref siemensCoefficient, ignoreInsulation)
-            || !DoCommonElectrocution(uid, sourceUid, shockDamage, time, refresh, siemensCoefficient, statusEffects))
+            || !DoCommonElectrocution(uid, sourceUid, shockDamage, time, refresh, siemensCoefficient))
             return false;
 
         RaiseLocalEvent(uid, new ElectrocutedEvent(uid, sourceUid, siemensCoefficient, shockDamage), true); // Goobstation
@@ -386,13 +386,12 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
         bool refresh,
         float siemensCoefficient = 1f,
         bool ignoreInsulation = false, // Goobstation
-        StatusEffectsComponent? statusEffects = null,
         TransformComponent? sourceTransform = null)
     {
         if (!DoCommonElectrocutionAttempt(uid, sourceUid, ref siemensCoefficient, ignoreInsulation)) // Goob edit
             return false;
 
-        if (!DoCommonElectrocution(uid, sourceUid, shockDamage, time, refresh, siemensCoefficient, statusEffects))
+        if (!DoCommonElectrocution(uid, sourceUid, shockDamage, time, refresh, siemensCoefficient))
             return false;
 
         // Coefficient needs to be higher than this to do a powered electrocution!
@@ -445,8 +444,7 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
     }
 
     private bool DoCommonElectrocution(EntityUid uid, EntityUid? sourceUid,
-        int? shockDamage, TimeSpan time, bool refresh, float siemensCoefficient = 1f,
-        StatusEffectsComponent? statusEffects = null)
+        int? shockDamage, TimeSpan time, bool refresh, float siemensCoefficient = 1f)
     {
         if (siemensCoefficient <= 0)
             return false;
@@ -459,14 +457,21 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
                 return false;
         }
 
-        if (!Resolve(uid, ref statusEffects, false) ||
-            !_statusEffects.CanApplyEffect(uid, StatusKeyIn, statusEffects))
-        {
+        // GraveShift start - new status effects
+        if (!_statusEffects.CanAddStatusEffect(uid, TimedStatusEffects.Electrocution))
             return false;
-        }
 
-        if (!_statusEffects.TryAddStatusEffect<ElectrocutedComponent>(uid, StatusKeyIn, time, refresh, statusEffects))
-            return false;
+        // A shock without a duration still does damage.
+        if (time > TimeSpan.Zero)
+        {
+            var electrocuted = refresh
+                ? _statusEffects.TryUpdateStatusEffectDuration(uid, TimedStatusEffects.Electrocution, time)
+                : _statusEffects.TryAddStatusEffectDuration(uid, TimedStatusEffects.Electrocution, time);
+
+            if (!electrocuted)
+                return false;
+        }
+        // GraveShift end
 
         var shouldStun = siemensCoefficient > 0.5f;
 
@@ -491,7 +496,7 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
         }
 
         _stuttering.DoStutter(uid, time * StutteringTimeMultiplier, refresh);
-        _jittering.DoJitter(uid, time * JitterTimeMultiplier, refresh, JitterAmplitude, JitterFrequency, true, statusEffects);
+        _jittering.DoJitter(uid, time * JitterTimeMultiplier, refresh, JitterAmplitude, JitterFrequency, true);
 
         _popup.PopupEntity(Loc.GetString("electrocuted-component-mob-shocked-popup-player"), uid, uid);
 

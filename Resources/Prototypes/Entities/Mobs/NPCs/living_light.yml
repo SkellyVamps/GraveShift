@@ -48,10 +48,10 @@
       Dead:
         Base: dead
         BaseUnshaded: dead_glow
-  - type: StatusEffects
+  - type: StatusEffectReceiver # GraveShift
     allowed:
-    - Corporeal
-    - Electrocution
+    - GraveShiftStatusEffectCorporeal
+    - GraveShiftStatusEffectElectrocution
   - type: Fixtures
     fixtures:
       fix1:

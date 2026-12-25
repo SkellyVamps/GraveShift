@@ -17,10 +17,8 @@
   - type: Climbing
   - type: NameIdentifier
     group: GenericNumber
-  - type: StatusEffects
-    allowed:
-    - SlowedDown
-    - RadiationProtection
+  - type: StatusEffectReceiver
+    allowed: []
   - type: Tag
     tags:
     - DoorBumpOpener

@@ -2,7 +2,7 @@
 
 using Content.Shared.Actions;
 using Content.Shared.Actions.Events;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.Throwing;
 using Content.Shared.Item;
 using Content.Shared.Inventory;
@@ -178,7 +178,7 @@ public sealed partial class FelinidSystem : EntitySystem
     }
     private void OnHairballHit(EntityUid uid, HairballComponent component, ThrowDoHitEvent args)
     {
-        if (HasComp<FelinidComponent>(args.Target) || !HasComp<StatusEffectsComponent>(args.Target))
+        if (HasComp<FelinidComponent>(args.Target) || !HasComp<StatusEffectReceiverComponent>(args.Target))
             return;
         if (_robustRandom.Prob(0.2f))
             _vomitSystem.Vomit(args.Target);
@@ -186,7 +186,7 @@ public sealed partial class FelinidSystem : EntitySystem
 
     private void OnHairballPickupAttempt(EntityUid uid, HairballComponent component, GettingPickedUpAttemptEvent args)
     {
-        if (HasComp<FelinidComponent>(args.User) || !HasComp<StatusEffectsComponent>(args.User))
+        if (HasComp<FelinidComponent>(args.User) || !HasComp<StatusEffectReceiverComponent>(args.User))
             return;
 
         if (_robustRandom.Prob(0.2f))

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared.StatusEffect;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -11,10 +10,10 @@ namespace Content.Server._Shitmed.Body.Organ;
 public sealed partial class StatusEffectOrganComponent : Component
 {
     /// <summary>
-    /// List of status effects and components to refresh while the organ is installed.
+    /// List of status effects to refresh while the organ is installed.
     /// </summary>
     [DataField(required: true)]
-    public Dictionary<ProtoId<StatusEffectPrototype>, string> Refresh = new();
+    public List<EntProtoId> Refresh = new();
 
     /// <summary>
     /// How long to wait between each refresh.

@@ -166,12 +166,10 @@
   - type: MovementSpeedModifier
     baseWalkSpeed : 4
     baseSprintSpeed : 4
-  - type: StatusEffects
+  - type: StatusEffectReceiver
     allowed:
-    - KnockedDown
-    - SlowedDown
-    - Stutter
-    - Flashed
+    - StatusEffectKnockdown
+    - GraveShiftStatusEffectStutter
   - type: FloatingVisuals
   - type: Buckle
   - type: StandingState

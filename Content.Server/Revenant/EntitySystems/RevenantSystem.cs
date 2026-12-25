@@ -18,7 +18,8 @@ using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Revenant;
 using Content.Shared.Revenant.Components;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift - new status effects
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Store.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
@@ -55,8 +56,6 @@ public sealed partial class RevenantSystem : EntitySystem
 
         SubscribeLocalEvent<RevenantComponent, DamageDealtEvent>(OnDamage);
         SubscribeLocalEvent<RevenantComponent, ExaminedEvent>(OnExamine);
-        SubscribeLocalEvent<RevenantComponent, StatusEffectAddedEvent>(OnStatusAdded);
-        SubscribeLocalEvent<RevenantComponent, StatusEffectEndedEvent>(OnStatusEnded);
         SubscribeLocalEvent<RoundEndMessageEvent>(_ => MakeVisible(true));
 
         SubscribeLocalEvent<RevenantComponent, GetVisMaskEvent>(OnRevenantGetVis);
@@ -88,18 +87,6 @@ public sealed partial class RevenantSystem : EntitySystem
 
         //ghost vision
         _eye.RefreshVisibilityMask(uid);
-    }
-
-    private void OnStatusAdded(EntityUid uid, RevenantComponent component, StatusEffectAddedEvent args)
-    {
-        if (args.Key == "Stun")
-            _appearance.SetData(uid, RevenantVisuals.Stunned, true);
-    }
-
-    private void OnStatusEnded(EntityUid uid, RevenantComponent component, StatusEffectEndedEvent args)
-    {
-        if (args.Key == "Stun")
-            _appearance.SetData(uid, RevenantVisuals.Stunned, false);
     }
 
     private void OnExamine(EntityUid uid, RevenantComponent component, ExaminedEvent args)
@@ -167,7 +154,7 @@ public sealed partial class RevenantSystem : EntitySystem
 
         ChangeEssenceAmount(uid, -abilityCost, component, false);
 
-        _statusEffects.TryAddStatusEffect<CorporealComponent>(uid, "Corporeal", TimeSpan.FromSeconds(debuffs.Y), false);
+        _statusEffects.TryAddStatusEffectDuration(uid, TimedStatusEffects.Corporeal, TimeSpan.FromSeconds(debuffs.Y)); // GraveShift
         _stun.TryAddStunDuration(uid, TimeSpan.FromSeconds(debuffs.X));
 
         return true;

@@ -5,20 +5,18 @@
   - type: Disgust
     effectsThresholds:
       5:
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
         probability: 0.06
-        key: Stutter
-        component: StutteringAccent
+        effectProto: GraveShiftStatusEffectStutter
       - !type:Jitter
       - !type:PopupMessage
         visualType: SmallCaution
         messages:
         - disgust-effect-message
       30:
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
         probability: 0.03
-        key: BlurryVision
-        component: BlurryVision
+        effectProto: GraveShiftStatusEffectBlurryVision
         time: 6.0
       31:
       - !type:ModifyStatusEffect
@@ -42,9 +40,8 @@
         probability: 0.06
         thirstAmount: -50
         hungerAmount: -50
-      - !type:GenericStatusEffect
-        key: KnockedDown
-        component: KnockedDown
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectKnockedDown
         time: 20
       - !type:ModifyDisgustLevel
         delta: -50

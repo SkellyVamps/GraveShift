@@ -10,7 +10,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Implants;
 using Content.Shared.Implants.Components;
 using Content.Shared.NameModifier.EntitySystems;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift - new status effects
 using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
@@ -49,7 +49,7 @@ public sealed partial class CloningSystem : SharedCloningSystem
     [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] private SharedSubdermalImplantSystem _subdermalImplant = default!;
     [Dependency] private NameModifierSystem _nameMod = default!;
-    [Dependency] private Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!; //TODO: This system has to support both the old and new status effect systems, until the old is able to be fully removed.
+    [Dependency] private Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
     [Dependency] private ToggleableClothingSystem _toggleable = default!; // Goobstation
     [Dependency] private ModSuitSystem _modSuit = default!; // Goobstation
 
@@ -134,11 +134,13 @@ public sealed partial class CloningSystem : SharedCloningSystem
         var componentsToEvent = settings.EventComponents;
 
         // don't make status effects permanent
-        if (TryComp<StatusEffectsComponent>(original, out var statusComp))
+        // GraveShift - new status effects. Works on copies, as the sets belong to the shared prototype.
+        componentsToCopy = [.. componentsToCopy];
+        componentsToEvent = [.. componentsToEvent];
+        foreach (var effect in _statusEffects.EnumerateStatusEffects<TimedComponentsStatusEffectComponent>(original))
         {
-            var statusComps = statusComp.ActiveEffects.Values.Select(s => s.RelevantComponent).Where(s => s != null).ToList();
-            componentsToCopy.ExceptWith(statusComps!);
-            componentsToEvent.ExceptWith(statusComps!);
+            componentsToCopy.ExceptWith(effect.Comp2.Granted);
+            componentsToEvent.ExceptWith(effect.Comp2.Granted);
         }
 
         // Goobstation Start

@@ -8,8 +8,6 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Electrocution;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
-using Content.Shared.StatusEffect;
-using Content.Shared.StatusEffectNew;
 using Content.Shared.Timing;
 using Content.Shared.UserInterface;
 using Content.Shared.Weapons.Melee;
@@ -43,7 +41,6 @@ public abstract class SharedSpellbladeSystem : EntitySystem
         SubscribeLocalEvent<ElectrocutionAttemptEvent>(OnElectrocutionAttempt);
 
         SubscribeLocalEvent<ShieldedComponent, BeforeStaminaDamageEvent>(OnBeforeStaminaDamage);
-        SubscribeLocalEvent<ShieldedComponent, BeforeOldStatusEffectAddedEvent>(OnBeforeStatusEffect);
         SubscribeLocalEvent<ShieldedComponent, DamageModifyEvent>(OnDamageModify);
     }
 
@@ -51,14 +48,6 @@ public abstract class SharedSpellbladeSystem : EntitySystem
     {
         args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage,
             DamageSpecifier.PenetrateArmor(ent.Comp.Resistances, args.Damage.ArmorPenetration));
-    }
-
-    private void OnBeforeStatusEffect(Entity<ShieldedComponent> ent, ref BeforeOldStatusEffectAddedEvent args)
-    {
-        if (!ent.Comp.AntiStun || args.EffectKey is not ("Stun"))
-            return;
-
-        args.Cancelled = true;
     }
 
     private void OnBeforeStaminaDamage(Entity<ShieldedComponent> ent, ref BeforeStaminaDamageEvent args)

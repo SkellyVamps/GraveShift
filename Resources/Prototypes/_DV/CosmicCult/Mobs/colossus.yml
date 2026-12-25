@@ -183,9 +183,9 @@
     visMask:
     - Normal
     - CosmicCultMonument
-  - type: StatusEffects
+  - type: StatusEffectReceiver
     allowed:
-    - Stutter
+    - GraveShiftStatusEffectStutter
   - type: IntrinsicRadioReceiver
   - type: IntrinsicRadioTransmitter
     channels:

@@ -98,8 +98,8 @@
       - !type:AdjustReagent
         reagent: Histamine
         amount: -3.0
-      - !type:GenericStatusEffect
-        key: Jitter
+      - !type:ModifyStatusEffect # GraveShift
+        effectProto: GraveShiftStatusEffectJitter
         time: 3.0
         type: Remove
       - !type:ModifyStatusEffect
@@ -123,12 +123,12 @@
       effects:
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrunk
-      - !type:GenericStatusEffect # Goobstation
+      - !type:ModifyStatusEffect # Goobstation
         conditions:
         - !type:MetabolizerTypeCondition # Goobstation - Yowie
           type: [Yowie]
           inverted: true
-        key: Drunk
+        effectProto: GraveShiftStatusEffectDrunk
         time: 6.0
         type: Remove
       - !type:HealthChange
@@ -776,9 +776,8 @@
       - !type:ModifyStatusEffect
         effectProto: StatusEffectPressureImmunity
         type: Add
-      - !type:GenericStatusEffect
-        key: Stutter
-        component: StutteringAccent
+      - !type:ModifyStatusEffect # GraveShift
+        effectProto: GraveShiftStatusEffectStutter
       - !type:Jitter
       - !type:Emote
         conditions:
@@ -1326,9 +1325,8 @@
     Medicine:
       effects:
       - !type:Jitter
-      - !type:GenericStatusEffect
-        key: Stutter
-        component: StutteringAccent
+      - !type:ModifyStatusEffect # GraveShift
+        effectProto: GraveShiftStatusEffectStutter
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
         time: 10
@@ -1884,8 +1882,8 @@
           min: 30
         type: Add
         time: 8
-      - !type:GenericStatusEffect
-        key: Jitter
+      - !type:ModifyStatusEffect # GraveShift
+        effectProto: GraveShiftStatusEffectJitter
         time: 2.0
         type: Remove
       - !type:ModifyStatusEffect
@@ -1953,8 +1951,8 @@
         effectProto: StatusEffectDrowsiness
         time: 4
         type: Add
-      - !type:GenericStatusEffect
-        key: Jitter
+      - !type:ModifyStatusEffect # GraveShift
+        effectProto: GraveShiftStatusEffectJitter
         time: 4.0
         type: Remove
       - !type:ModifyStatusEffect

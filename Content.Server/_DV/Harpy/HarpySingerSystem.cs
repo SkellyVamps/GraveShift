@@ -13,7 +13,6 @@ using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mobs;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.UserInterface;
 using Content.Shared.Zombies;
@@ -45,7 +44,6 @@ namespace Content.Server._DV.Harpy
             SubscribeLocalEvent<EntityZombifiedEvent>(OnZombified);
             SubscribeLocalEvent<InstrumentComponent, StunnedEvent>(OnStunned);
             SubscribeLocalEvent<InstrumentComponent, SleepStateChangedEvent>(OnSleep);
-            SubscribeLocalEvent<InstrumentComponent, StatusEffectAddedEvent>(OnStatusEffect);
             SubscribeLocalEvent<HarpySingerComponent, BeforeDamageChangedEvent>(OnBeforeDamageChanged);
             SubscribeLocalEvent<HarpySingerComponent, BoundUIClosedEvent>(OnBoundUIClosed);
             SubscribeLocalEvent<HarpySingerComponent, BoundUIOpenedEvent>(OnBoundUIOpened);
@@ -101,12 +99,6 @@ namespace Content.Server._DV.Harpy
         private void OnSleep(EntityUid uid, InstrumentComponent component, ref SleepStateChangedEvent args)
         {
             if (args.FellAsleep)
-                CloseMidiUi(uid);
-        }
-
-        private void OnStatusEffect(EntityUid uid, InstrumentComponent component, StatusEffectAddedEvent args)
-        {
-            if (args.Key == "Muted")
                 CloseMidiUi(uid);
         }
 

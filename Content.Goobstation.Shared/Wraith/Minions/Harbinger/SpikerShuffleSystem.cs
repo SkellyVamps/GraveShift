@@ -10,7 +10,6 @@ namespace Content.Goobstation.Shared.Wraith.Minions.Harbinger;
 
 public sealed partial class SpikerShuffleSystem : EntitySystem
 {
-    [Dependency] private Content.Shared.StatusEffect.StatusEffectsSystem _statusOld = default!;
     [Dependency] private StatusEffectsSystem _statusNew = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -30,7 +29,7 @@ public sealed partial class SpikerShuffleSystem : EntitySystem
     {
         // first remove all status effects
         foreach (var statusEffect in ent.Comp.StatusEffectsToRemove)
-            _statusOld.TryRemoveStatusEffect(ent.Owner, statusEffect);
+            _statusNew.TryRemoveStatusEffect(ent.Owner, statusEffect); // GraveShift
 
         _statusNew.TryAddStatusEffect(ent.Owner, ent.Comp.StatusEffect, out _, ent.Comp.Duration);
         _statusNew.TryAddStatusEffect(ent.Owner, ent.Comp.StatusAbilityDisable, out _, ent.Comp.Duration); // disable using actions

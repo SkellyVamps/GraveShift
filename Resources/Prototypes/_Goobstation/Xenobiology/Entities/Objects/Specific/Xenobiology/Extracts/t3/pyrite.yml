@@ -17,7 +17,7 @@
       - !type:NestedEffect
         proto: XenobioExtractReaction
       - !type:RelayNearby
-        compName: StatusEffects
+        compName: StatusEffectReceiver
         range: 12
         effect: !type:ModifyStatusEffect
           probability: 0.5
@@ -34,7 +34,7 @@
         spreadAmount: 75
         smokePrototype: Smoke
       - !type:RelayNearby
-        compName: StatusEffects
+        compName: StatusEffectReceiver
         range: 7
         effect: !type:ModifyStatusEffect
           effectProto: ForcedStealthStatusEffect
@@ -46,7 +46,7 @@
       - !type:NestedEffect
         proto: XenobioExtractReaction
       - !type:RelayNearby
-        compName: StatusEffects
+        compName: StatusEffectReceiver
         range: 1.5
         effect: !type:ModifyStatusEffect
           effectProto: ForcedStealthStatusEffect

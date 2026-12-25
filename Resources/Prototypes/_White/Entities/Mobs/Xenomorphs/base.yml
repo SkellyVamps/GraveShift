@@ -123,10 +123,9 @@
       types:
         Heat : 1.5
   - type: ZombieImmune
-  - type: StatusEffects
+  - type: StatusEffectReceiver
     allowed:
-    - Stun
-    - KnockedDown
+    - StatusEffectKnockdown
   - type: NoSlip
   - type: Perishable
     molsPerSecondPerUnitMass: 0.0005

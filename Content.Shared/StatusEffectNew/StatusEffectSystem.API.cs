@@ -33,7 +33,7 @@ public sealed partial class StatusEffectsSystem
             return false;
         }
 
-        if (!TryGetStatusEffect(target, effectProto, out statusEffect))
+        if (!TryReapplyStatusEffect(target, effectProto, out statusEffect, true)) // GraveShift
             return TryAddStatusEffect(target, effectProto, out statusEffect, duration, delay);
 
         AddStatusEffectTime(statusEffect.Value, duration);
@@ -123,7 +123,7 @@ public sealed partial class StatusEffectsSystem
             return false;
         }
 
-        if (!TryGetStatusEffect(target, effectProto, out statusEffect))
+        if (!TryReapplyStatusEffect(target, effectProto, out statusEffect, false)) // GraveShift
             return TryAddStatusEffect(target, effectProto, out statusEffect, duration, delay);
 
         if (!_effectQuery.TryComp(statusEffect, out var statusEffectComponent))

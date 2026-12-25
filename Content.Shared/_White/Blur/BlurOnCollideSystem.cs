@@ -1,16 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Eye.Blinding.Systems;
-using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Projectiles;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.Throwing;
 
 namespace Content.Shared._White.Collision.Blur;
 
 public sealed class BlurOnCollideSystem : EntitySystem
 {
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
     [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect
 
     public override void Initialize()
@@ -35,10 +33,7 @@ public sealed class BlurOnCollideSystem : EntitySystem
     {
         if (component.BlurTime > TimeSpan.Zero)
         {
-            _statusEffects.TryAddStatusEffect<BlurryVisionComponent>(target,
-                "BlurryVision",
-                component.BlurTime,
-                true);
+            _statusNew.TryUpdateStatusEffectDuration(target, TimedStatusEffects.BlurryVision, component.BlurTime);
         }
 
         if (component.BlindTime > TimeSpan.Zero)

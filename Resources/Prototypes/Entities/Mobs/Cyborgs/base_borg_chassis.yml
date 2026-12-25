@@ -150,9 +150,8 @@
         name: power-cell-slot-component-slot-name-default
   - type: Body
     bodyType: Simple
-  - type: StatusEffects
-    allowed:
-    - Flashed
+  - type: StatusEffectReceiver # GraveShift
+    allowed: []
   - type: TypingIndicator
     proto: robot
   - type: Speech

@@ -36,7 +36,8 @@ using Content.Shared.Light.Components;
 using Content.Shared.Movement.Components;
 using Content.Shared.Projectiles;
 using Content.Shared.Standing;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Physics.Components;
@@ -305,7 +306,6 @@ public sealed class AristocratSystem : EntitySystem
         var xformQuery = GetEntityQuery<TransformComponent>();
         var hereticQuery = GetEntityQuery<HereticComponent>();
         var ghoulQuery = GetEntityQuery<GhoulComponent>();
-        var statusQuery = GetEntityQuery<StatusEffectsComponent>();
 
         HashSet<EntityUid> ignored = new();
         var conduitQuery = EntityQueryEnumerator<VoidConduitComponent, TransformComponent>();
@@ -334,14 +334,9 @@ public sealed class AristocratSystem : EntitySystem
                 if (_heretic.IsHereticOrGhoul(ent))
                 {
                     ignored.Add(ent);
-                    if (statusQuery.TryComp(ent, out var status))
-                    {
-                        _status.TryAddStatusEffect<PressureImmunityComponent>(ent,
-                            "PressureImmunity",
-                            TimeSpan.FromSeconds(2),
-                            true,
-                            status);
-                    }
+                    _status.TryUpdateStatusEffectDuration(ent,
+                        TimedStatusEffects.PressureImmunity,
+                        TimeSpan.FromSeconds(2));
                     continue;
                 }
 

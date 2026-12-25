@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Goobstation.Shared.Shadowling.Components;
 using Content.Goobstation.Shared.Shadowling.Components.Abilities.CollectiveMind;
 using Content.Shared.Actions;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Robust.Shared.Prototypes;
 
@@ -101,7 +101,7 @@ public sealed partial class ShadowlingCollectiveMindSystem : EntitySystem
         // If no abilities were added, nothing happens as seen from the return statement above.
         foreach (var thrall in sling.Thralls)
         {
-            if (!HasComp<StatusEffectsComponent>(thrall))
+            if (!HasComp<StatusEffectReceiverComponent>(thrall)) // GraveShift
                 return;
 
             _stun.TryUpdateParalyzeDuration(thrall, TimeSpan.FromSeconds(comp.BaseStunTime * abiltiesAddedCount + 1));

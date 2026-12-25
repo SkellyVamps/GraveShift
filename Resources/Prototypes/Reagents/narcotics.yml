@@ -62,9 +62,8 @@
         time: 3
       # Side effects
       - !type:Jitter
-      - !type:GenericStatusEffect
-        key: Stutter
-        component: StutteringAccent
+      - !type:ModifyStatusEffect # GraveShift
+        effectProto: GraveShiftStatusEffectStutter
       - !type:ModifyStatusEffect
         effectProto: StatusEffectPainNumbness
         time: 2
@@ -77,9 +76,8 @@
         effectProto: StatusEffectDrowsiness
         time: 10
         type: Remove
-      - !type:GenericStatusEffect # goob edit
-        key: Adrenaline
-        component: IgnoreSlowOnDamage
+      - !type:ModifyStatusEffect # goob edit
+        effectProto: GraveShiftStatusEffectAdrenaline
         time: 5
       - !type:RemoveComponentEffect # goob edit
         component: DelayedKnockdown
@@ -164,9 +162,8 @@
         messages: ["ephedrine-effect-tight-pain", "ephedrine-effect-heart-pounds"]
         type: Local
         probability: 0.05
-      - !type:GenericStatusEffect # goob edit
-        key: Adrenaline
-        component: IgnoreSlowOnDamage
+      - !type:ModifyStatusEffect # goob edit
+        effectProto: GraveShiftStatusEffectAdrenaline
         time: 5
       - !type:RemoveComponentEffect # goob edit
         component: DelayedKnockdown
@@ -196,9 +193,8 @@
   metabolisms:
     Poison:
       effects:
-      - !type:GenericStatusEffect
-        key: Pacified
-        component: Pacified
+      - !type:ModifyStatusEffect # GraveShift
+        effectProto: GraveShiftStatusEffectPacified
         time: 4
 
 - type: reagent
@@ -294,9 +290,8 @@
           min: 1
         reagent: ChloralHydrate
         amount: -10
-      - !type:GenericStatusEffect # goob edit
-        key: Adrenaline
-        component: IgnoreSlowOnDamage
+      - !type:ModifyStatusEffect # goob edit
+        effectProto: GraveShiftStatusEffectAdrenaline
         time: 5
       - !type:RemoveComponentEffect # goob edit
         component: DelayedKnockdown
@@ -720,9 +715,8 @@
         effectProto: StatusEffectSeeingRainbow
         time: 10
       # Side effects
-      - !type:GenericStatusEffect
-        key: Stutter
-        component: StutteringAccent
+      - !type:ModifyStatusEffect # GraveShift
+        effectProto: GraveShiftStatusEffectStutter
       - !type:Jitter
 
 - type: reagent
@@ -852,12 +846,12 @@
         effectProto: StatusEffectStunned
         time: 3
         type: Remove
-      - !type:GenericStatusEffect
-        key: KnockedDown
+      - !type:ModifyStatusEffect # GraveShift
+        effectProto: GraveShiftStatusEffectKnockedDown
         time: 3
         type: Remove
-      - !type:GenericStatusEffect
-        key: Drowsiness
+      - !type:ModifyStatusEffect # GraveShift
+        effectProto: GraveShiftStatusEffectDrowsiness
         time: 10
         type: Remove
       - !type:ModifyStatusEffect

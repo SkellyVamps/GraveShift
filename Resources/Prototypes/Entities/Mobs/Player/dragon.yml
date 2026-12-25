@@ -123,11 +123,10 @@
   - type: Flammable
     damage:
       types: {}
-  - type: StatusEffects # Overwriting basesimplemob to remove flash, getting flashed as dragon just feelsbad
+  - type: StatusEffectReceiver # GraveShift
     allowed:
-    - Electrocution
-    - Pacified
-    - Adrenaline
+    - GraveShiftStatusEffectElectrocution
+    - GraveShiftStatusEffectPacified
   - type: Temperature
   - type: TemperatureDamage
     heatDamageThreshold: 2400

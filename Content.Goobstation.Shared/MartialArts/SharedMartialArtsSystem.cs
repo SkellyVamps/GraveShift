@@ -3,6 +3,7 @@
 using System.Linq;
 using Content.Goobstation.Common.Grab;
 using Content.Goobstation.Common.MartialArts;
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Goobstation.Shared.Emoting;
 using Content.Goobstation.Shared.Changeling.Components;
 using Content.Goobstation.Shared.GrabIntent;
@@ -35,7 +36,6 @@ using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Speech;
 using Content.Shared.Standing;
-using Content.Shared.StatusEffect;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Stunnable;
@@ -65,7 +65,6 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private PullingSystem _pulling = default!;
-    [Dependency] private Content.Shared.StatusEffect.StatusEffectsSystem _status = default!;
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _newStatus = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private GrabIntentSystem _grab = default!;
@@ -208,8 +207,8 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             return;
 
         var dragonQuery =
-            EntityQueryEnumerator<DragonKungFuTimerComponent, StatusEffectsComponent, MobStateComponent, PhysicsComponent>();
-        while (dragonQuery.MoveNext(out var uid, out var timer, out var status, out var mobState, out var physics))
+            EntityQueryEnumerator<DragonKungFuTimerComponent, StatusEffectReceiverComponent, MobStateComponent, PhysicsComponent>();
+        while (dragonQuery.MoveNext(out var uid, out var timer, out _, out var mobState, out var physics))
         {
             if (mobState.CurrentState != MobState.Alive)
                 continue;
@@ -224,11 +223,8 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
                 || _timing.CurTime < timer.LastMoveTime + timer.PauseDuration)
                 continue;
 
-            _status.TryAddStatusEffect<DragonPowerBuffComponent>(uid,
-                "DragonPower",
-                timer.BuffLength,
-                true,
-                status);
+            // GraveShift - new status effects
+            _newStatus.TryUpdateStatusEffectDuration(uid, TimedStatusEffects.DragonPower, timer.BuffLength);
 
             // So that it doesn't update constantly
             timer.LastMoveTime = _timing.CurTime;

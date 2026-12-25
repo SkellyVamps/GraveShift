@@ -1,3 +1,4 @@
+using Content.Goobstation.Shared._GraveShift.StatusEffects; // GraveShift
 using Content.Goobstation.Shared.Wraith.Components;
 using Content.Goobstation.Shared.Wraith.Events;
 using Content.Goobstation.Shared.Wraith.WraithPoints;
@@ -9,14 +10,12 @@ using Content.Shared.Humanoid;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Revenant.Components;
-using Content.Shared.StatusEffect;
 
 namespace Content.Goobstation.Shared.Wraith.Systems;
 //Partially ported from Impstation
 public sealed partial class HauntSystem : EntitySystem
 {
     [Dependency] private SharedInteractionSystem _interact = default!;
-    [Dependency] private StatusEffectsSystem _statusEffectsOld = default!;
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsNew = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private WraithPointsSystem _wraithPointsSystem = default!;
@@ -29,7 +28,7 @@ public sealed partial class HauntSystem : EntitySystem
     private EntityQuery<WraithAbsorbableComponent> _wraithAbsorbableQuery;
 
     private readonly HashSet<Entity<HumanoidAppearanceComponent>> _humanoid = new();
-    private readonly HashSet<Entity<Content.Shared.StatusEffectNew.Components.StatusEffectContainerComponent>> _statusEffects = new();
+    private readonly HashSet<Entity<HauntFlashTargetComponent>> _statusEffects = new(); // GraveShift
     public override void Initialize()
     {
         base.Initialize();
@@ -98,7 +97,7 @@ public sealed partial class HauntSystem : EntitySystem
     {
         if (ent.Comp.Active)
         {
-            _statusEffectsOld.TryRemoveStatusEffect(ent.Owner, ent.Comp.CorporealEffect);
+            _statusEffectsNew.TryRemoveStatusEffect(ent.Owner, ent.Comp.CorporealEffect); // GraveShift
             _wraithPointsSystem.SetWpRate(ent.Comp.OriginalWpRegen, ent.Owner);
             ent.Comp.Active = false;
             ent.Comp.WpBoostActive = false;
@@ -117,7 +116,7 @@ public sealed partial class HauntSystem : EntitySystem
             _statusEffectsNew.TryUpdateStatusEffectDuration(entity, ent.Comp.FlashedId, ent.Comp.HauntFlashDuration); // Goob - new-style flash
 
         // we don't have corporeal so add it
-        _statusEffectsOld.TryAddStatusEffect<CorporealComponent>(ent.Owner, ent.Comp.CorporealEffect, ent.Comp.HauntCorporealDuration, true);
+        _statusEffectsNew.TryUpdateStatusEffectDuration(ent.Owner, ent.Comp.CorporealEffect, ent.Comp.HauntCorporealDuration); // GraveShift
 
         // set original rate for resetting it after boost
         ent.Comp.OriginalWpRegen = _wraithPointsSystem.GetCurrentWpRate(ent.Owner);

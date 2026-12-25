@@ -23,6 +23,12 @@ on with the plan's settled steps; add new questions here instead of asking.
 5. **Job skills, guns:** should bows get the 30% wider spread for untrained people too, and should the nail gun? Both play
    as before for now.
 
+6. **Wraith's Haunt:** it flashes only people who have had some status effect earlier in the round, which looks like a
+   leftover of an old change. Should it flash everyone nearby?
+7. **Protection against stuns that never works:** Realignment, the Rustbringer and Rust Charge, the Spellblade shield and
+   the Hulk were meant to block stuns or knockdowns but do not, and Ninjutsu's Dirty Kill was meant to paralyse. Repairing
+   them makes those antagonists and fighters stronger. Repair, or leave as it plays today?
+
 ## Standing points
 
 No question is open. The answers on S18 and S19 were built on 2026-12-24.

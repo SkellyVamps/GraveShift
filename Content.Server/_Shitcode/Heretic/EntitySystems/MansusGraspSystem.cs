@@ -18,7 +18,8 @@ using Content.Shared.DoAfter;
 using Content.Shared.Heretic;
 using Content.Shared.Interaction;
 using Content.Shared.Maps;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Content.Shared.Timing;
@@ -184,16 +185,14 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
         if (!TryApplyGraspEffectAndMark(user, hereticComp, target, grasp, out var triggerGrasp))
             return false;
 
-        if (triggerGrasp && TryComp(target, out StatusEffectsComponent? status))
+        if (triggerGrasp && HasComp<StatusEffectReceiverComponent>(target))
         {
             _stun.KnockdownOrStun(target, grasp.Comp.KnockdownTime, true);
             _stamina.TakeStaminaDamage(target, grasp.Comp.StaminaDamage);
             _language.DoRatvarian(target, grasp.Comp.SpeechTime, true);
-            _statusEffect.TryAddStatusEffect<MansusGraspAffectedComponent>(target,
-                "MansusGraspAffected",
-                grasp.Comp.AffectedTime,
-                true,
-                status);
+            _statusEffect.TryUpdateStatusEffectDuration(target,
+                TimedStatusEffects.MansusGraspAffected,
+                grasp.Comp.AffectedTime);
         }
 
         _actions.SetCooldown(hereticComp.MansusGraspAction, grasp.Comp.CooldownAfterUse);

@@ -477,7 +477,5 @@
         Heat: -3
       groups:
         Brute: -3
-  - type: StatusEffects
-    allowed:
-    - PressureImmunity
-    - Adrenaline
+  - type: StatusEffectReceiver
+    allowed: []

@@ -19,9 +19,8 @@
     - - !type:Vomit
         thirstAmount: -50
         hungerAmount: -50
-      - !type:GenericStatusEffect
-        key: KnockedDown
-        component: KnockedDown
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectKnockedDown
         time: 20
         type: Add
       - !type:HealthChange
@@ -37,9 +36,8 @@
           types:
             Slash: 30
     # Moon
-    - - !type:GenericStatusEffect
-        key: Pacified
-        component: Pacified
+    - - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectPacified
         time: 60
         type: Add
     # Cosmos

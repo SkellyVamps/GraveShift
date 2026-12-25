@@ -1,5 +1,5 @@
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift - new status effects
 using Content.Shared.Electrocution;
-using Content.Shared.StatusEffect;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.EntityEffects.Effects.StatusEffects;
@@ -9,12 +9,11 @@ namespace Content.Shared.EntityEffects.Effects.StatusEffects;
 /// The shock damage applied by this effect is modified by scale.
 /// </summary>
 /// <inheritdoc cref="EntityEffectSystem{T,TEffect}"/>
-public sealed partial class ElectrocuteEntityEffectSystem : EntityEffectSystem<StatusEffectsComponent, Electrocute>
+public sealed partial class ElectrocuteEntityEffectSystem : EntityEffectSystem<StatusEffectReceiverComponent, Electrocute>
 {
     [Dependency] private SharedElectrocutionSystem _electrocution = default!;
 
-    // TODO: When electrocution is new status, change this to new status
-    protected override void Effect(Entity<StatusEffectsComponent> entity, ref EntityEffectEvent<Electrocute> args)
+    protected override void Effect(Entity<StatusEffectReceiverComponent> entity, ref EntityEffectEvent<Electrocute> args)
     {
         var effect = args.Effect;
 

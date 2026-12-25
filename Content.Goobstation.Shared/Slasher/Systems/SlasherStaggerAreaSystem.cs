@@ -1,9 +1,9 @@
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Goobstation.Shared.Slasher.Components;
 using Content.Shared.Actions;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
@@ -49,7 +49,7 @@ public sealed partial class SlasherStaggerAreaSystem : EntitySystem
         var (uid, comp) = ent;
         var range = MathHelper.Lerp(comp.Range, comp.MaxFearRange, _fear.GetFearFraction(uid));
 
-        foreach (var (targetUid, _) in _lookup.GetEntitiesInRange<StatusEffectsComponent>(Transform(uid).Coordinates, range, LookupFlags.Dynamic))
+        foreach (var (targetUid, _) in _lookup.GetEntitiesInRange<StatusEffectReceiverComponent>(Transform(uid).Coordinates, range, LookupFlags.Dynamic))
         {
             if (targetUid == uid)
                 continue;

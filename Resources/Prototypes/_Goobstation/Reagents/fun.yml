@@ -22,9 +22,8 @@
         - !type:ReagentCondition
           reagent: Tranquility
           min: 5
-      - !type:GenericStatusEffect
-        key: Pacified
-        component: Pacified
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectPacified
         conditions:
         - !type:ReagentCondition
           reagent: Tranquility
@@ -115,9 +114,8 @@
     Poison:
       metabolismRate: 0.10
       effects:
-      - !type:GenericStatusEffect
-        key: Vulgarity
-        component: VulgarAccent
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectVulgarity
 # END OF MIT-LICENSED CODE
 
 - type: reagent
@@ -191,10 +189,9 @@
     Drink:
       metabolismRate: 0.1
       effects:
-      - !type:GenericStatusEffect
-        key: Centered
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectCentered
         time: 10
-        component: TileMovement
 
 - type: reagent
   id: CrapoToxin

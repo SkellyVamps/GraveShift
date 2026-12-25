@@ -31,7 +31,8 @@ using Content.Shared.Movement.Systems;
 using Content.Shared.Polymorph;
 using Content.Shared.Speech.Components;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
+using Content.Shared.StatusEffectNew;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -78,9 +79,7 @@ public sealed partial class CosmicCultSystem
 
     private readonly ResPath _mapPath = new("Maps/_DV/Nonstations/cosmicvoid.yml");
     private static readonly EntProtoId CosmicEchoVfx = "CosmicEchoVfx";
-    private static readonly ProtoId<StatusEffectPrototype> EntropicDegen = "EntropicDegen";
     private static readonly ProtoId<RadioChannelPrototype> CosmicRadio = "CosmicRadio";
-    private static readonly ProtoId<StatusEffectPrototype> EntropicDegenNonCultist = "EntropicDegenNonCultist"; // Goobstation change. For non-cultist equipment debuff
 
     public override void Initialize()
     {
@@ -234,19 +233,19 @@ public sealed partial class CosmicCultSystem
     private void OnGotCosmicItemEquipped(Entity<CosmicEquipmentComponent> ent, ref GotEquippedEvent args)
     {
         if (!EntityIsCultist(args.EquipTarget))
-            _statusEffects.TryAddStatusEffect<CosmicEntropyNonCultistComponent>(args.EquipTarget, EntropicDegenNonCultist, TimeSpan.FromDays(1), true); // TimeSpan.MaxValue causes a crash here, so we use FromDays(1) instead.
+            _statusEffects.TryUpdateStatusEffectDuration(args.EquipTarget, TimedStatusEffects.EntropicDegenNonCultist, TimeSpan.FromDays(1)); // TimeSpan.MaxValue causes a crash here, so we use FromDays(1) instead.
     }
 
     private void OnGotCosmicItemUnequipped(Entity<CosmicEquipmentComponent> ent, ref GotUnequippedEvent args)
     {
         if (!EntityIsCultist(args.EquipTarget))
-            _statusEffects.TryRemoveStatusEffect(args.EquipTarget, EntropicDegenNonCultist);
+            RemoveNonCultistDebuff(args.EquipTarget);
     }
     private void OnGotHeld(Entity<CosmicEquipmentComponent> ent, ref GotEquippedHandEvent args)
     {
         if (!EntityIsCultist(args.User))
         {
-            _statusEffects.TryAddStatusEffect<CosmicEntropyNonCultistComponent>(args.User, EntropicDegenNonCultist, TimeSpan.FromDays(1), true);
+            _statusEffects.TryUpdateStatusEffectDuration(args.User, TimedStatusEffects.EntropicDegenNonCultist, TimeSpan.FromDays(1));
             _popup.PopupEntity(Loc.GetString("cosmiccult-gear-pickup", ("ITEM", args.Equipped)), args.User, args.User, PopupType.MediumCaution);
         }
     }
@@ -254,7 +253,16 @@ public sealed partial class CosmicCultSystem
     private void OnGotUnheld(Entity<CosmicEquipmentComponent> ent, ref GotUnequippedHandEvent args)
     {
         if (!EntityIsCultist(args.User))
-            _statusEffects.TryRemoveStatusEffect(args.User, EntropicDegenNonCultist);
+            RemoveNonCultistDebuff(args.User);
+    }
+
+    // GraveShift - deleted at once rather than at the end of the tick: moving an item from a hand to a slot
+    // removes the debuff and applies it again in the same tick.
+    private void RemoveNonCultistDebuff(EntityUid uid)
+    {
+        if (!TerminatingOrDeleted(uid)
+            && _statusEffects.TryGetStatusEffect(uid, TimedStatusEffects.EntropicDegenNonCultist, out var effect))
+            Del(effect.Value);
     }
 
     private void OnGotSpeechOverrideEquipped(Entity<SpeechOverrideComponent> ent, ref GotEquippedEvent args)

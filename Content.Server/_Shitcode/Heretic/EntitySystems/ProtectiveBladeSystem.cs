@@ -7,7 +7,8 @@ using Content.Shared.Follower;
 using Content.Shared.Follower.Components;
 using Content.Shared.Heretic;
 using Content.Shared.Interaction;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
+using Content.Shared.StatusEffectNew;
 using Robust.Shared.Prototypes;
 using System.Linq;
 using System.Numerics;
@@ -340,10 +341,9 @@ public sealed class ProtectiveBladeSystem : EntitySystem
 
         QueueDel(pblade.Value);
 
-        _status.TryAddStatusEffect<BlockProtectiveBladeShootComponent>(origin,
-            "BlockProtectiveBladeShoot",
-            TimeSpan.FromSeconds(0.25f),
-            true);
+        _status.TryUpdateStatusEffectDuration(origin,
+            TimedStatusEffects.BlockProtectiveBladeShoot,
+            TimeSpan.FromSeconds(0.25f));
 
         return true;
     }

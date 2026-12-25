@@ -1872,6 +1872,22 @@ the job's own speed and the skill, never both.
 - Bugs that were there before are listed in `Docs/older-bugs-found.md`.
 
 
+## Old status effect system removed (2026-12-25)
+
+Goob and official code used two status effect systems side by side. The old one gave about 160 warnings and is now
+deleted; everything uses official's new one. The aim was that nothing plays differently.
+
+- `StatusEffectReceiver` on a mob holds the list of effects it can get, as the old component did. The converted effects are
+  `GraveShiftStatusEffect...` in `Resources/Prototypes/_GraveShift/StatusEffects/`, and code names them through
+  `TimedStatusEffects`. Effects that did nothing before still do nothing.
+- Durations, refreshing, adding, immunity and the alert's cooldown were compared with the old system and kept. Two marked lines
+  in official's `StatusEffectsSystem` keep a converted effect that is renewed at the moment it ends.
+- **Changed on purpose:** cloning someone during a timed effect no longer stops that effect's component being cloned for
+  everyone for the rest of the round; the guidebook reads "adrenaline" where it showed a raw key; shocks and jitter
+  with a duration of zero no longer start an effect (damage is unchanged).
+- Handlers that could never run were removed. What they were meant to do is in `Docs/older-bugs-found.md`.
+- One voice test failed because the previous test's radio sound was still arriving; the tests now wait for it to end.
+
 ## Meson goggles tint (2026-12-25)
 
 - The green tint is Goob's and comes on with the scanner. Owner: "make it a player setting".

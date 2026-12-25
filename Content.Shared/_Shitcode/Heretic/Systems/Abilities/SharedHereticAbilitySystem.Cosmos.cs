@@ -4,7 +4,7 @@ using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Heretic;
 using Content.Shared.Projectiles;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Robust.Shared.Map;
 
 namespace Content.Shared._Shitcode.Heretic.Systems.Abilities;
@@ -125,7 +125,7 @@ public abstract partial class SharedHereticAbilitySystem
         var coords = Transform(ent).Coordinates;
         _starMark.ApplyStarMarkInRange(coords, args.Shooter, ent.Comp.StarMarkRadius);
 
-        if (TryComp(args.Target, out StatusEffectsComponent? targetStatus))
+        if (HasComp<StatusEffectReceiverComponent>(args.Target))
             _stun.KnockdownOrStun(args.Target, ent.Comp.KnockdownTime, true);
     }
 

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift - new status effects
 using Content.Shared.Rejuvenate;
-using Content.Shared.StatusEffect;
+using Content.Shared.StatusEffectNew;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Jittering
@@ -44,20 +45,18 @@ namespace Content.Shared.Jittering
         /// <param name="amplitude">Jitteriness of the animation. See <see cref="MaxAmplitude"/> and <see cref="MinAmplitude"/>.</param>
         /// <param name="frequency">Frequency for jittering. See <see cref="MaxFrequency"/> and <see cref="MinFrequency"/>.</param>
         /// <param name="forceValueChange">Whether to change any existing jitter value even if they're greater than the ones we're setting.</param>
-        /// <param name="status">The status effects component to modify.</param>
-        public void DoJitter(EntityUid uid, TimeSpan time, bool refresh, float amplitude = 10f, float frequency = 4f, bool forceValueChange = false,
-            StatusEffectsComponent? status = null)
+        public void DoJitter(EntityUid uid, TimeSpan time, bool refresh, float amplitude = 10f, float frequency = 4f, bool forceValueChange = false)
         {
-            if (!Resolve(uid, ref status, false))
-                return;
-
             amplitude = Math.Clamp(amplitude, MinAmplitude, MaxAmplitude);
             frequency = Math.Clamp(frequency, MinFrequency, MaxFrequency);
 
-            if (StatusEffects.TryAddStatusEffect<JitteringComponent>(uid, "Jitter", time, refresh, status)) //todo goobstation migrate jitter.
-            {
-                var jittering = Comp<JitteringComponent>(uid);
+            // GraveShift - new status effects
+            var applied = refresh
+                ? StatusEffects.TryUpdateStatusEffectDuration(uid, TimedStatusEffects.Jitter, time)
+                : StatusEffects.TryAddStatusEffectDuration(uid, TimedStatusEffects.Jitter, time);
 
+            if (applied && TryComp<JitteringComponent>(uid, out var jittering))
+            {
                 if(forceValueChange || jittering.Amplitude < amplitude)
                     jittering.Amplitude = amplitude;
 

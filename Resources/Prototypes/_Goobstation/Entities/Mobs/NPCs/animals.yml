@@ -25,16 +25,12 @@
       Thirst:
         thresholds:
           Parched: 0.75
-  - type: StatusEffects
+  - type: StatusEffectReceiver
     allowed:
-      - Stun
-      - KnockedDown
-      - SlowedDown
-      - Stutter
-      - Electrocution
-      - ForcedSleep
-      - Pacified
-      - StaminaModifierStatusEffectComponent
+      - StatusEffectKnockdown
+      - GraveShiftStatusEffectStutter
+      - GraveShiftStatusEffectElectrocution
+      - GraveShiftStatusEffectPacified
   - type: FloatingVisuals
   - type: NpcFactionMember
     factions:

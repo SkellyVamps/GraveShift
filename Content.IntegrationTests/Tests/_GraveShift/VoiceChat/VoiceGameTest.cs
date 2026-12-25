@@ -49,6 +49,7 @@ public abstract class VoiceGameTest : GameTest
     private readonly List<MsgVoiceFrame> _frames = new();
     private Action<MsgVoiceFrame>? _onFrame;
     private ushort _sequence;
+    private bool _radioStarted;
     protected MapId Map;
 
     public override async Task DoSetup()
@@ -71,6 +72,15 @@ public abstract class VoiceGameTest : GameTest
             return;
 
         await Client.WaitPost(() => ClientVoice.FrameReceived -= _onFrame);
+
+        // The radio mixer runs on real time and goes on sending to its last listeners for 250 ms. Let it finish,
+        // or the next test on this pair hears the end of this one.
+        if (_radioStarted)
+        {
+            _radioStarted = false;
+            await Task.Delay(300);
+            await RunTicksSync(2);
+        }
 
         // Stop the web server before the settings are put back one by one.
         await Server.WaitPost(() => Server.CfgMan.SetCVar(GoobCVars.VoiceChatEnabled, false));
@@ -196,6 +206,7 @@ public abstract class VoiceGameTest : GameTest
 
     protected async Task StartVoiceRadio()
     {
+        _radioStarted = true;
         // Any free port: other test servers may be running beside this one.
         await OverrideCVar(Side.Server, GoobCVars.VoiceChatWebSocketBind, "127.0.0.1:0");
         await OverrideCVar(Side.Server, GoobCVars.VoiceChatEnabled, true);

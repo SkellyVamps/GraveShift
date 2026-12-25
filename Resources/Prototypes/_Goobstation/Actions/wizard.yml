@@ -338,7 +338,7 @@
   - type: EntityTargetAction
     whitelist:
       components:
-      - StatusEffects
+      - StatusEffectReceiver
     canTargetSelf: false
     event: !type:BlindSpellEvent
   - type: SpeakOnAction

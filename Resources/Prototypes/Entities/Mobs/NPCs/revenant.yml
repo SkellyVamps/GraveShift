@@ -20,9 +20,9 @@
     sprite: Mobs/Ghosts/revenant.rsi
     layers:
     - state: active
-  - type: StatusEffects
+  - type: StatusEffectReceiver # GraveShift
     allowed:
-    - Corporeal
+    - GraveShiftStatusEffectCorporeal
   - type: Damageable
     damageContainer: ManifestedSpirit
     damageModifierSet: ManifestedSpirit

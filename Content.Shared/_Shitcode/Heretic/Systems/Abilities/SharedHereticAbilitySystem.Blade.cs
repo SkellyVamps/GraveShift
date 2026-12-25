@@ -8,7 +8,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Slippery;
 using Content.Shared.Standing;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.Weapons.Melee.Events;
 
 namespace Content.Shared._Shitcode.Heretic.Systems.Abilities;
@@ -32,10 +32,9 @@ public abstract partial class SharedHereticAbilitySystem
         // SubscribeLocalEvent<SilverMaelstromComponent, BeforeHarmfulActionEvent>(OnBladeHarmfulAction);
 
         SubscribeLocalEvent<RealignmentComponent, BeforeStaminaDamageEvent>(OnBeforeBladeStaminaDamage);
-        SubscribeLocalEvent<RealignmentComponent, BeforeOldStatusEffectAddedEvent>(OnBeforeBladeStatusEffect);
         SubscribeLocalEvent<RealignmentComponent, SlipAttemptEvent>(OnBladeSlipAttempt);
         SubscribeLocalEvent<RealignmentComponent, BeforeHarmfulActionEvent>(OnBladeHarmfulAction);
-        SubscribeLocalEvent<RealignmentComponent, StatusEffectEndedEvent>(OnStatusEnded);
+        SubscribeLocalEvent<RealignmentComponent, TimedStatusEffectEndedEvent>(OnStatusEnded);
         SubscribeLocalEvent<RealignmentComponent, ComponentRemove>(OnComponentRemove);
     }
 
@@ -47,12 +46,12 @@ public abstract partial class SharedHereticAbilitySystem
     private void OnComponentRemove(Entity<RealignmentComponent> ent, ref ComponentRemove args) =>
         _stam.ToggleStaminaDrain(ent, 0, false, true, ent.Comp.StaminaRegenKey);
 
-    private void OnStatusEnded(Entity<RealignmentComponent> ent, ref StatusEffectEndedEvent args)
+    private void OnStatusEnded(Entity<RealignmentComponent> ent, ref TimedStatusEffectEndedEvent args)
     {
-        if (args.Key != "Pacified")
+        if (args.Effect != TimedStatusEffects.Pacified)
             return;
 
-        if (!Status.TryRemoveStatusEffect(ent, "Realignment"))
+        if (!_statusNew.TryRemoveStatusEffect(ent, TimedStatusEffects.Realignment))
             RemCompDeferred(ent.Owner, ent.Comp);
     }
 
@@ -72,14 +71,6 @@ public abstract partial class SharedHereticAbilitySystem
     private void OnBladeSlipAttempt(EntityUid uid, Component component, SlipAttemptEvent args)
     {
         args.NoSlip = true;
-    }
-
-    private void OnBeforeBladeStatusEffect(EntityUid uid, Component component, ref BeforeOldStatusEffectAddedEvent args)
-    {
-        if (args.EffectKey is not ("KnockedDown" or "Stun"))
-            return;
-
-        args.Cancelled = true;
     }
 
     private void OnBeforeBladeStaminaDamage(EntityUid uid, Component component, ref BeforeStaminaDamageEvent args)

@@ -47,10 +47,9 @@
       - CosmicCultMonument
       - Abductor
   - type: GhostHearing
-  - type: StatusEffects
+  - type: StatusEffectReceiver
     allowed:
-    - Stun
-    - Corporeal
+    - GraveShiftStatusEffectCorporeal
   - type: Damageable
     damageContainer: ManifestedSpirit
     damageModifierSet: ManifestedSpirit
@@ -82,15 +81,13 @@
     - reagents: [TableSalt]
       methods: [Touch, Ingestion, Injection]
       effects:
-      - !type:GenericStatusEffect
-        key: Corporeal
-        component: Corporeal
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectCorporeal
         time: 15
         type: Add
         probability: 1
-      - !type:GenericStatusEffect
-        key: Stunned
-        component: Stunned
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectStun
         time: 3
         type: Add
         probability: 1
@@ -220,4 +217,3 @@
     volume: -15
     sound:
       path: /Audio/_Goobstation/Wraith/Ambience/Void_Hisses.ogg
-

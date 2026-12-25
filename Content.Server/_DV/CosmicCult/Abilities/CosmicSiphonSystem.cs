@@ -18,7 +18,8 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
+using Content.Shared.StatusEffectNew;
 using Robust.Server.Player;
 using Robust.Shared.Random;
 using Content.Shared.Damage.Systems;
@@ -115,7 +116,7 @@ public sealed class CosmicSiphonSystem : EntitySystem
         Dirty(uid, uid.Comp);
         if (_cosmicCult.EntityIsCultist(target))
         {
-            _statusEffects.TryAddStatusEffect<CosmicEntropyDebuffComponent>(target, "EntropicDegen", TimeSpan.FromSeconds(_random.Next(21) + 40), true); //40-60 seconds, 4-6 cold damage per siphon
+            _statusEffects.TryUpdateStatusEffectDuration(target, TimedStatusEffects.EntropicDegen, TimeSpan.FromSeconds(_random.Next(21) + 40)); //40-60 seconds, 4-6 cold damage per siphon
             _popup.PopupEntity(Loc.GetString("cosmicability-siphon-cultist-success", ("target", Identity.Entity(target, EntityManager))), uid, uid);
         }
         else

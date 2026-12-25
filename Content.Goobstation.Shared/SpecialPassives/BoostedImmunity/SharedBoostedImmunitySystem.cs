@@ -1,5 +1,6 @@
 using Content.Goobstation.Common.Atmos;
 using Content.Goobstation.Common.Medical;
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Shared.FixedPoint;
 using Content.Goobstation.Shared.SpecialPassives.BoostedImmunity.Components;
 using Content.Shared._Shitmed.Damage;
@@ -15,7 +16,6 @@ using Content.Shared.Drunk;
 using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
-using Content.Shared.StatusEffect;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using System.Linq;
@@ -31,12 +31,11 @@ public abstract partial class SharedBoostedImmunitySystem : EntitySystem
     [Dependency] private DamageableSystem _dmg = default!;
     [Dependency] private BloodstreamSystem _bloodSys = default!;
     [Dependency] private SharedDrunkSystem _drunkSys = default!;
-    [Dependency] private StatusEffectsSystem _status = default!;
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect
 
     private EntityQuery<DamageableComponent> _damageableQuery;
     private EntityQuery<MobStateComponent> _mobStateQuery;
-    private EntityQuery<StatusEffectsComponent> _statusQuery;
+    private EntityQuery<StatusEffectReceiverComponent> _receiverQuery;
 
     public override void Initialize()
     {
@@ -44,7 +43,7 @@ public abstract partial class SharedBoostedImmunitySystem : EntitySystem
 
         _damageableQuery = GetEntityQuery<DamageableComponent>();
         _mobStateQuery = GetEntityQuery<MobStateComponent>();
-        _statusQuery = GetEntityQuery<StatusEffectsComponent>();
+        _receiverQuery = GetEntityQuery<StatusEffectReceiverComponent>();
 
         SubscribeLocalEvent<BoostedImmunityComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<BoostedImmunityComponent, ComponentRemove>(OnRemoved);
@@ -110,13 +109,13 @@ public abstract partial class SharedBoostedImmunitySystem : EntitySystem
             || !TryValidMobstateCheck(ent))
             return;
 
-        if (_statusQuery.TryComp(ent, out var status))
+        if (_receiverQuery.HasComp(ent)) // GraveShift - new status effects
         {
             if (ent.Comp.ApplySober)
-                SoberEntity(ent, status);
+                SoberEntity(ent);
 
             if (ent.Comp.RemovePacifism)
-                RemovePacifism(ent, status);
+                RemovePacifism(ent);
         }
 
         if (ent.Comp.CleanseChemicals)
@@ -173,22 +172,17 @@ public abstract partial class SharedBoostedImmunitySystem : EntitySystem
         _blindSys.AdjustEyeDamage(ent.Owner, -ent.Comp.EyeDamageHeal);
 
         _statusNew.TryRemoveStatusEffect(ent, BlindnessSystem.BlindingStatusEffect);
-
-        if (!_statusQuery.TryComp(ent, out var status))
-            return;
-
-        _status.TryRemoveStatusEffect(ent, "BlurryVision", status);
+        _statusNew.TryRemoveStatusEffect(ent, TimedStatusEffects.BlurryVision); // GraveShift
     }
 
-    private void SoberEntity(Entity<BoostedImmunityComponent> ent, StatusEffectsComponent status)
+    private void SoberEntity(Entity<BoostedImmunityComponent> ent)
     {
         _drunkSys.TryRemoveDrunkenness(ent);
-        _status.TryRemoveStatusEffect(ent, "SeeingRainbows", status);
     }
 
-    private void RemovePacifism(Entity<BoostedImmunityComponent> ent, StatusEffectsComponent status)
+    private void RemovePacifism(Entity<BoostedImmunityComponent> ent)
     {
-        _status.TryRemoveStatusEffect(ent, "Pacified", status);
+        _statusNew.TryRemoveStatusEffect(ent, TimedStatusEffects.Pacified); // GraveShift
         RemComp<PacifiedComponent>(ent); // might not be tied to a status effect
     }
 

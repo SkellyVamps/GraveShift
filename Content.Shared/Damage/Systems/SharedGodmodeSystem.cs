@@ -10,7 +10,6 @@ using Content.Shared.Nutrition;
 using Content.Shared.Rejuvenate;
 using Content.Shared.Slippery;
 using Content.Shared.Body.Systems; // Shitmed Change
-using Content.Shared.StatusEffect;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.StatusEffectNew.Components;
 
@@ -49,14 +48,6 @@ public abstract partial class SharedGodmodeSystem : EntitySystem
     {
         if (ProtoMan.Index(args.Effect).HasComp<RejuvenateRemovedStatusEffectComponent>(Factory))
             args.Cancelled = true;
-    }
-
-    [SubscribeLocalEvent]
-    [Obsolete("BeforeOldStatusEffectAddedEvent is obsolete.")]
-    private void OnBeforeOldStatusEffect(Entity<GodmodeComponent> ent, ref BeforeOldStatusEffectAddedEvent args)
-    {
-        // Old status effect system doesn't distinguish between good and bad status effects
-        args.Cancelled = true;
     }
 
     private void OnBeforeStaminaDamage(EntityUid uid, GodmodeComponent component, ref BeforeStaminaDamageEvent args)

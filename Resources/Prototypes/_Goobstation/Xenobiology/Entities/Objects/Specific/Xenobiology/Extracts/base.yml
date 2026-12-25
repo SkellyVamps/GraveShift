@@ -33,9 +33,8 @@
   - type: SlimeExtract
   - type: Reactive
     scaleOverride: 1
-  - type: StatusEffects # used for jittering and stuff
-    allowed:
-    - Jitter
+  - type: StatusEffectReceiver # used for jittering and stuff
+    allowed: []
   - type: GuideHelp
     guides:
     - Xenobiology

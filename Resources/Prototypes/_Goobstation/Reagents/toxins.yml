@@ -46,9 +46,8 @@
         effectProto: TriclorSlowdownEffect
         type: Add
         time: 6
-      - !type:GenericStatusEffect
-        key: Stutter
-        component: StutteringAccent
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectStutter
       - !type:Jitter
 
 - type: reagent
@@ -154,9 +153,8 @@
         - !type:MetabolizerTypeCondition # Goobstation - Yowie
           type: [ Yowie ]
           inverted: true
-      - !type:GenericStatusEffect
-        key: Stutter
-        component: StutteringAccent
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectStutter
       - !type:Jitter
 
 - type: reagent
@@ -213,9 +211,8 @@
       - !type:MovementSpeedModifier
         walkSpeedModifier: 0.7
         sprintSpeedModifier: 0.7
-      - !type:GenericStatusEffect
-        key: Stutter
-        component: StutteringAccent
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectStutter
       - !type:Jitter
       - !type:ModifyParalysis
         probability: 0.5
@@ -323,9 +320,8 @@
         - !type:MetabolizerTypeCondition # Goobstation - Yowie
           type: [ Yowie ]
           inverted: true
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
-        component: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectSeeingRainbows
         type: Add
         time: 20
       - !type:ModifyParalysis
@@ -414,9 +410,8 @@
           reagent: Caffeine
           min: 10
           max: 60
-      - !type:GenericStatusEffect
-        key: Stutter
-        component: StutteringAccent
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectStutter
         conditions:
         - !type:ReagentCondition
           reagent: Caffeine

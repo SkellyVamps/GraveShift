@@ -28,7 +28,7 @@ using Robust.Server.GameObjects;
 using Robust.Server.GameStates;
 using Content.Shared.Stunnable;
 using Robust.Shared.Map;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.Throwing;
 using Content.Server.Station.Systems;
 using Content.Shared.Localizations;
@@ -92,7 +92,6 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
     [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
     [Dependency] private readonly IComponentFactory _compFactory = default!;
     [Dependency] private readonly ProtectiveBladeSystem _pblade = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffect = default!;
     [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!;
     [Dependency] private readonly BloodstreamSystem _blood = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
@@ -471,7 +470,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
         var damageableQuery = GetEntityQuery<DamageableComponent>();
         var temperatureQuery = GetEntityQuery<TemperatureComponent>();
         var staminaQuery = GetEntityQuery<StaminaComponent>();
-        var statusQuery = GetEntityQuery<StatusEffectsComponent>();
+        var statusQuery = GetEntityQuery<StatusEffectReceiverComponent>();
         var resiratorQuery = GetEntityQuery<RespiratorComponent>();
         var hereticQuery = GetEntityQuery<HereticComponent>();
         var ghoulQuery = GetEntityQuery<GhoulComponent>();
@@ -547,18 +546,12 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
                     visual: false);
             }
 
-            if (statusQuery.TryComp(uid, out var status))
+            if (statusQuery.HasComp(uid))
             {
-                var reduction = leech.StunReduction * multiplier;
-                _statusEffect.TryRemoveTime(uid, "Stun", reduction, status);
-                _statusEffect.TryRemoveTime(uid, "KnockedDown", reduction, status);
-
-                _statusEffect.TryRemoveStatusEffect(uid, "Pacified", status);
+                _statusNew.TryRemoveStatusEffect(uid, TimedStatusEffects.Pacified);
                 _statusNew.TryRemoveStatusEffect(uid, SleepingSystem.StatusEffectForcedSleeping);
-                _statusEffect.TryRemoveStatusEffect(uid, "SlowedDown", status);
-                _statusEffect.TryRemoveStatusEffect(uid, "BlurryVision", status);
+                _statusNew.TryRemoveStatusEffect(uid, TimedStatusEffects.BlurryVision);
                 _statusNew.TryRemoveStatusEffect(uid, BlindnessSystem.BlindingStatusEffect);
-                _statusEffect.TryRemoveStatusEffect(uid, "SeeingRainbows", status);
             }
         }
     }

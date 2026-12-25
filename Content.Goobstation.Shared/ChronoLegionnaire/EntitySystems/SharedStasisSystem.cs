@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Goobstation.Shared.ChronoLegionnaire.Components;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
@@ -16,7 +17,6 @@ using Content.Shared.Movement.Events;
 using Content.Shared.Pulling.Events;
 using Content.Shared.Speech;
 using Content.Shared.Standing;
-using Content.Shared.StatusEffect;
 using Content.Shared.Storage.Components;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
@@ -29,7 +29,7 @@ public abstract partial class SharedStasisSystem : EntitySystem
     [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
     [Dependency] private SharedTransformSystem _transformSystem = default!;
 
     public override void Initialize()
@@ -138,7 +138,7 @@ public abstract partial class SharedStasisSystem : EntitySystem
 
     #endregion
 
-    public bool TryStasis(Entity<StatusEffectsComponent?> target, bool refresh, TimeSpan? time = null)
+    public bool TryStasis(Entity<StatusEffectReceiverComponent?> target, bool refresh, TimeSpan? time = null)
     {
         var statusTime = time;
         var comp = target.Comp;
@@ -153,7 +153,12 @@ public abstract partial class SharedStasisSystem : EntitySystem
         if (HasComp<StasisImmunityComponent>(target))
             return false;
 
-        if (!_statusEffects.TryAddStatusEffect<InsideStasisComponent>(target, "Stasis", statusTime.Value, refresh))
+        // GraveShift - new status effects
+        var applied = refresh
+            ? _statusEffects.TryUpdateStatusEffectDuration(target, TimedStatusEffects.Stasis, statusTime.Value)
+            : _statusEffects.TryAddStatusEffectDuration(target, TimedStatusEffects.Stasis, statusTime.Value);
+
+        if (!applied)
             return false;
 
         var ev = new StasisEvent();
@@ -217,6 +222,6 @@ public abstract partial class SharedStasisSystem : EntitySystem
     /// </summary>
     public void OnContainRemoved(Entity<StasisContainerComponent> container, ref ContainerIsRemovingAttemptEvent args)
     {
-        _statusEffects.TryRemoveStatusEffect(args.EntityUid, "Stasis");
+        _statusEffects.TryRemoveStatusEffect(args.EntityUid, TimedStatusEffects.Stasis); // GraveShift
     }
 }

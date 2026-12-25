@@ -28,9 +28,9 @@
   - type: MovedByPressure
   - type: Physics
     bodyType: KinematicController # Same for all inheritors
-  - type: StatusEffects
+  - type: StatusEffectReceiver # GraveShift
     allowed:
-    - Electrocution
+    - GraveShiftStatusEffectElectrocution
   - type: Repairable
     damageValue: -15 # 8 seconds to repair from dead
     doAfterDelay: 1

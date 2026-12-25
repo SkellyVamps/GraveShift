@@ -7,7 +7,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Item;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Speech.EntitySystems;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio;
@@ -54,7 +54,7 @@ public sealed class InfusedItemSystem : EntitySystem
         if (_heretic.IsHereticOrGhoul(target))
             return;
 
-        if (HasComp<StatusEffectsComponent>(target))
+        if (HasComp<StatusEffectReceiverComponent>(target))
         {
             _audio.PlayPvs(new SoundPathSpecifier("/Audio/Items/welder.ogg"), target);
             _stun.TryUpdateParalyzeDuration(target, TimeSpan.FromSeconds(5f));
@@ -79,7 +79,7 @@ public sealed class InfusedItemSystem : EntitySystem
             if (target == args.User)
                 continue;
 
-            if (!HasComp<StatusEffectsComponent>(target) && !HasComp<MobStateComponent>(target))
+            if (!HasComp<StatusEffectReceiverComponent>(target) && !HasComp<MobStateComponent>(target))
                 continue;
 
             if (!_grasp.TryApplyGraspEffectAndMark(args.User, heretic, target, null, out _))

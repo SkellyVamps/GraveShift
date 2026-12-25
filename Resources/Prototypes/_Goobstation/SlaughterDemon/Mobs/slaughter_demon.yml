@@ -20,16 +20,11 @@
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: SlaughterDemon
-  - type: StatusEffects # Overwriting basesimplemob to remove flash
+  - type: StatusEffectReceiver # Overwriting basesimplemob to remove flash
     allowed:
-    - SlowedDown
-    - Stutter
-    - Electrocution
-    - ForcedSleep
-    - Pacified
-    - RadiationProtection
-    - Drowsiness
-    - Adrenaline
+    - GraveShiftStatusEffectStutter
+    - GraveShiftStatusEffectElectrocution
+    - GraveShiftStatusEffectPacified
   - type: MobMover
   - type: InputMover
   - type: Input

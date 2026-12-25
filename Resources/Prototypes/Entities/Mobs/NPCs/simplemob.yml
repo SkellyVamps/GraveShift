@@ -18,12 +18,10 @@
   - type: MovementSpeedModifier
     baseWalkSpeed : 4
     baseSprintSpeed : 4
-  - type: StatusEffects
+  - type: StatusEffectReceiver # GraveShift
     allowed:
-    - Electrocution
-    - Pacified
-    - Flashed
-    - Adrenaline
+    - GraveShiftStatusEffectElectrocution
+    - GraveShiftStatusEffectPacified
   - type: Buckle
   - type: StandingState
   - type: Tag
@@ -85,12 +83,10 @@
         prototype: SimpleMobBaseHunger
       Thirst:
         prototype: SimpleMobBaseThirst
-  - type: StatusEffects
+  - type: StatusEffectReceiver # GraveShift
     allowed:
-    - Electrocution
-    - Pacified
-    - Flashed
-    - Adrenaline
+    - GraveShiftStatusEffectElectrocution
+    - GraveShiftStatusEffectPacified
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:

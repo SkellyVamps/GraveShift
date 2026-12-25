@@ -1,8 +1,8 @@
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift - new status effects
 using Content.Shared.Actions;
 using Content.Shared.EntityEffects;
 using Content.Shared.Examine;
 using Content.Shared.Inventory;
-using Content.Shared.StatusEffect;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
@@ -18,7 +18,7 @@ public sealed partial class ScreechSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedEntityEffectsSystem _effects = default!;
 
-    [Dependency] private EntityQuery<StatusEffectsComponent> _statusEffectsQuery = default!;
+    [Dependency] private EntityQuery<StatusEffectReceiverComponent> _receiverQuery = default!;
 
     private readonly HashSet<EntityUid> _entSet = [];
 
@@ -80,7 +80,7 @@ public sealed partial class ScreechSystem : EntitySystem
         {
             // Is the entity affected by the screech via status effects? (It would be a good idea to check for ears instead but IDK how to do that in a way that's performant :P)
             // The entity that screeched is also immune to the screech
-            if (!_statusEffectsQuery.HasComponent(entity) || entity == source)
+            if (!_receiverQuery.HasComponent(entity) || entity == source)
                 continue;
 
             EntityHeardIt(entity, source, effects);

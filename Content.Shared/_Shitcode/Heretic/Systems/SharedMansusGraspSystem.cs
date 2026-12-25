@@ -25,7 +25,7 @@ using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Robust.Shared.Audio;
@@ -83,7 +83,7 @@ public abstract class SharedMansusGraspSystem : EntitySystem
                 return true;
         }
 
-        if (hereticComp.PathStage >= 4 && HasComp<StatusEffectsComponent>(target))
+        if (hereticComp.PathStage >= 4 && HasComp<StatusEffectReceiverComponent>(target))
         {
             var markComp = EnsureComp<HereticCombatMarkComponent>(target);
             markComp.DisappearTime = markComp.MaxDisappearTime;

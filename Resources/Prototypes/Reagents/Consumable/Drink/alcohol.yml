@@ -1049,9 +1049,8 @@
   metabolisms: # Goobstation - start
     Drink:
       effects:
-      - !type:GenericStatusEffect
-        key: DemonsBlood
-        component: DemonsBlood # Goobstation - start
+      - !type:ModifyStatusEffect # GraveShift
+        effectProto: GraveShiftStatusEffectDemonsBlood # Goobstation - start
 
 - type: reagent
   id: DevilsKiss
@@ -1071,9 +1070,8 @@
   metabolisms: # Goobstation - start
     Drink:
       effects:
-      - !type:GenericStatusEffect
-        key: DemonsKiss
-        component: DemonsKiss # Goobstation - end
+      - !type:ModifyStatusEffect # GraveShift
+        effectProto: GraveShiftStatusEffectDemonsKiss # Goobstation - end
 
 - type: reagent
   id: DoctorsDelight

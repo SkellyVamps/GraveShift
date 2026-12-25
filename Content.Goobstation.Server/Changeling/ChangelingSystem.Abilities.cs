@@ -38,7 +38,6 @@ using Content.Shared.Popups;
 using Content.Shared.Rejuvenate;
 using Content.Shared.Stealth.Components;
 using Content.Shared.Store.Components;
-using Content.Shared.StatusEffect;
 using Content.Shared.Traits.Assorted;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -56,7 +55,6 @@ public sealed partial class ChangelingSystem
 {
     #region Dependencies
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect
-    [Dependency] private StatusEffectsSystem _statusEffects = default!;
     [Dependency] private WeldableSystem _weldable = default!; //for biodegrade unweld
     #endregion
 

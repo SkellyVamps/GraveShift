@@ -19,10 +19,9 @@
   - type: Climbing
   - type: NameIdentifier
     group: GenericNumber
-  - type: StatusEffects
+  - type: StatusEffectReceiver # GraveShift
     allowed:
-    - Electrocution
-    - Adrenaline
+    - GraveShiftStatusEffectElectrocution
   - type: StandingState
   - type: Tag
     tags:

@@ -36,7 +36,7 @@ using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.Roles;
 using Content.Shared.Standing;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Ranged.Systems;
@@ -58,7 +58,6 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
     [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] protected readonly SharedDoAfterSystem DoAfter = default!;
     [Dependency] protected readonly EntityLookupSystem Lookup = default!;
-    [Dependency] protected readonly StatusEffectsSystem Status = default!;
     [Dependency] protected readonly SharedVoidCurseSystem Voidcurse = default!;
     [Dependency] protected readonly SharedHereticSystem Heretic = default!;
 
@@ -141,7 +140,7 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
                 HasComp<GhoulComponent>(look))
                 continue;
 
-            if (!HasComp<StatusEffectsComponent>(look))
+            if (!HasComp<StatusEffectReceiverComponent>(look))
                 continue;
 
             if (checkNullRod)

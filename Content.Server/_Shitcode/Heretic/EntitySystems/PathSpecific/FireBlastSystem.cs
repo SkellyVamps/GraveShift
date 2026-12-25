@@ -14,7 +14,7 @@ using Content.Shared.Damage;
 using Content.Shared.Heretic;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Physics;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 using Robust.Shared.Physics;
@@ -63,7 +63,7 @@ public sealed class FireBlastSystem : SharedFireBlastSystem
         var flammableQuery = GetEntityQuery<FlammableComponent>();
         var mobStateQuery = GetEntityQuery<MobStateComponent>();
         var dmgQuery = GetEntityQuery<DamageableComponent>();
-        var statusQuery = GetEntityQuery<StatusEffectsComponent>();
+        var statusQuery = GetEntityQuery<StatusEffectReceiverComponent>();
 
         // Prioritize alive targets on fire, closest to origin
         var result = _lookup.GetEntitiesInRange(origin, origin.Comp.BonusRange, flags: LookupFlags.Dynamic)
@@ -78,7 +78,7 @@ public sealed class FireBlastSystem : SharedFireBlastSystem
         {
             _flammable.AdjustFireStacks((uid, flam), origin.Comp.BonusFireStacks, true, origin.Comp.FireProtectionPenetration);
 
-            if (statusQuery.TryComp(uid, out var status))
+            if (statusQuery.HasComp(uid))
                 _stun.KnockdownOrStun(uid, origin.Comp.BonusKnockdownTime, true);
 
             if (!dmgQuery.TryComp(uid, out var dmg))

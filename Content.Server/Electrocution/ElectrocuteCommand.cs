@@ -2,9 +2,9 @@
 
 using Content.Server.Administration;
 using Content.Shared.Administration;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift - new status effects
+using Content.Shared.StatusEffectNew;
 using Robust.Shared.Console;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server.Electrocution;
 
@@ -15,8 +15,6 @@ public sealed partial class ElectrocuteCommand : LocalizedEntityCommands
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
     public override string Command => "electrocute";
-
-    private static readonly ProtoId<StatusEffectPrototype> ElectrocutionStatusEffect = "Electrocution";
 
     public override void Execute(IConsoleShell shell, string argStr, string[] args)
     {
@@ -34,7 +32,7 @@ public sealed partial class ElectrocuteCommand : LocalizedEntityCommands
             return;
         }
 
-        if (!_statusEffects.CanApplyEffect(uid.Value, ElectrocutionStatusEffect))
+        if (!_statusEffects.CanAddStatusEffect(uid.Value, TimedStatusEffects.Electrocution))
         {
             shell.WriteError(Loc.GetString("cmd-electrocute-entity-cannot-be-electrocuted"));
             return;

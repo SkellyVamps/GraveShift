@@ -14,7 +14,7 @@ using Content.Shared.Ghost;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.Stunnable;
 using Content.Shared.Traits.Assorted;
 using Content.Shared.Whitelist;
@@ -36,7 +36,6 @@ public abstract class SharedWizardTrapsSystem : EntitySystem
     [Dependency] private   readonly SparksSystem _spark = default!;
     [Dependency] private   readonly SharedElectrocutionSystem _electrocution = default!;
     [Dependency] private   readonly SharedStunSystem _stun = default!;
-    [Dependency] private   readonly StatusEffectsSystem _status = default!;
     [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect
     [Dependency] private   readonly DamageableSystem _damageable = default!;
     [Dependency] private   readonly SharedAudioSystem _audio = default!;
@@ -70,16 +69,12 @@ public abstract class SharedWizardTrapsSystem : EntitySystem
     {
         var (_, comp) = ent;
 
-        if (!TryComp(args.Victim, out StatusEffectsComponent? status))
+        if (!HasComp<StatusEffectReceiverComponent>(args.Victim))
             return;
 
         _statusNew.TryUpdateStatusEffectDuration(args.Victim, BlindnessSystem.BlindingStatusEffect, comp.BlindDuration);
 
-        _status.TryAddStatusEffect<BlurryVisionComponent>(args.Victim,
-            "BlurryVision",
-            comp.BlurDuration,
-            true,
-            status);
+        _statusNew.TryUpdateStatusEffectDuration(args.Victim, TimedStatusEffects.BlurryVision, comp.BlurDuration);
     }
 
     private void OnChillTriggered(Entity<ChillTrapComponent> ent, ref TrapTriggeredEvent args)
