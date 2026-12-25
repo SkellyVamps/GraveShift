@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Goobstation.Shared._GraveShift.NanoChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Content.Shared.Radio;
 using Robust.Client.Graphics;
@@ -296,7 +297,8 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
 
         if ((segment.Flags & VoiceLogFlags.Radio) != 0)
         {
-            return segment.Channel.Length > 0 && _prototype.TryIndex((ProtoId<RadioChannelPrototype>) segment.Channel, out var channel)
+            var radio = NanoChatCallLog.Split(segment.Channel).Channel; // GraveShift
+            return radio.Length > 0 && _prototype.TryIndex((ProtoId<RadioChannelPrototype>) radio, out var channel)
                 ? channel.Color
                 : RadioFallback;
         }
@@ -307,12 +309,18 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
     private string SegmentLabel(VoiceLogSegment segment)
     {
         var name = segment.Name.Length > 0 ? segment.Name : Loc.GetString("voice-logs-lobby");
+        // GraveShift start - who the speaker was in a call with
+        var (radio, partner) = NanoChatCallLog.Split(segment.Channel);
+        if (partner != null)
+            name = Loc.GetString("nanochat-call-voice-log", ("name", name), ("partner", partner));
+        // GraveShift end
+
         if ((segment.Flags & VoiceLogFlags.Blocked) != 0)
             return Loc.GetString("voice-logs-blocked", ("name", name));
 
         if ((segment.Flags & VoiceLogFlags.Radio) != 0 &&
-            segment.Channel.Length > 0 &&
-            _prototype.TryIndex((ProtoId<RadioChannelPrototype>) segment.Channel, out var channel))
+            radio.Length > 0 && // GraveShift
+            _prototype.TryIndex((ProtoId<RadioChannelPrototype>) radio, out var channel)) // GraveShift
         {
             return $"{name} · {channel.LocalizedName}";
         }

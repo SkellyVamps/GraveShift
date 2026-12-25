@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Goobstation.Shared._GraveShift.NanoChat; // GraveShift
 using Content.Server.Administration.Logs;
 using Content.Server.CartridgeLoader;
 using Content.Server.Power.Components;
@@ -131,6 +132,14 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
             case NanoChatUiMessageType.ToggleListNumber:
                 HandleToggleListNumber(card);
                 break;
+            // GraveShift start
+            case NanoChatUiMessageType.Call:
+            case NanoChatUiMessageType.AcceptCall:
+            case NanoChatUiMessageType.HangUp:
+                var button = new NanoChatCallButtonEvent(GetEntity(args.LoaderUid), msg.Actor, msg.Type, msg.RecipientNumber, msg.Content, msg.RecipientJob);
+                RaiseLocalEvent(ref button);
+                break;
+            // GraveShift end
         }
 
         UpdateUI(ent, GetEntity(args.LoaderUid));
@@ -259,7 +268,7 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
     private void HandleToggleListNumber(Entity<NanoChatCardComponent> card)
     {
         _nanoChat.SetListNumber((card, card.Comp), !_nanoChat.GetListNumber((card, card.Comp)));
-        UpdateUIForAllCards();
+        // GraveShift - the others are told by the contact list system, all at once and only if they have it open
     }
 
     /// <summary>
@@ -503,20 +512,6 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
     }
 
     /// <summary>
-    ///     Updates the UI for all PDAs containing a NanoChat cartridge.
-    /// </summary>
-    private void UpdateUIForAllCards()
-    {
-        // Find any PDA containing this card and update its UI
-        var query = EntityQueryEnumerator<NanoChatCartridgeComponent, CartridgeComponent>();
-        while (query.MoveNext(out var uid, out var comp, out var cartridge))
-        {
-            if (cartridge.LoaderUid is { } loader)
-                UpdateUI((uid, comp), loader);
-        }
-    }
-
-    /// <summary>
     ///     Gets the <see cref="NanoChatRecipient" /> for a given NanoChat number.
     /// </summary>
     private NanoChatRecipient? GetCardInfo(uint number)
@@ -533,7 +528,10 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
             var name = "Unknown";
             if (TryComp<IdCardComponent>(uid, out var idCard))
             {
-                jobTitle = idCard.LocalizedJobTitle;
+                // GraveShift - no antagonist titles
+                var filter = new NanoChatFilterTitleEvent(uid, idCard.LocalizedJobTitle);
+                RaiseLocalEvent(ref filter);
+                jobTitle = filter.Title;
                 name = idCard.FullName ?? name;
             }
 
@@ -561,27 +559,13 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
 
     private void UpdateUI(Entity<NanoChatCartridgeComponent> ent, EntityUid loader)
     {
-        List<NanoChatRecipient>? contacts;
+        // GraveShift start - who is listed, and the call, come from the contact list system
         if (_station.GetOwningStation(loader) is { } station)
-        {
             ent.Comp.Station = station;
 
-            contacts = [];
-
-            var query = AllEntityQuery<NanoChatCardComponent, IdCardComponent>();
-            while (query.MoveNext(out var entityId, out var nanoChatCard, out var idCardComponent))
-            {
-                if (nanoChatCard.ListNumber && nanoChatCard.Number is uint nanoChatNumber && idCardComponent.FullName is string fullName && _station.GetOwningStation(entityId) == station)
-                {
-                    contacts.Add(new NanoChatRecipient(nanoChatNumber, fullName));
-                }
-            }
-            contacts.Sort((contactA, contactB) => string.CompareOrdinal(contactA.Name, contactB.Name));
-        }
-        else
-        {
-            contacts = null;
-        }
+        var extra = new NanoChatBuildUiEvent(ent, loader, ent.Comp.Card);
+        RaiseLocalEvent(ref extra);
+        // GraveShift end
 
         var recipients = new Dictionary<uint, NanoChatRecipient>();
         var messages = new Dictionary<uint, List<NanoChatMessage>>();
@@ -604,12 +588,13 @@ public sealed partial class NanoChatCartridgeSystem : EntitySystem
 
         var state = new NanoChatUiState(recipients,
             messages,
-            contacts,
+            extra.Contacts, // GraveShift
             currentChat,
             ownNumber,
             maxRecipients,
             notificationsMuted,
-            listNumber);
+            listNumber,
+            extra.Call); // GraveShift
         _cartridge.UpdateCartridgeUiState(loader, state);
     }
 }

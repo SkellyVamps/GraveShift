@@ -1875,3 +1875,19 @@ Judgement calls made while building. Say so if any should be different.
 Tests that changed what they expect: `MeritExamTest` and `MeritClientTest` asserted that an exam is hidden until it can
 be taken; they now assert that all are listed and only the right ones can be started. The test for a player who cannot
 be given a job uses the age rule, since no job has a playtime rule any more.
+
+## NanoChat contact list and calls (2026-12-24)
+
+Not yet play-tested in a running game. Design and all judgement calls: `Docs/Designs/nanochat-calls.md`.
+
+Owner's decisions:
+
+- NanoChat lists everyone by itself, with only name and job title. Antagonist titles are never shown. The button to hide
+  yourself stays, and so does the private text chat.
+- A call button works while the common radio channel works.
+- Like a phone: only you hear the other person, people beside you still hear your own voice.
+- Without a microphone, or with voice chat off, the call still connects and what is typed in normal chat reaches the
+  other person as call text.
+
+Told to the owner and open to change: dead people stay listed, custom titles show as typed, agent cards are listed like
+crew, ringing stops after 30 seconds, and speech on the radio key stays out of the call.

@@ -968,7 +968,7 @@
       enum.ChameleonUiKey.Key:
         type: ChameleonBoundUserInterface
   - type: NanoChatCard # DeltaV
-    listNumber: false
+    listNumber: true # GraveShift - everyone is listed at the start
 
 - type: entity
   parent: AgentIDCard
@@ -980,6 +980,8 @@
     - Maintenance
     - SyndicateAgent
     - NuclearOperative
+  - type: NanoChatCard # GraveShift
+    listNumber: false
 
 - type: entity
   parent: IDCardStandard
@@ -1054,6 +1056,8 @@
     interfaces:
       enum.AgentIDCardUiKey.Key:
         type: AgentIDCardBoundUserInterface
+  - type: NanoChatCard # GraveShift - it is a disguise, see NanoChatDirectorySystem
+    listNumber: true
 
 - type: entity # Used for reinforcements, means that someone isn't immediately outed because they forget to change their ID on spawning
   parent: SyndicateIDCardAdaptive
@@ -1150,6 +1154,8 @@
   - type: Access
     tags:
     - Xenoborg
+  - type: NanoChatCard # GraveShift - not crew, so not listed at the start
+    listNumber: false
 
 - type: entity
   parent: IDCardStandard
@@ -1286,7 +1292,7 @@
     jobIcon: JobIconCluwne
   - type: Unremoveable
   - type: NanoChatCard # DeltaV
-    listNumber: false
+    listNumber: true # GraveShift - everyone is listed at the start
 
 - type: entity
   parent: EngineeringIDCard
@@ -1445,3 +1451,5 @@
   - type: Access
     tags:
     - Maintenance
+  - type: NanoChatCard # GraveShift - not crew, so not listed at the start
+    listNumber: false

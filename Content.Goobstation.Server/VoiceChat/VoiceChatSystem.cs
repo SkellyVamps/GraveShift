@@ -1,6 +1,8 @@
 using System.Numerics;
 using Content.Goobstation.Common.CCVar;
+using Content.Goobstation.Server._GraveShift.NanoChat; // GraveShift
 using Content.Goobstation.Server._GraveShift.VoiceChat.Acoustics; // GraveShift
+using Content.Goobstation.Shared._GraveShift.NanoChat; // GraveShift
 using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.Components;
 using Content.Goobstation.Shared.Loudspeaker.Components;
@@ -73,7 +75,14 @@ public sealed partial class VoiceChatSystem : EntitySystem
     [Dependency] private VoiceRadioSystem _radioVoice = default!;
     [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private VoiceLogSystem _voiceLog = default!;
+    [Dependency] private NanoChatCallSystem _calls = default!; // GraveShift
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
+
+    /// <summary>
+    /// GraveShift - a voice fades towards the end of its range. The other person in a call hears the speaker in person
+    /// only within this share of the range, and through the call beyond it.
+    /// </summary>
+    private const float CallInPersonShare = 0.5f;
 
     private static readonly TimeSpan TransmissionGap = TimeSpan.FromMilliseconds(500);
     private static readonly TimeSpan PermissionRecheck = TimeSpan.FromSeconds(2);
@@ -321,7 +330,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
             selfFlags |= VoiceSelfFlags.Whisper;
 
         SendSelf(session, speaker, levels, selfFlags);
-        _voiceLog.Record(session, frame, ToLogFlags(selfFlags), Name(uid), route.RadioChannel ?? string.Empty);
+        _voiceLog.Record(session, frame, ToLogFlags(selfFlags), Name(uid), NanoChatCallLog.Join(route.RadioChannel ?? string.Empty, route.CallPartner)); // GraveShift
 
         foreach (var transmission in route.Radio)
         {
@@ -650,6 +659,15 @@ public sealed partial class VoiceChatSystem : EntitySystem
             CollectRadio(speakerUid, route, speaker);
         }
 
+        // GraveShift - the other person in a NanoChat call. What is said with the radio key held is for the radio only,
+        // like a typed radio message. A channel that is always on does not silence the call.
+        EntityUid? callPartner = null;
+        if (!ghostSpeaker && !speaker.PushToTalkRadio && _calls.TryGetPartner(speakerUid, out var partner))
+        {
+            callPartner = partner;
+            route.CallPartner = Name(partner);
+        }
+
         // GraveShift - in person only within the mode's distance and never past the talking range, so that someone on
         // the speaker's channel who is further off gets the radio copy instead of losing it to a distant shout
         var nearRange = MathF.Min(directRange, _range);
@@ -683,21 +701,27 @@ public sealed partial class VoiceChatSystem : EntitySystem
             var plain = ghostSpeaker || session == speakerSession || _ghostQuery.HasComp(listener);
             var ear = new Ear(listener, primary, secondary, plain);
             var broadcast = _broadcastRecipients.Contains(session);
+            var called = callPartner == listener;
+            var inPersonRange = called ? MathF.Min(nearRange, directRange * CallInPersonShare) : nearRange;
             VoiceAcoustic? acoustic;
 
             if (direct is { } emitter &&
-                HearsInPerson(emitter, directOrigin, directRange, nearRange, ClearPressure, ear, out var global, out acoustic) &&
-                (!broadcast || IsClean(acoustic)))
+                HearsInPerson(emitter, directOrigin, directRange, inPersonRange, ClearPressure, ear, out var global, out acoustic) &&
+                (!broadcast && !called || IsClean(acoustic)))
             {
                 route.Add(GetNetEntity(emitter), directRoute, global, directRange, session.Channel, fallbackPosition, acoustic);
             }
-            else if (TryHearRelay(_relays, ear, out var relay, out global, out acoustic) && (!broadcast || IsClean(acoustic)))
+            else if (!called && TryHearRelay(_relays, ear, out var relay, out global, out acoustic) && (!broadcast || IsClean(acoustic)))
             {
                 route.Add(GetNetEntity(relay.Emitter), relay.Route, global, relay.Range, session.Channel, acoustic: acoustic);
             }
             else if (broadcast)
             {
                 route.Add(broadcastSource, VoiceRoute.Broadcast, true, 0f, session.Channel);
+            }
+            else if (called)
+            {
+                route.Add(NetEntity.Invalid, VoiceRoute.Call, true, 0f, session.Channel);
             }
             // Radio comes before the rest of a shout, so nobody gets both and no channel member gets neither
             else if (AssignRadio(session, ear, route))
@@ -1283,6 +1307,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         public readonly List<Entity<TelephoneComponent>> Telephones = new();
         public readonly List<RadioTransmission> Radio = new();
         public string? RadioChannel;
+        public string? CallPartner; // GraveShift
         public bool Broadcasting;
 
         // GraveShift - position is the same for every listener of a source, so it does not split groups

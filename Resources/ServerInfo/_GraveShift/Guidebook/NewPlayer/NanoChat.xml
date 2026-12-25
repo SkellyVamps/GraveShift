@@ -1,0 +1,36 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<Document>
+# NanoChat
+
+NanoChat is a program on your PDA. Use it to write to one person or to call them.
+
+## Contacts
+The magnifying glass switches between your chats and the contact list. The list shows everyone on or near the station who
+carries a PDA with their ID card in it: name and job title, as written on the card. You can search it.
+
+You are listed too. The button with the three lines hides you, and shows you again. People who know your number can
+still reach you: the "+" button starts a chat with a number.
+
+## Calls
+Press Call beside a name or in an open chat. The other PDA rings for 30 seconds. The other person answers in
+NanoChat or by clicking the icon at the side of the screen, and can decline in NanoChat.
+
+- Speak normally. The other person hears you, and also reads what you say or whisper in local chat, marked \[Call\]. You
+  need no microphone.
+- People near you hear you as usual. They do not hear the other side.
+- What you type to a radio channel, or say while you hold the radio talk key, does not go into the call. If your voice
+  is always on a radio channel, both hear you.
+- Keep the PDA on you, in a hand, a pocket, a bag or on your belt.
+- To hang up, use NanoChat or click the icon.
+
+You can be in one call at a time.
+
+## When it does not work
+Calls and messages need the station's telecommunications. If their servers lose power, or something jams the signal,
+calls end and no new ones start. A call also ends when one of you passes out, takes the ID card out of the PDA, loses
+the PDA or goes too far from the station.
+
+The bell button mutes NanoChat. Calls then make no sound, but the icon still appears.
+</Document>

@@ -243,7 +243,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         return stream.Route switch
         {
             VoiceRoute.Radio or VoiceRoute.RadioSpeaker => TryGetRadioChannel(stream.Speaker, out var channel) ? channel.Color : RadioColor,
-            VoiceRoute.Telephone => TelephoneColor,
+            VoiceRoute.Telephone or VoiceRoute.Call => TelephoneColor, // GraveShift - call
             VoiceRoute.Holopad => HolopadColor,
             VoiceRoute.Camera => CameraColor,
             VoiceRoute.Broadcast => BroadcastColor,
@@ -265,6 +265,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
                 ? channel.LocalizedName
                 : Loc.GetString("voice-route-radio"),
             VoiceRoute.Telephone => Loc.GetString("voice-route-telephone"),
+            VoiceRoute.Call => Loc.GetString("voice-route-call"), // GraveShift
             VoiceRoute.Holopad => Loc.GetString("voice-route-holopad"),
             VoiceRoute.Camera => Loc.GetString("voice-route-camera"),
             VoiceRoute.Broadcast => Loc.GetString("voice-route-broadcast"),

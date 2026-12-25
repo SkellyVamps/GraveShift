@@ -15,6 +15,7 @@
   text: "/ServerInfo/Guidebook/NewPlayer/Controls/Controls.xml"
   children:
   - Radio
+  - GraveShiftNanoChat # GraveShift
   - Writing
 
 - type: guideEntry
