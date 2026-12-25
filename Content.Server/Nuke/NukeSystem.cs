@@ -57,7 +57,7 @@ public sealed partial class NukeSystem : EntitySystem // Goob
     ///     Used to calculate when the nuke song should start playing for maximum kino with the nuke sfx
     /// </summary>
     private float _nukeSongLength;
-    private ResolvedSoundSpecifier _selectedNukeSong = String.Empty;
+    private ResolvedSoundSpecifier _selectedNukeSong = new ResolvedPathSpecifier(string.Empty);
 
     /// <summary>
     ///     Time to leave between the nuke song and the nuke alarm playing.
@@ -532,13 +532,13 @@ public sealed partial class NukeSystem : EntitySystem // Goob
             {
                 if (nukeopsComp.LocalePrefix == "honkops-") // This is a silly way of doing it, but why make another bool when you can just hardcode this?
                 {
-                    _selectedNukeSong = _audio.GetSound(component.HonkopsArmMusic);
+                    _selectedNukeSong = _audio.ResolveSound(component.HonkopsArmMusic);
                     break;
                 }
 
                 if (nukeopsComp.LocalePrefix == "loneop-")
                 {
-                    _selectedNukeSong = _audio.GetSound(component.LoneopArmMusic);
+                    _selectedNukeSong = _audio.ResolveSound(component.LoneopArmMusic);
                     break;
                 }
             }

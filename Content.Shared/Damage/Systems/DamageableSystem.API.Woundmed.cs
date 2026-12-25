@@ -59,7 +59,7 @@ public sealed partial class DamageableSystem
         foreach (var (type, severity) in damageSpecifier.DamageDict)
         {
             if (!ProtoMan.TryIndex<EntityPrototype>(type, out var woundPrototype)
-                || !woundPrototype.TryGetComponent<WoundComponent>(out _, _factory)
+                || !woundPrototype.TryComp<WoundComponent>(out _, _factory)
                 || severity <= 0)
                 continue;
 

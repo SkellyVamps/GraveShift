@@ -399,7 +399,7 @@ public sealed partial class PolymorphSystem : EntitySystem
 
                 var type = registration.Type;
 
-                if (!EntityManager.TryGetComponent(uid, type, out var component))
+                if (!TryComp(uid, type, out var component))
                     continue;
 
                 var newComp = _compFact.GetComponent(type);
@@ -417,7 +417,7 @@ public sealed partial class PolymorphSystem : EntitySystem
 
                 object? temp = (Component) newComp;
                 _serialization.CopyTo(component, ref temp, notNullableOverride: true);
-                EntityManager.AddComponent(child, (Component) temp!, true);
+                AddComp(child, (Component) temp!, true);
             }
         }
 
@@ -680,7 +680,7 @@ public sealed partial class PolymorphSystem : EntitySystem
         if (old == @new)
             return null;
 
-        if (!EntityManager.TryGetComponent(old, compType, out var comp))
+        if (!TryComp(old, compType, out var comp))
             return null;
 
         if (transfer)
@@ -688,7 +688,7 @@ public sealed partial class PolymorphSystem : EntitySystem
             var newComp = (Component) _compFact.GetComponent(compType);
             var temp = (object) newComp;
             _serialization.CopyTo(comp, ref temp, notNullableOverride: true);
-            EntityManager.AddComponent(@new, (Component) temp!, true);
+            AddComp(@new, (Component) temp!, true);
             return temp as IComponent;
         }
 

@@ -48,6 +48,8 @@ public sealed partial class ZombieBlobSystem : SharedZombieBlobSystem
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private IPlayerManager _player = default!;
 
+    private static readonly ProtoId<NpcFactionPrototype> BlobFaction = "Blob";
+    private static readonly ProtoId<TagPrototype> BlobMobTag = "BlobMob";
     private const int ClimbingCollisionGroup = (int) (CollisionGroup.BlobImpassable);
 
     private readonly GasMixture _normalAtmos;
@@ -120,13 +122,13 @@ public sealed partial class ZombieBlobSystem : SharedZombieBlobSystem
             oldFactions.Add(factionId);
             _faction.RemoveFaction(uid, factionId);
         }
-        _faction.AddFaction(uid, "Blob");
+        _faction.AddFaction(uid, BlobFaction);
         component.OldFactions = oldFactions;
 
         // var accent = EnsureComp<ReplacementAccentComponent>(uid); // Languages - No need for accents.
         // accent.Accent = "genericAggressive";
 
-        _tagSystem.AddTag(uid, "BlobMob");
+        _tagSystem.AddTag(uid, BlobMobTag);
 
         EnsureComp<PressureImmunityComponent>(uid);
 
@@ -193,7 +195,7 @@ public sealed partial class ZombieBlobSystem : SharedZombieBlobSystem
             temperatureDamageComponent.ColdDamageThreshold = component.OldColdDamageThreshold.Value;
         }
 
-        _tagSystem.RemoveTag(uid, "BlobMob");
+        _tagSystem.RemoveTag(uid, BlobMobTag);
 
         /*
         var mindComp = EnsureComp<MindContainerComponent>(uid);
@@ -210,7 +212,7 @@ public sealed partial class ZombieBlobSystem : SharedZombieBlobSystem
         {
             _faction.AddFaction(uid, factionId);
         }
-        _faction.RemoveFaction(uid, "Blob");
+        _faction.RemoveFaction(uid, BlobFaction);
 
         if (TryComp<FixturesComponent>(uid, out var fixtures))
         {

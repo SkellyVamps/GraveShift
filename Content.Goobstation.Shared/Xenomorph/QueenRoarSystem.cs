@@ -46,7 +46,7 @@ public sealed partial class QueenRoarSystem : EntitySystem
         if (args.Handled)
             return;
 
-        _popup.PopupPredicted(
+        _popup.PopupEntity(
             Loc.GetString("queen-roar-start"),
             Loc.GetString("queen-roar-start-others"),
             ent.Owner,
@@ -89,7 +89,7 @@ public sealed partial class QueenRoarSystem : EntitySystem
             _stun.KnockdownOrStun(mob, ent.Comp.RoarStunTime);
         }
 
-        _popup.PopupPredicted(Loc.GetString("queen-roar-complete"), ent.Owner, args.User, PopupType.MediumCaution);
+        _popup.PopupEntity(Loc.GetString("queen-roar-complete"), ent.Owner, PopupType.MediumCaution);
 
         args.Handled = true;
     }

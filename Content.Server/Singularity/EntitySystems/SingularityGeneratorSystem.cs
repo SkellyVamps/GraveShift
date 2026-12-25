@@ -58,7 +58,7 @@ public sealed partial class SingularityGeneratorSystem : SharedSingularityGenera
 
         // Other particle entities from the same wave could trigger additional teslas to spawn, so we must block the generator
         comp.Inert = true;
-        Spawn(comp.SpawnPrototype, Transform(uid).Coordinates);
+        SpawnAttachedTo(comp.SpawnPrototype, Transform(uid).Coordinates);
 
         // Goobstation - since it's reusable also trigger failsafe to avoid unintentional tesla spam
         comp.NextFailsafe = _timing.CurTime + comp.FailsafeCooldown;

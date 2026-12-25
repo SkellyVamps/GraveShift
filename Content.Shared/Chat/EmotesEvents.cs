@@ -13,8 +13,14 @@ namespace Content.Shared.Chat;
 /// </summary>
 [ByRefEvent]
 public sealed class BeforeEmoteEvent(EntityUid source, EmotePrototype emote)
-    : CancellableEntityEventArgs, IInventoryRelayEvent
+    : EntityEventArgs, ICancellableEvent, IInventoryRelayEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public readonly EntityUid Source = source;
     public readonly EmotePrototype Emote = emote;
 

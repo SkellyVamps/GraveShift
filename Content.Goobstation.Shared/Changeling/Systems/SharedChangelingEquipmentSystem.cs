@@ -37,12 +37,12 @@ public sealed partial class ChangelingEquipmentSystem : EntitySystem
 
     private void OnUnequipped(Entity<ChangelingEquipmentComponent> ent, ref GotUnequippedEvent args)
     {
-        PredictedQueueDel(ent.Owner);
+        QueueDel(ent.Owner);
     }
 
     private void OnDropped(Entity<ChangelingEquipmentComponent> ent, ref DroppedEvent args)
     {
-        PredictedQueueDel(ent.Owner);
+        QueueDel(ent.Owner);
     }
 
     private void OnRemoveAttempt(Entity<ChangelingEquipmentComponent> ent, ref ContainerGettingRemovedAttemptEvent args)

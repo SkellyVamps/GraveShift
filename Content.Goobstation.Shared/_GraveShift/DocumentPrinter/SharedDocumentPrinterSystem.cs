@@ -96,7 +96,7 @@ public abstract partial class SharedDocumentPrinterSystem : EntitySystem
 
         if (notBlank)
         {
-            _popup.PopupClient(Loc.GetString("graveshift-document-printer-popup-not-blank"), ent, args.User);
+            _popup.PopupEntity(Loc.GetString("graveshift-document-printer-popup-not-blank"), ent, args.User);
             args.Handled = true;
             return;
         }
@@ -113,7 +113,7 @@ public abstract partial class SharedDocumentPrinterSystem : EntitySystem
             var units = Math.Min(stack.Count, free / perUnit);
             if (units <= 0)
             {
-                _popup.PopupClient(Loc.GetString("graveshift-document-printer-popup-full"), ent, args.User);
+                _popup.PopupEntity(Loc.GetString("graveshift-document-printer-popup-full"), ent, args.User);
                 args.Handled = true;
                 return;
             }
@@ -127,7 +127,7 @@ public abstract partial class SharedDocumentPrinterSystem : EntitySystem
         {
             if (free < 1)
             {
-                _popup.PopupClient(Loc.GetString("graveshift-document-printer-popup-full"), ent, args.User);
+                _popup.PopupEntity(Loc.GetString("graveshift-document-printer-popup-full"), ent, args.User);
                 args.Handled = true;
                 return;
             }
@@ -140,7 +140,7 @@ public abstract partial class SharedDocumentPrinterSystem : EntitySystem
         Dirty(ent);
 
         _audio.PlayPredicted(ent.Comp.InsertSound, ent, args.User);
-        _popup.PopupClient(Loc.GetString("graveshift-document-printer-popup-inserted", ("count", added)), ent, args.User);
+        _popup.PopupEntity(Loc.GetString("graveshift-document-printer-popup-inserted", ("count", added)), ent, args.User);
         UpdateAppearance(ent);
         UpdateUI(ent);
         args.Handled = true;
@@ -198,7 +198,7 @@ public abstract partial class SharedDocumentPrinterSystem : EntitySystem
             }
             else
             {
-                _popup.PopupClient(Loc.GetString("graveshift-document-printer-popup-no-id"), ent, user);
+                _popup.PopupEntity(Loc.GetString("graveshift-document-printer-popup-no-id"), ent, user);
             }
         }
 
@@ -215,7 +215,7 @@ public abstract partial class SharedDocumentPrinterSystem : EntitySystem
     private bool Deny(Entity<DocumentPrinterComponent> ent, EntityUid user, LocId message)
     {
         _audio.PlayPredicted(ent.Comp.DenySound, ent, user);
-        _popup.PopupClient(Loc.GetString(message), ent, user);
+        _popup.PopupEntity(Loc.GetString(message), ent, user);
         return false;
     }
 

@@ -41,7 +41,7 @@ public abstract partial class SharedBatterySystem
         if (!Resolve(ent, ref ent.Comp))
             return 0;
 
-        var oldValue = GetCharge(ent);
+        var oldValue = GetBatteryCharge(ent);
         var newValue = Math.Clamp(oldValue + amount, 0, ent.Comp.MaxCharge);
         var delta = newValue - oldValue;
 
@@ -86,7 +86,7 @@ public abstract partial class SharedBatterySystem
     [PublicAPI]
     public bool TryUseCharge(Entity<BatteryComponent?> ent, float amount)
     {
-        if (!float.IsFinite(amount) || amount < 0f || !Resolve(ent, ref ent.Comp, false) || amount > GetCharge(ent))
+        if (!float.IsFinite(amount) || amount < 0f || !Resolve(ent, ref ent.Comp, false) || amount > GetBatteryCharge(ent))
             return false;
 
         UseCharge(ent, amount);
@@ -102,7 +102,7 @@ public abstract partial class SharedBatterySystem
         if (!Resolve(ent, ref ent.Comp))
             return;
 
-        var oldValue = GetCharge(ent);
+        var oldValue = GetBatteryCharge(ent);
         var newValue = Math.Clamp(value, 0, ent.Comp.MaxCharge);
         var delta = newValue - oldValue;
 
@@ -134,9 +134,9 @@ public abstract partial class SharedBatterySystem
         if (value == ent.Comp.MaxCharge)
             return;
 
-        var oldCharge = GetCharge(ent);
+        var oldCharge = GetBatteryCharge(ent);
         ent.Comp.MaxCharge = Math.Max(value, 0);
-        ent.Comp.LastCharge = GetCharge(ent); // This clamps it using the new max.
+        ent.Comp.LastCharge = GetBatteryCharge(ent); // This clamps it using the new max.
         var curTime = _timing.CurTime;
         ent.Comp.LastUpdate = curTime;
         Dirty(ent);
@@ -161,7 +161,7 @@ public abstract partial class SharedBatterySystem
 
         var newState = BatteryState.Neither;
 
-        var charge = GetCharge(ent);
+        var charge = GetBatteryCharge(ent);
 
         if (charge >= ent.Comp.MaxCharge)
             newState = BatteryState.Full;
@@ -198,6 +198,15 @@ public abstract partial class SharedBatterySystem
     [Obsolete($"Use Tuple version that raises {nameof(GetChargeEvent)} instead.")]
     public float GetCharge(Entity<BatteryComponent?> ent)
     {
+        return GetBatteryCharge(ent);
+    }
+
+    /// <summary>
+    /// Gets the current charge of this battery alone, without raising <see cref="GetChargeEvent"/>.
+    /// The event handler for that event uses this as well.
+    /// </summary>
+    private float GetBatteryCharge(Entity<BatteryComponent?> ent)
+    {
         if (!Resolve(ent, ref ent.Comp, false))
             return 0f;
 
@@ -220,7 +229,7 @@ public abstract partial class SharedBatterySystem
         if (ent.Comp.MaxCharge <= 0f)
             return 0f;
 
-        return GetCharge(ent) / ent.Comp.MaxCharge;
+        return GetBatteryCharge(ent) / ent.Comp.MaxCharge;
     }
 
     /// <summary>
@@ -235,7 +244,7 @@ public abstract partial class SharedBatterySystem
         if (!Resolve(ent, ref ent.Comp))
             return 0;
 
-        return (int)(GetCharge(ent) / cost);
+        return (int)(GetBatteryCharge(ent) / cost);
     }
 
     /// <summary>
@@ -264,7 +273,7 @@ public abstract partial class SharedBatterySystem
         if (!Resolve(ent, ref ent.Comp, false))
             return 0f;
 
-        ent.Comp.LastCharge = GetCharge(ent); // Prevent the new rate from modifying the current charge.
+        ent.Comp.LastCharge = GetBatteryCharge(ent); // Prevent the new rate from modifying the current charge.
         var curTime = _timing.CurTime;
         ent.Comp.LastUpdate = curTime;
 
@@ -322,6 +331,6 @@ public abstract partial class SharedBatterySystem
         if (!Resolve(ent, ref ent.Comp))
             return false;
 
-        return GetCharge(ent) >= ent.Comp.MaxCharge;
+        return GetBatteryCharge(ent) >= ent.Comp.MaxCharge;
     }
 }

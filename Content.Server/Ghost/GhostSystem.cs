@@ -53,7 +53,6 @@ using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.Damage;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._EinsteinEngines.Silicon.Components;
-using Content.Shared.Warps;
 using Robust.Shared.Utility;
 
 namespace Content.Server.Ghost
@@ -736,8 +735,11 @@ namespace Content.Server.Ghost
         }
     }
 
-    public sealed class GhostAttemptHandleEvent(MindComponent mind, bool canReturnGlobal) : HandledEntityEventArgs
+    public sealed class GhostAttemptHandleEvent(MindComponent mind, bool canReturnGlobal) : EntityEventArgs, IHandleableEvent
     {
+        /// <inheritdoc/>
+        public bool Handled { get; set; }
+
         public MindComponent Mind { get; } = mind;
         public bool CanReturnGlobal { get; set; } = canReturnGlobal; // Goob - allow set
         public bool Result { get; set; }

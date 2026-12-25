@@ -60,8 +60,14 @@ namespace Content.Shared.Weapons.Melee.Events
     }
 
     // Goobstation start
-    public sealed class BeforeHarmfulActionEvent(EntityUid user, HarmfulActionType type) : CancellableEntityEventArgs
+    public sealed class BeforeHarmfulActionEvent(EntityUid user, HarmfulActionType type) : EntityEventArgs, ICancellableEvent
     {
+        /// <inheritdoc/>
+        public bool Cancelled { get; set; }
+
+        /// <inheritdoc/>
+        public void Cancel() => Cancelled = true;
+
         public EntityUid User { get; } = user;
 
         public HarmfulActionType Type { get; } = type;

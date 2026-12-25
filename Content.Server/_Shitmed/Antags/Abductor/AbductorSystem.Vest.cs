@@ -24,7 +24,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
     private void OnEquipped(Entity<AbductorVestComponent> ent, ref GotEquippedEvent args)
     {
-        if (args.EquipTarget != null && !HasComp<StealthComponent>(args.EquipTarget) && ent.Comp.CurrentState != AbductorArmorModeType.Combat)
+        if (!HasComp<StealthComponent>(args.EquipTarget) && ent.Comp.CurrentState != AbductorArmorModeType.Combat)
         {
             AddComp<StealthComponent>(args.EquipTarget); // GraveShift - movement based by default since official's stealth refactor (no StealthOnMove)
         }
@@ -32,7 +32,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
     private void OnUnequipped(Entity<AbductorVestComponent> ent, ref GotUnequippedEvent args)
     {
-        if (args.EquipTarget != null && HasComp<StealthComponent>(args.EquipTarget))
+        if (HasComp<StealthComponent>(args.EquipTarget))
         {
             RemComp<StealthComponent>(args.EquipTarget);
         }

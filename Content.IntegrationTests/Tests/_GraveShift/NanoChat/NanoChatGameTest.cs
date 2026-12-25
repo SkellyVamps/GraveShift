@@ -66,7 +66,7 @@ public abstract class NanoChatGameTest : VoiceGameTest
                 }
             }
 
-            _station = SEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            _station = SEntMan.Spawn(null, MapCoordinates.Nullspace);
             SEntMan.AddComponent<StationDataComponent>(_station);
             _stations.AddGridToStation(_station, grid.Owner);
 
@@ -99,7 +99,7 @@ public abstract class NanoChatGameTest : VoiceGameTest
 
     private EntityUid SpawnBodyless(string prototype, float x, float y = 0f)
     {
-        return SEntMan.SpawnEntity(prototype, new MapCoordinates(x, y, Map));
+        return SEntMan.Spawn(prototype, new MapCoordinates(x, y, Map));
     }
 
     protected async Task SetTelecoms(bool powered)

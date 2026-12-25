@@ -170,7 +170,7 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
 
             if (tier is { GhostCosmetics: true } or { GhostParticles: true })
             {
-                _cosmeticsPreviewGhost = _entityManager.SpawnEntity("GhostCosmeticsPreviewDummy", MapCoordinates.Nullspace);
+                _cosmeticsPreviewGhost = _entityManager.Spawn("GhostCosmeticsPreviewDummy", MapCoordinates.Nullspace);
                 if (_entityManager.TryGetComponent(_cosmeticsPreviewGhost.Value, out GhostColorComponent? previewColor))
                     previewColor.Color = _linkAccount.GhostColor;
 

@@ -463,7 +463,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
     public void Request(ICommonSession player, uint identifier)
     {
         if (player.AttachedEntity is not { Valid: true } attached ||
-            !EntityManager.TryGetComponent<GhostComponent>(attached, out var ghost) || !ghost.CanTakeGhostRoles) // Goobstation
+            !TryComp<GhostComponent>(attached, out var ghost) || !ghost.CanTakeGhostRoles) // Goobstation
             return;
 
         if (!_ghostRoles.TryGetValue(identifier, out var roleEnt))
@@ -642,7 +642,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
 
         foreach (var (id, (uid, role)) in _ghostRoles)
         {
-            if (!TryComp<MetaDataComponent>(uid, out var meta) || meta.EntityPaused) // Goobstation - deleted ghost roles
+            if (!TryComp(uid, out MetaDataComponent? meta) || meta.EntityPaused) // Goobstation - deleted ghost roles
                 continue;
 
 
@@ -789,7 +789,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
         if (!_transform.TryGetMapOrGridCoordinates(uid, out var spawnCoordinates))
             return;
 
-        var mob = Spawn(component.Prototype, spawnCoordinates.Value);
+        var mob = SpawnAttachedTo(component.Prototype, spawnCoordinates.Value);
 
         var spawnedEvent = new GhostRoleSpawnerUsedEvent(uid, mob);
         RaiseLocalEvent(mob, ref spawnedEvent, true); // Goob Edit: Broadcast

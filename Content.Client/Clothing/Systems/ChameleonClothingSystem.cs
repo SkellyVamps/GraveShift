@@ -12,6 +12,8 @@ namespace Content.Client.Clothing.Systems;
 // All valid items for chameleon are calculated on client startup and stored in dictionary.
 public sealed partial class ChameleonClothingSystem : SharedChameleonClothingSystem
 {
+    [Dependency] private SpriteSystem _sprite = default!;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -38,11 +40,9 @@ public sealed partial class ChameleonClothingSystem : SharedChameleonClothingSys
         if (TryComp(uid, out SpriteComponent? sprite)
             && proto.TryComp(out SpriteComponent? otherSprite, Factory))
         {
-            // TODO no system method to replace this with.
-            // otherSprite.Owner is Invalid here because the component is being taken from a prototype.
-            // This is very fragile because if resolves ever start checking if an entity is invalid this will throw
-            // even though this ends up calling the system, its better to leave this warning here until theres a proper method
-            sprite.CopyFrom(otherSprite);
+            // otherSprite has no owner (Invalid) because the component is being taken from a prototype.
+            // This is fragile: if resolves ever start checking whether an entity is invalid this will throw.
+            _sprite.CopySprite((EntityUid.Invalid, otherSprite), (uid, sprite));
         }
 
         // Edgecase for PDAs to include visuals when UI is open

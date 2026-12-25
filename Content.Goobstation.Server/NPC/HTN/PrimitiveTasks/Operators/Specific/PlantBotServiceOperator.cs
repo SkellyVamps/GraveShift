@@ -8,12 +8,9 @@ using Content.Server.NPC;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.HTN.PrimitiveTasks;
 using Content.Shared.Chat;
-using Content.Shared.Damage;
-using Content.Shared.Damage.Systems;
 using Content.Shared.Emag.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
-using Content.Shared.Tag;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 
@@ -30,8 +27,6 @@ public sealed partial class PlantbotServiceOperator : HTNOperator
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private PlantTraySystem _plantTraySystem = default!; // Goob - was the old server PlantHolderSystem
     [Dependency] private PlantHolderSystem _plantHolderSystem = default!;
-    private DamageableSystem _damageableSystem = default!;
-    private TagSystem _tagSystem = default!;
 
     public const float RequiredWaterLevelToService = 80f;
     public const float RequiredWeedsAmountToWeed = 1f;

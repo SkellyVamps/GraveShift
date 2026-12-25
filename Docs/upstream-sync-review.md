@@ -1835,6 +1835,19 @@ the job's own speed and the skill, never both.
   an IPC is never an antagonist target (Goob), so the event ended itself. The test now makes sure there is a target;
   checked by forcing the IPC case.
 
+### Warnings clean-up (2026-12-25)
+
+- Warnings in our own projects went from 2,261 to about 200. No warning was hidden and no test was weakened.
+- Left: about 160 from the old status effect system (next step), and 38 that need a redesign or a data change: solutions
+  looked up by name (9), old storage fill data (8), `Component.Owner` (4), font prototypes (4), async do-afters (3),
+  station records selection (3), missing base calls (4) and never-filled fields (2) that are probably real bugs, a custom
+  body serializer (1). Engine warnings are left to official.
+- UI clean-up code moved from `Dispose` to entering and leaving the UI tree. Two faults found in review were fixed:
+  icons in old chat lines, and preview characters left behind by the escape menu's character window.
+- Checks: 6,587 tests of the main suite, 282 merit tests, then after joining the newer work 156 random events and 503
+  tests around the overlap; YAML linter clean. The windows were checked by reading, not in a running client.
+- Bugs that were there before are listed in `Docs/older-bugs-found.md`.
+
 
 ## Merit-based jobs (2026-12-24)
 

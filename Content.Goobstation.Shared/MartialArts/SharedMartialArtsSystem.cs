@@ -412,7 +412,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     {
         if (ent.Comp.MartialArtsForm != MartialArtsForms.SleepingCarp)
             return;
-        _popupSystem.PopupClient(Loc.GetString("gun-disabled"), ent, ent);
+        _popupSystem.PopupEntity(Loc.GetString("gun-disabled"), ent, ent);
         args.Cancel();
     }
 

@@ -259,7 +259,7 @@ public sealed class ProtectiveBladeSystem : EntitySystem
 
     public void AddProtectiveBlade(EntityUid ent, bool playSound = true)
     {
-        var pblade = Spawn(BladePrototype, Transform(ent).Coordinates);
+        var pblade = SpawnAttachedTo(BladePrototype, Transform(ent).Coordinates);
         _follow.StartFollowingEntity(pblade, ent);
         if (playSound)
             _audio.PlayPvs(BladeAppearSound, ent);
@@ -330,7 +330,7 @@ public sealed class ProtectiveBladeSystem : EntitySystem
         var pos = _xform.GetWorldPosition(origin);
         var direction = target - pos;
 
-        var proj = Spawn(BladeProjecilePrototype, Transform(origin).Coordinates);
+        var proj = SpawnAttachedTo(BladeProjecilePrototype, Transform(origin).Coordinates);
         _gun.ShootProjectile(proj, direction, Vector2.Zero, origin, origin);
         if (targetEntity != EntityUid.Invalid)
             _gun.SetTarget(proj, targetEntity, out _);

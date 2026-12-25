@@ -146,8 +146,11 @@ public sealed partial class AlertPrototype : IPrototype, IInheritingPrototype
 }
 
 [ImplicitDataDefinitionForInheritors]
-public abstract partial class BaseAlertEvent : HandledEntityEventArgs
+public abstract partial class BaseAlertEvent : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     public EntityUid User;
 
     public ProtoId<AlertPrototype> AlertId;

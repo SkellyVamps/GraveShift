@@ -55,7 +55,7 @@ public abstract partial class SharedPinpointerSystem : EntitySystem
         if (component.UpdateTargetName)
             component.TargetName = Identity.Name(target, EntityManager);
 
-        _popup.PopupPredicted(Loc.GetString("pinpointer-link-success"), uid, args.User);
+        _popup.PopupEntity(Loc.GetString("pinpointer-link-success"), uid);
         // Goob edit end
     }
 

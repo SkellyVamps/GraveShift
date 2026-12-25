@@ -45,7 +45,7 @@ public sealed class CosmicTransmuteSystem : EntitySystem
         var possibleTargets = GatherEntities(uid);
         var target = _random.Pick(possibleTargets);
         if (!TryComp<CosmicTransmutableComponent>(target, out var comp)) return;
-        Spawn(comp.TransmutesTo, tgtpos);
+        SpawnAttachedTo(comp.TransmutesTo, tgtpos);
         QueueDel(target);
     }
 

@@ -13,9 +13,9 @@ namespace Content.Server.Power.NodeGroups
 {
     public interface IApcNet : IBasePowerNet
     {
-        void AddPowerProvider(ApcPowerProviderComponent provider);
+        void AddPowerProvider(Entity<ApcPowerProviderComponent> provider);
 
-        void RemovePowerProvider(ApcPowerProviderComponent provider);
+        void RemovePowerProvider(Entity<ApcPowerProviderComponent> provider);
 
         void QueueNetworkReconnect();
     }
@@ -24,20 +24,20 @@ namespace Content.Server.Power.NodeGroups
     [UsedImplicitly]
     public sealed partial class ApcNet : BasePowerNet<IApcNet>, IApcNet
     {
-        [ViewVariables] public readonly List<ApcPowerProviderComponent> Providers = new();
+        [ViewVariables] public readonly List<Entity<ApcPowerProviderComponent>> Providers = new();
 
         /// <summary>
         /// Batteries of the APCs on this net. APCs discharge into the net through their power provider,
         /// so these are cached when that provider joins or leaves.
         /// </summary>
-        [ViewVariables] public readonly List<PowerNetworkBatteryComponent> Apcs = new();
+        [ViewVariables] public readonly List<Entity<PowerNetworkBatteryComponent>> Apcs = new();
 
         //Debug property
-        [ViewVariables] private int TotalReceivers => Providers.Sum(provider => provider.LinkedReceivers.Count);
+        [ViewVariables] private int TotalReceivers => Providers.Sum(provider => provider.Comp.LinkedReceivers.Count);
 
         [ViewVariables]
         private IEnumerable<ApcPowerReceiverComponent> AllReceivers =>
-            Providers.SelectMany(provider => provider.LinkedReceivers);
+            Providers.SelectMany(provider => provider.Comp.LinkedReceivers);
 
         public override void Initialize(Node sourceNode, IEntityManager entMan)
         {
@@ -52,20 +52,20 @@ namespace Content.Server.Power.NodeGroups
             PowerNetSystem?.DestroyApcNet(this);
         }
 
-        public void AddPowerProvider(ApcPowerProviderComponent provider)
+        public void AddPowerProvider(Entity<ApcPowerProviderComponent> provider)
         {
             Providers.Add(provider);
 
             if (TryGetApcBattery(provider.Owner, out var netBattery))
             {
                 netBattery.NetworkBattery.LinkedNetworkDischarging = default;
-                Apcs.Add(netBattery);
+                Apcs.Add((provider.Owner, netBattery));
             }
 
             QueueNetworkReconnect();
         }
 
-        public void RemovePowerProvider(ApcPowerProviderComponent provider)
+        public void RemovePowerProvider(Entity<ApcPowerProviderComponent> provider)
         {
             Providers.Remove(provider);
 
@@ -80,7 +80,7 @@ namespace Content.Server.Power.NodeGroups
                 if (Apcs[i].Owner != owner)
                     continue;
 
-                Apcs[i].NetworkBattery.LinkedNetworkDischarging = default;
+                Apcs[i].Comp.NetworkBattery.LinkedNetworkDischarging = default;
                 Apcs.RemoveAt(i);
             }
 
@@ -98,9 +98,9 @@ namespace Content.Server.Power.NodeGroups
             PowerNetSystem?.QueueReconnectApcNet(this);
         }
 
-        protected override void SetNetConnectorNet(IBaseNetConnectorComponent<IApcNet> netConnectorComponent)
+        protected override void SetNetConnectorNet(EntityUid uid, IBaseNetConnectorComponent<IApcNet> netConnectorComponent)
         {
-            netConnectorComponent.Net = this;
+            netConnectorComponent.SetNet(uid, this);
         }
 
         public override string? GetDebugData()

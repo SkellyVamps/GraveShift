@@ -190,7 +190,7 @@ public sealed class NanoChatContactListTest : NanoChatGameTest
         bool Listed(string id)
         {
             var prototype = _prototypes.Index<EntityPrototype>(id);
-            Assert.That(prototype.TryGetComponent<NanoChatCardComponent>(out var card, _factory), Is.True, id);
+            Assert.That(prototype.TryComp<NanoChatCardComponent>(out var card, _factory), Is.True, id);
             return card!.ListNumber;
         }
     }

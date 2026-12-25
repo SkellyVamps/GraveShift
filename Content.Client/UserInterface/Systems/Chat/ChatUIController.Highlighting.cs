@@ -71,7 +71,7 @@ public sealed partial class ChatUIController : IOnSystemChanged<CharacterInfoSys
         var audioParams = AudioParams.Default.WithVolume(volumeDb);
 
         // Play the sound using the audio system
-        _ent.System<AudioSystem>().PlayGlobal(HighlightSoundPath, Filter.Local(), false, audioParams);
+        _ent.System<AudioSystem>().PlayGlobal(new ResolvedPathSpecifier(HighlightSoundPath), Filter.Local(), false, audioParams);
     }
     // Goobstation End
     #endregion

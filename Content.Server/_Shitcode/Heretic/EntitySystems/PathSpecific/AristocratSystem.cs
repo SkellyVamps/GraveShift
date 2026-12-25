@@ -29,7 +29,6 @@ using System.Linq;
 using System.Numerics;
 using Content.Shared._Goobstation.Wizard.Projectiles;
 using Content.Shared._Shitcode.Heretic.Components;
-using Content.Shared.Atmos.Components;
 using Content.Shared.Doors.Components;
 using Content.Shared.Effects;
 using Content.Shared.Heretic;
@@ -54,7 +53,6 @@ public sealed class AristocratSystem : EntitySystem
     [Dependency] private readonly TileSystem _tile = default!;
     [Dependency] private readonly IRobustRandom _rand = default!;
     [Dependency] private readonly IPrototypeManager _prot = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
     [Dependency] private readonly AtmosphereSystem _atmos = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
@@ -77,6 +75,8 @@ public sealed class AristocratSystem : EntitySystem
     private static readonly EntProtoId IceTilePrototype = "IceCrust";
     private static readonly ProtoId<ContentTileDefinition> SnowTilePrototype = "FloorAstroSnow";
     private static readonly EntProtoId IceWallPrototype = "WallRockSnow";
+    private static readonly ProtoId<WeatherPrototype> SnowfallMagicWeather = "SnowfallMagic";
+    private static readonly ProtoId<TagPrototype> WindowTag = "Window";
 
     private const float ConduitDelay = 2f;
 
@@ -219,7 +219,7 @@ public sealed class AristocratSystem : EntitySystem
 
         // the fog (snow) is coming
         var xform = Transform(ent);
-        _weather.SetWeather(xform.MapID, _prot.Index<WeatherPrototype>("SnowfallMagic"), null);
+        _weather.SetWeather(xform.MapID, _prot.Index(SnowfallMagicWeather), null);
     }
 
     private void EndWaltz(Entity<AristocratComponent> ent)
@@ -364,7 +364,7 @@ public sealed class AristocratSystem : EntitySystem
                             conduit.MinMaxAirlockDamageMultiplier.Y),
                         origin: ent);
                 }
-                else if (_tag.HasTag(ent, "Window"))
+                else if (_tag.HasTag(ent, WindowTag))
                 {
                     _audio.PlayPvs(conduit.WindowDamageSound, Transform(ent).Coordinates);
                     ignored.Add(ent);
@@ -544,7 +544,7 @@ public sealed class AristocratSystem : EntitySystem
                 (Prototype(uid)?.ID ?? string.Empty) == IceWallPrototype)
                 continue;
 
-            Spawn(IceWallPrototype, Transform(uid).Coordinates);
+            SpawnAttachedTo(IceWallPrototype, Transform(uid).Coordinates);
             QueueDel(uid);
         }
     }
@@ -601,7 +601,7 @@ public sealed class AristocratSystem : EntitySystem
             var condition = _lookup.GetEntitiesInRange(pos, .1f, LookupFlags.Static | LookupFlags.Sensors)
                 .All(e => Prototype(e)?.ID != IceTilePrototype.Id);
             if (condition)
-                Spawn(IceTilePrototype, pos);
+                SpawnAttachedTo(IceTilePrototype, pos);
         }
     }
 }

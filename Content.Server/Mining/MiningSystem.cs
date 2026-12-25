@@ -40,7 +40,7 @@ public sealed partial class MiningSystem : EntitySystem
         var toSpawn = (int) _random.NextFloat((float) proto.MinOreYield * modifier, (float) (proto.MaxOreYield+1) * modifier); // Goobstation - Apply fortune
         for (var i = 0; i < toSpawn; i++)
         {
-            Spawn(proto.OreEntity, coords.Offset(_random.NextVector2(0.2f)));
+            SpawnAttachedTo(proto.OreEntity, coords.Offset(_random.NextVector2(0.2f)));
         }
     }
 

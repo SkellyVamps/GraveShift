@@ -9,7 +9,6 @@ using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._Shitcode.Heretic.Systems;
 using Content.Shared._Shitmed.Damage;
 using Content.Shared._Shitmed.Targeting;
-using Content.Shared.Atmos.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Damage;
 using Content.Shared.Heretic;
@@ -57,7 +56,7 @@ public sealed class FireBlastSystem : SharedFireBlastSystem
     {
         var pos = Transform(origin).Coordinates;
 
-        Spawn(origin.Comp.BonusEffect, pos);
+        SpawnAttachedTo(origin.Comp.BonusEffect, pos);
         _audio.PlayPvs(origin.Comp.Sound, pos);
 
         var ghoulQuery = GetEntityQuery<GhoulComponent>();

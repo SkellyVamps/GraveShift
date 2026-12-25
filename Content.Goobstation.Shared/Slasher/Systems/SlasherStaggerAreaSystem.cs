@@ -72,7 +72,7 @@ public sealed partial class SlasherStaggerAreaSystem : EntitySystem
         overlay.RingColor = comp.RingColor;
         Dirty(uid, overlay);
 
-        _popup.PopupClient(Loc.GetString("slasher-staggerarea-popup"), uid, uid, PopupType.MediumCaution);
+        _popup.PopupEntity(Loc.GetString("slasher-staggerarea-popup"), uid, uid, PopupType.MediumCaution);
 
         args.Handled = true;
     }

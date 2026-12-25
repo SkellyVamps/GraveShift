@@ -43,7 +43,7 @@ public sealed partial class HereticAbilitySystem
         if (!args.IsRevert)
             return;
 
-        Spawn(ent.Comp.EndEffect, Transform(ent).Coordinates);
+        SpawnAttachedTo(ent.Comp.EndEffect, Transform(ent).Coordinates);
         Voidcurse.DoCurse(args.NewEntity);
     }
 

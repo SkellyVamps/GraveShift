@@ -54,7 +54,7 @@ public sealed partial class BlobResourceSystem : EntitySystem
 
         if (_blobCoreSystem.ChangeBlobPoint(blobTileComponent.Core.Value, points))
         {
-            _popup.PopupClient(Loc.GetString("blob-get-resource", ("point", points)),
+            _popup.PopupEntity(Loc.GetString("blob-get-resource", ("point", points)),
                 uid,
                 blobCoreComponent.Observer.Value,
                 PopupType.Large);

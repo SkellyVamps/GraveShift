@@ -116,7 +116,7 @@ public sealed partial class ShadowlingAscensionEggSystem : EntitySystem
             || !component.StartTimer) // This indicates that the shadowling was inside the egg
             return;
 
-        var shadowlingComp = EntityManager.GetComponent<ShadowlingComponent>(component.Creator.Value);
+        var shadowlingComp = Comp<ShadowlingComponent>(component.Creator.Value);
         _shadowling.OnPhaseChanged(component.Creator.Value, shadowlingComp, ShadowlingPhases.FailedAscension);
         component.StartTimer = false;
     }
@@ -188,7 +188,7 @@ public sealed partial class ShadowlingAscensionEggSystem : EntitySystem
         if (stationUid != null)
             _alertLevel.SetLevel(stationUid.Value, "DeltaNuke", true, true, true, true);
 
-        var effectEnt = Spawn(component.ShadowlingInside, Transform(eggUid).Coordinates);
+        var effectEnt = SpawnAttachedTo(component.ShadowlingInside, Transform(eggUid).Coordinates);
         component.ShadowlingInsideEntity = effectEnt;
     }
 

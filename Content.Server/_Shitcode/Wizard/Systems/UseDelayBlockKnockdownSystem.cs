@@ -40,7 +40,7 @@ public sealed class UseDelayBlockKnockdownSystem : EntitySystem
         {
             if (comp.DoCustom)
             {
-                Spawn(comp.CustomEffect, coords);
+                SpawnAttachedTo(comp.CustomEffect, coords);
                 return;
             }
 

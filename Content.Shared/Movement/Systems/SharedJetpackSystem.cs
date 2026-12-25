@@ -36,7 +36,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
 
         SetEnabled((ent.Comp.Jetpack, jetpack), false, ent.Owner);
 
-        _popup.PopupClient(Loc.GetString("jetpack-downed"), ent.Owner, ent.Owner);
+        _popup.PopupEntity(Loc.GetString("jetpack-downed"), ent.Owner, ent.Owner);
     }
 
     [SubscribeLocalEvent]
@@ -146,7 +146,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
 
         if (_standing.IsDown(args.Performer)) // Goobstation
         {
-            _popup.PopupClient(Loc.GetString("jetpack-is-down"), ent.Owner, args.Performer);
+            _popup.PopupEntity(Loc.GetString("jetpack-is-down"), ent.Owner, args.Performer);
 
             return;
         }

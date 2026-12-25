@@ -37,13 +37,6 @@ namespace Content.Server.Weapons.Ranged.Systems;
 public sealed partial class GunSystem : SharedGunSystem
 {
     [Dependency] private PricingSystem _pricing = default!;
-    [Dependency] private SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private SharedStaminaSystem _stamina = default!;
-    [Dependency] private SharedContainerSystem _container = default!;
-    [Dependency] private PowerCellSystem _powerCell = default!;
-
-    // Goobstation
-    [Dependency] private readonly FlammableSystem _flammable = default!;
 
     public override void Initialize()
     {

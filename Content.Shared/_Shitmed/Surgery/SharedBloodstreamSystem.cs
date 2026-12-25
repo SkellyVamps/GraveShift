@@ -354,8 +354,7 @@ public sealed partial class BloodstreamSystem
             return;
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Effects/lightburn.ogg"), bodyPart.Body.Value);
-        _popup.PopupPredicted(Loc.GetString("bloodstream-component-wounds-cauterized"),
-            bodyPart.Body.Value,
+        _popup.PopupEntity(Loc.GetString("bloodstream-component-wounds-cauterized"),
             bodyPart.Body.Value,
             PopupType.Medium);
     }

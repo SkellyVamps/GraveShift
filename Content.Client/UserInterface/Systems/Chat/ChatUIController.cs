@@ -524,7 +524,7 @@ public sealed partial class ChatUIController : UIController
 
     public void RemoveSpeechBubble(EntityUid entityUid, SpeechBubble bubble)
     {
-        bubble.Dispose();
+        bubble.Orphan();
 
         var list = _activeSpeechBubbles[entityUid];
         list.Remove(bubble);
@@ -1086,7 +1086,7 @@ public sealed partial class ChatUIController : UIController
             }
         }
 
-        _previewBubble.Dispose();
+        _previewBubble.Orphan();
         _previewBubble = null;
     }
 

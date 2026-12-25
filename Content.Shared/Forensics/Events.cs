@@ -53,8 +53,14 @@ public record struct GenerateDnaEvent(EntityUid Owner, string DNA)
 /// <summary>
 /// An event to check if the fingerprint is accessible.
 /// </summary>
-public sealed class TryAccessFingerprintEvent : CancellableEntityEventArgs, IInventoryRelayEvent
+public sealed class TryAccessFingerprintEvent : EntityEventArgs, ICancellableEvent, IInventoryRelayEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     SlotFlags IInventoryRelayEvent.TargetSlots => SlotFlags.WITHOUT_POCKET;
 
     /// <summary>

@@ -26,8 +26,8 @@ public sealed partial class GunApplySolutionSystem : EntitySystem
 
         foreach (var (ammo, _) in args.Ammo) // This gives wrong uid on client
         {
-            if (!TryComp<SolutionManagerComponent>(ammo, out var solution)
-            || !_solutionContainer.TryGetSolution(solution.Owner, comp.TargetSolution, out var target)
+            if (!HasComp<SolutionManagerComponent>(ammo)
+            || !_solutionContainer.TryGetSolution(ammo.Value, comp.TargetSolution, out var target)
             || target == null)
                 continue;
 

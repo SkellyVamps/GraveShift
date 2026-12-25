@@ -48,8 +48,14 @@ public record struct TemperatureChangedEvent(float CurrentTemperature, float Las
 }
 
 // Goobstation
-public sealed class TemperatureChangeAttemptEvent : CancellableEntityEventArgs
+public sealed class TemperatureChangeAttemptEvent : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public readonly float CurrentTemperature;
     public readonly float LastTemperature;
     public readonly float TemperatureDelta;

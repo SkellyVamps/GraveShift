@@ -2,8 +2,14 @@
 
 namespace Content.Shared.Throwing
 {
-    public sealed class ThrowAttemptEvent : CancellableEntityEventArgs
+    public sealed class ThrowAttemptEvent : EntityEventArgs, ICancellableEvent
     {
+        /// <inheritdoc/>
+        public bool Cancelled { get; set; }
+
+        /// <inheritdoc/>
+        public void Cancel() => Cancelled = true;
+
         public ThrowAttemptEvent(EntityUid uid, EntityUid itemUid,
             EntityUid? targetUid // Goob pass along target
             )
@@ -31,7 +37,14 @@ namespace Content.Shared.Throwing
     /// <summary>
     /// Raised when we try to pushback an entity from throwing
     /// </summary>
-    public sealed class ThrowPushbackAttemptEvent : CancellableEntityEventArgs {}
+    public sealed class ThrowPushbackAttemptEvent : EntityEventArgs, ICancellableEvent
+    {
+        /// <inheritdoc/>
+        public bool Cancelled { get; set; }
+
+        /// <inheritdoc/>
+        public void Cancel() => Cancelled = true;
+    }
 
     /// <summary>
     /// Raised on an entity that is being pushed from a thrown entity

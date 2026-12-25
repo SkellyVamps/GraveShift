@@ -30,6 +30,7 @@ public sealed class ItemSlotRendererSystem : EntitySystem
     [Dependency] private readonly ItemSlotsSystem _slot = default!;
     [Dependency] private readonly IClyde _clyde = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {
@@ -80,7 +81,7 @@ public sealed class ItemSlotRendererSystem : EntitySystem
                 mapKey = e;
                 isEnum = true;
             }
-            if (!sprite.LayerMapTryGet(mapKey, out _) && comp.ErrorOnMissing)
+            if (!TryGetMappedLayer(_sprite, (uid, sprite), mapKey, out _) && comp.ErrorOnMissing)
             {
                 Log.Warning($"ItemSlotRenderer: Tried to add a missing layer under the {(isEnum ? "enum" : "string")} key {mapKey}. Skipping missing layer. If this is unwanted, set component's ErrorOnMissing to false.");
                 continue;
@@ -93,6 +94,17 @@ public sealed class ItemSlotRendererSystem : EntitySystem
 
             comp.CachedRT.Add(slotId, _clyde.CreateRenderTarget(comp.RenderTargetSize, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), new TextureSampleParameters { Filter = false }, $"{slotId}-itemrender-rendertarget"));
         }
+    }
+
+    /// <summary>
+    /// Finds the index of a layer whose map key is either an enum or a string.
+    /// </summary>
+    internal static bool TryGetMappedLayer(SpriteSystem spriteSys, Entity<SpriteComponent?> sprite, object key, out int index)
+    {
+        if (key is Enum enumKey)
+            return spriteSys.LayerMapTryGet(sprite, enumKey, out index, false);
+
+        return spriteSys.LayerMapTryGet(sprite, (string) key, out index, false);
     }
 }
 
@@ -117,11 +129,14 @@ public sealed class SpriteToLayerBullshitOverlay : Overlay
         var query = _entMan.EntityQueryEnumerator<ItemSlotRendererComponent, SpriteComponent>();
         while (query.MoveNext(out var uid, out var comp, out var sprite))
         {
+            // The overlay is created before entity systems exist, so this can't be cached in the constructor.
+            var spriteSys = _entMan.System<SpriteSystem>();
+
             for (int i = 0; i < comp.LayerMappings.Count; i++)
             {
                 var (layerKey, slotId) = comp.LayerMappings[i];
-                if (!sprite.LayerMapTryGet(layerKey, out int layerIndex) ||
-                    !sprite.TryGetLayer(layerIndex, out var layer)) // verify that the layer actually exists
+                if (!ItemSlotRendererSystem.TryGetMappedLayer(spriteSys, (uid, sprite), layerKey, out int layerIndex) ||
+                    !spriteSys.TryGetLayer((uid, sprite), layerIndex, out var layer, false)) // verify that the layer actually exists
                     continue;
 
                 // if for some reason we can't render the item to a texture (or there is no item to render),
@@ -132,7 +147,7 @@ public sealed class SpriteToLayerBullshitOverlay : Overlay
                     !comp.CachedRT.TryGetValue(slotId, out var renderTarget))
                 {
                     if (layer.Texture != Texture.Transparent)
-                        sprite.LayerSetTexture(layerIndex, Texture.Transparent);
+                        spriteSys.LayerSetTexture((uid, sprite), layerIndex, Texture.Transparent);
                     continue;
                 }
 
@@ -140,7 +155,7 @@ public sealed class SpriteToLayerBullshitOverlay : Overlay
                 {
                     handle.DrawEntity(item, renderTarget.Size / 2, Vector2.One, 0); // If this throws due to a missing spritecomp, it's your fault.
                 }, Color.Transparent);
-                sprite.LayerSetTexture(layerIndex, renderTarget.Texture);
+                spriteSys.LayerSetTexture((uid, sprite), layerIndex, renderTarget.Texture);
             }
         }
     }

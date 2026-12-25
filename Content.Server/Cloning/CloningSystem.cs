@@ -163,7 +163,7 @@ public sealed partial class CloningSystem : SharedCloningSystem
                 // Create a new instance of the key
                 if (MetaData(key).EntityPrototype is { } proto)
                 {
-                    var newKey = Spawn(proto.ID, Transform(clone).Coordinates);
+                    var newKey = SpawnAttachedTo(proto.ID, Transform(clone).Coordinates);
                     if (!_container.Insert(newKey, cloneContainer))
                     {
                         Log.Warning($"Failed to insert key {ToPrettyString(newKey)} into clone's container");

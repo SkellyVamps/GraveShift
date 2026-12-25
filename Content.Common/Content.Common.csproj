@@ -8,6 +8,11 @@
     <Import Project="../MSBuild/Content.props" />
 
     <ItemGroup>
+      <!-- Direct reference so that the patched version in Directory.Packages.props is used. -->
+      <PackageReference Include="YamlDotNet" />
+    </ItemGroup>
+
+    <ItemGroup>
       <ProjectReference Include="..\Content.ModuleManager\Content.ModuleManager.csproj" />
     </ItemGroup>
 

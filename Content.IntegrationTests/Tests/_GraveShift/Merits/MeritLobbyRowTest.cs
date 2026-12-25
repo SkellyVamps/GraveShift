@@ -47,7 +47,6 @@ public sealed class MeritLobbyRowTest : GameTest
     [SidedDependency(Side.Client)] private ILocalizationManager _loc = default!;
     [SidedDependency(Side.Client)] private MeritClientSystem _merits = default!;
     [SidedDependency(Side.Server)] private MeritGateSystem _gate = default!;
-    [SidedDependency(Side.Server)] private MeritExamSystem _exam = default!;
     [SidedDependency(Side.Client)] private JobRequirementsManager _requirements = default!;
 
     private const string Medical = "Medical";
@@ -161,7 +160,7 @@ public sealed class MeritLobbyRowTest : GameTest
             var editor = Descendants(setup).OfType<HumanoidProfileEditor>().Single();
             editor.RefreshJobs();
 
-            var exam = _loc.GetString("merits-lobby-note-exam", ("exam", CProtoMan.Index<MeritExamPrototype>("Engineering").DisplayName));
+            var exam = _loc.GetString("merits-lobby-note-exam", ("exam", CProtoMan.Index<MeritExamPrototype>(Engineering).DisplayName));
             var notes = Descendants(editor).OfType<JobPointNoteLabel>().ToList();
             var command = notes.Where(label => label.Job == "ChiefEngineer").Select(label => label.Note).ToList();
             var other = notes.Where(label => label.Job == "AtmosphericTechnician").Select(label => label.Note).ToList();

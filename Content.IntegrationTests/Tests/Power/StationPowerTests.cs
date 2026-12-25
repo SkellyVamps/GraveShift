@@ -84,7 +84,7 @@ public sealed class StationPowerTests : GameTest
             if (node.NodeGroup is not IBasePowerNet group)
                 continue;
             networks.TryGetValue(group.NetworkNode, out var charge);
-            var currentCharge = batterySys.GetCharge((uid, battery));
+            var currentCharge = batterySys.GetCharge(uid).Charge;
             networks[group.NetworkNode] = charge + currentCharge;
         }
         var totalStartingCharge = networks.MaxBy(n => n.Value).Value;

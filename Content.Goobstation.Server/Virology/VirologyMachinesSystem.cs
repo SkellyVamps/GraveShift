@@ -125,7 +125,7 @@ public sealed partial class VirologyMachinesSystem : EntitySystem
         if (!Resolve(swab, ref swab.Comp) || !TryComp<DiseaseComponent>(swab.Comp.DiseaseUid, out var disease))
             return;
 
-        var vaccine = Spawn(ent.Comp.VaccinePrototype, Transform(ent).Coordinates);
+        var vaccine = SpawnAttachedTo(ent.Comp.VaccinePrototype, Transform(ent).Coordinates);
         if (!TryComp<DiseasePenComponent>(vaccine, out var vaccineComponent))
             return;
 
@@ -166,7 +166,7 @@ public sealed partial class VirologyMachinesSystem : EntitySystem
             }
         }
         // print the report
-        var printed = Spawn(ent.Comp.PaperPrototype, Transform(ent).Coordinates);
+        var printed = SpawnAttachedTo(ent.Comp.PaperPrototype, Transform(ent).Coordinates);
         _paper.SetContent((printed, EnsureComp<PaperComponent>(printed)), report.ToString());
 
         _itemSlots.TryEject(ent, ent.Comp.SwabSlot, null, out _);

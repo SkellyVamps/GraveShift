@@ -27,10 +27,10 @@ public sealed class BlobTileVisualizerSystem : VisualizerSystem<BlobTileComponen
 
         foreach (var key in new []{ DamageStateVisualLayers.Base, DamageStateVisualLayers.BaseUnshaded })
         {
-            if (!sprite.LayerMapTryGet(key, out _))
+            if (!SpriteSystem.LayerMapTryGet((id, sprite), key, out _, false))
                 continue;
 
-            sprite.LayerSetColor(key, tile.Color);
+            SpriteSystem.LayerSetColor((id, sprite), key, tile.Color);
         }
     }
 

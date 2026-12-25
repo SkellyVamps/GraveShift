@@ -30,7 +30,7 @@ namespace Content.Server.Construction.Completions
 
             if (protoMan.TryIndex(Prototype, out EntityPrototype? proto) && proto.HasComp<StackComponent>(entityManager.ComponentFactory))
             {
-                var stackEnt = entityManager.SpawnEntity(Prototype, coordinates);
+                var stackEnt = entityManager.SpawnAttachedTo(Prototype, coordinates);
                 var stack = entityManager.GetComponent<StackComponent>(stackEnt);
                 entityManager.EntitySysManager.GetEntitySystem<StackSystem>().SetCount((stackEnt, stack), Amount);
             }
@@ -38,7 +38,7 @@ namespace Content.Server.Construction.Completions
             {
                 for (var i = 0; i < Amount; i++)
                 {
-                    entityManager.SpawnEntity(Prototype, coordinates);
+                    entityManager.SpawnAttachedTo(Prototype, coordinates);
                 }
             }
 

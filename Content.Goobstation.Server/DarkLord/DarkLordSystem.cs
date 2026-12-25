@@ -1,4 +1,5 @@
 using Content.Goobstation.Shared.DarkLord;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Content.Server.GameTicking;
 
@@ -8,6 +9,9 @@ public sealed partial class DarkLordSystem : EntitySystem
 {
     [Dependency] private IEntitySystemManager _entitySystemManager = default!;
     [Dependency] private IRobustRandom _random = default!;
+
+    private static readonly EntProtoId ChosenOneRule = "ChosenOneMidround";
+
     public override void Initialize()
     {
         base.Initialize();
@@ -19,8 +23,8 @@ public sealed partial class DarkLordSystem : EntitySystem
         if (_random.Prob(component.ChosenOneChance))
         {
             var ticker = _entitySystemManager.GetEntitySystem<ServerGameTicker>();
-            ticker.AddGameRule("ChosenOneMidround");
-            ticker.StartGameRule("ChosenOneMidround");
+            ticker.AddGameRule(ChosenOneRule);
+            ticker.StartGameRule(ChosenOneRule);
         }
     }
 }

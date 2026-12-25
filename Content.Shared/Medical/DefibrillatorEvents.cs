@@ -12,8 +12,14 @@ public readonly record struct TargetDefibrillatedEvent(
     HashSet<EntityUid> ChainAffected
 );
 
-public abstract class BeforeDefibrillatorZapsEvent : CancellableEntityEventArgs, IInventoryRelayEvent
+public abstract class BeforeDefibrillatorZapsEvent : EntityEventArgs, ICancellableEvent, IInventoryRelayEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public SlotFlags TargetSlots { get; } = SlotFlags.WITHOUT_POCKET;
     public EntityUid EntityUsingDefib;
     public readonly EntityUid Defib;

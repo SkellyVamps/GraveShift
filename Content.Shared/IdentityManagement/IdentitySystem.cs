@@ -98,7 +98,7 @@ public sealed partial class IdentitySystem : EntitySystem
             return;
         }
 
-        var ident = Spawn(null, Transform(ent).Coordinates);
+        var ident = SpawnAttachedTo(null, Transform(ent).Coordinates);
 
         _metaData.SetEntityName(ident, "identity");
         QueueIdentityUpdate(ent);

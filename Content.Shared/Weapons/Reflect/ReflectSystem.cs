@@ -209,7 +209,7 @@ public sealed partial class ReflectSystem : EntitySystem
     private void PlayAudioAndPopup(ReflectComponent reflect, EntityUid user, EntityUid? predictingUser) // Trauma - added predictingUser
     {
         // <Trauma> - shots are predicted by whoever fired them, everyone else gets it from the server
-        _popup.PopupPredicted(Loc.GetString("reflect-shot"), user, predictingUser);
+        _popup.PopupEntity(Loc.GetString("reflect-shot"), user);
         _audio.PlayPredicted(reflect.SoundOnReflect, user, predictingUser);
         // </Trauma>
     }

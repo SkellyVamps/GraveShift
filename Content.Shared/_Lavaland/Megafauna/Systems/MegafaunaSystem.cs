@@ -4,6 +4,7 @@ using Content.Shared._Lavaland.Megafauna.Selectors;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Lavaland.Megafauna.Systems;
@@ -64,8 +65,10 @@ public sealed partial class MegafaunaSystem : EntitySystem
     }
 
     // TODO replace this with shared random
-    private System.Random GetRandom()
+    private IRobustRandom GetRandom()
     {
-        return new System.Random((int) (_timing.CurTick.Value * 6.7f));
+        var random = new RobustRandom();
+        random.SetSeed((int) (_timing.CurTick.Value * 6.7f));
+        return random;
     }
 }

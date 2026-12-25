@@ -14,6 +14,7 @@ using Content.Shared.Nutrition.Components;
 using Content.Shared.Station.Components;
 using Robust.Server.Player;
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Content.Shared.GameTicking;
 
@@ -24,19 +25,19 @@ public sealed partial class BlobSpawnRule : StationEventSystem<BlobSpawnRuleComp
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IPlayerManager _playerSystem = default!;
 
+    private static readonly EntProtoId BlobRule = "BlobRule";
+
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<BlobCarrierComponent, GhostRoleSpawnerUsedEvent>(OnSpawned);
     }
 
-    protected override void Started(EntityUid uid,
-        BlobSpawnRuleComponent component,
-        GameRuleComponent gameRule,
-        GameRuleStartedEvent args)
+    protected override void Started(Entity<BlobSpawnRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        base.Started(rule, ref args);
 
+        var (_, component, _) = rule;
         if (!TryGetRandomStation(out var station))
         {
             return;
@@ -68,11 +69,11 @@ public sealed partial class BlobSpawnRule : StationEventSystem<BlobSpawnRuleComp
         {
             var coords = _random.Pick(validLocations);
             Sawmill.Info($"Creating carrier blob at {coords}");
-            Spawn(_random.Pick(component.CarrierBlobProtos), coords);
+            SpawnAttachedTo(_random.Pick(component.CarrierBlobProtos), coords);
         }
 
         // start blob rule incase it isn't, for the sweet greentext
-        GameTicker.StartGameRule("BlobRule");
+        GameTicker.StartGameRule(BlobRule);
     }
 
     // Because GameRule spawns just a GhostRoleSpawner, we can't just remove components

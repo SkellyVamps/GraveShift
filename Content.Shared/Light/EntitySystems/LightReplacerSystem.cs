@@ -200,7 +200,7 @@ public sealed partial class LightReplacerSystem : EntitySystem
 
             // Goobstation - Start
             if (oldBulb != null)
-                PredictedQueueDel(oldBulb.Value);
+                QueueDel(oldBulb.Value);
 
             replacer.Comp.GlassRecycled += replacer.Comp.GlassPerBulb;
 

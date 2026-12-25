@@ -98,7 +98,7 @@ public sealed partial class AlignRCDConstruction : PlacementMode
             worldPos = args.Viewport.LocalToWorld(args.Viewport.WorldToLocal(worldPos).Rounded()).Position;
             var worldRot = _transformSystem.GetWorldRotation(coordinate.EntityId) + dirAng;
 
-            sprite.Color = IsValidPosition(coordinate) ? ValidPlaceColor : InvalidPlaceColor;
+            spriteSys.SetColor((uid.Value, sprite), IsValidPosition(coordinate) ? ValidPlaceColor : InvalidPlaceColor);
             spriteSys.RenderSprite((uid.Value, sprite), args.WorldHandle, eyeRot, worldRot, worldPos);
         }
     }

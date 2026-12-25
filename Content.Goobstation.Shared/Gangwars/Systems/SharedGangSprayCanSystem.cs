@@ -73,7 +73,7 @@ public sealed partial class SharedGangSprayCanSystem : EntitySystem
 
         if (!TryComp<GangMemberComponent>(user, out var gangMember) || gangMember.Gang == null)
         {
-            _popup.PopupClient(Loc.GetString("gang-spray-can-no-gang"), user);
+            _popup.PopupEntity(Loc.GetString("gang-spray-can-no-gang"), user, user);
             return;
         }
 
@@ -103,7 +103,7 @@ public sealed partial class SharedGangSprayCanSystem : EntitySystem
                 _appearance.SetData(ent, GangSprayCanVisuals.Empty, true);
 
             _audio.PlayPredicted(ent.Comp.UseSound, ent.Owner, user);
-            _popup.PopupClient(Loc.GetString("gang-spray-can-clothing-painted"), user);
+            _popup.PopupEntity(Loc.GetString("gang-spray-can-clothing-painted"), user, user);
             return;
         }
 
@@ -111,7 +111,7 @@ public sealed partial class SharedGangSprayCanSystem : EntitySystem
         var newSignRadius = new GangTerritoryComponent().TerritoryRadius;
         if (_gangwarRule.IsTerritoryTooClose(_transform.ToMapCoordinates(snappedTarget), newSignRadius, gangMember.Gang))
         {
-            _popup.PopupClient(Loc.GetString("gang-territory-too-close"), user);
+            _popup.PopupEntity(Loc.GetString("gang-territory-too-close"), user, user);
             return;
         }
 
@@ -150,7 +150,7 @@ public sealed partial class SharedGangSprayCanSystem : EntitySystem
             gangMember.GangPoints += ent.Comp.GangPoints;
             Dirty(args.User, gangMember);
 
-            _popup.PopupClient(Loc.GetString("gang-spray-can-points-earned", ("points", ent.Comp.GangPoints)), args.User);
+            _popup.PopupEntity(Loc.GetString("gang-spray-can-points-earned", ("points", ent.Comp.GangPoints)), args.User, args.User);
         }
     }
 

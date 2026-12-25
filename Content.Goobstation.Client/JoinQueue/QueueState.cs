@@ -3,6 +3,7 @@ using Robust.Client.Audio;
 using Robust.Client.Console;
 using Robust.Client.State;
 using Robust.Client.UserInterface;
+using Robust.Shared.Audio;
 using Robust.Shared.Player;
 
 namespace Content.Goobstation.Client.JoinQueue;
@@ -29,7 +30,7 @@ public sealed partial class QueueState : State
     protected override void Shutdown()
     {
         _gui!.QuitPressed -= OnQuitPressed;
-        _gui.Dispose();
+        _gui.Orphan();
 
         Ding();
     }
@@ -49,6 +50,6 @@ public sealed partial class QueueState : State
     private void Ding()
     {
         if (IoCManager.Resolve<IEntityManager>().TrySystem<AudioSystem>(out var audio))
-            audio.PlayGlobal(JoinSoundPath, Filter.Local(), false);
+            audio.PlayGlobal(new ResolvedPathSpecifier(JoinSoundPath), Filter.Local(), false);
     }
 }

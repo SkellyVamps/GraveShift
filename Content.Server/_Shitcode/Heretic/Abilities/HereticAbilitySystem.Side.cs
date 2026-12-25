@@ -25,7 +25,7 @@ public sealed partial class HereticAbilitySystem
         if (!args.Target.IsValid(EntityManager))
             return;
 
-        Spawn(args.Effect, args.Target);
+        SpawnAttachedTo(args.Effect, args.Target);
 
         var bloodQuery = GetEntityQuery<BloodstreamComponent>();
 

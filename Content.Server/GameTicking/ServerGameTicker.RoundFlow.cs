@@ -941,8 +941,17 @@ public sealed class RefreshLateJoinAllowedEvent
 ///     Attempt event raised on round start.
 ///     This can be listened to by GameRule systems to cancel round start if some condition is not met, like player count.
 /// </summary>
-public sealed class RoundStartAttemptEvent : CancellableEntityEventArgs
+public sealed class RoundStartAttemptEvent : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
+    /// <inheritdoc/>
+    public void Uncancel() => Cancelled = false;
+
     public ICommonSession[] Players { get; }
     public bool Forced { get; }
 

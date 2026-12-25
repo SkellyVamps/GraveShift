@@ -55,7 +55,7 @@ public sealed partial class SlasherRegenerateSystem : EntitySystem
 
         if (!comp.HasSoulAvailable)
         {
-            _popup.PopupClient(Loc.GetString("slasher-regenerate-no-soul"), uid, uid);
+            _popup.PopupEntity(Loc.GetString("slasher-regenerate-no-soul"), uid, uid);
             return;
         }
 

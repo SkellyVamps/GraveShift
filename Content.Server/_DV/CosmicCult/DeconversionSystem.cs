@@ -29,19 +29,12 @@ namespace Content.Server._DV.CosmicCult;
 public sealed class DeconversionSystem : EntitySystem
 {
     [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedJitteringSystem _jittering = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedToolSystem _tools = default!;
-    [Dependency] private readonly UseDelaySystem _delay = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly IPlayerManager _playerMan = default!;
-    [Dependency] private readonly EuiManager _euiMan = default!;
     [Dependency] private readonly PolymorphSystem _polymorph = default!;
 
     public override void Initialize()
@@ -103,8 +96,8 @@ public sealed class DeconversionSystem : EntitySystem
         //TODO: This could be made more agnostic, but there's only one cult for now, and frankly, i'm so tired. This is easy to read and easy to modify code. Expand it at thine leisure.
         if (TryComp<CosmicCultComponent>(args.Target, out var comp) && comp.CosmicEmpowered)
         {
-            Spawn(censer.MalignVFX, targetPosition);
-            Spawn(censer.MalignVFX, userPosition);
+            SpawnAttachedTo(censer.MalignVFX, targetPosition);
+            SpawnAttachedTo(censer.MalignVFX, userPosition);
             EnsureComp<CleanseCultComponent>(target.Value, out var cleanse);
             cleanse.CleanseDuration = TimeSpan.FromSeconds(1);
             _audio.PlayPvs(censer.MalignSound, targetPosition, AudioParams.Default.WithVolume(2f));
@@ -112,7 +105,7 @@ public sealed class DeconversionSystem : EntitySystem
         }
         else if (TryComp<CosmicCultComponent>(target, out var cultComponent) && !cultComponent.CosmicEmpowered)
         {
-            Spawn(censer.CleanseVFX, targetPosition);
+            SpawnAttachedTo(censer.CleanseVFX, targetPosition);
             EnsureComp<CleanseCultComponent>(target.Value, out var cleanse);
             cleanse.CleanseDuration = TimeSpan.FromSeconds(1);
             _audio.PlayPvs(censer.CleanseSound, targetPosition, AudioParams.Default.WithVolume(4f));
@@ -120,8 +113,8 @@ public sealed class DeconversionSystem : EntitySystem
         }
         else
         {
-            Spawn(censer.ReboundVFX, userPosition);
-            Spawn(censer.ReboundVFX, targetPosition);
+            SpawnAttachedTo(censer.ReboundVFX, userPosition);
+            SpawnAttachedTo(censer.ReboundVFX, targetPosition);
             _audio.PlayPvs(censer.SizzleSound, targetPosition);
             _popup.PopupEntity(Loc.GetString("cleanse-deconvert-attempt-notcorrupted", ("target", Identity.Entity(target.Value, EntityManager))), args.User, args.User);
             _popup.PopupCoordinates(Loc.GetString("cleanse-deconvert-attempt-rebound"), targetPosition, PopupType.MediumCaution);

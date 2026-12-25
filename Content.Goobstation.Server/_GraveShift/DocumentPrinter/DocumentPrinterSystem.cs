@@ -74,7 +74,7 @@ public sealed partial class DocumentPrinterSystem : SharedDocumentPrinterSystem
             || !ProtoMan.TryIndex(form.Category, out var category))
             return;
 
-        var paper = Spawn(category.Paper, Transform(ent).Coordinates);
+        var paper = SpawnAttachedTo(category.Paper, Transform(ent).Coordinates);
         var context = GetFormContext(ent, active.HolderName, active.HolderJob);
 
         _paper.SetContent(paper, BuildFormText(ent, form, context));
@@ -203,7 +203,7 @@ public sealed partial class DocumentPrinterSystem : SharedDocumentPrinterSystem
 
         for (var i = 0; i < loose; i++)
         {
-            Spawn(component.BlankPaper, coords);
+            SpawnAttachedTo(component.BlankPaper, coords);
         }
     }
 }

@@ -7,7 +7,6 @@ using Content.Shared.StatusIcon;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
-using Content.Shared.Damage.Systems;
 
 namespace Content.Shared.Damage.Components;
 

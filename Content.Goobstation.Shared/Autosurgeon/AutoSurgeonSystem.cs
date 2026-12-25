@@ -101,7 +101,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
                 return;
             }
 
-            var newPart = Spawn(ent.Comp.NewPartProto, Transform(args.Target.Value).Coordinates);
+            var newPart = SpawnAttachedTo(ent.Comp.NewPartProto, Transform(args.Target.Value).Coordinates);
 
             if (isBodyPart)
             {
@@ -311,7 +311,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
                     return;
                 }
 
-                var newPart = Spawn(entry.NewPartProto, Transform(args.Target.Value).Coordinates);
+                var newPart = SpawnAttachedTo(entry.NewPartProto, Transform(args.Target.Value).Coordinates);
 
                 if (isBodyPart)
                 {
@@ -403,10 +403,9 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             if (HasComp(ent, newComp.GetType()))
                 continue;
 
-            newComp.Owner = ent;
             object? temp = newComp;
             _serializationManager.CopyTo(data.Component, ref temp);
-            EntityManager.AddComponent(ent, (Component) temp!, true);
+            AddComp(ent, (Component) temp!, true);
 
             result.Add(name, data);
         }

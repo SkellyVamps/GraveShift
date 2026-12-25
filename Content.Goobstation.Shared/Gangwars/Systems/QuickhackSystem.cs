@@ -85,7 +85,7 @@ public sealed partial class QuickhackSystem : EntitySystem
 
         if (!canHack && user is { } recipient)
         {
-            _popup.PopupClient(Loc.GetString("quickhack-failed"), recipient, recipient);
+            _popup.PopupEntity(Loc.GetString("quickhack-failed"), recipient, recipient);
             _audio.PlayPredicted(ent.Comp.FailSound, ent, recipient);
         }
 

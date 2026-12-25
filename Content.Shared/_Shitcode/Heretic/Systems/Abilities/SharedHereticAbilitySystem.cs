@@ -87,7 +87,6 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
     [Dependency] private readonly SharedBodySystem _body = default!;
     [Dependency] private readonly BloodstreamSystem _blood = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
 
     [Dependency] protected readonly SharedPopupSystem Popup = default!;
 
@@ -224,7 +223,7 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
                 continue;
 
             hasComp = true;
-            PredictedQueueDel(held);
+            QueueDel(held);
         }
 
         if (hasComp || !_hands.TryGetEmptyHand((ent, hands), out var emptyHand))
@@ -235,7 +234,7 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
         if (_hands.TryPickup(ent, touch, emptyHand, animate: false, handsComp: hands))
             return touch;
 
-        PredictedQueueDel(touch);
+        QueueDel(touch);
         return null;
     }
 

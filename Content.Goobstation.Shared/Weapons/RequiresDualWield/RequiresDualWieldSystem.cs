@@ -79,7 +79,7 @@ public sealed partial class RequiresDualWieldSystem : EntitySystem
         {
             component.LastPopup = time;
             var message = Loc.GetString("dual-wield-component-requires", ("item", args.Used));
-            _popupSystem.PopupClient(message, args.Used, args.User);
+            _popupSystem.PopupEntity(message, args.Used, args.User);
         }
     }
 

@@ -76,6 +76,8 @@ public sealed partial class SlasherSoulStealSystem : EntitySystem
     [Dependency] private StationSpawningSystem _spawning = default!;
     [Dependency] private AlertsSystem _alerts = default!;
 
+    private static readonly ProtoId<WeatherPrototype> StormWeather = "Storm";
+
     [SubscribeLocalEvent]
     private void OnMapInit(Entity<SlasherSoulStealComponent> ent, ref MapInitEvent args)
     {
@@ -250,7 +252,7 @@ public sealed partial class SlasherSoulStealSystem : EntitySystem
 
                 // Make it rain in space
                 var xform = Transform(user);
-                _weather.SetWeather(xform.MapID, _protoMan.Index<WeatherPrototype>("Storm"), null);
+                _weather.SetWeather(xform.MapID, _protoMan.Index(StormWeather), null);
 
                 // Swap clothing if the kit defines ascension gear
                 if (comp.AscensionGear != null)

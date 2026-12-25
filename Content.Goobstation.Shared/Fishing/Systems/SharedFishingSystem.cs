@@ -141,7 +141,7 @@ public abstract partial class SharedFishingSystem : EntitySystem
             activeFisher.NextStruggle = Timing.CurTime + TimeSpan.FromSeconds(fishRodComp.StartingStruggleTime); // Compensate ping for 0.3 seconds
 
             // Predicted because it works like 99.9% of the time anyway.
-            _popup.PopupPredicted(Loc.GetString("fishing-progress-start"), fisher, fisher);
+            _popup.PopupEntity(Loc.GetString("fishing-progress-start"), fisher);
             activeSpotComp.IsActive = true;
         }
 
@@ -328,7 +328,7 @@ public abstract partial class SharedFishingSystem : EntitySystem
             return;
         }
 
-        _popup.PopupPredicted(Loc.GetString("fishing-rod-remove-lure", ("ent", Name(uid))), uid, uid);
+        _popup.PopupEntity(Loc.GetString("fishing-rod-remove-lure", ("ent", Name(uid))), uid);
 
         if (!FishLureQuery.TryComp(component.FishingLure, out var lureComp))
             return;
@@ -341,7 +341,8 @@ public abstract partial class SharedFishingSystem : EntitySystem
             var attachedEnt = lureComp.AttachedEntity.Value;
             var targetCoords = Xform.GetMapCoordinates(Transform(attachedEnt));
             var playerCoords = Xform.GetMapCoordinates(Transform(player));
-            var rand = new Random((int) Timing.CurTick.Value); // evil random prediction hack
+            IRobustRandom rand = new RobustRandom();
+            rand.SetSeed((int) Timing.CurTick.Value); // evil random prediction hack
 
             // Calculate throw direction
             var direction = (playerCoords.Position - targetCoords.Position) * rand.NextFloat(0.2f, 0.85f);

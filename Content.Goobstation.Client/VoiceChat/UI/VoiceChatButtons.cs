@@ -42,15 +42,18 @@ public abstract partial class VoiceIconButton : Button
         IoCManager.InjectDependencies(this);
         MinWidth = 30;
         StyleClasses.Add(ChannelSelectorItemButton.StyleClassChatSelectorOptionButton);
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
         Cfg.OnValueChanged(GoobCVars.VoiceChatEnabled, OnEnabledChanged, true);
     }
 
-    protected override void Dispose(bool disposing)
+    protected override void ExitedTree()
     {
-        base.Dispose(disposing);
-
-        if (disposing)
-            Cfg.UnsubValueChanged(GoobCVars.VoiceChatEnabled, OnEnabledChanged);
+        base.ExitedTree();
+        Cfg.UnsubValueChanged(GoobCVars.VoiceChatEnabled, OnEnabledChanged);
     }
 
     protected override void FrameUpdate(FrameEventArgs args)

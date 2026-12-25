@@ -62,7 +62,7 @@ public sealed partial class GangLeaderSystem : EntitySystem
 
         if (IsNearGangCrate(coords, ent))
         {
-            _popup.PopupClient(Loc.GetString("gang-locker-too-close-to-crate"), ent.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("gang-locker-too-close-to-crate"), ent.Owner, ent.Owner);
             return;
         }
 
@@ -80,7 +80,7 @@ public sealed partial class GangLeaderSystem : EntitySystem
         if (!TryComp<GangMemberComponent>(ent.Owner, out var gangMember)
             || _gangwarRule.IsTerritoryTooClose(_xform.ToMapCoordinates(coords), defaultRadius, gangMember?.Gang))
         {
-            _popup.PopupClient(Loc.GetString("gang-territory-too-close"), ent.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("gang-territory-too-close"), ent.Owner, ent.Owner);
             return;
         }
 
@@ -192,7 +192,7 @@ public sealed partial class GangLeaderSystem : EntitySystem
         Dirty(gangLocker, territoryComp);
 
         _actions.StartUseDelay(leader.Comp.ActionEnt);
-        _popup.PopupClient(Loc.GetString("gang-leader-locker-summoned"), leader.Owner, leader.Owner);
+        _popup.PopupEntity(Loc.GetString("gang-leader-locker-summoned"), leader.Owner, leader.Owner);
 
         PlaceLockerInDropPod(leader, gangLocker, coords);
     }
@@ -245,13 +245,13 @@ public sealed partial class GangLeaderSystem : EntitySystem
 
         if (ent.Comp.PendingInviteTarget != null)
         {
-            _popup.PopupClient(Loc.GetString("gang-invite-already-outgoing"), ent.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("gang-invite-already-outgoing"), ent.Owner, ent.Owner);
             return;
         }
 
         if (HasComp<GangMemberComponent>(target))
         {
-            _popup.PopupClient(Loc.GetString("gang-invite-target-already-member"), ent.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("gang-invite-target-already-member"), ent.Owner, ent.Owner);
             return;
         }
 

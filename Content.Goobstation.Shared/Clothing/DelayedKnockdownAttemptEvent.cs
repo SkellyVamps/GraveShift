@@ -4,8 +4,14 @@ using Content.Shared.Inventory;
 
 namespace Content.Goobstation.Shared.Clothing;
 
-public sealed class DelayedKnockdownAttemptEvent : CancellableEntityEventArgs, IInventoryRelayEvent
+public sealed class DelayedKnockdownAttemptEvent : EntityEventArgs, ICancellableEvent, IInventoryRelayEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public SlotFlags TargetSlots => SlotFlags.OUTERCLOTHING;
 
     public float DelayDelta = 0f;

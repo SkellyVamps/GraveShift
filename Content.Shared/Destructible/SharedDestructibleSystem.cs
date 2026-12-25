@@ -44,9 +44,13 @@ public abstract partial class SharedDestructibleSystem : EntitySystem // Trauma 
 /// <summary>
 /// Raised before an entity is about to be destroyed and deleted
 /// </summary>
-public sealed class DestructionAttemptEvent : CancellableEntityEventArgs
+public sealed class DestructionAttemptEvent : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
 
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
 }
 
 /// <summary>

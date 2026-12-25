@@ -70,7 +70,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
         // Check if vinyl player is on a station
         if (_stationSystem.GetOwningStation(playerUid) == null)
         {
-            _popups.PopupPredicted(Loc.GetString("vinyl-popout-no-station"), playerUid, null, PopupType.Medium);
+            _popups.PopupEntity(Loc.GetString("vinyl-popout-no-station"), playerUid, PopupType.Medium);
             QueueSafeEject();
             return;
         }
@@ -78,7 +78,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
         // Check if vinyl player is powered
         if (!_power.IsPowered(playerUid))
         {
-            _popups.PopupPredicted(Loc.GetString("vinyl-popout-no-power"), playerUid, null, PopupType.Medium);
+            _popups.PopupEntity(Loc.GetString("vinyl-popout-no-power"), playerUid, PopupType.Medium);
             QueueSafeEject();
             return;
         }
@@ -86,7 +86,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
         // Check if vinyl player is connected to the radio system
         if (!CheckForRadioConnection(playerUid))
         {
-            _popups.PopupPredicted(Loc.GetString("vinyl-popout-no-radio-connection"), playerUid, null, PopupType.Medium);
+            _popups.PopupEntity(Loc.GetString("vinyl-popout-no-radio-connection"), playerUid, PopupType.Medium);
             QueueSafeEject();
             return;
         }
@@ -126,7 +126,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
             if (_stationSystem.GetOwningStation(data.VinylPlayerUid) == null)
             {
                 _trackingVinyls.Remove(vinylUid);
-                _popups.PopupPredicted(Loc.GetString("vinyl-popout-no-station"), data.VinylPlayerUid, null, PopupType.Medium);
+                _popups.PopupEntity(Loc.GetString("vinyl-popout-no-station"), data.VinylPlayerUid, PopupType.Medium);
                 EjectVinyl(data.VinylPlayerUid, vinylUid);
                 continue;
             }
@@ -135,7 +135,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
             if (!_power.IsPowered(data.VinylPlayerUid))
             {
                 _trackingVinyls.Remove(vinylUid);
-                _popups.PopupPredicted(Loc.GetString("vinyl-popout-no-power"), data.VinylPlayerUid, null, PopupType.Medium);
+                _popups.PopupEntity(Loc.GetString("vinyl-popout-no-power"), data.VinylPlayerUid, PopupType.Medium);
                 EjectVinyl(data.VinylPlayerUid, vinylUid);
                 continue;
             }
@@ -144,7 +144,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
             if (!CheckForRadioConnection(data.VinylPlayerUid))
             {
                 _trackingVinyls.Remove(vinylUid);
-                _popups.PopupPredicted(Loc.GetString("vinyl-popout-no-radio-connection"), data.VinylPlayerUid, null, PopupType.Medium);
+                _popups.PopupEntity(Loc.GetString("vinyl-popout-no-radio-connection"), data.VinylPlayerUid, PopupType.Medium);
                 EjectVinyl(data.VinylPlayerUid, vinylUid);
                 continue;
             }
@@ -202,7 +202,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
         _audio.PlayPvs(summonComp.BurnSound, vinylCoords, AudioParams.Default.WithVolume(-5f));
 
         // Spawn ash at the vinyl's location
-        Spawn("Ash", vinylCoords);
+        SpawnAttachedTo("Ash", vinylCoords);
 
         // Delete the vinyl
         QueueDel(vinylUid);

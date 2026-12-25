@@ -13,8 +13,14 @@ namespace Content.Shared.Movement.Events;
 ///     If you subscribe to this you must also call <see cref="ActionBlockerSystem.UpdateCanMove(EntityUid,InputMoverComponent?)"/>
 ///     both when you want to prevent a mob from moving, and when you want to allow them to move again!
 /// </remarks>
-public sealed class UpdateCanMoveEvent : CancellableEntityEventArgs
+public sealed class UpdateCanMoveEvent : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public UpdateCanMoveEvent(EntityUid uid)
     {
         Uid = uid;

@@ -22,7 +22,7 @@ public sealed partial class WraithActionUserWhitelistSystem : EntitySystem
             return;
 
         if (ent.Comp.Popup.HasValue)
-            _popup.PopupClient(Loc.GetString(ent.Comp.Popup), args.User, PopupType.MediumCaution);
+            _popup.PopupEntity(Loc.GetString(ent.Comp.Popup), args.User, args.User, PopupType.MediumCaution);
 
         args.Cancelled = true;
     }

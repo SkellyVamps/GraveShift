@@ -22,13 +22,11 @@ public sealed partial class DepartmentDropPodRuleSystem : StationEventSystem<Dep
     [Dependency] private RadioSystem _radio = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
 
-    protected override void Started(EntityUid uid,
-        DepartmentDropPodRuleComponent component,
-        GameRuleComponent gameRule,
-        GameRuleStartedEvent args)
+    protected override void Started(Entity<DepartmentDropPodRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        base.Started(rule, ref args);
 
+        var (_, component, _) = rule;
         if (!TryGetRandomStation(out var station)
             || !TryComp<StationDataComponent>(station, out var stationData)
             || !TryFindTarget(component, stationData, out var coordinates)

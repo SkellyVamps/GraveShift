@@ -322,7 +322,7 @@ public sealed partial class GunSystem : SharedGunSystem
             return;
         }
 
-        var ent = Spawn(message.Prototype, coordinates);
+        var ent = SpawnAttachedTo(message.Prototype, coordinates);
         TransformSystem.SetWorldRotationNoLerp(ent, message.Angle);
 
         if (tracked != null)

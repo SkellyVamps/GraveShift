@@ -22,6 +22,7 @@ public sealed partial class PlayerTab : Control
 {
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IOverlayManager _overlayManager = default!;
     [Dependency] private IPlayerManager _playerMan = default!;
     [Dependency] private IPrototypeManager _proto = default!;
 
@@ -48,9 +49,6 @@ public sealed partial class PlayerTab : Control
         RobustXamlLoader.Load(this);
 
         _adminSystem = _entManager.System<AdminSystem>();
-        _adminSystem.PlayerListChanged += RefreshPlayerList;
-        _adminSystem.OverlayEnabled += OverlayEnabled;
-        _adminSystem.OverlayDisabled += OverlayDisabled;
 
         _config.OnValueChanged(CCVars.AdminPlayerTabRoleSetting, RoleSettingChanged, true);
         _config.OnValueChanged(CCVars.AdminPlayerTabColorSetting, ColorSettingChanged, true);
@@ -70,6 +68,28 @@ public sealed partial class PlayerTab : Control
 
         RefreshPlayerList(_adminSystem.PlayerList);
 
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+
+        _adminSystem.PlayerListChanged += RefreshPlayerList;
+        _adminSystem.OverlayEnabled += OverlayEnabled;
+        _adminSystem.OverlayDisabled += OverlayDisabled;
+
+        // Catch up on anything that changed while the menu was closed.
+        OverlayButton.Pressed = _overlayManager.HasOverlay<AdminNameOverlay>();
+        RefreshPlayerList(_adminSystem.PlayerList);
+    }
+
+    protected override void ExitedTree()
+    {
+        base.ExitedTree();
+
+        _adminSystem.PlayerListChanged -= RefreshPlayerList;
+        _adminSystem.OverlayEnabled -= OverlayEnabled;
+        _adminSystem.OverlayDisabled -= OverlayDisabled;
     }
 
     #region Antag Overlay
@@ -102,22 +122,6 @@ public sealed partial class PlayerTab : Control
     {
         _showDisconnected = args.Button.Pressed;
         RefreshPlayerList(_players);
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (disposing)
-        {
-            _adminSystem.PlayerListChanged -= RefreshPlayerList;
-            _adminSystem.OverlayEnabled -= OverlayEnabled;
-            _adminSystem.OverlayDisabled -= OverlayDisabled;
-
-            OverlayButton.OnPressed -= OverlayButtonPressed;
-
-            ListHeader.OnHeaderClicked -= HeaderClicked;
-        }
     }
 
     #region ListContainer

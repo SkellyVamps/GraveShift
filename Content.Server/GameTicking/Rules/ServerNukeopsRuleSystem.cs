@@ -160,8 +160,8 @@ public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
                 if (ev.OwningStation == GetOutpost(uid))
                 {
                     nukeops.WinConditions.Add(WinCondition.NukeExplodedOnNukieOutpost);
-                    SetWinType((uid, nukeops), WinType.CrewMajor, GameTicker.IsGameRuleActive(NukeopsGameRule)); // End the round ONLY if the actual gamemode is NukeOps.
-                    if (!GameTicker.IsGameRuleActive(NukeopsGameRule)) // End the rule if the LoneOp shuttle got nuked, because that particular LoneOp clearly failed, and should not be considered a Syndie victory even if a future LoneOp wins.
+                    SetWinType((uid, nukeops), WinType.CrewMajor, GameTicker.GetActiveGameRules(NukeopsGameRule).Any()); // End the round ONLY if the actual gamemode is NukeOps.
+                    if (!GameTicker.GetActiveGameRules(NukeopsGameRule).Any()) // End the rule if the LoneOp shuttle got nuked, because that particular LoneOp clearly failed, and should not be considered a Syndie victory even if a future LoneOp wins.
                         GameTicker.EndGameRule(uid);
                     continue;
                 }
@@ -192,7 +192,7 @@ public sealed partial class ServerNukeopsRuleSystem : NukeopsRuleSystem
                 nukeops.WinConditions.Add(WinCondition.NukeExplodedOnIncorrectLocation);
             }
 
-            if (GameTicker.IsGameRuleActive(NukeopsGameRule)) // If it's Nukeops then end the round on any detonation
+            if (GameTicker.GetActiveGameRules(NukeopsGameRule).Any()) // If it's Nukeops then end the round on any detonation
             {
                 _roundEndSystem.EndRound();
             }

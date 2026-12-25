@@ -39,7 +39,7 @@ public sealed partial class HasturDevourSystem : EntitySystem
         // Stun the target first
         _stun.TryUpdateStunDuration(args.Target, ent.Comp.StunDuration);
 
-        _popup.PopupPredicted(Loc.GetString("hastur-devour", ("user", ent.Owner), ("target", args.Target)),ent.Owner, args.Target, PopupType.LargeCaution);
+        _popup.PopupEntity(Loc.GetString("hastur-devour", ("user", ent.Owner), ("target", args.Target)),ent.Owner, PopupType.LargeCaution);
 
         _audio.PlayPredicted(ent.Comp.DevourSound, ent.Owner, ent.Owner);
 

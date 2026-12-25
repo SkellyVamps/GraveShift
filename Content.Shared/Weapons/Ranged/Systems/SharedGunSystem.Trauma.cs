@@ -169,7 +169,7 @@ public abstract partial class SharedGunSystem
                         SetCartridgeSpent(ent.Value, cartridge, true);
 
                         if (cartridge.DeleteOnSpawn)
-                            PredictedDel(ent.Value);
+                            Del(ent.Value);
                     }
                     else
                     {
@@ -209,7 +209,7 @@ public abstract partial class SharedGunSystem
                     };
                     RaiseLocalEvent(ent.Value, ref hitscanEv);
 
-                    PredictedDel(ent.Value);
+                    Del(ent.Value);
 
                     Audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, user);
                     Recoil(user, recoilDirection, gun.Comp.CameraRecoilScalarModified);
@@ -419,7 +419,7 @@ public abstract partial class SharedGunSystem
         {
             ent.Comp.UnspawnedCount--;
             DirtyField(ent.AsNullable(), nameof(BallisticAmmoProviderComponent.UnspawnedCount));
-            var ammoEnt = EntityManager.PredictedSpawn(ent.Comp.Proto, coordinates);
+            var ammoEnt = PredictedSpawn(ent.Comp.Proto, coordinates);
             EnsureShootable(ammoEnt);
             EjectCartridge(GetRandom(ent), user, ammoEnt);
         }

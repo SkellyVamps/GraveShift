@@ -92,7 +92,7 @@ public sealed partial class VentCrittersRule : StationEventSystem<VentCrittersRu
         {
             foreach (var spawn in _entityTable.GetSpawns(comp.Table))
             {
-                Spawn(spawn, coords);
+                SpawnAttachedTo(spawn, coords);
             }
         }
 
@@ -101,7 +101,7 @@ public sealed partial class VentCrittersRule : StationEventSystem<VentCrittersRu
 
         // guaranteed spawn
         var specialEntry = RobustRandom.Pick(comp.SpecialEntries);
-        Spawn(specialEntry.PrototypeId, coords);
+        SpawnAttachedTo(specialEntry.PrototypeId, coords);
     }
 
     private void PickLocation(VentCrittersRuleComponent comp)

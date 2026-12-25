@@ -61,11 +61,11 @@ public sealed partial class RandomGiftSystem : EntitySystem
             return;
 
         var coords = Transform(args.User).Coordinates;
-        var handsEnt = Spawn(component.SelectedEntity, coords);
+        var handsEnt = SpawnAttachedTo(component.SelectedEntity, coords);
         _adminLogger.Add(LogType.EntitySpawn, LogImpact.Low, $"{ToPrettyString(args.User)} used {ToPrettyString(uid)} which spawned {ToPrettyString(handsEnt)}");
         EnsureComp<ItemComponent>(handsEnt); // Goob - readd forced item, for insane mode
         if (component.Wrapper is not null)
-            Spawn(component.Wrapper, coords);
+            SpawnAttachedTo(component.Wrapper, coords);
 
         _audio.PlayPvs(component.Sound, args.User);
 
@@ -75,7 +75,7 @@ public sealed partial class RandomGiftSystem : EntitySystem
         QueueDel(uid);
 
         if (HasComp<IllegalItemComponent>(handsEnt)) // Goobmas
-            _audio.PlayGlobal("/Audio/_Goobstation/StationEvents/mariah.ogg", Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f));
+            _audio.PlayGlobal(new ResolvedPathSpecifier("/Audio/_Goobstation/StationEvents/mariah.ogg"), Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f));
 
         _hands.PickupOrDrop(args.User, handsEnt);
 

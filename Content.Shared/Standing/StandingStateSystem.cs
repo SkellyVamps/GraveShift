@@ -216,12 +216,26 @@ public record struct DropHandItemsEvent(bool Handled = false); // Goob edit
 /// <summary>
 /// Subscribe if you can potentially block a down attempt.
 /// </summary>
-public sealed class DownAttemptEvent : CancellableEntityEventArgs;
+public sealed class DownAttemptEvent : EntityEventArgs, ICancellableEvent
+{
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+}
 
 /// <summary>
 /// Subscribe if you can potentially block a stand attempt.
 /// </summary>
-public sealed class StandAttemptEvent : CancellableEntityEventArgs;
+public sealed class StandAttemptEvent : EntityEventArgs, ICancellableEvent
+{
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+}
 
 /// <summary>
 /// Raised when an entity becomes standing

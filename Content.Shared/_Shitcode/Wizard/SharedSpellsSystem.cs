@@ -100,7 +100,6 @@ public abstract class SharedSpellsSystem : EntitySystem
 
     [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] protected readonly IRobustRandom Random = default!;
-    [Dependency] protected readonly IPrototypeManager ProtoMan = default!;
     [Dependency] protected readonly SharedTransformSystem TransformSystem = default!;
     [Dependency] protected readonly EntityLookupSystem Lookup = default!;
     [Dependency] protected readonly SharedMapSystem Map = default!;
@@ -456,7 +455,7 @@ public abstract class SharedSpellsSystem : EntitySystem
                 Emote(ev.Target, vocal.ScreamId);
 
             if (ev.Effect != null)
-                Spawn(ev.Effect.Value, Transform(ev.Target).Coordinates);
+                SpawnAttachedTo(ev.Effect.Value, Transform(ev.Target).Coordinates);
         }
 
         ev.Handled = true;
@@ -902,7 +901,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         for (var i = 0; i < Math.Min(tiles.Count, ev.Amount); i++)
         {
             var (coords, _) = Random.PickAndTake(tiles);
-            var trap = Spawn(Random.Pick(ev.Traps), coords);
+            var trap = SpawnAttachedTo(Random.Pick(ev.Traps), coords);
             var trapComp = EnsureComp<WizardTrapComponent>(trap);
             trapComp.IgnoredMinds.Add(mind);
             Dirty(trap, trapComp);
@@ -1269,7 +1268,7 @@ public abstract class SharedSpellsSystem : EntitySystem
                 return;
 
             Audio.PlayPvs(swapSound, transform.Coordinates);
-            var effect = Spawn(swapEffect, transform.Coordinates);
+            var effect = SpawnAttachedTo(swapEffect, transform.Coordinates);
             if (TryComp(effect, out TrailComponent? trail))
             {
                 trail.SpawnPosition = TransformSystem.GetWorldPosition(transform);
@@ -1363,7 +1362,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         if (Hands.TryPickup(user, item, hand, false))
             return item;
 
-        PredictedQueueDel(item);
+        QueueDel(item);
         Actions.SetCooldown(action, TimeSpan.FromSeconds(0.5));
         return null;
     }
@@ -1384,12 +1383,12 @@ public abstract class SharedSpellsSystem : EntitySystem
 
     private void Popup(EntityUid uid, string message, PopupType type = PopupType.Small)
     {
-        _popup.PopupClient(Loc.GetString(message), uid, uid, type);
+        _popup.PopupEntity(Loc.GetString(message), uid, uid, type);
     }
 
     private void PopupLoc(EntityUid uid, string locMessage, PopupType type = PopupType.Small)
     {
-        _popup.PopupClient(locMessage, uid, uid, type);
+        _popup.PopupEntity(locMessage, uid, uid, type);
     }
 
     private bool IsTouchSpellDenied(EntityUid target)
@@ -1468,7 +1467,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         {
             _inventory.TryUnequip(uid, slot, true, force, false, inventoryComponent);
 
-            var ent = Spawn(item, Transform(uid).Coordinates);
+            var ent = SpawnAttachedTo(item, Transform(uid).Coordinates);
             if (!_inventory.TryEquip(uid, ent, slot, true, force, false, inventoryComponent))
             {
                 Del(ent);

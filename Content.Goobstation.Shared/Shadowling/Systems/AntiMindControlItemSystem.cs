@@ -45,9 +45,8 @@ public sealed partial class AntiMindControlItemSystem : EntitySystem
 
         if (!_charges.HasCharges(uid, 1))
         {
-            _popupSystem.PopupPredicted(
+            _popupSystem.PopupEntity(
                 Loc.GetString("anti-mind-max-charges-reached"),
-                args.User,
                 args.User,
                 PopupType.MediumCaution);
             return;
@@ -95,7 +94,7 @@ public sealed partial class AntiMindControlItemSystem : EntitySystem
 
         if (HasComp<LesserShadowlingComponent>(target))
         {
-            _popupSystem.PopupPredicted(Loc.GetString("mind-control-lesser-shadowling"), user, user, PopupType.MediumCaution);
+            _popupSystem.PopupEntity(Loc.GetString("mind-control-lesser-shadowling"), user, PopupType.MediumCaution);
             return;
         }
 
@@ -106,10 +105,10 @@ public sealed partial class AntiMindControlItemSystem : EntitySystem
             if (!HasComp<EnthrallResistanceComponent>(target))
                 EnsureComp<EnthrallResistanceComponent>(target);
 
-            var enthrallRes = EntityManager.GetComponent<EnthrallResistanceComponent>(target);
+            var enthrallRes = Comp<EnthrallResistanceComponent>(target);
             enthrallRes.ExtraTime += enthrallRes.ExtraTimeUpdate;
 
-            _popupSystem.PopupPredicted(Loc.GetString("mind-control-thrall-done"), target, target, PopupType.MediumCaution);
+            _popupSystem.PopupEntity(Loc.GetString("mind-control-thrall-done"), target, PopupType.MediumCaution);
         }
 
         _audioSystem.PlayPredicted(

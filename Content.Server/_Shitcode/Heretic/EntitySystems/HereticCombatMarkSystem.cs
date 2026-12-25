@@ -33,7 +33,6 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
     [Dependency] private readonly SharedDoorSystem _door = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly BloodstreamSystem _blood = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SharedStaminaSystem _stamina = default!;
     [Dependency] private readonly ProtectiveBladeSystem _pbs = default!;
@@ -122,11 +121,11 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
 
                 if (Exists(cosmicMark.CosmicDiamondUid))
                 {
-                    Spawn(cosmicMark.CosmicCloud, targetCoords);
+                    SpawnAttachedTo(cosmicMark.CosmicCloud, targetCoords);
                     var newCoords = Transform(cosmicMark.CosmicDiamondUid.Value).Coordinates;
                     _pulling.StopAllPulls(target);
                     _transform.SetCoordinates(target, newCoords);
-                    Spawn(cosmicMark.CosmicCloud, newCoords);
+                    SpawnAttachedTo(cosmicMark.CosmicCloud, newCoords);
                     Del(cosmicMark.CosmicDiamondUid.Value); // Just in case
                 }
 
@@ -166,10 +165,11 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
         if (!_timing.IsFirstTimePredicted)
             return;
 
-        foreach (var comp in EntityQuery<HereticCombatMarkComponent>())
+        var query = EntityQueryEnumerator<HereticCombatMarkComponent>();
+        while (query.MoveNext(out var uid, out var comp))
         {
             if (_timing.CurTime > comp.Timer)
-                RemComp(comp.Owner, comp);
+                RemComp(uid, comp);
         }
     }
 

@@ -587,14 +587,14 @@ namespace Content.Server.Construction
         /// <param name="uid">The entity the event is directed to.</param>
         /// <param name="construction">The construction component to queue the event on.</param>
         /// <param name="args">The directed event to be queued.</param>
-        /// <remarks>Events inheriting <see cref="HandledEntityEventArgs"/> are treated specially by this method.
+        /// <remarks>Events inheriting <see cref="IHandleableEvent"/> are treated specially by this method.
         ///          They will only be queued if they can be validated against the current construction state,
         ///          in which case they will also be set as handled.</remarks>
         private void EnqueueEvent(EntityUid uid, ConstructionComponent construction, object args)
         {
             // For handled events, we will check if the event leads to a valid construction interaction.
             // If it does, we mark the event as handled and then enqueue it as normal.
-            if (args is HandledEntityEventArgs handled)
+            if (args is IHandleableEvent handled)
             {
                 // If they're already handled, we do nothing.
                 if (handled.Handled)
@@ -671,8 +671,11 @@ namespace Content.Server.Construction
 
     #endregion
 
-    public sealed class OnConstructionTemperatureEvent : HandledEntityEventArgs
+    public sealed class OnConstructionTemperatureEvent : EntityEventArgs, IHandleableEvent
     {
+        /// <inheritdoc/>
+        public bool Handled { get; set; }
+
         public HandleResult? Result;
     }
 }

@@ -14,6 +14,7 @@ using Content.Shared.Polymorph;
 using Content.Shared.Actions.Events;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Server.Bingle;
 
@@ -23,6 +24,9 @@ public sealed partial class BingleSystem : EntitySystem
     [Dependency] private PolymorphSystem _polymorph = default!;
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
+
+    private static readonly EntProtoId UpgradeAction = "ActionBingleUpgrade";
+
     public override void Initialize()
     {
         base.Initialize();
@@ -42,7 +46,7 @@ public sealed partial class BingleSystem : EntitySystem
             return;
 
         if (component.Prime)
-            component.MyPit = Spawn("BinglePit", cords);
+            component.MyPit = SpawnAttachedTo("BinglePit", cords);
         else
         {
             var query = EntityQueryEnumerator<BinglePitComponent>();
@@ -67,7 +71,7 @@ public sealed partial class BingleSystem : EntitySystem
         if (component.Upgraded)
             return;
 
-        _actions.AddAction(uid, "ActionBingleUpgrade", uid);
+        _actions.AddAction(uid, UpgradeAction, uid);
 
         _popup.PopupEntity(Loc.GetString("bingle-upgrade-success"), uid, uid);
         component.Upgraded = true;

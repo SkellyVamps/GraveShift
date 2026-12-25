@@ -46,7 +46,7 @@ public sealed partial class StorageSystem
         var items = new List<Entity<ItemComponent>>();
         foreach (var spawnPrototype in spawnItems)
         {
-            var ent = Spawn(spawnPrototype, coordinates);
+            var ent = SpawnAttachedTo(spawnPrototype, coordinates);
 
             // No, you are not allowed to fill a container with entity spawners.
             DebugTools.Assert(!ProtoMan.Index<EntityPrototype>(spawnPrototype)
@@ -102,7 +102,7 @@ public sealed partial class StorageSystem
             // No, you are not allowed to fill a container with entity spawners.
             DebugTools.Assert(!ProtoMan.Index<EntityPrototype>(item)
                 .HasComp(typeof(RandomSpawnerComponent), Factory));
-            var ent = Spawn(item, coordinates);
+            var ent = SpawnAttachedTo(item, coordinates);
 
             // handle depending on storage component, again this should be unified after ECS
             if (entityStorageComp != null && EntityStorage.Insert(ent, uid, entityStorageComp))

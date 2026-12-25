@@ -21,8 +21,11 @@ public sealed partial class JobAddCollectiveMindRule : StationEventSystem<JobAdd
     [Dependency] private SharedJobSystem _job = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
 
-    protected override void Started(EntityUid uid, JobAddCollectiveMindRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<JobAddCollectiveMindRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
+        base.Started(rule, ref args);
+
+        var (_, component, _) = rule;
         var query = EntityQueryEnumerator<MindContainerComponent>();
         while (query.MoveNext(out var target, out var mindContainer))
         {

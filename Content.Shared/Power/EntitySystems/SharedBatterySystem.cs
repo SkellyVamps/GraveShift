@@ -78,7 +78,7 @@ public abstract partial class SharedBatterySystem : EntitySystem
             return;
 
         var chargePercentRounded = 0;
-        var currentCharge = GetCharge(ent.AsNullable());
+        var currentCharge = GetBatteryCharge(ent.AsNullable());
         if (ent.Comp.MaxCharge != 0)
             chargePercentRounded = (int)(100 * currentCharge / ent.Comp.MaxCharge);
         args.PushMarkup(
@@ -95,7 +95,7 @@ public abstract partial class SharedBatterySystem : EntitySystem
     /// </summary>
     private void CalculateBatteryPrice(Entity<BatteryComponent> ent, ref PriceCalculationEvent args)
     {
-        args.Price += GetCharge(ent.AsNullable()) * ent.Comp.PricePerJoule;
+        args.Price += GetBatteryCharge(ent.AsNullable()) * ent.Comp.PricePerJoule;
     }
 
     private void OnChangeCharge(Entity<BatteryComponent> ent, ref ChangeChargeEvent args)
@@ -108,7 +108,7 @@ public abstract partial class SharedBatterySystem : EntitySystem
 
     private void OnGetCharge(Entity<BatteryComponent> ent, ref GetChargeEvent args)
     {
-        args.CurrentCharge += GetCharge(ent.AsNullable());
+        args.CurrentCharge += GetBatteryCharge(ent.AsNullable());
         args.MaxCharge += ent.Comp.MaxCharge;
     }
 

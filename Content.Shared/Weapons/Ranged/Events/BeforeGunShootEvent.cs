@@ -7,8 +7,14 @@ namespace Content.Shared.Weapons.Ranged.Events;
 /// <summary>
 ///     This event is triggered on an entity right before they shoot a gun.
 /// </summary>
-public sealed partial class SelfBeforeGunShotEvent : CancellableEntityEventArgs, IInventoryRelayEvent
+public sealed partial class SelfBeforeGunShotEvent : EntityEventArgs, ICancellableEvent, IInventoryRelayEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public SlotFlags TargetSlots { get; } = SlotFlags.WITHOUT_POCKET;
     public readonly EntityUid Shooter;
     public readonly Entity<GunComponent> Gun;

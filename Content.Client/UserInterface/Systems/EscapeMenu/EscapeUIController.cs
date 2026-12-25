@@ -194,7 +194,7 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
 
         if (_escapeWindow != null)
         {
-            _escapeWindow.Dispose();
+            _escapeWindow.Orphan();
             _escapeWindow = null;
         }
 
@@ -332,7 +332,7 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
 
     private void CloseCharacterSetup()
     {
-        _characterWindow?.Dispose();
+        _characterWindow?.Orphan();
         _characterWindow = null;
         _characterSetup = null;
         _profileEditor = null;
@@ -349,6 +349,9 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
 
     private void ReloadCharacterSetup()
     {
+        if (_characterWindow is not { IsOpen: true }) // GraveShift: its previews would never be deleted
+            return;
+
         _characterSetup?.ReloadCharacterPickers();
         _profileEditor?.SetProfile(
             (HumanoidCharacterProfile?) _preferencesManager.Preferences?.SelectedCharacter,

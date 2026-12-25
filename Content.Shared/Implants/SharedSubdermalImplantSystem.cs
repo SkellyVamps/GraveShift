@@ -102,7 +102,7 @@ public abstract partial class SharedSubdermalImplantSystem : EntitySystem
             return null; // can't interact with predicted spawns yet
 
         var coords = Transform(target).Coordinates;
-        var implant = Spawn(implantId, coords);
+        var implant = SpawnAttachedTo(implantId, coords);
 
         if (TryComp<SubdermalImplantComponent>(implant, out var implantComp))
         {

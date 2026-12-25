@@ -64,7 +64,6 @@ namespace Content.Client.LateJoin
 
             ContentsContainer.AddChild(_base);
 
-            _jobRequirements.Updated += RebuildUI;
             RebuildUI();
 
             SelectedId += x =>
@@ -74,8 +73,22 @@ namespace Content.Client.LateJoin
                 _consoleHost.ExecuteCommand($"joingame {CommandParsing.Escape(jobId)} {station}");
                 Close();
             };
+        }
 
+        protected override void EnteredTree()
+        {
+            base.EnteredTree();
+
+            _jobRequirements.Updated += RebuildUI;
             _gameTicker.LobbyJobsAvailableUpdated += JobsAvailableUpdated;
+        }
+
+        protected override void ExitedTree()
+        {
+            base.ExitedTree();
+
+            _jobRequirements.Updated -= RebuildUI;
+            _gameTicker.LobbyJobsAvailableUpdated -= JobsAvailableUpdated;
         }
 
         private void RebuildUI()
@@ -328,19 +341,6 @@ namespace Content.Client.LateJoin
                         }
                     }
                 }
-            }
-        }
-
-        protected override void Dispose(bool disposing)
-        {
-            base.Dispose(disposing);
-
-            if (disposing)
-            {
-                _jobRequirements.Updated -= RebuildUI;
-                _gameTicker.LobbyJobsAvailableUpdated -= JobsAvailableUpdated;
-                _jobButtons.Clear();
-                _jobCategories.Clear();
             }
         }
     }

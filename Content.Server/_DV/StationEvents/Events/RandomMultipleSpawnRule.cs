@@ -12,17 +12,18 @@ public sealed class RandomMultipleSpawnRule : StationEventSystem<RandomMultipleS
 {
     [Dependency] private readonly IRobustRandom _random = default!;
 
-    protected override void Started(EntityUid uid, RandomMultipleSpawnRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<RandomMultipleSpawnRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, comp, gameRule, args);
+        base.Started(rule, ref args);
 
+        var comp = rule.Comp1;
         var amount = _random.Next(comp.MinAmount, comp.MaxAmount);
         for (int i = 0; i < amount; i++)
         {
             if (TryFindRandomTile(out _, out _, out _, out var coords))
             {
                 Sawmill.Info($"Spawning {comp.Prototype} at {coords}");
-                Spawn(comp.Prototype, coords);
+                SpawnAttachedTo(comp.Prototype, coords);
             }
         }
     }

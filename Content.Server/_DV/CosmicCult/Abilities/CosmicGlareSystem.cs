@@ -45,7 +45,7 @@ public sealed class CosmicGlareSystem : EntitySystem
     private void OnCosmicGlare(Entity<CosmicCultComponent> uid, ref EventCosmicGlare args)
     {
         _audio.PlayPvs(uid.Comp.GlareSFX, uid);
-        Spawn(uid.Comp.GlareVFX, Transform(uid).Coordinates);
+        SpawnAttachedTo(uid.Comp.GlareVFX, Transform(uid).Coordinates);
         _cult.MalignEcho(uid);
         args.Handled = true;
 

@@ -64,7 +64,7 @@ public sealed partial class OutfitSystem : EntitySystem
                 if (gearStr == string.Empty)
                     continue;
 
-                var equipmentEntity = Spawn(gearStr, Comp<TransformComponent>(target).Coordinates);
+                var equipmentEntity = SpawnAttachedTo(gearStr, Comp<TransformComponent>(target).Coordinates);
                 if (slot.Name == "id" &&
                     TryComp(equipmentEntity, out PdaComponent? pdaComponent) &&
                     TryComp<IdCardComponent>(pdaComponent.ContainedId, out var id))
@@ -91,7 +91,7 @@ public sealed partial class OutfitSystem : EntitySystem
 
                     foreach (var entProto in entProtos)
                     {
-                        var spawnedEntity = Spawn(entProto, Transform(target).Coordinates);
+                        var spawnedEntity = SpawnAttachedTo(entProto, Transform(target).Coordinates);
                         _storageSystem.Insert(equipmentEntity, spawnedEntity, out _, storageComp: storage, playSound: false);
                     }
 
@@ -131,7 +131,7 @@ public sealed partial class OutfitSystem : EntitySystem
         {
             foreach (var prototype in startingGear.Inhand)
             {
-                var inhandEntity = Spawn(prototype, coords);
+                var inhandEntity = SpawnAttachedTo(prototype, coords);
                 _handSystem.TryPickup(target, inhandEntity, checkActionBlocker: false, handsComp: handsComponent);
             }
         }
@@ -154,7 +154,7 @@ public sealed partial class OutfitSystem : EntitySystem
                 break;
 
             // Don't require a player, so this works on Urists
-            profile ??= EntityManager.TryGetComponent<HumanoidAppearanceComponent>(target, out var comp)
+            profile ??= TryComp<HumanoidAppearanceComponent>(target, out var comp)
                 ? HumanoidCharacterProfile.DefaultWithSpecies(comp.Species)
                 : new HumanoidCharacterProfile();
             // Try to get the user's existing loadout for the role

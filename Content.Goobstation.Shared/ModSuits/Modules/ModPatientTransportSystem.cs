@@ -72,13 +72,13 @@ public sealed partial class ModPatientTransportSystem : EntitySystem
         if (ent.Comp.RequireRestrained
             && !(TryComp<CuffableComponent>(target, out var cuffable) && _cuffable.IsCuffed((target, cuffable))))
         {
-            _popup.PopupClient(Loc.GetString("modsuit-capture-not-restrained"), args.User, args.User);
+            _popup.PopupEntity(Loc.GetString("modsuit-capture-not-restrained"), args.User, args.User);
             return;
         }
 
         if (ent.Comp.LinkedBag != null)
         {
-            _popup.PopupClient(Loc.GetString("modsuit-transport-already-linked"), args.User, args.User);
+            _popup.PopupEntity(Loc.GetString("modsuit-transport-already-linked"), args.User, args.User);
             return;
         }
 
@@ -100,7 +100,7 @@ public sealed partial class ModPatientTransportSystem : EntitySystem
         if (_net.IsClient || ent.Comp.LinkedBag != null || TerminatingOrDeleted(target))
             return;
 
-        var bag = Spawn(ent.Comp.BagPrototype, Transform(target).Coordinates);
+        var bag = SpawnAttachedTo(ent.Comp.BagPrototype, Transform(target).Coordinates);
         if (!_entityStorage.Insert(target, bag))
         {
             QueueDel(bag);
@@ -185,7 +185,7 @@ public sealed partial class ModPatientTransportSystem : EntitySystem
         var added = new List<string>();
         foreach (var (name, entry) in ent.Comp.CaptiveComponents)
         {
-            if (EntityManager.HasComponent(args.Entity, entry.Component.GetType()))
+            if (HasComp(args.Entity, entry.Component.GetType()))
                 continue;
 
             added.Add(name);

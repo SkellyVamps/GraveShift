@@ -1,6 +1,5 @@
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
-using Robust.Shared.Network;
 using Content.Shared._DV.Construction;
 using Content.Shared.Singularity.Components;
 using Content.Shared.Singularity.EntitySystems;
@@ -9,7 +8,6 @@ namespace Content.Shared._Omu.DiodeDisc;
 
 public sealed class DiodeDiscSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedEmitterSystem _emitter = default!;
 
@@ -51,7 +49,7 @@ public sealed class DiodeDiscSystem : EntitySystem
         var user = args.Args.User;
         // do the upgrading now
         EntityManager.AddComponents(target, ent.Comp.ComponentsToAdd);
-        PredictedQueueDel(ent);
+        QueueDel(ent);
 
         // GraveShift: official moved the emitter's bolt onto its ammo provider.
         _emitter.SetBoltType(target, ent.Comp.NewBolt);

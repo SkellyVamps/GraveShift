@@ -33,16 +33,19 @@ public sealed partial class VoiceModeLabel : Label
         // Labels ignore the mouse by default, which would hide the tooltip.
         MouseFilter = MouseFilterMode.Stop;
 
-        _cfg.OnValueChanged(GoobCVars.VoiceChatEnabled, OnEnabledChanged, true);
         UpdateState();
     }
 
-    protected override void Dispose(bool disposing)
+    protected override void EnteredTree()
     {
-        base.Dispose(disposing);
+        base.EnteredTree();
+        _cfg.OnValueChanged(GoobCVars.VoiceChatEnabled, OnEnabledChanged, true);
+    }
 
-        if (disposing)
-            _cfg.UnsubValueChanged(GoobCVars.VoiceChatEnabled, OnEnabledChanged);
+    protected override void ExitedTree()
+    {
+        base.ExitedTree();
+        _cfg.UnsubValueChanged(GoobCVars.VoiceChatEnabled, OnEnabledChanged);
     }
 
     protected override void FrameUpdate(FrameEventArgs args)

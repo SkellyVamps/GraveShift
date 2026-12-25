@@ -68,7 +68,7 @@ public sealed partial class PlungerSystem : EntitySystem
         var spawn = ProtoMan.Index<WeightedRandomEntityPrototype>(plunge.PlungerLoot).Pick(_random);
 
         _audio.PlayPredicted(plunge.Sound, uid, uid);
-        Spawn(spawn, Transform(target).Coordinates);
+        SpawnAttachedTo(spawn, Transform(target).Coordinates);
         RemComp<PlungerUseComponent>(target);
         Dirty(target, plunge);
 

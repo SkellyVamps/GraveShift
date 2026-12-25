@@ -164,7 +164,7 @@ public partial class XenobiologySystem
 
         _containerSystem.EmptyContainer(ent.Comp.Stomach);
         _latch.Unlatch(ent);
-        PredictedQueueDel(ent);
+        QueueDel(ent);
     }
 
     // <summary>

@@ -60,7 +60,7 @@ public sealed partial class GibActionSystem : EntitySystem
         // Goobstation start
         if (HasComp<MansusGraspBlockTriggerComponent>(args.Action.Owner) && HasComp<MansusGraspAffectedComponent>(args.Performer))
         {
-            _popupSystem.PopupClient(Loc.GetString("mansus-grasp-trigger-fail"), args.Performer, args.Performer);
+            _popupSystem.PopupEntity(Loc.GetString("mansus-grasp-trigger-fail"), args.Performer, args.Performer);
             return;
         }
         // Goobstation end

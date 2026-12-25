@@ -221,7 +221,7 @@ public abstract partial class InteractionTest : GameTest
             SEntMan.System<SharedMindSystem>().WipeMind(ServerSession!.ContentData()?.Mind);
 
             CEntMan.TryGetNetEntity(cPlayerMan.LocalEntity, out old);
-            SPlayer = SEntMan.SpawnEntity(PlayerPrototype, SEntMan.GetCoordinates(PlayerCoords));
+            SPlayer = SEntMan.SpawnAttachedTo(PlayerPrototype, SEntMan.GetCoordinates(PlayerCoords));
             Player = SEntMan.GetNetEntity(SPlayer);
             Server.PlayerMan.SetAttachedEntity(ServerSession, SPlayer);
             Hands = SEntMan.GetComponentOrNull<HandsComponent>(SPlayer);

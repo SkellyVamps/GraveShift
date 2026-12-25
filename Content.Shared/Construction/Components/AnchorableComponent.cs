@@ -34,8 +34,14 @@ namespace Content.Shared.Construction.Components
         Unanchorable = 1 << 1,
     }
 
-    public abstract class BaseAnchoredAttemptEvent : CancellableEntityEventArgs
+    public abstract class BaseAnchoredAttemptEvent : EntityEventArgs, ICancellableEvent
     {
+        /// <inheritdoc/>
+        public bool Cancelled { get; set; }
+
+        /// <inheritdoc/>
+        public void Cancel() => Cancelled = true;
+
         public EntityUid User { get; }
         public EntityUid Tool { get; }
 

@@ -67,7 +67,7 @@ public sealed class CosmicColossusSystem : EntitySystem
                 _transform.Unanchor(ent);
                 _audio.PlayPvs(comp.ReawakenSfx, ent);
                 comp.Hibernating = false;
-                Spawn(comp.CultBigVfx, Transform(ent).Coordinates);
+                SpawnAttachedTo(comp.CultBigVfx, Transform(ent).Coordinates);
                 if (!TryComp<DamageableComponent>(ent, out var damageable))
                     continue;
                 _damage.TryChangeDamage(ent, damageable.Damage / 2 * -1, true);

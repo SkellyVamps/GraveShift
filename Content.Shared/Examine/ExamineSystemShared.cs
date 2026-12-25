@@ -642,8 +642,14 @@ namespace Content.Shared.Examine
     /// <summary>
     ///     Event raised directed at an entity that someone is attempting to examine
     /// </summary>
-    public sealed class ExamineAttemptEvent : CancellableEntityEventArgs
+    public sealed class ExamineAttemptEvent : EntityEventArgs, ICancellableEvent
     {
+        /// <inheritdoc/>
+        public bool Cancelled { get; set; }
+
+        /// <inheritdoc/>
+        public void Cancel() => Cancelled = true;
+
         public readonly EntityUid Examiner;
 
         public ExamineAttemptEvent(EntityUid examiner)

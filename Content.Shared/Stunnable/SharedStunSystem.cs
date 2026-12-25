@@ -442,7 +442,7 @@ public abstract partial class SharedStunSystem : EntitySystem
         args.Cancel();
     }
 
-    private void OnAttempt(EntityUid uid, StunnedComponent stunned, CancellableEntityEventArgs args)
+    private void OnAttempt(EntityUid uid, StunnedComponent stunned, ICancellableEvent args)
     {
         args.Cancel();
     }

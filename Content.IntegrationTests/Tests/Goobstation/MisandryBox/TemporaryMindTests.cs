@@ -195,13 +195,13 @@ public sealed class TemporaryMindTests
             mindSys.TryGetMind(player, out var origMindId, out _);
             ctx.OrigMindId = origMindId;
 
-            ctx.OriginalBody = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            ctx.OriginalBody = entMan.Spawn(null, MapCoordinates.Nullspace);
             entMan.EnsureComponent<MindContainerComponent>(ctx.OriginalBody);
             mindSys.SetGhostOnShutdown(ctx.OriginalBody, false);
             mindSys.TransferTo(ctx.OrigMindId, ctx.OriginalBody);
             playerMan.SetAttachedEntity(player, ctx.OriginalBody);
 
-            ctx.NewBody = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            ctx.NewBody = entMan.Spawn(null, MapCoordinates.Nullspace);
             entMan.EnsureComponent<MindContainerComponent>(ctx.NewBody);
         });
 

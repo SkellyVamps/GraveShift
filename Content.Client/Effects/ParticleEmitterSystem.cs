@@ -60,7 +60,7 @@ public sealed partial class ParticleEmitterSystem : SharedParticleEmitterSystem
             if (_timing.CurTime < active.NextEmissionTime && !maxDistanceReached)
                 continue;
 
-            Spawn(emitter.EffectPrototype, coordinates);
+            SpawnAttachedTo(emitter.EffectPrototype, coordinates);
 
             active.LastEmissionPosition = coordinates;
             active.NextEmissionTime = _timing.CurTime + TimeSpan.FromSeconds(emitter.SpawnInterval);

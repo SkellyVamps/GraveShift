@@ -20,7 +20,7 @@ public sealed class WornTRayScannerTest : InteractionTest
 {
     private const string Goggles = "ClothingEyesGlassesMeson";
     private const string Helmet = "ClothingHeadHatHardhatYellow";
-    private const string Cable = "CableApcExtension";
+    private const string FloorCable = "CableApcExtension";
 
     // The player needs an inventory and eyes.
     protected override string PlayerPrototype => "MobHuman";
@@ -55,7 +55,7 @@ public sealed class WornTRayScannerTest : InteractionTest
     public async Task WornGogglesScan()
     {
         await SetTile(Floor);
-        var cable = await Spawn(Cable);
+        var cable = await Spawn(FloorCable);
         var goggles = ToServer(await Spawn(Goggles));
 
         await Server.WaitAssertion(() =>
@@ -82,7 +82,7 @@ public sealed class WornTRayScannerTest : InteractionTest
     public async Task ScannerOnTheHeadScans()
     {
         await SetTile(Floor);
-        var cable = await Spawn(Cable);
+        var cable = await Spawn(FloorCable);
         var helmet = ToServer(await Spawn(Helmet));
 
         await Server.WaitAssertion(() =>

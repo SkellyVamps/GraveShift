@@ -257,15 +257,12 @@ public sealed class WizardRuleSystem : GameRuleSystem<WizardRuleComponent>
         return grids.Count == 0 ? null : _random.Pick(grids);
     }
 
-    protected override void Started(EntityUid uid,
-        WizardRuleComponent component,
-        GameRuleComponent gameRule,
-        GameRuleStartedEvent args)
+    protected override void Started(Entity<WizardRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
         var stations = GetWizardTargetStations().ToList();
         if (stations.Count == 0)
             return;
-        component.TargetStation = _random.Pick(stations);
+        rule.Comp1.TargetStation = _random.Pick(stations);
     }
 
     private void OnWizardGetBriefing(Entity<GoobWizardRoleComponent> ent, ref GetBriefingEvent args)

@@ -49,7 +49,7 @@ public sealed partial class VentClogRule : StationEventSystem<VentClogRuleCompon
             var quantity = weak ? ventClog.WeakReagentQuantity : ventClog.ReagentQuantity;
             solution.AddReagent(reagent, quantity);
 
-            var foamEnt = Spawn(ChemicalReactionSystem.FoamReaction, targetCoords);
+            var foamEnt = SpawnAttachedTo(ChemicalReactionSystem.FoamReaction, targetCoords);
             var spreadAmount = weak ? ventClog.WeakSpread : ventClog.Spread;
             _smoke.StartSmoke(foamEnt, solution, ventClog.Time, spreadAmount);
             Audio.PlayPvs(ventClog.Sound, targetCoords);

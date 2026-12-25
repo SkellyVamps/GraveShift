@@ -66,7 +66,7 @@ public abstract partial class SharedIntellicardExtrasSystem : EntitySystem
         if (TryComp<MindContainerComponent>(cardBrain, out MindContainerComponent? cardMindContainer)
             && cardMindContainer.Mind is null)
         {
-            _popup.PopupClient(Loc.GetString("intellicard-extras-contained-missing"), args.User, args.User, PopupType.MediumCaution);
+            _popup.PopupEntity(Loc.GetString("intellicard-extras-contained-missing"), args.User, args.User, PopupType.MediumCaution);
             QueueDel(cardBrain);
             args.Handled = true;
             return;
@@ -77,13 +77,13 @@ public abstract partial class SharedIntellicardExtrasSystem : EntitySystem
 
         if (cardHasAi && brainHasAi)
         {
-            _popup.PopupClient(Loc.GetString("intellicard-extras-target-occupied"), args.User, args.User, PopupType.Medium);
+            _popup.PopupEntity(Loc.GetString("intellicard-extras-target-occupied"), args.User, args.User, PopupType.Medium);
             args.Handled = true;
             return;
         }
         if (!cardHasAi && !brainHasAi)
         {
-            _popup.PopupClient(Loc.GetString("intellicard-extras-target-empty"), args.User, args.User, PopupType.Medium);
+            _popup.PopupEntity(Loc.GetString("intellicard-extras-target-empty"), args.User, args.User, PopupType.Medium);
             args.Handled = true;
             return;
         }

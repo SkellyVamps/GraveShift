@@ -88,7 +88,7 @@ public sealed partial class NullspaceSystem : SharedNullspaceSystem
             break;
         }
 
-        var body = Spawn(PlayerPrototype, new EntityCoordinates(instance, cell + new Vector2(0.5f, 0.5f)));
+        var body = SpawnAttachedTo(PlayerPrototype, new EntityCoordinates(instance, cell + new Vector2(0.5f, 0.5f)));
         var player = Comp<NullspacePlayerComponent>(body);
         player.Yaw = yaw;
         player.PrevYaw = yaw;

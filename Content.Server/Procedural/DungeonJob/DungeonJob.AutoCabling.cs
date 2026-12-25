@@ -154,7 +154,7 @@ public sealed partial class DungeonJob
             if (found)
                 continue;
 
-            _entManager.SpawnEntity(gen.Entity, _maps.GridTileToLocal(_gridUid, _grid, tile));
+            _entManager.SpawnAttachedTo(gen.Entity, _maps.GridTileToLocal(_gridUid, _grid, tile));
         }
     }
 }

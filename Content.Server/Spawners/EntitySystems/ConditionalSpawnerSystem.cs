@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using Content.Server.GameTicking;
 using Content.Server.Spawners.Components;
 using Content.Server.Stack;
@@ -82,7 +83,7 @@ public sealed partial class ConditionalSpawnerSystem : EntitySystem
 
         foreach (var rule in component.GameRules)
         {
-            if (!_ticker.IsGameRuleActive(rule))
+            if (!_ticker.GetActiveGameRules(rule).Any())
                 continue;
             Spawn(uid, component);
             return;

@@ -174,8 +174,8 @@ public sealed partial class ResourceSiphonSystem : EntitySystem
     {
         DeactivateSiphon(ent, "broken");
 
-        var speso = Spawn("SpaceCash", Transform(ent).Coordinates);
-        _stack.SetCount(speso, (int) ent.Comp.Credits);
+        var speso = SpawnAttachedTo("SpaceCash", Transform(ent).Coordinates);
+        _stack.SetCount((speso, null), (int) ent.Comp.Credits);
     }
     #endregion
 

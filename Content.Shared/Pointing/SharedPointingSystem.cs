@@ -244,7 +244,7 @@ public abstract partial class SharedPointingSystem : EntitySystem
             othersFilter = othersFilter.RemovePlayerByAttachedEntity(pointedMessageTarget);
         }
 
-        Popup.PopupPredicted(othersMessage, pointer, null, othersFilter, true);
+        Popup.PopupEntity(othersMessage, pointer, othersFilter, true);
 
         if (Exists(pointedMessageTarget))
         {

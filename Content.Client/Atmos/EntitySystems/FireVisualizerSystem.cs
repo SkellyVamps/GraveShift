@@ -94,7 +94,7 @@ public sealed partial class FireVisualizerSystem : VisualizerSystem<FireVisualsC
             component.CurrentDisplacement = fireDisplacement;
         }
 
-        component.LightEntity ??= Spawn(null, new EntityCoordinates(uid, default));
+        component.LightEntity ??= SpawnAttachedTo(null, new EntityCoordinates(uid, default));
         var light = EnsureComp<PointLightComponent>(component.LightEntity.Value);
 
         _lights.SetColor(component.LightEntity.Value, component.LightColor, light);

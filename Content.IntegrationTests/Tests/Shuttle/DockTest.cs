@@ -113,7 +113,7 @@ public sealed class DockTest : GameTest
         await server.WaitAssertion(() =>
         {
             mapSystem.SetTile(map.MapUid, mapGrid, Vector2i.Zero, new Tile(1));
-            var airlockEnt = entManager.SpawnEntity("AirlockShuttle", new EntityCoordinates(map.MapUid, Vector2.One / 2f));
+            var airlockEnt = entManager.SpawnAttachedTo("AirlockShuttle", new EntityCoordinates(map.MapUid, Vector2.One / 2f));
             Assert.That(entManager.GetComponent<TransformComponent>(airlockEnt).Anchored);
 
             var dockingConfig = dockingSystem.GetDockingConfig(shuttle, map.MapUid);

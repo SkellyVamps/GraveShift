@@ -410,7 +410,7 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
         args.PushMarkup(Loc.GetString("comp-kitchen-spike-victim-examine", ("target", Identity.Entity(ent, EntityManager))));
     }
 
-    private static void OnAttempt(EntityUid uid, KitchenSpikeHookedComponent component, CancellableEntityEventArgs args)
+    private static void OnAttempt(EntityUid uid, KitchenSpikeHookedComponent component, ICancellableEvent args)
     {
         args.Cancel();
     }

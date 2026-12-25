@@ -46,6 +46,8 @@ public sealed class MeritExamTest : MeritGameTest
     private const string SecurityExam = "Security";
     private const string EngineeringExam = "Engineering";
     private const string CargoExam = "Cargo";
+    private const string EmptyLineExam = "TestEmptyLineExam";
+    private const string BadExam = "TestBadExam";
 
     private static readonly string[] AllExams = { CommandExam, "Security", "Engineering", "Medical", "Science", "Cargo" };
 
@@ -1493,7 +1495,7 @@ public sealed class MeritExamTest : MeritGameTest
 
         await Server.WaitAssertion(() =>
         {
-            Assert.That(SProtoMan.TryIndex<MeritExamPrototype>("TestEmptyLineExam", out var exam), "the exam still loads");
+            Assert.That(SProtoMan.TryIndex<MeritExamPrototype>(EmptyLineExam, out var exam), "the exam still loads");
             Assert.That(exam!.Usable().Select(entry => entry.Id), Is.EqualTo(new[] { "good" }));
             Assert.That(exam.Problems(), Has.Count.EqualTo(2));
         });
@@ -1550,7 +1552,7 @@ public sealed class MeritExamTest : MeritGameTest
         await Reload(yaml);
         await Server.WaitAssertion(() =>
         {
-            var exam = SProtoMan.Index<MeritExamPrototype>("TestBadExam");
+            var exam = SProtoMan.Index<MeritExamPrototype>(BadExam);
             Assert.That(exam.Usable().Select(entry => entry.Question), Is.EqualTo(new[] { "A question" }));
             Assert.That(exam.Problems(), Has.Count.EqualTo(3));
         });

@@ -20,8 +20,6 @@ namespace Content.Server.Power.EntitySystems;
 
 public sealed partial class BatterySystem : SharedBatterySystem
 {
-    [Dependency] private readonly SharedContainerSystem _containers = default!; // WD EDIT
-
     private EntityQuery<EmpDisabledComponent> _disabledQuery; // Goobstation
 
     public override void Initialize()
@@ -67,7 +65,7 @@ public sealed partial class BatterySystem : SharedBatterySystem
         var enumerator = AllEntityQuery<PowerNetworkBatteryComponent, BatteryComponent>();
         while (enumerator.MoveNext(out var uid, out var netBat, out var bat))
         {
-            var currentCharge = GetCharge((uid, bat));
+            var currentCharge = GetCharge(uid).Charge;
             DebugTools.Assert(currentCharge <= bat.MaxCharge && currentCharge >= 0);
             netBat.NetworkBattery.Capacity = bat.MaxCharge;
             netBat.NetworkBattery.CurrentStorage = currentCharge;

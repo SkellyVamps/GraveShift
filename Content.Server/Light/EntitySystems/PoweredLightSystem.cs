@@ -14,7 +14,7 @@ public sealed partial class PoweredLightSystem : SharedPoweredLightSystem
         // TODO: Use ContainerFill dog
         if (ent.Comp.HasLampOnSpawn != null)
         {
-            var entity = Spawn(ent.Comp.HasLampOnSpawn, Transform(ent).Coordinates);
+            var entity = SpawnAttachedTo(ent.Comp.HasLampOnSpawn, Transform(ent).Coordinates);
             ContainerSystem.Insert(entity, ent.Comp.LightBulbContainer);
         }
         // need this to update visualizers

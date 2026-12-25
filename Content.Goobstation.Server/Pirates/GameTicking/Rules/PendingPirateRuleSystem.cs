@@ -69,10 +69,11 @@ public sealed partial class PendingPirateRuleSystem : GameRuleSystem<PendingPira
         }
     }
 
-    protected override void Started(EntityUid uid, PendingPirateRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<PendingPirateRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        base.Started(rule, ref args);
 
+        var (uid, component, _) = rule;
         // get station
         if (!AllEntityQuery<BecomesStationComponent, StationMemberComponent>().MoveNext(out var eqData, out _, out _))
             return;

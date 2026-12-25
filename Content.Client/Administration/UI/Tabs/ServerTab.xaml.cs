@@ -21,13 +21,6 @@ namespace Content.Client.Administration.UI.Tabs
             RobustXamlLoader.Load(this);
             IoCManager.InjectDependencies(this);
 
-            _config.OnValueChanged(CCVars.OocEnabled, OocEnabledChanged, true);
-            _config.OnValueChanged(CCVars.LoocEnabled, LoocEnabledChanged, true);
-            _config.OnValueChanged(CCVars.DeadChatEnabled, DeadChatEnabledChanged, true);
-            _config.OnValueChanged(CCVars.AfkTime, AfkTimeChanged, true);
-            _config.OnValueChanged(CCVars.AdminAfkTime, AdminAfkTimeChanged, true);
-            _config.OnValueChanged(CCVars.AfkConfirmTimeout, AfkConfirmTimeoutChanged, true);
-
             ServerShutdownButton.OnPressed += _ => _console.ExecuteCommand("shutdown");
 
             AfkTime.OnTextEntered += args => SendFloatCVar(CCVars.AfkTime.Name, args.Text);
@@ -36,6 +29,30 @@ namespace Content.Client.Administration.UI.Tabs
             AdminAfkTime.OnFocusExit += args => SendFloatCVar(CCVars.AdminAfkTime.Name, args.Text);
             AfkConfirmTimeout.OnTextEntered += args => SendFloatCVar(CCVars.AfkConfirmTimeout.Name, args.Text);
             AfkConfirmTimeout.OnFocusExit += args => SendFloatCVar(CCVars.AfkConfirmTimeout.Name, args.Text);
+        }
+
+        protected override void EnteredTree()
+        {
+            base.EnteredTree();
+
+            _config.OnValueChanged(CCVars.OocEnabled, OocEnabledChanged, true);
+            _config.OnValueChanged(CCVars.LoocEnabled, LoocEnabledChanged, true);
+            _config.OnValueChanged(CCVars.DeadChatEnabled, DeadChatEnabledChanged, true);
+            _config.OnValueChanged(CCVars.AfkTime, AfkTimeChanged, true);
+            _config.OnValueChanged(CCVars.AdminAfkTime, AdminAfkTimeChanged, true);
+            _config.OnValueChanged(CCVars.AfkConfirmTimeout, AfkConfirmTimeoutChanged, true);
+        }
+
+        protected override void ExitedTree()
+        {
+            base.ExitedTree();
+
+            _config.UnsubValueChanged(CCVars.OocEnabled, OocEnabledChanged);
+            _config.UnsubValueChanged(CCVars.LoocEnabled, LoocEnabledChanged);
+            _config.UnsubValueChanged(CCVars.DeadChatEnabled, DeadChatEnabledChanged);
+            _config.UnsubValueChanged(CCVars.AfkTime, AfkTimeChanged);
+            _config.UnsubValueChanged(CCVars.AdminAfkTime, AdminAfkTimeChanged);
+            _config.UnsubValueChanged(CCVars.AfkConfirmTimeout, AfkConfirmTimeoutChanged);
         }
 
         private void SendFloatCVar(string cvar, string text)
@@ -78,20 +95,6 @@ namespace Content.Client.Administration.UI.Tabs
         private void AfkConfirmTimeoutChanged(float value)
         {
             AfkConfirmTimeout.PlaceHolder = value.ToString(CultureInfo.InvariantCulture);
-        }
-
-        protected override void Dispose(bool disposing)
-        {
-            base.Dispose(disposing);
-
-            if (disposing)
-            {
-                _config.UnsubValueChanged(CCVars.OocEnabled, OocEnabledChanged);
-                _config.UnsubValueChanged(CCVars.LoocEnabled, LoocEnabledChanged);
-                _config.UnsubValueChanged(CCVars.AfkTime, AfkTimeChanged);
-                _config.UnsubValueChanged(CCVars.AdminAfkTime, AdminAfkTimeChanged);
-                _config.UnsubValueChanged(CCVars.AfkConfirmTimeout, AfkConfirmTimeoutChanged);
-            }
         }
     }
 }

@@ -115,7 +115,7 @@ public sealed class XenomorphEggSystem : EntitySystem
         _appearance.SetData(uid, XenomorphEggKey.Key, XenomorphEggVisualsStatus.Burst);
 
         var coordinates = Transform(uid).Coordinates;
-        var spawned = Spawn(component.FaceHuggerPrototype, coordinates);
+        var spawned = SpawnAttachedTo(component.FaceHuggerPrototype, coordinates);
 
         if (!TryComp<FaceHuggerComponent>(spawned, out var equipOn))
             return;

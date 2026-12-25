@@ -45,11 +45,9 @@ public sealed partial class ClothingGrantingSystem : EntitySystem
             if (HasComp(args.EquipTarget, newComp.GetType()))
                 continue;
 
-            newComp.Owner = args.EquipTarget;
-
             var temp = (object) newComp;
             _serializationManager.CopyTo(data.Component, ref temp);
-            EntityManager.AddComponent(args.EquipTarget, (Component)temp!);
+            AddComp(args.EquipTarget, (Component)temp!);
 
             component.Active[name] = true; // Goobstation
         }

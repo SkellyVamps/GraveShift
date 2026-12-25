@@ -197,7 +197,7 @@ public sealed partial class InjectorSystem : EntitySystem
         //Checks if target has blockInjection comp - fuck Chitinid, no more hypos for them - also Goob start
         if (TryComp<BlockInjectionComponent>(target, out var block))
         {
-            _popup.PopupClient(Loc.GetString(block.DenyMessage), user, user);
+            _popup.PopupEntity(Loc.GetString(block.DenyMessage), user, user);
             return false;
         }
         //Goob end

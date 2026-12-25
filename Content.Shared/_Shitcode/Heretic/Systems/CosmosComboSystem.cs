@@ -116,7 +116,7 @@ public sealed class CosmosComboSystem : EntitySystem
                         targetPart: TargetBodyPart.Chest,
                         canMiss: false);
                     _audio.PlayPvs(combo.Sound, dictHit.Key);
-                    Spawn(combo.SecondTargetEffect, Transform(dictHit.Key).Coordinates);
+                    SpawnAttachedTo(combo.SecondTargetEffect, Transform(dictHit.Key).Coordinates);
                     break;
                 case 2:
                     _damageable.ChangeDamage(dictHit.Key,
@@ -125,7 +125,7 @@ public sealed class CosmosComboSystem : EntitySystem
                         targetPart: TargetBodyPart.Chest,
                         canMiss: false);
                     _audio.PlayPvs(combo.Sound, dictHit.Key);
-                    Spawn(combo.ThirdTargetEffect, Transform(dictHit.Key).Coordinates);
+                    SpawnAttachedTo(combo.ThirdTargetEffect, Transform(dictHit.Key).Coordinates);
                     break;
                 case > 2:
                     continue;

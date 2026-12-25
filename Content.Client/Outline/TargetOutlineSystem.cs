@@ -55,7 +55,7 @@ public sealed partial class TargetOutlineSystem : EntitySystem
     /// <remarks>
     ///     This event will be uncanceled and re-used.
     /// </remarks>
-    public CancellableEntityEventArgs? ValidationEvent = null;
+    public ICancellableEvent? ValidationEvent = null;
 
     /// <summary>
     ///     Maximum range for a target to be valid.
@@ -99,7 +99,7 @@ public sealed partial class TargetOutlineSystem : EntitySystem
         RemoveHighlights();
     }
 
-    public void Enable(float? range, bool checkObstructions, Func<EntityUid, bool>? predicate, EntityWhitelist? whitelist, EntityWhitelist? blacklist, CancellableEntityEventArgs? validationEvent)
+    public void Enable(float? range, bool checkObstructions, Func<EntityUid, bool>? predicate, EntityWhitelist? whitelist, EntityWhitelist? blacklist, ICancellableEvent? validationEvent)
     {
         Range = range;
         CheckObstruction = checkObstructions;

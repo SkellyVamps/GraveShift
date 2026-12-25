@@ -65,7 +65,7 @@ public sealed partial class SmesSystem : EntitySystem // goob edit - made public
         if (!Resolve(uid, ref battery, false))
             return 0;
 
-        var currentCharge = _battery.GetCharge((uid, battery));
+        var currentCharge = _battery.GetCharge(uid).Charge;
         return ContentHelpers.RoundToLevels(currentCharge, battery.MaxCharge, 6);
     }
 

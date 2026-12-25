@@ -102,7 +102,7 @@ public sealed partial class AGhostCommand : LocalizedCommands
             coordinates = gameTicker.GetObserverSpawnPoint();
         }
 
-        var ghost = _entities.SpawnEntity(ServerGameTicker.AdminObserverPrototypeName, coordinates.Value);
+        var ghost = _entities.SpawnAttachedTo(ServerGameTicker.AdminObserverPrototypeName, coordinates.Value);
 
         if (canReturn)
         {

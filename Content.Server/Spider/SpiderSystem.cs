@@ -87,7 +87,7 @@ public sealed partial class SpiderSystem : SharedSpiderSystem
         // Spawn web in center
         if (!IsTileBlockedByWeb(coords))
         {
-            Spawn(ent.Comp.WebPrototype, coords);
+            SpawnAttachedTo(ent.Comp.WebPrototype, coords);
             result = true;
         }
 
@@ -100,7 +100,7 @@ public sealed partial class SpiderSystem : SharedSpiderSystem
             if (IsTileBlockedByWeb(outerSpawnCoordinates))
                 continue;
 
-            Spawn(ent.Comp.WebPrototype, outerSpawnCoordinates);
+            SpawnAttachedTo(ent.Comp.WebPrototype, outerSpawnCoordinates);
             result = true;
         }
 

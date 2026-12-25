@@ -109,7 +109,7 @@ public sealed partial class StationAiSystem : SharedStationAiSystem
 
         if (hasMind || HasComp<GhostRoleComponent>(brain))
         {
-            var aiBrain = Spawn(_stationAiBrain, Transform(ent.Owner).Coordinates);
+            var aiBrain = SpawnAttachedTo(_stationAiBrain, Transform(ent.Owner).Coordinates);
 
             if (hasMind)
             {

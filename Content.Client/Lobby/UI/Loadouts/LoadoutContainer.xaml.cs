@@ -49,7 +49,7 @@ public sealed partial class LoadoutContainer : BoxContainer
             if (ent == null)
                 return;
 
-            _entity = _entManager.SpawnEntity(ent, MapCoordinates.Nullspace);
+            _entity = _entManager.Spawn(ent, MapCoordinates.Nullspace);
             Sprite.SetEntity(_entity);
 
             var spriteTooltip = new Tooltip();
@@ -59,12 +59,9 @@ public sealed partial class LoadoutContainer : BoxContainer
         }
     }
 
-    protected override void Dispose(bool disposing)
+    protected override void ExitedTree()
     {
-        base.Dispose(disposing);
-        if (!disposing)
-            return;
-
+        base.ExitedTree();
         _entManager.DeleteEntity(_entity);
     }
 

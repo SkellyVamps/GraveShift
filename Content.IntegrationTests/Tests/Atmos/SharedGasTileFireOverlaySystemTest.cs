@@ -26,7 +26,7 @@ public sealed partial class SharedGasTileOverlayTest
             mixture.AdjustMoles(Gas.Plasma, 100f);
             mixture.AdjustMoles(Gas.Oxygen, 100f); // Inject flamable gasses
 
-            var welder = SEntMan.SpawnEntity("Welder", gridCoords); // spawn welder
+            var welder = SEntMan.SpawnAttachedTo("Welder", gridCoords); // spawn welder
             Assert.That(_itemToggle.TryActivate(welder)); //ignite it which will set the tile on fire, this test dubles as for ignition of flammable gasses
         });
 

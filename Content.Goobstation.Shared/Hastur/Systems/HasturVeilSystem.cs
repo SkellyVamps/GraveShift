@@ -27,9 +27,9 @@ public sealed partial class HasturVeilSystem : EntitySystem
         {
             _stealth.EnsureStaticStealth(ent.Owner, 0f);
 
-            _popup.PopupPredicted(
+            _popup.PopupEntity(
                 Loc.GetString("hastur-hide1", ("user", ent.Owner)),
-                ent.Owner, ent.Owner, PopupType.Medium);
+                ent.Owner, PopupType.Medium);
             ent.Comp.IsActive = true;
             Dirty(ent);
         }
@@ -37,9 +37,9 @@ public sealed partial class HasturVeilSystem : EntitySystem
         {
             RemComp<StealthComponent>(ent.Owner);
 
-            _popup.PopupPredicted(
+            _popup.PopupEntity(
                 Loc.GetString("hastur-reveal1", ("user", ent.Owner)),
-                ent.Owner, ent.Owner, PopupType.Medium);
+                ent.Owner, PopupType.Medium);
             ent.Comp.IsActive = false;
             Dirty(ent);
 
@@ -51,9 +51,9 @@ public sealed partial class HasturVeilSystem : EntitySystem
     {
         RemComp<StealthComponent>(ent.Owner);
 
-        _popup.PopupPredicted(
+        _popup.PopupEntity(
             Loc.GetString("hastur-reveal1", ("user", ent.Owner)),
-            ent.Owner, ent.Owner, PopupType.Medium);
+            ent.Owner, PopupType.Medium);
         ent.Comp.IsActive = false;
         Dirty(ent);
     }

@@ -92,7 +92,7 @@ public sealed partial class BatteryInterfaceSystem : EntitySystem
         if (!_uiSystem.IsUiOpen(uid, BatteryUiKey.Key))
             return;
 
-        var currentCharge = _battery.GetCharge((uid, battery));
+        var currentCharge = _battery.GetCharge(uid).Charge;
         _uiSystem.SetUiState(
             uid,
             BatteryUiKey.Key,

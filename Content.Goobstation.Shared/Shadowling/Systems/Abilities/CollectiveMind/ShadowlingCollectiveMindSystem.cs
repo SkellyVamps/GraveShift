@@ -46,7 +46,7 @@ public sealed partial class ShadowlingCollectiveMindSystem : EntitySystem
 
         if (comp.UnlockedAbilities.Count >= comp.AvailableAbilities.Count)
         {
-            _popups.PopupPredicted(Loc.GetString("shadowling-collective-mind-ascend"), uid, uid, PopupType.Medium);
+            _popups.PopupEntity(Loc.GetString("shadowling-collective-mind-ascend"), uid, PopupType.Medium);
             return;
         }
 
@@ -80,9 +80,8 @@ public sealed partial class ShadowlingCollectiveMindSystem : EntitySystem
 
         if (abiltiesAddedCount > 0)
         {
-            _popups.PopupPredicted(
+            _popups.PopupEntity(
                 Loc.GetString("shadowling-collective-mind-success", ("thralls", thrallsRemaining)),
-                uid,
                 uid,
                 PopupType.Medium);
 
@@ -91,8 +90,7 @@ public sealed partial class ShadowlingCollectiveMindSystem : EntitySystem
         }
         else
         {
-            _popups.PopupPredicted(Loc.GetString("shadowling-collective-mind-failure", ("thralls", thrallsRemaining)),
-                uid,
+            _popups.PopupEntity(Loc.GetString("shadowling-collective-mind-failure", ("thralls", thrallsRemaining)),
                 uid,
                 PopupType.Medium);
             return;

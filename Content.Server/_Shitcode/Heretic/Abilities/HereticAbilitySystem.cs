@@ -84,7 +84,6 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly PhysicsSystem _phys = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
     [Dependency] private readonly ThrowingSystem _throw = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
@@ -113,6 +112,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
     [Dependency] private readonly MovementSpeedModifierSystem _modifier = default!;
 
     private static readonly ProtoId<HereticRitualPrototype> BladeBladeRitual = "BladeBlade";
+    private static readonly ProtoId<TagPrototype> HereticBladeBladeTag = "HereticBladeBlade";
 
     private const float LeechingWalkUpdateInterval = 1f;
     private float _accumulator;
@@ -204,7 +204,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
             return;
         }
 
-        var st = Spawn(GetMansusGraspProto((ent, heretic)), Transform(uid).Coordinates);
+        var st = SpawnAttachedTo(GetMansusGraspProto((ent, heretic)), Transform(uid).Coordinates);
 
         if (!_hands.TryPickup(uid, st, emptyHand, animate: false, handsComp: handsComp))
         {
@@ -231,10 +231,10 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
             var success = false;
             foreach (var blade in blades)
             {
-                if (!EntityManager.EntityExists(blade))
+                if (!Exists(blade))
                     continue;
 
-                if (!_tag.HasTag(blade, "HereticBladeBlade"))
+                if (!_tag.HasTag(blade, HereticBladeBladeTag))
                     continue;
 
                 if (TryComp(blade, out MansusInfusedComponent? infused) &&
@@ -374,11 +374,11 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
         if (args.Cancelled)
             return;
 
-        EnsureComp<CollectiveMindComponent>(args.Target).Channels.Add(MansusLinkMind);
+        EnsureComp<CollectiveMindComponent>(args.LinkTarget).Channels.Add(MansusLinkMind);
 
         // this "* 1000f" (divided by 1000 in FlashSystem) is gonna age like fine wine :clueless:
         // updated: get upstream'ed you clanker
-        _flash.Flash(args.Target, null, null, TimeSpan.FromSeconds(2f), 0f, false, true, stunDuration: TimeSpan.FromSeconds(1f));
+        _flash.Flash(args.LinkTarget, null, null, TimeSpan.FromSeconds(2f), 0f, false, true, stunDuration: TimeSpan.FromSeconds(1f));
     }
 
     private float GetFleshHealMultiplier(Entity<MartialArtModifiersComponent> ent)
@@ -458,7 +458,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
             if (!IsTileRust(xform.Coordinates, out _))
                 continue;
 
-            Spawn(rustBringer.Effect, xform.Coordinates);
+            SpawnAttachedTo(rustBringer.Effect, xform.Coordinates);
         }
 
         _accumulator += frameTime;

@@ -52,7 +52,7 @@ public sealed partial class SwapTeleportOnThrowSystem : EntitySystem
         _audio.PlayPvs(ent.Comp.OriginSound, throwerPos);
         _audio.PlayPvs(ent.Comp.TargetSound, targetPos);
 
-        PredictedQueueDel(ent.Owner);
+        QueueDel(ent.Owner);
         args.Cancel();
     }
 }

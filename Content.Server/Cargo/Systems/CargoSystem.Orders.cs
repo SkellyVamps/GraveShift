@@ -605,7 +605,7 @@ public sealed partial class CargoSystem
     {
         // Goobstation - orders store the entity prototype id directly (no CargoProductPrototype container support)
         // Create the item itself
-        var item = Spawn(order.ProductId, spawn);
+        var item = SpawnAttachedTo(order.ProductId, spawn);
 
         // Ensure the item doesn't start anchored
         _transform.Unanchor(item, Transform(item));

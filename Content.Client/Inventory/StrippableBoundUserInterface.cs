@@ -110,7 +110,7 @@ namespace Content.Client.Inventory
             _strippable = EntMan.System<StrippableSystem>();
             _contraband = EntMan.System<ContrabandSystem>();
 
-            _virtualHiddenEntity = EntMan.SpawnEntity(HiddenPocketEntityId, MapCoordinates.Nullspace);
+            _virtualHiddenEntity = EntMan.Spawn(HiddenPocketEntityId, MapCoordinates.Nullspace);
 
             _isAdminView = _cvar.GetCVar(CCVars.AdminStripMenuOverlayDefault);
         }

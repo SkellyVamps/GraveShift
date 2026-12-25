@@ -67,7 +67,7 @@ public sealed class CosmicRiftSystem : EntitySystem
                 continue;
 
             var pos = riftXform.Coordinates;
-            Spawn(comp.PulseVFX, pos);
+            SpawnAttachedTo(comp.PulseVFX, pos);
             _mobs.Clear();
             _lookup.GetEntitiesInRange<MobStateComponent>(pos, comp.PulseRange, _mobs);
             _mobs.RemoveWhere(target => _chaplainsQuery.HasComp(target) || _cultistsQuery.HasComp(target) || _colossiQuery.HasComp(target));
@@ -140,7 +140,7 @@ public sealed class CosmicRiftSystem : EntitySystem
         args.Handled = true;
         var tgtpos = Transform(target).Coordinates;
         var actionEnt = _actions.AddAction(uid, uid.Comp.CosmicFragmentationAction);
-        Spawn(uid.Comp.AbsorbVFX, tgtpos);
+        SpawnAttachedTo(uid.Comp.AbsorbVFX, tgtpos);
         comp.ActionEntities.Add(actionEnt);
         comp.CosmicFragmentationActionEntity = actionEnt;
         comp.CosmicEmpowered = true;

@@ -73,7 +73,7 @@ public abstract partial class SharedStasisSystem : EntitySystem
 
         _blocker.UpdateCanMove(stasised);
         _audio.PlayPredicted(comp.StasisSound, stasised, null);
-        comp.Effect = Spawn(comp.EffectEntityProto, Transform(stasised.Owner).Coordinates);
+        comp.Effect = SpawnAttachedTo(comp.EffectEntityProto, Transform(stasised.Owner).Coordinates);
         _transformSystem.SetParent(comp.Effect, stasised);
     }
 
@@ -103,7 +103,7 @@ public abstract partial class SharedStasisSystem : EntitySystem
     /// <summary>
     /// Prevents any attempt by the player to do anything
     /// </summary>
-    private void OnAttempt(EntityUid uid, InsideStasisComponent component, CancellableEntityEventArgs args)
+    private void OnAttempt(EntityUid uid, InsideStasisComponent component, ICancellableEvent args)
     {
         args.Cancel();
     }
@@ -187,7 +187,7 @@ public abstract partial class SharedStasisSystem : EntitySystem
         }
 
         if (HasComp<StasisImmunityComponent>(args.EquipTarget) )
-            EntityManager.RemoveComponent<StasisImmunityComponent>(args.EquipTarget);
+            RemComp<StasisImmunityComponent>(args.EquipTarget);
     }
 
     #endregion

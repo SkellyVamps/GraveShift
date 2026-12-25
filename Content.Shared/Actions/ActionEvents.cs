@@ -180,8 +180,11 @@ public abstract partial class WorldTargetActionEvent : BaseActionEvent
 ///     system.
 /// </summary>
 [ImplicitDataDefinitionForInheritors]
-public abstract partial class BaseActionEvent : HandledEntityEventArgs
+public abstract partial class BaseActionEvent : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     /// <summary>
     ///     The user performing the action.
     /// </summary>

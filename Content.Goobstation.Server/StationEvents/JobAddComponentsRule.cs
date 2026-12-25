@@ -18,8 +18,11 @@ public sealed partial class JobAddComponentsRule : StationEventSystem<JobAddComp
     [Dependency] private SharedJobSystem _job = default!;
     [Dependency] private IPlayerManager _player = default!;
 
-    protected override void Started(EntityUid uid, JobAddComponentsRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<JobAddComponentsRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
+        base.Started(rule, ref args);
+
+        var (_, component, _) = rule;
         var query = EntityQueryEnumerator<MindContainerComponent>();
         while (query.MoveNext(out var target, out var mindContainer))
         {

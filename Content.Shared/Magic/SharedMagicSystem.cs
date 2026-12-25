@@ -236,7 +236,7 @@ public abstract partial class SharedMagicSystem : EntitySystem
 
         if (!hasReqs) // Goobstation
         {
-            _popup.PopupClient(Loc.GetString("spell-requirements-failed-clothes"), args.Performer, args.Performer);
+            _popup.PopupEntity(Loc.GetString("spell-requirements-failed-clothes"), args.Performer, args.Performer);
             args.Cancelled = true;
             return;
         }
@@ -499,7 +499,7 @@ public abstract partial class SharedMagicSystem : EntitySystem
         if (!_net.IsServer)
             return;
 
-        var ent = Spawn(proto, position.SnapToGrid(EntityManager));
+        var ent = SpawnAttachedTo(proto, position.SnapToGrid(EntityManager));
 
         if (lifetime != null)
         {
@@ -692,7 +692,7 @@ public abstract partial class SharedMagicSystem : EntitySystem
         // Goobstation start
         if (_mobState.IsIncapacitated(ev.Target) || HasComp<ZombieComponent>(ev.Target))
         {
-            _popup.PopupClient(Loc.GetString("spell-fail-mindswap-dead"), ev.Performer, ev.Performer);
+            _popup.PopupEntity(Loc.GetString("spell-fail-mindswap-dead"), ev.Performer, ev.Performer);
             return;
         }
 
@@ -713,7 +713,7 @@ public abstract partial class SharedMagicSystem : EntitySystem
         // someone should nuke the list and make all of the components use the event. that someone is not me.
         if (blockEv.Cancelled)
         {
-            _popup.PopupClient(Loc.GetString($"spell-fail-mindswap-{blockEv.Message}"), ev.Performer, ev.Performer);
+            _popup.PopupEntity(Loc.GetString($"spell-fail-mindswap-{blockEv.Message}"), ev.Performer, ev.Performer);
             return;
         }
 
@@ -856,7 +856,7 @@ public abstract partial class SharedMagicSystem : EntitySystem
             if (!HasComp(ev.Target, type))
                 return false;
 
-            _popup.PopupClient(Loc.GetString($"spell-fail-mindswap-{message}"), ev.Performer, ev.Performer);
+            _popup.PopupEntity(Loc.GetString($"spell-fail-mindswap-{message}"), ev.Performer, ev.Performer);
             return true;
         }
         // Goobstation end

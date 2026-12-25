@@ -8,8 +8,14 @@ namespace Content.Shared.Botany.Events;
 /// Event raised when a botany hoe is used on a tray.
 /// </summary>
 [ByRefEvent]
-public sealed class TrayHoeAttemptEvent(Entity<BotanyHoeComponent> hoe, EntityUid user) : CancellableEntityEventArgs
+public sealed class TrayHoeAttemptEvent(Entity<BotanyHoeComponent> hoe, EntityUid user) : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public Entity<BotanyHoeComponent> Hoe { get; } = hoe;
     public EntityUid User { get; } = user;
 }
@@ -18,8 +24,14 @@ public sealed class TrayHoeAttemptEvent(Entity<BotanyHoeComponent> hoe, EntityUi
 /// Event raised when a produce is attempted to be composted.
 /// </summary>
 [ByRefEvent]
-public sealed class CompostingProduceAttemptEvent(Entity<ProduceComponent> produce, EntityUid user) : CancellableEntityEventArgs
+public sealed class CompostingProduceAttemptEvent(Entity<ProduceComponent> produce, EntityUid user) : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public Entity<ProduceComponent> Produce { get; } = produce;
     public EntityUid User { get; } = user;
 }
@@ -28,8 +40,14 @@ public sealed class CompostingProduceAttemptEvent(Entity<ProduceComponent> produ
 /// Event raised when a sample is attempted to be taken.
 /// </summary>
 [ByRefEvent]
-public sealed class PlantSampleAttemptEvent(Entity<BotanySampleTakerComponent> sample, EntityUid user) : CancellableEntityEventArgs
+public sealed class PlantSampleAttemptEvent(Entity<BotanySampleTakerComponent> sample, EntityUid user) : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public Entity<BotanySampleTakerComponent> Sample { get; } = sample;
     public EntityUid User { get; } = user;
 }
@@ -38,8 +56,14 @@ public sealed class PlantSampleAttemptEvent(Entity<BotanySampleTakerComponent> s
 /// Event raised when a seed is attempted to be planted.
 /// </summary>
 [ByRefEvent]
-public sealed class PlantingSeedAttemptEvent(Entity<SeedComponent> seed, EntityUid user) : CancellableEntityEventArgs
+public sealed class PlantingSeedAttemptEvent(Entity<SeedComponent> seed, EntityUid user) : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public Entity<SeedComponent> Seed { get; } = seed;
     public EntityUid User { get; } = user;
 }
@@ -48,8 +72,14 @@ public sealed class PlantingSeedAttemptEvent(Entity<SeedComponent> seed, EntityU
 /// Event raised when a shovel is attempted to be used.
 /// </summary>
 [ByRefEvent]
-public sealed class TrayShovelAttemptEvent(Entity<ShovelComponent> shovel, EntityUid user) : CancellableEntityEventArgs
+public sealed class TrayShovelAttemptEvent(Entity<ShovelComponent> shovel, EntityUid user) : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public Entity<ShovelComponent> Shovel { get; } = shovel;
     public EntityUid User { get; } = user;
 }

@@ -12,4 +12,11 @@ public sealed partial class SolutionReactedEvent : EntityEventArgs;
 /// This event is fired off before a solution reacts.
 /// </summary>
 [ByRefEvent]
-public sealed partial class BeforeSolutionReactEvent : CancellableEntityEventArgs;
+public sealed partial class BeforeSolutionReactEvent : EntityEventArgs, ICancellableEvent
+{
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+}

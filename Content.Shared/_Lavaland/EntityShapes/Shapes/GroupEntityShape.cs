@@ -2,6 +2,7 @@
 using System.Numerics;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 
 namespace Content.Shared._Lavaland.EntityShapes.Shapes;
 
@@ -13,7 +14,7 @@ public sealed partial class GroupEntityShape : EntityShape
     [DataField(required: true)]
     public List<EntityShape> Children = new();
 
-    protected override List<Vector2> GetShapeImplementation(System.Random rand, IPrototypeManager proto)
+    protected override List<Vector2> GetShapeImplementation(IRobustRandom rand, IPrototypeManager proto)
     {
         var children = new Dictionary<EntityShape, float>(Children.Count);
         foreach (var child in Children)

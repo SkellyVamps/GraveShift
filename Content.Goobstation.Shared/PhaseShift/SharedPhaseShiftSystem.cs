@@ -94,7 +94,7 @@ public abstract partial class SharedPhaseShiftSystem : EntitySystem
         RemComp<PhaseShiftedComponent>(ent);
     }
 
-    private void OnAttempt(EntityUid uid, PhaseShiftedComponent comp, CancellableEntityEventArgs args)
+    private void OnAttempt(EntityUid uid, PhaseShiftedComponent comp, ICancellableEvent args)
     {
         args.Cancel();
     }

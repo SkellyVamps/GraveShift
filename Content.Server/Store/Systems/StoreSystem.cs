@@ -200,8 +200,14 @@ public sealed partial class StoreSystem : EntitySystem
 
 }
 
-public sealed class CurrencyInsertAttemptEvent : CancellableEntityEventArgs
+public sealed class CurrencyInsertAttemptEvent : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public readonly EntityUid User;
     public readonly EntityUid Target;
     public readonly EntityUid Used;

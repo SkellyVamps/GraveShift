@@ -303,7 +303,7 @@ public sealed partial class ModSuitSystem : EntitySystem
             return;
 
         if (args.User is { } user)
-            _popup.PopupClient(Loc.GetString("modsuit-panel-sealed"), ent, user);
+            _popup.PopupEntity(Loc.GetString("modsuit-panel-sealed"), ent, user);
 
         args.Cancelled = true;
     }
@@ -404,7 +404,7 @@ public sealed partial class ModSuitSystem : EntitySystem
         if (user == null)
             return;
 
-        _popup.PopupClient(Loc.GetString(loc), ent, user.Value);
+        _popup.PopupEntity(Loc.GetString(loc), ent, user.Value);
         _audio.PlayPredicted(ent.Comp.FailSound, ent, user.Value);
     }
 }

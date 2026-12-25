@@ -62,8 +62,9 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
             _roundEndSystem.EndRound();
     }
 
-    protected override void Started(EntityUid uid, BlobRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<BlobRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
+        var (uid, _, gameRule) = rule;
         var activeRules = QueryActiveRules();
         while (activeRules.MoveNext(out var entityUid, out _, out _, out _))
         {

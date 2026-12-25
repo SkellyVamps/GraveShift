@@ -147,7 +147,7 @@ public sealed partial class PowerCellSystem
             return false;
         }
 
-        if (_battery.GetCharge(battery.Value.AsNullable()) < charge)
+        if (_battery.GetCharge(battery.Value.Owner).Charge < charge)
         {
             if (user == null)
                 return false;

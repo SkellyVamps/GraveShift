@@ -19,7 +19,6 @@ using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared.Silicons.Laws;
 using Content.Shared.Silicons.Laws.Components;
-using Content.Shared.Database; // goob logging
 using Content.Server.Administration.Logs; // goob logging
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
@@ -66,6 +65,7 @@ public sealed partial class SiliconLawSystem : SharedSiliconLawSystem
 
 
     private static readonly ProtoId<SiliconLawsetPrototype> DefaultCrewLawset = "Crewsimov";
+    private static readonly ProtoId<TagPrototype> StationAiTag = "StationAi"; // Corvax-Next-AiRemoteControl
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -97,7 +97,7 @@ public sealed partial class SiliconLawSystem : SharedSiliconLawSystem
 
         // Corvax-Next-AiRemoteControl-Start
         if (HasComp<AiRemoteControllerComponent>(uid)
-            || _tagSystem.HasTag(uid, "StationAi")) // skip a law's notification for remotable and AI
+            || _tagSystem.HasTag(uid, StationAiTag)) // skip a law's notification for remotable and AI
             return;
         // Corvax-Next-AiRemoteControl-End
 

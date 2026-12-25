@@ -12,8 +12,14 @@ namespace Content.Shared.Hands
     /// <summary>
     /// Raised directed on an entity when attempting to drop its hand items.
     /// </summary>
-    public sealed class DropAttemptEvent : CancellableEntityEventArgs
+    public sealed class DropAttemptEvent : EntityEventArgs, ICancellableEvent
     {
+        /// <inheritdoc/>
+        public bool Cancelled { get; set; }
+
+        /// <inheritdoc/>
+        public void Cancel() => Cancelled = true;
+
         public readonly EntityUid Uid;
     }
 
@@ -73,8 +79,11 @@ namespace Content.Shared.Hands
     ///     Raised when an entity item in a hand is deselected.
     /// </summary>
     [PublicAPI]
-    public sealed class HandDeselectedEvent : HandledEntityEventArgs
+    public sealed class HandDeselectedEvent : EntityEventArgs, IHandleableEvent
     {
+        /// <inheritdoc/>
+        public bool Handled { get; set; }
+
         /// <summary>
         ///     Entity that owns the deselected hand.
         /// </summary>
@@ -90,8 +99,11 @@ namespace Content.Shared.Hands
     ///     Raised when an item entity held by a hand is selected.
     /// </summary>
     [PublicAPI]
-    public sealed class HandSelectedEvent : HandledEntityEventArgs
+    public sealed class HandSelectedEvent : EntityEventArgs, IHandleableEvent
     {
+        /// <inheritdoc/>
+        public bool Handled { get; set; }
+
         /// <summary>
         ///     Entity that owns the selected hand.
         /// </summary>
@@ -185,8 +197,14 @@ namespace Content.Shared.Hands
     ///     user tries to drop it by keybind.
     ///     Cancellable.
     /// </summary>
-    public sealed class VirtualItemDropAttemptEvent : CancellableEntityEventArgs
+    public sealed class VirtualItemDropAttemptEvent : EntityEventArgs, ICancellableEvent
     {
+        /// <inheritdoc/>
+        public bool Cancelled { get; set; }
+
+        /// <inheritdoc/>
+        public void Cancel() => Cancelled = true;
+
         public EntityUid BlockingEntity;
         public EntityUid User;
         public EntityUid VirtualItem;
@@ -231,8 +249,11 @@ namespace Content.Shared.Hands
     ///     Raised when putting an entity into a hand slot
     /// </summary>
     [PublicAPI]
-    public abstract class EquippedHandEvent : HandledEntityEventArgs
+    public abstract class EquippedHandEvent : EntityEventArgs, IHandleableEvent
     {
+        /// <inheritdoc/>
+        public bool Handled { get; set; }
+
         /// <summary>
         ///     Entity that equipped the item.
         /// </summary>
@@ -260,8 +281,11 @@ namespace Content.Shared.Hands
     ///     Raised when removing an entity from an inventory slot.
     /// </summary>
     [PublicAPI]
-    public abstract class UnequippedHandEvent : HandledEntityEventArgs
+    public abstract class UnequippedHandEvent : EntityEventArgs, IHandleableEvent
     {
+        /// <inheritdoc/>
+        public bool Handled { get; set; }
+
         /// <summary>
         ///     Entity that equipped the item.
         /// </summary>

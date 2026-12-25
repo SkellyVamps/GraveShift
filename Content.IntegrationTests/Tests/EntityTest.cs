@@ -743,7 +743,7 @@ public sealed class EntityTest : GameTest
                         mapSys.CreateMap(out var mapId);
                         var grid = mapManager.CreateGridEntity(mapId);
 
-                        var ent = entMan.SpawnEntity(
+                        var ent = entMan.SpawnAttachedTo(
                             proto.Id,
                             new EntityCoordinates(grid.Owner, 0.5f, 0.5f));
 

@@ -74,14 +74,4 @@ public sealed partial class GhostGui : UIWidget
     {
         ThunderdomeButton.Text = Loc.GetString("thunderdome-ghost-button", ("count", playerCount));
     }
-
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (disposing)
-        {
-            TargetWindow.Dispose();
-        }
-    }
 }

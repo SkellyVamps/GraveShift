@@ -302,7 +302,7 @@ public sealed class VoiceAcousticsTest : VoiceGameTest
         await Server.WaitAssertion(() =>
         {
             var coordinates = new EntityCoordinates(Pair.TestMap!.Grid.Owner, new Vector2(x + 0.5f, y + 0.5f));
-            uid = SEntMan.SpawnEntity(prototype, coordinates);
+            uid = SEntMan.SpawnAttachedTo(prototype, coordinates);
             if (anchored)
                 Assert.That(SEntMan.GetComponent<TransformComponent>(uid).Anchored, Is.True, prototype);
         });

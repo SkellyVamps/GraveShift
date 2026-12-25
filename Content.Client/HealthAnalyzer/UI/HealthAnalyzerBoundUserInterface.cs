@@ -59,8 +59,6 @@ public sealed partial class HealthAnalyzerBoundUserInterface(EntityUid owner, En
 
         if (_window != null)
             _window.OnBodyPartSelected -= SendBodyPartMessage;
-
-        _window?.Dispose();
     }
     // Shitmed Change End
 }

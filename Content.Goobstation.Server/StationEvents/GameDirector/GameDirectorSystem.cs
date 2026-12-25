@@ -94,8 +94,9 @@ public sealed partial class GameDirectorSystem : GameRuleSystem<GameDirectorComp
         ResetMetrics();
     }
 
-    protected override void Added(EntityUid uid, GameDirectorComponent scheduler, GameRuleComponent gameRule, GameRuleAddedEvent args)
+    protected override void Added(Entity<GameDirectorComponent, GameRuleComponent> rule, ref GameRuleAddedEvent args)
     {
+        var (uid, scheduler, _) = rule;
         Log.Info($"Game Director Spawned at {uid}");
         ResetMetrics();
         scheduler.Purchases.Clear();

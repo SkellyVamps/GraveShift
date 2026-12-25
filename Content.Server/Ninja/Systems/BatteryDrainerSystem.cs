@@ -89,14 +89,14 @@ public sealed partial class BatteryDrainerSystem : SharedBatteryDrainerSystem
         if (!TryComp<BatteryComponent>(target, out var targetBattery) || !TryComp<PowerNetworkBatteryComponent>(target, out var pnb))
             return false;
 
-        var available = _battery.GetCharge((target, targetBattery));
+        var available = _battery.GetCharge(target).Charge;
         if (MathHelper.CloseToPercent(available, 0))
         {
             _popup.PopupEntity(Loc.GetString("battery-drainer-empty", ("battery", target)), uid, uid, PopupType.Medium);
             return false;
         }
 
-        var required = battery.MaxCharge - _battery.GetCharge((comp.BatteryUid.Value, battery));
+        var required = battery.MaxCharge - _battery.GetCharge(comp.BatteryUid.Value).Charge;
         // higher tier storages can charge more
         var maxDrained = pnb.MaxSupply * comp.DrainTime;
         var input = Math.Min(Math.Min(available, required / comp.DrainEfficiency), maxDrained);

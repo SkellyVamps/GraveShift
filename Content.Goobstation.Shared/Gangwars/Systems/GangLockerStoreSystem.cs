@@ -109,7 +109,7 @@ public sealed partial class GangLockerStoreSystem : EntitySystem
             && locker.Comp.CurrentStoreUser is { } currentUser
             && currentUser != args.User)
         {
-            _popup.PopupClient(Loc.GetString("gang-store-in-use"), locker.Owner, args.User);
+            _popup.PopupEntity(Loc.GetString("gang-store-in-use"), locker.Owner, args.User);
             return;
         }
 

@@ -124,7 +124,7 @@ public sealed partial class ClumsyStatusEffectSystem : EntitySystem
 
         // Trauma - gun shooting is predicted here (SharedGunSystem.Trauma), so PopupClient + PlayPredicted to not show/play it twice for the shooter
         if (status.Comp.FailedMessage != null)
-            _popup.PopupClient(Loc.GetString(status.Comp.FailedMessage, ("gun", args.Args.Gun)), args.AppliedTo, args.AppliedTo);
+            _popup.PopupEntity(Loc.GetString(status.Comp.FailedMessage, ("gun", args.Args.Gun)), args.AppliedTo, args.AppliedTo);
 
         // Apply salt to the wound ("Honk!") (No idea what this comment means) :o)
         _audio.PlayPredicted(status.Comp.GunShootFailSound, args.Args.Gun, args.AppliedTo);

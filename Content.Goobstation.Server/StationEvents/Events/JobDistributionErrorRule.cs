@@ -16,10 +16,11 @@ public sealed partial class JobDistributionErrorRule : StationEventSystem<JobDis
     /// </summary>
     [Dependency] private ServerStationJobsSystem _stationJobs = default!;
 
-    protected override void Started(EntityUid uid, JobDistributionErrorRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<JobDistributionErrorRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        base.Started(rule, ref args);
 
+        var (_, component, _) = rule;
         if (!TryGetRandomStation(out var chosenStation, HasComp<StationJobsComponent>))
             return;
 

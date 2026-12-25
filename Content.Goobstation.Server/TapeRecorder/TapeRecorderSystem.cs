@@ -94,7 +94,7 @@ public sealed partial class TapeRecorderSystem : SharedTapeRecorderSystem
             return;
 
         var text = new StringBuilder();
-        var paper = Spawn(comp.PaperPrototype, Transform(ent).Coordinates);
+        var paper = SpawnAttachedTo(comp.PaperPrototype, Transform(ent).Coordinates);
 
         // Sorting list by time for overwrite order
         // TODO: why is this needed? why wouldn't it be stored in order

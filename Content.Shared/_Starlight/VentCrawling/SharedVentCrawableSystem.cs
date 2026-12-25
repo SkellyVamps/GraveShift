@@ -44,7 +44,7 @@ public sealed class SharedVentCrawableSystem : EntitySystem
     private void OnMoveInput(EntityUid uid, VentCrawlerHolderComponent holder, ref MoveInputEvent args)
     {
 
-        if (!EntityManager.EntityExists(holder.CurrentTube))
+        if (!Exists(holder.CurrentTube))
         {
             var ev = new VentCrawlingExitEvent();
             RaiseLocalEvent(uid, ref ev);
@@ -180,7 +180,7 @@ public sealed class SharedVentCrawableSystem : EntitySystem
 
                 if (nextTube != null)
                 {
-                    if (!EntityManager.EntityExists(holder.CurrentTube))
+                    if (!Exists(holder.CurrentTube))
                     {
                         var ev = new VentCrawlingExitEvent();
                         RaiseLocalEvent(uid, ref ev);
@@ -215,7 +215,7 @@ public sealed class SharedVentCrawableSystem : EntitySystem
                 var target = Transform(holder.NextTube.Value).Coordinates;
                 var newPosition = (target.Position - origin.Position) * progress;
 
-                _xformSystem.SetCoordinates(uid, origin.Offset(newPosition).WithEntityId(currentTube));
+                _xformSystem.SetCoordinates(uid, _xformSystem.WithEntityId(origin.Offset(newPosition), currentTube));
 
                 holder.TimeLeft -= time;
                 frameTime -= time;

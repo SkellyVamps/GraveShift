@@ -15,7 +15,15 @@ public sealed partial class ClientCurrencyManager : ICommonCurrencyManager, IEnt
 
     private static int _cachedBalance = -1;
     public event Action? ClientBalanceChange;
-    public event Action<PlayerBalanceChangeEvent>? BalanceChange;
+
+    /// <summary>
+    /// Only raised by the server; the client uses <see cref="ClientBalanceChange"/>.
+    /// </summary>
+    public event Action<PlayerBalanceChangeEvent>? BalanceChange
+    {
+        add { }
+        remove { }
+    }
 
     public void PostInject()
     {

@@ -146,7 +146,7 @@ public sealed partial class SmokeSystem : EntitySystem
         foreach (var neighbor in args.NeighborFreeTiles)
         {
             var coords = _map.GridTileToLocal(neighbor.Tile.GridUid, neighbor.Grid, neighbor.Tile.GridIndices);
-            var ent = Spawn(prototype.ID, coords);
+            var ent = SpawnAttachedTo(prototype.ID, coords);
             var spreadAmount = Math.Max(0, smokePerSpread);
             entity.Comp.SpreadAmount -= args.NeighborFreeTiles.Count;
 
@@ -269,7 +269,7 @@ public sealed partial class SmokeSystem : EntitySystem
         var blockIngestion = _internals.AreInternalsWorking(entity);
 
         if (_inventory.TryGetSlotEntity(entity, "mask", out var maskUid) &&
-            EntityManager.TryGetComponent<IngestionBlockerComponent>(maskUid, out var blocker) &&
+            TryComp<IngestionBlockerComponent>(maskUid, out var blocker) &&
             blocker is { Enabled: true, BlockSmokeIngestion: true }) // Goobstation
         {
             blockIngestion = true;

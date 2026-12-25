@@ -143,7 +143,7 @@ public sealed partial class WallStainSystem : EntitySystem
 
         if (stainUid == EntityUid.Invalid)
         {
-            stainUid = Spawn("WallStain", Transform(wallUid).Coordinates);
+            stainUid = SpawnAttachedTo("WallStain", Transform(wallUid).Coordinates);
             _transform.SetParent(stainUid, wallUid);
 
             var baseOffset = new Vector2(direction.X * 0.48f, direction.Y * 0.48f);
@@ -417,7 +417,7 @@ public sealed partial class WallStainSystem : EntitySystem
                 continue;
             var parent = Transform(uid).ParentUid;
 
-            Spawn("WallStainSparkle", Transform(uid).Coordinates);
+            SpawnAttachedTo("WallStainSparkle", Transform(uid).Coordinates);
 
             QueueDel(uid);
 

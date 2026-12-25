@@ -55,6 +55,7 @@ namespace Content.IntegrationTests.Tests._GraveShift.Merits;
 public sealed class MeritAuditTest : MeritGameTest
 {
     private const string SpawnerId = "MeritInspectorSpawner";
+    private const string PlatingTile = "Plating";
 
     [SidedDependency(Side.Server)] private MeritAuditRuleSystem _audit = default!;
     [SidedDependency(Side.Server)] private GhostRoleSystem _ghostRoles = default!;
@@ -210,7 +211,7 @@ public sealed class MeritAuditTest : MeritGameTest
             var station = _stations.GetStations().First();
             var grid = SEntMan.GetComponent<StationDataComponent>(station).Grids.First();
             var comp = SEntMan.GetComponent<MapGridComponent>(grid);
-            var floor = new Tile(SProtoMan.Index<ContentTileDefinition>("Plating").TileId);
+            var floor = new Tile(SProtoMan.Index<ContentTileDefinition>(PlatingTile).TileId);
             var bottom = (int) MathF.Floor(comp.LocalAABB.Bottom);
 
             for (var x = 0; x < 3; x++)
@@ -218,7 +219,7 @@ public sealed class MeritAuditTest : MeritGameTest
                 maps.SetTile(grid, comp, new Vector2i(x, bottom - 1), floor);
             }
 
-            dock = SEntMan.SpawnEntity("AirlockShuttle", new EntityCoordinates(grid, new Vector2(1.5f, bottom - 0.5f)));
+            dock = SEntMan.SpawnAttachedTo("AirlockShuttle", new EntityCoordinates(grid, new Vector2(1.5f, bottom - 0.5f)));
         });
 
         await RunTicksSync(5);

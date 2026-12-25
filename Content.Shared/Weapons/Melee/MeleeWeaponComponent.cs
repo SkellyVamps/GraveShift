@@ -252,7 +252,10 @@ public sealed partial class MeleeWeaponComponent : Component
 /// Event raised on entity in GetWeapon function to allow systems to manually
 /// specify what the weapon should be.
 /// </summary>
-public sealed class GetMeleeWeaponEvent : HandledEntityEventArgs
+public sealed class GetMeleeWeaponEvent : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     public EntityUid? Weapon;
 }

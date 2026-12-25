@@ -182,7 +182,7 @@ public sealed partial class ContentAudioSystem
         }
 
         var playResult = _audio.PlayGlobal(
-            soundtrackFilename,
+            new ResolvedPathSpecifier(soundtrackFilename),
             Filter.Local(),
             false,
             _lobbySoundtrackParams.AddVolume(_lobbySoundtrackParams.Volume + SharedAudioSystem.GainToVolume(_configManager.GetCVar(CCVars.LobbyMusicVolume)))

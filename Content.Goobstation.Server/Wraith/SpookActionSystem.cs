@@ -26,7 +26,6 @@ using Robust.Shared.Timing;
 using System.Linq;
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
-using Content.Shared.Atmos.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Light.Components;
 using Content.Shared.Storage.Components;

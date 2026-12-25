@@ -130,6 +130,7 @@ public struct CustomRichTextEntry
         foreach (var ctrl in Controls.Values)
         {
             ctrl.Orphan();
+            (ctrl as StaticSpriteView)?.Reset(); // GraveShift: delete its copy of the sprite
         }
     }
 

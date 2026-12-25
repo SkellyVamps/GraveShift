@@ -10,8 +10,6 @@ using Content.Shared.Buckle.Components;
 using Content.Shared.Cuffs;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.CombatMode;
-using Content.Shared.Cuffs;
-using Content.Shared.Cuffs.Components;
 using Content.Shared.Database;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
@@ -549,32 +547,28 @@ public sealed partial class PullingSystem : EntitySystem
             if (!TryStopPull(pullableUid, pullableComp, currentPuller))
             {
                 // Not succeed to retake grabbed entity
-                _popup.PopupPredicted(Loc.GetString("popup-grab-retake-fail",
+                _popup.PopupEntity(Loc.GetString("popup-grab-retake-fail",
                         ("puller", Identity.Entity(currentPuller, EntityManager)),
                         ("pulled", Identity.Entity(pullableUid, EntityManager))),
                     pullerUid,
-                    pullerUid,
                     PopupType.MediumCaution);
-                _popup.PopupPredicted(Loc.GetString("popup-grab-retake-fail-puller",
+                _popup.PopupEntity(Loc.GetString("popup-grab-retake-fail-puller",
                         ("puller", Identity.Entity(pullerUid, EntityManager)),
                         ("pulled", Identity.Entity(pullableUid, EntityManager))),
-                    currentPuller,
                     currentPuller,
                     PopupType.MediumCaution);
                 return false;
             }
 
             // Successful retake
-            _popup.PopupPredicted(Loc.GetString("popup-grab-retake-success",
+            _popup.PopupEntity(Loc.GetString("popup-grab-retake-success",
                     ("puller", Identity.Entity(currentPuller, EntityManager)),
                     ("pulled", Identity.Entity(pullableUid, EntityManager))),
                 pullerUid,
-                pullerUid,
                 PopupType.MediumCaution);
-            _popup.PopupPredicted(Loc.GetString("popup-grab-retake-success-puller",
+            _popup.PopupEntity(Loc.GetString("popup-grab-retake-success-puller",
                     ("puller", Identity.Entity(pullerUid, EntityManager)),
                     ("pulled", Identity.Entity(pullableUid, EntityManager))),
-                currentPuller,
                 currentPuller,
                 PopupType.MediumCaution);
             // Goobstation

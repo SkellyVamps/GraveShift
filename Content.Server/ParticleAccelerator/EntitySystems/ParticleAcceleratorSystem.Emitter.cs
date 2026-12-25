@@ -22,7 +22,7 @@ public sealed partial class ParticleAcceleratorSystem
             return;
         }
 
-        var emitted = Spawn(emitter.EmittedPrototype, xform.Coordinates);
+        var emitted = SpawnAttachedTo(emitter.EmittedPrototype, xform.Coordinates);
 
         if (TryComp(emitted, out TransformComponent? particleXform))
             _transformSystem.SetLocalRotation(emitted, xform.LocalRotation, particleXform);

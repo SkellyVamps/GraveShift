@@ -187,12 +187,5 @@ namespace Content.Client.Administration.UI.Bwoink
                 messagesText[i] = string.Join(": ", parts);
             }
         }
-
-        protected override void Dispose(bool disposing)
-        {
-            base.Dispose(disposing);
-
-            InputTextChanged = null;
-        }
     }
 }

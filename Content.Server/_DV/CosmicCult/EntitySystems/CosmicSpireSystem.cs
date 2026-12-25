@@ -71,8 +71,8 @@ public sealed class CosmicSpireSystem : EntitySystem
         {
             _popup.PopupCoordinates(Loc.GetString("cosmiccult-spire-entropy"), Transform(ent).Coordinates);
             ent.Comp.Storage.Clear();
-            Spawn(ent.Comp.SpawnVFX, Transform(ent).Coordinates);
-            Spawn(ent.Comp.EntropyMote, Transform(ent).Coordinates);
+            SpawnAttachedTo(ent.Comp.SpawnVFX, Transform(ent).Coordinates);
+            SpawnAttachedTo(ent.Comp.EntropyMote, Transform(ent).Coordinates);
 
             if (_cosmicRule.AssociatedGamerule(ent) is not { } cult)
                 return;

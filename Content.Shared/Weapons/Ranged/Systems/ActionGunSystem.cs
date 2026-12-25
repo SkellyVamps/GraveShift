@@ -33,7 +33,7 @@ public sealed partial class ActionGunSystem : EntitySystem
             return;
 
         var coords = new EntityCoordinates(ent.Comp.ActionEntity.Value, Vector2.Zero);
-        ent.Comp.Gun = Spawn(ent.Comp.GunProto, coords);
+        ent.Comp.Gun = SpawnAttachedTo(ent.Comp.GunProto, coords);
         Dirty(ent);
         // </Trauma>
     }
@@ -41,7 +41,7 @@ public sealed partial class ActionGunSystem : EntitySystem
     private void OnShutdown(Entity<ActionGunComponent> ent, ref ComponentShutdown args)
     {
         if (ent.Comp.Gun is { } gun)
-            PredictedQueueDel(gun); // Trauma - predicted
+            QueueDel(gun); // Trauma - predicted
         _actions.RemoveAction(ent.Comp.ActionEntity); // Trauma - don't leave the action behind
     }
 

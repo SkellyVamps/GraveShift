@@ -48,7 +48,7 @@ public sealed partial class ServerZombieRuleSystem : ZombieRuleSystem
                     Loc.GetString("zombie-start-announcement"),
                     colorOverride: Color.Pink);
             }
-            _audio.PlayGlobal("/Audio/Announcements/outbreak7.ogg", Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f));
+            _audio.PlayGlobal(new ResolvedPathSpecifier("/Audio/Announcements/outbreak7.ogg"), Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f));
         }
 
         if (GetInfectedFraction(false) > zombieRuleComponent.ZombieShuttleCallPercentage && !_roundEnd.IsRoundEndRequested())
@@ -58,7 +58,7 @@ public sealed partial class ServerZombieRuleSystem : ZombieRuleSystem
                 _chat.DispatchStationAnnouncement(station, Loc.GetString("zombie-shuttle-call"), colorOverride: Color.Crimson);
             }
 
-            _audio.PlayGlobal("/Audio/_Goobstation/Announcements/violet.ogg", Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f)); // Goobstation
+            _audio.PlayGlobal(new ResolvedPathSpecifier("/Audio/_Goobstation/Announcements/violet.ogg"), Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f)); // Goobstation
             _roundEnd.DoRoundEndBehavior(zombieRuleComponent.ZombieRoundEndBehavior, zombieRuleComponent.ZombieEvacShuttleTime);
         }
 

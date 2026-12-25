@@ -38,7 +38,6 @@ public abstract class SharedEntropicPlumeSystem : EntitySystem
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly ISharedPlayerManager _player = default!;
 
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
     [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
     [Dependency] private readonly SharedGunSystem _gun = default!;
@@ -48,7 +47,6 @@ public abstract class SharedEntropicPlumeSystem : EntitySystem
     [Dependency] private readonly SharedCombatModeSystem _combat = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedHereticSystem _heretic = default!;
 
     public override void Initialize()
     {
@@ -96,7 +94,8 @@ public abstract class SharedEntropicPlumeSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var rand = new System.Random((int) _timing.CurTick.Value);
+        var rand = new RobustRandom();
+        rand.SetSeed((int) _timing.CurTick.Value);
         var query = EntityQueryEnumerator<EntropicPlumeAffectedComponent, MobStateComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var affected, out var mobState, out var xform))
         {

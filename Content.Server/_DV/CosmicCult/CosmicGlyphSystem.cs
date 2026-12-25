@@ -139,7 +139,7 @@ public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
             _damageable.TryChangeDamage(cultist.Owner, damage, true);
 
         _audio.PlayPvs(ent.Comp.TriggerSFX, tgtpos, AudioParams.Default.WithVolume(+1f));
-        Spawn(ent.Comp.GlyphVFX, tgtpos);
+        SpawnAttachedTo(ent.Comp.GlyphVFX, tgtpos);
         ent.Comp.User = null;
     }
     #endregion

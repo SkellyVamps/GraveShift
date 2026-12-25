@@ -29,7 +29,6 @@ using Robust.Shared.Containers;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Content.Shared.Emp;
-using System.Linq;
 using Content.Shared.Atmos;
 
 namespace Content.Server.Mech.Systems;
@@ -121,7 +120,7 @@ public sealed partial class MechSystem : SharedMechSystem
         if (args.Container != component.BatterySlot || !TryComp<BatteryComponent>(args.Entity, out var battery))
             return;
 
-        component.Energy = _battery.GetCharge((args.Entity, battery));
+        component.Energy = _battery.GetCharge(args.Entity).Charge;
         component.MaxEnergy = battery.MaxCharge;
 
         Dirty(uid, component);
@@ -145,7 +144,7 @@ public sealed partial class MechSystem : SharedMechSystem
         // TODO: this should use containerfill?
         foreach (var equipment in component.StartingEquipment)
         {
-            var ent = Spawn(equipment, xform.Coordinates);
+            var ent = SpawnAttachedTo(equipment, xform.Coordinates);
             InsertEquipment(uid, ent, component);
         }
 
@@ -361,9 +360,9 @@ public sealed partial class MechSystem : SharedMechSystem
         if (!TryComp<BatteryComponent>(battery, out var batteryComp))
             return false;
 
-        _battery.SetCharge((battery.Value, batteryComp), _battery.GetCharge((battery.Value, batteryComp)) + delta.Float());
+        _battery.SetCharge((battery.Value, batteryComp), _battery.GetCharge(battery.Value).Charge + delta.Float());
         // TODO: Power cells are predicted now, so no need to duplicate the charge level
-        var charge = _battery.GetCharge((battery.Value, batteryComp));
+        var charge = _battery.GetCharge(battery.Value).Charge;
         if (charge != component.Energy) //if there's a discrepency, we have to resync them
         {
             Log.Debug($"Battery charge was not equal to mech charge. Battery {charge}. Mech {component.Energy}");
@@ -386,7 +385,7 @@ public sealed partial class MechSystem : SharedMechSystem
         if (!_container.Insert(toInsert, component.BatterySlot))
             return false;
 
-        component.Energy = _battery.GetCharge((toInsert, battery));
+        component.Energy = _battery.GetCharge(toInsert).Charge;
         component.MaxEnergy = battery.MaxCharge;
 
         _actionBlocker.UpdateCanMove(uid);

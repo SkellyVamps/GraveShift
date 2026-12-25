@@ -127,7 +127,7 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
         // Check if anyone can see them
         if (_fear.IsObservedByPlayers(ent.Owner, ent.Comp.ObserverCheckRange))
         {
-            _popup.PopupPredicted(Loc.GetString("slasher-incorporealize-fail-seen"), ent.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("slasher-incorporealize-fail-seen"), ent.Owner);
             args.Handled = true;
             return;
         }
@@ -202,7 +202,7 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
 
         if (_fear.IsObservedByPlayers(ent.Owner, ent.Comp.ObserverCheckRange))
         {
-            _popup.PopupPredicted(Loc.GetString("slasher-incorporealize-fail-seen"), ent.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("slasher-incorporealize-fail-seen"), ent.Owner);
             return;
         }
 
@@ -333,7 +333,7 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
         if (ent.Comp.AddedIncorporealComponents.Count == 0)
             return;
 
-        foreach (var component in EntityManager.GetComponents(uid))
+        foreach (var component in AllComps(uid))
         {
             var componentName = component.GetType().FullName;
             if (componentName != null && ent.Comp.AddedIncorporealComponents.Contains(componentName))

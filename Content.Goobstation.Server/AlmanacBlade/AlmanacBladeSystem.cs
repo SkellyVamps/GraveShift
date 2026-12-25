@@ -165,7 +165,7 @@ public sealed partial class AlmanacBladeSystem : SharedAlmanacBladeSystem
             return;
 
         ent.Comp.NextPresent = _timing.CurTime + ent.Comp.PresentCooldown;
-        Spawn(ent.Comp.Present, Transform(args.User).Coordinates);
+        SpawnAttachedTo(ent.Comp.Present, Transform(args.User).Coordinates);
     }
 
     private void OnEquippedHand(Entity<AlmanacBladeComponent> ent, ref GotEquippedHandEvent args)
@@ -185,7 +185,7 @@ public sealed partial class AlmanacBladeSystem : SharedAlmanacBladeSystem
         if (_harvests >= HarvestsForMaints || !_random.Prob(ent.Comp.Chance))
             return;
 
-        Spawn(ent.Comp.Blade, args.Coordinates);
+        SpawnAttachedTo(ent.Comp.Blade, args.Coordinates);
     }
 
     private void OnChestMapInit(Entity<AlmanacBladeChestSpawnerComponent> ent, ref MapInitEvent args)
@@ -195,7 +195,7 @@ public sealed partial class AlmanacBladeSystem : SharedAlmanacBladeSystem
             || !_random.Prob(ent.Comp.Chance))
             return;
 
-        var blade = Spawn(ent.Comp.Blade, Transform(ent).Coordinates);
+        var blade = SpawnAttachedTo(ent.Comp.Blade, Transform(ent).Coordinates);
         _entityStorage.Insert(blade, ent, storage);
     }
 
@@ -224,7 +224,7 @@ public sealed partial class AlmanacBladeSystem : SharedAlmanacBladeSystem
             return;
 
         var closet = _random.Pick(closets);
-        var blade = Spawn(BladePrototype, Transform(closet).Coordinates);
+        var blade = SpawnAttachedTo(BladePrototype, Transform(closet).Coordinates);
         _entityStorage.Insert(blade, closet);
     }
 

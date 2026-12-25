@@ -41,7 +41,7 @@ public sealed partial class AreaReactionEntityEffectsSystem : EntityEffectSystem
             return;
 
         var coords = _map.MapToGrid(gridUid, mapCoords);
-        var ent = Spawn(args.Effect.PrototypeId, coords.SnapToGrid());
+        var ent = SpawnAttachedTo(args.Effect.PrototypeId, coords.SnapToGrid());
 
         _smoke.StartSmoke(ent, entity.Comp.Solution, args.Effect.Duration, spreadAmount);
 

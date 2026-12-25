@@ -22,10 +22,10 @@ namespace Content.Shared.Construction
             if (!canBuildInImpassable)
                 return null;
 
-            if (!_mapSystem.TryFindGridAt(coords, out _, out var grid))
+            if (!_mapSystem.TryFindGridAt(coords, out var gridUid, out var grid))
                 return null;
 
-            var ignored = _mapSystem.GetAnchoredEntities(grid.Owner, grid, coords).ToHashSet();
+            var ignored = _mapSystem.GetAnchoredEntities(gridUid, grid, coords).ToHashSet();
             return e => ignored.Contains(e);
         }
 

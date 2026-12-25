@@ -95,7 +95,7 @@ public abstract class SharedStarGazerSystem : EntitySystem
             _movement.RefreshMovementSpeedModifiers(ent.Owner);
 
         if (Exists(ent.Comp.BeamSoundEnt))
-            PredictedQueueDel(ent.Comp.BeamSoundEnt);
+            QueueDel(ent.Comp.BeamSoundEnt);
     }
 
     protected virtual void OnStarGazeStartup(Entity<StarGazeComponent> ent, ref ComponentStartup args)
@@ -116,7 +116,7 @@ public abstract class SharedStarGazerSystem : EntitySystem
         if (args.Cancelled || args.Handled || comp.CursorPosition == null)
         {
             if (TryGetEntity(args.OrbEffect, out var orb) && Exists(orb.Value))
-                PredictedQueueDel(orb.Value);
+                QueueDel(orb.Value);
 
             RemCompDeferred(uid, comp);
             return;
@@ -132,7 +132,7 @@ public abstract class SharedStarGazerSystem : EntitySystem
 
         if (_net.IsServer)
         {
-            comp.Endpoint = Spawn(null, Xform.ToCoordinates(comp.CursorPosition.Value));
+            comp.Endpoint = SpawnAttachedTo(null, Xform.ToCoordinates(comp.CursorPosition.Value));
             var endpoint = comp.Endpoint.Value;
             EnsureComp<LaserBeamEndpointComponent>(endpoint);
             EnsureComp<TimedDespawnComponent>(endpoint).Lifetime = comp.LaserDuration;
@@ -174,7 +174,7 @@ public abstract class SharedStarGazerSystem : EntitySystem
 
         if (!_doAfter.TryStartDoAfter(doArgs))
         {
-            PredictedQueueDel(orbEffect);
+            QueueDel(orbEffect);
             return;
         }
 

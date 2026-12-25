@@ -51,11 +51,11 @@ public sealed class ItemSwitchSystem : SharedItemSwitchSystem
     private void CheckPowerAndSwitchState(EntityUid uid, ItemSwitchComponent component)
     {
         if (!component.NeedsPower
-            || !TryComp<BatteryComponent>(uid, out var battery)
+            || !HasComp<BatteryComponent>(uid)
             || !component.States.TryGetValue(component.State, out var state))
             return;
 
-        component.IsPowered = _battery.GetCharge((uid, battery)) >= state.EnergyPerUse; // Goob
+        component.IsPowered = _battery.GetCharge(uid).Charge >= state.EnergyPerUse; // Goob
 
         if (component is { IsPowered: false, DefaultState: { } defaultState } && component.State != defaultState)
             _itemSwitch.Switch((uid, component), defaultState);

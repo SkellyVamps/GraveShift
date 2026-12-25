@@ -28,6 +28,7 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 using Content.Shared.Timing.Systems;
 using Content.Shared.Timing.Components;
 
@@ -52,6 +53,8 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
     [Dependency] private readonly SharedActionsSystem _actions = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly HereticSystem _heretic = default!;
+
+    private static readonly ProtoId<TagPrototype> CatwalkTag = "Catwalk";
 
     public static readonly SoundSpecifier DefaultSound = new SoundPathSpecifier("/Audio/Items/welder.ogg");
 
@@ -99,7 +102,7 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
         }
 
         // Death to catwalks
-        if (_tag.HasTag(args.Target.Value, "Catwalk"))
+        if (_tag.HasTag(args.Target.Value, CatwalkTag))
         {
             args.Handled = true;
             InvokeGrasp(args.User, (uid, grasp));
@@ -268,7 +271,7 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
         }
 
         // spawn our rune
-        var rune = Spawn(runeProto, args.ClickLocation);
+        var rune = SpawnAttachedTo(runeProto, args.ClickLocation);
         _transform.AttachToGridOrMap(rune);
         var dargs = new DoAfterArgs(EntityManager, args.User, time, new DrawRitualRuneDoAfterEvent(rune, args.ClickLocation), args.User)
         {
@@ -287,6 +290,6 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
         QueueDel(ev.RitualRune);
 
         if (!ev.Cancelled)
-            _transform.AttachToGridOrMap(Spawn("HereticRuneRitual", ev.Coords));
+            _transform.AttachToGridOrMap(SpawnAttachedTo("HereticRuneRitual", ev.Coords));
     }
 }

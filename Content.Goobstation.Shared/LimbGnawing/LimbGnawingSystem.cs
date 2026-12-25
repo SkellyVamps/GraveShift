@@ -69,7 +69,7 @@ public sealed partial class LimbGnawingSystem : EntitySystem
         };
 
         if (_doAfter.TryStartDoAfter(args))
-            _popup.PopupPredicted(Loc.GetString("limb-gnaw-start", ("user", user), ("target", target)), user, user);
+            _popup.PopupEntity(Loc.GetString("limb-gnaw-start", ("user", user), ("target", target)), user);
     }
 
     [SubscribeLocalEvent]

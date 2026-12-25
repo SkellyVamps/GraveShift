@@ -128,7 +128,7 @@ public sealed class CosmicCorruptingSystem : EntitySystem
 
                 //spawn the vfx if we should
                 if (ent.Comp.UseVFX)
-                    Spawn(ent.Comp.TileConvertVFX, _turfs.GetTileCenter(tileRef));
+                    SpawnAttachedTo(ent.Comp.TileConvertVFX, _turfs.GetTileCenter(tileRef));
 
                 ent.Comp.CorruptableTiles.Remove(pos);
             }

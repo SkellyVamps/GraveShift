@@ -55,7 +55,7 @@ public sealed partial class VendingMachineSystem : SharedVendingMachineSystem
             spawnCoordinates = spawnCoordinates.Offset(offset);
         }
 
-        var ent = Spawn(item, spawnCoordinates);
+        var ent = SpawnAttachedTo(item, spawnCoordinates);
 
         if (ejectComponent.ThrowNextItem)
         {

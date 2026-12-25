@@ -97,7 +97,7 @@ public abstract partial class SharedTabletopSystem : EntitySystem
         if (ent.Comp.HologramsSpawned >= ent.Comp.MaximumHologramsAllowed)
         {
             OnHologramLimitReached(ent, args.User);
-            _popup.PopupClient(Loc.GetString("tabletop-hologram-limit-reached"), ent.Owner, args.User);
+            _popup.PopupEntity(Loc.GetString("tabletop-hologram-limit-reached"), ent.Owner, args.User);
             return;
         }
 

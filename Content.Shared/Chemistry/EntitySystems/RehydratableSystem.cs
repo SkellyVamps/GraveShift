@@ -55,7 +55,7 @@ public sealed partial class RehydratableSystem : EntitySystem
         if (!_xform.TryGetMapOrGridCoordinates(uid, out var spawnCoordinates))
             return;
 
-        var target = Spawn(randomMob, spawnCoordinates.Value);
+        var target = SpawnAttachedTo(randomMob, spawnCoordinates.Value);
         _adminLogger.Add(LogType.Action, LogImpact.Medium, $"{ToPrettyString(ent.Owner)} has been hydrated correctly and spawned: {ToPrettyString(target)}.");
 
         _popup.PopupEntity(Loc.GetString("rehydratable-component-expands-message", ("owner", uid)), target);

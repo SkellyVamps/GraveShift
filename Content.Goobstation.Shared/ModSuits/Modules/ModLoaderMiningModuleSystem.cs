@@ -212,7 +212,7 @@ public sealed partial class ModLoaderMiningModuleSystem : EntitySystem
 
         if (FindMagnetTarget(ent, user, target) is not { } locker)
         {
-            _popup.PopupClient(Loc.GetString("modsuit-magnet-invalid"), user, user);
+            _popup.PopupEntity(Loc.GetString("modsuit-magnet-invalid"), user, user);
             return;
         }
 

@@ -242,7 +242,7 @@ public sealed class PredictedProjectileSystem : EntitySystem
         }
 
         if ((component.DeleteOnCollide && component.ProjectileSpent) || (component.NoPenetrateMask & otherFixture.CollisionLayer) != 0) // Goobstation - Make x-ray arrows not penetrate blob
-            PredictedQueueDel(uid);
+            QueueDel(uid);
 
         if (component.ImpactEffect != null && TryComp(uid, out TransformComponent? xform))
         {

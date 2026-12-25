@@ -10,6 +10,7 @@ using Content.Shared.Pinpointer;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Content.Shared.Timing;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Content.Shared.Timing.Systems;
 
@@ -25,6 +26,8 @@ public sealed partial class BloodtrakSystem : SharedBloodtrakSystem
     [Dependency] private SharedPopupSystem _popupSystem = default!;
     [Dependency] private UseDelaySystem _delaySystem = default!;
 
+    private static readonly ProtoId<TagPrototype> DnaSolutionScannableTag = "DNASolutionScannable";
+
     public override void Initialize()
     {
         base.Initialize();
@@ -38,7 +41,7 @@ public sealed partial class BloodtrakSystem : SharedBloodtrakSystem
     /// </summary>
     private (EntityUid, TimeSpan)? GetPuddleDnaOwner(EntityUid target, BloodtrakComponent component, EntityUid user)
     {
-        if (!_tag.HasTag(target, "DNASolutionScannable") || !HasComp<PuddleComponent>(target))
+        if (!_tag.HasTag(target, DnaSolutionScannableTag) || !HasComp<PuddleComponent>(target))
         {
             _popupSystem.PopupEntity(Loc.GetString("bloodtrak-scan-failed"), user, user);
             return null;

@@ -110,7 +110,7 @@ public sealed partial class ModSuitSystem
             {
                 comp.DeployQueue.Clear();
                 if (!comp.DeployQueueRetracting)
-                    _popup.PopupClient(Loc.GetString("modsuit-deploy-failed"), wearer, wearer);
+                    _popup.PopupEntity(Loc.GetString("modsuit-deploy-failed"), wearer, wearer);
             }
 
             comp.NextDeployStep = now + comp.DeployStepTime;
@@ -160,7 +160,7 @@ public sealed partial class ModSuitSystem
             {
                 RestoreSuitStorage(wearer, suitStorage);
                 if (user != null && !silent)
-                    _popup.PopupClient(Loc.GetString("modsuit-part-slot-occupied", ("item", current.Value)), ent, user.Value);
+                    _popup.PopupEntity(Loc.GetString("modsuit-part-slot-occupied", ("item", current.Value)), ent, user.Value);
                 return false;
             }
         }

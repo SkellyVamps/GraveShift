@@ -18,7 +18,7 @@ public sealed partial class BatterySensorSystem : EntitySystem
     private void OnSensorRequest(Entity<BatterySensorComponent> ent, ref DeviceNetworkPacketEvent<BatterySensorSyncPayload> args)
     {
         var battery = Comp<BatteryComponent>(ent);
-        var currentCharge = _battery.GetCharge((ent.Owner, battery));
+        var currentCharge = _battery.GetCharge(ent.Owner).Charge;
         var netBattery = Comp<PowerNetworkBatteryComponent>(ent);
 
         var dataPayload = new BatterySensorDataPayload

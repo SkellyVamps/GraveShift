@@ -50,7 +50,7 @@ public sealed class CosmicPurifiableSystem : EntitySystem
 
         args.Handled = true;
         var tgtpos = Transform(uid).Coordinates;
-        Spawn(uid.Comp.PurgeVFX, tgtpos);
+        SpawnAttachedTo(uid.Comp.PurgeVFX, tgtpos);
         _audio.PlayPvs(uid.Comp.PurgeSound, args.User);
         _popup.PopupCoordinates(
             Loc.GetString("cosmiccult-rift-purge", ("NAME", Identity.Entity(args.Args.User, EntityManager))),

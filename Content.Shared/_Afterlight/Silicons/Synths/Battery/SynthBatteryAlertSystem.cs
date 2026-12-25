@@ -26,7 +26,7 @@ public sealed partial class SynthBatteryAlertSystem : EntitySystem
 
         var severity = (short) MathF.Round(_battery.GetChargeLevel(battery.Value.AsNullable()) * 10f);
 
-        if (severity == 0 && _battery.GetCharge(battery.Value.AsNullable()) > 0f)
+        if (severity == 0 && _battery.GetCharge(battery.Value.Owner).Charge > 0f)
             severity = 1;
 
         _alerts.ClearAlert(ent.Owner, ent.Comp.NoBatteryAlert);

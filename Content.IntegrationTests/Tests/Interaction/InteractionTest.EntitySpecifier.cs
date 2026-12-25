@@ -97,7 +97,7 @@ public abstract partial class InteractionTest
         {
             await Server.WaitPost(() =>
             {
-                uid = SEntMan.SpawnEntity(stackProto.Spawn, coords);
+                uid = SEntMan.SpawnAttachedTo(stackProto.Spawn, coords);
                 Stack.SetCount((uid, null), spec.Quantity);
             });
             return uid;

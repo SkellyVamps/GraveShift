@@ -5,7 +5,6 @@ using Robust.Shared.Prototypes;
 using System.Linq;
 using Content.Shared.Destructible;
 using Content.Shared.DoAfter;
-using Content.Shared.Emag.Components;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
@@ -14,7 +13,6 @@ using Content.Shared.VendingMachines.Components;
 using Content.Shared.VendingMachines.Events;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.GameStates;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 

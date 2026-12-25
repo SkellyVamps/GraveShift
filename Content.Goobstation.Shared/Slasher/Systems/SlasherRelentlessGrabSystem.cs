@@ -53,7 +53,7 @@ public sealed partial class SlasherRelentlessGrabSystem : EntitySystem
         if (!_pulling.CanPull(ent.Owner, target)
             || !_pulling.TryStartPull(ent.Owner, target, grabStageOverride: stage, force: true))
         {
-            _popup.PopupClient(Loc.GetString("slasher-relentless-grab-fail"), target, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("slasher-relentless-grab-fail"), target, ent.Owner);
             return;
         }
 
@@ -67,7 +67,7 @@ public sealed partial class SlasherRelentlessGrabSystem : EntitySystem
     {
         if (_weldable.IsWelded(door.Owner)) // GraveShift: official removed DoorState.Welded
         {
-            _popup.PopupClient(Loc.GetString("slasher-relentless-grab-door-welded"), door.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("slasher-relentless-grab-door-welded"), door.Owner, ent.Owner);
             return false;
         }
 

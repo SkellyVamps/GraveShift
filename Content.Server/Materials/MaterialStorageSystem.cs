@@ -111,10 +111,10 @@ public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
         {
             // Goobstation Change Start
             var proto = ProtoMan.Index<EntityPrototype>(material.StackEntity);
-            if (!proto.TryGetComponent<PhysicalCompositionComponent>(out var composition, EntityManager.ComponentFactory))
+            if (!proto.TryComp<PhysicalCompositionComponent>(out var composition, EntityManager.ComponentFactory))
                 return;
 
-            if (proto.TryGetComponent<TagComponent>(out var tag, EntityManager.ComponentFactory)
+            if (proto.TryComp<TagComponent>(out var tag, EntityManager.ComponentFactory)
                 && component.DisallowOreEjection
                 && _tag.HasTag(tag, OreTag))
                 return;

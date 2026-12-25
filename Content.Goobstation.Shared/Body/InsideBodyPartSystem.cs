@@ -81,7 +81,7 @@ public sealed partial class InsideBodyPartSystem : CommonInsideBodyPartSystem
         args.Handled = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, ent.Owner, delay, ev, eventTarget: ent, target: part));
 
         var victim = Identity.Name(body ?? part, EntityManager);
-        _popup.PopupPredicted(Loc.GetString("body-part-burst-starting", ("victim", victim), ("part", part)), ent, ent, PopupType.LargeCaution);
+        _popup.PopupEntity(Loc.GetString("body-part-burst-starting", ("victim", victim), ("part", part)), ent, PopupType.LargeCaution);
     }
 
     private void OnDoAfter(Entity<InsideBodyPartComponent> ent, ref BurstDoAfterEvent args)
@@ -95,7 +95,7 @@ public sealed partial class InsideBodyPartSystem : CommonInsideBodyPartSystem
         _wound.TryCreateWound(part, Trauma, 20, out _, _proto.Index(Brute));
 
         var victim = Identity.Name(partComp.Body ?? part, EntityManager);
-        _popup.PopupPredicted(Loc.GetString("body-part-burst-finished", ("victim", victim), ("burst", ent.Owner)), ent, ent, PopupType.LargeCaution);
+        _popup.PopupEntity(Loc.GetString("body-part-burst-finished", ("victim", victim), ("burst", ent.Owner)), ent, PopupType.LargeCaution);
 
         if (partComp.Body is {} body)
         {

@@ -40,7 +40,7 @@ public sealed partial class SpikerShuffleSystem : EntitySystem
 
     private void OnApplied(Entity<SpikerShuffleEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
-        _popup.PopupClient(Loc.GetString("wraith-spiker-shuffle"), args.Target, args.Target, PopupType.Medium);
+        _popup.PopupEntity(Loc.GetString("wraith-spiker-shuffle"), args.Target, args.Target, PopupType.Medium);
         _appearance.SetData(args.Target, ShuffleVisuals.Shuffling, true);
 
         if (TryComp<FixturesComponent>(args.Target, out var fixtures) && fixtures.FixtureCount >= 1)
@@ -54,7 +54,7 @@ public sealed partial class SpikerShuffleSystem : EntitySystem
 
     private void OnRemoved(Entity<SpikerShuffleEffectComponent> ent, ref StatusEffectRemovedEvent args)
     {
-        _popup.PopupClient(Loc.GetString("wraith-spiker-shuffle-removed"), args.Target, args.Target, PopupType.Medium);
+        _popup.PopupEntity(Loc.GetString("wraith-spiker-shuffle-removed"), args.Target, args.Target, PopupType.Medium);
         _appearance.SetData(args.Target, ShuffleVisuals.Shuffling, false);
 
         if (TryComp<FixturesComponent>(args.Target, out var fixtures) && fixtures.FixtureCount >= 1)

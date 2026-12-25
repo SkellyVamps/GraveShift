@@ -20,13 +20,14 @@ public sealed partial class MaintsSpawnRule : StationEventSystem<MaintsSpawnRule
         SubscribeLocalEvent<MaintsSpawnRuleComponent, AntagSelectLocationEvent>(OnSelectLocation);
     }
 
-    protected override void Added(EntityUid uid, MaintsSpawnRuleComponent component, GameRuleComponent gameRule, GameRuleAddedEvent args)
+    protected override void Added(Entity<MaintsSpawnRuleComponent, GameRuleComponent> rule, ref GameRuleAddedEvent args)
     {
-        base.Added(uid, component, gameRule, args);
+        base.Added(rule, ref args);
 
+        var (uid, component, gameRule) = rule;
         if (!TryGetRandomStation(out var station))
         {
-            ForceEndSelf(uid, gameRule);
+            ForceEndSelf((uid, gameRule));
             return;
         }
 
@@ -42,7 +43,7 @@ public sealed partial class MaintsSpawnRule : StationEventSystem<MaintsSpawnRule
 
         if (validLocations.Count == 0)
         {
-            ForceEndSelf(uid, gameRule);
+            ForceEndSelf((uid, gameRule));
             return;
         }
 

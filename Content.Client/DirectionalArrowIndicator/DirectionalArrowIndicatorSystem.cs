@@ -31,7 +31,7 @@ public sealed partial class DirectionalArrowIndicatorSystem : EntitySystem
 
         foreach (var arrowData in ent.Comp.Arrows)
         {
-            var spawnedEnt = Spawn(arrowData.ArrowType, new EntityCoordinates(ent, arrowData.Offset.X, arrowData.Offset.Y + EdgeOffset));
+            var spawnedEnt = SpawnAttachedTo(arrowData.ArrowType, new EntityCoordinates(ent, arrowData.Offset.X, arrowData.Offset.Y + EdgeOffset));
 
             _transform.SetLocalRotation(spawnedEnt, arrowData.Rotation);
 

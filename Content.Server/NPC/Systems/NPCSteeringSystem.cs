@@ -75,8 +75,8 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
     [Dependency] private SharedMoverController _mover = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedCombatModeSystem _combat = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!; // Tile Movement Change
-    [Dependency] protected readonly SharedPhysicsSystem PhysicsSystem = default!; // Tile Movement Change
+    [Dependency] private readonly IGameTiming Timing = default!; // Tile Movement Change
+    [Dependency] private readonly SharedPhysicsSystem PhysicsSystem = default!; // Tile Movement Change
     [Dependency] private SharedGravitySystem _gravity = default!; // Tile Movement Change
     private TimeSpan CurrentTime => PhysicsSystem.EffectiveCurTime ?? Timing.CurTime; // Tile Movement Change
 

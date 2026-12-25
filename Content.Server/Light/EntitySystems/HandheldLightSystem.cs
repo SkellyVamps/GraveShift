@@ -112,7 +112,7 @@ namespace Content.Server.Light.EntitySystems
                 if (!_powerCell.TryGetBatteryFromSlotOrEntity(ent.Owner, out var battery))
                     return null;
 
-                charge = _battery.GetCharge(battery.Value.AsNullable());
+                charge = _battery.GetCharge(battery.Value.Owner).Charge;
             }
 
             if (MathHelper.CloseToPercent(charge.Value, 0) || ent.Comp.Wattage > charge)
@@ -207,7 +207,7 @@ namespace Content.Server.Light.EntitySystems
             // To prevent having to worry about frame time in here.
             // Let's just say you need a whole second of charge before you can turn it on.
             // Simple enough.
-            if (component.Wattage > _battery.GetCharge(battery.Value.AsNullable()))
+            if (component.Wattage > _battery.GetCharge(battery.Value.Owner).Charge)
             {
                 _audio.PlayPvs(_audio.ResolveSound(component.TurnOnFailSound), uid);
                 _popup.PopupEntity(Loc.GetString("handheld-light-component-cell-dead-message"), uid, user);
@@ -232,7 +232,7 @@ namespace Content.Server.Light.EntitySystems
 
             var appearanceComponent = EntityManager.GetComponentOrNull<AppearanceComponent>(uid);
 
-            var currentCharge = _battery.GetCharge(battery.Value.AsNullable());
+            var currentCharge = _battery.GetCharge(battery.Value.Owner).Charge;
             var chargeFraction = currentCharge / uid.Comp.ChargeAmount;
 
             if (chargeFraction >= 0.30)

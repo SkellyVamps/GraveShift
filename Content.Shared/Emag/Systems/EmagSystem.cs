@@ -77,7 +77,7 @@ public sealed partial class EmagSystem : EntitySystem
         // Shitmed - Starlight Abductors: Check if the target has a whitelist, and check if it passes
         if (_whitelist.IsWhitelistFail(ent.Comp.ValidTargets, target))
         {
-            _popup.PopupClient(Loc.GetString("emag-attempt-failed", ("tool", ent)), user, user);
+            _popup.PopupEntity(Loc.GetString("emag-attempt-failed", ("tool", ent)), user, user);
             return false;
         }
         // Shitmed end

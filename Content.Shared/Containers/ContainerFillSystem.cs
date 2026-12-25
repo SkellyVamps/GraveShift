@@ -44,7 +44,7 @@ public sealed partial class ContainerFillSystem : EntitySystem
 
             foreach (var proto in prototypes)
             {
-                var ent = Spawn(proto, coords.Value);
+                var ent = SpawnAttachedTo(proto, coords.Value);
                 if (!_containerSystem.Insert(ent, container, containerXform: xform))
                 {
                     var alreadyContained = container.ContainedEntities.Count > 0 ? string.Join("\n", container.ContainedEntities.Select(e => $"\t - {ToPrettyString(e)}")) : "< empty >";
@@ -94,7 +94,7 @@ public sealed partial class ContainerFillSystem : EntitySystem
 
             foreach (var proto in spawns)
             {
-                var spawn = Spawn(proto, coords);
+                var spawn = SpawnAttachedTo(proto, coords);
                 if (!_containerSystem.Insert(spawn, container, containerXform: xform))
                 {
                     var alreadyContained = container.ContainedEntities.Count > 0 ? string.Join("\n", container.ContainedEntities.Select(e => $"\t - {ToPrettyString(e)}")) : "< empty >";

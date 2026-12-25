@@ -41,12 +41,10 @@ public abstract class SharedMansusGraspSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IComponentFactory _compFactory = default!;
     [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
 
     [Dependency] private readonly SharedDoorSystem _door = default!;
     [Dependency] private readonly DamageableSystem _damage = default!;
     [Dependency] private readonly MobThresholdSystem _threshold = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffect = default!;
     [Dependency] private readonly StatusEffectNew.StatusEffectsSystem _statusNew = default!;
     [Dependency] private readonly TagSystem _tag = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
@@ -57,7 +55,13 @@ public abstract class SharedMansusGraspSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedStarMarkSystem _starMark = default!;
-    [Dependency] private readonly NpcFactionSystem _faction = default!;
+
+    private static readonly ProtoId<TagPrototype> HereticBladeBladeTag = "HereticBladeBlade";
+    private static readonly ProtoId<TagPrototype> CatwalkTag = "Catwalk";
+    private static readonly ProtoId<TagPrototype> MeatTag = "Meat";
+    private static readonly ProtoId<TagPrototype> BotTag = "Bot";
+    private static readonly ProtoId<DamageTypePrototype> SlashDamageType = "Slash";
+    private static readonly ProtoId<DamageGroupPrototype> BruteDamageGroup = "Brute";
 
     public bool TryApplyGraspEffectAndMark(EntityUid user,
         HereticComponent hereticComp,
@@ -90,7 +94,7 @@ public abstract class SharedMansusGraspSystem : EntitySystem
             if (hereticComp.CurrentPath == "Cosmos")
             {
                 var cosmosMark = EnsureComp<HereticCosmicMarkComponent>(target);
-                cosmosMark.CosmicDiamondUid = Spawn(cosmosMark.CosmicDiamond, Transform(target).Coordinates);
+                cosmosMark.CosmicDiamondUid = SpawnAttachedTo(cosmosMark.CosmicDiamond, Transform(target).Coordinates);
                 _transform.AttachToGridOrMap(cosmosMark.CosmicDiamondUid.Value);
             }
         }
@@ -119,7 +123,7 @@ public abstract class SharedMansusGraspSystem : EntitySystem
 
             case "Blade":
                 {
-                    if (grasp != null && heretic.PathStage >= 7 && _tag.HasTag(target, "HereticBladeBlade"))
+                    if (grasp != null && heretic.PathStage >= 7 && _tag.HasTag(target, HereticBladeBladeTag))
                     {
                         // empowering blades and shit
                         var infusion = EnsureComp<MansusInfusedComponent>(target);
@@ -132,7 +136,7 @@ public abstract class SharedMansusGraspSystem : EntitySystem
                     {
                         _stun.TryUpdateParalyzeDuration(target, TimeSpan.FromSeconds(1.5f));
                         _damage.ChangeDamage(target,
-                            new DamageSpecifier(_proto.Index<DamageTypePrototype>("Slash"), 10),
+                            new DamageSpecifier(_proto.Index(SlashDamageType), 10),
                             ignoreResistances: true,
                             origin: performer,
                             targetPart: TargetBodyPart.Chest);
@@ -198,23 +202,23 @@ public abstract class SharedMansusGraspSystem : EntitySystem
                 {
                     if (TryComp(target, out StationAiHolderComponent? aiHolder)) // Kill AI
                         QueueDel(aiHolder.Slot.ContainerSlot?.ContainedEntity);
-                    else if (HasComp<RustGraspComponent>(grasp) && (HasComp<WallComponent>(target) || _tag.HasTag(target, "Catwalk")) ||
+                    else if (HasComp<RustGraspComponent>(grasp) && (HasComp<WallComponent>(target) || _tag.HasTag(target, CatwalkTag)) ||
                              HasComp<HereticRitualRuneComponent>(
                                  target)) // If we have rust grasp and targeting a wall (or a catwalk) - do nothing, let other methods handle that. Also don't damage transmutation rune.
                         return false;
                     else if (TryComp(target, out DamageableComponent? damageable) && // Is it even damageable?
-                             !_tag.HasTag(target, "Meat") && // Is it not organic body part or organ?
+                             !_tag.HasTag(target, MeatTag) && // Is it not organic body part or organ?
                              !HasComp<ShadowCloakEntityComponent>(target) && // No instakilling shadow cloak heretics
                              (!HasComp<MobStateComponent>(target) || HasComp<SiliconComponent>(target) ||
                               HasComp<BorgChassisComponent>(target) ||
-                              _tag.HasTag(target, "Bot"))) // Check for ingorganic target
+                              _tag.HasTag(target, BotTag))) // Check for ingorganic target
                     {
                         FixedPoint2 rustDamage = 500;
                         if (_threshold.TryGetThresholdForState(target, MobState.Dead, out var dead))
                             rustDamage = FixedPoint2.Max(dead.Value - damageable.TotalDamage + 10, 0);
 
                         _damage.ChangeDamage(target,
-                            new DamageSpecifier(_proto.Index<DamageGroupPrototype>("Brute"), rustDamage),
+                            new DamageSpecifier(_proto.Index(BruteDamageGroup), rustDamage),
                             ignoreResistances: true,
                             origin: performer,
                             targetPart: TargetBodyPart.Chest);

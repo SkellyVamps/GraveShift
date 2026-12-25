@@ -19,7 +19,7 @@ public sealed partial class KudzuGrowthRule : StationEventSystem<KudzuGrowthRule
         // Pick a place to plant the kudzu.
         if (!Station.TryFindRandomTile(out var targetTile, out _, out var targetGrid, out var targetCoords))
             return;
-        Spawn("Kudzu", targetCoords);
+        SpawnAttachedTo("Kudzu", targetCoords);
         Sawmill.Info($"Spawning a Kudzu at {targetTile} on {targetGrid}");
     }
 }

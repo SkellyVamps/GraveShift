@@ -32,7 +32,6 @@ public sealed class HereticRuleSystem : GameRuleSystem<HereticRuleComponent>
     [Dependency] private readonly ObjectivesSystem _objective = default!;
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
     [Dependency] private readonly IRobustRandom _rand = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly Content.Server.Station.Systems.ServerStationSystem _station = default!;
 
     public static readonly SoundSpecifier BriefingSound =
@@ -68,7 +67,7 @@ public sealed class HereticRuleSystem : GameRuleSystem<HereticRuleComponent>
         for (var i = 0; i < ent.Comp.RealityShiftPerHeretic.Next(_rand); i++)
         {
             if (_station.TryFindTileOnGrid(grid.Value, out _, out var coords))
-                Spawn(ent.Comp.RealityShift, coords);
+                SpawnAttachedTo(ent.Comp.RealityShift, coords);
         }
     }
 

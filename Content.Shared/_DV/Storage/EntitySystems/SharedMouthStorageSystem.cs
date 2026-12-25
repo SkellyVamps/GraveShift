@@ -60,7 +60,7 @@ public abstract class SharedMouthStorageSystem : EntitySystem
         component.Mouth.ShowContents = false;
         component.Mouth.OccludesLight = false;
 
-        var mouth = Spawn(component.MouthProto, new EntityCoordinates(uid, 0, 0));
+        var mouth = SpawnAttachedTo(component.MouthProto, new EntityCoordinates(uid, 0, 0));
         _containerSystem.Insert(mouth, component.Mouth);
         component.MouthId = mouth;
 

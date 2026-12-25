@@ -46,7 +46,7 @@ public sealed partial class ItemSlotsSystem : EntitySystem
             if (slot.HasItem || string.IsNullOrEmpty(slot.StartingItem))
                 continue;
 
-            var item = Spawn(slot.StartingItem, Transform(ent).Coordinates);
+            var item = SpawnAttachedTo(slot.StartingItem, Transform(ent).Coordinates);
 
             if (slot.ContainerSlot != null)
                 _containers.Insert(item, slot.ContainerSlot);

@@ -18,7 +18,6 @@ using Robust.Shared.Timing;
 using TimedDespawnComponent = Robust.Shared.Spawners.TimedDespawnComponent;
 using Content.Shared._Shitmed.Damage;
 using Content.Shared._Shitmed.Targeting;
-using Content.Shared.Damage.Systems;
 using Robust.Shared.Prototypes; // GraveShift - upstream tile stacking v2
 using Robust.Shared.Utility;
 

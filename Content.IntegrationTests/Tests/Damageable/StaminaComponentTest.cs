@@ -19,7 +19,7 @@ public sealed class StaminaComponentTest : GameTest
     public async Task ValidateStamina(string protoKey)
     {
         var proto = SProtoMan.Index(protoKey);
-        proto.TryGetComponent<StaminaComponent>(out var comp, SEntMan.ComponentFactory);
+        proto.TryComp<StaminaComponent>(out var comp, SEntMan.ComponentFactory);
         Assert.That(comp, Is.Not.Null);
 
         using (Assert.EnterMultipleScope())

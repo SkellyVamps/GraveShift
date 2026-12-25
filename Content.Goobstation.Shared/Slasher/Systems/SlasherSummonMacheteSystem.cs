@@ -40,7 +40,7 @@ public sealed partial class SlasherSummonMacheteSystem : EntitySystem
         // Fail if the user has no hands.
         if (!TryComp<HandsComponent>(ent.Owner, out var hands) || hands.Hands.Count == 0)
         {
-            _popup.PopupPredicted(Loc.GetString("slasher-machete-no-hands"), ent.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("slasher-machete-no-hands"), ent.Owner);
             return;
         }
 
@@ -51,14 +51,14 @@ public sealed partial class SlasherSummonMacheteSystem : EntitySystem
         if (machete != null && Exists(machete.Value))
             if (_hands.IsHolding((ent.Owner, hands), machete.Value, out _))
             {
-                _popup.PopupPredicted(Loc.GetString("slasher-machete-already-holding"), ent.Owner, ent.Owner);
+                _popup.PopupEntity(Loc.GetString("slasher-machete-already-holding"), ent.Owner);
                 return;
             }
 
         // Check if we have a free hand.
         if (!_hands.TryGetEmptyHand((ent.Owner, hands), out var _))
         {
-            _popup.PopupPredicted(Loc.GetString("slasher-machete-hands-full"), ent.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("slasher-machete-hands-full"), ent.Owner);
             return;
         }
 
@@ -69,7 +69,7 @@ public sealed partial class SlasherSummonMacheteSystem : EntitySystem
                 if (!_protos.TryIndex(ent.Comp.MachetePrototype, out EntityPrototype? _))
                     return;
 
-                machete = Spawn(ent.Comp.MachetePrototype, _xform.GetMoverCoordinates(ent.Owner));
+                machete = SpawnAttachedTo(ent.Comp.MachetePrototype, _xform.GetMoverCoordinates(ent.Owner));
                 ent.Comp.MacheteUid = machete;
                 Dirty(ent);
             }

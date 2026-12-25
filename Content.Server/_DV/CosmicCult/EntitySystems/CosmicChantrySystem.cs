@@ -61,12 +61,12 @@ public sealed class CosmicChantrySystem : EntitySystem
                     return;
                 mind.PreventGhosting = false;
                 var tgtpos = Transform(uid).Coordinates;
-                var colossus = Spawn(comp.Colossus, tgtpos);
+                var colossus = SpawnAttachedTo(comp.Colossus, tgtpos);
                 _mind.TransferTo(mindEnt, colossus);
                 _mind.TryAddObjective(mindEnt, mind, "CosmicFinalityObjective");
                 _role.MindAddRole(mindEnt, MindRole, mind, true);
                 _antag.SendBriefing(colossus, Loc.GetString("cosmiccult-silicon-colossus-briefing"), Color.FromHex("#4cabb3"), _briefingSound);
-                Spawn(comp.SpawnVFX, tgtpos);
+                SpawnAttachedTo(comp.SpawnVFX, tgtpos);
                 QueueDel(comp.InternalVictim);
                 QueueDel(uid);
             }

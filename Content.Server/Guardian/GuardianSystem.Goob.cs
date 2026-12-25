@@ -25,7 +25,7 @@ public sealed partial class GuardianSystem
                 return;
             }
 
-            var hostPos = hostXform.Coordinates.WithEntityId(guardianXform.ParentUid, EntityManager).Position;
+            var hostPos = _transform.WithEntityId(hostXform.Coordinates, guardianXform.ParentUid).Position;
             var diff = guardianXform.LocalPosition - hostPos;
             if (diff.LengthSquared() < 0.0001f)
             {

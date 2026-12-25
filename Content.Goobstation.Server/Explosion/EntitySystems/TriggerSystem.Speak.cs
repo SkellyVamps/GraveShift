@@ -5,7 +5,6 @@ using Content.Server.Explosion.EntitySystems;
 using Content.Server.Speech;
 using Content.Shared.Speech.Components;
 using Content.Shared.Speech;
-using Content.Shared.Speech.Components;
 using Content.Shared.Trigger.Systems;
 using Robust.Server.Containers;
 

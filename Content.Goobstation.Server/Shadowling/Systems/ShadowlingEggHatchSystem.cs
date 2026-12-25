@@ -96,7 +96,7 @@ public sealed partial class ShadowlingEggHatchSystem : EntitySystem
         if (newUid == null)
             return;
 
-        var ascendantShadowlingComp = EntityManager.GetComponent<ShadowlingComponent>(newUid.Value);
+        var ascendantShadowlingComp = Comp<ShadowlingComponent>(newUid.Value);
         var shadowlingSystem = EntityManager.System<ShadowlingSystem>();
 
         shadowlingSystem.OnPhaseChanged(newUid.Value, ascendantShadowlingComp, ShadowlingPhases.PostHatch);

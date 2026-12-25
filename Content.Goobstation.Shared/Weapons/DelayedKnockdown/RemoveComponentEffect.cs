@@ -13,7 +13,7 @@ public sealed partial class RemoveComponentEffectSystem : EntityEffectSystem<Met
             return;
 
         var compType = EntityManager.ComponentFactory.GetRegistration(args.Effect.Component).Type;
-        EntityManager.RemoveComponentDeferred(entity.Owner, compType);
+        RemCompDeferred(entity.Owner, compType);
     }
 }
 

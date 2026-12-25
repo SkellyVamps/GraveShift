@@ -28,7 +28,7 @@ public sealed partial class ModSuitSystem
 
     public bool HasCharge(Entity<ModSuitComponent> ent, float amount)
     {
-        return GetBattery(ent) is { } battery && _battery.GetCharge(battery.AsNullable()) >= amount;
+        return GetBattery(ent) is { } battery && _battery.GetCharge(battery.Owner).Charge >= amount;
     }
 
     public bool TryUseCharge(Entity<ModSuitComponent> ent, float amount)
@@ -151,7 +151,7 @@ public sealed partial class ModSuitSystem
             {
                 DeactivateAllModules(ent, true);
                 if (ent.Comp.Wearer is { } wearer)
-                    _popup.PopupClient(Loc.GetString("modsuit-out-of-power"), wearer, wearer, PopupType.MediumCaution);
+                    _popup.PopupEntity(Loc.GetString("modsuit-out-of-power"), wearer, wearer, PopupType.MediumCaution);
             }
         }
 
@@ -186,7 +186,7 @@ public sealed partial class ModSuitSystem
             return;
         }
 
-        var charge = _battery.GetCharge(battery.AsNullable());
+        var charge = _battery.GetCharge(battery.Owner).Charge;
         var severity = ContentHelpers.RoundToLevels(MathF.Max(0f, charge), battery.Comp.MaxCharge, 6);
         _alerts.ShowAlert(wearer, ent.Comp.PowerAlert, (short) severity);
     }

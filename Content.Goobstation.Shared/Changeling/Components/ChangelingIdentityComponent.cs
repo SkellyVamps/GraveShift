@@ -151,4 +151,10 @@ public sealed partial class TransformData
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadOnly), NonSerialized]
     public HumanoidAppearanceComponent Appearance;
+
+    /// <summary>
+    ///     The entity <see cref="Appearance"/> was taken from.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadOnly)]
+    public EntityUid AppearanceOwner;
 }

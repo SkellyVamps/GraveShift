@@ -240,10 +240,10 @@ namespace Content.Server.Lathe
                 {
                     // Goobstation, output to material storage instead of spawning, if preferred & possible
                     var prototype = ProtoMan.Index(resultProto);
-                    if (!comp.OutputToStorage || !prototype.TryGetComponent<PhysicalCompositionComponent>(out var composition, _factory)
+                    if (!comp.OutputToStorage || !prototype.TryComp<PhysicalCompositionComponent>(out var composition, _factory)
                         || !_materialStorage.TryChangeMaterialAmount(uid, composition.MaterialComposition))
                     {
-                        var result = Spawn(resultProto, Transform(uid).Coordinates);
+                        var result = SpawnAttachedTo(resultProto, Transform(uid).Coordinates);
                         _stack.TryMergeToContacts(result);
 
                         // <Goobstation> No NTR factorio

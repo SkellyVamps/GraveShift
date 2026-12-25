@@ -199,7 +199,7 @@ public sealed partial class HereticAbilitySystem
         var plating = _tileDefinitionManager[RustTile];
         _map.SetTile(gridUid, mapGrid, tileRef.GridIndices, new Tile(plating.TileId));
 
-        Spawn(tileRune, new EntityCoordinates(gridUid, tileRef.GridIndices));
+        SpawnAttachedTo(tileRune, new EntityCoordinates(gridUid, tileRef.GridIndices));
     }
 
     public bool TryMakeRustWall(EntityUid target, Entity<HereticComponent>? ent = null, int? rustStrengthOverride = null)
@@ -296,7 +296,7 @@ public sealed partial class HereticAbilitySystem
         RaiseNetworkEvent(new StopTargetingEvent(), args.Performer);
 
         var coords = new EntityCoordinates(args.Target.EntityId, pos.Value);
-        var wall = Spawn(args.RustedWall, coords);
+        var wall = SpawnAttachedTo(args.RustedWall, coords);
         AddRustRune(wall);
 
         _aud.PlayPvs(args.Sound, args.Target);

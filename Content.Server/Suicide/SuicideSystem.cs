@@ -35,6 +35,7 @@ public sealed partial class SuicideSystem : SharedSuicideSystem
     [Dependency] private EntityQuery<ItemComponent> _itemQuery = default!;
 
     private static readonly ProtoId<TagPrototype> CannotSuicideTag = "CannotSuicide";
+    private static readonly ProtoId<TagPrototype> CannotSuicideAnyTag = "CannotSuicideAny"; // Goobstation
 
     /// <summary>
     /// Calling this function will attempt to kill the user by suiciding on objects in the surrounding area
@@ -44,7 +45,7 @@ public sealed partial class SuicideSystem : SharedSuicideSystem
     public bool Suicide(EntityUid victim)
     {
         // Can't suicide if we're already dead
-        if (!TryComp<MobStateComponent>(victim, out var mobState) || _mobState.IsDead(victim, mobState) || _tagSystem.HasTag(victim, "CannotSuicideAny")) // Goobstation
+        if (!TryComp<MobStateComponent>(victim, out var mobState) || _mobState.IsDead(victim, mobState) || _tagSystem.HasTag(victim, CannotSuicideAnyTag)) // Goobstation
             return false;
 
         _adminLogger.Add(LogType.Mind, $"{ToPrettyString(victim):player} is attempting to suicide");

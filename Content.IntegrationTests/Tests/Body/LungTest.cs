@@ -112,7 +112,7 @@ namespace Content.IntegrationTests.Tests.Body
                     grid.Value,
                     atmosSys.AtmosTickRate);
                 startingMoles = GetMapMoles();
-                human = entityManager.SpawnEntity("HumanLungDummy", coordinates);
+                human = entityManager.SpawnAttachedTo("HumanLungDummy", coordinates);
 
 #pragma warning disable NUnit2045
                 Assert.That(entityManager.TryGetComponent(human, out body), Is.True);
@@ -175,7 +175,7 @@ namespace Content.IntegrationTests.Tests.Body
                 var center = new Vector2(0.5f, 0.5f);
 
                 var coordinates = new EntityCoordinates(grid.Value, center);
-                human = entityManager.SpawnEntity("HumanLungDummy", coordinates);
+                human = entityManager.SpawnAttachedTo("HumanLungDummy", coordinates);
 
                 var mixture = entityManager.System<AtmosphereSystem>().GetContainingMixture(human);
 #pragma warning disable NUnit2045

@@ -35,7 +35,7 @@ public abstract partial class SharedSubdermalImplantSystem
         var relayEv = new ImplantRelayEvent<T>(args, uid);
         foreach (var implant in implantContainer.ContainedEntities)
         {
-            if (args is HandledEntityEventArgs { Handled: true })
+            if (args is IHandleableEvent { Handled: true })
                 return;
 
             RaiseLocalEvent(implant, relayEv);
@@ -53,7 +53,7 @@ public abstract partial class SharedSubdermalImplantSystem
         var relayEv = new ImplantRelayEvent<T>(args, entity);
         foreach (var implant in implantContainer.ContainedEntities)
         {
-            if (args is HandledEntityEventArgs { Handled: true })
+            if (args is IHandleableEvent { Handled: true })
                 return;
 
             RaiseLocalEvent(implant, relayEv);

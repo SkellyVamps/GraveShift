@@ -38,7 +38,7 @@ public sealed partial class MobReplacementRuleSystem : GameRuleSystem<MobReplace
             var coordinates = entity.Coordinates;
             Del(entity.Entity);
 
-            Spawn(ent.Comp1.Proto, coordinates);
+            SpawnAttachedTo(ent.Comp1.Proto, coordinates);
         }
     }
 }

@@ -53,7 +53,7 @@ public sealed partial class RemoteControlSystem : EntitySystem
         Dirty(args.Used, device);
         Dirty(ent);
 
-        _popup.PopupClient(Loc.GetString(device.BoundPopup, ("target", Identity.Entity(ent, EntityManager))), args.User, args.User);
+        _popup.PopupEntity(Loc.GetString(device.BoundPopup, ("target", Identity.Entity(ent, EntityManager))), args.User, args.User);
         args.Handled = true;
     }
 
@@ -66,13 +66,13 @@ public sealed partial class RemoteControlSystem : EntitySystem
 
         if (!TryComp<RemoteControllableComponent>(ent.Comp.BoundTo, out var controllable))
         {
-            _popup.PopupClient(Loc.GetString(ent.Comp.UnboundPopup), args.User, args.User);
+            _popup.PopupEntity(Loc.GetString(ent.Comp.UnboundPopup), args.User, args.User);
             return;
         }
 
         if (!TryStartControl((ent.Comp.BoundTo.Value, controllable), args.User, ent.Owner))
         {
-            _popup.PopupClient(Loc.GetString(ent.Comp.FailPopup), args.User, args.User);
+            _popup.PopupEntity(Loc.GetString(ent.Comp.FailPopup), args.User, args.User);
         }
     }
 
@@ -234,6 +234,6 @@ public sealed partial class RemoteControlSystem : EntitySystem
 
         ent.Comp.BoundTo = null;
         Dirty(ent);
-        _popup.PopupClient(Loc.GetString(ent.Comp.WipedPopup), user, user);
+        _popup.PopupEntity(Loc.GetString(ent.Comp.WipedPopup), user, user);
     }
 }

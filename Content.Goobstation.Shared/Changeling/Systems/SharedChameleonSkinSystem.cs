@@ -110,7 +110,7 @@ public abstract partial class SharedChameleonSkinSystem : EntitySystem
 
     private void DoPopup(Entity<ChameleonSkinComponent> ent, LocId popup, PopupType popupType = PopupType.Small)
     {
-        _popup.PopupClient(Loc.GetString(popup), ent, ent, popupType);
+        _popup.PopupEntity(Loc.GetString(popup), ent, ent, popupType);
     }
     #endregion
 }

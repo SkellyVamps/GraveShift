@@ -200,16 +200,4 @@ public sealed partial class AdminNotesLine : BoxContainer
         Note = note;
         Refresh();
     }
-
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (!disposing)
-        {
-            return;
-        }
-
-        OnClicked = null;
-    }
 }

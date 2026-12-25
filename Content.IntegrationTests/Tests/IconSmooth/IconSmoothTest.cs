@@ -187,7 +187,7 @@ public sealed class IconSmoothTest : GameTest
                 if (!SProtoMan.Resolve(proto, out var resolved) || resolved.HasComp<PuddleComponent>(SEntMan.ComponentFactory))
                     continue;
 
-                _spawned.Add(SEntMan.SpawnEntity(proto, new EntityCoordinates(TestMap!.Grid, x + 0.5f, y + 0.5f)));
+                _spawned.Add(SEntMan.SpawnAttachedTo(proto, new EntityCoordinates(TestMap!.Grid, x + 0.5f, y + 0.5f)));
             }
         }
     }

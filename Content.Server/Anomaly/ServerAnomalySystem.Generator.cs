@@ -154,7 +154,7 @@ public sealed partial class ServerAnomalySystem
             break;
         }
 
-        Spawn(toSpawn, targetCoords);
+        SpawnAttachedTo(toSpawn, targetCoords);
     }
 
     [SubscribeLocalEvent]

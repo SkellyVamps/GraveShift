@@ -237,7 +237,7 @@ public sealed class GhoulSystem : EntitySystem
         if (!ent.Comp.GiveBlade || !TryComp(ent, out HandsComponent? hands))
             return;
 
-        var blade = Spawn(ent.Comp.BladeProto, Transform(ent).Coordinates);
+        var blade = SpawnAttachedTo(ent.Comp.BladeProto, Transform(ent).Coordinates);
         EnsureComp<GhoulWeaponComponent>(blade);
         ent.Comp.BoundWeapon = blade;
 
@@ -307,7 +307,7 @@ public sealed class GhoulSystem : EntitySystem
             return;
 
         if (ent.Comp.SpawnOnDeathPrototype != null)
-            Spawn(ent.Comp.SpawnOnDeathPrototype.Value, Transform(ent).Coordinates);
+            SpawnAttachedTo(ent.Comp.SpawnOnDeathPrototype.Value, Transform(ent).Coordinates);
 
         if (!TryComp(ent, out BodyComponent? body))
             return;

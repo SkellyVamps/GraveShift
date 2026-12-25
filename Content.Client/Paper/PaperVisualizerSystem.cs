@@ -9,8 +9,6 @@ namespace Content.Client.Paper;
 
 public sealed partial class PaperVisualizerSystem : VisualizerSystem<PaperVisualizerComponent>
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-
     protected override void OnAppearanceChange(EntityUid uid, PaperVisualizerComponent component, ref AppearanceChangeEvent args)
     {
         if (args.Sprite == null)

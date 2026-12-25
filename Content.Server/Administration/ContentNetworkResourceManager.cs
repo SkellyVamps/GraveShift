@@ -5,7 +5,7 @@ using Content.Shared.CCVar;
 using Robust.Server.Upload;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
-using Robust.Shared.Upload;
+using Robust.Shared.Utility;
 
 namespace Content.Server.Administration;
 
@@ -21,13 +21,21 @@ public sealed partial class ContentNetworkResourceManager
     {
         _cfgManager.OnValueChanged(CCVars.ResourceUploadingStoreEnabled, value => StoreUploaded = value, true);
         AutoDelete(_cfgManager.GetCVar(CCVars.ResourceUploadingStoreDeletionDays));
-        _netRes.OnResourceUploaded += OnUploadResource;
+        _netRes.ResourcesUploaded += OnResourcesUploaded;
     }
 
-    private async void OnUploadResource(ICommonSession session, NetworkResourceUploadMessage msg)
+    private void OnResourcesUploaded(NetworkResourcesUploadedEvent ev)
+    {
+        foreach (var (relative, data) in ev.Files)
+        {
+            StoreUploadedResource(ev.Session, relative, data);
+        }
+    }
+
+    private async void StoreUploadedResource(ICommonSession session, ResPath path, byte[] data)
     {
         if (StoreUploaded)
-            await _serverDb.AddUploadedResourceLogAsync(session.UserId, DateTime.Now, msg.RelativePath.ToString(), msg.Data);
+            await _serverDb.AddUploadedResourceLogAsync(session.UserId, DateTime.Now, path.ToString(), data);
     }
 
     private async void AutoDelete(int days)

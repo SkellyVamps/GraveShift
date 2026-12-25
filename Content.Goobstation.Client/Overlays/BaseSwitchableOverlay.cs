@@ -10,6 +10,9 @@ namespace Content.Goobstation.Client.Overlays;
 
 public sealed partial class BaseSwitchableOverlay<TComp> : Overlay where TComp : SwitchableVisionOverlayComponent
 {
+    // Not static: prototype id validation does not support static fields in generic classes.
+    private readonly ProtoId<ShaderPrototype> _nightVisionShader = "NightVision";
+
     [Dependency] private IEyeManager _eyeManager = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
 
@@ -27,7 +30,7 @@ public sealed partial class BaseSwitchableOverlay<TComp> : Overlay where TComp :
     public BaseSwitchableOverlay()
     {
         IoCManager.InjectDependencies(this);
-        _shader = _prototype.Index<ShaderPrototype>("NightVision").InstanceUnique();
+        _shader = _prototype.Index(_nightVisionShader).InstanceUnique();
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)

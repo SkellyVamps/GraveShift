@@ -45,6 +45,8 @@ public sealed partial class NtrTaskSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private TagSystem _tag = default!;
 
+    private static readonly ProtoId<TagPrototype> VialTag = "Vial";
+    private static readonly ProtoId<TagPrototype> BottleTag = "Bottle";
     private const string NameIdentifierGroup = "Task";
 
     public override void Initialize()
@@ -127,7 +129,7 @@ public sealed partial class NtrTaskSystem : EntitySystem
             }
         }
 
-        var vial = Spawn(taskProto.Proto, Transform(uid).Coordinates);
+        var vial = SpawnAttachedTo(taskProto.Proto, Transform(uid).Coordinates);
         component.ActiveTaskIds.Add(args.TaskId);
         component.NextPrintTime = component.NextSoundTime = _timing.CurTime + component.Delay;
         _audio.PlayPvs(component.PrintSound, uid);
@@ -263,7 +265,7 @@ public sealed partial class NtrTaskSystem : EntitySystem
 
     private bool TryHandleVial(EntityUid item, EntityUid console, NtrTaskConsoleComponent component)
     {
-        if (!_tag.HasTag(item, "Vial") && !_tag.HasTag(item, "Bottle"))
+        if (!_tag.HasTag(item, VialTag) && !_tag.HasTag(item, BottleTag))
             return false;
 
         var station = _station.GetOwningStation(console);

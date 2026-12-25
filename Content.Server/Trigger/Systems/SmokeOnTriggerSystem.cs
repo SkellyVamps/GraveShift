@@ -66,7 +66,7 @@ public sealed partial class SmokeOnTriggerSystem : EntitySystem
             return false;
 
         var coords = _map.MapToGrid(gridUid, mapCoords);
-        var smoke = Spawn(prototype, coords.SnapToGrid());
+        var smoke = SpawnAttachedTo(prototype, coords.SnapToGrid());
         if (!TryComp<SmokeComponent>(smoke, out var smokeComp))
         {
             Log.Error($"Smoke prototype {prototype} was missing SmokeComponent");

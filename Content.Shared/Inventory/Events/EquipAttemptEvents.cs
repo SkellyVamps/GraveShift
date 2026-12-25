@@ -3,8 +3,14 @@
 namespace Content.Shared.Inventory.Events;
 
 public abstract class EquipAttemptBase(EntityUid user, EntityUid equipTarget, EntityUid equipment,
-    SlotDefinition slotDefinition) : CancellableEntityEventArgs, IInventoryRelayEvent
+    SlotDefinition slotDefinition) : EntityEventArgs, ICancellableEvent, IInventoryRelayEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public SlotFlags TargetSlots { get; } = SlotFlags.WITHOUT_POCKET;
 
     /// <summary>

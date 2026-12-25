@@ -6,8 +6,11 @@ namespace Content.Shared.IdentityManagement;
 /// Event to collect a full title (full name + job from id card for employee or entity name for borgs).
 /// For example "Urist McHands (Captain)" for players or "Robby (SI-123)" for silicons.
 /// </summary>
-public sealed class TryGetIdentityShortInfoEvent(EntityUid target, EntityUid? whileInteractingWith, bool forLogging) : HandledEntityEventArgs
+public sealed class TryGetIdentityShortInfoEvent(EntityUid target, EntityUid? whileInteractingWith, bool forLogging) : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     /// <summary>
     /// Full name of <see cref="ForActor"/>, with JobTitle.
     /// Can be null if no system could find actor name / job.

@@ -92,7 +92,7 @@ public sealed class SanguineStrikeSystem : SharedSanguineStrikeSystem
         var trailQuery = GetEntityQuery<TrailComponent>();
         foreach (var target in targets)
         {
-            var ent = Spawn(particle, xform.Coordinates);
+            var ent = SpawnAttachedTo(particle, xform.Coordinates);
             _transform.SetParent(ent, Transform(ent), user, xform);
 
             if (!trailQuery.TryComp(ent, out var comp))

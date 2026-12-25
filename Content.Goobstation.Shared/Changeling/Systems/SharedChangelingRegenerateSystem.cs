@@ -69,7 +69,7 @@ public abstract partial class SharedChangelingRegenerateSystem : EntitySystem
         if (missingLimbs)
             _audio.PlayPredicted(ent.Comp.RegenSound, ent, ent);
 
-        _popup.PopupClient(Loc.GetString(missingLimbs ? ent.Comp.LimbRegenPopup : ent.Comp.RegenPopup), ent, ent);
+        _popup.PopupEntity(Loc.GetString(missingLimbs ? ent.Comp.LimbRegenPopup : ent.Comp.RegenPopup), ent, ent);
 
         args.Handled = true;
     }

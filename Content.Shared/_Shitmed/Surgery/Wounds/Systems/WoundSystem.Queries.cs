@@ -393,7 +393,7 @@ public sealed partial class WoundSystem
     private bool IsWoundPrototypeValid(string protoId)
     {
         return _prototype.TryIndex<EntityPrototype>(protoId, out var woundPrototype)
-               && woundPrototype.TryGetComponent<WoundComponent>(out _, _factory);
+               && woundPrototype.TryComp<WoundComponent>(out _, _factory);
     }
 
     private void UpdateWoundableAppearance(EntityUid woundable)
@@ -657,7 +657,7 @@ public sealed partial class WoundSystem
             || !Resolve(uid, ref woundable))
             return false;
 
-        var wound = EntityManager.PredictedSpawn(woundProtoId); // why isnt predicted spawn not exposed to entitysystems?
+        var wound = PredictedSpawn(woundProtoId);
         if (AddWound(uid, wound, severity, damageGroup))
         {
             woundCreated = (wound, Comp<WoundComponent>(wound));
@@ -665,7 +665,7 @@ public sealed partial class WoundSystem
         else
         {
             // The wound failed some important checks, and we cannot let an invalid wound to be spawned!
-            PredictedQueueDel(wound);
+            QueueDel(wound);
 
             return false;
         }

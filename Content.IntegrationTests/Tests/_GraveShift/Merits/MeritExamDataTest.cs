@@ -26,6 +26,8 @@ public sealed class MeritExamDataTest : GameTest
     private const int LongestQuestion = 300;
     private const int LongestAnswer = 200;
 
+    private static readonly Regex ExamIdRegex = new(@"^  id:\s*(\S+)", RegexOptions.Multiline);
+
     [SidedDependency(Side.Server)] private IResourceManager _resources = default!;
 
     [Test]
@@ -86,7 +88,7 @@ public sealed class MeritExamDataTest : GameTest
 
         foreach (var path in _resources.ContentFindFiles(new ResPath(Folder)))
         {
-            foreach (Match match in Regex.Matches(_resources.ContentFileReadAllText(path), @"^  id:\s*(\S+)", RegexOptions.Multiline))
+            foreach (Match match in ExamIdRegex.Matches(_resources.ContentFileReadAllText(path)))
             {
                 files[match.Groups[1].Value] = $"Resources{path}";
             }

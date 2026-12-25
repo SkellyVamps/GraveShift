@@ -100,7 +100,7 @@ public sealed partial class BlobCarrierSystem : SharedBlobCarrierSystem
 
         if (_mind.TryGetMind(ent, out _, out var mind) && mind.UserId != null)
         {
-            var core = Spawn(ent.Comp.CoreBlobPrototype, xform.Coordinates);
+            var core = SpawnAttachedTo(ent.Comp.CoreBlobPrototype, xform.Coordinates);
             var ghostRoleComp = EnsureComp<GhostRoleComponent>(core);
 
             // Unfortunately we have to manually turn this off so we don't need to make more prototypes.
@@ -113,7 +113,7 @@ public sealed partial class BlobCarrierSystem : SharedBlobCarrierSystem
         }
         else
         {
-            Spawn(ent.Comp.CoreBlobPrototype, xform.Coordinates);
+            SpawnAttachedTo(ent.Comp.CoreBlobPrototype, xform.Coordinates);
         }
 
         _bodySystem.GibBody(ent);

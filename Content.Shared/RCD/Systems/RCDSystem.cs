@@ -239,7 +239,7 @@ public sealed partial class RCDSystem : EntitySystem
         #endregion
 
         // Try to start the do after
-        var effect = Spawn(effectPrototype, _mapSystem.ToCenterCoordinates(tile, mapGrid));
+        var effect = SpawnAttachedTo(effectPrototype, _mapSystem.ToCenterCoordinates(tile, mapGrid));
         var ev = new RCDDoAfterEvent(
             GetNetCoordinates(location),
             GetNetEntity(gridUid.Value),
@@ -557,7 +557,7 @@ public sealed partial class RCDSystem : EntitySystem
             if (isWallLight && _tags.HasTag(ent, WallLightTag))
             {
                 if (popMsgs)
-                    _popup.PopupClient(Loc.GetString("rcd-component-cannot-build-on-occupied-tile-message"), uid, user);
+                    _popup.PopupEntity(Loc.GetString("rcd-component-cannot-build-on-occupied-tile-message"), uid, user);
 
                 return false;
             }
@@ -603,7 +603,7 @@ public sealed partial class RCDSystem : EntitySystem
             if (component.IsRpd)
             {
                 if (popMsgs)
-                    _popup.PopupClient(Loc.GetString("rcd-component-deconstruct-target-not-on-whitelist-message"), uid, user);
+                    _popup.PopupEntity(Loc.GetString("rcd-component-deconstruct-target-not-on-whitelist-message"), uid, user);
 
                 return false;
             }
@@ -644,7 +644,7 @@ public sealed partial class RCDSystem : EntitySystem
             if (!TryComp<RCDDeconstructableComponent>(target, out var deconstructible) || !deconstructible.RpdDeconstructable && component.IsRpd)
             {
                 if (popMsgs)
-                    _popup.PopupClient(Loc.GetString("rcd-component-deconstruct-target-not-on-whitelist-message"), uid, user);
+                    _popup.PopupEntity(Loc.GetString("rcd-component-deconstruct-target-not-on-whitelist-message"), uid, user);
 
                 return false;
             }
@@ -662,7 +662,7 @@ public sealed partial class RCDSystem : EntitySystem
             if (TryComp<AccessReaderComponent>(target, out var accessList) && !_accessReader.IsAllowed(user, target.Value))
             {
                 if (popMsgs)
-                    _popup.PopupClient(Loc.GetString("rcd-component-deconstruct-target-no-access"), uid, user);
+                    _popup.PopupEntity(Loc.GetString("rcd-component-deconstruct-target-no-access"), uid, user);
 
                 return false;
             }
@@ -671,7 +671,7 @@ public sealed partial class RCDSystem : EntitySystem
             if (TryComp<DoorBoltComponent>(target, out var doorBolt) && doorBolt.BoltsDown)
             {
                 if (popMsgs)
-                    _popup.PopupClient(Loc.GetString("rcd-component-deconstruct-target-is-bolted"), uid, user);
+                    _popup.PopupEntity(Loc.GetString("rcd-component-deconstruct-target-is-bolted"), uid, user);
 
                 return false;
             }

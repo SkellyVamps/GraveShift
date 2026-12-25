@@ -104,6 +104,7 @@ namespace Content.Shared.Interaction
         public const string RateLimitKey = "Interaction";
 
         private static readonly ProtoId<TagPrototype> BypassInteractionRangeChecksTag = "BypassInteractionRangeChecks";
+        private static readonly ProtoId<TagPrototype> CantInteractTag = "CantInteract";
 
         public delegate bool Ignored(EntityUid entity);
 
@@ -180,7 +181,7 @@ namespace Content.Shared.Interaction
                 if (ev.Message is not OpenBoundInterfaceMessage
                     || !HasComp<GhostComponent>(ev.Actor)
                     || aUiComp?.BlockSpectators == true
-                    || _tagSystem.HasTag(ev.Actor, "CantInteract")) // Shitmed change
+                    || _tagSystem.HasTag(ev.Actor, CantInteractTag)) // Shitmed change
                 {
                     ev.Cancel();
                     return;
@@ -964,8 +965,8 @@ namespace Content.Shared.Interaction
                     ignoreAnchored = angleDelta < wallMount.Arc / 2 || Math.Tau - angleDelta < wallMount.Arc / 2;
                 }
 
-                if (ignoreAnchored && _mapSystem.TryFindGridAt(targetCoords, out _, out var grid))
-                    ignored.UnionWith(_mapSystem.GetAnchoredEntities(grid.Owner, grid, targetCoords));
+                if (ignoreAnchored && _mapSystem.TryFindGridAt(targetCoords, out var gridUid, out var grid))
+                    ignored.UnionWith(_mapSystem.GetAnchoredEntities(gridUid, grid, targetCoords));
             }
 
             Ignored combinedPredicate = e => e == target || (predicate?.Invoke(e) ?? false) || ignored.Contains(e);
@@ -1488,7 +1489,7 @@ namespace Content.Shared.Interaction
         /// <summary>
         ///     Simple convenience function to raise contact events (disease, forensics, etc).
         /// </summary>
-        public void DoContactInteraction(EntityUid uidA, EntityUid? uidB, HandledEntityEventArgs? args = null)
+        public void DoContactInteraction(EntityUid uidA, EntityUid? uidB, IHandleableEvent? args = null)
         {
             if (uidB == null || args?.Handled == false)
                 return;

@@ -80,7 +80,7 @@ public abstract partial class SharedEmpSystem : EntitySystem // Goob - partial
         }
         // TODO: replace with PredictedSpawn once it works with animated sprites
         if (_net.IsServer)
-            Spawn(EmpPulseEffectPrototype, coordinates);
+            SpawnAttachedTo(EmpPulseEffectPrototype, coordinates);
 
         if (predicted)
             _audio.PlayPredicted(EmpSound, coordinates, user);
@@ -131,7 +131,7 @@ public abstract partial class SharedEmpSystem : EntitySystem // Goob - partial
 
         // TODO: replace with PredictedSpawn once it works with animated sprites
         if (ev.Affected && _net.IsServer)
-            Spawn(EmpDisabledEffectPrototype, Transform(uid).Coordinates);
+            SpawnAttachedTo(EmpDisabledEffectPrototype, Transform(uid).Coordinates);
 
         if (!ev.Disabled)
             return ev.Affected;

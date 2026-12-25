@@ -58,7 +58,7 @@ public sealed partial class GoobBibleSystem : EntitySystem
         if (!_mobStateSystem.IsIncapacitated(target))
         {
             var popup = Loc.GetString("weaktoholy-component-bible-sizzle", ("target", target), ("item", bible));
-            _popupSystem.PopupPredicted(popup, target, performer, PopupType.LargeCaution);
+            _popupSystem.PopupEntity(popup, target, PopupType.LargeCaution);
             _audio.PlayPvs(bibleComp.SizzleSound, target);
             _damageableSystem.TryChangeDamage(target, bibleComp.SmiteDamage * multiplier, true, origin: bible, targetPart: TargetBodyPart.All, ignoreBlockers: true);
             _stun.TryUpdateParalyzeDuration(target, bibleComp.SmiteStunDuration * multiplier);

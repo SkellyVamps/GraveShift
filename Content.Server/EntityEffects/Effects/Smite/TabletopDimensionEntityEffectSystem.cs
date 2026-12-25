@@ -17,7 +17,7 @@ public sealed partial class TabletopDimensionEntityEffectSystem : EntityEffectSy
     protected override void Effect(Entity<MetaDataComponent> entity, ref EntityEffectEvent<TabletopDimension> args)
     {
         var xform = Transform(entity);
-        var board = Spawn(args.Effect.Prototype, xform.Coordinates);
+        var board = SpawnAttachedTo(args.Effect.Prototype, xform.Coordinates);
         var session = _tabletop.EnsureSession(Comp<TabletopGameComponent>(board));
 
         _transform.SetMapCoordinates(entity, session.Position);

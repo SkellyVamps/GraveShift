@@ -40,8 +40,14 @@ public sealed class MailingUnitBoundUserInterfaceState : BoundUserInterfaceState
 /// Sent before the disposal unit flushes it's contents.
 /// Allows adding tags for sorting and preventing the disposal unit from flushing.
 /// </summary>
-public sealed class BeforeDisposalFlushEvent : CancellableEntityEventArgs
+public sealed class BeforeDisposalFlushEvent : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public readonly List<string> Tags = new();
 }
 

@@ -4,8 +4,14 @@ using Content.Shared.Inventory;
 
 namespace Content.Shared.Electrocution
 {
-    public sealed class ElectrocutionAttemptEvent : CancellableEntityEventArgs, IInventoryRelayEvent
+    public sealed class ElectrocutionAttemptEvent : EntityEventArgs, ICancellableEvent, IInventoryRelayEvent
     {
+        /// <inheritdoc/>
+        public bool Cancelled { get; set; }
+
+        /// <inheritdoc/>
+        public void Cancel() => Cancelled = true;
+
         public SlotFlags TargetSlots { get; }
 
         public readonly EntityUid TargetUid;

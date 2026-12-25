@@ -49,7 +49,6 @@ using Content.Shared.Friction;
 using Content.Shared.Gibbing.Events;
 using Content.Shared.Hands.Components;
 using Content.Shared.Humanoid;
-using Content.Shared.IdentityManagement;
 using Content.Shared.Item;
 using Content.Shared.Magic.Components;
 using Content.Shared.Maps;
@@ -76,13 +75,6 @@ using Robust.Shared.Random;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using Content.Shared.Actions.Components;
-using Content.Shared.Body.Components;
-using Content.Shared.Construction.Components;
-using Content.Shared.Friction;
-using Content.Shared.Item;
-using Content.Shared.Tag;
-using Content.Goobstation.Shared.Teleportation.Systems;
 using Content.Shared._Shitcode.Wizard.Components;
 using Content.Shared.Power.Components;
 
@@ -219,7 +211,7 @@ public sealed class SpellsSystem : SharedSpellsSystem
             return;
 
         var coords = Map.MapToGrid(gridUid, mapCoords);
-        var ent = Spawn(ev.Proto, coords.SnapToGrid());
+        var ent = SpawnAttachedTo(ev.Proto, coords.SnapToGrid());
         if (!TryComp<SmokeComponent>(ent, out var smoke))
         {
             Log.Error($"Smoke prototype {ev.Proto} was missing SmokeComponent");
@@ -459,7 +451,7 @@ public sealed class SpellsSystem : SharedSpellsSystem
 
         for (var i = 0; i < ev.ProjectilesAmount; i++)
         {
-            var newUid = Spawn(proto, spawnCoords);
+            var newUid = SpawnAttachedTo(proto, spawnCoords);
             _gun.ShootProjectile(newUid, angles[i].ToVec(), velocity, ev.Performer, ev.Performer, ev.ProjectileSpeed);
 
             if (!TryComp(newUid, out PhysicsComponent? physics))

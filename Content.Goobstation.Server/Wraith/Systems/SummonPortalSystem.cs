@@ -31,13 +31,13 @@ public sealed partial class SummonPortalSystem : EntitySystem
 
         if (_physics.GetEntitiesIntersectingBody(ent.Owner, (int) CollisionGroup.Impassable).Count > 0)
         {
-            _popup.PopupPredicted(Loc.GetString("wraith-portal-blocked"), ent.Owner, ent.Owner, PopupType.MediumCaution);
+            _popup.PopupEntity(Loc.GetString("wraith-portal-blocked"), ent.Owner, PopupType.MediumCaution);
             return;
         }
 
         if (!HasComp<MapGridComponent>(xform.GridUid))
         {
-            _popup.PopupPredicted(Loc.GetString("wraith-portal-cannot-open"), ent.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("wraith-portal-cannot-open"), ent.Owner);
             return;
         }
 
@@ -53,7 +53,7 @@ public sealed partial class SummonPortalSystem : EntitySystem
         }
 
         // Spawn the ritual circle
-        var portal = Spawn(ent.Comp.RitualCircle, center);
+        var portal = SpawnAttachedTo(ent.Comp.RitualCircle, center);
 
         ent.Comp.CurrentPortal = portal;
         ent.Comp.CurrentActivePortals = 1;

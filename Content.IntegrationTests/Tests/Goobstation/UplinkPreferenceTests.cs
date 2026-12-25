@@ -23,6 +23,7 @@ public sealed class UplinkPreferenceTests
     private EntityUid _player;
 
     private static readonly ProtoId<UplinkPreferencePrototype> PenPreference = "UplinkPen";
+    private static readonly ProtoId<ListingPrototype> UplinkImplanterListing = "UplinkUplinkImplanter";
 
     [SetUp]
     public async Task Setup()
@@ -64,7 +65,7 @@ public sealed class UplinkPreferenceTests
         await server.WaitPost(() =>
         {
             var coords = entMan.GetComponent<TransformComponent>(_player).Coordinates;
-            pen = entMan.SpawnEntity("Pen", coords);
+            pen = entMan.SpawnAttachedTo("Pen", coords);
             handsSys.TryPickupAnyHand(_player, pen);
         });
         await _pair.RunTicksSync(5);
@@ -157,7 +158,7 @@ public sealed class UplinkPreferenceTests
                     if (Array.IndexOf(pref.SearchComponents, "Pen") >= 0)
                     {
                         var coords = entMan.GetComponent<TransformComponent>(_player).Coordinates;
-                        var pen = entMan.SpawnEntity("Pen", coords);
+                        var pen = entMan.SpawnAttachedTo("Pen", coords);
                         handsSys.TryPickupAnyHand(_player, pen);
                     }
                 });
@@ -223,7 +224,7 @@ public sealed class UplinkPreferenceTests
             var store = entMan.GetComponent<StoreComponent>(implantStore!.Value);
             Assert.That(store.Balance.ContainsKey("Telecrystal"), Is.True);
 
-            var catalog = protoMan.Index<ListingPrototype>("UplinkUplinkImplanter");
+            var catalog = protoMan.Index(UplinkImplanterListing);
             var implantCost = (int) catalog.Cost["Telecrystal"];
             var expectedBalance = startingBalance - implantCost;
             Assert.That((int) store.Balance["Telecrystal"], Is.EqualTo(expectedBalance),
@@ -249,7 +250,7 @@ public sealed class UplinkFallbackTests
         EntityUid dummy = default;
         await server.WaitPost(() =>
         {
-            dummy = entMan.SpawnEntity("MobHuman", MapCoordinates.Nullspace);
+            dummy = entMan.Spawn("MobHuman", MapCoordinates.Nullspace);
         });
         await pair.RunTicksSync(5);
 

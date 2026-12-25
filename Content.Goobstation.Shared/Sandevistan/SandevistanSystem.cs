@@ -281,7 +281,7 @@ public sealed partial class SandevistanSystem : EntitySystem
     {
         var xform = Transform(uid);
         var coordinates = xform.Coordinates;
-        var afterimage = Spawn(null, coordinates);
+        var afterimage = SpawnAttachedTo(null, coordinates);
 
         var afterimageComp = EnsureComp<SandevistanAfterimageComponent>(afterimage);
         afterimageComp.SourceEntity = uid;

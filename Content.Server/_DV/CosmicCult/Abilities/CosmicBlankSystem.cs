@@ -133,10 +133,10 @@ public sealed class CosmicBlankSystem : EntitySystem
             return;
 
         _audio.PlayPvs(comp.BlankSFX, uid, AudioParams.Default.WithVolume(6f));
-        Spawn(comp.BlankVFX, tgtpos);
+        SpawnAttachedTo(comp.BlankVFX, tgtpos);
         var newSpawn = _random.Pick(spawnPoints);
         var spawnTgt = Transform(newSpawn.Uid).Coordinates;
-        var mobUid = Spawn(comp.SpawnWisp, spawnTgt);
+        var mobUid = SpawnAttachedTo(comp.SpawnWisp, spawnTgt);
         EnsureComp<InVoidComponent>(mobUid, out var inVoid);
         inVoid.OriginalBody = target;
         inVoid.ExitVoidTime = _timing.CurTime + comp.CosmicBlankDuration;
@@ -147,7 +147,7 @@ public sealed class CosmicBlankSystem : EntitySystem
         _color.RaiseEffect(Color.CadetBlue,
             new List<EntityUid>() { target },
             Filter.Pvs(target, entityManager: EntityManager));
-        Spawn(comp.BlankVFX, spawnTgt);
+        SpawnAttachedTo(comp.BlankVFX, spawnTgt);
         _cult.MalignEcho(uid);
     }
 }

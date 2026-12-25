@@ -60,6 +60,10 @@ public sealed partial class ChangelingSystem
     [Dependency] private WeldableSystem _weldable = default!; //for biodegrade unweld
     #endregion
 
+    private static readonly ProtoId<ReagentPrototype> FerrochromicAcid = "FerrochromicAcid";
+    private static readonly ProtoId<ReagentPrototype> PolytrinicAcid = "PolytrinicAcid";
+    private static readonly EntProtoId ActionLayEgg = "ActionLayEgg";
+
     public void SubscribeAbilities()
     {
         SubscribeLocalEvent<ChangelingIdentityComponent, OpenEvolutionMenuEvent>(OnOpenEvolutionMenu);
@@ -171,7 +175,7 @@ public sealed partial class ChangelingSystem
 
         var dmg = new DamageSpecifier(_proto.Index(AbsorbedDamageGroup), 200);
         _damage.TryChangeDamage(target, dmg, true, false, targetPart: TargetBodyPart.All); // Shitmed Change
-        _blood.ChangeBloodReagent(target, "FerrochromicAcid");
+        _blood.ChangeBloodReagents(target, new([new(FerrochromicAcid, 1)]));
         _blood.SpillAllSolutions(target);
 
         EnsureComp<AbsorbedComponent>(target);
@@ -479,7 +483,7 @@ public sealed partial class ChangelingSystem
         if (args.Handled)
             return;
 
-        var star = Spawn(BoneShardPrototype, Transform(uid).Coordinates);
+        var star = SpawnAttachedTo(BoneShardPrototype, Transform(uid).Coordinates);
         _hands.TryPickupAnyHand(uid, star);
 
         PlayMeatySound(uid, comp);
@@ -599,7 +603,7 @@ public sealed partial class ChangelingSystem
             return;
 
         var target = args.Target;
-        var fakeArmblade = EntityManager.SpawnEntity(FakeArmbladePrototype, Transform(target).Coordinates);
+        var fakeArmblade = SpawnAttachedTo(FakeArmbladePrototype, Transform(target).Coordinates);
 
         var handsValid = _hands.TryForcePickupAnyHand(target, fakeArmblade);
 
@@ -666,7 +670,7 @@ public sealed partial class ChangelingSystem
         EnsureComp<AbsorbedComponent>(target);
         var dmg = new DamageSpecifier(_proto.Index(AbsorbedDamageGroup), 200);
         _damage.TryChangeDamage(target, dmg, false, false, targetPart: TargetBodyPart.All); // Shitmed Change
-        _blood.ChangeBloodReagent(target, "FerrochromicAcid");
+        _blood.ChangeBloodReagents(target, new([new(FerrochromicAcid, 1)]));
         _blood.SpillAllSolutions(target);
 
         PlayMeatySound(uid, comp);
@@ -725,7 +729,7 @@ public sealed partial class ChangelingSystem
         // Goobstation start unwelds containers containing changelling.
         var parent = Transform(uid).ParentUid;
 
-        if (parent != null && TryComp<WeldableComponent>(parent, out var weldable))
+        if (TryComp<WeldableComponent>(parent, out var weldable))
         {
             if (weldable.IsWelded)
             {
@@ -735,7 +739,7 @@ public sealed partial class ChangelingSystem
         // Goobstation end
 
         var soln = new Solution();
-        soln.AddReagent("PolytrinicAcid", 10f);
+        soln.AddReagent(PolytrinicAcid, 10f);
 
         if (_pull.IsPulled(uid))
         {
@@ -830,7 +834,7 @@ public sealed partial class ChangelingSystem
             slope: 4,
             maxTileIntensity: 2);
 
-        _actions.AddAction((EntityUid) newUid, "ActionLayEgg");
+        _actions.AddAction((EntityUid) newUid, ActionLayEgg);
 
         PlayMeatySound((EntityUid) newUid, comp);
 

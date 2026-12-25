@@ -197,18 +197,19 @@ public sealed partial class BloodstreamSystem : EntitySystem
         DirtyField(ent, ent.Comp, nameof(BloodstreamComponent.NextUpdate));
 
         // GraveShift - official moved blood solution setup here from the server's ComponentInit (solutions refactor)
-        _solutionContainer.EnsureSolution(ent.Owner, ent.Comp.BloodSolutionName, out var bloodSolution);
-        _solutionContainer.EnsureSolution(ent.Owner, ent.Comp.BloodTemporarySolutionName, out var tempSolution);
+        if (!_solutionContainer.EnsureSolutionEntity(ent.Owner, ent.Comp.BloodSolutionName, out _, out var bloodSolution)
+            || !_solutionContainer.EnsureSolutionEntity(ent.Owner, ent.Comp.BloodTemporarySolutionName, out _, out var tempSolution))
+            return;
 
-        bloodSolution.Comp.Solution.MaxVolume = ent.Comp.BloodReferenceSolution.Volume * ent.Comp.MaxVolumeModifier;
-        tempSolution.Comp.Solution.MaxVolume = ent.Comp.BleedPuddleThreshold * 4; // give some leeway, for chemstream as well
+        bloodSolution.Value.Comp.Solution.MaxVolume = ent.Comp.BloodReferenceSolution.Volume * ent.Comp.MaxVolumeModifier;
+        tempSolution.Value.Comp.Solution.MaxVolume = ent.Comp.BleedPuddleThreshold * 4; // give some leeway, for chemstream as well
         ent.Comp.BloodReferenceSolution.SetReagentData(GetEntityBloodData((ent, ent.Comp)));
 
         // Fill blood solution with BLOOD
         // The DNA string might not be initialized yet, but the reagent data gets updated in the GenerateDnaEvent subscription
         var solution = ent.Comp.BloodReferenceSolution.Clone();
-        solution.ScaleTo(ent.Comp.BloodReferenceSolution.Volume - bloodSolution.Comp.Solution.Volume);
-        bloodSolution.Comp.Solution.AddSolution(solution, ProtoMan);
+        solution.ScaleTo(ent.Comp.BloodReferenceSolution.Volume - bloodSolution.Value.Comp.Solution.Volume);
+        bloodSolution.Value.Comp.Solution.AddSolution(solution, ProtoMan);
     }
 
     // prevent the infamous UdderSystem debug assert, see https://github.com/space-wizards/space-station-14/pull/35314
@@ -335,8 +336,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
             // because it's burn damage that cauterized their wounds.
 
             // We'll play a special sound and popup for feedback.
-            _popup.PopupPredicted(Loc.GetString("bloodstream-component-wounds-cauterized"), ent,
-                    ent, PopupType.Medium); // only the burned entity can see this
+            _popup.PopupEntity(Loc.GetString("bloodstream-component-wounds-cauterized"), ent, PopupType.Medium); // only the burned entity can see this
             _audio.PlayPredicted(ent.Comp.BloodHealedSound, ent, args.Origin);
         }
     }

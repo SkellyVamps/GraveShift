@@ -60,6 +60,6 @@ public sealed partial class RCDAmmoSystem : EntitySystem
 
         // prevent having useless ammo with 0 charges
         if (comp.Charges <= 0)
-            PredictedQueueDel(uid); // Goobstation - Fix prediction errors
+            QueueDel(uid); // Goobstation - Fix prediction errors
     }
 }

@@ -155,4 +155,11 @@ public sealed class AccessReaderConfigurationChangedEvent : EntityEventArgs;
 /// <summary>
 /// Raised before the settings on the access reader are changed. Can be cancelled.
 /// </summary>
-public sealed class AccessReaderConfigurationAttemptEvent : CancellableEntityEventArgs;
+public sealed class AccessReaderConfigurationAttemptEvent : EntityEventArgs, ICancellableEvent
+{
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+}

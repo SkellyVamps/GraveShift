@@ -29,20 +29,20 @@ public sealed partial class PaintFrameSystem : EntitySystem
 
         if (!TryComp<PaintSurfaceComponent>(painting, out var surface) || !surface.Finished)
         {
-            _popup.PopupClient(Loc.GetString("paint-frame-unfinished"), painting, user);
+            _popup.PopupEntity(Loc.GetString("paint-frame-unfinished"), painting, user);
             return true;
         }
 
         if (painting.Comp.Frame != null)
         {
-            _popup.PopupClient(Loc.GetString("paint-frame-already-framed"), painting, user);
+            _popup.PopupEntity(Loc.GetString("paint-frame-already-framed"), painting, user);
             return true;
         }
 
         painting.Comp.Frame = frame.Material;
         Dirty(painting);
-        _popup.PopupClient(Loc.GetString("paint-frame-applied", ("painting", painting.Owner)), painting, user);
-        PredictedQueueDel(frameUid);
+        _popup.PopupEntity(Loc.GetString("paint-frame-applied", ("painting", painting.Owner)), painting, user);
+        QueueDel(frameUid);
         return true;
     }
 }

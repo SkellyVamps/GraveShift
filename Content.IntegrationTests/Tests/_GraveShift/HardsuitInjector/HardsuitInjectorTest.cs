@@ -137,7 +137,7 @@ public sealed class HardsuitInjectorTest : InteractionTest
         var ent = SuitEnt(suit);
         Injector.SetOpen(ent, true, null);
 
-        var cartridge = SEntMan.SpawnEntity(prototype, SEntMan.GetComponent<TransformComponent>(suit).Coordinates);
+        var cartridge = SEntMan.SpawnAttachedTo(prototype, SEntMan.GetComponent<TransformComponent>(suit).Coordinates);
         Assert.That(ItemSlots.TryInsert(suit, HardsuitInjectorComponent.CartridgeSlotId, cartridge, null),
             $"Could not load {prototype} into the suit.");
 

@@ -150,12 +150,11 @@ public sealed partial class MarkingGridPicker : BoxContainer
         QueueDoll();
     }
 
-    protected override void Dispose(bool disposing)
+    protected override void ExitedTree()
     {
-        base.Dispose(disposing);
+        base.ExitedTree();
 
-        if (disposing)
-            _doll.Dispose();
+        _doll.Dispose();
     }
 
     public void SetSpecies(string species)

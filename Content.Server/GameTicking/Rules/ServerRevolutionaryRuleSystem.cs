@@ -116,10 +116,10 @@ public sealed partial class ServerRevolutionaryRuleSystem : RevolutionaryRuleSys
                     component.HasRevAnnouncementPlayed = true;
                 }
 
-                foreach (var ms in EntityQuery<MindShieldStatusComponent, MobStateComponent>()) // Goob - mindshield lives on the implant now, use the status
+                var shieldQuery = EntityQueryEnumerator<MindShieldStatusComponent, MobStateComponent>(); // Goob - mindshield lives on the implant now, use the status
+                while (shieldQuery.MoveNext(out var entity, out var shield, out _))
                 {
-                    var entity = ms.Item1.Owner;
-                    if (!ms.Item1.IsMindshielded)
+                    if (!shield.IsMindshielded)
                         continue;
 
                     // assign eotrs

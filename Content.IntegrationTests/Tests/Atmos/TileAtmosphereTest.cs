@@ -103,7 +103,7 @@ public abstract class TileAtmosphereTest : AtmosTest
 
         await Server.WaitAssertion(() =>
         {
-            var welder = SEntMan.SpawnEntity("Welder", source.ToCoordinates());
+            var welder = SEntMan.SpawnAttachedTo("Welder", source.ToCoordinates());
             Assert.That(_itemToggleSys.TryActivate(welder));
         });
 

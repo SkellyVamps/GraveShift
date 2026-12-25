@@ -82,7 +82,7 @@ public sealed partial class GoobTriggerSystem : EntitySystem
             {
                 foreach (var spawn in spawns)
                 {
-                    EntityManager.PredictedSpawn(spawn, mapCoords);
+                    PredictedSpawn(spawn, mapCoords);
                 }
             }
             else if (_net.IsServer)

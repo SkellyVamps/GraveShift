@@ -129,12 +129,11 @@ public sealed partial class MarkingTilePicker : BoxContainer
         _doll.Queue(profile.WithCharacterAppearance(appearance));
     }
 
-    protected override void Dispose(bool disposing)
+    protected override void ExitedTree()
     {
-        base.Dispose(disposing);
+        base.ExitedTree();
 
-        if (disposing)
-            _doll.Dispose();
+        _doll.Dispose();
     }
 
     public void SetAppearanceColors(Color skin, Color eyes, Color marking)

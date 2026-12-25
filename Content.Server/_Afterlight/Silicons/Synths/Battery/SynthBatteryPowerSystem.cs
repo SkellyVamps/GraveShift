@@ -54,7 +54,7 @@ public sealed partial class SynthBatteryPowerSystem : EntitySystem
         }
 
         var cell = battery.Value.AsNullable();
-        if (_battery.GetCharge(cell) <= 0f)
+        if (_battery.GetCharge(cell.Owner).Charge <= 0f)
         {
             _alerts.UpdateBatteryAlert(ent);
             SetUnpowered(ent, true);

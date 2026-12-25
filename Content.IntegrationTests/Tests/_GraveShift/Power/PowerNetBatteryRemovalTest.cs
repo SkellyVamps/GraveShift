@@ -45,6 +45,8 @@ public sealed class PowerNetBatteryRemovalTest : GameTest
 
     private static readonly string[] ExplosionTargets = ["APCBasic", "SMESBasic", "SubstationBasic"];
 
+    private static readonly ProtoId<DamageTypePrototype> StructuralDamage = "Structural";
+
     [Test]
     [Description("Every prototype with a network battery, removed in each way, with and without node group updates paused.")]
     public async Task RemovingBatteryLeavesNoStaleId()
@@ -58,7 +60,7 @@ public sealed class PowerNetBatteryRemovalTest : GameTest
         var damageable = entMan.System<DamageableSystem>();
 
         var prototypes = protoMan.EnumeratePrototypes<EntityPrototype>()
-            .Where(p => !p.Abstract && p.TryGetComponent<PowerNetworkBatteryComponent>(out _, compFactory))
+            .Where(p => !p.Abstract && p.TryComp<PowerNetworkBatteryComponent>(out _, compFactory))
             .Select(p => p.ID)
             .OrderBy(id => id)
             .ToList();
@@ -110,7 +112,7 @@ public sealed class PowerNetBatteryRemovalTest : GameTest
                                 if (!entMan.HasComponent<DamageableComponent>(target))
                                     break;
 
-                                var damage = new DamageSpecifier(protoMan.Index<DamageTypePrototype>("Structural"), 100000);
+                                var damage = new DamageSpecifier(protoMan.Index(StructuralDamage), 100000);
                                 damageable.TryChangeDamage(target, damage, ignoreResistances: true);
                                 break;
                         }

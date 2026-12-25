@@ -109,7 +109,7 @@ public partial class InventorySystem
             return false;
 
         // Let's spawn this first...
-        var item = Spawn(prototype, Transform(uid).Coordinates);
+        var item = SpawnAttachedTo(prototype, Transform(uid).Coordinates);
 
         // We finally try to equip the item, otherwise we delete it.
         if (TryEquip(uid, item, slot, silent, force))

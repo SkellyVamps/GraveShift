@@ -15,8 +15,14 @@ public sealed class ComboAttackPerformedEvent(
     EntityUid target,
     EntityUid weapon,
     ComboAttackType type)
-    : CancellableEntityEventArgs
+    : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public EntityUid Performer { get; } = performer;
     public EntityUid Target { get; } = target;
     public EntityUid Weapon { get; } = weapon;

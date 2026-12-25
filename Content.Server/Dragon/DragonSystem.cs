@@ -90,7 +90,7 @@ public sealed partial class DragonSystem : EntitySystem
             if (comp.RiftAccumulator >= comp.RiftMaxAccumulator)
             {
                 Roar(uid, comp, Transform(uid).Coordinates);
-                var smoke = Spawn(comp.SmokePrototype, Transform(uid).Coordinates);
+                var smoke = SpawnAttachedTo(comp.SmokePrototype, Transform(uid).Coordinates);
                 if (TryComp<SmokeComponent>(smoke, out var smokeComp))
                     _smoke.StartSmoke(smoke, comp.SmokeSolution, smokeComp.Duration, smokeComp.SpreadAmount, smokeComp);
                 _gibbing.Gib(uid);

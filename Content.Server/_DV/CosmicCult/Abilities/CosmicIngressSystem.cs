@@ -41,7 +41,7 @@ public sealed class CosmicIngressSystem : EntitySystem
 
         _door.StartOpening(target);
         _audio.PlayPvs(uid.Comp.IngressSFX, uid);
-        Spawn(uid.Comp.AbsorbVFX, Transform(target).Coordinates);
+        SpawnAttachedTo(uid.Comp.AbsorbVFX, Transform(target).Coordinates);
         _cult.MalignEcho(uid);
     }
 
@@ -71,6 +71,6 @@ public sealed class CosmicIngressSystem : EntitySystem
             _door.SetBoltsDown((target, doorBolt), false);
         _door.StartOpening(target);
         _audio.PlayPvs(comp.IngressSfx, ent);
-        Spawn(comp.CultVfx, Transform(target).Coordinates);
+        SpawnAttachedTo(comp.CultVfx, Transform(target).Coordinates);
     }
 }

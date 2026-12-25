@@ -95,8 +95,9 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
         Subs.CVar(_cfg, GoobCVars.RoundstartChaosScoreMultiplier, value => _roundstartChaosScoreMultiplier = value, true);
     }
 
-    protected override void Added(EntityUid uid, SecretPlusComponent scheduler, GameRuleComponent gameRule, GameRuleAddedEvent args)
+    protected override void Added(Entity<SecretPlusComponent, GameRuleComponent> rule, ref GameRuleAddedEvent args)
     {
+        var (uid, scheduler, _) = rule;
         var totalPlayers = GetTotalPlayerCount(_playerManager.Sessions);
         // set up starting chaos score
         scheduler.ChaosScore =
@@ -140,8 +141,8 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
     {
         foreach (var proto in _ticker.GetAllGameRulePrototypes())
         {
-            if (!proto.TryGetComponent<GameRuleComponent>(out var gameRule, _factory)
-                || !proto.TryGetComponent<StationEventComponent>(out var stationEvent, _factory)
+            if (!proto.TryComp<GameRuleComponent>(out var gameRule, _factory)
+                || !proto.TryComp<StationEventComponent>(out var stationEvent, _factory)
             )
                 continue;
 
@@ -172,7 +173,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
         {
             var proto = entry.Key;
             var stationEvent = entry.Value;
-            if (!proto.TryGetComponent<GameRuleComponent>(out var gameRule, _factory))
+            if (!proto.TryComp<GameRuleComponent>(out var gameRule, _factory))
                 continue;
 
             if (scheduler.Comp.DisallowedEvents.Contains(stationEvent.EventType))
@@ -257,7 +258,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
             // on lowpop this may still go no likey even for the primary antag pick and pick thief or something, intended
             GameRuleComponent? ruleComp = null;
             if (!_prototypeManager.TryIndex(pick, out var entProto)
-                || !entProto.TryGetComponent<GameRuleComponent>(out ruleComp, _factory)
+                || !entProto.TryComp<GameRuleComponent>(out ruleComp, _factory)
             )
                 continue;
 
@@ -289,7 +290,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
 
             if (weights.Count == 0
                 || (!scheduler.Comp.IgnoreIncompatible
-                    && entProto.TryGetComponent<TagComponent>(out var tagComp, _factory)
+                    && entProto.TryComp<TagComponent>(out var tagComp, _factory)
                     && _tag.HasTag(tagComp, _loneSpawnTag)
                 )
             )
@@ -402,10 +403,10 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
 
     public float? GetChaosScore(EntityPrototype ruleProto, GameRuleComponent? ruleComp, int? players = null)
     {
-        if (ruleComp == null && !ruleProto.TryGetComponent<GameRuleComponent>(out ruleComp, _factory))
+        if (ruleComp == null && !ruleProto.TryComp<GameRuleComponent>(out ruleComp, _factory))
             return null;
 
-        if (ruleProto.TryGetComponent<AntagSelectionComponent>(out var selection, _factory))
+        if (ruleProto.TryComp<AntagSelectionComponent>(out var selection, _factory))
         {
             var any = false;
             var score = 0f;

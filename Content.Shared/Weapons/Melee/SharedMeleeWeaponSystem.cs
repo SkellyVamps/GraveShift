@@ -16,7 +16,6 @@ using Content.Shared.CombatMode;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Events;
-using Content.Shared.Damage.Components; // DeltaV - Melee Stamina Resistance Override
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.EntityEffects;
@@ -113,6 +112,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
     [Dependency] private ItemToggleSystem _toggle = default!;
 
     [Dependency] private EntityQuery<DamageableComponent> _damageQuery = default!;
+
+    private static readonly ProtoId<TagPrototype> WideSwingIgnoreTag = "WideSwingIgnore"; // Goobstation
 
     public const int AttackMask = (int) (CollisionGroup.MobMask | CollisionGroup.Opaque); // WD EDIT: private -> public
 
@@ -998,7 +999,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
                 range,
                 ignore,
                 false)
-                .Where(x => !_tag.HasTag(x.HitEntity, "WideSwingIgnore")) // Goobstation
+                .Where(x => !_tag.HasTag(x.HitEntity, WideSwingIgnoreTag)) // Goobstation
                 .ToList();
 
             if (res.Count != 0)
@@ -1213,8 +1214,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
 
             var msgUser = Loc.GetString(msgPrefix + "popup-message-cursor", ("targetName", Identity.Entity(target, EntityManager)));
 
-            PopupSystem.PopupPredicted(msgOther, target, null, filterOther, false);
-            PopupSystem.PopupClient(msgUser, user);
+            PopupSystem.PopupEntity(msgOther, target, filterOther, false);
+            PopupSystem.PopupEntity(msgUser, user, user);
         }
     }
 

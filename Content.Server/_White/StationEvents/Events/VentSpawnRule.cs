@@ -28,7 +28,7 @@ public sealed class VentSpawnRule : StationEventSystem<VentSpawnRuleComponent>
 
         if (!TryGetRandomStation(out var station))
         {
-            ForceEndSelf(ent, comp);
+            ForceEndSelf((ent.Owner, comp));
             return;
         }
 
@@ -44,7 +44,7 @@ public sealed class VentSpawnRule : StationEventSystem<VentSpawnRuleComponent>
 
         if (validLocations.Count == 0)
         {
-            ForceEndSelf(ent, comp);
+            ForceEndSelf((ent.Owner, comp));
             return;
         }
 

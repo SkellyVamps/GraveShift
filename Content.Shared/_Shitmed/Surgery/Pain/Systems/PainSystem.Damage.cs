@@ -523,7 +523,7 @@ public partial class PainSystem
             return null;
 
         if (screamString != null)
-            _popup.PopupPredicted(screamString, body, null, PopupType.MediumCaution);
+            _popup.PopupEntity(screamString, body, PopupType.MediumCaution);
 
         nerveSys.PlayedPainSounds.Add(sound.Value.Entity, sound.Value.Component);
         return sound.Value;
@@ -536,7 +536,7 @@ public partial class PainSystem
             return null;
 
         if (screamString != null)
-            _popup.PopupPredicted(screamString, body, null, PopupType.MediumCaution);
+            _popup.PopupEntity(screamString, body, PopupType.MediumCaution);
 
         return _IHaveNoMouthAndIMustScream.PlayPvs(specifier, body, audioParams);
     }
@@ -558,7 +558,7 @@ public partial class PainSystem
             return null;
 
         if (screamString != null)
-            _popup.PopupPredicted(screamString, body, null, PopupType.MediumCaution);
+            _popup.PopupEntity(screamString, body, PopupType.MediumCaution);
 
         nerveSys.PlayedPainSounds.Add(sound.Value.Entity, sound.Value.Component);
         return sound.Value;
@@ -576,7 +576,7 @@ public partial class PainSystem
             return;
 
         if (screamString != null)
-            _popup.PopupPredicted(screamString, body, null, PopupType.MediumCaution);
+            _popup.PopupEntity(screamString, body, PopupType.MediumCaution);
 
         nerveSys.PainSoundsToPlay[body] = (specifier, audioParams, _timing.CurTime + delay);
     }

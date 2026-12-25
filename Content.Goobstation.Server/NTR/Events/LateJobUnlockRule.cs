@@ -19,10 +19,11 @@ public sealed partial class LateJobUnlockRule : StationEventSystem<LateJobUnlock
     [Dependency] private StationSystem _station = default!;
     [Dependency] private IChatManager _chat = default!;
 
-    protected override void Started(EntityUid uid, LateJobUnlockRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<LateJobUnlockRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        base.Started(rule, ref args);
 
+        var (_, component, _) = rule;
         foreach (var station in _station.GetStationsSet())
         {
             if (!HasComp<StationJobsComponent>(station))

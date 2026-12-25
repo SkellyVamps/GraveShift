@@ -31,10 +31,10 @@ public sealed class MaterialPrototypeSpawnsStackMaterialTest : GameTest
 
         var stackEntityProto = SProtoMan.Index(stackEntityId);
 
-        stackEntityProto.TryGetComponent<StackComponent>(out var stack, SEntMan.ComponentFactory);
+        stackEntityProto.TryComp<StackComponent>(out var stack, SEntMan.ComponentFactory);
         Assert.That(stack, Is.Not.Null, $"{protoId} 'stack entity' {proto.StackEntity} does not have the {nameof(StackComponent)}");
 
-        stackEntityProto.TryGetComponent<MaterialComponent>(out var material, SEntMan.ComponentFactory);
+        stackEntityProto.TryComp<MaterialComponent>(out var material, SEntMan.ComponentFactory);
         Assert.That(material, Is.Not.Null, $"{protoId} 'material stack' {proto.StackEntity} does not have the {nameof(MaterialComponent)}");
 
         Assert.That(SProtoMan.TryIndex(stack.StackTypeId, out var stackProto),

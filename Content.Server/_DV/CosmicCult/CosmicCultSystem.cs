@@ -41,8 +41,6 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using Content.Shared.Popups;
-using Content.Shared.Radio;
 using Content.Shared.IdentityManagement.Components;
 using Content.Shared.Radio.Components;
 using Content.Shared.Station.Systems;
@@ -132,7 +130,7 @@ public sealed partial class CosmicCultSystem
             return;
 
         if (cult.Comp.CurrentTier > 1 && !_random.Prob(0.5f))
-            Spawn(CosmicEchoVfx, Transform(uid).Coordinates);
+            SpawnAttachedTo(CosmicEchoVfx, Transform(uid).Coordinates);
     }
 
     #region Housekeeping

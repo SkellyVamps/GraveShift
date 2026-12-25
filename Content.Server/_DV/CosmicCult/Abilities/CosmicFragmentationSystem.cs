@@ -99,8 +99,8 @@ public sealed class CosmicFragmentationSystem : EntitySystem
     {
         if (!_mind.TryGetMind(ent, out var mindId, out var mind))
             return;
-        var wisp = Spawn("CosmicChantryWisp", Transform(ent).Coordinates);
-        var chantry = Spawn("CosmicBorgChantry", Transform(ent).Coordinates);
+        var wisp = SpawnAttachedTo("CosmicChantryWisp", Transform(ent).Coordinates);
+        var chantry = SpawnAttachedTo("CosmicBorgChantry", Transform(ent).Coordinates);
         EnsureComp<CosmicChantryComponent>(chantry, out var chantryComponent);
         chantryComponent.InternalVictim = wisp;
         chantryComponent.VictimBody = ent;
@@ -114,7 +114,7 @@ public sealed class CosmicFragmentationSystem : EntitySystem
 
     private void OnFragmentAi(Entity<SiliconLawUpdaterComponent> ent, ref MalignFragmentationEvent args)
     {
-        var lawboard = Spawn("CosmicCultLawBoard", Transform(args.Target).Coordinates);
+        var lawboard = SpawnAttachedTo("CosmicCultLawBoard", Transform(args.Target).Coordinates);
         _container.TryGetContainer(args.Target, "circuit_holder", out var container);
         if (container == null)
             return;

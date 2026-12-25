@@ -331,12 +331,12 @@ public abstract partial class SharedChangelingStasisSystem : EntitySystem
 
     private void DoPopup(Entity<ChangelingStasisComponent> ent, LocId popup)
     {
-        _popup.PopupClient(Loc.GetString(popup), ent, ent);
+        _popup.PopupEntity(Loc.GetString(popup), ent, ent);
     }
 
     private void DoPopupOthers(Entity<ChangelingStasisComponent> ent, string popup)
     {
-        _popup.PopupPredicted(popup, ent, ent);
+        _popup.PopupEntity(popup, ent);
     }
 
     #endregion

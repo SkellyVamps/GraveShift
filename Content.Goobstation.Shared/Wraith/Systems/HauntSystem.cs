@@ -108,7 +108,7 @@ public sealed partial class HauntSystem : EntitySystem
             return;
         }
 
-        _popupSystem.PopupClient(Loc.GetString("wraith-haunt-show"), ent.Owner, ent.Owner, PopupType.MediumCaution);
+        _popupSystem.PopupEntity(Loc.GetString("wraith-haunt-show"), ent.Owner, ent.Owner, PopupType.MediumCaution);
         // flash people nearby
 
         _statusEffects.Clear();

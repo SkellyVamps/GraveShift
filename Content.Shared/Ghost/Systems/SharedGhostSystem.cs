@@ -60,7 +60,7 @@ public abstract partial class SharedGhostSystem : EntitySystem
             args.Cancelled = true;
     }
 
-    private void OnAttempt(EntityUid uid, GhostComponent component, CancellableEntityEventArgs args)
+    private void OnAttempt(EntityUid uid, GhostComponent component, ICancellableEvent args)
     {
         if (!component.CanGhostInteract)
             args.Cancel();

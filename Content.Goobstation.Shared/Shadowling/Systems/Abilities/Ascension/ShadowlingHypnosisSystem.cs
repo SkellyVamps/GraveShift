@@ -46,7 +46,7 @@ public sealed partial class ShadowlingHypnosisSystem : EntitySystem
 
         if ((CompOrNull<MindShieldStatusComponent>(target)?.IsMindshielded ?? false))
         {
-            _popup.PopupPredicted(Loc.GetString("shadowling-enthrall-mindshield"), uid, uid, PopupType.SmallCaution);
+            _popup.PopupEntity(Loc.GetString("shadowling-enthrall-mindshield"), uid, PopupType.SmallCaution);
             return;
         }
 

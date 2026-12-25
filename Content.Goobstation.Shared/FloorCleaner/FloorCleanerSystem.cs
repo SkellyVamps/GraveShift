@@ -92,7 +92,7 @@ public sealed partial class FloorCleanerSystem : EntitySystem
             MovementThreshold = 0.01f,
         };
 
-        _popup.PopupClient(Loc.GetString("cleaning-tool-scrubbing-start", ("user", user)), user);
+        _popup.PopupEntity(Loc.GetString("cleaning-tool-scrubbing-start", ("user", user)), user, user);
         return _doAfter.TryStartDoAfter(doAfterArgs);
     }
 
@@ -106,7 +106,7 @@ public sealed partial class FloorCleanerSystem : EntitySystem
         {
             if (!StartCleaning(floorCleaner.Owner, ent))
                 continue;
-            PredictedQueueDel(ent);
+            QueueDel(ent);
         }
 
         foreach (var (index, _) in args.Decals)

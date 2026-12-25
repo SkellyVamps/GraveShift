@@ -13,7 +13,6 @@ using Content.Shared.Database;
 using Content.Shared.DragDrop;
 using Content.Shared.FixedPoint;
 using Content.Shared.Labels.EntitySystems;
-using Content.Shared.FixedPoint;
 using Content.Shared.Storage;
 using JetBrains.Annotations;
 using Robust.Server.Audio;
@@ -248,7 +247,7 @@ namespace Content.Server.Chemistry.EntitySystems
 
             for (var i = 0; i < message.Number; i++)
             {
-                var item = Spawn(PillPrototypeId, Transform(container).Coordinates);
+                var item = SpawnAttachedTo(PillPrototypeId, Transform(container).Coordinates);
                 _storageSystem.Insert(container, item, out _, user: user, storage);
                 _labelSystem.Label(item, message.Label);
 

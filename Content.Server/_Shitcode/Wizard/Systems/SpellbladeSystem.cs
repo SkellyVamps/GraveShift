@@ -7,7 +7,6 @@ using Content.Server.Atmos.EntitySystems;
 using Content.Server.Lightning;
 using Content.Shared._Goobstation.Wizard.Spellblade;
 using Content.Shared._Shitmed.Targeting;
-using Content.Shared.Atmos.Components;
 using Content.Shared.Damage;
 using Content.Shared.Electrocution;
 using Content.Shared.Mobs.Components;
@@ -62,7 +61,7 @@ public sealed class SpellbladeSystem : SharedSpellbladeSystem
 
             _damageable.ChangeDamage((uid, damageable), temporal.Damage, targetPart: TargetBodyPart.Chest);
             Audio.PlayPvs(temporal.HitSound, xform.Coordinates);
-            Spawn(temporal.Effect, xform.Coordinates);
+            SpawnAttachedTo(temporal.Effect, xform.Coordinates);
 
             if (temporal.HitsLeft <= 0)
                 RemCompDeferred(uid, temporal);
@@ -149,7 +148,7 @@ public sealed class SpellbladeSystem : SharedSpellbladeSystem
             return;
 
         UseDelay.TryResetDelay((uid, useDelay));
-        Spawn(comp.Effect, coords);
+        SpawnAttachedTo(comp.Effect, coords);
         Audio.PlayPvs(comp.Sound, coords);
     }
 

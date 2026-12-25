@@ -94,7 +94,7 @@ public sealed partial class VentHordeSystem : EntitySystem
 
         foreach (var spawn in entity.Comp.Entities)
         {
-            var spawned = Spawn(spawn, Transform(entity).Coordinates);
+            var spawned = SpawnAttachedTo(spawn, Transform(entity).Coordinates);
             var direction = _random.NextVector2() * _random.NextFloat(entity.Comp.MinThrowDistance, entity.Comp.MaxThrowDistance);
             var throwSpeed = _random.NextFloat(entity.Comp.MinThrowSpeed, entity.Comp.MaxThrowSpeed);
             _throwing.TryThrow(spawned, direction, throwSpeed);

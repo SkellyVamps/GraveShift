@@ -79,7 +79,7 @@ public sealed partial class FlatpackSystem : SharedFlatpackSystem
         if (!MaterialStorage.TryChangeMaterialAmount((ent, null), cost))
             return;
 
-        var flatpack = Spawn(comp.BaseFlatpackPrototype, Transform(ent).Coordinates);
+        var flatpack = SpawnAttachedTo(comp.BaseFlatpackPrototype, Transform(ent).Coordinates);
         SetupFlatpack(flatpack, proto.Value, board);
         Del(board);
     }

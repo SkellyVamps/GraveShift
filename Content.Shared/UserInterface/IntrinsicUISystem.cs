@@ -56,8 +56,14 @@ public sealed partial class IntrinsicUISystem : EntitySystem
 }
 
 // Competing with ActivatableUI for horrible event names.
-public sealed class IntrinsicUIOpenAttemptEvent : CancellableEntityEventArgs
+public sealed class IntrinsicUIOpenAttemptEvent : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public EntityUid User { get; }
     public Enum? Key { get; }
     public IntrinsicUIOpenAttemptEvent(EntityUid who, Enum? key)

@@ -80,7 +80,17 @@ public sealed class MeritRulesPrototypeTest : GameTest
 
     private const string LocaleFile = "/Locale/en-US/_GraveShift/merits/merits.ftl";
 
-    [SidedDependency(Side.Server)] private SharedJobSystem _jobs = default!;
+    private const string AuditEventsTable = "MeritAuditEventsTable";
+    private const string InspectorPda = "MeritInspectorPDA";
+    private const string InspectorIdCard = "MeritInspectorIDCard";
+    private const string AuditTerminal = "MeritAuditTerminal";
+    private const string InspectorGear = "MeritInspectorGear";
+    private const string RecordCartridge = "MeritRecordCartridge";
+    private const string OpenRecordAction = "ActionMeritsOpenRecord";
+
+    private static readonly Regex MessageIdRegex = new(@"^([a-zA-Z0-9_-]+) =", RegexOptions.Multiline);
+    private static readonly Regex PlaceholderRegex = new(@"\$([a-zA-Z0-9]+)");
+
     [SidedDependency(Side.Server)] private SharedRoleSystem _sRoles = default!;
     [SidedDependency(Side.Client)] private SharedRoleSystem _cRoles = default!;
     [SidedDependency(Side.Server)] private IConfigurationManager _sCfg = default!;
@@ -391,27 +401,27 @@ public sealed class MeritRulesPrototypeTest : GameTest
                 Assert.That(SProtoMan.HasIndex<EntityPrototype>(mobSpawner?.Prototype?.Id ?? string.Empty), Is.True,
                     "The inspector prototype does not exist.");
 
-                Assert.That(SProtoMan.HasIndex<EntityTablePrototype>("MeritAuditEventsTable"), Is.True);
+                Assert.That(SProtoMan.HasIndex<EntityTablePrototype>(AuditEventsTable), Is.True);
 
                 // The auditor has access everywhere, by the owner's decision.
-                Assert.That(SProtoMan.TryIndex<EntityPrototype>("MeritInspectorPDA", out var pda), Is.True);
+                Assert.That(SProtoMan.TryIndex<EntityPrototype>(InspectorPda, out var pda), Is.True);
                 PdaComponent pdaComp = null;
                 Assert.That(pda?.TryComp(out pdaComp, factory), Is.True);
                 Assert.That(pdaComp?.IdCard?.Id, Is.EqualTo("MeritInspectorIDCard"));
 
-                Assert.That(SProtoMan.TryIndex<EntityPrototype>("MeritInspectorIDCard", out var card), Is.True);
+                Assert.That(SProtoMan.TryIndex<EntityPrototype>(InspectorIdCard, out var card), Is.True);
                 AccessComponent access = null;
                 Assert.That(card?.TryComp(out access, factory), Is.True);
                 Assert.That(access?.Groups.Select(group => group.Id), Is.EquivalentTo(new[] { "AllAccess" }));
                 Assert.That(access?.Tags.Select(tag => tag.Id), Is.EquivalentTo(new[] { "CentralCommand" }));
 
-                Assert.That(SProtoMan.TryIndex<EntityPrototype>("MeritAuditTerminal", out var terminal), Is.True);
+                Assert.That(SProtoMan.TryIndex<EntityPrototype>(AuditTerminal, out var terminal), Is.True);
                 Assert.That(terminal?.TryComp<MeritAuditTerminalComponent>(out _, factory), Is.True);
-                Assert.That(SProtoMan.Index<StartingGearPrototype>("MeritInspectorGear").Equipment.Values.Select(item => item.Id),
+                Assert.That(SProtoMan.Index<StartingGearPrototype>(InspectorGear).Equipment.Values.Select(item => item.Id),
                     Does.Contain("MeritAuditTerminal"));
 
                 // Nor does anything else the inspector wears carry access.
-                Assert.That(SProtoMan.TryIndex<StartingGearPrototype>("MeritInspectorGear", out var gear), Is.True);
+                Assert.That(SProtoMan.TryIndex<StartingGearPrototype>(InspectorGear, out var gear), Is.True);
                 foreach (var (slot, item) in gear!.Equipment)
                 {
                     if (slot == "id")
@@ -713,7 +723,7 @@ public sealed class MeritRulesPrototypeTest : GameTest
 
                 // Every text of the file, filled with a value for each of its placeholders: none is left over,
                 // and none comes back as its own key.
-                var ids = Regex.Matches(file, @"^([a-zA-Z0-9_-]+) =", RegexOptions.Multiline)
+                var ids = MessageIdRegex.Matches(file)
                     .Select(match => (match.Groups[1].Value, match.Index))
                     .ToList();
                 Assert.That(ids, Has.Count.GreaterThan(150), "The locale file was not read as expected.");
@@ -724,7 +734,7 @@ public sealed class MeritRulesPrototypeTest : GameTest
                     var end = i + 1 < ids.Count ? ids[i + 1].Index : file.Length;
                     var body = file[start..end];
 
-                    var args = Regex.Matches(body, @"\$([a-zA-Z0-9]+)")
+                    var args = PlaceholderRegex.Matches(body)
                         .Select(match => match.Groups[1].Value)
                         .Distinct()
                         .Select(name => (name, (object) (name is "sign" ? "plus" : name is "assigner" or "exam" ? "true" : "7")))
@@ -806,9 +816,9 @@ public sealed class MeritRulesPrototypeTest : GameTest
     {
         await Server.WaitAssertion(() =>
         {
-            Assert.That(SProtoMan.TryIndex<EntityPrototype>("MeritRecordCartridge", out var cartridge), Is.True);
+            Assert.That(SProtoMan.TryIndex<EntityPrototype>(RecordCartridge, out var cartridge), Is.True);
             Assert.That(cartridge!.Components, Does.ContainKey("Cartridge"));
-            Assert.That(SProtoMan.HasIndex<EntityPrototype>("ActionMeritsOpenRecord"), Is.True);
+            Assert.That(SProtoMan.HasIndex<EntityPrototype>(OpenRecordAction), Is.True);
 
             var spawned = SSpawn("MeritRecordCartridge");
             var action = SSpawn("ActionMeritsOpenRecord");

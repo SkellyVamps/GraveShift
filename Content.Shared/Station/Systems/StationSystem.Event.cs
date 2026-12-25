@@ -85,8 +85,9 @@ public abstract partial class StationSystem
         targetStation = null;
         targetGrid = null;
         targetCoords = EntityCoordinates.Invalid;
-        if (TryGetRandomStation(out targetStation))
+        if (TryGetRandomStation<StationEventEligibleComponent>(out var station))
         {
+            targetStation = (station.Value.Owner, station.Value.Comp1);
             return TryFindRandomTileOnStation(targetStation.Value,
                 out tile,
                 out targetGrid,

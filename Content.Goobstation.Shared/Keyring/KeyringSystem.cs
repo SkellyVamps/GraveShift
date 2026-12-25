@@ -66,7 +66,7 @@ public sealed partial class KeyringSystem : EntitySystem
         _doAfter.TryStartDoAfter(doAfterArgs);
 
         var popup = Loc.GetString("keyring-start-unlock-popup");
-        _popupSystem.PopupClient(popup, args.User, args.User);
+        _popupSystem.PopupEntity(popup, args.User, args.User);
 
         _audioSystem.PlayPredicted(keyring.Comp.UseSound, keyring, args.User);
 
@@ -86,7 +86,7 @@ public sealed partial class KeyringSystem : EntitySystem
             _doorSystem.StartOpening(target);
 
             var successPopup = Loc.GetString("keyring-finish-unlock-popup");
-            _popupSystem.PopupPredicted(successPopup, args.User, args.User);
+            _popupSystem.PopupEntity(successPopup, args.User);
 
             args.Handled = true;
 
@@ -95,7 +95,7 @@ public sealed partial class KeyringSystem : EntitySystem
 
 
         var failPopup = Loc.GetString("keyring-unlock-fail-popup");
-        _popupSystem.PopupPredicted(failPopup, args.User, args.User);
+        _popupSystem.PopupEntity(failPopup, args.User);
 
         args.Handled = true;
     }

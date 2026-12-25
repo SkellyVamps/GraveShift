@@ -17,13 +17,11 @@ public sealed partial class EmergencyGridRestoreRuleSystem : StationEventSystem<
     [Dependency] private ApcSystem _apc = default!;
     [Dependency] private SharedBatterySystem _battery = default!;
 
-    protected override void Started(EntityUid uid,
-        EmergencyGridRestoreRuleComponent component,
-        GameRuleComponent gameRule,
-        GameRuleStartedEvent args)
+    protected override void Started(Entity<EmergencyGridRestoreRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        base.Started(rule, ref args);
 
+        var (_, component, _) = rule;
         var grids = new HashSet<EntityUid>();
         var stations = EntityQueryEnumerator<StationEventEligibleComponent, StationDataComponent>();
         while (stations.MoveNext(out _, out _, out var data))
@@ -52,7 +50,7 @@ public sealed partial class EmergencyGridRestoreRuleSystem : StationEventSystem<
     private void TopUp(Entity<BatteryComponent> battery, float fraction)
     {
         var target = battery.Comp.MaxCharge * fraction;
-        if (_battery.GetCharge((battery, battery.Comp)) < target)
+        if (_battery.GetCharge(battery.Owner).Charge < target)
             _battery.SetCharge((battery, battery.Comp), target);
     }
 }

@@ -615,7 +615,7 @@ public abstract partial class SharedCuffableSystem : EntitySystem
         // Goobstation Change Start
         if (TryComp<FlightComponent>(target, out var flight) && flight.On)
         {
-            _popup.PopupClient(Loc.GetString("handcuff-component-target-flying-error",
+            _popup.PopupEntity(Loc.GetString("handcuff-component-target-flying-error",
                 ("targetName", Identity.Name(target, EntityManager, user))), user, user);
             return true;
         }
@@ -904,7 +904,7 @@ public abstract partial class SharedCuffableSystem : EntitySystem
 
     #region ActionBlocker
 
-    private void CheckAct(EntityUid uid, CuffableComponent component, CancellableEntityEventArgs args)
+    private void CheckAct(EntityUid uid, CuffableComponent component, ICancellableEvent args)
     {
         if (!component.CanStillInteract)
             args.Cancel();

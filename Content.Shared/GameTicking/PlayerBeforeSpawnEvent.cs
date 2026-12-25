@@ -12,8 +12,11 @@ namespace Content.Shared.GameTicking;
 ///     When this event is handled, the GameTicker will not perform its own player-spawning logic.
 /// </summary>
 [PublicAPI]
-public sealed class PlayerBeforeSpawnEvent : HandledEntityEventArgs
+public sealed class PlayerBeforeSpawnEvent : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     public ICommonSession Player { get; }
     public HumanoidCharacterProfile Profile { get; }
     public string? JobId { get; }

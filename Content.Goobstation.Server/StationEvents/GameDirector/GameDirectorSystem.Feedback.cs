@@ -1,5 +1,6 @@
 using Content.Shared.Antag.Components;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Content.Goobstation.Server.StationEvents.Components;
 using Content.Server.Antag.Components;
 using Content.Server.Ghost.Roles.Components;
@@ -22,6 +23,8 @@ public sealed partial class GameDirectorSystem
         "Votes per option in the end-of-round feedback votes for the last director round.",
         "vote",
         "option");
+
+    private static readonly Regex WordBoundaryRegex = new("(?<=[a-z])(?=[A-Z])");
 
     private static readonly string[] PacingOptions =
     {
@@ -142,7 +145,7 @@ public sealed partial class GameDirectorSystem
                 name = name[..^suffix.Length];
         }
 
-        return System.Text.RegularExpressions.Regex.Replace(name, "(?<=[a-z])(?=[A-Z])", " ");
+        return WordBoundaryRegex.Replace(name, " ");
     }
 
     private string AntagSummary(GameDirectorComponent scheduler)

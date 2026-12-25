@@ -117,7 +117,7 @@ public sealed partial class BinglePitSystem : EntitySystem
             ? component.RareGhostRoleToSpawn
             : component.GhostRoleToSpawn;
 
-        var role = Spawn(proto, coords);
+        var role = SpawnAttachedTo(proto, coords);
         component.BingleGhostRoles.Add(role);
     }
 
@@ -301,7 +301,7 @@ public sealed partial class BinglePitSystem : EntitySystem
         if (tgtPos.GridUid is not { } gridUid || !TryComp(gridUid, out MapGridComponent? mapGrid))
             return;
 
-        var tileEnumerator = _map.GetLocalTilesEnumerator(gridUid, mapGrid, new Box2(tgtPos.Coordinates.Position + new Vector2(-radius, -radius), tgtPos.Coordinates.Position + new Vector2(radius, radius)));
+        var tileEnumerator = _map.GetLocalTilesIntersecting(gridUid, mapGrid, new Box2(tgtPos.Coordinates.Position + new Vector2(-radius, -radius), tgtPos.Coordinates.Position + new Vector2(radius, radius)));
         var convertTile = (ContentTileDefinition) _tiledef[FloorTile];
 
         while (tileEnumerator.MoveNext(out var tile))

@@ -558,8 +558,14 @@ public sealed partial class DrawEvent : SimpleDoAfterEvent;
 /// Event raised when an implant is being added to check if it should be cancelled.
 /// </summary>
 public sealed class AddImplantAttemptEvent(EntityUid user, EntityUid target, EntityUid implant, EntityUid implanter)
-    : CancellableEntityEventArgs
+    : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public readonly EntityUid User = user;
     public readonly EntityUid Target = target;
     public readonly EntityUid Implant = implant;

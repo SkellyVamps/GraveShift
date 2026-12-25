@@ -60,7 +60,7 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
 
         if (!CanRegrow(ent, out var failure))
         {
-            _popup.PopupClient(Loc.GetString(failure), ent, ent);
+            _popup.PopupEntity(Loc.GetString(failure), ent, ent);
             return;
         }
 
@@ -74,7 +74,7 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
         if (!_doAfter.TryStartDoAfter(doAfter))
             return;
 
-        _popup.PopupPredicted(Loc.GetString("slime-regrowth-start-self"),
+        _popup.PopupEntity(Loc.GetString("slime-regrowth-start-self"),
             Loc.GetString("slime-regrowth-start-others", ("user", ent)),
             ent,
             ent);
@@ -100,7 +100,7 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
         var grown = new HashSet<EntityUid>();
         while (TryFindMissingPart(ent, grown.Count == 0 ? null : grown, out var missing))
         {
-            var part = Spawn(missing.Proto, new EntityCoordinates(missing.Parent, Vector2.Zero));
+            var part = SpawnAttachedTo(missing.Proto, new EntityCoordinates(missing.Parent, Vector2.Zero));
             if (!_body.TryCreatePartSlotAndAttach(missing.Parent, missing.Slot, part, missing.Type, missing.Symmetry))
             {
                 Del(part);
@@ -187,7 +187,7 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
                     continue;
 
                 if (prototype.Slots[connection].Part is not { } partProto ||
-                    !_prototype.Index(partProto).TryGetComponent<BodyPartComponent>(out var part, Factory) ||
+                    !_prototype.Index(partProto).TryComp<BodyPartComponent>(out var part, Factory) ||
                     !ent.Comp.Parts.Contains(part.PartType))
                     continue;
 

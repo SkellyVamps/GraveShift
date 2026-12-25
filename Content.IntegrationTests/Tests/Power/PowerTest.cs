@@ -443,7 +443,7 @@ namespace Content.IntegrationTests.Tests.Power
 
                     // Trivial integral to calculate expected power spent.
                     const double spentExpected = (200 + 100) / 2.0 * 0.25;
-                    var currentCharge = batterySys.GetCharge((generatorEnt, battery));
+                    var currentCharge = batterySys.GetCharge(generatorEnt).Charge;
                     Assert.That(currentCharge, Is.EqualTo(startingCharge - spentExpected).Within(tickDev));
                 });
             });
@@ -463,7 +463,7 @@ namespace Content.IntegrationTests.Tests.Power
 
                     // Trivial integral to calculate expected power spent.
                     const double spentExpected = (400 + 100) / 2.0 * 0.75 + 400 * 0.25;
-                    var currentCharge = batterySys.GetCharge((generatorEnt, battery));
+                    var currentCharge = batterySys.GetCharge(generatorEnt).Charge;
                     Assert.That(currentCharge, Is.EqualTo(startingCharge - spentExpected).Within(tickDev));
                 });
             });
@@ -615,7 +615,7 @@ namespace Content.IntegrationTests.Tests.Power
                 {
                     // half a second @ 500 W = 250
                     // 50% efficiency, so 125 J stored total.
-                    var currentCharge = batterySys.GetCharge((batteryEnt, battery));
+                    var currentCharge = batterySys.GetCharge(batteryEnt).Charge;
                     Assert.That(currentCharge, Is.EqualTo(125).Within(0.1));
                     Assert.That(supplier.CurrentSupply, Is.EqualTo(500).Within(0.1));
                 });
@@ -694,7 +694,7 @@ namespace Content.IntegrationTests.Tests.Power
                     Assert.That(netBattery.SupplyRampPosition, Is.EqualTo(200).Within(0.1));
 
                     const int expectedSpent = 200;
-                    var currentCharge = batterySys.GetCharge((batteryEnt, battery));
+                    var currentCharge = batterySys.GetCharge(batteryEnt).Charge;
                     Assert.That(currentCharge, Is.EqualTo(battery.MaxCharge - expectedSpent).Within(tickDev));
                 });
             });
@@ -772,7 +772,7 @@ namespace Content.IntegrationTests.Tests.Power
                     Assert.That(netBattery.SupplyRampPosition, Is.EqualTo(400).Within(0.1));
 
                     const int expectedSpent = 400;
-                    var currentCharge = batterySys.GetCharge((batteryEnt, battery));
+                    var currentCharge = batterySys.GetCharge(batteryEnt).Charge;
                     Assert.That(currentCharge, Is.EqualTo(battery.MaxCharge - expectedSpent).Within(tickDev));
                 });
             });
@@ -1244,7 +1244,7 @@ namespace Content.IntegrationTests.Tests.Power
             {
                 Assert.Multiple(() =>
                 {
-                    var currentCharge = batterySys.GetCharge((apcEnt, apcBattery));
+                    var currentCharge = batterySys.GetCharge(apcEnt).Charge;
                     Assert.That(substationNetBattery.CurrentSupply, Is.GreaterThan(0)); //substation should be providing power
                     Assert.That(currentCharge, Is.GreaterThan(0)); //apc battery should have gained charge
                 });

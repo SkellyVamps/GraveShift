@@ -81,7 +81,7 @@ public abstract partial class SharedHereticAbilitySystem
             _audio.PlayPredicted(starBlast.Sound, newCoords, args.Performer);
             PullVictims(ent, newCoords, strength);
 
-            PredictedQueueDel(starBlast.Projectile);
+            QueueDel(starBlast.Projectile);
 
             starBlast.Projectile = EntityUid.Invalid;
             Dirty(args.Action, starBlast);
@@ -161,7 +161,7 @@ public abstract partial class SharedHereticAbilitySystem
         // No placing runes on top of runes
         if (Lookup.GetEntitiesInRange<HereticCosmicRuneComponent>(coords, 0.4f).Count > 0)
         {
-            Popup.PopupClient(Loc.GetString("heretic-ability-fail-tile-occupied"), args.Performer, args.Performer);
+            Popup.PopupEntity(Loc.GetString("heretic-ability-fail-tile-occupied"), args.Performer, args.Performer);
             return;
         }
 
@@ -176,7 +176,7 @@ public abstract partial class SharedHereticAbilitySystem
         if (firstRuneResolved && secondRuneResolved)
         {
             EnsureComp<FadingTimedDespawnComponent>(runeAction.FirstRune!.Value).Lifetime = 0f;
-            var newRune = Spawn(args.Rune, coords);
+            var newRune = SpawnAttachedTo(args.Rune, coords);
             _transform.AttachToGridOrMap(newRune);
             var newRuneComp = EnsureComp<HereticCosmicRuneComponent>(newRune);
             var secondRuneComp = EnsureComp<HereticCosmicRuneComponent>(runeAction.SecondRune!.Value);
@@ -191,7 +191,7 @@ public abstract partial class SharedHereticAbilitySystem
 
         if (!firstRuneResolved)
         {
-            var newRune = Spawn(args.Rune, coords);
+            var newRune = SpawnAttachedTo(args.Rune, coords);
             _transform.AttachToGridOrMap(newRune);
             runeAction.FirstRune = newRune;
 
@@ -210,7 +210,7 @@ public abstract partial class SharedHereticAbilitySystem
 
         if (!secondRuneResolved)
         {
-            var newRune = Spawn(args.Rune, coords);
+            var newRune = SpawnAttachedTo(args.Rune, coords);
             _transform.AttachToGridOrMap(newRune);
             runeAction.SecondRune = newRune;
 

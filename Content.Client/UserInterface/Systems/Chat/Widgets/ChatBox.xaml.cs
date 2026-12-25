@@ -48,7 +48,6 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
     {
         RobustXamlLoader.Load(this);
         _sawmill = _log.GetSawmill("chat");
-        _loc = IoCManager.Resolve<ILocalizationManager>();
 
         ChatInput.Input.OnTextEntered += OnTextEntered;
         ChatInput.Input.OnKeyBindDown += OnInputKeyBindDown;
@@ -83,7 +82,7 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         }
 
         if (msg is { Read: false, AudioPath: { } })
-            _entManager.System<AudioSystem>().PlayGlobal(msg.AudioPath, Filter.Local(), false, AudioParams.Default.AddVolume(msg.AudioVolume));
+            _entManager.System<AudioSystem>().PlayGlobal(new ResolvedPathSpecifier(msg.AudioPath), Filter.Local(), false, AudioParams.Default.AddVolume(msg.AudioVolume));
 
         msg.Read = true;
 
@@ -293,18 +292,5 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
 
         // Remove the typing preview when the chat box loses focus
         _controller.ClearTypingPreview();
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (!disposing) return;
-        _controller.UnregisterChat(this);
-        ChatInput.Input.OnTextEntered -= OnTextEntered;
-        ChatInput.Input.OnKeyBindDown -= OnInputKeyBindDown;
-        ChatInput.Input.OnTextChanged -= OnTextChanged;
-        ChatInput.ChannelSelector.OnChannelSelect -= OnChannelSelect;
-        _cfg.UnsubValueChanged(GoobCVars.CoalesceIdenticalMessages, UpdateCoalescence); // WD EDIT
     }
 }

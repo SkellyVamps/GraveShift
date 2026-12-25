@@ -274,7 +274,7 @@ public sealed partial class ThunderdomeRuleSystem : EntitySystem
         {
             var marker = EnsureComp<ThunderdomeOriginalBodyComponent>(body);
             if (mindComp.UserId is { } ownerId)
-                marker.Owner = ownerId;
+                marker.OwnerId = ownerId;
 
         }
 
@@ -396,7 +396,7 @@ public sealed partial class ThunderdomeRuleSystem : EntitySystem
         if (args.NewMobState is MobState.Dead or MobState.Invalid || args.OldMobState == MobState.Alive)
             return;
 
-        if (!_playerManager.TryGetSessionById(ent.Comp.Owner, out var session)
+        if (!_playerManager.TryGetSessionById(ent.Comp.OwnerId, out var session)
             || session.AttachedEntity is not { Valid: true })
             return;
 
@@ -480,7 +480,7 @@ public sealed partial class ThunderdomeRuleSystem : EntitySystem
         var query = EntityQueryEnumerator<ThunderdomeOriginalBodyComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
-            if (comp.Owner == args.Player.UserId)
+            if (comp.OwnerId == args.Player.UserId)
             {
                 RemComp<ThunderdomeOriginalBodyComponent>(uid);
                 break;

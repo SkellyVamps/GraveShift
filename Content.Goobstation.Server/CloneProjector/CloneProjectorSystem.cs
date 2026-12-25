@@ -252,7 +252,7 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
             return false;
         }
 
-        var clone = Spawn(species.Prototype, Transform(performer).Coordinates);
+        var clone = SpawnAttachedTo(species.Prototype, Transform(performer).Coordinates);
 
         if (projector.Comp.CloneUid is { } oldClone)
         {

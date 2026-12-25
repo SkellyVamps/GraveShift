@@ -24,9 +24,9 @@ public sealed partial class HasturLashSystem : EntitySystem
 
     private void OnLash(Entity<HasturLashComponent> ent, ref HasturLashEvent args)
     {
-        _popup.PopupPredicted(
+        _popup.PopupEntity(
             Loc.GetString("hastur-lash-target", ("user", ent.Owner), ("target", args.Target)),
-            ent.Owner, args.Target, PopupType.MediumCaution);
+            ent.Owner, PopupType.MediumCaution);
         _audio.PlayPredicted(ent.Comp.LashSound, ent.Owner, ent.Owner);
         _stunSystem.TryKnockdown(args.Target, ent.Comp.KnockdownDuration, true);
 

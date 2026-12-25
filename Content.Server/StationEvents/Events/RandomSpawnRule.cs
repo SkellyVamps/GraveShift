@@ -19,7 +19,7 @@ public sealed partial class RandomSpawnRule : StationEventSystem<RandomSpawnRule
         if (Station.TryFindRandomTile(out _, out _, out _, out var coords))
         {
             Sawmill.Info($"Spawning {ent.Comp1.Prototype} at {coords}");
-            Spawn(ent.Comp1.Prototype, coords);
+            SpawnAttachedTo(ent.Comp1.Prototype, coords);
         }
     }
 }

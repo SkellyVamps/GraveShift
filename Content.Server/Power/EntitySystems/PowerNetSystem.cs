@@ -153,7 +153,7 @@ namespace Content.Server.Power.EntitySystems
 
         private void PowerConsumerInit(EntityUid uid, PowerConsumerComponent component, ComponentInit args)
         {
-            _powerNetConnector.BaseNetConnectorInit(component);
+            _powerNetConnector.BaseNetConnectorInit(uid, component);
             AllocLoad(component.NetworkLoad);
         }
 
@@ -174,7 +174,7 @@ namespace Content.Server.Power.EntitySystems
 
         private void PowerSupplierInit(EntityUid uid, PowerSupplierComponent component, ComponentInit args)
         {
-            _powerNetConnector.BaseNetConnectorInit(component);
+            _powerNetConnector.BaseNetConnectorInit(uid, component);
             AllocSupply(component.NetworkSupply);
         }
 
@@ -392,7 +392,7 @@ namespace Content.Server.Power.EntitySystems
                     }
 
                     // Enable / disable the battery if the state changed
-                    var currentCharge = _battery.GetCharge((uid, battery));
+                    var currentCharge = _battery.GetCharge(uid).Charge;
                     var enableBattery = requireBattery && currentCharge > 0;
 
                     if (apcBattery.Enabled != enableBattery)
@@ -497,7 +497,7 @@ namespace Content.Server.Power.EntitySystems
 
             foreach (var provider in net.Providers)
             {
-                foreach (var receiver in provider.LinkedReceivers)
+                foreach (var receiver in provider.Comp.LinkedReceivers)
                 {
                     netNode.Loads.Add(receiver.NetworkLoad.Id);
                     receiver.NetworkLoad.LinkedNetwork = netNode.Id;
@@ -512,14 +512,14 @@ namespace Content.Server.Power.EntitySystems
             // APC on its own. Drop it so this reconnect does not put the freed id back.
             for (var i = net.Apcs.Count - 1; i >= 0; i--)
             {
-                if (net.Apcs[i].LifeStage > ComponentLifeStage.Running)
+                if (net.Apcs[i].Comp.LifeStage > ComponentLifeStage.Running)
                     net.Apcs.RemoveAt(i);
             }
 
             foreach (var netBattery in net.Apcs)
             {
-                netNode.BatterySupplies.Add(netBattery.NetworkBattery.Id);
-                netBattery.NetworkBattery.LinkedNetworkDischarging = netNode.Id;
+                netNode.BatterySupplies.Add(netBattery.Comp.NetworkBattery.Id);
+                netBattery.Comp.NetworkBattery.LinkedNetworkDischarging = netNode.Id;
             }
         }
 
@@ -567,14 +567,14 @@ namespace Content.Server.Power.EntitySystems
         {
             foreach (var consumer in net.Consumers)
             {
-                netNode.Loads.Add(consumer.NetworkLoad.Id);
-                consumer.NetworkLoad.LinkedNetwork = netNode.Id;
+                netNode.Loads.Add(consumer.Comp.NetworkLoad.Id);
+                consumer.Comp.NetworkLoad.LinkedNetwork = netNode.Id;
             }
 
             foreach (var supplier in net.Suppliers)
             {
-                netNode.Supplies.Add(supplier.NetworkSupply.Id);
-                supplier.NetworkSupply.LinkedNetwork = netNode.Id;
+                netNode.Supplies.Add(supplier.Comp.NetworkSupply.Id);
+                supplier.Comp.NetworkSupply.LinkedNetwork = netNode.Id;
             }
         }
 

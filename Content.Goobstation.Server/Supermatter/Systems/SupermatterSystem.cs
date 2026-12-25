@@ -117,12 +117,12 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         if (!_gameTiming.IsFirstTimePredicted)
             return;
 
-        foreach (var sm in EntityManager.EntityQuery<SupermatterComponent>())
+        var query = EntityQueryEnumerator<SupermatterComponent>();
+        while (query.MoveNext(out var uid, out var sm))
         {
             if (!sm.Activated)
                 continue;
 
-            var uid = sm.Owner;
             sm.UpdateAccumulator += frameTime;
 
             if (sm.UpdateAccumulator >= sm.UpdateTimer)
@@ -198,7 +198,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
                 var coords = xform.Coordinates;
                 Vector2 xy = new Vector2(0f, -1f);
                 coords = coords.Offset(xy);
-                Spawn(eventToRun.ProtoToSpawn, coords);
+                SpawnAttachedTo(eventToRun.ProtoToSpawn, coords);
             }
             else if (eventToRun.ID == "SMSurge")
             {
@@ -615,15 +615,15 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
                 break;
 
             case DelamType.Singulo:
-                Spawn(sm.SingularityPrototypeId, xform.Coordinates);
+                SpawnAttachedTo(sm.SingularityPrototypeId, xform.Coordinates);
                 break;
 
             case DelamType.Tesla:
-                Spawn(sm.TeslaPrototypeId, xform.Coordinates);
+                SpawnAttachedTo(sm.TeslaPrototypeId, xform.Coordinates);
                 break;
 
             case DelamType.Cascade:
-                Spawn(sm.SupermatterKudzuPrototypeId, xform.Coordinates);
+                SpawnAttachedTo(sm.SupermatterKudzuPrototypeId, xform.Coordinates);
                 break;
         }
     }

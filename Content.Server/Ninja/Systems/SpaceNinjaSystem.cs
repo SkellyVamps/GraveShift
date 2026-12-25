@@ -82,7 +82,7 @@ public sealed partial class SpaceNinjaSystem : SharedSpaceNinjaSystem
 
         if (GetNinjaBattery(uid, out var batteryUid, out var batteryComp))
         {
-            var severity = ContentHelpers.RoundToLevels(MathF.Max(0f, _battery.GetCharge((batteryUid.Value, batteryComp))), batteryComp.MaxCharge, 8);
+            var severity = ContentHelpers.RoundToLevels(MathF.Max(0f, _battery.GetCharge(batteryUid.Value).Charge), batteryComp.MaxCharge, 8);
             _alerts.ShowAlert(uid, comp.SuitPowerAlert, (short)severity);
         }
         else

@@ -24,7 +24,7 @@ public sealed class InternalEncryptionKeySpawner : EntitySystem
             || string.IsNullOrEmpty(headsetId))
             return;
 
-        var headset = Spawn(headsetId, Transform(target).Coordinates);
+        var headset = SpawnAttachedTo(headsetId, Transform(target).Coordinates);
         if (!HasComp<EncryptionKeyHolderComponent>(headset)
             || !TryComp<ContainerFillComponent>(headset, out var fillComp)
             || !fillComp.Containers.TryGetValue(EncryptionKeyHolderComponent.KeyContainerName, out var defaultKeys))

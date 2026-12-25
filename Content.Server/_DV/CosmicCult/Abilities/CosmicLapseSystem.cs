@@ -46,7 +46,7 @@ public sealed class CosmicLapseSystem : EntitySystem
 
         action.Handled = true;
         var tgtpos = Transform(action.Target).Coordinates;
-        Spawn(uid.Comp.LapseVFX, tgtpos);
+        SpawnAttachedTo(uid.Comp.LapseVFX, tgtpos);
         _popup.PopupEntity(Loc.GetString("cosmicability-lapse-success",
             ("target", Identity.Entity(action.Target, EntityManager))),
             uid,

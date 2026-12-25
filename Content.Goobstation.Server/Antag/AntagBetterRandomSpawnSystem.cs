@@ -37,10 +37,11 @@ public sealed partial class AntagBetterRandomSpawnSystem : GameRuleSystem<AntagB
         SubscribeLocalEvent<AntagBetterRandomSpawnComponent, AntagSelectLocationEvent>(OnSelectLocation);
     }
 
-    protected override void Added(EntityUid uid, AntagBetterRandomSpawnComponent comp, GameRuleComponent gameRule, GameRuleAddedEvent args)
+    protected override void Added(Entity<AntagBetterRandomSpawnComponent, GameRuleComponent> rule, ref GameRuleAddedEvent args)
     {
-        base.Added(uid, comp, gameRule, args);
+        base.Added(rule, ref args);
 
+        var (_, comp, _) = rule;
         if (TryFindSafeRandomLocation(comp, out var coords))
             comp.Coords = coords;
         else if (TryFindRandomTile(out _, out _, out _, out var fallbackCoords))

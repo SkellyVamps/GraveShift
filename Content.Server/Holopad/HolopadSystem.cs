@@ -7,7 +7,6 @@ using Content.Server.Telephone;
 using Content.Shared.Access.Systems;
 using Content.Shared.Audio;
 using Content.Shared.Chat; // Einstein Engines - Language
-using Content.Shared.Chat;
 using Content.Shared.Chat.TypingIndicator;
 using Content.Shared.Holopad;
 using Content.Shared.IdentityManagement;
@@ -508,7 +507,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
             entity.Comp.HologramProtoId is null)
             return;
 
-        var hologramUid = Spawn(entity.Comp.HologramProtoId, Transform(entity).Coordinates);
+        var hologramUid = SpawnAttachedTo(entity.Comp.HologramProtoId, Transform(entity).Coordinates);
 
         // Safeguard - spawned holograms must have this component
         if (!TryComp<HolopadHologramComponent>(hologramUid, out var holopadHologram))

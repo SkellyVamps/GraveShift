@@ -55,7 +55,7 @@ public sealed partial class ChangeTileReaction : ITileReaction
         entityManager.System<SharedMapSystem>().SetTile(gridUid, mapGrid, gridIndices, new Tile(newTileDef.TileId));
 
         if (Effect != null)
-            entityManager.SpawnEntity(Effect.Value, new EntityCoordinates(gridUid, gridIndices));
+            entityManager.SpawnAttachedTo(Effect.Value, new EntityCoordinates(gridUid, gridIndices));
 
         return ChangeTileCost;
     }

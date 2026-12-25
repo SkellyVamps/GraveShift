@@ -29,7 +29,6 @@ public sealed class MousetrapMouseMoveOverTest : MovementTest
     private static readonly EntProtoId MouseProtoId = "MobMouse";
     protected override string PlayerPrototype => MouseProtoId.Id; // use a mouse as the player entity
 
-    [SidedDependency(Side.Server)] private DamageableSystem _sDamageableSystem = default!;
     [SidedDependency(Side.Server)] private ItemToggleSystem _sItemToggleSystem = default!;
 
     [Test] [Explicit] // iirc we had a removal thing to remove stuff after mouse kills em so this isn't needed or works.
@@ -54,7 +53,7 @@ public sealed class MousetrapMouseMoveOverTest : MovementTest
         // TODO: fix this since it can have an impact on integration tests
         Assert.That(SEntMan.TryGetComponent<DamageableComponent>(SPlayer, out var damageComp),
             $"Player does not have a DamageableComponent.");
-        var startingDamage = damageComp.TotalDamage;
+        var startingDamage = damageComp!.TotalDamage;
 
         Assume.That(SEntMan.TryGetComponent<MobStateComponent>(SPlayer, out var mouseMobStateComp),
             $"{MouseProtoId} does not have a {nameof(MobStateComponent)}.");
@@ -104,7 +103,6 @@ public sealed class MousetrapHumanMoveOverTest : MovementTest
         sprite: Clothing/Shoes/Boots/workboots.rsi
     ";
 
-    [SidedDependency(Side.Server)] private DamageableSystem _sDamageableSystem = default!;
     [SidedDependency(Side.Server)] private ItemToggleSystem _sItemToggleSystem = default!;
 
     [Test]
@@ -129,7 +127,7 @@ public sealed class MousetrapHumanMoveOverTest : MovementTest
 
         Assert.That(SEntMan.TryGetComponent<DamageableComponent>(SPlayer, out var damageComp),
             $"Player does not have a DamageableComponent.");
-        var startingDamage = damageComp.TotalDamage;
+        var startingDamage = damageComp!.TotalDamage;
 
         // Move player over the trap
         await Move(DirectionFlag.East, 0.5f);

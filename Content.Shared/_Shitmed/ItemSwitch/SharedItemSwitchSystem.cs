@@ -188,7 +188,7 @@ public abstract class SharedItemSwitchSystem : EntitySystem
                 return false;
 
             if (predicted)
-                _popup.PopupClient(attempt.Popup, uid, user.Value);
+                _popup.PopupEntity(attempt.Popup, uid, user.Value);
             else
                 _popup.PopupEntity(attempt.Popup, uid, user.Value);
 

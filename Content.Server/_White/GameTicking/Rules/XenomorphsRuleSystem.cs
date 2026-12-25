@@ -143,7 +143,7 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
 
                 xenomorphs.WinType = WinType.CrewMinor;
                 xenomorphs.WinConditions.Add(WinCondition.NukeExplodedOnStation);
-                ForceEndSelf(uid);
+                ForceEndSelf((uid, null));
                 correctStation = true;
             }
         }
@@ -161,7 +161,7 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
         while (query.MoveNext(out var uid, out var xenomorphs, out _, out _))
         {
             OnRoundEnd(xenomorphs);
-            ForceEndSelf(uid);
+            ForceEndSelf((uid, null));
         }
     }
 
@@ -211,16 +211,11 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
         }
     }
 
-    protected override void Started(
-        EntityUid uid,
-        XenomorphsRuleComponent component,
-        GameRuleComponent gameRule,
-        GameRuleStartedEvent args
-    )
+    protected override void Started(Entity<XenomorphsRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        base.Started(rule, ref args);
 
-        component.NextCheck = _timing.CurTime + component.CheckDelay;
+        rule.Comp1.NextCheck = _timing.CurTime + rule.Comp1.CheckDelay;
     }
 
     protected override void ActiveTick(
@@ -286,14 +281,14 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
 
             component.WinType = WinType.CrewMajor;
             component.WinConditions.Add(WinCondition.AllReproduceXenoDead);
-            ForceEndSelf(uid, gameRule);
+            ForceEndSelf((uid, gameRule));
         }
 
         if (xenomorphs.Count / (float) (xenomorphs.Count + GetHumans(stationGrids, true).Count) >= 1)
         {
             component.WinType = WinType.XenoMajor;
             component.WinConditions.Add(WinCondition.AllCrewDead);
-            ForceEndSelf(uid, gameRule);
+            ForceEndSelf((uid, gameRule));
             _roundEnd.EndRound();
             return;
         }

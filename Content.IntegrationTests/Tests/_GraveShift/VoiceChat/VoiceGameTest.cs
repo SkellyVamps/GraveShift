@@ -100,7 +100,7 @@ public abstract class VoiceGameTest : GameTest
     /// </summary>
     protected EntityUid SpawnBody(string prototype, float x, float y = 0f, MapId? map = null)
     {
-        var uid = SEntMan.SpawnEntity(prototype, new MapCoordinates(new Vector2(x, y), map ?? Map));
+        var uid = SEntMan.Spawn(prototype, new MapCoordinates(new Vector2(x, y), map ?? Map));
         SEntMan.RemoveComponent<BarotraumaComponent>(uid);
         SEntMan.RemoveComponent<RespiratorComponent>(uid);
         return uid;

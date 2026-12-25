@@ -126,7 +126,7 @@ public sealed partial class HandTeleporterSystem : EntitySystem
 
             var timeout = EnsureComp<PortalTimeoutComponent>(user);
             timeout.EnteredPortal = null;
-            component.FirstPortal = Spawn(component.FirstPortalPrototype, Transform(user).Coordinates);
+            component.FirstPortal = SpawnAttachedTo(component.FirstPortalPrototype, Transform(user).Coordinates);
             Dirty(uid, component);
 
             if (component.AllowPortalsOnDifferentMaps && TryComp<PortalComponent>(component.FirstPortal, out var portal))
@@ -149,7 +149,7 @@ public sealed partial class HandTeleporterSystem : EntitySystem
 
             var timeout = EnsureComp<PortalTimeoutComponent>(user);
             timeout.EnteredPortal = null;
-            component.SecondPortal = Spawn(component.SecondPortalPrototype, Transform(user).Coordinates);
+            component.SecondPortal = SpawnAttachedTo(component.SecondPortalPrototype, Transform(user).Coordinates);
             Dirty(uid, component);
 
             if (component.AllowPortalsOnDifferentMaps && TryComp<PortalComponent>(component.SecondPortal, out var portal))

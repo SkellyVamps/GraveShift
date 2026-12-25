@@ -67,7 +67,7 @@ public sealed partial class SharedRandomTeleportSystem : EntitySystem
         }
 
         // It's consumed on use and it's not a stack so delete it
-        PredictedQueueDel(ent);
+        QueueDel(ent);
     }
 
     public bool RandomTeleport(EntityUid target, RandomTeleportComponent rtp, bool sound = true, EntityUid? user = null)

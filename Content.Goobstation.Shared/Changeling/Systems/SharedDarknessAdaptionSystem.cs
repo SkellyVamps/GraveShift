@@ -155,7 +155,7 @@ public abstract partial class SharedDarknessAdaptionSystem : EntitySystem
 
     private void DoPopup(Entity<DarknessAdaptionComponent> ent, LocId popup)
     {
-        _popup.PopupClient(Loc.GetString(popup), ent, ent);
+        _popup.PopupEntity(Loc.GetString(popup), ent, ent);
     }
 
     private void SetAdaptingBool(Entity<DarknessAdaptionComponent> ent, bool adapting)

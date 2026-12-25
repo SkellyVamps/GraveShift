@@ -23,6 +23,8 @@ public sealed class VoiceAcousticPrototypeTest : GameTest
     // Secret doors pass for walls, and must not give themselves away.
     private static readonly HashSet<string> SoundsLikeAWall = new() { "SolidSecretDoor", "ReinforcedSecretDoor" };
 
+    private const string BlastDoor = "BlastDoor";
+
     [Test]
     public async Task EveryAirtightDoorAndWindowHasABarrier()
     {
@@ -77,8 +79,8 @@ public sealed class VoiceAcousticPrototypeTest : GameTest
                 Assert.That(proto.TryComp<VoiceAcousticBarrierComponent>(out _, factory), Is.False, wall);
             }
 
-            var blast = SProtoMan.Index<EntityPrototype>("BlastDoor");
-            Assert.That(blast.TryGetComponent<VoiceAcousticBarrierComponent>(out var blocks, factory), Is.True);
+            var blast = SProtoMan.Index<EntityPrototype>(BlastDoor);
+            Assert.That(blast.TryComp<VoiceAcousticBarrierComponent>(out var blocks, factory), Is.True);
             Assert.That(blocks!.Blocks, Is.True, "A blast door lets voice through.");
         });
     }

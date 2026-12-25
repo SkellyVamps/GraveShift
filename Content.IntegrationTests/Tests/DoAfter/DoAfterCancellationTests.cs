@@ -86,18 +86,7 @@ public sealed class DoAfterCancellationTests : InteractionTest
         // Goob edit start - instant prying
         Assert.That(ActiveDoAfters.Count(), Is.EqualTo(0));
         await AssertTile(Plating);
-        return;
         // Goob edit end
-
-        // Second DoAfter cancels the first.
-        await Server.WaitPost(() => InteractSys.UserInteraction(SPlayer, SEntMan.GetCoordinates(TargetCoords), STarget));
-        Assert.That(ActiveDoAfters.Count(), Is.Zero);
-        await AssertTile(Floor);
-
-        // Third do after will work fine
-        await InteractUsing(Pry);
-        Assert.That(ActiveDoAfters.Count(), Is.Zero);
-        await AssertTile(Plating);
     }
 
     [Test]

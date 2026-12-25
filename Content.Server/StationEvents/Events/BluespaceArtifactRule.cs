@@ -36,8 +36,8 @@ public sealed partial class BluespaceArtifactRule : StationEventSystem<Bluespace
             if (!Station.TryFindRandomTile(out _, out _, out _, out var coords))
                 return;
 
-            Spawn(ent.Comp1.ArtifactSpawnerPrototype, coords);
-            Spawn(ent.Comp1.ArtifactFlashPrototype, coords);
+            SpawnAttachedTo(ent.Comp1.ArtifactSpawnerPrototype, coords);
+            SpawnAttachedTo(ent.Comp1.ArtifactFlashPrototype, coords);
 
             Sawmill.Info($"Spawning random artifact at {coords}");
         }
