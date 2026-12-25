@@ -2360,5 +2360,6 @@ How the Christmas edition (`0aaa96d0d99`) was taken off the maps:
 |---|---|
 | Roleplay level | Light on weekdays and medium at weekends, as first planned. The rules page switches by day and the lobby tells players which level applies |
 | Rules | A short summary of every rule first; the owner then says which to keep, change or drop. Until then the text stays Goob's |
+| Rules, after the summary | Keep all rules, as they are (minimum age stays 16). Wrong rule numbers inside the texts, the leftover note in core rule 4 and the two unused pages were pointed out and stay too. Only the line about the current roleplay level is added |
 | Security warnings in Pow3r | Update its packages; if newer ones don't work with it, ask again |
 | What comes next | More voice features: windows for handheld radios and intercoms, and voices for characters |
