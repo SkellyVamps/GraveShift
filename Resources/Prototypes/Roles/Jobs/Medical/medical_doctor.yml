@@ -5,10 +5,7 @@
   name: job-name-doctor
   description: job-description-doctor
   playTimeTracker: JobMedicalDoctor
-  requirements:
-    - !type:DepartmentTimeRequirement
-      department: Medical
-      time: 2.5h
+  # GraveShift - no playtime requirement, jobs need standing points or are open (_GraveShift/Merits/rules.yml)
   startingGear: DoctorGear
   icon: "JobIconMedicalDoctor"
   supervisors: job-supervisors-cmo

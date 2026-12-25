@@ -5,9 +5,7 @@
   name: job-name-chaplain
   description: job-description-chaplain
   playTimeTracker: JobChaplain
-  requirements:
-    - !type:OverallPlaytimeRequirement
-      time: 15h # 15 hours
+  # GraveShift - no playtime requirement, jobs need standing points or are open (_GraveShift/Merits/rules.yml)
   startingGear: ChaplainGear
   icon: "JobIconChaplain"
   supervisors: job-supervisors-hop

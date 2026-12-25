@@ -221,7 +221,8 @@ public sealed class MeritClientTest : MeritGameTest
             Assert.That(reason, Does.Contain("0 / 200"));
             Assert.That(reason, Does.Contain(department));
             Assert.That(reason, Does.Not.Contain("{"));
-            Assert.That((await ClientAllowed(StationEngineer)).Allowed, Is.True);
+            // A job without a gate. Station Engineer was this example until it got one.
+            Assert.That((await ClientAllowed(TechnicalAssistant)).Allowed, Is.True);
 
             // One line for each counter that is short.
             var captain = await ClientAllowed(Captain);
@@ -705,13 +706,15 @@ public sealed class MeritClientTest : MeritGameTest
                     Assert.That(own.PointsLabel.FontColorOverride, Is.Null);
                     Assert.That(control.Tiles.Single(tile => tile.Department == Cargo).PointsLabel.Text, Is.EqualTo("0"));
 
-                    // A counter at the maximum is enough for a head's job: the exam is on offer, and the page
-                    // has its entry point. No crew records line for someone without a rank.
+                    // A counter at the maximum is enough for a head's job: the exam is on offer, and it is
+                    // the one that can be started. No crew records line for someone without a rank.
                     Assert.That(state.Exams.Where(exam => exam.Offered).Select(exam => exam.Exam),
                         Is.EqualTo(new[] { Medical }));
                     Assert.That(control.ExamBox.Visible, Is.True);
-                    Assert.That(control.ExamRows.Select(row => row.Exam), Is.EqualTo(new[] { Medical }));
-                    Assert.That(control.ExamRows.Single().StartButton.Visible, Is.True);
+                    Assert.That(control.ExamRows.Select(row => row.Exam), Is.EqualTo(state.Exams.Select(exam => exam.Exam)));
+                    Assert.That(control.ExamRows.Where(row => row.StartButton is { Visible: true, Disabled: false })
+                            .Select(row => row.Exam),
+                        Is.EqualTo(new[] { Medical }));
                     Assert.That(control.ExamScreen.Visible, Is.False);
                     Assert.That(control.LedgerHintLabel.Visible, Is.False);
                     Assert.That(control.PageScroll.Visible, Is.True);

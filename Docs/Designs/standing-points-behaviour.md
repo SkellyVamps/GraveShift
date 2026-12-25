@@ -8,11 +8,13 @@ This replaces the merits-and-demerits rules in `merits-demerits-final.md` where 
 ## Owner decisions (2026-12-22)
 
 - Rebuild the system to behave as below, with the wiki's numbers.
-- Which jobs need points: the seven command jobs plus Warden, Atmospheric Technician, Chemist and Salvage
-  Specialist only. Every other job keeps its playtime requirement.
+- Which jobs need points: at first the seven command jobs plus Warden, Atmospheric Technician, Chemist and Salvage
+  Specialist (later also the station AI). **Replaced on 2026-12-24:** no job asks for playtime any more. A job needs
+  points or is open to everyone; the full list is under "Job requirements".
 - Only jobs GraveShift already has; no new station jobs.
 - Keep the command exam (decided later the same day): needed for Captain, Head of Personnel, the five department
-  heads and the station AI; offered once the player has the points for one of those jobs; one pass covers all;
+  heads, the station AI and, since 2026-12-24, the Nanotrasen Representative (each head has had their own
+  department's exam since then); offered once the player has the points for one of those jobs; one pass covers all;
   not needed in a round where the seat is open to everyone.
 - Inspector: keep the ghost-role event, restyled as a CentCom representative who arrives from CentCom, and give
   them an audit console with the five report categories and a department-wide effect.
@@ -26,14 +28,22 @@ This replaces the merits-and-demerits rules in `merits-demerits-final.md` where 
 - A department head belongs to their own department and to Command.
 - If a player was an antagonist in a round, every change they received that round is undone at round end.
 
-## Job requirements (wiki numbers for the jobs in scope)
+## Job requirements (wiki numbers; * marks a number the owner chose)
 
 - Captain: Command 200, Security 100, Medical 30, Science 30, Engineering 30, Cargo 30.
 - Head of Personnel: Command 150, Security 30, Medical 30, Science 30, Engineering 30, Cargo 30.
 - Head of Security: Security 200. Chief Medical Officer: Medical 200. Research Director: Science 200.
   Chief Engineer: Engineering 200. Quartermaster: Cargo 100.
 - Warden: Security 150. Atmospheric Technician: Engineering 100. Chemist: Medical 110. Salvage Specialist: Cargo 30.
-- For reference, out of scope: station AI needs Command 200, Synthetics 200, Security 100.
+- Station AI: Command 200, Synthetics 200, Security 100.
+- Added on 2026-12-24: Security Officer: Security 30. Detective: Security 80. Brigmedic: Security 40, Medical 30.
+  Blueshield Officer: Security 100, Medical 60. Medical Doctor: Medical 30. Paramedic: Medical 130.
+  Virologist*: Medical 110. Station Engineer: Engineering 30. Scientist and Roboticist: Science 30.
+  Cyborg: Security 30, Medical 30, Engineering 30. Nanotrasen Representative*: Command 150 and the command exam.
+- Open to everyone: Passenger, the four assistants, Cargo Technician, Shaft Miner*, every Service job except Head of
+  Personnel, Psychologist, Reporter, Tram Driver and Radio Host.
+- A job with several places is on points for a round only when three ready players qualify for it (two where it has
+  two places, one where it has one). Below that it is open to everyone for the round.*
 - A player whose counter falls below a threshold loses that job again.
 
 ## Who may change points

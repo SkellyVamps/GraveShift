@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
 
@@ -15,11 +16,6 @@ public static class MeritMath
     /// Id of the one <see cref="MeritRulesPrototype"/> the code reads.
     /// </summary>
     public const string RulesId = "Default";
-
-    /// <summary>
-    /// Id of the job requirement override that drops the playtime requirements of the jobs that need points.
-    /// </summary>
-    public const string HoursOverrideId = "GraveShiftMeritHeads";
 
     public static readonly ProtoId<MeritRulesPrototype> Rules = RulesId;
 
@@ -72,13 +68,16 @@ public static class MeritMath
     }
 
     /// <summary>
-    /// The gates as <see cref="StandingMath.NextUnlock"/> reads them.
+    /// The gates as <see cref="StandingMath.NextUnlock"/> reads them: each job under the departments it asks the
+    /// most points of. So a doctor's next post is a medical one, not a job that wants a few medical points
+    /// beside many of another department.
     /// </summary>
     public static IEnumerable<(string Job, IReadOnlyDictionary<string, int> Required)> GateList(MeritRulesPrototype rules)
     {
         foreach (var gate in rules.Gates)
         {
-            yield return (gate.Job.Id, gate.Points);
+            var most = gate.Points.Values.DefaultIfEmpty().Max();
+            yield return (gate.Job.Id, gate.Points.Where(pair => pair.Value == most).ToDictionary());
         }
     }
 
@@ -181,5 +180,19 @@ public static class MeritMath
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// Of the jobs that need this exam, the one whose points are nearest: the fewest points missing over all its
+    /// departments, and of equals the one listed first. Null when no job asks for the exam.
+    /// </summary>
+    public static MeritJobGate? ClosestExamJob(
+        IEnumerable<MeritJobGate> gates,
+        ProtoId<MeritExamPrototype> exam,
+        IReadOnlyDictionary<string, int> counters)
+    {
+        return gates
+            .Where(gate => gate.Exam == exam)
+            .MinBy(gate => StandingMath.Unmet(gate.Points, counters).Sum(unmet => unmet.Need - unmet.Have));
     }
 }

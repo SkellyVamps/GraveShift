@@ -48,7 +48,7 @@ Things only a person in the game can confirm (please play-test and report):
 The merits and demerits system was rebuilt as standing points. Code is still under
 `Content.Goobstation.{Shared,Server,Client}/_GraveShift/Merits/` (the class prefix `Merit` and the
 `graveshift.merits.` settings were kept). Eight department counters from 0 to 230, officers change them under
-per-round and 48-hour limits, points and the command exam gate the jobs, officers move people between jobs with the
+per-round and 48-hour limits, points gate the jobs (no job asks for playtime; some also need an exam), officers move people between jobs with the
 Crew Ledger, and a CentCom Auditor audits departments. The migrations `GraveShiftStanding` and
 `GraveShiftStandingDropMerits` exist for both database providers; old merit rows are dropped, not converted.
 
@@ -56,7 +56,7 @@ Crew Ledger, and a CentCom Auditor audits departments. The migrations `GraveShif
   binding, as are all the answers of 2026-12-23 in `Docs/Designs/owner-decisions.md` (three sets: eight, five, then
   four on S14-S17). Target behaviour:
   `Docs/Designs/standing-points-behaviour.md`. `merits-demerits-final.md` is superseded.
-- Judgement calls made while building: `Docs/upstream-sync-review.md`, from "Standing points rebuild: judgement calls
+- Judgement calls made while building (the newest under "Merit-based jobs"): `Docs/upstream-sync-review.md`, from "Standing points rebuild: judgement calls
   made during the build" to the end of the file (the three sets of 2026-12-23 answers and their calls follow it).
 - Open questions: `Docs/pending-decisions.md`.
 - Not done: the Postgres proof of the new migrations, and any look at it in a running game.

@@ -9,6 +9,7 @@ using Content.Goobstation.Shared._GraveShift.Merits;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.GameTicking.Events;
+using Content.Server.Preferences.Managers;
 using Content.Server.Station.Events;
 using Content.Shared.Preferences;
 using Content.Shared.CCVar;
@@ -29,8 +30,13 @@ public sealed class MeritGateTest : MeritGameTest
     private static readonly string[] GatedJobs =
     {
         "Captain", "HeadOfPersonnel", "HeadOfSecurity", "ChiefMedicalOfficer", "ResearchDirector", "ChiefEngineer",
-        "Quartermaster", "StationAi", "Warden", "AtmosphericTechnician", "Chemist", "SalvageSpecialist",
+        "Quartermaster", "StationAi", "NanotrasenRepresentative", "BlueshieldOfficer",
+        "Warden", "Detective", "Brigmedic", "SecurityOfficer", "AtmosphericTechnician", "StationEngineer",
+        "Paramedic", "Chemist", "Virologist", "MedicalDoctor", "Scientist", "Roboticist", "SalvageSpecialist", "Borg",
     };
+
+    private const string BlueshieldOfficer = "BlueshieldOfficer";
+    private const string Chemist = "Chemist";
 
     [SidedDependency(Side.Server)] private MeritExamSystem _exam = default!;
 
@@ -119,8 +125,8 @@ public sealed class MeritGateTest : MeritGameTest
         {
             Assert.That(await Locked(PlayerUser, ChiefEngineer), Is.False);
             Assert.That(await Locked(other.User, ChiefEngineer), Is.True);
-            Assert.That(await Candidates(other.User, ChiefEngineer, StationEngineer), Is.EqualTo(new[] { StationEngineer }));
-            Assert.That(await Candidates(PlayerUser, ChiefEngineer, StationEngineer), Is.EqualTo(new[] { ChiefEngineer, StationEngineer }));
+            Assert.That(await Candidates(other.User, ChiefEngineer, TechnicalAssistant), Is.EqualTo(new[] { TechnicalAssistant }));
+            Assert.That(await Candidates(PlayerUser, ChiefEngineer, TechnicalAssistant), Is.EqualTo(new[] { ChiefEngineer, TechnicalAssistant }));
             Assert.That(await Allowed(ChiefEngineer), Is.True);
 
             // 200 in Engineering also covers the Atmospheric Technician, but the player did not ask for it.
@@ -145,21 +151,43 @@ public sealed class MeritGateTest : MeritGameTest
     }
 
     [Test]
-    [Description("A player who has the points but could not be given the job (here: without the playtime it asks for where the point override is off) does not put it on points.")]
+    [Description("A player who has the points but could not be given the job (here: a character younger than the job asks for; no job asks for playtime any more) does not put it on points.")]
     public async Task PlayerWhoCannotBeAssignedDoesNotLockTheJob()
     {
-        await OverrideCVar(Side.Server, MeritCVars.ExamRequired, false);
-        await OverrideCVar(Side.Server, CCVars.GameRoleTimerOverride, "");
-        await SetPoints(PlayerUser, Engineering, 200);
+        await GivePointsFor(PlayerUser, BlueshieldOfficer);
+        await SetAge(20);
 
-        // With role timers off assignment would take them: the job is on points.
+        // With the job requirements off assignment would take them: the job is on points.
         await OverrideCVar(Side.Server, CCVars.GameRoleTimers, false);
-        await Decide((PlayerUser, new[] { ChiefEngineer }));
-        await Server.WaitAssertion(() => Assert.That(Gate.IsOpen(ChiefEngineer), Is.False));
+        await Decide((PlayerUser, new[] { BlueshieldOfficer }));
+        await Server.WaitAssertion(() => Assert.That(Gate.IsOpen(BlueshieldOfficer), Is.False));
 
         await OverrideCVar(Side.Server, CCVars.GameRoleTimers, true);
-        await Decide((PlayerUser, new[] { ChiefEngineer }));
-        await Server.WaitAssertion(() => Assert.That(Gate.IsOpen(ChiefEngineer), Is.True));
+        await Decide((PlayerUser, new[] { BlueshieldOfficer }));
+        await Server.WaitAssertion(() => Assert.That(Gate.IsOpen(BlueshieldOfficer), Is.True));
+
+        // Old enough: the job is on points again.
+        await SetAge(30);
+        await Decide((PlayerUser, new[] { BlueshieldOfficer }));
+        await Server.WaitAssertion(() => Assert.That(Gate.IsOpen(BlueshieldOfficer), Is.False));
+    }
+
+    /// <summary>
+    /// Sets the age of the test client's character as the server knows it. The pair resets the character
+    /// between tests.
+    /// </summary>
+    private async Task SetAge(int age)
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var preferences = Server.ResolveDependency<IServerPreferencesManager>();
+            var current = preferences.GetPreferences(PlayerUser);
+            var profile = (HumanoidCharacterProfile) current.SelectedCharacter;
+            preferences.SetProfile(PlayerUser, current.SelectedCharacterIndex, profile.WithAge(age)).Wait();
+
+            var stored = (HumanoidCharacterProfile) preferences.GetPreferences(PlayerUser).SelectedCharacter;
+            Assert.That(stored.Age, Is.EqualTo(age));
+        });
     }
 
     [Test]
@@ -339,15 +367,215 @@ public sealed class MeritGateTest : MeritGameTest
     }
 
     /// <summary>
-    /// Gives the test station round-start seats for a job, as a map that lists it does.
+    /// Gives players the points for a job.
     /// </summary>
-    private async Task GiveRoundStartSeats(string job, int seats)
+    private async Task GivePointsForAll(string job, params NetUserId[] users)
+    {
+        foreach (var user in users)
+        {
+            await GivePointsFor(user, job);
+        }
+    }
+
+    private static (NetUserId, string[])[] AllWant(string job, IEnumerable<NetUserId> users)
+    {
+        return users.Select(user => (user, new[] { job })).ToArray();
+    }
+
+    [TestCase(1, 4)]
+    [TestCase(4, 4)]
+    [TestCase(3, 3)]
+    [TestCase(-1, -1, Description = "Unlimited places count as many.")]
+    [Description("Owner answer: a job with several places is open to everyone until three ready players qualify for it. With three it is on points, also for people who join later.")]
+    public async Task ManyPlacesNeedThreeQualifiedPlayers(int min, int max)
+    {
+        await GiveRoundStartSeats(SecurityOfficer, min, max);
+        var second = await MakeCrew(Passenger);
+        var third = await MakeCrew(Passenger);
+        var late = await MakeCrew(Passenger);
+        var users = new[] { PlayerUser, second.User, third.User };
+        await GivePointsForAll(SecurityOfficer, users);
+
+        foreach (var ready in new[] { 1, 2 })
+        {
+            // An unqualified ready player who wants the job does not add to the number.
+            await Decide(AllWant(SecurityOfficer, users.Take(ready).Append(late.User)));
+
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(Gate.IsOpen(SecurityOfficer), Is.True, $"{ready} qualified");
+                Assert.That(await Locked(late.User, SecurityOfficer), Is.False, $"{ready} qualified");
+                Assert.That(await Candidates(late.User, SecurityOfficer), Is.EqualTo(new[] { SecurityOfficer }));
+            }
+        }
+
+        await Decide(AllWant(SecurityOfficer, users));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Gate.IsOpen(SecurityOfficer), Is.False);
+            Assert.That(await Locked(late.User, SecurityOfficer), Is.True);
+            Assert.That(await Candidates(late.User, SecurityOfficer), Is.Empty);
+            foreach (var user in users)
+            {
+                Assert.That(await Locked(user, SecurityOfficer), Is.False);
+            }
+        }
+    }
+
+    [TestCase(2, 2)]
+    [TestCase(1, 2, Description = "The maximum counts, not the minimum that is filled first.")]
+    [TestCase(0, 2)]
+    [Description("A job with two places is on points once two ready players qualify for it.")]
+    public async Task TwoPlacesNeedTwoQualifiedPlayers(int min, int max)
+    {
+        await GiveRoundStartSeats(Chemist, min, max);
+        var second = await MakeCrew(Passenger);
+        var users = new[] { PlayerUser, second.User };
+        await GivePointsForAll(Chemist, users);
+
+        await Decide(AllWant(Chemist, users.Take(1)));
+        Assert.That(Gate.IsOpen(Chemist), Is.True);
+
+        await Decide(AllWant(Chemist, users));
+        Assert.That(Gate.IsOpen(Chemist), Is.False);
+    }
+
+    [TestCase(1, 1)]
+    [TestCase(0, 1)]
+    [TestCase(0, 0)]
+    [Description("A job with one place, or with none at round start, is on points as soon as one ready player qualifies for it.")]
+    public async Task OnePlaceNeedsOneQualifiedPlayer(int min, int max)
+    {
+        await GiveRoundStartSeats(Warden, min, max);
+        await GivePointsFor(PlayerUser, Warden);
+
+        await Decide((PlayerUser, new[] { Warden }));
+        Assert.That(Gate.IsOpen(Warden), Is.False);
+    }
+
+    [Test]
+    [Description("Someone who counts for a job that too few qualify for counts for their next job instead.")]
+    public async Task ACountIsNotWastedOnAJobThatStaysOpen()
+    {
+        await GiveRoundStartSeats(SecurityOfficer, 4);
+        await GiveRoundStartSeats(Warden, 1);
+        await GivePointsFor(PlayerUser, Warden);
+
+        await DecideRanked((PlayerUser, new[] { SecurityOfficer, Warden }));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Gate.IsOpen(SecurityOfficer), Is.True);
+            Assert.That(Gate.IsOpen(Warden), Is.False);
+        }
+    }
+
+    [Test]
+    [Description("Of two jobs that each have too few players, the one fewer players want is given up first, so its player can complete the other. The order in which the players are listed changes nothing.")]
+    public async Task PlayersOfAnOpenJobCompleteAnother()
+    {
+        await GiveRoundStartSeats(SecurityOfficer, 4);
+        await GiveRoundStartSeats(MedicalDoctor, 4);
+        var second = await MakeCrew(Passenger);
+        var third = await MakeCrew(Passenger);
+        await GivePointsForAll(SecurityOfficer, PlayerUser, second.User, third.User);
+        await GivePointsFor(third.User, MedicalDoctor);
+
+        var ready = new[]
+        {
+            (PlayerUser, new[] { SecurityOfficer }),
+            (second.User, new[] { SecurityOfficer }),
+            (third.User, new[] { MedicalDoctor, SecurityOfficer }),
+        };
+
+        foreach (var order in new[] { ready, Enumerable.Reverse(ready).ToArray(), new[] { ready[1], ready[2], ready[0] } })
+        {
+            await DecideRanked(order);
+
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(Gate.IsOpen(SecurityOfficer), Is.False);
+                Assert.That(Gate.IsOpen(MedicalDoctor), Is.True);
+            }
+        }
+    }
+
+    [Test]
+    [Description("A job given up early is tried again once the others are settled. Two players want only Security Officer; the third counts for Medical Doctor first, which three Station Engineers cannot complete. With Medical Doctor given up the third completes Security Officer, whatever the order of the players.")]
+    public async Task AJobGivenUpEarlyIsTriedAgain()
+    {
+        foreach (var job in new[] { SecurityOfficer, MedicalDoctor, StationEngineer })
+        {
+            await GiveRoundStartSeats(job, 4);
+        }
+
+        var users = new List<NetUserId> { PlayerUser };
+        while (users.Count < 6)
+        {
+            users.Add((await MakeCrew(Passenger)).User);
+        }
+
+        await GivePointsForAll(SecurityOfficer, users[0], users[1], users[2]);
+        await GivePointsForAll(MedicalDoctor, users[2], users[3], users[4], users[5]);
+        await GivePointsForAll(StationEngineer, users[3], users[4], users[5]);
+
+        static HumanoidCharacterProfile Wants(params (string Job, JobPriority Priority)[] jobs)
+        {
+            return jobs.Aggregate(new HumanoidCharacterProfile(),
+                (profile, entry) => profile.WithJobPriority(entry.Job, entry.Priority));
+        }
+
+        var officer = Wants((SecurityOfficer, JobPriority.High));
+        var either = Wants((MedicalDoctor, JobPriority.High), (SecurityOfficer, JobPriority.Medium));
+        var engineer = Wants((StationEngineer, JobPriority.High), (MedicalDoctor, JobPriority.Low));
+        var profiles = new Dictionary<NetUserId, HumanoidCharacterProfile>
+        {
+            [users[0]] = officer,
+            [users[1]] = officer,
+            [users[2]] = either,
+            [users[3]] = engineer,
+            [users[4]] = engineer,
+            [users[5]] = engineer,
+        };
+
+        // Fixed shuffles, so that a failure can be repeated.
+        foreach (var order in new[]
+                 {
+                     new[] { 0, 1, 2, 3, 4, 5 }, new[] { 5, 4, 3, 2, 1, 0 }, new[] { 2, 5, 0, 3, 1, 4 },
+                     new[] { 3, 0, 4, 1, 5, 2 }, new[] { 4, 2, 1, 5, 3, 0 },
+                 })
+        {
+            await Server.WaitPost(() => Gate.Decide(order.Select(index => users[index]), profiles));
+
+            using (Assert.EnterMultipleScope())
+            {
+                var text = string.Join(", ", order);
+                Assert.That(Gate.IsOpen(SecurityOfficer), Is.False, text);
+                Assert.That(Gate.IsOpen(StationEngineer), Is.False, text);
+                Assert.That(Gate.IsOpen(MedicalDoctor), Is.True, text);
+            }
+        }
+    }
+
+    private Task GiveRoundStartSeats(string job, int seats)
+    {
+        return GiveRoundStartSeats(job, seats, seats);
+    }
+
+    /// <summary>
+    /// Gives the test station round-start places for a job, as a map that lists it with these two numbers
+    /// does: the minimum that is filled first and the maximum. A negative number means unlimited.
+    /// </summary>
+    private async Task GiveRoundStartSeats(string job, int min, int max)
     {
         await Server.WaitAssertion(() =>
         {
             var station = Ticker.GetSpawnableStations().Single();
 #pragma warning disable RA0002 // The test station's map lists no gated job; this stands in for one that does.
-            SEntMan.GetComponent<StationJobsComponent>(station).SetupAvailableJobs[job] = new[] { seats, seats };
+            var jobs = SEntMan.GetComponent<StationJobsComponent>(station);
+            jobs.SetupAvailableJobs[job] = new[] { min, max };
+            jobs.JobList[job] = max < 0 ? null : max;
 #pragma warning restore RA0002
         });
     }
@@ -378,7 +606,7 @@ public sealed class MeritGateTest : MeritGameTest
         var other = await MakeCrew(Passenger);
 
         await SetPoints(PlayerUser, Engineering, 200);
-        await Decide((PlayerUser, new[] { StationEngineer }), (other.User, new[] { ChiefEngineer }));
+        await Decide((PlayerUser, new[] { TechnicalAssistant }), (other.User, new[] { ChiefEngineer }));
 
         Assert.That(Gate.IsOpen(ChiefEngineer), Is.True);
         Assert.That(await Locked(other.User, ChiefEngineer), Is.False);
@@ -415,7 +643,7 @@ public sealed class MeritGateTest : MeritGameTest
     }
 
     [Test]
-    [Description("Owner answer 17: the exam is part of qualifying for the seven command jobs and the station AI only, and is not needed for a job that is open to everyone that round.")]
+    [Description("Owner answer 17: the exam is part of qualifying for the seven command jobs, the station AI and the Nanotrasen Representative only, and is not needed for a job that is open to everyone that round.")]
     public async Task ExamIsPartOfQualifyingForCommandOnly()
     {
         var other = await MakeCrew(Passenger);
@@ -460,7 +688,7 @@ public sealed class MeritGateTest : MeritGameTest
             Assert.That(exam, Is.EquivalentTo(new[]
             {
                 "Captain", "HeadOfPersonnel", "HeadOfSecurity", "ChiefMedicalOfficer", "ResearchDirector", "ChiefEngineer",
-                "Quartermaster", "StationAi",
+                "Quartermaster", "StationAi", "NanotrasenRepresentative",
             }));
         });
     }

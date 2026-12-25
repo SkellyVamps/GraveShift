@@ -12,8 +12,8 @@
   - type: Cartridge
     programName: merits-program-name
     icon:
-      sprite: Objects/Misc/books.rsi
-      state: book_icon
+      sprite: _GraveShift/Interface/program_icons.rsi
+      state: service_record
 
 # The authority program. It is only ever installed in code, on the PDA issued to a rank holder.
 - type: entity
@@ -42,8 +42,8 @@
     itemIconStyle: NoItem
     useDelay: 0.5
   - type: Sprite
-    sprite: Objects/Misc/books.rsi
+    sprite: _GraveShift/Interface/program_icons.rsi
     layers:
-    - state: book_icon
+    - state: service_record
   - type: InstantAction
     event: !type:MeritOpenRecordActionEvent

@@ -197,7 +197,7 @@ public sealed class MeritLobbyRowTest : GameTest
             var text = _loc.GetString("merits-lobby-note", ("needs", need));
             Assert.That(notes.Select(note => note.Note), Is.All.EqualTo(text));
             Assert.That(Descendants(editor).OfType<JobPointNoteLabel>().Select(label => label.Job).Distinct().Count(),
-                Is.EqualTo(12));
+                Is.EqualTo(24));
         });
 
         // A qualified player puts the job on points: joining it is locked, the editor's priority stays free.

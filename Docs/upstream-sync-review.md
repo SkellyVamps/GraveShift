@@ -1833,3 +1833,45 @@ the job's own speed and the skill, never both.
 - The failure was not the engine: `TestEventScheduler("ParadoxCloneSpawn")` gave its only player a random species, and
   an IPC is never an antagonist target (Goob), so the event ended itself. The test now makes sure there is a target;
   checked by forcing the IPC case.
+
+
+## Merit-based jobs (2026-12-24)
+
+Not yet play-tested in a running game.
+
+Owner's decisions:
+
+- Every job needs standing points or is open to everyone. No job asks for playtime, the unused ones included.
+- The numbers come from the public wiki table. The owner's own: Virologist Medical 110, Shaft Miner open to everyone,
+  Nanotrasen Representative Command 150 and the command exam.
+- Open: Passenger, the four assistants, Cargo Technician, Shaft Miner, every Service job except Head of Personnel, and
+  Psychologist, Reporter, Tram Driver and Radio Host. The number of places on each station did not change.
+- Playtime for antagonist roles, ghost roles and starting items stays.
+- A job with several places is open to everyone until three ready players qualify for it.
+- The Service Record always shows the Exams section with every exam, the jobs each is for and either the start button,
+  "passed", the wait or exactly what is missing. Who may sit an exam did not change.
+- New icon for the Service Record: the personnel file. The Crew Ledger keeps its icon.
+
+The numbers and the three are in `Resources/Prototypes/_GraveShift/Merits/rules.yml` (`gates`, `qualifiedToLock`).
+
+Judgement calls made while building. Say so if any should be different.
+
+| Call | Chosen |
+|---|---|
+| Two places | Both must be claimed by qualified players: the limit is three or the number of places, whichever is lower |
+| What counts as a place | The most a job can have at round start, all stations added up (second number in the station's list) |
+| Players of a job that stays open | They count for their next job, so their points are not wasted. Jobs are given up one at a time, the one with the fewest interested players first. At the end each is tried again and put on points if every job still reaches its number |
+| Late join | The decision of the round start stands. A job that was open stays open to late joiners; one on points shows what is missing |
+| Order of the jobs | Heads, station AI, Nanotrasen Representative and Blueshield Officer, then by department, Cyborg last |
+| "Next job" line | A job counts only for the department it asks the most points of, so 0 Medical points show Medical Doctor and not Captain |
+| Mark "(lacks the points)" for a department head | Speaks of their own department's points only. Otherwise the Brigmedic would tell a Head of Security about Medical points |
+| Crew Ledger moves | Unchanged: a job may be given to someone without its points, and the list marks it |
+| Age and species rules | Kept: 21 years for Blueshield Officer and Nanotrasen Representative, no Felinids in the ten jobs that had that rule |
+| Official `Reduced` requirement set | Kept as an empty entry, because it only gave the Captain hours back |
+| `GraveShiftMeritHeads` and `graveshift.merits.replace_hours` | Removed. A server config that still names them must drop those lines |
+| Closest job of an exam | The one with the fewest points missing in total |
+| Exam that cannot be taken yet | The start button stays, switched off, with the reason as its tooltip. Someone who must wait and also lacks points is told both |
+
+Tests that changed what they expect: `MeritExamTest` and `MeritClientTest` asserted that an exam is hidden until it can
+be taken; they now assert that all are listed and only the right ones can be started. The test for a player who cannot
+be given a job uses the age rule, since no job has a playtime rule any more.

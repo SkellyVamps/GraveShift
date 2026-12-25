@@ -183,3 +183,12 @@ The numbers in brackets are those the questions had in `Docs/pending-decisions.m
 4. (S19) On an ID card console save with no job picked, the station record takes the card's title only when that
    save changes the card's title. This holds for every card, a card an antagonist wrote to themselves included.
    Built on 2026-12-24.
+
+## Merit-based jobs (2026-12-24)
+
+1. No job asks for playtime. Every job needs standing points or is open: the assistants, the Service and civilian jobs
+   and the jobs of single stations are open, with their usual number of places.
+2. Virologist: Medical 110. Shaft Miner: open to everyone. Nanotrasen Representative: Command 150 and the command exam.
+3. Playtime for antagonist roles and some starting items stays.
+4. A job with several places is open to everyone until three ready players qualify for it.
+5. The Service Record always lists every exam, with what is still missing. Its icon is the personnel file.

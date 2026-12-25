@@ -145,14 +145,14 @@ public sealed class MeritCommandTest : MeritGameTest
         {
             Assert.That(shell.Errors, Is.Empty);
 
-            // Twelve gates, six exams, then the running round and the record views.
-            Assert.That(shell.Lines, Has.Count.EqualTo(20));
+            // Twenty-four gates, six exams, then the running round and the record views.
+            Assert.That(shell.Lines, Has.Count.EqualTo(32));
             Assert.That(shell.Lines, Does.Contain($"{ExamName(MeritMath.ExamId)}: passed by 0 accounts"));
             Assert.That(shell.Lines, Does.Contain($"{ExamName("Security")}: passed by 0 accounts"));
             Assert.That(text, Does.Contain("ChiefEngineer: 0 accounts qualify, needs Engineering 200 and the " + ExamName("Engineering") + " - " + Text("cmd-merits-stats-open")));
             Assert.That(text, Does.Contain("Warden: 0 accounts qualify, needs Security 150 - " + Text("cmd-merits-stats-open")));
-            Assert.That(shell.Lines[18], Is.EqualTo("This round: 0 entries, +0 / -0 points, 0 authors, 0 overturns, 0 moves"));
-            Assert.That(shell.Lines[19], Is.EqualTo("Record views this round: 0 by 0 rank holders"));
+            Assert.That(shell.Lines[30], Is.EqualTo("This round: 0 entries, +0 / -0 points, 0 authors, 0 overturns, 0 moves"));
+            Assert.That(shell.Lines[31], Is.EqualTo("Record views this round: 0 by 0 rank holders"));
         }
 
         // An account with the points is counted; for a command job only with the exam.
@@ -190,11 +190,11 @@ public sealed class MeritCommandTest : MeritGameTest
         using (Assert.EnterMultipleScope())
         {
             Assert.That(shell.Errors, Is.Empty);
-            Assert.That(shell.Lines, Has.Count.EqualTo(21));
-            Assert.That(shell.Lines[18], Is.EqualTo("This round: 2 entries, +3 / -1 points, 1 authors, 0 overturns, 1 moves"));
-            Assert.That(shell.Lines[19], Is.EqualTo("Record views this round: 2 by 1 rank holders"));
-            Assert.That(shell.Lines[20], Does.StartWith($"{name} ("));
-            Assert.That(shell.Lines[20], Does.EndWith("): +3 / -1 to 2 people"));
+            Assert.That(shell.Lines, Has.Count.EqualTo(33));
+            Assert.That(shell.Lines[30], Is.EqualTo("This round: 2 entries, +3 / -1 points, 1 authors, 0 overturns, 1 moves"));
+            Assert.That(shell.Lines[31], Is.EqualTo("Record views this round: 2 by 1 rank holders"));
+            Assert.That(shell.Lines[32], Does.StartWith($"{name} ("));
+            Assert.That(shell.Lines[32], Does.EndWith("): +3 / -1 to 2 people"));
         }
 
         // What the Captain's seat has left.

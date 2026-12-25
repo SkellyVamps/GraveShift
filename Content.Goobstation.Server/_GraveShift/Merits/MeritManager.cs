@@ -6,7 +6,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Goobstation.Shared._GraveShift.Merits;
 using Content.Server.Database;
-using Content.Shared.CCVar;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -71,21 +70,6 @@ public sealed partial class MeritManager : IPostInjectInit
         _userDb.AddOnLoadPlayer(Load);
         _userDb.AddOnFinishLoad(FinishLoad);
         _userDb.AddOnPlayerDisconnect(Drop);
-
-        ApplyHoursOverrideDefault();
-    }
-
-    /// <summary>
-    /// Owner decision: the jobs that need standing points need no playtime. Unless the server's config says
-    /// otherwise, the requirement override that drops their playtime requirements becomes the default of
-    /// game.role_timer_override. Only the default is replaced, so a value in the config file still wins.
-    /// </summary>
-    private void ApplyHoursOverrideDefault()
-    {
-        if (!_cfg.GetCVar(MeritCVars.ReplaceHours) || _cfg.GetCVar(CCVars.GameRoleTimerOverride) != string.Empty)
-            return;
-
-        _cfg.OverrideDefault(CCVars.GameRoleTimerOverride, MeritMath.HoursOverrideId);
     }
 
     /// <summary>

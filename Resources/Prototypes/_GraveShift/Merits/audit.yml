@@ -68,6 +68,8 @@
   - type: IdCard
     jobTitle: merits-inspector-job-title
     jobIcon: JobIconNanotrasen
+  - type: NanoChatCard # not crew, so not in the NanoChat contact list at the start
+    listNumber: false
   # Access everywhere (owner decision). The auditor cannot be an antagonist and every report is logged.
   - type: Access
     groups: [ AllAccess ]

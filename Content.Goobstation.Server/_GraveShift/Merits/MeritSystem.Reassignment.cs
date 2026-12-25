@@ -219,7 +219,8 @@ public sealed partial class MeritSystem
     /// <summary>
     /// The point-gated jobs below command that a rank holder may give a person and that the person lacks the
     /// points for. They may be given all the same; the list only marks them. Jobs the viewer cannot give are
-    /// left out: a department head must not learn about the points of other departments.
+    /// left out, and a department head's mark speaks of the points of their own department only: a head must not
+    /// learn about the points of other departments, which some jobs also ask for.
     /// </summary>
     private List<string> JobsShort(MeritRank rank, EntityUid mindId, NetUserId account)
     {
@@ -232,7 +233,8 @@ public sealed partial class MeritSystem
         {
             if (!rules.IsRankJob(gate.Job)
                 && MayGive(rank, mindId, gate.Job)
-                && !StandingMath.MeetsGate(gate.Points, standing))
+                && StandingMath.Unmet(gate.Points, standing)
+                    .Any(unmet => rank.Kind != MeritRankKind.Head || unmet.Department == rank.Department?.Id))
                 missing.Add(gate.Job.Id);
         }
 

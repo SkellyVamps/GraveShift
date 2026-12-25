@@ -1762,7 +1762,35 @@ public sealed class MeritAssignTest : MeritGameTest
     }
 
     [Test]
-    [Description("A department head picks a job inside their own department for a member of their own department, and nothing else. Warden, Atmospheric Technician, Chemist and Salvage Specialist may be given without the points, and the roster marks them.")]
+    [Description("The mark on a job in a department head's roster speaks of their own department's points only: the Head of Security does not learn from the Brigmedic that someone lacks Medical points. The Captain sees every shortage.")]
+    public async Task TheMarkOfAHeadSaysNothingAboutOtherDepartments()
+    {
+        await OpenIssuing();
+        await PlayerAs(HeadOfSecurity);
+        var captain = await MakeCrew(Captain);
+        var officer = await MakeCrew(SecurityOfficer);
+
+        // Enough Security points for a Brigmedic, no Medical points.
+        await SetPoints(officer.User, Security, 40);
+
+        var head = await RosterLine(ServerSession!, officer.Mind);
+        var top = await RosterLine(captain.Session, officer.Mind);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(head, Is.Not.Null);
+            Assert.That(top, Is.Not.Null);
+            Assert.That(head!.JobsShort, Does.Not.Contain(Brigmedic));
+            Assert.That(top!.JobsShort, Does.Contain(Brigmedic));
+            Assert.That(top.JobsShort, Does.Not.Contain(SecurityOfficer));
+        }
+
+        // A shortage in their own department is marked.
+        await SetPoints(officer.User, Security, 39);
+        Assert.That((await RosterLine(ServerSession!, officer.Mind))?.JobsShort, Does.Contain(Brigmedic));
+    }
+
+    [Test]
+    [Description("A department head picks a job inside their own department for a member of their own department, and nothing else. The jobs of the department that need points may be given without them, and the roster marks them.")]
     public async Task HeadMovesOnlyInsideTheirOwnDepartment()
     {
         await OpenIssuing();
@@ -1778,8 +1806,8 @@ public sealed class MeritAssignTest : MeritGameTest
             Assert.That(line, Is.Not.Null);
             Assert.That(line!.Movable, Is.True);
             Assert.That(line.MoveCostsOverturn, Is.False);
-            Assert.That(line.JobsShort, Is.EquivalentTo(new[] { AtmosphericTechnician }),
-                "Only the senior job the head may give is marked: a head learns nothing about other departments.");
+            Assert.That(line.JobsShort, Is.EquivalentTo(new[] { AtmosphericTechnician, StationEngineer }),
+                "Only the jobs the head may give are marked, the one held now included: a head learns nothing about other departments.");
             Assert.That(await RosterLine(ServerSession!, doctor.Mind), Is.Null);
         }
 

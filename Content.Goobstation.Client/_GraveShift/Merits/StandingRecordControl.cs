@@ -16,7 +16,7 @@ namespace Content.Goobstation.Client._GraveShift.Merits;
 /// <summary>
 /// The service record: the player's own record on one page. Top to bottom the header block (portrait, name,
 /// department and points with this round's net change, job and rounds worked, the next job the points
-/// unlock), the department tiles four to a row, the exams once one is on offer, and the history,
+/// unlock), the department tiles four to a row, the exams that jobs ask for, and the history,
 /// newest first. While an exam attempt is open its questions take the place of the page.
 /// Used by the PDA program, by the window of players without a PDA (the lobby, ghosts, the station AI) and
 /// by the crew ledger for the viewer's own row.
@@ -334,9 +334,8 @@ public sealed class StandingRecordControl : BoxContainer
     }
 
     /// <summary>
-    /// The exams' entry points on the page, one for each exam that matters to the player: it is on offer
-    /// (they have the points for at least one job that needs it), passed, or waiting after a fail. Before
-    /// there is one the page says nothing about exams.
+    /// The exams on the page: every exam a job asks for, whether or not the player may sit it yet, and any
+    /// other they have passed. Each says where the player stands and what is still missing.
     /// </summary>
     private void PopulateExam(MeritStateEvent? state)
     {
@@ -353,9 +352,7 @@ public sealed class StandingRecordControl : BoxContainer
             return;
         }
 
-        var exams = state.Exams
-            .Where(exam => exam.Passed || exam.Offered || exam.RetrySeconds > 0)
-            .ToList();
+        var exams = state.Exams;
 
         // The rows are kept while the same exams are listed, so that a button is not replaced under a click.
         if (!exams.Select(exam => exam.Exam).SequenceEqual(ExamRows.Select(row => row.Exam)))
@@ -374,16 +371,16 @@ public sealed class StandingRecordControl : BoxContainer
 
         for (var i = 0; i < exams.Count; i++)
         {
-            SetExamRow(ExamRows[i], exams[i], _merits);
+            SetExamRow(ExamRows[i], exams[i], state, _merits);
         }
 
         ExamGuideLabel.Visible = exams.Any(exam => !exam.Passed);
 
-        // The answer to the last attempt stays readable although the points may be gone since.
+        // Hidden only where no job asks for an exam and there is no answer to an attempt to read.
         ExamBox.Visible = exams.Count > 0 || ExamResultLabel.Visible;
     }
 
-    private static void SetExamRow(ExamRow row, MeritExamData exam, MeritClientSystem merits)
+    private static void SetExamRow(ExamRow row, MeritExamData exam, MeritStateEvent state, MeritClientSystem merits)
     {
         var name = merits.ExamName(exam.Exam);
         row.NameLabel.Text = name;
@@ -396,18 +393,43 @@ public sealed class StandingRecordControl : BoxContainer
         var minutes = exam.Passed ? 0 : merits.ExamRetryMinutes(exam.Exam);
         row.MinutesShown = minutes;
 
-        if (exam.Passed)
-            row.StatusLabel.Text = Loc.GetString("merits-exam-status-passed");
-        else if (minutes > 0)
-            row.StatusLabel.Text = Loc.GetString("merits-exam-status-wait", ("minutes", minutes));
-        else if (!exam.Offered)
-            row.StatusLabel.Text = Loc.GetString("merits-exam-status-points");
-        else if (exam.Questions <= 0)
-            row.StatusLabel.Text = Loc.GetString("merits-exam-fail-empty", ("exam", name));
-        else
-            row.StatusLabel.Text = Loc.GetString("merits-exam-status-ready");
+        // Why the exam cannot be started now. Null when it can, and when it is passed.
+        string? reason = null;
+        string? missing = null;
 
-        row.StartButton.Visible = !exam.Passed && exam.Offered && minutes <= 0 && exam.Questions > 0;
+        if (exam.Passed)
+        {
+            row.StatusLabel.Text = Loc.GetString("merits-exam-status-passed");
+        }
+        else
+        {
+            // Said whatever else stands in the way: after a wait the points are still needed.
+            if (state.Loaded && !exam.Offered)
+                missing = merits.ExamPointsMissing(exam.Exam);
+
+            if (!state.Loaded)
+                reason = Loc.GetString("merits-exam-fail-loading");
+            else if (minutes > 0)
+            {
+                reason = missing == null
+                    ? Loc.GetString("merits-exam-status-wait", ("minutes", minutes))
+                    : Loc.GetString("merits-exam-status-wait-points", ("minutes", minutes));
+            }
+            else if (exam.Questions <= 0)
+                reason = Loc.GetString("merits-exam-fail-empty", ("exam", name));
+            else if (!exam.Offered)
+                reason = Loc.GetString("merits-exam-status-points");
+
+            row.StatusLabel.Text = reason ?? Loc.GetString("merits-exam-status-ready");
+        }
+
+        row.MissingLabel.Visible = missing != null;
+        row.MissingLabel.SetMessage(missing ?? string.Empty);
+
+        // The button stays in sight while the exam cannot be taken, and says why.
+        row.StartButton.Visible = !exam.Passed;
+        row.StartButton.Disabled = reason != null;
+        row.StartButton.ToolTip = missing == null ? reason : $"{reason}\n{missing}";
 
         row.NeedLabel.Visible = !exam.Passed;
         row.NeedLabel.SetMessage(exam.Required
@@ -544,6 +566,10 @@ public sealed class StandingRecordControl : BoxContainer
         public readonly Label NameLabel;
         public readonly RichTextLabel IntroLabel;
         public readonly Label StatusLabel;
+        /// <summary>
+        /// The points still missing for the closest job that needs the exam.
+        /// </summary>
+        public readonly RichTextLabel MissingLabel;
         public readonly Button StartButton;
         public readonly RichTextLabel NeedLabel;
 
@@ -565,6 +591,8 @@ public sealed class StandingRecordControl : BoxContainer
             AddChild(IntroLabel);
             StatusLabel = new Label { Margin = new Thickness(0, 4, 0, 0) };
             AddChild(StatusLabel);
+            MissingLabel = new RichTextLabel { HorizontalExpand = true, Visible = false };
+            AddChild(MissingLabel);
             StartButton = new Button
             {
                 Text = Loc.GetString("merits-exam-start"),

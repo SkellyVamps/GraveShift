@@ -473,10 +473,21 @@ The existing code this replaces or keeps:
 | Atmospheric Technician | Engineering 100 |
 | Chemist | Medical 110 |
 | Salvage Specialist | Cargo 30 |
+| Station AI (since 2026-12-23) | Command 200, Synthetics 200, Security 100 |
+| Nanotrasen Representative | Command 150 (and the command exam) |
+| Blueshield Officer | Security 100, Medical 60 |
+| Detective | Security 80 |
+| Brigmedic | Security 40, Medical 30 |
+| Security Officer | Security 30 |
+| Station Engineer | Engineering 30 |
+| Paramedic | Medical 130 |
+| Virologist | Medical 110 |
+| Medical Doctor | Medical 30 |
+| Scientist, Roboticist | Science 30 |
+| Cyborg | Security 30, Medical 30, Engineering 30 |
 
-The Station AI is not point-gated by the owner's scope decision; owner question 3 asks whether that should change
-now that the AI also holds the highest rank. If it does, the row "Station AI: Command 200, Synthetics 200, Security
-100" from the behaviour file is added to `rules.yml` and nothing else changes.
+The rows from Nanotrasen Representative on were added on 2026-12-24 ("Merit-based jobs" in
+`Docs/upstream-sync-review.md`). Every job that is not in the table is open to everyone; no job asks for playtime.
 
 ### 4.2 Implementation
 
@@ -485,6 +496,8 @@ now that the AI also holds the highest rank. If it does, the row "Station AI: Co
 - Enforcement points do not change: `StationJobsGetCandidatesEvent`, `IsRoleAllowedEvent`, `GetDisallowedJobsEvent`
   on the server, `MeritJobLockQueryEvent` in the lobby. The lobby tooltip lists each requirement that is not met as
   "Security 40 / 100", one per line.
+- **Replaced on 2026-12-24:** the playtime requirements were removed from the job files themselves, so the override,
+  its file and the setting `replace_hours` are gone. As first built:
 - Points replace playtime for all eleven jobs: `GraveShiftMeritHeads` in `requirement_overrides.yml` gains Warden
   (repeating its no-Felinid rule, which is one of the job's own requirements), the station AI, Atmospheric
   Technician, Chemist and Salvage Specialist (empty lists, which the override type accepts).
@@ -528,19 +541,26 @@ Other values of the setting: `none` (the seat stays empty when nobody qualifies;
 
 ---
 
-**Built (owner answers 1 and 2026-12-23), in place of the recommendation above:**
+**Built (owner answers 1, 2026-12-23 and 2026-12-24), in place of the recommendation above:**
 
-- A job that nobody counts for when the round starts is open to everyone that round, without points or the exam.
+- A job is on points for a round when enough ready players count for it: three, or as many as it has places if that is
+  fewer, and at least one (`qualifiedToLock` in `rules.yml`). Otherwise it is open to everyone that round, without
+  points or the exam. Places are the most a job can have at round start, all stations added up: the second number in a
+  station's job list, not the first.
 - Each ready player counts for one gated job only, out of those they have switched on, qualify for and could be
   given: the one they set highest, whether or not a station has a place for it at round start. Of two set equally
   high, one with such a place comes before one with none, then the one listed first in `rules.yml` (the most
   senior) is counted.
-- When more players count for a job than it has round-start seats (all stations added up; a job with none keeps
-  one player), the extra ones count for their next gated job instead, so that job stays reserved for a runner-up.
+- When too few count for a job, they count for their next gated job instead. Jobs are given up one at a time and
+  everyone counts again after each: first the job with the fewest interested players measured against what it needs,
+  of equals the one listed last in `rules.yml`. At the end each job given up is tried again, in the order of
+  `rules.yml`, and is on points after all if it and every other job on points reach their number with it. This
+  repeats until no job can be put back.
+- When more players count for a job than it has places (a job with none keeps one player), the extra ones count for their next gated job instead, so that job stays reserved for a runner-up.
   The seats go to those who set the job highest, then to those with the fewest gated jobs left after it, then to
   the lowest account id. A player reserves one job at most.
 - The character editor never locks a priority because of points. Under each gated job it shows a note with the
-  points needed, the player's own, and that without them the job is theirs only when no qualified player takes it.
+  points needed, the player's own, and that without them the job is theirs only in a round where too few qualified players ask for it.
   The late-join list locks the job in a round where it is on points.
 
 ---
@@ -580,7 +600,8 @@ fragment), `StandingLobbyRow.cs`, `AuditTerminalBoundUserInterface.cs`, `AuditTe
      right. The next job is the gate with the lowest requirement in that department that is still above the
      current points. If the counter is at the maximum the hint says the department maximum is reached. If no gate
      is left above the current points but the counter is below the maximum, it says no further post needs more
-     points. Service and Synthetics have no gated job and say so.
+     points. Service has no gated job and says so. A job counts here only for the department it asks the most
+     points of (since 2026-12-24), so the hint names a post of that department.
 
 **Department tiles**: a `GridContainer` with four columns, two rows, in the order Command, Security, Engineering,
 Medical, Science, Synthetics, Cargo, Service. Each tile: badge on top, department name, points. A counter at the
@@ -787,7 +808,7 @@ Removed: the Audit tab, `MeritAuditVerdictRequestEvent`, the Commended/Reprimand
 On the command line a CVar is given as one argument with an equals sign, for example
 `--cvar graveshift.merits.min_crew=1`.
 
-Kept: `enabled`, `gate`, `replace_hours`, `min_crew`, `min_round_minutes` (defaults per owner question 12),
+Kept: `enabled`, `gate`, `replace_hours` (removed on 2026-12-24), `min_crew`, `min_round_minutes` (defaults per owner question 12),
 `watch_window_days`, `watch_round_moves`, `console_demotes`, `moved_in_wait` (default now 0), `roundend_summary`,
 `audit_enabled`, `audit_min_department_crew`, `audit_wait_minutes` (how long the ghost-role offer stays open).
 
@@ -900,8 +921,8 @@ first, loses its exam and pending helpers and gains "set counter", "make head", 
   real docking on a real station map is left to the owner's play-test (it would be as slow and memory-hungry as
   `TestEventScheduler`).
 - `MeritCommandTest`: grant, set, void and restore, void given, recount, limits, rebind, review.
-- `MeritRulesPrototypeTest`: rules consistency, thresholds equal the behaviour file, override has all eleven jobs
-  and keeps non-playtime requirements, locale completeness, cartridges and terminal spawn, badge sprites exist.
+- `MeritRulesPrototypeTest`: rules consistency, thresholds equal the behaviour file, no job asks for playtime, every
+  job a station offers needs points or is on the open list, the other requirements are kept, locale completeness, cartridges and terminal spawn, badge sprites exist.
 - `MeritDatabaseTest`: unchanged, plus a SQLite round trip of `ApplyStandingChangeAsync` and of a replay. The
   Postgres round trip is the manual step of 2.7.
 
@@ -1046,7 +1067,7 @@ Answers given by the owner on 2026-12-22 to the sixteen questions in `Docs/Desig
 15. Total gain per round: no cap; admin alert at 25.
 16. Badges: existing department sign sprites.
 
-Earlier the same day: use the wiki's numbers; points gate only the command jobs plus Warden, Atmospheric Technician, Chemist and Salvage Specialist (and now the AI); existing jobs only; drop the command exam; keep the ghost-role inspector, restyled as a CentCom representative, with an audit console.
+Earlier the same day: use the wiki's numbers; points gate only the command jobs plus Warden, Atmospheric Technician, Chemist and Salvage Specialist (and now the AI; replaced on 2026-12-24, see below); existing jobs only; drop the command exam; keep the ghost-role inspector, restyled as a CentCom representative, with an audit console.
 
 17. THE EXAM IS KEPT (owner, later on 2026-12-22; this overrides every part of this document that says the exam is removed, including section 1 "Deleted: the exam, completely", build stage 1 and the test deletions). It works as the behaviour file describes: it is needed for Captain, Head of Personnel, the five department heads and the station AI (not for Warden, Atmospheric Technician, Chemist or Salvage Specialist); it is offered in the Service Record once the player has the points for at least one of those jobs; one pass covers all of them and is never retaken; the existing question pool, 10 questions with 8 to pass, and the 30-minute retry stay. In a round where a seat is open to everyone because no ready player qualifies, neither points nor the exam are needed. A pass or fail must be stored in the new storage, since the old entry table that held exam rows is dropped. The authority powers of a head do not depend on the exam separately: whoever holds the seat under the rank rules has them.
 
@@ -1065,3 +1086,14 @@ Earlier the same day: use the wiki's numbers; points gate only the command jobs 
 8. An overturn is refused unless the person the decision concerns is one the overturning officer may view. So the
    Head of Personnel cannot overturn a decision about the Captain or the AI, and can still overturn a decision the
    Captain or AI made about crew they may view.
+
+## Owner answers (2026-12-24)
+
+1. No job asks for playtime any more. Jobs need points (table in 4.1) or are open to everyone. Playtime for antagonist
+   roles and starting items stays.
+2. A job with several places is open to everyone until three ready players qualify for it (4.3).
+3. The Exams section of the Service Record is always shown and lists every exam, with what is still missing. This
+   replaces "offered in the Service Record once the player has the points" in answer 17 as far as showing goes; who may
+   sit an exam did not change.
+
+Details and judgement calls: "Merit-based jobs (2026-12-24)" in `Docs/upstream-sync-review.md`.

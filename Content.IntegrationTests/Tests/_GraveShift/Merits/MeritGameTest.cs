@@ -135,6 +135,10 @@ public abstract class MeritGameTest : GameTest
     protected const string SecurityOfficer = "SecurityOfficer";
     protected const string CargoTechnician = "CargoTechnician";
     protected const string Borg = "Borg";
+    protected const string TechnicalAssistant = "TechnicalAssistant";
+    protected const string MedicalIntern = "MedicalIntern";
+    protected const string Brigmedic = "Brigmedic";
+    protected const string NanotrasenRepresentative = "NanotrasenRepresentative";
 
     /// <summary>
     /// A reason long enough to be accepted.

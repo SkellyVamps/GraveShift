@@ -5,16 +5,8 @@
   name: job-name-ce
   description: job-description-ce
   playTimeTracker: JobChiefEngineer
+  # GraveShift - no playtime requirement, jobs need standing points or are open (_GraveShift/Merits/rules.yml)
   requirements:
-    - !type:RoleTimeRequirement
-      role: JobAtmosphericTechnician
-      time: 2.5h
-    - !type:RoleTimeRequirement
-      role: JobStationEngineer
-      time: 5h
-    - !type:DepartmentTimeRequirement
-      department: Engineering
-      time: 10h
     - !type:SpeciesRequirement # Goob - None Felinid
       inverted: true
       species:

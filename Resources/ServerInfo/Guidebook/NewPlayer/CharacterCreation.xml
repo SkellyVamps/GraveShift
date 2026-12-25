@@ -24,7 +24,11 @@ You can set your job preferences in the lobby. While these don't [color=#a4885c]
 You are given a chance at being chosen for your high priority job first, then your medium priorities, then your low priorities.
 You also given an option to automatically be a passenger or to be sent back to the lobby if you don't get chosen for any of your preferred jobs.
 
-Some jobs are locked until you've played long enough as other entry level jobs.
+<!-- GraveShift: jobs ask for standing points, not for playtime -->
+Some jobs need [color=#a4885c]standing points[/color], which the officers of the station give for good work. Without them you can only get such a job in a round where it is open to everyone. The job list shows what each job needs. No job asks for playtime.
+Good first jobs are Passenger, the assistants (Technical Assistant, Medical Intern, Research Assistant, Security Cadet), Cargo Technician and the Service jobs.
+
+[textlink="How standing points work." link="ServiceRecord"]
 
 [textlink="For more infomation about jobs, click here." link="Jobs"]
 

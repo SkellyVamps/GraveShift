@@ -395,6 +395,31 @@ public sealed partial class MeritClientSystem : EntitySystem
     }
 
     /// <summary>
+    /// Which points the player still lacks before an exam is offered, for the closest job that needs it. Null
+    /// when none are missing.
+    /// </summary>
+    public string? ExamPointsMissing(string exam)
+    {
+        if (State is not { } state
+            || !ProtoMan.TryIndex(MeritMath.Rules, out var rules)
+            || MeritMath.ClosestExamJob(rules.Gates, exam, state.Standing) is not { } gate)
+            return null;
+
+        var unmet = StandingMath.Unmet(gate.Points, state.Standing);
+        if (unmet.Count == 0)
+            return null;
+
+        var needs = unmet.Select(entry => Loc.GetString("merits-exam-missing-need",
+            ("department", DepartmentName(entry.Department)),
+            ("have", entry.Have),
+            ("need", entry.Need)));
+
+        return Loc.GetString("merits-exam-missing",
+            ("job", JobName(gate.Job)),
+            ("needs", string.Join(", ", needs)));
+    }
+
+    /// <summary>
     /// Whole minutes left until a failed exam may be tried again, rounded up. 0 when there is no wait.
     /// </summary>
     public int ExamRetryMinutes(string exam)
@@ -666,8 +691,8 @@ public sealed partial class MeritClientSystem : EntitySystem
 
     private void OnJobLockQuery(ref MeritJobLockQueryEvent ev)
     {
-        // Nothing is locked until a round has decided which jobs are on points, and a job that no ready
-        // player qualified for is open to everyone for that round.
+        // Nothing is locked until a round has decided which jobs are on points, and a job that too
+        // few ready players qualified for is open to everyone for that round.
         // A state without the player's record carries zeroes that mean nothing: the server locks no job
         // for such a player, and neither does the lobby.
         if (!GateActive

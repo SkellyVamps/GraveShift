@@ -144,8 +144,8 @@ public sealed class MeritStateEvent(
     public readonly bool RoundDecided = roundDecided;
 
     /// <summary>
-    /// Jobs that are open to everyone in the running round, because no ready player qualified for them
-    /// when it started.
+    /// Jobs that are open to everyone in the running round, because too few ready players qualified for
+    /// them when it started.
     /// </summary>
     public readonly List<string> OpenJobs = openJobs;
 

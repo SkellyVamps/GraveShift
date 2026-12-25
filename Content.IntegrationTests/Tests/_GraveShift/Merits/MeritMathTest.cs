@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Collections.Generic;
+using System.Linq;
 using Content.Goobstation.Shared._GraveShift.Merits;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Merits;
@@ -40,6 +41,42 @@ public sealed class MeritMathTest
             Assert.That(MeritMath.HeaderDepartment(new List<string> { "Command" }), Is.EqualTo("Command"),
                 "The Captain has no other department.");
             Assert.That(MeritMath.HeaderDepartment(new List<string>()), Is.Null, "A Passenger is in no department that counts.");
+        }
+    }
+
+    private static MeritJobGate Gate(string job, string exam, params (string Department, int Points)[] points) => new()
+    {
+        Job = job,
+        Exam = exam,
+        Points = Counters(points),
+    };
+
+    private static Dictionary<string, int> Counters(params (string Department, int Points)[] points)
+    {
+        return points.ToDictionary(pair => pair.Department, pair => pair.Points);
+    }
+
+    [Test]
+    [Description("The closest job of an exam is the one with the fewest points missing over all its departments; of equals the first.")]
+    public void ClosestExamJobHasTheFewestPointsMissing()
+    {
+        var gates = new[]
+        {
+            Gate("Captain", "Default", ("Command", 200), ("Security", 100)),
+            Gate("HeadOfPersonnel", "Default", ("Command", 150), ("Security", 30)),
+            Gate("StationAi", "Default", ("Silicon", 200)),
+            Gate("ChiefEngineer", "Engineering", ("Engineering", 10)),
+        };
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(MeritMath.ClosestExamJob(gates, "Default", Counters())?.Job.Id, Is.EqualTo("HeadOfPersonnel"));
+            Assert.That(MeritMath.ClosestExamJob(gates, "Default", Counters(("Silicon", 190)))?.Job.Id, Is.EqualTo("StationAi"));
+            Assert.That(MeritMath.ClosestExamJob(gates, "Default", Counters(("Command", 150), ("Silicon", 170)))?.Job.Id,
+                Is.EqualTo("HeadOfPersonnel"),
+                "30 and 30 missing: the first.");
+            Assert.That(MeritMath.ClosestExamJob(gates, "Engineering", Counters())?.Job.Id, Is.EqualTo("ChiefEngineer"));
+            Assert.That(MeritMath.ClosestExamJob(gates, "Medical", Counters()), Is.Null);
         }
     }
 

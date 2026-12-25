@@ -11,11 +11,12 @@ using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Shared.Access.Components;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.PDA;
-using Content.Shared.CCVar;
 using Content.Shared.EntityTable;
 using Content.Shared.Ghost.Roles.Components;
+using Content.Shared.Maps;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Jobs;
+using Content.Shared.Station.Components;
 using Content.Shared.StationEvents.Components;
 using Content.Server.Ghost.Roles.Components;
 using Robust.Shared.GameObjects;
@@ -30,13 +31,33 @@ namespace Content.IntegrationTests.Tests._GraveShift.Merits;
 [TestOf(typeof(MeritRulesPrototype))]
 public sealed class MeritRulesPrototypeTest : GameTest
 {
-    private static readonly string[] CommandJobs =
+    /// <summary>
+    /// Owner decision: the jobs anyone may take, without points and without playtime.
+    /// </summary>
+    private static readonly string[] OpenJobs =
     {
-        "ChiefEngineer", "ChiefMedicalOfficer", "ResearchDirector", "HeadOfSecurity", "Quartermaster",
-        "HeadOfPersonnel", "Captain",
+        "Passenger",
+        // Assistants
+        "SecurityCadet", "MedicalIntern", "ResearchAssistant", "TechnicalAssistant",
+        // Cargo
+        "CargoTechnician", "ShaftMiner",
+        // Service
+        "Bartender", "Botanist", "Chaplain", "Chef", "Clown", "Janitor", "Lawyer", "Librarian", "Mime", "Musician",
+        "ServiceWorker",
+        // Jobs of single stations
+        "Psychologist", "Reporter", "TramDriver", "RadioHost",
     };
 
-    private static readonly string[] SeniorJobs = { "Warden", "AtmosphericTechnician", "Chemist", "SalvageSpecialist" };
+    /// <summary>
+    /// What the jobs still ask for besides points.
+    /// </summary>
+    private static readonly string[] NoFelinidJobs =
+    {
+        "Captain", "HeadOfPersonnel", "HeadOfSecurity", "ChiefEngineer", "ChiefMedicalOfficer", "ResearchDirector",
+        "Quartermaster", "Warden", "BlueshieldOfficer", "NanotrasenRepresentative",
+    };
+
+    private static readonly string[] AgeJobs = { "BlueshieldOfficer", "NanotrasenRepresentative" };
 
     private static readonly string[] FailKeys =
     {
@@ -63,7 +84,6 @@ public sealed class MeritRulesPrototypeTest : GameTest
     [SidedDependency(Side.Server)] private SharedRoleSystem _sRoles = default!;
     [SidedDependency(Side.Client)] private SharedRoleSystem _cRoles = default!;
     [SidedDependency(Side.Server)] private IConfigurationManager _sCfg = default!;
-    [SidedDependency(Side.Client)] private IConfigurationManager _cCfg = default!;
     [SidedDependency(Side.Server)] private ILocalizationManager _sLoc = default!;
     [SidedDependency(Side.Server)] private IResourceManager _sRes = default!;
 
@@ -198,7 +218,6 @@ public sealed class MeritRulesPrototypeTest : GameTest
         {
             Assert.That(MeritCVars.Enabled.DefaultValue, Is.True);
             Assert.That(MeritCVars.Gate.DefaultValue, Is.True);
-            Assert.That(MeritCVars.ReplaceHours.DefaultValue, Is.True);
 
             // The numbers of the scale and the limits.
             Assert.That(MeritCVars.PointsMax.DefaultValue, Is.EqualTo(230));
@@ -247,6 +266,7 @@ public sealed class MeritRulesPrototypeTest : GameTest
                          "graveshift.merits.demerit_lapse_days", "graveshift.merits.reciprocal_hours",
                          "graveshift.merits.antag_rule", "graveshift.merits.hard_floor",
                          "graveshift.merits.receiver_round_cap", "graveshift.merits.pair_window_days",
+                         "graveshift.merits.replace_hours",
                      })
             {
                 Assert.That(_sCfg.IsCVarRegistered(name), Is.False, name);
@@ -290,8 +310,9 @@ public sealed class MeritRulesPrototypeTest : GameTest
                 Assert.That(MeritCVars.MovesPerRound.DefaultValue, Is.EqualTo(10));
                 Assert.That(MeritCVars.OwnPda.DefaultValue, Is.True);
 
-                // The eleven jobs of the owner's scope decision, and the station AI (owner answer 3).
-                Assert.That(rules.Gates, Has.Count.EqualTo(12));
+                // Every job that needs points (owner decision of 2026-12-24).
+                Assert.That(rules.Gates, Has.Count.EqualTo(24));
+                Assert.That(rules.QualifiedToLock, Is.EqualTo(3), "Owner answer: open until three qualify.");
 
                 var gates = rules.Gates.ToDictionary(gate => gate.Job.Id);
                 var expected = new Dictionary<string, (Dictionary<string, int> Points, string Exam)>
@@ -312,7 +333,19 @@ public sealed class MeritRulesPrototypeTest : GameTest
                     ["ChiefEngineer"] = (new() { ["Engineering"] = 200 }, "Engineering"),
                     ["Quartermaster"] = (new() { ["Cargo"] = 100 }, "Cargo"),
                     ["StationAi"] = (new() { ["Command"] = 200, ["Silicon"] = 200, ["Security"] = 100 }, MeritMath.ExamId),
+                    ["NanotrasenRepresentative"] = (new() { ["Command"] = 150 }, MeritMath.ExamId),
+                    ["BlueshieldOfficer"] = (new() { ["Security"] = 100, ["Medical"] = 60 }, null),
                     ["Warden"] = (new() { ["Security"] = 150 }, null),
+                    ["Detective"] = (new() { ["Security"] = 80 }, null),
+                    ["Brigmedic"] = (new() { ["Security"] = 40, ["Medical"] = 30 }, null),
+                    ["SecurityOfficer"] = (new() { ["Security"] = 30 }, null),
+                    ["StationEngineer"] = (new() { ["Engineering"] = 30 }, null),
+                    ["Paramedic"] = (new() { ["Medical"] = 130 }, null),
+                    ["Virologist"] = (new() { ["Medical"] = 110 }, null),
+                    ["MedicalDoctor"] = (new() { ["Medical"] = 30 }, null),
+                    ["Scientist"] = (new() { ["Science"] = 30 }, null),
+                    ["Roboticist"] = (new() { ["Science"] = 30 }, null),
+                    ["Borg"] = (new() { ["Security"] = 30, ["Medical"] = 30, ["Engineering"] = 30 }, null),
                     ["AtmosphericTechnician"] = (new() { ["Engineering"] = 100 }, null),
                     ["Chemist"] = (new() { ["Medical"] = 110 }, null),
                     ["SalvageSpecialist"] = (new() { ["Cargo"] = 30 }, null),
@@ -434,8 +467,8 @@ public sealed class MeritRulesPrototypeTest : GameTest
                              "merits-exam-status-optional", "merits-exam-start", "merits-exam-submit",
                              "merits-exam-fail-loading", "merits-exam-fail-passed", "merits-exam-fail-incomplete",
                              "merits-exam-fail-storage", "merits-lock-exam",
-                             "merits-exam-status-points", "merits-exam-fail-points",
-                             "merits-exam-status-ready", "merits-exam-fail-empty", "merits-exam-guidebook",
+                             "merits-exam-status-points", "merits-exam-fail-points", "merits-exam-missing",
+                             "merits-exam-missing-need", "merits-exam-status-ready", "merits-exam-fail-empty", "merits-exam-guidebook",
                              "cmd-merits-exam-bad-exam", "cmd-merits-exam-hint-exam",
                              "cmd-merits-stats-need-exam", "cmd-merits-stats-exam",
                              "merits-view-exam-passed", "cmd-merits-exam-reset", "cmd-merits-exam-reset-none",
@@ -450,6 +483,7 @@ public sealed class MeritRulesPrototypeTest : GameTest
                          {
                              _sLoc.GetString("merits-exam-intro", ("questions", 10), ("pass", 8)),
                              _sLoc.GetString("merits-exam-status-wait", ("minutes", 30)),
+                             _sLoc.GetString("merits-exam-status-wait-points", ("minutes", 30)),
                              _sLoc.GetString("merits-exam-fail-wait", ("minutes", 30)),
                              _sLoc.GetString("merits-exam-status-need", ("jobs", "x")),
                              _sLoc.GetString("merits-exam-passed", ("exam", "x"), ("score", 9), ("total", 10)),
@@ -466,39 +500,138 @@ public sealed class MeritRulesPrototypeTest : GameTest
     }
 
     [Test]
-    [Description("Owner decision: the command jobs and the four senior jobs need standing points in place of playtime, so the override that drops their hours is on by default.")]
-    public async Task HoursOverrideIsShippedDefault()
+    [Description("Owner decision: no job asks for playtime, on the server or the client, by itself or through an override.")]
+    public async Task NoJobNeedsPlaytime()
     {
         await RunTicksSync(5);
 
-        Assert.That(_sCfg.GetCVar(CCVars.GameRoleTimerOverride), Is.EqualTo(MeritMath.HoursOverrideId));
-        Assert.That(_cCfg.GetCVar(CCVars.GameRoleTimerOverride), Is.EqualTo(MeritMath.HoursOverrideId));
-
-        await Server.WaitAssertion(() => CheckRequirements(_sRoles, SProtoMan, "server"));
-        await Client.WaitAssertion(() => CheckRequirements(_cRoles, CProtoMan, "client"));
+        await Server.WaitAssertion(() => CheckNoPlaytime(_sRoles, SProtoMan, "server"));
+        await Client.WaitAssertion(() => CheckNoPlaytime(_cRoles, CProtoMan, "client"));
     }
 
-    private static void CheckRequirements(SharedRoleSystem roles, IPrototypeManager prototypes, string side)
+    private void CheckNoPlaytime(SharedRoleSystem roles, IPrototypeManager prototypes, string side)
     {
         using (Assert.EnterMultipleScope())
         {
-            foreach (var id in CommandJobs)
+            var jobs = prototypes.EnumeratePrototypes<JobPrototype>().Where(job => !Pair.IsTestPrototype(job)).ToList();
+            Assert.That(jobs, Has.Count.GreaterThan(40), "The jobs were not read as expected.");
+
+            foreach (var job in jobs)
             {
-                var job = prototypes.Index<JobPrototype>(id);
-                var requirements = roles.GetRoleRequirements(job);
-                Assert.That(requirements, Is.Not.Null, $"{id} on the {side}");
-                Assert.That(requirements!.Any(IsPlaytime), Is.False, $"{id} still needs playtime on the {side}");
-                Assert.That(OwnRequirements(job).Any(IsPlaytime), Is.True, $"{id} is expected to need playtime by itself");
+                Assert.That(OwnRequirements(job).Any(IsPlaytime), Is.False, $"{job.ID} needs playtime on the {side}");
+                Assert.That(roles.GetRoleRequirements(job)?.Any(IsPlaytime) ?? false, Is.False,
+                    $"An override gives {job.ID} playtime on the {side}");
             }
 
-            foreach (var id in SeniorJobs)
+            foreach (var change in prototypes.EnumeratePrototypes<JobRequirementOverridePrototype>())
             {
-                var job = prototypes.Index<JobPrototype>(id);
-                var requirements = roles.GetRoleRequirements(job) ?? new HashSet<JobRequirement>();
-                Assert.That(requirements.Any(IsPlaytime), Is.False, $"{id} still needs playtime on the {side}");
-                Assert.That(OwnRequirements(job).Any(IsPlaytime), Is.True, $"{id} is expected to need playtime by itself");
+                if (Pair.IsTestPrototype(change))
+                    continue;
+
+                foreach (var (job, requirements) in change.Jobs)
+                {
+                    Assert.That(requirements.Any(IsPlaytime), Is.False, $"{change.ID} gives {job} playtime on the {side}");
+                }
             }
         }
+    }
+
+    [Test]
+    [Description("Removing the playtime left the other requirements of the jobs as they were.")]
+    public async Task JobsKeepTheirOtherRequirements()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            using (Assert.EnterMultipleScope())
+            {
+                foreach (var id in NoFelinidJobs)
+                {
+                    var species = OwnRequirements(SProtoMan.Index<JobPrototype>(id)).OfType<SpeciesRequirement>().ToList();
+                    Assert.That(species, Has.Count.EqualTo(1), id);
+                    Assert.That(species.Select(requirement => requirement.Inverted), Is.All.True, id);
+                    Assert.That(species.SelectMany(requirement => requirement.Species).Select(entry => entry.Id),
+                        Is.EqualTo(new[] { "Felinid" }),
+                        id);
+                }
+
+                foreach (var id in AgeJobs)
+                {
+                    var age = OwnRequirements(SProtoMan.Index<JobPrototype>(id)).OfType<AgeRequirement>().ToList();
+                    Assert.That(age.Select(requirement => requirement.RequiredAge), Is.EqualTo(new[] { 21 }), id);
+                }
+            }
+        });
+    }
+
+    [Test]
+    [Description("Every job a station offers either needs standing points or is on the list of jobs that are open to everyone, and no job is both.")]
+    public async Task EveryOfferedJobIsGatedOrOpen()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var gated = Rules.Gates.Select(gate => gate.Job.Id).ToHashSet();
+            var name = SEntMan.ComponentFactory.GetComponentName<StationJobsComponent>();
+            var offered = new HashSet<string>();
+
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(OpenJobs.Intersect(gated), Is.Empty);
+                foreach (var job in OpenJobs)
+                {
+                    Assert.That(SProtoMan.HasIndex<JobPrototype>(job), $"Unknown job {job}");
+                }
+
+                foreach (var map in SProtoMan.EnumeratePrototypes<GameMapPrototype>())
+                {
+                    if (Pair.IsTestPrototype(map))
+                        continue;
+
+                    foreach (var station in map.Stations.Values)
+                    {
+                        if (!station.StationComponentOverrides.TryGetComponent(name, out var component))
+                            continue;
+
+                        foreach (var job in ((StationJobsComponent) component).SetupAvailableJobs.Keys)
+                        {
+                            offered.Add(job.Id);
+                            Assert.That(gated.Contains(job.Id) || OpenJobs.Contains(job.Id),
+                                $"{map.ID} offers {job}, which neither needs points nor is on the open list");
+                        }
+                    }
+                }
+
+                Assert.That(offered, Has.Count.GreaterThan(30), "The station job lists were not read as expected.");
+            }
+        });
+    }
+
+    [Test]
+    [Description("The next post the record names is a job of that department, not one that asks for a few of its points beside many of another.")]
+    public async Task TheNextPostBelongsToTheDepartment()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var gates = MeritMath.GateList(Rules).ToList();
+            using (Assert.EnterMultipleScope())
+            {
+                foreach (var (department, points, job) in new[]
+                         {
+                             ("Command", 0, "HeadOfPersonnel"),
+                             ("Security", 0, "SecurityOfficer"), ("Security", 30, "Brigmedic"), ("Security", 40, "Detective"),
+                             ("Security", 80, "BlueshieldOfficer"), ("Security", 100, "Warden"), ("Security", 150, "HeadOfSecurity"),
+                             ("Engineering", 0, "StationEngineer"), ("Engineering", 30, "AtmosphericTechnician"),
+                             ("Medical", 0, "MedicalDoctor"), ("Medical", 30, "Chemist"), ("Medical", 110, "Paramedic"),
+                             ("Science", 0, "Scientist"), ("Science", 30, "ResearchDirector"),
+                             ("Silicon", 0, "StationAi"),
+                             ("Cargo", 0, "SalvageSpecialist"), ("Cargo", 30, "Quartermaster"),
+                         })
+                {
+                    Assert.That(StandingMath.NextUnlock(gates, department, points, 230).Job, Is.EqualTo(job), $"{department} {points}");
+                }
+
+                Assert.That(StandingMath.NextUnlock(gates, "Service", 0, 230).Kind, Is.EqualTo(StandingHintKind.NoGatedJob));
+            }
+        });
     }
 
     [Test]
@@ -663,46 +796,6 @@ public sealed class MeritRulesPrototypeTest : GameTest
                     Assert.That(single, Does.Contain("1 point").And.Not.Contain("1 points"), key);
                     Assert.That(several, Does.Contain("3 points"), key);
                     Assert.That(single + several, Does.Not.Contain("{"), key);
-                }
-            }
-        });
-    }
-
-    [Test]
-    [Description("The override drops playtime only: every other requirement of a job it lists is carried over.")]
-    public async Task OverrideKeepsNonPlaytimeRequirements()
-    {
-        await Server.WaitAssertion(() =>
-        {
-            var overrides = SProtoMan.Index<JobRequirementOverridePrototype>(MeritMath.HoursOverrideId);
-
-            using (Assert.EnterMultipleScope())
-            {
-                Assert.That(overrides.Jobs.Keys.Select(job => job.Id), Is.EquivalentTo(CommandJobs.Concat(SeniorJobs).Append("StationAi")));
-
-                // Every job in the override is point-gated: no job loses its hours without getting a threshold.
-                Assert.That(overrides.Jobs.Keys.Select(job => job.Id), Is.SubsetOf(Rules.Gates.Select(gate => gate.Job.Id).ToList()));
-                Assert.That(overrides.Antags, Is.Empty);
-
-                foreach (var (id, replaced) in overrides.Jobs)
-                {
-                    Assert.That(replaced.Any(IsPlaytime), Is.False, $"{id} keeps a playtime requirement");
-
-                    // The job's own set, not GetRoleRequirements: the override is active and would be returned.
-                    var own = OwnRequirements(SProtoMan.Index(id));
-                    var kept = own.Where(requirement => !IsPlaytime(requirement)).ToList();
-
-                    Assert.That(replaced, Has.Count.EqualTo(kept.Count), $"{id}: wrong number of requirements");
-
-                    foreach (var requirement in kept)
-                    {
-                        Assert.That(replaced.Count(other => other.GetType() == requirement.GetType()),
-                            Is.EqualTo(kept.Count(other => other.GetType() == requirement.GetType())),
-                            $"{id} lost its {requirement.GetType().Name}");
-                        Assert.That(replaced.Where(other => other.GetType() == requirement.GetType())
-                                .All(other => other.Inverted == requirement.Inverted),
-                            $"{id}: {requirement.GetType().Name} changed direction");
-                    }
                 }
             }
         });

@@ -5,16 +5,8 @@
   name: job-name-warden
   description: job-description-warden
   playTimeTracker: JobWarden
+  # GraveShift - no playtime requirement, jobs need standing points or are open (_GraveShift/Merits/rules.yml)
   requirements:
-    - !type:RoleTimeRequirement
-      role: JobSecurityOfficer
-      time: 5h
-    - !type:RoleTimeRequirement # Goobstation
-      role: JobBrigmedic
-      time: 5h
-    - !type:DepartmentTimeRequirement
-      department: Security
-      time: 10h
     - !type:SpeciesRequirement # Goob - None Felinid
       inverted: true
       species:

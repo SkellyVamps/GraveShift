@@ -24,13 +24,6 @@ public sealed class MeritCVars
         CVarDef.Create("graveshift.merits.gate", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
-    /// Read once at server start: when true and game.role_timer_override is empty, its default becomes the
-    /// override that drops the playtime requirements of the jobs that need points.
-    /// </summary>
-    public static readonly CVarDef<bool> ReplaceHours =
-        CVarDef.Create("graveshift.merits.replace_hours", true, CVar.SERVERONLY);
-
-    /// <summary>
     /// The highest value of a counter. Points past it are lost.
     /// </summary>
     public static readonly CVarDef<int> PointsMax =

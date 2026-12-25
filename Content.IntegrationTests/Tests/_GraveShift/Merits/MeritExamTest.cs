@@ -771,7 +771,7 @@ public sealed class MeritExamTest : MeritGameTest
     }
 
     [Test]
-    [Description("The exam's entry point is on the record only once the exam is on offer. The questions, four answers each, take the place of the page; the page comes back with the result and stays marked as passed.")]
+    [Description("Every exam a job asks for is on the record from the start, with what is missing and a start button that cannot be pressed until the exam is on offer. The questions, four answers each, take the place of the page; the page comes back with the result and stays marked as passed.")]
     public async Task ExamTabShowsAttempt()
     {
         await RunTicksSync(5);
@@ -782,10 +782,35 @@ public sealed class MeritExamTest : MeritGameTest
             control = new StandingRecordControl();
             _ui.WindowRoot.AddChild(control);
 
-            // Without the points for a job that needs an exam none is on offer, and the page says nothing about it.
+            // Without the points for a job that needs an exam none is on offer. Owner decision: they are listed
+            // all the same, each with its jobs, what is missing and a start button that is switched off.
             Assert.That(_clientMerits.State!.Exams.Select(data => data.Offered), Is.All.False);
-            Assert.That(control.ExamBox.Visible, Is.False);
-            Assert.That(control.ExamRows, Is.Empty);
+            Assert.That(control.ExamBox.Visible, Is.True);
+            Assert.That(control.ExamRows.Select(row => row.Exam), Is.EquivalentTo(AllExams));
+
+            foreach (var row in control.ExamRows)
+            {
+                Assert.That(row.NameLabel.Text, Is.EqualTo(Name(row.Exam)));
+                Assert.That(row.StartButton.Visible, Is.True, row.Exam);
+                Assert.That(row.StartButton.Disabled, Is.True, row.Exam);
+                Assert.That(row.StatusLabel.Text, Is.EqualTo(_cLoc.GetString("merits-exam-status-points")), row.Exam);
+                Assert.That(row.MissingLabel.Visible, Is.True, row.Exam);
+                Assert.That(row.MissingLabel.GetMessage(), Is.EqualTo(_clientMerits.ExamPointsMissing(row.Exam)), row.Exam);
+                Assert.That(row.StartButton.ToolTip,
+                    Is.EqualTo($"{row.StatusLabel.Text}\n{_clientMerits.ExamPointsMissing(row.Exam)}"),
+                    row.Exam);
+                Assert.That(row.NeedLabel.GetMessage(),
+                    Is.EqualTo(_cLoc.GetString("merits-exam-status-need",
+                        ("jobs", string.Join(", ", _clientMerits.ExamJobs(row.Exam))))),
+                    row.Exam);
+            }
+
+            // Exactly what is missing, for the closest job of the exam.
+            var command = _clientMerits.ExamPointsMissing(CommandExam);
+            Assert.That(command, Does.Contain(_clientMerits.JobName(NanotrasenRepresentative)));
+            Assert.That(command, Does.Contain($"{_clientMerits.DepartmentName(Command)} 0 / 150"));
+            Assert.That(_clientMerits.ExamPointsMissing(CargoExam),
+                Does.Contain($"{_clientMerits.DepartmentName(Cargo)} 0 / 100"));
             Assert.That(control.ExamScreen.Visible, Is.False);
             Assert.That(control.PageScroll.Visible, Is.True);
         });
@@ -796,11 +821,14 @@ public sealed class MeritExamTest : MeritGameTest
         await Client.WaitAssertion(() =>
         {
             Assert.That(control.ExamBox.Visible, Is.True);
-            Assert.That(control.ExamRows.Select(row => row.Exam), Is.EqualTo(new[] { CommandExam }));
+            Assert.That(control.ExamRows.Where(other => !other.StartButton.Disabled).Select(other => other.Exam),
+                Is.EqualTo(new[] { CommandExam }));
 
-            var row = control.ExamRows.Single();
+            var row = control.ExamRows.Single(other => other.Exam == CommandExam);
             Assert.That(row.NameLabel.Text, Is.EqualTo(Name(CommandExam)));
             Assert.That(row.StartButton.Visible, Is.True);
+            Assert.That(row.StartButton.ToolTip, Is.Null);
+            Assert.That(row.MissingLabel.Visible, Is.False);
             Assert.That(row.StatusLabel.Text, Is.EqualTo(_cLoc.GetString("merits-exam-status-ready")));
             Assert.That(row.IntroLabel.Visible, Is.True);
             Assert.That(row.IntroLabel.GetMessage(),
@@ -811,7 +839,7 @@ public sealed class MeritExamTest : MeritGameTest
                 Is.EqualTo(_cLoc.GetString("merits-exam-status-need",
                     ("jobs", string.Join(", ", _clientMerits.ExamJobs(CommandExam))))));
             Assert.That(_clientMerits.ExamJobs(CommandExam),
-                Is.EquivalentTo(new[] { Captain, HeadOfPersonnel, StationAi }.Select(job => _clientMerits.JobName(job))));
+                Is.EquivalentTo(new[] { Captain, HeadOfPersonnel, StationAi, NanotrasenRepresentative }.Select(job => _clientMerits.JobName(job))));
             Assert.That(control.ExamRunning, Is.False);
             Assert.That(control.ExamScreen.Visible, Is.False);
 
@@ -868,7 +896,9 @@ public sealed class MeritExamTest : MeritGameTest
             {
                 Assert.That(Data().Passed, Is.True);
                 Assert.That(control.ExamBox.Visible, Is.True);
-                Assert.That(control.ExamRows.Single().StartButton.Visible, Is.False);
+                Assert.That(control.ExamRows.Single(other => other.Exam == CommandExam).StartButton.Visible, Is.False);
+                Assert.That(control.ExamRows.Where(other => other.Exam != CommandExam).Select(other => other.StartButton.Disabled),
+                    Is.All.True);
             });
         }
         finally
@@ -1048,7 +1078,7 @@ public sealed class MeritExamTest : MeritGameTest
     #region One exam per job
 
     [Test]
-    [Description("Each department head needs exactly their own department's exam; the Captain, the Head of Personnel and the station AI the command exam. No pass counts for another exam.")]
+    [Description("Each department head needs exactly their own department's exam; the Captain, the Head of Personnel, the station AI and the Nanotrasen Representative the command exam. No pass counts for another exam.")]
     public async Task EachJobNeedsExactlyItsOwnExam()
     {
         foreach (var department in Departments)
@@ -1058,7 +1088,7 @@ public sealed class MeritExamTest : MeritGameTest
 
         var needs = new Dictionary<string, string[]>
         {
-            [CommandExam] = new[] { Captain, HeadOfPersonnel, StationAi },
+            [CommandExam] = new[] { Captain, HeadOfPersonnel, StationAi, NanotrasenRepresentative },
             ["Security"] = new[] { HeadOfSecurity },
             ["Engineering"] = new[] { ChiefEngineer },
             ["Medical"] = new[] { ChiefMedicalOfficer },
@@ -1216,7 +1246,7 @@ public sealed class MeritExamTest : MeritGameTest
     }
 
     [Test]
-    [Description("The exam tab lists every exam that is on offer, each with its own name, jobs and attempt.")]
+    [Description("The exam tab lists every exam, each with its own name, jobs and attempt; those on offer can be started, and one that was failed shows the wait.")]
     public async Task ExamTabListsEachExam()
     {
         await Offer(PlayerUser, SecurityExam);
@@ -1235,11 +1265,14 @@ public sealed class MeritExamTest : MeritGameTest
         {
             await Client.WaitAssertion(() =>
             {
-                Assert.That(control.ExamRows.Select(row => row.Exam), Is.EqualTo(new[] { SecurityExam, EngineeringExam }));
-                Assert.That(control.ExamRows.Select(row => row.NameLabel.Text),
+                Assert.That(control.ExamRows.Select(row => row.Exam), Is.EquivalentTo(AllExams));
+
+                var open = control.ExamRows.Where(row => !row.StartButton.Disabled).ToList();
+                Assert.That(open.Select(row => row.Exam), Is.EqualTo(new[] { SecurityExam, EngineeringExam }));
+                Assert.That(open.Select(row => row.NameLabel.Text),
                     Is.EqualTo(new[] { Name(SecurityExam), Name(EngineeringExam) }));
                 Assert.That(control.ExamRows.Select(row => row.StartButton.Visible), Is.All.True);
-                Assert.That(control.ExamRows[0].NeedLabel.GetMessage(),
+                Assert.That(open[0].NeedLabel.GetMessage(),
                     Is.EqualTo(_cLoc.GetString("merits-exam-status-need", ("jobs", _clientMerits.JobName(HeadOfSecurity)))));
 
                 _clientMerits.StartExam(EngineeringExam);
@@ -1250,6 +1283,43 @@ public sealed class MeritExamTest : MeritGameTest
             {
                 Assert.That(control.ExamRunning, Is.True);
                 Assert.That(control.ExamScreenTitle.Text, Is.EqualTo(Name(EngineeringExam)));
+            });
+
+            // A failed exam: the wait is shown and the button stays, switched off with the same reason.
+            var attempt = await Start(PlayerUser, offer: false, exam: SecurityExam);
+            Assert.That(attempt.Started, Is.True, attempt.Message);
+            Assert.That((await Submit(PlayerUser, WrongAnswers(attempt.Questions), SecurityExam)).Accepted, Is.True);
+            await RunTicksSync(5);
+
+            await Client.WaitAssertion(() =>
+            {
+                var row = control.ExamRows.Single(other => other.Exam == SecurityExam);
+                var minutes = _clientMerits.ExamRetryMinutes(SecurityExam);
+                Assert.That(minutes, Is.GreaterThan(0));
+                Assert.That(row.StatusLabel.Text, Is.EqualTo(_cLoc.GetString("merits-exam-status-wait", ("minutes", row.MinutesShown))));
+                Assert.That(row.MinutesShown, Is.EqualTo(minutes));
+                Assert.That(row.StartButton.Visible, Is.True);
+                Assert.That(row.StartButton.Disabled, Is.True);
+                Assert.That(row.StartButton.ToolTip, Is.EqualTo(row.StatusLabel.Text));
+                Assert.That(row.MissingLabel.Visible, Is.False);
+            });
+
+            // Short of points as well: the row and the tooltip say both.
+            await SetPoints(PlayerUser, Security, 150);
+            await RunTicksSync(5);
+
+            await Client.WaitAssertion(() =>
+            {
+                var row = control.ExamRows.Single(other => other.Exam == SecurityExam);
+                var missing = _clientMerits.ExamPointsMissing(SecurityExam);
+                Assert.That(missing, Does.Contain("150 / 200"));
+                Assert.That(row.MinutesShown, Is.GreaterThan(0));
+                Assert.That(row.StatusLabel.Text,
+                    Is.EqualTo(_cLoc.GetString("merits-exam-status-wait-points", ("minutes", row.MinutesShown))));
+                Assert.That(row.MissingLabel.Visible, Is.True);
+                Assert.That(row.MissingLabel.GetMessage(), Is.EqualTo(missing));
+                Assert.That(row.StartButton.Disabled, Is.True);
+                Assert.That(row.StartButton.ToolTip, Is.EqualTo($"{row.StatusLabel.Text}\n{missing}"));
             });
         }
         finally

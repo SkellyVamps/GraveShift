@@ -172,7 +172,7 @@ merits-demote-notice = You were moved out of your post in the service record. Un
 merits-demote-restored = You were moved back to { $job }. You can change standing points, open crew records and change jobs again.
 
 merits-lock-points = Needs [color=yellow]{ $department } { $have } / { $need }[/color] standing points.
-merits-lock-exam = Pass the { $exam } first (Service Record button in the lobby, or console command: merits).
+merits-lock-exam = Pass the { $exam } first. Lobby or PDA: Service Record, Exams.
 
 cmd-merits-desc = Opens your service record.
 cmd-merits-help = Usage: merits
@@ -249,9 +249,13 @@ merits-exam-intro = { $questions } questions. { $pass } right answers pass.
 merits-exam-status-passed = Passed.
 merits-exam-status-ready = Not passed yet.
 merits-exam-status-wait = Not passed. You can try again in { $minutes } min.
+merits-exam-status-wait-points = Not passed. Wait { $minutes } min and earn more points.
 merits-exam-status-need = Needed for: { $jobs }.
 merits-exam-status-optional = The exam is not required at present.
-merits-exam-status-points = The exam is offered once you have the standing points for a job that needs it.
+merits-exam-status-points = Not open to you yet: you need more standing points.
+# The points still missing for the closest job that needs the exam
+merits-exam-missing = Closest job, { $job }. Still missing: { $needs }.
+merits-exam-missing-need = { $department } { $have } / { $need }
 merits-exam-start = Start
 merits-exam-submit = Hand in
 merits-exam-passed = { $exam } passed: { $score } of { $total }.
@@ -347,6 +351,6 @@ cmd-merits-audit-failed = The audit could not start: the representative has nowh
 cmd-merits-audit-hint = [department]
 
 # The note under a point-gated job in the character editor
-merits-lobby-note = Needs { $needs }. Without these points you only get this job in a round where no qualified player takes it.
+merits-lobby-note = Needs { $needs }. Without these points you can only get this job in a round where too few qualified players ask for it.
 merits-lobby-note-need = { $need } { $department } points (you have { $have })
-merits-lobby-note-exam = The { $exam } is needed too.
+merits-lobby-note-exam = The { $exam } is needed too. Lobby or PDA: Service Record, Exams.

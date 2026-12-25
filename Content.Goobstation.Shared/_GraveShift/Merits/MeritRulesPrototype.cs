@@ -66,6 +66,13 @@ public sealed partial class MeritRulesPrototype : IPrototype
     public List<MeritJobGate> Gates = new();
 
     /// <summary>
+    /// How many ready players must qualify for a job with several places before it is on points for a round.
+    /// A job with fewer places needs only as many players as it has places, and never less than one.
+    /// </summary>
+    [DataField]
+    public int QualifiedToLock = 3;
+
+    /// <summary>
     /// Jobs that get an action button opening the service record (they have no PDA).
     /// </summary>
     [DataField]

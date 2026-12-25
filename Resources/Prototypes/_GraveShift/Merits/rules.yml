@@ -27,9 +27,16 @@
   # The departments whose jobs a crew member may be moved to with the crew ledger. Command jobs and the
   # jobs of the synthetics are never given this way.
   assignable: [ Cargo, Engineering, Medical, Science, Security, Service ]
+  # How many ready players must qualify for a job with several places before only qualified players can take it
+  # that round. A job with fewer places needs as many players as it has places, a job with one place needs one.
+  # With fewer than that the job is open to everyone for the round.
+  qualifiedToLock: 3
   # Jobs that need standing points: every listed counter must be at or above its number.
   # "exam: <id>" also asks for a passed exam: Default (the command exam), Security, Engineering, Medical,
   # Science or Cargo. The exams are the files in the Exams folder beside this one.
+  # A job that is not listed here is open to everyone; no job asks for playtime.
+  # The order counts: of two jobs a player sets equally high the one listed first is counted for them, and it is
+  # the one the Service Record names first as their next post. Heads first, then department by department.
   gates:
   - job: Captain
     exam: Default
@@ -55,14 +62,45 @@
   - job: StationAi
     exam: Default
     points: { Command: 200, Silicon: 200, Security: 100 }
+  - job: NanotrasenRepresentative
+    exam: Default
+    points: { Command: 150 }
+  - job: BlueshieldOfficer
+    points: { Security: 100, Medical: 60 }
+  # Security
   - job: Warden
     points: { Security: 150 }
+  - job: Detective
+    points: { Security: 80 }
+  - job: Brigmedic
+    points: { Security: 40, Medical: 30 }
+  - job: SecurityOfficer
+    points: { Security: 30 }
+  # Engineering
   - job: AtmosphericTechnician
     points: { Engineering: 100 }
+  - job: StationEngineer
+    points: { Engineering: 30 }
+  # Medical
+  - job: Paramedic
+    points: { Medical: 130 }
   - job: Chemist
     points: { Medical: 110 }
+  - job: Virologist
+    points: { Medical: 110 }
+  - job: MedicalDoctor
+    points: { Medical: 30 }
+  # Science
+  - job: Scientist
+    points: { Science: 30 }
+  - job: Roboticist
+    points: { Science: 30 }
+  # Cargo
   - job: SalvageSpecialist
     points: { Cargo: 30 }
+  # Synthetics
+  - job: Borg
+    points: { Security: 30, Medical: 30, Engineering: 30 }
   actionJobs: [ StationAi ]
   ignoredAntagRoles: [ MindRoleSubvertedSilicon ]
   auditDepartments: [ Cargo, Engineering, Medical, Science, Security, Service ]

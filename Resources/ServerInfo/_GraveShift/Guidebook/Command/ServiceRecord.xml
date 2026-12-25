@@ -5,7 +5,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 # Service Record
 
 Standing points show what the officers of this station think of your work. Only people give and take them; nothing
-is earned automatically. Enough of them opens the command jobs and a few senior posts.
+is earned automatically. Enough of them opens the jobs that carry responsibility, from Station Engineer to Captain.
+No job asks for hours played.
 
 ## The points
 Every account has one counter for each of eight departments: Command, Security, Engineering, Medical, Science,
@@ -31,26 +32,45 @@ Command. Passengers, visitors and ghost roles earn nothing. A change counts from
 - Chief Engineer: Engineering 200
 - Quartermaster: Cargo 100
 - Station AI: Command 200, Synthetics 200, Security 100
+- Nanotrasen Representative: Command 150
+- Blueshield Officer: Security 100, Medical 60
 - Warden: Security 150
+- Detective: Security 80
+- Brigmedic: Security 40, Medical 30
+- Security Officer: Security 30
 - Atmospheric Technician: Engineering 100
+- Station Engineer: Engineering 30
+- Paramedic: Medical 130
 - Chemist: Medical 110
+- Virologist: Medical 110
+- Medical Doctor: Medical 30
+- Scientist: Science 30
+- Roboticist: Science 30
 - Salvage Specialist: Cargo 30
+- Cyborg: Security 30, Medical 30, Engineering 30
 
-These jobs ask for points in place of playtime, the station AI included.
+Every other job is open to everyone. To earn your first points in a department, start as its assistant: Security
+Cadet, Medical Intern, Research Assistant or Technical Assistant. In Cargo, start as a Cargo Technician or Shaft
+Miner.
 
-When a round starts, each ready player counts for one of these jobs only, out of those they have switched on,
-qualify for and could be given: the one they set highest, even if it has no place at the start of the round. When
-two are set equally high, one with such a place comes first, then the one higher in the list above. When more players count for a job than it has places
-at the start of the round, the extra ones count for their next job instead. A job
-that nobody counts for is open to everyone for that round, without points and without an exam. Otherwise only those
-who qualify can take it, whether they start the round or join later. If your points drop during a round you keep the
-job you are playing.
+## When a job is open to everyone
+Each round decides this once, when it starts. A job with one place needs one ready player who counts for it, a job
+with two places needs two, and a job with more needs three. If enough count for it, only those who qualify can take
+the job, whether they start the round or join later. If too few do, everyone can take it for that round, without
+points and without an exam.
+
+You count for one job only, out of those you have switched on, qualify for and could be given: the one you set
+highest. When two are set equally high, one the station has a place for comes first, then the one higher in the list
+above. When more players count for a job than it has places, the extra ones count for their next job instead. When too
+few count for a job, it stays open and they count for their next job instead.
+
+If your points drop during a round you keep the job you are playing.
 
 The job list in the character editor shows on each of these jobs the points it needs and your own.
 
 ## Exams
 Some jobs also need an exam, one for each post or group of posts:
-- Command exam: Captain, Head of Personnel and station AI
+- Command exam: Captain, Head of Personnel, station AI and Nanotrasen Representative
 - Security exam: Head of Security
 - Engineering exam: Chief Engineer
 - Medical exam: Chief Medical Officer
@@ -60,8 +80,10 @@ Some jobs also need an exam, one for each post or group of posts:
 The other jobs in the list above need points only. A department head needs only their own department's exam, not the
 command exam.
 
-An exam appears in your Service Record once you have the points for a job that needs it. It says there how many questions
-it asks and how many right answers pass. You may read the guidebook while you answer, and a pass is kept for good.
+Where to take an exam: Lobby or PDA: Service Record, Exams. In the lobby press the Service Record button; in the round
+open the Service Record program on your PDA. Every exam is always listed there, with the jobs it is for, how many
+questions it asks and how many right answers pass. You can start one once you have the points for a job that needs it.
+Until then it shows which points you still lack for the closest of those jobs. You may read the guidebook while you answer, and a pass is kept for good.
 After a fail you can try that exam again in half an hour; your other exams are not held up.
 
 ## Who may change points
