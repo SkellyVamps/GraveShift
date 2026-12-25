@@ -274,10 +274,13 @@ These apply only to an Unfamiliar person whose penalty is active. There is no de
   call takes whole numbers, so 8). Insulated gloves protect, as today.
 - **The explosion** must not break the floor or open the room to space: `QueueExplosion` with `maxTileBreak: 0` and
   `canCreateVacuum: false`. **Its strength was not in the answers.** The provisional value is total 4, slope 1, at most
-  2 per tile, set by the settings in section 9. That is at most 30 damage on the exact tile and clearly less beside it.
+  2 per tile, set by the settings in section 9. That is 30 damage on the exact tile, about 45 for a body with parts
+  because of Goob's `explosion.vital_multiplier`, and clearly less beside it.
 - **The emag** raises the normal emag event with no emag item: the interaction type first, then the access type if nothing
   handled it. It respects the emag-immune tag and marks the thing emagged in the same cases as a real emag. A powered,
   closed airlock opens as it does with a real one.
+- **Many cuts at once** (a modified client; hacking has no delay): an explosion or emag result can come from only one cut
+  per person in a quarter of a second. The other cuts keep their 60%.
 - Every mishap is written to the admin log with its result.
 
 ### Surgery

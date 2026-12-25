@@ -83,6 +83,21 @@ public sealed partial class CrewSkillsComponent : Component
     /// </summary>
     [ViewVariables, AutoNetworkedField]
     public bool HiddenTraining;
+
+    /// <summary>
+    /// The engine whose controls last warned the character, and when. A press soon after that opens them.
+    /// </summary>
+    [ViewVariables, AutoNetworkedField]
+    public NetEntity WarnedEngine;
+
+    [ViewVariables, AutoNetworkedField]
+    public TimeSpan EngineWarnedAt;
+
+    /// <summary>
+    /// From when on a cut of a wire can cause an explosion or act like an emag again. Only the server uses it.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan NextRareMishap;
 }
 
 /// <summary>

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Shared._GraveShift.Skills; // GraveShift
 using Content.Server.Chemistry.Components;
 using Content.Server.Popups;
 using Content.Server.Storage.EntitySystems;
@@ -41,6 +42,7 @@ namespace Content.Server.Chemistry.EntitySystems
         [Dependency] private StorageSystem _storageSystem = default!;
         [Dependency] private LabelSystem _labelSystem = default!;
         [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+        [Dependency] private SharedCrewSkillsSystem _crewSkills = default!; // GraveShift
 
         private static readonly EntProtoId PillPrototypeId = "Pill";
 
@@ -367,6 +369,7 @@ namespace Content.Server.Chemistry.EntitySystems
             }
 
             outputSolution = solution.SplitSolution(neededVolume);
+            _crewSkills.WasteChemicals(user, solution, neededVolume); // GraveShift - the Compounding skill
 
             if (soln.HasValue)
                 _solutionContainerSystem.UpdateChemicals(soln.Value);

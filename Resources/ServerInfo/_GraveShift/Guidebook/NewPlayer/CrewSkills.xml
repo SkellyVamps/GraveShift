@@ -19,18 +19,25 @@ Nothing is forbidden. You can shoot, fly, operate and mix chemicals whatever you
 Nobody starts below Familiar in these.
 - Workmanship: building, repairing and bolting things down
 - Patient Care: bandaging, scanning and treating other people
-- Galley Craft: cooking, slicing and butchering
-- Green Thumb: growing and harvesting plants
+- Galley Craft: cooking, slicing and butchering. A recipe in the microwave is done sooner if you press the button. Heating something without a recipe always takes the time you set.
+- Green Thumb: growing and harvesting plants. The good levels sometimes give one extra item in a harvest.
 
 ## Specialist skills
 You are Unfamiliar in these unless your job covers them.
 - Marksmanship: guns, mech guns included. Unfamiliar hands spread their shots wider. The good levels do not make you shoot better than normal. Mining tools, grappling guns, syringe guns, toys and bows do not use it.
 - Helm: how strongly a shuttle pushes, turns and brakes for you, and how fast a mech walks
-- Wirecraft: wire panels and wires
-- Station Systems: engines, pipes and atmospherics machines
-- Compounding: chemicals
+- Wirecraft: wire panels and wires. See "Hacking mishaps" below.
+- Station Systems: engines, pipes and atmospherics machines. At the controls of an antimatter engine or a particle accelerator, Unfamiliar hands get a warning first. Press again within ten seconds to open them.
+- Compounding: chemicals, and the electric grinder. Unfamiliar hands waste a little extra when they make pills or fill bottles. Each pill and bottle still holds the right amount.
 - Scalpel Work: surgery
-- Lab Work: artifacts and anomalies
+- Lab Work: artifacts and anomalies. The good levels earn more research points when you extract them from an artifact.
+
+## Hacking mishaps
+While you are Unfamiliar with Wirecraft and the penalty applies:
+- Pulsing a wire always bolts the door.
+- Cutting a wire often bolts the door. Sometimes it causes a small explosion, and very rarely the door or machine acts as if someone had used an emag on it.
+- Something without bolts gives you a shock instead. Insulated gloves protect you.
+- Mending a wire is always safe.
 
 ## What never gets faster
 - taking things apart, unbolting, prying and cuffing
@@ -41,9 +48,7 @@ You are Unfamiliar in these unless your job covers them.
 Open your character window and look for Skills. It first lists the skills that differ from Familiar; "Show all" opens
 the rest. Below each skill it says what your level changes at this moment.
 
-Crew skills are being added step by step. Some cover only part of their work so far: cooking, harvesting, making pills
-and cutting wires, for example, do not use a skill yet. The window says so and lists what counts now. There are no lessons
-to take yet.
+Crew skills are being added step by step. There are no lessons to take yet.
 
 Other players cannot see your skills. Administrators can.
 

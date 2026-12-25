@@ -29,6 +29,11 @@ on with the plan's settled steps; add new questions here instead of asking.
    the Hulk were meant to block stuns or knockdowns but do not, and Ninjutsu's Dirty Kill was meant to paralyse. Repairing
    them makes those antagonists and fighters stronger. Repair, or leave as it plays today?
 
+8. **Hacking mishap explosion:** the answers gave no strength. As built, a person on the exact tile takes about 45 damage,
+   beside a machine about 11, and beside a closed airlock none, because the door takes it. So at a closed airlock, where
+   most hacking happens, the 10% explosion does not hurt the hacker. Keep it, or make it stronger
+   (`graveshift.skills.mishap_blast` and `graveshift.skills.mishap_blast_max`)?
+
 ## Standing points
 
 No question is open. The answers on S18 and S19 were built on 2026-12-24.

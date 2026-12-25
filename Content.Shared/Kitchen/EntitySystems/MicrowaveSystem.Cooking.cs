@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Goobstation.Common._GraveShift.Skills; // GraveShift
 using Content.Shared.Kitchen.Components;
 using Content.Shared.Random.Helpers;
 
@@ -126,6 +127,16 @@ public abstract partial class MicrowaveSystem
         var component = microwave.Comp;
         var curTime = Timing.CurTime;
         var cookTime = component.CurrentCookTimerTime * component.CookTimeMultiplier;
+
+        // GraveShift start - the Galley Craft skill. The recipe was already chosen by the timer that was set. Without a
+        // recipe the time stays, because things are heated for as long as the microwave runs.
+        if (user is { } cook && recipe != null)
+        {
+            var skillEv = new GetMachineTimeEvent(CrewMachineWork.Cooking);
+            RaiseLocalEvent(cook, ref skillEv);
+            cookTime *= skillEv.Multiplier;
+        }
+        // GraveShift end
 
         Audio.PlayPredicted(component.BeginCookingSound, uid, user);
 

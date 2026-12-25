@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Goobstation.Common._GraveShift.Skills; // GraveShift
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Containers.ItemSlots;
@@ -189,7 +190,7 @@ public abstract partial class SharedReagentGrinderSystem : EntitySystem
 
     private void OnStartMessage(Entity<ReagentGrinderComponent> ent, ref ReagentGrinderStartMessage message)
     {
-        StartGrinder(ent, message.Program);
+        StartGrinder(ent, message.Program, message.Actor); // GraveShift - who pressed it
     }
 
     private void OnToggleAutoModeMessage(Entity<ReagentGrinderComponent> ent, ref ReagentGrinderToggleAutoModeMessage message)
@@ -229,7 +230,7 @@ public abstract partial class SharedReagentGrinderSystem : EntitySystem
     /// <summary>
     /// The wzhzhzh of the grinder. Marks the grinder as active, but does not convert the items into reagents yet.
     /// </summary>
-    private void StartGrinder(Entity<ReagentGrinderComponent> ent, GrinderProgram program)
+    private void StartGrinder(Entity<ReagentGrinderComponent> ent, GrinderProgram program, EntityUid? user = null) // GraveShift - user, null in auto mode
     {
         if (IsActive(ent.AsNullable()))
             return;
@@ -256,11 +257,21 @@ public abstract partial class SharedReagentGrinderSystem : EntitySystem
                 return;
         }
 
+        // GraveShift start - the Compounding skill of whoever pressed the button
+        var workTime = ent.Comp.WorkTimeMultiplier;
+        if (user is { } worker)
+        {
+            var skillEv = new GetMachineTimeEvent(CrewMachineWork.Grinding);
+            RaiseLocalEvent(worker, ref skillEv);
+            workTime *= skillEv.Multiplier;
+        }
+        // GraveShift end
+
         EnsureComp<ActiveReagentGrinderComponent>(ent);
         _jitter.AddJitter(ent, -10, 100);
         _powerState.TrySetWorkingState(ent.Owner, true); // Not all grinders need power.
         ent.Comp.Program = program;
-        ent.Comp.EndTime = _timing.CurTime + ent.Comp.WorkTime * ent.Comp.WorkTimeMultiplier;
+        ent.Comp.EndTime = _timing.CurTime + ent.Comp.WorkTime * workTime; // GraveShift - skill
         Dirty(ent);
         UpdateUi(ent);
 
@@ -269,7 +280,7 @@ public abstract partial class SharedReagentGrinderSystem : EntitySystem
         if (_net.IsServer)
         {
             ent.Comp.AudioStream = _audioSystem
-                .PlayPvs(sound, ent, sound.Params.WithPitchScale(1 / ent.Comp.WorkTimeMultiplier))
+                .PlayPvs(sound, ent, sound.Params.WithPitchScale(1 / workTime)) // GraveShift - skill
                 ?.Entity; //slightly higher pitched
         }
     }

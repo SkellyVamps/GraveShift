@@ -47,6 +47,7 @@
   skill: Wirecraft
   name: crew-skill-effect-wire-cut-bolt
   kind: Chance
+  inUse: true
   unfamiliar: 0.6
 
 - type: crewSkillEffect
@@ -54,6 +55,7 @@
   skill: Wirecraft
   name: crew-skill-effect-wire-cut-blast
   kind: Chance
+  inUse: true
   unfamiliar: 0.1
 
 - type: crewSkillEffect
@@ -61,6 +63,7 @@
   skill: Wirecraft
   name: crew-skill-effect-wire-cut-emag
   kind: Chance
+  inUse: true
   unfamiliar: 0.01
 
 # Always, at any strength above 0.
@@ -69,6 +72,7 @@
   skill: Wirecraft
   name: crew-skill-effect-wire-pulse-bolt
   kind: Chance
+  inUse: true
   unfamiliar: 1
   scaled: false
 
@@ -88,6 +92,7 @@
   skill: StationSystems
   name: crew-skill-effect-engine-warning
   kind: Chance
+  inUse: true
   unfamiliar: 1
   scaled: false
 
@@ -107,6 +112,7 @@
   skill: Compounding
   name: crew-skill-effect-pill-waste
   kind: Chance
+  inUse: true
   unfamiliar: 0.1
 
 - type: crewSkillEffect
@@ -119,12 +125,13 @@
   skilled: 0.85
   expert: 0.7
 
-# Shared with the kitchen and the bar, so there is no penalty.
+# Shared with the kitchen and the bar, so there is no penalty. Auto mode has no user and never uses it.
 - type: crewSkillEffect
   id: GrinderTime
   skill: Compounding
   name: crew-skill-effect-grinder-time
   kind: Time
+  inUse: true
   skilled: 0.85
   expert: 0.7
 
@@ -157,6 +164,7 @@
   skill: LabWork
   name: crew-skill-effect-artifact-points
   kind: Multiplier
+  inUse: true
   skilled: 1.05
   expert: 1.1
 
@@ -196,6 +204,7 @@
   skill: GreenThumb
   name: crew-skill-effect-harvest-extra
   kind: Chance
+  inUse: true
   skilled: 0.2
   expert: 0.4
 

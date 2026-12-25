@@ -3,6 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading;
+using Content.Goobstation.Common._GraveShift.Skills; // GraveShift
 using Content.Server.Construction;
 using Content.Server.Construction.Components;
 using Content.Server.Hands.Systems;
@@ -750,6 +751,8 @@ public sealed partial class WiresSystem : SharedWiresSystem
             return;
         }
 
+        var hacked = false; // GraveShift - crew skills
+
         switch (action)
         {
             case WiresAction.Cut:
@@ -769,6 +772,7 @@ public sealed partial class WiresSystem : SharedWiresSystem
                 if (wire.Action == null || wire.Action.Cut(user, wire))
                 {
                     wire.IsCut = true;
+                    hacked = true; // GraveShift - crew skills
                 }
 
                 UpdateUserInterface(used);
@@ -808,6 +812,7 @@ public sealed partial class WiresSystem : SharedWiresSystem
                 }
 
                 wire.Action?.Pulse(user, wire);
+                hacked = true; // GraveShift - crew skills
 
                 UpdateUserInterface(used);
                 Audio.PlayPvs(wires.PulseSound, used);
@@ -816,6 +821,15 @@ public sealed partial class WiresSystem : SharedWiresSystem
 
         wire.Action?.Update(wire);
         wires.WiresQueue.Remove(id);
+
+        // GraveShift start - crew skills: a mishap may follow, and change what the lights show
+        if (hacked)
+        {
+            var ev = new WireHackedEvent(used, action == WiresAction.Cut);
+            RaiseLocalEvent(user, ref ev);
+            UpdateUserInterface(used);
+        }
+        // GraveShift end
     }
 
     /// <summary>

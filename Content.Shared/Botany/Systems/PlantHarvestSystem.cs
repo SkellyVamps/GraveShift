@@ -1,3 +1,4 @@
+using Content.Goobstation.Common._GraveShift.Skills; // GraveShift
 using Content.Shared.Administration.Logs;
 using Content.Shared.Botany.Components;
 using Content.Shared.Botany.Events;
@@ -125,6 +126,12 @@ public sealed partial class PlantHarvestSystem : EntitySystem
             totalYield = ent.Comp.YieldMod < 0 ? plant.Yield : plant.Yield * ent.Comp.YieldMod;
             totalYield = Math.Max(1, totalYield);
         }
+
+        // GraveShift start - the Green Thumb skill of whoever harvests
+        var skillEv = new GetHarvestAmountEvent(ent.Owner, totalYield);
+        RaiseLocalEvent(user, ref skillEv);
+        totalYield = skillEv.Amount;
+        // GraveShift end
 
         var position = Transform(user).Coordinates;
         // Goobstation - almanac blade harvest counter (was raised in the old BotanySystem.GenerateProduct, incl. auto-harvests)

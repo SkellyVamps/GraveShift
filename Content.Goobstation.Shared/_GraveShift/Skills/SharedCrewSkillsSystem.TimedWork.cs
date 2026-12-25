@@ -116,6 +116,8 @@ public abstract partial class SharedCrewSkillsSystem
         SubscribeLocalEvent<CrewSkillsComponent, GetSurgeryUserSpeedEvent>(OnGetSurgerySpeed);
         InitializeGuns();
         InitializeHelm();
+        InitializeEngines();
+        InitializeMachines();
     }
 
     private void Add<T>(TimedWork work) where T : DoAfterEvent

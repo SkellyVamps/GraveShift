@@ -9,6 +9,7 @@
     mode: SnapgridCenter
   components:
   - type: StationSystemsMachine # GraveShift - crew skills
+  - type: CrewSkillEngineControls # GraveShift - crew skills
   - type: Clickable
   - type: InteractionOutline
   - type: Sprite

@@ -87,8 +87,8 @@ change after a restart, put it in the server's configuration file.
 | `graveshift.skills.small_crew` | `15` | No penalties at or below this many living crew. `0` turns the rule off |
 | `graveshift.skills.need_specialist` | `true` | No penalty in a skill while nobody alive on the crew is trained in it |
 | `graveshift.skills.lessons` | `3` | Lessons for each character in a round (used once lessons are in the game) |
-| `graveshift.skills.mishap_blast` | `4` | Strength of the explosion of a hacking mishap, `0` for none. Not used yet |
-| `graveshift.skills.mishap_blast_max` | `2` | The most of it that can hit one tile. Not used yet |
+| `graveshift.skills.mishap_blast` | `4` | Strength of the explosion of a hacking mishap, `0` for none |
+| `graveshift.skills.mishap_blast_max` | `2` | The most of it that can hit one tile, `0` for no explosion |
 
 ## Mistakes to avoid
 

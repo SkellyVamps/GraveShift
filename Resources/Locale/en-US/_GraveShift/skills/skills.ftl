@@ -16,13 +16,13 @@ crew-skill-helm-description = Flying shuttles and driving mechs.
 crew-skill-helm-notice = You are not used to these controls. They answer more slowly than usual.
 crew-skill-wirecraft-name = Wirecraft
 crew-skill-wirecraft-description = Wire panels, and what is behind them.
-crew-skill-wirecraft-notice = You are not used to working with wires. This takes you longer than a trained colleague.
+crew-skill-wirecraft-notice = You are not used to working with wires. It takes you longer, and cutting or pulsing one can go wrong.
 crew-skill-station-systems-name = Station Systems
 crew-skill-station-systems-description = Engines, pipes and atmospherics machines.
 crew-skill-station-systems-notice = You are not used to these machines. This takes you longer than a trained colleague.
 crew-skill-compounding-name = Compounding
 crew-skill-compounding-description = Mixing, grinding and portioning chemicals.
-crew-skill-compounding-notice = You are not used to handling chemicals. This takes you longer than a trained colleague.
+crew-skill-compounding-notice = You are not used to handling chemicals. You are slower than a trained colleague, and waste some when you make pills or fill bottles.
 crew-skill-scalpel-work-name = Scalpel Work
 crew-skill-scalpel-work-description = Surgery.
 crew-skill-lab-work-name = Lab Work
@@ -36,6 +36,9 @@ crew-skill-galley-craft-name = Galley Craft
 crew-skill-galley-craft-description = Cooking, slicing and butchering.
 crew-skill-green-thumb-name = Green Thumb
 crew-skill-green-thumb-description = Growing and harvesting plants.
+
+# The warning at the controls of an engine
+crew-skills-engine-warning = You are not used to engine controls. Press again if you really want to open them.
 
 # What an effect is about. Shown as "<name>: 25% longer" or "<name>: 60%".
 crew-skill-effect-gun-spread = Gun spread
@@ -56,8 +59,7 @@ crew-skill-effect-lab-time = Anomaly scans and artifact work
 crew-skill-effect-artifact-points = Research points from artifacts
 crew-skill-effect-build-time = Building, repairing and anchoring
 crew-skill-effect-care-time = Treating someone else
-# Add "Cooking" once the microwave uses this too.
-crew-skill-effect-kitchen-time = Slicing food and butchering on the spike
+crew-skill-effect-kitchen-time = Cooking in the microwave, slicing food and butchering on the spike
 crew-skill-effect-harvest-extra = One extra item from a harvest
 crew-skill-effect-plant-time = Plant swabs and scans
 
@@ -69,6 +71,9 @@ crew-skills-effect-speed-down = { $name }: { $percent }% worse
 crew-skills-effect-amount-up = { $name }: { $percent }% more
 crew-skills-effect-amount-down = { $name }: { $percent }% less
 crew-skills-effect-chance = { $name }: { $percent }%
+
+# Analysis console, below the nodes when points are extracted
+crew-skills-artifact-bonus = [font="Monospace" size=11][color=orange]Your Lab Work skill (+{$value})[/color][/font]
 
 # Chat line on getting a job
 crew-skills-greeting-expert = You are an expert in { $expert }. Open your character window to see your skills.

@@ -206,6 +206,11 @@ public sealed class CrewSkillDataTest : GameTest
             AssertNumbers("WireCutEmag", 0.01f, 0f, 0f, 0f);
             AssertNumbers("WirePulseBolt", 1f, 0f, 0f, 0f);
             AssertNumbers("SystemsTime", 1.25f, 1f, 0.85f, 0.75f);
+            AssertNumbers("PillWaste", 0.1f, 0f, 0f, 0f);
+            AssertNumbers("GrinderTime", 1f, 1f, 0.85f, 0.7f);
+            AssertNumbers("KitchenTime", 1f, 1f, 0.85f, 0.7f);
+            AssertNumbers("HarvestExtra", 0f, 0f, 0.2f, 0.4f);
+            AssertNumbers("ArtifactPoints", 1f, 1f, 1.05f, 1.1f);
 
             var panel = SProtoMan.Index(PanelTime);
             Assert.That(CrewSkillMath.Factor(panel, CrewSkillLevel.Unfamiliar, true, 0.5f), Is.EqualTo(1.125f).Within(0.0001f));

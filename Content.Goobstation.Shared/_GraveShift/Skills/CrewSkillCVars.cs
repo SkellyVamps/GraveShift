@@ -49,8 +49,7 @@ public sealed class CrewSkillCVars
         CVarDef.Create("graveshift.skills.lessons", 3, CVar.SERVERONLY);
 
     /// <summary>
-    /// Total strength of the explosion of a hacking mishap. 0 turns it off. Read by the hacking step of the
-    /// design; nothing uses it before that.
+    /// Total strength of the explosion of a hacking mishap. 0 turns it off.
     /// </summary>
     public static readonly CVarDef<float> MishapBlast =
         CVarDef.Create("graveshift.skills.mishap_blast", 4f, CVar.SERVERONLY);

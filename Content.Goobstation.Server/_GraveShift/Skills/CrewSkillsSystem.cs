@@ -81,6 +81,7 @@ public sealed partial class CrewSkillsSystem : SharedCrewSkillsSystem
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
         InitializeCrew();
+        InitializeMishaps();
         LoadPrototypes();
 
         Subs.CVar(_cfg, CrewSkillCVars.Enabled, value => Set(ref _enabled, value), true);

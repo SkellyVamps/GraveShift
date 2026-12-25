@@ -1836,10 +1836,52 @@ the job's own speed and the skill, never both.
   console) and when they get into a mech, or when their skills change while they sit in one. It comes at most every 30
   seconds, as for the other skills.
 
-### Open point
+### Step 6, machines: judgement calls (2026-12-25)
 
-- In three early test runs something exploded shortly after the test crew spawned and killed them. More than ten runs with
-  extra logging did not repeat it, and the source is not known. The skills code causes no explosions.
+- The work of a machine counts for whoever pressed its button. A microwave started by a signal and a grinder in auto mode
+  take the normal time.
+- The microwave is faster only when it cooks a recipe. Heating something without one always takes the time that was set,
+  because a shorter time would heat it less.
+- The grinder sounds higher when it is faster, as an upgraded one already does.
+- The waste is 10% of what goes into the pills or the bottle, taken from the same source, or whatever is left there. The
+  line that explains it comes only when something was really wasted.
+- The chance for an extra item is rolled once for each harvest and gives at most one item. A harvest that gives nothing
+  stays empty, and a plant that harvests itself gives the normal number.
+- The artifact loses the same for everyone; only the credited points change. The console shows the bonus on a line of its
+  own. Its "Total Research" had always said 0 and now says what is credited.
+- The line for Compounding now names the waste as well as the slowness.
+- The effect line of Galley Craft names cooking again, which steps 2 and 3 had left out.
+
+### Step 7, hacking mishaps and engine controls: judgement calls (2026-12-25)
+
+- A mishap follows every successful cut or pulse with a tool, whatever the wire does, and on everything with wires: doors,
+  machines, bombs, synthetics. When the wire destroys the thing, nothing more happens.
+- A door that is open bolts open. The explosion counts at the place of the thing with the wires.
+- If the explosion is switched off by its setting, its 10% become "nothing happens". They do not become bolts.
+- With a strength above 1 the chances can add up to more than 100%. The emag and the explosion then keep theirs.
+- The emag result does what a real emag or access breaker would do at that moment, with sparks if it does something at
+  once. An airlock without power stays shut, but loses its access list like with a real access breaker, so anyone can use
+  it once the power is back. On the console of a docked emergency shuttle it starts the 10 seconds of a real emag, and the
+  shuttle leaves early if the person stands still for them. The admin log then says that nothing happened at once.
+- Within a quarter of a second after a cut, further cuts by the same person can bolt or shock with the usual 60%, but
+  cannot explode or act like an emag. Nobody is that fast by hand. It stops a modified client from sending hundreds of cuts
+  at once, which would add up to one large explosion and an almost certain emag.
+- The line that explains the penalty says that cutting and pulsing can go wrong. It already comes when an Unfamiliar
+  person opens the panel, at most every 30 seconds.
+- The engine warning comes at every first press and not only every 30 seconds, because it explains why nothing opened. It
+  is kept for one engine at a time. Within its ten seconds the window can be closed and opened again without another.
+- A particle accelerator without power warns first and says on the second press that it has no power. Its wires panel has
+  no warning of its own.
+- **Open question:** the strength of the explosion (4 in total, at most 2 on a tile) is provisional. The design expected at
+  most 30 damage. Measured on a human: about 45 on the exact tile, because Goob's `explosion.vital_multiplier` (1.5) also
+  counts, 11 beside a machine, and none beside a closed airlock, which takes the 30 itself.
+
+### Solved: the explosion after spawning (2026-12-25)
+
+- In a few test runs something exploded shortly after the test crew spawned and killed them. The source was the plasma
+  internals tank that plasmamen start with: 1.5 litres at 1,667 kPa, over its limit of 1,520 kPa, so it burst after a few
+  seconds, in the real game too. It now holds the same plasma in 2.5 litres, like the double tanks of the other gases
+  (1,000 kPa). `GasTankPressureTest` checks every tank.
 
 ## Warnings clean-up and engine: owner's answers (2026-12-24)
 

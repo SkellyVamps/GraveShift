@@ -98,7 +98,7 @@
     releasePressure: 5.325
     air:
       # 60 minutes with Plasmaman lungs
-      volume: 1.5
+      volume: 2.5 # GraveShift - was 1.5: above the pressure limit, so it exploded soon after spawning
       moles:
         - 0           # oxygen
         - 0           # nitrogen
