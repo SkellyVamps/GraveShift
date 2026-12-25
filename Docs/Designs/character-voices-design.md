@@ -86,7 +86,7 @@ A disguise must replace the character voice, not add to it. Otherwise the charac
 | Species filters in `filters.yml` | Only for 3b/3c; retune |
 | `VoiceProfileSystem`, `VoiceModifierSystem`, `VoiceExternalMicSystem`, `VoiceModifierComponent` | Do not port. They are tied to that build's voice chat, and Goob's already covers it |
 
-- **Sample rate:** the other build works at 48 kHz, ours at 16 kHz. Run the shifter at 16 kHz with frame 512, hop 128 and envelope radius about 9 (same width in Hz). Do not copy its step up to 48 kHz, which triples the work. Noise and filters must stay below 8 kHz. Expect about 24 ms extra delay.
+- **Sample rate:** the other build works at 48 kHz, ours at 16 kHz. Run the shifter at 16 kHz with frame 512, hop 128. The outline that carries the voice size must be averaged over exactly one voice pitch, found anew for each piece (`BeatFinder`), not over a fixed radius of 9 as first written here: that is about 600 Hz, wider than real resonances, so size did almost nothing and pitch dragged the resonances along. Do not copy its step up to 48 kHz, which triples the work. Noise and filters must stay below 8 kHz. The extra delay is 36 ms with pitch or size (measured) and 4 ms without.
 - **Why not today's pitch effect:** it moves pitch and voice size together, which gives the chipmunk sound. The ported one moves them separately.
 - **Name clashes:** both builds have a `VoiceEffect` and a `VoiceDisguiseComponent` that mean different things.
 - **Licence:** that repository is MIT. Keep its notice with the ported files.
