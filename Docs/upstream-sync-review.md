@@ -1849,6 +1849,11 @@ the job's own speed and the skill, never both.
 - Bugs that were there before are listed in `Docs/older-bugs-found.md`.
 
 
+## Meson goggles tint (2026-12-25)
+
+- The green tint is Goob's and comes on with the scanner. Owner: "make it a player setting".
+- Built as a checkbox in the Accessibility tab, on by default; without it the goggles still scan (`graveshift.goggle_tint`).
+
 ## Merit-based jobs (2026-12-24)
 
 Not yet play-tested in a running game.

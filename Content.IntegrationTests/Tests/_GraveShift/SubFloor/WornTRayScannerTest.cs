@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #nullable enable
+using Content.Client._Funkystation.Clothing.Systems;
+using Content.Goobstation.Common._GraveShift.Goggles;
 using Content.Client.SubFloor;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Shared._Funkystation.Clothing.Components;
@@ -8,6 +10,7 @@ using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Content.Shared.Inventory;
 using Content.Shared.SubFloor;
+using Robust.Client.Graphics;
 using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests._GraveShift.SubFloor;
@@ -75,6 +78,48 @@ public sealed class WornTRayScannerTest : InteractionTest
         await PressAction(goggles);
         Assert.That(ItemToggleSys.IsActivated(goggles), Is.False, "The action did not switch the goggles off.");
         await AssertRevealed(cable, false, "Worn goggles that are switched off still show the cable.");
+    }
+
+    [Test]
+    [Description("Switched on goggles tint the view, unless the player turned the tint off. They scan either way.")]
+    public async Task TintIsAPlayerSetting()
+    {
+        var overlays = Client.ResolveDependency<IOverlayManager>();
+        await SetTile(Floor);
+        var cable = await Spawn(FloorCable);
+        var goggles = ToServer(await Spawn(Goggles));
+
+        await Server.WaitAssertion(() =>
+            Assert.That(Inventory.TryEquip(SPlayer, goggles, "eyes", silent: true, force: true), Is.True));
+        await RunTicks(60);
+        await AssertTint(false, "The view is tinted although the goggles are off.");
+
+        await PressAction(goggles);
+        await AssertTint(true, "Goggles that are on do not tint the view.");
+
+        try
+        {
+            await Client.WaitPost(() => Client.CfgMan.SetCVar(GoggleCVars.Tint, false));
+            await RunTicks(5);
+            await AssertTint(false, "The view is still tinted after the player turned that off.");
+            await AssertRevealed(cable, true, "Goggles without the tint do not show the cable.");
+
+            await PressAction(goggles);
+            await PressAction(goggles);
+            await AssertTint(false, "Switching the goggles off and on brought the tint back.");
+        }
+        finally
+        {
+            await Client.WaitPost(() => Client.CfgMan.SetCVar(GoggleCVars.Tint, true));
+        }
+
+        await RunTicks(5);
+        await AssertTint(true, "Turning the tint on again does nothing while the goggles are worn.");
+
+        async Task AssertTint(bool tinted, string when)
+        {
+            await Client.WaitAssertion(() => Assert.That(overlays.HasOverlay<GoggleShaderOverlay>(), Is.EqualTo(tinted), when));
+        }
     }
 
     [Test]

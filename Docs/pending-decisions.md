@@ -1,9 +1,21 @@
 # Pending decisions for the owner
 
-Last revised 2026-12-24. The questions about merits and
+Last revised 2026-12-25. The questions about merits and
 demerits no longer apply: that system was replaced. Its answered questions are recorded in
 `Docs/Designs/owner-decisions.md` and `Docs/upstream-sync-review.md`, and the earlier text of this file is in the git
 history.
+
+## For the morning of 2026-12-25
+
+The owner asked on 2026-12-25 at 12:20 AM Eastern to hold every decision until the morning and keep building. Work goes
+on with the plan's settled steps; add new questions here instead of asking.
+
+1. **Older bugs:** which ones to fix (`Docs/older-bugs-found.md`). Those that change what players see or how strong
+   something is need the owner's yes: the changeling's screech and its unused last sound, the cultist count on cosmic
+   glyphs, floor decals of Lavaland ruins, the outer clothing penalty popup, clown car animation.
+2. **Voice panel, second talk key:** it has no default key, as on the owner's other build. Keep that or choose a key.
+3. **Voice step 3 (disguiser):** starts only after the owner has tried the panel and says so.
+4. **Engine crash report:** whether to post the text below to the engine's project.
 
 ## Standing points
 
