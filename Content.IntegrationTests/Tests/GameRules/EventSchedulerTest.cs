@@ -4,7 +4,9 @@ using Content.IntegrationTests.Utility;
 using Content.Server.StationEvents;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.Mind;
 using Content.Shared.StationEvents.Components;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.GameRules;
@@ -21,6 +23,7 @@ public sealed partial class EventSchedulerTest : GameTest
 
     [SidedDependency(Side.Server)] private EventManagerSystem _eventMan = default!;
     [SidedDependency(Side.Server)] private GameTicker _gameTicker = default!;
+    [SidedDependency(Side.Server)] private SharedMindSystem _mind = default!; // GraveShift
 
     private static readonly string[] AntagGameRules = GameDataScrounger.EntitiesWithComponent("StationEvent");
 
@@ -60,6 +63,7 @@ public sealed partial class EventSchedulerTest : GameTest
             return;
         }
 
+        EnsureAntagTarget();
         AddRule(time);
 
         if (eventComp!.MaxOccurrences is not { } maxOccurrences)
@@ -74,6 +78,20 @@ public sealed partial class EventSchedulerTest : GameTest
         }
 
         Assert.That(!_eventMan.TryBuildLimitedEvents(ruleEv, out _, playerCount: players), $"Rule {ruleId} was added despite exceeding max occurrences {maxOccurrences}!");
+
+        // GraveShift - the player's species is random. Goob's silicon species (IPC) are never picked as antagonist
+        // targets, and a rule that finds nobody (the paradox clone) rightly ends itself at once.
+        void EnsureAntagTarget()
+        {
+            if (_mind.GetAliveHumans().Count > 0)
+                return;
+
+            var session = Pair.Player!;
+            Assert.That(_mind.TryGetMind(session, out var mindId, out _), "The test player has no mind!");
+            var human = SEntMan.SpawnAtPosition("MobHuman", SEntMan.GetComponent<TransformComponent>(session.AttachedEntity!.Value).Coordinates);
+            _mind.TransferTo(mindId, human);
+            Assert.That(_mind.GetAliveHumans(), Is.Not.Empty, "The replacement player is no antagonist target either!");
+        }
 
         void AddRule(TimeSpan curTime)
         {

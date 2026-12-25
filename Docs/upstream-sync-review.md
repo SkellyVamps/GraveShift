@@ -1825,3 +1825,11 @@ the job's own speed and the skill, never both.
 - Starting point, from the owner's release log without repeats: 2,432 warnings. Ours 10, Goob and other forks 1,436,
   official 841, engine 145.
 - YamlDotNet needs 18.1.2 or newer; the engine still pins 18.1.0, so our own projects set it themselves.
+  The server and the launcher load the engine's copy, so only an engine update removes that one for good.
+
+### Engine 299.3.1 (2026-12-24)
+
+- Whole test suite on the new engine: 7,024 passed, 1 failed, 4 skipped as before.
+- The failure was not the engine: `TestEventScheduler("ParadoxCloneSpawn")` gave its only player a random species, and
+  an IPC is never an antagonist target (Goob), so the event ended itself. The test now makes sure there is a target;
+  checked by forcing the IPC case.

@@ -21,7 +21,7 @@ with `CLAUDE.md` (standing rules) and the documents it points to.
 
 ## Done
 
-- Official master merged through `cb2b29f75c2` (engine v299.2.1), Goob's changes and voice chat kept.
+- Official master merged through `cb2b29f75c2` (then on engine v299.2.1; now v299.3.1), Goob's changes and voice chat kept.
 - The owner's map commits (tile variants, Hike bridge, vehicle saving, Goob jobs on Exo/Sushi/Tram2/Snowball) were
   reviewed; follow-up fixes are in `7b1640c874f` (see the last sections of the review document).
 - Debug-build crash fixes: forensic scanner / network configurator / node scanner UI, and delay resets on mapping maps.

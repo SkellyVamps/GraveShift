@@ -1,7 +1,7 @@
 # GraveShift: working notes for Claude Code
 
 GraveShift is a fork of Goob Station (Space Station 14) that has been brought up to official
-`space-wizards/space-station-14` master (engine RobustToolbox v299.2.1) while keeping Goob's changes and its voice chat.
+`space-wizards/space-station-14` master (engine RobustToolbox v299.3.1) while keeping Goob's changes and its voice chat.
 
 **Start here:** read `Docs/claude-handoff.md`. It lists what is done, what is in progress and what comes next.
 
