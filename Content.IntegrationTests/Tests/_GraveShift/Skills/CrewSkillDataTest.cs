@@ -133,7 +133,10 @@ public sealed class CrewSkillDataTest : GameTest
                 Assert.That(_loc.HasString(skill.Name), $"{skill.ID} has no name.");
                 Assert.That(_loc.HasString(skill.Description), $"{skill.ID} has no description.");
                 if (skill.Notice is { } notice)
+                {
                     Assert.That(_loc.HasString(notice), $"{skill.ID} has no notice text.");
+                    Assert.That(_loc.GetString(notice), Does.EndWith("A handbook or a trained colleague can teach you."), $"{skill.ID} does not name the remedy.");
+                }
 
                 if (!skill.Everyday)
                     continue;
@@ -225,6 +228,17 @@ public sealed class CrewSkillDataTest : GameTest
             Assert.That(CrewSkillMath.Factor(cut, CrewSkillLevel.Unfamiliar, true, 0.5f), Is.EqualTo(0.3f).Within(0.0001f));
             Assert.That(CrewSkillMath.Factor(cut, CrewSkillLevel.Unfamiliar, true, 5f), Is.EqualTo(1f));
         }
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
+    [Description("A trained colleague beside the worker helps with timed work on engine machines, by hand on chemicals and in the lab, and with nothing else.")]
+    public void ApprenticeWork()
+    {
+        var helped = SProtoMan.EnumeratePrototypes<CrewSkillEffectPrototype>().Where(effect => effect.Apprentices).ToList();
+        string[] agreed = ["SystemsTime", "HandMixTime", "LabTime"];
+        Assert.That(helped.Select(effect => effect.ID), Is.EquivalentTo(agreed));
+        Assert.That(helped.Select(effect => effect.Kind), Has.All.EqualTo(CrewSkillEffectKind.Time));
     }
 
     private void AssertNumbers(string id, params float[] numbers)

@@ -82,4 +82,11 @@ public sealed partial class CrewSkillEffectPrototype : IPrototype
     /// </summary>
     [DataField]
     public bool Scaled = true;
+
+    /// <summary>
+    /// Whether the penalty is lifted while someone trained in the skill is on a tile next to the worker. Only for
+    /// timed work.
+    /// </summary>
+    [DataField]
+    public bool Apprentices;
 }

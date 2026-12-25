@@ -73,6 +73,13 @@ public sealed partial class CrewSkillsComponent : Component
     public Dictionary<ProtoId<CrewSkillPrototype>, CrewSkillPenalty> Penalties = new();
 
     /// <summary>
+    /// Skills whose timed work has no penalty now, because someone trained is right beside the character. The penalty of
+    /// such a skill still <see cref="CrewSkillPenalty.Applies"/> to everything else. It does not say who helps.
+    /// </summary>
+    [ViewVariables, AutoNetworkedField]
+    public HashSet<ProtoId<CrewSkillPrototype>> Helped = new();
+
+    /// <summary>
     /// How many lessons the character can still take this round.
     /// </summary>
     [ViewVariables, AutoNetworkedField]

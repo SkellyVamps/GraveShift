@@ -227,4 +227,22 @@ public sealed class CrewSkillRulesTest : CrewSkillGameTest
             Assert.That(await JobOf(mind), Is.EqualTo(job));
         }
     }
+
+    [Test]
+    [Description("A job written to someone's card at the ID card console lends the job's skills as the ledger does, and writing the old job back takes them away.")]
+    public async Task ConsoleMovesLendSkills()
+    {
+        await OpenIssuing();
+        await JoinAs(ServerSession!, Captain);
+        var (_, mind) = await Join(Janitor);
+        var card = await Card(mind);
+
+        await WriteJob(card, Janitor, MedicalDoctor);
+        Assert.That(await JobOf(mind), Is.EqualTo(MedicalDoctor));
+        Assert.That(await Visible(mind, ScalpelWork), Is.EqualTo(CrewSkillLevel.Familiar));
+
+        await WriteJob(card, MedicalDoctor, Janitor);
+        Assert.That(await JobOf(mind), Is.EqualTo(Janitor));
+        Assert.That(await Visible(mind, ScalpelWork), Is.EqualTo(CrewSkillLevel.Unfamiliar));
+    }
 }

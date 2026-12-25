@@ -29,8 +29,9 @@ public sealed partial class CrewSkillsSystem
     }
 
     /// <summary>
-    /// Puts a mind back to the starting set of its job, with full lessons. A mind without a job set loses
-    /// everything an administrator gave it. A job move and hidden training are not undone.
+    /// Puts a mind back to the starting set of its job, with full lessons, no waiting time and open
+    /// to teachers again. A mind without a job set loses everything an administrator gave it. A job move and hidden
+    /// training are not undone.
     /// </summary>
     /// <returns>False for a mind without a record.</returns>
     public bool AdminReset(EntityUid mindId, string admin)
@@ -40,6 +41,8 @@ public sealed partial class CrewSkillsSystem
 
         record.Learned.Clear();
         record.LessonsUsed = 0;
+        record.NextLesson = TimeSpan.Zero;
+        record.RefusesLessons = false;
 
         if (record.Job is { } job && _entries.TryGetValue(job, out var entry))
             SetStartingLevels(record, entry);

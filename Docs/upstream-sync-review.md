@@ -1876,6 +1876,50 @@ the job's own speed and the skill, never both.
   most 30 damage. Measured on a human: about 45 on the exact tile, because Goob's `explosion.vital_multiplier` (1.5) also
   counts, 11 beside a machine, and none beside a closed airlock, which takes the 30 itself.
 
+### Step 8, lessons and handbooks: judgement calls (2026-12-25)
+
+- A bookshelf holds a handbook in one case out of five, any of the eleven with the same chance. The design gives no
+  number. **Open question:** is that the right chance?
+- The handbooks crate costs 1,000, like the other book crate of cargo (the guidebooks crate costs 1,300).
+- The handbooks of the four everyday skills exist, but nobody starts below Familiar in those, so they teach nothing unless
+  an administrator lowered a level. The Librarian's three handbooks are always different ones, of any skill.
+- Everything goes by the character's own visible level: a level borrowed from a job move is no step taken, and hidden
+  training neither lets anyone teach nor shows in a lesson.
+- A pupil has 30 seconds to answer. The question is always asked, and for a useless lesson it says why and cannot be
+  accepted, so the teacher cannot tell the cases apart by how fast the answer comes. For someone who refuses all lessons
+  the neutral line comes after 3 to 8 seconds.
+- "Teach..." is shown only for people who are connected, awake and not cuffed, because everyone can see that anyway.
+  Animals and other bodies that do not show a missing player when examined are never offered a lesson: the menu would
+  otherwise tell a changeling in animal form, or any other player, from the animals around it.
+- One offer at a time for each pupil; the minute between offers counts from the offer, whatever comes of it.
+- The teacher's player must be connected and in that body for the whole lesson, like the pupil's. A lesson ends at once
+  when the teacher's body is gone or turned into something else. Studying ends when another mind takes over the body.
+- Being hurt interrupts studying, not a taught lesson. Side by side means the same tile or one that touches it, corners
+  included. Skills, tools and body parts do not change the time of a lesson.
+- "Refuse all lessons" cannot be taken back by the player. `skills_reset` clears it, and the waiting time too.
+- The round-end line names everyone who shares the highest number. It is left out when nobody taught.
+- Job moves come from the crew ledger and the ID card console alike. The person gets no extra chat line about skills: the
+  message about the move is there already, and the Skills window shows the new levels. A move to a job without skills
+  (a cyborg's) lends nothing.
+- A borrowed level looks like any other Familiar in the window. A lesson counts from the own level, so the first lesson in
+  a borrowed skill leads to Familiar, which then stays after the job.
+
+### Step 9, apprentices: judgement calls (2026-12-25)
+
+- Which work a colleague helps with is a mark in `skill_effects.yml` (`apprentices: true`): work on engine and atmospherics
+  machines, mixing and grinding by hand, and lab work. There is no setting for it, because the design lists none.
+- The penalty is only lifted, never turned into a bonus. It counts when the work starts: a colleague who leaves halfway
+  does not make it longer, and one who arrives does not make it shorter.
+- "Right next to" is the same rule as for lessons: the same tile or one that touches it, corners included. A wall or
+  window between the two does not matter, because the design speaks of tiles only.
+- Anyone visibly trained helps, whether they belong to the crew or not. Their player must be connected and in that body: an
+  empty body or one whose player looks through a drone does not count.
+- Somebody inside a locker, a mech or another container does not help and is not helped. Someone in hiding would
+  otherwise be noticed. For the same reason nobody helps while disguised by a chameleon projector, while any cloak works
+  on them (also when it is hardly noticeable at that moment), or in the body of an animal.
+- The server looks once a second, as designed, so the first second beside a colleague can still have the penalty.
+- The Skills window then says that someone right next to you is trained, without a name. There is no popup.
+
 ### Solved: the explosion after spawning (2026-12-25)
 
 - In a few test runs something exploded shortly after the test crew spawned and killed them. The source was the plasma

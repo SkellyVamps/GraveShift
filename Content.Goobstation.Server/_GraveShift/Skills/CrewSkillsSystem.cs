@@ -82,6 +82,7 @@ public sealed partial class CrewSkillsSystem : SharedCrewSkillsSystem
 
         InitializeCrew();
         InitializeMishaps();
+        InitializeLessons();
         LoadPrototypes();
 
         Subs.CVar(_cfg, CrewSkillCVars.Enabled, value => Set(ref _enabled, value), true);
@@ -116,6 +117,8 @@ public sealed partial class CrewSkillsSystem : SharedCrewSkillsSystem
         _effects = ProtoMan.EnumeratePrototypes<CrewSkillEffectPrototype>().ToList();
         _entries.Clear();
         _ignoredAntagRoles.Clear();
+        _apprenticeSkills.Clear();
+        _apprenticeSkills.UnionWith(_effects.Where(effect => effect.Apprentices).Select(effect => effect.Skill));
         _penalised.Clear();
         _penalised.UnionWith(_effects
             .Where(effect => !MathHelper.CloseTo(CrewSkillMath.Listed(effect, CrewSkillLevel.Unfamiliar), CrewSkillMath.Today(effect)))
@@ -423,6 +426,7 @@ public sealed partial class CrewSkillsSystem : SharedCrewSkillsSystem
         var levels = new Dictionary<ProtoId<CrewSkillPrototype>, CrewSkillLevel>();
         var penalties = new Dictionary<ProtoId<CrewSkillPrototype>, CrewSkillPenalty>();
         var factors = new Dictionary<ProtoId<CrewSkillEffectPrototype>, float>();
+        var helped = new HashSet<ProtoId<CrewSkillPrototype>>();
 
         foreach (var skill in _skills)
         {
@@ -434,6 +438,11 @@ public sealed partial class CrewSkillsSystem : SharedCrewSkillsSystem
 
             if (level == CrewSkillLevel.Unfamiliar && _penalised.Contains(skill.ID))
                 penalties[skill.ID] = PenaltyOf(skill.ID);
+
+            if (penalties.GetValueOrDefault(skill.ID) == CrewSkillPenalty.Applies
+                && _apprenticeSkills.Contains(skill.ID)
+                && record.Helped.Contains(skill.ID))
+                helped.Add(skill.ID);
         }
 
         foreach (var effect in _effects)
@@ -444,7 +453,8 @@ public sealed partial class CrewSkillsSystem : SharedCrewSkillsSystem
             if (hidden)
                 level = CrewSkillMath.Best(level, _antagonistLevel);
 
-            var penalty = penalties.GetValueOrDefault(effect.Skill) == CrewSkillPenalty.Applies;
+            var penalty = penalties.GetValueOrDefault(effect.Skill) == CrewSkillPenalty.Applies
+                          && !(effect.Apprentices && helped.Contains(effect.Skill));
             var factor = CrewSkillMath.Factor(effect, level, penalty, _strength);
             if (!MathHelper.CloseTo(factor, CrewSkillMath.Today(effect)))
                 factors[effect.ID] = factor;
@@ -459,12 +469,14 @@ public sealed partial class CrewSkillsSystem : SharedCrewSkillsSystem
             && comp.HiddenTraining == hidden
             && Same(comp.Levels, levels)
             && Same(comp.Penalties, penalties)
-            && Same(comp.Factors, factors))
+            && Same(comp.Factors, factors)
+            && comp.Helped.SetEquals(helped))
             return;
 
         comp.Levels = levels;
         comp.Penalties = penalties;
         comp.Factors = factors;
+        comp.Helped = helped;
         comp.LessonsLeft = left;
         comp.HiddenTraining = hidden;
         Dirty(body, comp);

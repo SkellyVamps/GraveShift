@@ -22,6 +22,11 @@ public sealed partial class CrewSkillsControl : BoxContainer
     private readonly CrewSkillsSystem _system;
     private readonly EntityUid _entity;
 
+    /// <summary>
+    /// How wide a line gets before it breaks: what fits into the character window beside its scroll bar.
+    /// </summary>
+    private const float LineWidth = 355;
+
     private readonly BoxContainer _rows = new() { Orientation = LayoutOrientation.Vertical };
     private readonly BoxContainer _summary = new() { Orientation = LayoutOrientation.Vertical };
 
@@ -86,7 +91,8 @@ public sealed partial class CrewSkillsControl : BoxContainer
         if (skills == null)
             return;
 
-        // The lessons left belong here once there are lessons to take.
+        Line(_summary, _loc.GetString("crew-skills-window-lessons", ("count", skills.LessonsLeft)));
+
         if (skills.HiddenTraining)
             Line(_summary, _loc.GetString("crew-skills-window-hidden"), StandingUi.Ledger);
 
@@ -148,6 +154,8 @@ public sealed partial class CrewSkillsControl : BoxContainer
         var penalty = skills.Penalties.GetValueOrDefault(skill.ID);
         if (penalty is CrewSkillPenalty.QuietRound or CrewSkillPenalty.NoSpecialist or CrewSkillPenalty.SwitchedOff)
             Detail(_loc.GetString($"crew-skills-window-penalty-{penalty}"));
+        else if (skills.Helped.Contains(skill.ID))
+            Detail(_loc.GetString("crew-skills-window-helped"));
         else if (changes == 0)
             Detail(_loc.GetString("crew-skills-window-normal"));
 
@@ -164,8 +172,9 @@ public sealed partial class CrewSkillsControl : BoxContainer
     {
         Lines.Add(text);
 
-        // A rich text label, because it breaks long lines. The text is not read as markup.
-        var label = new RichTextLabel { Margin = margin, HorizontalExpand = true };
+        // A rich text label, because it breaks long lines. It needs a width for that, because the character window
+        // scrolls sideways as well. The text is not read as markup.
+        var label = new RichTextLabel { Margin = margin, MaxWidth = LineWidth - margin.Left, HorizontalAlignment = HAlignment.Left };
         label.SetMessage(FormattedMessage.FromUnformatted(text), defaultColor: color ?? Color.White);
         box.AddChild(label);
     }

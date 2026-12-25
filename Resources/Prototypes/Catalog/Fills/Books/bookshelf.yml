@@ -29,6 +29,10 @@
       rolls: !type:RangeNumberSelector
         range: 0, 3
       tableId: RandomHandwrittenBookTable
+    # GraveShift - handbooks of the crew skills
+    - !type:NestedSelector
+      prob: 0.2
+      tableId: CrewSkillHandbookTable
 
 - type: entityTable
   id: RandomHandwrittenBookTable

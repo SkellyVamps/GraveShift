@@ -33,6 +33,8 @@ on with the plan's settled steps; add new questions here instead of asking.
    beside a machine about 11, and beside a closed airlock none, because the door takes it. So at a closed airlock, where
    most hacking happens, the 10% explosion does not hurt the hacker. Keep it, or make it stronger
    (`graveshift.skills.mishap_blast` and `graveshift.skills.mishap_blast_max`)?
+9. **Skill handbooks, supply:** one filled bookshelf in five holds a handbook, and the cargo crate with all eleven costs
+   1,000. Both numbers are placeholders and decide how easily people learn. Keep them?
 
 ## Standing points
 

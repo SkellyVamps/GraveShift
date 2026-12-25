@@ -23,7 +23,7 @@ Nobody starts below Familiar in these.
 - Green Thumb: growing and harvesting plants. The good levels sometimes give one extra item in a harvest.
 
 ## Specialist skills
-You are Unfamiliar in these unless your job covers them.
+You are Unfamiliar in these unless your job covers them or you learned them.
 - Marksmanship: guns, mech guns included. Unfamiliar hands spread their shots wider. The good levels do not make you shoot better than normal. Mining tools, grappling guns, syringe guns, toys and bows do not use it.
 - Helm: how strongly a shuttle pushes, turns and brakes for you, and how fast a mech walks
 - Wirecraft: wire panels and wires. See "Hacking mishaps" below.
@@ -44,11 +44,30 @@ While you are Unfamiliar with Wirecraft and the penalty applies:
 - treating yourself
 - injecting someone who is standing. A patient has to lie down, be critical or be on a medical bed.
 
+## Learning
+You can take three lessons in a round; Passengers and Service Workers can take four. Each lesson raises one skill by one
+level. After a lesson, wait three minutes before the next. A lesson that is interrupted or refused does not count.
+
+From a handbook:
+- There is one for every skill. Look on bookshelves, ask the Librarian or have cargo order the handbooks crate.
+- Right-click it and choose Study. It takes two minutes. Stand still: moving or being hurt interrupts you.
+- It brings you from Unfamiliar to Familiar and no further. The book is not used up.
+
+From a teacher:
+- Whoever is Skilled or Expert in a skill can teach it. Right-click the pupil, open "Teach..." and choose the subject.
+- The pupil is asked and may refuse, also for the whole round.
+- Becoming Familiar takes 45 seconds, becoming Skilled two minutes. Stay on tiles next to each other.
+- Nobody can be taught to Expert.
+- The Librarian can teach the basics of any skill while holding its handbook.
+
+If nothing comes of an offer, the teacher only reads that the lesson did not take place. The reason is shown to the pupil
+alone.
+
 ## Where to see yours
 Open your character window and look for Skills. It first lists the skills that differ from Familiar; "Show all" opens
 the rest. Below each skill it says what your level changes at this moment.
 
-Crew skills are being added step by step. There are no lessons to take yet.
+The window also says how many lessons you have left.
 
 Other players cannot see your skills. Administrators can.
 
@@ -59,9 +78,25 @@ Being Unfamiliar costs you nothing:
 
 The window tells you when a penalty is off and why. Bonuses always stay.
 
+## Working beside a colleague
+While someone Skilled or Expert in a skill is right next to you, your timed work goes at normal speed even if you are
+Unfamiliar. This counts for:
+- Station Systems: work on engine and atmospherics machines
+- Compounding: mixing and grinding by hand
+- Lab Work: anomaly scans and artifact work
+
+It does not count for guns, flying, wires and their panels, the warning at engine controls or the chemicals wasted on
+pills and bottles.
+
+Your colleague has to be conscious and on a tile next to yours, corners included. Give it a second after you step
+together. The window then says that someone next to you is trained, but not who.
+
 ## Changing jobs
 If you are moved to another job during the round, you keep your own skills and are at least Familiar in the skills of
-the new job for as long as you hold it.
+the new job for as long as you hold it. The next move replaces them, and moving back to your first job takes them away.
+
+What you learn in lessons is yours and stays. A lesson counts from your own level: in a skill you have only from the new
+job, it first makes you Familiar for good.
 
 ## Who has no skills
 Cyborgs and the station AI are not affected. Visitors are Familiar in everything.

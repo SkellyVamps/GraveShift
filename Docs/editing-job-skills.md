@@ -48,7 +48,7 @@ A skill you do not list is **Unfamiliar** if it is a specialist skill and **Fami
 | `base: Familiar` | Every skill you do not list is at least Familiar |
 | `crew: true` | People with this job count as station crew. Only they count for "15 or fewer living crew" and for "somebody aboard is trained in this" |
 | `extraLessons: 1` | Lessons on top of the usual number |
-| `teachesFromBooks: true` | Can teach any subject from its handbook (used once lessons are in the game) |
+| `teachesFromBooks: true` | Can teach the basics of any subject while holding its handbook |
 | `unaffected: true` | No skills at all: the job plays like the normal game. For cyborgs and the station AI |
 
 Leave a line out if you do not need it.
@@ -70,6 +70,14 @@ The numbers are in `Resources/Prototypes/_GraveShift/Skills/skill_effects.yml`, 
 `skilled: 0.85` in an effect of the kind `Time` means 15% shorter. Leave the `inUse:` lines to whoever writes the code: they
 say whether the game reads the effect yet.
 
+`apprentices: true` in an effect means that its penalty is lifted while someone trained in the skill is on a tile right next to
+the worker. The agreed list is work on engine machines, mixing and grinding by hand, and lab work; a test checks it.
+
+The handbooks are in `Resources/Prototypes/_GraveShift/Skills/handbooks.yml` and their pages in
+`Resources/Locale/en-US/_GraveShift/skills/handbooks.ftl`. The cargo crate and its price are in `handbook_supply.yml`. How
+often a bookshelf holds a handbook is the `prob:` line marked `GraveShift` in
+`Resources/Prototypes/Catalog/Fills/Books/bookshelf.yml`: `0.2` means one shelf in five.
+
 A gun that should shoot the same for everyone, such as a tool or a toy, gets the line `- type: CrewSkillToolGun` among its
 components, in its own file. Everything based on it follows. A real gun that is based on such a gun gets the same line with
 `exempt: false` under it, as `RevolverCapGunFake` has.
@@ -86,7 +94,7 @@ change after a restart, put it in the server's configuration file.
 | `graveshift.skills.penalties` | `true` | Off gives bonuses only |
 | `graveshift.skills.small_crew` | `15` | No penalties at or below this many living crew. `0` turns the rule off |
 | `graveshift.skills.need_specialist` | `true` | No penalty in a skill while nobody alive on the crew is trained in it |
-| `graveshift.skills.lessons` | `3` | Lessons for each character in a round (used once lessons are in the game) |
+| `graveshift.skills.lessons` | `3` | Lessons for each character in a round, before the extra ones of a job |
 | `graveshift.skills.mishap_blast` | `4` | Strength of the explosion of a hacking mishap, `0` for none |
 | `graveshift.skills.mishap_blast_max` | `2` | The most of it that can hit one tile, `0` for no explosion |
 
@@ -125,5 +133,5 @@ For administrators, in the console:
 
 - `skills_show <player>`: every level, the lessons left, hidden training and how each level came about
 - `skills_set <player> <skill> <level>`: for example `skills_set SomeName Helm Skilled`
-- `skills_reset <player>`: back to the starting skills of the job, with full lessons
+- `skills_reset <player>`: back to the starting skills of the job, with full lessons and no waiting time
 - `skills_lessons <player> <number>`: how many lessons are left

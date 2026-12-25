@@ -84,8 +84,9 @@ Postgres 17 database). It has not been tried in a running game.
 disguiser) and job-based skills after it. That file holds the locked voice plan and overrides the order below.
 **2026-12-24:** the owner had job skills started while voice step 2 waits for their play-test of steps 1 and 1b.
 Design and binding answers: `Docs/Designs/job-skills-design.md`.
-Steps 1 to 7 (levels, timed work, surgery, guns, flying and mechs, machines, hacking and engine controls) are built; step 8
-(learning and job moves) is next.
+All nine steps are built (levels, timed work, surgery, guns, flying and mechs, machines, hacking and engine controls,
+handbooks and teachers, job moves, apprentices). Still to do: a round with real players; the open numbers are in
+`Docs/pending-decisions.md`.
 The warnings clean-up is done except for the last 39 in our own projects (see "Warnings clean-up" in
 `Docs/upstream-sync-review.md`); after those, warnings become errors for our own code.
 

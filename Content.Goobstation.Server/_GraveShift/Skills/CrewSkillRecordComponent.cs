@@ -45,6 +45,12 @@ public sealed partial class CrewSkillRecordComponent : Component
     public HashSet<ProtoId<CrewSkillPrototype>> Borrowed = new();
 
     /// <summary>
+    /// Skills in which a trained colleague stood right beside the character at the last look.
+    /// </summary>
+    [ViewVariables]
+    public HashSet<ProtoId<CrewSkillPrototype>> Helped = new();
+
+    /// <summary>
     /// The character went through the antagonist selection. It has the hidden training as long as it also
     /// holds an antagonist role.
     /// </summary>
@@ -56,6 +62,24 @@ public sealed partial class CrewSkillRecordComponent : Component
     /// </summary>
     [ViewVariables]
     public int LessonsUsed;
+
+    /// <summary>
+    /// From when on the character can take a lesson again.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan NextLesson;
+
+    /// <summary>
+    /// The player wants no more offers from teachers this round. Handbooks still work.
+    /// </summary>
+    [ViewVariables]
+    public bool RefusesLessons;
+
+    /// <summary>
+    /// Lessons this character gave to others.
+    /// </summary>
+    [ViewVariables]
+    public int LessonsTaught;
 
     /// <summary>
     /// How each level came about, for the admins, with the round time.

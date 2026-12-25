@@ -287,7 +287,8 @@ public sealed class CrewSkillRecordTest : CrewSkillGameTest
 
             Assert.That(control.Shown.Select(skill => skill.Id),
                 Is.EqualTo(new[] { Marksmanship, Helm, Wirecraft, StationSystems, Compounding, LabWork }));
-            Assert.That(control.Lines, Has.None.Contains("esson"), "The window counts lessons, and there are none to take yet.");
+            Assert.That(control.Lines[0],
+                Is.EqualTo(Client.ResolveDependency<ILocalizationManager>().GetString("crew-skills-window-lessons", ("count", 3))));
         });
 
         await Server.WaitPost(() => Skills.AdminSetLevel(mind, Helm, CrewSkillLevel.Familiar, "Test"));

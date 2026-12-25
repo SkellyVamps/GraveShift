@@ -16,6 +16,8 @@
   special: # Goobstation start - Librarian should speak most languages.
   - !type:AddImplantSpecial
     implants: [ LibrarianTranslatorImplant ] # Goobstation end
+  - !type:AddHandbooksSpecial # GraveShift - three random skill handbooks in the bag
+    table: CrewSkillHandbookTable
 
 - type: startingGear
   id: LibrarianGear

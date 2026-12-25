@@ -24,7 +24,8 @@ public abstract partial class SharedCrewSkillsSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether the penalty of being Unfamiliar in a skill applies to someone now.
+    /// Whether the penalty of being Unfamiliar in a skill applies to someone now. A trained colleague beside them can
+    /// still lift it from some of the work, so ask <see cref="GetFactor"/> what a piece of work costs.
     /// </summary>
     public bool HasPenalty(EntityUid? user, ProtoId<CrewSkillPrototype> skill)
     {

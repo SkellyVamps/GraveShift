@@ -67,11 +67,15 @@ public sealed partial class CrewSkillsSystem
         _noSpecialist.Clear();
         _noSpecialistPending.Clear();
         _nextCrewCheck = TimeSpan.Zero;
+        ClearLessons();
     }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        UpdateLessons();
+        UpdateApprentices();
 
         if (_ticker.RunLevel != GameRunLevel.InRound || _timing.CurTime < _nextCrewCheck)
             return;

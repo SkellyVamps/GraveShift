@@ -4,11 +4,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Content.Goobstation.Server._GraveShift.Merits;
 using Content.Goobstation.Server._GraveShift.Skills;
 using Content.Goobstation.Shared._GraveShift.Skills;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Tests._GraveShift.Merits;
+using Content.Server.Antag;
 using Content.Server.Station.Systems;
+using Content.Shared.GameTicking.Rules.Components;
 using Content.Shared.Mind;
 using Content.Shared.Players;
 using Content.Shared.Roles.Jobs;
@@ -37,6 +40,7 @@ public abstract class CrewSkillGameTest : MeritGameTest
     protected const string Janitor = "Janitor";
 
     [SidedDependency(Side.Server)] protected CrewSkillsSystem Skills = default!;
+    [SidedDependency(Side.Server)] protected ServerAntagSelectionSystem Antag = default!;
 
     /// <summary>
     /// Adds a connected player who joins the running round in a job, through the game's own spawning.
@@ -68,6 +72,40 @@ public abstract class CrewSkillGameTest : MeritGameTest
             Assert.That(held?.Id, Is.EqualTo(job), "The player did not join in the job.");
         });
         return mind;
+    }
+
+    /// <summary>
+    /// A player in a job, in a human body beside the test client. The species of a test player is random, and some
+    /// are hurt by the air.
+    /// </summary>
+    protected async Task<(EntityUid Mind, EntityUid Body)> Person(string job, bool traitor = false)
+    {
+        var (session, mind) = await Join(job);
+        if (traitor)
+        {
+            await Server.WaitPost(() => Antag.ForceMakeAntag<TraitorRuleComponent>(session, "Traitor"));
+            await RunTicksSync(5);
+        }
+
+        var body = EntityUid.Invalid;
+        await Server.WaitAssertion(() =>
+        {
+            body = SpawnBody(Human);
+            Minds.TransferTo(mind, body);
+            Assert.That(session.AttachedEntity, Is.EqualTo(body));
+            Assert.That(SEntMan.HasComponent<CrewSkillsComponent>(body), Is.True);
+        });
+        await RunTicksSync(2);
+        return (mind, body);
+    }
+
+    /// <summary>
+    /// Moves a mind to another job as the crew ledger does.
+    /// </summary>
+    protected void MoveJob(EntityUid mind, string from, string to)
+    {
+        var moved = new MeritJobMovedEvent(mind, from, to);
+        SEntMan.EventBus.RaiseEvent(EventSource.Local, ref moved);
     }
 
     /// <summary>
