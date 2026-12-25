@@ -82,6 +82,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                             <Label Name="ModeValue" Access="Public" Text="-" StyleClasses="HullFactValue" HorizontalExpand="True" ClipText="True" />
                                         </BoxContainer>
                                     </PanelContainer>
+                                    <!-- GraveShift: light or medium roleplay, hidden until the server has said which -->
+                                    <PanelContainer Name="RoleplayPanel" Access="Public" StyleClasses="HullFact" HorizontalExpand="True" MouseFilter="Stop" Visible="False">
+                                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                                            <Label Text="{Loc 'roleplay-level-lobby-fact'}" StyleClasses="HullFactKey" />
+                                            <Label Name="RoleplayValue" Access="Public" StyleClasses="HullFactValue" HorizontalExpand="True" ClipText="True" />
+                                        </BoxContainer>
+                                    </PanelContainer>
                                     <PanelContainer StyleClasses="HullFact" HorizontalExpand="True">
                                         <BoxContainer Orientation="Horizontal" SeparationOverride="6">
                                             <Label Text="{Loc 'ui-lobby-fact-round'}" StyleClasses="HullFactKey" />

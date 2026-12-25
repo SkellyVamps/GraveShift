@@ -17,6 +17,7 @@ public sealed partial class ShowRulesCommand : LocalizedCommands
     [Dependency] private IConfigurationManager _configuration = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private RulesManager _rules = default!; // GraveShift
 
     public override string Command => "showrules";
 
@@ -44,7 +45,7 @@ public sealed partial class ShowRulesCommand : LocalizedCommands
 
         var coreRules = _configuration.GetCVar(CCVars.RulesFile);
         var message = new SendRulesInformationMessage
-            { PopupTime = seconds, CoreRules = coreRules, ShouldShowRules = true };
+            { PopupTime = seconds, CoreRules = coreRules, ShouldShowRules = true, RoleplayLevel = _rules.RoleplayLevel }; // GraveShift - RoleplayLevel
         _net.ServerSendMessage(message, player.Channel);
     }
 

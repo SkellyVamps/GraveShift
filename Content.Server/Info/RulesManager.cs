@@ -42,6 +42,7 @@ public sealed partial class RulesManager
             PopupTime = _cfg.GetCVar(CCVars.RulesWaitTime),
             CoreRules = _cfg.GetCVar(CCVars.RulesFile),
             ShouldShowRules = !isLocalhost && !hasCooldown,
+            RoleplayLevel = RoleplayLevel, // GraveShift
         };
         _netManager.ServerSendMessage(showRulesMessage, e.Channel);
     }

@@ -2,6 +2,7 @@
 
 using Content.Client.Gameplay;
 using Content.Client.Info;
+using Content.Goobstation.Common._GraveShift.Roleplay; // GraveShift
 using Content.Shared.Guidebook;
 using Content.Shared.Info;
 using Robust.Client.Console;
@@ -25,6 +26,13 @@ public sealed partial class InfoUIController : UIController, IOnStateExited<Game
 
     public ProtoId<GuideEntryPrototype> RulesEntryId = DefaultRuleset;
 
+    /// <summary>
+    /// GraveShift - the roleplay level that applies now, or null before the server has sent it.
+    /// </summary>
+    public RoleplayLevelInfo? RoleplayLevel { get; private set; }
+
+    public event Action? RoleplayLevelChanged; // GraveShift
+
     protected override string SawmillName => "rules";
 
     public override void Initialize()
@@ -46,6 +54,10 @@ public sealed partial class InfoUIController : UIController, IOnStateExited<Game
     private void OnRulesInformationMessage(SendRulesInformationMessage message)
     {
         RulesEntryId = message.CoreRules;
+
+        // GraveShift
+        RoleplayLevel = message.RoleplayLevel;
+        RoleplayLevelChanged?.Invoke();
 
         if (message.ShouldShowRules)
             ShowRules(message.PopupTime);

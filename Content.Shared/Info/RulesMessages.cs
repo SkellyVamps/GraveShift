@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.Roleplay; // GraveShift
 using Lidgren.Network;
 using Robust.Shared.Network;
 using Robust.Shared.Serialization;
@@ -16,12 +17,14 @@ public sealed class SendRulesInformationMessage : NetMessage
     public float PopupTime { get; set; }
     public string CoreRules { get; set; } = string.Empty;
     public bool ShouldShowRules { get; set; }
+    public RoleplayLevelInfo RoleplayLevel { get; set; } // GraveShift
 
     public override void ReadFromBuffer(NetIncomingMessage buffer, IRobustSerializer serializer)
     {
         PopupTime = buffer.ReadFloat();
         CoreRules = buffer.ReadString();
         ShouldShowRules = buffer.ReadBoolean();
+        RoleplayLevel = new RoleplayLevelInfo((RoleplayLevel) buffer.ReadByte(), (RoleplayDays) buffer.ReadByte()); // GraveShift
     }
 
     public override void WriteToBuffer(NetOutgoingMessage buffer, IRobustSerializer serializer)
@@ -29,6 +32,8 @@ public sealed class SendRulesInformationMessage : NetMessage
         buffer.Write(PopupTime);
         buffer.Write(CoreRules);
         buffer.Write(ShouldShowRules);
+        buffer.Write((byte) RoleplayLevel.Level); // GraveShift
+        buffer.Write((byte) RoleplayLevel.MediumDays); // GraveShift
     }
 }
 

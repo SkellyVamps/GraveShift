@@ -57,6 +57,18 @@ admins_count_in_playercount = false
 # Change this to have the changelog and rules "last seen" date stored separately from other servers.
 id = "GraveShift"
 
+[graveshift.roleplay]
+# Roleplay level of the server. The lobby and the top of the rules show it to players.
+# "light" or "medium" for always the same level, "schedule" for medium on the days below and light on the others.
+# The level is set when the lobby of a new round opens, so rules never change during a round and changes here count from the next one.
+# If that lobby opened on an empty server, the day on which its first player comes in counts.
+level = "schedule"
+# The medium roleplay days while on schedule. Full English names, separated by commas.
+medium_days = "Saturday,Sunday"
+# The time zone in which those days begin and end. The same names work on Windows and Linux, for example "Europe/London".
+# UTC is used, with an error in the log, if the name is not known.
+time_zone = "America/New_York"
+
 [events]
 # Controls if the game should run station events. (Meteors, Sleeper Syndicates, etc.)
 enabled = true
@@ -93,6 +105,7 @@ motd = ""
 advertise = false
 # Comma-separated list of tags, useful for categorizing your server. For a list of standard tags, see the link below.
 # https://docs.spacestation14.com/en/robust-toolbox/server-http-api.html?highlight=http#standard-tags
+# The roleplay tag (rp:low or rp:med) is added by itself and follows the roleplay level of the round, so leave it out here.
 tags = ""
 # Comma-separated list of URLs of hub servers to advertise to.
 hub_urls = "https://hub.spacestation14.com/"

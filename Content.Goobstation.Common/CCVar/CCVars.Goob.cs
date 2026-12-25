@@ -95,9 +95,10 @@ public sealed partial class GoobCVars
 
     /// <summary>
     /// Whether the no EORG popup is enabled.
+    /// GraveShift: on, but it stays away in light roleplay rounds.
     /// </summary>
     public static readonly CVarDef<bool> RoundEndNoEorgPopup =
-        CVarDef.Create("game.round_end_eorg_popup_enabled", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("game.round_end_eorg_popup_enabled", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
     /// How long until the next EORG popup can be shown after previous one.

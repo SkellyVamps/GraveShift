@@ -1,6 +1,9 @@
 <Document>
   # Roleplay Rule 15 - End of Round Griefing (MRP Only)
 
+  <!-- GraveShift - whether the rule applies now -->
+  <RoleplayLevelNotice About="MediumRule"/>
+
   Non-antagonists are not allowed to engage in End of Round Griefing both on the Evac Shuttle and when they arrive at Centcomm.
 
   Preparing items for End of Round Griefing such as gas canisters of flammable liquid or explosives as a non-antagonist is also against the rules.
