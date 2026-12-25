@@ -337,6 +337,9 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             else
             {
                 mic.BroadcastChannel = channel.Value;
+                // GraveShift - the frequency goes with the channel, or nobody on the new channel hears it
+                if (ProtoMan.TryIndex(channel.Value, out var channelProto))
+                    mic.Frequency = channelProto.Frequency.FrequencyId;
                 Dirty(ent, mic);
             }
         }
@@ -351,6 +354,9 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             else
             {
                 speaker.Channels = [channel.Value];
+                // GraveShift - a speaker that is already on has to move to the new channel too
+                if (speaker.Enabled)
+                    EnsureComp<ActiveRadioComponent>(ent).Channels = [channel.Value];
                 Dirty(ent, speaker);
             }
         }

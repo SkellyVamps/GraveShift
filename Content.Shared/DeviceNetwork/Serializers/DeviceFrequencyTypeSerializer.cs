@@ -1,4 +1,3 @@
-using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.Manager;
@@ -26,7 +25,7 @@ public sealed partial class DeviceFrequencyTypeSerializer : ITypeReader<DeviceFr
 
         // A double value with a decimal, serialized as being without it and cast back to ushort
         if (double.TryParse(node.Value, out var dec))
-            return new DeviceFrequency((ushort) FixedPoint2.New(dec).Value);
+            return new DeviceFrequency((ushort) Math.Round(dec * 10)); // GraveShift - 145.9 is 1459; it was hundredths, which matched no radio or jammer
 
         if (_protoMan.TryIndex<DeviceFrequencyPrototype>(node.Value, out var proto))
             return new DeviceFrequency(proto.Frequency);

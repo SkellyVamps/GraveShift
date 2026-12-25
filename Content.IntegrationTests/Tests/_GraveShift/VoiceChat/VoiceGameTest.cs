@@ -14,13 +14,18 @@ using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
 using Content.Shared.Atmos;
+using Content.Shared.Atmos.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
+using Robust.Client.Input;
+using Robust.Client.UserInterface;
 using Robust.Server.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Input;
 using Robust.Shared.Map;
+using Robust.Shared.Maths;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using ClientVoiceManager = Content.Goobstation.Client.VoiceChat.VoiceChatManager;
@@ -39,12 +44,19 @@ public abstract class VoiceGameTest : GameTest
     protected const string Headset = "ClothingHeadsetEngineering";
     protected const string Channel = "Engineering";
 
+    /// <summary>
+    /// The tile of the corridor that <see cref="BuildAcross"/> closes.
+    /// </summary>
+    protected const int Obstacle = 3;
+
     [SidedDependency(Side.Server)] protected ServerVoiceSystem Voice = default!;
     [SidedDependency(Side.Server)] protected IPlayerManager Players = default!;
     [SidedDependency(Side.Server)] protected SharedTransformSystem Transforms = default!;
     [SidedDependency(Side.Client)] protected ClientVoiceManager ClientVoice = default!;
     [SidedDependency(Side.Server)] private AtmosphereSystem _atmosphere = default!;
     [SidedDependency(Side.Server)] private InventorySystem _inventory = default!;
+    [SidedDependency(Side.Server)] private SharedMapSystem _maps = default!;
+    [SidedDependency(Side.Client)] private IInputManager _input = default!;
 
     private readonly List<MsgVoiceFrame> _frames = new();
     private Action<MsgVoiceFrame>? _onFrame;
@@ -248,6 +260,91 @@ public abstract class VoiceGameTest : GameTest
             var radio = SEntMan.GetComponent<VoiceRadioComponent>(speaker);
             Assert.That(radio.Channels, Does.Contain((ProtoId<RadioChannelPrototype>) Channel));
             radio.Active = Channel;
+        });
+        await RunTicksSync(5);
+    }
+
+    /// <summary>
+    /// Floor from tile -1 to 14, three wide. It has no atmosphere of its own, so the air on it is the map's.
+    /// </summary>
+    protected async Task BuildCorridor()
+    {
+        var grid = Pair.TestMap!.Grid;
+        var tile = Pair.TestMap.Tile.Tile;
+        await Server.WaitPost(() =>
+        {
+            for (var x = -1; x <= 14; x++)
+            {
+                for (var y = -1; y <= 1; y++)
+                {
+                    _maps.SetTile(grid.Owner, grid.Comp, new Vector2i(x, y), tile);
+                }
+            }
+        });
+        await RunTicksSync(5);
+
+        // A grid of this size is given an atmosphere, which would start out without any air.
+        await Server.WaitPost(() => SEntMan.RemoveComponent<GridAtmosphereComponent>(grid.Owner));
+        await RunTicksSync(5);
+    }
+
+    protected async Task<EntityUid> Place(string prototype, int x, int y, bool anchored = true)
+    {
+        var uid = EntityUid.Invalid;
+        await Server.WaitAssertion(() =>
+        {
+            var coordinates = new EntityCoordinates(Pair.TestMap!.Grid.Owner, new Vector2(x + 0.5f, y + 0.5f));
+            uid = SEntMan.SpawnAttachedTo(prototype, coordinates);
+            if (anchored)
+                Assert.That(SEntMan.GetComponent<TransformComponent>(uid).Anchored, Is.True, prototype);
+        });
+        await RunTicksSync(5);
+        return uid;
+    }
+
+    /// <summary>
+    /// Closes the corridor with walls at the sides and the given structure in the middle, which is returned.
+    /// </summary>
+    protected async Task<EntityUid> BuildAcross(string middle)
+    {
+        await Place("WallSolid", Obstacle, -1);
+        await Place("WallSolid", Obstacle, 1);
+        return await Place(middle, Obstacle, 0);
+    }
+
+    /// <summary>
+    /// Clicks a control, in the middle or at another part of its height.
+    /// </summary>
+    protected async Task Press(Control control, float height = 0.5f)
+    {
+        await Click(control, BoundKeyState.Down, height);
+        await Click(control, BoundKeyState.Up, height);
+    }
+
+    protected async Task Click(Control control, BoundKeyState state, float height = 0.5f)
+    {
+        var position = new Vector2(control.PixelSize.X * 0.5f, control.PixelSize.Y * height);
+        var args = new GUIBoundKeyEventArgs(
+            EngineKeyFunctions.UIClick,
+            state,
+            new ScreenCoordinates(control.GlobalPixelPosition + position, control.Window?.Id ?? default),
+            false,
+            position / control.UIScale,
+            position);
+
+        await Client.DoGuiEvent(control, args);
+        await RunTicksSync(1);
+    }
+
+    protected async Task PressKey(Keyboard.Key key, bool down)
+    {
+        await Client.WaitPost(() =>
+        {
+            var args = new KeyEventArgs(key, false, false, false, false, false, 0);
+            if (down)
+                _input.KeyDown(args);
+            else
+                _input.KeyUp(args);
         });
         await RunTicksSync(5);
     }

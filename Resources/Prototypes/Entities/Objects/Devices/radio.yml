@@ -15,6 +15,7 @@
     toggleOnInteract: false # Nuclear-14
     channels:
     - Handheld
+  - type: VoiceRadioDevice # GraveShift - speaker volume and talk key
   - type: ListenBlacklist # Goobstation - annoying as shit
     blacklist:
       components:
@@ -65,6 +66,7 @@
   components:
   - type: RadioMicrophone
     broadcastChannel: Security
+    frequency: 1359 # GraveShift - where the Security headsets are
     listenRange: 1
   - type: RadioSpeaker
     channels:

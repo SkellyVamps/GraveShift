@@ -35,3 +35,17 @@ Entries:
     message: "Welcome to The Grave Yard Shift: a new name, a new logo and Grave Coins. The Christmas decorations are down and the usual lobby music and maps are back."
   id: 3
   time: '2026-12-25T12:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Weekdays are light roleplay and weekends medium roleplay. The lobby and the rules show which level this round has."
+  - type: Add
+    message: "Handheld radios and intercoms have a voice volume and a talk key. Pick the key in their window or under Controls. Intercoms also have a Hold to talk button."
+  - type: Tweak
+    message: "Voices on handheld radios and intercoms follow the frequency, and the microphones no longer hear through walls or vacuum."
+  - type: Tweak
+    message: "Security handheld radios start on the frequency of the Security headsets, and intercoms without power are silent."
+  - type: Fix
+    message: "Radio jammers no longer block the Syndicate and Xenoborg channels."
+  id: 4
+  time: '2026-12-25T22:00:00.0000000+00:00'

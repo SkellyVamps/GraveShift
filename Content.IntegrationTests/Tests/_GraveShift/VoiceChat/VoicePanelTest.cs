@@ -493,40 +493,6 @@ public sealed class VoicePanelTest : VoiceTuningGameTest
     }
 
     /// <summary>
-    /// Clicks a control, in the middle or at another part of its height.
-    /// </summary>
-    private async Task Press(Control control, float height = 0.5f)
-    {
-        foreach (var state in new[] { BoundKeyState.Down, BoundKeyState.Up })
-        {
-            var position = new Vector2(control.PixelSize.X * 0.5f, control.PixelSize.Y * height);
-            var args = new GUIBoundKeyEventArgs(
-                EngineKeyFunctions.UIClick,
-                state,
-                new ScreenCoordinates(control.GlobalPixelPosition + position, control.Window?.Id ?? default),
-                false,
-                position / control.UIScale,
-                position);
-
-            await Client.DoGuiEvent(control, args);
-            await RunTicksSync(1);
-        }
-    }
-
-    private async Task PressKey(Keyboard.Key key, bool down)
-    {
-        await Client.WaitPost(() =>
-        {
-            var args = new KeyEventArgs(key, false, false, false, false, false, 0);
-            if (down)
-                _input.KeyDown(args);
-            else
-                _input.KeyUp(args);
-        });
-        await RunTicksSync(5);
-    }
-
-    /// <summary>
     /// The panel asks for the counts every two seconds of real time.
     /// </summary>
     private async Task WaitForClient(Func<bool> done, string what)

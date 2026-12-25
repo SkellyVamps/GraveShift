@@ -503,6 +503,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         stream.Range = message.Range > 0f ? message.Range : _range;
         stream.FallbackPosition = message.FallbackPosition; // GraveShift
         stream.Acoustic = message.Acoustic; // GraveShift
+        stream.SpeakerVolume = message.Volume; // GraveShift
         stream.AddFrame(message.Sequence, message.Flags, pcm, _timing.RealTime);
     }
 
@@ -532,7 +533,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         var boost = MathF.Max(volume, 1f);
 
         // GraveShift start: when the server judged walls and air, apply that and do not judge them again here
-        var acousticGain = stream.Acoustic?.GainFactor ?? 1f;
+        var acousticGain = (stream.Acoustic?.GainFactor ?? 1f) * stream.SpeakerVolume;
         var acousticMuffle = (stream.Acoustic?.MuffleFactor ?? 0f) * AcousticMuffleWeight;
         gain *= acousticGain;
         stream.Muffle = acousticMuffle;

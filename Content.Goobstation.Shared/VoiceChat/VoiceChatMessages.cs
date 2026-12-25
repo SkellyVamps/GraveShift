@@ -25,6 +25,7 @@ public sealed class MsgVoiceFrame : NetMessage
     public float Range;
     public Vector2? FallbackPosition; // GraveShift - where the source is, for a client that cannot see it
     public VoiceAcoustic? Acoustic; // GraveShift - set when the server has judged walls and air for this listener
+    public float Volume = 1f; // GraveShift - of the radio speaker it comes out of, apart from walls and air
     public byte[] Payload = Array.Empty<byte>();
     public List<VoiceContributor>? Contributors;
 
@@ -42,6 +43,7 @@ public sealed class MsgVoiceFrame : NetMessage
             FallbackPosition = new Vector2(buffer.ReadFloat(), buffer.ReadFloat());
         if (buffer.ReadBoolean()) // GraveShift
             Acoustic = new VoiceAcoustic(buffer.ReadByte(), buffer.ReadByte());
+        Volume = buffer.ReadFloat(); // GraveShift
         var length = buffer.ReadVariableInt32();
         Payload = length is > 0 and <= VoiceCodec.FrameBytes ? buffer.ReadBytes(length) : Array.Empty<byte>();
 
@@ -80,6 +82,7 @@ public sealed class MsgVoiceFrame : NetMessage
             buffer.Write(acoustic.Muffle);
         }
 
+        buffer.Write(Volume); // GraveShift
         buffer.WriteVariableInt32(Payload.Length);
         buffer.Write(Payload);
 

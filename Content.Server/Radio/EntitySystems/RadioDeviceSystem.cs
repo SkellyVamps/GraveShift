@@ -44,7 +44,7 @@ public sealed partial class RadioDeviceSystem : SharedRadioDeviceSystem
 
     private void OnToggleHandheldRadioMic(Entity<RadioMicrophoneComponent> microphone, ref ToggleHandheldRadioMicMessage args)
     {
-        if (!args.Actor.Valid)
+        if (!args.Actor.Valid || args.UiKey is not HandheldRadioUiKey) // GraveShift - only from its own window
             return;
 
         SetMicrophoneEnabled(microphone.AsNullable(), args.Actor, args.Enabled, true);
@@ -53,7 +53,7 @@ public sealed partial class RadioDeviceSystem : SharedRadioDeviceSystem
 
     private void OnToggleHandheldRadioSpeaker(Entity<RadioMicrophoneComponent> microphone, ref ToggleHandheldRadioSpeakerMessage args)
     {
-        if (!args.Actor.Valid)
+        if (!args.Actor.Valid || args.UiKey is not HandheldRadioUiKey) // GraveShift - only from its own window
             return;
 
         SetSpeakerEnabled(microphone.Owner, args.Actor, args.Enabled, true);
@@ -62,7 +62,7 @@ public sealed partial class RadioDeviceSystem : SharedRadioDeviceSystem
 
     private void OnChangeHandheldRadioFrequency(Entity<RadioMicrophoneComponent> microphone, ref SelectHandheldRadioFrequencyMessage args)
     {
-        if (!args.Actor.Valid)
+        if (!args.Actor.Valid || args.UiKey is not HandheldRadioUiKey) // GraveShift - only from its own window
             return;
 
         // Update frequency if valid and within range.

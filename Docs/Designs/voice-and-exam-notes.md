@@ -141,7 +141,7 @@ Seen in a real client on a test server (panel, PDA program, options tab). Not ye
 - Privacy: listener counts name only channels the asker's own radio has, and bystanders are no longer told which channel a speaker
   is on (Goob sent that).
 - A body that can only receive hears the first channel until the player picks another; before, it heard all of them.
-- Left for later: handheld radio and intercom windows, the disguiser, character voices.
+- Left for later: handheld radio and intercom windows (built in step 4a), the disguiser (step 3), character voices.
 
 ### Step 3 as built (2026-12-25): the voice disguiser
 
@@ -160,7 +160,7 @@ Built after `Docs/Designs/voice-disguiser-design.md` and tested. Nobody has hear
 - Barks use the sound the server names, so they no longer give a disguised person away.
 - Radio chat no longer says which body spoke, for anybody. Only the speaker and active admins are told.
 - Guide page: Voice Disguisers, under Antagonists.
-- Left for later: handheld radio and intercom windows, character voices.
+- Left for later: handheld radio and intercom windows (built in step 4a), character voices.
 
 Checked with a made-up voice sent through the real voice connection:
 
@@ -182,3 +182,17 @@ Checked with a made-up voice sent through the real voice connection:
 - Looked at in a real client: panel, button, typed chat, radio chat, speaker list as player and as admin, recordings window
   and guide page.
 - To judge by ear: whether each voice hides a person well enough, and whether switching in mid-sentence clicks.
+
+### Step 4a as built (2026-12-25): handheld radios and intercoms
+
+- The windows of both have a voice volume and the talk key with a button to change it. Frequency, channel, microphone and speaker switches are as before.
+- The talk key ("Voice Push-to-Talk (Handheld Radio or Intercom)") has no default. It talks into the open intercom window,
+  else a radio in the hands, else one that is worn or in a pocket. An intercom's window also has a "Hold to talk" button.
+- The server checks on every frame that the device can still be used, and lets go within half a second if it was dropped, its window was closed or its power failed.
+- Voice goes by the frequency, like typed messages. Each frequency of a channel has its own mix.
+- A switched-on microphone hears by the rules for ears (walls, doors, air, whisper, talk, shout), within its own range.
+- The volume sets how far and how loud a speaker plays voices.
+- Admin mute, disguiser, voice of god, jammers, telecommunications, the voice log and the speaker list work as for headsets. The log names the
+  channel, not the frequency.
+- Choices, repaired faults and open questions: `Docs/upstream-sync-review.md`, "Voice step 4a".
+- Left for later: character voices, the station AI talking into intercoms.

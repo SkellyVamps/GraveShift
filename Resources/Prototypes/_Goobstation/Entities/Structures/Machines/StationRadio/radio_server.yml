@@ -23,6 +23,7 @@
   - type: RadioMicrophone
     powerRequired: true
     broadcastChannel: RadioShow
+    frequency: 1450 # GraveShift - that of the channel
     unobstructedRequired: true
 
 - type: entity

@@ -76,6 +76,7 @@ public sealed class VoicePlaybackStream : IDisposable
     public float Range;
     public Vector2? FallbackPosition; // GraveShift
     public VoiceAcoustic? Acoustic; // GraveShift
+    public float SpeakerVolume = 1f; // GraveShift - of the radio speaker it comes out of
     public TimeSpan LastActivity;
     public VoiceLevels Levels;
     public float Activity;

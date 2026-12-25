@@ -41,6 +41,10 @@ public sealed class IntercomBoundUserInterface : BoundUserInterface
         {
             SendMessage(new SelectIntercomChannelMessage(channel));
         };
+
+        // GraveShift
+        if (IoCManager.Instance is { } ioc && ioc.TryResolveType<IVoiceRadioControls>(out var voice))
+            _menu.VoiceControls.AddChild(voice.Create(this));
     }
 
     public void Update(Entity<IntercomComponent> ent)

@@ -5,6 +5,7 @@ using Content.Goobstation.Server.VoiceChat;
 using Content.Goobstation.Shared._GraveShift.VoiceChat;
 using Content.Goobstation.Shared.VoiceChat;
 using Content.IntegrationTests.Fixtures.Attributes;
+using Content.Shared._NC.Radio;
 using Content.Shared.Radio.Components;
 using Content.Shared.Radio.EntitySystems;
 using Robust.Shared.GameObjects;

@@ -40,6 +40,7 @@ namespace Content.Client.Input
             common.AddFunction(ContentKeyFunctions.VoicePushToTalk); // Goobstation - Voice chat
             common.AddFunction(ContentKeyFunctions.VoicePushToTalkRadio); // Goobstation - Voice chat
             common.AddFunction(ContentKeyFunctions.VoicePushToTalkRadio2); // GraveShift
+            common.AddFunction(ContentKeyFunctions.VoicePushToTalkDevice); // GraveShift
             common.AddFunction(ContentKeyFunctions.VoiceCycleMode); // GraveShift
             common.AddFunction(ContentKeyFunctions.VoiceToggleDisguise); // GraveShift
             common.AddFunction(ContentKeyFunctions.NamePeek); // Goob

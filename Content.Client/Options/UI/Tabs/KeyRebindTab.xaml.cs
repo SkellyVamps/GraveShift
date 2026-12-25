@@ -241,6 +241,7 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.VoicePushToTalk); // Goobstation - Voice chat
             AddButton(ContentKeyFunctions.VoicePushToTalkRadio); // Goobstation - Voice chat
             AddButton(ContentKeyFunctions.VoicePushToTalkRadio2); // GraveShift
+            AddButton(ContentKeyFunctions.VoicePushToTalkDevice); // GraveShift
             AddButton(ContentKeyFunctions.VoiceCycleMode); // GraveShift
             AddButton(ContentKeyFunctions.VoiceToggleDisguise); // GraveShift
             AddButton(ContentKeyFunctions.OpenCharacterMenu);

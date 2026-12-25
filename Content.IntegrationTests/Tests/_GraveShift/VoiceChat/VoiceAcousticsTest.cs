@@ -29,11 +29,8 @@ namespace Content.IntegrationTests.Tests._GraveShift.VoiceChat;
 [TestOf(typeof(ServerVoiceSystem))]
 public sealed class VoiceAcousticsTest : VoiceGameTest
 {
-    private const int Obstacle = 3;
-
     [SidedDependency(Side.Server)] private DoorSystem _doors = default!;
     [SidedDependency(Side.Server)] private SharedEntityStorageSystem _storage = default!;
-    [SidedDependency(Side.Server)] private SharedMapSystem _maps = default!;
     [SidedDependency(Side.Server)] private IAdminManager _admins = default!;
 
     [Test]
@@ -270,54 +267,6 @@ public sealed class VoiceAcousticsTest : VoiceGameTest
         await SetMode(speaker, VoiceTalkMode.Whisper);
         await MoveAlong(listenerBody, 1);
         AssertRoute(await Audience(speaker, listener), VoiceRoute.Direct, "a whisper beside the locker");
-    }
-
-    /// <summary>
-    /// Floor from tile -1 to 14, three wide. It has no atmosphere of its own, so the air on it is the map's.
-    /// </summary>
-    private async Task BuildCorridor()
-    {
-        var grid = Pair.TestMap!.Grid;
-        var tile = Pair.TestMap.Tile.Tile;
-        await Server.WaitPost(() =>
-        {
-            for (var x = -1; x <= 14; x++)
-            {
-                for (var y = -1; y <= 1; y++)
-                {
-                    _maps.SetTile(grid.Owner, grid.Comp, new Vector2i(x, y), tile);
-                }
-            }
-        });
-        await RunTicksSync(5);
-
-        // A grid of this size is given an atmosphere, which would start out without any air.
-        await Server.WaitPost(() => SEntMan.RemoveComponent<GridAtmosphereComponent>(grid.Owner));
-        await RunTicksSync(5);
-    }
-
-    private async Task<EntityUid> Place(string prototype, int x, int y, bool anchored = true)
-    {
-        var uid = EntityUid.Invalid;
-        await Server.WaitAssertion(() =>
-        {
-            var coordinates = new EntityCoordinates(Pair.TestMap!.Grid.Owner, new Vector2(x + 0.5f, y + 0.5f));
-            uid = SEntMan.SpawnAttachedTo(prototype, coordinates);
-            if (anchored)
-                Assert.That(SEntMan.GetComponent<TransformComponent>(uid).Anchored, Is.True, prototype);
-        });
-        await RunTicksSync(5);
-        return uid;
-    }
-
-    /// <summary>
-    /// Closes the corridor with walls at the sides and the given structure in the middle, which is returned.
-    /// </summary>
-    private async Task<EntityUid> BuildAcross(string middle)
-    {
-        await Place("WallSolid", Obstacle, -1);
-        await Place("WallSolid", Obstacle, 1);
-        return await Place(middle, Obstacle, 0);
     }
 
     private Task<(ICommonSession Session, EntityUid Body)> AddSpeaker()

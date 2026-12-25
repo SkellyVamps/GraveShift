@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Options.UI; // GraveShift
+using Content.Client.Radio.Ui; // GraveShift
 using Content.Goobstation.Client._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Client.JoinQueue;
 using Content.Goobstation.Client.MisandryBox;
@@ -30,6 +31,7 @@ internal static class ContentGoobClientIoC
         collection.Register<NewsManager>();
         collection.Register<IChatVoiceControls, ChatVoiceControls>();
         collection.Register<IVoiceOptionsTab, VoiceOptionsTabFactory>(); // GraveShift
+        collection.Register<IVoiceRadioControls, VoiceRadioControlsFactory>(); // GraveShift
         collection.Register<JoinQueueManager>();
         collection.Register<IFullScreenImageJumpscare, ClientFullScreenImageJumpscare>();
         collection.Register<ICommonCurrencyManager, ClientCurrencyManager>();

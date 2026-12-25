@@ -391,17 +391,19 @@ public sealed partial class RadioSystem : SharedRadioSystem
     // Einstein Engines - Language end
 
     // Goobstation - Voice chat
-    public void GetVoiceReceivers(EntityUid radioSource, RadioChannelPrototype channel, List<EntityUid> receivers)
+    // GraveShift - returns false if this radio cannot send at all, such as near a jammer
+    public bool GetVoiceReceivers(EntityUid radioSource, RadioChannelPrototype channel, List<EntityUid> receivers)
     {
         var sendAttemptEv = new RadioSendAttemptEvent(channel, radioSource);
         RaiseLocalEvent(ref sendAttemptEv);
         RaiseLocalEvent(radioSource, ref sendAttemptEv);
         if (sendAttemptEv.Cancelled)
-            return;
+            return false; // GraveShift
 
         var sourceMapId = Transform(radioSource).MapID;
         var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
         var sourceServerExempt = _exemptQuery.HasComp(radioSource);
+        var frequency = GetFrequency(radioSource, channel); // GraveShift
 
         var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
         while (radioQuery.MoveNext(out var receiver, out var radio, out var transform))
@@ -412,6 +414,10 @@ public sealed partial class RadioSystem : SharedRadioSystem
                                                              !intercom.SupportedChannels.Contains(channel.ID)))
                     continue;
             }
+
+            // GraveShift - voice goes by the frequency, as typed messages do
+            if (!HasComp<GhostComponent>(receiver) && GetFrequency(receiver, channel) != frequency)
+                continue;
 
             if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive
                 && !(HasActiveTransmitter(transform.MapID) && HasActiveTransmitter(sourceMapId)))
@@ -428,6 +434,8 @@ public sealed partial class RadioSystem : SharedRadioSystem
 
             receivers.Add(receiver);
         }
+
+        return true; // GraveShift
     }
 
     /// <summary>

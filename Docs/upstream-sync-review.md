@@ -1688,7 +1688,7 @@ Judgement calls made during the build and review, for the owner to confirm or ch
 | Containers | Never block; they shorten the reach (body bag 1, closet 1.5, crate and disposal unit 2, cryo pod 2.5, mech 0.5 tiles), but someone about 1.5 tiles off still hears |
 | Vacuum and containers | Judged by the air around the outermost container, so a spacewalking mech pilot is silent in person |
 | Loudspeakers in vacuum | A radio or phone speaker you carry is heard anywhere; intercoms and others' devices in vacuum are silent. Phones and holopads pick nothing up through vacuum |
-| Radio microphones | Handheld radios and intercoms with the microphone on still pick up by their own listen rules, walls and vacuum ignored. To settle in step 2 |
+| Radio microphones | Handheld radios and intercoms with the microphone on still pick up by their own listen rules, walls and vacuum ignored. Settled in step 4a (2026-12-25): they hear by the same rules as ears, see "Voice step 4a" |
 | Station broadcast | A recipient who would hear the speaker muffled or quieter gets the clear broadcast instead |
 | Around corners | Only over the floor of one grid. Between grids, or off grid, the voice goes in a straight line. On a station grid, a gap with no floor tile does not carry sound |
 | Station AI | Listens at its eye, or through the nearest camera when the eye is over a wall, closed door or airless tile |
@@ -2375,3 +2375,62 @@ How the Christmas edition (`0aaa96d0d99`) was taken off the maps:
 | Radio jammers after the frequency repair | They spare the Syndicate and Xenoborg channels, as their data always said |
 | Goob's end-of-round pop-up about rule 15 | On, but only in medium roleplay rounds |
 | Roleplay tag in the public server list | Changes with the level of the round |
+## Roleplay level and Pow3r's packages (2026-12-25)
+
+The owner's answers: light roleplay on weekdays and medium at weekends; Pow3r (a developer tool) gets newer packages.
+
+How the roleplay level works:
+
+- Settings: `graveshift.roleplay.level` (`light`, `medium` or `schedule`), `graveshift.roleplay.medium_days` and
+  `graveshift.roleplay.time_zone`, documented in `Resources/ConfigPresets/server_config.toml`. By default it is on schedule, medium
+  on Saturday and Sunday, US Eastern time.
+- The server sets the level when the lobby of a new round opens (`RoleplayLevelSystem`). It stays until the round is over, and a
+  changed setting counts from the next round. A lobby that opened on an empty server takes the date of when its first player comes
+  in. After that the level stays, also when everyone leaves the lobby and comes back.
+- Players see it in the lobby (with a tooltip), at the top of the rules, next to roleplay rule 15 (MRP Only), and in one chat line when a
+  round starts. Admins also have the `roleplaylevel` command.
+- A setting that cannot be read is logged as an error. An unknown time zone becomes UTC, an unknown level becomes the
+  schedule, and words that are not days are left out.
+- The level is sent along with the rules message, so it is there before the pop-up opens. A new level never asks players to
+  accept the rules again.
+- Goob's round-end pop-up about rule 15 (`game.round_end_eorg_popup_enabled`, on by default since the owner's answer) stays away in light rounds, because the
+  rule does not apply there.
+- The status page that the public server list reads gets the tag `rp:low` or `rp:med` with the level (`RoleplayLevelSystem.ServerList.cs`).
+  Roleplay tags in `hub.tags` are replaced, other tags stay.
+- No rule was reworded. The unused `MRPRules` pages are still not shown.
+
+Pow3r: Veldrid 4.8.0 brought in SharpDX 4.0.1, and that the .NET Core 1.0 packages with known vulnerabilities. Veldrid 4.9.0
+uses Vortice in place of SharpDX. No project of the game uses Veldrid.
+## Voice step 4a, handheld radios and intercoms (2026-12-25)
+
+The owner decided on 2026-12-23 to bring the handheld radio and intercom windows over from their own other fork. What was
+built is in `Docs/Designs/voice-and-exam-notes.md`, "Step 4a as built". Nobody has heard it with a real microphone yet.
+
+Older faults found and repaired on the way:
+
+- Written channel frequencies were read ten times too high (145.9 became 14590 instead of 1459). Radio jammers list the
+  channels they spare by the right number, so they never matched and jammed the Syndicate and Xenoborg channels too.
+- Voice over radio did not look at the frequency. Two handheld radios on different frequencies heard each other's voice.
+- An intercom that changed its channel kept sending on the old frequency, and a speaker that was already on kept
+  playing the old channel.
+- The radio show's channel (145, now 145.0) and its two microphones were on different frequencies.
+- Voice came out of a loudspeaker without power, where typed messages did not. This is only repaired for speakers that are marked as
+  needing power. Intercoms are now marked too, by the owner's answer.
+- The intercom window sent a channel choice several times.
+- A changed client could retune an intercom with the messages of a handheld radio's window. They now only count from that window.
+
+Chosen while building it:
+
+| Topic | Choice |
+|---|---|
+| Range of a microphone | Its own range counts in a straight line. Walls, doors and detours take from how far the voice carries. Counted together, a door would have silenced every handheld radio |
+| Several microphones on one frequency | The one that hears the voice best sends it. One that cannot send, such as near a jammer, leaves it to the next. If none can, the log still names the channel |
+| Muffling through a door or window | Strong from 0.65 on (airlocks), light below (glass, windows) |
+| Volume | 0 to 20 %: carries as far as a whisper, 20 % is as loud as before, and new devices start at 50 %. Above: as far as talking, from 70 % to full loudness. 0 is silent for voice |
+| Several speakers near one listener | The loudest one is heard, not the nearest |
+| Talk key | Works for a radio in a hand, worn or in a pocket, not in a bag. The switch of its microphone doesn't matter. An open intercom window comes before a radio |
+| While the key is held | The channel that is always on and a NanoChat call don't get the voice, as with the radio keys. People nearby still hear it |
+| Artifact that works as an intercom | Has the same window parts as an intercom |
+
+The owner answered the open questions the same day; the answers are under "Owner's answers after the rebrand (2026-12-25)" and are
+built in, except that the station AI cannot use "Hold to talk" yet.

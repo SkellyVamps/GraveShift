@@ -74,9 +74,15 @@ public sealed partial class VoiceRadioSystem : EntitySystem
         return true;
     }
 
-    public void GetReceivers(EntityUid radioSource, RadioChannelPrototype channel, List<EntityUid> receivers)
+    public bool GetReceivers(EntityUid radioSource, RadioChannelPrototype channel, List<EntityUid> receivers) // GraveShift - false if it cannot send
     {
-        _radio.GetVoiceReceivers(radioSource, channel, receivers);
+        return _radio.GetVoiceReceivers(radioSource, channel, receivers);
+    }
+
+    // GraveShift - the frequency this radio sends and receives a channel on
+    public int GetFrequency(EntityUid radio, RadioChannelPrototype channel)
+    {
+        return _radio.GetFrequency(radio, channel);
     }
 
     private void Refresh()

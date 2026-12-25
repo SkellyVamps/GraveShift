@@ -46,8 +46,9 @@ using Content.Shared.Ghost.Components;
 namespace Content.Goobstation.Server.VoiceChat;
 
 // GraveShift - one listener in GetAudience. Range is 0 where the frame carries none (headset radio, broadcast).
-// Acoustic is null when nothing was judged: headset radio, broadcast, or acoustics switched off.
-public readonly record struct VoiceAudienceEntry(NetUserId Listener, VoiceRoute Route, float Range, VoiceAcoustic? Acoustic = null);
+// Acoustic is null when nothing was judged: headset radio, broadcast, or acoustics switched off. Volume is that of a
+// radio's speaker.
+public readonly record struct VoiceAudienceEntry(NetUserId Listener, VoiceRoute Route, float Range, VoiceAcoustic? Acoustic = null, float Volume = 1f);
 
 public sealed partial class VoiceChatSystem : EntitySystem
 {
@@ -75,6 +76,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     [Dependency] private VoiceLogSystem _voiceLog = default!;
     [Dependency] private NanoChatCallSystem _calls = default!; // GraveShift
     [Dependency] private VoiceDisguiseSystem _disguise = default!; // GraveShift
+    [Dependency] private VoiceRadioDeviceSystem _devices = default!; // GraveShift
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
 
     /// <summary>
@@ -101,8 +103,11 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private readonly HashSet<ICommonSession> _broadcastRecipients = new();
     private readonly List<EntityUid> _radioReceivers = new();
     private readonly List<VoiceTransmissionSource> _transmissions = new(); // GraveShift
-    private readonly Dictionary<string, VoiceRadioMixer> _mixers = new();
-    private readonly List<string> _idleMixers = new();
+    // GraveShift start - one mix for each frequency of a channel
+    private readonly Dictionary<(string Channel, int Frequency), VoiceRadioMixer> _mixers = new();
+    private readonly List<(string Channel, int Frequency)> _idleMixers = new();
+    private readonly List<PickedUp> _microphones = new();
+    // GraveShift end
     private readonly HashSet<ushort> _speakerIds = new();
     private readonly HashSet<Entity<StationAiVisionComponent>> _cameras = new();
     private readonly List<ICommonSession> _lobbySessions = new();
@@ -188,6 +193,37 @@ public sealed partial class VoiceChatSystem : EntitySystem
         SendState(user, false);
     }
 
+    /// <summary>
+    /// GraveShift - the player starts talking into a handheld radio or intercom, or with null lets go of it.
+    /// </summary>
+    public void HoldDevice(ICommonSession session, EntityUid? device)
+    {
+        var speaker = GetSpeaker(session.UserId);
+        _acoustics.ResetPositions();
+        if (device is { } uid && !(session.AttachedEntity is { } body && _devices.TryGetHeldChannel(body, uid, out _)))
+            device = null;
+
+        if (speaker.HeldDevice == device)
+            return;
+
+        speaker.HeldDevice = device;
+        SendState(session.UserId, false);
+    }
+
+    // GraveShift - a radio that was dropped, or an intercom that was closed, is let go of even if the client never says so
+    private void ReleaseLostDevice(Speaker speaker)
+    {
+        if (speaker.HeldDevice is not { } device)
+            return;
+
+        if (!_player.TryGetSessionById(speaker.User, out var session) ||
+            session.AttachedEntity is not { } uid ||
+            !_devices.TryGetHeldChannel(uid, device, out _))
+        {
+            speaker.HeldDevice = null;
+        }
+    }
+
     private void OnMicMute(NetUserId user, bool muted)
     {
         var speaker = GetSpeaker(user);
@@ -245,8 +281,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
             return;
 
         _nextStateRefresh = now + StateRefreshInterval;
-        foreach (var user in _speakers.Keys)
+        foreach (var (user, speaker) in _speakers) // GraveShift - speaker
         {
+            ReleaseLostDevice(speaker); // GraveShift
             SendState(user, false);
             UpdateEffect(user);
         }
@@ -364,7 +401,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         foreach (var transmission in route.Radio)
         {
             if (transmission.Targets.Count > 0)
-                GetMixer(transmission.Channel).Push(speaker.Id, speaker.CopyPcm(), ToLevelByte(levels.Overall), transmission.Targets, now);
+                GetMixer(transmission.Channel, transmission.Frequency).Push(speaker.Id, speaker.CopyPcm(), ToLevelByte(levels.Overall), transmission.Targets, now, transmission.Pickup); // GraveShift - frequency, pickup
         }
 
         if (route.Groups.Count == 0 || speaker.Outgoing(frame.Payload, _format) is not { } payload)
@@ -406,12 +443,12 @@ public sealed partial class VoiceChatSystem : EntitySystem
         }
     }
 
-    private VoiceRadioMixer GetMixer(string channel)
+    private VoiceRadioMixer GetMixer(string channel, int frequency) // GraveShift - frequency
     {
-        if (!_mixers.TryGetValue(channel, out var mixer))
+        if (!_mixers.TryGetValue((channel, frequency), out var mixer))
         {
             mixer = new VoiceRadioMixer(channel, _net, AllocateTransientId); // GraveShift
-            _mixers[channel] = mixer;
+            _mixers[(channel, frequency)] = mixer; // GraveShift
         }
 
         return mixer;
@@ -646,7 +683,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         {
             foreach (var (channel, target) in transmission.Targets)
             {
-                audience.Add(new VoiceAudienceEntry(channel.UserId, target.Route, target.Range, target.Acoustic));
+                audience.Add(new VoiceAudienceEntry(channel.UserId, target.Route, target.Range, target.Acoustic, target.Volume));
             }
         }
 
@@ -669,7 +706,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     // GraveShift - every channel the voice goes out on, whoever's radio sends it
     private static string GetLogChannel(Route route)
     {
-        return NanoChatCallLog.Join(VoiceChannels.Join(route.Radio.Select(transmission => transmission.Channel)), route.CallPartner);
+        return NanoChatCallLog.Join(VoiceChannels.Join(route.Radio.Select(transmission => transmission.Channel).Distinct()), route.CallPartner);
     }
 
     private Route BuildRoute(ICommonSession speakerSession, EntityUid speakerUid, Speaker speaker, float directRange)
@@ -703,7 +740,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
                 _broadcast.GetRecipients(console, _broadcastRecipients);
             }
 
-            CollectRadio(speakerUid, route, speaker);
+            CollectRadio(speakerUid, route, speaker, directRange); // GraveShift - range
         }
 
         // GraveShift - the other person in a NanoChat call. What is said with a radio key held is for the radio only,
@@ -802,7 +839,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
             if (!muted && TryHearRelay(transmission.Relays, ear, out var relay, out var global, out var acoustic)) // GraveShift
             {
-                transmission.Targets[session.Channel] = new VoiceMixTarget(GetNetEntity(relay.Emitter), VoiceRoute.RadioSpeaker, global, relay.Range, acoustic);
+                transmission.Targets[session.Channel] = new VoiceMixTarget(GetNetEntity(relay.Emitter), VoiceRoute.RadioSpeaker, global, relay.Range, acoustic, relay.Gain);
                 return true; // GraveShift
             }
         }
@@ -940,7 +977,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         return telephone.Owner;
     }
 
-    private void CollectRadio(EntityUid uid, Route route, Speaker speaker)
+    private void CollectRadio(EntityUid uid, Route route, Speaker speaker, float directRange) // GraveShift - range
     {
         // GraveShift start
         GetTransmissions(uid, speaker);
@@ -950,10 +987,10 @@ public sealed partial class VoiceChatSystem : EntitySystem
         }
         // GraveShift end
 
-        CollectMicrophones(uid, route);
+        CollectMicrophones(uid, route, directRange); // GraveShift - range
         // GraveShift start - the speaker is told every channel of their own radio, but not what else picks them up
         if (_transmissions.Count > 0)
-            route.RadioChannel = VoiceChannels.Join(_transmissions.Select(transmission => transmission.Id));
+            route.RadioChannel = VoiceChannels.Join(_transmissions.Select(transmission => transmission.Id).Distinct());
         else
             route.RadioChannel = route.Radio.Count > 0 ? route.Radio[0].Channel : null;
         // GraveShift end
@@ -961,49 +998,82 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
     /// <summary>
     /// GraveShift - fills <see cref="_transmissions"/> with what the player's own radio sends with the keys they hold.
-    /// The local key alone keeps the voice off the channel that is always on.
+    /// The local key alone keeps the voice off the channel that is always on, and so does a handheld radio or intercom
+    /// they talk into, which is added last.
     /// </summary>
     private void GetTransmissions(EntityUid uid, Speaker speaker)
     {
-        _radioVoice.GetTransmissions(uid, speaker.PushToTalkRadio, speaker.PushToTalkSecondary, !speaker.PushToTalk, _transmissions);
+        _radioVoice.GetTransmissions(uid, speaker.PushToTalkRadio, speaker.PushToTalkSecondary, !speaker.PushToTalk && speaker.HeldDevice == null, _transmissions);
+        if (speaker.HeldDevice is { } device && _devices.TryGetHeldChannel(uid, device, out var channel))
+            _transmissions.Add(new VoiceTransmissionSource(channel.ID, channel, device));
     }
 
-    private void CollectMicrophones(EntityUid speaker, Route route)
+    /// <summary>
+    /// Finds the switched-on microphones that hear this voice. GraveShift - by the same rules as ears, but never past
+    /// a microphone's own range. A door in between takes from how far the voice carries, not from that range.
+    /// </summary>
+    private void CollectMicrophones(EntityUid speaker, Route route, float directRange)
     {
         var speakerXform = Transform(speaker);
         var position = _transform.GetWorldPosition(speakerXform);
+        _microphones.Clear(); // GraveShift
 
         var query = EntityQueryEnumerator<RadioMicrophoneComponent, ActiveListenerComponent, TransformComponent>();
         while (query.MoveNext(out var microphone, out var microphoneComp, out var listener, out var xform))
         {
-            if (!microphoneComp.Enabled ||
-                xform.MapID != speakerXform.MapID ||
-                (_transform.GetWorldPosition(xform) - position).LengthSquared() > listener.Range * listener.Range)
-            {
+            // GraveShift start
+            if (!microphoneComp.Enabled || xform.MapID != speakerXform.MapID)
                 continue;
-            }
+
+            var limit = MathF.Min(directRange, listener.Range);
+            var distance = (_transform.GetWorldPosition(xform) - position).LengthSquared();
+            if (distance > limit * limit)
+                continue;
+            // GraveShift end
 
             var attempt = new ListenAttemptEvent(speaker);
             RaiseLocalEvent(microphone, attempt);
             if (attempt.Cancelled || !_radioVoice.TryGetMicrophoneChannel(microphoneComp.BroadcastChannel, out var channel))
                 continue;
 
-            AddTransmission(route, channel.ID, channel, microphone); // GraveShift
+            // GraveShift start
+            var pickup = VoiceAcoustic.Clean;
+            if (_acoustics.Enabled && !_acoustics.TryGetAcoustic(speaker, microphone, directRange, directRange, out pickup, out _))
+                continue;
+
+            _microphones.Add(new PickedUp(microphone, channel, pickup, distance));
         }
+
+        // Several microphones can be on one frequency. The one that hears the voice best sends it.
+        _microphones.Sort(static (a, b) =>
+        {
+            var order = b.Pickup.Gain.CompareTo(a.Pickup.Gain);
+            if (order == 0)
+                order = a.Pickup.Muffle.CompareTo(b.Pickup.Muffle);
+            return order != 0 ? order : a.Distance.CompareTo(b.Distance);
+        });
+
+        foreach (var picked in _microphones)
+        {
+            AddTransmission(route, picked.Channel.ID, picked.Channel, picked.Microphone, picked.Pickup);
+        }
+        // GraveShift end
     }
 
     // GraveShift - the id is the radio channel's, or that of a voice-only channel sent over it
-    private void AddTransmission(Route route, string id, RadioChannelPrototype channel, EntityUid radioSource)
+    private void AddTransmission(Route route, string id, RadioChannelPrototype channel, EntityUid radioSource, VoiceAcoustic? pickup = null)
     {
-        foreach (var existing in route.Radio)
-        {
-            if (existing.Channel == id) // GraveShift
-                return;
-        }
+        var frequency = _radioVoice.GetFrequency(radioSource, channel); // GraveShift
+        // GraveShift start - a radio that cannot send, such as near a jammer, leaves the frequency to the next one. It only
+        // stays in the route, and so in the log, if there is no other.
+        var index = route.Radio.FindIndex(existing => existing.Channel == id && existing.Frequency == frequency);
+        if (index >= 0 && !route.Radio[index].Refused)
+            return;
+        // GraveShift end
 
-        var transmission = new RadioTransmission(id, channel.ID); // GraveShift
+        var transmission = new RadioTransmission(id, channel.ID) { Frequency = frequency, Pickup = pickup }; // GraveShift
         _radioReceivers.Clear();
-        _radioVoice.GetReceivers(radioSource, channel, _radioReceivers);
+        transmission.Refused = !_radioVoice.GetReceivers(radioSource, channel, _radioReceivers); // GraveShift
 
         foreach (var receiver in _radioReceivers)
         {
@@ -1024,15 +1094,21 @@ public sealed partial class VoiceChatSystem : EntitySystem
             }
 
             // GraveShift - loudspeakers only play real radio channels
-            if (id == channel.ID && TryComp<RadioSpeakerComponent>(receiver, out var radioSpeaker) && radioSpeaker.Enabled)
+            if (id == channel.ID && TryComp<RadioSpeakerComponent>(receiver, out var radioSpeaker) && radioSpeaker.Enabled &&
+                _devices.TryGetLoudspeaker((receiver, radioSpeaker), WhisperRange, _range, out var speakerRange, out var speakerGain))
             {
                 var origin = _transform.GetMapCoordinates(receiver);
                 if (origin.MapId != MapId.Nullspace)
-                    transmission.Relays.Add(new Relay(receiver, origin, radioSpeaker.SpeakNormally ? _range : WhisperRange, VoiceRoute.RadioSpeaker));
+                    transmission.Relays.Add(new Relay(receiver, origin, speakerRange, VoiceRoute.RadioSpeaker, speakerGain)); // GraveShift - volume
             }
         }
 
-        route.Radio.Add(transmission);
+        // GraveShift start
+        if (index < 0)
+            route.Radio.Add(transmission);
+        else if (!transmission.Refused)
+            route.Radio[index] = transmission;
+        // GraveShift end
     }
 
     private bool TryHearRelay(List<Relay> relays, Ear ear, out Relay relay, out bool global, out VoiceAcoustic? acoustic) // GraveShift
@@ -1042,6 +1118,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         acoustic = null;
 
         var bestDistance = float.MaxValue;
+        var bestLoudness = 0f; // GraveShift
         foreach (var candidate in relays)
         {
             // GraveShift - no margin: the client is silent past the range, and a silent loudspeaker or phone copy
@@ -1050,14 +1127,19 @@ public sealed partial class VoiceChatSystem : EntitySystem
                 continue;
 
             var position = candidateGlobal && ear.Secondary is { } fallback ? fallback : ear.Primary;
-            var distance = Vector2.DistanceSquared(candidate.Origin.Position, position.Position);
-            if (distance >= bestDistance)
+            // GraveShift start - the loudest one, and the nearest of equally loud ones: a radio that is turned down
+            // must not take the place of a loud one a little further off
+            var distance = Vector2.Distance(candidate.Origin.Position, position.Position);
+            var loudness = candidate.Gain * (candidateAcoustic?.GainFactor ?? 1f) * AcousticMath.Falloff(distance, 1f, candidate.Range, 1f);
+            if (bestDistance < float.MaxValue && (loudness < bestLoudness || loudness.Equals(bestLoudness) && distance >= bestDistance))
                 continue;
 
             bestDistance = distance;
+            bestLoudness = loudness;
             relay = candidate;
             global = candidateGlobal;
             acoustic = candidateAcoustic;
+            // GraveShift end
         }
 
         return bestDistance < float.MaxValue;
@@ -1307,7 +1389,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
         // GraveShift start - both channels with both keys held
         GetTransmissions(uid, speaker);
-        var channels = VoiceChannels.Join(_transmissions.Select(transmission => transmission.Id));
+        var channels = VoiceChannels.Join(_transmissions.Select(transmission => transmission.Id).Distinct());
         // GraveShift end
 
         return new VoiceWebState(
@@ -1330,7 +1412,10 @@ public sealed partial class VoiceChatSystem : EntitySystem
         return speaker;
     }
 
-    private readonly record struct Relay(EntityUid Emitter, MapCoordinates Origin, float Range, VoiceRoute Route);
+    private readonly record struct Relay(EntityUid Emitter, MapCoordinates Origin, float Range, VoiceRoute Route, float Gain = 1f); // GraveShift - gain
+
+    // GraveShift - a switched-on microphone that hears the speaker. The distance is squared.
+    private readonly record struct PickedUp(EntityUid Microphone, RadioChannelPrototype Channel, VoiceAcoustic Pickup, float Distance);
 
     private sealed partial class Route
     {
@@ -1363,6 +1448,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
     {
         public readonly string Channel = channel;
         public readonly string Radio = radio; // GraveShift - differs from Channel if that is voice-only
+        public int Frequency; // GraveShift
+        public bool Refused; // GraveShift - the radio could not send
+        public VoiceAcoustic? Pickup; // GraveShift - how a microphone heard it; null for the speaker's own radio
         public readonly HashSet<ICommonSession> Recipients = new();
         public readonly List<Relay> Relays = new();
         public readonly Dictionary<INetChannel, VoiceMixTarget> Targets = new();
@@ -1400,7 +1488,8 @@ public sealed partial class VoiceChatSystem : EntitySystem
         public bool PushToTalk;
         public bool PushToTalkRadio;
         public bool PushToTalkSecondary; // GraveShift
-        public bool RadioKeyHeld => PushToTalkRadio || PushToTalkSecondary; // GraveShift
+        public EntityUid? HeldDevice; // GraveShift - the handheld radio or intercom they talk into
+        public bool RadioKeyHeld => PushToTalkRadio || PushToTalkSecondary || HeldDevice != null; // GraveShift
         public bool SelfMuted;
         public VoiceTalkMode TalkMode; // GraveShift
         public bool Allowed;

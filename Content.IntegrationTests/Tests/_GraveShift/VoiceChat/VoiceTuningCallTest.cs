@@ -6,6 +6,8 @@ using Content.Goobstation.Server.VoiceChat;
 using Content.Goobstation.Shared.VoiceChat;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Tests._GraveShift.NanoChat;
+using Content.Shared.Hands.EntitySystems;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Network;
 
 namespace Content.IntegrationTests.Tests._GraveShift.VoiceChat;
@@ -48,6 +50,31 @@ public sealed class VoiceTuningCallTest : NanoChatGameTest
             var routes = (await Audience(caller.Session!, callee.Session!)).Select(entry => entry.Route);
             Assert.That(routes, Is.EqualTo(heard ? new[] { VoiceRoute.Call } : []), when);
         }
+    }
+
+    /// <summary>
+    /// What is said into a handheld radio is for the radio only, as with the radio keys.
+    /// </summary>
+    [Test]
+    public async Task TalkingIntoAHandheldRadioSilencesTheCall()
+    {
+        await StartVoiceRadio();
+        var caller = await AddClientPerson(0f, "Mara Caller");
+        var callee = await AddPerson(30f, "Adam Called");
+        await Connect(caller, callee);
+        var radio = EntityUid.Invalid;
+        await Server.WaitAssertion(() =>
+        {
+            var body = caller.Session!.AttachedEntity!.Value;
+            radio = SEntMan.SpawnAtPosition("RadioHandheld", SEntMan.GetComponent<TransformComponent>(body).Coordinates);
+            var hands = SEntMan.System<SharedHandsSystem>();
+            Assert.That(hands.TryPickupAnyHand(body, radio), Is.True);
+            Voice.HoldDevice(caller.Session, radio);
+        });
+        Assert.That(await Audience(caller.Session!, callee.Session!), Is.Empty);
+
+        await Server.WaitPost(() => Voice.HoldDevice(caller.Session!, null));
+        Assert.That((await Audience(caller.Session!, callee.Session!)).Select(entry => entry.Route), Is.EqualTo(new[] { VoiceRoute.Call }));
     }
 
     private async Task Hold(bool secondary, bool held)

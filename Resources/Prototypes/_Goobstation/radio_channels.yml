@@ -12,6 +12,6 @@
   id: RadioShow
   name: chat-radio-radioshow
   keycode: 'l'
-  frequency: 145
+  frequency: 145.0 # GraveShift - was 145, which means 14.5
   color: "#bc1ac4"
   longRange: true

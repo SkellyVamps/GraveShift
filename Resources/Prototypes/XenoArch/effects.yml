@@ -206,6 +206,7 @@
       toggleOnInteract: false
       listenRange: 3
     - type: Speech
+    - type: VoiceRadioDevice # GraveShift - speaker volume and hold to talk
     - type: RadioSpeaker
       toggleOnInteract: false
     - type: ActivatableUI

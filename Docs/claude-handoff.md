@@ -81,6 +81,9 @@ Postgres 17 database). It has not been tried in a running game.
 Voice step 3 (the disguiser) is built and tested, but nobody has heard it with a real microphone. Its open questions are at
 the end of `Docs/upstream-sync-review.md`.
 
+Voice step 4a (windows, talk key and speaker volume of handheld radios and intercoms) is built and tested, but not heard with a
+real microphone. Choices are in `Docs/upstream-sync-review.md`, "Voice step 4a". Left for later: the station AI talking into intercoms.
+
 ## Next, in the order the owner chose
 
 **Later answer, recorded in `Docs/Designs/voice-and-exam-notes.md`:** voice comes next (talking modes, radio,
