@@ -41,9 +41,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <BoxContainer Orientation="Vertical" Margin="12 9 12 22" SeparationOverride="8">
                     <hull:HazardStripe MinHeight="6" Margin="13 0 13 7" />
 
+                    <!-- GraveShift: the server name has its own line, next to the buttons it was cut off -->
+                    <Label Name="ServerName" Access="Public" StyleClasses="HullHeading" ClipText="True" />
                     <BoxContainer Name="HeaderContainer" Access="Public" Orientation="Horizontal" SeparationOverride="4">
-                        <Label Name="ServerName" Access="Public" StyleClasses="HullHeading" VAlign="Center"
-                               HorizontalExpand="True" ClipText="True" />
+                        <Control HorizontalExpand="True" />
                         <!-- GraveShift: opens the Service Record (standing and the command exam) through the "merits" console command -->
                         <cc:CommandButton Name="ServiceRecordButton" Access="Public" Command="merits"
                                           Text="{Loc 'merits-lobby-button'}" ToolTip="{Loc 'merits-lobby-button-tooltip'}"
