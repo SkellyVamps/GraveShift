@@ -88,7 +88,9 @@ All nine steps are built (levels, timed work, surgery, guns, flying and mechs, m
 handbooks and teachers, job moves, apprentices). Still to do: a round with real players; the open numbers are in
 `Docs/pending-decisions.md`.
 The warnings clean-up is done: two warnings are left in our own projects and both wait for the owner (the old solution format and
-`CosmicGlyphSystem`, see `Docs/pending-decisions.md`). After those, warnings become errors for our own code. Map faults for the
+`CosmicGlyphSystem`, see `Docs/pending-decisions.md`). Since 2026-12-25 a new warning
+in our own projects stops a Release build (`MSBuild/Content.props`, as official does); `RA0028` is on the exception list only
+until `CosmicGlyphSystem` is decided. Map faults for the
 owner to fix in the editor: `Docs/map-faults.md`.
 
 Design first (clean-room, from `Docs/imperial-feature-inventory.md` and our own summaries of the public wiki only), put the choices to the owner, then build:

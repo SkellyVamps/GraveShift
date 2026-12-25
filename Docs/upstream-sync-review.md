@@ -2082,3 +2082,5 @@ Collected from four rounds on Box, Cog, Origin and Delta with one server and one
 - Not fixed: the rat king event has no cost for the Dynamic mode (see `Docs/pending-decisions.md`), and one warning about the pet
   Paperwork when a map is deleted, seen once.
 - Two warnings are left in our own projects, both waiting for the owner: the old solution format and `CosmicGlyphSystem`.
+- Warnings now stop a Release build in our own projects, with official's list of exceptions plus `RA0028` for now. Checked: a
+  full build, a test warning that did stop the build, packaging for Linux and Windows, and starting the Linux package.
