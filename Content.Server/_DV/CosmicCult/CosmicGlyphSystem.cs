@@ -80,10 +80,7 @@ public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
             return;
 
         var cultists = GatherCultists(uid, uid.Comp.ActivationRange);
-        var requiredCultists = uid.Comp.RequiredCultists;
-
-        if (TryComp(args.User, out LoneCosmicCultLeadComponent? leadComp))
-            requiredCultists = Math.Max(requiredCultists - leadComp.CultAbilityDeduction, 1);
+        var requiredCultists = GetRequiredCultists(uid, args.User); // GraveShift - shared with the examine text
 
         if (cultists.Count < requiredCultists)
         {

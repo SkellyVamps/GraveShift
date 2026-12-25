@@ -1,3 +1,4 @@
+using Content.Shared._GraveShift.EntityTable;
 using Content.Shared.EntityTable.EntitySelectors;
 using Content.Shared.GameTicking;
 using Robust.Shared.Prototypes;
@@ -22,6 +23,7 @@ public sealed partial class MaxRuleOccurenceCondition : EntityTableCondition
     /// <summary>
     /// The rule that is being checked for occurrences.
     /// If null, it will use the value on the attached selector.
+    /// GraveShift: for a list, the runs of all its entries are added up.
     /// </summary>
     [DataField]
     public EntProtoId? RuleOverride;
@@ -31,23 +33,21 @@ public sealed partial class MaxRuleOccurenceCondition : EntityTableCondition
         IPrototypeManager proto,
         EntityTableContext ctx)
     {
-        string rule;
+        var gameTicker = entMan.System<GameTicker>();
         if (RuleOverride is { } ruleOverride)
-        {
-            rule = ruleOverride;
-        }
-        else
-        {
-            rule = root is EntSelector entSelector
-                ? entSelector.Id
-                : string.Empty;
-        }
+            return gameTicker.GetOccurrences(ruleOverride) < Max;
 
-        if (rule == string.Empty)
+        // GraveShift - also works on a list, which counts as one rule: all runs of its entries together.
+        var rules = root.GetPossibleSpawns(entMan, proto, ctx);
+        if (rules.Count == 0)
             return false;
 
-        var gameTicker = entMan.System<GameTicker>();
+        var occurrences = 0;
+        foreach (var rule in rules)
+        {
+            occurrences += gameTicker.GetOccurrences(rule);
+        }
 
-        return gameTicker.GetOccurrences(rule) < Max;
+        return occurrences < Max;
     }
 }

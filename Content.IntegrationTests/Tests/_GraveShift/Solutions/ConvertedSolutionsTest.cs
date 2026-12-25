@@ -8,7 +8,9 @@ using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Shared._GraveShift.Chemistry;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
+using Content.Shared.Mobs.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
@@ -179,6 +181,9 @@ public sealed class ConvertedSolutionsTest : GameTest
         ("ChemistryEmptyVial", "beaker", 30, [("Sedin", 20)]), // Not a name the vial has itself, so it is added.
     ];
 
+    private static readonly ProtoId<ReagentPrototype> Protein = "UncookedAnimalProteins";
+    private static readonly ProtoId<ReagentPrototype> MouseBites = "MouseBites";
+
     [SidedDependency(Side.Server)] private SharedContainerSystem _containers = default!;
     [SidedDependency(Side.Server)] private MapLoaderSystem _loader = default!;
     [SidedDependency(Side.Server)] private SharedSolutionContainerSystem _solutions = default!;
@@ -207,9 +212,10 @@ public sealed class ConvertedSolutionsTest : GameTest
         ("MaterialFlowersAsh", "food", 2, true, [("Fiber", 2)]),
         ("portableChemicalMixer", "buffer", 600, false, []),
 
+        ("CigaretteSyndicate", "smokable", 30, true, [("Nicotine", 10), ("Omnizine", 20)]), // Official's mix
+
         // The old list hid a newer one, and the newer one counts.
-        ("CigaretteSyndicate", "smokable", 25, true, [("Nicotine", 15)]),
-        ("MobMouse", "food", 30, true, [("UncookedAnimalProteins", 15)]),
+        ("MobMouse", "food", 30, true, [("UncookedAnimalProteins", 15), ("MouseBites", 3)]), // The bites are from the old list.
         ("MobMouse", "melee", 5, true, []),
         ("MobMouseCancer", "food", 30, true, [("UncookedAnimalProteins", 5), ("Uranium", 10)]),
         ("MobMouseCancer", "melee", 5, true, []),
@@ -245,6 +251,33 @@ public sealed class ConvertedSolutionsTest : GameTest
                 Assert.That(_solutions.EnumerateSolutions(cigarette).Count(), Is.EqualTo(1), "The syndicate cigarette has a second solution.");
             }
         });
+    }
+
+    /// <summary>
+    /// The mice that had mouse bites before the conversion have them, and no other creature does.
+    /// </summary>
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void MiceHaveMouseBites()
+    {
+        var found = SProtoMan.EnumeratePrototypes<EntityPrototype>()
+            .Where(p => !p.Abstract && !Pair.IsTestPrototype(p) && p.HasComp<MobStateComponent>(SEntMan.ComponentFactory))
+            .Where(p => _solutions.TryGetSolution(p, "food", out Solution? food) && food.ContainsPrototype(MouseBites))
+            .ToDictionary(p => p.ID, p =>
+            {
+                _solutions.TryGetSolution(p, "food", out Solution? food);
+                return (food!.GetTotalPrototypeQuantity(Protein), food.GetTotalPrototypeQuantity(MouseBites));
+            });
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(found.Keys, Is.EquivalentTo(new[]
+            {
+                "MobMouse", "MobMouseDead", "MobMouse1", "MobMouse2", "MobMouseBlob",
+                "MobMousePlague", "MobMousePandemic", "MobMouseSentient", "MouseMenace", "MobNukieMouse",
+            }));
+            Assert.That(found.Values, Is.All.EqualTo((FixedPoint2.New(15), FixedPoint2.New(3))));
+        }
     }
 
     /// <summary>

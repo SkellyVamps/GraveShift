@@ -19,6 +19,7 @@ using Content.Shared.Roles;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -32,6 +33,20 @@ public sealed class AntagonistFixesTest : GameTest
 {
     private const string Human = "MobHuman";
     private const string KingRat = "KingRatMigration";
+    private const string TestGlyph = "GraveShiftTestGlyph";
+
+    // Needs no target, unlike the real glyph that needs three cultists.
+    [TestPrototypes]
+    private const string Prototypes = $@"
+- type: entity
+  id: {TestGlyph}
+  components:
+  - type: Appearance
+  - type: CosmicGlyph
+    requiredCultists: 3
+    activationTime: 60
+";
+
     private static readonly EntProtoId Dynamic = "DynamicRule";
     private static readonly EntProtoId CultRole = "MindRoleCosmicCult";
 
@@ -57,10 +72,7 @@ public sealed class AntagonistFixesTest : GameTest
 
             var crew = SSpawnAtPosition(Human, map.GridCoords);
             _minds.TransferTo(_minds.CreateMind(null), crew);
-            var cultist = SSpawnAtPosition(Human, map.GridCoords);
-            var mind = _minds.CreateMind(null);
-            _minds.TransferTo(mind, cultist);
-            _roles.MindAddRole(mind, CultRole, silent: true);
+            var cultist = SpawnCultist(map.GridCoords);
             var ghost = SSpawnAtPosition("MobObserver", map.GridCoords);
 
             using (Assert.EnterMultipleScope())
@@ -72,6 +84,68 @@ public sealed class AntagonistFixesTest : GameTest
 
             string Examine(EntityUid user) => FormattedMessage.RemoveMarkupPermissive(_examine.GetExamineText(glyph, user).ToMarkup());
         });
+    }
+
+    [Test]
+    [Description("A cult leader who is alone sees the lower number of cultists that a glyph then needs, and that number is enough to start it.")]
+    public async Task GlyphTellsLoneLeaderTheRealNumber()
+    {
+        var map = await Pair.CreateTestMap();
+
+        await Server.WaitAssertion(() =>
+        {
+            var glyph = SSpawnAtPosition(TestGlyph, map.GridCoords);
+            var comp = SEntMan.GetComponent<CosmicGlyphComponent>(glyph);
+            comp.State = GlyphStatus.Ready;
+
+            var leader = SpawnCultist(map.GridCoords);
+            SEntMan.EnsureComponent<CosmicCultLeadComponent>(leader);
+            var cultist = SpawnCultist(map.GridCoords);
+
+            // The two of them stand at the glyph, which needs three.
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(Examine(leader), Does.Contain(Text(3)), "A leader who is not alone sees another number.");
+                Assert.That(Examine(cultist), Does.Contain(Text(3)));
+            }
+
+            Use(leader);
+            Assert.That(comp.State, Is.EqualTo(GlyphStatus.Ready), "Two cultists are enough without a leader who is alone.");
+
+            var lone = SEntMan.EnsureComponent<LoneCosmicCultLeadComponent>(leader);
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(Examine(leader), Does.Contain(Text(2)));
+                Assert.That(Examine(leader), Does.Not.Contain(Text(3)));
+                Assert.That(Examine(cultist), Does.Contain(Text(3)), "The lower number is only for the leader.");
+            }
+
+            lone.CultAbilityDeduction = 10;
+            Assert.That(Examine(leader), Does.Contain(Text(1)), "The number goes below one.");
+            lone.CultAbilityDeduction = 1;
+
+            Use(cultist);
+            Assert.That(comp.State, Is.EqualTo(GlyphStatus.Ready), "The lower number works for others than the leader.");
+            Use(leader);
+            Assert.That(comp.State, Is.EqualTo(GlyphStatus.Active), "The number that the leader sees is not enough.");
+
+            void Use(EntityUid user) => SEntMan.EventBus.RaiseLocalEvent(glyph, new ActivateInWorldEvent(user, glyph, true));
+
+            string Examine(EntityUid user) => FormattedMessage.RemoveMarkupPermissive(_examine.GetExamineText(glyph, user).ToMarkup());
+        });
+
+        string Text(int count) =>
+            FormattedMessage.RemoveMarkupPermissive(Loc.GetString("cosmic-examine-glyph-cultcount", ("COUNT", count)));
+    }
+
+    private EntityUid SpawnCultist(EntityCoordinates coordinates)
+    {
+        var cultist = SSpawnAtPosition(Human, coordinates);
+        var mind = _minds.CreateMind(null);
+        _minds.TransferTo(mind, cultist);
+        _roles.MindAddRole(mind, CultRole, silent: true);
+        SEntMan.EnsureComponent<CosmicCultComponent>(cultist);
+        return cultist;
     }
 
     [Test]

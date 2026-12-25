@@ -597,6 +597,8 @@ namespace Content.Server.Administration.Systems
         {
             base.Update(frameTime);
 
+            SendWaitingMessages(); // GraveShift
+
             foreach (var userId in _messageQueues.Keys.ToArray())
             {
                 if (_processingChannels.Contains(userId))
@@ -676,16 +678,17 @@ namespace Content.Server.Administration.Systems
             var escapedText = FormattedMessage.EscapeText(bwoinkParams.Message.Text);
             var adminColor = _config.GetCVar(GoobCVars.AdminBwoinkColor);
             var adminPrefix = "";
-            var bwoinkText = $"{bwoinkParams.SenderName}";
+            var senderName = FormattedMessage.EscapeText(bwoinkParams.SenderName); // GraveShift - names are only text
+            var bwoinkText = senderName; // GraveShift
 
             //Getting an administrator position
             if (_config.GetCVar(CCVars.AhelpAdminPrefix))
             {
                 if (bwoinkParams.SenderAdmin is not null && bwoinkParams.SenderAdmin.Title is not null)
-                    adminPrefix = $"[bold]\\[{bwoinkParams.SenderAdmin.Title}\\][/bold] ";
+                    adminPrefix = $"[bold]\\[{FormattedMessage.EscapeText(bwoinkParams.SenderAdmin.Title)}\\][/bold] "; // GraveShift - escaped
 
                 if (_config.GetCVar(GoobCVars.UseDiscordRoleName) && bwoinkParams.RoleName is not null)
-                    adminPrefix = $"[bold]\\[{bwoinkParams.RoleName}\\][/bold] ";
+                    adminPrefix = $"[bold]\\[{FormattedMessage.EscapeText(bwoinkParams.RoleName)}\\][/bold] "; // GraveShift - escaped
             }
 
             // If role color is enabled and exists, use it, otherwise use the discord reply color
@@ -707,15 +710,17 @@ namespace Content.Server.Administration.Systems
             {
                 if (bwoinkParams.SenderAdmin.Flags ==
                     AdminFlags.Adminhelp) // Mentor. Not full admin. That's why it's colored differently.
-                    bwoinkText = $"[color=purple]{adminPrefix}{bwoinkParams.SenderName}[/color]";
+                    bwoinkText = $"[color=purple]{adminPrefix}{senderName}[/color]";
                 else if (bwoinkParams.FromWebhook || bwoinkParams.SenderAdmin.HasFlag(AdminFlags.Adminhelp)) // Frontier: anything sent via webhooks are from an admin.
-                    bwoinkText = $"[color={adminColor}]{adminPrefix}{bwoinkParams.SenderName}[/color]";
+                    bwoinkText = $"[color={adminColor}]{adminPrefix}{senderName}[/color]";
             }
 
             if (bwoinkParams.FromWebhook)
                 bwoinkText = $"{_config.GetCVar(GoobCVars.DiscordReplyPrefix)}{bwoinkText}";
 
-            bwoinkText = $"{(bwoinkParams.Message.AdminOnly ? Loc.GetString("bwoink-message-admin-only") : !bwoinkParams.Message.PlaySound ? Loc.GetString("bwoink-message-silent") : "")} {bwoinkText}: {escapedText}";
+            bwoinkText = $"{(bwoinkParams.Message.AdminOnly ? Loc.GetString("bwoink-message-admin-only") : !bwoinkParams.Message.PlaySound ? Loc.GetString("bwoink-message-silent") : "")} {bwoinkText}: ";
+            var messageStart = bwoinkText; // GraveShift
+            bwoinkText += escapedText; // GraveShift
 
             // If it's not an admin / admin chooses to keep the sound and message is not an admin only message, then play it.
             var playSound = (bwoinkParams.SenderAdmin == null || bwoinkParams.Message.PlaySound) && !bwoinkParams.Message.AdminOnly;
@@ -726,18 +731,13 @@ namespace Content.Server.Administration.Systems
 
             // Notify all admins
             if (!bwoinkParams.UserOnly)
-            {
-                foreach (var channel in admins)
-                {
-                    RaiseNetworkEvent(msg, channel);
-                }
-            }
+                SendWithNameLinks(msg, messageStart, bwoinkParams.Message.Text, admins); // GraveShift, was msg to each of them
 
             string adminPrefixWebhook = "";
 
             if (_config.GetCVar(CCVars.AhelpAdminPrefixWebhook) && bwoinkParams.SenderAdmin is not null && bwoinkParams.SenderAdmin.Title is not null)
             {
-                adminPrefixWebhook = $"[bold]\\[{bwoinkParams.SenderAdmin.Title}\\][/bold] ";
+                adminPrefixWebhook = $"[bold]\\[{FormattedMessage.EscapeText(bwoinkParams.SenderAdmin.Title)}\\][/bold] "; // GraveShift - escaped
             }
 
             // Notify player
@@ -757,7 +757,7 @@ namespace Content.Server.Administration.Systems
                         else if (bwoinkParams.SenderAdmin is not null && bwoinkParams.SenderAdmin.HasFlag(AdminFlags.Adminhelp))
                             overrideMsgText = $"[color=red]{adminPrefixWebhook}{_overrideClientName}[/color]";
                         else
-                            overrideMsgText = $"{bwoinkParams.SenderName}"; // Not an admin, name is not overridden.
+                            overrideMsgText = senderName; // Not an admin, name is not overridden.
 
                         if (bwoinkParams.FromWebhook)
                             overrideMsgText = $"{_config.GetCVar(GoobCVars.DiscordReplyPrefix)}{overrideMsgText}";

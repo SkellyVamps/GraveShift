@@ -17,7 +17,7 @@ public sealed partial class BwoinkSystem
     [GeneratedRegex(@"^[()\-.\s]*$")]
     private static partial Regex IgnoredWordRegex();
 
-    private readonly record struct NameMatchOption(string Name, EntityUid Entity)
+    private readonly record struct NameMatchOption(string Name, NetEntity Entity) // GraveShift - was EntityUid, but clients read it as NetEntity
     {
         public readonly string[] NameWords = WordBoundRegex().Split(Name);
 
@@ -47,7 +47,7 @@ public sealed partial class BwoinkSystem
             if (comp.LastMind is null)
                 continue;
 
-            list.Add(new NameMatchOption(Name(entity), entity));
+            list.Add(new NameMatchOption(Name(entity), GetNetEntity(entity)));
         }
 
         return list;

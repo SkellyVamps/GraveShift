@@ -71,7 +71,7 @@ In this order unless you say otherwise:
 6. **Vulpkanin:** move to official's Vulpkanin species, porting Goob's extras onto it.
 7. **Body system:** move Shitmed (surgery, wounds, limbs) onto official's new body system ("Nubody"). This is the largest of these and unblocks the official content that is currently skipped or converted.
 8. **Rebrand** to "The Grave Yard Shift" (see `Docs/Branding/graveyard-shift-concepts.md`), keeping Goob's patron features for your own Patreon or admin hand-outs.
-9. **Admin help name links and AFK ping:** port official's clickable "quick info" player names and AFK ping (June 2026) onto Goob's admin help system.
+9. **Admin help name links and AFK ping:** port official's clickable "quick info" player names and AFK ping (June 2026) onto Goob's admin help system. The name links are done (2026-12-25).
 10. **Guardian (holoparasite):** move Goob's server guardian, including the magical lamp, onto official's shared guardian code (official moved it in June 2026).
 11. ~~**Old-format overrides:**~~ Done in April (you chose "Now, before May"). See the Month 12 review decisions.
 12. **Vehicles:** port official's vehicle system (keys, new wheelchair and janicart, vehicle-driven mechs) onto Goob's mechs and vehicles.
@@ -2114,6 +2114,9 @@ Collected from four rounds on Box, Cog, Origin and Delta with one server and one
 
 ## Answers of 2026-12-25 as built
 
+The syndicate cigarette, the mice, the clown car, the name links, the glyph and the derelict cyborgs changed again the same
+day: see "Second round as built" at the end of this file.
+
 What was built from the table above, and the calls made on the way. Not yet looked at in a running game with players.
 
 Checked: the Release build, the YAML linter, the tests that these changes can affect, and one server round on Box without
@@ -2187,6 +2190,59 @@ found on the way and left alone are in `Docs/older-bugs-found.md`; the questions
 | Haunt | Flash protection does not help against it |
 | Cosmic glyph | A cult leader who is alone sees the real, lower number |
 | Mice | Put the 3 mouse bites back, beside the 15 protein |
+
+### Second round as built (2026-12-25)
+
+Checked: the Release build, the YAML linter and the tests that these changes can affect. The name links, the info popup, the
+player's view without links and the clown car's button were also looked at in a running game. Not checked: the full test suite, the
+real Discord, and the Dynamic chances in real rounds.
+
+Data and antagonists:
+
+| Subject | As built |
+|---|---|
+| Syndicate cigarettes | 10 nicotine and 20 omnizine, as official has it, in a cigarette with room for 30 (Goob's others have room for 25). Smoked at the usual speed it lasts about 10 minutes. Grinding gives the same 10 and 20. The old extra list that gave only 5 omnizine when ground is not back |
+| Who gets them | The syndicate pack and the blueshield's pack, which inherits its contents. Syndicate monkeys and kobolds also start with one such cigarette in the mouth (`SyndicateOperativeGearMonkey`). The text and the price of 5 telecrystals are unchanged |
+| Mice | 15 uncooked protein and 3 mouse bites, room for 30. Exactly the ten mice that had bites before; the cancer mouse never had any |
+| Derelict cyborgs in Dynamic | Two checks could not read a list inside the list: the price and "once per round". Both now can, and so does the check for the delay between runs, which had the same fault |
+| Price of a list | That of its most expensive entry, so Dynamic can always pay for what it picks. All six cyborg events cost 45 |
+| "Once per round" for a list | A list counts as one rule: all runs of its entries together. An event that ends itself at once, because there is no station to come to, does not count, as with every other event |
+| Limits of the cyborg entry | Unchanged: weight 25, 20 players, 30 minutes. The hostile assault cyborg is one of the six (15 parts in 100), as in the other modes. Goob's separate syndicate cyborg event keeps its own limit, so a round can have one of each |
+| Rat king, Haunt | Unchanged, as answered |
+| Cosmic glyph | Starting and examining a glyph ask one shared function (`GetRequiredCultists`). Only a leader with the game's own mark for being alone sees the lower number. The mark is never taken away, so a leader who was alone once keeps the lower number after converting others. The check when a glyph finishes still uses the normal number (questions 6 and 7 in `Docs/pending-decisions.md`). In practice this is the Glyph of Truth: 2 instead of 3 |
+
+The cyborg list is the only entry in the game data that uses these checks on a list, so no other event is new in Dynamic rounds.
+Each time Dynamic picks an event after 30 minutes with 20 or more players, every other midround entry now has a smaller share.
+Worked out from the weights, with enough budget and before any once-per-round event has run:
+
+| Situation | Derelict cyborgs | Every other entry keeps |
+|---|---|---|
+| 20 players, 30 to 45 minutes | about 11% | about 89% of its earlier chance |
+| 20 players, 45 to 50 minutes | about 10% | about 90% |
+| 50 players, after 50 minutes | about 7% | about 93% |
+
+Admin help window:
+
+| Subject | As built |
+|---|---|
+| The link | Official's: the name in bold and a small "(?)" after it, which opens the info popup with its links to the player panel, a message and following. In messages from players, admins and Discord |
+| Who gets links | Only admins with the admin help right at the moment of sending. Players get the same text as before, the server refuses their requests for the popup, and the Discord relay has no links |
+| Which words | A link starts at a word of at least 4 letters (`ahelp.quick_info_start_word_size`). Further words of the same name may be shorter, as in official |
+| Markup | Typed markup stays plain text. Sender names, Discord role names and admin titles are now plain text too, so colours put into a title on purpose no longer work in this window |
+| Order and waiting | Names are looked up beside the game. Messages to admins wait in a queue, so they stay in order, at most 1 second; after that a message goes out without links |
+| Number in the link | The one that clients know the player's body by. Official put the server's own number there |
+
+Clown car:
+
+| Subject | As built |
+|---|---|
+| Button | "Fold cannon", with the text "Fold the car's cannon out or in. It is only for show." The icon is the car with its cannon out. It uses the existing animation and sounds and changes nothing else |
+| Wait | 3 seconds; the animation takes 1.8. The car keeps the button, so getting out and in again does not skip the wait |
+| Who has it | Only the driver of a car with its key (a bike horn) in. It goes away when the driver gets out, the key is taken or the car breaks; an unfolded cannon then folds in with its sound |
+| Getting into the seat | Found while looking at it in the game: a clown who dragged themselves onto the car landed in the back and could not drive, because two systems answered the drag in no fixed order. The seat now goes first (one line in `SharedBuckleSystem.Interaction.cs`); everybody else still lands in the back. The clown car is the only thing with both a seat and such a container |
+
+Older faults that were found on the way and left alone are in `Docs/older-bugs-found.md`; the questions for the owner are in
+`Docs/pending-decisions.md`.
 
 ## Voice disguiser: answers and choices (2026-12-25)
 

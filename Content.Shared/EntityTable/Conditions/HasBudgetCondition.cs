@@ -1,3 +1,4 @@
+using Content.Shared._GraveShift.EntityTable;
 using Content.Shared.EntityTable.EntitySelectors;
 using Content.Shared.GameTicking.Rules.Components;
 using Robust.Shared.Prototypes;
@@ -14,6 +15,7 @@ public sealed partial class HasBudgetCondition : EntityTableCondition
     /// <summary>
     /// Used for determining the cost for the budget.
     /// If null, attempts to fetch the cost from the attached selector.
+    /// GraveShift: for a list that is the cost of its most expensive entry.
     /// </summary>
     [DataField]
     public int? CostOverride;
@@ -33,17 +35,23 @@ public sealed partial class HasBudgetCondition : EntityTableCondition
         }
         else
         {
-            if (root is not EntSelector entSelector)
+            // GraveShift - also reads the price of a list: that of its most expensive entry, so whatever it picks can be paid.
+            var rules = root.GetPossibleSpawns(entMan, proto, ctx);
+            if (rules.Count == 0)
                 return false;
 
-            if (!proto.Index(entSelector.Id).TryComp(out DynamicRuleCostComponent? costComponent, entMan.ComponentFactory))
+            cost = int.MinValue;
+            foreach (var rule in rules)
             {
-                var log = Logger.GetSawmill("HasBudgetCondition");
-                log.Error($"Rule {entSelector.Id} does not have a DynamicRuleCostComponent.");
-                return false;
-            }
+                if (!proto.Index(rule).TryComp(out DynamicRuleCostComponent? costComponent, entMan.ComponentFactory))
+                {
+                    var log = Logger.GetSawmill("HasBudgetCondition");
+                    log.Error($"Rule {rule} does not have a DynamicRuleCostComponent.");
+                    return false;
+                }
 
-            cost = costComponent.Cost;
+                cost = Math.Max(cost, costComponent.Cost);
+            }
         }
 
         return budget >= cost;

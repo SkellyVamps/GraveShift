@@ -71,7 +71,15 @@
   suffix: syndicate
   parent: Cigarette
   name: cigarette
-  # GraveShift - no solution of its own: by the owner's decision it holds what every cigarette holds, 15u nicotine.
+  components:
+  - type: Solution
+    solution:
+      maxVol: 30 # GraveShift - official's size; Goob's BaseCigar has room for only 25
+      reagents:
+        - ReagentId: Nicotine
+          Quantity: 10
+        - ReagentId: Omnizine
+          Quantity: 20
 
 - type: entity
   id: CigaretteOmnizine

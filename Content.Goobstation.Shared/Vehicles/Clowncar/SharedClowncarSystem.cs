@@ -7,6 +7,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Stunnable;
 using Robust.Shared.Containers;
+using Robust.Shared.Network; // GraveShift
 using Robust.Shared.Serialization;
 using Robust.Shared.Audio.Systems;
 
@@ -52,6 +53,7 @@ public abstract partial class SharedClowncarSystem : EntitySystem
     [Dependency] private SharedStunSystem _stunSystem = default!;
     [Dependency] private SharedAudioSystem _audioSystem = default!;
     [Dependency] private SharedCombatModeSystem _combatSystem = default!;
+    [Dependency] private INetManager _net = default!; // GraveShift
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -63,6 +65,7 @@ public abstract partial class SharedClowncarSystem : EntitySystem
         SubscribeLocalEvent<ClowncarComponent, UnstrappedEvent>(OnUnBuckle);
         SubscribeLocalEvent<ClowncarComponent, ClowncarFireModeActionEvent>(OnClowncarFireModeAction);
         SubscribeLocalEvent<ClowncarComponent, EntRemovedFromContainerMessage>(OnEntRemoved);
+        SubscribeLocalEvent<ClowncarComponent, VehicleDriverChangedEvent>(OnDriverChanged); // GraveShift
     }
 
     /// <summary>
@@ -105,12 +108,27 @@ public abstract partial class SharedClowncarSystem : EntitySystem
                 _actionsSystem.RemoveAction(actionId);
             }
         }
+    }
 
-        ToggleCannon(uid, component, args.Buckle.Owner, false); // GraveShift
+    // GraveShift - only the driver has the button for the cannon. Without a driver it folds in.
+    private void OnDriverChanged(Entity<ClowncarComponent> ent, ref VehicleDriverChangedEvent args)
+    {
+        if (args.Driving)
+        {
+            _actionsSystem.AddAction(args.Driver, ref ent.Comp.FoldCannonActionEntity, ent.Comp.FoldCannonAction, ent);
+            return;
+        }
+
+        if (ent.Comp.FoldCannonActionEntity is { } action)
+            _actionsSystem.RemoveAction(action);
+
+        // The client does not reliably know who drives, so everybody hears this from the server.
+        if (_net.IsServer)
+            ToggleCannon(ent, ent.Comp, null, false);
     }
 
     // GraveShift - the look and the sound of fire mode. The car has no working cannon.
-    private void ToggleCannon(EntityUid uid, ClowncarComponent component, EntityUid user, bool activated)
+    private void ToggleCannon(EntityUid uid, ClowncarComponent component, EntityUid? user, bool activated)
     {
         if (IsFireModeEnabled(uid) == activated)
             return;

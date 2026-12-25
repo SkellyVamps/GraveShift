@@ -232,16 +232,7 @@ public sealed class BwoinkRelayTest : GameTest
     [Test]
     public async Task OnlyLongEnoughWordsStartANameLink()
     {
-        var map = await Pair.CreateTestMap();
-        var link = string.Empty;
-        await Server.WaitAssertion(() =>
-        {
-            link = _loc.GetString("bwoink-message-name-link");
-            var body = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
-            _meta.SetEntityName(body, "Ann Quillfeather");
-            _minds.TransferTo(_minds.CreateMind(null).Owner, body);
-        });
-
+        var link = await SpawnNamed();
         Assert.That(Server.CfgMan.GetCVar(CCVars.AhelpQuickInfoStartWordSize), Is.EqualTo(4));
         Assert.That(await GetLinks("Ann hit me"), Does.Not.Contain(link), "Three letters.");
         Assert.That(await GetLinks("Quillfeather hit me"), Does.Contain(link));
@@ -251,6 +242,36 @@ public sealed class BwoinkRelayTest : GameTest
         Assert.That(await GetLinks("Ann hit me"), Does.Contain(link), "With the setting at three.");
         await OverrideCVar(Side.Server, CCVars.AhelpQuickInfoStartWordSize, 13);
         Assert.That(await GetLinks("Quillfeather hit me"), Does.Not.Contain(link), "With the setting at thirteen.");
+    }
+
+    [Test]
+    [Description("The links are for the window of admins in the game, not for Discord.")]
+    public async Task TheRelayGetsNoNameLinks()
+    {
+        IgnoreInDebug();
+        var link = await SpawnNamed();
+        await StartWebhook(true);
+
+        await Send("Quillfeather hit me");
+        await WaitFor(() => _posts.Count == 1, "The message was not relayed.");
+        Assert.That(_posts[0], Does.Contain("Quillfeather hit me").And.Not.Contain(link));
+    }
+
+    /// <summary>
+    /// Adds a player's body with a name to look for, and returns the text of the links to it.
+    /// </summary>
+    private async Task<string> SpawnNamed()
+    {
+        var map = await Pair.CreateTestMap();
+        var link = string.Empty;
+        await Server.WaitAssertion(() =>
+        {
+            link = _loc.GetString("bwoink-message-name-link");
+            var body = SEntMan.SpawnAtPosition("MobHuman", map.GridCoords);
+            _meta.SetEntityName(body, "Ann Quillfeather");
+            _minds.TransferTo(_minds.CreateMind(null).Owner, body);
+        });
+        return link;
     }
 
     private async Task<string> GetLinks(string message)

@@ -50,3 +50,20 @@
       map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:DrivingWithStyleActionEvent
+
+- type: entity # GraveShift
+  parent: BaseAction
+  id: ActionClowncarFoldCannon
+  name: Fold cannon
+  description: Fold the car's cannon out or in. It is only for show.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    useDelay: 3
+  - type: Sprite
+    layers:
+    - sprite: _Goobstation/Objects/Vehicles/clowncar.rsi
+      state: clowncar_fire
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:ClowncarFireModeActionEvent

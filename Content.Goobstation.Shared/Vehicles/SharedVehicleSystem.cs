@@ -256,6 +256,11 @@ public abstract partial class SharedVehicleSystem : EntitySystem
 
         if (HasComp<TileMovementComponent>(driver))
             EnsureComp<TileMovementComponent>(vehicle);
+
+        // GraveShift - start
+        var driverEv = new VehicleDriverChangedEvent(driver, true);
+        RaiseLocalEvent(vehicle, ref driverEv);
+        // GraveShift - end
     }
 
     private void Dismount(EntityUid driver, EntityUid vehicle)
@@ -282,6 +287,11 @@ public abstract partial class SharedVehicleSystem : EntitySystem
 
         if (HasComp<TileMovementComponent>(vehicle))
             RemComp<TileMovementComponent>(vehicle);
+
+        // GraveShift - start
+        var driverEv = new VehicleDriverChangedEvent(driver, false);
+        RaiseLocalEvent(vehicle, ref driverEv);
+        // GraveShift - end
     }
 
     private void OnItemSlotEject(EntityUid uid, VehicleComponent comp, ref ItemSlotEjectAttemptEvent args)

@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using Content.Shared._GraveShift.EntityTable;
 using Content.Shared.EntityTable.EntitySelectors;
 using Content.Shared.GameTicking;
 using Robust.Shared.Prototypes;
@@ -26,22 +27,13 @@ public sealed partial class ReoccurrenceDelayCondition : EntityTableCondition
         IPrototypeManager proto,
         EntityTableContext ctx)
     {
-        string rule;
-        if (RuleOverride is { } ruleOverride)
-        {
-            rule = ruleOverride;
-        }
-        else
-        {
-            rule = root is EntSelector entSelector
-                ? entSelector.Id
-                : string.Empty;
-        }
-
-        if (rule == string.Empty)
-            return false;
-
         var gameTicker = entMan.System<GameTicker>();
-        return gameTicker.GetLastRuleTime(rule) + Delay <= gameTicker.RoundDuration();
+        if (RuleOverride is { } ruleOverride)
+            return gameTicker.GetLastRuleTime(ruleOverride) + Delay <= gameTicker.RoundDuration();
+
+        // GraveShift - also works on a list, which counts as one rule: the delay runs from the latest of its entries.
+        var rules = root.GetPossibleSpawns(entMan, proto, ctx);
+        return rules.Count > 0
+            && rules.All(rule => gameTicker.GetLastRuleTime(rule) + Delay <= gameTicker.RoundDuration());
     }
 }

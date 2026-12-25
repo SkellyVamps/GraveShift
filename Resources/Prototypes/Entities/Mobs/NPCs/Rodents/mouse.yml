@@ -175,6 +175,13 @@
   - type: SolutionManager # GraveShift - converted from the old format. The food solution is SolutionVermin's
     solutions:
     - SolutionMelee5
+  - type: Solution # GraveShift - SolutionVermin's protein and Goob's mouse bites
+    solution:
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 15
+      - ReagentId: MouseBites
+        Quantity: 3
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Mouse

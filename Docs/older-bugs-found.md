@@ -40,7 +40,7 @@ with a date, it was repaired after the owner's answer. Line numbers are from the
 - Content.Goobstation.Server/Penalties/Systems/OuterSlotPenaltySystem.cs:32 - TryChangeDamage returns a bool, so the old '!= null' was always true: the penalty popup shows even when no damage was applied, and the warning branch could never run. Probably meant to test the bool. The popup still always shows; the unreachable warning was removed. Fixed 2026-12-25: the popup only shows if the clothing did damage.
 - Content.Goobstation.Server/StationReport/StationReportDiscordIntergration.cs and StationReportDiscordIntergrationSystem.cs - two near-identical systems both handle StationReportEvent, so each station report is probably sent to Discord twice. One was probably meant to be deleted.
 - Content.Goobstation.Server/Supermatter/Consoles/SupermatterConsoleSystem.cs:23-26 (original lines) - an update timer and a 1 second interval were declared but never used. A periodic console refresh was probably intended. The dead fields were removed.
-- Content.Goobstation.Client/Vehicles/Clowncar/ClowncarSystem.cs:21-31 - the appearance handler reads the fire mode and the layer state and then does nothing, and PlayAnimation is never called. A fire-mode animation was probably intended. Fixed 2026-12-25: switching fire mode plays the animation and the sounds that the car already had. No button switches it yet, so players do not see it.
+- Content.Goobstation.Client/Vehicles/Clowncar/ClowncarSystem.cs:21-31 - the appearance handler reads the fire mode and the layer state and then does nothing, and PlayAnimation is never called. A fire-mode animation was probably intended. Fixed 2026-12-25: switching fire mode plays the animation and the sounds that the car already had. Since the second round of answers of that day the driver has a button for it.
 - Content.Goobstation.Server/Changeling/ChangelingSystem.cs:356 - the screech loops over nearby players but kicks the camera of 'uid' (the changeling) each time. Probably meant gamer.AttachedEntity. Fixed 2026-12-25: every victim's screen shakes, the changeling's own does not.
 - Content.Goobstation.Server/Changeling/ChangelingSystem.cs:333 - Next(0, SoundPool.Count - 1) has an exclusive upper bound, so the last sound is never played. Probably meant Next(0, Count). Fixed 2026-12-25: all three sounds can play.
 - Content.Goobstation.Shared/Factory/Filters/AutomationFilterSystem.cs:182 - the pattern 'NameFilterMode.End | NameFilterMode.Match' is a bitwise OR giving one combined value. It probably should be 'End or Match'.
@@ -116,8 +116,26 @@ By reading the code. Not changed, except where it says so.
   player's later admin help messages were not relayed to Discord until the server restarted. A message that never got an answer
   also kept every player's messages of the next rounds in the old embeds. Official has both. Fixed 2026-12-25.
 - The derelict cyborg event can never be chosen in the Dynamic mode: it is a list inside the list, whose price is not read.
-  Official has the same.
+  Official has the same. Fixed 2026-12-25, together with the "once per round" check of that entry, which had the same fault.
 - Some containers on maps hold their liquid under a name that the item no longer uses, so players probably cannot reach it: the
   spray bottle of bees on both Exo maps, vials on Chloris and in the displaced telescience ruin, and jugs on the Consul shuttle.
 - Content.IntegrationTests/Tests/Chemistry/SprayVaporTests.cs, TestSprayingSpaceCleaner (official): has ended without a result
   since at least 2026-12-20, because one of its assumptions does not hold here. It checks nothing until that is looked into.
+
+## Found while building the second round of answers of 2026-12-25
+
+By reading the code and in a running game. Not changed, except where it says so.
+
+- Clown car: a clown who dragged themselves onto the car landed in the back instead of the seat. Fixed 2026-12-25.
+- Clown car: it asks for one hand but blocks both, because the check whether somebody can sit down already takes a hand, and it runs twice.
+- Clown car: the driver is drawn on top of the car, although its settings ask for the car to be drawn over the driver.
+- Content.Server/_DV/CosmicCult/CosmicGlyphSystem.cs, ActivateGlyph: when a glyph finishes, the number of cultists is compared
+  with the normal number, not with the lower one of a leader who is alone. Such a leader with one helper at the Glyph of Truth gets
+  its effect, but also the failure sound, no damage to the cultists and no success effect.
+- A cult leader gets the mark for being alone when they are made leader while the cult counts one member, or when the other cultists
+  are deconverted (with a mind) until one is left. When the others die or are deleted, the count does not go down, so there is no mark.
+- The mark for being alone is never taken away. CosmicCultRuleSystem.OnAddedCultist would do it, but nothing in the code raises its
+  event, CosmicCultAddedCultistEvent. A leader who was alone once and then converts others still needs, and reads, 2 instead of 3 at
+  the Glyph of Truth. The number on the glyph and the number needed to start it agree in all these cases.
+- Clown car: when the key is taken, the clown who still sits in the car keeps the "Quiet back there" and "JukeBox" buttons without being
+  the driver.
