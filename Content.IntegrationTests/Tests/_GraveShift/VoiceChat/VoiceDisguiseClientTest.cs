@@ -242,6 +242,9 @@ public sealed class VoiceDisguiseClientTest : VoiceDisguiseGameTest
     [Test]
     public async Task TheTestRunsOnlyOnceTheServerSaysSo()
     {
+        // The server allows a player five changes per real second, and the test before this one may have used them up.
+        await Task.Delay(1100);
+
         var body = await EmbodyClient(0f);
         await Wear(body, Syndicate);
         await Client.WaitPost(() => _menu.OpenWindow());

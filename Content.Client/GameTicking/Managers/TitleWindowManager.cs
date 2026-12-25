@@ -43,7 +43,7 @@ public sealed partial class TitleWindowManager
         var hostname = string.IsNullOrWhiteSpace(windowTitle) ? _cfg.GetCVar(CVars.GameHostName) : windowTitle;
 
         _clyde.SetWindowTitle(
-            _cfg.GetCVar(CCVars.GameHostnameInTitlebar)
+            _cfg.GetCVar(CCVars.GameHostnameInTitlebar) && hostname != defaultWindowTitle // GraveShift - not the same name twice
                 ? hostname + " - " + defaultWindowTitle
                 : defaultWindowTitle);
     }

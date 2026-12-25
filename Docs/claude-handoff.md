@@ -116,7 +116,7 @@ Added by the owner the same day for the voice work:
   controlled in game. Check first how their other repo and Goob's voice chat each connect today.
 
 Then follow-ups 1-15 in `Docs/upstream-sync-review.md` (warnings as errors, predicted batteries, Nubody, vehicles,
-antag selection, weather, ...) and the rebrand (follow-up 8).
+antag selection, weather, ...). The rebrand (follow-up 8) is done, see "Rebrand" in `Docs/upstream-sync-review.md`.
 
 ## Left for the owner in the map editor
 

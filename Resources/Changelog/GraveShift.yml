@@ -1,0 +1,37 @@
+Name: GraveShift
+Order: -2
+Entries:
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Everything new from the official game up to December 2026 is in, next to what Goob Station added."
+  - type: Add
+    message: "New things on the station: hardsuit injectors, the document printer and the station goal event."
+  id: 1
+  time: '2026-12-22T12:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "You can now talk, shout or whisper with your voice. Walls, doors and windows muffle you, and nobody hears you through vacuum."
+  - type: Add
+    message: "The Service Record keeps your standing points, and each department head has an exam."
+  id: 2
+  time: '2026-12-24T12:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The voice panel gives you two voice radio channels, one for each ear if you like."
+  - type: Add
+    message: "Headsets that can use the Syndicate channel can change your voice and the name others see."
+  - type: Add
+    message: "Job skills: people are good at what their job teaches them and clumsy at the rest. Read a handbook or find a teacher to learn more."
+  - type: Add
+    message: "NanoChat has a contact list that fills itself, and you can call people."
+  - type: Tweak
+    message: "Jobs now depend on standing points instead of playtime."
+  - type: Tweak
+    message: "The green tint of meson goggles is now a player setting."
+  - type: Tweak
+    message: "Welcome to The Grave Yard Shift: a new name, a new logo and Grave Coins. The Christmas decorations are down and the usual lobby music and maps are back."
+  id: 3
+  time: '2026-12-25T12:00:00.0000000+00:00'

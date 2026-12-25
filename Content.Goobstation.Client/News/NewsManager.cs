@@ -3,6 +3,7 @@ using System.Linq;
 using Content.Client.Guidebook;
 using Content.Goobstation.Client.VoiceChat;
 using Content.Goobstation.Common.CCVar;
+using Content.Shared.CCVar; // GraveShift
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Configuration;
@@ -45,6 +46,7 @@ public sealed partial class NewsManager
 
         _cfg.OnValueChanged(GoobCVars.NewsPinned, _ => Refresh());
         _cfg.OnValueChanged(GoobCVars.VoiceChatEnabled, _ => Refresh());
+        _cfg.OnValueChanged(CCVars.InfoLinksPatreon, _ => Refresh()); // GraveShift
         _voice.WebConnectedChanged += _ => Refresh();
         _proto.PrototypesReloaded += OnPrototypesReloaded;
 

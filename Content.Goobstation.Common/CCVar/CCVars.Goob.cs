@@ -295,7 +295,7 @@ public sealed partial class GoobCVars
         CVarDef.Create("humanoid.facial_hair_matches_hair", true, CVar.CLIENTONLY | CVar.ARCHIVE, "Changing hair color in the character editor also recolors facial hair.");
 
     public static readonly CVarDef<string> WindowTitle =
-        CVarDef.Create("goob.window_title", "", CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE, "Shown in the client's window title instead of the hostname when set.");
+        CVarDef.Create("goob.window_title", "The Grave Yard Shift", CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE, "Shown in the client's window title instead of the hostname when set.");
 
     #region Xenobiology
 

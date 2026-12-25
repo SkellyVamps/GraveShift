@@ -45,14 +45,14 @@ HOST_KEYS = [
 ]
 
 # RSS feed parameters, change these
-FEED_TITLE       = "Goob Station Changelog"
-FEED_LINK        = "https://github.com/Goob-Station/Goob-Station"
-FEED_DESCRIPTION = "Changelog for Goob Station, a fork of Space Station 14."
+FEED_TITLE       = "The Grave Yard Shift Changelog"
+FEED_LINK        = "https://github.com/SkellyVamps/GraveShift"
+FEED_DESCRIPTION = "Changelog for The Grave Yard Shift, a fork of Space Station 14."
 FEED_LANGUAGE    = "en-US"
 FEED_GUID_PREFIX = "ss14-changelog-goob-"
 FEED_URL         = "https://rss.goobstation.com/changelog.xml"
 
-CHANGELOG_FILE = "Resources/Changelog/GoobChangelog.yml"
+CHANGELOG_FILE = "Resources/Changelog/GraveShift.yml"
 
 TYPES_TO_EMOJI = {
     "Fix":    "🐛",

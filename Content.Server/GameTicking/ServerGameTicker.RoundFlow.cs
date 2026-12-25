@@ -493,6 +493,7 @@ public sealed partial class ServerGameTicker
 
         // Let things add text here.
         var textEv = new RoundEndTextAppendEvent();
+        AddShiftResult(ref textEv); // GraveShift
         RaiseLocalEvent(ref textEv);
 
         var roundEndText = $"{text}\n{textEv.Text}";
@@ -811,7 +812,7 @@ public sealed partial class ServerGameTicker
         var proto = Random.Pick(options);
 
         if (proto.Message != null)
-            _chatSystem.DispatchGlobalAnnouncement(Loc.GetString(proto.Message), playSound: true);
+            _chatSystem.DispatchGlobalAnnouncement(Loc.GetString(proto.Message), playSound: proto.Sound == null) /* GraveShift - not two sounds at once */;
 
         if (proto.Sound != null)
             Audio.PlayGlobal(proto.Sound, Filter.Broadcast(), true);

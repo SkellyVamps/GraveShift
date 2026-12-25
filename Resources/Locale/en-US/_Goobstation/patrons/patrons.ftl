@@ -1,9 +1,9 @@
 patron-tier-game-staff = Game Staff
-patron-tier-central-command = Central Command
-patron-tier-captain = Captain
-patron-tier-station-ai = Station AI
-patron-tier-janitor = Janitor
-patron-tier-assistant = Assistant
+patron-tier-central-command = Lighthouse
+patron-tier-captain = Beacon
+patron-tier-station-ai = Floodlight
+patron-tier-janitor = Lantern
+patron-tier-assistant = Ember
 
 goob-ui-ooc-icon = OOC Icon
 goob-ui-ooc-icon-description = Choose the icon shown next to your name in OOC chat.

@@ -21,7 +21,7 @@ namespace Content.Client.Changelog
         [Dependency] private IConfigurationManager _configManager = default!;
 
         private const string SawmillName = "changelog";
-        public const string MainChangelogName = "Gooblog";
+        public const string MainChangelogName = "GraveShift";
 
         private ISawmill _sawmill = default!;
 

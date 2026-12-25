@@ -2302,3 +2302,54 @@ It now moves on by the measured width, as the engine's own panel does.
 Older faults found on the way, not repaired:
 
 - A tape recorder that is deleted while it records can cause an error in the client, because it plays its stop sound then.
+
+## Rebrand to The Grave Yard Shift (2026-12-25)
+
+The owner's answers:
+
+| Question | Answer |
+|---|---|
+| Logo and style | Logo 1, "Last Light": the Y of Yard is a lighthouse. |
+| How far the story goes | Name and key moments: menu, lobby, welcome text, round start and round end. Nanotrasen, jobs and stations keep their names. |
+| Lobby pictures | Keep all but the Goob ones. Taken out: Goob Nukie, Grand Theft Goob, GoobWars and Bingle money spread. "Goob", the clown, stays. |
+| Currency | Goob Coin becomes Grave Coin. Prices and balances don't change. |
+| Goob's Christmas edition | Back to normal now: lobby pictures, lobby music, nuke music and daily messages. Christmas decorations on the maps stay, the owner edits maps. |
+| Patron levels | Ember, Lantern, Floodlight, Beacon, Lighthouse. Perks, prices and prototype IDs don't change. |
+| Maps | Back to the normal maps and names (Meta Station, Box Station), keeping the owner's own map changes. |
+| Light or medium roleplay | Not decided: light, medium, or light on weekdays and medium at weekends. The rules name neither for now. |
+| Changelog | Goob's tab stays, and a "Grave Yard Shift" tab comes first (`Resources/Changelog/GraveShift.yml`). |
+| "Link Discord Account" button | Hidden until there is a bot. It shows again once `rmc.discord_account_linking_message_link` is set. |
+| Links | Discord `https://discord.gg/G83hjqjx3x`. No website or Patreon yet. |
+
+Chosen while building it:
+
+- The source code link points to the owner's public repository, because the AGPL asks a server to offer its source to its players.
+- The links and the window title are defaults in the code, so they work without a settings file. A server's own `server_config.toml` still wins.
+- The Patreon news and its weekly pop-up stay hidden until `infolinks.patreon` is set (`PatreonLinkSet`).
+- Goob's four dated news posts are no longer listed; one of them forbade tokens on a Goob server. Their texts are still in the project.
+- The round end summary opens with "The light held" when anybody of the crew is alive, and with "The light went out" when nobody is.
+  Working cyborgs count as alive, zombies as dead. Cryosleepers, Central Command and response teams are left out.
+- `goob.window_title` has a fixed name now, so the lobby and the window don't follow `game.hostname`. Set or blank it on a
+  second server with another name.
+- Servers made from the old settings template have `github = ""`, `appeal = ""` and `hostname = "MyServer"` in their file, and
+  those win. They have to be changed there.
+- The daily messages are 32 of our own and Goob's 19 kind ones. Goob's 28 joke messages were taken out. They only show when `hub.use_dynamic_hostname` is on.
+- Rules: only names and contact places changed. What the rules ask of players is still Goob's text.
+- README, funding, issue and pull request templates and the code of conduct name this project. The pull request tick box that
+  allowed Goob to relicense a contribution is gone, and so are Goob's
+  policy text on AI contributions, its contributing section and its note about translations.
+- The logo's lettering is drawn by hand as lines, so no font licence applies. Sources: `Resources/Textures/Logo/*.svg`.
+- `discordRole` in `Patrons/tiers.yml` still holds Goob's role numbers. They need the owner's own when there is a Patreon.
+- Some assets in the game are licensed for non-commercial use only. Check that before selling perks.
+
+How the Christmas edition (`0aaa96d0d99`) was taken off the maps:
+
+- Box, Meta, Central Command, the nuclear operatives' two planets and their shuttle, the trading outpost, the wizard's den, the
+  mining outpost, the pocket dimension and the arena are the versions from just before it. On them the owner's floor tile clean-up was
+  done again with the same rule (checked: on the Christmas versions the rule gives exactly the owner's result), and the fixes
+  made since were kept: Box's turret, the arena's plant beds, the trading outpost's Central Command airlock, the wizard's
+  communications computer and the nuclear operatives' station maps.
+- Snowball has no Goob version without decorations, so only its Christmas trees and spawners for lights, tinsel and presents
+  were taken out (377 objects). The owner's Brigmedic spawn point and locker are still there.
+- Exo was not affected: the game uses the official map. Goob's decorated copy in `Maps/_Goobstation/exo.yml` isn't used.
+- Core, Cog and Kettle only had their one tree swapped for another, and keep it.

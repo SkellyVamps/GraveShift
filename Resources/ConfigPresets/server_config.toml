@@ -22,9 +22,9 @@ max_connections = 256
 
 [game]
 # Name of the server. This is what will be displayed in the server list and lobby.
-hostname = "MyServer"
+hostname = "The Grave Yard Shift"
 # Description of the server. This is what will be displayed in the server list.
-desc = "Just another server, don't mind me!"
+desc = "The last crew on a station that should already be dead. Keep the lights on."
 # The maximum number of players that can connect to the server. (Exluding admins)
 soft_max_players = 30
 # Controls the lobby timer in seconds.
@@ -55,7 +55,7 @@ admins_count_in_playercount = false
 
 [server]
 # Change this to have the changelog and rules "last seen" date stored separately from other servers.
-id = "unknown_server_id"
+id = "GraveShift"
 
 [events]
 # Controls if the game should run station events. (Meteors, Sleeper Syndicates, etc.)
@@ -111,13 +111,14 @@ connectaddress = ""
 
 [infolinks]
 # Links to be displayed in the launcher.
+discord = "https://discord.gg/G83hjqjx3x"
 forum = ""
-github = ""
+github = "https://github.com/SkellyVamps/GraveShift"
 website = ""
 wiki = ""
 patreon = ""
-bug_report = ""
-appeal = ""
+bug_report = "https://discord.gg/G83hjqjx3x"
+appeal = "https://discord.gg/G83hjqjx3x"
 telegram = ""
 
 [discord]
