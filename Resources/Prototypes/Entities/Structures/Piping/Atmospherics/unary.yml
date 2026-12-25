@@ -288,6 +288,7 @@
   placement:
     mode: SnapgridCenter
   components:
+    - type: StationSystemsMachine # GraveShift - crew skills
     - type: Sprite
       sprite: Structures/Piping/Atmospherics/thermomachine.rsi
       snapCardinals: true
@@ -510,6 +511,7 @@
   placement:
     mode: AlignAtmosPipeLayers
   components:
+  - type: StationSystemsMachine # GraveShift - crew skills
   - type: Sprite
     sprite: Structures/Piping/Atmospherics/condenser.rsi
     snapCardinals: true

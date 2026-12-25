@@ -4,6 +4,7 @@
   id: AirSensorBase
   abstract: true
   components:
+  - type: StationSystemsMachine # GraveShift - crew skills
   - type: DeviceNetwork
     deviceNetId: AtmosDevices
     receiveFrequencyId: AtmosMonitor

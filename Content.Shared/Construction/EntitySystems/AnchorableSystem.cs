@@ -433,12 +433,12 @@ public sealed partial class AnchorableSystem : EntitySystem
     }
 
     [Serializable, NetSerializable]
-    private sealed partial class TryUnanchorCompletedEvent : SimpleDoAfterEvent
+    public sealed partial class TryUnanchorCompletedEvent : SimpleDoAfterEvent // GraveShift - public for crew skills
     {
     }
 
     [Serializable, NetSerializable]
-    private sealed partial class TryAnchorCompletedEvent : SimpleDoAfterEvent
+    public sealed partial class TryAnchorCompletedEvent : SimpleDoAfterEvent // GraveShift - public for crew skills
     {
     }
 }

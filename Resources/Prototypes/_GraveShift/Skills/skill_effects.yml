@@ -1,0 +1,206 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# What each skill level changes. A level that is left out plays like the normal game.
+#
+# kind: Time        how long it takes: 1.25 is 25% longer, 0.85 is 15% shorter. Never below 0.5.
+#       Speed       how fast or strong it is: 0.75 is 25% slower, 1.2 is 20% faster. Never above 2.
+#       Multiplier  any other multiplier: 1.3 is 30% more.
+#       Chance      a chance or a share from 0 to 1: 0.6 is 60%.
+# scaled: false     the setting graveshift.skills.strength does not change the number, only 0 switches it off.
+# inUse             whether the game reads the effect yet. The character window only describes effects in use, so set
+#                   "inUse: true" in the same change that makes the game read one.
+
+# Marksmanship
+# Penalty only: nobody shoots better than the normal game.
+- type: crewSkillEffect
+  id: GunSpread
+  skill: Marksmanship
+  name: crew-skill-effect-gun-spread
+  kind: Multiplier
+  unfamiliar: 1.3
+
+# Helm
+- type: crewSkillEffect
+  id: ShuttleHandling
+  skill: Helm
+  name: crew-skill-effect-shuttle-handling
+  kind: Speed
+  unfamiliar: 0.75
+  skilled: 1.1
+  expert: 1.2
+
+- type: crewSkillEffect
+  id: MechSpeed
+  skill: Helm
+  name: crew-skill-effect-mech-speed
+  kind: Speed
+  unfamiliar: 0.85
+  skilled: 1.05
+  expert: 1.1
+
+# Wirecraft
+# One roll for each cut: these three exclude each other.
+- type: crewSkillEffect
+  id: WireCutBolt
+  skill: Wirecraft
+  name: crew-skill-effect-wire-cut-bolt
+  kind: Chance
+  unfamiliar: 0.6
+
+- type: crewSkillEffect
+  id: WireCutBlast
+  skill: Wirecraft
+  name: crew-skill-effect-wire-cut-blast
+  kind: Chance
+  unfamiliar: 0.1
+
+- type: crewSkillEffect
+  id: WireCutEmag
+  skill: Wirecraft
+  name: crew-skill-effect-wire-cut-emag
+  kind: Chance
+  unfamiliar: 0.01
+
+# Always, at any strength above 0.
+- type: crewSkillEffect
+  id: WirePulseBolt
+  skill: Wirecraft
+  name: crew-skill-effect-wire-pulse-bolt
+  kind: Chance
+  unfamiliar: 1
+  scaled: false
+
+- type: crewSkillEffect
+  id: PanelTime
+  skill: Wirecraft
+  name: crew-skill-effect-panel-time
+  kind: Time
+  inUse: true
+  unfamiliar: 1.25
+  skilled: 0.8
+  expert: 0.65
+
+# Station Systems
+- type: crewSkillEffect
+  id: EngineWarning
+  skill: StationSystems
+  name: crew-skill-effect-engine-warning
+  kind: Chance
+  unfamiliar: 1
+  scaled: false
+
+- type: crewSkillEffect
+  id: SystemsTime
+  skill: StationSystems
+  name: crew-skill-effect-systems-time
+  kind: Time
+  inUse: true
+  unfamiliar: 1.25
+  skilled: 0.85
+  expert: 0.75
+
+# Compounding
+- type: crewSkillEffect
+  id: PillWaste
+  skill: Compounding
+  name: crew-skill-effect-pill-waste
+  kind: Chance
+  unfamiliar: 0.1
+
+- type: crewSkillEffect
+  id: HandMixTime
+  skill: Compounding
+  name: crew-skill-effect-hand-mix-time
+  kind: Time
+  inUse: true
+  unfamiliar: 1.25
+  skilled: 0.85
+  expert: 0.7
+
+# Shared with the kitchen and the bar, so there is no penalty.
+- type: crewSkillEffect
+  id: GrinderTime
+  skill: Compounding
+  name: crew-skill-effect-grinder-time
+  kind: Time
+  skilled: 0.85
+  expert: 0.7
+
+# Scalpel Work
+# Unfamiliar is the normal game here, so there is no penalty.
+- type: crewSkillEffect
+  id: SurgerySpeed
+  skill: ScalpelWork
+  name: crew-skill-effect-surgery-speed
+  kind: Speed
+  inUse: true
+  unfamiliar: 1
+  familiar: 1.25
+  skilled: 1.5
+  expert: 2
+
+# Lab Work
+- type: crewSkillEffect
+  id: LabTime
+  skill: LabWork
+  name: crew-skill-effect-lab-time
+  kind: Time
+  inUse: true
+  unfamiliar: 1.25
+  skilled: 0.85
+  expert: 0.7
+
+- type: crewSkillEffect
+  id: ArtifactPoints
+  skill: LabWork
+  name: crew-skill-effect-artifact-points
+  kind: Multiplier
+  skilled: 1.05
+  expert: 1.1
+
+# Workmanship
+- type: crewSkillEffect
+  id: BuildTime
+  skill: Workmanship
+  name: crew-skill-effect-build-time
+  kind: Time
+  inUse: true
+  skilled: 0.85
+  expert: 0.75
+
+# Patient Care
+- type: crewSkillEffect
+  id: CareTime
+  skill: PatientCare
+  name: crew-skill-effect-care-time
+  kind: Time
+  inUse: true
+  skilled: 0.85
+  expert: 0.7
+
+# Galley Craft
+- type: crewSkillEffect
+  id: KitchenTime
+  skill: GalleyCraft
+  name: crew-skill-effect-kitchen-time
+  kind: Time
+  inUse: true
+  skilled: 0.85
+  expert: 0.7
+
+# Green Thumb
+- type: crewSkillEffect
+  id: HarvestExtra
+  skill: GreenThumb
+  name: crew-skill-effect-harvest-extra
+  kind: Chance
+  skilled: 0.2
+  expert: 0.4
+
+- type: crewSkillEffect
+  id: PlantTime
+  skill: GreenThumb
+  name: crew-skill-effect-plant-time
+  kind: Time
+  inUse: true
+  skilled: 0.85
+  expert: 0.7

@@ -820,6 +820,10 @@ public sealed partial class MeritSystem
             RefreshAuthorities();
         }
 
+        // GraveShift: crew skills follow the job a person is moved to.
+        var jobMoved = new MeritJobMovedEvent(mindId, old, job);
+        RaiseLocalEvent(ref jobMoved);
+
         return true;
     }
 

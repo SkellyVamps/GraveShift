@@ -8,6 +8,7 @@
   placement:
     mode: SnapgridCenter
   components:
+    - type: StationSystemsMachine # GraveShift - crew skills
     - type: Transform
       noRot: false
     - type: Sprite
@@ -126,6 +127,7 @@
   placement:
     mode: SnapgridCenter
   components:
+    - type: StationSystemsMachine # GraveShift - crew skills
     - type: Transform
       noRot: false
 

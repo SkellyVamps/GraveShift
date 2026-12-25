@@ -1755,3 +1755,73 @@ the pool like other tests. The checks themselves are the same.
 - The seven tests that rewrite exam files keep a server of their own (`PsOwnServer`), because no round restart puts
   prototypes back. A new test that changes prototypes needs the same.
 - A test must not assume a round number: it keeps counting on a shared server.
+
+## Job skills: owner's answers (2026-12-24)
+
+The owner asked to start job skills (follow-up 18) while the voice steps wait for a play-test. Their fourteen answers are
+at the top of `Docs/Designs/job-skills-design.md` and are binding. The behaviour summary in
+`Docs/Designs/job-skills-behaviour.md` was written in our own words from the public wiki, whose published numbers the
+owner allows (2026-12-22); no Imperial code, text or art was opened.
+
+The design was brought into line with those answers on the same day. Its judgement calls are listed in section 14 of that
+file. One of them needs the owner: answer 8 gives the chance of a hacking explosion but not its strength, so a small blast
+without hull damage is set as a provisional value in the settings.
+
+### Step 1, foundation: judgement calls (2026-12-24)
+
+Step 1 gives every character a skill record and its finished numbers. No activity uses them yet.
+
+- The four levels are fixed in code, their names are in the locale file and their numbers in `skill_effects.yml`. An
+  effect is shown in the character window only once it is marked `inUse`, so the window promises nothing the game does
+  not do yet. The chat line at the start of a job is already sent.
+- Penalties are off until the crew of a round has been looked at for the first time. The two-look rule applies after
+  that; a changed setting counts at once.
+- Crew are connected players whose own living body joined in a job marked `crew`: no cyborg, AI, visitor or response
+  team. A level borrowed through a job move is only Familiar and never makes a specialist.
+- An abductee is an antagonist role in the code but a victim in play, so being picked as one gives no hidden training.
+  The hidden training ends when the last antagonist role is removed.
+- A character without a job set, such as an operative, counts as Familiar in everything besides the hidden training.
+- `skills_reset` restores the starting set and the lessons. It does not undo a job move or hidden training.
+- The settings for the hacking blast exist but do nothing until the hacking step; the strength is still the owner's call.
+
+### Steps 2 and 3, timed work and surgery: judgement calls (2026-12-25)
+
+Timed work changes its length in one place, by an explicit list of action types
+(`SharedCrewSkillsSystem.TimedWork.cs`). An action that is not on the list is never touched. Surgery uses the better of
+the job's own speed and the skill, never both.
+
+- Building means a construction step that leads away from the start of its graph. Steps that also lead away but pry or
+  wreck something (cutting a fence, prying up a conveyor, prying plating off an airlock) get no bonus. The one real
+  building step lost to this is the prying step of the blast door.
+- On a marked engine or atmospherics machine Station Systems replaces Workmanship. Taking such a machine apart or
+  unanchoring it has the penalty and no bonus. Marked are pipes, everything with pipe layers, gas miners, portable
+  scrubbers, space heaters, air sensors, the particle accelerator, the antimatter engine and the thermoelectric engine.
+  Gas canisters, air alarms and the parts of the singularity and tesla engines other than the accelerator are not.
+- Repairing yourself, as a synthetic can, counts as Workmanship: the table gives repairs no condition.
+- A patient for an injection is someone else who is down, critical, dead or on a medical bed, stasis bed or operating
+  table. Healing items for synthetics have their own action and are not affected.
+- Slicing counts for anything edible, small animals included. Large bodies count on the spike only, and only when dead.
+- Rolling dough and similar crafting through construction graphs is Workmanship, not Galley Craft.
+- The line that explains a penalty comes when the action starts, at most every 30 seconds for each skill.
+- The sparks of a welder now last as long as the action, whatever shortens or lengthens it.
+- A skill that is only partly in use says so in the character window, and the guide page names examples (cooking,
+  harvesting, making pills, cutting wires). The line goes away by itself once every effect of the skill is `inUse`. The
+  skill descriptions name the whole of the agreed work; the effect line of Galley Craft leaves cooking out until the
+  microwave uses the skill.
+- The agreed penalty texts name a handbook and a trained colleague as teachers. Neither can teach before step 8, so
+  until then the texts only say what the penalty does, and the window does not show the lessons left. Step 8 puts both
+  back.
+
+### Open point
+
+- In three early test runs something exploded shortly after the test crew spawned and killed them. More than ten runs with
+  extra logging did not repeat it, and the source is not known. The skills code causes no explosions.
+
+## Warnings clean-up and engine: owner's answers (2026-12-24)
+
+- The clean-up starts right after the first part of job skills, before the guns step. Warnings are fixed, not hidden.
+- The engine goes from 299.2.1 to 299.3.1 first, as its own step with the whole test suite.
+- Engine warnings that remain are left to official. No engine fork.
+- Starting point, from the owner's release log without repeats: 2,432 warnings. Ours 10, Goob and other forks 1,436,
+  official 841, engine 145.
+- YamlDotNet needs 18.1.2 or newer; the engine still pins 18.1.0, so our own projects set it themselves.

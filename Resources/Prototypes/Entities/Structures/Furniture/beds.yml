@@ -69,6 +69,7 @@
   name: medical bed
   description: A hospital bed for patients to recover in. Resting here provides fairly slow healing.
   components:
+  - type: CrewSkillMedicalBed # GraveShift - crew skills
   - type: Sprite
     state: bed-MED
   - type: HealOnBuckle

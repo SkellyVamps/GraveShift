@@ -32,6 +32,7 @@ using Robust.Shared.Utility;
 using System.Linq;
 using Content.Shared._Shitmed.Surgery;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
+using Content.Goobstation.Common._GraveShift.Skills; // GraveShift
 
 namespace Content.Shared._Shitmed.Medical.Surgery;
 
@@ -937,8 +938,11 @@ public abstract partial class SharedSurgerySystem
         if(TryComp<BuckleComponent>(target, out var buckleComp)) // Get buckle component from target.
             if(TryComp<OperatingTableComponent>(buckleComp.BuckledTo, out var operatingTableComponent))  // If they are buckled to entity with operating table component
                 speed *= operatingTableComponent.SpeedModifier; // apply surgery speed modifier
-        if (TryComp(user, out SurgerySpeedModifierComponent? surgerySpeedMod))
-            speed *= surgerySpeedMod.SpeedModifier;
+        // GraveShift start - crew skills: the better of the component and the skill
+        var userSpeed = new GetSurgeryUserSpeedEvent(CompOrNull<SurgerySpeedModifierComponent>(user)?.SpeedModifier ?? 1f);
+        RaiseLocalEvent(user, ref userSpeed);
+        speed *= userSpeed.Speed;
+        // GraveShift end
 
         return stepComp.Duration / speed;
     }

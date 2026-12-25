@@ -196,7 +196,7 @@ public abstract partial class SharedToolSystem : EntitySystem
         // Goobstation - Moved `TryStartDoAfter` into a check and added `UseToolEvent`.
         if (_doAfterSystem.TryStartDoAfter(doAfterArgs, out id))
         {
-            RaiseLocalEvent(tool, new UseToolEvent(user, target, id.Value.Index, doAfterLength));
+            RaiseLocalEvent(tool, new UseToolEvent(user, target, id.Value.Index, doAfterArgs.Delay)); // GraveShift - the length with the multipliers of the user
         }
         return true;
     }

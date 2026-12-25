@@ -288,7 +288,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         // Goobstation start
         if (args.MultiplyDelay)
         {
-            var delayMultiplierEv = new GetDoAfterDelayMultiplierEvent();
+            var delayMultiplierEv = new GetDoAfterDelayMultiplierEvent(doAfter: args); // GraveShift - says which action
             RaiseLocalEvent(args.User, delayMultiplierEv);
             args.Delay *= delayMultiplierEv.Multiplier;
         }

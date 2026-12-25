@@ -1,0 +1,125 @@
+# How to edit the job skills
+
+Which job starts with which skills is one plain text file. You can change it without touching any code.
+
+## The file
+
+`Resources/Prototypes/_GraveShift/Skills/job_skills.yml`
+
+Open it in a plain text editor (Notepad or VS Code, not Word). It has one entry for each job:
+
+```yaml
+  - job: Bartender
+    skilled: [ GalleyCraft ]
+    familiar: [ Marksmanship, Compounding ]
+    crew: true
+```
+
+The spaces at the start of the lines matter: two before `- job:`, four before the other lines.
+
+## Levels and skills
+
+The levels, from worst to best: `Unfamiliar`, `Familiar`, `Skilled`, `Expert`.
+
+| Write this | Players see | Kind |
+|---|---|---|
+| `Marksmanship` | Marksmanship | specialist |
+| `Helm` | Helm | specialist |
+| `Wirecraft` | Wirecraft | specialist |
+| `StationSystems` | Station Systems | specialist |
+| `Compounding` | Compounding | specialist |
+| `ScalpelWork` | Scalpel Work | specialist |
+| `LabWork` | Lab Work | specialist |
+| `Workmanship` | Workmanship | everyday |
+| `PatientCare` | Patient Care | everyday |
+| `GalleyCraft` | Galley Craft | everyday |
+| `GreenThumb` | Green Thumb | everyday |
+
+A skill you do not list is **Unfamiliar** if it is a specialist skill and **Familiar** if it is an everyday skill.
+
+## The lines of an entry
+
+| Line | Meaning |
+|---|---|
+| `job:` | The id of the job, not the name players see. Capital letters count |
+| `expert: [ ... ]` | Skills the job starts with at Expert |
+| `skilled: [ ... ]` | Skills the job starts with at Skilled |
+| `familiar: [ ... ]` | Skills the job starts with at Familiar |
+| `base: Familiar` | Every skill you do not list is at least Familiar |
+| `crew: true` | People with this job count as station crew. Only they count for "15 or fewer living crew" and for "somebody aboard is trained in this" |
+| `extraLessons: 1` | Lessons on top of the usual number |
+| `teachesFromBooks: true` | Can teach any subject from its handbook (used once lessons are in the game) |
+| `unaffected: true` | No skills at all: the job plays like the normal game. For cyborgs and the station AI |
+
+Leave a line out if you do not need it.
+
+## Common changes
+
+- **Raise or lower a level:** move the skill to another list of the same job. A skill belongs in one list only.
+- **Take a skill away:** delete it from its list.
+- **List several skills:** put a comma between them, `[ Helm, Wirecraft ]`.
+- **Add a job:** copy an entry, write the new job's id after `job:` and change the lists. Every job in the game needs an
+  entry; a test tells you if one is missing.
+
+Near the top of the file, `antagonistLevel` is the level chosen antagonists have at least in every skill, without it
+showing to anyone else.
+
+## What a level changes
+
+The numbers are in `Resources/Prototypes/_GraveShift/Skills/skill_effects.yml`, with an explanation at the top. For example
+`skilled: 0.85` in an effect of the kind `Time` means 15% shorter. Leave the `inUse:` lines to whoever writes the code: they
+say whether the game reads the effect yet.
+
+## Settings that need no file change
+
+These can be changed on a running server in the console, for example `cvar graveshift.skills.small_crew 20`. To keep a
+change after a restart, put it in the server's configuration file.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `graveshift.skills.enabled` | `true` | Master switch. Off means the game plays as it did before skills |
+| `graveshift.skills.strength` | `1` | Scales bonuses, penalties and mishap chances. `0.5` halves them, `0` removes them |
+| `graveshift.skills.penalties` | `true` | Off gives bonuses only |
+| `graveshift.skills.small_crew` | `15` | No penalties at or below this many living crew. `0` turns the rule off |
+| `graveshift.skills.need_specialist` | `true` | No penalty in a skill while nobody alive on the crew is trained in it |
+| `graveshift.skills.lessons` | `3` | Lessons for each character in a round (used once lessons are in the game) |
+| `graveshift.skills.mishap_blast` | `4` | Strength of the explosion of a hacking mishap, `0` for none. Not used yet |
+| `graveshift.skills.mishap_blast_max` | `2` | The most of it that can hit one tile. Not used yet |
+
+## Mistakes to avoid
+
+- Use spaces, never the Tab key.
+- Write skill and job ids exactly as they are, with their capital letters and without spaces.
+- Leave no spaces at the ends of lines, and end the file with exactly one line break.
+
+A mistake can lose the whole file. The game then runs, but nobody has any skills, so always run the check.
+
+## Check your changes
+
+Run these in PowerShell from the main GraveShift folder.
+
+```
+dotnet build --configuration Release
+dotnet run --project Content.YAMLLinter --configuration Release --no-build
+dotnet test Content.IntegrationTests --configuration Release --no-build -- NUnit.ConsoleOut=0 NUnit.Where="test =~ CrewSkillDataTest"
+```
+
+The linter should end with `No errors found`. It reports an unknown job or skill with the file and line. The test finds jobs
+without an entry, jobs listed twice and a skill in two lists of one job.
+
+Some other tests expect the present levels of a few jobs. If one fails after a deliberate change, ask for the test to be
+updated.
+
+## Putting the change into the game
+
+Editing the file does not change a server that is already running. Build and package the game again, put the new version on
+the server and restart it. Players need the client files from the same build.
+
+## Looking at and changing one player
+
+For administrators, in the console:
+
+- `skills_show <player>`: every level, the lessons left, hidden training and how each level came about
+- `skills_set <player> <skill> <level>`: for example `skills_set SomeName Helm Skilled`
+- `skills_reset <player>`: back to the starting skills of the job, with full lessons
+- `skills_lessons <player> <number>`: how many lessons are left

@@ -1,0 +1,63 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<Document>
+# Crew Skills
+
+Every character is better at some kinds of work than at others. Your job decides where you start. Skills last for the
+round and are never saved to your account.
+
+Nothing is forbidden. You can shoot, fly, operate and mix chemicals whatever your skills are.
+
+## Levels
+- Unfamiliar: slower and clumsier than normal.
+- Familiar: the normal game. Surgery is the exception: there it already means a little faster.
+- Skilled: a small bonus.
+- Expert: a larger bonus. Only a starting job gives it.
+
+## Everyday skills
+Nobody starts below Familiar in these.
+- Workmanship: building, repairing and bolting things down
+- Patient Care: bandaging, scanning and treating other people
+- Galley Craft: cooking, slicing and butchering
+- Green Thumb: growing and harvesting plants
+
+## Specialist skills
+You are Unfamiliar in these unless your job covers them.
+- Marksmanship: guns. The good levels do not make you shoot better than normal.
+- Helm: shuttles and mechs
+- Wirecraft: wire panels and wires
+- Station Systems: engines, pipes and atmospherics machines
+- Compounding: chemicals
+- Scalpel Work: surgery
+- Lab Work: artifacts and anomalies
+
+## What never gets faster
+- taking things apart, unbolting, prying and cuffing
+- treating yourself
+- injecting someone who is standing. A patient has to lie down, be critical or be on a medical bed.
+
+## Where to see yours
+Open your character window and look for Skills. It first lists the skills that differ from Familiar; "Show all" opens
+the rest. Below each skill it says what your level changes at this moment.
+
+Crew skills are being added step by step. Some skills do not change anything yet. Others cover only part of their work
+so far: cooking, harvesting, making pills and cutting wires, for example, do not use a skill yet. The window says so and
+lists what counts now. There are no lessons to take yet.
+
+Other players cannot see your skills. Administrators can.
+
+## When there is no penalty
+Being Unfamiliar costs you nothing:
+- while few crew are alive on the station
+- while nobody alive on the crew is trained in that skill
+
+The window tells you when a penalty is off and why. Bonuses always stay.
+
+## Changing jobs
+If you are moved to another job during the round, you keep your own skills and are at least Familiar in the skills of
+the new job for as long as you hold it.
+
+## Who has no skills
+Cyborgs and the station AI are not affected. Visitors are Familiar in everything.
+</Document>

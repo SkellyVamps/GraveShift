@@ -529,4 +529,9 @@ public enum LogType
     /// Merits and demerits issued, filed, struck, granted or voided.
     /// </summary>
     GraveShiftMerits = 20001, // GraveShift
+
+    /// <summary>
+    /// Crew skills: starting sets, lessons, job moves, hidden training, mishaps and admin edits.
+    /// </summary>
+    GraveShiftSkills = 20002, // GraveShift
 }

@@ -158,7 +158,7 @@ namespace Content.Server.Construction
             if (!CheckConditions(uid, edge.Conditions))
                 return HandleResult.False;
 
-            var handle = HandleStep(uid, ev, step, validation, out var user, construction);
+            var handle = HandleStep(uid, ev, step, validation, out var user, construction, edge); // GraveShift - edge
             if (handle is not HandleResult.True)
                 return handle;
 
@@ -196,7 +196,7 @@ namespace Content.Server.Construction
         /// <remarks>When <see cref="validation"/> is true, this method will simply return whether the interaction
         ///          would be handled by the entity or not. It essentially becomes a pure method that modifies nothing.</remarks>
         /// <returns>The result of this interaction with the entity.</returns>
-        private HandleResult HandleStep(EntityUid uid, object ev, ConstructionGraphStep step, bool validation, out EntityUid? user, ConstructionComponent? construction = null)
+        private HandleResult HandleStep(EntityUid uid, object ev, ConstructionGraphStep step, bool validation, out EntityUid? user, ConstructionComponent? construction = null, ConstructionGraphEdge? edge = null) // GraveShift - edge
         {
             user = null;
             if (!Resolve(uid, ref construction))
@@ -204,7 +204,7 @@ namespace Content.Server.Construction
 
             // Let HandleInteraction actually handle the event for this step.
             // We can only perform the rest of our logic if it returns true.
-            var handle = HandleInteraction(uid, ev, step, validation, out user, construction);
+            var handle = HandleInteraction(uid, ev, step, validation, out user, construction, edge); // GraveShift - edge
             if (handle is not HandleResult.True)
                 return handle;
 
@@ -226,7 +226,7 @@ namespace Content.Server.Construction
         /// <remarks>When <see cref="validation"/> is true, this method will simply return whether the interaction
         ///          would be handled by the entity or not. It essentially becomes a pure method that modifies nothing.</remarks>
         /// <returns>The result of this interaction with the entity.</returns>
-        private HandleResult HandleInteraction(EntityUid uid, object ev, ConstructionGraphStep step, bool validation, out EntityUid? user, ConstructionComponent? construction = null)
+        private HandleResult HandleInteraction(EntityUid uid, object ev, ConstructionGraphStep step, bool validation, out EntityUid? user, ConstructionComponent? construction = null, ConstructionGraphEdge? edge = null) // GraveShift - edge
         {
             user = null;
             if (!Resolve(uid, ref construction))
@@ -310,7 +310,7 @@ namespace Content.Server.Construction
                     // If we still haven't completed this step's DoAfter...
                     if (doAfterState == DoAfterState.None && insertStep.DoAfter > 0)
                     {
-                        var doAfterEv = new ConstructionInteractDoAfterEvent(EntityManager, interactUsing);
+                        var doAfterEv = new ConstructionInteractDoAfterEvent(EntityManager, interactUsing) { Constructive = IsConstructive(uid, construction, edge, step) }; // GraveShift
 
                         var doAfterEventArgs = new DoAfterArgs(EntityManager, interactUsing.User, step.DoAfter, doAfterEv, uid, uid, interactUsing.Used)
                         {
@@ -402,7 +402,7 @@ namespace Content.Server.Construction
                         uid,
                         TimeSpan.FromSeconds(toolInsertStep.DoAfter),
                         new [] { toolInsertStep.Tool },
-                        new ConstructionInteractDoAfterEvent(EntityManager, interactUsing),
+                        new ConstructionInteractDoAfterEvent(EntityManager, interactUsing) { Constructive = IsConstructive(uid, construction, edge, step) }, // GraveShift
                         out var doAfter,
                         toolInsertStep.Fuel);
 

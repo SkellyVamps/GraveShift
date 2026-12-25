@@ -9,6 +9,7 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: StationSystemsMachine # GraveShift - crew skills
   - type: Visibility
     layer: 1
   - type: Item
