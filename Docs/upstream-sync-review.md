@@ -2173,3 +2173,16 @@ Old solution format:
 
 The floor decals of Lavaland ruins are now copied to the planet together with the tiles. Older faults that were
 found on the way and left alone are in `Docs/older-bugs-found.md`; the questions for the owner are in `Docs/pending-decisions.md`.
+
+## Second round of answers of 2026-12-25
+
+| Question | Owner's answer |
+|---|---|
+| Syndicate cigarettes | Official's mix: 10 nicotine and 20 omnizine |
+| Clickable player names in the admin help window | Switch them on, only for words of 4 letters or more |
+| Clown car cannon | Add a button for the driver that folds it out and in, only for show |
+| Derelict cyborg event in Dynamic mode | Repair it, so that it can be chosen; its cost of 45 stays |
+| Rat king event | Keep the difference: 15 players in Dynamic, 30 in the other modes |
+| Haunt | Flash protection does not help against it |
+| Cosmic glyph | A cult leader who is alone sees the real, lower number |
+| Mice | Put the 3 mouse bites back, beside the 15 protein |

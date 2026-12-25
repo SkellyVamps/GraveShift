@@ -12,20 +12,7 @@ built from them in the section "Answers of 2026-12-25 as built".
 
 ## Questions that came up while building those answers
 
-Until there is an answer, each stays as described.
-
-1. **Clown car:** the cannon folds out and in, but no button has ever existed for it, and it cannot shoot. Should the driver get
-   a button, only for show? None was added.
-2. **Admin help window:** clickable player names are not shown at all, because official's code for them was never connected to
-   Goob's admin help. Switch them on (with the limit of four letters)? They are off.
-3. **Syndicate cigarettes:** they now hold the same 15 nicotine as any cigarette, but the pack costs 5 telecrystals and its text
-   promises medicine. Official's have 10 nicotine and 20 omnizine. Take official's, or change the text and perhaps the price?
-4. **Mice** no longer contain "mouse bites". Is that fine?
-5. **Dynamic mode:** the derelict cyborg event can never be chosen, in official's game too. Repair it?
-6. **Rat king event:** in Dynamic it needs 15 players, in the other modes 30. Is the difference wanted?
-7. **Haunt:** should flash protection such as sunglasses help against it? It does not, as before.
-8. **Cosmic glyph:** a cult leader who is alone needs fewer people than the text says. Show them the lower number? It shows the
-   normal one.
+All eight answered on 2026-12-25; the answers are in `Docs/upstream-sync-review.md`, "Second round of answers of 2026-12-25".
 
 ## Standing points
 
