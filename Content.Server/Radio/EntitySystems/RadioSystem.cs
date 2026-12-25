@@ -4,6 +4,8 @@ using System.Linq;  // goob - intermap transmitters
 using Content.Goobstation.Shared.Communications; // goob - intermap transmitters
 using Content.Goobstation.Shared.Loudspeaker.Events; // goob - loudspeakers
 using Content.Server.Administration.Logs;
+using Content.Server.Administration.Managers; // GraveShift
+using Content.Server.Chat.Managers; // GraveShift
 using Content.Server.Chat.Systems;
 using Content.Server._EinsteinEngines.Language;
 using Content.Server.Power.Components;
@@ -42,6 +44,8 @@ public sealed partial class RadioSystem : SharedRadioSystem
     [Dependency] private RadioJobIconSystem _radioIconSystem = default!; // Goobstation - radio icons
     [Dependency] private LanguageSystem _language = default!; // Einstein Engines - Language
     [Dependency] private EntityWhitelistSystem _whitelist = default!; // Goobstation - Whitelisted radio channels
+    [Dependency] private IAdminManager _admin = default!; // GraveShift
+    [Dependency] private IChatManager _chatManager = default!; // GraveShift
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
@@ -96,9 +100,47 @@ public sealed partial class RadioSystem : SharedRadioSystem
             if (!_language.CanUnderstand(uid, args.Language.ID))
                 msg = args.LanguageObfuscatedChatMsg;
 
+            msg = ForListener(msg, uid, actor.PlayerSession, args.MessageSource); // GraveShift
             _netMan.ServerSendMessage(new MsgChatMessage { Message = msg }, actor.PlayerSession.Channel);
             // Einstein Engines - Languages end
         }
+    }
+
+    /// <summary>
+    /// GraveShift - what one listener is sent. No radio message tells players which entity spoke: leaving it out for
+    /// disguised speakers alone would mark them. Speakers still get their own, so that their chat knows the message as
+    /// theirs, and active admins get everyone's, with a name that leads to the speaker.
+    /// </summary>
+    public ChatMessage ForListener(ChatMessage message, EntityUid receiver, ICommonSession listener, EntityUid messageSource)
+    {
+        if (_admin.IsAdmin(listener))
+            return WithSender(message, messageSource, true);
+
+        return receiver == messageSource ? WithSender(message, messageSource, false) : message;
+    }
+
+    /// <summary>
+    /// GraveShift - a copy that names the entity of the speaker, and optionally links the name to it.
+    /// </summary>
+    private ChatMessage WithSender(ChatMessage message, EntityUid messageSource, bool link)
+    {
+        var sender = GetNetEntity(messageSource);
+        var wrapped = message.WrappedMessage;
+        if (link)
+        {
+            // The name comes before anything the speaker has typed, so the first one is the link.
+            var nobody = NameLinkTarget(NetEntity.Invalid);
+            var start = wrapped.IndexOf(nobody, StringComparison.Ordinal);
+            if (start >= 0)
+                wrapped = wrapped.Remove(start, nobody.Length).Insert(start, NameLinkTarget(sender));
+        }
+
+        return new ChatMessage(message.Channel, message.Message, wrapped, sender, message.SenderKey);
+    }
+
+    private static string NameLinkTarget(NetEntity entity)
+    {
+        return $"entity=\"{entity}\" color=";
     }
 
     // Goobstation - Whitelisted radio channels
@@ -162,8 +204,10 @@ public sealed partial class RadioSystem : SharedRadioSystem
         RaiseLocalEvent(messageSource, evt);
 
         // Goob - Job icons
-        if (_radioIconSystem.TryGetJobIcon(messageSource, out var jobIcon, out var jobName))
+        // GraveShift - without an ID card a disguised speaker would have no icon at all, which gives them away
+        if (_radioIconSystem.TryGetJobIcon(messageSource, out var jobIcon, out var jobName) || evt.Disguised)
         {
+            jobIcon ??= "JobIconNoId"; // GraveShift
             var iconEvent = new TransformSpeakerJobIconEvent(messageSource, jobIcon.Value, jobName);
             RaiseLocalEvent(messageSource, iconEvent);
 
@@ -171,14 +215,12 @@ public sealed partial class RadioSystem : SharedRadioSystem
             jobName = iconEvent.JobName;
         }
 
+        var key = _chatManager.CreateMessageKey(messageSource); // GraveShift - in place of the entity, see ForListener
         var name = evt.VoiceName;
-        name = _chat.ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(name)}\" entity=\"{GetNetEntity(messageSource)}\" color=\"{channel.Color.ToHex()}\"]" : FormattedMessage.EscapeText(name);
+        name = _chat.ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(name)}\" {NameLinkTarget(NetEntity.Invalid)}\"{channel.Color.ToHex()}\"]" : FormattedMessage.EscapeText(name); // GraveShift - no entity
 
-        SpeechVerbPrototype speech;
-        if (evt.SpeechVerb != null && ProtoMan.Resolve(evt.SpeechVerb, out var evntProto))
-            speech = evntProto;
-        else
-            speech = _chat.GetSpeechVerb(messageSource, message);
+        // GraveShift - only a disguised voice brings its own verb. Otherwise WrapRadioMessage uses the speaker's, as before.
+        var speech = evt.Disguised ? _chat.GetSpeechVerb(messageSource, message, evt) : null;
 
         var content = escapeMarkup
             ? FormattedMessage.EscapeText(message)
@@ -192,7 +234,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         //     ("channel", $"\\[{channel.LocalizedName}\\]"),
         //     ("name", name),
         //     ("message", content));
-        var wrappedMessage = WrapRadioMessage(messageSource, channel, name, content, language, jobIcon, jobName, frequency); // Einstein Engines - Language | Nuclear-14 - Frequency
+        var wrappedMessage = WrapRadioMessage(messageSource, channel, name, content, language, jobIcon, jobName, frequency, speech); // Einstein Engines - Language | Nuclear-14 - Frequency | GraveShift - speech
 
         // most radios are relayed to chat, so lets parse the chat message beforehand
         // var chat = new ChatMessage(
@@ -205,14 +247,14 @@ public sealed partial class RadioSystem : SharedRadioSystem
         // var ev = new RadioReceiveEvent(message, messageSource, channel, radioSource, chatMsg);
         // Goobstation - Chat Pings
         // Added GetNetEntity(messageSource), to source
-        var msg = new ChatMessage(ChatChannel.Radio, content, wrappedMessage, GetNetEntity(messageSource), null);
+        var msg = new ChatMessage(ChatChannel.Radio, content, wrappedMessage, NetEntity.Invalid, key); // GraveShift - no entity
 
         // Einstein Engines - Language begin
         var obfuscated = _language.ObfuscateSpeech(content, language);
         // Goobstation - Chat Pings
         // Added GetNetEntity(messageSource), to source
-        var obfuscatedWrapped = WrapRadioMessage(messageSource, channel, name, obfuscated, language, jobIcon, jobName, frequency); // Nuclear-14 - Frequency
-        var notUdsMsg = new ChatMessage(ChatChannel.Radio, obfuscated, obfuscatedWrapped, GetNetEntity(messageSource), null);
+        var obfuscatedWrapped = WrapRadioMessage(messageSource, channel, name, obfuscated, language, jobIcon, jobName, frequency, speech); // Nuclear-14 - Frequency | GraveShift - speech
+        var notUdsMsg = new ChatMessage(ChatChannel.Radio, obfuscated, obfuscatedWrapped, NetEntity.Invalid, key); // GraveShift - no entity
         var ev = new RadioReceiveEvent(messageSource, channel, msg, notUdsMsg, language, radioSource);
         // Einstein Engines - Language end
 
@@ -266,7 +308,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         else
             _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Radio message from {ToPrettyString(messageSource):user} on {channel.LocalizedName}: {message}");
 
-        _replay.RecordServerMessage(msg); // Einstein Engines - Language
+        _replay.RecordServerMessage(WithSender(msg, messageSource, true)); // Einstein Engines - Language | GraveShift - replays name the speaker
         _messages.Remove(message);
     }
 
@@ -279,10 +321,11 @@ public sealed partial class RadioSystem : SharedRadioSystem
         LanguagePrototype language,
         ProtoId<JobIconPrototype>? jobIcon, // Goob edit
         string? jobName = null, // Gaby Radio icons
-        int? frequency = null) // Nuclear-14
+        int? frequency = null, // Nuclear-14
+        SpeechVerbPrototype? speech = null) // GraveShift
     {
         // TODO: code duplication with ChatSystem.WrapMessage
-        var speech = _chat.GetSpeechVerb(source, message);
+        speech ??= _chat.GetSpeechVerb(source, message); // GraveShift
         var languageColor = channel.Color;
 
         // Goobstation - Bolded Language Overrides begin

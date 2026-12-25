@@ -100,9 +100,7 @@ public sealed partial class NanoChatCallSystem
         var identity = new TransformSpeakerNameEvent(speaker, Name(speaker));
         RaiseLocalEvent(speaker, identity);
 
-        var speech = identity.SpeechVerb != null && _prototypes.TryIndex(identity.SpeechVerb.Value, out var masked)
-            ? masked
-            : _chat.GetSpeechVerb(speaker, message);
+        var speech = _chat.GetSpeechVerb(speaker, message, identity);
 
         var style = language.SpeechOverride;
         var color = style.Color is { } languageColor

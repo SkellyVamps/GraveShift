@@ -604,6 +604,8 @@
 - type: entity
   parent: ActionChangeVoiceMask
   id: ActionChangeVoiceMaskImplant
+  name: Voice disguise settings # GraveShift - it opens the voice panel
+  description: Pick the voice and the name others get from you. # GraveShift
   components:
   - type: Action
     itemIconStyle: BigAction

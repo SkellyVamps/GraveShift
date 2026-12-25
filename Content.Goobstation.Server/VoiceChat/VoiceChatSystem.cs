@@ -2,25 +2,22 @@ using System.Linq; // GraveShift
 using System.Numerics;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Server._GraveShift.NanoChat; // GraveShift
+using Content.Goobstation.Server._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Server._GraveShift.VoiceChat.Acoustics; // GraveShift
 using Content.Goobstation.Shared._GraveShift.NanoChat; // GraveShift
 using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
-using Content.Goobstation.Shared.IntrinsicVoiceModulator.Components;
 using Content.Goobstation.Shared.Loudspeaker.Components;
 using Content.Goobstation.Shared.VoiceChat;
 using Content.Server.Atmos.Components;
 using Content.Server.GameTicking;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Telephone;
-using Content.Server.VoiceMask;
-using Content.Shared.VoiceMask; // GraveShift - upstream moved VoiceMaskComponent to Shared
 using Content.Shared.ActionBlocker;
 using Content.Shared.Chat;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Holopad;
-using Content.Shared.Implants.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Systems;
@@ -77,6 +74,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private VoiceLogSystem _voiceLog = default!;
     [Dependency] private NanoChatCallSystem _calls = default!; // GraveShift
+    [Dependency] private VoiceDisguiseSystem _disguise = default!; // GraveShift
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
 
     /// <summary>
@@ -119,7 +117,6 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private EntityQuery<SurveillanceCameraComponent> _cameraQuery;
     private EntityQuery<HolopadComponent> _holopadQuery;
     private ICommonSession[]? _sessions;
-    private ushort _nextSpeakerId = 1;
     private float _range;
     private bool _lobby;
     private bool _dynamicRange;
@@ -156,6 +153,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         _voice.MicMuteReceived += OnMicMute;
         _voice.TalkModeReceived += SetTalkMode; // GraveShift
         InitializeGod();
+        InitializeIdentities(); // GraveShift
     }
 
     public override void Shutdown()
@@ -167,6 +165,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         _voice.MicMuteReceived -= OnMicMute;
         _voice.TalkModeReceived -= SetTalkMode; // GraveShift
         ShutdownGod();
+        ShutdownIdentities(); // GraveShift
     }
 
     private void OnPushToTalk(NetUserId user, bool pressed, bool radio)
@@ -234,11 +233,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
                 case VoiceWebConnectionChanged changed:
                     _voice.SendStatus(changed.User);
                     SendState(changed.User, true);
-                    UpdateEffect(changed.User);
-                    break;
-                case VoiceWebEffectSelected selected:
-                    GetSpeaker(selected.User).SelectedEffect = selected.Effect;
-                    UpdateEffect(selected.User);
+                    UpdateEffect(changed.User, true); // GraveShift - a web server that was restarted knows no effects
                     break;
             }
         }
@@ -312,8 +307,15 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
         if (newTransmission)
         {
-            speaker.InfoSent.Clear();
+            speaker.ForgetInfo(); // GraveShift
             speaker.Loudness.Reset();
+        }
+
+        // GraveShift - nobody else hears someone who listens to their own disguised voice
+        if (_disguise.IsTesting(uid))
+        {
+            HandleTestFrame(session, uid, speaker, frame, levels);
+            return;
         }
 
         // GraveShift - the player's chosen mode sets the range; loudness detection only counts on Talk
@@ -326,10 +328,13 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
         if (!_routes.TryGetValue(frame.User, out var route))
         {
+            // GraveShift start - the shown name and the voice are settled together, before the listeners: they mute
+            // the person they know, not the one behind the name
+            ResolveIdentity(speaker, uid);
+            // GraveShift end
             route = BuildRoute(session, uid, speaker, directRange);
             _routes[frame.User] = route;
-            UpdateEffect(frame.User);
-            SendSpeakerInfo(speaker, uid, route, session.Channel);
+            SendSpeakerInfo(speaker, route, session.Channel); // GraveShift
 
             foreach (var telephone in route.Telephones)
             {
@@ -350,7 +355,11 @@ public sealed partial class VoiceChatSystem : EntitySystem
             selfFlags |= VoiceSelfFlags.Whisper;
 
         SendSelf(session, speaker, levels, selfFlags);
-        _voiceLog.Record(session, frame, ToLogFlags(selfFlags), Name(uid), GetLogChannel(route)); // GraveShift
+        _voiceLog.Record(session, frame, ToLogFlags(selfFlags), Name(uid), GetLogChannel(route), speaker.Shown); // GraveShift
+
+        // GraveShift - just after a switch, frames still come with the voice from before it
+        if (!HasRequiredVoice(speaker, frame) || !speaker.Decoded)
+            return;
 
         foreach (var transmission in route.Radio)
         {
@@ -361,14 +370,15 @@ public sealed partial class VoiceChatSystem : EntitySystem
         if (route.Groups.Count == 0 || speaker.Outgoing(frame.Payload, _format) is not { } payload)
             return;
 
+        var (sequence, flags) = speaker.NextFrame(frame); // GraveShift
         foreach (var group in route.Groups)
         {
             _net.ServerSendToMany(new MsgVoiceFrame
             {
                 Source = group.Source,
                 Speaker = speaker.Id,
-                Sequence = frame.Sequence,
-                Flags = frame.Flags,
+                Sequence = sequence, // GraveShift
+                Flags = flags, // GraveShift
                 Route = group.Route,
                 Format = _format,
                 Global = group.Global,
@@ -400,7 +410,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     {
         if (!_mixers.TryGetValue(channel, out var mixer))
         {
-            mixer = new VoiceRadioMixer(channel, _net, AllocateStreamId);
+            mixer = new VoiceRadioMixer(channel, _net, AllocateTransientId); // GraveShift
             _mixers[channel] = mixer;
         }
 
@@ -444,8 +454,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
         }
 
         if (now - speaker.LastAttempt > TransmissionGap)
-            speaker.InfoSent.Clear();
+            speaker.ForgetInfo(); // GraveShift
 
+        speaker.Use(speaker.Real.Get(session.Name)); // GraveShift - the account's name is not the character's
         speaker.LastAttempt = now;
         SendSelf(session, speaker, levels, VoiceSelfFlags.None);
         _voiceLog.Record(session, frame, VoiceLogFlags.Lobby, string.Empty, string.Empty);
@@ -466,7 +477,10 @@ public sealed partial class VoiceChatSystem : EntitySystem
         if (_lobbyChannels.Count == 0 || speaker.Outgoing(frame.Payload, _format) is not { } payload)
             return;
 
-        UpdateSpeakerInfo(speaker, session.Name, string.Empty, session.Channel); // GraveShift
+        // GraveShift start
+        UpdateSpeakerChannel(speaker, string.Empty, session.Channel);
+        var (sequence, flags) = speaker.NextFrame(frame);
+        // GraveShift end
         foreach (var channel in _lobbyChannels)
         {
             SendSpeakerInfoTo(speaker, channel, session.Channel); // GraveShift
@@ -476,8 +490,8 @@ public sealed partial class VoiceChatSystem : EntitySystem
         {
             Source = NetEntity.Invalid,
             Speaker = speaker.Id,
-            Sequence = frame.Sequence,
-            Flags = frame.Flags,
+            Sequence = sequence, // GraveShift
+            Flags = flags, // GraveShift
             Route = VoiceRoute.Lobby,
             Format = _format,
             Global = true,
@@ -508,25 +522,22 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
     // GraveShift - only the speaker is told the channel. Anyone else may just stand next to them, and it could be the
     // Syndicate's. Radio listeners get it from the mixer. So a new channel is news to the speaker alone.
-    private void UpdateSpeakerInfo(Speaker speaker, string name, string channel, INetChannel self)
+    private static void UpdateSpeakerChannel(Speaker speaker, string channel, INetChannel self)
     {
-        if (name != speaker.InfoName)
-        {
-            speaker.InfoName = name;
-            speaker.InfoSent.Clear();
-        }
+        if (channel == speaker.Current.Channel)
+            return;
 
-        if (channel != speaker.InfoChannel)
-        {
-            speaker.InfoChannel = channel;
-            speaker.InfoSent.Remove(self);
-        }
+        speaker.Current.Channel = channel;
+        speaker.Current.InfoSent.Remove(self);
     }
 
     private void SendSpeakerInfoTo(Speaker speaker, INetChannel recipient, INetChannel self) // GraveShift
     {
-        if (speaker.InfoSent.Add(recipient))
-            _net.ServerSendMessage(CreateSpeakerInfo(speaker, recipient == self), recipient);
+        if (!speaker.Current.InfoSent.Add(recipient))
+            return;
+
+        _net.ServerSendMessage(CreateSpeakerInfo(speaker, recipient == self), recipient);
+        SendRealName(speaker.Current, recipient);
     }
 
     private static VoiceLogFlags ToLogFlags(VoiceSelfFlags flags)
@@ -555,9 +566,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
         }, session.Channel);
     }
 
-    private void SendSpeakerInfo(Speaker speaker, EntityUid uid, Route route, INetChannel self)
+    private void SendSpeakerInfo(Speaker speaker, Route route, INetChannel self) // GraveShift
     {
-        UpdateSpeakerInfo(speaker, GetSpeakerName(uid), route.RadioChannel ?? string.Empty, self); // GraveShift
+        UpdateSpeakerChannel(speaker, route.RadioChannel ?? string.Empty, self); // GraveShift
 
         foreach (var group in route.Groups)
         {
@@ -583,20 +594,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
         return new MsgVoiceSpeakerInfo
         {
             Speaker = speaker.Id,
-            Name = speaker.InfoName,
-            Channel = withChannel ? speaker.InfoChannel : string.Empty, // GraveShift
+            Name = speaker.Current.Name, // GraveShift
+            Channel = withChannel ? speaker.Current.Channel : string.Empty, // GraveShift
         };
-    }
-
-    private string GetSpeakerName(EntityUid uid)
-    {
-        var nameEv = new TransformSpeakerNameEvent(uid, Name(uid));
-        RaiseLocalEvent(uid, nameEv);
-
-        if (_aiHeldQuery.HasComp(uid) && nameEv.VoiceName == Prototype(uid)?.Name)
-            return Loc.GetString("job-name-station-ai");
-
-        return nameEv.VoiceName;
     }
 
     // GraveShift - talking modes
@@ -631,6 +631,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
         _sessions = null;
         _acoustics.ResetPositions();
+        ResolveIdentity(speaker, uid);
         var route = BuildRoute(speakerSession, uid, speaker, GetDirectRange(mode));
 
         foreach (var group in route.Groups)
@@ -1147,23 +1148,17 @@ public sealed partial class VoiceChatSystem : EntitySystem
                Vector2.DistanceSquared(other.Position, origin.Position) <= maxDistanceSquared;
     }
 
-    private void UpdateEffect(NetUserId user)
+    private void UpdateEffect(NetUserId user, bool force = false) // GraveShift - force
     {
         var speaker = GetSpeaker(user);
         var settings = default(VoiceEffectSettings);
 
         if (_player.TryGetSessionById(user, out var session) && session.AttachedEntity is { } uid && !_ghostQuery.HasComp(uid))
         {
-            var effect = VoiceEffect.None;
-            if (speaker.SelectedEffect != VoiceEffect.None && HasVoiceChanger(uid))
-                effect = speaker.SelectedEffect;
-            else if (TryComp<VoiceChatEffectComponent>(uid, out var builtIn))
-                effect = builtIn.Effect;
-
-            settings = new VoiceEffectSettings(effect, GetMuffle(uid), HasActiveMegaphone(uid));
+            settings = new VoiceEffectSettings(_disguise.GetVoice(uid), GetMuffle(uid), HasActiveMegaphone(uid)); // GraveShift
         }
 
-        if (settings == speaker.AppliedEffect)
+        if (settings == speaker.AppliedEffect && !force) // GraveShift
             return;
 
         speaker.AppliedEffect = settings;
@@ -1203,37 +1198,6 @@ public sealed partial class VoiceChatSystem : EntitySystem
         return _inventory.TryGetSlotEntity(uid, "mask", out var mask) &&
                _tag.HasTag(mask.Value, MuzzleTag) &&
                !(TryComp<MaskComponent>(mask, out var toggle) && toggle.IsToggled);
-    }
-
-    private bool HasVoiceChanger(EntityUid uid)
-    {
-        if (HasComp<IntrinsicVoiceModulatorComponent>(uid))
-            return true;
-
-        if (_inventory.TryGetContainerSlotEnumerator(uid, out var slots, SlotFlags.WITHOUT_POCKET))
-        {
-            while (slots.NextItem(out var item))
-            {
-                if (IsActiveVoiceMask(item))
-                    return true;
-            }
-        }
-
-        if (TryComp<ImplantedComponent>(uid, out var implanted))
-        {
-            foreach (var implant in implanted.ImplantContainer.ContainedEntities)
-            {
-                if (IsActiveVoiceMask(implant))
-                    return true;
-            }
-        }
-
-        return false;
-    }
-
-    private bool IsActiveVoiceMask(EntityUid uid)
-    {
-        return TryComp<VoiceMaskComponent>(uid, out var mask) && mask.Active;
     }
 
     private bool CanTransmit(Speaker speaker, EntityUid uid, TimeSpan now, bool recheck)
@@ -1329,13 +1293,13 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private VoiceWebState BuildState(NetUserId user, Speaker speaker)
     {
         if (!_player.TryGetSessionById(user, out var session))
-            return new VoiceWebState(string.Empty, false, false, _adminMuted.Contains(user), false, false, false, null);
+            return new VoiceWebState(string.Empty, false, false, _adminMuted.Contains(user), false, false, null);
 
         if (session.Status == SessionStatus.InGame && IsInLobby(session))
-            return new VoiceWebState(session.Name, false, _lobby, _adminMuted.Contains(user), speaker.PushToTalk, false, false, null, true);
+            return new VoiceWebState(session.Name, false, _lobby, _adminMuted.Contains(user), speaker.PushToTalk, false, null, true);
 
         if (session.Status != SessionStatus.InGame || session.AttachedEntity is not { } uid)
-            return new VoiceWebState(session.Name, false, false, _adminMuted.Contains(user), false, false, false, null);
+            return new VoiceWebState(session.Name, false, false, _adminMuted.Contains(user), false, false, null);
 
         var refused = speaker.CheckedEntity == uid &&
                       !speaker.Allowed &&
@@ -1353,7 +1317,6 @@ public sealed partial class VoiceChatSystem : EntitySystem
             _adminMuted.Contains(user),
             speaker.PushToTalk,
             _broadcast.TryGetBroadcastConsole(uid, out _),
-            HasVoiceChanger(uid),
             VoiceChannels.TryGetNames(_prototypes, channels, out var names) ? names : null); // GraveShift
     }
 
@@ -1362,23 +1325,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
         if (_speakers.TryGetValue(user, out var speaker))
             return speaker;
 
-        speaker = new Speaker(user, AllocateStreamId());
-        _speakerIds.Add(speaker.Id);
+        speaker = new Speaker(user, new VoiceIdentitySet(AllocateStreamId, RetireId), new VoiceIdentitySet(AllocateStreamId, RetireId)); // GraveShift
         _speakers[user] = speaker;
         return speaker;
-    }
-
-    private ushort AllocateStreamId()
-    {
-        for (var attempt = 0; attempt < ushort.MaxValue; attempt++)
-        {
-            var id = _nextSpeakerId;
-            _nextSpeakerId = _nextSpeakerId == ushort.MaxValue ? (ushort) 1 : (ushort) (_nextSpeakerId + 1);
-            if (!_speakerIds.Contains(id))
-                return id;
-        }
-
-        return _nextSpeakerId;
     }
 
     private readonly record struct Relay(EntityUid Emitter, MapCoordinates Origin, float Range, VoiceRoute Route);
@@ -1430,10 +1379,24 @@ public sealed partial class VoiceChatSystem : EntitySystem
         public readonly List<INetChannel> Channels = new();
     }
 
-    private sealed partial class Speaker(NetUserId user, ushort id)
+    private sealed partial class Speaker(NetUserId user, VoiceIdentitySet real, VoiceIdentitySet other) // GraveShift - identities
     {
         public readonly NetUserId User = user;
-        public readonly ushort Id = id;
+        // GraveShift start
+        /// <summary>
+        /// For the character's own name, and the account's in the lobby.
+        /// </summary>
+        public readonly VoiceIdentitySet Real = real;
+
+        /// <summary>
+        /// For the names of disguises and masks. Apart from the real ones, so that many of them never push those out.
+        /// </summary>
+        public readonly VoiceIdentitySet Other = other;
+
+        public VoiceIdentity Current = real.Get(string.Empty);
+        public VoiceShownIdentity Shown = VoiceShownIdentity.None;
+        public ushort Id => Current.Id;
+        // GraveShift end
         public bool PushToTalk;
         public bool PushToTalkRadio;
         public bool PushToTalkSecondary; // GraveShift
@@ -1445,16 +1408,11 @@ public sealed partial class VoiceChatSystem : EntitySystem
         public TimeSpan CheckedAt;
         public TimeSpan LastAttempt;
         public VoiceWebState? LastState;
-        public VoiceEffect SelectedEffect;
         public VoiceEffectSettings AppliedEffect;
-        public string InfoName = string.Empty;
-        public string InfoChannel = string.Empty;
-        public readonly HashSet<INetChannel> InfoSent = new();
         public readonly VoiceLoudnessTracker Loudness = new();
 
         private readonly VoiceLevelAnalyzer _levelAnalyzer = new();
         private readonly short[] _levelPcm = new short[VoiceCodec.FrameSamples];
-        private readonly VoiceEncoder _outgoing = new();
         private bool _decoded;
 
         public bool Decoded => _decoded;
@@ -1473,6 +1431,33 @@ public sealed partial class VoiceChatSystem : EntitySystem
             return levels;
         }
 
+        // GraveShift start
+        public void Use(VoiceIdentity identity)
+        {
+            if (Current == identity)
+                return;
+
+            Current = identity;
+            identity.Fresh = true;
+        }
+
+        public void ForgetInfo()
+        {
+            Real.ForgetInfo();
+            Other.ForgetInfo();
+        }
+
+        /// <summary>
+        /// The number and flags of a frame that goes out under the current identity.
+        /// </summary>
+        public (ushort Sequence, byte Flags) NextFrame(VoiceWebFrame frame)
+        {
+            var flags = Current.Fresh ? (byte) (frame.Flags | VoiceCodec.FlagTransmissionStart) : frame.Flags;
+            Current.Fresh = false;
+            return (unchecked((ushort) (frame.Sequence + Current.SequenceOffset)), flags);
+        }
+        // GraveShift end
+
         public short[] CopyPcm()
         {
             return (short[]) _levelPcm.Clone();
@@ -1483,7 +1468,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
             if (!_decoded)
                 return null;
 
-            return format == VoiceFormat.Wide4 ? payload : _outgoing.Encode(_levelPcm, format);
+            return format == VoiceFormat.Wide4 ? payload : Current.Encoder.Encode(_levelPcm, format); // GraveShift
         }
     }
 }

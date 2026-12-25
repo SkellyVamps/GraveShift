@@ -139,6 +139,30 @@ public abstract partial class SharedChatSystem : EntitySystem
         if (!Resolve(source, ref speech, false))
             return ProtoMan.Index(DefaultSpeechVerb);
 
+        // GraveShift start - split, so that a disguised voice can use it without the speaker's own component
+        return GetSpeechVerb(message, speech);
+    }
+
+    /// <summary>
+    /// GraveShift - the speech verb after <see cref="TransformSpeakerNameEvent"/> was raised. A disguised voice without
+    /// a chosen verb says, asks and exclaims like an ordinary human, never like the species of the speaker.
+    /// </summary>
+    public SpeechVerbPrototype GetSpeechVerb(EntityUid source, string message, TransformSpeakerNameEvent ev)
+    {
+        if (ev.Disguised && (ev.SpeechVerb == null || ev.SpeechVerb == DefaultSpeechVerb))
+            return GetSpeechVerb(message, OrdinarySpeech);
+
+        return ev.SpeechVerb != null && ProtoMan.Resolve(ev.SpeechVerb, out var verb)
+            ? verb
+            : GetSpeechVerb(source, message);
+    }
+
+    // Belongs to no entity; it only holds the default verbs.
+    private static readonly SpeechComponent OrdinarySpeech = new();
+
+    private SpeechVerbPrototype GetSpeechVerb(string message, SpeechComponent speech)
+    {
+        // GraveShift end
         // check for a suffix-applicable speech verb
         SpeechVerbPrototype? current = null;
         foreach (var (str, id) in speech.SuffixSpeechVerbs)
@@ -441,7 +465,8 @@ public abstract partial class SharedChatSystem : EntitySystem
     /// <inheritdoc cref="CanClickMessageSender(EntityUid,EntityUid?)"/>
     public bool CanClickMessageSender(NetEntity target, EntityUid? ent = null)
     {
-        return CanClickMessageSender(GetEntity(target), ent);
+        // GraveShift - a radio message does not tell players who sent it
+        return target.IsValid() && CanClickMessageSender(GetEntity(target), ent);
     }
 
     /// <summary>

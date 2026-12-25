@@ -165,8 +165,7 @@ public sealed partial class ChatSystem
             RaiseLocalEvent(source, nameEv);
             name = nameEv.VoiceName;
             // Check for a speech verb override
-            if (nameEv.SpeechVerb != null && ProtoMan.Resolve(nameEv.SpeechVerb, out var proto))
-                speech = proto;
+            speech = GetSpeechVerb(source, message, nameEv); // GraveShift - knows the voice disguiser
         }
 
         var messageName = ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(name)}\" entity=\"{GetNetEntity(source)}\" entitynamecolor=\"true\"]" : FormattedMessage.EscapeText(name);
@@ -274,6 +273,9 @@ public sealed partial class ChatSystem
             var nameEv = new TransformSpeakerNameEvent(source, Name(source));
             RaiseLocalEvent(source, nameEv);
             name = nameEv.VoiceName;
+            // GraveShift - from further away the body shows its visible identity, which must not go with a disguised voice
+            if (nameEv.Disguised)
+                nameIdentity = FormattedMessage.EscapeText(name);
         }
         name = FormattedMessage.EscapeText(name);
 

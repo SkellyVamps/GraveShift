@@ -124,7 +124,7 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
             var canUnderstand = _language.CanUnderstand(parent, args.Language.ID);
             var msg = new MsgChatMessage
             {
-                Message = canUnderstand ? args.OriginalChatMsg : args.LanguageObfuscatedChatMsg
+                Message = _radio.ForListener(canUnderstand ? args.OriginalChatMsg : args.LanguageObfuscatedChatMsg, parent, actor.PlayerSession, args.MessageSource) // GraveShift
             };
             _netMan.ServerSendMessage(msg, actor.PlayerSession.Channel);
         }

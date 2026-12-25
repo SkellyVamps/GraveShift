@@ -54,7 +54,9 @@ public sealed partial class TextLinkTag
         if (!_entity.TryGetComponent<GrammarComponent>(uid, out var grammar) || grammar.ProperNoun != true)
             return Color.LightGray; // return default name color
 
-        var name = _entity.GetComponent<MetaDataComponent>(uid.Value).EntityName;
+        // GraveShift - the colour of the name shown. That of the entity's own name would give a disguised voice away.
+        if (!node.Value.TryGetString(out var name))
+            name = _entity.GetComponent<MetaDataComponent>(uid.Value).EntityName;
         return Color.FromHex(chatUi.GetNameColor(name));
     }
 }

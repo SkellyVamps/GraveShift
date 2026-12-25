@@ -17,7 +17,7 @@ using Robust.Shared.Network;
 
 namespace Content.Goobstation.Server.VoiceChat;
 
-public readonly record struct VoiceWebState(string Name, bool InGame, bool CanSpeak, bool Muted, bool PushToTalk, bool Broadcasting, bool VoiceChanger, string? Radio, bool Lobby = false, bool SelfMuted = false);
+public readonly record struct VoiceWebState(string Name, bool InGame, bool CanSpeak, bool Muted, bool PushToTalk, bool Broadcasting, string? Radio, bool Lobby = false, bool SelfMuted = false); // GraveShift - without the voice changer, which is picked in the game now
 
 public sealed partial class VoiceChatManager
 {
@@ -70,6 +70,7 @@ public sealed partial class VoiceChatManager
         _net.RegisterNetMessage<MsgVoicePushToTalk>(OnPushToTalk); // GraveShift
         _net.RegisterNetMessage<MsgVoiceMicMute>(message => MicMuteReceived?.Invoke(message.MsgChannel.UserId, message.Muted));
         _net.RegisterNetMessage<MsgVoiceTalkMode>(OnTalkMode); // GraveShift
+        _net.RegisterNetMessage<MsgVoiceSpeakerReal>(); // GraveShift
         _net.Disconnect += OnDisconnect;
 
         LoadWebFiles();
@@ -159,7 +160,6 @@ public sealed partial class VoiceChatManager
             pushToTalk = state.PushToTalk,
             selfMuted = state.SelfMuted,
             broadcasting = state.Broadcasting,
-            voiceChanger = state.VoiceChanger,
             radio = state.Radio,
             lobby = state.Lobby,
         }, JsonOptions));

@@ -2,6 +2,7 @@ using Content.Shared.GameTicking.Events;
 using System.Collections.Concurrent;
 using System.Threading.Tasks;
 using Content.Goobstation.Common.CCVar;
+using Content.Goobstation.Server._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Content.Server.Administration.Managers;
 using Content.Server.EUI;
@@ -50,7 +51,7 @@ public sealed partial class VoiceLogSystem : EntitySystem
         }
     }
 
-    public void Record(ICommonSession session, VoiceWebFrame frame, VoiceLogFlags flags, string name, string channel)
+    public void Record(ICommonSession session, VoiceWebFrame frame, VoiceLogFlags flags, string name, string channel, VoiceShownIdentity? shown = null) // GraveShift - shown
     {
         if (!_enabled)
             return;
@@ -64,7 +65,8 @@ public sealed partial class VoiceLogSystem : EntitySystem
             flags,
             frame.Raw,
             name,
-            channel);
+            channel,
+            shown ?? VoiceShownIdentity.None); // GraveShift
     }
 
     public void OpenViewer(ICommonSession admin, Guid? user = null)

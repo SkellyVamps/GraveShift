@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #nullable enable
+using Content.Goobstation.Client._GraveShift.VoiceChat;
 using Content.Goobstation.Client.VoiceChat.Logs;
 using Content.Goobstation.Shared._GraveShift.NanoChat;
 using Content.Goobstation.Shared._GraveShift.VoiceChat;
@@ -43,6 +44,23 @@ public sealed class VoiceLogNameTest : GameTest
                         Is.EqualTo(CProtoMan.Index(Engineering).Color));
                 });
             }
+        });
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task ADisguisedVoiceHasBothNames(bool byDisguiser)
+    {
+        const string shown = "Olga Madeup";
+        await Client.WaitAssertion(() =>
+        {
+            var plain = new VoiceLogSegment(0, VoiceLogFlags.None, Speaker, string.Empty, Array.Empty<byte>());
+            Assert.That(VoiceLogLane.SegmentLabel(CProtoMan, plain), Is.EqualTo(Speaker));
+
+            var segment = plain with { Disguised = true, ByDisguiser = byDisguiser, ShownName = shown, ShownVoice = VoiceEffect.Deep };
+            var label = VoiceLogLane.SegmentLabel(CProtoMan, segment);
+            Assert.That(label, Does.Contain(Speaker).And.Contain(shown).And.Contain(VoiceDisguiseControl.GetVoiceName(VoiceEffect.Deep)));
+            Assert.That(VoiceLogLane.SegmentLabel(CProtoMan, segment with { ByDisguiser = !byDisguiser }), Is.Not.EqualTo(label));
         });
     }
 

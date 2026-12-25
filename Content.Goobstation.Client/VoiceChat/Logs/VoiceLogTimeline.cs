@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Goobstation.Client._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared._GraveShift.NanoChat; // GraveShift
 using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
@@ -274,11 +275,27 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
                 handle.DrawRect(new UIBox2(x, middle - half, x + 1f, middle + half), color);
             }
 
+            if (segment.Disguised) // GraveShift
+                DrawHatch(handle, x0, x1, height, color);
+
             if (x1 - x0 > 60f * UIScale)
                 handle.DrawString(_font, new Vector2(x0 + 3f, 1f), SegmentLabel(_prototype, segment), color); // GraveShift
         }
 
         DrawPlayhead(handle);
+    }
+
+    /// <summary>
+    /// GraveShift: slanted lines along the lower edge, so that a disguised voice can be told without its colour.
+    /// </summary>
+    private void DrawHatch(DrawingHandleScreen handle, float left, float right, float height, Color color)
+    {
+        var size = 6f * UIScale;
+        for (var x = left; x < right; x += size)
+        {
+            var width = MathF.Min(size, right - x);
+            handle.DrawLine(new Vector2(x, height), new Vector2(x + width, height - width), color);
+        }
     }
 
     public static Color SegmentColor(IPrototypeManager prototype, VoiceLogSegment segment) // GraveShift - static for tests
@@ -309,7 +326,15 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
     public static string SegmentLabel(IPrototypeManager prototype, VoiceLogSegment segment) // GraveShift - static for tests
     {
         var name = segment.Name.Length > 0 ? segment.Name : Loc.GetString("voice-logs-lobby");
-        // GraveShift start - who the speaker was in a call with
+        // GraveShift start - who others took the speaker for and by what means, and who they were in a call with
+        if (segment.Disguised)
+        {
+            name = Loc.GetString(segment.ByDisguiser ? "voice-logs-disguised" : "voice-logs-masked",
+                ("name", name),
+                ("shown", segment.ShownName ?? string.Empty),
+                ("voice", VoiceDisguiseControl.GetVoiceName(segment.ShownVoice)));
+        }
+
         var (radio, partner) = NanoChatCallLog.Split(segment.Channel);
         if (partner != null)
             name = Loc.GetString("nanochat-call-voice-log", ("name", name), ("partner", partner));

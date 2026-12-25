@@ -98,6 +98,7 @@ If they pass, the month counts as green.
 - Test-pool shutdown errors ("CleanReturnAsync: Unexpected state" or a crash in `TestPair.DisposeAsync`): seen once each on `ConstructionComponentValid` and `ValidateMobThresholds("SantaClaus")` in March. Both passed when rerun.
 - `AllRecipeIngredientsMakeRecipe` (seen once, on `RecipeMuffinCherry`, 2026-12-25): "Channel is not connected" from the engine while a test pair is put away. The same test passed in the four other runs on the same code.
 - `VoiceOptionsTabTest.TheButtonOpensThePanel` (seen once, 2026-12-25): failed in a run of 1,503 tests without saying which check. It passed in the three other runs on the same code, one of them the same group. The cause is not known; it may be the fixed wait for the server to tell the client that voice is on.
+- `VoicePanelTest.OnlyTheWornHeadsetOpensTheWindow` (seen now and then, 2026-12-25): most likely an earlier test on the same client had left the voice panel open, as `VoicePanelServerTest` activates a worn headset and never closed it. The failure could not be repeated on demand. Every voice test with headsets now closes the panel when it ends (`VoiceTuningGameTest`).
 - `SpawnAndDeleteEntityCountTest`: the client sometimes deletes Goob's `WallStain` (Funkystation) one tick late. This is worth a proper fix later.
 
 ## Judgement calls made overnight (review these)
@@ -2186,3 +2187,47 @@ found on the way and left alone are in `Docs/older-bugs-found.md`; the questions
 | Haunt | Flash protection does not help against it |
 | Cosmic glyph | A cult leader who is alone sees the real, lower number |
 | Mice | Put the 3 mouse bites back, beside the 15 protein |
+
+## Voice disguiser: answers and choices (2026-12-25)
+
+Built and tested, not yet heard with a real microphone. What it does: "Step 3 as built" in `Docs/Designs/voice-and-exam-notes.md`.
+
+The owner answered all of these on 2026-12-25; each is built that way:
+
+| Question | Owner's answer |
+|---|---|
+| The identity mask implant also changes the examined name and a worn agent ID. Should disguiser radios do so too? | Implant yes, radios no |
+| Does the implant start on or off? | Off, as a radio does (before, it worked at once) |
+| Name others see when the player typed none | A made-up human name, not "Unknown" |
+| Job icon beside a disguised name on the radio until one is picked | No ID |
+| The Future key also carries the Syndicate channel. Does it give a disguiser? | Yes |
+| Clicking a name in radio chat let ghosts follow the speaker. Should ghosts keep that? With it, they could find out who is disguised | No, only active admins can |
+| Whom does a mute follow? | Only an admin's mute (`voicemute`) follows the player, through every character and disguise, until it is lifted or the server restarts. Everyone else mutes per name |
+| Does the guide page keep the list of channels that carry a disguiser? | Yes |
+
+Choices made on the way:
+
+- The switch key has no default, because pressing it by accident would give the player away.
+- The implant's own button is now called "Voice disguise settings" and opens the Headset channels panel.
+- The button on the action bar needs two small methods in the official `ActionUIController`, to put it back in its place.
+- A refused test is answered, and ending a test is never refused by the limit on requests.
+- The guide page names the channels that carry a disguiser, so every player can read which headsets have one.
+- In chat the colour of a name follows the name shown, for everybody, masked people included.
+- Radio chat no longer tells any player's program which body spoke. Leaving it out for disguised people alone would have marked
+  them. It also hides wearers of old masks better. Local chat still names the body, which is in view.
+- The admin action Erase finds radio messages by a random number that each of them carries.
+- A mask on a body that also has a disguiser uses the disguiser's voices, even while the disguiser is off. Otherwise the panel
+  would name one voice while others hear another.
+- A listener's mute and volume belong to a name, for everybody. They no longer carry over from the lobby to the character, or
+  to the player's next character.
+
+Older fault found on the way and repaired: erasing a player's messages could cause an error in other players' chat boxes, when
+the only line left was the same as the last one shown.
+
+Second older fault found and repaired: in the chat box, the words after a speaker's clickable name were missing on the first line
+of a message. Goob's chat panel (`CustomRichTextEntry`) moved on by the link's set width, which official's name links do not have.
+It now moves on by the measured width, as the engine's own panel does.
+
+Older faults found on the way, not repaired:
+
+- A tape recorder that is deleted while it records can cause an error in the client, because it plays its stop sound then.

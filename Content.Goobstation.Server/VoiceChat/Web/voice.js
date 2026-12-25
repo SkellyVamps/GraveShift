@@ -16,7 +16,6 @@ const DEFAULT_SETTINGS = {
     threshold: -45,
     gain: 1,
     muted: false,
-    effect: "none",
     deviceId: "",
     noiseSuppression: true,
     echoCancellation: true,
@@ -46,8 +45,6 @@ const ui = {
     gainValue: el("gain-value"),
     mute: el("mute"),
     device: el("device"),
-    effectRow: el("effect-row"),
-    effect: el("effect"),
     noiseSuppression: el("noise-suppression"),
     echoCancellation: el("echo-cancellation"),
     autoGainControl: el("auto-gain-control"),
@@ -231,7 +228,6 @@ function onWorkerMessage(event) {
         case "ready":
             socketReady = true;
             retrying = false;
-            sendEffect();
             break;
         case "state":
             serverState = message.state;
@@ -269,11 +265,6 @@ function onWorkerMessage(event) {
     }
 
     render();
-}
-
-function sendEffect() {
-    if (worker && socketReady)
-        worker.postMessage({ type: "send", text: JSON.stringify({ t: "effect", effect: settings.effect }) });
 }
 
 function pushConfig() {
@@ -417,7 +408,6 @@ function render() {
     const transmitting = !!lastLevel.transmitting;
     document.body.classList.toggle("transmitting", transmitting);
     ui.thresholdRow.hidden = settings.mode !== "vad";
-    ui.effectRow.hidden = !(serverState && serverState.voiceChanger);
     ui.meterThreshold.hidden = settings.mode !== "vad";
     setText(ui.mute, settings.muted ? "Unmute" : "Mute");
     ui.mute.classList.toggle("negative", settings.muted);
@@ -511,13 +501,6 @@ function bindControls() {
         saveSettings();
         pushConfig();
         render();
-    });
-
-    ui.effect.value = settings.effect;
-    ui.effect.addEventListener("change", () => {
-        settings.effect = ui.effect.value;
-        saveSettings();
-        sendEffect();
     });
 
     ui.device.addEventListener("change", () => {

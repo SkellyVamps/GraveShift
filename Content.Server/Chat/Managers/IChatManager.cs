@@ -42,6 +42,12 @@ namespace Content.Server.Chat.Managers
 
         void DeleteMessagesBy(NetUserId uid);
 
+        /// <summary>
+        /// GraveShift - a random key for a message that must not tell clients who sent it. <see cref="DeleteMessagesBy"/>
+        /// finds the message by it. Below zero, unlike the key of a <see cref="ChatUser"/>.
+        /// </summary>
+        int CreateMessageKey(EntityUid source);
+
         [return: NotNullIfNotNull(nameof(author))]
         ChatUser? EnsurePlayer(NetUserId? author);
 

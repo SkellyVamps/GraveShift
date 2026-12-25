@@ -298,6 +298,15 @@ public struct CustomRichTextEntry
         DrawBoxContent(tagManager, handle, defaultFont, drawBox, verticalOffset, scrollBarPixelSize, context, uiScale, lineHeightScale);
     }
 
+    /// <summary>
+    /// GraveShift - how far, in pixels, the text after a measured control starts from the control's left side. Most controls,
+    /// such as the clickable names, have no set width (it is NaN). A sprite is measured as nothing, because it is never visible.
+    /// </summary>
+    public static float GetControlAdvance(Control control, float uiScale)
+    {
+        return control is StaticSpriteView ? control.SetWidth * uiScale : control.DesiredPixelSize.X;
+    }
+
     private readonly UIBox2 DrawBoxContent(
         MarkupTagManager tagManager,
         DrawingHandleBase handle,
@@ -401,7 +410,7 @@ public struct CustomRichTextEntry
                         Angle.Zero);
             }
 
-            var advanceX = control.SetWidth;
+            var advanceX = GetControlAdvance(control, uiScale); // GraveShift
             controlYAdvance = Math.Max(0f, (control.DesiredPixelSize.Y - GetLineHeight(font, uiScale, lineHeightScale)) * invertedScale);
             baseLine += new Vector2(advanceX, 0);
         }

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.VoiceMask; // Goobstation
 using Content.Shared.Actions;
 using Content.Shared.Administration.Logs;
@@ -11,6 +12,7 @@ using Content.Shared.Database;
 using Content.Shared.IdentityManagement;
 using Content.Shared.IdentityManagement.Components;
 using Content.Shared.Implants;
+using Content.Shared.Implants.Components; // GraveShift
 using Content.Shared.Inventory;
 using Content.Shared.Lock;
 using Content.Shared.Popups;
@@ -71,7 +73,9 @@ public sealed partial class VoiceMaskSystem : EntitySystem
     [SubscribeLocalEvent(before: [typeof(AccentSystem)])]
     private void OnTransformSpeechImplant(Entity<VoiceMaskComponent> entity, ref ImplantRelayEvent<TransformSpeechEvent> args)
     {
-        TransformSpeech(entity, args.Event);
+        // GraveShift - the identity mask implant is a voice disguiser, whose setting is on the body (VoiceDisguiseSystem)
+        if (!entity.Comp.OverrideIdentity)
+            TransformSpeech(entity, args.Event);
     }
 
     [SubscribeLocalEvent(before: [typeof(AccentSystem)])]
@@ -95,17 +99,11 @@ public sealed partial class VoiceMaskSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnTransformSpeakerNameImplant(Entity<VoiceMaskComponent> entity, ref ImplantRelayEvent<TransformSpeakerNameEvent> args)
     {
-        TransformVoice(entity, args.Event);
+        if (!entity.Comp.OverrideIdentity) // GraveShift - as above
+            TransformVoice(entity, args.Event);
     }
 
-    [SubscribeLocalEvent]
-    private void OnSeeIdentityAttemptEvent(Entity<VoiceMaskComponent> entity, ref ImplantRelayEvent<SeeIdentityAttemptEvent> args)
-    {
-        if (!entity.Comp.OverrideIdentity || !entity.Comp.Active)
-            return;
-
-        args.Event.NameOverride = GetCurrentVoiceName(entity);
-    }
+    // GraveShift - VoiceDisguiseSystem shows the name of the identity mask implant on the body
 
     [SubscribeLocalEvent]
     private void OnSeeIdentityAttemptActionEvent(Entity<VoiceMaskComponent> entity, ref ActionRelayedEvent<SeeIdentityAttemptEvent> args)
@@ -218,6 +216,16 @@ public sealed partial class VoiceMaskSystem : EntitySystem
     {
         var maskEntity = ev.Action.Comp.Container;
         var actionEntity = ev.Action.Owner;
+
+        // GraveShift start - the identity mask implant is a voice disguiser, which is set in the voice panel
+        if (HasComp<SubdermalImplantComponent>(maskEntity) &&
+            TryComp<VoiceMaskComponent>(maskEntity, out var implant) &&
+            implant.OverrideIdentity)
+        {
+            RaiseNetworkEvent(new VoiceDisguiseOpenEvent(), ev.Performer);
+            return;
+        }
+        // GraveShift end
 
         if (TryComp<VoiceMaskComponent>(actionEntity, out var voiceActionComp) && _uiSystem.HasUi(actionEntity, VoiceMaskUIKey.Key))
         {

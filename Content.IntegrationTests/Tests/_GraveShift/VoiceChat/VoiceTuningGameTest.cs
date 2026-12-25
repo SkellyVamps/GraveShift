@@ -3,6 +3,7 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
+using Content.Goobstation.Client._GraveShift.VoiceChat;
 using Content.Goobstation.Server.VoiceChat;
 using Content.Goobstation.Shared._GraveShift.VoiceChat;
 using Content.Goobstation.Shared.VoiceChat;
@@ -34,6 +35,7 @@ public abstract class VoiceTuningGameTest : VoiceGameTest
     [SidedDependency(Side.Server)] protected VoiceRadioSystem Radio = default!;
     [SidedDependency(Side.Server)] protected InventorySystem Inventory = default!;
     [SidedDependency(Side.Client)] protected IClientNetManager ClientNet = default!;
+    [SidedDependency(Side.Client)] private VoiceChannelsMenuSystem _panel = default!;
 
     public override async Task DoSetup()
     {
@@ -49,6 +51,8 @@ public abstract class VoiceTuningGameTest : VoiceGameTest
         await HoldKey(true, false);
         await HoldLocalKey(false);
         await SetEars(false, false);
+        // Activating a worn headset opens it, also in tests that only look at the server.
+        await Client.WaitPost(() => _panel.CloseWindow());
     }
 
     /// <summary>

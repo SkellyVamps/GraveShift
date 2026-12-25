@@ -3,6 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography; // GraveShift
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Systems;
@@ -64,6 +65,7 @@ private ISawmill? _sawmill = default!;
     private bool _adminOocEnabled = true;
 
     private readonly Dictionary<NetUserId, ChatUser> _players = new();
+    private readonly Dictionary<int, NetEntity> _messageSources = new(); // GraveShift - by message key
 
     public void Initialize()
     {
@@ -101,9 +103,32 @@ private ISawmill? _sawmill = default!;
         if (!_players.TryGetValue(uid, out var user))
             return;
 
-        var msg = new MsgDeleteChatMessagesBy { Key = user.Key, Entities = user.Entities };
+        // GraveShift start
+        var messageKeys = new HashSet<int>();
+        foreach (var (key, source) in _messageSources)
+        {
+            if (user.Entities.Contains(source))
+                messageKeys.Add(key);
+        }
+        // GraveShift end
+
+        var msg = new MsgDeleteChatMessagesBy { Key = user.Key, Entities = user.Entities, MessageKeys = messageKeys }; // GraveShift - MessageKeys
         _netManager.ServerSendToAll(msg);
     }
+
+    // GraveShift start
+    public int CreateMessageKey(EntityUid source)
+    {
+        // Not a counter: that would tell everybody how much is said on channels they cannot hear.
+        int key;
+        do
+        {
+            key = -RandomNumberGenerator.GetInt32(1, int.MaxValue);
+        } while (!_messageSources.TryAdd(key, _entityManager.GetNetEntity(source)));
+
+        return key;
+    }
+    // GraveShift end
 
     [return: NotNullIfNotNull(nameof(author))]
     public ChatUser? EnsurePlayer(NetUserId? author)

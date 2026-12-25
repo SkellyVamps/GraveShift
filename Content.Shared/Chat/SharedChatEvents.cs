@@ -19,6 +19,7 @@ public sealed class TransformSpeakerNameEvent : EntityEventArgs, IInventoryRelay
     public EntityUid Sender;
     public string VoiceName;
     public ProtoId<SpeechVerbPrototype>? SpeechVerb;
+    public bool Disguised; // GraveShift - set by the voice disguiser: nothing about the message may point to the sender
 
     public TransformSpeakerNameEvent(EntityUid sender, string name)
     {

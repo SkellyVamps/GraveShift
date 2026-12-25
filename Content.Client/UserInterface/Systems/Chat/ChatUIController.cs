@@ -1001,7 +1001,8 @@ public sealed partial class ChatUIController : UIController
         // Usages of the erase admin verb should be rare enough that this does not matter.
         // Otherwise the client would need to know that one entity has multiple author players,
         // or the server would need to track when and which entities a player sent messages as.
-        History.RemoveAll(h => h.Msg.SenderKey == msg.Key || msg.Entities.Contains(h.Msg.SenderEntity));
+        History.RemoveAll(h => h.Msg.SenderKey == msg.Key || msg.Entities.Contains(h.Msg.SenderEntity) ||
+                               h.Msg.SenderKey is { } key && msg.MessageKeys.Contains(key)); // GraveShift - radio messages
         Repopulate();
     }
 

@@ -142,3 +142,43 @@ Seen in a real client on a test server (panel, PDA program, options tab). Not ye
   is on (Goob sent that).
 - A body that can only receive hears the first channel until the player picks another; before, it heard all of them.
 - Left for later: handheld radio and intercom windows, the disguiser, character voices.
+
+### Step 3 as built (2026-12-25): the voice disguiser
+
+Built after `Docs/Designs/voice-disguiser-design.md` and tested. Nobody has heard it with a real microphone yet.
+
+- A worn, switched-on headset or a built-in radio with the Syndicate, Gang, Cosmic Cult, Xenoborg or Mothership channel has
+  one, and so does the identity mask implant. All share one setting and one switch, kept with the body.
+- The switch is a button on the action bar and a key without a default. The player's own client makes the button, so nobody
+  else can find it. After a lost source it goes back to its old place on the bar. It is the only sign of being on.
+- Voice, name, accent, speech style, radio icon and Test are in a Voice section of the Headset channels panel. The section is
+  only there for people with a disguiser or an old voice mask; a mask offers the voice alone.
+- Test: only the player hears themselves, for at most 30 seconds. The server confirms each start, so nobody believes a
+  refused test to be private. Closing the panel ends it.
+- Active admins see "shown name (real name)" in the speaker list. The recordings window names both, says whether a disguiser
+  or a mask was used and with which voice, and marks the stretch with slanted lines. Playback is the real voice.
+- Barks use the sound the server names, so they no longer give a disguised person away.
+- Radio chat no longer says which body spoke, for anybody. Only the speaker and active admins are told.
+- Guide page: Voice Disguisers, under Antagonists.
+- Left for later: handheld radio and intercom windows, character voices.
+
+Checked with a made-up voice sent through the real voice connection:
+
+| | Likeness to the real voice (1 = same) | Loudness | Work per speaker, of one processor core |
+|---|---|---|---|
+| Not disguised | 1, every byte unchanged | 1 | 0.04 % |
+| Robot | 0.09 | 0.96 | 0.19 % |
+| Alien | 0.15 | 0.84 | 0.59 % |
+| Abductor | 0.06 | 0.92 | 0.61 % |
+| Deep | 0.04 | 0.97 | 0.50 % |
+| High | 0.04 | 1.02 | 0.50 % |
+| Whisper | 0.11 | 1.01 | 0.31 % |
+
+- The likeness compares the sound waves. It does not say whether a friend would still know the voice.
+- With 40 people talking on one spot the game loop needed about 3.0 to 3.6 ms for each 20 ms of speech from all of them, with
+  no clear difference between none and ten disguised. The changing itself runs beside the game loop. This was not compared
+  with the version before the disguiser.
+- Deep and High only shift the pitch. Somebody who records them could shift them back roughly with other software.
+- Looked at in a real client: panel, button, typed chat, radio chat, speaker list as player and as admin, recordings window
+  and guide page.
+- To judge by ear: whether each voice hides a person well enough, and whether switching in mid-sentence clicks.

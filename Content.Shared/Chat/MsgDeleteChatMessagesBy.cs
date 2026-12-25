@@ -12,6 +12,7 @@ public sealed class MsgDeleteChatMessagesBy : NetMessage
 
     public int Key;
     public HashSet<NetEntity> Entities = default!;
+    public HashSet<int> MessageKeys = new(); // GraveShift - messages that name no entity
 
     public override void ReadFromBuffer(NetIncomingMessage buffer, IRobustSerializer serializer)
     {
@@ -25,6 +26,17 @@ public sealed class MsgDeleteChatMessagesBy : NetMessage
         {
             Entities.Add(buffer.ReadNetEntity());
         }
+
+        // GraveShift start
+        var messageKeys = buffer.ReadInt32();
+        buffer.AssertAtLeastSize(messageKeys * sizeof(int));
+        MessageKeys = new HashSet<int>(messageKeys);
+
+        for (var i = 0; i < messageKeys; i++)
+        {
+            MessageKeys.Add(buffer.ReadInt32());
+        }
+        // GraveShift end
     }
 
     public override void WriteToBuffer(NetOutgoingMessage buffer, IRobustSerializer serializer)
@@ -36,5 +48,13 @@ public sealed class MsgDeleteChatMessagesBy : NetMessage
         {
             buffer.Write(ent);
         }
+
+        // GraveShift start
+        buffer.Write(MessageKeys.Count);
+        foreach (var key in MessageKeys)
+        {
+            buffer.Write(key);
+        }
+        // GraveShift end
     }
 }

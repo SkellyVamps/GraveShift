@@ -74,6 +74,7 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction VoicePushToTalkRadio = "VoicePushToTalkRadio"; // Goobstation - Voice chat
         public static readonly BoundKeyFunction VoicePushToTalkRadio2 = "VoicePushToTalkRadio2"; // GraveShift - secondary channel
         public static readonly BoundKeyFunction VoiceCycleMode = "VoiceCycleMode"; // GraveShift
+        public static readonly BoundKeyFunction VoiceToggleDisguise = "VoiceToggleDisguise"; // GraveShift
         public static readonly BoundKeyFunction NamePeek = "NamePeek"; // Goob
 
         // Shitmed Change Start

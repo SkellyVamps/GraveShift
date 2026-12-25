@@ -77,7 +77,7 @@ public sealed partial class VoiceChatSystem
     public void StartGodVoice(ICommonSession admin, VoiceGodTarget target, bool hearSelf = false)
     {
         _godVoices.Remove(admin.UserId);
-        _godVoices[admin.UserId] = new GodVoice(admin.UserId, target, AllocateStreamId(), hearSelf);
+        _godVoices[admin.UserId] = new GodVoice(admin.UserId, target, AllocateTransientId(), hearSelf); // GraveShift
 
         _adminLog.Add(LogType.AdminMessage, LogImpact.Low, $"{admin.Name} started speaking to {target.Description} as the voice of god");
 

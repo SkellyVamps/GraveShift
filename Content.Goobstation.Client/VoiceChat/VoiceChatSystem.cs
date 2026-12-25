@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis; // GraveShift
 using System.Numerics;
 using Content.Goobstation.Client._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Common.CCVar;
@@ -78,6 +79,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private readonly List<ushort> _removeQueue = new();
     private readonly Dictionary<EntityUid, ushort> _knownSpeakers = new();
     private readonly Dictionary<ushort, VoiceSpeakerInfo> _speakerInfo = new();
+    private readonly Dictionary<ushort, string> _realNames = new(); // GraveShift - only filled for active admins
     private readonly HashSet<ushort> _muted = new();
     private readonly Dictionary<ushort, float> _speakerVolume = new();
     private readonly HashSet<EntityUid> _obstructions = new();
@@ -104,6 +106,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
         _manager.FrameReceived += OnFrameReceived;
         _manager.SpeakerInfoReceived += OnSpeakerInfoReceived;
+        _manager.SpeakerRealReceived += OnSpeakerRealReceived; // GraveShift
         _manager.SelfReceived += OnSelfReceived;
         _manager.DeafenedChanged += OnDeafenedChanged;
 
@@ -152,6 +155,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
         _manager.FrameReceived -= OnFrameReceived;
         _manager.SpeakerInfoReceived -= OnSpeakerInfoReceived;
+        _manager.SpeakerRealReceived -= OnSpeakerRealReceived; // GraveShift
         _manager.SelfReceived -= OnSelfReceived;
         _manager.DeafenedChanged -= OnDeafenedChanged;
         _overlays.RemoveOverlay<VoiceSpeakingOverlay>();
@@ -257,6 +261,15 @@ public sealed partial class VoiceChatSystem : EntitySystem
     public bool TryGetSpeakerInfo(ushort speaker, out VoiceSpeakerInfo info)
     {
         return _speakerInfo.TryGetValue(speaker, out info);
+    }
+
+    /// <summary>
+    /// GraveShift: who really speaks under this id. The server tells only active admins, and only if the shown name is
+    /// another one.
+    /// </summary>
+    public bool TryGetRealName(ushort speaker, [NotNullWhen(true)] out string? name)
+    {
+        return _realNames.TryGetValue(speaker, out name);
     }
 
     public Color GetRouteColor(VoicePlaybackStream stream)
@@ -441,6 +454,23 @@ public sealed partial class VoiceChatSystem : EntitySystem
     {
         var channel = string.IsNullOrEmpty(message.Channel) ? null : message.Channel; // GraveShift
         _speakerInfo[message.Speaker] = new VoiceSpeakerInfo(message.Name, channel);
+    }
+
+    // GraveShift
+    private void OnSpeakerRealReceived(MsgVoiceSpeakerReal message)
+    {
+        if (message.Name.Length > 0)
+            _realNames[message.Speaker] = message.Name;
+        else if (message.Speaker == MsgVoiceSpeakerReal.Everyone)
+            ForgetRealNames();
+        else
+            _realNames.Remove(message.Speaker);
+    }
+
+    // GraveShift
+    public void ForgetRealNames()
+    {
+        _realNames.Clear();
     }
 
     private void OnFrameReceived(MsgVoiceFrame message)

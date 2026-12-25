@@ -38,6 +38,21 @@ public sealed class VoiceSpeakerList : Control
             _entries.Margin = margin;
     }
 
+    /// <summary>
+    /// GraveShift: the name on a speaker's card. Active admins also see who a disguised speaker really is.
+    /// </summary>
+    public static string GetName(VoiceChatSystem voice, ushort speaker, out bool hasRealName)
+    {
+        var name = voice.TryGetSpeakerInfo(speaker, out var info)
+            ? info.Name
+            : Loc.GetString("voice-speaker-unknown");
+
+        hasRealName = voice.TryGetRealName(speaker, out var realName);
+        return hasRealName
+            ? Loc.GetString("voice-speaker-real", ("shown", name), ("name", realName!))
+            : name;
+    }
+
     public void Update(float frameTime, VoiceChatSystem voice)
     {
         var added = false;
@@ -81,9 +96,8 @@ public sealed class VoiceSpeakerList : Control
 
         foreach (var entry in _bySpeaker.Values)
         {
-            var name = voice.TryGetSpeakerInfo(entry.Speaker, out var info)
-                ? info.Name
-                : Loc.GetString("voice-speaker-unknown");
+            var name = GetName(voice, entry.Speaker, out var hasRealName); // GraveShift
+            entry.SetWide(hasRealName); // GraveShift
 
             if (voice.IsSelf(entry.Speaker))
             {
@@ -209,6 +223,8 @@ public sealed class VoiceSpeakerEntry : Control
     private const float HoldTime = 1.2f;
     private const float FadeTime = 0.4f;
     private const float MinVisibility = 0.01f;
+    private const float NormalWidth = 200f; // GraveShift
+    private const float WideWidth = 360f; // GraveShift - room for two names
 
     private static readonly Color Background = Color.Black.WithAlpha(0.55f);
 
@@ -230,7 +246,7 @@ public sealed class VoiceSpeakerEntry : Control
     public VoiceSpeakerEntry(ushort speaker)
     {
         Speaker = speaker;
-        MinSize = new Vector2(200, 22);
+        MinSize = new Vector2(NormalWidth, 22); // GraveShift - named
         RectClipContent = true;
 
         _name = new Label
@@ -254,6 +270,12 @@ public sealed class VoiceSpeakerEntry : Control
         row.AddChild(_name);
         row.AddChild(_route);
         AddChild(row);
+    }
+
+    // GraveShift
+    public void SetWide(bool wide)
+    {
+        MinWidth = wide ? WideWidth : NormalWidth;
     }
 
     public void Update(float frameTime, bool active, float level, string name, string? route, Color color, VoiceEar? ear = VoiceEar.Both) // GraveShift - ear; null keeps the last one

@@ -46,6 +46,7 @@ public sealed partial class VoiceChannelsControl : BoxContainer
     public readonly Button Mute;
     public readonly VoiceChannelColumn Primary;
     public readonly VoiceChannelColumn Secondary;
+    public readonly VoiceDisguiseControl Disguise;
 
     /// <summary>
     /// The text shown when the panel cannot be used, or null.
@@ -68,6 +69,8 @@ public sealed partial class VoiceChannelsControl : BoxContainer
 
         Primary = new VoiceChannelColumn(this, VoiceRadioSlot.Primary);
         Secondary = new VoiceChannelColumn(this, VoiceRadioSlot.Secondary);
+
+        Disguise = new VoiceDisguiseControl(this);
 
         _notice = new Label
         {
@@ -97,6 +100,7 @@ public sealed partial class VoiceChannelsControl : BoxContainer
         });
 
         AddChild(_notice);
+        AddChild(Disguise);
         UpdateState();
     }
 
@@ -173,6 +177,7 @@ public sealed partial class VoiceChannelsControl : BoxContainer
 
         Primary.Update(tuning);
         Secondary.Update(tuning);
+        Disguise.UpdateState();
     }
 
     private void OnMutePressed()

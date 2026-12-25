@@ -367,11 +367,7 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
         var name = ev.VoiceName;
         name = FormattedMessage.EscapeText(name);
 
-        SpeechVerbPrototype speech;
-        if (ev.SpeechVerb != null && ProtoMan.Resolve(ev.SpeechVerb, out var evntProto))
-            speech = evntProto;
-        else
-            speech = _chat.GetSpeechVerb(messageSource, message);
+        var speech = _chat.GetSpeechVerb(messageSource, message, ev); // GraveShift - knows the voice disguiser
 
         var content = escapeMarkup
             ? FormattedMessage.EscapeText(message)

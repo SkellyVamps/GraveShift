@@ -453,6 +453,28 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         _actions.RemoveAll(x => x == actionId);
     }
 
+    // GraveShift start - a button that comes and goes can be put back in its place
+    /// <summary>
+    /// The place of an action on the bar, or -1.
+    /// </summary>
+    public int GetActionPosition(EntityUid actionId)
+    {
+        return _actions.IndexOf(actionId);
+    }
+
+    /// <summary>
+    /// Moves an action that is on the bar to this place, or to the end if there are fewer.
+    /// </summary>
+    public void MoveAction(EntityUid actionId, int position)
+    {
+        if (!_actions.Remove(actionId))
+            return;
+
+        _actions.Insert(Math.Clamp(position, 0, _actions.Count), actionId);
+        OnActionsUpdated();
+    }
+    // GraveShift end
+
     private void OnActionsUpdated()
     {
         QueueWindowUpdate();

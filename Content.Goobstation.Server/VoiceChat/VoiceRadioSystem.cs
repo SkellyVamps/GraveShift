@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Goobstation.Common.CCVar;
+using Content.Goobstation.Server._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Content.Server.Radio.EntitySystems;
 using Content.Shared.Chat;
@@ -24,6 +25,7 @@ public sealed partial class VoiceRadioSystem : EntitySystem
     [Dependency] private RadioSystem _radio = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private VoiceDisguiseSystem _disguise = default!; // GraveShift
 
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(1);
 
@@ -114,6 +116,7 @@ public sealed partial class VoiceRadioSystem : EntitySystem
         }
 
         RefreshTuning(uid); // GraveShift - also keeps the active channel in a slot
+        _disguise.Refresh(uid); // GraveShift
 
         if (_channels.Count == 0 && _receive.Count == 0)
         {

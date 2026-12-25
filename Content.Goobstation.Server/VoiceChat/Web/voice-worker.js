@@ -27,9 +27,6 @@ self.onmessage = event => {
         audioPort = message.port;
         audioPort.onmessage = frame => sendFrame(frame.data.flags, frame.data.payload);
         pushTransmit();
-    } else if (message.type === "send") {
-        if (socket && ready)
-            socket.send(message.text);
     } else if (message.type === "start") {
         candidates = message.candidates;
         token = message.token;

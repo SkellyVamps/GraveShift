@@ -27,6 +27,7 @@ public sealed partial class VoiceChatManager
 
     public event Action<MsgVoiceFrame>? FrameReceived;
     public event Action<MsgVoiceSpeakerInfo>? SpeakerInfoReceived;
+    public event Action<MsgVoiceSpeakerReal>? SpeakerRealReceived; // GraveShift - sent to active admins only
     public event Action<MsgVoiceSelf>? SelfReceived;
     public event Action<bool>? WebConnectedChanged;
     public event Action<bool>? DeafenedChanged;
@@ -68,6 +69,7 @@ public sealed partial class VoiceChatManager
         _net.RegisterNetMessage<MsgVoicePushToTalk>();
         _net.RegisterNetMessage<MsgVoiceMicMute>();
         _net.RegisterNetMessage<MsgVoiceTalkMode>(); // GraveShift
+        _net.RegisterNetMessage<MsgVoiceSpeakerReal>(message => SpeakerRealReceived?.Invoke(message)); // GraveShift
 
         _net.Connected += OnConnected;
         _cfg.OnValueChanged(GoobCVars.VoiceChatHearSelf, OnHearSelfChanged);

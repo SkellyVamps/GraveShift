@@ -20,9 +20,8 @@ public abstract record VoiceWebEvent(NetUserId User);
 
 public sealed record VoiceWebConnectionChanged(NetUserId User) : VoiceWebEvent(User);
 
-public sealed record VoiceWebFrame(NetUserId User, ushort Sequence, byte Flags, byte[] Payload, byte[] Raw) : VoiceWebEvent(User);
-
-public sealed record VoiceWebEffectSelected(NetUserId User, VoiceEffect Effect) : VoiceWebEvent(User);
+/// <param name="Applied">GraveShift - what <paramref name="Payload"/> was changed with. <paramref name="Raw"/> is the voice as it came.</param>
+public sealed record VoiceWebFrame(NetUserId User, ushort Sequence, byte Flags, byte[] Payload, byte[] Raw, VoiceEffectSettings Applied = default) : VoiceWebEvent(User);
 
 public sealed class VoiceWebServer : IDisposable
 {
@@ -340,9 +339,6 @@ public sealed class VoiceWebServer : IDisposable
                 case WebSocketMessageType.Binary:
                     HandleFrame(connection, buffer.AsSpan(0, count));
                     break;
-                case WebSocketMessageType.Text:
-                    HandleText(connection, buffer, count);
-                    break;
             }
         }
     }
@@ -364,32 +360,16 @@ public sealed class VoiceWebServer : IDisposable
 
         var effect = _userEffects.GetValueOrDefault(connection.User);
         var raw = payload.ToArray();
-        var data = connection.ApplyEffect(payload, effect);
+        // GraveShift start - rather no voice than the real one
+        if (connection.ApplyEffect(payload, effect) is not { } data)
+        {
+            Interlocked.Decrement(ref _queuedFrames);
+            return;
+        }
+        // GraveShift end
 
         var sequence = (ushort) (message[0] | (message[1] << 8));
-        _events.Enqueue(new VoiceWebFrame(connection.User, sequence, message[2], data, raw));
-    }
-
-    private void HandleText(Connection connection, byte[] buffer, int count)
-    {
-        try
-        {
-            using var doc = JsonDocument.Parse(buffer.AsMemory(0, count));
-            var root = doc.RootElement;
-            if (root.ValueKind != JsonValueKind.Object ||
-                !root.TryGetProperty("t", out var kind) || kind.GetString() != "effect" ||
-                !root.TryGetProperty("effect", out var value) ||
-                !Enum.TryParse<VoiceEffect>(value.GetString(), true, out var effect) ||
-                !Enum.IsDefined(effect))
-            {
-                return;
-            }
-
-            _events.Enqueue(new VoiceWebEffectSelected(connection.User, effect));
-        }
-        catch (JsonException)
-        {
-        }
+        _events.Enqueue(new VoiceWebFrame(connection.User, sequence, message[2], data, raw, effect)); // GraveShift - effect
     }
 
     private static async Task SendLoopAsync(Connection connection)
@@ -670,7 +650,10 @@ public sealed class VoiceWebServer : IDisposable
             }
         }
 
-        public byte[] ApplyEffect(ReadOnlySpan<byte> payload, VoiceEffectSettings effect)
+        /// <summary>
+        /// GraveShift - null if the voice has to be changed but cannot be.
+        /// </summary>
+        public byte[]? ApplyEffect(ReadOnlySpan<byte> payload, VoiceEffectSettings effect)
         {
             if (effect != _lastEffect)
             {
@@ -679,8 +662,12 @@ public sealed class VoiceWebServer : IDisposable
                 _index = 0;
             }
 
-            if (effect == default || !VoiceCodec.Decode(payload, _pcm))
+            if (effect == default)
                 return payload.ToArray();
+
+            // GraveShift - used to pass the voice on unchanged
+            if (!VoiceCodec.Decode(payload, _pcm))
+                return null;
 
             _effects.Process(_pcm, 0, _pcm.Length, effect);
 

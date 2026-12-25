@@ -170,24 +170,35 @@ public abstract class VoiceGameTest : GameTest
     /// <summary>
     /// Sends one frame of the speaker's microphone through the server. Server thread.
     /// </summary>
-    protected void HandleFrame(ICommonSession speaker)
+    /// <param name="applied">What the web server has changed the voice with. By default what the speaker needs now.</param>
+    /// <param name="payload">By default silence, which is a valid frame in the microphone's format.</param>
+    protected void HandleFrame(
+        ICommonSession speaker,
+        VoiceEffectSettings? applied = null,
+        byte flags = VoiceCodec.FlagTransmissionStart,
+        byte[]? payload = null)
     {
-        // Silence in the microphone's format is a valid frame.
+        payload ??= new byte[VoiceCodec.FrameBytes];
         var frame = new VoiceWebFrame(speaker.UserId,
             _sequence++,
-            VoiceCodec.FlagTransmissionStart,
-            new byte[VoiceCodec.FrameBytes],
-            Array.Empty<byte>());
+            flags,
+            payload,
+            payload,
+            applied ?? Voice.GetEffect(speaker.UserId));
         Voice.HandleFrame(frame, SGameTiming.RealTime);
     }
 
     /// <summary>
     /// Speaks one frame and returns what reached the test client.
     /// </summary>
-    protected async Task<List<MsgVoiceFrame>> Speak(ICommonSession speaker)
+    protected async Task<List<MsgVoiceFrame>> Speak(
+        ICommonSession speaker,
+        VoiceEffectSettings? applied = null,
+        byte flags = VoiceCodec.FlagTransmissionStart,
+        byte[]? payload = null)
     {
         await ForgetFrames();
-        await Server.WaitPost(() => HandleFrame(speaker));
+        await Server.WaitPost(() => HandleFrame(speaker, applied, flags, payload));
         await RunTicksSync(5);
         return await Frames();
     }

@@ -35,6 +35,9 @@ public partial class ChatBox
     private void ClearContents()
     {
         Contents.Clear();
+        // GraveShift - or the first line would be joined to one that is no longer there, which is an error
+        _lastLine = null;
+        _lastLineRepeatCount = 0;
 
         foreach (var child in Contents.Children.ToArray())
         {
