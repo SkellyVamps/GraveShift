@@ -56,6 +56,11 @@ public sealed class MeritExamTest : MeritGameTest
 
     private MeritExamPrototype Exam => SProtoMan.Index(MeritMath.Exam);
 
+    /// <summary>
+    /// The heading of the list of exams, with none of them passed.
+    /// </summary>
+    private string Heading(int ready) => _cLoc.GetString("merits-exam-heading", ("passed", 0), ("total", AllExams.Length), ("ready", ready));
+
     private string Name(string exam) => SProtoMan.Index<MeritExamPrototype>(exam).DisplayName;
 
     /// <summary>
@@ -786,6 +791,12 @@ public sealed class MeritExamTest : MeritGameTest
             // all the same, each with its jobs, what is missing and a start button that is switched off.
             Assert.That(_clientMerits.State!.Exams.Select(data => data.Offered), Is.All.False);
             Assert.That(control.ExamBox.Visible, Is.True);
+
+            // The list starts closed, and its heading says what is inside.
+            Assert.That(control.ExamList.VisibleInTree, Is.False, "The list of exams is open.");
+            Assert.That(control.ExamHeading.Title, Is.EqualTo(Heading(0)));
+            control.ExamSection.BodyVisible = true;
+            Assert.That(control.ExamList.VisibleInTree, Is.True, "The list of exams did not open.");
             Assert.That(control.ExamRows.Select(row => row.Exam), Is.EquivalentTo(AllExams));
 
             foreach (var row in control.ExamRows)
@@ -823,6 +834,8 @@ public sealed class MeritExamTest : MeritGameTest
             Assert.That(control.ExamBox.Visible, Is.True);
             Assert.That(control.ExamRows.Where(other => !other.StartButton.Disabled).Select(other => other.Exam),
                 Is.EqualTo(new[] { CommandExam }));
+            Assert.That(control.ExamHeading.Title, Is.EqualTo(Heading(1)));
+            Assert.That(control.ExamList.VisibleInTree, Is.True, "News from the server closed the list.");
 
             var row = control.ExamRows.Single(other => other.Exam == CommandExam);
             Assert.That(row.NameLabel.Text, Is.EqualTo(Name(CommandExam)));

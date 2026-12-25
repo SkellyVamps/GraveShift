@@ -436,6 +436,7 @@ You asked for a review of all earlier merge work. Two checks were run across eve
   - **Fixed:** the plain web vest had missed official's resprite (#43486); it now matches the elite and merc vests, keeping Goob's Resomi variant.
 - **Files Goob changed:** official's changes were merged three-way against each file. 518 overlap with Goob's own edits and need no action unless you want a section revisited; 68 would merge cleanly. Most of those are documented exclusions too.
   - **Fixed:** official's T-ray scanner modes (#43161, April) had not come over. They are in now, with Goob's recycle values and its Funkystation toggle action kept.
+  - **Fixed (reported by the owner):** meson goggles showed cables and pipes while held but not while worn, and their on/off button did nothing. Official's scanner only looks in hands and pockets, and the goggles had no `ItemToggle`, where the on/off state now lives. Every worn slot counts again, as in Goob, which also repairs the modsuit's t-ray module. The goggles start switched off, as in Goob.
   - A handful of small official additions looked missing (admin anomaly scanner, satchel of administration, mothroach AI, jump-boot lathe recipe, armoury rifle crate, headset radio relay event, pull-throw timing). You chose to add them, but a closer check showed Goob already has every one, just placed differently in its files, so nothing was added. The only real gap is official's "ignored presets" setting (#43757), part of the antag-selection rewrite that stays excluded.
 - **Engine v297 → v299 notes checked:** no fixture is missing a shape (now required), the placement system change is handled, and component and event order is now fixed by the engine, which the full test suite exercises.
 - Context7 was used for the engine and SS14 docs, but its copy of the engine release notes stops around v295, so the engine's own release notes in the repository were used for v297 to v299.
@@ -1850,6 +1851,8 @@ Owner's decisions:
 - A job with several places is open to everyone until three ready players qualify for it.
 - The Service Record always shows the Exams section with every exam, the jobs each is for and either the start button,
   "passed", the wait or exactly what is missing. Who may sit an exam did not change.
+- The page got too long, so the exams are a drop-down that starts closed. Its heading says how many are passed and how
+  many can be taken now. The result of the last attempt stays in sight below it.
 - New icon for the Service Record: the personnel file. The Crew Ledger keeps its icon.
 
 The numbers and the three are in `Resources/Prototypes/_GraveShift/Merits/rules.yml` (`gates`, `qualifiedToLock`).

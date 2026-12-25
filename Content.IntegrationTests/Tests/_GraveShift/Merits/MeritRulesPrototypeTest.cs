@@ -463,7 +463,7 @@ public sealed class MeritRulesPrototypeTest : GameTest
 
                 foreach (var key in new[]
                          {
-                             "merits-tab-exam", "merits-exam-status-passed", "merits-exam-status-need",
+                             "merits-exam-heading", "merits-exam-status-passed", "merits-exam-status-need",
                              "merits-exam-status-optional", "merits-exam-start", "merits-exam-submit",
                              "merits-exam-fail-loading", "merits-exam-fail-passed", "merits-exam-fail-incomplete",
                              "merits-exam-fail-storage", "merits-lock-exam",
@@ -661,7 +661,7 @@ public sealed class MeritRulesPrototypeTest : GameTest
                          {
                              "merits-lobby-button", "merits-lobby-button-tooltip",
                              "merits-program-name", "merits-window-title", "merits-tab-record", "merits-tab-issue",
-                             "merits-tab-exam", "merits-history-heading", "merits-history-empty",
+                             "merits-exam-heading", "merits-history-heading", "merits-history-empty",
                              "merits-issue-confirm", "merits-issue-reason", "merits-issue-left", "merits-issue-limit",
                              "merits-issue-roster-empty", "merits-state-overturned",
                              // The header block, the tiles, the history, the lobby row.

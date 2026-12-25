@@ -83,6 +83,21 @@ public sealed class MeritLobbyTest : GameTest
         await Client.WaitPost(() => _merits.ToggleWindow());
         await RunTicksSync(5);
 
+        // The list of exams starts closed. A click on its heading opens it, another one closes it.
+        CollapsibleHeading heading = null;
+        await Client.WaitAssertion(() =>
+        {
+            heading = Record().ExamHeading;
+            Assert.That(Record().ExamList.VisibleInTree, Is.False, "The list of exams is open.");
+        });
+
+        foreach (var open in new[] { true, false, true })
+        {
+            await Click(heading);
+            await RunTicksSync(5);
+            await Client.WaitAssertion(() => Assert.That(Record().ExamList.VisibleInTree, Is.EqualTo(open)));
+        }
+
         Button start = null;
         await Client.WaitAssertion(() =>
         {

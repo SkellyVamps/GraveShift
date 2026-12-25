@@ -16,7 +16,7 @@ namespace Content.Goobstation.Client._GraveShift.Merits;
 /// <summary>
 /// The service record: the player's own record on one page. Top to bottom the header block (portrait, name,
 /// department and points with this round's net change, job and rounds worked, the next job the points
-/// unlock), the department tiles four to a row, the exams that jobs ask for, and the history,
+/// unlock), the department tiles four to a row, a drop-down with the exams that jobs ask for, and the history,
 /// newest first. While an exam attempt is open its questions take the place of the page.
 /// Used by the PDA program, by the window of players without a PDA (the lobby, ghosts, the station AI) and
 /// by the crew ledger for the viewer's own row.
@@ -41,6 +41,8 @@ public sealed class StandingRecordControl : BoxContainer
 
     // The exams: the entry points on the page, and the question screen that replaces the page.
     public readonly PanelContainer ExamBox;
+    public readonly CollapsibleHeading ExamHeading;
+    public readonly Collapsible ExamSection;
     public readonly RichTextLabel ExamGuideLabel;
     public readonly BoxContainer ExamList;
     public readonly List<ExamRow> ExamRows = new();
@@ -120,15 +122,23 @@ public sealed class StandingRecordControl : BoxContainer
         page.AddChild(ExamBox);
 
         var exam = new BoxContainer { Orientation = LayoutOrientation.Vertical, HorizontalExpand = true };
-        ExamBox.AddChild(exam);
-        exam.AddChild(new Label { Text = Loc.GetString("merits-tab-exam"), StyleClasses = { "LabelHeading" } });
+
+        // Closed until it is clicked: the list is long. The heading says what is inside.
+        ExamHeading = new CollapsibleHeading { HorizontalExpand = true };
+        ExamHeading.Label.StyleClasses.Add("LabelHeading");
+        var examBody = new CollapsibleBody { HorizontalExpand = true };
+        examBody.AddChild(exam);
+        ExamSection = new Collapsible(ExamHeading, examBody) { HorizontalExpand = true };
+        var examPanel = new BoxContainer { Orientation = LayoutOrientation.Vertical, HorizontalExpand = true };
+        examPanel.AddChild(ExamSection);
+        ExamBox.AddChild(examPanel);
         ExamGuideLabel = new RichTextLabel { HorizontalExpand = true };
         ExamGuideLabel.SetMessage(Loc.GetString("merits-exam-guidebook"));
         exam.AddChild(ExamGuideLabel);
         ExamList = new BoxContainer { Orientation = LayoutOrientation.Vertical, HorizontalExpand = true };
         exam.AddChild(ExamList);
         ExamResultLabel = new RichTextLabel { HorizontalExpand = true, Margin = new Thickness(0, 4, 0, 0), Visible = false };
-        exam.AddChild(ExamResultLabel);
+        examPanel.AddChild(ExamResultLabel); // In sight while the list is closed.
 
         page.AddChild(StandingUi.Heading(Loc.GetString("merits-history-heading")));
         HistoryEmptyLabel = new Label { Text = Loc.GetString("merits-history-empty"), StyleClasses = { "LabelSubText" } };
@@ -375,6 +385,10 @@ public sealed class StandingRecordControl : BoxContainer
         }
 
         ExamGuideLabel.Visible = exams.Any(exam => !exam.Passed);
+        ExamHeading.Title = Loc.GetString("merits-exam-heading",
+            ("passed", exams.Count(exam => exam.Passed)),
+            ("total", exams.Count),
+            ("ready", ExamRows.Count(row => row.StartButton is { Visible: true, Disabled: false })));
 
         // Hidden only where no job asks for an exam and there is no answer to an attempt to read.
         ExamBox.Visible = exams.Count > 0 || ExamResultLabel.Visible;

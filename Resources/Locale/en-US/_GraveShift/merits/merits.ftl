@@ -243,7 +243,11 @@ cmd-merits-pairs-none = No pair has that many.
 
 # Exams. The questions and answers are not here: each exam is one file in
 # Resources/Prototypes/_GraveShift/Merits/Exams.
-merits-tab-exam = Exams
+# Heading of the closed list of exams
+merits-exam-heading = Exams: { $passed } of { $total } passed{ $ready ->
+    [0] { "" }
+   *[other] , { $ready } ready to take
+}
 merits-exam-guidebook = You may read the guidebook while you answer. A pass is kept for good.
 merits-exam-intro = { $questions } questions. { $pass } right answers pass.
 merits-exam-status-passed = Passed.
