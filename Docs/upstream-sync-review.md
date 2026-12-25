@@ -1813,6 +1813,29 @@ the job's own speed and the skill, never both.
   until then the texts only say what the penalty does, and the window does not show the lessons left. Step 8 puts both
   back.
 
+### Step 4, guns: judgement calls (2026-12-25)
+
+- The penalty is for real guns that are carried or mounted on a mech. Guns of ships, turrets, and creatures that shoot by
+  themselves have none, whoever fires them.
+- Besides the exemptions of the design (mining tools, anomaly particle guns, grappling guns, syringe guns, water guns,
+  toys) these have none either, because they are not real guns: spray nozzles, the resin launcher, the particle
+  decelerator, the nail gun, pie and pneumatic cannons, bows, wands and staves, crushers, and the melee weapons that can
+  also shoot (holy claymore, Terminus, cosmic scythe). They carry the marker `CrewSkillToolGun`.
+- The cap gun that is loaded with real bullets (`RevolverCapGunFake`) counts as a real gun, although it is based on the
+  toy. The harmless cap gun has no penalty.
+- Disablers, tasers, energy crossbows, dart guns, flare guns and launchers do count as real guns.
+- The line that explains the penalty comes with a shot, at most every 30 seconds, and not for a gun that never strays.
+- **Open question:** should bows and nail guns get the penalty too? Until the owner says so they play as before.
+
+### Step 5, shuttles and mechs: judgement calls (2026-12-25)
+
+- The skill changes how strongly a shuttle pushes, turns and brakes. Its top speed stays the same for everyone.
+- A shuttle flown from a remote console uses the skill of the person at that console.
+- A mech changes its walking speed only. Drifting without gravity and the time to climb in stay as they were.
+- The line that explains the penalty comes when an Unfamiliar pilot steers a shuttle (not when they only look at the
+  console) and when they get into a mech, or when their skills change while they sit in one. It comes at most every 30
+  seconds, as for the other skills.
+
 ### Open point
 
 - In three early test runs something exploded shortly after the test crew spawned and killed them. More than ten runs with

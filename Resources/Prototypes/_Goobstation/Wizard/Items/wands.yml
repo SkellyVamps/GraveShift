@@ -8,6 +8,7 @@
   suffix: DO NOT MAP
   categories: [ DoNotMap ]
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: Sprite
     sprite: _Goobstation/Wizard/Objects/Weapons/Wands/wand.rsi
     layers:

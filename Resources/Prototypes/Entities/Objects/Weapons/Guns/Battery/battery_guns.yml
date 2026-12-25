@@ -673,6 +673,7 @@
   id: WeaponParticleDecelerator
   description: A portable particle decelerator capable of decomposing a tesla or singularity.
   components:
+    - type: CrewSkillToolGun # GraveShift - crew skills
     - type: Item
       size: Ginormous
       shape:
@@ -1044,6 +1045,7 @@
   id: WeaponPistolCHIMP
   description: Just because it's a little C.H.I.M.P. doesn't mean it can't punch like an A.P.E.
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: Sprite
     sprite: Objects/Weapons/Guns/Revolvers/chimp.rsi
     layers:

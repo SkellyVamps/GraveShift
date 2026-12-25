@@ -5,6 +5,7 @@
   id: BaseSyringeGun
   abstract: true
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Guns/Cannons/syringe_gun.rsi
     state: icon

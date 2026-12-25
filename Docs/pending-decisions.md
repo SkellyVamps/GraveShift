@@ -20,6 +20,9 @@ on with the plan's settled steps; add new questions here instead of asking.
 3. **Voice step 3 (disguiser):** starts only after the owner has tried the panel and says so.
 4. **Engine crash report:** whether to post the text below to the engine's project.
 
+5. **Job skills, guns:** should bows get the 30% wider spread for untrained people too, and should the nail gun? Both play
+   as before for now.
+
 ## Standing points
 
 No question is open. The answers on S18 and S19 were built on 2026-12-24.

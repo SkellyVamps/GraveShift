@@ -10,12 +10,13 @@
 #                   "inUse: true" in the same change that makes the game read one.
 
 # Marksmanship
-# Penalty only: nobody shoots better than the normal game.
+# Penalty only: nobody shoots better than the normal game. Guns with the component CrewSkillToolGun have none.
 - type: crewSkillEffect
   id: GunSpread
   skill: Marksmanship
   name: crew-skill-effect-gun-spread
   kind: Multiplier
+  inUse: true
   unfamiliar: 1.3
 
 # Helm
@@ -24,6 +25,7 @@
   skill: Helm
   name: crew-skill-effect-shuttle-handling
   kind: Speed
+  inUse: true
   unfamiliar: 0.75
   skilled: 1.1
   expert: 1.2
@@ -33,6 +35,7 @@
   skill: Helm
   name: crew-skill-effect-mech-speed
   kind: Speed
+  inUse: true
   unfamiliar: 0.85
   skilled: 1.05
   expert: 1.1

@@ -282,6 +282,7 @@
   id: WeaponLauncherTaiwanPond
   description: PLOOP.
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: Sprite
     sprite: _Goobstation/Objects/Fun/taiwan_pond.rsi
     layers:

@@ -7,6 +7,7 @@
   name: firefighter nozzle
   description: A specialized nozzle intended to fight fires.
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: Sprite
     sprite: Objects/Weapons/Guns/Basic/extinguishernozzle.rsi
     state: icon
@@ -82,5 +83,3 @@
     - timer
   - type: TimerTrigger
     delay: 0.5
-
-

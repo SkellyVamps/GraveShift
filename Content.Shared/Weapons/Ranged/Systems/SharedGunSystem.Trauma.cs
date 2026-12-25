@@ -237,8 +237,10 @@ public abstract partial class SharedGunSystem
         {
             if (TryComp<ProjectileSpreadComponent>(ammoEnt, out var ammoSpreadComp))
             {
-                var spreadEvent = new GunGetAmmoSpreadEvent(ammoSpreadComp.Spread);
+                var spreadEvent = new GunGetAmmoSpreadEvent(ammoSpreadComp.Spread, gun, user); // GraveShift - gun and shooter
                 RaiseLocalEvent(gun, ref spreadEvent);
+                if (user is { } shooter && shooter != gun.Owner) // GraveShift - crew skills
+                    RaiseLocalEvent(shooter, ref spreadEvent);
 
                 var angles = LinearSpread(mapAngle - spreadEvent.Spread / 2,
                     mapAngle + spreadEvent.Spread / 2, ammoSpreadComp.Count);

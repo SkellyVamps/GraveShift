@@ -199,6 +199,7 @@ public sealed class CrewSkillDataTest : GameTest
         {
             AssertNumbers("GunSpread", 1.3f, 1f, 1f, 1f);
             AssertNumbers("ShuttleHandling", 0.75f, 1f, 1.1f, 1.2f);
+            AssertNumbers("MechSpeed", 0.85f, 1f, 1.05f, 1.1f);
             AssertNumbers("SurgerySpeed", 1f, 1.25f, 1.5f, 2f);
             AssertNumbers("WireCutBolt", 0.6f, 0f, 0f, 0f);
             AssertNumbers("WireCutBlast", 0.1f, 0f, 0f, 0f);

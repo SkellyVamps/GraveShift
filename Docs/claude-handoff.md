@@ -84,7 +84,7 @@ Postgres 17 database). It has not been tried in a running game.
 disguiser) and job-based skills after it. That file holds the locked voice plan and overrides the order below.
 **2026-12-24:** the owner had job skills started while voice step 2 waits for their play-test of steps 1 and 1b.
 Design and binding answers: `Docs/Designs/job-skills-design.md`.
-Steps 1 to 3 (levels, timed work, surgery) are built. **Next: the warnings clean-up, starting with engine 299.3.1**
+Steps 1 to 5 (levels, timed work, surgery, guns, flying and mechs) are built; step 6 (machines) is next. **Next: the warnings clean-up, starting with engine 299.3.1**
 (see "Warnings clean-up and engine" in `Docs/upstream-sync-review.md`), then step 4 of the design (guns).
 
 Design first (clean-room, from `Docs/imperial-feature-inventory.md` and our own summaries of the public wiki only), put the choices to the owner, then build:

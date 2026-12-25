@@ -187,6 +187,7 @@
   parent: BaseItem
   id: ScytheCosmicCult
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: CosmicEquipment
   - type: Sprite
     sprite: _DV/CosmicCult/Objects/cosmicscythe.rsi

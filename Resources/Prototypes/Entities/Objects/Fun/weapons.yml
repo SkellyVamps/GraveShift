@@ -7,6 +7,7 @@
   abstract: true
   id: BaseToyGun
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: PacifismAllowedGun # They don't hurt!
   - type: Gun
     clumsyProof: true # Clown proficiency
@@ -125,6 +126,8 @@
   id: RevolverCapGunFake
   suffix: Fake
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills: this one fires real bullets
+    exempt: false
   - type: RevolverAmmoProvider
     whitelist:
       tags:

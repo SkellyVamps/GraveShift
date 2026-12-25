@@ -54,6 +54,7 @@
   id: HolyClaymore
   description: A weapon fit for a crusade! A sword capable of stealing life from evil-doers.
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: Item
     size: Large
   - type: Nullrod

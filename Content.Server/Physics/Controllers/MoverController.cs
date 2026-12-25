@@ -3,6 +3,7 @@
 using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using Content.Goobstation.Shared._GraveShift.Skills; // GraveShift
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Shared.Friction;
@@ -25,6 +26,7 @@ public sealed partial class MoverController : SharedMoverController
         "Amount of ActiveInputMovers being processed by MoverController");
 
     [Dependency] private ThrusterSystem _thruster = default!;
+    [Dependency] private SharedCrewSkillsSystem _crewSkills = default!; // GraveShift
 
     [Dependency] private EntityQuery<ActiveInputMoverComponent> _activeQuery = default!;
     [Dependency] private EntityQuery<DroneConsoleComponent> _droneQuery = default!;
@@ -429,9 +431,18 @@ public sealed partial class MoverController : SharedMoverController
             var brakeCount = 0;
             var angularCount = 0;
 
-            foreach (var (_, pilot, _, consoleXform) in pilots)
+            foreach (var (pilotUid, pilot, _, consoleXform) in pilots) // GraveShift: the pilot was not used
             {
                 var (strafe, rotation, brakes) = GetPilotVelocityInput(pilot);
+
+                // GraveShift: the Helm skill of a pilot changes their own input, before the average below
+                if (strafe != Vector2.Zero || rotation != 0f || brakes > 0f)
+                {
+                    var helm = _crewSkills.SteerShuttle(pilotUid);
+                    strafe *= helm;
+                    rotation *= helm;
+                    brakes *= helm;
+                }
 
                 if (brakes > 0f)
                 {
