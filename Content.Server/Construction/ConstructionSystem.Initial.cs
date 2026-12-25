@@ -2,9 +2,10 @@
 
 using System.IO;
 using System.Linq;
-using System.Threading.Tasks;
 using Content.Goobstation.Common.Construction; // Goobstation
+using Content.Server._GraveShift.Construction; // GraveShift
 using Content.Server.Construction.Components;
+using Content.Shared._GraveShift.Construction; // GraveShift
 using Content.Shared.ActionBlocker;
 using Content.Shared.Construction;
 using Content.Shared.Construction.Prototypes;
@@ -43,8 +44,14 @@ namespace Content.Server.Construction
 
         private readonly Dictionary<ICommonSession, HashSet<int>> _beingBuilt = new();
 
+        private int _nextInitialBuild; // GraveShift
+
         private void InitializeInitial()
         {
+            // <GraveShift> - the wait of a build is an ordinary do-after instead of an awaited one
+            SubscribeLocalEvent<InitialConstructionComponent, InitialConstructionDoAfterEvent>(OnInitialConstructionDoAfter);
+            SubscribeLocalEvent<InitialConstructionComponent, ComponentShutdown>(OnInitialConstructionShutdown);
+            // </GraveShift>
             SubscribeNetworkEvent<TryStartStructureConstructionMessage>(HandleStartStructureConstruction);
             SubscribeNetworkEvent<TryStartItemConstructionMessage>(HandleStartItemConstruction);
         }
@@ -106,14 +113,17 @@ namespace Content.Server.Construction
         }
 
         // LEGACY CODE. See warning at the top of the file!
-        private async Task<EntityUid?> Construct(
+        // GraveShift - takes the materials and starts the do-after. OnInitialConstructionDoAfter does the rest.
+        // Returns false if it could not be started, then everything has been put back.
+        private bool TryStartInitialConstruction(
             EntityUid user,
             string materialContainer,
             ConstructionGraphPrototype graph,
             ConstructionGraphEdge edge,
             ConstructionGraphNode targetNode,
             EntityCoordinates coords,
-            Angle angle = default)
+            Angle angle = default,
+            StructureRequest? structure = null) // GraveShift
         {
             // We need a place to hold our construction items!
             var container = _container.EnsureContainer<Container>(user, materialContainer, out var existed);
@@ -121,10 +131,22 @@ namespace Content.Server.Construction
             if (existed)
             {
                 _popup.PopupEntity(Loc.GetString("construction-system-construct-cannot-start-another-construction"), user, user);
-                return null;
+                return false;
             }
 
-            var containers = new Dictionary<string, Container>();
+            // <GraveShift>
+            var build = new InitialConstruction
+            {
+                Materials = container,
+                Graph = graph,
+                Edge = edge,
+                TargetNode = targetNode,
+                Coordinates = coords,
+                Angle = angle,
+                Structure = structure,
+            };
+            var containers = build.Stored;
+            // </GraveShift>
 
             var doAfterTime = 0f;
 
@@ -148,37 +170,8 @@ namespace Content.Server.Construction
                 }
             }
 
-            void FailCleanup()
-            {
-                foreach (var entity in container.ContainedEntities.ToArray())
-                {
-                    _container.Remove(entity, container);
-                }
-
-                foreach (var cont in containers.Values)
-                {
-                    foreach (var entity in cont.ContainedEntities.ToArray())
-                    {
-                        _container.Remove(entity, cont);
-                    }
-                }
-
-                // If we don't do this, items are invisible for some fucking reason. Nice.
-                Timer.Spawn(1, ShutdownContainers);
-            }
-
-            void ShutdownContainers()
-            {
-                _container.ShutdownContainer(container);
-                foreach (var c in containers.Values.ToArray())
-                {
-                    _container.ShutdownContainer(c);
-                }
-            }
-
             var failed = false;
 
-            var steps = new List<ConstructionGraphStep>();
             var used = new HashSet<EntityUid>();
 
             foreach (var step in edge.Steps)
@@ -261,17 +254,23 @@ namespace Content.Server.Construction
                     break;
                 }
 
-                steps.Add(step);
+                build.Steps.Add(step); // GraveShift
             }
 
             if (failed)
             {
                 _popup.PopupEntity(Loc.GetString("construction-system-construct-no-materials"), user, user);
-                FailCleanup();
-                return null;
+                ReturnMaterials(build); // GraveShift
+                return false;
             }
 
-            var doAfterArgs = new DoAfterArgs(EntityManager, user, doAfterTime, new AwaitedDoAfterEvent(), null)
+            // <GraveShift>
+            var id = _nextInitialBuild++;
+            var builds = EnsureComp<InitialConstructionComponent>(user).Builds;
+            builds.Add(id, build);
+            // </GraveShift>
+
+            var doAfterArgs = new DoAfterArgs(EntityManager, user, doAfterTime, new InitialConstructionDoAfterEvent(id), user) // GraveShift
             {
                 BreakOnDamage = true,
                 BreakOnMove = true,
@@ -281,14 +280,93 @@ namespace Content.Server.Construction
                 BlockDuplicate = false,
             };
 
-            if (await _doAfterSystem.WaitDoAfter(doAfterArgs) == DoAfterStatus.Cancelled)
+            // <GraveShift> - one without any length is already finished when this returns
+            if (_doAfterSystem.TryStartDoAfter(doAfterArgs))
+                return true;
+
+            builds.Remove(id);
+            ReturnMaterials(build);
+            return false;
+            // </GraveShift>
+        }
+
+        // <GraveShift>
+        private void OnInitialConstructionDoAfter(Entity<InitialConstructionComponent> ent, ref InitialConstructionDoAfterEvent args)
+        {
+            if (!ent.Comp.Builds.Remove(args.Build, out var build))
+                return;
+
+            EntityUid? built = null;
+            if (args.Cancelled)
+                ReturnMaterials(build);
+            else
+                built = FinishInitialConstruction(ent, build);
+
+            if (built is { } entity)
+                OnInitialConstructionFinished(ent, entity, build);
+
+            if (build.Structure is { } structure)
+                ReleaseAck(structure);
+
+            var ended = new InitialConstructionEndedEvent(built);
+            RaiseLocalEvent(ent, ref ended);
+        }
+
+        private void OnInitialConstructionShutdown(Entity<InitialConstructionComponent> ent, ref ComponentShutdown args)
+        {
+            foreach (var build in ent.Comp.Builds.Values)
             {
-                FailCleanup();
-                return null;
+                if (build.Structure is { } structure)
+                    ReleaseAck(structure);
+            }
+        }
+
+        /// <summary>
+        /// Lets a player build from the same construction ghost again.
+        /// </summary>
+        private void ReleaseAck(StructureRequest request)
+        {
+            // Goobstation - not added for constructor
+            if (request.Session is { } session && _beingBuilt.TryGetValue(session, out var acks))
+                acks.Remove(request.Ack);
+        }
+
+        private void ReturnMaterials(InitialConstruction build)
+        {
+            foreach (var entity in build.Materials.ContainedEntities.ToArray())
+            {
+                _container.Remove(entity, build.Materials);
             }
 
+            foreach (var cont in build.Stored.Values)
+            {
+                foreach (var entity in cont.ContainedEntities.ToArray())
+                {
+                    _container.Remove(entity, cont);
+                }
+            }
+
+            // If we don't do this, items are invisible for some fucking reason. Nice.
+            Timer.Spawn(1, () => ShutdownContainers(build));
+        }
+
+        private void ShutdownContainers(InitialConstruction build)
+        {
+            _container.ShutdownContainer(build.Materials);
+            foreach (var c in build.Stored.Values.ToArray())
+            {
+                _container.ShutdownContainer(c);
+            }
+        }
+
+        private EntityUid? FinishInitialConstruction(EntityUid user, InitialConstruction build)
+        {
+            var graph = build.Graph;
+            var edge = build.Edge;
+            // </GraveShift>
+
             var newEntityProto = graph.Nodes[edge.Target].Entity.GetId(null, user, new(EntityManager));
-            var newEntity = SpawnAttachedTo(newEntityProto, coords, rotation: angle);
+            var newEntity = SpawnAttachedTo(newEntityProto, build.Coordinates, rotation: build.Angle); // GraveShift
 
             if (!TryComp(newEntity, out ConstructionComponent? construction))
             {
@@ -298,10 +376,10 @@ namespace Content.Server.Construction
             }
 
             // We attempt to set the pathfinding target.
-            SetPathfindingTarget(newEntity, targetNode.Name, construction);
+            SetPathfindingTarget(newEntity, build.TargetNode.Name, construction); // GraveShift
 
             // We preserve the containers...
-            foreach (var (name, cont) in containers)
+            foreach (var (name, cont) in build.Stored) // GraveShift
             {
                 var newCont = _container.EnsureContainer<Container>(newEntity, name);
 
@@ -313,10 +391,10 @@ namespace Content.Server.Construction
             }
 
             // We now get rid of all them.
-            ShutdownContainers();
+            ShutdownContainers(build); // GraveShift
 
             // We have step completed steps!
-            foreach (var step in steps)
+            foreach (var step in build.Steps) // GraveShift
             {
                 foreach (var completed in step.Completed)
                 {
@@ -333,14 +411,39 @@ namespace Content.Server.Construction
             return newEntity;
         }
 
-        private async void HandleStartItemConstruction(TryStartItemConstructionMessage ev, EntitySessionEventArgs args)
+        // <GraveShift> - what the two callers did after the wait
+        private void OnInitialConstructionFinished(EntityUid user, EntityUid built, InitialConstruction build)
+        {
+            // <Goobstation>
+            var constructedEv = new ConstructedEvent(built);
+            RaiseLocalEvent(user, ref constructedEv);
+            // </Goobstation>
+
+            if (build.Structure is not { } structure)
+            {
+                // Just in case this is a stack, attempt to merge it. If it isn't a stack, this will just normally pick up
+                // or drop the item as normal.
+                _stackSystem.TryMergeToHands(built, user);
+                return;
+            }
+
+            RaiseNetworkEvent(new AckStructureConstructionMessage(structure.Ack, GetNetEntity(built)), user);
+            _adminLogger.Add(LogType.Construction, LogImpact.Low, $"{ToPrettyString(user):player} has turned a {structure.Prototype} construction ghost into {ToPrettyString(built)} at {Transform(built).Coordinates}");
+        }
+        // </GraveShift>
+
+        private void HandleStartItemConstruction(TryStartItemConstructionMessage ev, EntitySessionEventArgs args)
         {
             if (args.SenderSession.AttachedEntity is {Valid: true} user)
-                await TryStartItemConstruction(ev.PrototypeName, user);
+                TryStartItemConstruction(ev.PrototypeName, user);
         }
 
         // LEGACY CODE. See warning at the top of the file!
-        public async Task<bool> TryStartItemConstruction(string prototype, EntityUid user)
+        /// <summary>
+        /// GraveShift: returns whether the crafting was started. An <see cref="InitialConstructionEndedEvent"/> follows on
+        /// the user when it is done or interrupted. That can be before this returns, if it takes no time.
+        /// </summary>
+        public bool TryStartItemConstruction(string prototype, EntityUid user)
         {
             if (!ProtoMan.TryIndex(prototype, out ConstructionPrototype? constructionPrototype))
             {
@@ -404,32 +507,22 @@ namespace Content.Server.Construction
                 }
             }
 
-            if (await Construct(
-                    user,
-                    "item_construction",
-                    constructionGraph,
-                    edge,
-                    targetNode,
-                    Transform(user).Coordinates) is not { Valid: true } item)
-                return false;
-
-            // <Goobstation>
-            var constructedEv = new ConstructedEvent(item);
-            RaiseLocalEvent(user, ref constructedEv);
-            // </Goobstation>
-
-            // Just in case this is a stack, attempt to merge it. If it isn't a stack, this will just normally pick up
-            // or drop the item as normal.
-            _stackSystem.TryMergeToHands(item, user);
-            return true;
+            // GraveShift - OnInitialConstructionFinished does the rest
+            return TryStartInitialConstruction(
+                user,
+                "item_construction",
+                constructionGraph,
+                edge,
+                targetNode,
+                Transform(user).Coordinates);
         }
 
         // LEGACY CODE. See warning at the top of the file!
-        private async void HandleStartStructureConstruction(TryStartStructureConstructionMessage ev, EntitySessionEventArgs args)
+        private void HandleStartStructureConstruction(TryStartStructureConstructionMessage ev, EntitySessionEventArgs args)
         {
             // <Goobstation> - use public API
             if (args.SenderSession.AttachedEntity is {} user)
-                await TryStartStructureConstruction(user,
+                TryStartStructureConstruction(user,
                     ev.PrototypeName,
                     GetCoordinates(ev.Location),
                     ev.Angle,
@@ -441,8 +534,10 @@ namespace Content.Server.Construction
         /// <summary>
         /// Goobstation - Taken out of HandleStartStructureConstruction
         /// Changed to return false and only send the ack event to the user.
+        /// GraveShift: returns whether the building was started. An <see cref="InitialConstructionEndedEvent"/> follows on
+        /// the user when it is done or interrupted. That can be before this returns, if it takes no time.
         /// </summary>
-        public async Task<bool> TryStartStructureConstruction(EntityUid user,
+        public bool TryStartStructureConstruction(EntityUid user,
             string prototypeName,
             EntityCoordinates location,
             Angle angle,
@@ -601,27 +696,22 @@ namespace Content.Server.Construction
                 }
             }
 
-            if (await Construct(user,
+            // <GraveShift> - OnInitialConstructionFinished does the rest
+            if (!TryStartInitialConstruction(user,
                     (ack + constructionPrototype.GetHashCode()).ToString(),
                     constructionGraph,
                     edge,
                     targetNode,
                     location,
-                    constructionPrototype.CanRotate ? angle : Angle.Zero) is not {Valid: true} structure)
+                    constructionPrototype.CanRotate ? angle : Angle.Zero,
+                    new StructureRequest(prototypeName, ack, senderSession)))
             {
                 Cleanup();
                 return false;
             }
 
-            // <Goobstation>
-            var constructedEv = new ConstructedEvent(structure);
-            RaiseLocalEvent(user, ref constructedEv);
-            // </Goobstation>
-
-            RaiseNetworkEvent(new AckStructureConstructionMessage(ack, GetNetEntity(structure)), user);
-            _adminLogger.Add(LogType.Construction, LogImpact.Low, $"{ToPrettyString(user):player} has turned a {prototypeName} construction ghost into {ToPrettyString(structure)} at {Transform(structure).Coordinates}");
-            Cleanup();
             return true;
+            // </GraveShift>
         }
     }
 }

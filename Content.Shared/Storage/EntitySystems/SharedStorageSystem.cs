@@ -1027,6 +1027,25 @@ public abstract partial class SharedStorageSystem : EntitySystem
             return false;
         }
 
+        // GraveShift - split, so that something that is not an item yet can be checked by its size and shape
+        return CanInsert((uid, storageComp), insertEnt, item.Size, item.Shape, out reason, ignoreStacks, ignoreLocation);
+    }
+
+    /// <summary>
+    ///     GraveShift - verifies if an entity could be stored and if it would fit, if it were an item of this size and shape.
+    /// </summary>
+    /// <param name="shape">If null, the default shape of the size is used.</param>
+    public bool CanInsert(
+        Entity<StorageComponent> storage,
+        EntityUid insertEnt,
+        ProtoId<ItemSizePrototype> size,
+        IReadOnlyList<Box2i>? shape,
+        out string? reason,
+        bool ignoreStacks = false,
+        bool ignoreLocation = false)
+    {
+        var (uid, storageComp) = storage;
+
         if (Transform(insertEnt).Anchored)
         {
             reason = "comp-storage-anchored-failure";
@@ -1049,7 +1068,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
         }
 
         var maxSize = GetMaxItemSize((uid, storageComp));
-        if (ItemSystem.GetSizePrototype(item.Size) > maxSize)
+        if (ItemSystem.GetSizePrototype(size) > maxSize)
         {
             reason = "comp-storage-too-big";
             return false;
@@ -1064,7 +1083,8 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
         if (!ignoreLocation && !storageComp.StoredItems.ContainsKey(insertEnt))
         {
-            if (!TryGetAvailableGridSpace((uid, storageComp), (insertEnt, item), out _))
+            shape ??= ItemSystem.GetSizePrototype(size).DefaultShape;
+            if (!TryGetAvailableGridSpace(storage, insertEnt, shape, out _))
             {
                 reason = "comp-storage-insufficient-capacity";
                 return false;
@@ -1309,8 +1329,20 @@ public abstract partial class SharedStorageSystem : EntitySystem
         if (!Resolve(storageEnt, ref storageEnt.Comp) || !Resolve(itemEnt, ref itemEnt.Comp))
             return false;
 
+        // GraveShift - split, so that a bare shape can use the same code
+        return TryGetAvailableGridSpace((storageEnt.Owner, storageEnt.Comp), itemEnt.Owner, ItemSystem.GetItemShape(itemEnt), out storageLocation);
+    }
+
+    private bool TryGetAvailableGridSpace(
+        Entity<StorageComponent> storageEnt,
+        EntityUid itemEnt,
+        IReadOnlyList<Box2i> itemShape,
+        [NotNullWhen(true)] out ItemStorageLocation? storageLocation)
+    {
+        storageLocation = null;
+
         // if the item has an available saved location, use that
-        if (FindSavedLocation(storageEnt, itemEnt, out storageLocation))
+        if (FindSavedLocation(storageEnt, itemEnt, itemShape, out storageLocation))
             return true;
 
         var storageBounding = storageEnt.Comp.Grid.GetBoundingBox();
@@ -1339,9 +1371,9 @@ public abstract partial class SharedStorageSystem : EntitySystem
         // Ignore the item's existing location for fitting purposes.
         _ignored.Clear();
 
-        if (storageEnt.Comp.StoredItems.TryGetValue(itemEnt.Owner, out var existing))
+        if (storageEnt.Comp.StoredItems.TryGetValue(itemEnt, out var existing))
         {
-            AddOccupied(itemEnt, existing, _ignored);
+            AddOccupied(ItemSystem.GetAdjustedItemShape(itemShape, existing.Rotation, existing.Position), _ignored);
         }
 
         // This uses a faster path than the typical codepaths
@@ -1352,7 +1384,6 @@ public abstract partial class SharedStorageSystem : EntitySystem
         // means we can skip getting the item's rotated shape at all if the tile is occupied.
         // This mostly makes heavy checks (e.g. area insert) much, much faster.
         var fastPath = false;
-        var itemShape = ItemSystem.GetItemShape(itemEnt);
         var fastAngles = itemShape.Count == 1;
 
         if (itemShape.Count == 1 && itemShape[0].Contains(Vector2i.Zero))
@@ -1419,7 +1450,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
                         }
 
                         _itemShape.Clear();
-                        ItemSystem.GetAdjustedItemShape(_itemShape, itemEnt, angle, position);
+                        ItemSystem.GetAdjustedItemShape(_itemShape, itemShape, angle, position);
 
                         if (ItemFitsInGridLocation(storageEnt.Comp.OccupiedGrid, _itemShape, _ignored))
                         {
@@ -1444,8 +1475,20 @@ public abstract partial class SharedStorageSystem : EntitySystem
         [NotNullWhen(true)] out ItemStorageLocation? storageLocation)
     {
         storageLocation = null;
-        if (!Resolve(ent, ref ent.Comp))
+        if (!Resolve(ent, ref ent.Comp) || !Resolve(item, ref item.Comp))
             return false;
+
+        // GraveShift - split, so that a bare shape can use the same code
+        return FindSavedLocation((ent.Owner, ent.Comp), item.Owner, ItemSystem.GetItemShape(item), out storageLocation);
+    }
+
+    private bool FindSavedLocation(
+        Entity<StorageComponent> ent,
+        EntityUid item,
+        IReadOnlyList<Box2i> itemShape,
+        [NotNullWhen(true)] out ItemStorageLocation? storageLocation)
+    {
+        storageLocation = null;
 
         var name = Name(item);
         if (!ent.Comp.SavedLocations.TryGetValue(name, out var list))
@@ -1453,7 +1496,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
         foreach (var location in list)
         {
-            if (ItemFitsInGridLocation(item, ent, location))
+            if (ItemFitsInGridLocation(item, itemShape, ent, location.Position, location.Rotation))
             {
                 storageLocation = location;
                 return true;
@@ -1581,20 +1624,31 @@ public abstract partial class SharedStorageSystem : EntitySystem
         if (!Resolve(itemEnt, ref itemEnt.Comp) || !Resolve(storageEnt, ref storageEnt.Comp))
             return false;
 
+        // GraveShift - split, so that a bare shape can use the same code
+        return ItemFitsInGridLocation(itemEnt.Owner, ItemSystem.GetItemShape(itemEnt), (storageEnt.Owner, storageEnt.Comp), position, rotation);
+    }
+
+    private bool ItemFitsInGridLocation(
+        EntityUid itemEnt,
+        IReadOnlyList<Box2i> itemShape,
+        Entity<StorageComponent> storageEnt,
+        Vector2i position,
+        Angle rotation)
+    {
         var gridBounds = storageEnt.Comp.Grid.GetBoundingBox();
         if (!gridBounds.Contains(position))
             return false;
 
-        var itemShape = ItemSystem.GetAdjustedItemShape(itemEnt, rotation, position);
+        var adjustedShape = ItemSystem.GetAdjustedItemShape(itemShape, rotation, position);
         // Ignore the item's existing location for fitting purposes.
         _ignored.Clear();
 
-        if (storageEnt.Comp.StoredItems.TryGetValue(itemEnt.Owner, out var existing))
+        if (storageEnt.Comp.StoredItems.TryGetValue(itemEnt, out var existing))
         {
-            AddOccupied(itemEnt, existing, _ignored);
+            AddOccupied(ItemSystem.GetAdjustedItemShape(itemShape, existing.Rotation, existing.Position), _ignored);
         }
 
-        return ItemFitsInGridLocation(storageEnt.Comp.OccupiedGrid, itemShape, _ignored);
+        return ItemFitsInGridLocation(storageEnt.Comp.OccupiedGrid, adjustedShape, _ignored);
     }
 
     /// <summary>

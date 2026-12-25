@@ -11,6 +11,7 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
+using Content.Shared.Chemistry.Components; // GraveShift
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Cloning;
 using Content.Shared.Coordinates;
@@ -34,6 +35,7 @@ namespace Content.Server.Heretic.Abilities;
 public sealed partial class HereticAbilitySystem
 {
     private static readonly ProtoId<CloningSettingsPrototype> Settings = "FleshMimic";
+    private static readonly EntProtoId<SolutionComponent> FleshStomachSolution = "SolutionStomach"; // GraveShift
     private static readonly SoundSpecifier MimicSpawnSound = new SoundCollectionSpecifier("gib");
 
     protected override void SubscribeFlesh()
@@ -163,7 +165,7 @@ public sealed partial class HereticAbilitySystem
 
         var fleshStomach = SpawnAttachedTo(null, ent.Owner.ToCoordinates());
         // GraveShift - official solutions refactor: solutions are entities managed by SolutionManager
-        if (_solution.EnsureSolutionEntity(fleshStomach, solName, out _, out var stomachSolution))
+        if (_solution.EnsureSolutionEntity(fleshStomach, FleshStomachSolution, out _, out var stomachSolution))
             _solution.SetCapacity(stomachSolution.Value, 1984);
         stomach = EnsureComp<StomachComponent>(fleshStomach);
         stomach.DigestionDelay = TimeSpan.FromSeconds(5);

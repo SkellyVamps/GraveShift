@@ -16,7 +16,12 @@ public sealed class AbductorCameraConsoleBui : BoundUserInterface
     public AbductorCameraConsoleBui(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
     }
-    protected override void Open() => UpdateState(State);
+    protected override void Open()
+    {
+        base.Open(); // GraveShift - without this the server is never told that the window was closed
+        UpdateState(State);
+    }
+
     protected override void UpdateState(BoundUserInterfaceState? state)
     {
         if (state is AbductorCameraConsoleBuiState s)

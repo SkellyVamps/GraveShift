@@ -1223,13 +1223,13 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
     /// </summary>
     public bool EnsureSolutionEntity(
         Entity<SolutionManagerComponent?> entity,
-        string name,
+        EntProtoId<SolutionComponent> solutionPrototype, // GraveShift - a solution prototype instead of a bare name
         out bool existed,
         [NotNullWhen(true)] out Entity<SolutionComponent>? solutionEntity,
         FixedPoint2 maxVol = default,
         Solution? prototype = null)
     {
-        existed = EnsureSolution(entity, name, out var ensured);
+        existed = EnsureSolution(entity, solutionPrototype, out var ensured); // GraveShift
         solutionEntity = ensured;
 
         if (ensured.Comp.Solution.MaxVolume < maxVol)

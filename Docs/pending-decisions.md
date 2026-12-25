@@ -35,6 +35,20 @@ on with the plan's settled steps; add new questions here instead of asking.
    (`graveshift.skills.mishap_blast` and `graveshift.skills.mishap_blast_max`)?
 9. **Skill handbooks, supply:** one filled bookshelf in five holds a handbook, and the cargo crate with all eleven costs
    1,000. Both numbers are placeholders and decide how easily people learn. Keep them?
+10. **Old solution format (one of the last two warnings):** 138 prototypes use it. For 25 things the old data hides a newer
+    list. Which is right? Organs of cake cats, bread dogs and banana people hold raw meat protein, the newer list says cake,
+    bread or banana ingredients; mice hold 3 protein and 3 mouse bites, the newer list 15 protein; the syndicate cigarette
+    holds 10 nicotine and 30 omnizine, the newer list 15 nicotine. Keep what plays today and convert, or take the newer?
+11. **Small fixes that came with the clean-up, keep them?** Abductor and wraith windows close after a choice, as their code was
+    meant to; admin ghosts finish crafting at once (it never finished before).
+12. **Texts and roles found in the log:**
+    - Central Command's codeword registry says "no known codewords" all round. Should it list the real ones? Central Command
+      could then recognise traitors.
+    - The rat king event has no cost for the Dynamic mode, so it never appears there. Give it one (similar pests cost 10)?
+    - The mime assassin probably gets neither of the two implants meant for the role. Repairing it makes the role stronger.
+    - Admin help on Discord lost official's links to earlier messages when Goob added custom webhooks. Bring them back?
+    - Admin help window: any word can become a player link, also short ones. Only words of four letters or more?
+    - The dart monkey cube was meant to make an unwrap sound. Add it?
 
 ## Standing points
 

@@ -270,13 +270,15 @@
   id: SuitStorageSalv
   suffix: Salvage
   components:
-  - type: StorageFill
-    contents:
-      - id: OxygenTankFilled
-      - id: NitrogenTankFilled
-      - id: ClothingShoesBootsMag
-      - id: ClothingOuterHardsuitSalvage #Goobstation
-      - id: ClothingMaskGasExplorer
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: OxygenTankFilled
+        - id: NitrogenTankFilled
+        - id: ClothingShoesBootsMag
+        - id: ClothingOuterHardsuitSalvage #Goobstation
+        - id: ClothingMaskGasExplorer
   - type: AccessReader
     access: [["Salvage"]]
 

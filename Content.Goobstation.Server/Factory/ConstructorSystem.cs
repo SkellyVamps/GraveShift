@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Factory;
+using Content.Server._GraveShift.Construction; // GraveShift
 using Content.Server.Construction;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.DoAfter;
@@ -22,6 +23,7 @@ public sealed partial class ConstructorSystem : SharedConstructorSystem
         _activeQuery = GetEntityQuery<ActiveDoAfterComponent>();
 
         SubscribeLocalEvent<ConstructorComponent, MachineStartedEvent>(OnStarted);
+        SubscribeLocalEvent<ConstructorComponent, InitialConstructionEndedEvent>(OnConstructionEnded); // GraveShift
     }
 
     private void OnStarted(Entity<ConstructorComponent> ent, ref MachineStartedEvent args)
@@ -33,8 +35,7 @@ public sealed partial class ConstructorSystem : SharedConstructorSystem
             Construct(ent);
     }
 
-    // async because construction shitcode
-    private async void Construct(Entity<ConstructorComponent> ent)
+    private void Construct(Entity<ConstructorComponent> ent)
     {
         var uid = ent.Owner;
         if (ent.Comp.Construction is not {} id)
@@ -46,16 +47,24 @@ public sealed partial class ConstructorSystem : SharedConstructorSystem
         _machine.Started(uid);
 
         var proto = Proto.Index(id);
-        var completed = proto.Type switch
+        // GraveShift - no longer waits here, OnConstructionEnded is told when it is done
+        var started = proto.Type switch
         {
-            ConstructionType.Structure => await _construction.TryStartStructureConstruction(uid, id, OutputPosition(ent), Angle.Zero),
-            ConstructionType.Item => await _construction.TryStartItemConstruction(id, uid),
+            ConstructionType.Structure => _construction.TryStartStructureConstruction(uid, id, OutputPosition(ent), Angle.Zero),
+            ConstructionType.Item => _construction.TryStartItemConstruction(id, uid),
             _ => throw new ArgumentOutOfRangeException(nameof(proto.Type), proto.Type, null)
         };
 
-        if (completed)
-            _machine.Completed(uid);
-        else
+        if (!started)
             _machine.Failed(uid);
+    }
+
+    // GraveShift
+    private void OnConstructionEnded(Entity<ConstructorComponent> ent, ref InitialConstructionEndedEvent args)
+    {
+        if (args.Built != null)
+            _machine.Completed(ent.Owner);
+        else
+            _machine.Failed(ent.Owner);
     }
 }

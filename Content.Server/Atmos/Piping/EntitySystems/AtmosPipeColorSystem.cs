@@ -44,5 +44,19 @@ namespace Content.Server.Atmos.Piping.EntitySystems
             var ev = new AtmosPipeColorChangedEvent(color);
             RaiseLocalEvent(uid, ref ev);
         }
+
+        // GraveShift - the view variables window only knows the component, so look up which entity has it.
+        internal void SetColorFromViewVariables(AtmosPipeColorComponent component, Color color)
+        {
+            var query = AllEntityQuery<AtmosPipeColorComponent>();
+            while (query.MoveNext(out var uid, out var other))
+            {
+                if (!ReferenceEquals(component, other))
+                    continue;
+
+                SetColor(uid, component, color);
+                return;
+            }
+        }
     }
 }

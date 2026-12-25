@@ -18,10 +18,12 @@
   - type: Item
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     size: Tiny
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopBase # Change this to effect what lollypop it spawns.
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopBase # Change this to effect what lollypop it spawns.
+    pickupLastOnly: true # GraveShift - the wrapper falls to the floor, the snack goes in the hand.
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -92,10 +94,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped-syndicate
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopBaseSyndicate
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopBaseSyndicate
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -145,10 +148,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped-nanotrasen
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashNanotrasen
-    - id: FoodSnackLollypopBaseNanotrasen
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashNanotrasen
+      - id: FoodSnackLollypopBaseNanotrasen
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -197,10 +201,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped-centcomm
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashCentcomm
-    - id: FoodSnackLollypopBaseCentcomm
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashCentcomm
+      - id: FoodSnackLollypopBaseCentcomm
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -245,10 +250,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypop
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypop
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -274,10 +280,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopRainbow
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopRainbow
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -313,10 +320,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopCarp
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopCarp
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -352,10 +360,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashNanotrasen
-    - id: FoodSnackLollypopBlueshield
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashNanotrasen
+      - id: FoodSnackLollypopBlueshield
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -389,10 +398,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashNanotrasen
-    - id: FoodSnackLollypopCaptain
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashNanotrasen
+      - id: FoodSnackLollypopCaptain
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -427,10 +437,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashCentcomm
-    - id: FoodSnackLollypopCentcomm
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashCentcomm
+      - id: FoodSnackLollypopCentcomm
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -466,10 +477,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopBicaridine
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopBicaridine
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -517,10 +529,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopProbital
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopProbital
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -568,10 +581,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopKelotane
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopKelotane
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -619,10 +633,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopDermaline
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopDermaline
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -670,10 +685,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopTricordrazine
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopTricordrazine
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -721,10 +737,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopDylovene
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopDylovene
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -772,10 +789,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopOmnizine
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopOmnizine
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -823,10 +841,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopDexalinPlus
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopDexalinPlus
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -874,10 +893,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopHyronalin
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopHyronalin
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -925,10 +945,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopIbuprofen
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopIbuprofen
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -976,10 +997,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopAntihol
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopAntihol
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1027,10 +1049,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopMitotrophin
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopMitotrophin
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1078,35 +1101,26 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypop
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopDermaline
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopKelotane # Gotta dilute the pool. Can't have this be TOO good.
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopBicaridine
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopProbital
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopHyronalin # Don't add arithrizine!
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopIbuprofen
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopTricordrazine
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopDexalinPlus
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopDylovene
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopMitotrophin
-      orGroup: LollypopMystery
-      prob: 0.30 # Rarer since it's a good medication.
-    - id: FoodSnackLollypopOmnizine
-      orGroup: LollypopMystery
-      prob: 0.15 # Reduced slightly since I'm making the dispenser more common
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - !type:GroupSelector
+        children:
+        - id: FoodSnackLollypop
+        - id: FoodSnackLollypopDermaline
+        - id: FoodSnackLollypopKelotane # Gotta dilute the pool. Can't have this be TOO good.
+        - id: FoodSnackLollypopBicaridine
+        - id: FoodSnackLollypopProbital
+        - id: FoodSnackLollypopHyronalin # Don't add arithrizine!
+        - id: FoodSnackLollypopIbuprofen
+        - id: FoodSnackLollypopTricordrazine
+        - id: FoodSnackLollypopDexalinPlus
+        - id: FoodSnackLollypopDylovene
+        - id: FoodSnackLollypopMitotrophin
+          weight: 0.30 # Rarer since it's a good medication.
+        - id: FoodSnackLollypopOmnizine
+          weight: 0.15 # Reduced slightly since I'm making the dispenser more common
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1122,55 +1136,39 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypop
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopDermaline
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopProbital
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopBicaridine
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopTricordrazine
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopDexalinPlus
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopDylovene
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopHyronalin
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopIbuprofen
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopWeh
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopMindbreakerToxin
-      orGroup: LollypopMystery
-      prob: 0.45
-    - id: FoodSnackLollypopMitotrophin
-      orGroup: LollypopMystery
-      prob: 0.30 # Rarer since it's a good medication.
-    - id: FoodSnackLollypopOmnizine
-      orGroup: LollypopMystery
-      prob: 0.15
-    - id: FoodSnackLollypopMouseBites
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopFentanyl
-      orGroup: LollypopMystery
-      prob: 0.20
-    - id: FoodSnackLollypopSynaptizine
-      orGroup: LollypopMystery
-      prob: 0.35
-    - id: FoodSnackLollypopCyanide
-      orGroup: LollypopMystery
-      prob: 0.20
-    - id: FoodSnackLollypopAnacea
-      orGroup: LollypopMystery
-      prob: 0.20
-    - id: FoodSnackLollypopPotassiumBomb
-      orGroup: LollypopMystery
-      prob: 0.15
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - !type:GroupSelector
+        children:
+        - id: FoodSnackLollypop
+        - id: FoodSnackLollypopDermaline
+        - id: FoodSnackLollypopProbital
+        - id: FoodSnackLollypopBicaridine
+        - id: FoodSnackLollypopTricordrazine
+        - id: FoodSnackLollypopDexalinPlus
+        - id: FoodSnackLollypopDylovene
+        - id: FoodSnackLollypopHyronalin
+        - id: FoodSnackLollypopIbuprofen
+        - id: FoodSnackLollypopWeh
+        - id: FoodSnackLollypopMindbreakerToxin
+          weight: 0.45
+        - id: FoodSnackLollypopMitotrophin
+          weight: 0.30 # Rarer since it's a good medication.
+        - id: FoodSnackLollypopOmnizine
+          weight: 0.15
+        - id: FoodSnackLollypopMouseBites
+        - id: FoodSnackLollypopFentanyl
+          weight: 0.20
+        - id: FoodSnackLollypopSynaptizine
+          weight: 0.35
+        - id: FoodSnackLollypopCyanide
+          weight: 0.20
+        - id: FoodSnackLollypopAnacea
+          weight: 0.20
+        - id: FoodSnackLollypopPotassiumBomb
+          weight: 0.15
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1189,64 +1187,47 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped-syndicate
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypop
-      orGroup: LollypopMystery
-      prob: 0.20
-    - id: FoodSnackLollypopDermaline
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopProbital
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopMitotrophin
-      orGroup: LollypopMystery
-      prob: 0.30 # Rarer since it's a good medication.
-    - id: FoodSnackLollypopTricordrazine
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopDexalinPlus
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopMindbreakerToxin
-      orGroup: LollypopMystery
-    - id: FoodSnackLollypopOmnizine
-      orGroup: LollypopMystery
-      prob: 0.35
-    - id: FoodSnackLollypopLexorin
-      orGroup: LollypopMystery
-      prob: 0.35
-    - id: FoodSnackLollypopCyanide
-      orGroup: LollypopMystery
-      prob: 0.35
-    - id: FoodSnackLollypopTirizene
-      orGroup: LollypopMystery
-      prob: 0.35
-    - id: FoodSnackLollypopCarpoToxin
-      orGroup: LollypopMystery
-      prob: 0.35
-    - id: FoodSnackLollypopNocturine
-      orGroup: LollypopMystery
-      prob: 0.35
-    - id: FoodSnackLollypopAnacea
-      orGroup: LollypopMystery
-      prob: 0.25
-    - id: FoodSnackLollypopHyperzine
-      orGroup: LollypopMystery
-      prob: 0.35
-    - id: FoodSnackLollypopPhlogiston
-      orGroup: LollypopMystery
-      prob: 0.20
-    - id: FoodSnackLollypopFentanyl
-      orGroup: LollypopMystery
-      prob: 0.20
-    - id: FoodSnackLollypopPotassiumBomb
-      orGroup: LollypopMystery
-      prob: 0.35
-    - id: FoodSnackLollypopCarpEvil
-      orGroup: LollypopMystery
-      prob: 0.20
-    - id: FoodSnackLollypopRomerol
-      orGroup: LollypopMystery
-      prob: 0.05
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - !type:GroupSelector
+        children:
+        - id: FoodSnackLollypop
+          weight: 0.20
+        - id: FoodSnackLollypopDermaline
+        - id: FoodSnackLollypopProbital
+        - id: FoodSnackLollypopMitotrophin
+          weight: 0.30 # Rarer since it's a good medication.
+        - id: FoodSnackLollypopTricordrazine
+        - id: FoodSnackLollypopDexalinPlus
+        - id: FoodSnackLollypopMindbreakerToxin
+        - id: FoodSnackLollypopOmnizine
+          weight: 0.35
+        - id: FoodSnackLollypopLexorin
+          weight: 0.35
+        - id: FoodSnackLollypopCyanide
+          weight: 0.35
+        - id: FoodSnackLollypopTirizene
+          weight: 0.35
+        - id: FoodSnackLollypopCarpoToxin
+          weight: 0.35
+        - id: FoodSnackLollypopNocturine
+          weight: 0.35
+        - id: FoodSnackLollypopAnacea
+          weight: 0.25
+        - id: FoodSnackLollypopHyperzine
+          weight: 0.35
+        - id: FoodSnackLollypopPhlogiston
+          weight: 0.20
+        - id: FoodSnackLollypopFentanyl
+          weight: 0.20
+        - id: FoodSnackLollypopPotassiumBomb
+          weight: 0.35
+        - id: FoodSnackLollypopCarpEvil
+          weight: 0.20
+        - id: FoodSnackLollypopRomerol
+          weight: 0.05
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1266,10 +1247,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped-syndicate
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopSyndicate
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopSyndicate
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1313,10 +1295,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopLexorin
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopLexorin
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1351,10 +1334,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopRomerol
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopRomerol
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1392,10 +1376,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopNocturine
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopNocturine
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1433,10 +1418,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopHyperzine
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopHyperzine
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1471,10 +1457,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopSynaptizine
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopSynaptizine
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1509,10 +1496,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopCarpoToxin
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopCarpoToxin
     sound:
       path: /Audio/Effects/unwrap.ogg
   - type: Sprite # I kinda hope this... doesn't work?
@@ -1558,10 +1546,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopFentanyl
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopFentanyl
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1596,10 +1585,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopPhlogiston
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopPhlogiston
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1634,10 +1624,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopCyanide
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopCyanide
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1672,10 +1663,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopTirizene
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopTirizene
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1710,10 +1702,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopAnacea
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopAnacea
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1748,10 +1741,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopPotassiumBomb
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopPotassiumBomb
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1795,10 +1789,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopCognizine
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopCognizine
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1846,10 +1841,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopWeh
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopWeh
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1893,10 +1889,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopCarpEvil
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopCarpEvil
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1939,10 +1936,11 @@
   - type: Tag
     tags:
     - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrashSyndicate
-    - id: FoodSnackLollypopMouseBites
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrashSyndicate
+      - id: FoodSnackLollypopMouseBites
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -1989,10 +1987,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/lollypop.rsi
     state: lollypop-wrapped
-  - type: SpawnItemsOnUse
-    items:
-    - id: FoodSnackLollypopTrash
-    - id: FoodSnackLollypopMindbreakerToxin
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
+      - id: FoodSnackLollypopTrash
+      - id: FoodSnackLollypopMindbreakerToxin
     sound:
       path: /Audio/Effects/unwrap.ogg
 

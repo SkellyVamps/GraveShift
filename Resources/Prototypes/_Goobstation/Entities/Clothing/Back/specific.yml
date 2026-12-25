@@ -43,35 +43,39 @@
   id: ClothingBackpackStasisBatteryUnremoveableFilled
   suffix: Filled, Unremoveable
   components:
-  - type: StorageFill
-    contents:
-      - id: StasisCage
-        amount: 4
-      - id: MedkitCombatStasiziumFilled
-      - id: StasisBaton
-      - id: FreedomImplanter
-      - id: ScramImplanter
-      - id: MindShieldImplanter
-      - id: RCDChrono
-      - id: ChronoTeleporter
-      - id: HandheldGPSBasic # Mass Scanner Removed by Lavaland
-      - id: Flash
-      - id: TimelineDisruptorFlatpack
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: TimelineDisruptorFlatpack
+        - id: StasisCage
+          amount: 4
+        - id: MedkitCombatStasiziumFilled
+        - id: RCDChrono
+        - id: StasisBaton
+        - id: FreedomImplanter
+        - id: ScramImplanter
+        - id: MindShieldImplanter
+        - id: ChronoTeleporter
+        - id: HandheldGPSBasic # Mass Scanner Removed by Lavaland
+        - id: Flash
 
 - type: entity
   parent: ClothingBackpackMerc
   id: ClothingBackpackMercFilledHECU
   suffix: Filled, HECU
   components:
-  - type: StorageFill
-    contents:
-      - id: BoxMagazinePistolSubMachineGun
-      - id: MindShieldImplanter
-      - id: Zipties
-      - id: Zipties
-      - id: MedkitAdvancedFilled
-      - id: WeaponPistolMk58
-      - id: Flash
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: BoxMagazinePistolSubMachineGun
+        - id: MedkitAdvancedFilled
+        - id: WeaponPistolMk58
+        - id: MindShieldImplanter
+        - id: Flash
+        - id: Zipties
+        - id: Zipties
 
 - type: entity
   parent: ClothingBackpackDuffel

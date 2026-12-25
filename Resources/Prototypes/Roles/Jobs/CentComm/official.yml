@@ -3,7 +3,7 @@
 - type: job
   id: CentralCommandOfficial
   name: job-name-centcomoff
-  description: job-description-centcomoff
+  description: job-description-centcommoff # GraveShift - the old entry was renamed
   playTimeTracker: JobCentralCommandOfficial
   setPreference: false
   startingGear: CentcomGear

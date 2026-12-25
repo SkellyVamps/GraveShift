@@ -5,14 +5,15 @@
   suffix: Filled, Xenobiology
   parent: LockerScientist
   components:
-  - type: StorageFill
-    contents:
-    - id: ClothingHandsGlovesLatex
-    - id: ClothingHeadsetScience
-    - id: ClothingMaskSterile
-    - id: ClothingOuterVestTank
-    - id: ClothingBeltChemBagXenobiology
-    - id: ClothingBackpackXenoBioTankFilled
-    - id: SprayBottleWater
-    - id: SlimeScannerXenobio
-
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingHandsGlovesLatex
+        - id: ClothingHeadsetScience
+        - id: ClothingMaskSterile
+        - id: ClothingOuterVestTank
+        - id: ClothingBeltChemBagXenobiology
+        - id: ClothingBackpackXenoBioTankFilled
+        - id: SprayBottleWater
+        - id: SlimeScannerXenobio

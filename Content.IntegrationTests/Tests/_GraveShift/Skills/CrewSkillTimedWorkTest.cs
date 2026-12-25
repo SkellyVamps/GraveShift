@@ -10,6 +10,7 @@ using Content.Goobstation.Shared._GraveShift.Skills;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.Body.Systems;
 using Content.Shared._ES.Construction.Components;
+using Content.Shared._GraveShift.Construction;
 using Content.Shared._Shitmed.Medical.Surgery;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Shitmed.Tourniquet;
@@ -437,7 +438,7 @@ public sealed class CrewSkillTimedWorkTest : CrewSkillGameTest
     }
 
     [Test]
-    [Description("What is not on the list keeps its length at every level: cuffing, prying, stripping, resuscitation, break-ins and surgery steps, with or without a tool.")]
+    [Description("What is not on the list keeps its length at every level: cuffing, prying, stripping, resuscitation, break-ins, surgery steps and the start of a construction, with or without a tool.")]
     public async Task UnlistedWork()
     {
         await MakeWorker();
@@ -457,6 +458,7 @@ public sealed class CrewSkillTimedWorkTest : CrewSkillGameTest
                 AssertUntouched(() => Share(new SharedCryoPodSystem.CryoPodPryFinished(), target, tool: true), "prying a cryo pod");
                 AssertUntouched(() => Share(new WeldFinishedEvent(), target, tool: true), "welding shut");
                 AssertUntouched(() => Share(new CableCuttingFinishedEvent(), target, tool: true), "cutting a cable");
+                AssertUntouched(() => Share(new InitialConstructionDoAfterEvent(-1), target), "crafting an item or starting a structure");
             }
         });
     }

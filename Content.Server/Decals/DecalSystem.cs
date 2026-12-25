@@ -35,6 +35,7 @@ public sealed partial class DecalSystem : SharedDecalSystem
         SubscribeLocalEvent<TileChangedEvent>(OnTileChanged);
         SubscribeLocalEvent<BeforeSerializationEvent>(OnBeforeSerialization);
         SubscribeLocalEvent<PostGridSplitEvent>(OnGridSplit);
+        SubscribeLocalEvent<LegacyDecalGridMigratedEvent>(OnLegacyDecalGridMigrated); // GraveShift
     }
 
     [SubscribeLocalEvent]
@@ -42,7 +43,25 @@ public sealed partial class DecalSystem : SharedDecalSystem
     private void OnLegacyDecalGridStartup(Entity<DecalGridComponent> ent, ref ComponentStartup args)
     {
         MigrateLegacyDecalGrid(ent);
-        RemCompDeferred(ent, ent.Comp);
+
+        // GraveShift - removing it (deferred) right here does not work: the component is still starting, so the engine
+        // marks it as running afterwards and warns about that for every grid. This event is handled later in the same tick.
+        QueueLocalEvent(new LegacyDecalGridMigratedEvent(ent.Owner, ent.Comp));
+    }
+
+    // GraveShift
+    private void OnLegacyDecalGridMigrated(LegacyDecalGridMigratedEvent args)
+    {
+        // Saving the grid or deleting it may have removed the component already.
+        if (!args.Component.Deleted)
+            RemComp(args.Grid, args.Component);
+    }
+
+    // GraveShift
+    private sealed class LegacyDecalGridMigratedEvent(EntityUid grid, IComponent component) : EntityEventArgs
+    {
+        public readonly EntityUid Grid = grid;
+        public readonly IComponent Component = component;
     }
 
     private void OnBeforeSerialization(BeforeSerializationEvent ev)

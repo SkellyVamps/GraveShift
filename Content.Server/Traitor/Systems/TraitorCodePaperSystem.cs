@@ -46,7 +46,11 @@ public sealed partial class TraitorCodePaperSystem : EntitySystem
         traitorCode = null;
 
         var codesMessage = new FormattedMessage();
-        var codeList = _codewordSystem.GetCodewords(component.CodewordFaction).ToList();
+        // GraveShift - maps like Central Command load before the round has codewords, so there are none to ask for.
+        // Papers on them keep saying so for the whole round.
+        var codeList = _codewordSystem.CodewordsAvailable()
+            ? _codewordSystem.GetCodewords(component.CodewordFaction).ToList()
+            : new List<string>();
 
         if (codeList.Count == 0)
         {

@@ -17,13 +17,6 @@ public sealed partial class BwoinkSystem
     [GeneratedRegex(@"^[()\-.\s]*$")]
     private static partial Regex IgnoredWordRegex();
 
-    private int _startWordMinSize;
-
-    private bool IsStartingWord(ReadOnlySpan<char> word)
-    {
-        return word.Length >= _startWordMinSize;
-    }
-
     private readonly record struct NameMatchOption(string Name, EntityUid Entity)
     {
         public readonly string[] NameWords = WordBoundRegex().Split(Name);
@@ -88,7 +81,9 @@ public sealed partial class BwoinkSystem
             for (var i = 0; i < words.Length; i++)
             {
                 var word = words[i];
-                if (!IsStartingWord(word) || IgnoredWordRegex().IsMatch(word))
+                // GraveShift - words of any length can start a name. The minimum length was never read from
+                // ahelp.quick_info_start_word_size, so it was always 0.
+                if (IgnoredWordRegex().IsMatch(word))
                 {
                     output.AppendText(word);
                     continue;

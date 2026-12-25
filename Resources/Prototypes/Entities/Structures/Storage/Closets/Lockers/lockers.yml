@@ -618,11 +618,13 @@
     stateBaseClosed: clown
     stateDoorOpen: clown_open
     stateDoorClosed: clown_door
-  - type: StorageFill #Goobstation - clowncar
-    contents:
-    - id: VehicleClowncarTrainee
-    - id: ClownMegaphone # goob - loudspeakers
-    - id: PaintingFrameClown # Goobstation
+  - type: EntityTableContainerFill #Goobstation - clowncar
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: VehicleClowncarTrainee
+        - id: ClownMegaphone # goob - loudspeakers
+        - id: PaintingFrameClown # Goobstation
 
 # Mime
 - type: entity
@@ -637,9 +639,11 @@
     stateBaseClosed: mime
     stateDoorOpen: mime_open
     stateDoorClosed: mime_door
-  - type: StorageFill # Goobstation
-    contents:
-    - id: PaintingFrameFrog
+  - type: EntityTableContainerFill # Goobstation
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: PaintingFrameFrog
 
 # Representative
 - type: entity

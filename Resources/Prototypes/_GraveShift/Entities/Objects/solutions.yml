@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Solutions that code creates on things that do not list one themselves. The code asks for the prototype, the id of the
+# Solution component is the name under which everything else looks the solution up. A size that is not given here is
+# set by the system that creates it.
+
+- type: entity
+  parent: Solution
+  id: SolutionBloodstream
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: bloodstream
+
+- type: entity
+  parent: Solution
+  id: SolutionBloodstreamTemporary
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: bloodstreamTemporary
+
+- type: entity
+  parent: Solution
+  id: SolutionLung
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: Lung
+    solution:
+      maxVol: 100
+      canReact: false # No dexalin lungs
+
+- type: entity
+  parent: Solution
+  id: SolutionStomach
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: stomach
+
+- type: entity
+  parent: Solution
+  id: SolutionFoodEmpty
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+
+- type: entity
+  parent: Solution
+  id: SolutionPrint
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: print
+
+- type: entity
+  parent: Solution
+  id: SolutionRocketFuel
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: fuel

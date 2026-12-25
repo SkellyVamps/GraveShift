@@ -29,4 +29,11 @@ public sealed partial class SpawnTableOnUseComponent : Component
     /// </summary>
     [DataField]
     public int Uses = 1;
+
+    /// <summary>
+    /// GraveShift - If true, only the last spawned item is put in the user's hand and the others are dropped next to
+    /// them. If false, every item goes in a hand for as long as there are free ones.
+    /// </summary>
+    [DataField]
+    public bool PickupLastOnly;
 }

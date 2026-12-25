@@ -7,6 +7,7 @@ using System.Linq;
 using System.Numerics;
 using System.Reflection;
 using Content.Client.Construction;
+using Content.IntegrationTests.Tests._GraveShift.Construction; // GraveShift
 using Content.IntegrationTests.Tests.Helpers;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Construction.Components;
@@ -68,26 +69,24 @@ public abstract partial class InteractionTest
     {
         Assert.That(ProtoMan.Index<ConstructionPrototype>(prototype).Type, Is.EqualTo(ConstructionType.Item));
 
-        // Please someone purge async construction code
-        Task<bool> task = default!;
+        // <GraveShift> - crafting is no longer async, an event says how it ended
+        var listener = SEntMan.System<InitialConstructionListenerSystem>();
+        var player = SEntMan.GetEntity(Player);
+        var started = false;
         await Server.WaitPost(() =>
         {
-            task = SConstruction.TryStartItemConstruction(prototype, SEntMan.GetEntity(Player));
+            SEntMan.EnsureComponent<TestListenerComponent>(player);
+            listener.Clear(player);
+            started = SConstruction.TryStartItemConstruction(prototype, player);
         });
 
-        Task? tickTask = null;
-        while (!task.IsCompleted)
+        while (started && listener.Count(player) == 0)
         {
-            tickTask = Pair.RunTicksSync(1);
-            await Task.WhenAny(task, tickTask);
+            await Pair.RunTicksSync(1);
         }
 
-        if (tickTask != null)
-            await tickTask;
-
-#pragma warning disable RA0004
-        Assert.That(task.Result, Is.EqualTo(shouldSucceed));
-#pragma warning restore RA0004
+        Assert.That(started && listener.GetEvents(player).Single().Built != null, Is.EqualTo(shouldSucceed));
+        // </GraveShift>
 
         await RunTicks(5);
     }

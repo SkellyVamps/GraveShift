@@ -80,6 +80,8 @@
   description: You're walkin' on 'em bud.
   components:
   - type: Edible
+  - type: SolutionManager # GraveShift - every edible lists its solution
+    solutions: [ SolutionFoodEmpty ]
   - type: Sprite
     sprite: Objects/Consumable/Food/egg.rsi
     state: eggshells

@@ -45,6 +45,7 @@ namespace Content.Server.Chemistry.EntitySystems
         [Dependency] private SharedCrewSkillsSystem _crewSkills = default!; // GraveShift
 
         private static readonly EntProtoId PillPrototypeId = "Pill";
+        private static readonly EntProtoId<SolutionComponent> PillSolution = "SolutionFoodEmpty"; // GraveShift - named like PillSolutionName
 
         public override void Initialize()
         {
@@ -253,7 +254,7 @@ namespace Content.Server.Chemistry.EntitySystems
                 _storageSystem.Insert(container, item, out _, user: user, storage);
                 _labelSystem.Label(item, message.Label);
 
-                _solutionContainerSystem.EnsureSolution(item, SharedChemMaster.PillSolutionName, out var itemSolution);
+                _solutionContainerSystem.EnsureSolution(item, PillSolution, out var itemSolution); // GraveShift - by prototype
                 itemSolution.Comp.Solution.MaxVolume = message.Dosage;
 
                 _solutionContainerSystem.TryAddSolution(itemSolution, withdrawal.SplitSolution(message.Dosage));

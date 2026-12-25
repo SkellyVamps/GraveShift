@@ -1,4 +1,5 @@
 using Content.Shared.Botany.Systems;
+using Content.Shared.Chemistry.Components; // GraveShift
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
@@ -11,6 +12,11 @@ namespace Content.Shared.Botany.Items.Components;
 [Access(typeof(BotanySystem))]
 public sealed partial class ProduceComponent : Component
 {
+    /// <summary>
+    /// GraveShift: the solution that harvested produce gets if it has none, called what <see cref="TargetSolution"/> says.
+    /// </summary>
+    public static readonly EntProtoId<SolutionComponent> ProduceSolution = "SolutionFoodEmpty";
+
     /// <summary>
     /// Name of a base plant prototype to spawn when extracting seeds.
     /// </summary>

@@ -6,12 +6,14 @@
   name: fishing goodies crate
   description: A couple of fishing rods, a bear, and a hat. Everything you need to catch all fish on the station!
   components:
-  - type: StorageFill
-    contents:
-      - id: FishingRod
-      - id: FishingRodGoon
-      - id: ClothingHeadFishCap
-      - id: DrinkBeerBottleFull
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: FishingRod
+        - id: FishingRodGoon
+        - id: ClothingHeadFishCap
+        - id: DrinkBeerBottleFull
 
 - type: entity
   id: CrateSlotMachine
@@ -19,9 +21,11 @@
   name: slot machine crate
   description: A crate with a slot machine inside, Everything you need to start your own gambling addiction!
   components:
-  - type: StorageFill
-    contents:
-      - id: SlotMachineFlatpack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: SlotMachineFlatpack
 
 - type: entity
   id: CrateCoinFlipper
@@ -29,9 +33,11 @@
   name: coin flipper crate
   description: A crate with a coin flipper inside, 50/50 odds are good!
   components:
-  - type: StorageFill
-    contents:
-    - id: CoinFlipperFlatPack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: CoinFlipperFlatPack
 
 - type: entity
   id: CrateClawMachine
@@ -39,9 +45,11 @@
   name: claw machine crate
   description: A crate with a claw machine inside, plushies included with every purchase!
   components:
-  - type: StorageFill
-    contents:
-    - id: ClawMachineFlatPack
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClawMachineFlatPack
 
 - type: entity
   id: CrateCargoForklift
@@ -49,10 +57,12 @@
   name: Forklift crate
   description: A perfect utility vehicle for cargo.
   components:
-    - type: StorageFill
-      contents:
-        - id: VehicleForklift
-        - id: VehicleKeyForklift
+    - type: EntityTableContainerFill
+      containers:
+        entity_storage: !type:AllSelector
+          children:
+          - id: VehicleForklift
+          - id: VehicleKeyForklift
 
 - type: entity
   id: CrateRadioStationAds
@@ -409,12 +419,14 @@
   name: holy supplies crate
   description: Contains a Bible and 2 Jugs of holy water for religious needs
   components:
-    - type: StorageFill
-      contents:
-        - id: JugHolyWater
-          amount: 2
-        - id: Bible
-          amount: 1
+    - type: EntityTableContainerFill
+      containers:
+        entity_storage: !type:AllSelector
+          children:
+          - id: JugHolyWater
+            amount: 2
+          - id: Bible
+            amount: 1
 
 - type: entity
   id: CrateCargoWalkieTalkie
@@ -422,7 +434,9 @@
   name: handheld radio crate
   description: Contains 5 handheld radios.
   components:
-    - type: StorageFill
-      contents:
-        - id: RadioHandheld
-          amount: 5
+    - type: EntityTableContainerFill
+      containers:
+        entity_storage: !type:AllSelector
+          children:
+          - id: RadioHandheld
+            amount: 5

@@ -189,6 +189,8 @@
   id: MobScurret
   parent: MobBaseScurret
   components:
+  - type: SolutionManager # GraveShift - every edible lists its solution
+    solutions: [ SolutionFoodEmpty ]
   # The have a rich culture
   - type: RandomMetadata
     nameSegments:

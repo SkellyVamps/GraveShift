@@ -141,7 +141,7 @@ public sealed partial class IngestionSystem : EntitySystem
 
     private void OnEdibleInit(Entity<EdibleComponent> entity, ref MapInitEvent args)
     {
-        _solutionContainer.EnsureSolution(entity.Owner, entity.Comp.Solution, out _);
+        _solutionContainer.EnsureListedSolutions(entity.Owner); // GraveShift - every edible prototype lists its solution
         UpdateAppearance(entity);
     }
 

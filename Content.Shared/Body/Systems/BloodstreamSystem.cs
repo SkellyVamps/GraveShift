@@ -197,8 +197,8 @@ public sealed partial class BloodstreamSystem : EntitySystem
         DirtyField(ent, ent.Comp, nameof(BloodstreamComponent.NextUpdate));
 
         // GraveShift - official moved blood solution setup here from the server's ComponentInit (solutions refactor)
-        if (!_solutionContainer.EnsureSolutionEntity(ent.Owner, ent.Comp.BloodSolutionName, out _, out var bloodSolution)
-            || !_solutionContainer.EnsureSolutionEntity(ent.Owner, ent.Comp.BloodTemporarySolutionName, out _, out var tempSolution))
+        if (!_solutionContainer.EnsureSolutionEntity(ent.Owner, BloodstreamComponent.BloodSolutionPrototype, out _, out var bloodSolution)
+            || !_solutionContainer.EnsureSolutionEntity(ent.Owner, BloodstreamComponent.BloodTemporarySolutionPrototype, out _, out var tempSolution))
             return;
 
         bloodSolution.Value.Comp.Solution.MaxVolume = ent.Comp.BloodReferenceSolution.Volume * ent.Comp.MaxVolumeModifier;

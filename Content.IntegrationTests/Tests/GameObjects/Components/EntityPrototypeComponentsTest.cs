@@ -159,9 +159,6 @@ public sealed class EntityPrototypeComponentsTest : GameTest
     {
         CompName[] spawnOnUseCompNames =
         [
-#pragma warning disable CS0618 // Obsolete but I partly made this test for it.
-            SEntMan.ComponentFactory.CompName<SpawnItemsOnUseComponent>(),
-#pragma warning restore CS0618
             SEntMan.ComponentFactory.CompName<SpawnTableOnUseComponent>(),
             SEntMan.ComponentFactory.CompName<RandomGiftComponent>(),
         ];

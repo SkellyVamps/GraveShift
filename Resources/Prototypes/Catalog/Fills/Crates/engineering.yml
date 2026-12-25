@@ -240,9 +240,11 @@
   name: RPD crate
   description: A crate containing a single rapid piping device.
   components:
-  - type: StorageFill
-    contents:
-    - id: RPD
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: RPD
 
 # Assmos - Extinguisher Nozzle
 - type: entity
@@ -251,9 +253,11 @@
   name: firefighter crate
   description: Contains a firefighter backpack water tank.
   components:
-  - type: StorageFill
-    contents:
-      - id: ClothingBackpackFirefighterTank
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingBackpackFirefighterTank
 
 - type: entity
   parent: CrateEngineering

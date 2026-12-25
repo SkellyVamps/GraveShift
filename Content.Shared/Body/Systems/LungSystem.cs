@@ -52,7 +52,7 @@ public sealed partial class LungSystem : EntitySystem
 
     private void OnMapInit(Entity<LungComponent> entity, ref MapInitEvent args)
     {
-        _solutionContainerSystem.EnsureSolution(entity.Owner, entity.Comp.SolutionName, out var solution);
+        _solutionContainerSystem.EnsureSolution(entity.Owner, LungComponent.LungSolution, out var solution); // GraveShift - by prototype
 
         solution.Comp.Solution.MaxVolume = 100.0f;
         solution.Comp.Solution.CanReact = false; // No dexalin lungs

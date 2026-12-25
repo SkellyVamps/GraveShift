@@ -83,6 +83,11 @@ public sealed partial class DungeonJob
 
             var frontier = new ValueList<Vector2i>(32);
 
+            // GraveShift - a piece of the dungeon without this rock (a room) is no fault, and one that runs out of rock is
+            // reported once with the total instead of once for every group that is left.
+            var hadTiles = availableTiles.Count > 0;
+            var missing = 0;
+
             // Iterate the group counts and pathfind out each group.
             for (var i = 0; i < gen.Count; i++)
             {
@@ -143,10 +148,14 @@ public sealed partial class DungeonJob
                     }
                 }
 
-                if (groupSize > 0)
-                {
-                    _sawmill.Warning($"Found remaining group size for ore veins of {gen.Replacement ?? "null"}!");
-                }
+                missing += groupSize; // GraveShift
+            }
+
+            // GraveShift
+            if (hadTiles && missing > 0)
+            {
+                _sawmill.Warning($"Found remaining group size for ore veins of {gen.Replacement ?? "null"}! " +
+                                 $"{missing} x {gen.Entity} had no room.");
             }
         }
     }

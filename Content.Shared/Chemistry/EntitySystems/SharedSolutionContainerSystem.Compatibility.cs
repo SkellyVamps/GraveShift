@@ -60,7 +60,12 @@ public abstract partial class SharedSolutionContainerSystem
             // GraveShift - Goob prototypes often override an official parent's new-format solution with an old-format one,
             // and Goob systems (organs, lungs, edibles) can create the solution first. The old data replacing it is what
             // Goob intended, so this is logged at debug level instead of as a warning.
-            if (EnsureSolution(container.Owner, name, out var solutionEnt))
+            // The names come out of the old data, so there is no solution prototype to ask for.
+            if (!TryGetOwnSolution((container.Owner, manager), name, out var solutionEnt))
+            {
+                solutionEnt = CreateDefaultSolution((container.Owner, manager), name);
+            }
+            else
             {
                 // Only a warning so tests don't fail. If you're using this to find maps/prototypes which need porting, change this to Log.Error so tests fail.
                 Log.Debug($"Attempted to port a solution id: {name} " +

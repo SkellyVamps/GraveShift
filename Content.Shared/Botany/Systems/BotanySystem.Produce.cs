@@ -52,7 +52,7 @@ public sealed partial class BotanySystem
         if (chems.Chemicals.Count == 0)
             return;
 
-        _solutionContainer.EnsureSolution(ent.Owner, ent.Comp.TargetSolution, out var solution);
+        _solutionContainer.EnsureSolution(ent.Owner, ProduceComponent.ProduceSolution, out var solution); // GraveShift - by prototype
         solution.Comp.Solution.RemoveAllSolution();
 
         foreach (var (chem, quantity) in chems.Chemicals)

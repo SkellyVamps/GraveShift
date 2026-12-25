@@ -2,6 +2,7 @@
 
 - type: antag
   id: Pirate
+  name: roles-antag-pirate-name # GraveShift - had no name
   antagonist: true
   setPreference: false
   objective: roles-antag-syndicate-agent-objective

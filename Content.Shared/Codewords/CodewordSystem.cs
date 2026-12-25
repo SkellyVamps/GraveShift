@@ -31,6 +31,15 @@ public sealed partial class CodewordSystem : EntitySystem
     }
 
     /// <summary>
+    /// GraveShift - whether the round has started, so that there are codewords to ask for.
+    /// Maps like Central Command load before that.
+    /// </summary>
+    public bool CodewordsAvailable()
+    {
+        return EntityQueryEnumerator<CodewordManagerComponent>().MoveNext(out _, out _);
+    }
+
+    /// <summary>
     /// Retrieves codewords for the faction specified.
     /// </summary>
     public string[] GetCodewords(ProtoId<CodewordFactionPrototype> faction)

@@ -53,7 +53,6 @@ namespace Content.Server.Administration.Systems
         private static partial Regex DiscordRegex();
 
         private string _webhookUrl = string.Empty;
-        private WebhookData? _webhookData;
 
         private string _onCallUrl = string.Empty;
         private WebhookData? _onCallData;
@@ -67,7 +66,6 @@ namespace Content.Server.Administration.Systems
 
         private readonly Dictionary<NetUserId, DiscordRelayInteraction> _relayMessages = new();
 
-        private Dictionary<NetUserId, string> _oldMessageIds = new();
         private readonly Dictionary<NetUserId, Queue<DiscordRelayedData>> _messageQueues = new();
         private readonly HashSet<NetUserId> _processingChannels = new();
         private readonly Dictionary<NetUserId, (TimeSpan Timestamp, bool Typing)> _typingUpdateTimestamps = new();
@@ -296,15 +294,12 @@ namespace Content.Server.Administration.Systems
                 return;
             }
 
-            // Store the Discord message IDs of the previous round
-            _oldMessageIds = new Dictionary<NetUserId, string>();
-            foreach (var (user, interaction) in _relayMessages)
+            // GraveShift - the IDs were only stored for links to the previous round, which were never sent (see OnWebhookChanged).
+            // Embeds that Discord has not confirmed yet still keep the list from being cleared.
+            foreach (var interaction in _relayMessages.Values)
             {
-                var id = interaction.Id;
-                if (id == null)
+                if (interaction.Id == null)
                     return;
-
-                _oldMessageIds[user] = id;
             }
 
             _relayMessages.Clear();
@@ -367,6 +362,8 @@ namespace Content.Server.Administration.Systems
             }
 
             // Fire and forget
+            // GraveShift - this only checks the address and logs an error if it does not answer. The support for custom
+            // addresses stopped storing the answer, so the links to older embeds that needed it were removed.
             await GetWebhookData(url); // Frontier - Support for Custom URLS
         }
 
@@ -417,29 +414,12 @@ namespace Content.Server.Administration.Systems
                     return;
                 }
 
-                var linkToPrevious = string.Empty;
-
-                // If we have all the data required, we can link to the embed of the previous round or embed that was too long
-                if (_webhookData is { GuildId: { } guildId, ChannelId: { } channelId })
-                {
-                    if (tooLong && existingEmbed?.Id != null)
-                    {
-                        linkToPrevious =
-                            $"**[Go to previous embed of this round](https://discord.com/channels/{guildId}/{channelId}/{existingEmbed.Id})**\n";
-                    }
-                    else if (_oldMessageIds.TryGetValue(userId, out var id) && !string.IsNullOrEmpty(id))
-                    {
-                        linkToPrevious =
-                            $"**[Go to last round's conversation with this player](https://discord.com/channels/{guildId}/{channelId}/{id})**\n";
-                    }
-                }
-
                 var characterName = _minds.GetCharacterName(userId);
                 existingEmbed = new DiscordRelayInteraction()
                 {
                     Id = null,
                     CharacterName = characterName,
-                    Description = linkToPrevious,
+                    Description = string.Empty, // GraveShift - see OnWebhookChanged
                     Username = lookup.Username,
                     LastRunLevel = _gameTicker.RunLevel,
                 };
@@ -542,13 +522,6 @@ namespace Content.Server.Administration.Systems
                     var message = new StringBuilder();
                     message.AppendLine($"<@&{roleMention}>");
                     message.AppendLine("Unanswered SOS");
-
-                    // Need webhook data to get the correct link for that channel rather than on-call data.
-                    if (_webhookData is { GuildId: { } guildId, ChannelId: { } channelId })
-                    {
-                        message.AppendLine(
-                            $"**[Go to ahelp](https://discord.com/channels/{guildId}/{channelId}/{existingEmbed.Id})**");
-                    }
 
                     payload = GeneratePayload(message.ToString(), existingEmbed.Username, userId, existingEmbed.CharacterName);
 

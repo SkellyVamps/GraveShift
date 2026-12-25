@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.CriminalRecords.Components; // GraveShift
 using Content.Shared.IdentityManagement;
 using Content.Shared.Security;
 using Content.Shared.Security.Components;
@@ -15,6 +16,28 @@ public abstract partial class SharedCriminalRecordsConsoleSystem : EntitySystem
     [Dependency] private SharedCriminalRecordsSystem _criminalRecords = default!;
     [Dependency] private StationRecordsSystem _records = default!;
     [Dependency] private StationSystem _station = default!;
+
+    // <GraveShift> - selecting a record is predicted
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        Subs.BuiEvents<CriminalRecordsConsoleComponent>(CriminalRecordsConsoleKey.Key, subs =>
+        {
+            subs.Event<CriminalRecordSelect>(OnSelect);
+        });
+    }
+
+    private void OnSelect(Entity<CriminalRecordsConsoleComponent> ent, ref CriminalRecordSelect args)
+    {
+        // no concern of sus client since record retrieval will fail if invalid id is given
+        ent.Comp.ActiveKey = args.Key;
+        Dirty(ent);
+        UpdateUserInterface(ent);
+    }
+
+    protected virtual void UpdateUserInterface(Entity<CriminalRecordsConsoleComponent> ent) { }
+    // </GraveShift>
 
     /// <summary>
     /// Checks if the new identity's name has a criminal record attached to it, and gives the entity the icon that

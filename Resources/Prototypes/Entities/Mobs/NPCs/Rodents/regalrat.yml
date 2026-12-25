@@ -213,6 +213,8 @@
   name: rat servant
   description: He's da mini rat. He don't make da roolz.
   components:
+  - type: SolutionManager # GraveShift - every edible lists its solution
+    solutions: [ SolutionFoodEmpty ]
   - type: VentCrawler # goobstation - Ventcrawl
   - type: Sprite
     drawdepth: SmallMobs

@@ -16,7 +16,7 @@
   id: Boop
   name: chat-emote-name-boop
   category: Vocal
-  chatMessages: [ boops. ]
+  chatMessages: [ chat-emote-msg-boop ] # GraveShift - was plain text
   chatTriggers:
   - boops
   whitelist:
@@ -28,7 +28,7 @@
   id: Whirr
   name: chat-emote-name-whirr
   category: Vocal
-  chatMessages: [ whirrs. ]
+  chatMessages: [ chat-emote-msg-whirr ] # GraveShift - was plain text
   chatTriggers:
   - whirrs
   whitelist:
@@ -63,4 +63,3 @@
       collection: Belch # Frontier
   sound:
     path: /Audio/Voice/Skeleton/skeleton_scream.ogg
-

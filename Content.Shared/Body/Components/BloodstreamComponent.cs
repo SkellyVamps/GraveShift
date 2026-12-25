@@ -23,6 +23,10 @@ public sealed partial class BloodstreamComponent : Component
     public const string DefaultBloodSolutionName = "bloodstream";
     public const string DefaultBloodTemporarySolutionName = "bloodstreamTemporary";
 
+    // GraveShift - the solutions that are created under these two names
+    public static readonly EntProtoId<SolutionComponent> BloodSolutionPrototype = "SolutionBloodstream";
+    public static readonly EntProtoId<SolutionComponent> BloodTemporarySolutionPrototype = "SolutionBloodstreamTemporary";
+
     /// <summary>
     /// The next time that blood level will be updated and bloodloss damage dealt.
     /// </summary>

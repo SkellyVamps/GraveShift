@@ -101,10 +101,12 @@
   components:
   - type: Label
     localizedLabel: graveshift-label-tramadol-7-5u
-  - type: StorageFill
-    contents:
-    - id: PillTramadol
-      amount: 15
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PillTramadol
+          amount: 15
 
 - type: entity
   name: pill
@@ -133,10 +135,12 @@
   components:
   - type: Label
     localizedLabel: graveshift-label-oxycodone-5u
-  - type: StorageFill
-    contents:
-    - id: PillOxycodone
-      amount: 15
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PillOxycodone
+          amount: 15
 
 - type: entity
   name: pill
@@ -165,10 +169,12 @@
   components:
   - type: Label
     localizedLabel: graveshift-label-ibuprofen-10u
-  - type: StorageFill
-    contents:
-    - id: PillIbuprofen
-      amount: 15
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PillIbuprofen
+          amount: 15
 
 - type: entity
   parent: PrefilledSyringe

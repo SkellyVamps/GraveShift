@@ -210,8 +210,10 @@
   parent: SuitStorageBase
   suffix: Leader Responsory Modsuit
   components:
-    - type: StorageFill
-      contents:
-        - id: OxygenTankFilled
-        - id: ClothingModsuitResponsoryLeader
-        - id: ClothingMaskBreath
+    - type: EntityTableContainerFill
+      containers:
+        entity_storage: !type:AllSelector
+          children:
+          - id: OxygenTankFilled
+          - id: ClothingModsuitResponsoryLeader
+          - id: ClothingMaskBreath

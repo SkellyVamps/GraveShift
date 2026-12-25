@@ -61,12 +61,26 @@ public sealed partial class SpawnTableOnUseSystem : EntitySystem
         }
 
         HandsComponent? hands = null;
+        EntityUid? last = null; // GraveShift
         foreach (var id in spawns)
         {
             var spawned = SpawnNextToOrDrop(id, args.User); // Entity may be in nullspace, so base it off the user.
             _adminLogger.Add(LogType.EntitySpawn, LogImpact.Low, $"{ToPrettyString(args.User):user} used {ToPrettyString(ent):spawner} which spawned {ToPrettyString(spawned)}");
+
+            // GraveShift - start
+            if (ent.Comp.PickupLastOnly)
+            {
+                last = spawned;
+                continue;
+            }
+            // GraveShift - end
+
             _hands.TryPickupAnyHand(args.User, spawned, handsComp: hands); // Micro opt for large loops to prevent unnecessary lookups for large spawn counts. Though large spawn counts present more issues with the actual spawning and moving, rather than this...
         }
+
+        // GraveShift
+        if (last != null)
+            _hands.TryPickupAnyHand(args.User, last.Value, handsComp: hands);
 
         args.Handled = true;
     }

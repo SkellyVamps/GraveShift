@@ -37,7 +37,12 @@ public sealed partial class SolutionRandomFillSystem : EntitySystem
             return;
         }
 
-        _solutionsSystem.EnsureSolution(entity.Owner, entity.Comp.Solution, out var target);
+        // GraveShift - the prototype lists the solution to fill, it is no longer made up here by name
+        _solutionsSystem.EnsureListedSolutions(entity.Owner);
+        if (!_solutionsSystem.TryGetSolution(entity.Owner, entity.Comp.Solution, out var solution, errorOnMissing: true))
+            return;
+
+        var target = solution.Value;
         if (target.Comp.Solution.AvailableVolume < quantity)
             Log.Error($"A random solution fill {entity.Comp.WeightedRandomId} tried to put {pick.quantity} of {pick.reagent} into {ToPrettyString(target)} but there was not enough space!");
 

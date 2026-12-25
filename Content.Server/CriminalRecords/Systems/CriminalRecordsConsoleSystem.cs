@@ -39,13 +39,14 @@ public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecords
 
     public override void Initialize()
     {
+        base.Initialize(); // GraveShift
+
         SubscribeLocalEvent<CriminalRecordsConsoleComponent, RecordModifiedEvent>(UpdateUserInterface);
         SubscribeLocalEvent<CriminalRecordsConsoleComponent, GeneralRecordCreatedEvent>(UpdateUserInterface);
 
         Subs.BuiEvents<CriminalRecordsConsoleComponent>(CriminalRecordsConsoleKey.Key, subs =>
         {
             subs.Event<BoundUIOpenedEvent>(UpdateUserInterface);
-            subs.Event<SelectStationRecord>(OnKeySelected);
             subs.Event<SetStationRecordFilter>(OnFiltersChanged);
             subs.Event<CriminalRecordChangeStatus>(OnChangeStatus);
             subs.Event<CriminalRecordAddHistory>(OnAddHistory);
@@ -63,13 +64,6 @@ public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecords
     private void UpdateUserInterface<T>(Entity<CriminalRecordsConsoleComponent> ent, ref T args)
     {
         // TODO: this is probably wasteful, maybe better to send a message to modify the exact state?
-        UpdateUserInterface(ent);
-    }
-
-    private void OnKeySelected(Entity<CriminalRecordsConsoleComponent> ent, ref SelectStationRecord msg)
-    {
-        // no concern of sus client since record retrieval will fail if invalid id is given
-        ent.Comp.ActiveKey = msg.SelectedKey;
         UpdateUserInterface(ent);
     }
 
@@ -232,7 +226,7 @@ public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecords
         UpdateUserInterface(ent);
     }
 
-    private void UpdateUserInterface(Entity<CriminalRecordsConsoleComponent> ent)
+    protected override void UpdateUserInterface(Entity<CriminalRecordsConsoleComponent> ent) // GraveShift - override
     {
         var (uid, console) = ent;
         var owningStation = _station.GetOwningStation(uid);

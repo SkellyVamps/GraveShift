@@ -41,6 +41,11 @@ public sealed partial class FootprintSystem : EntitySystem
 
     public const string FootprintSolution = "print";
 
+    /// <summary>
+    /// GraveShift: what is created for both of the names above.
+    /// </summary>
+    public static readonly EntProtoId<SolutionComponent> PrintSolutionPrototype = "SolutionPrint";
+
     public const string PuddleSolution = "puddle";
 
     private float _minimumPuddleSize;
@@ -127,7 +132,7 @@ public sealed partial class FootprintSystem : EntitySystem
         if (!_solution.TryGetSolution(puddle.Value.Owner, PuddleSolution, out var puddleSolution, out _))
             return false;
 
-        if (!_solution.EnsureSolutionEntity(entity.Owner, FootprintOwnerSolution, out _, out var solution, FixedPoint2.Max(entity.Comp.MaxFootVolume, entity.Comp.MaxBodyVolume)))
+        if (!_solution.EnsureSolutionEntity(entity.Owner, PrintSolutionPrototype, out _, out var solution, FixedPoint2.Max(entity.Comp.MaxFootVolume, entity.Comp.MaxBodyVolume)))
             return false;
 
         var puddleSolSol = puddleSolution.Value.Comp.Solution;
@@ -184,7 +189,7 @@ public sealed partial class FootprintSystem : EntitySystem
             footprint = (footprintEntity, Comp<FootprintComponent>(footprintEntity));
         }
 
-        if (!_solution.EnsureSolutionEntity(footprint.Value.Owner, FootprintSolution, out _, out var footprintSolution, MaxFootprintVolumeOnTile))
+        if (!_solution.EnsureSolutionEntity(footprint.Value.Owner, PrintSolutionPrototype, out _, out var footprintSolution, MaxFootprintVolumeOnTile))
             return;
 
         var color = solution.Value.Comp.Solution.GetColor(_prototype).WithAlpha((float)volume / (float)(standing ? entity.Comp.MaxFootprintVolume : entity.Comp.MaxBodyprintVolume) / 2f);

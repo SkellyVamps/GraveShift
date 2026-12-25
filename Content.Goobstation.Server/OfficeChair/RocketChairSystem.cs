@@ -26,6 +26,9 @@ public sealed partial class RocketChairSystem : SharedRocketChairSystem
     [Dependency] private VaporSystem _vapor = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
+    // GraveShift - the solution that holds the fuel, called what RocketChairComponent.FuelSolution says
+    private static readonly EntProtoId<SolutionComponent> FuelSolutionPrototype = "SolutionRocketFuel";
+
     public override void Initialize()
     {
         base.Initialize();
@@ -80,7 +83,7 @@ public sealed partial class RocketChairSystem : SharedRocketChairSystem
         var (uid, comp) = ent;
 
         _solutions.EnsureSolutionEntity(uid,
-            comp.FuelSolution, out _, out var solEnt, FixedPoint2.New(comp.FuelCapacity));
+            FuelSolutionPrototype, out _, out var solEnt, FixedPoint2.New(comp.FuelCapacity));
 
         if (solEnt != null && solEnt.Value.Comp.Solution.Volume == 0 && comp.StartFuel > 0)
             _solutions.TryAddReagent(solEnt.Value, comp.FuelReagent, FixedPoint2.New(comp.StartFuel));

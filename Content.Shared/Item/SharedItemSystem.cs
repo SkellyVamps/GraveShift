@@ -296,9 +296,24 @@ public abstract partial class SharedItemSystem : EntitySystem
         return adjustedShapes;
     }
 
+    /// <summary>
+    /// GraveShift - adjusts a shape for rotation and offset, without needing an item.
+    /// </summary>
+    public IReadOnlyList<Box2i> GetAdjustedItemShape(IReadOnlyList<Box2i> shapes, Angle rotation, Vector2i position)
+    {
+        var adjustedShapes = new List<Box2i>();
+        GetAdjustedItemShape(adjustedShapes, shapes, rotation, position);
+        return adjustedShapes;
+    }
+
     public void GetAdjustedItemShape(List<Box2i> adjustedShapes, Entity<ItemComponent?> entity, Angle rotation, Vector2i position)
     {
-        var shapes = GetItemShape(entity);
+        // GraveShift - split, so that a bare shape can use the same code
+        GetAdjustedItemShape(adjustedShapes, GetItemShape(entity), rotation, position);
+    }
+
+    public void GetAdjustedItemShape(List<Box2i> adjustedShapes, IReadOnlyList<Box2i> shapes, Angle rotation, Vector2i position)
+    {
         var boundingShape = shapes.GetBoundingBox();
         var boundingCenter = ((Box2) boundingShape).Center;
         var matty = Matrix3Helpers.CreateTransform(boundingCenter, rotation);

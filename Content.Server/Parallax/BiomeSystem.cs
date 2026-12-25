@@ -642,6 +642,11 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
         spawnSet = new Dictionary<Vector2i, string?>();
         existingEnts = new HashSet<EntityUid>();
 
+        // GraveShift - a chunk without a fitting tile is no fault, and one that runs out of tiles is reported once with the
+        // total instead of once for every group that is left.
+        var hadTiles = remainingTiles.Count > 0;
+        var missing = 0;
+
         // Iterate the group counts and pathfind out each group.
         for (var i = 0; i < count; i++)
         {
@@ -690,10 +695,13 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
                 }
             }
 
-            if (groupSize > 0)
-            {
-                Log.Warning($"Found remaining group size for ore veins!");
-            }
+            missing += groupSize; // GraveShift
+        }
+
+        // GraveShift
+        if (hadTiles && missing > 0)
+        {
+            Log.Warning($"Found remaining group size for ore veins! {missing} of marker layer {layerProto.ID} had no room.");
         }
 
         _tilePool.Return(remainingTiles);

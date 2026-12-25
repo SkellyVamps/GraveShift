@@ -28,6 +28,6 @@ public sealed partial class DeviceNetworkJammerComponent : Component
     /// <summary>
     /// Device networks frequencies that wont be jammed.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField] // GraveShift - the system marks it as changed, which needs it to be networked
     public HashSet<DeviceFrequency> FrequenciesExcluded = [];
 }

@@ -78,10 +78,12 @@
   - type: Tag
     tags:
       - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
       - id: FoodPacketLunacakeTrash
       - id: FoodSnackLunacake
+    pickupLastOnly: true # GraveShift - the wrapper falls to the floor, the snack goes in the hand.
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -114,10 +116,12 @@
   - type: Tag
     tags:
       - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
       - id: FoodPacketMochicakeTrash
       - id: FoodSnackMochicake
+    pickupLastOnly: true # GraveShift - the wrapper falls to the floor, the snack goes in the hand.
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -150,10 +154,12 @@
   - type: Tag
     tags:
       - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
       - id: FoodPacketMooncakeTrash
       - id: FoodSnackMooncake
+    pickupLastOnly: true # GraveShift - the wrapper falls to the floor, the snack goes in the hand.
     sound:
       path: /Audio/Effects/unwrap.ogg
 

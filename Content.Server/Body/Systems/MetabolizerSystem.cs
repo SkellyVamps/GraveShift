@@ -4,6 +4,7 @@ using System.Linq;
 using Content.Server.Body.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Bed.Sleep; // Shitmed Change
+using Content.Shared.Body.Components; // GraveShift
 using Content.Shared.Body.Events;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Prototypes;
@@ -65,14 +66,10 @@ public sealed class MetabolizerSystem : SharedMetabolizerSystem
 
     private void EnsureMetabolizerSolution(Entity<MetabolizerComponent> entity)
     {
-        if (!entity.Comp.SolutionOnBody)
-        {
-            _solutionContainerSystem.EnsureSolution(entity.Owner, entity.Comp.SolutionName, out _);
-        }
-        else if (_organQuery.CompOrNull(entity)?.Body is { } body)
-        {
-            _solutionContainerSystem.EnsureSolution(body, entity.Comp.SolutionName, out _);
-        }
+        // GraveShift - a metabolizer with the solution on itself is a lung or has its own bloodstream, which create it.
+        // On a body it is always the bloodstream, and an organ can be map initialized before its body.
+        if (entity.Comp.SolutionOnBody && _organQuery.CompOrNull(entity)?.Body is { } body)
+            _solutionContainerSystem.EnsureSolution(body, BloodstreamComponent.BloodSolutionPrototype, out _);
     }
 
     private void OnApplyMetabolicMultiplier(Entity<MetabolizerComponent> ent, ref ApplyMetabolicMultiplierEvent args)

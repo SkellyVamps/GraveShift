@@ -2037,3 +2037,48 @@ Owner's decisions:
 
 Told to the owner and open to change: dead people stay listed, custom titles show as typed, agent cards are listed like
 crew, ringing stops after 30 seconds, and speech on the radio key stays out of the call.
+
+## Obsolete solutions, construction and criminal records code (2026-12-25)
+
+Not decided by the owner yet. Official has no replacement for any of the three, so these are our own.
+
+| Call | Chosen |
+|---|---|
+| Solutions created by name | Created from solution prototypes (`_GraveShift/Entities/Objects/solutions.yml`). Things that can be eaten or are filled at random list their solution themselves |
+| Old `SolutionContainerManager` data | Still read, and official's obsolete mark stays, so one compiler warning about it is left. 138 prototypes and some station maps use the old format. Removing the warning means moving those prototypes to the new format. For 25 things (mice, the syndicate cigarette, and the organs of cake cats, bread dogs and banana people) the old data currently hides a newer list, so moving them needs an answer to which of the two is right |
+| Crafting and starting a structure | An ordinary do-after with an event in place of the awaited one. Skills still do not change its length, as before |
+| Admin ghosts and others whose actions take no time | Crafting now finishes at once. Before, it never finished |
+| Criminal records console | The selected person is shown at once instead of after the server's answer. The selection is still shared by everyone at the console |
+
+## Old container fills moved to entity tables (2026-12-25)
+
+Not decided by the owner yet. 144 containers and 54 use-in-hand items now use official's `EntityTableContainerFill` and
+`SpawnTableOnUse`, with the same items, amounts and chances as before.
+
+| Call | Chosen |
+|---|---|
+| Unwrapping a lollypop, lunacake, mochicake or mooncake | Only the snack goes in the hand, as before (`pickupLastOnly`, our small addition to official's component) |
+| Order of the items in bags, boxes and belts | Written largest first, the order the old code put them in |
+| `StorageFill` in the Barratry and wizard den map files | Still read, by a small component of ours, until those maps are saved without it |
+
+## Other results of clearing the compiler warnings (2026-12-25)
+
+Not decided by the owner yet.
+
+| Call | Chosen |
+|---|---|
+| Abductor console, abductor camera console and the wraith's Defile reagent list | The windows were never marked as open, so the close calls in them did nothing. Now the window closes after teleporting, completing an experiment, or picking a beacon or reagent, and an open abductor window follows changes such as a new target |
+| Codeword papers on maps that load before the round, such as the registry at Central Command | Still say "no known codewords" (or list fake words) for the whole round. Only the log warning is gone. Showing the round's real codewords there would let Central Command recognise traitors, so that is the owner's choice |
+
+## Errors and warnings in the server log (2026-12-25)
+
+Collected from four rounds on Box, Cog, Origin and Delta with one server and one client, and checked again on Delta.
+
+- Fixed: ore veins without room (71,570 lines; now one line per piece or chunk, the ore itself is unchanged), old decal parts
+  removed while starting, codewords asked for too early, the jammer's excluded frequencies not reaching clients.
+- 112 missing texts added. 40 are texts official removed while kept Goob code still asks for them; 72 never existed and
+  have our own short wording (`added.ftl`): voice names, emotes, antagonist roles, Central Command jobs, windows, popups.
+- Map faults are listed in `Docs/map-faults.md` for the owner; no map file was changed.
+- Not fixed: the rat king event has no cost for the Dynamic mode (see `Docs/pending-decisions.md`), and one warning about the pet
+  Paperwork when a map is deleted, seen once.
+- Two warnings are left in our own projects, both waiting for the owner: the old solution format and `CosmicGlyphSystem`.

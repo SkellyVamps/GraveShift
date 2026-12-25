@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.UIKit._GraveShift.RichText; // GraveShift
 using Content.Shared.MapText;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -19,6 +20,7 @@ public sealed partial class MapTextSystem : SharedMapTextSystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IResourceCache _resourceCache = default!;
     [Dependency] private IOverlayManager _overlayManager = default!;
+    [Dependency] private MarkupTagManager _tagManager = default!; // GraveShift
 
     private MapTextOverlay _overlay = default!;
 
@@ -65,17 +67,16 @@ public sealed partial class MapTextSystem : SharedMapTextSystem
             ? Loc.GetString(component.LocText)
             : component.Text;
 
-        if (!ProtoMan.TryIndex<FontPrototype>(component.FontId, out var fontPrototype))
+        if (!ProtoMan.HasIndex<FontPrototype>(component.FontId))
         {
             component.CachedText = Loc.GetString("map-text-font-error");
             component.Color = Color.Red;
 
-            if (ProtoMan.TryIndex<FontPrototype>(SharedMapTextComponent.DefaultFont, out var @default))
-                component.CachedFont = new VectorFont(_resourceCache.GetResource<FontResource>(@default.Path), 14);
+            if (ProtoMan.HasIndex<FontPrototype>(SharedMapTextComponent.DefaultFont))
+                component.CachedFont = _tagManager.GetFont(SharedMapTextComponent.DefaultFont, 14); // GraveShift
             return;
         }
 
-        var fontResource = _resourceCache.GetResource<FontResource>(fontPrototype.Path);
-        component.CachedFont = new VectorFont(fontResource, component.FontSize);
+        component.CachedFont = _tagManager.GetFont(component.FontId, component.FontSize); // GraveShift
     }
 }

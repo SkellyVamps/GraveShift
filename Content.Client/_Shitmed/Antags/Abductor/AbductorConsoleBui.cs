@@ -29,7 +29,12 @@ public sealed class AbductorConsoleBui : BoundUserInterface
     {
 
     }
-    protected override void Open() => UpdateState(State);
+    protected override void Open()
+    {
+        base.Open(); // GraveShift - without this the server is never told that the window was closed
+        UpdateState(State);
+    }
+
     protected override void UpdateState(BoundUserInterfaceState? state)
     {
         if (state is AbductorConsoleBuiState s)
@@ -40,7 +45,9 @@ public sealed class AbductorConsoleBui : BoundUserInterface
     {
         TryInitWindow();
 
-        View(ViewType.Teleport);
+        // GraveShift - an open window now also gets later states; those must not switch the tab.
+        if (!_window!.IsOpen)
+            View(ViewType.Teleport);
 
         RefreshUI();
 
@@ -60,6 +67,19 @@ public sealed class AbductorConsoleBui : BoundUserInterface
         _window.ExperimentTabButton.OnPressed += _ => View(ViewType.Experiment);
 
         _window.ArmorControlTabButton.OnPressed += _ => View(ViewType.ArmorControl);
+
+        // GraveShift - these two were added again with every state, which would send their message several times.
+        _window.TeleportButton.OnPressed += _ =>
+        {
+            SendMessage(new AbductorAttractBuiMsg());
+            Close();
+        };
+
+        _window.CompleteExperimentButton.OnPressed += _ =>
+        {
+            SendMessage(new AbductorCompleteExperimentBuiMsg());
+            Close();
+        };
 
         _window.CombatModeButton.OnPressed += _ =>
         {
@@ -120,11 +140,6 @@ public sealed class AbductorConsoleBui : BoundUserInterface
         var msg = new FormattedMessage();
         msg.AddMarkupOrThrow(state.Target == null ? Loc.GetString("abductor-ui-target-none") : Loc.GetString("abductor-ui-target-found", ("target", state.TargetName ?? "")));
         _window.TeleportButton.Disabled = state.Target == null || !state.AlienPadFound;
-        _window.TeleportButton.OnPressed += _ =>
-        {
-            SendMessage(new AbductorAttractBuiMsg());
-            Close();
-        };
         _window.TargetLabel.SetMessage(msg, new Type[1] { typeof(ColorTag) });
 
         // experiment tab
@@ -138,11 +153,6 @@ public sealed class AbductorConsoleBui : BoundUserInterface
         _window.VictimLabel.SetMessage(victimMsg);
 
         _window.CompleteExperimentButton.Disabled = state.VictimName == null;
-        _window.CompleteExperimentButton.OnPressed += _ =>
-        {
-            SendMessage(new AbductorCompleteExperimentBuiMsg());
-            Close();
-        };
 
         // armor tab
         _armorLocked = state.ArmorLocked;

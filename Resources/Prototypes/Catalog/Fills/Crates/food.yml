@@ -22,13 +22,15 @@
   name: disaster pizza delivery
   description: In the ultimate event that all else has failed, Find comfort in that more pizza solves everything. Includes 4 pizzas.
   components:
-  - type: StorageFill
-    contents:
-    - id: FoodBoxPizzaFilled
-      amount: 3 # GraveShift - was 15; cut to 4 pizzas so the crate is worth less than it costs (official doubled pizza nutriment and adds a knife per box)
-    - id: FoodBoxPizzaCotton
-    - id: LidSalami
-      prob: 0.04
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: FoodBoxPizzaFilled
+          amount: 3 # GraveShift - was 15; cut to 4 pizzas so the crate is worth less than it costs (official doubled pizza nutriment and adds a knife per box)
+        - id: FoodBoxPizzaCotton
+        - id: LidSalami
+          prob: 0.04
 
 - type: entity
   parent: CratePlastic
@@ -75,22 +77,24 @@
   components:
   - type: EntityStorage
     capacity: 32 # Slightly over-sized CratePlastic to accomodate over 30 drink cans at once.
-  - type: StorageFill
-    contents:
-      - id: DrinkColaCan
-        amount: 8
-      - id: DrinkGrapeCan
-        amount: 4
-      - id: DrinkRootBeerCan
-        amount: 4
-      - id: DrinkIcedTeaCan
-        amount: 4
-      - id: DrinkLemonLimeCan
-        amount: 4
-      - id: DrinkLemonLimeCranberryCan
-        amount: 4
-      - id: DrinkFourteenLokoCan
-        amount: 4
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: DrinkColaCan
+          amount: 8
+        - id: DrinkGrapeCan
+          amount: 4
+        - id: DrinkRootBeerCan
+          amount: 4
+        - id: DrinkIcedTeaCan
+          amount: 4
+        - id: DrinkLemonLimeCan
+          amount: 4
+        - id: DrinkLemonLimeCranberryCan
+          amount: 4
+        - id: DrinkFourteenLokoCan
+          amount: 4
 
 - type: entity
   parent: CrateFreezer

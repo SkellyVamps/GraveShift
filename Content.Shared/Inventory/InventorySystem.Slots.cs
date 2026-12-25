@@ -225,6 +225,20 @@ public partial class InventorySystem : EntitySystem
         Dirty(ent);
     }
 
+    // GraveShift - the view variables window only knows the component, so look up which entity has it.
+    internal void SetTemplateIdFromViewVariables(InventoryComponent component, ProtoId<InventoryTemplatePrototype> newTemplate)
+    {
+        var query = AllEntityQuery<InventoryComponent>();
+        while (query.MoveNext(out var uid, out var other))
+        {
+            if (!ReferenceEquals(component, other))
+                continue;
+
+            SetTemplateId((uid, component), newTemplate);
+            return;
+        }
+    }
+
     /// <summary>
     /// Enumerator for iterating over an inventory's slot containers. Also has methods that skip empty containers.
     /// It should be safe to add or remove items while enumerating.
