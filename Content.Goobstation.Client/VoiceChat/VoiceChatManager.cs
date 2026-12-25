@@ -22,6 +22,8 @@ public sealed partial class VoiceChatManager
 
     private ISawmill _sawmill = default!;
     private bool _receiveDisabled;
+    private bool _primaryOff; // GraveShift - as last sent to the server
+    private bool _secondaryOff; // GraveShift
 
     public event Action<MsgVoiceFrame>? FrameReceived;
     public event Action<MsgVoiceSpeakerInfo>? SpeakerInfoReceived;
@@ -71,6 +73,8 @@ public sealed partial class VoiceChatManager
         _cfg.OnValueChanged(GoobCVars.VoiceChatHearSelf, OnHearSelfChanged);
         _cfg.OnValueChanged(GoobCVars.VoiceChatVolume, OnVolumeChanged);
         _cfg.OnValueChanged(GoobCVars.VoiceChatRadioMuted, OnRadioMutedChanged);
+        _cfg.OnValueChanged(GoobCVars.VoiceChatPrimaryEar, OnEarChanged); // GraveShift
+        _cfg.OnValueChanged(GoobCVars.VoiceChatSecondaryEar, OnEarChanged); // GraveShift
     }
 
     public void Shutdown()
@@ -79,6 +83,8 @@ public sealed partial class VoiceChatManager
         _cfg.UnsubValueChanged(GoobCVars.VoiceChatHearSelf, OnHearSelfChanged);
         _cfg.UnsubValueChanged(GoobCVars.VoiceChatVolume, OnVolumeChanged);
         _cfg.UnsubValueChanged(GoobCVars.VoiceChatRadioMuted, OnRadioMutedChanged);
+        _cfg.UnsubValueChanged(GoobCVars.VoiceChatPrimaryEar, OnEarChanged); // GraveShift
+        _cfg.UnsubValueChanged(GoobCVars.VoiceChatSecondaryEar, OnEarChanged); // GraveShift
     }
 
     public static HashSet<string> ParseMutedChannels(string value)
@@ -101,10 +107,10 @@ public sealed partial class VoiceChatManager
         SendSettings();
     }
 
-    public void SendPushToTalk(bool pressed, bool radio)
+    public void SendPushToTalk(bool pressed, bool radio, bool secondary = false) // GraveShift - secondary channel
     {
         if (_net.IsConnected)
-            _net.ClientSendMessage(new MsgVoicePushToTalk { Pressed = pressed, Radio = radio });
+            _net.ClientSendMessage(new MsgVoicePushToTalk { Pressed = pressed, Radio = radio, Secondary = secondary }); // GraveShift
     }
 
     public void SetMicMuted(bool muted)
@@ -229,16 +235,33 @@ public sealed partial class VoiceChatManager
             SendSettings();
     }
 
+    // GraveShift start: the server only has to know whether a slot is off, not which ear it is in
+    private void OnEarChanged(int ear)
+    {
+        if (IsOff(GoobCVars.VoiceChatPrimaryEar) != _primaryOff || IsOff(GoobCVars.VoiceChatSecondaryEar) != _secondaryOff)
+            SendSettings();
+    }
+
+    private bool IsOff(CVarDef<int> ear)
+    {
+        return VoiceChannels.ToEar(_cfg.GetCVar(ear)) == VoiceEar.Off;
+    }
+    // GraveShift end
+
     private void SendSettings()
     {
         if (!_net.IsConnected)
             return;
 
         _receiveDisabled = _cfg.GetCVar(GoobCVars.VoiceChatVolume) <= 0f;
+        _primaryOff = IsOff(GoobCVars.VoiceChatPrimaryEar); // GraveShift
+        _secondaryOff = IsOff(GoobCVars.VoiceChatSecondaryEar); // GraveShift
         _net.ClientSendMessage(new MsgVoiceSettings
         {
             HearSelf = _cfg.GetCVar(GoobCVars.VoiceChatHearSelf),
             Receive = !_receiveDisabled && !Deafened,
+            PrimaryOff = _primaryOff, // GraveShift
+            SecondaryOff = _secondaryOff, // GraveShift
             MutedChannels = new List<string>(ParseMutedChannels(_cfg.GetCVar(GoobCVars.VoiceChatRadioMuted))),
             MutedSpeakers = new List<ushort>(_mutedSpeakers),
         });

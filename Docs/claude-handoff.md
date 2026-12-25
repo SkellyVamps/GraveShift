@@ -75,6 +75,9 @@ Crew Ledger, and a CentCom Auditor audits departments. The migrations `GraveShif
 The standing points work is committed and pushed (full checks green; both new migrations applied on an empty
 Postgres 17 database). It has not been tried in a running game.
 
+**2026-12-25:** voice step 2 (the Headset channels panel) is built and waits for the owner's play-test; see the end of
+`Docs/Designs/voice-and-exam-notes.md`. Questions held for the owner: `Docs/pending-decisions.md`.
+
 ## Next, in the order the owner chose
 
 **Later answer, recorded in `Docs/Designs/voice-and-exam-notes.md`:** voice comes next (talking modes, radio,

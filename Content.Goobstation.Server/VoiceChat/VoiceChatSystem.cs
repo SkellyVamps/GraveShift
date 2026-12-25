@@ -1,3 +1,4 @@
+using System.Linq; // GraveShift
 using System.Numerics;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Server._GraveShift.NanoChat; // GraveShift
@@ -101,6 +102,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private readonly List<Relay> _relays = new();
     private readonly HashSet<ICommonSession> _broadcastRecipients = new();
     private readonly List<EntityUid> _radioReceivers = new();
+    private readonly List<VoiceTransmissionSource> _transmissions = new(); // GraveShift
     private readonly Dictionary<string, VoiceRadioMixer> _mixers = new();
     private readonly List<string> _idleMixers = new();
     private readonly HashSet<ushort> _speakerIds = new();
@@ -110,6 +112,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private bool _lobbyCollected;
 
     private EntityQuery<GhostComponent> _ghostQuery;
+    private EntityQuery<VoiceTuningComponent> _tuningQuery; // GraveShift
     private EntityQuery<EyeComponent> _eyeQuery;
     private EntityQuery<SpeechComponent> _speechQuery;
     private EntityQuery<StationAiHeldComponent> _aiHeldQuery;
@@ -132,6 +135,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         base.Initialize();
 
         _ghostQuery = GetEntityQuery<GhostComponent>();
+        _tuningQuery = GetEntityQuery<VoiceTuningComponent>(); // GraveShift
         _eyeQuery = GetEntityQuery<EyeComponent>();
         _speechQuery = GetEntityQuery<SpeechComponent>();
         _aiHeldQuery = GetEntityQuery<StationAiHeldComponent>();
@@ -148,6 +152,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         Subs.CVar(_cfg, GoobCVars.VoiceChatBitrate, value => _format = VoiceFormats.FromBitrate(value), true);
 
         _voice.PushToTalkReceived += OnPushToTalk;
+        _voice.SecondaryPushToTalkReceived += OnSecondaryPushToTalk; // GraveShift
         _voice.MicMuteReceived += OnMicMute;
         _voice.TalkModeReceived += SetTalkMode; // GraveShift
         InitializeGod();
@@ -158,6 +163,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         base.Shutdown();
 
         _voice.PushToTalkReceived -= OnPushToTalk;
+        _voice.SecondaryPushToTalkReceived -= OnSecondaryPushToTalk; // GraveShift
         _voice.MicMuteReceived -= OnMicMute;
         _voice.TalkModeReceived -= SetTalkMode; // GraveShift
         ShutdownGod();
@@ -167,6 +173,20 @@ public sealed partial class VoiceChatSystem : EntitySystem
     {
         if (_player.TryGetSessionById(user, out var session))
             SetPushToTalk(session, pressed, radio);
+    }
+
+    // GraveShift - the key of the secondary channel
+    private void OnSecondaryPushToTalk(NetUserId user, bool pressed)
+    {
+        if (!_player.TryGetSessionById(user, out _))
+            return;
+
+        var speaker = GetSpeaker(user);
+        if (speaker.PushToTalkSecondary == pressed)
+            return;
+
+        speaker.PushToTalkSecondary = pressed;
+        SendState(user, false);
     }
 
     private void OnMicMute(NetUserId user, bool muted)
@@ -330,7 +350,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
             selfFlags |= VoiceSelfFlags.Whisper;
 
         SendSelf(session, speaker, levels, selfFlags);
-        _voiceLog.Record(session, frame, ToLogFlags(selfFlags), Name(uid), NanoChatCallLog.Join(route.RadioChannel ?? string.Empty, route.CallPartner)); // GraveShift
+        _voiceLog.Record(session, frame, ToLogFlags(selfFlags), Name(uid), GetLogChannel(route)); // GraveShift
 
         foreach (var transmission in route.Radio)
         {
@@ -446,10 +466,10 @@ public sealed partial class VoiceChatSystem : EntitySystem
         if (_lobbyChannels.Count == 0 || speaker.Outgoing(frame.Payload, _format) is not { } payload)
             return;
 
-        UpdateSpeakerInfo(speaker, session.Name, string.Empty);
+        UpdateSpeakerInfo(speaker, session.Name, string.Empty, session.Channel); // GraveShift
         foreach (var channel in _lobbyChannels)
         {
-            SendSpeakerInfoTo(speaker, channel);
+            SendSpeakerInfoTo(speaker, channel, session.Channel); // GraveShift
         }
 
         _net.ServerSendToMany(new MsgVoiceFrame
@@ -486,20 +506,27 @@ public sealed partial class VoiceChatSystem : EntitySystem
         }
     }
 
-    private void UpdateSpeakerInfo(Speaker speaker, string name, string channel)
+    // GraveShift - only the speaker is told the channel. Anyone else may just stand next to them, and it could be the
+    // Syndicate's. Radio listeners get it from the mixer. So a new channel is news to the speaker alone.
+    private void UpdateSpeakerInfo(Speaker speaker, string name, string channel, INetChannel self)
     {
-        if (name == speaker.InfoName && channel == speaker.InfoChannel)
-            return;
+        if (name != speaker.InfoName)
+        {
+            speaker.InfoName = name;
+            speaker.InfoSent.Clear();
+        }
 
-        speaker.InfoName = name;
-        speaker.InfoChannel = channel;
-        speaker.InfoSent.Clear();
+        if (channel != speaker.InfoChannel)
+        {
+            speaker.InfoChannel = channel;
+            speaker.InfoSent.Remove(self);
+        }
     }
 
-    private void SendSpeakerInfoTo(Speaker speaker, INetChannel recipient)
+    private void SendSpeakerInfoTo(Speaker speaker, INetChannel recipient, INetChannel self) // GraveShift
     {
         if (speaker.InfoSent.Add(recipient))
-            _net.ServerSendMessage(CreateSpeakerInfo(speaker), recipient);
+            _net.ServerSendMessage(CreateSpeakerInfo(speaker, recipient == self), recipient);
     }
 
     private static VoiceLogFlags ToLogFlags(VoiceSelfFlags flags)
@@ -530,13 +557,13 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
     private void SendSpeakerInfo(Speaker speaker, EntityUid uid, Route route, INetChannel self)
     {
-        UpdateSpeakerInfo(speaker, GetSpeakerName(uid), route.RadioChannel ?? string.Empty);
+        UpdateSpeakerInfo(speaker, GetSpeakerName(uid), route.RadioChannel ?? string.Empty, self); // GraveShift
 
         foreach (var group in route.Groups)
         {
             foreach (var recipient in group.Channels)
             {
-                SendSpeakerInfoTo(speaker, recipient);
+                SendSpeakerInfoTo(speaker, recipient, self); // GraveShift
             }
         }
 
@@ -544,20 +571,20 @@ public sealed partial class VoiceChatSystem : EntitySystem
         {
             foreach (var recipient in transmission.Targets.Keys)
             {
-                SendSpeakerInfoTo(speaker, recipient);
+                SendSpeakerInfoTo(speaker, recipient, self); // GraveShift
             }
         }
 
-        SendSpeakerInfoTo(speaker, self);
+        SendSpeakerInfoTo(speaker, self, self); // GraveShift
     }
 
-    private static MsgVoiceSpeakerInfo CreateSpeakerInfo(Speaker speaker)
+    private static MsgVoiceSpeakerInfo CreateSpeakerInfo(Speaker speaker, bool withChannel) // GraveShift
     {
         return new MsgVoiceSpeakerInfo
         {
             Speaker = speaker.Id,
             Name = speaker.InfoName,
-            Channel = speaker.InfoChannel,
+            Channel = withChannel ? speaker.InfoChannel : string.Empty, // GraveShift
         };
     }
 
@@ -625,6 +652,25 @@ public sealed partial class VoiceChatSystem : EntitySystem
         return audience;
     }
 
+    /// <summary>
+    /// GraveShift - for tests: the channels and the call that the voice log would note with the next frame.
+    /// </summary>
+    public string GetLogChannel(ICommonSession speakerSession)
+    {
+        if (speakerSession.AttachedEntity is not { } uid)
+            return string.Empty;
+
+        _sessions = null;
+        _acoustics.ResetPositions();
+        return GetLogChannel(BuildRoute(speakerSession, uid, GetSpeaker(speakerSession.UserId), _range));
+    }
+
+    // GraveShift - every channel the voice goes out on, whoever's radio sends it
+    private static string GetLogChannel(Route route)
+    {
+        return NanoChatCallLog.Join(VoiceChannels.Join(route.Radio.Select(transmission => transmission.Channel)), route.CallPartner);
+    }
+
     private Route BuildRoute(ICommonSession speakerSession, EntityUid speakerUid, Speaker speaker, float directRange)
     {
         var route = new Route();
@@ -659,10 +705,10 @@ public sealed partial class VoiceChatSystem : EntitySystem
             CollectRadio(speakerUid, route, speaker);
         }
 
-        // GraveShift - the other person in a NanoChat call. What is said with the radio key held is for the radio only,
+        // GraveShift - the other person in a NanoChat call. What is said with a radio key held is for the radio only,
         // like a typed radio message. A channel that is always on does not silence the call.
         EntityUid? callPartner = null;
-        if (!ghostSpeaker && !speaker.PushToTalkRadio && _calls.TryGetPartner(speakerUid, out var partner))
+        if (!ghostSpeaker && !speaker.RadioKeyHeld && _calls.TryGetPartner(speakerUid, out var partner))
         {
             callPartner = partner;
             route.CallPartner = Name(partner);
@@ -740,18 +786,20 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
     private bool AssignRadio(ICommonSession session, Ear ear, Route route) // GraveShift
     {
+        var ghost = _ghostQuery.HasComp(ear.Listener);
         foreach (var transmission in route.Radio)
         {
-            if (_voice.IsRadioChannelMuted(session.UserId, transmission.Channel))
-                continue;
-
-            if (transmission.Recipients.Contains(session))
+            // Ghosts hear every channel but those they mute. The living hear what is in their two slots, and for them
+            // the mute list is about loudspeakers.
+            var muted = _voice.IsRadioChannelMuted(session.UserId, transmission.Radio);
+            if (transmission.Recipients.Contains(session) &&
+                (ghost ? !muted : IsTuned(session.UserId, ear.Listener, transmission.Channel)))
             {
                 transmission.Targets[session.Channel] = new VoiceMixTarget(NetEntity.Invalid, VoiceRoute.Radio, true, 0f);
                 return true; // GraveShift
             }
 
-            if (TryHearRelay(transmission.Relays, ear, out var relay, out var global, out var acoustic)) // GraveShift
+            if (!muted && TryHearRelay(transmission.Relays, ear, out var relay, out var global, out var acoustic)) // GraveShift
             {
                 transmission.Targets[session.Channel] = new VoiceMixTarget(GetNetEntity(relay.Emitter), VoiceRoute.RadioSpeaker, global, relay.Range, acoustic);
                 return true; // GraveShift
@@ -759,6 +807,15 @@ public sealed partial class VoiceChatSystem : EntitySystem
         }
 
         return false; // GraveShift
+    }
+
+    // GraveShift - whether a living player hears this channel over their own radio
+    private bool IsTuned(NetUserId user, EntityUid listener, string channel)
+    {
+        return _tuningQuery.TryComp(listener, out var tuning) &&
+               tuning.CanPick(channel) &&
+               tuning.GetSlot(channel, !_voice.HearsSlot(user, VoiceRadioSlot.Primary)) is { } slot &&
+               _voice.HearsSlot(user, slot);
     }
 
     private EntityUid? GetDirectEmitter(EntityUid speaker)
@@ -884,12 +941,30 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
     private void CollectRadio(EntityUid uid, Route route, Speaker speaker)
     {
-        var localOnly = speaker.PushToTalk && !speaker.PushToTalkRadio;
-        if (!localOnly && _radioVoice.TryGetTransmission(uid, speaker.PushToTalkRadio, out var channel, out var radioSource))
-            AddTransmission(route, channel, radioSource);
+        // GraveShift start
+        GetTransmissions(uid, speaker);
+        foreach (var transmission in _transmissions)
+        {
+            AddTransmission(route, transmission.Id, transmission.Radio, transmission.Source);
+        }
+        // GraveShift end
 
         CollectMicrophones(uid, route);
-        route.RadioChannel = route.Radio.Count > 0 ? route.Radio[0].Channel : null;
+        // GraveShift start - the speaker is told every channel of their own radio, but not what else picks them up
+        if (_transmissions.Count > 0)
+            route.RadioChannel = VoiceChannels.Join(_transmissions.Select(transmission => transmission.Id));
+        else
+            route.RadioChannel = route.Radio.Count > 0 ? route.Radio[0].Channel : null;
+        // GraveShift end
+    }
+
+    /// <summary>
+    /// GraveShift - fills <see cref="_transmissions"/> with what the player's own radio sends with the keys they hold.
+    /// The local key alone keeps the voice off the channel that is always on.
+    /// </summary>
+    private void GetTransmissions(EntityUid uid, Speaker speaker)
+    {
+        _radioVoice.GetTransmissions(uid, speaker.PushToTalkRadio, speaker.PushToTalkSecondary, !speaker.PushToTalk, _transmissions);
     }
 
     private void CollectMicrophones(EntityUid speaker, Route route)
@@ -912,19 +987,20 @@ public sealed partial class VoiceChatSystem : EntitySystem
             if (attempt.Cancelled || !_radioVoice.TryGetMicrophoneChannel(microphoneComp.BroadcastChannel, out var channel))
                 continue;
 
-            AddTransmission(route, channel, microphone);
+            AddTransmission(route, channel.ID, channel, microphone); // GraveShift
         }
     }
 
-    private void AddTransmission(Route route, RadioChannelPrototype channel, EntityUid radioSource)
+    // GraveShift - the id is the radio channel's, or that of a voice-only channel sent over it
+    private void AddTransmission(Route route, string id, RadioChannelPrototype channel, EntityUid radioSource)
     {
         foreach (var existing in route.Radio)
         {
-            if (existing.Channel == channel.ID)
+            if (existing.Channel == id) // GraveShift
                 return;
         }
 
-        var transmission = new RadioTransmission(channel.ID);
+        var transmission = new RadioTransmission(id, channel.ID); // GraveShift
         _radioReceivers.Clear();
         _radioVoice.GetReceivers(radioSource, channel, _radioReceivers);
 
@@ -946,7 +1022,8 @@ public sealed partial class VoiceChatSystem : EntitySystem
                 continue;
             }
 
-            if (TryComp<RadioSpeakerComponent>(receiver, out var radioSpeaker) && radioSpeaker.Enabled)
+            // GraveShift - loudspeakers only play real radio channels
+            if (id == channel.ID && TryComp<RadioSpeakerComponent>(receiver, out var radioSpeaker) && radioSpeaker.Enabled)
             {
                 var origin = _transform.GetMapCoordinates(receiver);
                 if (origin.MapId != MapId.Nullspace)
@@ -1239,7 +1316,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         var speaker = GetSpeaker(user);
         var state = BuildState(user, speaker) with
         {
-            PushToTalk = speaker.PushToTalk || speaker.PushToTalkRadio,
+            PushToTalk = speaker.PushToTalk || speaker.RadioKeyHeld, // GraveShift
             SelfMuted = speaker.SelfMuted,
         };
         if (!force && speaker.LastState == state)
@@ -1264,6 +1341,11 @@ public sealed partial class VoiceChatSystem : EntitySystem
                       !speaker.Allowed &&
                       _timing.RealTime - speaker.LastAttempt < RefusalDisplay;
 
+        // GraveShift start - both channels with both keys held
+        GetTransmissions(uid, speaker);
+        var channels = VoiceChannels.Join(_transmissions.Select(transmission => transmission.Id));
+        // GraveShift end
+
         return new VoiceWebState(
             session.Name,
             true,
@@ -1272,7 +1354,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
             speaker.PushToTalk,
             _broadcast.TryGetBroadcastConsole(uid, out _),
             HasVoiceChanger(uid),
-            _radioVoice.TryGetTransmission(uid, out var radioChannel, out _) ? radioChannel.LocalizedName : null);
+            VoiceChannels.TryGetNames(_prototypes, channels, out var names) ? names : null); // GraveShift
     }
 
     private Speaker GetSpeaker(NetUserId user)
@@ -1328,9 +1410,10 @@ public sealed partial class VoiceChatSystem : EntitySystem
         }
     }
 
-    private sealed partial class RadioTransmission(string channel)
+    private sealed partial class RadioTransmission(string channel, string radio)
     {
         public readonly string Channel = channel;
+        public readonly string Radio = radio; // GraveShift - differs from Channel if that is voice-only
         public readonly HashSet<ICommonSession> Recipients = new();
         public readonly List<Relay> Relays = new();
         public readonly Dictionary<INetChannel, VoiceMixTarget> Targets = new();
@@ -1353,6 +1436,8 @@ public sealed partial class VoiceChatSystem : EntitySystem
         public readonly ushort Id = id;
         public bool PushToTalk;
         public bool PushToTalkRadio;
+        public bool PushToTalkSecondary; // GraveShift
+        public bool RadioKeyHeld => PushToTalkRadio || PushToTalkSecondary; // GraveShift
         public bool SelfMuted;
         public VoiceTalkMode TalkMode; // GraveShift
         public bool Allowed;

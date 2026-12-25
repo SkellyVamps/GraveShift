@@ -387,6 +387,17 @@ public sealed partial class RadioSystem : SharedRadioSystem
         }
     }
 
+    /// <summary>
+    /// GraveShift - whether voice from this radio gets anywhere on the channel: it needs a working telecommunications
+    /// server on its map, unless the channel or the radio does without one.
+    /// </summary>
+    public bool HasVoiceServer(EntityUid radioSource, RadioChannelPrototype channel)
+    {
+        return channel.LongRange ||
+               _exemptQuery.HasComp(radioSource) ||
+               HasActiveServer(Transform(radioSource).MapID, channel.ID);
+    }
+
     /// <inheritdoc cref="TelecomServerComponent"/>
     private bool HasActiveServer(MapId mapId, string channelId)
     {

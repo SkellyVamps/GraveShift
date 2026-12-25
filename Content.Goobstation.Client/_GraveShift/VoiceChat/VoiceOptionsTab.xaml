@@ -1,0 +1,34 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Control xmlns="https://spacestation14.io"
+         xmlns:ui="clr-namespace:Content.Client.Options.UI;assembly=Content.Client">
+    <BoxContainer Orientation="Vertical">
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Orientation="Vertical" Margin="8 8 8 8">
+                <Label Text="{Loc 'ui-options-voice-microphone'}" StyleClasses="LabelKeyText" />
+                <Label Name="StatusLabel" Access="Public" />
+                <Button Name="ConnectButton" Access="Public" Text="{Loc 'ui-options-voice-open-page'}"
+                        ToolTip="{Loc 'ui-options-voice-open-page-tooltip'}" HorizontalAlignment="Left" Margin="0 4 0 0" />
+
+                <Label Text="{Loc 'ui-options-voice-hearing'}" StyleClasses="LabelKeyText" Margin="0 10 0 0" />
+                <ui:OptionSlider Name="VolumeSlider" Access="Public" Title="{Loc 'ui-options-voice-volume'}" />
+                <ui:OptionSlider Name="RadioVolumeSlider" Access="Public" Title="{Loc 'ui-options-voice-radio-volume'}" />
+                <CheckBox Name="HearSelfCheckBox" Text="{Loc 'ui-options-voice-hear-self'}" />
+
+                <Label Text="{Loc 'ui-options-voice-screen'}" StyleClasses="LabelKeyText" Margin="0 10 0 0" />
+                <CheckBox Name="SpeakerListCheckBox" Text="{Loc 'ui-options-voice-speaker-list'}" />
+                <CheckBox Name="RangeCircleCheckBox" Text="{Loc 'ui-options-voice-range-circle'}" />
+
+                <Label Text="{Loc 'ui-options-voice-radio'}" StyleClasses="LabelKeyText" Margin="0 10 0 0" />
+                <Button Name="PanelButton" Access="Public" Text="{Loc 'ui-options-voice-open-panel'}"
+                        ToolTip="{Loc 'ui-options-voice-open-panel-tooltip'}" HorizontalAlignment="Left" />
+
+                <Label Text="{Loc 'ui-options-voice-keys'}" StyleClasses="LabelKeyText" Margin="0 10 0 0" />
+                <Label Name="KeysLabel" Access="Public" />
+            </BoxContainer>
+        </ScrollContainer>
+        <ui:OptionsTabControlRow Name="Control" Access="Public" />
+    </BoxContainer>
+</Control>

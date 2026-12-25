@@ -1,4 +1,3 @@
-using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Goobstation.Client._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Common.CCVar;
@@ -9,11 +8,11 @@ using Content.Shared.Doors.Components;
 using Content.Shared.GameTicking;
 using Content.Shared.Input;
 using Content.Shared.Physics;
-using Content.Shared.Radio;
 using Content.Shared.Verbs;
 using Robust.Client.Audio;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
+using Robust.Client.Player; // GraveShift
 using Robust.Shared.Configuration;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Map;
@@ -25,7 +24,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Goobstation.Client.VoiceChat;
 
-public readonly record struct VoiceSpeakerInfo(string Name, ProtoId<RadioChannelPrototype>? Channel);
+public readonly record struct VoiceSpeakerInfo(string Name, string? Channel); // GraveShift - Channel can be a voice-only one
 
 public sealed partial class VoiceSelfState
 {
@@ -45,6 +44,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IInputManager _input = default!;
     [Dependency] private IOverlayManager _overlays = default!;
+    [Dependency] private IPlayerManager _player = default!; // GraveShift
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -85,6 +85,12 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private float _range;
     private float _volume;
     private float _radioVolume;
+    // GraveShift start
+    private VoiceEar _primaryEar;
+    private VoiceEar _secondaryEar;
+    private float _primaryVolume;
+    private float _secondaryVolume;
+    // GraveShift end
 
     public IReadOnlyDictionary<ushort, VoicePlaybackStream> Streams => _streams;
 
@@ -104,6 +110,12 @@ public sealed partial class VoiceChatSystem : EntitySystem
         Subs.CVar(_cfg, GoobCVars.VoiceChatRange, value => _range = value, true);
         Subs.CVar(_cfg, GoobCVars.VoiceChatVolume, value => _volume = Math.Clamp(value, 0f, 2f), true);
         Subs.CVar(_cfg, GoobCVars.VoiceChatRadioVolume, value => _radioVolume = Math.Clamp(value, 0f, 2f), true);
+        // GraveShift start
+        Subs.CVar(_cfg, GoobCVars.VoiceChatPrimaryEar, value => _primaryEar = VoiceChannels.ToEar(value), true);
+        Subs.CVar(_cfg, GoobCVars.VoiceChatSecondaryEar, value => _secondaryEar = VoiceChannels.ToEar(value), true);
+        Subs.CVar(_cfg, GoobCVars.VoiceChatPrimaryVolume, value => _primaryVolume = Math.Clamp(value, 0f, 2f), true);
+        Subs.CVar(_cfg, GoobCVars.VoiceChatSecondaryVolume, value => _secondaryVolume = Math.Clamp(value, 0f, 2f), true);
+        // GraveShift end
         Subs.CVar(_cfg, GoobCVars.VoiceChatEnabled, enabled =>
         {
             if (!enabled)
@@ -124,6 +136,12 @@ public sealed partial class VoiceChatSystem : EntitySystem
             InputCmdHandler.FromDelegate(
                 _ => _manager.SendPushToTalk(true, true),
                 _ => _manager.SendPushToTalk(false, true)));
+        // GraveShift start
+        _input.SetInputCommand(ContentKeyFunctions.VoicePushToTalkRadio2,
+            InputCmdHandler.FromDelegate(
+                _ => _manager.SendPushToTalk(true, true, true),
+                _ => _manager.SendPushToTalk(false, true, true)));
+        // GraveShift end
         _input.SetInputCommand(ContentKeyFunctions.VoiceCycleMode, // GraveShift
             InputCmdHandler.FromDelegate(_ => _manager.CycleTalkMode()));
     }
@@ -140,6 +158,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         _overlays.RemoveOverlay<VoiceRangeCircleOverlay>(); // GraveShift
         _input.SetInputCommand(ContentKeyFunctions.VoicePushToTalk, null);
         _input.SetInputCommand(ContentKeyFunctions.VoicePushToTalkRadio, null);
+        _input.SetInputCommand(ContentKeyFunctions.VoicePushToTalkRadio2, null); // GraveShift
         _input.SetInputCommand(ContentKeyFunctions.VoiceCycleMode, null); // GraveShift
         ClearStreams();
     }
@@ -216,8 +235,10 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
         if ((Self.Flags & VoiceSelfFlags.Radio) != 0)
         {
-            return TryGetRadioChannel(Self.Speaker, out var channel)
-                ? channel.LocalizedName
+            // GraveShift - both of them with both keys held
+            return _speakerInfo.TryGetValue(Self.Speaker, out var info) &&
+                   VoiceChannels.TryGetNames(_prototype, info.Channel, out var names)
+                ? names
                 : Loc.GetString("voice-route-radio");
         }
 
@@ -262,7 +283,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         return stream.Route switch
         {
             VoiceRoute.Radio or VoiceRoute.RadioSpeaker => TryGetRadioChannel(stream.Speaker, out var channel)
-                ? channel.LocalizedName
+                ? channel.Name // GraveShift
                 : Loc.GetString("voice-route-radio"),
             VoiceRoute.Telephone => Loc.GetString("voice-route-telephone"),
             VoiceRoute.Call => Loc.GetString("voice-route-call"), // GraveShift
@@ -287,13 +308,40 @@ public sealed partial class VoiceChatSystem : EntitySystem
         return stream.Range < _range - 0.01f ? -1 : 0;
     }
 
-    private bool TryGetRadioChannel(ushort speaker, [NotNullWhen(true)] out RadioChannelPrototype? channel)
+    private bool TryGetRadioChannel(ushort speaker, out VoiceChannelInfo channel) // GraveShift - or a voice-only one
     {
-        channel = null;
+        channel = default;
         return _speakerInfo.TryGetValue(speaker, out var info) &&
-               info.Channel is { } id &&
-               _prototype.TryIndex(id, out channel);
+               VoiceChannels.TryGetInfo(_prototype, VoiceChannels.GetFirst(info.Channel), out channel);
     }
+
+    // GraveShift start: the primary and secondary channel
+    /// <summary>
+    /// The ear a stream is heard in. Only voice over one of the player's own two channels can be in one ear.
+    /// </summary>
+    public VoiceEar GetEar(VoicePlaybackStream stream)
+    {
+        return GetSlot(stream) switch
+        {
+            VoiceRadioSlot.Primary => _primaryEar,
+            VoiceRadioSlot.Secondary => _secondaryEar,
+            _ => VoiceEar.Both,
+        };
+    }
+
+    private VoiceRadioSlot? GetSlot(VoicePlaybackStream stream)
+    {
+        if (stream.Route != VoiceRoute.Radio ||
+            !_speakerInfo.TryGetValue(stream.Speaker, out var info) ||
+            info.Channel is not { } channel ||
+            !TryComp<VoiceTuningComponent>(_player.LocalEntity, out var tuning))
+        {
+            return null;
+        }
+
+        return tuning.GetSlot(channel, _primaryEar == VoiceEar.Off);
+    }
+    // GraveShift end
 
     private void OnDeafenedChanged(bool deafened)
     {
@@ -391,10 +439,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
     private void OnSpeakerInfoReceived(MsgVoiceSpeakerInfo message)
     {
-        ProtoId<RadioChannelPrototype>? channel = null;
-        if (!string.IsNullOrEmpty(message.Channel))
-            channel = message.Channel;
-
+        var channel = string.IsNullOrEmpty(message.Channel) ? null : message.Channel; // GraveShift
         _speakerInfo[message.Speaker] = new VoiceSpeakerInfo(message.Name, channel);
     }
 
@@ -439,6 +484,19 @@ public sealed partial class VoiceChatSystem : EntitySystem
         if (stream.Route is VoiceRoute.Radio or VoiceRoute.RadioSpeaker)
             volume *= _radioVolume;
 
+        // GraveShift start
+        volume *= GetSlot(stream) switch
+        {
+            VoiceRadioSlot.Primary => _primaryVolume,
+            VoiceRadioSlot.Secondary => _secondaryVolume,
+            _ => 1f,
+        };
+
+        var ear = GetEar(stream);
+        if (ear == VoiceEar.Off)
+            volume = 0f;
+        // GraveShift end
+
         volume = Math.Clamp(volume, 0f, 4f);
         var gain = MathF.Min(volume, 1f);
         var boost = MathF.Max(volume, 1f);
@@ -450,7 +508,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         stream.Muffle = acousticMuffle;
         // GraveShift end
         if (stream.Global)
-            return new VoicePlaybackParams(Vector2.Zero, gain, 0f, referenceDistance, maxDistance, boost, true, 1f);
+            return new VoicePlaybackParams(Vector2.Zero, gain, 0f, referenceDistance, maxDistance, boost, true, 1f, ear); // GraveShift - ear
 
         // GraveShift start: a shout can carry further than entities are sent to us, so use the frame's position then.
         EntityUid? source = null;

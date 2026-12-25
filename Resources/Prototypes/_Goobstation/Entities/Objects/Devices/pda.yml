@@ -192,6 +192,7 @@
         - id: MedTekCartridge
         - id: AstroNavCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: NavyCaptainPDA
@@ -269,6 +270,7 @@
         - id: NotekeeperCartridge
         - id: NanoTaskCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: BaseMedicalPDA

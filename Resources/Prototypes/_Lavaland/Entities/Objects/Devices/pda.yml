@@ -31,3 +31,4 @@
         - id: NewsReaderCartridge
         - id: AstroNavCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift

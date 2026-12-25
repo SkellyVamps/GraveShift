@@ -17,11 +17,37 @@
   Hold [bold][keybind="VoicePushToTalk"][/bold] to talk. If you'd rather not use PTT, switch to voice activation on the voice chat page.
 
   ## Radio
-  Hold [bold][keybind="VoicePushToTalkRadio"][/bold] to talk over the radio. Anyone nearby can still hear you at your current whisper, talk or shout distance. Your mode does not change how you sound over the radio: someone on your channel hears you in person when they are close enough, and over the radio otherwise, including when a wall or vacuum is in the way. Speaking into the radio works in space.
+  You can use two radio channels at once: a [bold]primary[/bold] and a [bold]secondary[/bold] one. You hear voice on those two and on no other channel. Typed radio messages are not affected: you still read every channel your headset receives.
 
-  The radio button in chat is used to select your channel. If it's set to Local, [bold][keybind="VoicePushToTalkRadio"][/bold] uses the first channel on your headset. The same menu lets you mute channels you don't care about and turn the radio volume down.
+  Hold [bold][keybind="VoicePushToTalkRadio"][/bold] to talk on your primary channel. Your secondary channel has a key of its own. It isn't set at first: choose one in the Headset channels panel, or in Options under Controls.
 
-  On voice activation, picking a channel keeps you on the radio every time you speak, so set it back to Local when you're done. Handheld radios and intercoms with their mic switched on will pick you up too if you talk near them.
+  Each round, your primary channel starts as your headset's default channel and your secondary one starts empty.
+
+  Anyone nearby can still hear you at your current whisper, talk or shout distance. Your mode does not change how you sound over the radio: someone on your channel hears you in person when they are close enough, and over the radio otherwise, including when a wall or vacuum is in the way. Speaking into the radio works in space.
+
+  ## The Headset channels panel
+  This is where you choose your two channels. There are three ways to open it:
+  - Press [bold][keybind="ActivateItemInWorld"][/bold] with the mouse over the headset you are wearing.
+  - Open the [bold]Headset channels[/bold] program on any PDA.
+  - Press [bold]Headset channels[/bold] in the radio button's menu next to the chat box, or in Options under Voice.
+
+  The left side is your primary channel and the right side your secondary one. On each side you can:
+  - Click a channel in the list to use it. The number beside it is how many people are on it.
+  - Press the X to clear it. The primary one goes back to your headset's default.
+  - Choose where you hear it: left ear, both ears, right ear, or not at all.
+  - Drag the bar in the middle to change its volume.
+  - Click the key at the top, then press another key to talk with that one instead.
+
+  Your ears, volumes and keys are remembered. Your channels are not.
+
+  A radio channel can have extra channels that are only for voice, such as Engineering 1 or Atmospherics. Everyone who can talk on the radio channel can use them. A broken link beside a channel means its telecommunications are down.
+
+  ## The radio button
+  The radio button next to the chat box keeps you on a channel every time you speak, without holding a key. On voice activation, set it back to Local when you're done. Its menu also turns down all radio voice, and mutes channels on loudspeakers such as intercoms.
+
+  Handheld radios and intercoms with their mic switched on will pick you up too if you talk near them.
+
+  The list at the bottom right shows who is talking. Its bars start at the right for a channel in your right ear, at the left for your left ear, and in the middle for both.
 
   ## Around the station
   Phones and holopads pick up anyone nearby, as long as there is air. Megaphones allow you to be heard from several tiles away. If you have access, a communications console lets you broadcast to the whole station.
@@ -31,7 +57,7 @@
   ## Controls
   The mic and headphone icons next to the chat box mute your mic or deafen you. Right-click someone to mute them or turn them up or down.
 
-  Voice volume is in Options under Audio. You can rebind the push-to-talk keys under Controls.
+  Voice settings are in Options under Voice. You can also change the push-to-talk keys under Controls.
 
   ## Rules
   Voice chat has the same rules as text chat. With two exceptions:

@@ -101,6 +101,7 @@
         - id: NanoTaskCartridge
         - id: NewsReaderCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
   - type: ActivatableUI
     key: enum.PdaUiKey.Key
     singleUser: true
@@ -177,6 +178,7 @@
         - id: NewsReaderCartridge
         - id: WantedListCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: BasePDA
@@ -193,6 +195,7 @@
         - id: NewsReaderCartridge
         - id: MedTekCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: BasePDA
@@ -459,6 +462,7 @@
         children:
         - id: CrewManifestCartridge
         - id: NewsReaderCartridge
+        - id: HeadsetChannelsCartridge # GraveShift
   - type: PermanentStatusEffects # for random sentience event
     statusEffects:
     - TraitStatusEffectMuted
@@ -520,6 +524,7 @@
         - id: NewsReaderCartridge
         - id: AstroNavCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: BasePDA
@@ -567,6 +572,7 @@
         - id: NewsReaderCartridge
         - id: AstroNavCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: BasePDA
@@ -674,6 +680,7 @@
         - id: NewsReaderCartridge
         - id: NanoChatCartridge
         - id: JanitorMapCartridge # Goobstation janitor map cartridge
+        - id: HeadsetChannelsCartridge # GraveShift
   - type: Appearance
     appearanceDataInit:
      enum.PdaVisuals.PdaType:
@@ -930,6 +937,7 @@
         - id: WantedListCartridge
         - id: LogProbeCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: BaseSecurityPDA
@@ -1004,6 +1012,7 @@
         - id: LogProbeCartridge
         - id: AstroNavCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: CentcomPDA
@@ -1035,6 +1044,7 @@
         - id: MedTekCartridge
         - id: AstroNavCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
   - type: Tag #  Ignore Chameleon tags
     tags:
     - DoorBumpOpener
@@ -1167,6 +1177,7 @@
         - id: NotekeeperCartridge
         - id: NanoTaskCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: [ SyndiPDA, BaseSyndicateContraband ]
@@ -1206,6 +1217,7 @@
         - id: NotekeeperCartridge
         - id: NanoTaskCartridge
         - id: MedTekCartridge
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: [ SyndiOperativePDA, BaseSyndicateContraband ]
@@ -1256,6 +1268,7 @@
         - id: LogProbeCartridge
         - id: AstroNavCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: ERTLeaderPDA
@@ -1410,6 +1423,7 @@
         - id: WantedListCartridge
         - id: LogProbeCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: BaseMedicalPDA
@@ -1441,6 +1455,7 @@
         - id: WantedListCartridge
         - id: MedTekCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: ClownPDA
@@ -1623,6 +1638,7 @@
         - id: NanoTaskCartridge
         - id: MedTekCartridge
         - id: NanoChatCartridge # DeltaV
+        - id: HeadsetChannelsCartridge # GraveShift
 
 - type: entity
   parent: [BasePDA, SelectableLock]

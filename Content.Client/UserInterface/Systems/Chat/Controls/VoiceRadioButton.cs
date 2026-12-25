@@ -2,9 +2,11 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.Stylesheets;
 using Content.Goobstation.Common.CCVar;
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Content.Shared.Chat;
 using Content.Shared.Radio;
+using Robust.Client.Console; // GraveShift
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
@@ -26,7 +28,7 @@ public sealed class VoiceRadioButton : Button
 
     public readonly VoiceRadioPopup Popup;
 
-    private ProtoId<RadioChannelPrototype>? _shownActive;
+    private string? _shownActive; // GraveShift
     private bool _initialized;
     private uint _frameLastPopupChanged;
 
@@ -37,7 +39,7 @@ public sealed class VoiceRadioButton : Button
         MinWidth = 60;
         Visible = false;
         ToggleMode = true;
-        ToolTip = Loc.GetString("voice-radio-button-tooltip");
+        ToolTip = Loc.GetString("voice-radio-popup-button-tooltip"); // GraveShift - the panel picks what you hear
         OnToggled += OnButtonToggled;
 
         Popup = UserInterfaceManager.CreatePopup<VoiceRadioPopup>();
@@ -60,7 +62,7 @@ public sealed class VoiceRadioButton : Button
         }
 
         Visible = true;
-        Popup.SetState(radio);
+        Popup.SetState(radio, _entManager.GetComponentOrNull<VoiceTuningComponent>(local)); // GraveShift
 
         if (_initialized && _shownActive == radio.Active)
             return;
@@ -68,9 +70,9 @@ public sealed class VoiceRadioButton : Button
         _initialized = true;
         _shownActive = radio.Active;
 
-        if (radio.Active is { } active && _prototype.TryIndex(active, out var channel))
+        if (VoiceChannels.TryGetInfo(_prototype, radio.Active, out var channel)) // GraveShift
         {
-            Text = channel.LocalizedName;
+            Text = channel.Name; // GraveShift
             Modulate = channel.Color;
         }
         else
@@ -115,10 +117,10 @@ public sealed class VoiceRadioButton : Button
         _frameLastPopupChanged = _timing.CurFrame;
     }
 
-    private void OnTalkSelected(ProtoId<RadioChannelPrototype>? channel)
+    private void OnTalkSelected(string? channel) // GraveShift
     {
         Popup.Close();
-        _net.SendSystemNetworkMessage(new VoiceRadioSelectEvent(channel));
+        _net.SendSystemNetworkMessage(new VoiceRadioSelectEvent(channel)); // GraveShift
     }
 }
 
@@ -126,8 +128,10 @@ public sealed class VoiceRadioPopup : Popup
 {
     [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private readonly IClientConsoleHost _console = default!; // GraveShift
 
-    private const float LabelWidth = 48f;
+    private const float LabelWidth = 64f; // GraveShift - was 48, too narrow for "Speakers"
+    private const string PanelCommand = "voicechannels"; // GraveShift
     private const int BulkThreshold = 3;
     private const string CommandChannel = "Command";
 
@@ -149,21 +153,25 @@ public sealed class VoiceRadioPopup : Popup
     private readonly BoxContainer _hearRow;
     private readonly GridContainer _hearItems;
     private readonly BoxContainer _hearBulk;
+    private readonly Label _hearLabel; // GraveShift
+    private readonly Button _panelButton; // GraveShift
     private readonly Slider _volume;
     private readonly Label _volumeValue;
-    private readonly List<ProtoId<RadioChannelPrototype>> _talkChannels = new();
+    private readonly List<string> _talkChannels = new(); // GraveShift - can hold voice-only channels
+    private readonly List<string> _wantedTalkChannels = new(); // GraveShift
     private readonly List<ProtoId<RadioChannelPrototype>> _hearChannels = new();
-    private readonly Dictionary<ProtoId<RadioChannelPrototype>, Button> _talkButtons = new();
+    private readonly Dictionary<string, Button> _talkButtons = new(); // GraveShift
     private readonly Dictionary<ProtoId<RadioChannelPrototype>, CheckBox> _hearBoxes = new();
 
     private Button? _localButton;
-    private ProtoId<RadioChannelPrototype>? _active;
+    private string? _active; // GraveShift
     private string? _mutedValue;
     private HashSet<string> _muted = new();
     private bool _settingsDirty;
     private bool _built;
+    private bool? _speakersOnly; // GraveShift
 
-    public event Action<ProtoId<RadioChannelPrototype>?>? TalkSelected;
+    public event Action<string?>? TalkSelected; // GraveShift
 
     public VoiceRadioPopup()
     {
@@ -186,6 +194,16 @@ public sealed class VoiceRadioPopup : Popup
         hearColumn.AddChild(_hearItems);
         hearColumn.AddChild(_hearBulk);
         _hearRow = CreateRow("voice-radio-popup-hear", hearColumn);
+        // GraveShift start
+        _hearLabel = (Label) _hearRow.GetChild(0);
+        _hearLabel.MouseFilter = MouseFilterMode.Stop; // for its tooltip
+        _panelButton = new Button { Text = Loc.GetString("voice-radio-popup-panel") };
+        _panelButton.OnPressed += _ =>
+        {
+            Close();
+            _console.ExecuteCommand(PanelCommand);
+        };
+        // GraveShift end
 
         _volume = new Slider
         {
@@ -213,6 +231,7 @@ public sealed class VoiceRadioPopup : Popup
         body.AddChild(_talkRow);
         body.AddChild(_hearRow);
         body.AddChild(volumeRow);
+        body.AddChild(_panelButton); // GraveShift
 
         _panel = new PanelContainer
         {
@@ -236,8 +255,30 @@ public sealed class VoiceRadioPopup : Popup
         return _panel.DesiredSize;
     }
 
-    public void SetState(VoiceRadioComponent radio)
+    public void SetState(VoiceRadioComponent radio, VoiceTuningComponent? tuning) // GraveShift - tuning
     {
+        // GraveShift start
+        // With a primary and secondary channel, the check boxes only decide what loudspeakers play to you. Ghosts have
+        // no such channels and still pick here what they hear.
+        var speakersOnly = tuning != null;
+        if (_speakersOnly != speakersOnly)
+        {
+            _speakersOnly = speakersOnly;
+            _panelButton.Visible = speakersOnly;
+            _hearLabel.Text = Loc.GetString(speakersOnly ? "voice-radio-popup-speakers" : "voice-radio-popup-hear");
+            _hearLabel.ToolTip = speakersOnly ? Loc.GetString("voice-radio-popup-speakers-tooltip") : null;
+        }
+
+        _wantedTalkChannels.Clear();
+        foreach (var channel in radio.Channels)
+        {
+            _wantedTalkChannels.Add(channel.Id);
+        }
+
+        AddVoiceOnly(tuning, tuning?.Primary);
+        AddVoiceOnly(tuning, tuning?.Secondary);
+        // GraveShift end
+
         var mutedValue = _cfg.GetCVar(GoobCVars.VoiceChatRadioMuted);
         var mutedChanged = mutedValue != _mutedValue;
         if (mutedChanged)
@@ -246,9 +287,9 @@ public sealed class VoiceRadioPopup : Popup
             _muted = ParseMuted(mutedValue);
         }
 
-        if (!_built || !_talkChannels.SequenceEqual(radio.Channels))
+        if (!_built || !_talkChannels.SequenceEqual(_wantedTalkChannels)) // GraveShift
         {
-            RebuildTalk(radio.Channels);
+            RebuildTalk(_wantedTalkChannels); // GraveShift
             _active = null;
             _built = true;
             UpdateTalkHighlight(radio.Active);
@@ -273,6 +314,18 @@ public sealed class VoiceRadioPopup : Popup
         }
     }
 
+    // GraveShift: a voice-only channel is offered while it is the primary or secondary channel
+    private void AddVoiceOnly(VoiceTuningComponent? tuning, string? channel)
+    {
+        if (tuning != null &&
+            channel != null &&
+            tuning.Channels.Contains(channel) &&
+            !_wantedTalkChannels.Contains(channel))
+        {
+            _wantedTalkChannels.Add(channel);
+        }
+    }
+
     private BoxContainer CreateRow(string label, Control items)
     {
         var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
@@ -287,7 +340,7 @@ public sealed class VoiceRadioPopup : Popup
         return row;
     }
 
-    private void RebuildTalk(List<ProtoId<RadioChannelPrototype>> channels)
+    private void RebuildTalk(List<string> channels) // GraveShift
     {
         _talkChannels.Clear();
         _talkChannels.AddRange(channels);
@@ -298,12 +351,12 @@ public sealed class VoiceRadioPopup : Popup
         _localButton = CreateTalkButton(Loc.GetString("voice-radio-button-off"), null);
         foreach (var id in channels)
         {
-            if (_prototype.TryIndex(id, out var channel))
-                _talkButtons[id] = CreateTalkButton(channel.LocalizedName, id);
+            if (VoiceChannels.TryGetInfo(_prototype, id, out var channel)) // GraveShift
+                _talkButtons[id] = CreateTalkButton(channel.Name, id); // GraveShift
         }
     }
 
-    private Button CreateTalkButton(string text, ProtoId<RadioChannelPrototype>? channel)
+    private Button CreateTalkButton(string text, string? channel) // GraveShift
     {
         var button = new Button
         {
@@ -315,7 +368,7 @@ public sealed class VoiceRadioPopup : Popup
         return button;
     }
 
-    private void UpdateTalkHighlight(ProtoId<RadioChannelPrototype>? active)
+    private void UpdateTalkHighlight(string? active) // GraveShift
     {
         _active = active;
 
@@ -324,8 +377,8 @@ public sealed class VoiceRadioPopup : Popup
 
         foreach (var (id, button) in _talkButtons)
         {
-            var color = _prototype.TryIndex(id, out var channel) ? channel.Color : Color.White;
-            button.Modulate = id == active ? color : color.WithAlpha(0.45f);
+            var color = VoiceChannels.TryGetInfo(_prototype, id, out var channel) ? channel.Color : Color.White; // GraveShift
+            button.Modulate = id == active ? color : color.WithAlpha(0.45f); // GraveShift
         }
     }
 

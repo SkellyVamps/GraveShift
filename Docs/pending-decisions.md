@@ -14,6 +14,9 @@ on with the plan's settled steps; add new questions here instead of asking.
    something is need the owner's yes: the changeling's screech and its unused last sound, the cultist count on cosmic
    glyphs, floor decals of Lavaland ruins, the outer clothing penalty popup, clown car animation.
 2. **Voice panel, second talk key:** it has no default key, as on the owner's other build. Keep that or choose a key.
+   **Voice on the Common channel** is off by default (Goob's setting `voice.radio_common`). While it is off, someone whose
+   headset only has Common, such as a Passenger, has no voice radio at all and Common 1 to 4 are hidden. Turn it on for
+   everyone, or keep it off?
 3. **Voice step 3 (disguiser):** starts only after the owner has tried the panel and says so.
 4. **Engine crash report:** whether to post the text below to the engine's project.
 

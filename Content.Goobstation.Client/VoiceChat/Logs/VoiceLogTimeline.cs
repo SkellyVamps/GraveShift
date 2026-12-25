@@ -1,7 +1,7 @@
 using System.Numerics;
 using Content.Goobstation.Shared._GraveShift.NanoChat; // GraveShift
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
-using Content.Shared.Radio;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Shared.Input;
@@ -252,7 +252,7 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
             if (end < View.StartMs || start > View.EndMs)
                 continue;
 
-            var color = SegmentColor(segment);
+            var color = SegmentColor(_prototype, segment); // GraveShift
             var x0 = Math.Max(0f, View.ToX(start, width));
             var x1 = Math.Min(width, Math.Max(View.ToX(end, width), x0 + 1f));
             handle.DrawRect(new UIBox2(x0, 0f, x1, height), color.WithAlpha(_track.Audio.ContainsKey(i) ? 0.22f : 0.12f));
@@ -275,13 +275,13 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
             }
 
             if (x1 - x0 > 60f * UIScale)
-                handle.DrawString(_font, new Vector2(x0 + 3f, 1f), SegmentLabel(segment), color);
+                handle.DrawString(_font, new Vector2(x0 + 3f, 1f), SegmentLabel(_prototype, segment), color); // GraveShift
         }
 
         DrawPlayhead(handle);
     }
 
-    private Color SegmentColor(VoiceLogSegment segment)
+    public static Color SegmentColor(IPrototypeManager prototype, VoiceLogSegment segment) // GraveShift - static for tests
     {
         if ((segment.Flags & VoiceLogFlags.God) != 0)
             return GodColor;
@@ -298,7 +298,7 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
         if ((segment.Flags & VoiceLogFlags.Radio) != 0)
         {
             var radio = NanoChatCallLog.Split(segment.Channel).Channel; // GraveShift
-            return radio.Length > 0 && _prototype.TryIndex((ProtoId<RadioChannelPrototype>) radio, out var channel)
+            return VoiceChannels.TryGetInfo(prototype, VoiceChannels.GetFirst(radio), out var channel) // GraveShift - or a voice-only channel
                 ? channel.Color
                 : RadioFallback;
         }
@@ -306,7 +306,7 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
         return LocalColor;
     }
 
-    private string SegmentLabel(VoiceLogSegment segment)
+    public static string SegmentLabel(IPrototypeManager prototype, VoiceLogSegment segment) // GraveShift - static for tests
     {
         var name = segment.Name.Length > 0 ? segment.Name : Loc.GetString("voice-logs-lobby");
         // GraveShift start - who the speaker was in a call with
@@ -319,10 +319,9 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
             return Loc.GetString("voice-logs-blocked", ("name", name));
 
         if ((segment.Flags & VoiceLogFlags.Radio) != 0 &&
-            radio.Length > 0 && // GraveShift
-            _prototype.TryIndex((ProtoId<RadioChannelPrototype>) radio, out var channel)) // GraveShift
+            VoiceChannels.TryGetNames(prototype, radio, out var channels)) // GraveShift - every channel, voice-only ones too
         {
-            return $"{name} · {channel.LocalizedName}";
+            return $"{name} · {channels}"; // GraveShift
         }
 
         return name;

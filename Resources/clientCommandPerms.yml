@@ -42,6 +42,7 @@
     - saveconfig
     - chatwindow
     - voicechat # Goobstation - Voice chat
+    - voicechannels # GraveShift
     - achievements # Goobstation - Achievements
 
 - Flags: DEBUG

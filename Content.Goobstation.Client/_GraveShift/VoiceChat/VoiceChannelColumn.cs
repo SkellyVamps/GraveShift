@@ -1,0 +1,262 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Ported from SkellyVamps/space-station-14 (branch claude/quirky-ritchie-a91d6f), MIT
+
+using System.Linq;
+using System.Numerics;
+using Content.Client.Stylesheets;
+using Content.Goobstation.Common.CCVar;
+using Content.Goobstation.Shared._GraveShift.VoiceChat;
+using Content.Shared.Input;
+using Robust.Client.Graphics;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Configuration;
+
+namespace Content.Goobstation.Client._GraveShift.VoiceChat;
+
+/// <summary>
+/// One side of the panel: the primary channel or the secondary one, which is laid out as its mirror image.
+/// </summary>
+public sealed class VoiceChannelColumn : BoxContainer
+{
+    private static readonly VoiceEar[] PrimaryOrder = { VoiceEar.Left, VoiceEar.Both, VoiceEar.Right, VoiceEar.Off };
+    private static readonly VoiceEar[] SecondaryOrder = { VoiceEar.Off, VoiceEar.Left, VoiceEar.Both, VoiceEar.Right };
+
+    private readonly VoiceChannelsControl _owner;
+    private readonly VoiceRadioSlot _slot;
+    private readonly CVarDef<int> _earCVar;
+    private readonly CVarDef<float> _volumeCVar;
+
+    private readonly Label _name;
+    private readonly PanelContainer _swatch;
+    private readonly TextureRect _icon;
+    private readonly List<VoiceEarButton> _ears = new();
+    private readonly BoxContainer _rowBox;
+    private readonly List<VoiceChannelRow> _rows = new();
+    private readonly List<string> _shownTalk = new();
+    private readonly List<string> _shownListen = new();
+    private (string? Channel, bool Default, bool Down)? _shown;
+
+    public readonly VoiceKeyRebindButton Key;
+    public readonly Button Clear;
+    public readonly VoiceVolumeBar Volume;
+
+    /// <summary>
+    /// The text that names the channel in use.
+    /// </summary>
+    public string? ChannelText => _name.Text;
+
+    public IReadOnlyList<VoiceChannelRow> Rows => _rows;
+    public IReadOnlyList<VoiceEarButton> Ears => _ears;
+
+    public VoiceChannelColumn(VoiceChannelsControl owner, VoiceRadioSlot slot)
+    {
+        _owner = owner;
+        _slot = slot;
+        var primary = slot == VoiceRadioSlot.Primary;
+        _earCVar = primary ? GoobCVars.VoiceChatPrimaryEar : GoobCVars.VoiceChatSecondaryEar;
+        _volumeCVar = primary ? GoobCVars.VoiceChatPrimaryVolume : GoobCVars.VoiceChatSecondaryVolume;
+
+        Orientation = LayoutOrientation.Vertical;
+        HorizontalExpand = true;
+        SeparationOverride = 3;
+
+        var title = new Label
+        {
+            Text = Loc.GetString(primary ? "voice-channels-primary" : "voice-channels-secondary"),
+            StyleClasses = { StyleClass.LabelKeyText },
+            VerticalAlignment = VAlignment.Center,
+        };
+        Key = new VoiceKeyRebindButton(owner.Input,
+            primary ? ContentKeyFunctions.VoicePushToTalkRadio : ContentKeyFunctions.VoicePushToTalkRadio2)
+        {
+            Margin = new Thickness(4, 0),
+            VerticalAlignment = VAlignment.Center,
+        };
+
+        _swatch = new PanelContainer
+        {
+            MinSize = new Vector2(10, 14),
+            VerticalAlignment = VAlignment.Center,
+            Margin = new Thickness(2, 0),
+        };
+        _icon = VoiceChannelRow.CreateIcon();
+        _icon.Visible = false;
+        _name = new Label
+        {
+            VerticalAlignment = VAlignment.Center,
+            // Labels ignore the mouse by default, which would hide the tooltip.
+            MouseFilter = MouseFilterMode.Stop,
+        };
+        Clear = new Button
+        {
+            Text = "✖",
+            StyleClasses = { StyleClass.ButtonSmall },
+            ToolTip = Loc.GetString(primary ? "voice-channels-clear-primary" : "voice-channels-clear-secondary"),
+            VerticalAlignment = VAlignment.Center,
+        };
+        Clear.OnPressed += _ => _owner.Tune(_slot, null);
+
+        var ears = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Horizontal,
+            SeparationOverride = 3,
+        };
+        foreach (var ear in primary ? PrimaryOrder : SecondaryOrder)
+        {
+            var button = new VoiceEarButton(ear);
+            button.Pressed += () => _owner.SetSetting(_earCVar, (int) ear);
+            _ears.Add(button);
+            ears.AddChild(button);
+        }
+
+        _rowBox = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Vertical,
+            SeparationOverride = 1,
+        };
+
+        AddChild(CreateLine(primary, title, Key));
+        AddChild(CreateLine(primary, _swatch, _icon, _name, Clear));
+        AddChild(ears);
+        AddChild(new PanelContainer
+        {
+            VerticalExpand = true,
+            PanelOverride = new StyleBoxFlat { BackgroundColor = VoiceChannelsControl.PanelColor },
+            Children =
+            {
+                new ScrollContainer
+                {
+                    HScrollEnabled = false,
+                    VerticalExpand = true,
+                    Children = { _rowBox },
+                },
+            },
+        });
+
+        Volume = new VoiceVolumeBar
+        {
+            MinWidth = 14,
+            VerticalExpand = true,
+            Margin = new Thickness(0, 58, 0, 0),
+            ToolTip = Loc.GetString(primary ? "voice-channels-volume-primary" : "voice-channels-volume-secondary"),
+        };
+        Volume.ValueChanged += value => _owner.SetSetting(_volumeCVar, value);
+    }
+
+    /// <summary>
+    /// Shows the state the server sent, or an empty column without a radio.
+    /// </summary>
+    public void Update(VoiceTuningComponent? tuning)
+    {
+        var primary = _slot == VoiceRadioSlot.Primary;
+        var channel = primary ? tuning?.Primary : tuning?.Secondary;
+        var menu = _owner.Menu;
+
+        IReadOnlyList<string> talk = tuning != null ? tuning.Channels : Array.Empty<string>();
+        IReadOnlyList<string> listen = tuning != null ? tuning.Listen : Array.Empty<string>();
+        if (!_shownTalk.SequenceEqual(talk) || !_shownListen.SequenceEqual(listen))
+            Rebuild(talk, listen);
+
+        ShowChannel(channel,
+            primary && tuning is { PrimaryChosen: false },
+            channel != null && menu?.Unreachable.Contains(channel) == true);
+
+        Clear.Visible = primary ? tuning is { PrimaryChosen: true } : channel != null;
+
+        var ear = VoiceChannels.ToEar(_owner.Cfg.GetCVar(_earCVar));
+        foreach (var button in _ears)
+        {
+            button.Selected = button.Ear == ear;
+        }
+
+        Volume.Disabled = ear == VoiceEar.Off;
+        if (!Volume.Grabbed)
+            Volume.Value = _owner.Cfg.GetCVar(_volumeCVar);
+
+        Key.UpdateText();
+
+        foreach (var row in _rows)
+        {
+            row.Selected = row.Channel == channel;
+            row.Reachable = menu?.Unreachable.Contains(row.Channel) != true;
+            row.Count = menu?.Counts is { } counts ? counts.GetValueOrDefault(row.Channel) : null;
+        }
+    }
+
+    private static BoxContainer CreateLine(bool primary, params Control[] controls)
+    {
+        var line = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Horizontal,
+            HorizontalAlignment = primary ? HAlignment.Left : HAlignment.Right,
+            SeparationOverride = 4,
+        };
+
+        foreach (var control in primary ? controls : Enumerable.Reverse(controls))
+        {
+            line.AddChild(control);
+        }
+
+        return line;
+    }
+
+    private void ShowChannel(string? channel, bool isDefault, bool down)
+    {
+        if (_shown == (channel, isDefault, down))
+            return;
+
+        _shown = (channel, isDefault, down);
+        if (channel == null)
+        {
+            _name.Text = Loc.GetString("voice-channels-none");
+            _name.FontColorOverride = Color.Gray;
+            _name.ToolTip = null;
+            _swatch.Visible = false;
+            _icon.Visible = false;
+            return;
+        }
+
+        var info = _owner.GetInfo(channel);
+        _name.Text = isDefault ? Loc.GetString("voice-channels-default", ("channel", info.Name)) : info.Name;
+        _name.FontColorOverride = down ? Color.Gray : Color.White;
+        _name.ToolTip = down ? Loc.GetString("voice-channels-unreachable") : null;
+
+        var icon = _owner.GetIcon(info.Icon);
+        _icon.Texture = icon;
+        _icon.Visible = icon != null;
+        _icon.ModulateSelfOverride = down ? Color.Gray : null;
+        _swatch.PanelOverride = new StyleBoxFlat { BackgroundColor = down ? Color.Gray : info.Color };
+        _swatch.Visible = icon == null;
+    }
+
+    private void Rebuild(IReadOnlyList<string> talk, IReadOnlyList<string> listen)
+    {
+        _shownTalk.Clear();
+        _shownTalk.AddRange(talk);
+        _shownListen.Clear();
+        _shownListen.AddRange(listen);
+
+        _rowBox.RemoveAllChildren();
+        _rows.Clear();
+
+        foreach (var id in talk)
+        {
+            AddRow(id, true);
+        }
+
+        foreach (var id in listen)
+        {
+            AddRow(id, false);
+        }
+    }
+
+    private void AddRow(string channel, bool canTalk)
+    {
+        var info = _owner.GetInfo(channel);
+        var row = new VoiceChannelRow(channel, info, _owner.GetIcon(info.Icon), canTalk);
+        row.Picked += () => _owner.Tune(_slot, channel);
+        _rows.Add(row);
+        _rowBox.AddChild(row);
+    }
+}

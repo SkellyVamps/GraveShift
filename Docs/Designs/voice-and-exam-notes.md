@@ -119,3 +119,22 @@ Answers:
 - "The exams should be all good but make sure the exam is easily editable if I need to change it in the future": the 127
   questions are approved. One file per exam in `Resources/Prototypes/_GraveShift/Merits/Exams/`, each question with its
   right and wrong answers next to it; no second file to keep in step. How-to: `Docs/editing-exams.md`.
+
+### Step 2 as built (2026-12-25): the Headset channels panel
+
+Seen in a real client on a test server (panel, PDA program, options tab). Not yet heard with real microphones.
+
+- Opens as a PDA program on every PDA, with E on the worn headset (a held one swaps on), from the chat bar's radio menu, the Voice
+  options tab, or a console command.
+- Primary starts on the headset's default channel in the left ear, secondary empty in the right ear. If the default is Common and voice
+  on Common is off, the first usable channel is taken. Channels start fresh each round; ear, volume and keys are remembered.
+- Radio voice is sent only to people tuned to the channel with that ear on. The same channel may be in both slots; the primary
+  side counts unless its ear is off. Loudspeakers and ghosts work as before; voice-only channels never play on loudspeakers.
+- Whole department channels are listed too, and channels a headset can only hear can be picked to listen.
+- The second talk key has no default. Holding both keys talks on both channels, and the voice log names both.
+- The always-on channel of the chat bar is always one of the two slots. If a new headset lacks it, the microphone goes back to
+  local talking instead of moving to another channel.
+- Privacy: listener counts name only channels the asker's own radio has, and bystanders are no longer told which channel a speaker
+  is on (Goob sent that).
+- A body that can only receive hears the first channel until the player picks another; before, it heard all of them.
+- Left for later: handheld radio and intercom windows, the disguiser, character voices.

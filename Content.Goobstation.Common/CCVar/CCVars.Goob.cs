@@ -540,6 +540,20 @@ public sealed partial class GoobCVars
     public static readonly CVarDef<bool> VoiceChatRangeCircle =
         CVarDef.Create("voice.range_circle", true, CVar.CLIENTONLY | CVar.ARCHIVE, "Show a circle around you for how far your voice carries, after you change talking mode and while whispering.");
 
+    // GraveShift start - voice panel
+    public static readonly CVarDef<int> VoiceChatPrimaryEar =
+        CVarDef.Create("voice.primary_ear", 0, CVar.CLIENTONLY | CVar.ARCHIVE, "Ear you hear your primary voice channel in: 0 left, 1 both, 2 right, 3 off.");
+
+    public static readonly CVarDef<int> VoiceChatSecondaryEar =
+        CVarDef.Create("voice.secondary_ear", 2, CVar.CLIENTONLY | CVar.ARCHIVE, "Ear you hear your secondary voice channel in: 0 left, 1 both, 2 right, 3 off.");
+
+    public static readonly CVarDef<float> VoiceChatPrimaryVolume =
+        CVarDef.Create("voice.primary_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE, "Volume multiplier for your primary voice channel, 0 to 2. Applied on top of voice.radio_volume.");
+
+    public static readonly CVarDef<float> VoiceChatSecondaryVolume =
+        CVarDef.Create("voice.secondary_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE, "Volume multiplier for your secondary voice channel, 0 to 2. Applied on top of voice.radio_volume.");
+    // GraveShift end
+
     // GraveShift start - voice acoustics
     public static readonly CVarDef<bool> VoiceChatAcoustics =
         CVarDef.Create("voice.acoustics", true, CVar.SERVERONLY | CVar.ARCHIVE, "Whether walls and vacuum stop voice heard in person and closed doors and windows muffle it. Radio is not affected. If off, voice goes by distance alone.");

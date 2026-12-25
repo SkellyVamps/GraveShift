@@ -138,6 +138,8 @@ public sealed class MsgVoiceSettings : NetMessage
 
     public bool HearSelf;
     public bool Receive = true;
+    public bool PrimaryOff; // GraveShift - no radio voice from the primary channel
+    public bool SecondaryOff; // GraveShift
     public List<string> MutedChannels = new();
     public List<ushort> MutedSpeakers = new();
 
@@ -145,6 +147,8 @@ public sealed class MsgVoiceSettings : NetMessage
     {
         HearSelf = buffer.ReadBoolean();
         Receive = buffer.ReadBoolean();
+        PrimaryOff = buffer.ReadBoolean(); // GraveShift
+        SecondaryOff = buffer.ReadBoolean(); // GraveShift
 
         var count = Math.Min(buffer.ReadVariableInt32(), MaxMutedChannels);
         MutedChannels = new List<string>(Math.Max(count, 0));
@@ -165,6 +169,8 @@ public sealed class MsgVoiceSettings : NetMessage
     {
         buffer.Write(HearSelf);
         buffer.Write(Receive);
+        buffer.Write(PrimaryOff); // GraveShift
+        buffer.Write(SecondaryOff); // GraveShift
 
         var count = Math.Min(MutedChannels.Count, MaxMutedChannels);
         buffer.WriteVariableInt32(count);
@@ -276,17 +282,20 @@ public sealed class MsgVoicePushToTalk : NetMessage
 
     public bool Pressed;
     public bool Radio;
+    public bool Secondary; // GraveShift - with Radio: the key of the secondary channel
 
     public override void ReadFromBuffer(NetIncomingMessage buffer, IRobustSerializer serializer)
     {
         Pressed = buffer.ReadBoolean();
         Radio = buffer.ReadBoolean();
+        Secondary = buffer.ReadBoolean(); // GraveShift
     }
 
     public override void WriteToBuffer(NetOutgoingMessage buffer, IRobustSerializer serializer)
     {
         buffer.Write(Pressed);
         buffer.Write(Radio);
+        buffer.Write(Secondary); // GraveShift
     }
 }
 
