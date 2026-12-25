@@ -2090,7 +2090,7 @@ Collected from four rounds on Box, Cog, Origin and Delta with one server and one
 | Question | Answer |
 |---|---|
 | Voice on the Common channel | On by default |
-| Second talk key | We pick a free key as its default |
+| Second talk key | We pick a free key as its default. Later the same day: also Alt+M (M is the primary talk key), beside Mouse 4 |
 | Explosion of a hacking mishap | Stays as built |
 | Untrained penalty for bows and the nail gun | Bows yes, nail gun no |
 | Skill handbooks: one filled bookshelf in five, crate for 1,000 | Keep |
