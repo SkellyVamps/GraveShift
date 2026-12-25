@@ -101,6 +101,10 @@ GraveShift too, beside Goob's own voice controls. Answers, which replace the old
   a talking person starts at the RIGHT and runs left for the right ear, starts at the LEFT and runs right for the left
   ear, and for both ears looks like today's but starts at the centre (replaces the directions given under suggestion 2).
 
+## Step 3 go-ahead (owner, 2026-12-25)
+The disguiser is next, without waiting for the play-test of the panel. Voice on Common is on by default (answer 20 assumed it), and
+the second talk key gets a default key.
+
 # Department exams: owner's answers
 
 # Department exams (owner, 2026-12-22, to do AFTER the standing points build workflow whkys2cpu ends)

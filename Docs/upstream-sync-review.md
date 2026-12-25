@@ -2084,3 +2084,27 @@ Collected from four rounds on Box, Cog, Origin and Delta with one server and one
 - Two warnings are left in our own projects, both waiting for the owner: the old solution format and `CosmicGlyphSystem`.
 - Warnings now stop a Release build in our own projects, with official's list of exceptions plus `RA0028` for now. Checked: a
   full build, a test warning that did stop the build, packaging for Linux and Windows, and starting the Linux package.
+
+## Owner's answers of 2026-12-25
+
+| Question | Answer |
+|---|---|
+| Voice on the Common channel | On by default |
+| Second talk key | We pick a free key as its default |
+| Explosion of a hacking mishap | Stays as built |
+| Untrained penalty for bows and the nail gun | Bows yes, nail gun no |
+| Skill handbooks: one filled bookshelf in five, crate for 1,000 | Keep |
+| Stun protections that never worked (Hulk, Rust heretic, Spellblade shield, Realignment) and Ninjutsu's Dirty Kill | Repair all |
+| Wraith's Haunt | Flashes everyone nearby |
+| Older bugs | Fix the changeling screech, the floor decals of Lavaland ruins, the outer clothing penalty popup and the clown car animation |
+| Cosmic glyph: how many cultists it needs | Shown on examine to cult members only |
+| Old solution format | Convert; where two lists differ, the newer one wins (syndicate cigarette: 15 nicotine, no omnizine) |
+| Traitor codewords at Central Command | The real ones, sent by fax to Central Command only, at a random moment 30 to 40 minutes into the round |
+| Rat king event in the Dynamic mode | Cost 10 |
+| Mime assassin | Gets both implants (freedom and death acidifier) |
+| Admin help on Discord | Bring back official's links to earlier messages |
+| Admin help window, name links | Only words of four letters or more |
+| Abductor and wraith windows closing after a choice, admin ghosts finishing crafting at once | Keep both |
+| Dart monkey cube | Gets its unwrap sound |
+| Engine crash report | Not posted |
+| What comes next | Voice step 3, the disguiser, without waiting for the play-test of the panel |
