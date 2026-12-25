@@ -21,7 +21,8 @@
     <PackageVersion Include="NetCord" Version="1.0.0-alpha.388" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
     <PackageVersion Include="OpenTK" Version="4.9.4" />
-    <PackageVersion Include="Veldrid" Version="4.8.0" />
+    <!-- GraveShift - 4.8.0 brings in SharpDX 4.0.1, which needs packages of .NET Core 1.0 with known vulnerabilities -->
+    <PackageVersion Include="Veldrid" Version="4.9.0" />
     <PackageVersion Include="Veldrid.SPIRV" Version="1.0.15" />
   </ItemGroup>
 </Project>
