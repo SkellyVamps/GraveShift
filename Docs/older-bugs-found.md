@@ -131,11 +131,11 @@ By reading the code and in a running game. Not changed, except where it says so.
 - Clown car: the driver is drawn on top of the car, although its settings ask for the car to be drawn over the driver.
 - Content.Server/_DV/CosmicCult/CosmicGlyphSystem.cs, ActivateGlyph: when a glyph finishes, the number of cultists is compared
   with the normal number, not with the lower one of a leader who is alone. Such a leader with one helper at the Glyph of Truth gets
-  its effect, but also the failure sound, no damage to the cultists and no success effect.
+  its effect, but also the failure sound, no damage to the cultists and no success effect. Fixed 2026-12-25.
 - A cult leader gets the mark for being alone when they are made leader while the cult counts one member, or when the other cultists
   are deconverted (with a mind) until one is left. When the others die or are deleted, the count does not go down, so there is no mark.
 - The mark for being alone is never taken away. CosmicCultRuleSystem.OnAddedCultist would do it, but nothing in the code raises its
   event, CosmicCultAddedCultistEvent. A leader who was alone once and then converts others still needs, and reads, 2 instead of 3 at
-  the Glyph of Truth. The number on the glyph and the number needed to start it agree in all these cases.
+  the Glyph of Truth. The number on the glyph and the number needed to start it agree in all these cases. Fixed 2026-12-25.
 - Clown car: when the key is taken, the clown who still sits in the car keeps the "Quiet back there" and "JukeBox" buttons without being
   the driver.

@@ -213,6 +213,7 @@ public sealed class ConvertedSolutionsTest : GameTest
         ("portableChemicalMixer", "buffer", 600, false, []),
 
         ("CigaretteSyndicate", "smokable", 30, true, [("Nicotine", 10), ("Omnizine", 20)]), // Official's mix
+        ("CigaretteSyndicate", "grinded", 15, true, [("Nicotine", 10), ("Omnizine", 5)]), // Goob's limit
 
         // The old list hid a newer one, and the newer one counts.
         ("MobMouse", "food", 30, true, [("UncookedAnimalProteins", 15), ("MouseBites", 3)]), // The bites are from the old list.
@@ -248,7 +249,7 @@ public sealed class ConvertedSolutionsTest : GameTest
                 }
 
                 var cigarette = SEntMan.SpawnAttachedTo("CigaretteSyndicate", map.GridCoords);
-                Assert.That(_solutions.EnumerateSolutions(cigarette).Count(), Is.EqualTo(1), "The syndicate cigarette has a second solution.");
+                Assert.That(_solutions.EnumerateSolutions(cigarette).Count(), Is.EqualTo(2), "The syndicate cigarette needs one solution to smoke and one to grind.");
             }
         });
     }

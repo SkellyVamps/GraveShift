@@ -80,6 +80,13 @@
           Quantity: 10
         - ReagentId: Omnizine
           Quantity: 20
+  # GraveShift start - a pack cannot be ground into a bottle of healing
+  - type: SolutionManager
+    solutions:
+    - SolutionCigaretteSyndicateGround
+  - type: Extractable
+    grindableSolutionName: grinded
+  # GraveShift end
 
 - type: entity
   id: CigaretteOmnizine

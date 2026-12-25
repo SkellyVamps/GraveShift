@@ -2201,7 +2201,7 @@ Data and antagonists:
 
 | Subject | As built |
 |---|---|
-| Syndicate cigarettes | 10 nicotine and 20 omnizine, as official has it, in a cigarette with room for 30 (Goob's others have room for 25). Smoked at the usual speed it lasts about 10 minutes. Grinding gives the same 10 and 20. The old extra list that gave only 5 omnizine when ground is not back |
+| Syndicate cigarettes | 10 nicotine and 20 omnizine, as official has it, in a cigarette with room for 30 (Goob's others have room for 25). Smoked at the usual speed it lasts about 10 minutes. Grinding gives 10 and only 5, Goob's limit, so a pack cannot be turned into a cheap bottle of healing |
 | Who gets them | The syndicate pack and the blueshield's pack, which inherits its contents. Syndicate monkeys and kobolds also start with one such cigarette in the mouth (`SyndicateOperativeGearMonkey`). The text and the price of 5 telecrystals are unchanged |
 | Mice | 15 uncooked protein and 3 mouse bites, room for 30. Exactly the ten mice that had bites before; the cancer mouse never had any |
 | Derelict cyborgs in Dynamic | Two checks could not read a list inside the list: the price and "once per round". Both now can, and so does the check for the delay between runs, which had the same fault |
@@ -2209,7 +2209,7 @@ Data and antagonists:
 | "Once per round" for a list | A list counts as one rule: all runs of its entries together. An event that ends itself at once, because there is no station to come to, does not count, as with every other event |
 | Limits of the cyborg entry | Unchanged: weight 25, 20 players, 30 minutes. The hostile assault cyborg is one of the six (15 parts in 100), as in the other modes. Goob's separate syndicate cyborg event keeps its own limit, so a round can have one of each |
 | Rat king, Haunt | Unchanged, as answered |
-| Cosmic glyph | Starting and examining a glyph ask one shared function (`GetRequiredCultists`). Only a leader with the game's own mark for being alone sees the lower number. The mark is never taken away, so a leader who was alone once keeps the lower number after converting others. The check when a glyph finishes still uses the normal number (questions 6 and 7 in `Docs/pending-decisions.md`). In practice this is the Glyph of Truth: 2 instead of 3 |
+| Cosmic glyph | Starting and examining a glyph ask one shared function (`GetRequiredCultists`). Only a leader with the game's own mark for being alone sees the lower number. The mark goes away when somebody joins the cult, and a glyph started with the lower number counts as a full success, with its success effect and damage In practice this is the Glyph of Truth: 2 instead of 3 |
 
 The cyborg list is the only entry in the game data that uses these checks on a list, so no other event is new in Dynamic rounds.
 Each time Dynamic picks an event after 30 minutes with 20 or more players, every other midround entry now has a smaller share.
@@ -2243,6 +2243,21 @@ Clown car:
 
 Older faults that were found on the way and left alone are in `Docs/older-bugs-found.md`; the questions for the owner are in
 `Docs/pending-decisions.md`.
+
+### Answers to the questions from the second round (2026-12-25)
+
+| Question | Owner's answer |
+|---|---|
+| Omnizine from grinding a syndicate cigarette | Goob's limit is back: 5 per cigarette, 50 per pack |
+| The blueshield's pack has the same cigarettes | Fine |
+| The hostile syndicate cyborg in the derelict list, in Dynamic rounds | Stays |
+| One cyborg from that list and Goob's separate one in the same round | Fine |
+| Wait between two presses of the clown car's cannon button | 3 seconds |
+| A lone leader's Glyph of Truth played its failure sound and did no damage | It counts as a full success |
+| A leader who was alone once kept the lower number for the round | It ends when somebody joins the cult |
+
+The grinder uses a second solution in the cigarette (`SolutionCigaretteSyndicateGround`), so a cigarette that is partly smoked
+still grinds to the full 10 and 5, as it did in Goob.
 
 ## Voice disguiser: answers and choices (2026-12-25)
 

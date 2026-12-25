@@ -812,3 +812,19 @@
       reagents:
       - ReagentId: Blood
         Quantity: 15
+
+# What the grinder gets out of a syndicate cigarette: less omnizine than a smoker does.
+- type: entity
+  parent: Solution
+  id: SolutionCigaretteSyndicateGround
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: grinded
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Nicotine
+        Quantity: 10
+      - ReagentId: Omnizine
+        Quantity: 5

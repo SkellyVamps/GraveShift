@@ -16,19 +16,7 @@ All eight answered on 2026-12-25; the answers are in `Docs/upstream-sync-review.
 
 ## Questions from building the second round
 
-None of them blocks anything; what is built now stands in brackets.
-
-1. Grinding a pack of syndicate cigarettes gives 200 omnizine for 5 telecrystals. Goob had limited it on purpose to 5 per ground
-   cigarette, 50 per pack. Should that limit come back? (No limit, as in official.)
-2. The blueshield's pack holds the same cigarettes, so it has the omnizine too. Is that fine? (Yes; its text promises a slow medication.)
-3. The derelict cyborg list includes a hostile syndicate assault cyborg, which can now also come in Dynamic rounds. Is that fine?
-   (It stays in the list, as in the other modes.)
-4. Dynamic rounds can have one cyborg from that list and also Goob's separate syndicate cyborg. Is that fine? (Both are possible.)
-5. Clown car: is a wait of 3 seconds between two presses of the cannon button right? (3 seconds.)
-6. A lone cult leader with one helper gets the effect of the Glyph of Truth, but also its failure sound, and the cultists take no
-   damage. Should it count as a full success? (Not changed.)
-7. A cult leader who was alone once keeps the lower number at the Glyph of Truth (2 instead of 3) for the rest of the round, even
-   after converting others. The code was meant to take it away when somebody joins, but that part never runs. Should it? (Not changed.)
+All seven answered on 2026-12-25; the answers are in `Docs/upstream-sync-review.md`, "Answers to the questions from the second round".
 
 ## Standing points
 

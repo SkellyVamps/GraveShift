@@ -749,6 +749,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
         Dirty(uid, cultComp);
 
         rule.Comp.Cultists.Add(uid);
+        RaiseLocalEvent(rule.Owner, new CosmicCultAddedCultistEvent()); // GraveShift - nothing raised it
     }
 
     private void OnAssociateRule(ref CosmicCultAssociateRuleEvent args)
@@ -872,6 +873,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
 
         cult.Comp.TotalCult++;
         cult.Comp.Cultists.Add(uid);
+        RaiseLocalEvent(cult.Owner, new CosmicCultAddedCultistEvent()); // GraveShift - nothing raised it
 
         AdjustCultObjectiveConversion(1);
         UpdateCultData(cult.Comp.MonumentInGame);

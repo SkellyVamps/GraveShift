@@ -124,10 +124,11 @@ public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
 
         if (ent.Comp.User is not { } user) return;
         var cultists = GatherCultists(ent, ent.Comp.ActivationRange);
+        var requiredCultists = GetRequiredCultists(ent, user); // GraveShift - asked first: converting somebody ends the lower number
         var tryInvokeEv = new TryActivateGlyphEvent(user, cultists);
         RaiseLocalEvent(ent, ref tryInvokeEv);
         var tgtpos = Transform(ent).Coordinates;
-        if (tryInvokeEv.Cancelled || cultists.Count < ent.Comp.RequiredCultists)
+        if (tryInvokeEv.Cancelled || cultists.Count < requiredCultists) // GraveShift
         {
             _audio.PlayPvs(ent.Comp.FailSFX, tgtpos);
             return;

@@ -20,6 +20,7 @@ namespace Content.IntegrationTests.Tests._GraveShift.Solutions;
 
 /// <summary>
 /// The cigarettes of the syndicate and blueshield packs hold official's mix of nicotine and omnizine, and a smoker gets both.
+/// Grinding one gives less omnizine.
 /// </summary>
 [TestFixture, TestOf(typeof(SmokingSystem))]
 public sealed class SyndicateCigaretteTest : GameTest
@@ -56,8 +57,8 @@ public sealed class SyndicateCigaretteTest : GameTest
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(Amount(ground!, Nicotine), Is.EqualTo(FixedPoint2.New(10)));
-                Assert.That(Amount(ground!, Omnizine), Is.EqualTo(FixedPoint2.New(20)));
-                Assert.That(ground!.Volume, Is.EqualTo(FixedPoint2.New(30)));
+                Assert.That(Amount(ground!, Omnizine), Is.EqualTo(FixedPoint2.New(5)), "Grinding gives more healing than it should.");
+                Assert.That(ground!.Volume, Is.EqualTo(FixedPoint2.New(15)));
             }
 
             human = SSpawnAtPosition(Human, map.GridCoords);
