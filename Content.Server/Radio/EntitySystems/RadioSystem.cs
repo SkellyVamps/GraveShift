@@ -75,7 +75,9 @@ public sealed partial class RadioSystem : SharedRadioSystem
     /// </summary>
     public int GetFrequency(EntityUid source, RadioChannelPrototype channel)
     {
-        if (TryComp<RadioMicrophoneComponent>(source, out var radioMicrophone))
+        // GraveShift - an intercom on several channels uses the frequency of each
+        if (TryComp<RadioMicrophoneComponent>(source, out var radioMicrophone) &&
+            !(TryComp<IntercomComponent>(source, out var intercom) && intercom.AllChannels))
             return radioMicrophone.Frequency;
 
         return GetChannelFrequency(channel);
@@ -170,7 +172,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         // Goob - official's shared radio code (e.g. SharedRadioDeviceSystem.OnListen) calls this overload.
         // Route it to the language/frequency aware one below.
         // Nuclear-14: a radio microphone (handheld radio, intercom) transmits on its own frequency.
-        int? frequency = TryComp<RadioMicrophoneComponent>(radioSource, out var microphone) ? microphone.Frequency : null;
+        int? frequency = HasComp<RadioMicrophoneComponent>(radioSource) ? GetFrequency(radioSource, channel) : null; // GraveShift
         SendRadioMessage(messageSource, message, channel, radioSource, language: null, frequency: frequency, escapeMarkup: escapeMarkup);
     }
 

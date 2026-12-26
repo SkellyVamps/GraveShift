@@ -77,3 +77,13 @@ Entries:
     message: "Cyborgs and the station AI have a Voice channels button beside their other actions."
   id: 7
   time: '2026-12-26T03:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The channel list of an intercom has All channels, which sends to and plays every channel the intercom has."
+  - type: Tweak
+    message: "Several people can use the same intercom at once."
+  - type: Fix
+    message: "An intercom's window no longer closes at once for the station AI when someone else has it open. Other machines for one person at a time no longer flash their window when they are in use."
+  id: 8
+  time: '2026-12-26T04:45:00.0000000+00:00'

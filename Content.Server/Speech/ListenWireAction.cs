@@ -87,7 +87,11 @@ public sealed partial class ListenWireAction : BaseToggleWireAction
         // The reason for the override is to make the voice sound like its coming from electrity rather than the intercom.
         voiceOverrideComp.NameOverride = Loc.GetString("wire-listen-pulse-identifier");
         voiceOverrideComp.Enabled = true;
-        _radio.SendRadioMessage(wire.Owner, noiseMsg, _protoMan.Index<RadioChannelPrototype>(radioMicroPhoneComp.BroadcastChannel), wire.Owner);
+        // GraveShift - an intercom can be on several channels
+        foreach (var channel in EntityManager.System<RadioDeviceSystem>().GetBroadcastChannels((wire.Owner, radioMicroPhoneComp)))
+        {
+            _radio.SendRadioMessage(wire.Owner, noiseMsg, _protoMan.Index(channel), wire.Owner);
+        }
         voiceOverrideComp.Enabled = false;
 
         base.Pulse(user, wire);

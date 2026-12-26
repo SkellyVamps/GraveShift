@@ -2525,3 +2525,15 @@ The owner asked for both.
 | Opening the voice channel window | A "Voice channels" button in the action bar of cyborgs and the AI (owner). It also closes the window. The button beside the chat box stays |
 | AI in an intellicard | As before: it is not connected, so it talks to the people around the card |
 | Holopad calls and station broadcasts | Still carry the AI's voice. It goes to Binary at the same time, as people beside a phone also hear the caller |
+
+## Intercoms: all channels, and several users (2026-12-25)
+
+The owner tested the server and reported that an intercom's window opened for the station AI and closed at once.
+
+| Topic | Choice |
+|---|---|
+| Cause | An intercom was for one user at a time. The AI's client opened the window, and the server closed it because someone else had it open |
+| How many people can use an intercom | Everyone at once, the AI too. They share its settings (owner) |
+| Other machines for one user | Still one at a time. The second person only gets the message that it is in use, and no window for a moment. Repaired in `ActivatableUISystem` |
+| Channels | The list has "All channels": sends to and plays every channel the intercom has. Intercoms still start on one channel (owner) |
+| Our choices | "All channels" only shows with two or more channels. Typed words that come in on several channels are spoken once. If keys are taken out until one channel is left, the intercom is on that one |

@@ -8,6 +8,7 @@ using Content.Shared._NC.Radio;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
 using Content.Shared.Radio.EntitySystems;
+using Content.Shared.Speech;
 using Content.Shared.Wires;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
@@ -116,6 +117,76 @@ public sealed class VoiceRadioFrequencyTest : VoiceRadioDeviceGameTest
 
         await SelectChannel(intercom, Common);
         Assert.That(await Routes(talker, speaker), Is.Empty, "The speaker stayed on the old channel.");
+    }
+
+    [Test]
+    public async Task AnIntercomCanUseAllItsChannels()
+    {
+        await BuildCorridor();
+        var (speaker, speakerBody) = await AddPlayer(0.5f, 0.5f);
+        var intercom = await AddIntercom(1, Common, speaker: true, microphone: true);
+        await EmbodyClient(Far);
+        var listener = ServerSession!;
+        await Wear(listener.AttachedEntity!.Value, Security);
+        await Pick(listener, Content.Goobstation.Shared._GraveShift.VoiceChat.VoiceRadioSlot.Primary, SecurityChannel);
+        var (talker, _) = await AddWearer(-Far, Security);
+
+        await SelectAll(intercom);
+        foreach (var channel in new[] { SecurityChannel, Common })
+        {
+            await Pick(listener, Content.Goobstation.Shared._GraveShift.VoiceChat.VoiceRadioSlot.Primary, channel);
+            Assert.That(await Routes(speaker, listener), Is.EqualTo(new[] { VoiceRoute.Radio }), $"Into it, on {channel}.");
+            Assert.That(await ReadsTyped(speakerBody, intercom, channel), Is.True, $"Typed, on {channel}.");
+            await AlwaysOn(talker, channel);
+            Assert.That(await Routes(talker, speaker), Is.EqualTo(new[] { VoiceRoute.RadioSpeaker }), $"Out of it, on {channel}.");
+        }
+
+        // With the talk key too.
+        await Server.WaitPost(() => Devices.SetMicrophoneEnabled(intercom, null, false, true));
+        await OpenIntercom(intercom, speakerBody);
+        await Talk(speaker, intercom);
+        Assert.That(await SentOn(speaker), Does.Contain(SecurityChannel).And.Contain(Common));
+        await Talk(speaker, null);
+        await Server.WaitPost(() => Devices.SetMicrophoneEnabled(intercom, null, true, true));
+
+        await SelectChannel(intercom, Common);
+        Assert.That(await SentOn(speaker), Is.EqualTo(Common), "One channel again.");
+        await AlwaysOn(talker, SecurityChannel);
+        Assert.That(await Routes(talker, speaker), Is.Empty);
+    }
+
+    [Test]
+    public async Task WordsOnSeveralChannelsComeOutOnce()
+    {
+        await BuildCorridor();
+        var (_, speaker) = await AddPlayer(0.5f, 0.5f);
+        var sender = await AddIntercom(1, Common, microphone: true);
+        var receiver = await AddIntercom(8, Common, speaker: true);
+        await EmbodyClient(8.5f, 0.5f);
+
+        foreach (var (send, receive) in new[] { (false, false), (true, false), (false, true), (true, true) })
+        {
+            await SelectChannel(sender, Common);
+            await SelectChannel(receiver, Common);
+            if (send)
+                await SelectAll(sender);
+            if (receive)
+                await SelectAll(receiver);
+
+            var words = $"zebra {send} {receive}";
+            var lines = await Read(() => SEntMan.EventBus.RaiseLocalEvent(sender, new ListenEvent(words, speaker)));
+            Assert.That(lines.Count(line => line.Message.Contains(words, StringComparison.OrdinalIgnoreCase)), Is.EqualTo(1), words);
+        }
+    }
+
+    private async Task SelectAll(EntityUid intercom)
+    {
+        await Server.WaitAssertion(() =>
+        {
+            SEntMan.EventBus.RaiseLocalEvent(intercom, new SelectAllIntercomChannelsMessage { Actor = intercom });
+            Assert.That(SEntMan.GetComponent<IntercomComponent>(intercom).AllChannels, Is.True);
+        });
+        await RunTicksSync(5);
     }
 
     /// <summary>

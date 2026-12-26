@@ -104,6 +104,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private readonly HashSet<ICommonSession> _broadcastRecipients = new();
     private readonly List<EntityUid> _radioReceivers = new();
     private readonly List<VoiceTransmissionSource> _transmissions = new(); // GraveShift
+    private readonly List<RadioChannelPrototype> _deviceChannels = new(); // GraveShift
     // GraveShift start - one mix for each frequency of a channel
     private readonly Dictionary<(string Channel, int Frequency), VoiceRadioMixer> _mixers = new();
     private readonly List<(string Channel, int Frequency)> _idleMixers = new();
@@ -201,7 +202,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     {
         var speaker = GetSpeaker(session.UserId);
         _acoustics.ResetPositions();
-        if (device is { } uid && !(session.AttachedEntity is { } body && _devices.TryGetHeldChannel(body, uid, out _)))
+        if (device is { } uid && !(session.AttachedEntity is { } body && _devices.TryGetHeldChannels(body, uid, _deviceChannels)))
             device = null;
 
         if (speaker.HeldDevice == device)
@@ -219,7 +220,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
         if (!_player.TryGetSessionById(speaker.User, out var session) ||
             session.AttachedEntity is not { } uid ||
-            !_devices.TryGetHeldChannel(uid, device, out _))
+            !_devices.TryGetHeldChannels(uid, device, _deviceChannels))
         {
             speaker.HeldDevice = null;
         }
@@ -1017,8 +1018,13 @@ public sealed partial class VoiceChatSystem : EntitySystem
     private void GetTransmissions(EntityUid uid, Speaker speaker)
     {
         _radioVoice.GetTransmissions(uid, speaker.PushToTalkRadio, speaker.PushToTalkSecondary, !speaker.PushToTalk && speaker.HeldDevice == null, _transmissions);
-        if (speaker.HeldDevice is { } device && _devices.TryGetHeldChannel(uid, device, out var channel))
-            _transmissions.Add(new VoiceTransmissionSource(channel.ID, channel, device));
+        if (speaker.HeldDevice is { } device && _devices.TryGetHeldChannels(uid, device, _deviceChannels))
+        {
+            foreach (var channel in _deviceChannels)
+            {
+                _transmissions.Add(new VoiceTransmissionSource(channel.ID, channel, device));
+            }
+        }
 
         if (_transmissions.Count == 0 && !speaker.PushToTalkRadio && !speaker.PushToTalkSecondary && speaker.HeldDevice == null &&
             _aiHeldQuery.HasComp(uid))
@@ -1052,15 +1058,22 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
             var attempt = new ListenAttemptEvent(speaker);
             RaiseLocalEvent(microphone, attempt);
-            if (attempt.Cancelled || !_radioVoice.TryGetMicrophoneChannel(microphoneComp.BroadcastChannel, out var channel))
+            if (attempt.Cancelled)
                 continue;
 
             // GraveShift start
+            _devices.GetMicrophoneChannels((microphone, microphoneComp), _deviceChannels);
+            if (_deviceChannels.Count == 0)
+                continue;
+
             var pickup = VoiceAcoustic.Clean;
             if (_acoustics.Enabled && !_acoustics.TryGetAcoustic(speaker, microphone, directRange, directRange, out pickup, out _))
                 continue;
 
-            _microphones.Add(new PickedUp(microphone, channel, pickup, distance));
+            foreach (var channel in _deviceChannels)
+            {
+                _microphones.Add(new PickedUp(microphone, channel, pickup, distance));
+            }
         }
 
         // Several microphones can be on one frequency. The one that hears the voice best sends it.

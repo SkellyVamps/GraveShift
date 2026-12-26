@@ -17,6 +17,9 @@ public sealed partial class IntercomMenu : FancyWindow
     public event Action<bool>? OnMicPressed;
     public event Action<bool>? OnSpeakerPressed;
     public event Action<string>? OnChannelSelected;
+    public event Action? OnAllChannelsSelected; // GraveShift
+
+    private const int AllChannels = -1; // GraveShift - the id of this choice in the list
 
     private readonly List<string> _channels = new();
 
@@ -31,6 +34,13 @@ public sealed partial class IntercomMenu : FancyWindow
         // GraveShift - moved here from Update, which added it again each time and so sent every choice several times
         ChannelOptions.OnItemSelected += args =>
         {
+            if (args.Id == AllChannels)
+            {
+                ChannelOptions.SelectId(args.Id);
+                OnAllChannelsSelected?.Invoke();
+                return;
+            }
+
             if (!_channels.TryGetValue(args.Id, out var proto))
                 return;
 
@@ -62,6 +72,15 @@ public sealed partial class IntercomMenu : FancyWindow
             if (channel == entity.Comp.CurrentChannel)
                 ChannelOptions.Select(i);
         }
+
+        // GraveShift start
+        if (entity.Comp.SupportedChannels.Count > 1)
+        {
+            ChannelOptions.AddItem(Loc.GetString("intercom-options-all"), AllChannels);
+            if (entity.Comp.AllChannels)
+                ChannelOptions.SelectId(AllChannels);
+        }
+        // GraveShift end
 
         if (entity.Comp.SupportedChannels.Count == 0)
         {

@@ -12,6 +12,7 @@ using Content.Shared.Ghost.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
+using Content.Shared.Radio.EntitySystems;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Speech;
 using Robust.Server.GameObjects;
@@ -25,6 +26,7 @@ public sealed partial class VoiceRadioDeviceSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
+    [Dependency] private SharedRadioDeviceSystem _radios = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private VoiceAudibilitySystem _acoustics = default!;
     [Dependency] private VoiceChatSystem _voice = default!;
@@ -61,12 +63,13 @@ public sealed partial class VoiceRadioDeviceSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether someone can talk into this device with the talk key or the button in its window, and on which channel.
+    /// Whether someone can talk into this device with the talk key or the button in its window, and on which channels.
     /// Its own microphone switch does not matter.
     /// </summary>
-    public bool TryGetHeldChannel(EntityUid speaker, EntityUid device, out RadioChannelPrototype channel)
+    /// <param name="channels">Filled with the channels. More than one only for an intercom that is set to all of them.</param>
+    public bool TryGetHeldChannels(EntityUid speaker, EntityUid device, List<RadioChannelPrototype> channels)
     {
-        channel = default!;
+        channels.Clear();
         if (TerminatingOrDeleted(device) ||
             HasComp<GhostComponent>(speaker) ||
             !HasComp<VoiceRadioDeviceComponent>(device) ||
@@ -84,7 +87,22 @@ public sealed partial class VoiceRadioDeviceSystem : EntitySystem
         // Power, a cut microphone wire and whether the way to it is clear.
         var attempt = new ListenAttemptEvent(speaker);
         RaiseLocalEvent(device, attempt);
-        return !attempt.Cancelled && _radio.TryGetMicrophoneChannel(microphone.BroadcastChannel, out channel);
+        if (!attempt.Cancelled)
+            GetMicrophoneChannels((device, microphone), channels);
+        return channels.Count > 0;
+    }
+
+    /// <summary>
+    /// The channels a microphone sends voices to.
+    /// </summary>
+    public void GetMicrophoneChannels(Entity<RadioMicrophoneComponent> microphone, List<RadioChannelPrototype> channels)
+    {
+        channels.Clear();
+        foreach (var id in _radios.GetBroadcastChannels(microphone))
+        {
+            if (_radio.TryGetMicrophoneChannel(id, out var channel))
+                channels.Add(channel);
+        }
     }
 
     /// <summary>

@@ -1,21 +1,30 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #nullable enable
+using System.Collections.Generic;
 using System.Linq;
+using Content.Client.Radio.Ui;
 using Content.Client.UserInterface.Systems.Chat.Controls;
 using Content.Goobstation.Client._GraveShift.VoiceChat;
 using Content.Goobstation.Server.VoiceChat;
 using Content.Goobstation.Shared._GraveShift.VoiceChat;
 using Content.Goobstation.Shared.VoiceChat;
 using Content.IntegrationTests.Fixtures.Attributes;
+using Content.Shared.Interaction;
+using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.SurveillanceCamera.Components;
+using Robust.Client.Input;
+using Robust.Client.UserInterface;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Input;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
+using InputSystem = Robust.Client.GameObjects.InputSystem;
 using ClientActionsSystem = Content.Client.Actions.ActionsSystem;
 
 namespace Content.IntegrationTests.Tests._GraveShift.VoiceChat;
@@ -27,10 +36,26 @@ namespace Content.IntegrationTests.Tests._GraveShift.VoiceChat;
 public sealed class VoiceSiliconTest : VoiceRadioDeviceGameTest
 {
     private const string Borg = "BorgChassisGeneric";
+    private const string OneUserIntercom = "VoiceTestOneUserIntercom";
+
+    [TestPrototypes]
+    private const string Prototypes = $"""
+        - type: entity
+          id: {OneUserIntercom}
+          parent: {Intercom}
+          components:
+          - type: ActivatableUI
+            singleUser: true
+        """;
 
     [SidedDependency(Side.Client)] private ClientActionsSystem _clientActions = default!;
     [SidedDependency(Side.Client)] private VoiceChannelsMenuSystem _menu = default!;
+    [SidedDependency(Side.Client)] private IInputManager _input = default!;
+    [SidedDependency(Side.Client)] private IGameTiming _timing = default!;
+    [SidedDependency(Side.Client)] private InputSystem _inputSystem = default!;
+    [SidedDependency(Side.Client)] private IUserInterfaceManager _interface = default!;
     [SidedDependency(Side.Server)] private IPrototypeManager _prototypes = default!;
+    [SidedDependency(Side.Server)] private SharedInteractionSystem _interaction = default!;
     [SidedDependency(Side.Server)] private SharedContainerSystem _containers = default!;
     [SidedDependency(Side.Server)] private SharedStationAiSystem _stationAi = default!;
 
@@ -176,6 +201,88 @@ public sealed class VoiceSiliconTest : VoiceRadioDeviceGameTest
                 Assert.That(buttons, Is.EqualTo(shown ? 1 : 0), who);
             });
         }
+    }
+
+    /// <summary>
+    /// With only one user at a time, the window flashed open and closed again while someone else had it open.
+    /// </summary>
+    [Test]
+    public async Task AnIntercomWindowStaysOpenForTheAi()
+    {
+        await BuildCorridor();
+        var brain = await AddCore();
+        var intercom = await AddIntercom(3, SecurityChannel);
+        await Server.WaitAssertion(() => Assert.That(Players.SetAttachedEntity(ServerSession!, brain, true), Is.True));
+        await RunRefresh();
+
+        // Someone at the intercom has it open already.
+        var (_, person) = await AddPlayer(3.5f, 0.5f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(_interaction.InteractionActivate(person, intercom), Is.True);
+            Assert.That(Ui.IsUiOpen(intercom, IntercomUiKey.Key, person), Is.True);
+        });
+        await RunTicksSync(5);
+
+        await ClickOn(intercom, BoundKeyState.Down);
+        await ClickOn(intercom, BoundKeyState.Up);
+        var seen = new List<int>();
+        for (var i = 0; i < 40; i++)
+        {
+            await RunTicksSync(1);
+            await Client.WaitPost(() => seen.Add(_interface.WindowRoot.Children.OfType<IntercomMenu>().Count()));
+        }
+
+        Assert.That(seen[^1], Is.EqualTo(1), $"Windows: {string.Join(' ', seen)}");
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Ui.IsUiOpen(intercom, IntercomUiKey.Key, brain), Is.True);
+            Assert.That(Ui.IsUiOpen(intercom, IntercomUiKey.Key, person), Is.True);
+        });
+    }
+
+    /// <summary>
+    /// A machine for one person only says that it is in use, without showing its window for a moment.
+    /// </summary>
+    [Test]
+    public async Task AMachineInUseDoesNotFlash()
+    {
+        await BuildCorridor();
+        var brain = await AddCore();
+        var intercom = await Place(OneUserIntercom, 3, 0);
+        await SetPower(intercom, true);
+        await Server.WaitAssertion(() => Assert.That(Players.SetAttachedEntity(ServerSession!, brain, true), Is.True));
+        await RunRefresh();
+        var (_, person) = await AddPlayer(3.5f, 0.5f);
+        await Server.WaitAssertion(() => Assert.That(_interaction.InteractionActivate(person, intercom), Is.True));
+        await RunTicksSync(5);
+
+        await ClickOn(intercom, BoundKeyState.Down);
+        for (var i = 0; i < 10; i++)
+        {
+            await Client.WaitAssertion(() => Assert.That(_interface.WindowRoot.Children.OfType<IntercomMenu>(), Is.Empty, $"After {i} ticks."));
+            await RunTicksSync(1);
+        }
+
+        await ClickOn(intercom, BoundKeyState.Up);
+        await Server.WaitAssertion(() => Assert.That(Ui.IsUiOpen(intercom, IntercomUiKey.Key, brain), Is.False));
+    }
+
+    private async Task ClickOn(EntityUid target, BoundKeyState state)
+    {
+        await Client.WaitPost(() =>
+        {
+            var uid = ToClientUid(target);
+            var use = _input.NetworkBindMap.KeyFunctionID(EngineKeyFunctions.Use);
+            var message = new ClientFullInputCmdMessage(_timing.CurTick, _timing.TickFraction, use)
+            {
+                State = state,
+                Coordinates = CEntMan.GetComponent<TransformComponent>(uid).Coordinates,
+                Uid = uid,
+            };
+            _inputSystem.HandleInputCommand(Client.Session, EngineKeyFunctions.Use, message);
+        });
+        await RunTicksSync(1);
     }
 
     private async Task<(ICommonSession Session, EntityUid Brain)> AddAi()

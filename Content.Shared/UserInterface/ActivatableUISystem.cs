@@ -101,7 +101,8 @@ public sealed partial class ActivatableUISystem : EntitySystem
             var message = Loc.GetString("machine-already-in-use", ("machine", ent));
             _popup.PopupEntity(message, ent, user);
 
-            if (_ui.IsUiOpen(ent.Owner, ent.Comp.Key))
+            // GraveShift - a client only knows of its own open windows. It would open one that the server then closes.
+            if (_ui.IsUiOpen(ent.Owner, ent.Comp.Key) || _net.IsClient)
                 return true;
 
             Log.Error($"Activatable UI has user without being opened? Entity: {ToPrettyString(ent)}. User: {ent.Comp.CurrentSingleUser}, Key: {ent.Comp.Key}");

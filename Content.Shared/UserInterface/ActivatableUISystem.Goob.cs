@@ -1,10 +1,12 @@
 using Content.Shared.Interaction;
+using Robust.Shared.Network;
 
 namespace Content.Shared.UserInterface;
 
 public sealed partial class ActivatableUISystem
 {
     [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private INetManager _net = default!; // GraveShift
 
     private bool InteractUI(EntityUid user, EntityUid uiEntity, ActivatableUIComponent aui)
     {

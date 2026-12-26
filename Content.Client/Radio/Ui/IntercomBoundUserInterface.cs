@@ -43,6 +43,7 @@ public sealed class IntercomBoundUserInterface : BoundUserInterface
         };
 
         // GraveShift
+        _menu.OnAllChannelsSelected += () => SendMessage(new SelectAllIntercomChannelsMessage());
         if (IoCManager.Instance is { } ioc && ioc.TryResolveType<IVoiceRadioControls>(out var voice))
             _menu.VoiceControls.AddChild(voice.Create(this));
     }

@@ -27,12 +27,14 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
 
     // Used to prevent a shitter from using a bunch of radios to spam chat.
     private readonly HashSet<(string, EntityUid, RadioChannelPrototype)> _recentlySent = [];
+    private readonly HashSet<(string Message, EntityUid Source, EntityUid Speaker)> _recentlyPlayed = []; // GraveShift
 
     /// <inheritdoc/>
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
         _recentlySent.Clear();
+        _recentlyPlayed.Clear(); // GraveShift
     }
 
     #region Component Init
@@ -221,6 +223,14 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
 
         using (args.PushGroup(nameof(RadioMicrophoneComponent)))
         {
+            // GraveShift start
+            if (UsesAllChannels(ent))
+            {
+                args.PushMarkup(Loc.GetString("intercom-examine-all-channels"));
+                return;
+            }
+            // GraveShift end
+
             args.PushMarkup(Loc.GetString("radio-microphone-component-examine",
                 ("color", proto.Color),
                 ("channel", proto.LocalizedName),
@@ -234,9 +244,13 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
         if (HasComp<RadioSpeakerComponent>(args.Source))
             return; // no feedback loops please.
 
-        var channel = ProtoMan.Index(ent.Comp.BroadcastChannel);
-        if (_recentlySent.Add((args.Message, args.Source, channel)))
-            _radio.SendRadioMessage(args.Source, args.Message, channel, ent.Owner);
+        // GraveShift - an intercom can be on several channels
+        foreach (var id in GetBroadcastChannels(ent))
+        {
+            var channel = ProtoMan.Index(id);
+            if (_recentlySent.Add((args.Message, args.Source, channel)))
+                _radio.SendRadioMessage(args.Source, args.Message, channel, ent.Owner);
+        }
     }
 
     [SubscribeLocalEvent]
@@ -253,6 +267,10 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
     private void OnReceiveRadio(Entity<RadioSpeakerComponent> ent, ref RadioReceiveEvent args)
     {
         if (ent.Owner == args.RadioSource || ent.Comp.PowerRequired && !_power.IsPowered(ent.Owner)) // Goobstation, powered required
+            return;
+
+        // GraveShift - on several channels, the same words can come in more than once
+        if (!_recentlyPlayed.Add((args.OriginalChatMsg.Message, args.MessageSource, ent.Owner)))
             return;
 
         var nameEv = new TransformSpeakerNameEvent(args.MessageSource, Name(args.MessageSource));
@@ -285,7 +303,7 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
         if (ent.Comp.CurrentChannel != null && ent.Comp.SupportedChannels.Contains(ent.Comp.CurrentChannel.Value))
             channel = ent.Comp.CurrentChannel;
 
-        SetIntercomChannel(ent, channel);
+        SetIntercomChannel(ent, channel, ent.Comp.AllChannels); // GraveShift - all channels
     }
 
     [SubscribeLocalEvent]
@@ -323,9 +341,39 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
         SetIntercomChannel(ent, args.Channel);
     }
 
-    private void SetIntercomChannel(Entity<IntercomComponent> ent, ProtoId<RadioChannelPrototype>? channel)
+    // GraveShift
+    [SubscribeLocalEvent]
+    private void OnSelectAllIntercomChannels(Entity<IntercomComponent> ent, ref SelectAllIntercomChannelsMessage args)
+    {
+        if (ent.Comp.RequiresPower && !_power.IsPowered(ent.Owner))
+            return;
+
+        if (ent.Comp.SupportedChannels.Count > 1)
+            SetIntercomChannel(ent, ent.Comp.CurrentChannel ?? ent.Comp.SupportedChannels[0], true);
+    }
+
+    /// <summary>
+    /// GraveShift - whether this is an intercom that is set to all of its channels.
+    /// </summary>
+    public bool UsesAllChannels(EntityUid device)
+    {
+        return TryComp<IntercomComponent>(device, out var intercom) && intercom.AllChannels;
+    }
+
+    /// <summary>
+    /// GraveShift - the channels this microphone sends to: one, or several for an intercom that is set to all of them.
+    /// </summary>
+    public IReadOnlyList<ProtoId<RadioChannelPrototype>> GetBroadcastChannels(Entity<RadioMicrophoneComponent> ent)
+    {
+        return TryComp<IntercomComponent>(ent, out var intercom) && intercom.AllChannels
+            ? intercom.SupportedChannels
+            : new[] { ent.Comp.BroadcastChannel }; // Not [...], which the client's sandbox refuses here
+    }
+
+    private void SetIntercomChannel(Entity<IntercomComponent> ent, ProtoId<RadioChannelPrototype>? channel, bool all = false) // GraveShift - all
     {
         ent.Comp.CurrentChannel = channel;
+        ent.Comp.AllChannels = all && channel != null && ent.Comp.SupportedChannels.Count > 1; // GraveShift
 
         if (TryComp<RadioMicrophoneComponent>(ent, out var mic))
         {
@@ -353,10 +401,12 @@ public abstract partial class SharedRadioDeviceSystem : EntitySystem
             }
             else
             {
-                speaker.Channels = [channel.Value];
-                // GraveShift - a speaker that is already on has to move to the new channel too
+                // GraveShift start - all channels
+                speaker.Channels = ent.Comp.AllChannels ? [.. ent.Comp.SupportedChannels] : [channel.Value];
+                // A speaker that is already on has to move to the new channel too
                 if (speaker.Enabled)
-                    EnsureComp<ActiveRadioComponent>(ent).Channels = [channel.Value];
+                    EnsureComp<ActiveRadioComponent>(ent).Channels = [.. speaker.Channels];
+                // GraveShift end
                 Dirty(ent, speaker);
             }
         }

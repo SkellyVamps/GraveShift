@@ -71,8 +71,7 @@
     layoutId: Intercom
   - type: ActivatableUIRequiresPower
   - type: ActivatableUI
-    key: enum.IntercomUiKey.Key
-    singleUser: true
+    key: enum.IntercomUiKey.Key # GraveShift - no longer singleUser: several people and the station AI can use it at once
   - type: UserInterface
     interfaces:
       enum.IntercomUiKey.Key:

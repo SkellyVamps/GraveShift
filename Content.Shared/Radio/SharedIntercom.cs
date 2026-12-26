@@ -42,3 +42,9 @@ public sealed class SelectIntercomChannelMessage : BoundUserInterfaceMessage
         Channel = channel;
     }
 }
+
+/// <summary>
+/// GraveShift - uses every channel of the intercom at once, until a single one is picked again.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class SelectAllIntercomChannelsMessage : BoundUserInterfaceMessage;
