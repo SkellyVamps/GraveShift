@@ -2742,7 +2742,7 @@ Decided by the owner:
 |---|---|
 | Speed at which bodies cool and warm | Official's: 3000 J per kg and kelvin for every body |
 | Fire | `misc.fire_stack_heat` goes from 1500 to official's 37500. Goob's lower direct burn damage stays |
-| Cold and heat weapons of the old scale | About 10 times today's number. The freezing arrow has less for now, see below; the owner has not confirmed that |
+| Cold and heat weapons of the old scale | About 10 times today's number. The freezing arrow has about 3 times, see below; confirmed by the owner |
 | Magical lamp in the wizard's spellbook | One purchase, like the tarot deck. Its refund rule is unchanged |
 
 Not changed: when and how much heat and cold hurt (Goob's), all clothing, the watts of diseases and of the body's own
@@ -2767,8 +2767,8 @@ Chosen while building it:
 - The helper doesn't look at the surroundings. In space, victims of these powers now warm up too, which they did not before, and then cool down again slowly.
 - Icy Veins now ends. On the old bodies in a warm room the victim warmed up as fast as the power cooled them, so it never reached the 200 K at which it stops: 25 cold damage after 110 seconds and rising. Now it is over after 14 seconds, the victim is warm again 13 seconds later and takes about 4 damage. A Void Curse at the same time doesn't start the warming early; without that, Icy Veins would last over a minute and leave the victim cold.
 - Medicines on the old scale got the factor 10 that official used for leporazine: ibuprofen, the cold burn medicine and herignis (also on the skin), Mono's peranol, and the hydrakin parts of leporazine and frezon. Official's medicines are unchanged.
-- **Stasizium** keeps its old number (-50000), so a pen cools by about 5 degrees. With the factor 10 a pen brought patients to 263 K. Humans take no damage there, but a reptilian (damage below 285 K) would have taken roughly 50 cold damage in five minutes from the medicine that revived them, and small animals far more. For the owner to confirm.
-- **The freezing hardlight arrow** went from -1200000 to -4000000, as much as four temperature gun hits, and not to -12000000. At 10 times, two arrows left a human at 198 K with about 100 cold damage after five minutes, on top of the 50 direct. For the owner to confirm.
+- **Stasizium** keeps its old number (-50000), so a pen cools by about 5 degrees. With the factor 10 a pen brought patients to 263 K. Humans take no damage there, but a reptilian (damage below 285 K) would have taken roughly 50 cold damage in five minutes from the medicine that revived them, and small animals far more. Confirmed by the owner.
+- **The freezing hardlight arrow** went from -1200000 to -4000000, as much as four temperature gun hits, and not to -12000000. At 10 times, two arrows left a human at 198 K with about 100 cold damage after five minutes, on top of the 50 direct. Confirmed by the owner.
 - **Animals** were on official's scale before this change, so the larger numbers of cold weapons hit them harder than before: a corgi takes about 108 cold damage from four temperature gun hits or one freezing arrow. For the owner to decide.
 - **Void Adaption** (changeling) only counted as active, with its popup, alert and chemical price, when one step of cooling was at least a degree. Heavy bodies cool in smaller steps, so its protection from cold air would have been free. It now starts when it begins to hold the body at its safe temperature (294 K for a human) and ends a quarter of a degree above that.
 - The basilisk's ray and Goob's energy gun temperature bolts count as such weapons too.
