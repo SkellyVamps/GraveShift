@@ -89,9 +89,9 @@
   - type: Strap
     position: Stand
     buckleOffset: "0,-0.05"
-  - type: Vehicle
-    requiredHands: 0
-    engineRunning: true
+  - type: Vehicle # GraveShift
+    requiresHands: false
+  - type: VehicleExtras # GraveShift
     renderOver: North, NorthEast, NorthWest
   - type: MovementSpeedModifier
     acceleration: 10

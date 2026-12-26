@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Vehicles;
+using Content.Shared.Vehicle.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 
 namespace Content.Goobstation.Client.Vehicles;
 
-public sealed partial class VehicleSystem : SharedVehicleSystem
+/// <summary>
+/// GraveShift - The looks of <see cref="VehicleExtrasComponent"/>. Was the client half of Goob's own vehicle system.
+/// </summary>
+public sealed partial class VehicleExtrasVisualsSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private IEyeManager _eye = default!;
@@ -15,34 +19,30 @@ public sealed partial class VehicleSystem : SharedVehicleSystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<VehicleComponent, AppearanceChangeEvent>(OnAppearanceChange);
-        SubscribeLocalEvent<VehicleComponent, MoveEvent>(OnMove);
+        SubscribeLocalEvent<VehicleExtrasComponent, AppearanceChangeEvent>(OnAppearanceChange);
+        SubscribeLocalEvent<VehicleExtrasComponent, MoveEvent>(OnMove);
     }
 
-    private void OnAppearanceChange(Entity<VehicleComponent> ent, ref AppearanceChangeEvent args)
+    private void OnAppearanceChange(Entity<VehicleExtrasComponent> ent, ref AppearanceChangeEvent args)
     {
-        if (args.Sprite == null
-            || !_appearance.TryGetData(ent, VehicleState.Animated, out bool animated)
-            || !TryComp<SpriteComponent>(ent, out var spriteComp))
-            return;
-
         SpritePos(ent);
 
-        if(!_sprite.TryGetLayer((ent,spriteComp),0,out var layer, false))
+        if (args.Sprite == null
+            || !_appearance.TryGetData(ent, VehicleVisuals.CanRun, out bool animated)
+            || !_sprite.TryGetLayer((ent, args.Sprite), 0, out var layer, false))
             return;
 
         _sprite.LayerSetAutoAnimated(layer, animated);
     }
 
-    private void OnMove(Entity<VehicleComponent> ent, ref MoveEvent args)
+    private void OnMove(Entity<VehicleExtrasComponent> ent, ref MoveEvent args)
     {
         SpritePos(ent);
     }
 
-    private void SpritePos(Entity<VehicleComponent> ent)
+    private void SpritePos(Entity<VehicleExtrasComponent> ent)
     {
-        if (!TryComp<SpriteComponent>(ent, out var spriteComp)
-            || !_appearance.TryGetData(ent, VehicleState.DrawOver, out _))
+        if (!TryComp<SpriteComponent>(ent, out var spriteComp))
             return;
 
         _sprite.SetDrawDepth((ent, spriteComp), (int)Content.Shared.DrawDepth.DrawDepth.Objects);

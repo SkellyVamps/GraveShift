@@ -25,6 +25,16 @@
             - MobLayer
           hard: true
     - type: Pullable
+    - type: Vehicle
+      # GraveShift - start: animals without hands can still move the box, and items inside it never drive it
+      requiresHands: false
+      transferDamage: false # CardboardBox does this itself, so that somebody unconscious is hurt too
+      operatorWhitelist:
+        components:
+        - MobMover
+      # GraveShift - end
+    - type: ContainerVehicle
+      containerId: entity_storage
     - type: CardboardBox
       effectSound: /Audio/Effects/chime.ogg
     - type: InputMover
@@ -77,6 +87,11 @@
       containers:
         - entity_storage
     - type: GravityAffected
+    - type: MovementSpeedModifier
+      weightlessModifier: 0
+      acceleration: 2
+      friction: 2
+      frictionNoInput: 6
 
 - type: entity
   parent: BigBox

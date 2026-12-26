@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Shared.Vehicles; // GraveShift
 using Content.Goobstation.Shared.Vehicles.Clowncar;
+using Content.Shared.Vehicle.Components; // GraveShift
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
 
@@ -75,7 +75,7 @@ public sealed partial class ClowncarSystem : SharedClowncarSystem
 
         _sprite.LayerSetRsiState((uid, sprite), ClowncarLayers.Base, args.Key == ToFireState ? FireState : NormalState);
         // A parked car stands still.
-        var animated = !AppearanceSystem.TryGetData<bool>(uid, VehicleState.Animated, out var moving) || moving;
+        var animated = !AppearanceSystem.TryGetData<bool>(uid, VehicleVisuals.CanRun, out var moving) || moving;
         _sprite.LayerSetAutoAnimated((uid, sprite), ClowncarLayers.Base, animated);
         UpdateFireMode((uid, sprite));
         // GraveShift - end

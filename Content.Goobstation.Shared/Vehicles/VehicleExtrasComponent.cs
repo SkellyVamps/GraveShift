@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Numerics;
+using Content.Shared.Vehicle.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -8,10 +8,17 @@ using Robust.Shared.Serialization;
 
 namespace Content.Goobstation.Shared.Vehicles;
 
-[RegisterComponent, NetworkedComponent]
-public sealed partial class VehicleComponent : Component
+/// <summary>
+/// GraveShift - What Goob's vehicles have on top of official's <see cref="VehicleComponent"/>: horn, siren, engine sound,
+/// breaking down, an overlay and drawing over the rider. Was Goob's own vehicle component.
+/// </summary>
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class VehicleExtrasComponent : Component
 {
-    [ViewVariables]
+    /// <summary>
+    /// GraveShift - The operator while the vehicle can run. Nobody drives a vehicle without its key, even with an operator.
+    /// </summary>
+    [ViewVariables, AutoNetworkedField]
     public EntityUid? Driver;
 
     [ViewVariables]
@@ -23,19 +30,6 @@ public sealed partial class VehicleComponent : Component
     public bool SirenEnabled = false;
 
     public EntityUid? SirenStream;
-
-    /// <summary>
-    /// If non-zero how many virtual items to spawn on the driver
-    /// unbuckles them if they dont have enough
-    /// </summary>
-    [DataField]
-    public int RequiredHands = 1;
-
-    /// <summary>
-    /// Will the vehicle move when a driver buckles
-    /// </summary>
-    [DataField]
-    public bool EngineRunning;
 
     /// <summary>
     /// What sound to play when the driver presses the horn action (plays once)
@@ -56,12 +50,6 @@ public sealed partial class VehicleComponent : Component
     public VehicleRenderOver RenderOver = VehicleRenderOver.None;
 
     /// <summary>
-    /// name of the key container
-    /// </summary>
-    [DataField]
-    public string KeySlot = "key_slot";
-
-    /// <summary>
     /// prevent removal of the key when there is a driver
     /// </summary>
     [DataField]
@@ -70,7 +58,7 @@ public sealed partial class VehicleComponent : Component
     /// <summary>
     /// if the Vehicle is broken
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool IsBroken;
 
     /// <summary>
@@ -80,17 +68,10 @@ public sealed partial class VehicleComponent : Component
     public EntProtoId? OverlayPrototype;
 
     /// <summary>
-    /// The currently active overlay entity, so we can delete it on unbuckle.
+    /// The currently active overlay entity, so we can delete it on unbuckle. Only known to the server.
     /// </summary>
     [ViewVariables]
     public EntityUid? ActiveOverlay;
-}
-
-[Serializable, NetSerializable]
-public enum VehicleState : byte
-{
-    Animated,
-    DrawOver,
 }
 
 [Serializable, NetSerializable, Flags]

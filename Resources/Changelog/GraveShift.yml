@@ -127,3 +127,17 @@ Entries:
     message: "Writing in admin help counts as being active, so you are no longer marked as away while you do."
   id: 12
   time: '2026-12-26T14:15:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "The janicart has a new look and a slot for a trash bag, including the trash bag of holding."
+  - type: Tweak
+    message: "Getting on a vehicle that needs a hand drops a held item if both hands are full. You get off by unbuckling."
+  - type: Tweak
+    message: "Pacifists can no longer attack a vehicle, mech or cardboard box while someone is driving it."
+  - type: Tweak
+    message: "Patients who wake up in a wheelchair can drive it right away."
+  - type: Fix
+    message: "The clown car takes up one hand instead of two."
+  id: 13
+  time: '2026-12-26T15:37:00.0000000+00:00'

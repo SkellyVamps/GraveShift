@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #nullable enable
-using Content.Goobstation.Shared.Vehicles;
 using Content.Goobstation.Shared.Vehicles.Clowncar;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Shared.Actions;
@@ -10,6 +9,7 @@ using Content.Shared.Buckle;
 using Content.Shared.Clumsy;
 using Content.Shared.DragDrop;
 using Content.Shared.Movement.Components;
+using Content.Shared.Vehicle.Components;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -48,7 +48,7 @@ public sealed class ClowncarCannonButtonTest : InteractionTest
             // Only for show.
             Assert.That(SEntMan.HasComponent<GunComponent>(car), Is.False);
             Assert.That(SEntMan.GetComponent<MovementSpeedModifierComponent>(car).CurrentSprintSpeed, Is.EqualTo(speed));
-            Assert.That(SEntMan.GetComponent<VehicleComponent>(car).Driver, Is.EqualTo(SPlayer));
+            Assert.That(SEntMan.GetComponent<VehicleComponent>(car).Operator, Is.EqualTo(SPlayer));
 
             Assert.That(Press(), Is.False, "It can be pressed again at once.");
             Assert.That(IsUnfolded(car), Is.True);
@@ -135,7 +135,7 @@ public sealed class ClowncarCannonButtonTest : InteractionTest
             var ev = new DragDropTargetEvent(SPlayer, SPlayer);
             SEntMan.EventBus.RaiseLocalEvent(car, ref ev);
             Assert.That(ev.Handled, Is.True);
-            Assert.That(SEntMan.GetComponent<VehicleComponent>(car).Driver, Is.EqualTo(clown ? SPlayer : (EntityUid?) null));
+            Assert.That(SEntMan.GetComponent<VehicleComponent>(car).Operator, Is.EqualTo(clown ? SPlayer : (EntityUid?) null));
             Assert.That(GetButton(SPlayer), clown ? Is.Not.Null : Is.Null);
             Assert.That(Containers.GetContainer(car, "clowncar_container").Contains(SPlayer), Is.EqualTo(!clown));
         });
@@ -177,7 +177,7 @@ public sealed class ClowncarCannonButtonTest : InteractionTest
 
     private BaseContainer KeySlot(EntityUid car)
     {
-        return Containers.GetContainer(car, SEntMan.GetComponent<VehicleComponent>(car).KeySlot);
+        return Containers.GetContainer(car, SEntMan.GetComponent<GenericKeyedVehicleComponent>(car).ContainerId);
     }
 
     private async Task Enter(EntityUid car)

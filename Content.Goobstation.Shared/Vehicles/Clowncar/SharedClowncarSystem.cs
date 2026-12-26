@@ -6,6 +6,7 @@ using Content.Shared.CombatMode;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Stunnable;
+using Content.Shared.Vehicle.Components; // GraveShift
 using Robust.Shared.Containers;
 using Robust.Shared.Network; // GraveShift
 using Robust.Shared.Serialization;

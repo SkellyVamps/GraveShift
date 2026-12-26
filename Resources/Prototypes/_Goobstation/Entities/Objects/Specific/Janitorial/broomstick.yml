@@ -60,9 +60,8 @@
       map: ["foldedLayer"]
       visible: false
     noRot: true
-  - type: Vehicle
-    requiredHands: 1
-    engineRunning: true
+  - type: VehicleHandBlocker # GraveShift
+  - type: VehicleExtras # GraveShift
     renderOver: South
   - type: MovementSpeedModifier
     acceleration: 1 # Hard to accelerate, but has high max speed

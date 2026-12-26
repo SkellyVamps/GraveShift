@@ -6,8 +6,8 @@ using System.Numerics;
 using Content.Goobstation.Shared.Training;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
-using Content.Shared.Buckle.Components;
 using Content.Shared.Tag;
+using Content.Shared.Vehicle; // GraveShift
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
@@ -36,8 +36,7 @@ public sealed partial class ForkliftSystem : EntitySystem
         SubscribeLocalEvent<ForkliftComponent, ComponentInit>(OnUpdate);
         SubscribeLocalEvent<ForkliftComponent, EntInsertedIntoContainerMessage>(OnUpdate);
         SubscribeLocalEvent<ForkliftComponent, EntRemovedFromContainerMessage>(OnUpdate);
-        SubscribeLocalEvent<ForkliftComponent, UnstrappedEvent>(OnUnstrapped);
-        SubscribeLocalEvent<ForkliftComponent, StrapAttemptEvent>(OnStrapAttempt);
+        SubscribeLocalEvent<ForkliftComponent, VehicleOperatorSetEvent>(OnOperatorSet, after: [typeof(VehicleExtrasSystem)]); // GraveShift
         SubscribeLocalEvent<ForkliftActionEvent>(OnLiftForks);
         SubscribeLocalEvent<ForkliftComponent, UnforkliftActionEvent>(OnUnliftForks);
 
@@ -106,19 +105,23 @@ public sealed partial class ForkliftSystem : EntitySystem
         forklift.Comp.LiftSoundEndTime = _timing.CurTime + action.Comp.UseDelay.Value;
     }
 
-    private void OnUnstrapped(Entity<ForkliftComponent> ent, ref UnstrappedEvent args)
+    // GraveShift - the operator gets the forks, not everybody who tries to sit down
+    private void OnOperatorSet(Entity<ForkliftComponent> ent, ref VehicleOperatorSetEvent args)
     {
-        if (ent.Comp.LiftAction == null)
+        if (args.OldOperator != null)
+        {
+            if (ent.Comp.LiftAction is { } lift)
+                _action.RemoveAction(lift);
+            if (ent.Comp.UnliftAction is { } unlift)
+                _action.RemoveAction(unlift);
+        }
+
+        if (args.NewOperator is not { } newOperator)
             return;
 
-        _action.RemoveAction(args.Buckle.Owner, ent.Comp.LiftAction);
-        _action.RemoveAction(args.Buckle.Owner, ent.Comp.UnliftAction);
-    }
-
-    private void OnStrapAttempt(Entity<ForkliftComponent> ent, ref StrapAttemptEvent args)
-    {
-        _action.AddAction(args.Buckle.Owner, ref ent.Comp.LiftAction, LiftForkActionId, ent);
-        _action.AddAction(args.Buckle.Owner, ref ent.Comp.UnliftAction, UnliftForkActionId, ent);
+        _action.AddAction(newOperator, ref ent.Comp.LiftAction, LiftForkActionId, ent);
+        _action.AddAction(newOperator, ref ent.Comp.UnliftAction, UnliftForkActionId, ent);
+        UpdateAppearance(ent); // The overlay with the crates is new.
     }
 
     private void OnUpdate<T>(Entity<ForkliftComponent> ent, ref T args)
@@ -129,7 +132,7 @@ public sealed partial class ForkliftSystem : EntitySystem
     private void UpdateAppearance(Entity<ForkliftComponent> ent)
     {
 
-        if(!_container.TryGetContainer(ent, CrateContainerId, out var container) || !TryComp<VehicleComponent>(ent, out var vehicle) || vehicle.ActiveOverlay == null)
+        if(!_container.TryGetContainer(ent, CrateContainerId, out var container) || !TryComp<VehicleExtrasComponent>(ent, out var vehicle) || vehicle.ActiveOverlay == null)
             return;
 
         var state = container.ContainedEntities.Count switch

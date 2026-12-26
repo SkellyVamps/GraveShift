@@ -12,7 +12,9 @@
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: trevor
-  - type: Vehicle
+  # GraveShift: not a vehicle, he walks by himself. His rider only holds on.
+  - type: VehicleHandBlocker
+  - type: VehicleExtras
     renderOver: East, SouthEast, South, SouthWest, West
   - type: Strap
     position: Stand

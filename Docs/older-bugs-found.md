@@ -128,6 +128,7 @@ By reading the code and in a running game. Not changed, except where it says so.
 
 - Clown car: a clown who dragged themselves onto the car landed in the back instead of the seat. Fixed 2026-12-25.
 - Clown car: it asks for one hand but blocks both, because the check whether somebody can sit down already takes a hand, and it runs twice.
+  Fixed 2026-12-26 with official's vehicle system.
 - Clown car: the driver is drawn on top of the car, although its settings ask for the car to be drawn over the driver.
 - Content.Server/_DV/CosmicCult/CosmicGlyphSystem.cs, ActivateGlyph: when a glyph finishes, the number of cultists is compared
   with the normal number, not with the lower one of a leader who is alone. Such a leader with one helper at the Glyph of Truth gets
@@ -138,4 +139,4 @@ By reading the code and in a running game. Not changed, except where it says so.
   event, CosmicCultAddedCultistEvent. A leader who was alone once and then converts others still needs, and reads, 2 instead of 3 at
   the Glyph of Truth. The number on the glyph and the number needed to start it agree in all these cases. Fixed 2026-12-25.
 - Clown car: when the key is taken, the clown who still sits in the car keeps the "Quiet back there" and "JukeBox" buttons without being
-  the driver.
+  the driver. No longer so since 2026-12-26: whoever sits in the seat stays the driver without a key, only the cannon button goes.

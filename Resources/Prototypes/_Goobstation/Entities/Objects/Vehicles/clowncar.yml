@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: BaseVehicle
+  parent: BaseVehicleKeyed # GraveShift
   id: VehicleClowncarBase
   name: clown car
   abstract: true
@@ -13,9 +13,12 @@
       map: ["enum.ClowncarLayers.Base"]
     netsync: false
     noRot: true
-  - type: Vehicle
+  - type: GenericKeyedVehicle # GraveShift
+    keyWhitelist:
+      tags:
+      - BikeHorn
+  - type: VehicleExtras # GraveShift
     renderOver: North, NorthEast, East, SouthEast, South, SouthWest, West, NorthWest
-    requiredHands: 1
     hornSound:
       collection: BikeHorn
       params:
@@ -58,7 +61,7 @@
   - type: ContainerContainer
     containers:
       clowncar_container: !type:Container
-      key_slot: !type:ContainerSlot # GraveShift: this list replaces BaseVehicle's, so the key slot is repeated here
+      key_slot: !type:ContainerSlot # GraveShift: this list replaces BaseVehicleKeyed's, so the key slot is repeated here
   - type: ExtendedContainer
     containerName: clowncar_container
     deleteContentsOnBreak: false

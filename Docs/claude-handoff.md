@@ -118,8 +118,8 @@ Added by the owner the same day for the voice work:
 - Build the voice connection (the websocket) into the game client, so no browser has to be opened and everything is
   controlled in game. Check first how their other repo and Goob's voice chat each connect today.
 
-Then follow-ups 1-15 in `Docs/upstream-sync-review.md` (the ones not struck out are open: Nubody, vehicles,
-antag selection, guardians, ...). The rebrand (follow-up 8) is done, see "Rebrand" in `Docs/upstream-sync-review.md`.
+Then follow-ups 1-15 in `Docs/upstream-sync-review.md` (the ones not struck out are open: Nubody, mechs
+on official's vehicle system (the vehicles themselves are done), antag selection, guardians, ...). The rebrand (follow-up 8) is done, see "Rebrand" in `Docs/upstream-sync-review.md`.
 
 ## Left for the owner in the map editor
 

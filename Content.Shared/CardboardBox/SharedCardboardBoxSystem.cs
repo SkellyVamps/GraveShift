@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: MIT
 
 using System.Numerics;
-using Content.Shared.Access.Components;
 using Content.Shared.CardboardBox.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
 using Content.Shared.Storage.Components;
 using Content.Shared.Storage.EntitySystems;
+using Content.Shared.Vehicle;
+using Content.Shared.Vehicle.Components;
+using Content.Shared.Vehicle.Systems;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
@@ -26,9 +26,9 @@ public abstract partial class SharedCardboardBoxSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedEntityStorageSystem _storage = default!;
-    [Dependency] private SharedMoverController _mover = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private StealthSystem _stealth = default!;
+    [Dependency] private VehicleSystem _vehicle = default!;
 
     [SubscribeLocalEvent]
     private void OnInteracted(Entity<CardboardBoxComponent> ent, ref ActivateInWorldEvent args)
@@ -48,21 +48,17 @@ public abstract partial class SharedCardboardBoxSystem : EntitySystem
         args.Handled = true;
         _storage.ToggleOpen(args.User, ent, box);
 
-        if (!box.Contents.Contains(args.User) || box.Open)
+        // GraveShift - start: whoever closes the box from inside moves it, not whoever happened to be put in first
+        if (box.Open
+            || !box.Contents.Contains(args.User)
+            || !TryComp<VehicleComponent>(ent, out var vehicle)
+            || vehicle.Operator == args.User
+            || !_vehicle.CanOperate((ent, vehicle), args.User))
             return;
 
-        _mover.SetRelay(args.User, ent);
-        ent.Comp.Mover = args.User;
-        Dirty(ent);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnGetAdditionalAccess(Entity<CardboardBoxComponent> ent, ref GetAdditionalAccessEvent args)
-    {
-        if (ent.Comp.Mover == null)
-            return;
-
-        args.Entities.Add(ent.Comp.Mover.Value);
+        _vehicle.TryRemoveOperator((ent, vehicle));
+        _vehicle.TrySetOperator((ent, vehicle), args.User);
+        // GraveShift - end
     }
 
     [SubscribeLocalEvent]
@@ -71,15 +67,14 @@ public abstract partial class SharedCardboardBoxSystem : EntitySystem
         if (ent.Comp.Quiet)
             return;
 
-        // Play effect & sound.
-        if (ent.Comp.Mover == null)
+        if (!_vehicle.TryGetOperator(ent.Owner, out var operatorEnt))
             return;
 
         if (_timing.CurTime <= ent.Comp.EffectCooldown)
             return;
 
         if (_net.IsServer)
-            RaiseNetworkEvent(new PlayBoxEffectMessage(GetNetEntity(ent), GetNetEntity(ent.Comp.Mover.Value)));
+            RaiseNetworkEvent(new PlayBoxEffectMessage(GetNetEntity(ent), GetNetEntity(operatorEnt.Value.Owner)));
 
         _audio.PlayPredicted(ent.Comp.EffectSound, ent, args.User);
         ent.Comp.EffectCooldown = _timing.CurTime + ent.Comp.CooldownDuration;
@@ -108,51 +103,46 @@ public abstract partial class SharedCardboardBoxSystem : EntitySystem
     }
 
     /// <summary>
-    /// Relay damage to the mover.
+    /// GraveShift - The box passes its damage to who moves it, or to the first mob inside if nobody there is able to.
+    /// Official's vehicles only know the first of these.
     /// </summary>
     [SubscribeLocalEvent]
-    private void OnDamage(Entity<CardboardBoxComponent> ent, ref DamageChangedEvent args) // Goob: DamageChangedEvent (Goob damage system, no DamageDealtEvent)
+    private void OnDamage(Entity<CardboardBoxComponent> ent, ref DamageChangedEvent args)
     {
-        if (args.DamageDelta == null || !args.DamageIncreased || ent.Comp.Mover is not { } mover)
-            return;
-
-        _damageable.ChangeDamage(mover, args.DamageDelta, origin: args.Origin);
-    }
-
-    [SubscribeLocalEvent]
-    private void OnEntInserted(Entity<CardboardBoxComponent> ent, ref EntInsertedIntoContainerMessage args)
-    {
+        // The client gets the occupant's damage from the server.
         if (_timing.ApplyingState)
             return;
 
-        if (!HasComp<MobMoverComponent>(args.Entity))
+        if (args.DamageDelta == null || !args.DamageIncreased || GetDamagedOccupant(ent) is not { } occupant)
             return;
 
-        if (ent.Comp.Mover != null)
-            return;
-
-        _mover.SetRelay(args.Entity, ent);
-        ent.Comp.Mover = args.Entity;
-        Dirty(ent);
+        _damageable.ChangeDamage(occupant, args.DamageDelta, origin: args.Origin);
     }
 
-    /// <summary>
-    /// Through e.g. teleporting, it's possible for the mover to exit the box without opening it.
-    /// Handle those situations but don't play the sound.
-    /// </summary>
-    [SubscribeLocalEvent]
-    private void OnEntRemoved(Entity<CardboardBoxComponent> ent, ref EntRemovedFromContainerMessage args)
+    // GraveShift
+    private EntityUid? GetDamagedOccupant(EntityUid box)
     {
-        if (_timing.ApplyingState)
+        if (_vehicle.GetOperatorOrNull(box) is { } driver)
+            return driver;
+
+        if (!TryComp<EntityStorageComponent>(box, out var storage))
+            return null;
+
+        foreach (var occupant in storage.Contents.ContainedEntities)
+        {
+            if (HasComp<MobMoverComponent>(occupant))
+                return occupant;
+        }
+
+        return null;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnOperatorSet(Entity<CardboardBoxComponent> ent, ref VehicleOperatorSetEvent args)
+    {
+        if (args.NewOperator != null || args.OldOperator == null)
             return;
 
-        if (args.Entity != ent.Comp.Mover)
-            return;
-
-        // Stops movement after exit.
         _physics.SetLinearVelocity(ent, Vector2.Zero);
-        RemComp<RelayInputMoverComponent>(ent.Comp.Mover.Value);
-        ent.Comp.Mover = null;
-        Dirty(ent);
     }
 }
