@@ -121,3 +121,9 @@ Entries:
     message: "The sound of weather stops when you return to the lobby."
   id: 11
   time: '2026-12-26T14:10:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Writing in admin help counts as being active, so you are no longer marked as away while you do."
+  id: 12
+  time: '2026-12-26T14:15:00.0000000+00:00'
