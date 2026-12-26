@@ -8,6 +8,7 @@ using Content.Shared.Chat;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
+using Content.Shared.Silicons.Borgs.Components;
 using Robust.Shared.Enums;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -81,6 +82,7 @@ public sealed partial class VoiceRadioSystem
         if (slot == VoiceRadioSlot.Secondary)
         {
             tuning.KeptSecondary = null;
+            tuning.SecondaryChosen = true;
             SetSlots(uid, tuning, tuning.Primary, tuning.PrimaryChosen, channel, true);
         }
         else
@@ -159,6 +161,15 @@ public sealed partial class VoiceRadioSystem
         }
 
         return _radio.HasVoiceServer(radio, channel);
+    }
+
+    /// <summary>
+    /// Adds a channel of the speaker's own radio, whether or not it is in a slot.
+    /// </summary>
+    public void AddTransmission(EntityUid speaker, string id, List<VoiceTransmissionSource> transmissions)
+    {
+        if (_enabled && TryComp<VoiceTuningComponent>(speaker, out var tuning))
+            AddTransmission(speaker, tuning, id, transmissions);
     }
 
     private void AddTransmission(EntityUid speaker, VoiceTuningComponent tuning, string? id, List<VoiceTransmissionSource> transmissions)
@@ -283,6 +294,13 @@ public sealed partial class VoiceRadioSystem
             chosen &= primary != null && tuning.CanPick(primary);
             if (secondary != null && !tuning.CanPick(secondary))
                 secondary = null;
+
+            // Cyborgs start with the channel of the station AI as their second one, until they pick another or none.
+            if (!tuning.SecondaryChosen && defaultChannel != VoiceChannels.Silicon &&
+                HasComp<BorgChassisComponent>(uid) && tuning.Channels.Contains(VoiceChannels.Silicon))
+            {
+                secondary = VoiceChannels.Silicon;
+            }
         }
 
         SetSlots(uid, tuning, chosen ? primary : defaultChannel, chosen, secondary, false);
@@ -339,6 +357,16 @@ public sealed partial class VoiceRadioSystem
         else if (_channels.Contains(SharedChatSystem.CommonChannel))
         {
             return SharedChatSystem.CommonChannel.Id;
+        }
+
+        // For a cyborg without Common, such as the Syndicate's, the channel of its own side comes first.
+        if (HasComp<BorgChassisComponent>(uid))
+        {
+            foreach (var own in _channels)
+            {
+                if (own != VoiceChannels.Silicon)
+                    return own.Id;
+            }
         }
 
         if (_channels.Count > 0)

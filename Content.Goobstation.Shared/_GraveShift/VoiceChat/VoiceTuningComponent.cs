@@ -49,6 +49,12 @@ public sealed partial class VoiceTuningComponent : Component
     public string? Secondary;
 
     /// <summary>
+    /// Whether the player picked or cleared <see cref="Secondary"/>, so it is not filled in for them. Server only.
+    /// </summary>
+    [ViewVariables]
+    public bool SecondaryChosen;
+
+    /// <summary>
     /// The choices that the player's other radio does not have, kept for the next headset while none is worn. Server only.
     /// </summary>
     [ViewVariables]

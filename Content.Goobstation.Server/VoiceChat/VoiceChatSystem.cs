@@ -65,7 +65,6 @@ public sealed partial class VoiceChatSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
-    [Dependency] private SharedStationAiSystem _stationAi = default!;
     [Dependency] private TelephoneSystem _telephone = default!;
     [Dependency] private VoiceBroadcastSystem _broadcast = default!;
     [Dependency] private InventorySystem _inventory = default!;
@@ -733,7 +732,6 @@ public sealed partial class VoiceChatSystem : EntitySystem
         var ghostSpeaker = _ghostQuery.HasComp(speakerUid);
 
         var direct = GetDirectEmitter(speakerUid);
-        var directRoute = _aiHeldQuery.HasComp(speakerUid) ? VoiceRoute.Camera : VoiceRoute.Direct;
         var directOrigin = MapCoordinates.Nullspace;
         if (direct is { } directUid)
         {
@@ -811,7 +809,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
                 HearsInPerson(emitter, directOrigin, directRange, inPersonRange, ClearPressure, ear, out var global, out acoustic) &&
                 (!broadcast && !called || IsClean(acoustic)))
             {
-                route.Add(GetNetEntity(emitter), directRoute, global, directRange, session.Channel, fallbackPosition, acoustic);
+                route.Add(GetNetEntity(emitter), VoiceRoute.Direct, global, directRange, session.Channel, fallbackPosition, acoustic);
             }
             else if (!called && TryHearRelay(_relays, ear, out var relay, out global, out acoustic) && (!broadcast || IsClean(acoustic)))
             {
@@ -832,7 +830,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
             else if (direct is { } far &&
                      HearsInPerson(far, directOrigin, directRange, directRange + ListenerMargin, 0f, ear, out global, out acoustic))
             {
-                route.Add(GetNetEntity(far), directRoute, global, directRange, session.Channel, fallbackPosition, acoustic);
+                route.Add(GetNetEntity(far), VoiceRoute.Direct, global, directRange, session.Channel, fallbackPosition, acoustic);
             }
             // GraveShift end
         }
@@ -868,6 +866,10 @@ public sealed partial class VoiceChatSystem : EntitySystem
     // GraveShift - whether a living player hears this channel over their own radio
     private bool IsTuned(NetUserId user, EntityUid listener, string channel)
     {
+        // The station AI always hears the channel it talks on without a key.
+        if (channel == VoiceChannels.Silicon && _aiHeldQuery.HasComp(listener))
+            return true;
+
         return _tuningQuery.TryComp(listener, out var tuning) &&
                tuning.CanPick(channel) &&
                tuning.GetSlot(channel, !_voice.HearsSlot(user, VoiceRadioSlot.Primary)) is { } slot &&
@@ -876,16 +878,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
     private EntityUid? GetDirectEmitter(EntityUid speaker)
     {
-        if (!_aiHeldQuery.HasComp(speaker))
-            return speaker;
-
-        if (!_stationAi.TryGetCore(speaker, out var core) ||
-            core.Comp is not { Remote: true, RemoteEntity: { } eye })
-        {
-            return null;
-        }
-
-        return FindCamera(eye);
+        // GraveShift - nobody hears the station AI in person, not even beside the camera it looks through. What it says
+        // goes out on its own channel, see GetTransmissions.
+        return _aiHeldQuery.HasComp(speaker) ? null : speaker;
     }
 
     private EntityUid? FindCamera(EntityUid eye)
@@ -1017,13 +1012,19 @@ public sealed partial class VoiceChatSystem : EntitySystem
     /// <summary>
     /// GraveShift - fills <see cref="_transmissions"/> with what the player's own radio sends with the keys they hold.
     /// The local key alone keeps the voice off the channel that is always on, and so does a handheld radio or intercom
-    /// they talk into, which is added last.
+    /// they talk into, which is added last. What the station AI says without any of these goes to its own channel.
     /// </summary>
     private void GetTransmissions(EntityUid uid, Speaker speaker)
     {
         _radioVoice.GetTransmissions(uid, speaker.PushToTalkRadio, speaker.PushToTalkSecondary, !speaker.PushToTalk && speaker.HeldDevice == null, _transmissions);
         if (speaker.HeldDevice is { } device && _devices.TryGetHeldChannel(uid, device, out var channel))
             _transmissions.Add(new VoiceTransmissionSource(channel.ID, channel, device));
+
+        if (_transmissions.Count == 0 && !speaker.PushToTalkRadio && !speaker.PushToTalkSecondary && speaker.HeldDevice == null &&
+            _aiHeldQuery.HasComp(uid))
+        {
+            _radioVoice.AddTransmission(uid, VoiceChannels.Silicon, _transmissions);
+        }
     }
 
     /// <summary>

@@ -25,6 +25,11 @@ public static class VoiceChannels
     /// </summary>
     public const int MaxIdLength = 64;
 
+    /// <summary>
+    /// The channel of the station AI and its cyborgs. The AI has nobody beside it, so this is where it talks without a key.
+    /// </summary>
+    public const string Silicon = "Binary";
+
     private const char Separator = '+';
 
     /// <summary>

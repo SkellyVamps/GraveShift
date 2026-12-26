@@ -2511,4 +2511,17 @@ The owner asked for both.
 | Lobby buttons that were dark in some starts | Style rules that are equally strong now always load in the same order: the general styles first, then those of single windows, each by name. The lobby's own button colours therefore always win over the general ones |
 | Station AI and "Hold to talk" | Works from its core on any intercom whose window it can open, with the button or the key for local talk. The intercom needs power, a channel, and whole microphone and AI wires. An AI in an intellicard is not connected |
 | Air | Does not matter for the AI, because its voice comes over the wires. For people an intercom still needs air |
-| Who else hears it | Talking into an intercom does not hide the voice from people near the camera the AI looks through, just as with its radio |
+| Who else hears it | At first also people near the camera the AI looks through. The owner changed that, see the next section |
+
+## The station AI and cyborgs on Binary (2026-12-25)
+
+| Topic | Choice |
+|---|---|
+| People near the camera the AI looks through | Do not hear its voice any more (owner). The same goes for people beside its core |
+| The AI's normal talking | Goes to the Binary voice channel (owner). A radio key, a channel that is always on, or an intercom it talks into takes its place. Typed speech is unchanged |
+| What the AI hears | Always Binary, without using one of its two channels, plus everything near its core and its camera, as before |
+| Cyborgs | Start with Common first and Binary second, and can change both (owner). Cyborgs without Common, such as the Syndicate's and xenoborgs, start with their own side's channel first |
+| Who can listen in | Everyone with Binary, as in typed chat: Syndicate cyborgs, xenoborgs and people with the binary key or implant can hear the AI |
+| Opening the voice channel window | A "Voice channels" button in the action bar of cyborgs and the AI (owner). It also closes the window. The button beside the chat box stays |
+| AI in an intellicard | As before: it is not connected, so it talks to the people around the card |
+| Holopad calls and station broadcasts | Still carry the AI's voice. It goes to Binary at the same time, as people beside a phone also hear the caller |

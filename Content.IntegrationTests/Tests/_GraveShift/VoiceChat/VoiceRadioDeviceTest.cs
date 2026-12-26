@@ -175,7 +175,7 @@ public sealed class VoiceRadioDeviceTest : VoiceRadioDeviceGameTest
         var (speaker, brain) = await AddPlayer(12.5f, 0.5f, "StationAiBrain");
         await Server.WaitAssertion(() =>
             Assert.That(_containers.Insert(brain, _containers.GetContainer(core, StationAiCoreComponent.Container)), Is.True));
-        await RunTicksSync(5);
+        await RunRefresh();
         await Try(false, "window closed");
 
         await OpenIntercom(intercom, brain);
@@ -209,7 +209,7 @@ public sealed class VoiceRadioDeviceTest : VoiceRadioDeviceGameTest
         async Task Try(bool works, string when)
         {
             await Talk(speaker, intercom);
-            Assert.That(await SentOn(speaker), Is.EqualTo(works ? SecurityChannel : string.Empty), when);
+            Assert.That(await SentOn(speaker), Is.EqualTo(works ? SecurityChannel : VoiceChannels.Silicon), when);
             await Talk(speaker, null);
         }
 

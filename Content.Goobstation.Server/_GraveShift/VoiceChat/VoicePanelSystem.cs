@@ -11,6 +11,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Radio.Components;
+using Content.Shared.Silicons.StationAi;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
@@ -198,6 +199,10 @@ public sealed partial class VoicePanelSystem : EntitySystem
 
             if (tuning.Secondary is { } secondary && secondary != tuning.Primary && tuning.CanPick(secondary))
                 counts[secondary] = counts.GetValueOrDefault(secondary) + 1;
+
+            // The station AI hears its own channel without a slot.
+            if (HasComp<StationAiHeldComponent>(uid) && tuning.GetSlot(VoiceChannels.Silicon) == null)
+                counts[VoiceChannels.Silicon] = counts.GetValueOrDefault(VoiceChannels.Silicon) + 1;
         }
     }
 

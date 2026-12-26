@@ -6,6 +6,7 @@ using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Content.Shared.Chat;
 using Content.Shared.Radio;
+using Content.Shared.Silicons.StationAi; // GraveShift
 using Robust.Client.Console; // GraveShift
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -62,15 +63,19 @@ public sealed class VoiceRadioButton : Button
         }
 
         Visible = true;
-        Popup.SetState(radio, _entManager.GetComponentOrNull<VoiceTuningComponent>(local)); // GraveShift
+        // GraveShift start - without a channel that is always on, the station AI talks on its own channel
+        var ai = _entManager.HasComponent<StationAiHeldComponent>(local);
+        var active = radio.Active ?? (ai ? VoiceChannels.Silicon : null);
+        Popup.SetState(radio, _entManager.GetComponentOrNull<VoiceTuningComponent>(local), ai);
+        // GraveShift end
 
-        if (_initialized && _shownActive == radio.Active)
+        if (_initialized && _shownActive == active) // GraveShift
             return;
 
         _initialized = true;
-        _shownActive = radio.Active;
+        _shownActive = active; // GraveShift
 
-        if (VoiceChannels.TryGetInfo(_prototype, radio.Active, out var channel)) // GraveShift
+        if (VoiceChannels.TryGetInfo(_prototype, active, out var channel)) // GraveShift
         {
             Text = channel.Name; // GraveShift
             Modulate = channel.Color;
@@ -170,6 +175,7 @@ public sealed class VoiceRadioPopup : Popup
     private bool _settingsDirty;
     private bool _built;
     private bool? _speakersOnly; // GraveShift
+    private bool _ai; // GraveShift
 
     public event Action<string?>? TalkSelected; // GraveShift
 
@@ -255,7 +261,7 @@ public sealed class VoiceRadioPopup : Popup
         return _panel.DesiredSize;
     }
 
-    public void SetState(VoiceRadioComponent radio, VoiceTuningComponent? tuning) // GraveShift - tuning
+    public void SetState(VoiceRadioComponent radio, VoiceTuningComponent? tuning, bool ai = false) // GraveShift - tuning, ai
     {
         // GraveShift start
         // With a primary and secondary channel, the check boxes only decide what loudspeakers play to you. Ghosts have
@@ -272,7 +278,9 @@ public sealed class VoiceRadioPopup : Popup
         _wantedTalkChannels.Clear();
         foreach (var channel in radio.Channels)
         {
-            _wantedTalkChannels.Add(channel.Id);
+            // For the station AI, the button that turns off a channel stands for this one.
+            if (!ai || channel != VoiceChannels.Silicon)
+                _wantedTalkChannels.Add(channel.Id);
         }
 
         AddVoiceOnly(tuning, tuning?.Primary);
@@ -287,8 +295,9 @@ public sealed class VoiceRadioPopup : Popup
             _muted = ParseMuted(mutedValue);
         }
 
-        if (!_built || !_talkChannels.SequenceEqual(_wantedTalkChannels)) // GraveShift
+        if (!_built || !_talkChannels.SequenceEqual(_wantedTalkChannels) || _ai != ai) // GraveShift
         {
+            _ai = ai; // GraveShift
             RebuildTalk(_wantedTalkChannels); // GraveShift
             _active = null;
             _built = true;
@@ -348,7 +357,12 @@ public sealed class VoiceRadioPopup : Popup
         _talkItems.RemoveAllChildren();
         _talkRow.Visible = channels.Count > 0;
 
-        _localButton = CreateTalkButton(Loc.GetString("voice-radio-button-off"), null);
+        // GraveShift start
+        var local = _ai && VoiceChannels.TryGetInfo(_prototype, VoiceChannels.Silicon, out var own)
+            ? own.Name
+            : Loc.GetString("voice-radio-button-off");
+        _localButton = CreateTalkButton(local, null);
+        // GraveShift end
         foreach (var id in channels)
         {
             if (VoiceChannels.TryGetInfo(_prototype, id, out var channel)) // GraveShift

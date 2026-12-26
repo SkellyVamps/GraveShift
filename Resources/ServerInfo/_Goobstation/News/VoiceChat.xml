@@ -26,9 +26,10 @@
   Anyone nearby can still hear you at your current whisper, talk or shout distance. Your mode does not change how you sound over the radio: someone on your channel hears you in person when they are close enough, and over the radio otherwise, including when a wall or vacuum is in the way. Speaking into the radio works in space.
 
   ## The Headset channels panel
-  This is where you choose your two channels. There are three ways to open it:
+  This is where you choose your two channels. There are several ways to open it:
   - Press [bold][keybind="ActivateItemInWorld"][/bold] with the mouse over the headset you are wearing.
   - Open the [bold]Headset channels[/bold] program on any PDA.
+  - Cyborgs and the station AI have a [bold]Voice channels[/bold] button beside their other actions.
   - Press [bold]Headset channels[/bold] in the radio button's menu next to the chat box, or in Options under Voice.
 
   The left side is your primary channel and the right side your secondary one. On each side you can:
@@ -57,7 +58,7 @@
   ## Around the station
   Phones and holopads pick up anyone nearby, as long as there is air. Megaphones allow you to be heard from several tiles away. If you have access, a communications console lets you broadcast to the whole station.
 
-  The AI hears and talks through its cameras. It can also open an intercom's window from afar and talk into it, as long as the intercom has power and its AI wire is whole. Ghosts can talk to each other, but living players can't hear them.
+  The AI hears through its cameras, but people near them can't hear it. Without a key for a radio channel it talks on [bold]Binary[/bold], the channel it shares with cyborgs, and it always hears that channel. Cyborgs start with Binary as their secondary channel. To talk to people, the AI uses their radio channels. It can also open an intercom's window from afar and talk into it, as long as the intercom has power and its AI wire is whole. Ghosts can talk to each other, but living players can't hear them.
 
   ## Controls
   The mic and headphone icons next to the chat box mute your mic or deafen you. Right-click someone to mute them or turn them up or down.

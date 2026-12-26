@@ -67,3 +67,13 @@ Entries:
     message: "The buttons of the lobby and the character editor are no longer darker after some starts of the game."
   id: 6
   time: '2026-12-26T02:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "In voice chat, the station AI now normally talks on the Binary channel. People near its cameras no longer hear it."
+  - type: Tweak
+    message: "Cyborgs start with Binary as their secondary voice channel, so they hear the station AI and can answer it."
+  - type: Add
+    message: "Cyborgs and the station AI have a Voice channels button beside their other actions."
+  id: 7
+  time: '2026-12-26T03:00:00.0000000+00:00'

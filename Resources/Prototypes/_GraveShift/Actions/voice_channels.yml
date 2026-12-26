@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# For cyborgs and the station AI, who have no headset to click. Made by the player's own client (VoiceChannelsMenuSystem).
+- type: entity
+  parent: BaseMentalAction
+  id: ActionVoiceChannels
+  name: Voice channels
+  description: Choose the two radio channels you hear and talk on in voice chat.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    clientExclusive: true
+  - type: Sprite
+    sprite: _GraveShift/Interface/VoiceChat/voice_channels.rsi
+    layers:
+    - state: icon
+  - type: InstantAction
+    event: !type:VoiceChannelsActionEvent
