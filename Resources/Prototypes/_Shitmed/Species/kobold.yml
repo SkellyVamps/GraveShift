@@ -10,6 +10,14 @@
   skinColoration: Hues
   defaultSkinTone: "#9a7c5a"
   markingLimits: MobKoboldMarkingLimits
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - MaleReptilian
+  - FemaleReptilian
+  - MaleReptilian
+  voices:
+  - MaleReptilian
+  - FemaleReptilian
 
 - type: speciesBaseSprites
   id: MobKoboldSprites

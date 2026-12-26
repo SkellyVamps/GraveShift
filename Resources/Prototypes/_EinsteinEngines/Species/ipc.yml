@@ -19,6 +19,13 @@
   naming: FirstDashLast
   sexes:
   - Unsexed
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - UnisexIPC
+  - UnisexIPC
+  - UnisexIPC
+  voices:
+  - UnisexIPC
 
 # The lack of a layer means that
 # this person cannot have round-start anything

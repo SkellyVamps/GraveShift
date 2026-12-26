@@ -44,12 +44,7 @@ public sealed partial class VocalSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnVoiceChanged(Entity<VocalComponent> ent, ref VoiceChangedEvent args)
     {
-        // Goob - nothing on Goob's humanoid appearance stores a voice yet, so only apply an explicit voice.
-        if (args.NewVoice is not { } voice || !ProtoMan.HasIndex(voice))
-            return;
-
-        ent.Comp.EmoteSounds = voice;
-        Dirty(ent);
+        LoadSounds(ent); // GraveShift - the voice is stored on the humanoid, and an override wins over it
     }
 
     // Goob - sex-based emote sounds (VocalComponent.Sounds)
@@ -175,21 +170,30 @@ public sealed partial class VocalSystem : EntitySystem
     }
 
     /// <summary>
-    /// Goob - loads <see cref="VocalComponent.EmoteSounds"/> from <see cref="VocalComponent.Sounds"/> based on the entity's sex.
+    /// Goob - loads <see cref="VocalComponent.EmoteSounds"/>. GraveShift - the first of these that is there:
+    /// <see cref="VocalComponent.SoundsOverride"/>, the voice of the humanoid, <see cref="VocalComponent.Sounds"/>.
     /// Entities without <see cref="HumanoidAppearanceComponent"/> are considered <see cref="Sex.Unsexed"/>.
     /// </summary>
     private void LoadSounds(Entity<VocalComponent> ent, Sex? sex = null)
     {
-        if (ent.Comp.Sounds == null)
-            return;
+        // GraveShift start
+        var humanoid = CompOrNull<HumanoidAppearanceComponent>(ent.Owner);
+        sex ??= humanoid?.Sex ?? Sex.Unsexed;
 
-        sex ??= CompOrNull<HumanoidAppearanceComponent>(ent.Owner)?.Sex ?? Sex.Unsexed;
-
-        if (!ent.Comp.Sounds.TryGetValue(sex.Value, out var protoId))
+        ProtoId<EmoteSoundsPrototype> protoId;
+        if (ent.Comp.SoundsOverride != null
+            && ent.Comp.SoundsOverride.TryGetValue(sex.Value, out var overrideId)
+            && ProtoMan.HasIndex(overrideId))
+            protoId = overrideId;
+        else if (humanoid?.EmoteVoice is { } voice && ProtoMan.HasIndex(voice))
+            protoId = voice;
+        else if (ent.Comp.Sounds != null
+                 && ent.Comp.Sounds.TryGetValue(sex.Value, out var sexId)
+                 && ProtoMan.HasIndex(sexId))
+            protoId = sexId;
+        else
             return;
-
-        if (!ProtoMan.HasIndex(protoId))
-            return;
+        // GraveShift end
 
         ent.Comp.EmoteSounds = protoId;
         Dirty(ent);

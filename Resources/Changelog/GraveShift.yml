@@ -87,3 +87,17 @@ Entries:
     message: "An intercom's window no longer closes at once for the station AI when someone else has it open. Other machines for one person at a time no longer flash their window when they are in use."
   id: 8
   time: '2026-12-26T04:45:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The voice you pick in the character editor now decides how your character screams, laughs, cries and makes other emote sounds. Every species has its own voices to pick from."
+  - type: Tweak
+    message: "If your sex changes during a round, your voice changes with it."
+  - type: Tweak
+    message: "Clones and disguised changelings have the voice of the person they copy."
+  - type: Fix
+    message: "Kobolds and scurrets no longer make monkey noises."
+  - type: Fix
+    message: "Holo-clones of men and women make robot emote sounds instead of none."
+  id: 9
+  time: '2026-12-26T14:00:00.0000000+00:00'

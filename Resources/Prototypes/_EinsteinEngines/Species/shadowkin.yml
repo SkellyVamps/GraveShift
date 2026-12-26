@@ -28,6 +28,14 @@
   defaultWidth: 0.85
   maxWidth: 1.15
   # end Goobstation: port EE height/width sliders
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - MaleShadowkin
+  - FemaleShadowkin
+  - MaleShadowkin
+  voices:
+  - MaleShadowkin
+  - FemaleShadowkin
 
 - type: speciesBaseSprites
   id: MobShadowkinSprites

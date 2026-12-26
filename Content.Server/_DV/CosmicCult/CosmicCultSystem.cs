@@ -269,17 +269,22 @@ public sealed partial class CosmicCultSystem
     {
         if (ent.Comp.OverrideIDs is not { } overrides || !TryComp<VocalComponent>(args.EquipTarget, out var vocalComp))
             return;
-        ent.Comp.StoredIDs = vocalComp.Sounds;
-        vocalComp.Sounds = overrides;
+        ent.Comp.StoredIDs = vocalComp.SoundsOverride; // GraveShift - the wearer's own sounds stay as they are
+        vocalComp.SoundsOverride = overrides; // GraveShift
         var ev = new SoundsChangedEvent();
         RaiseLocalEvent(args.EquipTarget, ref ev);
     }
 
     private void OnGotSpeechOverrideUnequipped(Entity<SpeechOverrideComponent> ent, ref GotUnequippedEvent args)
     {
-        if (ent.Comp.StoredIDs is not { } stored || !TryComp<VocalComponent>(args.EquipTarget, out var vocalComp)) return;
+        // GraveShift start - usually nothing was stored
+        var stored = ent.Comp.StoredIDs;
         ent.Comp.StoredIDs = null;
-        vocalComp.Sounds = stored;
+        if (ent.Comp.OverrideIDs == null || !TryComp<VocalComponent>(args.EquipTarget, out var vocalComp))
+            return;
+
+        vocalComp.SoundsOverride = stored;
+        // GraveShift end
         var ev = new SoundsChangedEvent();
         RaiseLocalEvent(args.EquipTarget, ref ev);
     }

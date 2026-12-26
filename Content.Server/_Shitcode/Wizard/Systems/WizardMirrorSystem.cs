@@ -65,6 +65,7 @@ public sealed class WizardMirrorSystem : SharedWizardMirrorSystem
         HumanoidAppearanceComponent humanoid)
     {
         var age = humanoid.Age;
+        var (oldSex, oldVoice) = (humanoid.Sex, humanoid.EmoteVoice); // GraveShift - before humanoid changes
         if (humanoid.Species != profile.Species && component.AllowedSpecies.Contains(profile.Species) &&
             _proto.TryIndex(profile.Species, out var speciesProto))
         {
@@ -118,6 +119,7 @@ public sealed class WizardMirrorSystem : SharedWizardMirrorSystem
 
         _meta.SetEntityName(target, profile.Name);
         _humanoid.SetSex(target, profile.Sex, false, humanoid);
+        _humanoid.SetEmoteVoice(target, profile.Sex == oldSex ? oldVoice : null, false, humanoid); // GraveShift - a new sex has its usual voice
         humanoid.EyeColor = profile.Appearance.EyeColor;
 
         _humanoid.SetSkinColor(target, profile.Appearance.SkinColor, false, false);

@@ -74,6 +74,10 @@
   # They wawa!
   - type: Vocal
     emoteSounds: Scurret
+    sounds: # GraveShift - otherwise the monkey sounds of the parent win
+      Male: Scurret
+      Female: Scurret
+      Unsexed: Scurret
     wilhelmProbability: 0.01 # the scug, it screams like a man
   - type: Speech
     speechVerb: Wawa

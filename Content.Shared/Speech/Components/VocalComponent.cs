@@ -24,6 +24,14 @@ public sealed partial class VocalComponent : Component
     [AutoNetworkedField]
     public Dictionary<Sex, ProtoId<EmoteSoundsPrototype>>? Sounds; // Goob/DeltaV - still used by CosmicCult and the server VocalSystem
 
+    /// <summary>
+    ///     GraveShift - emote sounds for each sex that replace the entity's own voice, such as those of special equipment.
+    ///     Raise <see cref="SoundsChangedEvent"/> after a change.
+    /// </summary>
+    [DataField]
+    [AutoNetworkedField]
+    public Dictionary<Sex, ProtoId<EmoteSoundsPrototype>>? SoundsOverride;
+
     //TODO: Wilhelm scream logic needs to be more generic
     /// <summary>
     /// Emote ID for screaming (for whilhelm scream)
@@ -77,7 +85,7 @@ public sealed partial class VocalComponent : Component
 }
 
 /// <summary>
-///     DeltaV: raised when the component's Sounds field changes.
+///     DeltaV: raised when the component's Sounds or SoundsOverride field changes.
 /// </summary>
 [ByRefEvent]
 public record struct SoundsChangedEvent();

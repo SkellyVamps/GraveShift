@@ -28,6 +28,10 @@
     allowedEmotes: ['Thump']
   - type: Vocal
     emoteSounds: MaleReptilian
+    sounds: # GraveShift - otherwise the monkey sounds of the parent win
+      Male: MaleReptilian
+      Female: FemaleReptilian
+      Unsexed: MaleReptilian
   - type: BodyEmotes
     soundsId: ReptilianBodyEmotes
   - type: Deathgasp

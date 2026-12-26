@@ -10,6 +10,13 @@
   skinColoration: Hues
   defaultSkinTone: "#ffffff"
   markingLimits: MobMonkeyMarkingLimits
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - MonkeyMode
+  - MonkeyMode
+  - MonkeyMode
+  voices:
+  - MonkeyMode
 
 - type: speciesBaseSprites
   id: MobMonkeySprites

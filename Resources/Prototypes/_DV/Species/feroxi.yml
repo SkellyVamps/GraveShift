@@ -11,6 +11,14 @@
   maleFirstNames: NamesFeroxiFirstMale
   femaleFirstNames: NamesFeroxiFirstFemale
   lastNames: NamesFeroxiLast
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - MaleFeroxi
+  - FemaleFeroxi
+  - MaleFeroxi
+  voices:
+  - MaleFeroxi
+  - FemaleFeroxi
 
 - type: speciesBaseSprites
   id: MobFeroxiSprites

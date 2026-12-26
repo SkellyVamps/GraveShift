@@ -54,6 +54,7 @@
 
 - type: emoteSounds
   id: UnisexPlasmaman
+  voiceSelectorName: humanoid-profile-editor-voice-neutral # GraveShift
   params:
     variation: 0.125
   sounds:

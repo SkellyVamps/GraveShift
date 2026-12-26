@@ -17,6 +17,13 @@
   - Unsexed
   - Male
   - Female
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - UnisexHydrakin
+  - UnisexHydrakin
+  - UnisexHydrakin
+  voices:
+  - UnisexHydrakin
 
 - type: speciesBaseSprites
   id: MobHydrakinSprites

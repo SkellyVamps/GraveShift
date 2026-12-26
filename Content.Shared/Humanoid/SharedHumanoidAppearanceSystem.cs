@@ -80,13 +80,15 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         yamlStream.Load(reader);
 
         var root = yamlStream.Documents[0].RootNode;
-        var export = _serManager.Read<HumanoidProfileExport>(root.ToDataNode(), notNullableOverride: true);
+        var node = root.ToDataNode(); // GraveShift
+        var export = _serManager.Read<HumanoidProfileExport>(node, notNullableOverride: true); // GraveShift
 
         /*
          * Add custom handling here for forks / version numbers if you care.
          */
 
         var profile = export.Profile;
+        EnsureImportedVoice(node, profile); // GraveShift
         var collection = IoCManager.Instance;
         profile.EnsureValid(session, collection!);
         return profile;
@@ -176,6 +178,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         targetHumanoid.Height = sourceHumanoid.Height; // Goobstation: port EE height/width sliders
         targetHumanoid.Width = sourceHumanoid.Width; // Goobstation: port EE height/width sliders
         SetSex(target, sourceHumanoid.Sex, false, targetHumanoid);
+        SetEmoteVoice(target, sourceHumanoid.EmoteVoice, false, targetHumanoid); // GraveShift
         targetHumanoid.CustomBaseLayers = new(sourceHumanoid.CustomBaseLayers);
         targetHumanoid.MarkingSet = new(sourceHumanoid.MarkingSet);
 
@@ -381,6 +384,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         var oldSex = humanoid.Sex;
         humanoid.Sex = sex;
         humanoid.MarkingSet.EnsureSexes(sex, _markingManager);
+        humanoid.EmoteVoice = GetValidEmoteVoice(humanoid.Species, sex, null); // GraveShift - the usual voice of the new sex
         var sexChanged = new SexChangedEvent(oldSex, sex); // GraveShift - upstream made this a by-ref event
         RaiseLocalEvent(uid, ref sexChanged);
 
@@ -486,6 +490,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
 
         SetSpecies(uid, profile.Species, false, humanoid);
         SetSex(uid, profile.Sex, false, humanoid);
+        SetEmoteVoice(uid, profile.Voice, false, humanoid); // GraveShift
         humanoid.EyeColor = profile.Appearance.EyeColor;
 
         SetSkinColor(uid, profile.Appearance.SkinColor, false);

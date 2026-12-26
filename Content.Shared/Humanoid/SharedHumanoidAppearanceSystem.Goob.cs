@@ -24,6 +24,7 @@ public abstract partial class SharedHumanoidAppearanceSystem
         targetHumanoid.Width = sourceHumanoid.Width;
         targetHumanoid.Gender = sourceHumanoid.Gender;
         SetSex(target, sourceHumanoid.Sex, false, targetHumanoid);
+        SetEmoteVoice(target, sourceHumanoid.EmoteVoice, false, targetHumanoid); // GraveShift
 
         SetSkinColor(target, sourceHumanoid.SkinColor, false, true, targetHumanoid);
 

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using Content.Goobstation.Common.Barks; // Goob Station - Barks
+using Content.Shared.Chat.Prototypes; // GraveShift
 using Content.Shared.DisplacementMap;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
@@ -76,6 +77,13 @@ public sealed partial class HumanoidAppearanceComponent : Component
 
     [DataField, AutoNetworkedField]
     public Sex Sex = Sex.Male;
+
+    /// <summary>
+    ///     GraveShift - the voice of this humanoid: the sounds of its screams, laughs and other emotes.
+    ///     Change it with <see cref="SharedHumanoidAppearanceSystem.SetEmoteVoice"/>.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public ProtoId<EmoteSoundsPrototype>? EmoteVoice;
 
     [DataField, AutoNetworkedField]
     public Color EyeColor = Color.Brown;

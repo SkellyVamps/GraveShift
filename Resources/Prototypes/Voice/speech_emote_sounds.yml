@@ -730,6 +730,7 @@
 
 - type: emoteSounds
   id: MaleMoth
+  voiceSelectorName: humanoid-profile-editor-voice-masculine # GraveShift
   params:
     variation: 0.125
   sounds:
@@ -782,6 +783,7 @@
 
 - type: emoteSounds
   id: FemaleMoth
+  voiceSelectorName: humanoid-profile-editor-voice-feminine # GraveShift
   params:
     variation: 0.125
   sounds:
@@ -834,6 +836,7 @@
 
 - type: emoteSounds
   id: UnisexSilicon
+  voiceSelectorName: humanoid-profile-editor-voice-neutral # GraveShift
   params:
     variation: 0.05
   sounds:
