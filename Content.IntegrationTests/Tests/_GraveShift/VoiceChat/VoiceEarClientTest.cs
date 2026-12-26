@@ -8,6 +8,7 @@ using Content.Goobstation.Shared._GraveShift.VoiceChat;
 using Content.Goobstation.Shared.VoiceChat;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Robust.Shared.Map;
+using Robust.Shared.Player;
 using ClientVoiceSystem = Content.Goobstation.Client.VoiceChat.VoiceChatSystem;
 
 namespace Content.IntegrationTests.Tests._GraveShift.VoiceChat;
@@ -94,6 +95,26 @@ public sealed class VoiceEarClientTest : VoiceTuningGameTest
         }
     }
 
+    [Test]
+    public async Task AnOrdinaryGhostHearsTheDeadInBothEars()
+    {
+        // As left behind by the living: this ear is off.
+        await OverrideCVar(Side.Client, GoobCVars.VoiceChatPrimaryEar, (int) VoiceEar.Off);
+        await Server.WaitPost(() =>
+        {
+            var ghost = SEntMan.Spawn(Ghost, new MapCoordinates(Far, 0f, Map));
+            Players.SetAttachedEntity(ServerSession!, ghost, true);
+        });
+        await RunTicksSync(10);
+        var (speaker, _) = await AddPlayer(0f, 0f, Ghost);
+        await AlwaysOn(speaker, VoiceChannels.Dead);
+
+        var stream = await Hear(speaker, VoiceChannels.Dead);
+        await AssertEar(stream, VoiceEar.Both, "as an ordinary ghost");
+        var parameters = await GetParams(stream);
+        Assert.That(parameters.Gain * parameters.Boost, Is.EqualTo(1f).Within(0.001f));
+    }
+
     /// <summary>
     /// Lets the client hear someone on its primary channel from far away.
     /// </summary>
@@ -103,7 +124,11 @@ public sealed class VoiceEarClientTest : VoiceTuningGameTest
         await Wear(body, Headset);
         var (speaker, _) = await AddWearer(0f);
         await AlwaysOn(speaker, Channel);
+        return await Hear(speaker, Channel);
+    }
 
+    private async Task<VoicePlaybackStream> Hear(ICommonSession speaker, string channel)
+    {
         VoicePlaybackStream? found = null;
         // Radio voices are mixed on the server in real time, a few frames behind.
         for (var i = 0; i < 100 && found == null; i++)
@@ -113,7 +138,7 @@ public sealed class VoiceEarClientTest : VoiceTuningGameTest
             await Task.Delay(20);
             await Client.WaitPost(() =>
             {
-                var name = VoiceChannels.GetInfo(CProtoMan, Channel).Name;
+                var name = VoiceChannels.GetInfo(CProtoMan, channel).Name;
                 foreach (var stream in _clientSystem.Streams.Values)
                 {
                     if (stream.Route == VoiceRoute.Radio && _clientSystem.GetRouteLabel(stream) == name)

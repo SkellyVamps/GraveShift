@@ -45,6 +45,7 @@ public sealed class VoiceGhostPanelTest : VoiceGhostGameTest
                 Assert.That(Panel.GhostName.Visible, Is.False);
                 Assert.That(Panel.Disguise.Visible, Is.False);
                 Assert.That(Panel.Primary.Clear.Visible, Is.False);
+                Assert.That(Panel.Primary.EarsVisible, Is.False);
                 Assert.That(Panel.Primary.TitleText, Is.EqualTo(_loc.GetString("voice-channels-ghost-talk")));
                 Assert.That(Panel.Primary.ChannelText, Is.EqualTo(_loc.GetString("voice-channel-dead")));
                 Assert.That(Panel.Primary.Rows[0].Channel, Is.EqualTo(VoiceChannels.Dead));
@@ -100,6 +101,7 @@ public sealed class VoiceGhostPanelTest : VoiceGhostGameTest
             Assert.Multiple(() =>
             {
                 Assert.That(Panel.Secondary.Visible, Is.True);
+                Assert.That(Panel.Primary.EarsVisible, Is.True);
                 Assert.That(Panel.GhostName.Visible, Is.True);
                 Assert.That(ShownName(), Is.EqualTo(VoiceGhostName.Own));
                 Assert.That(Panel.Primary.Rows.Select(row => row.Channel),

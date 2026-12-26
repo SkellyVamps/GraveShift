@@ -32,6 +32,7 @@ public sealed class VoiceChannelColumn : BoxContainer
     private readonly PanelContainer _swatch;
     private readonly TextureRect _icon;
     private readonly List<VoiceEarButton> _ears = new();
+    private readonly BoxContainer _earBox;
     private readonly BoxContainer _rowBox;
     private readonly List<VoiceChannelRow> _rows = new();
     private readonly List<string> _shownTalk = new();
@@ -52,6 +53,7 @@ public sealed class VoiceChannelColumn : BoxContainer
 
     public IReadOnlyList<VoiceChannelRow> Rows => _rows;
     public IReadOnlyList<VoiceEarButton> Ears => _ears;
+    public bool EarsVisible => _earBox.Visible;
 
     public VoiceChannelColumn(VoiceChannelsControl owner, VoiceRadioSlot slot)
     {
@@ -101,7 +103,7 @@ public sealed class VoiceChannelColumn : BoxContainer
         };
         Clear.OnPressed += _ => _owner.Tune(_slot, null);
 
-        var ears = new BoxContainer
+        _earBox = new BoxContainer
         {
             Orientation = LayoutOrientation.Horizontal,
             SeparationOverride = 3,
@@ -111,7 +113,7 @@ public sealed class VoiceChannelColumn : BoxContainer
             var button = new VoiceEarButton(ear);
             button.Pressed += () => _owner.SetSetting(_earCVar, (int) ear);
             _ears.Add(button);
-            ears.AddChild(button);
+            _earBox.AddChild(button);
         }
 
         _rowBox = new BoxContainer
@@ -122,7 +124,7 @@ public sealed class VoiceChannelColumn : BoxContainer
 
         AddChild(CreateLine(primary, _title, Key));
         AddChild(CreateLine(primary, _swatch, _icon, _name, Clear));
-        AddChild(ears);
+        AddChild(_earBox);
         AddChild(new PanelContainer
         {
             VerticalExpand = true,
@@ -180,7 +182,7 @@ public sealed class VoiceChannelColumn : BoxContainer
             button.Selected = button.Ear == ear;
         }
 
-        Volume.Disabled = ear == VoiceEar.Off;
+        Volume.Disabled = _earBox.Visible && ear == VoiceEar.Off;
         if (!Volume.Grabbed)
             Volume.Value = _owner.Cfg.GetCVar(_volumeCVar);
 
@@ -201,6 +203,7 @@ public sealed class VoiceChannelColumn : BoxContainer
         _title.Text = Loc.GetString(_user == VoicePanelUser.Ghost ? "voice-channels-ghost-talk"
             : primary ? "voice-channels-primary"
             : "voice-channels-secondary");
+        _earBox.Visible = _user != VoicePanelUser.Ghost; // it hears everything in both ears
 
         if (primary)
             Clear.ToolTip = Loc.GetString(_user == VoicePanelUser.Living ? "voice-channels-clear-primary" : "voice-channels-clear-primary-ghost");

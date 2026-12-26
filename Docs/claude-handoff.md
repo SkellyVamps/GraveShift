@@ -85,8 +85,8 @@ Voice step 4a (windows, talk key and speaker volume of handheld radios and inter
 real microphone. Choices are in `Docs/upstream-sync-review.md`, "Voice step 4a". Left for later: the station AI talking into intercoms.
 
 **2026-12-26:** voice channels for ghosts are built and tested, but not heard with a real microphone: admin ghosts talk on every
-channel, all ghosts share the Dead channel, and `voice.ghost_channels` sets what ordinary ghosts hear. Choices and one open
-question are in `Docs/upstream-sync-review.md`, "Voice channels for ghosts".
+channel, all ghosts share the Dead channel, and `voice.ghost_channels` sets what ordinary ghosts hear. Choices
+are in `Docs/upstream-sync-review.md`, "Voice channels for ghosts".
 
 ## Next, in the order the owner chose
 

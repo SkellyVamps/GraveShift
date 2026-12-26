@@ -2662,6 +2662,5 @@ Chosen while building it:
 | Voice over the radio switched off | Ghosts have no channels and no button until it is on again. Their choices are kept, as for the living |
 | Program on the admin PDA | Still called "Headset channels", since a program has one fixed name |
 
-Open question for the owner: the Dead channel follows the setting for the primary ear. By default it plays in the left ear
-only, and someone who turned that ear off while alive does not hear it until they turn it on in the panel. Should it ignore
-the setting for ordinary ghosts?
+Decided by the owner afterwards: ordinary ghosts hear the Dead channel in both ears, whatever ear they picked while alive.
+Their panel therefore has no ear buttons; the volume slider stays. Admin ghosts still pick an ear for each of their channels.

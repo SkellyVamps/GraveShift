@@ -342,6 +342,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
     /// </summary>
     public VoiceEar GetEar(VoicePlaybackStream stream)
     {
+        if (TryComp<VoiceTuningComponent>(_player.LocalEntity, out var tuning) && !tuning.HasEars)
+            return VoiceEar.Both;
+
         return GetSlot(stream) switch
         {
             VoiceRadioSlot.Primary => _primaryEar,

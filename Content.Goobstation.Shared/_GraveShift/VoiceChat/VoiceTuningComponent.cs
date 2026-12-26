@@ -81,6 +81,12 @@ public sealed partial class VoiceTuningComponent : Component
     public VoiceGhostName GhostName;
 
     /// <summary>
+    /// Whether the player picks an ear for each slot. An ordinary ghost does not: it hears everything in both ears, also
+    /// if the player turned an ear off while alive.
+    /// </summary>
+    public bool HasEars => Default != VoiceChannels.Dead || AdminGhost;
+
+    /// <summary>
     /// Whether the channel can be put in a slot: to talk and hear, or to hear only.
     /// </summary>
     public bool CanPick(string channel)

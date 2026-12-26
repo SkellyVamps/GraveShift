@@ -892,11 +892,12 @@ public sealed partial class VoiceChatSystem : EntitySystem
                _voice.HearsSlot(user, slot);
     }
 
-    // GraveShift - a ghost needs no slot, but a channel in one is silent while that ear is off
+    // GraveShift - a ghost needs no slot, but a channel in one of an admin ghost is silent while that ear is off
     private bool HearsAsGhost(ICommonSession session, EntityUid listener, string channel)
     {
         return _ghosts.Hears(session, channel) &&
                !(_tuningQuery.TryComp(listener, out var tuning) &&
+                 tuning.HasEars &&
                  tuning.GetSlot(channel, !_voice.HearsSlot(session.UserId, VoiceRadioSlot.Primary)) is { } slot &&
                  !_voice.HearsSlot(session.UserId, slot));
     }
