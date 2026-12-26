@@ -101,3 +101,13 @@ Entries:
     message: "Holo-clones of men and women make robot emote sounds instead of none."
   id: 9
   time: '2026-12-26T14:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Energy shields and medical beam guns that ran empty no longer stay locked after they have recharged."
+  - type: Fix
+    message: "Microreactor power cells no longer recharge while disabled by an EMP."
+  - type: Fix
+    message: "Buildable ship guns only recharge while they have power, and lose their charge without it."
+  id: 10
+  time: '2026-12-26T14:05:00.0000000+00:00'

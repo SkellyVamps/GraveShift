@@ -43,6 +43,8 @@ public sealed partial class SpaceArtillerySystem : EntitySystem
         SubscribeLocalEvent<SpaceArtilleryComponent, OnEmptyGunShotEvent>(OnEmptyShotEvent);
         SubscribeLocalEvent<SpaceArtilleryComponent, SignalReceivedEvent>(OnSignalReceived);
         SubscribeLocalEvent<SpaceArtilleryComponent, ChargeChangedEvent>(OnBatteryChargeChanged);
+        SubscribeLocalEvent<SpaceArtilleryComponent, MapInitEvent>(OnMapInit); // GraveShift
+        SubscribeLocalEvent<SpaceArtilleryComponent, BatteryStateChangedEvent>(OnBatteryStateChanged); // GraveShift
         SubscribeLocalEvent<ShipWeaponProjectileComponent, ProjectileHitEvent>(OnProjectileHit);
         SubscribeLocalEvent<ShipGunClassComponent, ExaminedEvent>(OnExamined);
     }
@@ -61,7 +63,7 @@ public sealed partial class SpaceArtillerySystem : EntitySystem
         if (!TryComp<ApcPowerReceiverComponent>(uid, out var apc) && !hasBattery)
             return;
 
-        if (apc is { Powered: true } || battery?.LastCharge >= component.PowerUseActive)
+        if (apc is { Powered: true } || hasBattery && _battery.GetBatteryCharge((uid, battery)) >= component.PowerUseActive) // GraveShift - current charge
             TryFireArtillery(uid, Transform(uid), component);
         else
             OnMalfunction(uid, component);
@@ -70,25 +72,44 @@ public sealed partial class SpaceArtillerySystem : EntitySystem
 
     private void OnApcChanged(EntityUid uid, SpaceArtilleryComponent component, ref PowerChangedEvent args)
     {
-        if (TryComp<BatterySelfRechargerComponent>(uid, out var batteryCharger))
-        {
-            if (args.Powered)
-            {
-                batteryCharger.AutoRechargeRate = component.PowerChargeRate;
-            }
-            else
-            {
-                batteryCharger.AutoRechargeRate = component.PowerUsePassive * -1;
-            }
-        }
+        UpdateRechargeRate((uid, component), args.Powered); // GraveShift
     }
+
+    // GraveShift start
+    private void OnMapInit(Entity<SpaceArtilleryComponent> ent, ref MapInitEvent args)
+    {
+        // A gun that is built without power never gets a PowerChangedEvent.
+        if (TryComp<ApcPowerReceiverComponent>(ent, out var receiver))
+            UpdateRechargeRate(ent, receiver.Powered);
+    }
+
+    /// <summary>
+    /// A powered gun recharges, an unpowered one loses its charge.
+    /// </summary>
+    private void UpdateRechargeRate(Entity<SpaceArtilleryComponent> ent, bool powered)
+    {
+        _battery.SetAutoRechargeRate(ent.Owner, powered ? ent.Comp.PowerChargeRate : -ent.Comp.PowerUsePassive);
+    }
+
+    private void OnBatteryStateChanged(Entity<SpaceArtilleryComponent> ent, ref BatteryStateChangedEvent args)
+    {
+        // ChargeChangedEvent is not raised when the battery fills up by itself.
+        UpdateLoad(ent, ent.Comp);
+    }
+    // GraveShift end
 
 
     private void OnBatteryChargeChanged(EntityUid uid, SpaceArtilleryComponent component, ref ChargeChangedEvent args)
     {
+        UpdateLoad(uid, component); // GraveShift
+    }
+
+    // GraveShift - split from OnBatteryChargeChanged
+    private void UpdateLoad(EntityUid uid, SpaceArtilleryComponent component)
+    {
         if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPowerReceiver) && TryComp<BatteryComponent>(uid, out var battery))
         {
-            apcPowerReceiver.Load = battery.LastCharge >= battery.MaxCharge * 0.99 ? component.PowerUsePassive : component.PowerUsePassive + component.PowerChargeRate;
+            apcPowerReceiver.Load = _battery.GetBatteryCharge((uid, battery)) >= battery.MaxCharge * 0.99 ? component.PowerUsePassive : component.PowerUsePassive + component.PowerChargeRate;
         }
     }
 

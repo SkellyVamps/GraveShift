@@ -87,12 +87,16 @@ public sealed class DeadStartupButtonSystem : SharedDeadStartupButtonSystem
         if (HasComp<LightningComponent>(args.SourceUid) // Goobstation - Fix IPC shock loops.
             || !TryComp<MobStateComponent>(uid, out var mobStateComponent)
             || !_mobState.IsDead(uid, mobStateComponent)
-            || !_siliconChargeSystem.TryGetSiliconBattery(uid, out var bateria, out var batteryEnt) // Goobstation - Added batteryEnt argument
-            || bateria.LastCharge <= 0)
+            || !_siliconChargeSystem.TryGetSiliconBattery(uid, out var bateria, out var batteryEnt)) // Goobstation - Added batteryEnt argument
+            return;
+
+        // GraveShift - current charge
+        var charge = _battery.GetBatteryCharge((batteryEnt.Value, bateria));
+        if (charge <= 0)
             return;
 
         _lightning.ShootRandomLightnings(uid, 2, 4);
-        _battery.TryUseCharge(batteryEnt.Value, bateria.LastCharge); // Goobstation - Added batteryEnt argument
+        _battery.TryUseCharge(batteryEnt.Value, charge); // Goobstation - Added batteryEnt argument
     }
 
     private void OnMobStateChanged(EntityUid uid, DeadStartupButtonComponent comp, MobStateChangedEvent args)

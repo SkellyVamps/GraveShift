@@ -653,18 +653,18 @@ public sealed class SpellsSystem : SharedSpellsSystem
 
     protected override bool ChargeItem(EntityUid uid, ChargeMagicEvent ev)
     {
-        if (!TryComp(uid, out BatteryComponent? battery) || battery.LastCharge >= battery.MaxCharge)
+        if (!TryComp(uid, out BatteryComponent? battery) || _battery.IsFull((uid, battery))) // GraveShift - current charge
             return false;
 
         if (Tag.HasTag(uid, ev.WandTag))
         {
-            var difference = battery.MaxCharge - battery.LastCharge;
+            var difference = _battery.GetChargeDifference(uid, battery); // GraveShift - current charge
             var charge = MathF.Min(difference, ev.WandChargeRate);
             var degrade = charge * ev.WandDegradePercentagePerCharge;
             var afterDegrade = MathF.Max(ev.MinWandDegradeCharge, battery.MaxCharge - degrade);
             if (battery.MaxCharge > ev.MinWandDegradeCharge)
                 _battery.SetMaxCharge(uid, afterDegrade);
-            _battery.SetCharge(uid, battery.LastCharge + charge);
+            _battery.SetCharge(uid, _battery.GetBatteryCharge((uid, battery)) + charge); // GraveShift - current charge
         }
         else
             _battery.SetCharge(uid, battery.MaxCharge);

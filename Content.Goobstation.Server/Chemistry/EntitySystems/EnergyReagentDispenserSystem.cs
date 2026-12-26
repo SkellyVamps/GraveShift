@@ -74,7 +74,7 @@ namespace Content.Goobstation.Server.Chemistry.EntitySystems
 
             if (TryComp<BatteryComponent>(reagentDispenser, out var battery))
             {
-                batteryCharge = battery.LastCharge;
+                batteryCharge = _battery.GetBatteryCharge((reagentDispenser.Owner, battery)); // GraveShift - current charge
                 batteryMaxCharge = battery.MaxCharge;
             }
 
@@ -163,7 +163,7 @@ namespace Content.Goobstation.Server.Chemistry.EntitySystems
             var amount = (int) reagentDispenser.Comp.DispenseAmount;
             var powerRequired = GetPowerCostForReagent(message.ReagentId, amount, reagentDispenser.Comp);
 
-            if (battery.LastCharge < powerRequired)
+            if (_battery.GetBatteryCharge((reagentDispenser.Owner, battery)) < powerRequired) // GraveShift - current charge
             {
                 _audioSystem.PlayPvs(reagentDispenser.Comp.PowerSound, reagentDispenser, AudioParams.Default.WithVolume(-2f));
                 return;
@@ -174,7 +174,7 @@ namespace Content.Goobstation.Server.Chemistry.EntitySystems
             if (!_solutionContainerSystem.TryAddSolution(solution.Value, sol))
                 return;
 
-            _battery.SetCharge(reagentDispenser.Owner, battery.LastCharge - powerRequired);
+            _battery.SetCharge(reagentDispenser.Owner, _battery.GetBatteryCharge((reagentDispenser.Owner, battery)) - powerRequired); // GraveShift - current charge
             ClickSound(reagentDispenser);
             UpdateUiState(reagentDispenser);
         }
@@ -189,9 +189,9 @@ namespace Content.Goobstation.Server.Chemistry.EntitySystems
             var refundedPower = soln.Sum(reagent => GetPowerCostForReagent(reagent.Reagent.Prototype, (int) reagent.Quantity, reagentDispenser));
             if (refundedPower > 0)
             {
-                _battery.TryGetBatteryComponent(reagentDispenser, out var batteryComponent, out _);
-                if (batteryComponent != null)
-                    _battery.SetCharge(reagentDispenser.Owner,  batteryComponent.LastCharge + refundedPower);
+                _battery.TryGetBatteryComponent(reagentDispenser, out var batteryComponent, out var batteryUid); // GraveShift
+                if (batteryComponent != null && batteryUid != null) // GraveShift
+                    _battery.SetCharge(reagentDispenser.Owner,  _battery.GetBatteryCharge((batteryUid.Value, batteryComponent)) + refundedPower); // GraveShift - current charge
             }
 
 

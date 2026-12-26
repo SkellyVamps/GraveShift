@@ -7,7 +7,7 @@
   description: A cheap and light 20mm autocannon. Can be remotely activated, or linked up to a GCS.
   components:
   - type: ApcPowerReceiver
-    powerLoad: 200
+    powerLoad: 650 # GraveShift - was 200, follows powerChargeRate
   - type: StaticPrice
     price: 250
   - type: Sprite
@@ -36,7 +36,7 @@
   - type: BatterySelfRecharger
     autoRechargeRate: 550
   - type: SpaceArtillery
-    powerChargeRate: 100
+    powerChargeRate: 550 # GraveShift - was 100, keeps the recharge speed of autoRechargeRate
     powerUsePassive: 100
   - type: Actions
   - type: CombatMode

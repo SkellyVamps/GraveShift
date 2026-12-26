@@ -124,8 +124,12 @@ public sealed class BatteryDrinkerSystem : SharedBatteryDrinkerSystem
 
         var amountToDrink = drinkerComp.DrinkMultiplier * 1000;
 
-        amountToDrink = MathF.Min(amountToDrink, sourceBattery.LastCharge);
-        amountToDrink = MathF.Min(amountToDrink, drinkerBatteryComponent!.MaxCharge - drinkerBatteryComponent.LastCharge);
+        // GraveShift start - current charge of both batteries
+        var sourceCharge = _battery.GetBatteryCharge((source, sourceBattery));
+        var drinkerCharge = _battery.GetBatteryCharge((drinkerBattery.Value, drinkerBatteryComponent));
+        amountToDrink = MathF.Min(amountToDrink, sourceCharge);
+        amountToDrink = MathF.Min(amountToDrink, drinkerBatteryComponent.MaxCharge - drinkerCharge);
+        // GraveShift end
 
         if (sourceComp != null && sourceComp.MaxAmount > 0)
             amountToDrink = MathF.Min(amountToDrink, (float) sourceComp.MaxAmount);
@@ -137,10 +141,10 @@ public sealed class BatteryDrinkerSystem : SharedBatteryDrinkerSystem
         }
 
         if (_battery.TryUseCharge(source, amountToDrink))
-            _battery.SetCharge(drinkerBattery.Value, drinkerBatteryComponent.LastCharge + amountToDrink); // DeltaV - people with augment power cells can drink batteries
+            _battery.SetCharge(drinkerBattery.Value, drinkerCharge + amountToDrink); // GraveShift - current charge. DeltaV - people with augment power cells can drink batteries
         else
         {
-            _battery.SetCharge(drinkerBattery.Value, sourceBattery.LastCharge + drinkerBatteryComponent.LastCharge); // DeltaV - people with augment power cells can drink batteries
+            _battery.SetCharge(drinkerBattery.Value, sourceCharge + drinkerCharge); // GraveShift - current charge. DeltaV - people with augment power cells can drink batteries
             _battery.SetCharge(source, 0);
         }
 

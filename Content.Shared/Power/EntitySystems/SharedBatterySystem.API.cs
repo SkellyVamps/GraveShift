@@ -205,7 +205,12 @@ public abstract partial class SharedBatterySystem
     /// Gets the current charge of this battery alone, without raising <see cref="GetChargeEvent"/>.
     /// The event handler for that event uses this as well.
     /// </summary>
-    private float GetBatteryCharge(Entity<BatteryComponent?> ent)
+    /// <remarks>
+    /// GraveShift - public, for systems that deal with one particular battery and must not count a cell slot as well.
+    /// <see cref="BatteryComponent.LastCharge"/> is only the charge at the last update, not the current one.
+    /// </remarks>
+    [PublicAPI]
+    public float GetBatteryCharge(Entity<BatteryComponent?> ent)
     {
         if (!Resolve(ent, ref ent.Comp, false))
             return 0f;
@@ -320,6 +325,26 @@ public abstract partial class SharedBatterySystem
         ent.Comp.NextAutoRecharge = _timing.CurTime + cooldown;
         Dirty(ent);
         RefreshChargeRate(ent.Owner); // Apply the new charge rate.
+    }
+
+    /// <summary>
+    /// GraveShift - Changes the rate of a self-recharging battery and applies it at once.
+    /// Setting the field alone has no effect until something else refreshes the charge rate.
+    /// Does nothing if the rate is unchanged, so it is safe to call from a <see cref="ChargeChangedEvent"/> handler.
+    /// </summary>
+    [PublicAPI]
+    public void SetAutoRechargeRate(Entity<BatterySelfRechargerComponent?> ent, float rate)
+    {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return;
+
+        // ReSharper disable once CompareOfFloatsByEqualityOperator
+        if (ent.Comp.AutoRechargeRate == rate)
+            return;
+
+        ent.Comp.AutoRechargeRate = rate;
+        Dirty(ent);
+        RefreshChargeRate(ent.Owner);
     }
 
     /// <summary>

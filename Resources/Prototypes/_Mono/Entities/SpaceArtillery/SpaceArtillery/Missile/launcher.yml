@@ -56,7 +56,7 @@
   description: ASM-501 Smerchs heavy torpedo launcher. Can be remotely activated, or linked up to a GCS.
   components:
   - type: ApcPowerReceiver
-    powerLoad: 450
+    powerLoad: 260 # GraveShift - was 450, follows powerChargeRate
   - type: StaticPrice
     price: 7500
   - type: Sprite
@@ -79,7 +79,7 @@
     soundEmpty:
       path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
   - type: SpaceArtillery
-    powerChargeRate: 250
+    powerChargeRate: 60 # GraveShift - was 250, keeps the recharge speed of autoRechargeRate
     powerUsePassive: 200
   - type: BatterySelfRecharger
     autoRechargeRate: 60
@@ -104,7 +104,7 @@
   description: ASM-302 Vanyk basic guided missile pod. Can be remotely activated, or linked up to a GCS.
   components:
   - type: ApcPowerReceiver
-    powerLoad: 950
+    powerLoad: 660 # GraveShift - was 950, follows powerChargeRate
   - type: StaticPrice
     price: 5000
   - type: Sprite
@@ -133,7 +133,7 @@
     proto: ShipMissileASM302
     fireCost: 300
   - type: SpaceArtillery
-    powerChargeRate: 350
+    powerChargeRate: 60 # GraveShift - was 350, keeps the recharge speed of autoRechargeRate
     powerUsePassive: 600
     powerUseActive: 0
   - type: Destructible

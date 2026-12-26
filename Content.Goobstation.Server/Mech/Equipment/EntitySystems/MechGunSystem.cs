@@ -44,7 +44,7 @@ public sealed partial class MechGunSystem : EntitySystem
 
     private void OnCheckBattery(EntityUid uid, BatteryAmmoProviderComponent component, ref CheckMechWeaponBatteryEvent args)
     {
-        if (args.Battery.LastCharge > component.FireCost)
+        if (_battery.GetBatteryCharge((uid, args.Battery)) > component.FireCost) // GraveShift - current charge
             args.Cancelled = true;
     }
 
@@ -57,7 +57,7 @@ public sealed partial class MechGunSystem : EntitySystem
             return;
 
         var maxCharge = component.MaxCharge;
-        var currentCharge = component.LastCharge;
+        var currentCharge = _battery.GetBatteryCharge((uid, component)); // GraveShift - current charge
 
         var chargeDelta = maxCharge - currentCharge;
 
