@@ -1,15 +1,14 @@
-using Content.Shared._Goobstation.Wizard.Guardian;
+using Content.Shared.Guardian.Components;
 using Content.Shared.Polymorph;
 
-namespace Content.Server.Guardian;
+namespace Content.Shared.Guardian;
 
 public sealed partial class GuardianSystem
 {
     private bool _pullingGuardian;
 
     private void PullGuardianToHost(
-        EntityUid guardianUid,
-        GuardianComponent guardianComponent,
+        Entity<GuardianComponent> guardian,
         TransformComponent hostXform,
         TransformComponent guardianXform)
     {
@@ -21,7 +20,9 @@ public sealed partial class GuardianSystem
         {
             if (hostXform.MapID != guardianXform.MapID)
             {
-                _transform.SetCoordinates(guardianUid, guardianXform, hostXform.Coordinates);
+                // GraveShift - a client may only have lost sight of one of them.
+                if (_net.IsServer)
+                    _transform.SetCoordinates(guardian, guardianXform, hostXform.Coordinates);
                 return;
             }
 
@@ -29,12 +30,12 @@ public sealed partial class GuardianSystem
             var diff = guardianXform.LocalPosition - hostPos;
             if (diff.LengthSquared() < 0.0001f)
             {
-                _transform.SetLocalPosition(guardianUid, hostPos, guardianXform);
+                _transform.SetLocalPosition(guardian, hostPos, guardianXform);
                 return;
             }
 
-            var newDiff = diff.Normalized() * guardianComponent.DistanceAllowed * 0.95f;
-            _transform.SetLocalPosition(guardianUid, hostPos + newDiff, guardianXform);
+            var newDiff = diff.Normalized() * guardian.Comp.DistanceAllowed * 0.95f;
+            _transform.SetLocalPosition(guardian, hostPos + newDiff, guardianXform);
         }
         finally
         {
@@ -42,11 +43,12 @@ public sealed partial class GuardianSystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnHostPolymorphed(Entity<GuardianHostComponent> ent, ref PolymorphedEvent args)
     {
         if (args.NewEntity == ent.Owner
             || ent.Comp.HostedGuardian is not { } guardian
-            || !TryComp<GuardianComponent>(guardian, out var guardianComp))
+            || !_guardianQuery.TryComp(guardian, out var guardianComp))
             return;
 
         var newHost = EnsureComp<GuardianHostComponent>(args.NewEntity);
@@ -62,13 +64,13 @@ public sealed partial class GuardianSystem
         ent.Comp.HostedGuardian = null;
         newHost.HostedGuardian = guardian;
         guardianComp.Host = args.NewEntity;
-
-        if (TryComp<GuardianSharedComponent>(guardian, out var shared))
-        {
-            shared.Host = args.NewEntity;
-            Dirty(guardian, shared);
-        }
+        Dirty(ent);
+        Dirty(args.NewEntity, newHost);
+        Dirty(guardian, guardianComp);
 
         _faction.IgnoreEntity(guardian, args.NewEntity);
+
+        // GraveShift - a released guardian was dragged away with the old body, so bring it back at once.
+        CheckGuardianMove(args.NewEntity, guardian);
     }
 }

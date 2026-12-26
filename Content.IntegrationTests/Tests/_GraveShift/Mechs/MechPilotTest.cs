@@ -9,7 +9,6 @@ using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
-using Content.Server.Guardian;
 using Content.Server.Zombies;
 using Content.Shared._vg.TileMovement;
 using Content.Shared.ActionBlocker;
@@ -21,6 +20,7 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Emp;
+using Content.Shared.Guardian.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Inventory.VirtualItem;
@@ -398,7 +398,7 @@ public sealed class MechPilotTest : GameTest
     }
 
     [Test]
-    [Description("A guardian cannot attack the mech that its host pilots.")]
+    [Description("A guardian cannot attack the mech that its host pilots. Others can.")]
     public async Task GuardianSparesItsHost()
     {
         var map = await Pair.CreateTestMap();
@@ -407,10 +407,12 @@ public sealed class MechPilotTest : GameTest
             var mech = SSpawnAtPosition(Mech, map.GridCoords);
             var host = SSpawnAtPosition(Human, map.GridCoords);
             var guardian = SSpawnAtPosition("MobHoloparasiteGuardian", map.GridCoords);
-            SEntMan.EnsureComponent<GuardianHostComponent>(host);
+            var stranger = SSpawnAtPosition(Human, map.GridCoords);
+            SEntMan.EnsureComponent<GuardianHostComponent>(host).HostedGuardian = guardian;
             Assert.That(_blocker.CanAttack(guardian, mech), Is.True);
             Assert.That(_vehicle.TryEnter(mech, host), Is.True);
             Assert.That(_blocker.CanAttack(guardian, mech), Is.False);
+            Assert.That(_blocker.CanAttack(stranger, mech), Is.True);
         });
     }
 

@@ -123,7 +123,7 @@ Added by the owner the same day for the voice work:
   controlled in game. Check first how their other repo and Goob's voice chat each connect today.
 
 Then follow-ups 1-15 in `Docs/upstream-sync-review.md` (the ones not struck out are open: Nubody,
-antag selection, guardians, ...). The rebrand (follow-up 8) is done, see "Rebrand" in `Docs/upstream-sync-review.md`.
+antag selection, Vulpkanin, ...). Guardians (follow-up 10) are done, see "Guardians" in the same file. The rebrand (follow-up 8) is done, see "Rebrand" in `Docs/upstream-sync-review.md`.
 
 ## Left for the owner in the map editor
 

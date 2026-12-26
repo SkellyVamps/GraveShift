@@ -2,7 +2,6 @@
 
 using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.SlaughterDemon;
-using Content.Server.Guardian;
 using Content.Server.Humanoid;
 using Content.Server.Mind;
 using Content.Server.Polymorph.Components;
@@ -11,6 +10,7 @@ using Content.Server.Popups;
 using Content.Shared._Goobstation.Wizard.BindSoul;
 using Content.Shared._Goobstation.Wizard.MagicMirror;
 using Content.Shared._Shitmed.Humanoid.Events;
+using Content.Shared.Guardian.Components; // GraveShift
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.IdentityManagement;

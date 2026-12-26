@@ -30,7 +30,6 @@ using Content.Server.DoAfter;
 using Content.Server.Emp;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Gravity;
-using Content.Server.Guardian;
 using Content.Server.Humanoid;
 using Content.Server.Light.EntitySystems;
 using Content.Server.Polymorph.Components;
@@ -55,6 +54,7 @@ using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Flash.Components;
 using Content.Shared.Fluids;
 using Content.Shared.Forensics.Components;
+using Content.Shared.Guardian.Components; // GraveShift
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;

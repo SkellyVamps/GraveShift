@@ -3,10 +3,10 @@
 using System.Linq;
 using System.Numerics;
 using Content.Shared._Goobstation.Wizard.FadingTimedDespawn;
-using Content.Shared._Goobstation.Wizard.Guardian;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Emoting;
+using Content.Shared.Guardian.Components; // GraveShift
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item;
 using Content.Shared.Movement.Events;
@@ -226,7 +226,7 @@ public sealed class FreezeContactsSystem : EntitySystem
             return;
         }
 
-        if (IsImmune(otherUid) || TryComp(otherUid, out GuardianSharedComponent? guardian) && IsImmune(guardian.Host))
+        if (IsImmune(otherUid) || TryComp(otherUid, out GuardianComponent? guardian) && guardian.Host is { } host && IsImmune(host)) // GraveShift
             return;
 
         EnsureComp<FrozenComponent>(otherUid).FreezeTime = despawn.Lifetime;

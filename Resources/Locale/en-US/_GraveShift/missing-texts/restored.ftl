@@ -39,8 +39,6 @@ mob-state-Dead = Dead
 gun-set-fire-mode = Changed to {$mode}
 cqc-fail-used = {CAPITALIZE(THE($manual))} is already used.
 teleport-action-popup-cant-see = You cannot see the destination.
-guardian-activator-empty-invalid-creation = The injector is spent.
-guardian-activator-empty-examine = [color=#ba1919]The injector is spent.[/color]
 traitor-role-uplink-pen-code =
     Spin your pen to the combination [color = lightgray]{$code}[/color] to unlock your uplink.
     The degrees represent rotation angles. The uplink locks automatically when closed.

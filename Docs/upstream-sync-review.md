@@ -72,7 +72,7 @@ In this order unless you say otherwise:
 7. **Body system:** move Shitmed (surgery, wounds, limbs) onto official's new body system ("Nubody"). This is the largest of these and unblocks the official content that is currently skipped or converted.
 8. **Rebrand** to "The Grave Yard Shift" (see `Docs/Branding/graveyard-shift-concepts.md`), keeping Goob's patron features for your own Patreon or admin hand-outs.
 9. ~~**Admin help name links and AFK ping.**~~ Done: the name links on 2026-12-25, and on 2026-12-26 writing in admin help counts as activity, as in official.
-10. **Guardian (holoparasite):** move Goob's server guardian, including the magical lamp, onto official's shared guardian code (official moved it in June 2026).
+10. ~~**Guardian (holoparasite):** move Goob's server guardian, including the magical lamp, onto official's shared guardian code (official moved it in June 2026).~~ Done 2026-12-26, see "Guardians (follow-up 10)".
 11. ~~**Old-format overrides:**~~ Done in April (you chose "Now, before May"). See the Month 12 review decisions.
 12. ~~**Vehicles:** port official's vehicle system (keys, new wheelchair and janicart, vehicle-driven mechs) onto Goob's mechs and vehicles.~~ Done 2026-12-26, see "Vehicles (follow-up 12)".
 13. ~~**Voice picker.**~~ Done 2026-12-26: the voice chosen in the character editor decides emote sounds.
@@ -414,8 +414,8 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
   - Also: toggleable-clothing verbs use translated text, explosion resistance now stacks with armour modifiers, test fixtures moved to official's new style.
 - **Left out:**
   - **Admin-help name links and AFK ping:** Goob's admin help (bwoink) system is heavily customised, so official's clickable "quick info" names were skipped.
-  - **Shared guardian (holoparasite) code:** official moved guardians to shared code. Goob's server guardian (including its magical lamp) is kept for now; porting it is added to the follow-up list.
-  - **Guardian deck:** official renamed the magical lamp activator; Goob's magical lamp stays.
+  - **Shared guardian (holoparasite) code:** official moved guardians to shared code. Goob's server guardian (including its magical lamp) was kept at first. (Since 2026-12-26 guardians run on official's code, see "Guardians (follow-up 10)".)
+  - **Guardian deck:** official renamed the magical lamp activator; Goob's magical lamp stays. (Since 2026-12-26 the spellbook sells both.)
   - GitHub workflows stay Goob's, and Space Law and the xenoarchaeology effect list stay Goob's (official only reordered that list).
 - **Goob kept:**
   - Explosion damage still works Goob's way. The new tolerance code is in, but Goob ignores armour resistances there, as it did before.
@@ -466,7 +466,7 @@ You asked for a review of all earlier merge work. Two checks were run across eve
 - **Uplink catalogue split:** official only split the catalogue into several files (137 duplicate listings, nothing new), so Goob's single catalogue stays.
 - **Body system (Nubody):** organ relations, detachable organs, official changeling metabolism, the Hivarol toxin that only works on official's changeling, and the related tests were left out.
 - **Gateway:** official turned the gateway into a station teleporter. Goob's expedition gateway (used by Lavaland) keeps the `Gateway` id; official's version is kept as `GatewayStationTeleporter`.
-- **Guardian deck** listing, which needs the Guardian port on the follow-up list.
+- **Guardian deck** listing, which needed the guardian port. (In since 2026-12-26.)
 - **Smart corgi:** official removed it; restored at your request (see the decisions below).
 - Goob values kept where both changed the same thing, as in earlier months: popups' timing, suicide damage type, cloning, head-rev mindshield, bag of holding and launcher sizes, spear, fire axe, bolas, rusted walls, atmos fire suit, wizard rod, xenoartifact cooldown, gyroscope and thruster durability, Marathon and Snowball player counts, the Goob map pool.
 
@@ -2652,6 +2652,25 @@ Owner's answers:
 - Seen in a running game: a clamp was installed in a Ripley, and its pilot got in, walked, picked the clamp from the menu, opened the control window and got out, which closed the window.
 - Seen there too: messages at the mech showed "x2". The client matches its own message with the server's by game tick, and the test computer was too slow to keep the ticks in step. Probably not a fault of the mechs, but worth a look on a normal computer.
 - Not checked: scrubber gases, voice muffling and paper labels in play, and how the sounds sound.
+
+### Guardians (follow-up 10), 2026-12-26
+
+- The holoparasite, holoclown and ifrit now run on official's shared guardian code. The host's own game releases and recalls at once instead of waiting for the server.
+- Owner's decision: at the end of its leash (5 tiles) the guardian is dragged along and stays out, as in Goob. Official puts it back into its host.
+- Owner's decision: releasing a guardian makes official's sound, which people nearby hear.
+- Owner's decision: the wizard's spellbook sells both Goob's magical lamp and official's tarot deck, 2 points each, with the same guardian.
+- Unchanged from Goob: the guardian's numbers, 5 hours of playtime, factions, whispering to the host, recalling itself, dropping the holoclown's items, following its host into a new body, and not fighting its host when nobody plays it.
+- Judgement call: the deck is listed under Summons, next to the lamp. Official has it under Offensive. As in official it can be bought once and not refunded.
+- Judgement call: a used-up lamp has its own messages instead of "The injector is spent".
+- Judgement call: everybody nearby still sees the message when a guardian is recalled. Official shows it to the host only.
+- Judgement call: creating a guardian, sharing its damage with the host and moving it to a new body happen on the server only. Official predicts the creation too, but it follows a wait of 5 seconds anyway, and shared damage could otherwise show twice.
+- Judgement call: a guardian that is out when its host changes body comes along at once. Before, it stayed with the old body until the host took a step.
+- Bug fix: nobody could hit a mech in melee while its pilot hosted a guardian. Now only that guardian is refused.
+- Bug fix: a guardian that is deleted while somebody plays it no longer tries to return to its host, which showed the recall message and logged an error.
+- Not taken from official: its code leaves the link and the button on the host when the guardian is deleted. It also hides the "cannot attack your host" warning after the first time while the attack button is held. Ours shows it at most once a second.
+- As before: somebody whose guardian was deleted still counts as a host and cannot get another one. The lamp's description says it can be bought only once, but the spellbook sets no limit.
+- Seen in the running game: using the deck, releasing, being dragged through a doorway at the end of the leash, and recalling.
+- Not checked: how the release sound sounds, how smooth the leash looks for the guardian's own player on a slow connection, and what a third player sees.
 
 ### Access logs for the station AI, 2026-12-26
 

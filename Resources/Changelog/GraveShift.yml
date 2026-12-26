@@ -197,3 +197,19 @@ Entries:
     message: "The job list in the lobby marks jobs that the next station doesn't have, such as Chief Engineer on Hike Habitat."
   id: 19
   time: '2026-12-26T19:20:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The wizard's spellbook also sells a tarot deck. It gives the same guardian as the magical lamp, for the same 2 points."
+  - type: Add
+    message: "Releasing a guardian makes a sound that people nearby can hear."
+  - type: Tweak
+    message: "Releasing and recalling a guardian responds immediately."
+  - type: Tweak
+    message: "The warning that a guardian can't attack its host no longer floods the screen."
+  - type: Fix
+    message: "A mech can be hit in melee again when its pilot hosts a guardian."
+  - type: Fix
+    message: "A released guardian no longer stays behind when its host changes body."
+  id: 20
+  time: '2026-12-26T20:00:00.0000000+00:00'
