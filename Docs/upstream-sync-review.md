@@ -2536,4 +2536,5 @@ The owner tested the server and reported that an intercom's window opened for th
 | How many people can use an intercom | Everyone at once, the AI too. They share its settings (owner) |
 | Other machines for one user | Still one at a time. The second person only gets the message that it is in use, and no window for a moment. Repaired in `ActivatableUISystem` |
 | Channels | The list has "All channels": sends to and plays every channel the intercom has. Intercoms still start on one channel (owner) |
+| Voice-only channels, such as Security 1 or Brig | They stay separate. An intercom or headset on plain Security is not heard on them (owner) |
 | Our choices | "All channels" only shows with two or more channels. Typed words that come in on several channels are spoken once. If keys are taken out until one channel is left, the intercom is on that one |
