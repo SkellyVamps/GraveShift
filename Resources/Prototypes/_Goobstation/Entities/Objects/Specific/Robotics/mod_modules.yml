@@ -1664,9 +1664,9 @@
       - FloorSnow
       - FloorAstroSnow
       accretionWeather:
-      - Ashfall
-      - AshfallLight
-      - AshfallHeavy
+      - WeatherAshfall
+      - WeatherAshfallLight
+      - WeatherAshfallHeavy
       layerReductions:
         Blunt: 0.03
         Slash: 0.03

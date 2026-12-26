@@ -1,11 +1,11 @@
-using Content.Shared.Damage;
+using Content.Shared._GraveShift.Weather; // GraveShift
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
+using Content.Shared.StatusEffectNew.Components; // GraveShift
 using Content.Shared.Weather;
 using Content.Shared.Whitelist;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Server._DV.Weather;
@@ -18,7 +18,6 @@ public sealed partial class WeatherEffectsSystem : EntitySystem
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedWeatherSystem _weather = default!;
 
@@ -36,31 +35,23 @@ public sealed partial class WeatherEffectsSystem : EntitySystem
         base.Update(frameTime);
 
         var now = _timing.CurTime;
-        var query = EntityQueryEnumerator<WeatherComponent>();
-        while (query.MoveNext(out var map, out var weather))
+        // GraveShift: weather is a status effect on the map, its damage is a component of its own
+        var query = EntityQueryEnumerator<WeatherDamageComponent, StatusEffectComponent>();
+        while (query.MoveNext(out var uid, out var weather, out var status))
         {
             if (now < weather.NextUpdate)
                 continue;
 
             weather.NextUpdate = now + weather.UpdateDelay;
 
-            foreach (var (id, data) in weather.Weather)
-            {
-                // start and end do no damage
-                if (data.State != WeatherState.Running)
-                    continue;
-
-                UpdateDamage(map, id);
-            }
+            // start and end do no damage
+            if (status.AppliedTo is { } map && _weather.IsFullStrength((uid, status)))
+                UpdateDamage(map, weather);
         }
     }
 
-    private void UpdateDamage(EntityUid map, ProtoId<WeatherPrototype> id)
+    private void UpdateDamage(EntityUid map, WeatherDamageComponent weather)
     {
-        var weather = _proto.Index(id);
-        if (weather.Damage is not {} damage)
-            return;
-
         var query = EntityQueryEnumerator<MobStateComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var mob, out var xform))
         {
@@ -72,12 +63,12 @@ public sealed partial class WeatherEffectsSystem : EntitySystem
             if (xform.GridUid is {} gridUid && _gridQuery.TryComp(gridUid, out var grid))
             {
                 var tile = _map.GetTileRef((gridUid, grid), xform.Coordinates);
-                if (!_weather.CanWeatherAffect(gridUid, grid, tile))
+                if (!_weather.CanWeatherAffect((gridUid, grid, null), tile))
                     continue;
             }
 
-            if (_whitelist.IsWhitelistFailOrNull(weather.DamageBlacklist, uid))
-                _damageable.TryChangeDamage(uid, damage, interruptsDoAfters: false);
+            if (_whitelist.IsWhitelistFailOrNull(weather.Blacklist, uid))
+                _damageable.TryChangeDamage(uid, weather.Damage, interruptsDoAfters: false);
         }
     }
 }

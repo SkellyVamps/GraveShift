@@ -44,7 +44,6 @@ public sealed partial class ModLoaderMiningModuleSystem : EntitySystem
     [Dependency] private SharedWeatherSystem _weather = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
-    [Dependency] private EntityQuery<WeatherComponent> _weatherQuery = default!;
 
     private const float MagnetDropOffset = 1f;
     private const float MagnetPullRange = 1.5f;
@@ -139,20 +138,20 @@ public sealed partial class ModLoaderMiningModuleSystem : EntitySystem
 
     private bool InAccretionWeather(ModAshCoatComponent coat, TransformComponent xform, Entity<MapGridComponent> grid, TileRef tile)
     {
-        if (coat.AccretionWeather.Count == 0 || !_weatherQuery.TryComp(xform.MapUid, out var weather))
+        if (xform.MapUid is not { } map)
             return false;
 
         var raging = false;
         foreach (var id in coat.AccretionWeather)
         {
-            if (weather.Weather.TryGetValue(id, out var data) && data.State == WeatherState.Running)
+            if (_weather.IsFullStrength(map, id))
             {
                 raging = true;
                 break;
             }
         }
 
-        return raging && _weather.CanWeatherAffect(grid, grid.Comp, tile);
+        return raging && _weather.CanWeatherAffect((grid.Owner, grid.Comp, null), tile);
     }
 
     private void SetLayers(Entity<ModAshCoatComponent> ent, int layers)

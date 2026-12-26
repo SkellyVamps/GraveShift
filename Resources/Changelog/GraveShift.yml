@@ -111,3 +111,13 @@ Entries:
     message: "Buildable ship guns only recharge while they have power, and lose their charge without it."
   id: 10
   time: '2026-12-26T14:05:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Several kinds of weather can be active at the same time."
+  - type: Tweak
+    message: "Admins: the weather command is replaced by weatherset, weatheradd and weatherremove."
+  - type: Fix
+    message: "The sound of weather stops when you return to the lobby."
+  id: 11
+  time: '2026-12-26T14:10:00.0000000+00:00'

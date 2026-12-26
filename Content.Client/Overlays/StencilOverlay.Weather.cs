@@ -2,6 +2,7 @@
 
 using System.Numerics;
 using Content.Shared.Light.Components;
+using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Weather;
 using Robust.Client.Graphics;
 
@@ -11,10 +12,7 @@ public sealed partial class StencilOverlay
 {
     private void DrawWeather(
         in OverlayDrawArgs args,
-        CachedResources res,
-        WeatherPrototype weatherProto,
-        float alpha,
-        Matrix3x2 invMatrix)
+        HashSet<Entity<WeatherStatusEffectComponent, StatusEffectComponent>> weathers)
     {
         var worldHandle = args.WorldHandle;
         var worldAABB = args.WorldAABB;
@@ -31,18 +29,29 @@ public sealed partial class StencilOverlay
             {
                 _entManager.TryGetComponent(grid.Owner, out RoofComponent? roofComp);
                 // Ignored tiles for stencil.
-                return !_weather.CanWeatherAffect(grid.Owner, grid.Comp, tile, roofComp); // Goob's weather system API
+                return !_weather.CanWeatherAffect((grid.Owner, grid.Comp, roofComp), tile);
             });
 
         worldHandle.SetTransform(Matrix3x2.Identity);
         worldHandle.UseShader(_protoManager.Index(StencilMask).Instance());
         worldHandle.DrawTextureRect(stencil.Texture, worldBounds);
         var curTime = _timing.RealTime;
-        var sprite = _sprite.GetFrame(weatherProto.Sprite, curTime);
 
-        // Draw the rain
-        worldHandle.UseShader(_protoManager.Index(StencilDraw).Instance());
-        _parallax.DrawParallax(worldHandle, worldAABB, sprite, curTime, position, Vector2.Zero, modulate: (weatherProto.Color ?? Color.White).WithAlpha(alpha));
+        foreach (var (uid, weather, status) in weathers)
+        {
+            var alpha = _weather.GetWeatherPercent((uid, status));
+            var sprite = _sprite.GetFrame(weather.Sprite, curTime);
+
+            // Draw the rain
+            worldHandle.UseShader(_protoManager.Index(StencilDraw).Instance());
+            _parallax.DrawParallax(worldHandle,
+                worldAABB,
+                sprite,
+                curTime,
+                position,
+                weather.Scrolling ?? Vector2.Zero,
+                modulate: (weather.Color ?? Color.White).WithAlpha(alpha));
+        }
 
     }
 }

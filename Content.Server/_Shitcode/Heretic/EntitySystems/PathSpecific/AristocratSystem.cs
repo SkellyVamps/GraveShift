@@ -76,7 +76,7 @@ public sealed class AristocratSystem : EntitySystem
     private static readonly EntProtoId IceTilePrototype = "IceCrust";
     private static readonly ProtoId<ContentTileDefinition> SnowTilePrototype = "FloorAstroSnow";
     private static readonly EntProtoId IceWallPrototype = "WallRockSnow";
-    private static readonly ProtoId<WeatherPrototype> SnowfallMagicWeather = "SnowfallMagic";
+    private static readonly EntProtoId<WeatherStatusEffectComponent> SnowfallMagicWeather = "WeatherSnowfallMagic";
     private static readonly ProtoId<TagPrototype> WindowTag = "Window";
 
     private const float ConduitDelay = 2f;
@@ -220,7 +220,7 @@ public sealed class AristocratSystem : EntitySystem
 
         // the fog (snow) is coming
         var xform = Transform(ent);
-        _weather.SetWeather(xform.MapID, _prot.Index(SnowfallMagicWeather), null);
+        _weather.TrySetWeather(xform.MapID, SnowfallMagicWeather, out _);
     }
 
     private void EndWaltz(Entity<AristocratComponent> ent)
@@ -231,7 +231,7 @@ public sealed class AristocratSystem : EntitySystem
         _globalSound.StopStationEventMusic(ent, StationEventMusicType.VoidAscended);
 
         var xform = Transform(ent);
-        _weather.SetWeather(xform.MapID, null, null);
+        _weather.TrySetWeather(xform.MapID, null, out _);
     }
 
     private void OnMobStateChange(Entity<AristocratComponent> ent, ref MobStateChangedEvent args)
