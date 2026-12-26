@@ -34,6 +34,7 @@ public sealed partial class VoicePanelSystem : EntitySystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private VoiceChatManager _voice = default!;
     [Dependency] private VoiceRadioSystem _radio = default!;
 
     /// <summary>
@@ -141,8 +142,13 @@ public sealed partial class VoicePanelSystem : EntitySystem
     {
         var counts = new Dictionary<string, int>();
         var unreachable = new List<string>();
-        if (session.AttachedEntity is not { } uid || !TryGetTuning(uid, out var tuning))
+        if (session.AttachedEntity is not { } uid || !TryComp<VoiceTuningComponent>(uid, out var tuning))
             return new VoiceChannelCountsEvent(counts, unreachable);
+
+        // The living are never told that the channel of the dead is there. No server stands between a ghost and a channel.
+        var ghost = HasComp<GhostComponent>(uid);
+        if (ghost)
+            counts[VoiceChannels.Dead] = CountDead();
 
         _reachable.Clear();
         AddChannels(tuning.Channels);
@@ -156,10 +162,27 @@ public sealed partial class VoicePanelSystem : EntitySystem
                 if (_counts.TryGetValue(channel, out var count))
                     counts[channel] = count;
 
-                if (!IsReachable(uid, channel))
+                if (!ghost && !IsReachable(uid, channel))
                     unreachable.Add(channel);
             }
         }
+    }
+
+    // Everyone who hears the channel of the dead.
+    private int CountDead()
+    {
+        var count = 0;
+        foreach (var session in _player.Sessions)
+        {
+            if (session.Status == SessionStatus.InGame &&
+                HasComp<GhostComponent>(session.AttachedEntity) &&
+                !_voice.IsRadioChannelMuted(session.UserId, VoiceChannels.Dead))
+            {
+                count++;
+            }
+        }
+
+        return count;
     }
 
     // A voice-only channel works exactly when its radio channel does.

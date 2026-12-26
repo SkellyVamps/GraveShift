@@ -26,6 +26,7 @@ public sealed partial class VoiceLogManager
     private const byte CharacterRecord = 4; // GraveShift - seven numbers, touch of the species; holds until the next one
     private const byte DisguisedMark = 1 << 0; // GraveShift
     private const byte DisguiserMark = 1 << 1; // GraveShift
+    private const byte AdminGhostMark = 1 << 2; // GraveShift
     private const int FrameRecordBytes = 1 + 8 + 2 + 1 + 1 + VoiceCodec.FrameBytes;
     private const long SegmentGapMs = 300;
     private const int MaxSequenceGap = 25;
@@ -171,7 +172,7 @@ public sealed partial class VoiceLogManager
                 {
                     segments.Add(new VoiceLogSegment(segment.StartMs, segment.Flags, segment.Name, segment.Channel, segment.Levels.ToArray(),
                         segment.Shown.Disguised, segment.Shown.ByDisguiser, segment.Shown.Disguised ? segment.Shown.Name : null, segment.Shown.Voice,
-                        segment.Shown.Character.Voice, segment.Shown.Character.Species)); // GraveShift
+                        segment.Shown.Character.Voice, segment.Shown.Character.Species, segment.Shown.ByAdminGhost)); // GraveShift
                 }
 
                 return (index.Username, segments);
@@ -261,7 +262,7 @@ public sealed partial class VoiceLogManager
         shown = shown with { Name = shown.Disguised ? shown.Name : string.Empty };
         if (writer.Shown is not { } written || written with { Character = shown.Character } != shown)
         {
-            var marks = (shown.Disguised ? DisguisedMark : 0) | (shown.ByDisguiser ? DisguiserMark : 0);
+            var marks = (shown.Disguised ? DisguisedMark : 0) | (shown.ByDisguiser ? DisguiserMark : 0) | (shown.ByAdminGhost ? AdminGhostMark : 0);
             writer.Output.Write(ShownRecord);
             writer.Output.Write((byte) marks);
             writer.Output.Write((byte) shown.Voice);
@@ -446,6 +447,7 @@ public sealed partial class VoiceLogManager
                     index.Shown = new VoiceShownIdentity((marks & DisguisedMark) != 0, (marks & DisguiserMark) != 0, voice, shownName)
                     {
                         Character = index.Shown.Character,
+                        ByAdminGhost = (marks & AdminGhostMark) != 0,
                     };
                 }
                 else if (type == CharacterRecord)

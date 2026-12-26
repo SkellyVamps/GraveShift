@@ -37,7 +37,8 @@ public sealed record VoiceLogSegment(
     string? ShownName = null, // Only if disguised
     VoiceEffect ShownVoice = VoiceEffect.None,
     VoiceProfile CharacterVoice = default,
-    VoiceSpeciesColour SpeciesVoice = VoiceSpeciesColour.None);
+    VoiceSpeciesColour SpeciesVoice = VoiceSpeciesColour.None,
+    bool ByAdminGhost = false); // The other name was picked by an admin ghost
     // GraveShift end
 
 [Serializable, NetSerializable]

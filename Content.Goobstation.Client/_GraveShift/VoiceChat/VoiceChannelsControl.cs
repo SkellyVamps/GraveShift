@@ -6,6 +6,7 @@ using Content.Goobstation.Client.News.UI;
 using Content.Goobstation.Client.VoiceChat;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Shared._GraveShift.VoiceChat;
+using Content.Shared.Ghost.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
@@ -20,9 +21,21 @@ using Robust.Shared.Utility;
 namespace Content.Goobstation.Client._GraveShift.VoiceChat;
 
 /// <summary>
+/// Who the panel is for, which decides what it offers.
+/// </summary>
+public enum VoicePanelUser : byte
+{
+    Living,
+    Ghost,
+    AdminGhost,
+}
+
+/// <summary>
 /// The Headset channels panel: a primary and a secondary voice channel side by side, each with its own push-to-talk
 /// key, the ear it is heard in, its volume, and the list of channels to pick from. Shown by the PDA program and in the
 /// window that the worn headset opens. It shows the player's own channels as the server last sent them.
+/// A ghost gets a button to mute each channel, and without a choice of channels only one side; an admin ghost also picks
+/// the name it is shown as.
 /// </summary>
 public sealed partial class VoiceChannelsControl : BoxContainer
 {
@@ -41,12 +54,15 @@ public sealed partial class VoiceChannelsControl : BoxContainer
 
     private readonly Label _notice;
     private bool _settingsDirty;
+    private string? _mutedValue;
+    private readonly HashSet<string> _muted = new();
 
     public readonly VoiceTalkModeSlider Mode;
     public readonly Button Mute;
     public readonly VoiceChannelColumn Primary;
     public readonly VoiceChannelColumn Secondary;
     public readonly VoiceDisguiseControl Disguise;
+    public readonly VoiceGhostNameControl GhostName;
 
     /// <summary>
     /// The text shown when the panel cannot be used, or null.
@@ -71,6 +87,9 @@ public sealed partial class VoiceChannelsControl : BoxContainer
         Secondary = new VoiceChannelColumn(this, VoiceRadioSlot.Secondary);
 
         Disguise = new VoiceDisguiseControl(this);
+
+        GhostName = new VoiceGhostNameControl();
+        GhostName.NamePicked += name => Menu?.PickGhostName(name);
 
         _notice = new Label
         {
@@ -100,6 +119,7 @@ public sealed partial class VoiceChannelsControl : BoxContainer
         });
 
         AddChild(_notice);
+        AddChild(GhostName);
         AddChild(Disguise);
         UpdateState();
     }
@@ -132,6 +152,43 @@ public sealed partial class VoiceChannelsControl : BoxContainer
     {
         _cfg.SetCVar(cvar, value);
         _settingsDirty = true;
+    }
+
+    /// <summary>
+    /// Whether the player has muted the radio channel that <paramref name="id"/> belongs to, or the channel of the dead.
+    /// </summary>
+    internal bool IsMuted(string id)
+    {
+        var value = _cfg.GetCVar(GoobCVars.VoiceChatRadioMuted);
+        if (_mutedValue != value)
+        {
+            _mutedValue = value;
+            _muted.Clear();
+            _muted.UnionWith(VoiceChatManager.ParseMutedChannels(value));
+        }
+
+        return _muted.Contains(GetMuteId(id));
+    }
+
+    /// <summary>
+    /// The same setting as in the radio button's menu.
+    /// </summary>
+    internal void ToggleMuted(string id)
+    {
+        IsMuted(id);
+        var channel = GetMuteId(id);
+        if (!_muted.Remove(channel))
+            _muted.Add(channel);
+
+        var ordered = new List<string>(_muted);
+        ordered.Sort(string.CompareOrdinal);
+        SetSetting(GoobCVars.VoiceChatRadioMuted, string.Join(',', ordered));
+    }
+
+    // Voice-only channels are muted together with their radio channel.
+    private string GetMuteId(string id)
+    {
+        return VoiceChannels.TryGetRadioChannel(_proto, id, out var radio) ? radio.ID : id;
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -175,8 +232,17 @@ public sealed partial class VoiceChannelsControl : BoxContainer
             tuning = null;
         }
 
-        Primary.Update(tuning);
-        Secondary.Update(tuning);
+        var user = !_entMan.HasComponent<GhostComponent>(_player.LocalEntity) ? VoicePanelUser.Living
+            : tuning is { AdminGhost: true } ? VoicePanelUser.AdminGhost
+            : VoicePanelUser.Ghost;
+
+        // An ordinary ghost has one channel to talk on, so there is nothing to put on the other side.
+        Secondary.Visible = user != VoicePanelUser.Ghost;
+        Secondary.Volume.Visible = Secondary.Visible;
+
+        Primary.Update(tuning, user);
+        Secondary.Update(tuning, user);
+        GhostName.Update(user == VoicePanelUser.AdminGhost ? tuning : null);
         Disguise.UpdateState();
     }
 

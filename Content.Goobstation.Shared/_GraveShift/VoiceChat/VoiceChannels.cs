@@ -16,7 +16,7 @@ public readonly record struct VoiceChannelInfo(string Name, Color Color, SpriteS
 
 /// <summary>
 /// Looks up voice channels. A voice channel is a plain string: the id of a radio channel or of a
-/// <see cref="VoiceChannelPrototype"/>.
+/// <see cref="VoiceChannelPrototype"/>, or <see cref="Dead"/>.
 /// </summary>
 public static class VoiceChannels
 {
@@ -30,10 +30,20 @@ public static class VoiceChannels
     /// </summary>
     public const string Silicon = "Binary";
 
+    /// <summary>
+    /// The channel of the dead, for voice alone. It is not a radio channel and no prototype, so that nothing which goes
+    /// through radio channels can find it: only ghosts are ever given it.
+    /// </summary>
+    public const string Dead = "VoiceDead";
+
+    private static readonly SpriteSpecifier DeadIcon =
+        new SpriteSpecifier.Rsi(new ResPath("/Textures/Mobs/Ghosts/ghost_human.rsi"), "icon");
+
     private const char Separator = '+';
 
     /// <summary>
     /// The radio channel <paramref name="id"/> is sent over: itself, or the one a voice-only channel belongs to.
+    /// <see cref="Dead"/> has none.
     /// </summary>
     public static bool TryGetRadioChannel(IPrototypeManager prototype, string? id, [NotNullWhen(true)] out RadioChannelPrototype? channel)
     {
@@ -48,12 +58,18 @@ public static class VoiceChannels
 
     public static bool IsVoiceOnly(IPrototypeManager prototype, string id)
     {
-        return prototype.HasIndex<VoiceChannelPrototype>(id);
+        return id == Dead || prototype.HasIndex<VoiceChannelPrototype>(id);
     }
 
     public static bool TryGetInfo(IPrototypeManager prototype, string? id, out VoiceChannelInfo info)
     {
         info = default;
+        if (id == Dead)
+        {
+            info = new VoiceChannelInfo(Loc.GetString("voice-channel-dead"), Color.MediumPurple, DeadIcon, true);
+            return true;
+        }
+
         if (!TryGetRadioChannel(prototype, id, out var radio))
             return false;
 

@@ -78,6 +78,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     [Dependency] private VoiceDisguiseSystem _disguise = default!; // GraveShift
     [Dependency] private CharacterVoiceSystem _characterVoice = default!; // GraveShift
     [Dependency] private VoiceRadioDeviceSystem _devices = default!; // GraveShift
+    [Dependency] private VoiceGhostSystem _ghosts = default!; // GraveShift
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
 
     /// <summary>
@@ -746,6 +747,10 @@ public sealed partial class VoiceChatSystem : EntitySystem
         _relays.Clear();
         _broadcastRecipients.Clear();
 
+        // GraveShift - only what a ghost says on a channel: no phone and no microphone hears it
+        if (ghostSpeaker)
+            CollectOwnRadio(speakerUid, route, speaker);
+
         if (!ghostSpeaker)
         {
             CollectRelays(speakerUid, route);
@@ -788,19 +793,26 @@ public sealed partial class VoiceChatSystem : EntitySystem
             if (session == speakerSession && !_voice.HearsSelf(session.UserId))
                 continue;
 
-            if (ghostSpeaker && !_ghostQuery.HasComp(listener) ||
-                _voice.IsSpeakerMuted(session.UserId, speaker.Id))
-            {
+            var ghostListener = _ghostQuery.HasComp(listener); // GraveShift
+            if (_voice.IsSpeakerMuted(session.UserId, speaker.Id)) // GraveShift - ghosts are sorted out below
                 continue;
-            }
 
             var primary = GetListenerCoordinates(listener);
             MapCoordinates? secondary = _aiHeldQuery.HasComp(listener) ? _transform.GetMapCoordinates(listener) : null;
 
             // GraveShift start - walls and air. Ghosts, and hearing yourself, go by distance alone. A station
             // broadcast is heard clearly by all its recipients, so a muffled voice does not take its place.
-            var plain = ghostSpeaker || session == speakerSession || _ghostQuery.HasComp(listener);
+            var plain = session == speakerSession || ghostListener;
             var ear = new Ear(listener, primary, secondary, plain);
+
+            // The living hear a ghost over the radio or not at all. So do ghosts when an admin ghost goes by another
+            // name: a voice from where a named ghost stands would give the real one away.
+            if (ghostSpeaker && (!ghostListener || speaker.Shown.ByAdminGhost && session != speakerSession))
+            {
+                AssignRadio(session, ear, route);
+                continue;
+            }
+
             var broadcast = _broadcastRecipients.Contains(session);
             var called = callPartner == listener;
             var inPersonRange = called ? MathF.Min(nearRange, directRange * CallInPersonShare) : nearRange;
@@ -844,11 +856,11 @@ public sealed partial class VoiceChatSystem : EntitySystem
         var ghost = _ghostQuery.HasComp(ear.Listener);
         foreach (var transmission in route.Radio)
         {
-            // Ghosts hear every channel but those they mute. The living hear what is in their two slots, and for them
-            // the mute list is about loudspeakers.
+            // Ghosts hear every channel the server lets them, but not those they mute. The living hear what is in their
+            // two slots, and for them the mute list is about loudspeakers.
             var muted = _voice.IsRadioChannelMuted(session.UserId, transmission.Radio);
             if (transmission.Recipients.Contains(session) &&
-                (ghost ? !muted : IsTuned(session.UserId, ear.Listener, transmission.Channel)))
+                (ghost ? !muted && HearsAsGhost(session, ear.Listener, transmission.Channel) : IsTuned(session.UserId, ear.Listener, transmission.Channel)))
             {
                 transmission.Targets[session.Channel] = new VoiceMixTarget(NetEntity.Invalid, VoiceRoute.Radio, true, 0f);
                 return true; // GraveShift
@@ -867,6 +879,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
     // GraveShift - whether a living player hears this channel over their own radio
     private bool IsTuned(NetUserId user, EntityUid listener, string channel)
     {
+        if (channel == VoiceChannels.Dead)
+            return false;
+
         // The station AI always hears the channel it talks on without a key.
         if (channel == VoiceChannels.Silicon && _aiHeldQuery.HasComp(listener))
             return true;
@@ -875,6 +890,15 @@ public sealed partial class VoiceChatSystem : EntitySystem
                tuning.CanPick(channel) &&
                tuning.GetSlot(channel, !_voice.HearsSlot(user, VoiceRadioSlot.Primary)) is { } slot &&
                _voice.HearsSlot(user, slot);
+    }
+
+    // GraveShift - a ghost needs no slot, but a channel in one is silent while that ear is off
+    private bool HearsAsGhost(ICommonSession session, EntityUid listener, string channel)
+    {
+        return _ghosts.Hears(session, channel) &&
+               !(_tuningQuery.TryComp(listener, out var tuning) &&
+                 tuning.GetSlot(channel, !_voice.HearsSlot(session.UserId, VoiceRadioSlot.Primary)) is { } slot &&
+                 !_voice.HearsSlot(session.UserId, slot));
     }
 
     private EntityUid? GetDirectEmitter(EntityUid speaker)
@@ -993,21 +1017,40 @@ public sealed partial class VoiceChatSystem : EntitySystem
 
     private void CollectRadio(EntityUid uid, Route route, Speaker speaker, float directRange) // GraveShift - range
     {
-        // GraveShift start
+        CollectOwnRadio(uid, route, speaker); // GraveShift
+        CollectMicrophones(uid, route, directRange); // GraveShift - range
+        // GraveShift - the speaker is told every channel of their own radio, but not what else picks them up
+        route.RadioChannel ??= route.Radio.Count > 0 ? route.Radio[0].Channel : null;
+    }
+
+    // GraveShift
+    private void CollectOwnRadio(EntityUid uid, Route route, Speaker speaker)
+    {
         GetTransmissions(uid, speaker);
         foreach (var transmission in _transmissions)
         {
-            AddTransmission(route, transmission.Id, transmission.Radio, transmission.Source);
+            if (transmission.Radio is { } radio)
+                AddTransmission(route, transmission.Id, radio, transmission.Source);
+            else
+                AddDeadTransmission(route);
         }
-        // GraveShift end
 
-        CollectMicrophones(uid, route, directRange); // GraveShift - range
-        // GraveShift start - the speaker is told every channel of their own radio, but not what else picks them up
         if (_transmissions.Count > 0)
             route.RadioChannel = VoiceChannels.Join(_transmissions.Select(transmission => transmission.Id).Distinct());
-        else
-            route.RadioChannel = route.Radio.Count > 0 ? route.Radio[0].Channel : null;
-        // GraveShift end
+    }
+
+    // GraveShift - to every ghost, wherever they are. It is no radio, so nothing can get in its way.
+    private void AddDeadTransmission(Route route)
+    {
+        var transmission = new RadioTransmission(VoiceChannels.Dead, VoiceChannels.Dead);
+        _sessions ??= _player.Sessions;
+        foreach (var session in _sessions)
+        {
+            if (_ghostQuery.HasComp(session.AttachedEntity))
+                transmission.Recipients.Add(session);
+        }
+
+        route.Radio.Add(transmission);
     }
 
     /// <summary>

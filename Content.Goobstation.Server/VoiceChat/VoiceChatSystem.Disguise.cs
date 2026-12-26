@@ -30,6 +30,7 @@ public sealed partial class VoiceChatSystem
     private void InitializeIdentities()
     {
         _adminManager.OnPermsChanged += OnPermsChanged;
+        SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
     }
 
     private void ShutdownIdentities()
@@ -101,6 +102,12 @@ public sealed partial class VoiceChatSystem
         UpdateEffect(speaker.User);
 
         var own = Name(uid);
+        if (_ghostQuery.HasComp(uid))
+        {
+            ResolveGhostIdentity(speaker, uid, own);
+            return;
+        }
+
         var nameEv = new TransformSpeakerNameEvent(uid, own);
         RaiseLocalEvent(uid, nameEv);
 
@@ -115,6 +122,34 @@ public sealed partial class VoiceChatSystem
         {
             Character = speaker.AppliedEffect.Character with { Covering = VoiceCovering.None },
         };
+    }
+
+    /// <summary>
+    /// Ghosts have no disguise. The name that an admin ghost picked is for channels alone: whatever else they say comes
+    /// from the ghost that others see.
+    /// </summary>
+    private void ResolveGhostIdentity(Speaker speaker, EntityUid uid, string own)
+    {
+        var name = own;
+        if (_player.TryGetSessionById(speaker.User, out var session) && _ghosts.GetShownName(session) is { } picked)
+        {
+            GetTransmissions(uid, speaker);
+            if (_transmissions.Count > 0)
+                name = picked;
+        }
+
+        var real = name == own;
+        speaker.Use(real ? speaker.Real.Get(name) : speaker.Other.Get(name, own));
+        speaker.Shown = new VoiceShownIdentity(!real, false, VoiceEffect.None, real ? string.Empty : name) { ByAdminGhost = !real };
+    }
+
+    // The end of what was said on a channel is not for the body the player is in now.
+    private void OnPlayerAttached(PlayerAttachedEvent args)
+    {
+        foreach (var mixer in _mixers.Values)
+        {
+            mixer.Forget(args.Player.Channel);
+        }
     }
 
     /// <summary>

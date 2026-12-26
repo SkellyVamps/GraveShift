@@ -13,12 +13,15 @@ namespace Content.Goobstation.Client._GraveShift.VoiceChat;
 
 /// <summary>
 /// A channel in the panel's list: its colour, icon and name, and how many people are on it. A click puts it in this
-/// side's slot. A channel without telecommunications is grey, with a broken link in place of the number.
+/// side's slot. A channel without telecommunications is grey, with a broken link in place of the number. For ghosts there is
+/// also a button to mute it.
 /// </summary>
 public sealed class VoiceChannelRow : Control
 {
     private readonly bool _canTalk;
     private readonly string _name;
+    private readonly string? _tooltip;
+    private readonly bool _pickable;
     private readonly Label _label;
     private readonly Label _count;
     private readonly BrokenLinkIcon _broken;
@@ -26,9 +29,15 @@ public sealed class VoiceChannelRow : Control
     private readonly Color _color;
     private bool _hovered;
     private bool _reachable = true;
+    private bool _muted;
 
     public readonly string Channel;
     public bool Selected;
+
+    /// <summary>
+    /// The button that mutes the channel, if it can be muted here by itself.
+    /// </summary>
+    public readonly VoiceMuteButton? Mute;
 
     public event Action? Picked;
 
@@ -43,9 +52,27 @@ public sealed class VoiceChannelRow : Control
             _reachable = value;
             _count.Visible = value;
             _broken.Visible = !value;
-            _label.FontColorOverride = value && _canTalk ? Color.White : Color.Gray;
+            UpdateLabel();
             _marker.ModulateSelfOverride = value ? null : Color.Gray;
             ToolTip = value ? GetTooltip() : Loc.GetString("voice-channels-unreachable");
+        }
+    }
+
+    /// <summary>
+    /// Whether the player has muted the channel, or the radio channel it belongs to.
+    /// </summary>
+    public bool Muted
+    {
+        get => _muted;
+        set
+        {
+            if (_muted == value)
+                return;
+
+            _muted = value;
+            UpdateLabel();
+            if (Mute != null)
+                Mute.Muted = value;
         }
     }
 
@@ -64,8 +91,22 @@ public sealed class VoiceChannelRow : Control
 
     public string? CountText => _count.Text;
 
-    public VoiceChannelRow(string channel, VoiceChannelInfo info, Texture? icon, bool canTalk)
+    /// <param name="tooltip">In place of the text about a headset.</param>
+    /// <param name="pickable">Whether a click does anything.</param>
+    /// <param name="mutable">Leaves room for <paramref name="mute"/>, so that the numbers line up without one.</param>
+    public VoiceChannelRow(
+        string channel,
+        VoiceChannelInfo info,
+        Texture? icon,
+        bool canTalk,
+        string? tooltip = null,
+        bool pickable = true,
+        bool mutable = false,
+        VoiceMuteButton? mute = null)
     {
+        Mute = mute;
+        _tooltip = tooltip;
+        _pickable = pickable;
         Channel = channel;
         _canTalk = canTalk;
         _name = info.Name;
@@ -103,14 +144,20 @@ public sealed class VoiceChannelRow : Control
             Visible = false,
         };
 
-        AddChild(new BoxContainer
+        var line = new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Horizontal,
             SeparationOverride = 4,
             // Leaves room for the colour strip on the left edge.
             Margin = new Thickness(6, 1, 5, 1),
-            Children = { _marker, _label, _count, _broken },
-        });
+            Children = { _marker, _label },
+        };
+        if (mutable)
+            line.AddChild((Control?) mute ?? new Control { MinSize = VoiceMuteButton.ButtonSize });
+
+        line.AddChild(_count);
+        line.AddChild(_broken);
+        AddChild(line);
     }
 
     /// <summary>
@@ -126,9 +173,14 @@ public sealed class VoiceChannelRow : Control
         };
     }
 
+    private void UpdateLabel()
+    {
+        _label.FontColorOverride = _reachable && _canTalk && !_muted ? Color.White : Color.Gray;
+    }
+
     private string GetTooltip()
     {
-        return Loc.GetString(_canTalk ? "voice-channels-row-tooltip" : "voice-channels-row-listen-only", ("channel", _name));
+        return _tooltip ?? Loc.GetString(_canTalk ? "voice-channels-row-tooltip" : "voice-channels-row-listen-only", ("channel", _name));
     }
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -136,7 +188,7 @@ public sealed class VoiceChannelRow : Control
         base.Draw(handle);
 
         var color = Selected ? VoiceChannelsControl.SelectedColor
-            : _hovered ? VoiceChannelsControl.RowHoverColor
+            : _hovered && _pickable ? VoiceChannelsControl.RowHoverColor
             : VoiceChannelsControl.RowColor;
         handle.DrawRect(new UIBox2(Vector2.Zero, PixelSize), color);
         handle.DrawRect(new UIBox2(0, 0, 3 * UIScale, PixelSize.Y), _reachable ? _color : Color.Gray);
@@ -157,7 +209,7 @@ public sealed class VoiceChannelRow : Control
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
     {
         base.KeyBindDown(args);
-        if (args.Function != EngineKeyFunctions.UIClick)
+        if (!_pickable || args.Function != EngineKeyFunctions.UIClick)
             return;
 
         Picked?.Invoke();

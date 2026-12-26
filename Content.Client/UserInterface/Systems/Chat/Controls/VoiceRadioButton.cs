@@ -5,6 +5,7 @@ using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Content.Shared.Chat;
+using Content.Shared.Ghost.Components; // GraveShift
 using Content.Shared.Radio;
 using Content.Shared.Silicons.StationAi; // GraveShift
 using Robust.Client.Console; // GraveShift
@@ -30,6 +31,7 @@ public sealed class VoiceRadioButton : Button
     public readonly VoiceRadioPopup Popup;
 
     private string? _shownActive; // GraveShift
+    private bool _ghost; // GraveShift
     private bool _initialized;
     private uint _frameLastPopupChanged;
 
@@ -66,7 +68,14 @@ public sealed class VoiceRadioButton : Button
         // GraveShift start - without a channel that is always on, the station AI talks on its own channel
         var ai = _entManager.HasComponent<StationAiHeldComponent>(local);
         var active = radio.Active ?? (ai ? VoiceChannels.Silicon : null);
-        Popup.SetState(radio, _entManager.GetComponentOrNull<VoiceTuningComponent>(local), ai);
+        var ghost = _entManager.HasComponent<GhostComponent>(local);
+        if (_ghost != ghost)
+        {
+            _ghost = ghost;
+            ToolTip = Loc.GetString(ghost ? "voice-radio-popup-button-tooltip-ghost" : "voice-radio-popup-button-tooltip");
+        }
+
+        Popup.SetState(radio, _entManager.GetComponentOrNull<VoiceTuningComponent>(local), ai, ghost);
         // GraveShift end
 
         if (_initialized && _shownActive == active) // GraveShift
@@ -174,7 +183,8 @@ public sealed class VoiceRadioPopup : Popup
     private HashSet<string> _muted = new();
     private bool _settingsDirty;
     private bool _built;
-    private bool? _speakersOnly; // GraveShift
+    private (bool Tuning, bool Ghost)? _user; // GraveShift
+    private readonly List<ProtoId<RadioChannelPrototype>> _wantedHearChannels = new(); // GraveShift
     private bool _ai; // GraveShift
 
     public event Action<string?>? TalkSelected; // GraveShift
@@ -186,7 +196,9 @@ public sealed class VoiceRadioPopup : Popup
         _talkItems = new GridContainer { Columns = TalkColumns, HSeparationOverride = 2, VSeparationOverride = 2 };
         _talkRow = CreateRow("voice-radio-popup-talk", _talkItems);
 
-        _hearItems = new GridContainer { Columns = HearColumns, HSeparationOverride = 8, VSeparationOverride = 2 };
+        // GraveShift - the same both ways: the grid swaps them when it places its items, and with many channels the last row
+        // ended up under the buttons
+        _hearItems = new GridContainer { Columns = HearColumns, HSeparationOverride = 6, VSeparationOverride = 6 };
 
         _hearBulk = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 4 };
         var muteAll = new Button { Text = Loc.GetString("voice-radio-popup-mute-all"), StyleClasses = { StyleClass.ButtonOpenRight } };
@@ -261,16 +273,17 @@ public sealed class VoiceRadioPopup : Popup
         return _panel.DesiredSize;
     }
 
-    public void SetState(VoiceRadioComponent radio, VoiceTuningComponent? tuning, bool ai = false) // GraveShift - tuning, ai
+    public void SetState(VoiceRadioComponent radio, VoiceTuningComponent? tuning, bool ai = false, bool ghost = false) // GraveShift - tuning, ai, ghost
     {
         // GraveShift start
-        // With a primary and secondary channel, the check boxes only decide what loudspeakers play to you. Ghosts have
-        // no such channels and still pick here what they hear.
-        var speakersOnly = tuning != null;
-        if (_speakersOnly != speakersOnly)
+        // With a primary and secondary channel, the check boxes only decide what loudspeakers play to you. Ghosts hear
+        // without them and still pick here what they hear.
+        var speakersOnly = tuning != null && !ghost;
+        if (_user != (tuning != null, ghost))
         {
-            _speakersOnly = speakersOnly;
-            _panelButton.Visible = speakersOnly;
+            _user = (tuning != null, ghost);
+            _panelButton.Visible = tuning != null;
+            _panelButton.Text = Loc.GetString(ghost ? "voice-radio-popup-panel-ghost" : "voice-radio-popup-panel");
             _hearLabel.Text = Loc.GetString(speakersOnly ? "voice-radio-popup-speakers" : "voice-radio-popup-hear");
             _hearLabel.ToolTip = speakersOnly ? Loc.GetString("voice-radio-popup-speakers-tooltip") : null;
         }
@@ -285,6 +298,14 @@ public sealed class VoiceRadioPopup : Popup
 
         AddVoiceOnly(tuning, tuning?.Primary);
         AddVoiceOnly(tuning, tuning?.Secondary);
+
+        // The server may let an ordinary ghost hear only some of them.
+        _wantedHearChannels.Clear();
+        foreach (var channel in radio.Receive)
+        {
+            if (!ghost || tuning == null || tuning.CanPick(channel))
+                _wantedHearChannels.Add(channel);
+        }
         // GraveShift end
 
         var mutedValue = _cfg.GetCVar(GoobCVars.VoiceChatRadioMuted);
@@ -308,9 +329,9 @@ public sealed class VoiceRadioPopup : Popup
             UpdateTalkHighlight(radio.Active);
         }
 
-        if (!_hearChannels.SequenceEqual(radio.Receive))
+        if (!_hearChannels.SequenceEqual(_wantedHearChannels)) // GraveShift
         {
-            RebuildHear(radio.Receive);
+            RebuildHear(_wantedHearChannels); // GraveShift
             mutedChanged = true;
         }
 

@@ -4,6 +4,7 @@ using Content.Goobstation.Server._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Content.Server.Radio.EntitySystems;
 using Content.Shared.Chat;
+using Content.Shared.Ghost.Components; // GraveShift
 using Content.Shared.Inventory;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
@@ -76,7 +77,7 @@ public sealed partial class VoiceRadioSystem : EntitySystem
 
     public bool GetReceivers(EntityUid radioSource, RadioChannelPrototype channel, List<EntityUid> receivers) // GraveShift - false if it cannot send
     {
-        return _radio.GetVoiceReceivers(radioSource, channel, receivers);
+        return _radio.GetVoiceReceivers(radioSource, channel, receivers, _ghosts.IsAdminGhost(radioSource)); // GraveShift - admin ghosts reach everyone
     }
 
     // GraveShift - the frequency this radio sends and receives a channel on
@@ -98,6 +99,8 @@ public sealed partial class VoiceRadioSystem : EntitySystem
 
             _current.Add(uid);
             RefreshEntity(uid);
+            if (_enabled) // GraveShift
+                _ghosts.RememberChannels(session, uid);
         }
 
         foreach (var uid in _tracked)
@@ -115,16 +118,29 @@ public sealed partial class VoiceRadioSystem : EntitySystem
         _channels.Clear();
         _receive.Clear();
         _listen.Clear(); // GraveShift
+        // GraveShift start
+        var ghost = HasComp<GhostComponent>(uid);
         if (_enabled)
         {
-            CollectChannels(uid);
+            if (ghost)
+                CollectGhostChannels(uid);
+            else
+                CollectChannels(uid);
             CollectReceive(uid);
         }
 
-        RefreshTuning(uid); // GraveShift - also keeps the active channel in a slot
+        if (ghost)
+        {
+            RefreshGhostTuning(uid);
+        }
+        else
+        {
+            RefreshTuning(uid); // also keeps the active channel in a slot
+        }
+        // GraveShift end
         _disguise.Refresh(uid); // GraveShift
 
-        if (_channels.Count == 0 && _receive.Count == 0)
+        if (_channels.Count == 0 && _receive.Count == 0 && !(_enabled && ghost)) // GraveShift - ghosts have the channel of the dead
         {
             RemComp<VoiceRadioComponent>(uid);
             return;

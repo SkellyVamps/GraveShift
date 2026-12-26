@@ -4,6 +4,7 @@
 using Content.Client.Actions;
 using Content.Goobstation.Shared._GraveShift.VoiceChat;
 using Content.Shared.Actions.Components;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Robust.Client.Player;
@@ -15,8 +16,8 @@ namespace Content.Goobstation.Client._GraveShift.VoiceChat;
 
 /// <summary>
 /// The client side of the Headset channels panel: opens its window when the worn headset is activated, sends the
-/// channels the player picks, and keeps the listener counts fresh while the panel is on screen. Cyborgs and the station
-/// AI have no headset to activate, so they get an action button for it.
+/// channels the player picks, and keeps the listener counts fresh while the panel is on screen. Cyborgs, the station
+/// AI and ghosts have no headset to activate, so they get an action button for it.
 /// </summary>
 public sealed partial class VoiceChannelsMenuSystem : EntitySystem
 {
@@ -25,6 +26,7 @@ public sealed partial class VoiceChannelsMenuSystem : EntitySystem
     [Dependency] private ActionsSystem _actions = default!;
 
     public static readonly EntProtoId ActionPrototype = "ActionVoiceChannels";
+    public static readonly EntProtoId GhostActionPrototype = "ActionVoiceChannelsGhost";
 
     private static readonly TimeSpan RequestInterval = TimeSpan.FromSeconds(2);
 
@@ -104,7 +106,7 @@ public sealed partial class VoiceChannelsMenuSystem : EntitySystem
         if (!available || _action != null || body is not { } uid)
             return;
 
-        var added = Spawn(ActionPrototype);
+        var added = Spawn(HasComp<GhostComponent>(uid) ? GhostActionPrototype : ActionPrototype);
         if (!_actions.AddActionDirect(uid, added))
         {
             Del(added);
@@ -119,7 +121,7 @@ public sealed partial class VoiceChannelsMenuSystem : EntitySystem
     {
         return TryComp<VoiceTuningComponent>(body, out var tuning) &&
                (tuning.Channels.Count > 0 || tuning.Listen.Count > 0) &&
-               (HasComp<BorgChassisComponent>(body) || HasComp<StationAiHeldComponent>(body)) &&
+               (HasComp<BorgChassisComponent>(body) || HasComp<StationAiHeldComponent>(body) || HasComp<GhostComponent>(body)) &&
                HasComp<ActionsComponent>(body);
     }
 
@@ -147,6 +149,11 @@ public sealed partial class VoiceChannelsMenuSystem : EntitySystem
     public void Tune(VoiceRadioSlot slot, string? channel)
     {
         RaiseNetworkEvent(new VoiceTuneEvent(slot, channel));
+    }
+
+    public void PickGhostName(VoiceGhostName name)
+    {
+        RaiseNetworkEvent(new VoiceGhostNameEvent(name));
     }
 
     /// <summary>

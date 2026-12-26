@@ -7,8 +7,13 @@ namespace Content.Goobstation.Shared._GraveShift.VoiceChat;
 /// <summary>
 /// The primary and secondary voice channel of someone with a radio. Only the server changes it, and only the player it
 /// belongs to is told. It stays while the radio is off, so that swapping headsets keeps a channel the new one has too.
-/// Ghosts do not have it. Channels are ids as in <see cref="VoiceChannels"/>.
+/// Channels are ids as in <see cref="VoiceChannels"/>.
 /// </summary>
+/// <remarks>
+/// A ghost has it too. It hears every channel in both lists without a slot, except those it muted, and can only pick from
+/// <see cref="Channels"/>: the channel of the dead, and for an admin ghost all others too. While voice over the radio is
+/// off, both lists are empty.
+/// </remarks>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class VoiceTuningComponent : Component
 {
@@ -62,6 +67,18 @@ public sealed partial class VoiceTuningComponent : Component
 
     [ViewVariables]
     public string? KeptSecondary;
+
+    /// <summary>
+    /// Whether this is the ghost of an active admin, who can talk to the living and choose a name for it.
+    /// </summary>
+    [ViewVariables, AutoNetworkedField]
+    public bool AdminGhost;
+
+    /// <summary>
+    /// The name an admin ghost has on channels.
+    /// </summary>
+    [ViewVariables, AutoNetworkedField]
+    public VoiceGhostName GhostName;
 
     /// <summary>
     /// Whether the channel can be put in a slot: to talk and hear, or to hear only.

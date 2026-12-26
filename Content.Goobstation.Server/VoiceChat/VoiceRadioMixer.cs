@@ -57,6 +57,15 @@ public sealed class VoiceRadioMixer(string channel, IServerNetManager net, Func<
         _nextFrame ??= now + StartDelay;
     }
 
+    // GraveShift - plays nothing more of what was said until now to this listener
+    public void Forget(INetChannel listener)
+    {
+        foreach (var contributor in _contributors.Values)
+        {
+            contributor.Recipients.Remove(listener);
+        }
+    }
+
     public void Process(TimeSpan now, VoiceFormat format)
     {
         if (_nextFrame is { } next && now - next > MaxLag)

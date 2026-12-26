@@ -27,6 +27,7 @@ public sealed class VoiceChannelColumn : BoxContainer
     private readonly CVarDef<int> _earCVar;
     private readonly CVarDef<float> _volumeCVar;
 
+    private readonly Label _title;
     private readonly Label _name;
     private readonly PanelContainer _swatch;
     private readonly TextureRect _icon;
@@ -36,6 +37,7 @@ public sealed class VoiceChannelColumn : BoxContainer
     private readonly List<string> _shownTalk = new();
     private readonly List<string> _shownListen = new();
     private (string? Channel, bool Default, bool Down)? _shown;
+    private VoicePanelUser _user;
 
     public readonly VoiceKeyRebindButton Key;
     public readonly Button Clear;
@@ -45,6 +47,8 @@ public sealed class VoiceChannelColumn : BoxContainer
     /// The text that names the channel in use.
     /// </summary>
     public string? ChannelText => _name.Text;
+
+    public string? TitleText => _title.Text;
 
     public IReadOnlyList<VoiceChannelRow> Rows => _rows;
     public IReadOnlyList<VoiceEarButton> Ears => _ears;
@@ -61,7 +65,7 @@ public sealed class VoiceChannelColumn : BoxContainer
         HorizontalExpand = true;
         SeparationOverride = 3;
 
-        var title = new Label
+        _title = new Label
         {
             Text = Loc.GetString(primary ? "voice-channels-primary" : "voice-channels-secondary"),
             StyleClasses = { StyleClass.LabelKeyText },
@@ -116,7 +120,7 @@ public sealed class VoiceChannelColumn : BoxContainer
             SeparationOverride = 1,
         };
 
-        AddChild(CreateLine(primary, title, Key));
+        AddChild(CreateLine(primary, _title, Key));
         AddChild(CreateLine(primary, _swatch, _icon, _name, Clear));
         AddChild(ears);
         AddChild(new PanelContainer
@@ -147,7 +151,7 @@ public sealed class VoiceChannelColumn : BoxContainer
     /// <summary>
     /// Shows the state the server sent, or an empty column without a radio.
     /// </summary>
-    public void Update(VoiceTuningComponent? tuning)
+    public void Update(VoiceTuningComponent? tuning, VoicePanelUser user)
     {
         var primary = _slot == VoiceRadioSlot.Primary;
         var channel = primary ? tuning?.Primary : tuning?.Secondary;
@@ -155,14 +159,20 @@ public sealed class VoiceChannelColumn : BoxContainer
 
         IReadOnlyList<string> talk = tuning != null ? tuning.Channels : Array.Empty<string>();
         IReadOnlyList<string> listen = tuning != null ? tuning.Listen : Array.Empty<string>();
-        if (!_shownTalk.SequenceEqual(talk) || !_shownListen.SequenceEqual(listen))
+        if (_user != user)
+        {
+            _user = user;
+            UpdateUser();
+            Rebuild(talk, listen);
+        }
+        else if (!_shownTalk.SequenceEqual(talk) || !_shownListen.SequenceEqual(listen))
             Rebuild(talk, listen);
 
         ShowChannel(channel,
-            primary && tuning is { PrimaryChosen: false },
+            primary && user != VoicePanelUser.Ghost && tuning is { PrimaryChosen: false },
             channel != null && menu?.Unreachable.Contains(channel) == true);
 
-        Clear.Visible = primary ? tuning is { PrimaryChosen: true } : channel != null;
+        Clear.Visible = user != VoicePanelUser.Ghost && (primary ? tuning is { PrimaryChosen: true } : channel != null);
 
         var ear = VoiceChannels.ToEar(_owner.Cfg.GetCVar(_earCVar));
         foreach (var button in _ears)
@@ -181,7 +191,19 @@ public sealed class VoiceChannelColumn : BoxContainer
             row.Selected = row.Channel == channel;
             row.Reachable = menu?.Unreachable.Contains(row.Channel) != true;
             row.Count = menu?.Counts is { } counts ? counts.GetValueOrDefault(row.Channel) : null;
+            row.Muted = user != VoicePanelUser.Living && _owner.IsMuted(row.Channel);
         }
+    }
+
+    private void UpdateUser()
+    {
+        var primary = _slot == VoiceRadioSlot.Primary;
+        _title.Text = Loc.GetString(_user == VoicePanelUser.Ghost ? "voice-channels-ghost-talk"
+            : primary ? "voice-channels-primary"
+            : "voice-channels-secondary");
+
+        if (primary)
+            Clear.ToolTip = Loc.GetString(_user == VoicePanelUser.Living ? "voice-channels-clear-primary" : "voice-channels-clear-primary-ghost");
     }
 
     private static BoxContainer CreateLine(bool primary, params Control[] controls)
@@ -254,7 +276,37 @@ public sealed class VoiceChannelColumn : BoxContainer
     private void AddRow(string channel, bool canTalk)
     {
         var info = _owner.GetInfo(channel);
-        var row = new VoiceChannelRow(channel, info, _owner.GetIcon(info.Icon), canTalk);
+        var icon = _owner.GetIcon(info.Icon);
+        if (_user != VoicePanelUser.Living)
+        {
+            AddGhostRow(channel, info, icon, canTalk);
+            return;
+        }
+
+        var row = new VoiceChannelRow(channel, info, icon, canTalk);
+        row.Picked += () => _owner.Tune(_slot, channel);
+        _rows.Add(row);
+        _rowBox.AddChild(row);
+    }
+
+    // A ghost hears every channel in the list, so each radio channel can be muted. Only an admin ghost has a choice of
+    // channels to talk on.
+    private void AddGhostRow(string channel, VoiceChannelInfo info, Texture? icon, bool canTalk)
+    {
+        var choice = _user == VoicePanelUser.AdminGhost;
+        var tooltip = Loc.GetString(choice ? "voice-channels-row-ghost-pick"
+            : canTalk ? "voice-channels-row-ghost-dead"
+            : "voice-channels-row-ghost-listen",
+            ("channel", info.Name));
+
+        VoiceMuteButton? mute = null;
+        if (channel == VoiceChannels.Dead || !info.VoiceOnly)
+        {
+            mute = new VoiceMuteButton(info.Name);
+            mute.Pressed += () => _owner.ToggleMuted(channel);
+        }
+
+        var row = new VoiceChannelRow(channel, info, icon, canTalk, tooltip, choice, true, mute);
         row.Picked += () => _owner.Tune(_slot, channel);
         _rows.Add(row);
         _rowBox.AddChild(row);

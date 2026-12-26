@@ -32,5 +32,6 @@ voice-disguise-test-no-mic = Connect your microphone first.
 voice-speaker-real = { $shown } ({ $name })
 voice-logs-disguised = { $name } as { $shown } (disguiser: { $voice })
 voice-logs-masked = { $name } as { $shown } (mask: { $voice })
+voice-logs-admin-ghost = { $name } as { $shown } (admin ghost)
 
 guide-entry-graveshift-voice-disguiser = Voice Disguisers

@@ -70,7 +70,14 @@ medium_days = "Saturday,Sunday"
 time_zone = "America/New_York"
 
 [voice]
-# These are only the settings for the voices of characters. The other settings of voice chat start with "voice." too.
+# These are only some of the settings of voice chat. The others start with "voice." too.
+# Which radio channels of the living ghosts hear in voice chat. A change counts at once.
+#   "all": every channel.
+#   "alive": the channels their own radio had when they died. Those who only watch the round hear none.
+#   "none": no channel.
+# Ghosts always hear voices and loudspeakers near them, and always have a voice channel of their own that reaches all
+# the dead. Admin ghosts hear every channel whatever is set here. Radio messages that are typed are not affected.
+ghost_channels = "all"
 # Whether characters can have a voice of their own in voice chat: the player's voice, changed as they chose, with a light
 # touch of the species. When false, everyone is heard with their real voice at once. What players chose is kept.
 character_voices = true

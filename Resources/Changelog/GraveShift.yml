@@ -152,4 +152,20 @@ Entries:
   - type: Add
     message: The station AI can fax an access log it reads to any fax machine on the station that has power.
   id: 15
-  time: '2026-12-26T22:00:00.0000000+00:00'
+  time: '2026-12-26T16:40:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "All ghosts share a voice channel called Dead. It reaches every ghost wherever they are, and the living never hear it."
+  - type: Add
+    message: "Ghosts have a Voice channels button to see and mute the channels they hear."
+  - type: Add
+    message: "Admin ghosts can talk on every voice channel. They choose a primary and a secondary one in the Voice channels window or on their PDA."
+  - type: Add
+    message: "Admin ghosts can choose the name shown beside their voice on channels: their ghost's name, their admin name or Central Command."
+  - type: Add
+    message: "For server owners: voice.ghost_channels decides which channels of the living ghosts hear by voice: all (default), alive (those their radio had when they died) or none."
+  - type: Fix
+    message: "In the menu of the voice radio button, the mute buttons no longer cover the last channels."
+  id: 16
+  time: '2026-12-26T17:21:00.0000000+00:00'

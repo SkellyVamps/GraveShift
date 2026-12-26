@@ -2629,3 +2629,39 @@ Owner's answers:
 - It covers devices the AI can control that check IDs. Lockers are not among them, because the AI has no link to them.
 - As before, a device keeps its last 20 uses, a cut log wire stops new entries, and the name comes from the ID that was used.
 - Owner's decision for the mechs (follow-up 12, second half): somebody in handcuffs can't drive one.
+
+## Voice channels for ghosts (2026-12-26)
+
+The owner asked for this after the voice steps: admin ghosts were meant to have every voice channel, and the server should
+decide what other ghosts hear. Nobody has tried it with a real microphone yet.
+
+Decided by the owner:
+
+| Question | Answer |
+|---|---|
+| Admin ghosts (the body made by `aghost`) | Hear every channel and can talk on any, with a primary and a secondary one, from the window and the admin PDA. The living on the channel, loudspeakers and intercoms play it like other radio |
+| A channel for the dead | Yes, for all ghosts, wherever they are. It is the default primary channel. It needs no headset or telecommunications and nothing blocks it. The living are never told of it |
+| How ghosts open the panel | With the "Voice channels" button that cyborgs and the AI have |
+| What ordinary ghosts hear of the living | A server setting, `voice.ghost_channels`: `all` (default), `alive` (what their radio had when they died) or `none`. Ordinary ghosts never talk to the living. Typed radio messages are not affected |
+| Name of an admin ghost on a channel | Their choice: the ghost's name (default), their admin name or Central Command. Kept until they disconnect. Logs always show who it was |
+
+Chosen while building it:
+
+| Topic | Choice |
+|---|---|
+| Who counts as an admin ghost | The body made by `aghost`, while its player is an active admin. Checked every time they talk or pick a channel or name. Anyone else in that body is an ordinary ghost |
+| Reach of an admin ghost | Every map, without telecommunications. A jammer beside the admin ghost does not stop it; what affects the receiver still counts. `voice.enabled` and `voice.radio_enabled` still count |
+| Local talk of ghosts | As before, only ghosts nearby hear it, also from an admin ghost. Phones and microphones do not pick it up. It is always under the ghost's own name |
+| An admin ghost under another name | Is heard over the channel only, also by ghosts right beside it. A voice from the spot where a named ghost stands would give the name away. A ghost that does not hear the channel, because of the setting or a mute, does not hear this voice at all, even nearby |
+| "Alive" | What the radio had at the moment of death or of leaving the body, listen-only channels included; searching the corpse changes nothing. If the body is torn apart or loses its head, the last look at the radio counts, at most about a second old. A later body replaces it, a removed brain does not. Forgotten at round restart |
+| Ghosts' voices | Always the real voice: no character voice, disguiser or mask |
+| Panel of an ordinary ghost | One side only, with Dead. The channels it hears are listed grey, each with a mute button. Nothing about headsets is shown |
+| Muting as a ghost | By radio channel, together with its voice-only ones. It is the same saved setting as in the radio button's menu, so for the living it still decides what loudspeakers play |
+| Number of listeners | Never counts ghosts, except on Dead, where only ghosts see it |
+| Unknown value of the setting | Counts as `all`, with a warning in the server log |
+| Voice over the radio switched off | Ghosts have no channels and no button until it is on again. Their choices are kept, as for the living |
+| Program on the admin PDA | Still called "Headset channels", since a program has one fixed name |
+
+Open question for the owner: the Dead channel follows the setting for the primary ear. By default it plays in the left ear
+only, and someone who turned that ear off while alive does not hear it until they turn it on in the panel. Should it ignore
+the setting for ordinary ghosts?

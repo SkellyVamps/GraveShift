@@ -28,3 +28,6 @@ voice-channel-service-1 = Service 1
 voice-channel-service-2 = Service 2
 voice-channel-kitchen-and-bar = Kitchen and Bar
 voice-channel-botany = Botany
+
+# The channel of the dead, which only ghosts see. It has no prototype.
+voice-channel-dead = Dead

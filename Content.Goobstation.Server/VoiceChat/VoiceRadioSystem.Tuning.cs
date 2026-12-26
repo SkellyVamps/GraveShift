@@ -18,9 +18,10 @@ namespace Content.Goobstation.Server.VoiceChat;
 
 /// <summary>
 /// A channel someone is talking on. <paramref name="Id"/> is the channel itself, which may be voice-only;
-/// <paramref name="Radio"/> is the radio channel it is sent over and <paramref name="Source"/> the radio that sends it.
+/// <paramref name="Radio"/> is the radio channel it is sent over, or null for the channel of the dead, and
+/// <paramref name="Source"/> the radio that sends it.
 /// </summary>
-public readonly record struct VoiceTransmissionSource(string Id, RadioChannelPrototype Radio, EntityUid Source);
+public readonly record struct VoiceTransmissionSource(string Id, RadioChannelPrototype? Radio, EntityUid Source);
 
 /// <summary>
 /// GraveShift - the primary and secondary channel. See <see cref="VoiceTuningComponent"/>.
@@ -73,7 +74,7 @@ public sealed partial class VoiceRadioSystem
     {
         if (!Enum.IsDefined(slot) ||
             !TryGetTuning(session, out var uid, out var tuning) ||
-            channel != null && (!IsValidId(channel) || !tuning.CanPick(channel)) ||
+            channel != null && (!IsValidId(channel) || !CanPick(session, uid, tuning, channel)) ||
             !TryCountChange(session.UserId))
         {
             return false;
@@ -103,7 +104,7 @@ public sealed partial class VoiceRadioSystem
     {
         if (!TryGetTuning(session, out var uid, out var tuning) ||
             !TryComp<VoiceRadioComponent>(uid, out var voiceRadio) ||
-            channel != null && (!IsValidId(channel) || !tuning.Channels.Contains(channel)) ||
+            channel != null && (!IsValidId(channel) || !tuning.Channels.Contains(channel) || !CanPick(session, uid, tuning, channel)) ||
             !TryCountChange(session.UserId))
         {
             return false;
@@ -183,6 +184,12 @@ public sealed partial class VoiceRadioSystem
                 return;
         }
 
+        if (HasComp<GhostComponent>(speaker))
+        {
+            AddGhostTransmission(speaker, id, transmissions);
+            return;
+        }
+
         if (!VoiceChannels.TryGetRadioChannel(_prototype, id, out var radio) ||
             !_common && radio.ID == SharedChatSystem.CommonChannel.Id ||
             !CanTransmit(speaker, radio, out var source))
@@ -199,7 +206,6 @@ public sealed partial class VoiceRadioSystem
         tuning = null;
         return session.Status == SessionStatus.InGame &&
                uid.IsValid() &&
-               !HasComp<GhostComponent>(uid) &&
                TryComp(uid, out tuning);
     }
 
@@ -208,7 +214,10 @@ public sealed partial class VoiceRadioSystem
         return channel.Length is > 0 and <= VoiceChannels.MaxIdLength;
     }
 
-    private bool TryCountChange(NetUserId user)
+    /// <summary>
+    /// Counts something the player changed about their channels. False if it was too much in the last second.
+    /// </summary>
+    public bool TryCountChange(NetUserId user)
     {
         // Real time: the game may be paused.
         var now = _timing.RealTime;
@@ -227,9 +236,6 @@ public sealed partial class VoiceRadioSystem
     /// </summary>
     private void RefreshTuning(EntityUid uid)
     {
-        if (HasComp<GhostComponent>(uid))
-            return;
-
         var hasRadio = _channels.Count > 0 || _listen.Count > 0;
         if (!TryComp<VoiceTuningComponent>(uid, out var tuning))
         {
@@ -238,6 +244,8 @@ public sealed partial class VoiceRadioSystem
 
             tuning = EnsureComp<VoiceTuningComponent>(uid);
         }
+
+        ForgetGhostTuning(uid, tuning);
 
         _voiceChannels.Clear();
         VoiceChannels.AddWithVoiceOnly(_prototype, _channels, _voiceChannels);

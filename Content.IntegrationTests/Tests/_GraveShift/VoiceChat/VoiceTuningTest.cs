@@ -226,12 +226,12 @@ public sealed class VoiceTuningTest : VoiceTuningGameTest
         });
         await AssertTuning(body, Channel, false, null, "after bad requests");
 
-        // A ghost has no slots.
+        // An ordinary ghost has slots for the channel of the dead only.
         var (ghost, ghostBody) = await AddPlayer(0f, prototype: Ghost);
         await RunRefresh();
         await Server.WaitAssertion(() =>
         {
-            Assert.That(SEntMan.HasComponent<VoiceTuningComponent>(ghostBody), Is.False);
+            Assert.That(SEntMan.GetComponent<VoiceTuningComponent>(ghostBody).Channels, Is.EqualTo(new[] { VoiceChannels.Dead }));
             Assert.That(Radio.TryTune(ghost, VoiceRadioSlot.Primary, Channel), Is.False);
             Assert.That(Radio.TrySelect(ghost, Channel), Is.False);
         });

@@ -120,5 +120,10 @@ public readonly record struct VoiceShownIdentity(bool Disguised, bool ByDisguise
     /// </summary>
     public CharacterVoiceSettings Character { get; init; }
 
+    /// <summary>
+    /// The other name was picked by an admin ghost.
+    /// </summary>
+    public bool ByAdminGhost { get; init; }
+
     public static readonly VoiceShownIdentity None = new(false, false, VoiceEffect.None, string.Empty);
 }

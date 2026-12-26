@@ -330,7 +330,7 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
         // GraveShift start - who others took the speaker for and by what means, and who they were in a call with
         if (segment.Disguised)
         {
-            name = Loc.GetString(segment.ByDisguiser ? "voice-logs-disguised" : "voice-logs-masked",
+            name = Loc.GetString(segment.ByAdminGhost ? "voice-logs-admin-ghost" : segment.ByDisguiser ? "voice-logs-disguised" : "voice-logs-masked",
                 ("name", name),
                 ("shown", segment.ShownName ?? string.Empty),
                 ("voice", VoiceDisguiseControl.GetVoiceName(segment.ShownVoice)));
