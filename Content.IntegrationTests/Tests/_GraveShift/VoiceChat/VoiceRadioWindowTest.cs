@@ -12,6 +12,7 @@ using Content.Shared._NC.Radio;
 using Content.Shared.Input;
 using Content.Shared.Power.Components;
 using Content.Shared.Radio;
+using Content.Shared.Silicons.StationAi;
 using Robust.Client.Input;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -157,6 +158,13 @@ public sealed class VoiceRadioWindowTest : VoiceRadioDeviceGameTest
         Assert.That(await SentOn(ServerSession!), Is.Empty);
 
         var hold = (await Controls<IntercomMenu>()).Hold!;
+        // The station AI has the button too.
+        await Server.WaitPost(() => SEntMan.EnsureComponent<StationAiHeldComponent>(body));
+        await RunTicksSync(5);
+        await Client.WaitAssertion(() => Assert.That(hold.VisibleInTree, Is.True));
+        await Server.WaitPost(() => SEntMan.RemoveComponent<StationAiHeldComponent>(body));
+        await RunTicksSync(5);
+
         await Click(hold, BoundKeyState.Down);
         await RunTicksSync(5);
         Assert.That(await SentOn(ServerSession!), Is.EqualTo(SecurityChannel));

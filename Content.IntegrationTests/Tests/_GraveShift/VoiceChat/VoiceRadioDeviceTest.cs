@@ -25,6 +25,7 @@ namespace Content.IntegrationTests.Tests._GraveShift.VoiceChat;
 public sealed class VoiceRadioDeviceTest : VoiceRadioDeviceGameTest
 {
     [SidedDependency(Side.Server)] private SharedContainerSystem _containers = default!;
+    [SidedDependency(Side.Server)] private SharedStationAiSystem _stationAi = default!;
 
     [TearDown]
     public async Task LetGo()
@@ -131,12 +132,6 @@ public sealed class VoiceRadioDeviceTest : VoiceRadioDeviceGameTest
         await Try(false, "microphone wire cut");
         await Server.WaitPost(() => SEntMan.RemoveComponent<BlockListeningComponent>(intercom));
 
-        await Server.WaitPost(() => SEntMan.EnsureComponent<StationAiHeldComponent>(body));
-        await Try(false, "station AI");
-        await Server.WaitPost(() => SEntMan.RemoveComponent<StationAiHeldComponent>(body));
-        await OpenIntercom(intercom, body);
-        await Try(true, "as before");
-
         await Server.WaitPost(() => SetVacuum(Map));
         await RunTicksSync(60);
         await Try(false, "in vacuum");
@@ -163,6 +158,65 @@ public sealed class VoiceRadioDeviceTest : VoiceRadioDeviceGameTest
             await Talk(speaker, intercom);
             Assert.That(await SentOn(speaker), Is.EqualTo(works ? SecurityChannel : string.Empty), when);
             await Talk(speaker, null);
+        }
+    }
+
+    /// <summary>
+    /// The station AI sits in its core, far away behind a wall, and speaks through the wires.
+    /// </summary>
+    [Test]
+    public async Task TheStationAiTalksThroughAnIntercomFromItsCore()
+    {
+        await BuildCorridor();
+        for (var y = -1; y <= 1; y++)
+            await Place("WallSolid", 6, y);
+        var intercom = await AddIntercom(1, SecurityChannel);
+        var core = await Place("PlayerStationAiEmpty", 12, 0);
+        var (speaker, brain) = await AddPlayer(12.5f, 0.5f, "StationAiBrain");
+        await Server.WaitAssertion(() =>
+            Assert.That(_containers.Insert(brain, _containers.GetContainer(core, StationAiCoreComponent.Container)), Is.True));
+        await RunTicksSync(5);
+        await Try(false, "window closed");
+
+        await OpenIntercom(intercom, brain);
+        await Try(true, "window open");
+        await Server.WaitPost(() => SetVacuum(Map));
+        await RunTicksSync(60);
+        await Try(true, "without air");
+
+        await Server.WaitPost(() => SEntMan.EnsureComponent<BlockListeningComponent>(intercom));
+        await Try(false, "microphone wire cut");
+        await Server.WaitPost(() => SEntMan.RemoveComponent<BlockListeningComponent>(intercom));
+
+        await SetAiWire(false);
+        await Try(false, "AI wire cut");
+        await SetAiWire(true);
+        await OpenIntercom(intercom, brain);
+        await Try(true, "AI wire mended");
+
+        await SetPower(intercom, false);
+        await Try(false, "without power");
+        await SetPower(intercom, true);
+        await OpenIntercom(intercom, brain);
+        await Try(true, "power again");
+
+        await Talk(speaker, intercom);
+        Assert.That(await SentOn(speaker), Is.EqualTo(SecurityChannel));
+        await Server.WaitPost(() => _containers.TryRemoveFromContainer(brain, true));
+        await RunTicksSync(5);
+        Assert.That(await SentOn(speaker), Is.Empty, "taken out of the core");
+
+        async Task Try(bool works, string when)
+        {
+            await Talk(speaker, intercom);
+            Assert.That(await SentOn(speaker), Is.EqualTo(works ? SecurityChannel : string.Empty), when);
+            await Talk(speaker, null);
+        }
+
+        async Task SetAiWire(bool whole)
+        {
+            await Server.WaitPost(() => _stationAi.SetWhitelistEnabled((intercom, SEntMan.GetComponent<StationAiWhitelistComponent>(intercom)), whole));
+            await RunTicksSync(5);
         }
     }
 

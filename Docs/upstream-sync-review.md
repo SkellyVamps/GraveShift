@@ -2433,7 +2433,7 @@ Chosen while building it:
 | Artifact that works as an intercom | Has the same window parts as an intercom |
 
 The owner answered the open questions the same day; the answers are under "Owner's answers after the rebrand (2026-12-25)" and are
-built in, except that the station AI cannot use "Hold to talk" yet.
+built in. The station AI's "Hold to talk" followed the same evening, see the last section.
 
 ## Character voices, server part (2026-12-25)
 
@@ -2500,4 +2500,15 @@ To know:
 - Not tried with a real microphone.
 - Seen on the way and older than this: the buttons of the lobby and the character editor are darker in some starts of the
   client than in others. Probably equally strong style rules win by chance, because `BaseStylesheet.Sheetlets.cs` goes through
-  a set without an order. Not repaired yet.
+  a set without an order. Repaired, see the next section.
+
+## Dark lobby buttons, and the station AI on intercoms (2026-12-25)
+
+The owner asked for both.
+
+| Topic | Choice |
+|---|---|
+| Lobby buttons that were dark in some starts | Style rules that are equally strong now always load in the same order: the general styles first, then those of single windows, each by name. The lobby's own button colours therefore always win over the general ones |
+| Station AI and "Hold to talk" | Works from its core on any intercom whose window it can open, with the button or the key for local talk. The intercom needs power, a channel, and whole microphone and AI wires. An AI in an intellicard is not connected |
+| Air | Does not matter for the AI, because its voice comes over the wires. For people an intercom still needs air |
+| Who else hears it | Talking into an intercom does not hide the voice from people near the camera the AI looks through, just as with its radio |

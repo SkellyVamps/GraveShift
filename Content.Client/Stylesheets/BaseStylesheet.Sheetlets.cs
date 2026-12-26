@@ -1,3 +1,4 @@
+using System.Linq;
 using Robust.Client.UserInterface;
 
 namespace Content.Client.Stylesheets;
@@ -36,7 +37,7 @@ public abstract partial class BaseStylesheet
     public StyleRule[] GetAllSheetletRules<TSheetTy, TAttrib>(StylesheetManager man)
         where TAttrib : Attribute
     {
-        var tys = ReflectionManager.FindTypesWithAttribute<TAttrib>();
+        var tys = OrderSheetlets(ReflectionManager.FindTypesWithAttribute<TAttrib>()); // GraveShift
         var rules = new List<StyleRule>();
 
         foreach (var ty in tys)
@@ -45,5 +46,16 @@ public abstract partial class BaseStylesheet
         }
 
         return rules.ToArray();
+    }
+
+    /// <summary>
+    /// GraveShift - of two rules that are equally specific the later one wins, and reflection gives the types in another
+    /// order at each start. The general sheetlets come first, so that those of a single window win over them.
+    /// </summary>
+    public static IEnumerable<Type> OrderSheetlets(IEnumerable<Type> sheetlets)
+    {
+        return sheetlets
+            .OrderBy(type => type.Namespace?.StartsWith("Content.Client.Stylesheets", StringComparison.Ordinal) != true)
+            .ThenBy(type => type.FullName, StringComparer.Ordinal);
     }
 }

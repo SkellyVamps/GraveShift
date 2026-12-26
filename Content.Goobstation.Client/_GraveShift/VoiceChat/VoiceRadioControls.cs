@@ -6,9 +6,7 @@ using Content.Client.Stylesheets;
 using Content.Goobstation.Shared._GraveShift.VoiceChat;
 using Content.Shared.Input;
 using Content.Shared.Radio.Components;
-using Content.Shared.Silicons.StationAi;
 using Robust.Client.Input;
-using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Timing;
@@ -29,7 +27,6 @@ public sealed partial class VoiceRadioControls : BoxContainer
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IInputManager _input = default!;
-    [Dependency] private IPlayerManager _player = default!;
 
     private readonly EntityUid _device;
     private readonly Label _volumeLabel;
@@ -147,9 +144,8 @@ public sealed partial class VoiceRadioControls : BoxContainer
         if (Hold == null)
             return;
 
-        Hold.Visible = !_entities.HasComponent<StationAiHeldComponent>(_player.LocalEntity);
         Hold.Disabled = !_entities.TryGetComponent(_device, out IntercomComponent? intercom) || intercom.CurrentChannel == null;
-        if (Hold.Disabled || !Hold.Visible)
+        if (Hold.Disabled)
             SetHolding(false);
     }
 

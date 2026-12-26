@@ -57,7 +57,7 @@
   ## Around the station
   Phones and holopads pick up anyone nearby, as long as there is air. Megaphones allow you to be heard from several tiles away. If you have access, a communications console lets you broadcast to the whole station.
 
-  The AI hears and talks through its cameras. Ghosts can talk to each other, but living players can't hear them.
+  The AI hears and talks through its cameras. It can also open an intercom's window from afar and talk into it, as long as the intercom has power and its AI wire is whole. Ghosts can talk to each other, but living players can't hear them.
 
   ## Controls
   The mic and headphone icons next to the chat box mute your mic or deafen you. Right-click someone to mute them or turn them up or down.

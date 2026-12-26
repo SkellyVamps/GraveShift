@@ -117,9 +117,18 @@ public sealed partial class VoiceRadioDeviceSystem : EntitySystem
         return intercom.Comp.CurrentChannel != null &&
                _ui.IsUiOpen(intercom.Owner, IntercomUiKey.Key, speaker) &&
                (!intercom.Comp.RequiresPower || _power.IsPowered(intercom.Owner)) &&
-               // The AI opens the window from afar, and has no mouth beside the intercom.
-               !HasComp<StationAiHeldComponent>(speaker) &&
-               // Like a phone, it hears nothing in vacuum.
-               (!_acoustics.Enabled || _acoustics.HasAir(speaker) && _acoustics.HasAir(intercom));
+               (HasComp<StationAiHeldComponent>(speaker)
+                   ? CanStationAiUse(speaker, intercom)
+                   // Like a phone, it hears nothing in vacuum.
+                   : !_acoustics.Enabled || _acoustics.HasAir(speaker) && _acoustics.HasAir(intercom));
+    }
+
+    // The station AI speaks through the wires, so air does not matter. It has to be in its core, not in an intellicard,
+    // and the intercom's AI wire has to be whole. The interaction system knows how far it reaches.
+    private bool CanStationAiUse(EntityUid speaker, EntityUid intercom)
+    {
+        return HasComp<StationAiOverlayComponent>(speaker) &&
+               TryComp<StationAiWhitelistComponent>(intercom, out var whitelist) &&
+               whitelist.Enabled;
     }
 }
