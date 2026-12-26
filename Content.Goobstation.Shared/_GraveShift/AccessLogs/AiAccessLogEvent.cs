@@ -11,7 +11,7 @@ namespace Content.Goobstation.Shared._GraveShift.AccessLogs;
 /// Sent to a station AI that asked for the access log of one device. Opens the window with it.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class AiAccessLogEvent(string device, List<AccessRecord> records) : EntityEventArgs
+public sealed class AiAccessLogEvent(string device, List<AccessRecord> records, List<AiFaxDestination> faxes) : EntityEventArgs
 {
     public readonly string Device = device;
 
@@ -19,6 +19,23 @@ public sealed class AiAccessLogEvent(string device, List<AccessRecord> records) 
     /// The newest comes first.
     /// </summary>
     public readonly List<AccessRecord> Records = records;
+
+    /// <summary>
+    /// The fax machines on the station that work right now, by name.
+    /// </summary>
+    public readonly List<AiFaxDestination> Faxes = faxes;
+}
+
+[Serializable, NetSerializable]
+public readonly record struct AiFaxDestination(NetEntity Machine, string Name);
+
+/// <summary>
+/// Sent by a station AI to fax the log it read last. The server knows which one that was.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class AiFaxAccessLogEvent(NetEntity machine) : EntityEventArgs
+{
+    public readonly NetEntity Machine = machine;
 }
 
 /// <summary>

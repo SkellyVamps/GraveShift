@@ -33,6 +33,7 @@ public sealed partial class AiAccessLogSystem : EntitySystem
 
         SubscribeLocalEvent<AccessReaderComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
         SubscribeLocalEvent<AccessReaderComponent, StationAiReadAccessLogEvent>(OnMenu);
+        InitializeFax();
         SubscribeLocalEvent<AccessReaderComponent, ReadAccessLogRequestEvent>(OnDoorControl);
     }
 
@@ -78,8 +79,10 @@ public sealed partial class AiAccessLogSystem : EntitySystem
             return;
         }
 
-        var records = ent.Comp.AccessLog.Reverse().ToList();
-        RaiseNetworkEvent(new AiAccessLogEvent(Name(ent), records), actor.PlayerSession);
+        var read = EnsureComp<AiReadAccessLogComponent>(user);
+        read.Device = Name(ent);
+        read.Records = ent.Comp.AccessLog.Reverse().ToList();
+        SendLog((user, read), actor.PlayerSession);
     }
 
     /// <summary>

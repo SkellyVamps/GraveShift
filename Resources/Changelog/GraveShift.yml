@@ -147,3 +147,9 @@ Entries:
     message: "The station AI can read who last used a door or console that checks IDs. Right-click it and choose Read access log, or use the clipboard in the AI's door menus. It doesn't work without power or with the AI wire cut."
   id: 14
   time: '2026-12-26T17:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: The station AI can fax an access log it reads to any fax machine on the station that has power.
+  id: 15
+  time: '2026-12-26T22:00:00.0000000+00:00'

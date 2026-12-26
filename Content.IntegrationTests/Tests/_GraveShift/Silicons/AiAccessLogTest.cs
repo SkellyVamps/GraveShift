@@ -9,6 +9,7 @@ using Content.Server.Power.Components;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Doors.Components;
+using Content.Shared.Fax.Components;
 using Content.Shared.Remotes.Components;
 using Content.Shared.Remotes.EntitySystems;
 using Content.Shared.Silicons.StationAi;
@@ -16,6 +17,7 @@ using Content.Shared.Verbs;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
 using ClientLogSystem = Content.Goobstation.Client._GraveShift.AccessLogs.AiAccessLogSystem;
 using ServerLogSystem = Content.Goobstation.Server._GraveShift.AccessLogs.AiAccessLogSystem;
 
@@ -151,6 +153,80 @@ public sealed class AiAccessLogTest : GameTest
             Assert.That(_remote.TryUseRemote(_brain, _human, _locked), Is.True);
         });
         await AssertNoWindow("somebody who is not the AI");
+    }
+
+    [Test]
+    [Description("The AI sends the log it read to a fax machine that works, and to no other.")]
+    public async Task TheAiFaxesTheLog()
+    {
+        await SetUpDoors();
+        EntityUid working = default, dead = default, hidden = default;
+        await Server.WaitPost(() =>
+        {
+            working = AddFax("Security", true);
+            dead = AddFax("Medical", false);
+            hidden = AddFax("Hideout", true);
+            SEntMan.GetComponent<FaxMachineComponent>(hidden).ResponsePings = false;
+        });
+        await Pair.RunTicksSync(5);
+
+        await SendFax(working);
+        await AssertPages(working, 0, "before reading a log");
+
+        await Server.WaitAssertion(() =>
+        {
+            Read(_locked, _brain);
+            _access.LogAccess((_locked, SEntMan.GetComponent<AccessReaderComponent>(_locked)), "Third Person");
+        });
+        await Pair.RunTicksSync(5);
+        await Client.WaitAssertion(() =>
+        {
+            var button = _clientLog.Window!.FaxButton;
+            Assert.That(button.ItemCount, Is.EqualTo(1), "Only the one that works and shows itself.");
+            Assert.That(button.SelectedMetadata, Is.EqualTo(SEntMan.GetNetEntity(working)));
+            Assert.That(_clientLog.Window.SendButton.Disabled, Is.False);
+        });
+
+        // Asked for directly, past the list.
+        await SendFax(dead);
+        await AssertPages(dead, 0, "without power");
+        await SendFax(hidden);
+        await AssertPages(hidden, 0, "one that does not show itself");
+
+        await SendFax(working);
+        await AssertPages(working, 1, "sent");
+        await Server.WaitAssertion(() =>
+        {
+            var page = SEntMan.GetComponent<FaxMachineComponent>(working).PrintingQueue.Peek();
+            Assert.That(page.Content, Does.Contain("00:01:00  First Person").And.Contain("01:01:01  Second Person"));
+            Assert.That(page.Content, Does.Not.Contain("Third Person"), "The log as the AI read it.");
+        });
+
+        await SendFax(working);
+        await AssertPages(working, 1, "twice at once");
+    }
+
+    private EntityUid AddFax(string name, bool powered)
+    {
+        var uid = SSpawnAtPosition("FaxMachineBase", new EntityCoordinates(SEntMan.GetComponent<TransformComponent>(_locked).GridUid!.Value, 0.5f, 0.5f));
+        // Printing would empty the queue that the test looks at.
+        var fax = SEntMan.GetComponent<FaxMachineComponent>(uid);
+        fax.FaxName = name;
+        fax.PrintingTime = 1000;
+        SetPowered(uid, powered);
+        return uid;
+    }
+
+    private async Task SendFax(EntityUid machine)
+    {
+        await Client.WaitPost(() => CEntMan.EntityNetManager.SendSystemNetworkMessage(new AiFaxAccessLogEvent(SEntMan.GetNetEntity(machine))));
+        await Pair.RunTicksSync(5);
+    }
+
+    private async Task AssertPages(EntityUid machine, int count, string when)
+    {
+        await Server.WaitAssertion(() =>
+            Assert.That(SEntMan.GetComponent<FaxMachineComponent>(machine).PrintingQueue, Has.Count.EqualTo(count), when));
     }
 
     private bool MenuOffersLog(EntityUid door)

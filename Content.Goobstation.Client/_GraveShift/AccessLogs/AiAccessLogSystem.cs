@@ -57,10 +57,11 @@ public sealed partial class AiAccessLogSystem : EntitySystem
         if (Window == null)
         {
             _window = new AiAccessLogWindow();
+            _window.FaxPressed += machine => RaiseNetworkEvent(new AiFaxAccessLogEvent(machine));
             _window.OpenCentered();
         }
 
-        _window!.Show(ev.Device, ev.Records);
+        _window!.Show(ev.Device, ev.Records, ev.Faxes);
         _window.MoveToFront();
     }
 
