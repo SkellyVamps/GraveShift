@@ -7,8 +7,7 @@ using Content.Shared.Objectives.Components;
 
 namespace Content.Server.Objectives.Systems;
 
-// Goobstation - kept: official replaced this with MultipleAntagsRequirement (#46817), which needs
-// official's antag-selection rewrite (AntagSpecifierPrototype) that this fork does not use.
+// Goobstation - kept: official replaced this with MultipleAntagsRequirement (#46817). The counts are the same.
 public sealed partial class MultipleTraitorsRequirementSystem : EntitySystem
 {
     [Dependency] private AntagSelectionSystem _antag = default!;

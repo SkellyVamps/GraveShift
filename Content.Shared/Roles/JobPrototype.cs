@@ -137,10 +137,6 @@ public sealed partial class JobPrototype : IPrototype
     [DataField]
     public List<ProtoId<GuideEntryPrototype>>? Guides;
 
-    // Goobstation
-    [DataField]
-    public bool CanBeAntag { get; private set; } = true;
-
     /// <summary>
     ///     Goobstation Change: The amount of Goobcoins a player will receive when they finish a round as this job.
     /// </summary>

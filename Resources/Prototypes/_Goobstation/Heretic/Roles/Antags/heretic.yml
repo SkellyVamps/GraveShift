@@ -11,6 +11,20 @@
     time: 54000 # 15h
   guides: [ Heretics ]
 
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Heretic
+  prefRoles:
+  - Heretic
+  roundstartJobBlacklist: # GOOBSTATION
+  - Chaplain
+  chaosScore: 250
+  blacklist:
+    components:
+    - CommandStaff
+  mindRoles:
+  - MindRoleHeretic
+
 - type: antag
   id: Ghoul
   name: roles-antag-ghoul-name

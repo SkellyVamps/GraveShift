@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: antagSpecifier
+  id: Hastur
+  pickPlayer: false
+  spawnerPrototype: SpawnPointGhostHastur
+  mindRoles:
+  - MindRoleGhostRoleSoloAntagonist
+  briefing:
+    text: hastur-role-greeting
+    color: Yellow
+    sound: /Audio/_Goobstation/Misc/Hastur/Void_Song.ogg
+
+- type: antagSpecifier
+  parent: Hastur
+  id: TokenHastur
+  spawnerPrototype: HasturToken

@@ -18,19 +18,11 @@
     - CosmicConversionObjective
     - CosmicEntropyObjective
   - type: AntagSelection
-    definitions:
-    - prefRoles: [ CosmicAntagCultist ]
-      min: 2
-      max: 6
+    selectionTime: RuleStarted
+    antags:
+    - !type:LinearAntagCount
+      proto: CosmicCult
       playerRatio: 10
-      jobBlacklist: [ Chaplain ] # GOOBSTATION
-      blacklist:
-        components:
-        - CommandStaff # GOOBSTATION
-        - AntagImmune
-        - BibleUser
-      components:
-      - type: CosmicCult
-      - type: WeakToHoly # GOOBSTATION
-      mindRoles:
-      - MindRoleCosmicCult
+      range:
+        min: 2
+        max: 6

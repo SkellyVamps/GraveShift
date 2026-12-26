@@ -6,16 +6,11 @@
   - type: GameRule
     minPlayers: 30
   - type: AntagSelection
-    definitions:
-    - prefRoles: [ Shadowling ]
+    selectionTime: RuleStarted
+    antags:
+    - !type:FixedAntagCount
+      proto: Shadowling
       playerRatio: 30
-      chaosScore: 500
-      jobBlacklist: [ Chaplain ] # GOOBSTATION
-      blacklist:
-        components:
-        - CommandStaff
-      mindRoles:
-      - MindRoleShadowling
   - type: AntagObjectives
     objectives:
     - ShadowlingAscendObjective

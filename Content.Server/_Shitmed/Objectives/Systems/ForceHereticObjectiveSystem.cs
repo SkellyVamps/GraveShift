@@ -8,12 +8,18 @@ using Content.Server.GameTicking.Rules.Components;
 using Content.Shared.Database;
 using Content.Shared.Mind;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
+
 namespace Content.Server._Shitmed.Objectives.Systems;
 
 public sealed class ForceHereticObjectiveSystem : EntitySystem
 {
     [Dependency] private readonly AntagSelectionSystem _antag = default!;
     [Dependency] private readonly IAdminLogManager _adminLogManager = default!;
+
+    // GraveShift
+    private static readonly EntProtoId HereticRule = "Heretic";
+    private static readonly ProtoId<AntagSpecifierPrototype> HereticSpec = "Heretic";
 
     public override void Initialize()
     {
@@ -29,7 +35,7 @@ public sealed class ForceHereticObjectiveSystem : EntitySystem
 
         if (HasComp<ForceHereticObjectiveComponent>(args.Objective))
         {
-            _antag.ForceMakeAntag<HereticRuleComponent>(actor.PlayerSession, "Heretic");
+            _antag.ForceMakeAntag<HereticRuleComponent>(actor.PlayerSession, HereticRule, HereticSpec);
 
             _adminLogManager.Add(LogType.Mind,
                 LogImpact.Medium,

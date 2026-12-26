@@ -233,3 +233,31 @@ Entries:
     message: "Wizards can buy the magical lamp only once."
   id: 21
   time: '2026-12-26T21:05:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Antagonists for all modes of a round are now drawn together, so nobody is drawn for two of them."
+  - type: Tweak
+    message: "If a chosen antagonist can no longer take the role, the place is offered as a ghost role where one exists."
+  - type: Tweak
+    message: "Medical interns, research assistants, technical assistants and tram drivers can no longer be antagonists."
+  - type: Tweak
+    message: "Heads of staff can now be Corporate Agents, except the Captain, Blueshield and Nanotrasen Representative. They can be no other antagonist, except that the Quartermaster can still lead a gang."
+  - type: Fix
+    message: "The Corporate Agent option in the character editor now works. Ticking Traitor is enough too."
+  - type: Tweak
+    message: "Only living players now count when the game decides whether a late joiner becomes an antagonist."
+  - type: Fix
+    message: "Xenoborgs, pirates, cosmic cultists, heretics, changelings and shadowlings no longer have their antagonist role twice."
+  - type: Fix
+    message: "The token for a rogue xenomorph king now works."
+  - type: Fix
+    message: "The slasher always finds a place to appear."
+  - type: Fix
+    message: "Paradox clones no longer copy people who are immune to antagonists, such as the Blueshield, and are not offered to ghosts when nobody can be cloned."
+  - type: Fix
+    message: "A gas tank lets go of you when you take your mask off right after switching it on."
+  - type: Tweak
+    message: "Admins: the options that make someone an antagonist now add exactly the antagonist they name."
+  id: 22
+  time: '2026-12-26T22:30:00.0000000+00:00'

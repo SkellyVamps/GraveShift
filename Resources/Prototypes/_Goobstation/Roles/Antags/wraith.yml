@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: antagSpecifier
+  id: Wraith
+  pickPlayer: false
+  spawnerPrototype: SpawnPointGhostWraith
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesWraith
+    - NamesWraithTitle
+    nameFormat: name-format-wraith
+  - type: Banishment # revive on death, resets WP
+    lives: 1
+    popup: wraith-banishment
+  mindRoles:
+  - MindRoleGhostRoleSoloAntagonist
+  briefing:
+    text: wraith-role-greeting
+    sound: /Audio/_Goobstation/Wraith/Ambience/Void_Calls.ogg
+
+- type: antagSpecifier
+  parent: Wraith
+  id: TokenWraith
+  spawnerPrototype: WraithToken

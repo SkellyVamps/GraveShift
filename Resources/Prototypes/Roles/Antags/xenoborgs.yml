@@ -13,6 +13,15 @@
     role: JobBorg
     time: 18000  # 5 hrs
 
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: MothershipCore
+  prefRoles: [ MothershipCore ]
+  fallbackRoles: [ Xenoborg ] # Goobstation
+  chaosScore: 200 # Goobstation
+  spawnerPrototype: SpawnPointGhostRoleMothershipCore
+  # GraveShift: no mindRoles, the core's own body gives the role and it was held twice
+
 - type: antag
   id: Xenoborg
   name: roles-antag-xenoborg-name
@@ -28,3 +37,12 @@
   - !type:RoleTimeRequirement
     role: JobBorg
     time: 18000  # 5 hrs
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Xenoborg
+  prefRoles: [ Xenoborg ]
+  fallbackRoles: [ MothershipCore ] # Goobstation
+  chaosScore: 250 # Goobstation
+  spawnerPrototype: SpawnPointGhostRoleXenoborg
+  # GraveShift: no mindRoles, the xenoborg's own body gives the role and it was held twice

@@ -145,3 +145,84 @@
     back: ClothingBackpackSantasSack
   inhand:
   - SantaCannonRegenerating
+
+- type: antagSpecifier
+  id: TunnelClown
+  pickPlayer: false
+  spawnerPrototype: SpawnPointGhostTunnelClown
+  mindRoles:
+  - MindRoleGhostRoleSoloAntagonist
+  briefing:
+    text: tunnel-clown-role-greeting
+    color: Pink
+    sound: /Audio/_Goobstation/Misc/clownalwayswinsshort.ogg
+
+- type: antagSpecifier
+  id: SingulothKnight
+  pickPlayer: false
+  spawnerPrototype: SpawnPointGhostSingulothKnight
+  mindRoles:
+  - MindRoleGhostRoleFreeAgent
+  briefing:
+    text: Singuloth-Knight-role-greeting
+    color: Red
+    sound: /Audio/_Goobstation/Misc/singulothknight_greeting.ogg
+
+- type: antagSpecifier
+  id: DarkLord
+  pickPlayer: false
+  spawnerPrototype: SpawnPointGhostDarkLord
+  mindRoles:
+  - MindRoleGhostRoleSoloAntagonist
+  - MindRoleTraitor
+  briefing:
+    text: dark-lord-role-greeting
+    color: Red
+    sound: /Audio/_Goobstation/Misc/darklord_greeting.ogg
+
+- type: antagSpecifier
+  id: ChosenOne
+  pickPlayer: false
+  spawnerPrototype: SpawnPointGhostChosenOne
+  mindRoles:
+  - MindRoleGhostRoleNeutral
+  briefing:
+    text: chosen-one-role-greeting
+    color: Green
+    sound: /Audio/_Goobstation/Misc/darklord_greeting.ogg
+
+- type: antagSpecifier
+  id: MimeAssassin
+  pickPlayer: false
+  spawnerPrototype: SpawnPointGhostMimeAssassin
+  mindRoles:
+  - MindRoleGhostRoleSoloAntagonist
+  - MindRoleTraitor
+  briefing:
+    text: mime-Assassin-role-greeting
+    color: Red
+    sound: /Audio/Misc/thief_greeting.ogg
+
+- type: antagSpecifier
+  id: DarkPriest
+  pickPlayer: false
+  spawnerPrototype: SpawnPointGhostDarkPriest
+  mindRoles:
+  - MindRoleGhostRoleFreeAgent
+  - MindRoleTraitor
+  briefing:
+    text: dark-priest-role-greeting
+    color: Purple
+    sound: /Audio/_Goobstation/Heretic/Ambience/Antag/Heretic/heretic_gain.ogg
+
+- type: antagSpecifier
+  id: VoxRaider
+  pickPlayer: false
+  spawnerPrototype: SpawnPointGhostVoxRaider
+  mindRoles:
+  - MindRoleGhostRoleTeamAntagonist
+  - MindRoleThief
+  briefing:
+    text: vox-raider-role-greeting
+    color: Purple
+    sound: /Audio/Misc/thief_greeting.ogg

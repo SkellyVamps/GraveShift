@@ -13,6 +13,31 @@
       time: 7200 # 2h
   guides: [ GangWars ]
 
+- type: antagSpecifier
+  parent: BaseAntagSpecifier
+  id: GangLeader
+  prefRoles:
+  - GangLeader
+  jobBlacklist: # every head except the Quartermaster, whom Goob allows on purpose
+  - ChiefEngineer
+  - ChiefMedicalOfficer
+  - HeadOfPersonnel
+  - HeadOfSecurity
+  - ResearchDirector
+  blacklist:
+    components:
+    - AntagImmune
+  components:
+  - type: GangMember
+  - type: GangLeader
+  - type: ShowGangIcons
+  mindRoles:
+  - MindRoleGangLeader
+  briefing:
+    text: gang-leader-role-greeting
+    color: CornflowerBlue
+    sound: "/Audio/_Goobstation/Gangs/gang_start.ogg"
+
 - type: antag
   id: GangMember
   name: roles-antag-gang-name

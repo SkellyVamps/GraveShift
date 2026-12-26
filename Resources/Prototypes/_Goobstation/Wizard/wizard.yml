@@ -44,6 +44,102 @@
   setPreference: false
   objective: roles-antag-apprentice-description
 
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Wizard
+  prefRoles:
+  - Wizard
+  spawnerPrototype: SpawnPointWizard
+  unequipOldGear: true
+  startingGear: WizardGear
+  roleLoadout:
+  - RoleSurvivalEVA
+  components:
+  - type: Wizard
+  - type: CanEnchant
+  - type: LanguageKnowledge
+    speaks: []
+    understands: []
+  - type: UniversalLanguageSpeaker
+  - type: TowerOfBabel
+  - type: LanguageSpeaker
+  - type: RandomMetadata
+    nameSegments:
+    - WizardFirst
+    - WizardLast
+    nameFormat: name-format-standard
+  - type: NpcFactionMember
+    factions:
+    - Wizard
+  mindRoles:
+  - MindRoleWizard
+
+- type: antagSpecifier
+  id: WizardMidround
+  pickPlayer: false
+  spawnerPrototype: SpawnPointWizard
+  unequipOldGear: true
+  startingGear: WizardGear
+  roleLoadout:
+  - RoleSurvivalEVA
+  components:
+  - type: Wizard
+  - type: RandomMetadata
+  - type: CanEnchant
+  - type: LanguageKnowledge
+    speaks: []
+    understands: []
+  - type: UniversalLanguageSpeaker
+  - type: TowerOfBabel
+  - type: LanguageSpeaker
+  - type: NpcFactionMember
+    factions:
+    - Wizard
+  mindRoles:
+  - MindRoleWizard
+
+- type: antagSpecifier
+  id: TokenWizard
+  pickPlayer: false
+  spawnerPrototype: SpawnPointWizardToken
+  unequipOldGear: true
+  startingGear: WizardGear
+  roleLoadout:
+  - RoleSurvivalEVA
+  components:
+  - type: Wizard
+  - type: RandomMetadata
+    nameSegments:
+    - WizardFirst
+    - WizardLast
+    nameFormat: name-format-standard
+  - type: NpcFactionMember
+    factions:
+    - Wizard
+  mindRoles:
+  - MindRoleWizard
+
+# Only given by the wizard, never picked and without a ghost role
+- type: antagSpecifier
+  id: WizardApprentice
+  pickPlayer: false
+  prefRoles:
+  - Apprentice
+  components:
+  - type: Apprentice
+  - type: CanEnchant
+  - type: LanguageKnowledge
+    speaks: []
+    understands: []
+  - type: UniversalLanguageSpeaker
+  - type: TowerOfBabel
+  - type: LanguageSpeaker
+  - type: NpcFactionMember
+    factions:
+    - Wizard
+  mindRoles:
+  - MindRoleApprentice
+
 - type: entity
   categories: [ HideSpawnMenu, Spawner ]
   parent: BaseAntagSpawner

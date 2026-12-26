@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
 using Content.Shared.GameTicking;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Common.ServerCurrency;
@@ -9,6 +10,7 @@ using Content.Server.Popups;
 using Content.Shared.Humanoid;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
+using Content.Shared.Players;
 using Content.Shared.Popups;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.Silicons.Borgs.Components;
@@ -26,6 +28,7 @@ namespace Content.Goobstation.Server.ServerCurrency
         [Dependency] private PopupSystem _popupSystem = default!;
         [Dependency] private SharedMindSystem _mind = default!;
         [Dependency] private SharedJobSystem _jobs = default!;
+        [Dependency] private AntagSelectionSystem _antag = default!; // GraveShift
         [Dependency] private IPlayerManager _players = default!;
         [Dependency] private IConfigurationManager _cfg = default!;
         [Dependency] private LinkAccountManager _linkAccount = default!;
@@ -91,7 +94,7 @@ namespace Content.Goobstation.Server.ServerCurrency
                         if (session is not null)
                         {
                             money += _jobs.GetJobGoobcoins(session);
-                            if (!_jobs.CanBeAntag(session))
+                            if (_jobs.MindTryGetJob(session.GetMind(), out var job) && _antag.IsJobBarredFromAntag(job)) // GraveShift: official's job lists
                                 money *= _goobcoinsNonAntagMultiplier;
                         }
 

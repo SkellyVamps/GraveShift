@@ -76,7 +76,8 @@ public sealed class HereticRuleSystem : GameRuleSystem<HereticRuleComponent>
         if (!_mind.TryGetMind(target, out var mindId, out var mind))
             return false;
 
-        _role.MindAddRole(mindId, MindRole.Id, mind, true);
+        if (!_role.MindHasRole<HereticRoleComponent>(mindId)) // GraveShift: the antag specifier already gave it, it was held twice
+            _role.MindAddRole(mindId, MindRole.Id, mind, true);
 
         // briefing
         if (HasComp<MetaDataComponent>(target))

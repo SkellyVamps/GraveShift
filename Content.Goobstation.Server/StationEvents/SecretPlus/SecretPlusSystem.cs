@@ -332,15 +332,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
 
         // if we hijack playercount, also hijack how many antags we pick
         if (players != null && TryComp<AntagSelectionComponent>(ruleUid, out var selection))
-        {
-            // i love C#
-            for (var i = 0; i < selection.Definitions.Count; i++)
-            {
-                var def = selection.Definitions[i];
-                def.Min = def.Max = _antagSelection.GetTargetAntagCount((ruleUid, selection), players, def);
-                selection.Definitions[i] = def;
-            }
-        }
+            _antagSelection.SetAntagCounts((ruleUid, selection), _antagSelection.GetAntagCounts(selection, players.Value));
 
         if (doStart)
             _ticker.StartGameRule(ruleUid);
@@ -379,26 +371,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
         if (!Resolve(rule, ref rule.Comp))
             return null;
 
-        if (TryComp<AntagSelectionComponent>(rule, out var selection))
-        {
-            var any = false;
-            var score = 0f;
-
-            foreach (var def in selection.Definitions)
-            {
-                if (def.ChaosScore == null)
-                    continue;
-
-                any = true;
-                var count = _antagSelection.GetTargetAntagCount((rule, selection), players ?? GetTotalPlayerCount(_playerManager.Sessions), def);
-                score += def.ChaosScore.Value * count;
-            }
-
-            if (any)
-                return score;
-        }
-
-        return rule.Comp.ChaosScore;
+        return AntagChaosScore(CompOrNull<AntagSelectionComponent>(rule), players) ?? rule.Comp.ChaosScore;
     }
 
     public float? GetChaosScore(EntityPrototype ruleProto, GameRuleComponent? ruleComp, int? players = null)
@@ -406,26 +379,27 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
         if (ruleComp == null && !ruleProto.TryComp<GameRuleComponent>(out ruleComp, _factory))
             return null;
 
-        if (ruleProto.TryComp<AntagSelectionComponent>(out var selection, _factory))
+        ruleProto.TryComp<AntagSelectionComponent>(out var selection, _factory);
+        return AntagChaosScore(selection, players) ?? ruleComp.ChaosScore;
+    }
+
+    /// <summary>
+    /// GraveShift: adds up the chaos of all antags a rule gives at a player count. Null if none of them has a score.
+    /// </summary>
+    private float? AntagChaosScore(AntagSelectionComponent? selection, int? players)
+    {
+        if (selection == null)
+            return null;
+
+        float? score = null;
+        var counts = _antagSelection.GetAntagCounts(selection, players ?? GetTotalPlayerCount(_playerManager.Sessions));
+        for (var i = 0; i < counts.Length; i++)
         {
-            var any = false;
-            var score = 0f;
-
-            foreach (var def in selection.Definitions)
-            {
-                if (def.ChaosScore == null)
-                    continue;
-
-                any = true;
-                var count = _antagSelection.GetTargetAntagCount((EntityUid.Invalid, selection), players ?? GetTotalPlayerCount(_playerManager.Sessions), def);
-                score += def.ChaosScore.Value * count;
-            }
-
-            if (any)
-                return score;
+            if (_prototypeManager.Index(selection.Antags[i].Proto).ChaosScore is { } chaos)
+                score = (score ?? 0f) + chaos * counts[i];
         }
 
-        return ruleComp.ChaosScore;
+        return score;
     }
 
     /// <summary>

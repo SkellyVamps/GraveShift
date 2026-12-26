@@ -37,20 +37,11 @@
     speciesOverride: Human
     alwaysUseSpeciesOverride: true
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointPirateCaptain
-      pickPlayer: false
-      min: 5
-      max: 5
-      mindRoles:
-      - MindRolePirate
-      startingGear: PirateGear
-      components:
-      - type: RandomMetadata
-        nameSegments: # GraveShift - official split the commando names into first/last
-        - NamesDeathCommandoFirst
-        - NamesDeathCommandoLast
-        nameFormat: name-format-standard
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: Pirate
+      count: 5
   - type: Tag
     tags:
     - MidroundAntag

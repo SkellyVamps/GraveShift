@@ -5,7 +5,6 @@
   name: job-name-visitor
   description: job-description-visitor
   playTimeTracker: JobVisitor
-  canBeAntag: false
   icon: JobIconVisitor
   setPreference: false
   overrideConsoleVisibility: true

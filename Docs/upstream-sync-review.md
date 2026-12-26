@@ -76,7 +76,7 @@ In this order unless you say otherwise:
 11. ~~**Old-format overrides:**~~ Done in April (you chose "Now, before May"). See the Month 12 review decisions.
 12. ~~**Vehicles:** port official's vehicle system (keys, new wheelchair and janicart, vehicle-driven mechs) onto Goob's mechs and vehicles.~~ Done 2026-12-26, see "Vehicles (follow-up 12)".
 13. ~~**Voice picker.**~~ Done 2026-12-26: the voice chosen in the character editor decides emote sounds.
-14. **Antag selection:** move to official's rewritten selection (#43191: one shared draw across all rules, job whitelists, ghost roles for unfilled slots, the all-presets test), keeping Goob's fairness: playtime-since-last-antag weighting in official's weight hook, Goob's late-join odds and the Thunderdome exclusion. 86 antag definitions (58 Goob-only) and 53 code files to convert.
+14. ~~**Antag selection:** move to official's rewritten selection (#43191), keeping Goob's fairness.~~ Done 2026-12-26, see "Antagonist selection (follow-up 14)".
 15. ~~**Weather.**~~ Done 2026-12-26: Goob's weather runs on official's entity-based weather.
 16. **Integrated voice fork features (last, after everything is current):** bring over the work on `SkellyVamps/space-station-14`, branch `feature/integrated-voice`: radio channel selection for voice, the who-is-talking list and its visual effects, voice range selection and keybind, and showing the source a voice comes from.
 
@@ -440,7 +440,7 @@ You asked for a review of all earlier merge work. Two checks were run across eve
 - **Files Goob changed:** official's changes were merged three-way against each file. 518 overlap with Goob's own edits and need no action unless you want a section revisited; 68 would merge cleanly. Most of those are documented exclusions too.
   - **Fixed:** official's T-ray scanner modes (#43161, April) had not come over. They are in now, with Goob's recycle values and its Funkystation toggle action kept.
   - **Fixed (reported by the owner):** meson goggles showed cables and pipes while held but not while worn, and their on/off button did nothing. Official's scanner only looks in hands and pockets, and the goggles had no `ItemToggle`, where the on/off state now lives. Every worn slot counts again, as in Goob, which also repairs the modsuit's t-ray module. The goggles start switched off, as in Goob.
-  - A handful of small official additions looked missing (admin anomaly scanner, satchel of administration, mothroach AI, jump-boot lathe recipe, armoury rifle crate, headset radio relay event, pull-throw timing). You chose to add them, but a closer check showed Goob already has every one, just placed differently in its files, so nothing was added. The only real gap is official's "ignored presets" setting (#43757), part of the antag-selection rewrite that stays excluded.
+  - A handful of small official additions looked missing (admin anomaly scanner, satchel of administration, mothroach AI, jump-boot lathe recipe, armoury rifle crate, headset radio relay event, pull-throw timing). You chose to add them, but a closer check showed Goob already has every one, just placed differently in its files, so nothing was added. The only real gap was official's "ignored presets" setting (#43757), which has since come over.
 - **Engine v297 → v299 notes checked:** no fixture is missing a shape (now required), the placement system change is handled, and component and event order is now fixed by the engine, which the full test suite exercises.
 - Context7 was used for the engine and SS14 docs, but its copy of the engine release notes stops around v295, so the engine's own release notes in the repository were used for v297 to v299.
 
@@ -524,7 +524,7 @@ Every judgement call in this file was re-read before August. No two answers cont
 - Smart fridge and gyroscope: 300 damage. Both now carry their own threshold instead of the shared 175 one. Note: the gyroscope's old Goob entry listed 300 but really broke at 100, so 300 is sturdier than before.
 - Thrown vials: left as is (survive one throw).
 - Cheek pouch: blades are refused again (anything with the Slicing tool quality).
-- Antag selection: port later, keeping Goob's fairness weighting (follow-up 14).
+- Antag selection: port later, keeping Goob's fairness weighting (follow-up 14, done 2026-12-26).
 - Parcel-wrapped single cargo orders (#40834): left out for good.
 - Weather: port later (follow-up 15).
 - Changeling: Goob's only.
@@ -548,7 +548,7 @@ Tests: all 4,269 integration tests pass. The count is lower than July's 7,347 be
 - **Vehicle office chairs:** official's rideable office chairs need official's vehicle system. Goob's rolling office chairs (on Goob's vehicle system) stay. Official's new container-vehicle entry code and its mech changes (#45354) were left out for the same reason. (Since 2026-12-26 the chairs and mechs run on official's system.)
 - **Hivarol and Tacitic acid:** left out (Hivarol only works on official's changeling, as noted in July).
 - **Body system (Nubody) pieces:** the humanoid profile component, the ruminant animal base, starting hands on the monkey, the organ-relayed vomiting and the species check in the store all stay on Goob's body code.
-- **Antag selection rewrite:** official's new `antagSpecifier` blocks (wizard, xenoborgs) were dropped; the port is on the follow-up list.
+- **Antag selection rewrite:** official's new `antagSpecifier` blocks (wizard, xenoborgs) were dropped then; they came with the port of 2026-12-26 (follow-up 14).
 - **Weather:** Goob's weather drawing and weather prototypes stay (the port is on the follow-up list).
 - **Camera monitor:** Goob's map-based camera monitor window stays; official only changed the subnet selector, which Goob's window does not have.
 - **Coloured jumpsuits:** Goob's own per-colour sprites stay; all other Goob uniform changes (51 jumpsuits, 34 jumpskirts) were carried into official's new files.
@@ -635,7 +635,7 @@ Tests: all 4,269 integration tests pass. The count is lower than July's 7,347 be
 **Structural changes:**
 - **GameTicker:** official split it into a shared `GameTicker` with `ServerGameTicker` and `ClientGameTicker` on top. Goob's edits (round history, last words and damage at round end, the in-game info text, the join queue numbers in the server status, the 20-second preload) were carried onto the new files, and Goob's own partial files were re-homed as `ServerGameTicker.Goob.cs`, `ServerGameTicker.DisabledPresets.cs`, `ServerGameTicker.PresetCooldowns.cs` and `ClientGameTicker.Goob.cs`. The old server and client copies were deleted, and about 35 Goob server files now ask for `ServerGameTicker`.
 - **Game rules:** `GameRuleSystem` is shared. Goob's station helpers live in a new `GameRuleSystem.Goob.cs`, 15 Goob rule systems were updated to the new signatures, and the nukeops, revolution, traitor and zombie rules are now a shared part plus a `Server...RuleSystem` part. Goob's traitor uplink choice (PDA, pen or implant) sits in `ServerTraitorRuleSystem.Goob.cs`; official's uplink codes stay out.
-- **Antag selection:** now an abstract shared `AntagSelectionSystem` (helpers and events, with Goob's event shapes) plus `Content.Server/Antag/ServerAntagSelectionSystem.cs`, which holds Goob's selection logic unchanged (playtime-since-last-roll weighting, preference and fallback pools, late-join odds). Official's selection rewrite is still left out (follow-up 14). The client has an empty stand-in.
+- **Antag selection:** now an abstract shared `AntagSelectionSystem` (helpers and events, with Goob's event shapes) plus `Content.Server/Antag/ServerAntagSelectionSystem.cs`, which holds Goob's selection logic unchanged (playtime-since-last-roll weighting, preference and fallback pools, late-join odds). Official's selection rewrite was left out then and came on 2026-12-26 (follow-up 14). The client has an empty stand-in.
 - **Codewords:** the codeword prototypes and system are shared (official's layout). Goob's way of picking words (a random word list first, then a word) was ported into it; the old server, client and role-codeword systems were deleted.
 - **Other moves handled the same way:** station and station-spawning systems, use delays, the shuttle component, status icon prototypes (Goob's contraband, curse, disease and infection icons became plain status icons), 24 Goob windows moved to the new separator, and Goob's extra smites converted to prototypes (ice cube; super bonk stays host-only through a new `requiredFlags` field; four extra omni-accents). The MisandryBox smites stay on their own code.
 
@@ -2672,6 +2672,65 @@ Owner's answers:
 - Seen in the running game: using the deck, releasing, being dragged through a doorway at the end of the leash, and recalling.
 - Not checked: how the release sound sounds, how smooth the leash looks for the guardian's own player on a slow connection, and what a third player sees.
 
+### Antagonist selection (follow-up 14), 2026-12-26
+
+Official's rewritten selection (#43191 and its follow-ups) replaces Goob's. Each antagonist is now described in its own data
+entry (`antagSpecifier`), and all rules of a round share one draw. 78 rules with 87 entries were converted, 64 of them from Goob
+or a fork. The number of antagonists of every rule was compared with a record made before the port and is the same from 0 to 199
+players. A test holds those numbers.
+
+Owner's decisions:
+
+1. Goob's fallback roles stay: volunteers for a related role are asked before a place becomes a ghost role, for the same rules as before.
+2. Medical interns, research assistants, technical assistants and tram drivers can never be antagonists, as in official. Security cadets and visitors stay barred.
+3. A round-start mode that an admin starts during a round picks living crew who ticked the role, for the same 15 rules as before.
+4. A living player who is made an antagonist by an admin or during a round keeps their body. It is moved and re-equipped, and stripped where it was before.
+5. The Corporate Agent is repaired. Heads of staff can be picked, except the Captain, Blueshield and Nanotrasen Representative. It stays in Secret+ with its chaos and weight. Heads stay barred from every other antagonist, with one exception (see the later answers).
+6. Everything else stays: numbers, playtime weighting (5 to 20 hours, saved for drawn and late-join picks, not for admin picks or ghost roles), the late-join chance of one divided by the player ratio per rule, Thunderdome exclusion, chaos scores, Secret+ and game director numbers, barred jobs and the currency bonus.
+
+Gained from official: one draw for all rules, a pick that falls through becomes a ghost role where the antagonist has one, ghosts
+follow the new antagonist, late join counts living players only, and admin verbs add the exact antagonist named.
+
+Judgement calls:
+
+- The barred jobs are one shared list in `Prototypes/Roles/Antags/base.yml` instead of `canBeAntag` on each job. The jobs newly barred by decision 2 also get the currency bonus that barred jobs get.
+- Corporate Agents are drawn from heads who ticked Corporate Agent or Traitor. The editor always showed a Corporate Agent option, but nothing read it. Before, only Traitor counted.
+- Official asks a ghost who takes an antagonist ghost role for the playtime of the lobby option, for example 35 hours for the wizard, without telling them. That check is left out, as before.
+- An antagonist that does not start as crew (operatives, wizards, xenoborgs, round-start xenomorphs) is never made out of a crew member when its rule finds no place at round start. The player gets an ordinary job and the server logs an error. That is how Goob did it.
+- A player whom an admin makes an antagonist while the rule still waits for its delay keeps the place, as in Goob, so nobody is drawn on top.
+- Only players who ticked a role that is open are looked up in the database when antagonists are drawn.
+- Numbers of nuclear, honk and calm operatives come from a table of player counts (`SteppedAntagCount`), because no formula gave today's numbers everywhere.
+- `roundstartJobBlacklist` keeps Goob's lists for single antagonists (Chaplain and Mime) working only when jobs are handed out, as before.
+- The token for the rogue xenomorph king never worked. It now appears at a random place on the station, like the other creature tokens.
+- The slasher gets a random place on the station when no locker can be used. Before, it could end up without a place.
+- Xenoborgs, mothership cores, pirates, cosmic cultists, heretics, changelings and shadowlings held their antagonist role twice. They now have it once.
+- The Dark Lord added the rule of the Chosen One twice and started only one. Now it is added once. The chance of 25% is unchanged.
+- Official's three antagonist tests were added and none of our rules is left out of them. Two changes: the preset test makes everybody human, because a plasmaman cannot be the first zombie, and the ghost role test also accepts and checks the Chosen One that a Dark Lord can bring along. The preset test also runs on a test map with a vent, where the round-start xenomorphs begin.
+
+Faults of official's version, corrected here: job lists of one round leaked into the next, "all operatives alive" counted kinds of
+antagonist instead of people, a place count of zero never closed, one player could take two places of a rule, and slots were
+filled from the last to the first.
+
+Owner's later answers, the same day:
+
+- Chief Engineer, Research Director and Quartermaster can only be Corporate Agents, like the other heads, except that the Quartermaster can still be a gang leader, as Goob allows on purpose. Before, these three could be picked for the traitor sub-mode, Oops All Thieves, the wizard's sleeper agents and the zombie outbreak, and for Devil or gang leader started during a round. The earlier report that no head could be an antagonist was wrong.
+- Corporate Agents are drawn from heads who ticked Corporate Agent or Traitor.
+- The token for the rogue xenomorph king stays and places it at a random spot on the station.
+
+Seen in a running game with one player: a Traitor round from the lobby made the chosen player a traitor after the delay, a second
+Traitor rule was started during the round, and the admin option made a traitor. No errors in the server log.
+
+Found by the tests and corrected: a paradox clone was still offered to ghosts when nobody could be cloned, for example when the
+only player was an IPC, and taking it failed. Goob's list of people who are never cloned (cyborg brains, people immune to
+antagonists) was checked on the mind instead of the body and never worked. Now it does.
+
+Known, as in Goob and official: the admin option also uses a rule of that name which has already ended, for example one that was
+called off at round start for want of players.
+
+Not checked: a round with real players, and a ghost who watches a player that is then picked. Known and left alone: the Calm
+Changeling carries the traitor role beside its own, as in Goob; Dynamic can choose Changeling or Revolutionary with fewer than the
+15 players they need, and the round then falls back to another mode, as before.
+
 ### Access logs for the station AI, 2026-12-26
 
 - Owner's request: the station AI can find out who last used a door, console and so on.
@@ -2781,4 +2840,20 @@ For a play test: 15 units of herignis warm a healthy human to 50 C, two degrees 
 
 Not checked: how any of this feels in a real round, bodies in clothing, and whether the live server's own configuration sets
 `misc.fire_stack_heat`; if it does, the new default has no effect there. Room figures use air that keeps its temperature.
-- Open check: five fire stacks deal about 18 burn damage a second to a naked human, although the data says 0.5 per stack. The call is the same as Goob's and this change does not touch it. Find out whether the damage is counted for each body part, and whether Goob's own build does the same.
+- Checked: five fire stacks deal about 18 burn damage a second to a naked human although the data says 0.5 per stack. This is Goob's behaviour, with the same code and data. The amount is multiplied by all parts over vital parts (11 / 3) and by 2, then split over the 11 parts. Only head, chest and groin count toward critical and death, about 5 a second.
+
+## Body system (follow-ups 6 and 7), decided 2026-12-26
+
+Official's bodies have no wounds, aiming at limbs, body parts or surgery. The owner was offered three ways: keep Goob's bodies and
+take single features (recommended), move only the looks, or move everything.
+
+Owner's decisions:
+
+- **Move everything** to official's body system. The owner was told that Goob's surgery, wounds, limbs and the antagonists that depend on them must be rebuilt on it. The standing rule holds: none of Goob's features may be lost.
+- Characters blink where official has eyelid pictures that fit. Other species stay as they are until somebody draws them.
+- The slow healing by oneself pauses for 5 seconds after every hit, for all species, also those with their own healing.
+- When Vulpkanin come was left unanswered, so the earlier answer stands: after the body system.
+
+Found by the study, repaired first because the merge caused them: a gibbed body no longer raises the event that spills blood, leaves
+DNA and empties storage implants. The meat spike, immovable rod, artifact crusher, gib triggers, butchering, an anomaly host's death
+and gibbing at the end of the round no longer leave limbs, organs and brain. People who are nearly blind can no longer close their eyes.

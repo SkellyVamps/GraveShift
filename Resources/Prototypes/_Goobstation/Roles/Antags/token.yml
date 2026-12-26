@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Antags given for tokens. Those that differ from the normal one in little are next to it.
+
+- type: antagSpecifier
+  id: TokenSpaceNinja
+  pickPlayer: false
+  spawnerPrototype: SpawnPointGhostSpaceNinjaToken
+  startingGear: SpaceNinjaGear
+  roleLoadout:
+  - RoleSurvivalEVA
+  components:
+  - type: SpaceNinja
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+  - type: AutoImplant
+    implants:
+    - DeathAcidifierImplant
+  - type: RandomMetadata
+    nameSegments:
+    - NamesNinjaTitle
+    - NamesNinja
+    nameFormat: name-format-ninja
+  mindRoles:
+  - MindRoleNinja
+  briefing:
+    text: ninja-role-greeting
+    color: Green
+    sound: /Audio/Misc/ninja_greeting.ogg
+
+- type: antagSpecifier
+  id: TokenDragon
+  pickPlayer: false
+  spawnerPrototype: SpawnPointGhostDragonToken
+  mindRoles:
+  - MindRoleDragon
+
+- type: antagSpecifier
+  id: TokenLoneOp
+  pickPlayer: false
+  spawnerPrototype: SpawnPointLoneNukeOperativeToken
+  unequipOldGear: true
+  startingGear: SyndicateLoneOperativeGearFull
+  roleLoadout:
+  - RoleSurvivalNukie
+  components:
+  - type: NukeOperative
+  - type: RandomMetadata
+    nameSegments:
+    - NamesSyndicateNormal
+    nameFormat: name-format-nukie-agent
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+  mindRoles:
+  - MindRoleNukeops
+
+- type: antagSpecifier
+  id: TokenAncientRogueKing
+  pickPlayer: false
+  spawnerPrototype: AncientRogueKingToken
+  mindRoles:
+  - MindRoleGhostRoleSoloAntagonistGoob # GraveShift: the role its spawner names
+
+- type: antagSpecifier
+  id: TokenLoneAbductor
+  pickPlayer: false
+  spawnerPrototype: LoneAbductorSpawnerToken
+  startingGear: LoneAbductorGear
+  components:
+  - type: Abductor
+  - type: ActionGrant
+    actions:
+    - ActionReturnToShip
+  - type: GhostRole
+    name: abductor-lone-ghost-role-name-token
+    description: ghost-role-information-description-token-generic
+    rules: abductors-ghost-role-rules
+  - type: GhostTakeoverAvailable
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: RandomMetadata
+    nameSegments:
+    - AbductorScientistPrefix
+    - AbductorNames
+  - type: Tag
+    tags:
+    - Abductor
+    - AbductorScientist
+    - CanPilot
+    - FootstepSound
+    - DoorBumpOpener
+  - type: AbductorScientist
+  - type: SurgeryIgnoreClothing
+  - type: Sanitized
+  - type: SurgerySpeedModifier
+    speedModifier: 1.5
+  mindRoles:
+  - MindRoleLoneAbductor
+  briefing:
+    text: abductor-role-greeting
+    color: Green
+    sound: /Audio/_Shitmed/Misc/abductor.ogg

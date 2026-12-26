@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #nullable enable
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Tests.Interaction;
@@ -217,18 +218,20 @@ public sealed class GuardianTest : InteractionTest
         await AddAtmosphere(); // or the vacuum hurts the host as well
         var guardian = await MakeHost();
         await Toggle();
+        // The vacuum can have hurt the host once before there was air.
+        var before = Blunt(SEntMan, SPlayer);
         await Server.WaitPost(() =>
             Damage.TryChangeDamage(guardian, new DamageSpecifier { DamageDict = { ["Blunt"] = 20 } }, ignoreResistances: true));
         await RunTicks(5);
 
         Assert.That(Blunt(SEntMan, guardian), Is.EqualTo(20f));
-        Assert.That(Blunt(SEntMan, SPlayer), Is.EqualTo(13f).Within(0.1f));
-        Assert.That(Blunt(CEntMan, CPlayer), Is.EqualTo(13f).Within(0.1f));
+        Assert.That(Blunt(SEntMan, SPlayer) - before, Is.EqualTo(13f).Within(0.1f));
+        Assert.That(Blunt(CEntMan, CPlayer) - before, Is.EqualTo(13f).Within(0.1f));
         return;
 
         float Blunt(IEntityManager entMan, EntityUid uid)
         {
-            return entMan.System<DamageableSystem>().GetDamage((uid, entMan.GetComponent<DamageableComponent>(uid))).DamageDict["Blunt"].Float();
+            return entMan.System<DamageableSystem>().GetDamage((uid, entMan.GetComponent<DamageableComponent>(uid))).DamageDict.GetValueOrDefault("Blunt").Float();
         }
     }
 

@@ -24,8 +24,7 @@ public sealed partial class AntagRandomSpawnSystem : GameRuleSystem<AntagRandomS
     {
         base.Added(rule, ref args);
 
-        // we have to select this here because AntagSelectLocationEvent is raised twice because MakeAntag is called twice
-        // once when a ghost role spawner is created and once when someone takes the ghost role
+        // we have to select this here because AntagSelectLocationEvent can be raised more than once
 
         if (_station.TryFindRandomTile(out _, out _, out _, out var coords))
             rule.Comp1.Coords = coords;

@@ -55,3 +55,67 @@
     - CombatMedipen
     - DeathAcidifierImplanter
     - MedkitCombatFilled
+
+# Clown operatives
+- type: antagSpecifier
+  abstract: true
+  parent: RestrictedAntag
+  id: BaseHonkopsSpecifier
+  chaosScore: 300
+  roleLoadout:
+  - RoleSurvivalNukieHonkops
+  components:
+  - type: SleepEmitSound
+    snore: /Audio/Voice/Misc/silly_snore.ogg
+    interval: 10
+  - type: NukeOperative
+  - type: RandomMetadata
+    nameSegments:
+    - NamesHonkopsPrefix
+    - NamesHonkopsElite
+    nameFormat: name-format-standard
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+
+- type: antagSpecifier
+  parent: BaseHonkopsSpecifier
+  id: HonkopsCommander
+  prefRoles:
+  - NukeopsCommander
+  fallbackRoles:
+  - Nukeops
+  - NukeopsMedic
+  spawnerPrototype: SpawnPointNukeopsCommander
+  startingGear: SyndicateCommanderGearFullHonkops
+  mindRoles:
+  - MindRoleNukeopsCommander
+
+- type: antagSpecifier
+  parent: BaseHonkopsSpecifier
+  id: HonkopsMedic
+  prefRoles:
+  - NukeopsMedic
+  fallbackRoles:
+  - Nukeops
+  - NukeopsCommander
+  spawnerPrototype: SpawnPointNukeopsMedic
+  startingGear: SyndicateOperativeMedicFullHonkops
+  components:
+  - type: SurgerySpeedModifier # shitmed
+    speedModifier: 2
+  mindRoles:
+  - MindRoleNukeopsMedic
+
+- type: antagSpecifier
+  parent: BaseHonkopsSpecifier
+  id: HonkopsOperative
+  prefRoles:
+  - Nukeops
+  fallbackRoles:
+  - NukeopsCommander
+  - NukeopsMedic
+  spawnerPrototype: SpawnPointNukeopsOperative
+  startingGear: SyndicateOperativeGearFullHonkops
+  mindRoles:
+  - MindRoleNukeops

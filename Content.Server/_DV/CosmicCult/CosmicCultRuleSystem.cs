@@ -720,7 +720,8 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
 
         associatedComp.CultGamerule = rule;
 
-        _role.MindAddRole(mindId, "MindRoleCosmicCult", mind, true);
+        if (!_role.MindHasRole<CosmicCultRoleComponent>(mindId)) // GraveShift: the antag specifier already gave it, it was held twice
+            _role.MindAddRole(mindId, "MindRoleCosmicCult", mind, true);
         _role.MindHasRole<CosmicCultRoleComponent>(mindId, out var cosmicRole);
 
         if (cosmicRole is not null)

@@ -95,12 +95,13 @@ public sealed partial class GameDirectorSystem
             return 0;
 
         var required = 0;
-        foreach (var definition in selection.Definitions)
+        foreach (var antag in selection.Antags)
         {
+            var definition = _prototypeManager.Index(antag.Proto);
             if (definition.PickPlayer || definition.SpawnerPrototype == null)
                 continue;
 
-            required += Math.Max(1, (int?) definition.MinRange?.Min ?? definition.Min);
+            required += Math.Max(1, antag.MinCount);
         }
 
         return required;

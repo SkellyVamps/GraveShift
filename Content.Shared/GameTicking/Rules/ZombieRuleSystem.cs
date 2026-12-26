@@ -70,7 +70,7 @@ public abstract partial class ZombieRuleSystem : GameRuleSystem<ZombieRuleCompon
         else
             args.AddLine(Loc.GetString("zombie-round-end-amount-all"));
 
-        var antags = _antag.GetAntagIdentifiers(rule.Owner);
+        var antags = _antag.GetAntagIdentifiers(rule.Owner).ToList();
         args.AddLine(Loc.GetString("zombie-round-end-initial-count", ("initialCount", antags.Count)));
         foreach (var (_, data, entName) in antags)
         {

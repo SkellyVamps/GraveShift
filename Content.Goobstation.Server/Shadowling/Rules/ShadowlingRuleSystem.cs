@@ -97,7 +97,8 @@ public sealed partial class ShadowlingRuleSystem : GameRuleSystem<ShadowlingRule
         if (!_mind.TryGetMind(target, out var mindId, out var mind))
             return false;
 
-        _role.MindAddRole(mindId, _mindRole, mind, true);
+        if (!_role.MindHasRole<ShadowlingRoleComponent>(mindId)) // GraveShift: the antag specifier already gave it, it was held twice
+            _role.MindAddRole(mindId, _mindRole, mind, true);
 
         _npc.RemoveFaction(target, _nanotrasenFactionId, false);
         _npc.AddFaction(target, _shadowlingFactionId);

@@ -1,25 +1,32 @@
 using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
+using Content.Shared.Roles;
 using Robust.Shared.Audio;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client.Antag;
 
 /// <inheritdoc/>
-/// <remarks>
-/// Antag selection is server authoritative (Goobstation keeps its own selection logic in ServerAntagSelectionSystem),
-/// the client only needs the shared API to exist for shared game rule systems.
-/// </remarks>
 public sealed partial class ClientAntagSelectionSystem : AntagSelectionSystem
 {
     public override void SendBriefing(ICommonSession? session, string briefing, Color? briefingColor, SoundSpecifier? briefingSound)
     {
+
     }
 
-    public override void TryMakeLateJoinAntag(ICommonSession session)
+    public override IEnumerable<ProtoId<AntagPrototype>> GetValidAntagPreferences(ICommonSession session, List<ProtoId<AntagPrototype>>? filter = null)
     {
+        yield break;
     }
 
-    public override void ForceMakeAntag<T>(ICommonSession? player, string defaultRule)
+    public override bool IsAntagBanned(ICommonSession session, AntagSpecifierPrototype definition)
     {
+        return false;
+    }
+
+    public override Entity<AntagSelectionComponent>? ForceGetGameRuleEnt<T>(string id)
+    {
+        return null;
     }
 }

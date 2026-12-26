@@ -649,7 +649,7 @@ public sealed class CrewSkillMishapTest : CrewSkillGameTest
         {
             var rule = SEntMan.Spawn(null);
             var selection = SEntMan.AddComponent<AntagSelectionComponent>(rule);
-            var chosen = new AfterAntagEntitySelectedEvent(_session, _user, (rule, selection), new AntagSelectionDefinition());
+            var chosen = new AfterAntagEntitySelectedEvent(_session, _user, (rule, selection), SProtoMan.Index(AntagSelectionSystem.RestrictedAntag));
             SEntMan.EventBus.RaiseEvent(EventSource.Local, ref chosen);
             Roles.MindAddRole(_mind, TraitorRole);
             SEntMan.DeleteEntity(rule);

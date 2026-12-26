@@ -86,7 +86,7 @@ public sealed class CharacterVoiceBodyTest : CharacterVoiceGameTest
             var rule = SEntMan.Spawn(null, new MapCoordinates(0f, 0f, Map));
             SEntMan.AddComponent<AntagLoadProfileRuleComponent>(rule);
             var antag = SEntMan.AddComponent<AntagSelectionComponent>(rule);
-            var ev = new AntagSelectEntityEvent(session, (rule, antag), new List<ProtoId<AntagPrototype>>());
+            var ev = new AntagSelectEntityEvent((rule, antag), SProtoMan.Index(AntagSelectionSystem.RestrictedAntag), new MapCoordinates(0f, 0f, Map), session);
             SEntMan.EventBus.RaiseLocalEvent(rule, ref ev, true);
             Assert.That(ev.Entity, Is.Not.Null);
             return ev.Entity!.Value;

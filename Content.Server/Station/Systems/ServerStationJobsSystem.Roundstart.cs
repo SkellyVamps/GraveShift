@@ -329,9 +329,7 @@ public sealed partial class ServerStationJobsSystem
     {
         var outputDict = new Dictionary<ProtoId<JobPrototype>, Dictionary<JobPriority, HashSet<NetUserId>>>();
 
-        // Goobstation - Goob's antag selection: pre-selected antags and their job blacklists
-        var antagBlacklists = _antag.GetPreSelectedAntagSessionsWithBlacklist();
-        var antagBlocked = _antag.GetPreSelectedAntagSessions();
+        var antags = _antag.GetAntagJobs();
 
         foreach (var (player, profile) in profiles)
         {
@@ -344,22 +342,20 @@ public sealed partial class ServerStationJobsSystem
             if (!_player.TryGetSessionById(player, out var session))
                 continue;
 
-            antagBlacklists.TryGetValue(session, out var blacklist); // Goobstation
+            var (whitelist, blacklist) = antags.GetValueOrDefault(session);
 
             foreach (var jobId in profileJobs)
             {
                 if (!profile.JobPriorities.TryGetValue(jobId, out var priority) || priority == JobPriority.Never)
                     continue;
 
-                if (!ProtoMan.Resolve(jobId, out var jobProto))
+                if (!ProtoMan.Resolve(jobId, out _))
                     continue;
 
-                // Goobstation - job blacklisted by the player's pre-selected antag role
+                if (whitelist != null && !whitelist.Contains(jobId))
+                    continue;
+
                 if (blacklist != null && blacklist.Contains(jobId))
-                    continue;
-
-                // Goobstation - pre-selected antags can't take jobs that can't be antags
-                if (!jobProto.CanBeAntag && antagBlocked.Contains(session))
                     continue;
 
                 if (!(roleBans == null || !roleBans.Contains(jobId))) //TODO: Replace with IsRoleBanned
@@ -450,9 +446,7 @@ public sealed partial class ServerStationJobsSystem
         }
 
         var candidates = new HashSet<NetUserId>();
-        // Goobstation - Goob's antag selection: pre-selected antags and their job blacklists
-        var antagBlacklists = _antag.GetPreSelectedAntagSessionsWithBlacklist();
-        var antagBlocked = _antag.GetPreSelectedAntagSessions();
+        var antags = _antag.GetAntagJobs();
 
         foreach (var (userId, _) in profiles)
         {
@@ -467,9 +461,9 @@ public sealed partial class ServerStationJobsSystem
                 continue;
 
             var roleBans = _banManager.GetJobBans(userId);
-            antagBlacklists.TryGetValue(session, out var blacklist); // Goobstation
-            if ((blacklist != null && blacklist.Contains(job)) ||
-                (!ProtoMan.Index(job).CanBeAntag && antagBlocked.Contains(session)) || // Goobstation
+            var (whitelist, blacklist) = antags.GetValueOrDefault(session);
+            if ((whitelist != null && !whitelist.Contains(job)) ||
+                (blacklist != null && blacklist.Contains(job)) ||
                 (roleBans != null && roleBans.Contains(job)))
             {
                 continue;

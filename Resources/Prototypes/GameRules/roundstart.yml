@@ -159,68 +159,27 @@
     mapPath: /Maps/_Goobstation/Nonstations/nukieplanet.yml # goob edit
   - type: AntagSelection
     selectionTime: PrePlayerSpawn
-    definitions:
-    - prefRoles: [ NukeopsCommander ]
-      fallbackRoles: [ Nukeops, NukeopsMedic ]
-      spawnerPrototype: SpawnPointNukeopsCommander
-      startingGear: SyndicateCommanderGearFull
-      unequipOldGear: true
-      chaosScore: 300
-      roleLoadout:
-      - RoleSurvivalNukie
-      components:
-      - type: NukeOperative
-      - type: RandomMetadata
-        nameSegments:
-        - NamesSyndicateElite
-        nameFormat: name-format-nukie-commander
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
-      mindRoles:
-      - MindRoleNukeopsCommander
-    - prefRoles: [ NukeopsMedic ]
-      fallbackRoles: [ Nukeops, NukeopsCommander ]
-      spawnerPrototype: SpawnPointNukeopsMedic
-      startingGear: SyndicateOperativeMedicFull
-      unequipOldGear: true
-      chaosScore: 300 # Goobstation
-      roleLoadout:
-      - RoleSurvivalNukie
-      components:
-      - type: NukeOperative
-      - type: RandomMetadata
-        nameSegments:
-        - NamesSyndicateNormal
-        nameFormat: name-format-nukie-agent
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
-      - type: SurgerySpeedModifier # shitmed
-        speedModifier: 2
-      mindRoles:
-      - MindRoleNukeopsMedic
-    - prefRoles: [ Nukeops ]
-      fallbackRoles: [ NukeopsCommander, NukeopsMedic ]
-      spawnerPrototype: SpawnPointNukeopsOperative
-      max: 10 # Goobstation / 古布空间站 - 没有限制的核特工
+    antags:
+    - !type:FixedAntagCount
+      proto: NukeopsCommander
+      playerRatio: 0 # GraveShift: takes no players from the count of the next antags, the steps below include them
+    - !type:FixedAntagCount
+      proto: NukeopsMedic
+      playerRatio: 0
+    - !type:SteppedAntagCount # GraveShift: a table, to keep Goobstation's numbers (at most 10, one per 16 players)
+      proto: NukeopsOperative
       playerRatio: 16 # Goobstation
-      chaosScore: 300 # Goobstation
-      startingGear: SyndicateOperativeGearFull
-      unequipOldGear: true
-      roleLoadout:
-      - RoleSurvivalNukie
-      components:
-      - type: NukeOperative
-      - type: RandomMetadata
-        nameSegments:
-        - NamesSyndicateNormal
-        nameFormat: name-format-nukie-operator
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
-      mindRoles:
-      - MindRoleNukeops
+      steps:
+        0: 1
+        36: 2
+        48: 3
+        64: 4
+        80: 5
+        96: 6
+        112: 7
+        128: 8
+        144: 9
+        160: 10
   - type: DynamicRuleCost
     cost: 200
 
@@ -261,14 +220,10 @@
     giveCodewords: false # It would actually give them a different set of codewords than the regular traitors, anyway
     giveBriefing: false
   - type: AntagSelection
-    selectionTime: PostPlayerSpawn # Goobstation
-    definitions:
-    - prefRoles: [ Traitor ]
-      blacklist: # Goobstation
-        components:
-        - CommandStaff
-      mindRoles:
-      - MindRoleTraitorReinforcement
+    selectionTime: RuleStarted
+    antags:
+    - !type:FixedAntagCount
+      proto: TraitorReinforcement
 
 - type: entity
   parent: BaseTraitorRule
@@ -280,20 +235,15 @@
       min: 240
       max: 420
   - type: AntagSelection
-    selectionTime: IntraPlayerSpawn
-    definitions:
-    - prefRoles: [ Traitor ]
-      max: 8
-      playerRatio: 10
-      chaosScore: 150 # Goobstation
-      blacklist:
-        components:
-        - CommandStaff # Goobstation
-        - AntagImmune
-        - Changeling # Goobstation
-      lateJoinAdditional: true # Goobstation
-      mindRoles:
-      - MindRoleTraitor
+    selectionTime: PrePlayerSpawn
+    pickCrewMidround: true # GraveShift
+    lateJoinAdditional: true # Goobstation
+    antags:
+    - !type:LinearAntagCount
+      proto: Traitor
+      range:
+        min: 1
+        max: 8
 
 #- type: entity
 #  id: TraitorReinforcement
@@ -314,25 +264,15 @@
   - type: RevolutionaryRule
     shuttleCallTime: 300 # GraveShift: official round end - shuttle called this many seconds out once command is dead or detained
   - type: AntagSelection
-    selectionTime: IntraPlayerSpawn # Goobstation
-    definitions:
-    - prefRoles: [ HeadRev ]
-      max: 3
+    selectionTime: PrePlayerSpawn
+    pickCrewMidround: true # GraveShift
+    antags:
+    - !type:LinearAntagCount
+      proto: HeadRev
       playerRatio: 15
-      blacklist:
-        components:
-        - CommandStaff # Goobstation
-      jobBlacklist: [ Mime ] # Goobstation
-      briefing:
-        text: head-rev-role-greeting
-        color: CornflowerBlue
-        sound: "/Audio/Ambience/Antag/headrev_start.ogg"
-      startingGear: HeadRevGear
-      components:
-      - type: Revolutionary
-      - type: HeadRevolutionary
-      mindRoles:
-      - MindRoleHeadRevolutionary
+      range:
+        min: 1
+        max: 3
   - type: DynamicRuleCost
     cost: 200
 
@@ -419,28 +359,15 @@
     - LoneRunRule
   - type: ZombieRule
   - type: AntagSelection
-    selectionTime: IntraPlayerSpawn
-    definitions:
-    - prefRoles: [ InitialInfected ]
-      max: 4 # Goobstation
+    selectionTime: PrePlayerSpawn
+    pickCrewMidround: true # GraveShift
+    antags:
+    - !type:LinearAntagCount
+      proto: InitialInfected
       playerRatio: 15 # Goobstation
-      jobBlacklist: [ Chaplain ] # Goobstation
-      blacklist:
-        components:
-        - CommandStaff # Goobstation
-        - ZombieImmune
-        - AntagImmune
-      briefing:
-        text: zombie-patientzero-role-greeting
-        color: Plum
-        sound: "/Audio/Ambience/Antag/zombie_start.ogg"
-      components:
-      - type: PendingZombie
-      - type: ZombifyOnDeath
-      - type: IncurableZombie
-      - type: InitialInfected
-      mindRoles:
-      - MindRoleInitialInfected
+      range:
+        min: 1
+        max: 4 # Goobstation
   - type: DynamicRuleCost
     cost: 200
 
@@ -466,12 +393,25 @@
   - type: GameRule
     minPlayers: 5
   - type: AntagSelection
-    selectionTime: IntraPlayerSpawn # Pre-selection before jobs; assignment doesn't really matter though, we only care about the pre-selection to block other antags.
+    selectionTime: PrePlayerSpawn # Pre-selection before jobs; assignment doesn't really matter though, we only care about the pre-selection to block other antags.
+    pickCrewMidround: true # GraveShift
     removeUponFailedSpawn: false
-    definitions:
-    - prefRoles: [ InitialInfected, Traitor, Thief, HeadRev ]
-      max: 2
+    antags:
+    - !type:LinearAntagCount
+      proto: DummyNonAntag
       playerRatio: 30
+      range:
+        min: 1
+        max: 2
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: DummyNonAntag
+  prefRoles: # Only Station bound roles.
+  - InitialInfected
+  - Traitor
+  - Thief
+  - HeadRev
 
 # event schedulers
 

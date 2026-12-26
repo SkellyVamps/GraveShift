@@ -42,8 +42,15 @@ public sealed partial class AntagLockerSpawnSystem : GameRuleSystem<AntagLockerS
 
     private void OnSelectLocation(Entity<AntagLockerSpawnComponent> ent, ref AntagSelectLocationEvent args)
     {
+        // GraveShift: the ghost role spawner needs a place too, ActiveTick then moves it into a locker.
         if (args.Session == null)
+        {
+            if (_betterSpawn.TryFindSafeRandomLocation(out var spawnerCoords))
+                args.Coordinates.Add(_transform.ToMapCoordinates(spawnerCoords));
+            else if (TryFindRandomTile(out _, out _, out _, out var anyCoords)) // as in AntagBetterRandomSpawnSystem
+                args.Coordinates.Add(_transform.ToMapCoordinates(anyCoords));
             return;
+        }
 
         if (ent.Comp.ChosenLocker is { } locker && Exists(locker))
             args.Coordinates.Add(_transform.GetMapCoordinates(locker));

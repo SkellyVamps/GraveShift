@@ -3,3 +3,24 @@
   name: roles-antag-xenomorph-name
   antagonist: true
   objective: roles-antag-xenomorph-objective
+
+- type: antagSpecifier
+  id: Xenomorph
+  spawnerPrototype: SpawnPointGhostXenomorph
+  pickPlayer: false
+  briefing:
+    text: xenomorph-role-greeting
+    color: "#8c3986"
+  mindRoles:
+  - MindRoleXenomorph
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: XenomorphRoundstart
+  prefRoles: [ XenomorphsInfestationRoundstart ]
+  spawnerPrototype: SpawnPointGhostXenomorph
+  mindRoles:
+  - MindRoleXenomorph
+  briefing:
+    text: xenomorph-role-greeting
+    color: "#8c3986"

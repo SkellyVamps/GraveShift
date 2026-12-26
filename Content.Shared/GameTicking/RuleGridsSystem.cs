@@ -46,9 +46,9 @@ public abstract partial class RuleGridsSystem : GameRuleSystem<RuleGridsComponen
             if (_whitelist.IsWhitelistFail(ent.Comp.SpawnerWhitelist, uid))
                 continue;
 
-            if (TryComp<GridSpawnPointWhitelistComponent>(uid, out var gridSpawnPointWhitelistComponent))
+            if (TryComp<AntagGridSpawnPointComponent>(uid, out var antagSpawnPoint))
             {
-                if (!_whitelist.CheckBoth(args.Entity, gridSpawnPointWhitelistComponent.Blacklist, gridSpawnPointWhitelistComponent.Whitelist))
+                if (!antagSpawnPoint.Whitelist.Contains(args.Antag))
                     continue;
             }
 

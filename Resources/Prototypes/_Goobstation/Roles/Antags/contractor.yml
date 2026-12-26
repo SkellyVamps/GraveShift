@@ -4,3 +4,43 @@
   antagonist: true
   setPreference: false
   objective: roles-antag-contractor-description # GraveShift - the old entry does not exist
+
+- type: antagSpecifier
+  id: Contractor
+  pickPlayer: false
+  spawnerPrototype: ContractorSpawner
+  startingGear: ContractorGear
+  roleLoadout:
+  - RoleSurvivalNukie
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesContractorPrefix
+    - NamesSyndicateElite
+    nameFormat: name-format-standard
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+  mindRoles:
+  - MindRoleContractor
+  briefing:
+    text: contractor-role-greeting
+    color: Red
+    sound: /Audio/Ambience/Antag/traitor_wawa.ogg
+
+- type: antagSpecifier
+  id: TokenContractor
+  pickPlayer: false
+  spawnerPrototype: ContractorTokenSpawner
+  unequipOldGear: true
+  startingGear: ContractorGear
+  roleLoadout:
+  - RoleSurvivalNukie
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesSyndicateNormal
+    nameFormat: name-format-nukie-agent
+  - type: NpcFactionMember
+    factions:
+    - Syndicate

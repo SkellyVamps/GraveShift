@@ -21,3 +21,15 @@
   antagonist: true
   setPreference: false
   objective: roles-antag-thrall-description
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Shadowling
+  prefRoles: [ Shadowling ]
+  chaosScore: 500
+  roundstartJobBlacklist: [ Chaplain ] # GOOBSTATION
+  blacklist:
+    components:
+    - CommandStaff
+  mindRoles:
+  - MindRoleShadowling

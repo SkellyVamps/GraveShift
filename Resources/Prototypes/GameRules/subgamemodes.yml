@@ -16,29 +16,16 @@
     maxDifficulty: 2.5
   - type: AntagSelection
     agentName: thief-round-end-agent-name
-    selectionTime: IntraPlayerSpawn
-    definitions:
-    - prefRoles: [ Thief ]
-      max: 3
-      playerRatio: 15
-      chaosScore: 100 # Goobstation
-      lateJoinAdditional: true
-      allowNonHumans: true
-      multiAntagSetting: NotExclusive
-      startingGear: ThiefGear
-      jobBlacklist: [ Chaplain ] # GOOBSTATION
-      blacklist: # GOOBSTATION
-        components:
-        - CommandStaff
-      components:
-      - type: Pacified
-      - type: Thieving
-        stripTimeReduction: 2
-        stealthy: true
-      mindRoles:
-      - MindRoleThief
-      briefing:
-        sound: "/Audio/Misc/thief_greeting.ogg"
+    selectionTime: PrePlayerSpawn
+    pickCrewMidround: true # GraveShift
+    lateJoinAdditional: true
+    antags:
+    - !type:LinearAntagCount
+      proto: Thief
+      playerRatio: 15 # Goobstation - official 20
+      range:
+        min: 1
+        max: 3
   - type: DynamicRuleCost
     cost: 75
   - type: GameRule
@@ -79,41 +66,7 @@
 #      mindRoles:
 #      - MindRoleWizard
 
-# goob, moved to _Goobstation files for secret+
-# - type: entity
-#   parent: BaseGameRule
-#   id: Xenoborgs
-#   components:
-#   - type: XenoborgsRule
-#   - type: RuleGrids
-#   - type: GameRule
-#     minPlayers: 30
-#   - type: LoadMapRule
-#     gridPath: /Maps/Shuttles/mothership.yml
-#   - type: AntagMultipleRoleSpawner
-#     antagRoleToPrototypes:
-#       MothershipCore: [ MothershipCore ]
-#       Xenoborg: [ XenoborgEngi, XenoborgHeavy, XenoborgScout, XenoborgStealth ]
-#     pickAndTake: true
-#   - type: AntagSelection
-#    selectionTime: PrePlayerSpawn
-#     definitions:
-#     - prefRoles: [ MothershipCore ]
-#       fallbackRoles: [ Xenoborg ]
-#      spawnerPrototype: SpawnPointGhostRoleMothershipCore
-#       mindRoles:
-#       - MindRoleMothershipCore
-#       chaosScore: 250 # Goobstation
-#     - prefRoles: [ Xenoborg ]
-#       fallbackRoles: [ MothershipCore ]
-#       spawnerPrototype: SpawnPointGhostRoleXenoborg
-#       mindRoles:
-#       - MindRoleXenoborg
-#       min: 4
-#       max: 4
-#       chaosScore: 250 # Goobstation
-#   - type: DynamicRuleCost
-#     cost: 200
+# goob, Xenoborgs is in _Goobstation/GameRules/roundstart.yml for secret+
 
 # GraveShift - added from upstream (MERGE_HEAD)
 - type: entity
@@ -130,18 +83,11 @@
     pickAndTake: true
   - type: AntagSelection
     selectionTime: PrePlayerSpawn
-    definitions:
-    - prefRoles: [ MothershipCore ]
-      fallbackRoles: [ Xenoborg ]
-      spawnerPrototype: SpawnPointGhostRoleMothershipCore
-      mindRoles:
-      - MindRoleMothershipCore
-    - prefRoles: [ Xenoborg ]
-      fallbackRoles: [ MothershipCore ]
-      spawnerPrototype: SpawnPointGhostRoleXenoborg
-      mindRoles:
-      - MindRoleXenoborg
-      min: 4
-      max: 4
+    antags:
+    - !type:FixedAntagCount
+      proto: MothershipCore
+    - !type:FixedAntagCount
+      proto: Xenoborg
+      count: 4
   - type: DynamicRuleCost
     cost: 200

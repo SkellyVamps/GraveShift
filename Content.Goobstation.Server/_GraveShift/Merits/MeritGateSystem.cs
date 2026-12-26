@@ -402,11 +402,8 @@ public sealed partial class MeritGateSystem : EntitySystem
         if (!jobs.Contains(job))
             return false;
 
-        if (_antag.GetPreSelectedAntagSessionsWithBlacklist().TryGetValue(session, out var blacklist)
-            && blacklist.Contains(job))
-            return false;
-
-        return ProtoMan.Index(job).CanBeAntag || !_antag.GetPreSelectedAntagSessions().Contains(session);
+        var (whitelist, blacklist) = _antag.GetAntagJobs().GetValueOrDefault(session);
+        return (whitelist == null || whitelist.Contains(job)) && (blacklist == null || !blacklist.Contains(job));
     }
 
     private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)

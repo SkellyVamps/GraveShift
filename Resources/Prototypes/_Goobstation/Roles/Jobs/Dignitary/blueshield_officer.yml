@@ -22,7 +22,6 @@
   icon: "JobIconBlueshield"
   joinNotifyCrew: true
   supervisors: job-supervisors-ntr-centcom
-  canBeAntag: false
   access:
   - Security
   - Brig

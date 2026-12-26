@@ -14,6 +14,20 @@
     species:
     - Plasmaman
 
+- type: antagSpecifier
+  id: Pirate
+  pickPlayer: false
+  spawnerPrototype: SpawnPointPirateCaptain
+  startingGear: PirateGear
+  components:
+  - type: RandomMetadata
+    nameSegments: # GraveShift - official split the commando names into first/last
+    - NamesDeathCommandoFirst
+    - NamesDeathCommandoLast
+    nameFormat: name-format-standard
+  mindRoles:
+  - MindRolePirate
+
 - type: entity
   parent: BaseMindRoleAntag
   id: MindRolePirate

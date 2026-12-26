@@ -108,7 +108,7 @@ public sealed partial class GameDirectorSystem
         foreach (var purchase in scheduler.Purchases)
         {
             var count = TryComp<AntagSelectionComponent>(purchase.Rule, out var selection)
-                ? selection.AssignedMinds.Count
+                ? _antag.GetAssignedAntagCount(selection)
                 : purchase.Count;
 
             if (count > 0)
@@ -125,9 +125,9 @@ public sealed partial class GameDirectorSystem
     {
         if (_prototypeManager.TryIndex<EntityPrototype>(rule, out var proto)
             && proto.TryComp<AntagSelectionComponent>(out var selection, _factory)
-            && selection.Definitions.Count > 0)
+            && selection.Antags.Length > 0)
         {
-            var def = selection.Definitions[0];
+            var def = _prototypeManager.Index(selection.Antags[0].Proto);
             if (def.PrefRoles.Count > 0 && _prototypeManager.TryIndex(def.PrefRoles[0], out var antag) && antag.Name != "")
                 return Loc.GetString(antag.Name);
 
@@ -157,11 +157,11 @@ public sealed partial class GameDirectorSystem
         while (rules.MoveNext(out _, out var selection, out var meta))
         {
             if (meta.EntityPrototype is not { } proto
-                || selection.AssignedMinds.Count == 0
+                || _antag.GetAssignedAntagCount(selection) == 0
                 || RuleThreat(table, proto.ID) <= 0)
                 continue;
 
-            counts[proto.ID] = counts.GetValueOrDefault(proto.ID) + selection.AssignedMinds.Count;
+            counts[proto.ID] = counts.GetValueOrDefault(proto.ID) + _antag.GetAssignedAntagCount(selection);
         }
 
         return counts.Count == 0

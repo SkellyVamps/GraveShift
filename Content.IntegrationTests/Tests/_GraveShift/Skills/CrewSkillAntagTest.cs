@@ -81,10 +81,8 @@ public sealed class CrewSkillAntagTest : CrewSkillGameTest
         // The rule takes every late joiner: one antagonist for each player instead of for every ten.
         await Server.WaitPost(() =>
         {
-            var rule = _antag.ForceGetGameRuleEnt<TraitorRuleComponent>(Traitor);
-            var definition = rule.Comp.Definitions[0];
-            definition.PlayerRatio = 1;
-            rule.Comp.Definitions[0] = definition;
+            var rule = _antag.ForceGetGameRuleEnt<TraitorRuleComponent>(Traitor)!.Value;
+            rule.Comp.Antags[0].PlayerRatio = 1;
             // The rule waits for some minutes. Starting it a second time ends the wait.
             Ticker.StartGameRule(rule.Owner);
         });
@@ -111,7 +109,7 @@ public sealed class CrewSkillAntagTest : CrewSkillGameTest
         {
             var rule = SEntMan.Spawn(null);
             var selection = SEntMan.AddComponent<AntagSelectionComponent>(rule);
-            var chosen = new AfterAntagEntitySelectedEvent(session, Body(mind), (rule, selection), new AntagSelectionDefinition());
+            var chosen = new AfterAntagEntitySelectedEvent(session, Body(mind), (rule, selection), SProtoMan.Index(AntagSelectionSystem.RestrictedAntag));
             SEntMan.EventBus.RaiseEvent(EventSource.Local, ref chosen);
 
             Assert.That(Skills.GetEffectiveLevel(mind, Helm), Is.EqualTo(CrewSkillLevel.Unfamiliar), "Trained without an antagonist role.");
@@ -159,7 +157,7 @@ public sealed class CrewSkillAntagTest : CrewSkillGameTest
             var rule = SEntMan.Spawn(null);
             var selection = SEntMan.AddComponent<AntagSelectionComponent>(rule);
             Roles.MindAddRole(mind, "MindRoleNukeops");
-            var chosen = new AfterAntagEntitySelectedEvent(null, Body(mind), (rule, selection), new AntagSelectionDefinition());
+            var chosen = new AfterAntagEntitySelectedEvent(null, Body(mind), (rule, selection), SProtoMan.Index(AntagSelectionSystem.RestrictedAntag));
             SEntMan.EventBus.RaiseEvent(EventSource.Local, ref chosen);
 
             Assert.That(Skills.GetEffectiveLevel(mind, Helm), Is.EqualTo(CrewSkillLevel.Skilled));

@@ -54,7 +54,7 @@ public sealed partial class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoa
         if (ent.Comp.SpeciesHardOverride is not null) // Shitmed - Starlight Abductors
             species = _proto.Index(ent.Comp.SpeciesHardOverride.Value); // Shitmed - Starlight Abductors
 
-        args.Entity = Spawn(species.Prototype);
+        args.Entity = Spawn(species.Prototype, args.Coords);
         _humanoid.LoadProfile(args.Entity.Value, profile?.WithSpecies(species.ID));
         // GraveShift - without a player there is nobody whose character it is
         if (args.Session != null && profile != null)

@@ -14,6 +14,20 @@
   - !type:OverallPlaytimeRequirement
     time: 1h
 
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Traitor
+  prefRoles:
+  - Traitor
+  chaosScore: 150 # Goobstation
+  blacklist:
+    components:
+    - CommandStaff # Goobstation
+    - AntagImmune
+    - Changeling # Goobstation
+  mindRoles:
+  - MindRoleTraitor
+
 - type: antag
   id: TraitorSleeper
   name: roles-antag-syndicate-agent-sleeper-name
@@ -27,6 +41,32 @@
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 1h
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: TraitorSleeper
+  prefRoles:
+  - TraitorSleeper
+  fallbackRoles: # Goobstation
+  - Traitor
+  chaosScore: 200 # Goobstation - same as roundstart traitor gamerule
+  blacklist:
+    components:
+    - AntagImmune
+    - CommandStaff
+  mindRoles:
+  - MindRoleTraitorSleeper
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: TraitorReinforcement
+  prefRoles:
+  - Traitor
+  blacklist: # Goobstation
+    components:
+    - CommandStaff
+  mindRoles:
+  - MindRoleTraitorReinforcement
 
 # Syndicate Operative Outfit - Monkey
 - type: startingGear

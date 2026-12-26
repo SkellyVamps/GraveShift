@@ -2,6 +2,7 @@
 
 using System.Linq;
 using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
 using Content.Shared.Cloning;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.GameTicking.Rules.Components;
@@ -16,7 +17,6 @@ namespace Content.Shared.GameTicking.Rules;
 
 public sealed partial class ParadoxCloneRuleSystem : GameRuleSystem<ParadoxCloneRuleComponent>
 {
-    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedCloningSystem _cloning = default!;
@@ -29,12 +29,20 @@ public sealed partial class ParadoxCloneRuleSystem : GameRuleSystem<ParadoxClone
 
         // check if we got enough potential cloning targets, otherwise cancel the gamerule so that the ghost role does not show up
         var allHumans = _mind.GetAliveHumans();
-        allHumans.RemoveWhere(human => _whitelist.IsWhitelistPass(rule.Comp1.TargetBlacklist, human)); // Goobstation
+        RemoveBlacklisted(allHumans, rule.Comp1); // Goobstation
 
         if (allHumans.Count == 0)
         {
             Log.Info("Could not find any alive players to create a paradox clone from! Ending gamerule.");
             ForceEndSelf((rule, rule.Comp2));
+
+            // GraveShift: the ghost role can be there already
+            var spawners = EntityQueryEnumerator<GhostRoleAntagSpawnerComponent>();
+            while (spawners.MoveNext(out var uid, out var spawner))
+            {
+                if (spawner.Rule == rule.Owner)
+                    QueueDel(uid);
+            }
         }
     }
 
@@ -42,9 +50,6 @@ public sealed partial class ParadoxCloneRuleSystem : GameRuleSystem<ParadoxClone
     [SubscribeLocalEvent]
     private void OnAntagSelectEntity(Entity<ParadoxCloneRuleComponent> ent, ref AntagSelectEntityEvent args)
     {
-        if (args.Session?.AttachedEntity is not { } spawner)
-            return;
-
         if (ent.Comp.OriginalBody != null) // target was overridden, for example by admin antag control
         {
             if (Deleted(ent.Comp.OriginalBody.Value) || !_mind.TryGetMind(ent.Comp.OriginalBody.Value, out var originalMindId, out var _))
@@ -58,7 +63,7 @@ public sealed partial class ParadoxCloneRuleSystem : GameRuleSystem<ParadoxClone
         {
             // get possible targets
             var allAliveHumanoids = _mind.GetAliveHumans();
-            allAliveHumanoids.RemoveWhere(human => _whitelist.IsWhitelistPass(ent.Comp.TargetBlacklist, human)); // Goobstation
+            RemoveBlacklisted(allAliveHumanoids, ent.Comp); // Goobstation
 
             // we already checked when starting the gamerule, but someone might have died since then.
             if (allAliveHumanoids.Count == 0)
@@ -74,7 +79,7 @@ public sealed partial class ParadoxCloneRuleSystem : GameRuleSystem<ParadoxClone
 
         }
 
-        if (ent.Comp.OriginalBody == null || !_cloning.TryCloning(ent.Comp.OriginalBody.Value, _transform.GetMapCoordinates(spawner), ent.Comp.Settings, out var clone))
+        if (ent.Comp.OriginalBody == null || !_cloning.TryCloning(ent.Comp.OriginalBody.Value, args.Coords, ent.Comp.Settings, out var clone))
         {
             Log.Error($"Unable to make a paradox clone of entity {ToPrettyString(ent.Comp.OriginalBody)}");
             return;
@@ -103,5 +108,13 @@ public sealed partial class ParadoxCloneRuleSystem : GameRuleSystem<ParadoxClone
             return;
 
         _mind.CopyObjectives(ent.Comp.OriginalMind.Value, (cloneMindId, cloneMindComp), ent.Comp.ObjectiveWhitelist, ent.Comp.ObjectiveBlacklist);
+    }
+
+    /// <summary>
+    /// GraveShift: the blacklist is about bodies. Goob checked the minds, so it never kept anybody out.
+    /// </summary>
+    private void RemoveBlacklisted(HashSet<Entity<MindComponent>> minds, ParadoxCloneRuleComponent comp)
+    {
+        minds.RemoveWhere(mind => mind.Comp.OwnedEntity is { } body && _whitelist.IsWhitelistPass(comp.TargetBlacklist, body));
     }
 }

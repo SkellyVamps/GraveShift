@@ -15,6 +15,27 @@
       time: 10h # Goobstation
   guides: [ Revolutionaries ]
 
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: HeadRev
+  prefRoles:
+  - HeadRev
+  roundstartJobBlacklist: # Goobstation
+  - Mime
+  blacklist: # Goobstation
+    components:
+    - CommandStaff
+  briefing:
+    text: head-rev-role-greeting
+    color: CornflowerBlue
+    sound: "/Audio/Ambience/Antag/headrev_start.ogg"
+  startingGear: HeadRevGear
+  components:
+  - type: Revolutionary
+  - type: HeadRevolutionary
+  mindRoles:
+  - MindRoleHeadRevolutionary
+
 - type: antag
   id: Rev
   name: roles-antag-rev-name

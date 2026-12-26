@@ -312,13 +312,10 @@
     - DragonSurviveObjective
   - type: AntagSelection
     agentName: dragon-round-end-agent-name
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDragon
-      min: 1
-      max: 1
-      pickPlayer: false
-      mindRoles:
-      - MindRoleDragon
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: Dragon
   - type: DynamicRuleCost
     cost: 75
 
@@ -367,33 +364,10 @@
     - NinjaKillLimitObjective
   - type: AntagSelection
     agentName: ninja-round-end-agent-name
-    definitions:
-    - spawnerPrototype: SpawnPointGhostSpaceNinja
-      min: 1
-      max: 1
-      pickPlayer: false
-      startingGear: SpaceNinjaGear
-      roleLoadout:
-      - RoleSurvivalSpaceNinja
-      briefing:
-        text: ninja-role-greeting
-        color: Green
-        sound: /Audio/Misc/ninja_greeting.ogg
-      components:
-      - type: SpaceNinja
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
-      - type: AutoImplant
-        implants:
-        - MicroBombImplant # Goobstation
-      - type: RandomMetadata
-        nameSegments:
-        - NamesNinjaTitle
-        - NamesNinja
-        nameFormat: name-format-ninja
-      mindRoles:
-      - MindRoleNinja
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: SpaceNinja
   - type: DynamicRuleCost
     cost: 75
 
@@ -429,21 +403,10 @@
   - type: AntagRandomSpawn # TODO: improve spawning so they only start in maints
   - type: AntagSelection
     agentName: paradox-clone-round-end-agent-name
-    definitions:
-    - spawnerPrototype: SpawnPointGhostParadoxClone
-      min: 1
-      max: 1
-      pickPlayer: false
-      startingGear: ParadoxCloneGear
-      roleLoadout:
-      - RoleSurvivalVoxTank # give vox something to breath in case they don't get a copy
-      - RoleSurvivalPlasmaTank # Goobstation
-      briefing:
-        text: paradox-clone-role-greeting
-        color: lightblue
-        sound: /Audio/Misc/paradox_clone_greeting.ogg
-      mindRoles:
-      - MindRoleParadoxClone
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: ParadoxClone
   - type: DynamicRuleCost
     cost: 75
 
@@ -797,28 +760,13 @@
     chaosScore: 1400
   - type: ZombieRule
   - type: AntagSelection
-    definitions:
-    - prefRoles: [ InitialInfected ]
-      max: 3
-      playerRatio: 10
-      blacklist:
-        components:
-        - BibleUser
-        - ZombieImmune
-        - AntagImmune
-      briefing:
-        text: zombie-patientzero-role-greeting
-        color: Plum
-        sound: "/Audio/Ambience/Antag/zombie_start.ogg"
-      components:
-      - type: PendingZombie #less time to prepare than normal
-        minInitialInfectedGrace: 300
-        maxInitialInfectedGrace: 450
-      - type: ZombifyOnDeath
-      - type: IncurableZombie
-      - type: InitialInfected
-      mindRoles:
-      - MindRoleInitialInfected
+    selectionTime: RuleStarted
+    antags:
+    - !type:LinearAntagCount
+      proto: InitialInfectedOutbreak
+      range:
+        min: 1
+        max: 3
   - type: DynamicRuleCost
     cost: 200
 
@@ -846,27 +794,10 @@
     localePrefix: "loneop-" #Goobstation
     roundEndBehavior: Nothing
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointLoneNukeOperative
-      min: 1
-      max: 1
-      pickPlayer: false
-      startingGear: SyndicateLoneOperativeGearFull
-      unequipOldGear: true # Goobstation?
-      roleLoadout:
-      - RoleSurvivalNukie
-      components:
-      - type: NukeOperative
-      - type: RandomMetadata
-        nameSegments:
-        - NamesSyndicatePrefix
-        - NamesSyndicateNormal
-        nameFormat: name-format-nukie-generic
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
-      mindRoles:
-      - MindRoleLoneops
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: LoneOp
   - type: DynamicRuleCost
     cost: 75
   - type: AntagLoadProfileRule # Goobstation
@@ -894,19 +825,13 @@
   - type: GameRule
   - type: AlertLevelInterceptionRule
   - type: AntagSelection
-    definitions:
-    - prefRoles: [ TraitorSleeper ]
-      fallbackRoles: [ Traitor ]
-      min: 1
-      max: 2
-      playerRatio: 10
-      chaosScore: 200 # Goobstation - same as roundstart traitor gamerule
-      blacklist:
-        components:
-        - AntagImmune
-        - CommandStaff
-      mindRoles:
-      - MindRoleTraitorSleeper
+    selectionTime: RuleStarted
+    antags:
+    - !type:LinearAntagCount
+      proto: TraitorSleeper
+      range:
+        min: 1
+        max: 2
   - type: DynamicRuleCost
     cost: 50
 
@@ -1034,11 +959,10 @@
   - type: AntagSpawner
     prototype: PlayerEngineeringBorgDerelictGhostRole
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDerelictEngineeringCyborg
-      min: 1
-      max: 1
-      pickPlayer: false
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: DerelictEngineeringCyborg
 
 - type: entity
   parent: BaseGameRule
@@ -1063,11 +987,10 @@
   - type: AntagSpawner
     prototype: PlayerBorgDerelictGhostRole
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDerelictCyborg
-      min: 1
-      max: 1
-      pickPlayer: false
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: DerelictGenericCyborg
   - type: DynamicRuleCost
     cost: 45
 
@@ -1088,11 +1011,10 @@
   - type: AntagSpawner
     prototype: PlayerJanitorBorgDerelictGhostRole
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDerelictJanitorCyborg
-      min: 1
-      max: 1
-      pickPlayer: false
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: DerelictJanitorCyborg
   - type: DynamicRuleCost
     cost: 45
 
@@ -1113,11 +1035,10 @@
   - type: AntagSpawner
     prototype: PlayerMedicalBorgDerelictGhostRole
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDerelictMedicalCyborg
-      min: 1
-      max: 1
-      pickPlayer: false
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: DerelictMedicalCyborg
   - type: DynamicRuleCost
     cost: 45
 
@@ -1138,11 +1059,10 @@
   - type: AntagSpawner
     prototype: PlayerMiningBorgDerelictGhostRole
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDerelictMiningCyborg
-      min: 1
-      max: 1
-      pickPlayer: false
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: DerelictMiningCyborg
   - type: DynamicRuleCost
     cost: 45
 
@@ -1165,10 +1085,9 @@
   - type: AntagSpawner
     prototype: PlayerBorgSyndicateDerelictGhostRole
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDerelictSyndicateAssaultCyborg
-      min: 1
-      max: 1
-      pickPlayer: false
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: DerelictSyndicateAssaultCyborg
   - type: DynamicRuleCost
     cost: 45

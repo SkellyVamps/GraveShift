@@ -63,7 +63,8 @@ public sealed partial class ChangelingRuleSystem : GameRuleSystem<ChangelingRule
         if (!_mind.TryGetMind(target, out var mindId, out var mind))
             return false;
 
-        _role.MindAddRole(mindId, mindRole.Id, mind, true);
+        if (!_role.MindHasRole<ChangelingRoleComponent>(mindId)) // GraveShift: the antag specifier already gave it, it was held twice
+            _role.MindAddRole(mindId, mindRole.Id, mind, true);
 
         // briefing
         // Everypony has a metadata component, why are you trycomp'ing it?

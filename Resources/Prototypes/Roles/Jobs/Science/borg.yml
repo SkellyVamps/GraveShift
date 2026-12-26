@@ -7,7 +7,6 @@
   description: job-description-station-ai
   playTimeTracker: JobStationAi
   # GraveShift - no playtime requirement, jobs need standing points or are open (_GraveShift/Merits/rules.yml)
-  canBeAntag: false
   goobcoins: 40 #Goob content
   icon: JobIconStationAi
   supervisors: job-supervisors-rd
@@ -21,7 +20,6 @@
   description: job-description-borg
   playTimeTracker: JobBorg
   # GraveShift - no playtime requirement, jobs need standing points or are open (_GraveShift/Merits/rules.yml)
-  canBeAntag: false
   goobcoins: 20 #Goob content
   icon: JobIconBorg
   supervisors: job-supervisors-rd

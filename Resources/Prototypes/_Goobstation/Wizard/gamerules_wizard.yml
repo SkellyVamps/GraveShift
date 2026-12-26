@@ -15,38 +15,12 @@
     objectives:
     - WizardSurviveObjective
   - type: AntagSelection
-    useCharacterNames: true
-    selectionTime: PrePlayerSpawn
     agentName: wizard-roundend-name
-    definitions:
-    - spawnerPrototype: SpawnPointWizard
-      prefRoles: [ Wizard ]
+    selectionTime: PrePlayerSpawn
+    antags:
+    - !type:FixedAntagCount
+      proto: Wizard
       playerRatio: 20
-      min: 1
-      max: 1
-      mindRoles:
-      - MindRoleWizard
-      startingGear: WizardGear
-      unequipOldGear: true
-      roleLoadout:
-      - RoleSurvivalEVA
-      components:
-      - type: Wizard
-      - type: CanEnchant
-      - type: LanguageKnowledge
-        speaks: []
-        understands: []
-      - type: UniversalLanguageSpeaker
-      - type: TowerOfBabel
-      - type: LanguageSpeaker
-      - type: RandomMetadata
-        nameSegments:
-        - WizardFirst
-        - WizardLast
-        nameFormat: name-format-standard
-      - type: NpcFactionMember
-        factions:
-        - Wizard
   - type: AntagLoadProfileRule
     speciesOverride: Human
     speciesOverrideBlacklist:
@@ -79,37 +53,11 @@
       Medical: 200
       Death: 200
   - type: AntagSelection
-    useCharacterNames: true
-    selectionTime: PostPlayerSpawn
-    definitions:
-    - spawnerPrototype: SpawnPointWizard
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: WizardMidround
       playerRatio: 20
-      min: 1
-      max: 1
-      pickPlayer: false
-      mindRoles:
-      - MindRoleWizard
-      startingGear: WizardGear
-      unequipOldGear: true
-      roleLoadout:
-      - RoleSurvivalEVA
-      components:
-      - type: Wizard
-      - type: RandomMetadata
-      - type: CanEnchant
-      - type: LanguageKnowledge
-        speaks: []
-        understands: []
-      - type: UniversalLanguageSpeaker
-      - type: TowerOfBabel
-      - type: LanguageSpeaker
-        nameSegments:
-        - WizardFirst
-        - WizardLast
-        nameFormat: name-format-standard
-      - type: NpcFactionMember
-        factions:
-        - Wizard
   - type: Tag
     tags:
       - MidroundAntag
@@ -120,29 +68,12 @@
   components:
   - type: GameRule
   - type: AntagSelection
-    useCharacterNames: true
-    selectionTime: PostPlayerSpawn
     agentName: apprentice-roundend-name
-    definitions:
-    - prefRoles: [ Apprentice ]
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: WizardApprentice
       playerRatio: 1
-      min: 1
-      max: 1
-      pickPlayer: false
-      mindRoles:
-      - MindRoleApprentice
-      components:
-      - type: Apprentice
-      - type: CanEnchant
-      - type: LanguageKnowledge
-        speaks: []
-        understands: []
-      - type: UniversalLanguageSpeaker
-      - type: TowerOfBabel
-      - type: LanguageSpeaker
-      - type: NpcFactionMember
-        factions:
-        - Wizard
 
 - type: entity
   parent: BaseGameRule
@@ -157,17 +88,13 @@
   components:
   - type: StationEvent
   - type: AntagSelection
-    definitions:
-    - prefRoles: [ TraitorSleeper ]
-      fallbackRoles: [ Traitor ]
-      min: 4
-      max: 6
-      playerRatio: 10
-      blacklist:
-        components:
-        - AntagImmune
-      mindRoles:
-      - MindRoleTraitorSleeper
+    selectionTime: RuleStarted
+    antags:
+    - !type:LinearAntagCount
+      proto: TraitorSleeperWizard
+      range:
+        min: 4
+        max: 6
 
 - type: entity
   parent: BaseGameRule

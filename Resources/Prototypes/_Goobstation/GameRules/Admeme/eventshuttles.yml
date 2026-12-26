@@ -141,28 +141,8 @@
     objectives:
     - ContractorRansomObjective
   - type: AntagSelection
-    selectionTime: PostPlayerSpawn
     agentName: ghost-role-information-contractor-name
-    definitions:
-    - spawnerPrototype: ContractorSpawner
-      min: 1
-      max: 1
-      pickPlayer: false
-      startingGear: ContractorGear
-      roleLoadout:
-      - RoleSurvivalNukie
-      mindRoles:
-      - MindRoleContractor
-      briefing:
-        text: contractor-role-greeting
-        color: Red
-        sound: /Audio/Ambience/Antag/traitor_wawa.ogg
-      components:
-      - type: RandomMetadata
-        nameSegments:
-        - NamesContractorPrefix
-        - NamesSyndicateElite
-        nameFormat: name-format-standard
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: Contractor

@@ -72,9 +72,10 @@ public sealed class SecretPlusTest
                         bool any = false;
                         if (evProto.TryComp<AntagSelectionComponent>(out var selection, compFac))
                         {
-                            any = selection.Definitions.Any(def => def.ChaosScore != null);
+                            var definitions = selection.Antags.Select(antag => protoMan.Index(antag.Proto)).ToList();
+                            any = definitions.Any(def => def.ChaosScore != null);
                             if (any)
-                                Assert.That(selection.Definitions.All(def => def.ChaosScore != null), Is.True, $"Gamerule {id} is fireable by {proto.ID}, but only some of its antag selection definitions have a choas score!");
+                                Assert.That(definitions.All(def => def.ChaosScore != null), Is.True, $"Gamerule {id} is fireable by {proto.ID}, but only some of its antag selection definitions have a choas score!");
                         }
 
                         // allow null chaos score if we have non-null chaos score on antag selections

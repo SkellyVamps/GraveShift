@@ -75,7 +75,8 @@ public sealed partial class ActivePirateRuleSystem : GameRuleSystem<ActivePirate
         if (!_mind.TryGetMind(target, out var mindId, out var mind))
             return false;
 
-        _role.MindAddRole(mindId, MindRole.Id, mind, true);
+        if (!_role.MindHasRole<PirateRoleComponent>(mindId)) // GraveShift: the antag specifier already gave it, it was held twice
+            _role.MindAddRole(mindId, MindRole.Id, mind, true);
 
         var briefing = Loc.GetString("antag-pirate-briefing");
         _antag.SendBriefing(target, briefing, Color.OrangeRed, BriefingSound);
