@@ -4,7 +4,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using Content.Goobstation.Common.CCVar;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.Atmos.EntitySystems;
@@ -334,10 +333,9 @@ public sealed class MechPilotTest : GameTest
     }
 
     [Test]
-    [Description("With the server setting on, a mech gun fires only from a mech. It fills up from the mech's battery when it is nearly empty.")]
+    [Description("A mech gun fires only from a mech. It fills up from the mech's battery when it is nearly empty.")]
     public async Task Guns()
     {
-        await OverrideCVar(Side.Server, GoobCVars.MechGunOutsideMech, false);
         var map = await Pair.CreateTestMap();
         EntityUid mech = default, user = default, gun = default;
         await Server.WaitAssertion(() =>

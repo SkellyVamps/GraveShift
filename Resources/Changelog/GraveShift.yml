@@ -185,3 +185,9 @@ Entries:
     message: "A mech gun removed through the control window no longer charges from its old mech."
   id: 17
   time: '2026-12-26T18:27:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Mech guns only fire from a mech, no longer by hand. Server owners can change it with mech.gun_outside_mech."
+  id: 18
+  time: '2026-12-26T18:35:00.0000000+00:00'

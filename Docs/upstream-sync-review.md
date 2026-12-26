@@ -2636,7 +2636,7 @@ Owner's answers:
 - Judgement call: only mechs stop their pilot from using tools on them, as before. Official stops the rider of every vehicle, so somebody in a damaged wheelchair could not have repaired it.
 - Judgement call: the hydraulic clamp stays on the server instead of official's predicted version, which would play its sound twice for the pilot.
 - Bug fix: equipment taken out through the control window no longer counts as mounted. A gun removed that way kept charging from its old mech. Goob and official have the same fault.
-- Open question for the owner: mech guns can be fired by hand, because `mech.gun_outside_mech` is on by default, as in Goob. Keep it?
+- Owner's decision: mech guns fire only from a mech. `mech.gun_outside_mech` is now off by default (Goob: on).
 - Bug fix: entering a mech ends a sprint. Goob meant it to, but the message went to the mech instead of the person.
 - Seen in a running game: a clamp was installed in a Ripley, and its pilot got in, walked, picked the clamp from the menu, opened the control window and got out, which closed the window.
 - Seen there too: messages at the mech showed "x2". The client matches its own message with the server's by game tick, and the test computer was too slow to keep the ticks in step. Probably not a fault of the mechs, but worth a look on a normal computer.

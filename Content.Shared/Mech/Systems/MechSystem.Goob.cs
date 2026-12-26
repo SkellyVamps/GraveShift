@@ -65,7 +65,8 @@ public abstract partial class MechSystem
     [SubscribeLocalEvent]
     private void OnShotAttempted(Entity<MechEquipmentComponent> ent, ref ShotAttemptedEvent args)
     {
-        if (!HasComp<MechComponent>(ent.Comp.EquipmentOwner))
+        // The place and not the owner, which clients do not know.
+        if (!HasComp<MechComponent>(Transform(ent).ParentUid))
         {
             if (!_canUseMechGunOutside)
                 args.Cancel();

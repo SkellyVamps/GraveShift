@@ -19,6 +19,8 @@ using Content.Shared.Power.EntitySystems;
 using Content.Shared.PowerCell;
 using Content.Shared.Vehicle.Components;
 using Content.Shared.Vehicle.Systems;
+using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Maths;
 
@@ -38,6 +40,39 @@ public sealed class MechDrivingTest : MovementTest
     private SharedBatterySystem Battery => SEntMan.System<SharedBatterySystem>();
     private PowerCellSystem Cells => SEntMan.System<PowerCellSystem>();
     private VehicleSystem Vehicles => SEntMan.System<VehicleSystem>();
+
+    [Test]
+    [Description("The client of a pilot knows that a mounted mech gun may fire, and that a loose one may not.")]
+    public async Task ClientsKnowWhereMechGunsFire()
+    {
+        EntityUid gun = default;
+        EntityUid mech = default;
+        await Server.WaitPost(() =>
+        {
+            gun = SSpawnAtPosition("WeaponMechCombatPulseRifle", SEntMan.GetCoordinates(PlayerCoords));
+            mech = SSpawnAtPosition("MechGygaxBattery", SEntMan.GetCoordinates(PlayerCoords));
+        });
+        await RunTicks(5);
+        await AssertMayFire(false);
+        await Server.WaitAssertion(() => Assert.That(SEntMan.System<MechSystem>().TryInsertEquipment(mech, gun), Is.True));
+        await RunTicks(5);
+        await AssertMayFire(true);
+
+        async Task AssertMayFire(bool expected)
+        {
+            await Client.WaitAssertion(() =>
+            {
+                var clientGun = ToClient(gun);
+                var ev = new ShotAttemptedEvent
+                {
+                    User = CPlayer,
+                    Used = (clientGun, CEntMan.GetComponent<GunComponent>(clientGun)),
+                };
+                CEntMan.EventBus.RaiseLocalEvent(clientGun, ref ev);
+                Assert.That(ev.Cancelled, Is.EqualTo(!expected));
+            });
+        }
+    }
 
     [Test]
     [Description("Walking uses one unit of battery power per second. Standing still and the lamp are free.")]
