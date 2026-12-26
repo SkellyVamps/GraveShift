@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Mech;
 using Content.Shared.Mech.Components;
 using Content.Shared.Station.Systems;
 
@@ -57,7 +58,7 @@ public sealed partial class StationGoalExosuitsConditionSystem : EntitySystem
         var working = 0;
         foreach (var uid in comp.Counted)
         {
-            if (TryComp<MechComponent>(uid, out var mech) && !mech.Broken)
+            if (TryComp<MechComponent>(uid, out var mech) && mech.State != MechState.Broken)
                 working++;
         }
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using Content.Shared.Mech.Components;
-using Content.Shared.Mech.EntitySystems;
+using Content.Shared.Mech.Systems;
 
 namespace Content.Shared.Mech.Equipment.Components;
 
@@ -9,7 +9,7 @@ namespace Content.Shared.Mech.Equipment.Components;
 /// A piece of equipment that can be installed into <see cref="MechComponent"/>
 /// </summary>
 [RegisterComponent]
-[Access(typeof(SharedMechSystem))] // GraveShift - Goob keeps its own mech system (official: MechSystem)
+[Access(typeof(MechSystem))]
 public sealed partial class MechEquipmentComponent : Component
 {
     /// <summary>

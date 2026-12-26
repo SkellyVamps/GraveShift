@@ -74,7 +74,7 @@ In this order unless you say otherwise:
 9. ~~**Admin help name links and AFK ping.**~~ Done: the name links on 2026-12-25, and on 2026-12-26 writing in admin help counts as activity, as in official.
 10. **Guardian (holoparasite):** move Goob's server guardian, including the magical lamp, onto official's shared guardian code (official moved it in June 2026).
 11. ~~**Old-format overrides:**~~ Done in April (you chose "Now, before May"). See the Month 12 review decisions.
-12. **Vehicles:** port official's vehicle system (keys, new wheelchair and janicart, vehicle-driven mechs) onto Goob's mechs and vehicles. Half done 2026-12-26: all vehicles, chairs and the cardboard box run on it. Mechs are still to come.
+12. ~~**Vehicles:** port official's vehicle system (keys, new wheelchair and janicart, vehicle-driven mechs) onto Goob's mechs and vehicles.~~ Done 2026-12-26, see "Vehicles (follow-up 12)".
 13. ~~**Voice picker.**~~ Done 2026-12-26: the voice chosen in the character editor decides emote sounds.
 14. **Antag selection:** move to official's rewritten selection (#43191: one shared draw across all rules, job whitelists, ghost roles for unfilled slots, the all-presets test), keeping Goob's fairness: playtime-since-last-antag weighting in official's weight hook, Goob's late-join odds and the Thunderdome exclusion. 86 antag definitions (58 Goob-only) and 53 code files to convert.
 15. ~~**Weather.**~~ Done 2026-12-26: Goob's weather runs on official's entity-based weather.
@@ -462,7 +462,7 @@ You asked for a review of all earlier merge work. Two checks were run across eve
 **Came over (highlights):** the station teleporter network (#32134), the machine damage rework (machines get their own destructible bases), the Injurable/damage split, the Bible system moved to shared code, low-light vision for mobs, the crate and cargo reorganisation (#42712: emergency EVA crate, janitorial and space tabs), the Wall component replacing the Wall tag (#45008), muting as a status effect, speech sounds on actions, coin tossing, new name datasets, the recycler/industrial grinder resprite, and assorted balance and bug fixes that Goob never touched.
 
 **Kept Goob's instead (official left out):**
-- **Vehicles:** official's new vehicle system (keys, vehicle-driven mechs, new wheelchair and janicart) conflicts with Goob's mechs and vehicles. Left out; Goob's mech code was restored. (Since 2026-12-26 the vehicles run on it, mechs not yet.)
+- **Vehicles:** official's new vehicle system (keys, vehicle-driven mechs, new wheelchair and janicart) conflicts with Goob's mechs and vehicles. Left out; Goob's mech code was restored. (Since 2026-12-26 vehicles and mechs run on it.)
 - **Uplink catalogue split:** official only split the catalogue into several files (137 duplicate listings, nothing new), so Goob's single catalogue stays.
 - **Body system (Nubody):** organ relations, detachable organs, official changeling metabolism, the Hivarol toxin that only works on official's changeling, and the related tests were left out.
 - **Gateway:** official turned the gateway into a station teleporter. Goob's expedition gateway (used by Lavaland) keeps the `Gateway` id; official's version is kept as `GatewayStationTeleporter`.
@@ -506,7 +506,7 @@ You asked for a review of all earlier merge work. Two checks were run across eve
 Every judgement call in this file was re-read before August. No two answers contradict each other; three later answers replace earlier ones (pizza crate, head-rev mindshield, map pool) and are marked below.
 
 **July:**
-- Vehicles: Goob's kept; official's port added to the follow-up list. (Ported 2026-12-26, except mechs.)
+- Vehicles: Goob's kept; official's port added to the follow-up list. (Ported 2026-12-26, mechs included.)
 - Armour crate: 1,750 (official).
 - Map pool: Goob's pool plus official's Sushi and Tram2 (replaces "Goob's pool unchanged").
 - Nitrogen internals crate: left out, as in official.
@@ -545,7 +545,7 @@ Tests: all 4,269 integration tests pass. The count is lower than July's 7,347 be
 
 **Kept Goob's instead (official left out):**
 - **Changeling:** official's changeling additions this month (regenerative stasis, the new objectives, the changeling chemicals driven by satiation) were left out, as decided in the audit ("Goob's only"). The official changeling line was not added to the All At Once preset either; Goob's own Changeling rule is already there.
-- **Vehicle office chairs:** official's rideable office chairs need official's vehicle system. Goob's rolling office chairs (on Goob's vehicle system) stay. Official's new container-vehicle entry code and its mech changes (#45354) were left out for the same reason. (Since 2026-12-26 the chairs run on official's system and the entry code is in; the mech changes are not.)
+- **Vehicle office chairs:** official's rideable office chairs need official's vehicle system. Goob's rolling office chairs (on Goob's vehicle system) stay. Official's new container-vehicle entry code and its mech changes (#45354) were left out for the same reason. (Since 2026-12-26 the chairs and mechs run on official's system.)
 - **Hivarol and Tacitic acid:** left out (Hivarol only works on official's changeling, as noted in July).
 - **Body system (Nubody) pieces:** the humanoid profile component, the ruminant animal base, starting hands on the monkey, the organ-relayed vomiting and the species check in the store all stay on Goob's body code.
 - **Antag selection rewrite:** official's new `antagSpecifier` blocks (wizard, xenoborgs) were dropped; the port is on the follow-up list.
@@ -756,7 +756,7 @@ Merged in one step from the September base (989c2caf16) at the owner's direction
 ### What came over (main groups)
 - Engine 299.2.1 content updates: placement manager rework, `CreateVariants` prototype variants (used for the three pipe layers), station events and game ticker pieces moved to shared code.
 - Atmos and power: pipe layers on all atmos devices, ContainerAir for cryopods, disposal holders and entity storage, predicted APC interaction, network-powered ammo for emitters. (TEG rework not taken: Goob's TEG is kept, as decided earlier.)
-- Mechs: Goob's mech system is kept. Official's mech changes in this range (equipment radial menu, standard damage and breakage, power use while moving) were taken only where they touch code Goob still shares with official; the radial menu itself did not come over. To be revisited with the vehicle and mech port (follow-up).
+- Mechs: Goob's mech system is kept. Official's mech changes in this range (equipment radial menu, standard damage and breakage, power use while moving) were taken only where they touch code Goob still shares with official; the radial menu itself did not come over. To be revisited with the vehicle and mech port (follow-up). (Done 2026-12-26: mechs run on official's system with Goob's numbers, and the radial menu is in.)
 - Medical and chemistry: cryo chemical changes (cold limits restored per decision 5), DNA imprinting reagents (Miniozine, Ragorium), defibrillator charge fix, health severity helpers.
 - Security and antags: space ninja kill-limit objective and nanostraps, DAGD uplink additions, zombie item attacks, genpop locker logs.
 - Cargo, science, service: tech disk alt-click printing, artifact trigger changes, packaged lights technology, service borg plant analyzer, custom burger and taco fixes, envelope spawns.
@@ -2603,9 +2603,9 @@ Owner's answers:
 - Weather is sent to every client, wherever the player is, as in official. Bandwidth has not been measured with many players.
 - No map file was changed.
 
-### Vehicles, first half (follow-up 12), 2026-12-26
+### Vehicles (follow-up 12), 2026-12-26
 
-- Every vehicle, office chair, wheelchair, the broomstick and the cardboard box now run on official's vehicle system. Goob's extras (horn, siren, engine sound, breaking at half health, drawing order, forklift, clown car) sit on top of it in a small part of their own, `VehicleExtras`. Mechs follow in the second half.
+- Every vehicle, office chair, wheelchair, the broomstick and the cardboard box now run on official's vehicle system. Goob's extras (horn, siren, engine sound, breaking at half health, drawing order, forklift, clown car) sit on top of it in a small part of their own, `VehicleExtras`. Mechs are described under 'Mechs' below.
 - Owner's decisions applied: only the vehicle takes damage, never the rider; the janicart has Goob's speed (8.5) and toughness (breaks at 50, destroyed at 100) with official's trash bag slot and look; the wheelchair keeps Goob's speeds (2.5 and 3.5), price (175), horn and recipe; getting on drops a held item if no hand is free, and you get off only by unbuckling; handcuffed people cannot drive; pacifists cannot attack an occupied vehicle, mech or cardboard box.
 - Judgement call: the cardboard box is as before for people in handcuffs, who can still shuffle away in it. The handcuff rule covers the vehicles and chairs it covered before.
 - Judgement call: the box passes on what is left of a hit after its own armour, as before. It goes to whoever moves the box, or to the first mob inside if nobody there can, such as somebody asleep or critical.
@@ -2616,8 +2616,31 @@ Owner's answers:
 - Judgement call: official's explosion of a destroyed janicart was not taken.
 - Chairs, the wheelchair and the broomstick have no key slot. The other vehicles have one, and while somebody drives only the driver can take the key.
 - No change in play: the softer acceleration and friction that official writes on the box and the base vehicle have no effect, because the movement system overwrites those fields when the entity is made. The lines are kept to match official.
-- For the second half (mechs): delete `PacifistMechAttackSystem`, which guards mechs with a pilot until they are vehicles themselves. Decide whether somebody in handcuffs may drive a mech, since the handcuff rule only looks at `VehicleExtras`.
 - Seen in a running game: all vehicles draw, and the janicart was driven with its key (one hand taken, drawn right from all sides). Sounds and the clown car's driver were not checked.
+
+#### Mechs
+
+- All mechs now run on official's vehicle and mech system. What Goob adds is in two files of its own, `MechSystem.Goob.cs` (shared) and `ServerMechSystem.Goob.cs` (server).
+- Owner's decision: Goob's numbers for all mechs (speed, health to break and to be destroyed, punches). The pilot takes what is left after the mech's armour, times that mech's multiplier, for the same damage types as before. Compared before and after for all 29 mechs and every damage type, and now held by a test.
+- Owner's decision: walking uses 1 unit of battery power per second. Standing still and the lamp use nothing. A PowerCellHigh (1080) lasts 18 minutes of walking, less if guns or the clamp use the same cell.
+- Owner's decision: anyone beside the mech can change the battery and equipment while somebody pilots it. As before, the battery needs an open maintenance panel. The pilot can take equipment out through the control window, but cannot install any or change the battery.
+- Owner's decision: somebody in handcuffs cannot drive any mech. This also holds for a monkey in a Vim.
+- Owner's decision: pacifists cannot attack a mech somebody drives. The general vehicle rule covers mechs now, so `PacifistMechAttackSystem` is deleted. Its test stays.
+- New for players, from official: a menu to pick equipment instead of cycling, start-up and break-down sounds, the control window closes when the pilot leaves, the battery falls out when a mech breaks. The guidebook is updated.
+- Judgement call: without a battery, or with an empty one, a mech cannot walk but its pilot can get out. That is official's rule, and Goob's mechs did the same.
+- Judgement call: official keeps out anybody who cannot free two hands. Goob's mechs occupy as many hands as there are and keep nobody out for it. That stays, through the setting `needsAllHands: false`. HAMTR and Vim have it too, for pilots with hands such as monkeys.
+- Judgement call: the hit that breaks a mech does not hurt the pilot it throws out, as before.
+- Judgement call: a broken mech works again as soon as its damage is below its breaking limit, however it was repaired, as before. Official looks only after a repair with a welder.
+- Judgement call: a mech cannot replace a damage limit it inherits, because limits of parents add up. So the breaking limits are five small parents, `MechBreaksAt250` to `MechBreaksAt550`. Each mech needs exactly one.
+- Judgement call: IPCs and people with an APC recharger augment cannot drink a mech's battery, as before. The new battery slot would have allowed it, past a closed panel.
+- Judgement call: only mechs stop their pilot from using tools on them, as before. Official stops the rider of every vehicle, so somebody in a damaged wheelchair could not have repaired it.
+- Judgement call: the hydraulic clamp stays on the server instead of official's predicted version, which would play its sound twice for the pilot.
+- Bug fix: equipment taken out through the control window no longer counts as mounted. A gun removed that way kept charging from its old mech. Goob and official have the same fault.
+- Open question for the owner: mech guns can be fired by hand, because `mech.gun_outside_mech` is on by default, as in Goob. Keep it?
+- Bug fix: entering a mech ends a sprint. Goob meant it to, but the message went to the mech instead of the person.
+- Seen in a running game: a clamp was installed in a Ripley, and its pilot got in, walked, picked the clamp from the menu, opened the control window and got out, which closed the window.
+- Seen there too: messages at the mech showed "x2". The client matches its own message with the server's by game tick, and the test computer was too slow to keep the ticks in step. Probably not a fault of the mechs, but worth a look on a normal computer.
+- Not checked: scrubber gases, voice muffling and paper labels in play, and how the sounds sound.
 
 ### Access logs for the station AI, 2026-12-26
 

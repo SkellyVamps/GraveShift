@@ -56,8 +56,8 @@ using Content.Shared.Polymorph;
 using Content.Shared.Rejuvenate;
 using Content.Goobstation.Common.Traits;
 using Content.Shared.Damage;
-using Content.Shared.Mech.Components;
 using Content.Server.Mech.Systems;
+using Content.Shared.Vehicle.Systems;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
 
@@ -95,7 +95,8 @@ public sealed partial class ZombieSystem
     [Dependency] private SharedCuffableSystem _cuffable = default!;
 
     // <Goobstation>
-    [Dependency] private MechSystem _mech = default!;
+    [Dependency] private ServerMechSystem _mech = default!;
+    [Dependency] private VehicleSystem _vehicle = default!;
     [Dependency] private PolymorphSystem _polymorph = default!;
     [Dependency] private MetaDataSystem _meta = default!;
     // </Goobstation>
@@ -418,7 +419,7 @@ public sealed partial class ZombieSystem
         _tag.AddTag(target, InvalidForGlobalSpawnSpellTag);
         _tag.AddTag(target, CannotSuicideTag);
 
-        if (TryComp<MechPilotComponent>(target, out var mechPilotComponent)) // Goobstation - kick out zombies from mechs on conversion
-            _mech.TryEject(mechPilotComponent.Mech, null, target);
+        if (_mech.TryGetMech(target, out var mech)) // Goobstation - kick out zombies from mechs on conversion
+            _vehicle.TryExit(mech);
     }
 }

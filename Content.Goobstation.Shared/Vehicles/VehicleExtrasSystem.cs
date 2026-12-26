@@ -14,6 +14,7 @@ using Content.Shared.Destructible;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands.Components;
 using Content.Shared.Inventory.VirtualItem;
+using Content.Shared.Mech.Components;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Systems;
@@ -198,7 +199,7 @@ public sealed partial class VehicleExtrasSystem : EntitySystem
     }
 
     /// <summary>
-    /// Handcuffed people cannot drive any of these vehicles, not even those that need no hands.
+    /// Handcuffed people cannot drive any of these vehicles or a mech, not even those that need no hands.
     /// </summary>
     private void OnDriverCanMove(Entity<RelayInputMoverComponent> ent, ref UpdateCanMoveEvent args)
     {
@@ -206,7 +207,7 @@ public sealed partial class VehicleExtrasSystem : EntitySystem
         if (ent.Comp.LifeStage > ComponentLifeStage.Running)
             return;
 
-        if (HasComp<VehicleExtrasComponent>(ent.Comp.RelayEntity)
+        if ((HasComp<VehicleExtrasComponent>(ent.Comp.RelayEntity) || HasComp<MechComponent>(ent.Comp.RelayEntity))
             && TryComp<CuffableComponent>(ent, out var cuffable)
             && !cuffable.CanStillInteract)
             args.Cancel();

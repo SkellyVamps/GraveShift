@@ -9,9 +9,17 @@ namespace Content.Shared.Mech;
 [Serializable, NetSerializable]
 public enum MechUiKey : byte
 {
-    Key
-    // GraveShift - official's EquipmentRadial key / RequestMechEquipmentSelectMessage (#47070) not taken:
-    // they belong to official's vehicle-based mech rewrite, Goob mechs cycle equipment with an action.
+    Key,
+    EquipmentRadial
+}
+
+/// <summary>
+/// Request to select equipment for a mech.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class RequestMechEquipmentSelectMessage(NetEntity? equipment) : BoundUserInterfaceMessage
+{
+    public NetEntity? Equipment = equipment;
 }
 
 /// <summary>
@@ -103,6 +111,7 @@ public sealed class MechSoundboardPlayMessage : MechEquipmentUiMessage
 public sealed class MechBoundUiState : BoundUserInterfaceState
 {
     public Dictionary<NetEntity, BoundUserInterfaceState> EquipmentStates = new();
+    public float Integrity;
 }
 
 [Serializable, NetSerializable]

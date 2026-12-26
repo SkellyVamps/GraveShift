@@ -29,6 +29,12 @@ public sealed partial class VehicleComponent : Component
     public EntityWhitelist? OperatorWhitelist;
 
     /// <summary>
+    /// Goobstation - Who cannot operate this vehicle.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public EntityWhitelist? OperatorBlacklist;
+
+    /// <summary>
     /// If true, damage to the vehicle will be transferred to the operator.
     /// This damage is modified by <see cref="TransferDamageModifier"/>
     /// </summary>

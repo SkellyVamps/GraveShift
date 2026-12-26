@@ -34,7 +34,7 @@ public abstract partial class SharedCrewSkillsSystem
     private void OnMechGetRecoil(Entity<MechComponent> ent, ref GetRecoilModifiersEvent args)
     {
         if (args.User == ent.Owner)
-            WidenAim(ent.Comp.PilotSlot.ContainedEntity, args);
+            WidenAim(_vehicle.GetOperatorOrNull(ent.Owner), args);
     }
 
     private void OnGetAmmoSpread(Entity<CrewSkillsComponent> ent, ref GunGetAmmoSpreadEvent args)
@@ -46,7 +46,7 @@ public abstract partial class SharedCrewSkillsSystem
     private void OnMechGetAmmoSpread(Entity<MechComponent> ent, ref GunGetAmmoSpreadEvent args)
     {
         if (args.User == ent.Owner)
-            args.Spread *= GetGunSpread(ent.Comp.PilotSlot.ContainedEntity, args.Gun);
+            args.Spread *= GetGunSpread(_vehicle.GetOperatorOrNull(ent.Owner), args.Gun);
     }
 
     private void WidenAim(EntityUid? shooter, GetRecoilModifiersEvent args)

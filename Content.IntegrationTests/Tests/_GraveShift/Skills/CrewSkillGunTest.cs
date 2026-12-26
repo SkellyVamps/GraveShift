@@ -10,7 +10,7 @@ using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.Antag;
 using Content.Shared.GameTicking.Rules.Components;
 using Content.Shared.Item;
-using Content.Shared.Mech.EntitySystems;
+using Content.Shared.Vehicle.Systems;
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
@@ -40,7 +40,7 @@ public sealed class CrewSkillGunTest : CrewSkillGameTest
 
     [SidedDependency(Side.Server)] private IGameTiming _timing = default!;
     [SidedDependency(Side.Server)] private SharedGunSystem _guns = default!;
-    [SidedDependency(Side.Server)] private SharedMechSystem _mechs = default!;
+    [SidedDependency(Side.Server)] private VehicleSystem _vehicles = default!;
     [SidedDependency(Side.Server)] private SharedTransformSystem _transform = default!;
     [SidedDependency(Side.Server)] private ServerAntagSelectionSystem _antag = default!;
 
@@ -228,7 +228,7 @@ public sealed class CrewSkillGunTest : CrewSkillGameTest
 
             var straight = Shoot(rifle, mech, PistolBullet).Single();
             var narrow = Width(shotgun, mech);
-            Assert.That(_mechs.TryInsert(mech, _user), Is.True);
+            Assert.That(_vehicles.TryEnter(mech, _user), Is.True);
 
             using (Assert.EnterMultipleScope())
             {
@@ -245,7 +245,7 @@ public sealed class CrewSkillGunTest : CrewSkillGameTest
                 }
 
                 SetLevel(CrewSkillLevel.Unfamiliar);
-                Assert.That(_mechs.TryEject(mech), Is.True);
+                Assert.That(_vehicles.TryExit(mech), Is.True);
                 Assert.That(Aim(SEntMan, mech, rifle), Is.EqualTo(1f), "The pilot left.");
                 Assert.That(Fan(SEntMan, mech, shotgun), Is.EqualTo(1).Within(Close), "The pilot left.");
             }
@@ -430,7 +430,7 @@ public sealed class CrewSkillGunTest : CrewSkillGameTest
         });
 
         await Compare(_user, 1.3f);
-        await Server.WaitAssertion(() => Assert.That(_mechs.TryInsert(mech, _user), Is.True));
+        await Server.WaitAssertion(() => Assert.That(_vehicles.TryEnter(mech, _user), Is.True));
         await Compare(mech, 1.3f);
         return;
 

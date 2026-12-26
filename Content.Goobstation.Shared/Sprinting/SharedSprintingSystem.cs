@@ -13,13 +13,15 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Gravity;
 using Content.Shared.Input;
 using Content.Shared.Mech.Components;
-using Content.Shared.Mech.EntitySystems;
+using Content.Shared.Mech.Systems;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
+using Content.Shared.Vehicle;
+using Content.Shared.Vehicle.Components;
 using Content.Shared.Zombies;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Input;
@@ -43,6 +45,7 @@ public abstract partial class SharedSprintingSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedMoverController _moverController = default!;
     [Dependency] private INetManager _net = default!;
+    [Dependency] private MechSystem _mech = default!;
     public override void Initialize()
     {
         SubscribeLocalEvent<SprinterComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshSpeed);
@@ -54,13 +57,13 @@ public abstract partial class SharedSprintingSystem : EntitySystem
         SubscribeLocalEvent<SprinterComponent, BeforeStaminaDamageEvent>(OnBeforeStaminaDamage);
         SubscribeLocalEvent<SprinterComponent, SleepStateChangedEvent>(OnSleep);
         SubscribeLocalEvent<SprinterComponent, FlightEvent>(OnFlight);
-        SubscribeLocalEvent<SprinterComponent, MechEntryEvent>(OnMechEntry);
+        SubscribeLocalEvent<SprinterComponent, OnVehicleEnteredEvent>(OnMechEntry);
         SubscribeLocalEvent<SprinterComponent, ToggleWalkEvent>(OnToggleWalk);
         SubscribeLocalEvent<SprinterComponent, KnockedDownEvent>(OnSprintDisablingEvent);
         SubscribeLocalEvent<SprinterComponent, StunnedEvent>(OnSprintDisablingEvent);
         SubscribeLocalEvent<SprinterComponent, DownedEvent>(OnSprintDisablingEvent);
         SubscribeLocalEvent<CuffableComponent, SprintAttemptEvent>(OnCuffableSprintAttempt);
-        SubscribeLocalEvent<MechPilotComponent, SprintAttemptEvent>(OnMechPilotSprintAttempt);
+        SubscribeLocalEvent<VehicleOperatorComponent, SprintAttemptEvent>(OnMechPilotSprintAttempt);
         SubscribeLocalEvent<StandingStateComponent, SprintAttemptEvent>(OnStandingStateSprintAttempt);
         SubscribeLocalEvent<BuckleComponent, SprintAttemptEvent>(OnBuckleSprintAttempt);
         SubscribeLocalEvent<SprinterComponent, EntityZombifiedEvent>(OnZombified);
@@ -207,9 +210,10 @@ public abstract partial class SharedSprintingSystem : EntitySystem
         args.Cancel();
     }
 
-    private void OnMechPilotSprintAttempt(EntityUid uid, MechPilotComponent component, ref SprintAttemptEvent args)
+    private void OnMechPilotSprintAttempt(EntityUid uid, VehicleOperatorComponent component, ref SprintAttemptEvent args)
     {
-        if (!TryComp<SprinterComponent>(component.Mech, out var sprinterComponent)
+        if (!_mech.TryGetMech(uid, out var mech)
+            || !TryComp<SprinterComponent>(mech, out var sprinterComponent)
             || sprinterComponent.IsSprinting)
             return;
 
@@ -255,9 +259,9 @@ public abstract partial class SharedSprintingSystem : EntitySystem
         ToggleSprint(uid, component, false);
     }
 
-    private void OnMechEntry(EntityUid uid, SprinterComponent component, ref MechEntryEvent args)
+    private void OnMechEntry(EntityUid uid, SprinterComponent component, ref OnVehicleEnteredEvent args)
     {
-        if (!component.IsSprinting)
+        if (!component.IsSprinting || !HasComp<MechComponent>(args.Vehicle))
             return;
 
         ToggleSprint(uid, component, false);

@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Mech.Components;
+using Content.Shared.Mech.Systems;
+using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
-using Robust.Shared.Containers;
+using Content.Shared.Vehicle;
+using Content.Shared.Vehicle.Components;
+using Content.Shared.Vehicle.Systems;
 using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Shared._GraveShift.Skills;
@@ -12,7 +16,9 @@ namespace Content.Goobstation.Shared._GraveShift.Skills;
 // change.
 public abstract partial class SharedCrewSkillsSystem
 {
+    [Dependency] private MechSystem _mech = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] private VehicleSystem _vehicle = default!;
 
     private static readonly ProtoId<CrewSkillPrototype> HelmSkill = "Helm";
     private static readonly ProtoId<CrewSkillEffectPrototype> ShuttleHandling = "ShuttleHandling";
@@ -20,11 +26,9 @@ public abstract partial class SharedCrewSkillsSystem
 
     private void InitializeHelm()
     {
-        // The game's own systems already listen for things put into a mech and for a pilot taken out of a container.
-        // These are the other end of the same two moments.
-        SubscribeLocalEvent<MechPilotComponent, EntGotInsertedIntoContainerMessage>(OnPilotInserted);
-        SubscribeLocalEvent<MechComponent, EntRemovedFromContainerMessage>(OnRemovedFromMech);
-        SubscribeLocalEvent<MechPilotComponent, CrewSkillsChangedEvent>(OnPilotSkillsChanged);
+        // The game's own systems already listen for this on the mech and on the vehicle.
+        SubscribeLocalEvent<MovementSpeedModifierComponent, VehicleOperatorSetEvent>(OnPilotChanged);
+        SubscribeLocalEvent<VehicleOperatorComponent, CrewSkillsChangedEvent>(OnPilotSkillsChanged);
         SubscribeLocalEvent<MechComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMechSpeed);
     }
 
@@ -41,39 +45,32 @@ public abstract partial class SharedCrewSkillsSystem
         return factor;
     }
 
-    private void OnPilotInserted(Entity<MechPilotComponent> ent, ref EntGotInsertedIntoContainerMessage args)
-    {
-        UpdateMech(ent);
-    }
-
-    private void OnPilotSkillsChanged(Entity<MechPilotComponent> ent, ref CrewSkillsChangedEvent args)
-    {
-        UpdateMech(ent);
-    }
-
-    private void UpdateMech(Entity<MechPilotComponent> pilot)
-    {
-        if (!TryComp<MechComponent>(pilot.Comp.Mech, out var mech) || mech.PilotSlot?.ContainedEntity != pilot.Owner)
-            return;
-
-        _movementSpeed.RefreshMovementSpeedModifiers(pilot.Comp.Mech);
-
-        if (GetFactor(pilot, MechSpeed) < 1f)
-            OnPenaltyFelt(pilot, HelmSkill);
-    }
-
     /// <summary>
-    /// The pilot left, whichever way: climbing out, being pulled out or being teleported.
+    /// A pilot got in, or left, whichever way: climbing out, being pulled out or being teleported.
     /// </summary>
-    private void OnRemovedFromMech(Entity<MechComponent> ent, ref EntRemovedFromContainerMessage args)
+    private void OnPilotChanged(Entity<MovementSpeedModifierComponent> ent, ref VehicleOperatorSetEvent args)
     {
-        if (args.Container.ID == ent.Comp.PilotSlotId && !TerminatingOrDeleted(ent))
-            _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
+        if (HasComp<MechComponent>(ent) && !TerminatingOrDeleted(ent))
+            UpdateMech(ent, args.NewOperator);
+    }
+
+    private void OnPilotSkillsChanged(Entity<VehicleOperatorComponent> ent, ref CrewSkillsChangedEvent args)
+    {
+        if (_mech.TryGetMech(ent, out var mech))
+            UpdateMech(mech, ent);
+    }
+
+    private void UpdateMech(EntityUid mech, EntityUid? pilot)
+    {
+        _movementSpeed.RefreshMovementSpeedModifiers(mech);
+
+        if (pilot is { } user && GetFactor(user, MechSpeed) < 1f)
+            OnPenaltyFelt(user, HelmSkill);
     }
 
     private void OnRefreshMechSpeed(Entity<MechComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
     {
-        if (ent.Comp.PilotSlot?.ContainedEntity is { } pilot)
+        if (_vehicle.GetOperatorOrNull(ent.Owner) is { } pilot)
             args.ModifySpeed(GetFactor(pilot, MechSpeed));
     }
 }

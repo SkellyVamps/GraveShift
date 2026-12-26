@@ -12,7 +12,7 @@ using Content.Shared.Damage;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Weapons.Hitscan.Components;
-using Content.Shared.Mech.Components; // Goobstation
+using Content.Shared.Mech.Systems; // Goobstation
 using Content.Shared.Weapons.Ranged;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
@@ -50,6 +50,7 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private InputSystem _inputSystem = default!;
     [Dependency] private AnimationPlayerSystem _animPlayer = default!;
     [Dependency] private ClickableSystem _clickable = default!;
+    [Dependency] private MechSystem _mech = default!; // Goobstation
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedCameraRecoilSystem _recoil = default!;
     [Dependency] private SharedMapSystem _maps = default!;
@@ -231,8 +232,8 @@ public sealed partial class GunSystem : SharedGunSystem
 
         var entity = entityNull.Value;
 
-        if (TryComp<MechPilotComponent>(entity, out var mechPilot)) // Goobstation
-            entity = mechPilot.Mech;
+        if (_mech.TryGetMech(entity, out var mech)) // Goobstation
+            entity = mech;
 
         if (!TryGetGun(entity, out var gun))
         {

@@ -335,10 +335,14 @@ public sealed partial class VehicleSystem : EntitySystem
         if (_entityWhitelist.IsWhitelistFail(entity.Comp.OperatorWhitelist, uid))
             return false;
 
+        if (_entityWhitelist.IsWhitelistPass(entity.Comp.OperatorBlacklist, uid)) // Goobstation
+            return false;
+
         if (entity.Comp.RequiresHands && (!_handsQuery.HasComp(uid) || !_actionBlocker.CanInteract(uid, entity)))
             return false;
 
         if (_handBlockerQuery.TryComp(entity, out var handBlocker) &&
+            handBlocker.NeedsAllHands && // GraveShift
             (!_handsQuery.TryComp(uid, out var hands) ||
              _hands.GetHandCount((uid, hands)) < handBlocker.BlockedHands))
             return false;
@@ -359,6 +363,9 @@ public sealed partial class VehicleSystem : EntitySystem
                 operatorUid,
                 handBlocker.BlockedHands,
                 dropOthers: true)) return true;
+
+        if (!handBlocker.NeedsAllHands) // GraveShift
+            return true;
 
         UnblockHands(vehicle.Owner, operatorUid);
         return false;

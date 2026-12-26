@@ -104,6 +104,7 @@ public sealed partial class VehicleSystem
             target: vehicle.Owner)
         {
             BreakOnMove = true,
+            MultiplyDelay = false, // Goobstation
         };
 
         _doAfter.TryStartDoAfter(doAfterEventArgs);

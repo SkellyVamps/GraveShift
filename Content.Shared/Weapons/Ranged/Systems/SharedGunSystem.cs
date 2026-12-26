@@ -14,6 +14,7 @@ using Content.Shared.Examine;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
 using Content.Shared.Mech.Components; // Goobstation
+using Content.Shared.Mech.Systems; // Goobstation
 using Content.Shared._Goobstation.Weapons.Ranged; // Goob
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Popups;
@@ -51,6 +52,7 @@ public abstract partial class SharedGunSystem : EntitySystem
     [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private INetManager _netManager = default!;
+    [Dependency] private MechSystem _mech = default!; // Goobstation
     [Dependency] private ItemSlotsSystem _slots = default!;
     [Dependency] private RechargeBasicEntityAmmoSystem _recharge = default!;
     [Dependency] private SharedCombatModeSystem _combatMode = default!;
@@ -170,8 +172,8 @@ public abstract partial class SharedGunSystem : EntitySystem
             return;
 
         // Goobstation - mechs
-        if (TryComp<MechPilotComponent>(user.Value, out var mechPilot))
-            user = mechPilot.Mech;
+        if (_mech.TryGetMech(user.Value, out var mechUid))
+            user = mechUid;
 
         if (!TryGetGun(user.Value, out var gun) ||
             HasComp<ItemComponent>(user)) // Goobstation - carryable entities (e.g. felinids) can't shoot while held
@@ -201,8 +203,8 @@ public abstract partial class SharedGunSystem : EntitySystem
             return;
 
         // Goobstation - mechs
-        if (TryComp<MechPilotComponent>(user.Value, out var mechPilot))
-            user = mechPilot.Mech;
+        if (_mech.TryGetMech(user.Value, out var mechUid))
+            user = mechUid;
 
         if (!TryGetGun(user.Value, out var userGun))
             return;

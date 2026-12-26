@@ -34,7 +34,7 @@ public sealed class MechBoundUserInterface(EntityUid owner, Enum uiKey) : BoundU
         if (state is not MechBoundUiState msg)
             return;
         UpdateEquipmentControls(msg);
-        _menu?.UpdateMechStats(); // GraveShift - Goob mechs keep integrity and energy on MechComponent
+        _menu?.UpdateMechStats(msg.Integrity);
         _menu?.UpdateEquipmentView();
     }
 

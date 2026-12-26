@@ -18,7 +18,6 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory.VirtualItem;
-using Content.Shared.Mech.EntitySystems;
 using Content.Shared.Movement.Components;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Stunnable;
@@ -60,11 +59,11 @@ public sealed class VehicleRulesTest : GameTest
     [SidedDependency(Side.Server)] private readonly SharedContainerSystem _containers = null!;
     [SidedDependency(Side.Server)] private readonly DamageableSystem _damageable = null!;
     [SidedDependency(Side.Server)] private readonly SharedHandsSystem _hands = null!;
-    [SidedDependency(Side.Server)] private readonly SharedMechSystem _mech = null!;
     [SidedDependency(Side.Server)] private readonly SleepingSystem _sleeping = null!;
     [SidedDependency(Side.Server)] private readonly ItemSlotsSystem _slots = null!;
     [SidedDependency(Side.Server)] private readonly SharedEntityStorageSystem _storage = null!;
     [SidedDependency(Side.Server)] private readonly SharedStunSystem _stun = null!;
+    [SidedDependency(Side.Server)] private readonly VehicleSystem _vehicle = null!;
 
     [Test]
     public async Task WheelchairTraitSpawnsSeated()
@@ -277,7 +276,7 @@ public sealed class VehicleRulesTest : GameTest
             Assert.That(_blocker.CanAttack(pacifist, target), Is.True, "Cannot hit an empty one.");
             var entered = prototype switch
             {
-                "MechRipley" => _mech.TryInsert(target, driver),
+                "MechRipley" => _vehicle.TryEnter(target, driver),
                 "BigBox" => _storage.Insert(driver, target),
                 _ => _buckle.TryBuckle(driver, driver, target),
             };

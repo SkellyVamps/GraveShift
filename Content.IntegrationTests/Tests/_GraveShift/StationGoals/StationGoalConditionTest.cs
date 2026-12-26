@@ -12,6 +12,7 @@ using Content.Server.Research.Systems;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Piping.Unary.Components;
+using Content.Shared.Mech;
 using Content.Shared.Mech.Components;
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
@@ -47,7 +48,7 @@ public sealed class StationGoalConditionTest : StationGoalGameTest
 
     [SidedDependency(Side.Server)] private EntityStorageSystem _storage = default!;
     [SidedDependency(Side.Server)] private ResearchSystem _research = default!;
-    [SidedDependency(Side.Server)] private MechSystem _mech = default!;
+    [SidedDependency(Side.Server)] private ServerMechSystem _mech = default!;
 
     /// <summary>
     /// Assigns a goal to the test station without its requirement checks. Must run on the server thread.
@@ -208,7 +209,7 @@ public sealed class StationGoalConditionTest : StationGoalGameTest
             Assert.That(Progress(goal)[0].Status, Is.EqualTo(Status(1, required)));
 
             _mech.BreakMech(built);
-            Assert.That(SComp<MechComponent>(built).Broken, Is.True);
+            Assert.That(SComp<MechComponent>(built).State, Is.EqualTo(MechState.Broken));
             Assert.That(Progress(goal)[0].Status, Is.EqualTo(Status(0, required)));
         });
 

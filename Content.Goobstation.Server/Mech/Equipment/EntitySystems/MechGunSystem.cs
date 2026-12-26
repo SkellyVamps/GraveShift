@@ -4,15 +4,15 @@ using Content.Server.Mech.Systems;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Mech.Components;
-using Content.Shared.Mech.EntitySystems;
 using Content.Shared.Mech.Equipment.Components;
+using Content.Shared.Mech.Systems;
 using Content.Shared.Power.Components;
 using Content.Shared.Weapons.Ranged.Components;
 
 namespace Content.Goobstation.Server.Mech.Equipment.EntitySystems;
 public sealed partial class MechGunSystem : EntitySystem
 {
-    [Dependency] private MechSystem _mech = default!;
+    [Dependency] private ServerMechSystem _mech = default!;
     [Dependency] private BatterySystem _battery = default!;
 
     public override void Initialize()
@@ -27,7 +27,7 @@ public sealed partial class MechGunSystem : EntitySystem
         if (!component.EquipmentOwner.HasValue)
             return;
 
-        if (!TryComp<MechComponent>(component.EquipmentOwner.Value, out var mech))
+        if (!HasComp<MechComponent>(component.EquipmentOwner.Value))
             return;
 
         if (TryComp<BatteryComponent>(uid, out var battery))
@@ -53,19 +53,16 @@ public sealed partial class MechGunSystem : EntitySystem
         if (!TryComp<MechEquipmentComponent>(uid, out var mechEquipment) || !mechEquipment.EquipmentOwner.HasValue)
             return;
 
-        if (!TryComp<MechComponent>(mechEquipment.EquipmentOwner.Value, out var mech))
-            return;
-
         var maxCharge = component.MaxCharge;
         var currentCharge = _battery.GetBatteryCharge((uid, component)); // GraveShift - current charge
 
         var chargeDelta = maxCharge - currentCharge;
 
         // TODO: The battery charge of the mech would be spent directly when fired.
-        if (chargeDelta <= 0 || mech.Energy - chargeDelta < 0)
+        if (chargeDelta <= 0)
             return;
 
-        if (!_mech.TryChangeEnergy(mechEquipment.EquipmentOwner.Value, -chargeDelta, mech))
+        if (!_mech.TryUseEnergy(mechEquipment.EquipmentOwner.Value, chargeDelta))
             return;
 
         _battery.SetCharge(uid, component.MaxCharge);

@@ -4,9 +4,9 @@ using System.Linq;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
 using Content.Shared.Mech.Equipment.Components;
-using Content.Shared.Mech.Components;
-using Content.Shared.Mech.EntitySystems;
+using Content.Shared.Mech.Systems;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Vehicle.Systems;
 using Content.Shared.Wall;
 using Content.Shared.Whitelist; // goobstation - added blacklist
 using Robust.Shared.Audio.Systems;
@@ -23,15 +23,14 @@ namespace Content.Shared.Mech.Equipment.Systems;
 /// </summary>
 public sealed partial class MechGrabberSystem : EntitySystem
 {
-    // GraveShift: Goob keeps its own mech implementation (official's rewrite is built on official's
-    // vehicle system, which this fork does not have), so this runs on Goob's SharedMechSystem.
-    [Dependency] private INetManager _net = default!;
+    [Dependency] private INetManager _net = default!; // GraveShift
     [Dependency] private SharedContainerSystem _container = default!;
-    [Dependency] private SharedMechSystem _mech = default!;
+    [Dependency] private MechSystem _mech = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private VehicleSystem _vehicle = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!; // Goobstation - added blacklist
 
     [SubscribeLocalEvent]
@@ -122,7 +121,8 @@ public sealed partial class MechGrabberSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnInteract(EntityUid uid, MechGrabberComponent component, UserActivateInWorldEvent args)
     {
-        // GraveShift: the grabber is server-authoritative, as it was before it moved to Shared.
+        // GraveShift: only the server grabs. Official predicts it, but then the pilot hears the sound twice: they are not
+        // the user here, their mech is.
         if (args.Handled || _net.IsClient)
             return;
         var target = args.Target;
@@ -150,10 +150,10 @@ public sealed partial class MechGrabberSystem : EntitySystem
         if (component.ItemContainer.ContainedEntities.Count >= component.MaxContents)
             return;
 
-        if (!TryComp<MechComponent>(mech, out var mechComp) || mechComp.PilotSlot.ContainedEntity == target)
+        if (_vehicle.GetOperatorOrNull(args.User) == target)
             return;
 
-        if (mechComp.Energy - component.GrabEnergyCost < 0)
+        if (!_mech.CanUseEnergy(mech, component.GrabEnergyCost))
             return;
 
         if (!_interaction.InRangeUnobstructed(args.User, target))
@@ -173,7 +173,7 @@ public sealed partial class MechGrabberSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnMechGrab(EntityUid uid, MechGrabberComponent component, GrabberDoAfterEvent args)
     {
-        if (_net.IsClient)
+        if (_net.IsClient) // GraveShift
             return;
 
         component.DoAfter = null;
@@ -189,7 +189,7 @@ public sealed partial class MechGrabberSystem : EntitySystem
 
         if (!TryComp<MechEquipmentComponent>(uid, out var equipmentComponent) || equipmentComponent.EquipmentOwner == null)
             return;
-        if (!_mech.TryChangeEnergy(equipmentComponent.EquipmentOwner.Value, -component.GrabEnergyCost))
+        if (!_mech.TryUseEnergy(equipmentComponent.EquipmentOwner.Value, component.GrabEnergyCost))
             return;
 
         _container.Insert(args.Args.Target.Value, component.ItemContainer);

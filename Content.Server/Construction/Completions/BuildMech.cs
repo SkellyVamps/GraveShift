@@ -2,7 +2,7 @@
 
 using Content.Server.Mech.Systems;
 using Content.Shared.Construction;
-using Content.Shared.Mech.Components;
+using Content.Shared.PowerCell;
 using JetBrains.Annotations;
 using Robust.Server.Containers;
 using Robust.Shared.Containers;
@@ -35,7 +35,7 @@ public sealed partial class BuildMech : IGraphAction
         }
 
         var containerSystem = entityManager.EntitySysManager.GetEntitySystem<ContainerSystem>();
-        var mechSys = entityManager.System<MechSystem>(); // GraveShift - Goob keeps its own mech system (official: ServerMechSystem)
+        var mechSys = entityManager.System<ServerMechSystem>();
 
         if (!containerSystem.TryGetContainer(uid, Container, out var container, containerManager))
         {
@@ -60,11 +60,8 @@ public sealed partial class BuildMech : IGraphAction
         var transform = entityManager.GetComponent<TransformComponent>(uid);
         var mech = entityManager.SpawnAtPosition(MechPrototype, transform.Coordinates);
 
-        // GraveShift - Goob mechs: a mech that already spawned with a battery keeps it (the cell is left behind, as before).
-        var hasBattery = entityManager.TryGetComponent<MechComponent>(mech, out var mechComp)
-                         && mechComp.BatterySlot.ContainedEntity != null;
-
-        if (!hasBattery && !mechSys.InsertBattery(mech, cell))
+        // GraveShift - a mech that already spawned with a battery keeps it (the cell is left behind, as before).
+        if (!entityManager.System<PowerCellSystem>().HasBattery(mech) && !mechSys.InsertBattery(mech, cell))
         {
             sawmill.Warning($"Mech construct entity {uid} could not transfer its power cell to the new mech.");
             entityManager.QueueDeleteEntity(mech);

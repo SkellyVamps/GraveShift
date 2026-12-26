@@ -1,20 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
 using Content.Goobstation.Server._GraveShift.Skills;
 using Content.Goobstation.Shared._GraveShift.Skills;
 using Content.IntegrationTests.Fixtures.Attributes;
-using Content.Server.Mech.Systems;
 using Content.Server.Physics.Controllers;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
-using Content.Shared.Mech.Components;
+using Content.Shared.Mech.Systems;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Shuttles.Components;
+using Content.Shared.Vehicle.Systems;
+using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
@@ -39,6 +41,8 @@ public sealed class CrewSkillHelmTest : CrewSkillGameTest
     [SidedDependency(Side.Server)] private SharedPhysicsSystem _physics = default!;
     [SidedDependency(Side.Server)] private SharedTransformSystem _transform = default!;
     [SidedDependency(Side.Server)] private MechSystem _mechs = default!;
+    [SidedDependency(Side.Server)] private SharedContainerSystem _containers = default!;
+    [SidedDependency(Side.Server)] private VehicleSystem _vehicles = default!;
 
     private EntityUid _shuttle;
     private EntityUid _console;
@@ -248,10 +252,15 @@ public sealed class CrewSkillHelmTest : CrewSkillGameTest
         Assert.That(speed.SprintSpeedModifier, Is.EqualTo(expected).Within(0.001f), what);
     }
 
+    private IReadOnlyList<EntityUid> InCockpit(EntityUid mech)
+    {
+        return _containers.GetContainer(mech, "mech-pilot-slot").ContainedEntities;
+    }
+
     private void Enter(EntityUid mech, EntityUid body)
     {
-        Assert.That(_mechs.TryInsert(mech, body), Is.True, "Could not get into the mech.");
-        Assert.That(SEntMan.GetComponent<MechComponent>(mech).PilotSlot.ContainedEntity, Is.EqualTo(body));
+        Assert.That(_vehicles.TryEnter(mech, body), Is.True, "Could not get into the mech.");
+        Assert.That(InCockpit(mech), Is.EqualTo(new[] { body }));
     }
 
     [Test]
@@ -284,7 +293,7 @@ public sealed class CrewSkillHelmTest : CrewSkillGameTest
                     AssertSpeed(mech, 1f, $"{level} outside");
                     Enter(mech, pilot);
                     AssertSpeed(mech, expected, $"{level} inside");
-                    Assert.That(_mechs.TryEject(mech), Is.True);
+                    Assert.That(_vehicles.TryExit(mech), Is.True);
                     AssertSpeed(mech, 1f, $"{level} climbed out");
                 }
 
@@ -299,8 +308,8 @@ public sealed class CrewSkillHelmTest : CrewSkillGameTest
 
                 // Moving the pilot takes them out without the mech's own eject.
                 _transform.SetCoordinates(pilot, SEntMan.GetComponent<TransformComponent>(mech).Coordinates.Offset(new Vector2(1f, 0f)));
-                Assert.That(SEntMan.GetComponent<MechComponent>(mech).PilotSlot.ContainedEntity, Is.Null);
-                Assert.That(SEntMan.HasComponent<MechPilotComponent>(pilot), Is.False);
+                Assert.That(InCockpit(mech), Is.Empty);
+                Assert.That(_mechs.TryGetMech(pilot, out _), Is.False);
                 AssertSpeed(mech, 1f, "teleported away");
 
                 // Their skills no longer matter to it.
@@ -310,7 +319,7 @@ public sealed class CrewSkillHelmTest : CrewSkillGameTest
                 var stranger = SpawnBody("MobHuman");
                 Enter(mech, stranger);
                 AssertSpeed(mech, 1f, "someone without skills");
-                Assert.That(_mechs.TryEject(mech), Is.True);
+                Assert.That(_vehicles.TryExit(mech), Is.True);
             }
 
             SetHelm(mind, CrewSkillLevel.Unfamiliar);
@@ -336,7 +345,7 @@ public sealed class CrewSkillHelmTest : CrewSkillGameTest
             var record = SEntMan.GetComponent<CrewSkillRecordComponent>(mind);
 
             Enter(mech, pilot);
-            Assert.That(_mechs.TryEject(mech), Is.True);
+            Assert.That(_vehicles.TryExit(mech), Is.True);
             Assert.That(record.NextNotice, Is.Empty, "Told although Familiar.");
 
             SetHelm(mind, CrewSkillLevel.Unfamiliar);

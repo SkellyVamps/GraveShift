@@ -15,4 +15,11 @@ public sealed partial class VehicleHandBlockerComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public int BlockedHands = 1;
+
+    /// <summary>
+    /// GraveShift - Whether somebody who cannot free that many hands is kept out. If not, as many hands as possible are
+    /// occupied, as in Goob's mechs.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool NeedsAllHands = true;
 }

@@ -169,3 +169,19 @@ Entries:
     message: "In the menu of the voice radio button, the mute buttons no longer cover the last channels."
   id: 16
   time: '2026-12-26T17:21:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The equipment button in a mech opens a menu to pick a tool from."
+  - type: Tweak
+    message: "Walking in a mech now uses its battery, about 18 minutes of walking on a high-capacity cell. Standing still and the lamp are free."
+  - type: Add
+    message: "Mechs play a sound when you get in and when they break down."
+  - type: Tweak
+    message: "The battery falls out when a mech breaks, and the control window closes when you leave."
+  - type: Tweak
+    message: "You can't drive a mech while handcuffed."
+  - type: Fix
+    message: "A mech gun removed through the control window no longer charges from its old mech."
+  id: 17
+  time: '2026-12-26T18:27:00.0000000+00:00'

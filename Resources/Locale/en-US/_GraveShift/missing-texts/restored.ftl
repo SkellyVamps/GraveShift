@@ -26,11 +26,7 @@ comp-light-replacer-light-listing = {$amount ->
     *[other] [color=yellow]{$amount}[/color] [color=gray]{MAKEPLURAL($name)}[/color]
 }
 
-# Mechs and borgs
-mech-verb-enter = Enter
-mech-verb-exit = Remove pilot
-mech-no-enter = You cannot pilot this.
-mech-eject-pilot-alert = {$user} is pulling the pilot out of the {$item}!
+# Borgs
 borg-deconverted = Your laws override your old allegiances. You are no longer part of your former faction.
 
 # Mob state filter
