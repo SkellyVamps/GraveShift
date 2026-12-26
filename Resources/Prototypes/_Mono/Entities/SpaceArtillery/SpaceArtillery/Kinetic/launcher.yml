@@ -7,7 +7,7 @@
   description: A cheap and light 20mm autocannon. Can be remotely activated, or linked up to a GCS.
   components:
   - type: ApcPowerReceiver
-    powerLoad: 200
+    powerLoad: 650 # GraveShift - was 200, follows powerChargeRate
   - type: StaticPrice
     price: 250
   - type: Sprite
@@ -21,7 +21,7 @@
   - type: Appearance
   - type: AutoShootGun
   - type: GunSignalControl
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 700
   - type: DeviceLinkSink
     ports:
@@ -36,7 +36,7 @@
   - type: BatterySelfRecharger
     autoRechargeRate: 550
   - type: SpaceArtillery
-    powerChargeRate: 100
+    powerChargeRate: 550 # GraveShift - was 100, keeps the recharge speed of autoRechargeRate
     powerUsePassive: 100
   - type: Actions
   - type: CombatMode
@@ -75,7 +75,7 @@
     maxCharge: 30000
     startingCharge: 30000
   - type: ExaminableBattery
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 500
   - type: Gun
     fireRate: 1.5
@@ -126,7 +126,7 @@
     maxCharge: 40000
     startingCharge: 40000
   - type: ExaminableBattery
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 500
   - type: Gun
     fireRate: 2.5
@@ -180,7 +180,7 @@
     maxCharge: 40000
     startingCharge: 40000
   - type: ExaminableBattery
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 500
   - type: Gun
     fireRate: 0.05
@@ -230,7 +230,7 @@
     maxCharge: 12000
     startingCharge: 12000
   - type: ExaminableBattery
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 500
   - type: Fixtures
     fixtures:
@@ -296,7 +296,7 @@
     maxCharge: 12000
     startingCharge: 12000
   - type: ExaminableBattery
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 500
   - type: Fixtures
     fixtures:
@@ -361,7 +361,7 @@
     maxCharge: 40000
     startingCharge: 40000
   - type: ExaminableBattery
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 500
   - type: Gun
     fireRate: 0.05
@@ -439,7 +439,7 @@
     maxCharge: 40000
     startingCharge: 40000
   - type: ExaminableBattery
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 500
   - type: Fixtures
     fixtures:
@@ -501,7 +501,7 @@
     maxCharge: 40000
     startingCharge: 40000
   - type: ExaminableBattery
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 500
   - type: Fixtures
     fixtures:

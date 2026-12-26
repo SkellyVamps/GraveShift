@@ -1,6 +1,6 @@
 - type: entity
   id: ResinMembrane
-  parent: WindowRCDResistant
+  parent: [BaseWindowStructure, BaseRCDResistant] # GraveShift - skip Window's glass-shard threshold, which now inherits
   name: resin membrane
   description: Resin just thin enough to let light pass through.
   components:
@@ -44,5 +44,8 @@
         acts: [ "Destruction" ]
   - type: IconSmooth
     key: walls
-    base: membrane
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:CornerSpriteSmoothing
+      mask: [ walls, walls-material, walls-marble, walls-exo, walls-shuttle, walls-plastitanium, windows, windows-reinf, windows-tinted, windows-plasma, windows-plasma-reinf, windows-uranium, windows-uranium-reinf, windows-exo, windows-shuttle, windows-plastitanium, windows-regal, grilles, doors ]
+      base: membrane
   - type: Appearance

@@ -39,12 +39,19 @@ namespace Content.Shared.Humanoid
                 case HumanoidVisualLayers.Head:
                     yield return HumanoidVisualLayers.Head;
                     yield return HumanoidVisualLayers.Eyes;
+                    yield return HumanoidVisualLayers.Eyelids;
+                    yield return HumanoidVisualLayers.OverEyes;
                     yield return HumanoidVisualLayers.HeadSide;
                     yield return HumanoidVisualLayers.HeadTop;
                     yield return HumanoidVisualLayers.Hair;
                     yield return HumanoidVisualLayers.FacialHair;
                     yield return HumanoidVisualLayers.Snout;
                     yield return HumanoidVisualLayers.SnoutCover;
+                    break;
+                case HumanoidVisualLayers.Eyes:
+                    yield return HumanoidVisualLayers.Eyes;
+                    yield return HumanoidVisualLayers.Eyelids;
+                    yield return HumanoidVisualLayers.OverEyes;
                     break;
                 case HumanoidVisualLayers.Snout:
                     yield return HumanoidVisualLayers.Snout;

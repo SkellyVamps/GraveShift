@@ -32,8 +32,14 @@ public enum IdentityBlockerCoverage
 /// <summary>
 ///     Raised on an entity and relayed to inventory to determine if its identity should be knowable.
 /// </summary>
-public sealed class SeeIdentityAttemptEvent : CancellableEntityEventArgs, IInventoryRelayEvent
+public sealed class SeeIdentityAttemptEvent : EntityEventArgs, ICancellableEvent, IInventoryRelayEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     // i.e. masks, helmets, or glasses.
     public SlotFlags TargetSlots => SlotFlags.MASK | SlotFlags.HEAD | SlotFlags.EYES | SlotFlags.OUTERCLOTHING;
 

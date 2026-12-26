@@ -48,7 +48,7 @@ public sealed partial class OmnipresenceSystem : EntitySystem
             var coords = xform.Coordinates.Offset(new Vector2(x, y));
             if (_net.IsServer)
             {
-                var clone = Spawn(comp.CloneProto, coords);
+                var clone = SpawnAttachedTo(comp.CloneProto, coords);
                 affectedCenters.Add(clone);
             }
         }
@@ -59,7 +59,7 @@ public sealed partial class OmnipresenceSystem : EntitySystem
             DoAoEStun(source, comp.StunRange, comp.StunDuration);
         }
 
-        _popup.PopupPredicted(Loc.GetString("hastur-omnipresence-activate"), uid, uid);
+        _popup.PopupEntity(Loc.GetString("hastur-omnipresence-activate"), uid);
         args.Handled = true;
     }
 

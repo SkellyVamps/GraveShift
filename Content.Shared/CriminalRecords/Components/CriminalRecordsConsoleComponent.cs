@@ -5,6 +5,7 @@ using Content.Shared.CriminalRecords.Components;
 using Content.Shared.CriminalRecords;
 using Content.Shared.Radio;
 using Content.Shared.StationRecords;
+using Robust.Shared.GameStates; // GraveShift
 using Robust.Shared.Prototypes;
 using Content.Shared.Security;
 
@@ -13,7 +14,7 @@ namespace Content.Shared.CriminalRecords.Components;
 /// <summary>
 /// A component for Criminal Record Console storing an active station record key and a currently applied filter
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)] // GraveShift - networked
 [Access(typeof(SharedCriminalRecordsConsoleSystem))]
 public sealed partial class CriminalRecordsConsoleComponent : Component
 {
@@ -27,7 +28,7 @@ public sealed partial class CriminalRecordsConsoleComponent : Component
     /// Server then sends a state with just the records, not the listing or filter, and the client updates just that.
     /// I don't know if it's possible to have multiple bui states right now.
     /// </remarks>
-    [DataField]
+    [DataField, AutoNetworkedField] // GraveShift - networked
     public uint? ActiveKey;
 
     /// <summary>

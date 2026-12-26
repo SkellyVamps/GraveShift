@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Prototypes; // GraveShift
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Body.Prototypes;
@@ -9,22 +10,14 @@ public sealed partial class BodyPrototype : IPrototype
 {
     [IdDataField] public string ID { get; private set; } = default!;
 
-    [DataField("name")]
+    [DataField("name", required: true)]
     public string Name { get; private set; } = "";
 
-    [DataField("root")] public string Root { get; private set; } = string.Empty;
+    [DataField("root", required: true)] public string Root { get; private set; } = string.Empty;
 
-    [DataField("slots")] public Dictionary<string, BodyPrototypeSlot> Slots { get; private set; } = new();
-
-    private BodyPrototype() { }
-
-    public BodyPrototype(string id, string name, string root, Dictionary<string, BodyPrototypeSlot> slots)
-    {
-        ID = id;
-        Name = name;
-        Root = root;
-        Slots = slots;
-    }
+    // GraveShift - only the slots need their own reader
+    [DataField("slots", required: true, customTypeSerializer: typeof(BodyPrototypeSlotsSerializer))]
+    public Dictionary<string, BodyPrototypeSlot> Slots { get; private set; } = new();
 }
 
 [DataRecord]

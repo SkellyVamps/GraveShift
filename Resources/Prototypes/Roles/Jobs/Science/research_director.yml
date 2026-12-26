@@ -5,18 +5,12 @@
   name: job-name-rd
   description: job-description-rd
   playTimeTracker: JobResearchDirector
+  # GraveShift - no playtime requirement, jobs need standing points or are open (_GraveShift/Merits/rules.yml)
   requirements:
-  - !type:RoleTimeRequirement
-    role: JobScientist
-    time: 6h # Goobstation
-  - !type:DepartmentTimeRequirement
-    department: Science
-    time: 10h
   - !type:SpeciesRequirement # Goob - None Felinid
     inverted: true
     species:
     - Felinid
-  weight: 10
   startingGear: ResearchDirectorGear
   icon: "JobIconResearchDirector"
   supervisors: job-supervisors-captain

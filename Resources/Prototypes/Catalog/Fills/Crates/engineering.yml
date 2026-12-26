@@ -143,30 +143,6 @@
         amount: 5
 
 - type: entity
-  parent: CrateGenericSteel
-  id: CrateEngineeringJetpack
-  name: jetpack crate
-  description: Two jetpacks for those who don't know how to use fire extinguishers.
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage:
-        id: JetpackBlue
-        amount: 2
-
-- type: entity
-  parent: CrateGenericSteel
-  id: CrateEngineeringMiniJetpack
-  name: mini jetpack crate
-  description: Two mini jetpacks for those who want an extra challenge.
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage:
-        id: JetpackMini
-        amount: 2
-
-- type: entity
   parent: CrateEngineering
   id: CrateAirlockKit
   name: airlock kit
@@ -180,21 +156,6 @@
         - id: CableApcStack
         - id: DoorElectronics
           amount: 6
-
-- type: entity
-  parent: CrateCommandSecure
-  id: CrateEvaKit
-  name: EVA kit
-  description: A set consisting of two prestigious EVA suits and helmets.
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      entity_storage: !type:AllSelector
-        children:
-        - id: ClothingHeadHelmetEVA
-          amount: 2
-        - id: ClothingOuterHardsuitEVA
-          amount: 2
 
 - type: entity
   parent: CrateEngineering
@@ -279,9 +240,11 @@
   name: RPD crate
   description: A crate containing a single rapid piping device.
   components:
-  - type: StorageFill
-    contents:
-    - id: RPD
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: RPD
 
 # Assmos - Extinguisher Nozzle
 - type: entity
@@ -290,9 +253,11 @@
   name: firefighter crate
   description: Contains a firefighter backpack water tank.
   components:
-  - type: StorageFill
-    contents:
-      - id: ClothingBackpackFirefighterTank
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingBackpackFirefighterTank
 
 - type: entity
   parent: CrateEngineering

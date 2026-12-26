@@ -58,8 +58,10 @@
     checkCanInteract: false
     useDelay: 2
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Objects/Weapons/Melee/mantis_blade.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Objects/Weapons/Melee/mantis_blade.rsi
       state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleMantisBladesActionEvent

@@ -7,7 +7,8 @@ using Content.Shared.Electrocution;
 using Content.Shared.Explosion;
 using Content.Shared.Maps;
 using Content.Shared.Slippery;
-using Content.Shared.StatusEffect;
+using Content.Shared.StatusEffectNew; // GraveShift
+using Content.Shared.Stunnable; // GraveShift
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Map;
 
@@ -20,7 +21,9 @@ public abstract partial class SharedHereticAbilitySystem
     protected virtual void SubscribeRust()
     {
         SubscribeLocalEvent<RustbringerComponent, BeforeStaminaDamageEvent>(OnBeforeStaminaDamage);
-        SubscribeLocalEvent<RustbringerComponent, BeforeOldStatusEffectAddedEvent>(OnBeforeStatusEffect);
+        // GraveShift
+        SubscribeLocalEvent<RustbringerComponent, BeforeStatusEffectAddedEvent>(OnBeforeStatusEffect);
+        SubscribeLocalEvent<RustbringerComponent, KnockDownAttemptEvent>(OnKnockDownAttempt);
         SubscribeLocalEvent<RustbringerComponent, SlipAttemptEvent>(OnSlipAttempt);
         SubscribeLocalEvent<RustbringerComponent, GetExplosionResistanceEvent>(OnGetExplosionResists);
         SubscribeLocalEvent<RustbringerComponent, ElectrocutionAttemptEvent>(OnElectrocuteAttempt);
@@ -71,12 +74,20 @@ public abstract partial class SharedHereticAbilitySystem
         args.NoSlip = true;
     }
 
-    private void OnBeforeStatusEffect(Entity<RustbringerComponent> ent, ref BeforeOldStatusEffectAddedEvent args)
+    // GraveShift
+    private void OnBeforeStatusEffect(Entity<RustbringerComponent> ent, ref BeforeStatusEffectAddedEvent args)
     {
-        if (!IsTileRust(Transform(ent).Coordinates, out _))
+        if (args.Effect != SharedStunSystem.StunId || !IsTileRust(Transform(ent).Coordinates, out _))
             return;
 
-        if (args.EffectKey is not ("KnockedDown" or "Stun"))
+        args.Cancelled = true;
+    }
+
+    // GraveShift
+    private void OnKnockDownAttempt(Entity<RustbringerComponent> ent, ref KnockDownAttemptEvent args)
+    {
+        // Without AutoStand it is no knockdown: they lie down on purpose or lost power.
+        if (!args.AutoStand || !IsTileRust(Transform(ent).Coordinates, out _))
             return;
 
         args.Cancelled = true;

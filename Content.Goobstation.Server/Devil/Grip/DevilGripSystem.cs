@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Goobstation.Shared.Devil;
 using Content.Goobstation.Shared.Religion;
 using Content.Server.Chat.Systems;
 using Content.Server.Speech.EntitySystems;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Actions;
 using Content.Shared.Chat;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Interaction;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
@@ -52,11 +53,11 @@ public sealed partial class DevilGripSystem : EntitySystem
             return;
         }
 
-        if (TryComp(target, out StatusEffectsComponent? status))
+        if (HasComp<StatusEffectReceiverComponent>(target)) // GraveShift
         {
             _stun.KnockdownOrStun(target, ent.Comp.KnockdownTime, true);
             _stamina.TakeStaminaDamage(target, ent.Comp.StaminaDamage);
-            _language.DoRatvarian(target, ent.Comp.SpeechTime, true, status);
+            _language.DoRatvarian(target, ent.Comp.SpeechTime, true);
         }
 
         _actions.SetCooldown(devilComp.DevilGrip, ent.Comp.CooldownAfterUse);

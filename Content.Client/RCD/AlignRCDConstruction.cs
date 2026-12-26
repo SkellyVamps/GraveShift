@@ -17,15 +17,15 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Client.RCD;
 
-public sealed class AlignRCDConstruction : PlacementMode
+public sealed partial class AlignRCDConstruction : PlacementMode
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
     private readonly SharedMapSystem _mapSystem;
     private readonly HandsSystem _handsSystem;
     private readonly RCDSystem _rcdSystem;
     private readonly SharedTransformSystem _transformSystem;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IStateManager _stateManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IStateManager _stateManager = default!;
 
     private const float SearchBoxSize = 2f;
     private const float PlaceColorBaseAlpha = 0.5f;
@@ -35,7 +35,7 @@ public sealed class AlignRCDConstruction : PlacementMode
     /// <summary>
     /// This placement mode is not on the engine because it is content specific (i.e., for the RCD)
     /// </summary>
-    public AlignRCDConstruction(PlacementManager pMan) : base(pMan)
+    public AlignRCDConstruction(PlacementSystem pMan) : base(pMan)
     {
         IoCManager.InjectDependencies(this);
         _mapSystem = _entityManager.System<SharedMapSystem>();
@@ -81,8 +81,8 @@ public sealed class AlignRCDConstruction : PlacementMode
 
         var locations = pManager.PlacementType switch
         {
-            PlacementManager.PlacementTypes.Line => LineCoordinates(),
-            PlacementManager.PlacementTypes.Grid => GridCoordinates(),
+            PlacementSystem.PlacementTypes.Line => LineCoordinates(),
+            PlacementSystem.PlacementTypes.Grid => GridCoordinates(),
             _ => SingleCoordinate(),
         };
 
@@ -98,7 +98,7 @@ public sealed class AlignRCDConstruction : PlacementMode
             worldPos = args.Viewport.LocalToWorld(args.Viewport.WorldToLocal(worldPos).Rounded()).Position;
             var worldRot = _transformSystem.GetWorldRotation(coordinate.EntityId) + dirAng;
 
-            sprite.Color = IsValidPosition(coordinate) ? ValidPlaceColor : InvalidPlaceColor;
+            spriteSys.SetColor((uid.Value, sprite), IsValidPosition(coordinate) ? ValidPlaceColor : InvalidPlaceColor);
             spriteSys.RenderSprite((uid.Value, sprite), args.WorldHandle, eyeRot, worldRot, worldPos);
         }
     }

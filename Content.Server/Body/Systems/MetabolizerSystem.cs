@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
-using System.Linq;
 using Content.Server.Body.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Bed.Sleep; // Shitmed Change
+using Content.Shared.Body.Components; // GraveShift
 using Content.Shared.Body.Events;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Prototypes;
@@ -37,12 +37,13 @@ public sealed class MetabolizerSystem : SharedMetabolizerSystem
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
+    [Dependency] private readonly SharedBodySystem _body = default!; // GraveShift
     [Dependency] private readonly SharedEntityConditionsSystem _entityConditions = default!;
     [Dependency] private readonly SharedEntityEffectsSystem _entityEffects = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
 
     private EntityQuery<OrganComponent> _organQuery;
-    private EntityQuery<SolutionContainerManagerComponent> _solutionQuery;
+    private EntityQuery<SolutionManagerComponent> _solutionQuery;
     private static readonly ProtoId<MetabolismGroupPrototype> Gas = "Gas";
     private readonly List<ReagentQuantity> _metabolizeList = new(); // Goob
 
@@ -51,9 +52,8 @@ public sealed class MetabolizerSystem : SharedMetabolizerSystem
         base.Initialize();
 
         _organQuery = GetEntityQuery<OrganComponent>();
-        _solutionQuery = GetEntityQuery<SolutionContainerManagerComponent>();
+        _solutionQuery = GetEntityQuery<SolutionManagerComponent>();
 
-        SubscribeLocalEvent<MetabolizerComponent, ComponentInit>(OnMetabolizerInit);
         SubscribeLocalEvent<MetabolizerComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<MetabolizerComponent, ApplyMetabolicMultiplierEvent>(OnApplyMetabolicMultiplier);
     }
@@ -61,18 +61,15 @@ public sealed class MetabolizerSystem : SharedMetabolizerSystem
     private void OnMapInit(Entity<MetabolizerComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.NextUpdate = _gameTiming.CurTime + ent.Comp.AdjustedUpdateInterval;
+        EnsureMetabolizerSolution(ent); // GraveShift - solutions are entities now, so create them at map init rather than component init
     }
 
-    private void OnMetabolizerInit(Entity<MetabolizerComponent> entity, ref ComponentInit args)
+    private void EnsureMetabolizerSolution(Entity<MetabolizerComponent> entity)
     {
-        if (!entity.Comp.SolutionOnBody)
-        {
-            _solutionContainerSystem.EnsureSolution(entity.Owner, entity.Comp.SolutionName, out _);
-        }
-        else if (_organQuery.CompOrNull(entity)?.Body is { } body)
-        {
-            _solutionContainerSystem.EnsureSolution(body, entity.Comp.SolutionName, out _);
-        }
+        // GraveShift - a metabolizer with the solution on itself is a lung or has its own bloodstream, which create it.
+        // On a body it is always the bloodstream, and an organ can be map initialized before its body.
+        if (entity.Comp.SolutionOnBody && _organQuery.CompOrNull(entity)?.Body is { } body)
+            _solutionContainerSystem.EnsureSolution(body, BloodstreamComponent.BloodSolutionPrototype, out _);
     }
 
     private void OnApplyMetabolicMultiplier(Entity<MetabolizerComponent> ent, ref ApplyMetabolicMultiplierEvent args)
@@ -103,7 +100,23 @@ public sealed class MetabolizerSystem : SharedMetabolizerSystem
         }
     }
 
-    private void TryMetabolize(Entity<MetabolizerComponent, OrganComponent?, SolutionContainerManagerComponent?> ent)
+    /// <inheritdoc/>
+    public override bool BodyHasMetabolizer(EntityUid body, ProtoId<MetabolizerTypePrototype> metabolizer)
+    {
+        // GraveShift: official's bio knife asks this; adapted to Goob's server-side metabolizers.
+        if (TryComp<MetabolizerComponent>(body, out var own) && own.MetabolizerTypes?.Contains(metabolizer) == true)
+            return true;
+
+        foreach (var organ in _body.GetBodyOrganEntityComps<MetabolizerComponent>(body))
+        {
+            if (organ.Comp1.MetabolizerTypes?.Contains(metabolizer) == true)
+                return true;
+        }
+
+        return false;
+    }
+
+    private void TryMetabolize(Entity<MetabolizerComponent, OrganComponent?, SolutionManagerComponent?> ent)
     {
         _organQuery.Resolve(ent, ref ent.Comp2, logMissing: false);
 
@@ -319,4 +332,3 @@ public sealed class MetabolizerSystem : SharedMetabolizerSystem
         return true;
     }
 }
-

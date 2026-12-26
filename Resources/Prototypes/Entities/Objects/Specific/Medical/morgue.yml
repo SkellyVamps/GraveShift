@@ -6,6 +6,8 @@
   name: body bag
   description: A plastic bag designed for the storage and transportation of cadavers to stop body decomposition.
   components:
+  - type: VoiceContainerAcoustics # GraveShift - voice acoustics
+    penalty: 1
   - type: Item
     size: Small
     heldPrefix: bag
@@ -58,6 +60,10 @@
       path: /Audio/Misc/zip.ogg
     openSound:
       path: /Audio/Misc/zip.ogg
+  - type: ContainerAir
+    airVolume: 200
+    air:
+      volume: 200
   - type: EntityStorageLayingDownOverride
   - type: Appearance
   - type: EntityStorageVisuals
@@ -119,7 +125,7 @@
 #   snap: Center
 
 - type: entity
-  parent: BaseItem
+  parent: [SolutionFood, SolutionTiny, BaseItem]
   id: Ash
   name: ash
   description: This used to be something, but now it's not.
@@ -134,13 +140,11 @@
     - Burnt
     - Trash
     - Ash # Goobstation
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 50
-        reagents:
-        - ReagentId: Ash
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ash
+        Quantity: 15
   - type: SolutionSpiker
     sourceSolution: food
     ignoreEmpty: true
@@ -156,22 +160,21 @@
   name: ectoplasm
   description: Much less deadly in this form.
   components:
-    - type: Sprite
-      sprite: Mobs/Ghosts/revenant.rsi
-      state: ectoplasm
-    - type: Tag
-      tags:
-        - Trash
-        - Ectoplasm
-    - type: SolutionContainerManager
-      solutions:
-        food:
-          maxVol: 50
-          reagents:
-            - ReagentId: Ash
-              Quantity: 25
-            - ReagentId: Necrosol
-              Quantity: 25
-    - type: GuideHelp
-      guides:
-      - MinorAntagonists
+  - type: Sprite
+    sprite: Mobs/Ghosts/revenant.rsi
+    state: ectoplasm
+  - type: Tag
+    tags:
+      - Trash
+      - Ectoplasm
+  - type: Solution
+    solution:
+      maxVol: 40 # GraveShift - fits Goob's amounts
+      reagents:
+      - ReagentId: Fresium
+        Quantity: 15
+      - ReagentId: Necrosol
+        Quantity: 25 # Goobstation
+  - type: GuideHelp
+    guides:
+    - MinorAntagonists

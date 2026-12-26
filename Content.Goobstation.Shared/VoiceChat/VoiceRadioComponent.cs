@@ -13,15 +13,16 @@ public sealed partial class VoiceRadioComponent : Component
     [AutoNetworkedField]
     public List<ProtoId<RadioChannelPrototype>> Channels = new();
 
+    // GraveShift - a radio channel or a voice-only channel inside one: always the primary or secondary channel
     [AutoNetworkedField]
-    public ProtoId<RadioChannelPrototype>? Active;
+    public string? Active;
 
     [AutoNetworkedField]
     public List<ProtoId<RadioChannelPrototype>> Receive = new();
 }
 
 [Serializable, NetSerializable]
-public sealed class VoiceRadioSelectEvent(ProtoId<RadioChannelPrototype>? channel) : EntityEventArgs
+public sealed class VoiceRadioSelectEvent(string? channel) : EntityEventArgs // GraveShift - was only a radio channel
 {
-    public readonly ProtoId<RadioChannelPrototype>? Channel = channel;
+    public readonly string? Channel = channel; // GraveShift
 }

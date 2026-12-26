@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: [ ConstructibleMachine, BaseMachinePowered ]
+  parent: [ ConstructibleMachine, BaseMachinePowered, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   id: RoboticArm
   name: robotic arm
   description: A high-tech robotic arm capable of moving items to and from machines that have automation upgrades.
@@ -112,7 +112,7 @@
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: BasicDevice
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 5
   # Power
   - type: ApcPowerReceiver

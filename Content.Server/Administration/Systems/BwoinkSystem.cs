@@ -37,17 +37,17 @@ namespace Content.Server.Administration.Systems
     {
         private const string RateLimitKey = "AdminHelp";
 
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly IConfigurationManager _config = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IPlayerLocator _playerLocator = default!;
-        [Dependency] private readonly GameTicker _gameTicker = default!;
-        [Dependency] private readonly SharedMindSystem _minds = default!;
-        [Dependency] private readonly IAfkManager _afkManager = default!;
-        [Dependency] private readonly IServerDbManager _dbManager = default!;
-        [Dependency] private readonly PlayerRateLimitManager _rateLimit = default!;
-        [Dependency] private readonly IServerPreferencesManager _preferencesManager = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private IAdminManager _adminManager = default!;
+        [Dependency] private IConfigurationManager _config = default!;
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private IPlayerLocator _playerLocator = default!;
+        [Dependency] private ServerGameTicker _gameTicker = default!;
+        [Dependency] private SharedMindSystem _minds = default!;
+        [Dependency] private IAfkManager _afkManager = default!;
+        [Dependency] private IServerDbManager _dbManager = default!;
+        [Dependency] private PlayerRateLimitManager _rateLimit = default!;
+        [Dependency] private IServerPreferencesManager _preferencesManager = default!;
 
         [GeneratedRegex(@"^https://(?:(?:canary|ptb)\.)?discord\.com/api/webhooks/(\d+)/((?!.*/).*)$")]
         private static partial Regex DiscordRegex();
@@ -98,7 +98,7 @@ namespace Content.Server.Administration.Systems
             Subs.CVar(_config, CCVars.DiscordAHelpAvatar, OnAvatarChanged, true);
             Subs.CVar(_config, CVars.GameHostName, OnServerNameChanged, true);
             Subs.CVar(_config, CCVars.AdminAhelpOverrideClientName, OnOverrideChanged, true);
-            _sawmill = IoCManager.Resolve<ILogManager>().GetSawmill("AHELP");
+            _sawmill = LogManager.GetSawmill("AHELP");
 
             var defaultParams = new AHelpMessageParams(
                 string.Empty,
@@ -302,7 +302,7 @@ namespace Content.Server.Administration.Systems
             {
                 var id = interaction.Id;
                 if (id == null)
-                    return;
+                    continue; // GraveShift, was return - one message without an answer must not cost the others their links
 
                 _oldMessageIds[user] = id;
             }
@@ -343,6 +343,9 @@ namespace Content.Server.Administration.Systems
         private async void OnWebhookChanged(string url)
         {
             _webhookUrl = url;
+            _webhookData = null; // GraveShift - links to messages of another address would lead nowhere
+            _oldMessageIds.Clear(); // GraveShift
+            _relayMessages.Clear(); // GraveShift
 
             RaiseNetworkEvent(new BwoinkDiscordRelayUpdated(!string.IsNullOrWhiteSpace(url)));
 
@@ -356,7 +359,7 @@ namespace Content.Server.Administration.Systems
             {
                 // TODO: Ideally, CVar validation during setting should be better integrated
                 Log.Warning("Webhook URL does not appear to be valid. Using anyways...");
-                await GetWebhookData(url); // Frontier - Support for Custom URLS, we still want to see if theres Webhook data available
+                await UpdateWebhookData(url, true); // GraveShift, was GetWebhookData // Frontier - Support for Custom URLS, we still want to see if theres Webhook data available
                 return;
             }
 
@@ -367,18 +370,18 @@ namespace Content.Server.Administration.Systems
             }
 
             // Fire and forget
-            await GetWebhookData(url); // Frontier - Support for Custom URLS
+            await UpdateWebhookData(url, false); // GraveShift, was GetWebhookData // Frontier - Support for Custom URLS
         }
 
-        private async Task<WebhookData?> GetWebhookData(string url)
+        private async Task<WebhookData?> GetWebhookData(string url, LogLevel failure = LogLevel.Error) // GraveShift - level
         {
             var response = await _httpClient.GetAsync(url);
 
             var content = await response.Content.ReadAsStringAsync();
             if (!response.IsSuccessStatusCode)
             {
-                _sawmill.Log(LogLevel.Error,
-                    $"Webhook returned bad status code when trying to get webhook data (perhaps the webhook URL is invalid?): {response.StatusCode}\nResponse: {content}");
+                _sawmill.Log(failure, // GraveShift - level
+                    $"Webhook returned bad status code when trying to get webhook data (perhaps the webhook URL is invalid?): {response.StatusCode}\nResponse: {HideAddresses(content)}");
                 return null;
             }
 
@@ -395,7 +398,7 @@ namespace Content.Server.Administration.Systems
             _avatarUrl = url;
         }
 
-        private async void ProcessQueue(NetUserId userId, Queue<DiscordRelayedData> messages)
+        private async Task ProcessQueue(NetUserId userId, Queue<DiscordRelayedData> messages) // GraveShift, was void: call RelayQueue
         {
             // Whether an embed already exists for this player
             var exists = _relayMessages.TryGetValue(userId, out var existingEmbed);
@@ -417,22 +420,8 @@ namespace Content.Server.Administration.Systems
                     return;
                 }
 
-                var linkToPrevious = string.Empty;
-
-                // If we have all the data required, we can link to the embed of the previous round or embed that was too long
-                if (_webhookData is { GuildId: { } guildId, ChannelId: { } channelId })
-                {
-                    if (tooLong && existingEmbed?.Id != null)
-                    {
-                        linkToPrevious =
-                            $"**[Go to previous embed of this round](https://discord.com/channels/{guildId}/{channelId}/{existingEmbed.Id})**\n";
-                    }
-                    else if (_oldMessageIds.TryGetValue(userId, out var id) && !string.IsNullOrEmpty(id))
-                    {
-                        linkToPrevious =
-                            $"**[Go to last round's conversation with this player](https://discord.com/channels/{guildId}/{channelId}/{id})**\n";
-                    }
-                }
+                // GraveShift - a link to the embed that was too long, or to the one of the previous round
+                var linkToPrevious = GetPreviousLink(_webhookData, tooLong && _relayMessages.ContainsKey(userId) ? existingEmbed?.Id : null, _oldMessageIds.GetValueOrDefault(userId));
 
                 var characterName = _minds.GetCharacterName(userId);
                 existingEmbed = new DiscordRelayInteraction()
@@ -486,18 +475,20 @@ namespace Content.Server.Administration.Systems
                 userId.UserId, // Frontier, this is used to identify the players in the webhook
                 existingEmbed.CharacterName);
 
+            var url = _webhookUrl; // GraveShift - it can change while waiting for the answer
+
             // If there is no existing embed, create a new one
             // Otherwise patch (edit) it
             if (existingEmbed.Id == null)
             {
-                var request = await _httpClient.PostAsync($"{_webhookUrl}?wait=true",
+                var request = await _httpClient.PostAsync($"{url}?wait=true",
                     new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json"));
 
                 var content = await request.Content.ReadAsStringAsync();
                 if (!request.IsSuccessStatusCode)
                 {
                     _sawmill.Log(LogLevel.Error,
-                        $"Discord returned bad status code when posting message (perhaps the message is too long?): {request.StatusCode}\nResponse: {content}");
+                        $"Discord returned bad status code when posting message (perhaps the message is too long?): {request.StatusCode}\nResponse: {HideAddresses(content)}");
                     _relayMessages.Remove(userId);
                     return;
                 }
@@ -506,7 +497,7 @@ namespace Content.Server.Administration.Systems
                 if (id == null)
                 {
                     _sawmill.Log(LogLevel.Error,
-                        $"Could not find id in json-content returned from discord webhook: {content}");
+                        $"Could not find id in json-content returned from discord webhook: {HideAddresses(content)}");
                     _relayMessages.Remove(userId);
                     return;
                 }
@@ -515,20 +506,20 @@ namespace Content.Server.Administration.Systems
             }
             else
             {
-                var request = await _httpClient.PatchAsync($"{_webhookUrl}/messages/{existingEmbed.Id}",
+                var request = await _httpClient.PatchAsync($"{url}/messages/{existingEmbed.Id}",
                     new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json"));
 
                 if (!request.IsSuccessStatusCode)
                 {
                     var content = await request.Content.ReadAsStringAsync();
                     _sawmill.Log(LogLevel.Error,
-                        $"Discord returned bad status code when patching message (perhaps the message is too long?): {request.StatusCode}\nResponse: {content}");
+                        $"Discord returned bad status code when patching message (perhaps the message is too long?): {request.StatusCode}\nResponse: {HideAddresses(content)}");
                     _relayMessages.Remove(userId);
                     return;
                 }
             }
 
-            _relayMessages[userId] = existingEmbed;
+            KeepAnswered(userId, existingEmbed, url); // GraveShift, was _relayMessages[userId] = existingEmbed
 
             // Actually do the on call relay last, we just need to grab it before we dequeue every message above.
             if (onCallRelay &&
@@ -539,18 +530,8 @@ namespace Content.Server.Administration.Systems
 
                 if (!string.IsNullOrEmpty(roleMention))
                 {
-                    var message = new StringBuilder();
-                    message.AppendLine($"<@&{roleMention}>");
-                    message.AppendLine("Unanswered SOS");
-
-                    // Need webhook data to get the correct link for that channel rather than on-call data.
-                    if (_webhookData is { GuildId: { } guildId, ChannelId: { } channelId })
-                    {
-                        message.AppendLine(
-                            $"**[Go to ahelp](https://discord.com/channels/{guildId}/{channelId}/{existingEmbed.Id})**");
-                    }
-
-                    payload = GeneratePayload(message.ToString(), existingEmbed.Username, userId, existingEmbed.CharacterName);
+                    // GraveShift - with a link to the conversation
+                    payload = GeneratePayload(GetOnCallText(roleMention, _webhookData, _webhookUrl == url ? existingEmbed.Id : null), existingEmbed.Username, userId, existingEmbed.CharacterName);
 
                     var request = await _httpClient.PostAsync($"{_onCallUrl}?wait=true",
                         new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json"));
@@ -558,7 +539,7 @@ namespace Content.Server.Administration.Systems
                     var content = await request.Content.ReadAsStringAsync();
                     if (!request.IsSuccessStatusCode)
                     {
-                        _sawmill.Log(LogLevel.Error, $"Discord returned bad status code when posting relay message (perhaps the message is too long?): {request.StatusCode}\nResponse: {content}");
+                        _sawmill.Log(LogLevel.Error, $"Discord returned bad status code when posting relay message (perhaps the message is too long?): {request.StatusCode}\nResponse: {HideAddresses(content)}");
                     }
                 }
             }
@@ -566,8 +547,6 @@ namespace Content.Server.Administration.Systems
             {
                 existingEmbed.OnCall = false;
             }
-
-            _processingChannels.Remove(userId);
         }
 
         private WebhookPayload GeneratePayload(string messages, string username, Guid userId, string? characterName = null) // Frontier: added Guid
@@ -618,6 +597,8 @@ namespace Content.Server.Administration.Systems
         {
             base.Update(frameTime);
 
+            SendWaitingMessages(); // GraveShift
+
             foreach (var userId in _messageQueues.Keys.ToArray())
             {
                 if (_processingChannels.Contains(userId))
@@ -630,7 +611,7 @@ namespace Content.Server.Administration.Systems
 
                 _processingChannels.Add(userId);
 
-                ProcessQueue(userId, queue);
+                RelayQueue(userId, queue); // GraveShift, was ProcessQueue
             }
         }
 
@@ -675,6 +656,8 @@ namespace Content.Server.Administration.Systems
             if (_rateLimit.CountAction(eventArgs.SenderSession, RateLimitKey) != RateLimitStatus.Allowed)
                 return;
 
+            _afkManager.PlayerDidAction(senderSession); // GraveShift - as official: writing here counts as activity
+
             var bwoinkParams = new BwoinkParams(message,
                 eventArgs.SenderSession.UserId,
                 senderAdmin,
@@ -697,16 +680,17 @@ namespace Content.Server.Administration.Systems
             var escapedText = FormattedMessage.EscapeText(bwoinkParams.Message.Text);
             var adminColor = _config.GetCVar(GoobCVars.AdminBwoinkColor);
             var adminPrefix = "";
-            var bwoinkText = $"{bwoinkParams.SenderName}";
+            var senderName = FormattedMessage.EscapeText(bwoinkParams.SenderName); // GraveShift - names are only text
+            var bwoinkText = senderName; // GraveShift
 
             //Getting an administrator position
             if (_config.GetCVar(CCVars.AhelpAdminPrefix))
             {
                 if (bwoinkParams.SenderAdmin is not null && bwoinkParams.SenderAdmin.Title is not null)
-                    adminPrefix = $"[bold]\\[{bwoinkParams.SenderAdmin.Title}\\][/bold] ";
+                    adminPrefix = $"[bold]\\[{FormattedMessage.EscapeText(bwoinkParams.SenderAdmin.Title)}\\][/bold] "; // GraveShift - escaped
 
                 if (_config.GetCVar(GoobCVars.UseDiscordRoleName) && bwoinkParams.RoleName is not null)
-                    adminPrefix = $"[bold]\\[{bwoinkParams.RoleName}\\][/bold] ";
+                    adminPrefix = $"[bold]\\[{FormattedMessage.EscapeText(bwoinkParams.RoleName)}\\][/bold] "; // GraveShift - escaped
             }
 
             // If role color is enabled and exists, use it, otherwise use the discord reply color
@@ -728,38 +712,34 @@ namespace Content.Server.Administration.Systems
             {
                 if (bwoinkParams.SenderAdmin.Flags ==
                     AdminFlags.Adminhelp) // Mentor. Not full admin. That's why it's colored differently.
-                    bwoinkText = $"[color=purple]{adminPrefix}{bwoinkParams.SenderName}[/color]";
+                    bwoinkText = $"[color=purple]{adminPrefix}{senderName}[/color]";
                 else if (bwoinkParams.FromWebhook || bwoinkParams.SenderAdmin.HasFlag(AdminFlags.Adminhelp)) // Frontier: anything sent via webhooks are from an admin.
-                    bwoinkText = $"[color={adminColor}]{adminPrefix}{bwoinkParams.SenderName}[/color]";
+                    bwoinkText = $"[color={adminColor}]{adminPrefix}{senderName}[/color]";
             }
 
             if (bwoinkParams.FromWebhook)
                 bwoinkText = $"{_config.GetCVar(GoobCVars.DiscordReplyPrefix)}{bwoinkText}";
 
-            bwoinkText = $"{(bwoinkParams.Message.AdminOnly ? Loc.GetString("bwoink-message-admin-only") : !bwoinkParams.Message.PlaySound ? Loc.GetString("bwoink-message-silent") : "")} {bwoinkText}: {escapedText}";
+            bwoinkText = $"{(bwoinkParams.Message.AdminOnly ? Loc.GetString("bwoink-message-admin-only") : !bwoinkParams.Message.PlaySound ? Loc.GetString("bwoink-message-silent") : "")} {bwoinkText}: ";
+            var messageStart = bwoinkText; // GraveShift
+            bwoinkText += escapedText; // GraveShift
 
             // If it's not an admin / admin chooses to keep the sound and message is not an admin only message, then play it.
             var playSound = (bwoinkParams.SenderAdmin == null || bwoinkParams.Message.PlaySound) && !bwoinkParams.Message.AdminOnly;
             var msg = new BwoinkTextMessage(bwoinkParams.Message.UserId, bwoinkParams.SenderId, bwoinkText, playSound: playSound, adminOnly: bwoinkParams.Message.AdminOnly);
 
-            LogBwoink(msg);
 
             var admins = GetTargetAdmins();
 
             // Notify all admins
             if (!bwoinkParams.UserOnly)
-            {
-                foreach (var channel in admins)
-                {
-                    RaiseNetworkEvent(msg, channel);
-                }
-            }
+                SendWithNameLinks(msg, messageStart, bwoinkParams.Message.Text, admins); // GraveShift, was msg to each of them
 
             string adminPrefixWebhook = "";
 
             if (_config.GetCVar(CCVars.AhelpAdminPrefixWebhook) && bwoinkParams.SenderAdmin is not null && bwoinkParams.SenderAdmin.Title is not null)
             {
-                adminPrefixWebhook = $"[bold]\\[{bwoinkParams.SenderAdmin.Title}\\][/bold] ";
+                adminPrefixWebhook = $"[bold]\\[{FormattedMessage.EscapeText(bwoinkParams.SenderAdmin.Title)}\\][/bold] "; // GraveShift - escaped
             }
 
             // Notify player
@@ -779,7 +759,7 @@ namespace Content.Server.Administration.Systems
                         else if (bwoinkParams.SenderAdmin is not null && bwoinkParams.SenderAdmin.HasFlag(AdminFlags.Adminhelp))
                             overrideMsgText = $"[color=red]{adminPrefixWebhook}{_overrideClientName}[/color]";
                         else
-                            overrideMsgText = $"{bwoinkParams.SenderName}"; // Not an admin, name is not overridden.
+                            overrideMsgText = senderName; // Not an admin, name is not overridden.
 
                         if (bwoinkParams.FromWebhook)
                             overrideMsgText = $"{_config.GetCVar(GoobCVars.DiscordReplyPrefix)}{overrideMsgText}";

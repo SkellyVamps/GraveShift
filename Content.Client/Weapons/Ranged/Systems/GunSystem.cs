@@ -4,8 +4,6 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.Animations;
 using Content.Client.Clickable;
-using Content.Client.Items;
-using Content.Client.Weapons.Ranged.Components;
 using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared.Camera;
 using Content.Shared.CCVar;
@@ -25,7 +23,6 @@ using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
 using Robust.Client.Player;
-using Robust.Client.State;
 using Robust.Shared.Animations;
 using Robust.Shared.Audio;
 using Robust.Shared.Configuration;
@@ -43,21 +40,25 @@ namespace Content.Client.Weapons.Ranged.Systems;
 
 public sealed partial class GunSystem : SharedGunSystem
 {
-    [Dependency] private readonly AnimationPlayerSystem _animPlayer = default!;
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly InputSystem _inputSystem = default!;
-    [Dependency] private readonly IOverlayManager _overlayManager = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IStateManager _state = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly SharedCameraRecoilSystem _recoil = default!;
-    [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly SpriteTreeSystem _spriteTree = default!;
-    [Dependency] private readonly ClickableSystem _clickable = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
+    [Dependency] private IOverlayManager _overlayManager = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IEyeManager _eyeManager = default!;
+    [Dependency] private IInputManager _inputManager = default!;
+
+    [Dependency] private InputSystem _inputSystem = default!;
+    [Dependency] private AnimationPlayerSystem _animPlayer = default!;
+    [Dependency] private ClickableSystem _clickable = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedCameraRecoilSystem _recoil = default!;
+    [Dependency] private SharedMapSystem _maps = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private SpriteTreeSystem _spriteTree = default!;
+    [Dependency] private SharedPointLightSystem _pointLight = default!;
+
+    [Dependency] private EntityQuery<SpriteComponent> _spriteQuery;
 
     public static readonly EntProtoId HitscanProto = "HitscanEffect";
     private GunTargetEntityComparer _comparer = default!;
@@ -96,18 +97,13 @@ public sealed partial class GunSystem : SharedGunSystem
     {
         base.Initialize();
         UpdatesOutsidePrediction = true;
-        SubscribeLocalEvent<AmmoCounterComponent, ItemStatusCollectMessage>(OnAmmoCounterCollect);
         SubscribeAllEvent<MuzzleFlashEvent>(OnMuzzleFlash);
 
         // Plays animated effects on the client.
         SubscribeAllEvent<HitscanEvent>(OnHitscan); // Trauma - all instead of network, predicted shots raise it locally
 
-        InitializeMagazineVisuals();
-        InitializeSpentAmmo();
-
         _comparer = new GunTargetEntityComparer();
     }
-
 
     private void OnMuzzleFlash(MuzzleFlashEvent args)
     {
@@ -116,6 +112,7 @@ public sealed partial class GunSystem : SharedGunSystem
         CreateEffect(gunUid, args, gunUid);
     }
 
+    // Trauma - subscribed with SubscribeAllEvent in Initialize instead of [SubscribeNetworkEvent]
     private void OnHitscan(HitscanEvent ev)
     {
         // ALL I WANT IS AN ANIMATED EFFECT
@@ -126,34 +123,76 @@ public sealed partial class GunSystem : SharedGunSystem
         // E.g., if a grid rotates while part of the beam is parented to the grid, and part of it is parented to the map.
         // Ideally, there should only be one entity, with one sprite that has multiple layers
         // Or at the very least, have the other entities parented to the same entity to make sure they stick together.
-        foreach (var a in ev.Sprites)
+
+        if (!_protoManager.TryIndex(ev.ProtoId, out var entityPrototype))
+            return;
+
+        if (!entityPrototype.TryComp<HitscanBasicVisualsComponent>(out var vizComp, Factory))
+            return;
+
+        var fromCoordinates = GetCoordinates(ev.Coordinates);
+        var shotAngle = ev.Angle;
+        var distance = ev.Distance;
+        var shotAngleVec = shotAngle.ToVec();
+        var impactFlashLength = vizComp.ImpactFlash != null ? 0.5f : 0.0f;
+
+        if (distance >= 1f)
         {
-            if (a.Sprite is not SpriteSpecifier.Rsi rsi)
-                continue;
-
-            var coords = GetCoordinates(a.coordinates);
-
-            if (!TryComp(coords.EntityId, out TransformComponent? relativeXform))
-                continue;
-
-            var ent = Spawn(HitscanProto, coords);
-            var sprite = Comp<SpriteComponent>(ent);
-
-            var xform = Transform(ent);
-            var targetWorldRot = a.angle + _xform.GetWorldRotation(relativeXform);
-            var delta = targetWorldRot - _xform.GetWorldRotation(xform);
-            _xform.SetLocalRotationNoLerp(ent, xform.LocalRotation + delta, xform);
-
-            sprite[EffectLayers.Unshaded].AutoAnimated = false;
-            _sprite.LayerSetSprite((ent, sprite), EffectLayers.Unshaded, rsi);
-            _sprite.LayerSetRsiState((ent, sprite), EffectLayers.Unshaded, rsi.RsiState);
-            _sprite.SetScale((ent, sprite), new Vector2(a.Distance, 1f));
-            sprite[EffectLayers.Unshaded].Visible = true;
-
-            var anim = new Animation()
+            if (vizComp.MuzzleFlash != null)
             {
-                Length = TimeSpan.FromSeconds(0.48f),
-                AnimationTracks =
+                SpawnHitscan(fromCoordinates, shotAngle, vizComp.MuzzleFlash, 1f, vizComp.LightColor, vizComp.LightRadius);
+            }
+
+            if (vizComp.TravelFlash != null)
+            {
+                var muzzleFlashLength = vizComp.MuzzleFlash != null ? 1.0f : 0.0f;
+                var actualDistance = distance - muzzleFlashLength - impactFlashLength;
+                var segments = Math.Max(1, (int)MathF.Round(actualDistance));
+                var segmentLength = actualDistance / segments;
+
+                var startCoords = fromCoordinates.Offset(shotAngleVec * (muzzleFlashLength + (segmentLength - 1f) * 0.5f));
+
+                for (var i = 0; i < segments; i++)
+                {
+                    var coords = startCoords.Offset(shotAngleVec * i * segmentLength);
+                    SpawnHitscan(coords, shotAngle, vizComp.TravelFlash, segmentLength, vizComp.LightColor, vizComp.LightRadius);
+                }
+            }
+        }
+
+        if (vizComp.ImpactFlash != null)
+        {
+            var coords = fromCoordinates.Offset(shotAngleVec * (distance - impactFlashLength));
+            SpawnHitscan(coords, shotAngle, vizComp.ImpactFlash, 1f, vizComp.LightColor, vizComp.LightRadius);
+        }
+    }
+
+    private void SpawnHitscan(EntityCoordinates coords, Angle angle, SpriteSpecifier? ss, float distance, Color? color, float radius)
+    {
+        if (ss is not SpriteSpecifier.Rsi rsi)
+            return;
+
+        if (!TryComp(coords.EntityId, out TransformComponent? relativeXform))
+            return;
+
+        var ent = SpawnAtPosition(HitscanProto, coords);
+        var sprite = _spriteQuery.Comp(ent);
+
+        var xform = Transform(ent);
+        var targetWorldRot = angle + _xform.GetWorldRotation(relativeXform);
+        var delta = targetWorldRot - _xform.GetWorldRotation(xform);
+        _xform.SetLocalRotationNoLerp(ent, xform.LocalRotation + delta, xform);
+
+        sprite[EffectLayers.Unshaded].AutoAnimated = false;
+        _sprite.LayerSetSprite((ent, sprite), EffectLayers.Unshaded, rsi);
+        _sprite.LayerSetRsiState((ent, sprite), EffectLayers.Unshaded, rsi.RsiState);
+        _sprite.SetScale((ent, sprite), new Vector2(distance, 1f));
+        sprite[EffectLayers.Unshaded].Visible = true;
+
+        var anim = new Animation()
+        {
+            Length = TimeSpan.FromSeconds(0.48f),
+            AnimationTracks =
                 {
                     new AnimationTrackSpriteFlick()
                     {
@@ -164,10 +203,16 @@ public sealed partial class GunSystem : SharedGunSystem
                         }
                     }
                 }
-            };
+        };
 
-            _animPlayer.Play(ent, anim, "hitscan-effect");
+        if (color != null)
+        {
+            var light = _pointLight.EnsureLight(ent);
+            _pointLight.SetColor(ent, color.Value, light);
+            _pointLight.SetRadius(ent, radius, light);
         }
+
+        _animPlayer.Play(ent, anim, "hitscan-effect");
     }
 
     public override void Update(float frameTime)
@@ -247,14 +292,6 @@ public sealed partial class GunSystem : SharedGunSystem
         _recoil.KickCamera(user.Value, recoil.Normalized() * 0.13f * recoilScalar); // Goob
     }
 
-    protected override void Popup(string message, EntityUid? uid, EntityUid? user)
-    {
-        if (uid == null || user == null || !Timing.IsFirstTimePredicted)
-            return;
-
-        PopupSystem.PopupEntity(message, uid.Value, user.Value);
-    }
-
     protected override void CreateEffect(EntityUid gunUid, MuzzleFlashEvent message, EntityUid? tracked = null)
     {
         if (!Timing.IsFirstTimePredicted)
@@ -285,7 +322,7 @@ public sealed partial class GunSystem : SharedGunSystem
             return;
         }
 
-        var ent = Spawn(message.Prototype, coordinates);
+        var ent = SpawnAttachedTo(message.Prototype, coordinates);
         TransformSystem.SetWorldRotationNoLerp(ent, message.Angle);
 
         if (tracked != null)

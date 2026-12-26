@@ -12,20 +12,24 @@ using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Eui;
 using Microsoft.Extensions.ObjectPool;
+using Robust.Server.Player;
 using Robust.Shared.Configuration;
+using Robust.Shared.Enums;
+using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using static Content.Shared.Administration.Logs.AdminLogsEuiMsg;
 
 namespace Content.Server.Administration.Logs;
 
-public sealed class AdminLogsEui : BaseEui
+public sealed partial class AdminLogsEui : BaseEui
 {
-    [Dependency] private readonly IAdminLogManager _adminLogs = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
-    [Dependency] private readonly IEntityManager _e = default!;
+    [Dependency] private IAdminLogManager _adminLogs = default!;
+    [Dependency] private IAdminManager _adminManager = default!;
+    [Dependency] private ILogManager _logManager = default!;
+    [Dependency] private IConfigurationManager _configuration = default!;
+    [Dependency] private IEntityManager _e = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
 
     private readonly ISawmill _sawmill;
 
@@ -33,6 +37,11 @@ public sealed class AdminLogsEui : BaseEui
     private bool _isLoading = true;
     private readonly Dictionary<Guid, string> _players = new();
     private int _roundLogs;
+
+    /// <summary>
+    ///     The round whose players and log count are loaded.
+    /// </summary>
+    private int? _loadedRound;
     private CancellationTokenSource _logSendCancellation = new();
     private LogFilter _filter;
 
@@ -54,16 +63,29 @@ public sealed class AdminLogsEui : BaseEui
         };
     }
 
-    private int CurrentRoundId => _e.System<GameTicker>().RoundId;
+    private int CurrentRoundId => _e.System<ServerGameTicker>().RoundId;
 
     public override async void Opened()
     {
         base.Opened();
 
         _adminManager.OnPermsChanged += OnPermsChanged;
+        _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
 
         var roundId = _filter.Round ?? CurrentRoundId;
         await LoadFromDb(roundId);
+    }
+
+    private void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs args)
+    {
+        if (_isLoading || _loadedRound != CurrentRoundId)
+            return;
+
+        if (args.NewStatus is SessionStatus.Disconnected or SessionStatus.Zombie)
+            return;
+
+        if (_players.TryAdd(args.Session.UserId.UserId, args.Session.Name))
+            StateDirty();
     }
 
     private void ClientBatchSizeChanged(int value)
@@ -89,7 +111,11 @@ public sealed class AdminLogsEui : BaseEui
             };
         }
 
-        var state = new AdminLogsEuiState(CurrentRoundId, _players, _roundLogs);
+        var roundLogs = _loadedRound is { } round && _adminLogs.TryGetCachedLogCount(round, out var cached)
+            ? cached
+            : _roundLogs;
+
+        var state = new AdminLogsEuiState(CurrentRoundId, _players, roundLogs);
 
         return state;
     }
@@ -109,7 +135,7 @@ public sealed class AdminLogsEui : BaseEui
             {
                 _sawmill.Info($"Admin log request from admin with id {Player.UserId.UserId} and name {Player.Name}");
 
-                _logSendCancellation.Cancel();
+                await _logSendCancellation.CancelAsync();
                 _logSendCancellation = new CancellationTokenSource();
                 _filter = new LogFilter
                 {
@@ -129,7 +155,14 @@ public sealed class AdminLogsEui : BaseEui
                 };
 
                 var roundId = _filter.Round ??= CurrentRoundId;
-                await LoadFromDb(roundId);
+                if (roundId != _loadedRound)
+                {
+                    await LoadFromDb(roundId);
+                }
+                else
+                {
+                    StateDirty();
+                }
 
                 SendLogs(true, _filter);
                 break;
@@ -144,10 +177,11 @@ public sealed class AdminLogsEui : BaseEui
         }
     }
 
-    public void SetLogFilter(string? search = null, bool invertTypes = false, HashSet<LogType>? types = null)
+    public void SetLogFilter(string? search = null, List<Guid>? players = null, bool invertTypes = false, HashSet<LogType>? types = null)
     {
         var message = new SetLogFilter(
             search,
+            players,
             invertTypes,
             types);
 
@@ -159,8 +193,16 @@ public sealed class AdminLogsEui : BaseEui
         var stopwatch = new Stopwatch();
         stopwatch.Start();
 
-        var logs = await Task.Run(async () => await _adminLogs.All(filter, _adminLogListPool.Get),
-            filter.CancellationToken);
+        List<SharedAdminLog> logs;
+        try
+        {
+            logs = await Task.Run(async () => await _adminLogs.All(filter, _adminLogListPool.Get),
+                filter.CancellationToken);
+        }
+        catch (OperationCanceledException) when (filter.CancellationToken.IsCancellationRequested)
+        {
+            return;
+        }
 
         if (logs.Count > 0)
         {
@@ -194,6 +236,7 @@ public sealed class AdminLogsEui : BaseEui
 
         _configuration.UnsubValueChanged(CCVars.AdminLogsClientBatchSize, ClientBatchSizeChanged);
         _adminManager.OnPermsChanged -= OnPermsChanged;
+        _playerManager.PlayerStatusChanged -= OnPlayerStatusChanged;
 
         _logSendCancellation.Cancel();
         _logSendCancellation.Dispose();
@@ -218,7 +261,18 @@ public sealed class AdminLogsEui : BaseEui
             _players.Add(id, name);
         }
 
+        // Players can connect while the round is loading, before their round row is saved.
+        // Everyone connected is in the round in progress, so add them too.
+        if (roundId == CurrentRoundId)
+        {
+            foreach (var session in _playerManager.Sessions)
+            {
+                _players.TryAdd(session.UserId.UserId, session.Name);
+            }
+        }
+
         _roundLogs = await count;
+        _loadedRound = roundId;
 
         _isLoading = false;
         StateDirty();

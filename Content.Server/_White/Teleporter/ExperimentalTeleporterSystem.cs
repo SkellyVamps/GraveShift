@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Wall;
 using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Common.BlockTeleport;
@@ -29,7 +30,6 @@ public sealed class ExperimentalTeleporterSystem : EntitySystem
     [Dependency] private readonly ContainerSystem _containerSystem = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SharedChargesSystem _charges = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
     [Dependency] private readonly TelefragSystem _telefrag = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
 
@@ -42,7 +42,7 @@ public sealed class ExperimentalTeleporterSystem : EntitySystem
     private void OnUse(EntityUid uid, ExperimentalTeleporterComponent component, UseInHandEvent args)
     {
         if (_charges.IsEmpty(uid)
-            || !TryComp<TransformComponent>(args.User, out var xform)
+            || !TryComp(args.User, out TransformComponent? xform)
             || (_containerSystem.IsEntityInContainer(args.User)
                 && !_containerSystem.TryRemoveFromContainer(args.User)))
             return;
@@ -97,8 +97,8 @@ public sealed class ExperimentalTeleporterSystem : EntitySystem
         _audio.PlayPvs(component.TeleportSound, coords);
         _audio.PlayPvs(component.TeleportSound, oldCoords);
 
-        _entManager.SpawnEntity(component.TeleportInEffect, coords);
-        _entManager.SpawnEntity(component.TeleportOutEffect, oldCoords);
+        _entManager.SpawnAttachedTo(component.TeleportInEffect, coords);
+        _entManager.SpawnAttachedTo(component.TeleportOutEffect, oldCoords);
     }
 
     private bool TryCheckWall(EntityCoordinates coords)
@@ -109,7 +109,7 @@ public sealed class ExperimentalTeleporterSystem : EntitySystem
 
         var anchoredEntities = _mapSystem.GetAnchoredEntities(tile.Value.GridUid, mapGridComponent, coords);
 
-        return anchoredEntities.Any(x => _tag.HasTag(x, "Wall"));
+        return anchoredEntities.Any(x => HasComp<WallComponent>(x));
     }
 
     private Vector2 VectorRandomDirection(ExperimentalTeleporterComponent component, Vector2 offset, int length)

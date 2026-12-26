@@ -8,10 +8,12 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Xenobiology/Actions/actions_slime.rsi
-      state: slimeeat
     useDelay: 3
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Xenobiology/Actions/actions_slime.rsi
+      state: slimeeat
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 1
   - type: EntityTargetAction
@@ -33,10 +35,12 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Xenobiology/Actions/actions_slime.rsi
-      state: slimeeat
     useDelay: 1
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Xenobiology/Actions/actions_slime.rsi
+      state: slimeeat
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 1
   - type: EntityTargetAction

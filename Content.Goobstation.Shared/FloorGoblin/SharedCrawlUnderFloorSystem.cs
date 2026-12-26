@@ -27,9 +27,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Doors.Components;
 using Content.Shared.Conveyor;
 using Robust.Shared.Physics.Events;
-using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
-using Robust.Shared.Physics.Systems;
 
 namespace Content.Goobstation.Shared.FloorGoblin;
 
@@ -46,7 +44,7 @@ public abstract partial class SharedCrawlUnderFloorSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private TileSystem _tile = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
 
     public override void Initialize()
     {

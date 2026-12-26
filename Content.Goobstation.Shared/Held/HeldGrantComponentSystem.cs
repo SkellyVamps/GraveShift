@@ -28,7 +28,7 @@ public sealed partial class HeldGrantComponentSystem : EntitySystem
 
             object? temp = newComp;
             _serializationManager.CopyTo(data.Component, ref temp);
-            EntityManager.AddComponent(args.User, (Component)temp!);
+            AddComp(args.User, (Component)temp!);
 
             ent.Comp.Active[name] = true; // Goobstation
         }

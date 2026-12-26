@@ -21,6 +21,14 @@
   defaultWidth: 1
   maxWidth: 1.25
   # end Goobstation: port EE height/width sliders
+  # GraveShift - Goob's moths have a voice for each sex
+  defaultSoundsBySex:
+  - MaleMoth
+  - FemaleMoth
+  - UnisexMoth
+  voices:
+  - MaleMoth
+  - FemaleMoth
 
 - type: speciesBaseSprites
   id: MobMothSprites

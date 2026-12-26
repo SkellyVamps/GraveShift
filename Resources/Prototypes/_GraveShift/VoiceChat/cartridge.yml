@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Ported from SkellyVamps/space-station-14 (branch claude/quirky-ritchie-a91d6f), MIT
+- type: entity
+  parent: BasePDACartridge
+  id: HeadsetChannelsCartridge
+  name: headset channels cartridge
+  description: A program for choosing the radio channels you talk and listen on by voice.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:HeadsetChannelsUi
+  - type: Cartridge
+    programName: headset-channels-program-name
+    icon: _GraveShift/Interface/VoiceChat/microphone.png

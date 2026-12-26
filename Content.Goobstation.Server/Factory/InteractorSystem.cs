@@ -3,6 +3,8 @@
 using Content.Goobstation.Shared.Factory;
 using Content.Server.Construction.Components;
 using Content.Shared.Timing;
+using Content.Shared.Timing.Systems;
+using Content.Shared.Timing.Components;
 
 namespace Content.Goobstation.Server.Factory;
 

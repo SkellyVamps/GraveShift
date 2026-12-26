@@ -2,17 +2,17 @@
 
 using Content.Server.Parallax;
 using Content.Server.Station.Components;
-using Content.Server.Station.Events;
+using Content.Shared.Station.Events;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Station.Systems;
+
 public sealed partial class StationBiomeSystem : EntitySystem
 {
-    [Dependency] private readonly BiomeSystem _biome = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private BiomeSystem _biome = default!;
+    [Dependency] private ServerStationSystem _station = default!;
+    [Dependency] private SharedMapSystem _map = default!;
 
     public override void Initialize()
     {
@@ -27,8 +27,8 @@ public sealed partial class StationBiomeSystem : EntitySystem
             return;
 
         var mapId = Transform(station.Value).MapID;
-        var mapUid = _mapSystem.GetMapOrInvalid(mapId);
+        var mapUid = _map.GetMapOrInvalid(mapId);
 
-        _biome.EnsurePlanet(mapUid, _proto.Index(map.Comp.Biome), map.Comp.Seed, mapLight: map.Comp.MapLightColor);
+        _biome.EnsurePlanet(mapUid, ProtoMan.Index(map.Comp.Biome), map.Comp.Seed, mapLight: map.Comp.MapLightColor);
     }
 }

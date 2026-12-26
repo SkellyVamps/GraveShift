@@ -1,6 +1,9 @@
 using System.Numerics;
+using Content.Goobstation.Client._GraveShift.VoiceChat; // GraveShift
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
+using Content.Goobstation.Shared._GraveShift.NanoChat; // GraveShift
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
-using Content.Shared.Radio;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Shared.Input;
@@ -251,7 +254,7 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
             if (end < View.StartMs || start > View.EndMs)
                 continue;
 
-            var color = SegmentColor(segment);
+            var color = SegmentColor(_prototype, segment); // GraveShift
             var x0 = Math.Max(0f, View.ToX(start, width));
             var x1 = Math.Min(width, Math.Max(View.ToX(end, width), x0 + 1f));
             handle.DrawRect(new UIBox2(x0, 0f, x1, height), color.WithAlpha(_track.Audio.ContainsKey(i) ? 0.22f : 0.12f));
@@ -273,14 +276,30 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
                 handle.DrawRect(new UIBox2(x, middle - half, x + 1f, middle + half), color);
             }
 
+            if (segment.Disguised) // GraveShift
+                DrawHatch(handle, x0, x1, height, color);
+
             if (x1 - x0 > 60f * UIScale)
-                handle.DrawString(_font, new Vector2(x0 + 3f, 1f), SegmentLabel(segment), color);
+                handle.DrawString(_font, new Vector2(x0 + 3f, 1f), SegmentLabel(_prototype, segment), color); // GraveShift
         }
 
         DrawPlayhead(handle);
     }
 
-    private Color SegmentColor(VoiceLogSegment segment)
+    /// <summary>
+    /// GraveShift: slanted lines along the lower edge, so that a disguised voice can be told without its colour.
+    /// </summary>
+    private void DrawHatch(DrawingHandleScreen handle, float left, float right, float height, Color color)
+    {
+        var size = 6f * UIScale;
+        for (var x = left; x < right; x += size)
+        {
+            var width = MathF.Min(size, right - x);
+            handle.DrawLine(new Vector2(x, height), new Vector2(x + width, height - width), color);
+        }
+    }
+
+    public static Color SegmentColor(IPrototypeManager prototype, VoiceLogSegment segment) // GraveShift - static for tests
     {
         if ((segment.Flags & VoiceLogFlags.God) != 0)
             return GodColor;
@@ -296,7 +315,8 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
 
         if ((segment.Flags & VoiceLogFlags.Radio) != 0)
         {
-            return segment.Channel.Length > 0 && _prototype.TryIndex((ProtoId<RadioChannelPrototype>) segment.Channel, out var channel)
+            var radio = NanoChatCallLog.Split(segment.Channel).Channel; // GraveShift
+            return VoiceChannels.TryGetInfo(prototype, VoiceChannels.GetFirst(radio), out var channel) // GraveShift - or a voice-only channel
                 ? channel.Color
                 : RadioFallback;
         }
@@ -304,17 +324,41 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
         return LocalColor;
     }
 
-    private string SegmentLabel(VoiceLogSegment segment)
+    public static string SegmentLabel(IPrototypeManager prototype, VoiceLogSegment segment) // GraveShift - static for tests
     {
         var name = segment.Name.Length > 0 ? segment.Name : Loc.GetString("voice-logs-lobby");
+        // GraveShift start - who others took the speaker for and by what means, and who they were in a call with
+        if (segment.Disguised)
+        {
+            name = Loc.GetString(segment.ByDisguiser ? "voice-logs-disguised" : "voice-logs-masked",
+                ("name", name),
+                ("shown", segment.ShownName ?? string.Empty),
+                ("voice", VoiceDisguiseControl.GetVoiceName(segment.ShownVoice)));
+        }
+
+        if (!segment.CharacterVoice.IsNeutral)
+        {
+            var voice = VoicePresetPrototype.Find(prototype, segment.CharacterVoice) is { } preset
+                ? Loc.GetString(preset.Name)
+                : segment.CharacterVoice.ToString();
+            name = Loc.GetString("voice-logs-character-voice", ("name", name), ("voice", voice));
+        }
+
+        if (segment.SpeciesVoice != VoiceSpeciesColour.None)
+            name = Loc.GetString("voice-logs-species-voice", ("name", name));
+
+        var (radio, partner) = NanoChatCallLog.Split(segment.Channel);
+        if (partner != null)
+            name = Loc.GetString("nanochat-call-voice-log", ("name", name), ("partner", partner));
+        // GraveShift end
+
         if ((segment.Flags & VoiceLogFlags.Blocked) != 0)
             return Loc.GetString("voice-logs-blocked", ("name", name));
 
         if ((segment.Flags & VoiceLogFlags.Radio) != 0 &&
-            segment.Channel.Length > 0 &&
-            _prototype.TryIndex((ProtoId<RadioChannelPrototype>) segment.Channel, out var channel))
+            VoiceChannels.TryGetNames(prototype, radio, out var channels)) // GraveShift - every channel, voice-only ones too
         {
-            return $"{name} · {channel.LocalizedName}";
+            return $"{name} · {channels}"; // GraveShift
         }
 
         return name;

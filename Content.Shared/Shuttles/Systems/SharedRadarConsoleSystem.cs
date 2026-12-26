@@ -21,4 +21,18 @@ public abstract class SharedRadarConsoleSystem : EntitySystem
         Dirty(uid, component);
         UpdateState(uid, component);
     }
+
+    // GraveShift - the view variables window only knows the component, so look up which entity has it.
+    internal void SetRangeFromViewVariables(RadarConsoleComponent component, float value)
+    {
+        var query = AllEntityQuery<RadarConsoleComponent>();
+        while (query.MoveNext(out var uid, out var other))
+        {
+            if (!ReferenceEquals(component, other))
+                continue;
+
+            SetRange(uid, value, component);
+            return;
+        }
+    }
 }

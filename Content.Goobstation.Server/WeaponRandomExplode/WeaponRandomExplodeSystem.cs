@@ -2,6 +2,7 @@
 
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Power.Components;
+using Content.Server.Power.EntitySystems; // GraveShift
 using Content.Shared.Power.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Random;
@@ -12,6 +13,7 @@ namespace Content.Goobstation.Server.WeaponRandomExplode
     {
         [Dependency] private IRobustRandom _random = default!;
         [Dependency] private ExplosionSystem _explosionSystem = default!;
+        [Dependency] private BatterySystem _battery = default!; // GraveShift
 
         public override void Initialize()
         {
@@ -26,15 +28,21 @@ namespace Content.Goobstation.Server.WeaponRandomExplode
                 return;
 
             TryComp<BatteryComponent>(uid, out var battery);
-            if (battery == null || battery.LastCharge <= 0)
+            // GraveShift start - current charge
+            if (battery == null)
                 return;
+
+            var charge = _battery.GetBatteryCharge((uid, battery));
+            if (charge <= 0)
+                return;
+            // GraveShift end
 
             if (_random.Prob(component.explosionChance))
             {
                 var intensity = 1;
                 if (component.multiplyByCharge > 0)
                 {
-                    intensity = Convert.ToInt32(component.multiplyByCharge * (battery.LastCharge / 100));
+                    intensity = Convert.ToInt32(component.multiplyByCharge * (charge / 100));
                 }
 
                 _explosionSystem.QueueExplosion(

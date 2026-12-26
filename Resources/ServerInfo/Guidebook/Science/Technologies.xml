@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <Document>
 # Technologies
 
-All technologies have a cost and a tier requirement in order to be researched. Unlocking them adds a variety of recipes that can be printed at various lathes.
+All technologies have a cost and a tier, and some require other technologies to be researched first. Unlocking them adds a variety of recipes that can be printed at various lathes.
 
 The different technologies and their respective discipline are listed below.
 

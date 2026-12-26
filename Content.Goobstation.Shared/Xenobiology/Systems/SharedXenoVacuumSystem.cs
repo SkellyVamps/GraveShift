@@ -15,6 +15,8 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Content.Shared.Timing.Systems;
+using Content.Shared.Timing.Components;
 
 namespace Content.Goobstation.Shared.Xenobiology.Systems;
 
@@ -107,7 +109,7 @@ public abstract partial class SharedXenoVacuumSystem : EntitySystem
         {
             var identity = Identity.Entity(removedEnt, EntityManager);
             var popup = Loc.GetString("xeno-vacuum-clear-popup", ("ent", identity));
-            _popup.PopupPredicted(popup, ent, args.User);
+            _popup.PopupEntity(popup, ent);
 
             var coords = args.Target is { } targett ? Transform(targett).Coordinates : args.ClickLocation;
             _throw.TryThrow(removedEnt, coords);
@@ -163,7 +165,7 @@ public abstract partial class SharedXenoVacuumSystem : EntitySystem
         if (GetTank(user) is not { } tank)
         {
             var noTankPopup = Loc.GetString("xeno-vacuum-suction-fail-no-tank-popup");
-            _popup.PopupPredicted(noTankPopup, vacuum, user);
+            _popup.PopupEntity(noTankPopup, vacuum);
             return false;
         }
 
@@ -171,7 +173,7 @@ public abstract partial class SharedXenoVacuumSystem : EntitySystem
         if (_whitelist.IsWhitelistFail(vacuum.Comp.EntityWhitelist, target))
         {
             var invalidEntityPopup = Loc.GetString("xeno-vacuum-suction-fail-invalid-entity-popup", ("ent", identity));
-            _popup.PopupPredicted(invalidEntityPopup, vacuum, user);
+            _popup.PopupEntity(invalidEntityPopup, vacuum);
 
             return false;
         }
@@ -179,7 +181,7 @@ public abstract partial class SharedXenoVacuumSystem : EntitySystem
         if (tank.Comp.StorageTank.ContainedEntities.Count > tank.Comp.MaxEntities)
         {
             var tankFullPopup = Loc.GetString("xeno-vacuum-suction-fail-tank-full-popup");
-            _popup.PopupPredicted(tankFullPopup, vacuum, user);
+            _popup.PopupEntity(tankFullPopup, vacuum);
 
             return false;
         }
@@ -194,7 +196,7 @@ public abstract partial class SharedXenoVacuumSystem : EntitySystem
 
         _audio.PlayPredicted(vacuum.Comp.Sound, user, user);
         var successPopup = Loc.GetString("xeno-vacuum-suction-succeed-popup", ("ent", identity));
-        _popup.PopupPredicted(successPopup, vacuum, user);
+        _popup.PopupEntity(successPopup, vacuum);
 
         return true;
     }

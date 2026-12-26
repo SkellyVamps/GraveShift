@@ -11,6 +11,13 @@
   maleFirstNames: NamesChitinidFirstMale
   femaleFirstNames: NamesChitinidFirstFemale
   naming: First
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - UnisexChitinid
+  - UnisexChitinid
+  - UnisexChitinid
+  voices:
+  - UnisexChitinid
 
 - type: speciesBaseSprites
   id: MobChitinidSprites

@@ -53,7 +53,7 @@ public abstract partial class SharedAdvancedMimerySystem : EntitySystem
 
         if (!_hands.TryGetEmptyHand(ent.Owner, out _))
         {
-            _popupSystem.PopupClient(Loc.GetString("finger-guns-event-need-hand"), ent, ent);
+            _popupSystem.PopupEntity(Loc.GetString("finger-guns-event-need-hand"), ent, ent);
             return false;
         }
 
@@ -81,6 +81,6 @@ public abstract partial class SharedAdvancedMimerySystem : EntitySystem
             ("mime", Identity.Entity(ent.Owner, EntityManager)));
         var messageOthers = Loc.GetString("mime-invisible-wall-popup-others",
             ("mime", Identity.Entity(ent.Owner, EntityManager)));
-        _popupSystem.PopupPredicted(messageSelf, messageOthers, ent, ent);
+        _popupSystem.PopupEntity(messageSelf, messageOthers, ent, ent);
     }
 }

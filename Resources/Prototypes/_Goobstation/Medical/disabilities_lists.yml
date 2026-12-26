@@ -12,7 +12,6 @@
     - type: LegsParalyzed
     - type: LegsStartParalyzed
     - type: MovementImpaired
-    - type: Muted
     - type: Narcolepsy
       maxTimeBetweenIncidents: 600
       minTimeBetweenIncidents: 300

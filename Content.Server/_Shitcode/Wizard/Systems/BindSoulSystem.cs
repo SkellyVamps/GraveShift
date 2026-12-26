@@ -11,7 +11,6 @@ using Content.Shared._Goobstation.Wizard.BindSoul;
 using Content.Shared.Destructible;
 using Content.Shared.Destructible.Thresholds.Triggers;
 using Content.Shared.Humanoid;
-using Content.Shared.IdentityManagement;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Robust.Shared.GameObjects.Components.Localization;
@@ -24,6 +23,7 @@ public sealed class BindSoulSystem : SharedBindSoulSystem
     [Dependency] private readonly WizardRuleSystem _wizard = default!;
     [Dependency] private readonly IdentitySystem _identity = default!;
     [Dependency] private readonly OutfitSystem _outfit = default!;
+    [Dependency] private readonly DestructibleSystem _destructible = default!;
 
     public override void Resurrect(EntityUid mind,
         EntityUid phylactery,
@@ -116,6 +116,6 @@ public sealed class BindSoulSystem : SharedBindSoulSystem
             Trigger = trigger,
             Behaviors = new() { behavior },
         };
-        destructible.Thresholds.Add(threshold);
+        _destructible.AddThreshold((uid, destructible), threshold, null);
     }
 }

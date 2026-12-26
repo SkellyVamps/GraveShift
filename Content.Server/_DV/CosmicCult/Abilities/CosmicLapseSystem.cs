@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Shared.Bible;
+using Content.Shared.Bible.Components;
 using Content.Goobstation.Shared.Religion; // Goobstation - Bible
 using Content.Server.Polymorph.Systems;
 using Content.Server.Popups;
@@ -46,7 +46,7 @@ public sealed class CosmicLapseSystem : EntitySystem
 
         action.Handled = true;
         var tgtpos = Transform(action.Target).Coordinates;
-        Spawn(uid.Comp.LapseVFX, tgtpos);
+        SpawnAttachedTo(uid.Comp.LapseVFX, tgtpos);
         _popup.PopupEntity(Loc.GetString("cosmicability-lapse-success",
             ("target", Identity.Entity(action.Target, EntityManager))),
             uid,

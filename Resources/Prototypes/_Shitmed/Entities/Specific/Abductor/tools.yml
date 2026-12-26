@@ -31,6 +31,7 @@
   - type: EmitSoundOnLand
     sound:
       path: /Audio/Items/wirecutter_drop.ogg
+  - type: BotanySampleTaker # GraveShift: sample taking is component-driven since the August botany refactor; the tag alone no longer does it
   - type: Tag
     tags:
     - PlantSampleTaker
@@ -158,19 +159,18 @@
   - type: Sprite
     sprite: _Shitmed/Objects/Specific/Abductor/welder.rsi
     state: abductor
-  - type: SolutionContainerManager
-    solutions:
-      Welder:
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 1000
-        maxVol: 1000
+  - type: Solution # GraveShift - was an old-format 'Welder' solution; official's parent reads 'welder'
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 1000
+      maxVol: 1000
   - type: PointLight
     enabled: false
     radius: 1.5
     color: lightblue
   - type: SolutionRegeneration
-    solution: Welder
+    solution: welder
     generated:
       reagents:
       - ReagentId: WeldingFuel
@@ -222,11 +222,11 @@
   - type: UserInterface
     interfaces:
       enum.NetworkConfiguratorUiKey.List:
-        type: NetworkConfiguratorBoundUserInterface
+        type: NetworkConfiguratorListBoundUserInterface
       enum.NetworkConfiguratorUiKey.Configure:
         type: NetworkConfiguratorBoundUserInterface
       enum.NetworkConfiguratorUiKey.Link:
-        type: NetworkConfiguratorBoundUserInterface
+        type: NetworkConfiguratorLinkBoundUserInterface
   - type: Tag
     tags:
       - Multitool

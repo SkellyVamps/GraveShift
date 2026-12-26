@@ -5,9 +5,8 @@
   description:
   abstract: true
   components:
-  - type: StatusEffects
-    allowed:
-    - RadiationProtection
+  - type: StatusEffectReceiver
+    allowed: []
   - type: Physics
     bodyType: KinematicController
   - type: Clickable

@@ -44,7 +44,7 @@ public abstract class SharedFlightSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<FlightComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<FlightComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<FlightComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<FlightComponent, ToggleFlightEvent>(OnToggleFlight);
         SubscribeLocalEvent<FlightComponent, RefreshWeightlessModifiersEvent>(OnRefreshWeightlessMoveSpeed);
@@ -88,7 +88,7 @@ public abstract class SharedFlightSystem : EntitySystem
     }
 
     #region Core Functions
-    private void OnStartup(EntityUid uid, FlightComponent component, ComponentStartup args)
+    private void OnMapInit(EntityUid uid, FlightComponent component, MapInitEvent args)
     {
         _actionsSystem.AddAction(uid, ref component.ToggleActionEntity, component.ToggleAction);
     }
@@ -265,13 +265,13 @@ public abstract class SharedFlightSystem : EntitySystem
         if (component.CanStillInteract)
             return;
 
-        _popupSystem.PopupClient(Loc.GetString("no-flight-while-restrained"), uid, uid, PopupType.Medium);
+        _popupSystem.PopupEntity(Loc.GetString("no-flight-while-restrained"), uid, uid, PopupType.Medium);
         args.Cancel();
     }
 
     private void OnZombieFlightAttempt(EntityUid uid, ZombieComponent component, ref FlightAttemptEvent args)
     {
-        _popupSystem.PopupClient(Loc.GetString("no-flight-while-zombified"), uid, uid, PopupType.Medium);
+        _popupSystem.PopupEntity(Loc.GetString("no-flight-while-zombified"), uid, uid, PopupType.Medium);
         args.Cancel();
     }
 
@@ -280,7 +280,7 @@ public abstract class SharedFlightSystem : EntitySystem
         if (!_standing.IsDown(uid))
             return;
 
-        _popupSystem.PopupClient(Loc.GetString("no-flight-while-lying"), uid, uid, PopupType.Medium);
+        _popupSystem.PopupEntity(Loc.GetString("no-flight-while-lying"), uid, uid, PopupType.Medium);
         args.Cancel();
     }
 

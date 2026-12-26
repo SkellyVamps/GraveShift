@@ -4,6 +4,9 @@
   parent: [ BaseMachinePowered, SmallConstructibleMachine ]
   description: An old school vinyl record player sat on a set of drawers.
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: _Goobstation/Structures/Machines/StationRadio/vinylplayer.rsi
     snapCardinals: true

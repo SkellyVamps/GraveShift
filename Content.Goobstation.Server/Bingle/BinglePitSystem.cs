@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Pinpointer; // NavMapSystem moved to Shared
+using Content.Shared.GameTicking;
 using System.Numerics;
 using Content.Goobstation.Common.Bingle;
 using Content.Goobstation.Shared.Bingle;
@@ -115,7 +117,7 @@ public sealed partial class BinglePitSystem : EntitySystem
             ? component.RareGhostRoleToSpawn
             : component.GhostRoleToSpawn;
 
-        var role = Spawn(proto, coords);
+        var role = SpawnAttachedTo(proto, coords);
         component.BingleGhostRoles.Add(role);
     }
 
@@ -260,7 +262,7 @@ public sealed partial class BinglePitSystem : EntitySystem
         _appearance.SetData(uid, ScaleVisuals.Scale, Vector2.One * component.Level);
     }
 
-    private void OnRoundEndTextAppend(RoundEndTextAppendEvent ev)
+    private void OnRoundEndTextAppend(ref RoundEndTextAppendEvent ev)
     {
         var query = AllEntityQuery<BinglePitComponent>();
 
@@ -299,7 +301,7 @@ public sealed partial class BinglePitSystem : EntitySystem
         if (tgtPos.GridUid is not { } gridUid || !TryComp(gridUid, out MapGridComponent? mapGrid))
             return;
 
-        var tileEnumerator = _map.GetLocalTilesEnumerator(gridUid, mapGrid, new Box2(tgtPos.Coordinates.Position + new Vector2(-radius, -radius), tgtPos.Coordinates.Position + new Vector2(radius, radius)));
+        var tileEnumerator = _map.GetLocalTilesIntersecting(gridUid, mapGrid, new Box2(tgtPos.Coordinates.Position + new Vector2(-radius, -radius), tgtPos.Coordinates.Position + new Vector2(radius, radius)));
         var convertTile = (ContentTileDefinition) _tiledef[FloorTile];
 
         while (tileEnumerator.MoveNext(out var tile))

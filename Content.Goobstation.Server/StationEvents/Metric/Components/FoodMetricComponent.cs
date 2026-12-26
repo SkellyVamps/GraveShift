@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.FixedPoint;
-using Content.Shared.Nutrition.Components;
+using Content.Shared.Nutrition.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Generic;
 
 namespace Content.Goobstation.Server.StationEvents.Metric.Components;
@@ -9,20 +9,22 @@ namespace Content.Goobstation.Server.StationEvents.Metric.Components;
 [RegisterComponent, Access(typeof(FoodMetricSystem))]
 public sealed partial class FoodMetricComponent : Component
 {
-    [DataField(customTypeSerializer: typeof(DictionarySerializer<ThirstThreshold, FixedPoint2>))]
-    public Dictionary<ThirstThreshold, FixedPoint2> ThirstScores =
+    // Goob - Hunger/Thirst enums were replaced by satiation threshold keys upstream (#34166).
+    // Scores apply at or below the given threshold.
+    [DataField(customTypeSerializer: typeof(DictionarySerializer<SatiationValue, FixedPoint2>))]
+    public Dictionary<SatiationValue, FixedPoint2> ThirstScores =
         new()
         {
-            { ThirstThreshold.Thirsty, 2.0f },
-            { ThirstThreshold.Parched, 5.0f },
+            { "Thirsty", 2.0f },
+            { "Parched", 5.0f },
         };
 
-    [DataField(customTypeSerializer: typeof(DictionarySerializer<HungerThreshold, FixedPoint2>))]
-    public Dictionary<HungerThreshold, FixedPoint2> HungerScores =
+    [DataField(customTypeSerializer: typeof(DictionarySerializer<SatiationValue, FixedPoint2>))]
+    public Dictionary<SatiationValue, FixedPoint2> HungerScores =
         new()
         {
-            { HungerThreshold.Peckish, 2.0f },
-            { HungerThreshold.Starving, 5.0f },
+            { "Peckish", 2.0f },
+            { "Starving", 5.0f },
         };
 
     [DataField(customTypeSerializer: typeof(DictionarySerializer<float, FixedPoint2>))]

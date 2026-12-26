@@ -4,6 +4,8 @@
   parent: BaseGameRule
   id: LoneAbductorSpawn
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 50
   - type: StationEvent
     earliestStart: 15
     reoccurrenceDelay: 45
@@ -95,6 +97,8 @@
   parent: BaseGameRule
   id: DuoAbductorSpawn
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 75
   - type: StationEvent
     earliestStart: 15
     reoccurrenceDelay: 45

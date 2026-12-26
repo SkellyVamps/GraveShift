@@ -45,7 +45,7 @@ public sealed partial class RecallPrayableSystem : EntitySystem
             {
                 if (bibleUserComp.NullRod == null)
                 {
-                    _popup.PopupClient(Loc.GetString("chaplain-recall-no-nullrod"), user.User, user.User);
+                    _popup.PopupEntity(Loc.GetString("chaplain-recall-no-nullrod"), user.User, user.User);
                     return;
                 }
                 StartRecallPrayDoAfter(user, altar);

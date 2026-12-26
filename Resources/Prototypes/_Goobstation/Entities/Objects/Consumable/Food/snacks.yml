@@ -16,19 +16,18 @@
   - type: Edible
     trash:
     - FoodPacketProteinbarTrash
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 2 # Goobstation - junk food less useful
-        - ReagentId: Protein
-          Quantity: 2 # Goobstation - junk food less useful
-        - ReagentId: CocoaPowder
-          Quantity: 1
-        - ReagentId: Theobromine
-          Quantity: 1
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 2 # Goobstation - junk food less useful
+      - ReagentId: Protein
+        Quantity: 2 # Goobstation - junk food less useful
+      - ReagentId: CocoaPowder
+        Quantity: 1
+      - ReagentId: Theobromine
+        Quantity: 1
 
 - type: entity
   name: mothdog
@@ -51,14 +50,13 @@
     maxFillLevels: 4
     fillBaseName: mothdog-
     changeColor: false
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-        - ReagentId: Protein
-          Quantity: 10
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Protein
+        Quantity: 10
   - type: Appearance
   - type: Edible
     trash:
@@ -80,10 +78,12 @@
   - type: Tag
     tags:
       - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
       - id: FoodPacketLunacakeTrash
       - id: FoodSnackLunacake
+    pickupLastOnly: true # GraveShift - the wrapper falls to the floor, the snack goes in the hand.
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -95,7 +95,7 @@
   components:
   - type: FlavorProfile
     flavors:
-      - vanilla
+      - sweet # GraveShift - was 'vanilla', which never existed
   - type: Sprite
     sprite: _Goobstation/Objects/Consumable/Food/bay_food.rsi
     state: lunacake
@@ -116,10 +116,12 @@
   - type: Tag
     tags:
       - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
       - id: FoodPacketMochicakeTrash
       - id: FoodSnackMochicake
+    pickupLastOnly: true # GraveShift - the wrapper falls to the floor, the snack goes in the hand.
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -152,10 +154,12 @@
   - type: Tag
     tags:
       - FoodSnack
-  - type: SpawnItemsOnUse
-    items:
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
       - id: FoodPacketMooncakeTrash
       - id: FoodSnackMooncake
+    pickupLastOnly: true # GraveShift - the wrapper falls to the floor, the snack goes in the hand.
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -393,13 +397,12 @@
     sprite: _Goobstation/Objects/Consumable/Food/bay_food.rsi
     state: ancient_burger
   - type: Item
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 3
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 3
   - type: RandomFillSolution
     solution: food
     weightedRandomId: RandomFillSpaceshroom
@@ -564,13 +567,12 @@
     flavors:
     - paper
   - type: BadFood
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 1
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 5
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 5 # GraveShift - fits Goob's amounts
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5
 
 # weebo vend
 - type: entity

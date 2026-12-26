@@ -7,6 +7,13 @@
   - type: GameRule
 
 - type: entity
+  id: BaseSilentGameRule
+  abstract: true
+  components:
+  - type: GameRule
+    silent: true
+
+- type: entity
   parent: BaseGameRule
   id: RespawnDeadRule
   components:
@@ -75,24 +82,19 @@
   parent: BaseGameRule
   components:
   - type: DeathMatchRule
-    rewardSpawns:
-    - id: HealingToolbox
-    - id: ClothingOuterArmorBasicSlim
-      orGroup: loot
-    - id: ClothingHeadHelmetBasic
-      orGroup: loot
-    - id: SoapNT
-      orGroup: loot
-    - id: Bola
-      orGroup: loot
-    - id: Spear
-      orGroup: loot
-    - id: ClothingShoesGaloshes
-      orGroup: loot
-    - id: FoodPieBananaCream
-      orGroup: loot
-    - id: Stimpack
-      orGroup: loot
+    rewardSpawns: !type:AllSelector
+      children:
+      - id: HealingToolbox
+      - !type:GroupSelector
+        children:
+        - id: ClothingOuterArmorBasicSlim
+        - id: ClothingHeadHelmetBasic
+        - id: SoapNT
+        - id: Bola
+        - id: Spear
+        - id: ClothingShoesGaloshes
+        - id: FoodPieBananaCream
+        - id: Stimpack
   - type: KillCalloutRule
   - type: PointManager
   - type: RespawnDeadRule
@@ -126,6 +128,9 @@
     - NamesOperationSuffix
     nameFormat: name-format-nuclear-operation
   - type: NukeopsRule
+    # GraveShift: official round end - when no operative can continue, the shuttle is called (LoneOps overrides this with Nothing)
+    roundEndBehavior: ShuttleCall
+    evacShuttleTime: 180
   - type: RuleGrids
   - type: AntagSelection
     agentName: nukeops-roundend-name # Goobstation
@@ -307,6 +312,7 @@
     minPlayers: 15
     chaosScore: 1000 # Goobstation - intentionally not per-antag
   - type: RevolutionaryRule
+    shuttleCallTime: 300 # GraveShift: official round end - shuttle called this many seconds out once command is dead or detained
   - type: AntagSelection
     selectionTime: IntraPlayerSpawn # Goobstation
     definitions:
@@ -438,6 +444,19 @@
   - type: DynamicRuleCost
     cost: 200
 
+- type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: BaseXenoborgsRule
+  components:
+  - type: XenoborgsRule
+  - type: RuleGrids
+  - type: LoadMapRule
+    gridPath: /Maps/Shuttles/mothership.yml
+
+# GraveShift - Goob defines the Xenoborgs rule in _Goobstation/GameRules/roundstart.yml
+
+
 # This rule makes the chosen players unable to get other antag rules, as a way to prevent metagaming job rolls.
 # Put this before antags assigned to station jobs, but after non-job antags (NukeOps/Wiz).
 - type: entity
@@ -479,15 +498,13 @@
   table: !type:AllSelector # we need to pass a list of rules, since rules have further restrictions to consider via StationEventComp
     children:
     - !type:NestedSelector
-      tableId: BasicCalmEventsTable
-    - !type:NestedSelector
-      tableId: BasicAntagEventsTable
-    - !type:NestedSelector
       tableId: CargoGiftsTable
     - !type:NestedSelector
       tableId: CalmPestEventsTable
-    - !type:NestedSelector
-      tableId: SpicyPestEventsTable
+    - !type:NestedSelector # GraveShift - station goal directive
+      tableId: StationGoalEventsTable
+    - !type:NestedSelector # GraveShift - department audit
+      tableId: MeritAuditEventsTable
 
 - type: entityTable #Goobstation?
   id: BasicGameRulesTableNoAntag
@@ -593,7 +610,7 @@
 # variation passes
 - type: entity
   id: BasicRoundstartVariation
-  parent: BaseGameRule
+  parent: BaseSilentGameRule
   components:
   - type: RoundstartStationVariationRule
     rules:
@@ -620,3 +637,5 @@
     - id: BasicDecalDirtMonospaceVariationPass
       prob: 0.50
       orGroup: monospaceDecals
+
+# GraveShift - added from upstream (MERGE_HEAD)

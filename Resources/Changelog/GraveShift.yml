@@ -1,0 +1,155 @@
+Name: GraveShift
+Order: -2
+Entries:
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Everything new from the official game up to December 2026 is in, next to what Goob Station added."
+  - type: Add
+    message: "New things on the station: hardsuit injectors, the document printer and the station goal event."
+  id: 1
+  time: '2026-12-22T12:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "You can now talk, shout or whisper with your voice. Walls, doors and windows muffle you, and nobody hears you through vacuum."
+  - type: Add
+    message: "The Service Record keeps your standing points, and each department head has an exam."
+  id: 2
+  time: '2026-12-24T12:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The voice panel gives you two voice radio channels, one for each ear if you like."
+  - type: Add
+    message: "Headsets that can use the Syndicate channel can change your voice and the name others see."
+  - type: Add
+    message: "Job skills: people are good at what their job teaches them and clumsy at the rest. Read a handbook or find a teacher to learn more."
+  - type: Add
+    message: "NanoChat has a contact list that fills itself, and you can call people."
+  - type: Tweak
+    message: "Jobs now depend on standing points instead of playtime."
+  - type: Tweak
+    message: "The green tint of meson goggles is now a player setting."
+  - type: Tweak
+    message: "Welcome to The Grave Yard Shift: a new name, a new logo and Grave Coins. The Christmas decorations are down and the usual lobby music and maps are back."
+  id: 3
+  time: '2026-12-25T12:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Weekdays are light roleplay and weekends medium roleplay. The lobby and the rules show which level this round has."
+  - type: Add
+    message: "Handheld radios and intercoms have a voice volume, and your key for local talk also reaches a radio in your hands or an open intercom window. For a radio in a pocket, pick an extra talk key. Intercoms also have a Hold to talk button."
+  - type: Tweak
+    message: "Voices on handheld radios and intercoms follow the frequency, and the microphones no longer hear through walls or vacuum."
+  - type: Tweak
+    message: "Security handheld radios start on the frequency of the Security headsets, and intercoms without power are silent."
+  - type: Fix
+    message: "Radio jammers no longer block the Syndicate and Xenoborg channels."
+  id: 4
+  time: '2026-12-25T22:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "You can choose a voice for each character in the character editor. It changes how your microphone sounds in voice chat, and you can listen to it in the lobby first."
+  - type: Add
+    message: "Masks and helmets have their own sound in voice chat."
+  - type: Add
+    message: "Many species add a light touch to the voice, such as a hiss or a purr. New characters have it, and you can turn it off for each character."
+  id: 5
+  time: '2026-12-25T23:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The station AI can talk through any powered intercom whose window it opens, with Hold to talk or its key for local talk."
+  - type: Fix
+    message: "The buttons of the lobby and the character editor are no longer darker after some starts of the game."
+  id: 6
+  time: '2026-12-26T02:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "In voice chat, the station AI now normally talks on the Binary channel. People near its cameras no longer hear it."
+  - type: Tweak
+    message: "Cyborgs start with Binary as their secondary voice channel, so they hear the station AI and can answer it."
+  - type: Add
+    message: "Cyborgs and the station AI have a Voice channels button beside their other actions."
+  id: 7
+  time: '2026-12-26T03:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The channel list of an intercom has All channels, which sends to and plays every channel the intercom has."
+  - type: Tweak
+    message: "Several people can use the same intercom at once."
+  - type: Fix
+    message: "An intercom's window no longer closes at once for the station AI when someone else has it open. Other machines for one person at a time no longer flash their window when they are in use."
+  id: 8
+  time: '2026-12-26T04:45:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The voice you pick in the character editor now decides how your character screams, laughs, cries and makes other emote sounds. Every species has its own voices to pick from."
+  - type: Tweak
+    message: "If your sex changes during a round, your voice changes with it."
+  - type: Tweak
+    message: "Clones and disguised changelings have the voice of the person they copy."
+  - type: Fix
+    message: "Kobolds and scurrets no longer make monkey noises."
+  - type: Fix
+    message: "Holo-clones of men and women make robot emote sounds instead of none."
+  id: 9
+  time: '2026-12-26T14:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Energy shields and medical beam guns that ran empty no longer stay locked after they have recharged."
+  - type: Fix
+    message: "Microreactor power cells no longer recharge while disabled by an EMP."
+  - type: Fix
+    message: "Buildable ship guns only recharge while they have power, and lose their charge without it."
+  id: 10
+  time: '2026-12-26T14:05:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Several kinds of weather can be active at the same time."
+  - type: Tweak
+    message: "Admins: the weather command is replaced by weatherset, weatheradd and weatherremove."
+  - type: Fix
+    message: "The sound of weather stops when you return to the lobby."
+  id: 11
+  time: '2026-12-26T14:10:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Writing in admin help counts as being active, so you are no longer marked as away while you do."
+  id: 12
+  time: '2026-12-26T14:15:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "The janicart has a new look and a slot for a trash bag, including the trash bag of holding."
+  - type: Tweak
+    message: "Getting on a vehicle that needs a hand drops a held item if both hands are full. You get off by unbuckling."
+  - type: Tweak
+    message: "Pacifists can no longer attack a vehicle, mech or cardboard box while someone is driving it."
+  - type: Tweak
+    message: "Patients who wake up in a wheelchair can drive it right away."
+  - type: Fix
+    message: "The clown car takes up one hand instead of two."
+  id: 13
+  time: '2026-12-26T15:37:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The station AI can read who last used a door or console that checks IDs. Right-click it and choose Read access log, or use the clipboard in the AI's door menus. It doesn't work without power or with the AI wire cut."
+  id: 14
+  time: '2026-12-26T17:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: The station AI can fax an access log it reads to any fax machine on the station that has power.
+  id: 15
+  time: '2026-12-26T22:00:00.0000000+00:00'

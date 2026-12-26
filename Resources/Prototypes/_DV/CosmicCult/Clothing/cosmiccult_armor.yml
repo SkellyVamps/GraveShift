@@ -102,6 +102,7 @@
     - state: icon-helmet
   - type: Clothing
     sprite: _DV/CosmicCult/Clothing/cosmiccult_armor.rsi
+    clothingVisuals: {} # GraveShift: RSI only has equipped-HELMET, not the equipped-head / equipped-head-unshaded the base now expects
   - type: PressureProtection
     highPressureMultiplier: 0.3
     lowPressureMultiplier: 1000
@@ -124,4 +125,3 @@
       Male: CosmicEmotesMale
       Female: CosmicEmotesFemale
       Unsexed: CosmicEmotesMale # Humans use male soudns for unsexed so here we are.
-

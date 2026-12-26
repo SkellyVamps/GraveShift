@@ -9,10 +9,12 @@
   - type: Action
     useDelay: 1
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
-      state: flesh_surgery
     checkCanInteract: true
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
+      state: flesh_surgery
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EventHereticFleshSurgery
   - type: HereticAction

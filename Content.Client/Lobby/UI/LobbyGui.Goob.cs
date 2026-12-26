@@ -9,7 +9,10 @@ using Content.Client.UserInterface.Systems.Chat.Controls;
 using Content.Client.UserInterface.Systems.EscapeMenu;
 using Content.Client.UserInterface.Systems.Guidebook;
 using Content.Client.Voting.UI;
+using Content.Goobstation.Common.CCVar; // GraveShift
+using Content.Goobstation.Common._GraveShift.Roleplay; // GraveShift
 using Content.Goobstation.UIKit.UserInterface.Lobby;
+using Content.Shared._GraveShift.Roleplay; // GraveShift
 using Content.Shared.CCVar;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -145,6 +148,17 @@ public sealed partial class LobbyGui
         ReadyValue.Text = Loc.GetString("ui-lobby-fact-ready-value", ("ready", ready), ("players", players));
     }
 
+    // GraveShift
+    public void SetRoleplayLevel(RoleplayLevelInfo? level)
+    {
+        RoleplayPanel.Visible = level != null;
+        if (level == null)
+            return;
+
+        RoleplayValue.Text = RoleplayLevelText.Name(level.Value.Level);
+        RoleplayPanel.ToolTip = RoleplayLevelText.Tooltip(level.Value);
+    }
+
     private void UpdateChangelogButton()
     {
         var unread = _changelog.NewChangelogEntries;
@@ -175,6 +189,7 @@ public sealed partial class LobbyGui
         var linkAccount = new Button { Text = Loc.GetString("rmc-ui-link-discord-account") };
         linkAccount.OnPressed += _ => UserInterfaceManager.GetUIController<LinkAccountUIController>().ToggleWindow();
         items.Add(linkAccount);
+        _linkButtons.Add((GoobCVars.RMCDiscordAccountLinkingMessageLink, linkAccount)); // GraveShift - hidden until there is a channel to link accounts in
 
         AddLink("server-info-report-button", CCVars.InfoLinksBugReport);
 

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
 using Content.Server._Shitmed.Objectives.Components;
 using Content.Server.Administration.Logs;
 using Content.Server.Antag;
@@ -11,7 +12,6 @@ namespace Content.Server._Shitmed.Objectives.Systems;
 
 public sealed class ForceHereticObjectiveSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly AntagSelectionSystem _antag = default!;
     [Dependency] private readonly IAdminLogManager _adminLogManager = default!;
 

@@ -143,13 +143,9 @@
     solution: spray
   - type: ExaminableSolution
     solution: spray
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      spray:
-        maxVol: 50
-        reagents:
-        - ReagentId: OleoresinCapsaicin
-          Quantity: 50
+    - SolutionPepperSpray
   - type: Spray
     transferAmount: 10
     sprayVelocity: 3

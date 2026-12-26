@@ -2,6 +2,7 @@
 
 - type: emoteSounds
   id: UnisexIPC
+  voiceSelectorName: humanoid-profile-editor-voice-neutral # GraveShift
   params:
     variation: 0
   sounds:
@@ -80,6 +81,7 @@
 
 - type: emoteSounds
   id: MaleShadowkin
+  voiceSelectorName: humanoid-profile-editor-voice-masculine # GraveShift
   params:
     variation: 0.125
   sounds:
@@ -134,6 +136,7 @@
 
 - type: emoteSounds
   id: FemaleShadowkin
+  voiceSelectorName: humanoid-profile-editor-voice-feminine # GraveShift
   params:
     variation: 0.125
   sounds:

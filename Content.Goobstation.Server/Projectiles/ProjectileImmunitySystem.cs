@@ -30,7 +30,7 @@ public sealed partial class ProjectileImmunitySystem : EntitySystem
         }
 
         var cost = batteryComp.MaxCharge * (ent.Comp.BatteryCostPerDodge / 100);
-        if (batteryComp.LastCharge < cost)
+        if (_battery.GetBatteryCharge((battery.Value, batteryComp)) < cost) // GraveShift - current charge
         {
             args.Cancelled = true;
             return;

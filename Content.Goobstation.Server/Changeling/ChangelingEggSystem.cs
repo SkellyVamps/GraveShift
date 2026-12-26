@@ -45,14 +45,14 @@ public sealed partial class ChangelingEggSystem : EntitySystem
             return;
         }
 
-        var newUid = Spawn("MobMonkey", Transform(uid).Coordinates);
+        var newUid = SpawnAttachedTo("MobMonkey", Transform(uid).Coordinates);
 
         EnsureComp<MindContainerComponent>(newUid);
         _mind.TransferTo(comp.lingMind, newUid);
 
         EnsureComp<ChangelingIdentityComponent>(newUid);
 
-        EntityManager.AddComponent(newUid, comp.lingStore);
+        AddComp(newUid, comp.lingStore);
 
         foreach (var listing in comp.lingStore.FullListingsCatalog)
         {

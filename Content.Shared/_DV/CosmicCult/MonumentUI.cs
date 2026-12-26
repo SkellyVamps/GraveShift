@@ -9,6 +9,7 @@ namespace Content.Shared._DV.CosmicCult;
 public enum MonumentKey : byte
 {
     Key,
+    Disabled, // Goob - ActivatableUIComponent.Key is no longer nullable; set to this (no UI registered) to disable the monument UI
 }
 
 [Serializable, NetSerializable]

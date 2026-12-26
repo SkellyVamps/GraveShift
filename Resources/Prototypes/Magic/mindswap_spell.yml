@@ -11,9 +11,6 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/Magic/staff_animation.ogg
     raiseOnUser: true # Goobstation
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi # Goob edit
-      state: mindswap # Goob edit
   - type: EntityTargetAction
     # Goob edit start
     canTargetSelf: false
@@ -30,9 +27,10 @@
         path: /Audio/_Goobstation/Wizard/mandswap.ogg
       performerStunDuration: 5 # Goobstation
       targetStunDuration: 5 # Goobstation
-  - type: Sprite # Goobstation - for apprentices
+  - type: Sprite # Goobstation - for apprentices (also the action icon since the actions icon refactor)
     sprite: _Goobstation/Wizard/actions.rsi
-    state: mindswap
+    layers:
+    - state: mindswap
   - type: Magic # Goobstation
     requiresSpeech: true
     school: Transmutation

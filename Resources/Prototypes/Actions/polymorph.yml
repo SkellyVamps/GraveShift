@@ -6,10 +6,15 @@
   name: Revert
   description: Revert back into your original form.
   components:
-  - type: ConfirmableAction
-    popup: revert-polymorph-action-popup
   - type: InstantAction
     event: !type:RevertPolymorphActionEvent
+
+- type: entity
+  parent: ActionRevertPolymorph
+  id: ActionRevertPolymorphConfirm
+  components:
+  - type: ConfirmableAction
+    popup: revert-polymorph-action-popup
 
 - type: entity
   abstract: true
@@ -30,9 +35,10 @@
   description: Polymorphs you into a Spider.
   components:
   - type: Action
-    icon:
-      sprite: Mobs/Animals/spider.rsi
-      state: tarantula
+  - type: Sprite
+    sprite: Mobs/Animals/Spiders/tarantulaspider.rsi
+    layers:
+    - state: idle
   - type: InstantAction
     event: !type:PolymorphActionEvent
       protoId: WizardSpider
@@ -45,9 +51,10 @@
   components:
   - type: Action
     useDelay: 25 # Goob edit
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi # Goob edit
-      state: immrod # Goob edit
+  - type: Sprite
+    sprite: _Goobstation/Wizard/actions.rsi # Goob edit
+    layers:
+    - state: immrod # Goob edit
   - type: InstantAction
     event: !type:PolymorphSpellEvent # Goob edit
       protoId: WizardRod
@@ -79,9 +86,6 @@
     state: jaunt
   - type: Action
     useDelay: 30
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi # Goob edit
-      state: jaunt
   - type: InstantAction
     event: !type:PolymorphSpellEvent # Goob edit
       protoId: Jaunt

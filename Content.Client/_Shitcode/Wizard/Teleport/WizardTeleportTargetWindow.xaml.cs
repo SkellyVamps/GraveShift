@@ -35,7 +35,7 @@ namespace Content.Client._Shitcode.Wizard.Teleport
 
         public void Populate()
         {
-            ButtonContainer.DisposeAllChildren();
+            ButtonContainer.RemoveAllChildren();
             AddButtons();
         }
 

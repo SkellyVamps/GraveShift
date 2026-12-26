@@ -1,3 +1,4 @@
+using Content.Shared.DeviceLinking.Systems;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Power;
@@ -7,7 +8,7 @@ namespace Content.Goobstation.Shared.Factory;
 
 public sealed partial class SignalPowerSwitchSystem : EntitySystem
 {
-    [Dependency] private SharedDeviceLinkSystem _device = default!;
+    [Dependency] private DeviceLinkSystem _device = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
 
     public override void Initialize()

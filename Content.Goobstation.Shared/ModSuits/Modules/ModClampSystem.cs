@@ -62,7 +62,7 @@ public sealed partial class ModClampSystem : EntitySystem
             args.Handled = true;
             if (ent.Comp.Container.ContainedEntities.Count >= ent.Comp.MaxContents)
             {
-                _popup.PopupClient(Loc.GetString("modsuit-clamp-full"), args.User, args.User);
+                _popup.PopupEntity(Loc.GetString("modsuit-clamp-full"), args.User, args.User);
                 return;
             }
 
@@ -98,7 +98,7 @@ public sealed partial class ModClampSystem : EntitySystem
             return;
 
         _container.Insert(target, ent.Comp.Container);
-        _popup.PopupClient(Loc.GetString("modsuit-clamp-grab", ("item", target)), args.User, args.User);
+        _popup.PopupEntity(Loc.GetString("modsuit-clamp-grab", ("item", target)), args.User, args.User);
     }
 
     [SubscribeLocalEvent]

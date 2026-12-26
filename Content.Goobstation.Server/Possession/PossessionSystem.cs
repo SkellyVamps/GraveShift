@@ -31,8 +31,10 @@ using Robust.Server.Containers;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
+using Content.Shared.Ghost.Components;
 using static Content.Shared.Administration.Notes.AdminMessageEuiState;
 
 namespace Content.Goobstation.Server.Possession;
@@ -52,6 +54,8 @@ public sealed partial class PossessionSystem : EntitySystem
     [Dependency] private PolymorphSystem _polymorph = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private FollowerSystem _follower = default!;
+
+    private static readonly ProtoId<TagPrototype> CannotSuicideAnyTag = "CannotSuicideAny";
 
     public override void Initialize()
     {
@@ -90,7 +94,7 @@ public sealed partial class PossessionSystem : EntitySystem
 
         _action.AddAction(possessed, ref possessed.Comp.ActionEntity, possessed.Comp.EndPossessionAction);
 
-        _tag.AddTag(possessed, "CannotSuicideAny");
+        _tag.AddTag(possessed, CannotSuicideAnyTag);
 
         possessed.Comp.PossessedContainer = _container.EnsureContainer<Container>(possessed, "PossessedContainer");
     }
@@ -118,7 +122,7 @@ public sealed partial class PossessionSystem : EntitySystem
         if (possessed.Comp.PolymorphEntity && HasComp<PolymorphedEntityComponent>(possessed))
             _polymorph.Revert(possessed.Owner);
 
-        _tag.RemoveTag(possessed, "CannotSuicideAny");
+        _tag.RemoveTag(possessed, CannotSuicideAnyTag);
 
         // Remove associated components.
         if (!possessed.Comp.WasPacified)
@@ -197,7 +201,7 @@ public sealed partial class PossessionSystem : EntitySystem
         }
 
         // if you ever wanted to prevent this
-        if (doesMindshieldBlock && HasComp<MindShieldComponent>(possessed))
+        if (doesMindshieldBlock && (CompOrNull<MindShieldStatusComponent>(possessed)?.IsMindshielded ?? false))
         {
             _popup.PopupEntity(Loc.GetString("possession-fail-target-shielded"), possessor, possessor);
             return false;

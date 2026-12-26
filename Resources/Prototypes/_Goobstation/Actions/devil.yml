@@ -12,9 +12,11 @@
   - type: Action
     useDelay: 10
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Actions/devil.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/devil.rsi
       state: summon-contract
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:CreateContractEvent {}
 
@@ -28,9 +30,11 @@
   - type: Action
     useDelay: 30
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Actions/devil.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/devil.rsi
       state: summon-contract-revival
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:CreateRevivalContractEvent {}
 
@@ -46,9 +50,11 @@
     itemIconStyle: NoItem
     checkCanInteract: false
     checkConsciousness: false
-    icon:
-      sprite: _Goobstation/Actions/devil.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/devil.rsi
       state: shadow-jaunt
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ShadowJauntEvent {}
 
@@ -62,9 +68,11 @@
   - type: Action
     useDelay: 70
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Actions/devil.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/devil.rsi
       state: possess
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -85,9 +93,11 @@
     itemIconStyle: NoItem
     checkCanInteract: false
     checkConsciousness: false
-    icon:
-      sprite: _Goobstation/Actions/devil.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/devil.rsi
       state: possess
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EndPossessionEarlyEvent {}
 
@@ -100,9 +110,11 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Actions/devil.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/devil.rsi
       state: devil-grip
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:DevilGripEvent {}
 
@@ -120,8 +132,10 @@
     useDelay: 250
     checkCanInteract: false
     checkConsciousness: false
-    icon:
-      sprite: _Goobstation/Actions/devil.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/devil.rsi
       state: cheat-death
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:CheatDeathEvent {}

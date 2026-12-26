@@ -4,6 +4,8 @@
   id: BingleSpawn
   parent: BaseStationEventShortDelay
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 100
   - type: StationEvent
     earliestStart: 50
     weight: 3

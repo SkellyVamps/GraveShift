@@ -3,6 +3,7 @@
 using System.Linq;
 using Content.Goobstation.Common.Religion;
 using Content.Goobstation.Shared.Bible;
+using Content.Shared.Bible.Components;
 using Content.Goobstation.Shared.Religion.Nullrod;
 using Content.Server.Heretic.EntitySystems;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
@@ -21,6 +22,8 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
 using Robust.Shared.Prototypes;
 using Content.Shared.Damage.Prototypes;
+using Content.Shared.Timing.Systems;
+using Content.Shared.Timing.Components;
 
 namespace Content.Goobstation.Shared.Religion;
 

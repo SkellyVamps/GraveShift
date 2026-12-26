@@ -5,6 +5,7 @@ using Content.Server.Audio;
 using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult.Components;
 using Content.Shared.Atmos;
+using Content.Shared.Atmos.Components; // GraveShift - AtmosDeviceUpdateEvent moved to Shared
 using Content.Shared.Atmos.Piping.Unary.Components;
 using Robust.Server.GameObjects;
 
@@ -70,8 +71,8 @@ public sealed class CosmicSpireSystem : EntitySystem
         {
             _popup.PopupCoordinates(Loc.GetString("cosmiccult-spire-entropy"), Transform(ent).Coordinates);
             ent.Comp.Storage.Clear();
-            Spawn(ent.Comp.SpawnVFX, Transform(ent).Coordinates);
-            Spawn(ent.Comp.EntropyMote, Transform(ent).Coordinates);
+            SpawnAttachedTo(ent.Comp.SpawnVFX, Transform(ent).Coordinates);
+            SpawnAttachedTo(ent.Comp.EntropyMote, Transform(ent).Coordinates);
 
             if (_cosmicRule.AssociatedGamerule(ent) is not { } cult)
                 return;

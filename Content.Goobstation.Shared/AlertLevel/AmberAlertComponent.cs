@@ -1,5 +1,6 @@
 using Content.Shared.Access;
 using Content.Shared.Radio;
+using Content.Shared.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
@@ -30,7 +31,7 @@ public sealed partial class AmberAlertComponent : Component
     /// The alert level this component gates.
     /// </summary>
     [DataField]
-    public string AmberLevel = "amber";
+    public string AmberLevel = "Amber"; // GraveShift - alert level ids are capitalised now
 
     /// <summary>
     /// How long a first authorization is held while waiting for a second command member.
@@ -64,7 +65,7 @@ public sealed partial class AmberAlertComponent : Component
     /// <summary>
     /// The sound played to anyone with command comms when an authorization is made.
     /// </summary>
-    [DataField]
+    [DataField, AllowStereo] // GraveShift: played globally (announcement)
     public SoundSpecifier UnlockSound = new SoundPathSpecifier("/Audio/_Goobstation/Ambience/Alert/amber_unlock_alert.ogg")
     {
         Params = AudioParams.Default

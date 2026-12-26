@@ -15,10 +15,10 @@ using Content.Shared.Throwing;
 namespace Content.Shared.Administration;
 
 // TODO deduplicate with BlockMovementComponent
-public sealed class AdminFrozenSystem : EntitySystem
+public sealed partial class AdminFrozenSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private PullingSystem _pulling = default!;
 
     public override void Initialize()
     {
@@ -75,7 +75,7 @@ public sealed class AdminFrozenSystem : EntitySystem
         //TODO Player LOOC mute/ban. Session is in the  args, but where to store/check the muted state?
     }
 
-    private void OnAttempt(EntityUid uid, AdminFrozenComponent component, CancellableEntityEventArgs args)
+    private void OnAttempt(EntityUid uid, AdminFrozenComponent component, ICancellableEvent args)
     {
         args.Cancel();
     }
@@ -103,14 +103,14 @@ public sealed class AdminFrozenSystem : EntitySystem
         args.Cancel();
     }
 
-    private void UpdateCanMove(EntityUid uid, AdminFrozenComponent component, EntityEventArgs args)
-    {
-        _blocker.UpdateCanMove(uid);
-    }
-
     private void OnShutdown(Entity<AdminFrozenComponent> ent, ref ComponentShutdown args)
     {
         _blocker.UpdateCanMove(ent);
+    }
+
+    private void UpdateCanMove(EntityUid uid, AdminFrozenComponent component, EntityEventArgs args)
+    {
+        _blocker.UpdateCanMove(uid);
     }
 
     private void OnEmoteAttempt(EntityUid uid, AdminFrozenComponent component, EmoteAttemptEvent args)

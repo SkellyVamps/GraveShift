@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Department tabs of the document printer. Add `access: [ ... ]` to a category to lock it to ID access levels.
+
+- type: printedFormCategory
+  id: General
+  name: graveshift-form-category-general
+  code: graveshift-form-category-general-code
+  order: 0
+  ink: "#8C3B1F"
+  paper: GraveShiftPrintedForm
+
+- type: printedFormCategory
+  id: Command
+  name: graveshift-form-category-command
+  code: graveshift-form-category-command-code
+  order: 10
+  ink: "#1F3A5F"
+  paper: GraveShiftPrintedFormCommand
+
+- type: printedFormCategory
+  id: Personnel
+  name: graveshift-form-category-personnel
+  code: graveshift-form-category-personnel-code
+  order: 20
+  ink: "#2F5D62"
+  paper: GraveShiftPrintedFormPersonnel
+
+- type: printedFormCategory
+  id: Legal
+  name: graveshift-form-category-legal
+  code: graveshift-form-category-legal-code
+  order: 30
+  ink: "#3A3A3F"
+  paper: GraveShiftPrintedFormLegal
+
+- type: printedFormCategory
+  id: Security
+  name: graveshift-form-category-security
+  code: graveshift-form-category-security-code
+  order: 40
+  ink: "#6E1A1A"
+  paper: GraveShiftPrintedFormSecurity
+
+- type: printedFormCategory
+  id: Medical
+  name: graveshift-form-category-medical
+  code: graveshift-form-category-medical-code
+  order: 50
+  ink: "#1F6F8B"
+  paper: GraveShiftPrintedFormMedical
+
+- type: printedFormCategory
+  id: Science
+  name: graveshift-form-category-science
+  code: graveshift-form-category-science-code
+  order: 60
+  ink: "#6B2F7A"
+  paper: GraveShiftPrintedFormScience
+
+- type: printedFormCategory
+  id: Engineering
+  name: graveshift-form-category-engineering
+  code: graveshift-form-category-engineering-code
+  order: 70
+  ink: "#A65A00"
+  paper: GraveShiftPrintedFormEngineering
+
+- type: printedFormCategory
+  id: Supply
+  name: graveshift-form-category-supply
+  code: graveshift-form-category-supply-code
+  order: 80
+  ink: "#5E4A2E"
+  paper: GraveShiftPrintedFormSupply
+
+- type: printedFormCategory
+  id: Service
+  name: graveshift-form-category-service
+  code: graveshift-form-category-service-code
+  order: 90
+  ink: "#4F6B4A"
+  paper: GraveShiftPrintedFormService

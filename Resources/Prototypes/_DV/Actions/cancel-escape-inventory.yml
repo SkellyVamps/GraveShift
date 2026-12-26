@@ -8,7 +8,11 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon: { sprite: _DV/Actions/escapeinventory.rsi, state: cancel-escape }
     useDelay: 2
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/Actions/escapeinventory.rsi
+      state: cancel-escape
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EscapeInventoryCancelActionEvent

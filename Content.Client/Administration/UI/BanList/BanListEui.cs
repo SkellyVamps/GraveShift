@@ -13,9 +13,9 @@ using Robust.Client.UserInterface;
 namespace Content.Client.Administration.UI.BanList;
 
 [UsedImplicitly]
-public sealed class BanListEui : BaseEui
+public sealed partial class BanListEui : BaseEui
 {
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     private BanListIdsPopup? _popup;
 
@@ -41,7 +41,7 @@ public sealed class BanListEui : BaseEui
         if (_popup != null)
         {
             _popup.Close();
-            _popup.Dispose();
+            _popup.Orphan();
             _popup = null;
         }
 
@@ -73,7 +73,7 @@ public sealed class BanListEui : BaseEui
 
     private static string FormatDate(DateTimeOffset date)
     {
-        return date.ToString("MM/dd/yyyy h:mm tt");
+        return date.ToString("yyyy-MM-dd HH:mm");
     }
 
     public static void SetData<T>(IBanListLine<T> line, SharedBan ban) where T : SharedBan

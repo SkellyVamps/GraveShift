@@ -45,7 +45,7 @@
 # Please sort them with their Priority stat!!!
 - type: entity
   id: MachineFTLDrive
-  parent: FTLDriveBase
+  parent: [ FTLDriveBase, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: FSS-512 bluespace drive
   description: Low-power bluespace FTL engine that increases FTL radius.
   components:
@@ -75,7 +75,7 @@
 
 - type: entity
   id: MachineFTLDriveHigh
-  parent: FTLDriveBase
+  parent: [ FTLDriveBase, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: CTLA-2048 bluespace drive
   description: High-power bluespace FTL engine that drastically extends FTL radius. Has high cooldown time.
   components:
@@ -105,7 +105,7 @@
 
 - type: entity
   id: MachineFTLDriveAutomated
-  parent: FTLDriveBase
+  parent: [ FTLDriveBase, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: CTLA-2048 bluespace drive
   description: FTL Drive for Fixed Route Transport, has short cooldown at the cost of only working for Nanotrasen's preengineered transport routes
   components:
@@ -137,7 +137,7 @@
 # Debug drives
 - type: entity
   id: MachineFTLDriveDebug
-  parent: FTLDriveBase
+  parent: [ FTLDriveBase, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: debug bluespace drive
   description: Super-duper kool drive, only for testing!
   suffix: DEBUG

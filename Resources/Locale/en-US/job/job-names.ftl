@@ -53,7 +53,7 @@ job-name-hop = Head of Personnel
 job-name-captain = Captain
 job-name-serviceworker = Service Worker
 job-name-centcomoff = CentComm Official
-job-name-cburn = Centcomm Quarantine Officer
+job-name-cburn = CBURN Officer
 job-name-deathsquad = Deathsquad Operative
 job-name-reporter = Reporter
 job-name-musician = Musician
@@ -79,6 +79,7 @@ job-name-ertengineer = ERT Engineer
 job-name-ertsecurity = ERT Security
 job-name-ertmedic = ERT Medic
 job-name-ertjanitor = ERT Janitor
+job-name-tram-driver = Tram Driver
 job-name-visitor = Visitor
 # Viro
 job-name-virologist = Virologist
@@ -96,6 +97,7 @@ job-name-geneticist = Geneticist
 job-name-no-id = No ID
 job-name-prisoner = Prisoner
 job-name-roboticist = Roboticist
+job-name-sus = Sus
 job-name-syndicate = Syndicate
 job-name-unknown = Unknown
 job-name-zombie = Zombie
@@ -156,3 +158,21 @@ JobStationEngineer = Station Engineer
 JobTechnicalAssistant = Technical Assistant
 JobVisitor = Visitor
 JobWarden = Warden
+
+job-name-centcommoff = CentComm Official
+
+job-name-boxer = Boxer
+
+job-name-zookeeper = Zookeeper
+
+job-name-ninja = Ninja
+
+job-name-syndicate-commander = Syndicate Commander
+
+job-name-syndicate-corpsman = Syndicate Corpsman
+
+job-name-syndicate-operative = Syndicate Operative
+
+job-name-pirate = Pirate
+
+job-name-wizard = Wizard

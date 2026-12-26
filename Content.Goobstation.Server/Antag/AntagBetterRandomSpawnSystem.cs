@@ -1,3 +1,4 @@
+using Content.Shared.Antag;
 using Content.Goobstation.Server.Antag.Components;
 using Content.Server.Antag;
 using Content.Server.Atmos.EntitySystems;
@@ -13,6 +14,7 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Physics;
 using Robust.Shared.Containers;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Goobstation.Server.Antag;
 
@@ -35,10 +37,11 @@ public sealed partial class AntagBetterRandomSpawnSystem : GameRuleSystem<AntagB
         SubscribeLocalEvent<AntagBetterRandomSpawnComponent, AntagSelectLocationEvent>(OnSelectLocation);
     }
 
-    protected override void Added(EntityUid uid, AntagBetterRandomSpawnComponent comp, GameRuleComponent gameRule, GameRuleAddedEvent args)
+    protected override void Added(Entity<AntagBetterRandomSpawnComponent, GameRuleComponent> rule, ref GameRuleAddedEvent args)
     {
-        base.Added(uid, comp, gameRule, args);
+        base.Added(rule, ref args);
 
+        var (_, comp, _) = rule;
         if (TryFindSafeRandomLocation(comp, out var coords))
             comp.Coords = coords;
         else if (TryFindRandomTile(out _, out _, out _, out var fallbackCoords))

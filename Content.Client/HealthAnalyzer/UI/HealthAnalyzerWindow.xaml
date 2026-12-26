@@ -283,7 +283,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
                 </BoxContainer>
             </ScrollContainer>
-            <customControls:VSeparator VerticalExpand="True" StyleClasses="LowDivider" />
+            <controls:Separator Orientation="Vertical" MinHeight="5" VerticalExpand="True" StyleClasses="LowDivider"/>
             <ScrollContainer
                 Margin="16 16 16 16"
                 ReturnMeasure="True"

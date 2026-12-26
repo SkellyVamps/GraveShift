@@ -87,6 +87,7 @@
   - type: StatusIcon
     bounds: -0.5,-0.5,0.5,0.5
   - type: HasJobIcons # Goobstation
+  - type: JobStatus # GraveShift - upstream job icons now come from JobStatus (#37038)
   - type: RotationVisuals
     defaultRotation: 90
     horizontalRotation: 90
@@ -130,20 +131,12 @@
       methods: [Touch]
       effects:
       - !type:WashCreamPie
-  - type: StatusEffects
+  - type: StatusEffectReceiver # GraveShift
     allowed:
-    - Electrocution
-    - RatvarianLanguage
-    - PressureImmunity
-    - Muted
-    - TemporaryBlindness
-    - Pacified
-    - Flashed
-    - RadiationProtection
-    - Vulgarity # Goobstation - add Profanol
-    - Brainrotted # Goobstation - skibidi rizz ohio update
-    - Adrenaline
-    - Dementia # Goobstation - Amnestic spray!
+    - GraveShiftStatusEffectElectrocution
+    - GraveShiftStatusEffectPacified
+    - GraveShiftStatusEffectVulgarity # Goobstation - add Profanol
+    - GraveShiftStatusEffectDementia # Goobstation - Amnestic spray!
   - type: Body
     prototype: Human
     requiredLegs: 2
@@ -316,7 +309,6 @@
     thermalRegulationTemperatureThreshold: 2
   - type: Perishable
   - type: Butcherable
-    butcheringType: Spike # TODO human.
     spawned:
       - id: FoodMeat
         amount: 5

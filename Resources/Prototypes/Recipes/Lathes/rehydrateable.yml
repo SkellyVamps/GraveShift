@@ -51,6 +51,13 @@
     Biomass: 16
 
 - type: latheRecipe
+  id: SlimeCube
+  result: SlimeCube
+  completetime: 30
+  materials:
+    Biomass: 16
+
+- type: latheRecipe
   id: SpaceCarpCube
   result: SpaceCarpCube
   completetime: 30

@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ ConstructibleMachine, BaseMachinePowered ]
+  parent: [ ConstructibleMachine, BaseMachinePowered, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   id: PlumbingPump
   name: liquid pump
   description: An electric pump that can transfer liquids between machines that have an automation upgrade installed.
@@ -48,7 +48,7 @@
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: BasicDevice
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 5
   # Power
   - type: ApcPowerReceiver

@@ -25,12 +25,12 @@ using Content.Shared.UserInterface;
 using Content.Shared.Whitelist;
 using Robust.Server.GameObjects;
 using Robust.Shared.Timing;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Server._Imp.Drone
 {
     public sealed class DroneSystem : SharedDroneSystem
     {
-        [Dependency] private readonly AlertsSystem _alerts = default!;
         [Dependency] private readonly BodySystem _bodySystem = default!;
         [Dependency] private readonly EntityLookupSystem _lookup = default!;
         [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
@@ -179,10 +179,10 @@ namespace Content.Server._Imp.Drone
 
             var chargePercent = 0f;
             var hasBattery = false;
-            if (_powerCell.TryGetBatteryFromSlot(uid, out var battery) && _battery.TryGetBatteryComponent(uid, out var batteryComponent, out _))
+            if (_powerCell.TryGetBatteryFromSlot(uid, out var battery) && _battery.TryGetBatteryComponent(uid, out _, out var batteryUid)) // GraveShift
             {
                 hasBattery = true;
-                chargePercent = MathF.Round(batteryComponent.LastCharge /batteryComponent.MaxCharge * 10f); // max is 10 min is 0
+                chargePercent = MathF.Round(_battery.GetChargeLevel(batteryUid.Value) * 10f); // max is 10 min is 0 // GraveShift - current charge
             }
 
             var state = new DroneBuiState(chargePercent, hasBattery);

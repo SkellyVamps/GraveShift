@@ -28,9 +28,9 @@ namespace Content.Server.Construction
 {
     public sealed partial class ConstructionSystem
     {
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
+        [Dependency] private IAdminLogManager _adminLogger = default!;
 #if EXCEPTION_TOLERANCE
-        [Dependency] private readonly IRuntimeLog _runtimeLog = default!;
+        [Dependency] private IRuntimeLog _runtimeLog = default!;
 #endif
 
         private readonly Queue<EntityUid> _constructionUpdateQueue = new();
@@ -44,7 +44,7 @@ namespace Content.Server.Construction
             SubscribeLocalEvent<ConstructionComponent, InteractUsingEvent>(EnqueueEvent,
                 new []{typeof(AnchorableSystem), typeof(PryingSystem), typeof(WeldableSystem)},
                 new []{typeof(EncryptionKeySystem)});
-            SubscribeLocalEvent<ConstructionComponent, OnTemperatureChangeEvent>(EnqueueEvent);
+            SubscribeLocalEvent<ConstructionComponent, TemperatureChangedEvent>(EnqueueRefEvent);
             SubscribeLocalEvent<ConstructionComponent, PartAssemblyPartInsertedEvent>(EnqueueEvent);
         }
 
@@ -158,7 +158,7 @@ namespace Content.Server.Construction
             if (!CheckConditions(uid, edge.Conditions))
                 return HandleResult.False;
 
-            var handle = HandleStep(uid, ev, step, validation, out var user, construction);
+            var handle = HandleStep(uid, ev, step, validation, out var user, construction, edge); // GraveShift - edge
             if (handle is not HandleResult.True)
                 return handle;
 
@@ -196,7 +196,7 @@ namespace Content.Server.Construction
         /// <remarks>When <see cref="validation"/> is true, this method will simply return whether the interaction
         ///          would be handled by the entity or not. It essentially becomes a pure method that modifies nothing.</remarks>
         /// <returns>The result of this interaction with the entity.</returns>
-        private HandleResult HandleStep(EntityUid uid, object ev, ConstructionGraphStep step, bool validation, out EntityUid? user, ConstructionComponent? construction = null)
+        private HandleResult HandleStep(EntityUid uid, object ev, ConstructionGraphStep step, bool validation, out EntityUid? user, ConstructionComponent? construction = null, ConstructionGraphEdge? edge = null) // GraveShift - edge
         {
             user = null;
             if (!Resolve(uid, ref construction))
@@ -204,7 +204,7 @@ namespace Content.Server.Construction
 
             // Let HandleInteraction actually handle the event for this step.
             // We can only perform the rest of our logic if it returns true.
-            var handle = HandleInteraction(uid, ev, step, validation, out user, construction);
+            var handle = HandleInteraction(uid, ev, step, validation, out user, construction, edge); // GraveShift - edge
             if (handle is not HandleResult.True)
                 return handle;
 
@@ -226,7 +226,7 @@ namespace Content.Server.Construction
         /// <remarks>When <see cref="validation"/> is true, this method will simply return whether the interaction
         ///          would be handled by the entity or not. It essentially becomes a pure method that modifies nothing.</remarks>
         /// <returns>The result of this interaction with the entity.</returns>
-        private HandleResult HandleInteraction(EntityUid uid, object ev, ConstructionGraphStep step, bool validation, out EntityUid? user, ConstructionComponent? construction = null)
+        private HandleResult HandleInteraction(EntityUid uid, object ev, ConstructionGraphStep step, bool validation, out EntityUid? user, ConstructionComponent? construction = null, ConstructionGraphEdge? edge = null) // GraveShift - edge
         {
             user = null;
             if (!Resolve(uid, ref construction))
@@ -272,16 +272,36 @@ namespace Content.Server.Construction
 
                     user = interactUsing.User;
 
-                    var insert = interactUsing.Used;
+                    var insertList = new List<EntityUid>(insertStep.Amount) { interactUsing.Used };
 
                     // Since many things inherit this step, we delegate the "is this entity valid?" logic to them.
                     // While this is very OOP and I find it icky, I must admit that it simplifies the code here a lot.
-                    if(!insertStep.EntityValid(insert, EntityManager, Factory))
+                    if (!insertStep.EntityValid(insertList[0], EntityManager, Factory))
                         return HandleResult.False;
 
-                    // Unremovable items can't be inserted
-                    if(HasComp<UnremoveableComponent>(insert))
-                        return HandleResult.False;
+                    // If we need more than one entity we'll need to find them nearby
+                    if (insertStep.Amount > 1
+                        && insertStep is not MaterialConstructionGraphStep) // Material step has its own terrible way of doing it
+                    {
+                        foreach (var nearby in EnumerateNearby(user.Value))
+                        {
+                            if (nearby == uid // Don't use the entity we're constructing
+                                || !insertStep.EntityValid(nearby, EntityManager, Factory)
+                                || insertList.Contains(nearby))
+                                continue;
+
+                            insertList.Add(nearby);
+                            if (insertList.Count == insertStep.Amount)
+                                break;
+                        }
+
+                        // We didn't find enough additional targets
+                        if (insertList.Count != insertStep.Amount)
+                        {
+                            _popup.PopupEntity(Loc.GetString("construction-system-construct-no-materials"), uid, user);
+                            return HandleResult.False;
+                        }
+                    }
 
                     // If we're only testing whether this step would be handled by the given event, then we're done.
                     if (validation)
@@ -290,7 +310,7 @@ namespace Content.Server.Construction
                     // If we still haven't completed this step's DoAfter...
                     if (doAfterState == DoAfterState.None && insertStep.DoAfter > 0)
                     {
-                        var doAfterEv = new ConstructionInteractDoAfterEvent(EntityManager, interactUsing);
+                        var doAfterEv = new ConstructionInteractDoAfterEvent(EntityManager, interactUsing) { Constructive = IsConstructive(uid, construction, edge, step) }; // GraveShift
 
                         var doAfterEventArgs = new DoAfterArgs(EntityManager, interactUsing.User, step.DoAfter, doAfterEv, uid, uid, interactUsing.Used)
                         {
@@ -318,10 +338,10 @@ namespace Content.Server.Construction
                     // we split the stack in two and insert the split stack.
                     if (insertStep is MaterialConstructionGraphStep materialInsertStep)
                     {
-                        if (_stackSystem.Split(insert, materialInsertStep.Amount, Transform(interactUsing.User).Coordinates) is not {} stack)
+                        if (_stackSystem.Split(insertList[0], materialInsertStep.Amount, Transform(interactUsing.User).Coordinates) is not {} stack)
                             return HandleResult.False;
 
-                        insert = stack;
+                        insertList[0] = stack;
                     }
 
                     // Container-storage handling.
@@ -333,14 +353,21 @@ namespace Content.Server.Construction
                         // Add this container to the collection of "construction-owned" containers.
                         // Containers in that set will be transferred to new entities in the case of a prototype change.
                         construction.Containers.Add(store);
-
                         // The container doesn't necessarily need to exist, so we ensure it.
-                        _container.Insert(insert, _container.EnsureContainer<Container>(uid, store));
+                        var container = _container.EnsureContainer<Container>(uid, store);
+
+                        foreach (var insert in insertList)
+                        {
+                            _container.Insert(insert, container);
+                        }
                     }
                     else
                     {
                         // If we don't store the item in a container on the entity, we just delete it right away.
-                        Del(insert);
+                        foreach (var insert in insertList)
+                        {
+                            Del(insert);
+                        }
                     }
 
                     // Step has been handled correctly, so we signal this.
@@ -375,7 +402,7 @@ namespace Content.Server.Construction
                         uid,
                         TimeSpan.FromSeconds(toolInsertStep.DoAfter),
                         new [] { toolInsertStep.Tool },
-                        new ConstructionInteractDoAfterEvent(EntityManager, interactUsing),
+                        new ConstructionInteractDoAfterEvent(EntityManager, interactUsing) { Constructive = IsConstructive(uid, construction, edge, step) }, // GraveShift
                         out var doAfter,
                         toolInsertStep.Fuel);
 
@@ -384,7 +411,7 @@ namespace Content.Server.Construction
 
                 case TemperatureConstructionGraphStep temperatureChangeStep:
                 {
-                    if (ev is not OnTemperatureChangeEvent)
+                    if (ev is not TemperatureChangedEvent)
                         break;
 
                     // Some things, like microwaves, might need to block the temperature construction step from kicking in, or override it entirely.
@@ -402,7 +429,7 @@ namespace Content.Server.Construction
                     }
                     else if (TryComp<TemperatureComponent>(uid, out var tempComp))
                     {
-                        temp = tempComp.CurrentTemperature;
+                        temp = tempComp.Temperature;
                     }
                     else
                     {
@@ -546,6 +573,13 @@ namespace Content.Server.Construction
 
         #region Event Handlers
 
+        // Why does this system have you subscribe to an event,
+        // and then pass it through 5 layers of bullshit into a switch statement which tries to guess what event got passed?
+        private void EnqueueRefEvent<T>(Entity<ConstructionComponent> entity, ref T args) where T : struct
+        {
+            EnqueueEvent(entity, entity.Comp, args);
+        }
+
         /// <summary>
         ///     Queues a directed event to be handled by construction on the next update tick.
         ///     Used as a handler for any events that construction can listen to. <seealso cref="InitializeInteractions"/>
@@ -553,14 +587,14 @@ namespace Content.Server.Construction
         /// <param name="uid">The entity the event is directed to.</param>
         /// <param name="construction">The construction component to queue the event on.</param>
         /// <param name="args">The directed event to be queued.</param>
-        /// <remarks>Events inheriting <see cref="HandledEntityEventArgs"/> are treated specially by this method.
+        /// <remarks>Events inheriting <see cref="IHandleableEvent"/> are treated specially by this method.
         ///          They will only be queued if they can be validated against the current construction state,
         ///          in which case they will also be set as handled.</remarks>
         private void EnqueueEvent(EntityUid uid, ConstructionComponent construction, object args)
         {
             // For handled events, we will check if the event leads to a valid construction interaction.
             // If it does, we mark the event as handled and then enqueue it as normal.
-            if (args is HandledEntityEventArgs handled)
+            if (args is IHandleableEvent handled)
             {
                 // If they're already handled, we do nothing.
                 if (handled.Handled)
@@ -637,8 +671,11 @@ namespace Content.Server.Construction
 
     #endregion
 
-    public sealed class OnConstructionTemperatureEvent : HandledEntityEventArgs
+    public sealed class OnConstructionTemperatureEvent : EntityEventArgs, IHandleableEvent
     {
+        /// <inheritdoc/>
+        public bool Handled { get; set; }
+
         public HandleResult? Result;
     }
 }

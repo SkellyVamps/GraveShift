@@ -7,6 +7,7 @@ namespace Content.Client._Funkystation.WallStains.Systems;
 public sealed partial class WallStainVisualsSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = null!;
+    [Dependency] private SpriteSystem _sprite = null!;
 
     public override void Initialize()
     {
@@ -21,12 +22,12 @@ public sealed partial class WallStainVisualsSystem : EntitySystem
 
         if (_appearance.TryGetData<Color>(uid, WallStainVisuals.Color, out var color, args.Component))
         {
-            args.Sprite.Color = color;
+            _sprite.SetColor((uid, args.Sprite), color);
         }
 
         if (_appearance.TryGetData<string>(uid, WallStainVisuals.State, out var state, args.Component))
         {
-            args.Sprite.LayerSetState(0, state);
+            _sprite.LayerSetRsiState((uid, args.Sprite), 0, state);
         }
     }
 }

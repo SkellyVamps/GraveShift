@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# GraveShift: upstream fills cak / bread dog organs through an EntityTableContainerFill on its
+# "body_organs" container. This fork keeps the Shitmed body, which has no such container, so the
+# same organs (Resources/Prototypes/Body/Animals/dishes.yml) are given through body prototypes.
+
+- type: body
+  id: Cak
+  name: "cak"
+  root: chest
+  slots:
+    chest:
+      part: ChestAnimal
+      connections:
+      - groin
+      organs:
+        lungs: OrganCakLungs
+        heart: OrganAnimalHeart
+    groin:
+      part: GroinAnimal
+      connections:
+      - legs
+      organs:
+        stomach: OrganCakStomach
+        liver: OrganCakLiver
+        kidneys: OrganCakKidneys
+    legs:
+      part: LegsAnimal
+      connections:
+      - feet
+    feet:
+      part: FeetAnimal
+
+- type: body
+  id: BreadDog
+  name: "bread dog"
+  root: chest
+  slots:
+    chest:
+      part: ChestAnimal
+      connections:
+      - groin
+      organs:
+        lungs: OrganBreadDogLungs
+        heart: OrganAnimalHeart
+    groin:
+      part: GroinAnimal
+      connections:
+      - legs
+      organs:
+        stomach: OrganBreadDogStomach
+        liver: OrganBreadDogLiver
+        kidneys: OrganBreadDogKidneys
+    legs:
+      part: LegsAnimal
+      connections:
+      - feet
+    feet:
+      part: FeetAnimal

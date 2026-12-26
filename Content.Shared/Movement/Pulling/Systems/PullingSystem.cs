@@ -10,8 +10,6 @@ using Content.Shared.Buckle.Components;
 using Content.Shared.Cuffs;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.CombatMode;
-using Content.Shared.Cuffs;
-using Content.Shared.Cuffs.Components;
 using Content.Shared.Database;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
@@ -47,21 +45,21 @@ namespace Content.Shared.Movement.Pulling.Systems;
 /// <summary>
 /// Allows one entity to pull another behind them via a physics distance joint.
 /// </summary>
-public sealed class PullingSystem : EntitySystem
+public sealed partial class PullingSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _modifierSystem = default!;
-    [Dependency] private readonly SharedJointSystem _joints = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtualSystem = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combatMode = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
+    [Dependency] private AlertsSystem _alertsSystem = default!;
+    [Dependency] private MovementSpeedModifierSystem _modifierSystem = default!;
+    [Dependency] private SharedJointSystem _joints = default!;
+    [Dependency] private SharedContainerSystem _containerSystem = default!;
+    [Dependency] private SharedHandsSystem _handsSystem = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedVirtualItemSystem _virtualSystem = default!;
+    [Dependency] private SharedCombatModeSystem _combatMode = default!;
 
     public override void Initialize()
     {
@@ -549,32 +547,28 @@ public sealed class PullingSystem : EntitySystem
             if (!TryStopPull(pullableUid, pullableComp, currentPuller))
             {
                 // Not succeed to retake grabbed entity
-                _popup.PopupPredicted(Loc.GetString("popup-grab-retake-fail",
+                _popup.PopupEntity(Loc.GetString("popup-grab-retake-fail",
                         ("puller", Identity.Entity(currentPuller, EntityManager)),
                         ("pulled", Identity.Entity(pullableUid, EntityManager))),
                     pullerUid,
-                    pullerUid,
                     PopupType.MediumCaution);
-                _popup.PopupPredicted(Loc.GetString("popup-grab-retake-fail-puller",
+                _popup.PopupEntity(Loc.GetString("popup-grab-retake-fail-puller",
                         ("puller", Identity.Entity(pullerUid, EntityManager)),
                         ("pulled", Identity.Entity(pullableUid, EntityManager))),
-                    currentPuller,
                     currentPuller,
                     PopupType.MediumCaution);
                 return false;
             }
 
             // Successful retake
-            _popup.PopupPredicted(Loc.GetString("popup-grab-retake-success",
+            _popup.PopupEntity(Loc.GetString("popup-grab-retake-success",
                     ("puller", Identity.Entity(currentPuller, EntityManager)),
                     ("pulled", Identity.Entity(pullableUid, EntityManager))),
                 pullerUid,
-                pullerUid,
                 PopupType.MediumCaution);
-            _popup.PopupPredicted(Loc.GetString("popup-grab-retake-success-puller",
+            _popup.PopupEntity(Loc.GetString("popup-grab-retake-success-puller",
                     ("puller", Identity.Entity(pullerUid, EntityManager)),
                     ("pulled", Identity.Entity(pullableUid, EntityManager))),
-                currentPuller,
                 currentPuller,
                 PopupType.MediumCaution);
             // Goobstation

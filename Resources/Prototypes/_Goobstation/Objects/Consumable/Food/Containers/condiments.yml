@@ -17,7 +17,7 @@
       whitelist:
         tags:
           - WeakToSalt
-      statusEffect: Corporeal
+      statusEffect: GraveShiftStatusEffectCorporeal
       duration: 15
     - type: SaltLinePlacer # Goobstation - Wraith
       saltLine: SaltLine

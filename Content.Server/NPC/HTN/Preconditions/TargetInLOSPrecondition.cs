@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 
-using Content.Server.Interaction;
-using Content.Server.Stealth;
+using Content.Shared.Interaction;
+using Content.Shared.Stealth;
 using Content.Shared.Physics;
 using Content.Shared.Stealth.Components;
 
@@ -9,9 +9,9 @@ namespace Content.Server.NPC.HTN.Preconditions;
 
 public sealed partial class TargetInLOSPrecondition : HTNPrecondition
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    private InteractionSystem _interaction = default!;
-    private StealthSystem _stealth = default!; // goob edit
+    [Dependency] private IEntityManager _entManager = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private StealthSystem _stealth = default!; // goob edit
 
     [DataField("targetKey")]
     public string TargetKey = "Target";
@@ -22,13 +22,6 @@ public sealed partial class TargetInLOSPrecondition : HTNPrecondition
     [DataField("opaqueKey")]
     public bool UseOpaqueForLOSChecksKey = true;
 
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-        _interaction = sysManager.GetEntitySystem<InteractionSystem>();
-        _stealth = sysManager.GetEntitySystem<StealthSystem>(); // goob edit
-    }
-
     public override bool IsMet(NPCBlackboard blackboard)
     {
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
@@ -37,7 +30,7 @@ public sealed partial class TargetInLOSPrecondition : HTNPrecondition
             return false;
 
         // goob edit - stealthed entities can't be seen by npcs
-        if (_entManager.TryGetComponent<StealthComponent>(target, out var stealth) && _stealth.GetVisibility(target, stealth) <= stealth.ExamineThreshold)
+        if (_entManager.TryGetComponent<InStealthComponent>(target, out var stealth) && _stealth.GetVisibility(target, stealth) <= stealth.Data.ExamineThreshold)
             return false;
 
         var range = blackboard.GetValueOrDefault<float>(RangeKey, _entManager);

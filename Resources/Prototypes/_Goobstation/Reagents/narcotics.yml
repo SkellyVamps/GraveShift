@@ -80,9 +80,8 @@
           inverted: true
         walkSpeedModifier: 0.8
         sprintSpeedModifier: 0.8
-      - !type:GenericStatusEffect
-        key: Stutter
-        component: StutteringAccent
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectStutter
       - !type:Jitter
       - !type:ModifyParalysis # loss of muscle control
         conditions:
@@ -101,9 +100,8 @@
           min: 5
         probability: 0.05
         time: 4
-      - !type:GenericStatusEffect # tripping balls, duh
-        key: SeeingRainbows
-        component: SeeingRainbows
+      - !type:ModifyStatusEffect # tripping balls, duh
+        effectProto: GraveShiftStatusEffectSeeingRainbows
         type: Add
         time: 20
       - !type:Drunk
@@ -130,14 +128,13 @@
   metabolisms:
     Narcotic:
       effects:
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
+        type: Add
         conditions:
         - !type:MetabolizerTypeCondition # Goobstation - Yowie
           type: [ Yowie ]
           inverted: true
-        key: TemporaryBlindness
-        component: TemporaryBlindness
-        type: Add
         time: 3
 
 - type: reagent
@@ -153,12 +150,10 @@
     Narcotic:
       metabolismRate: 0.05
       effects:
-      - !type:GenericStatusEffect
-        key: Dementia
-        component: DementiaAccent
-      - !type:GenericStatusEffect
-        key: Stutter
-        component: StutteringAccent
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectDementia
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectStutter
       - !type:TakeStaminaDamage
         conditions:
         - !type:MetabolizerTypeCondition # Goobstation - Yowie
@@ -184,9 +179,8 @@
           reagent: Amnestizine
           min: 1
         probability: 0.35
-      - !type:GenericStatusEffect # You can't remember how to fire a gun, or swing a sword.
-        key: Pacified
-        component: Pacified
+      - !type:ModifyStatusEffect # You can't remember how to fire a gun, or swing a sword.
+        effectProto: GraveShiftStatusEffectPacified
         type: Add
         time: 4
       - !type:MovementSpeedModifier # You can't quite remember how to walk properly.
@@ -199,7 +193,9 @@
           min: 4
         walkSpeedModifier: 0.4
         sprintSpeedModifier: 0.4
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
+        type: Add
         conditions:
         - !type:MetabolizerTypeCondition # Goobstation - Yowie
           type: [ Yowie ]
@@ -207,9 +203,6 @@
         - !type:ReagentCondition
           reagent: Amnestizine
           min: 10
-        key: TemporaryBlindness
-        component: TemporaryBlindness
-        type: Add
         time: 2
       - !type:Jitter
         conditions:
@@ -277,17 +270,16 @@
         effectProto: StatusEffectStunned
         time: 3
         type: Remove
-      - !type:GenericStatusEffect
-        key: KnockedDown
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectKnockedDown
         time: 3
         type: Remove
-      - !type:GenericStatusEffect
-        key: Drowsiness
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectDrowsiness
         time: 10
         type: Remove
-      - !type:GenericStatusEffect
-        key: Adrenaline
-        component: IgnoreSlowOnDamage
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectAdrenaline
         time: 5
       - !type:TakeStaminaDamage
         amount: -5
@@ -385,9 +377,9 @@
       - !type:Emote
         emote: Scream
         probability: 0.2
-      - !type:GenericStatusEffect
-        key: TemporaryBlindness
-        component: TemporaryBlindness
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
+        type: Add
         time: 3.5
         probability: 1
       - !type:Jitter
@@ -410,9 +402,8 @@
       - !type:SuppressPain
         amount: 15
         time: 30
-      - !type:GenericStatusEffect
-        key: Adrenaline
-        component: IgnoreSlowOnDamage
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectAdrenaline
         time: 1.5
       - !type:HealthChange
         damage:
@@ -427,13 +418,12 @@
         - !type:MetabolizerTypeCondition # Goobstation - Yowie
           type: [ Yowie ]
           inverted: true
-      - !type:GenericStatusEffect # tripping balls
+      - !type:ModifyStatusEffect # tripping balls
         conditions:
         - !type:ReagentCondition
           reagent: Heroin
           min: 10.5
-        key: SeeingRainbows
-        component: SeeingRainbows
+        effectProto: GraveShiftStatusEffectSeeingRainbows
         type: Add
         time: 20
       - !type:Drunk

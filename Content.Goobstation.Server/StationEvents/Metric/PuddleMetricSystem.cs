@@ -2,7 +2,7 @@
 
 using System.Linq;
 using Content.Goobstation.Server.StationEvents.Metric.Components;
-using Content.Server.Chemistry.Containers.EntitySystems;
+using Content.Server.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
@@ -36,7 +36,7 @@ public sealed partial class PuddleMetricSystem : ChaosMetricSystem<PuddleMetricC
     protected override ChaosMetrics CalculateChaos(EntityUid uid, PuddleMetricComponent component, CalculateChaosEvent args)
     {
         // Add up the pain of all the puddles
-        var query = EntityQueryEnumerator<PuddleComponent, SolutionContainerManagerComponent, TransformComponent>();
+        var query = EntityQueryEnumerator<PuddleComponent, SolutionManagerComponent, TransformComponent>();
         var stationGrids = GetEventStationGrids();
         double messChaos = 0;
         var puddleCount = 0;

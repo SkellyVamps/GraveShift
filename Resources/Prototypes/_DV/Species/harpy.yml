@@ -17,6 +17,14 @@
   defaultWidth: 0.80
   maxWidth: 1.2
   # end Goobstation: port EE height/width sliders
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - SoundsHarpyMale
+  - SoundsHarpyFemale
+  - SoundsHarpyFemale
+  voices:
+  - SoundsHarpyMale
+  - SoundsHarpyFemale
 
 - type: speciesBaseSprites
   id: MobHarpySprites

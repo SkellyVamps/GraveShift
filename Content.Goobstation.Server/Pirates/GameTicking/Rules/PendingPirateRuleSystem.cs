@@ -14,6 +14,8 @@ using Content.Shared.GameTicking.Components;
 using Content.Shared.Station.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared.Station.Systems;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Goobstation.Server.Pirates.GameTicking.Rules;
 
@@ -22,7 +24,7 @@ public sealed partial class PendingPirateRuleSystem : GameRuleSystem<PendingPira
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private IRobustRandom _rand = default!;
     [Dependency] private IPrototypeManager _prot = default!;
-    [Dependency] private GameTicker _gt = default!;
+    [Dependency] private ServerGameTicker _gt = default!;
     [Dependency] private StationSystem _station = default!;
     [Dependency] private CargoSystem _cargo = default!;
 
@@ -33,7 +35,7 @@ public sealed partial class PendingPirateRuleSystem : GameRuleSystem<PendingPira
         base.Update(frameTime);
 
         var eqe = QueryActiveRules();
-        while (eqe.MoveNext(out var uid, out _, out var pending, out var gamerule))
+        while (eqe.MoveNext(out var uid, out var pending, out _, out var gamerule))
         {
             pending.PirateSpawnTimer += frameTime;
             if (pending.PirateSpawnTimer >= pending.PirateSpawnTime)
@@ -42,7 +44,7 @@ public sealed partial class PendingPirateRuleSystem : GameRuleSystem<PendingPira
                 if (!AllEntityQuery<BecomesStationComponent, StationMemberComponent>().MoveNext(out var eqData, out _, out _))
                 {
                     // No station found, end the rule
-                    _gt.EndGameRule(uid, gamerule);
+                    _gt.EndGameRule((uid, gamerule));
                     break;
                 }
 
@@ -50,7 +52,7 @@ public sealed partial class PendingPirateRuleSystem : GameRuleSystem<PendingPira
                 if (station == null || !TryComp<StationBankAccountComponent>(station, out var bank))
                 {
                     // Invalid station or no bank account, end the rule
-                    _gt.EndGameRule(uid, gamerule);
+                    _gt.EndGameRule((uid, gamerule));
                     break;
                 }
 
@@ -61,16 +63,17 @@ public sealed partial class PendingPirateRuleSystem : GameRuleSystem<PendingPira
 
                 SendAnnouncement((uid, pending), AnnouncementType.Arrival);
                 _gt.StartGameRule(PirateSpawnRule);
-                _gt.EndGameRule(uid, gamerule);
+                _gt.EndGameRule((uid, gamerule));
                 break;
             }
         }
     }
 
-    protected override void Started(EntityUid uid, PendingPirateRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<PendingPirateRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        base.Started(rule, ref args);
 
+        var (uid, component, _) = rule;
         // get station
         if (!AllEntityQuery<BecomesStationComponent, StationMemberComponent>().MoveNext(out var eqData, out _, out _))
             return;
@@ -122,7 +125,7 @@ public sealed partial class PendingPirateRuleSystem : GameRuleSystem<PendingPira
         _chat.DispatchGlobalAnnouncement(announcement, announcer, colorOverride: Color.Orange);
     }
 
-    public EntityQueryEnumerator<ActiveGameRuleComponent, PendingPirateRuleComponent, GameRuleComponent> GetPendingRules()
+    public EntityQueryEnumerator<PendingPirateRuleComponent, ActiveGameRuleComponent, GameRuleComponent> GetPendingRules()
         => QueryActiveRules();
 
     public enum AnnouncementType

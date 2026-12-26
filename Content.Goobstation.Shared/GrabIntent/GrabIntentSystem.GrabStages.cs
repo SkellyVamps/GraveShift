@@ -71,7 +71,7 @@ public sealed partial class GrabIntentSystem
         var seedArray = new List<int> { (int) _timing.CurTick.Value, GetNetEntity(uid).Id };
         var seed = SharedRandomExtensions.HashCodeCombine(seedArray);
         var rand = new Random(seed);
-        if (rand.Prob(grabbable.GrabEscapeChance))
+        if (rand.NextDouble() < grabbable.GrabEscapeChance)
             TryLowerGrabStage(args.User, uid, true);
     }
 
@@ -166,7 +166,7 @@ public sealed partial class GrabIntentSystem
         PopupType popupType)
     {
         var grabStageString = puller.Comp2.GrabStage.ToString().ToLower();
-        _popup.PopupPredicted(Loc.GetString($"popup-grab-{grabStageString}-self",
+        _popup.PopupEntity(Loc.GetString($"popup-grab-{grabStageString}-self",
                 ("target", Identity.Entity(pullable.Owner, EntityManager))),
             Loc.GetString($"popup-grab-{grabStageString}-others",
                 ("target", Identity.Entity(pullable.Owner, EntityManager)),
@@ -174,7 +174,7 @@ public sealed partial class GrabIntentSystem
             pullable.Owner,
             puller.Owner,
             PopupType.Medium);
-        _popup.PopupPredicted(
+        _popup.PopupEntity(
             Loc.GetString($"popup-grab-{grabStageString}-target",
                 ("puller", Identity.Entity(puller.Owner, EntityManager))),
             null,
@@ -348,7 +348,7 @@ public sealed partial class GrabIntentSystem
                 if (_handsSystem.TryGetEmptyHand(puller.Owner, out _)
                     && _virtualSystem.TrySpawnVirtualItemInHand(pullable.Owner, puller.Owner, out _, true))
                     continue;
-                _popup.PopupPredicted(Loc.GetString("popup-grab-need-hand"), puller.Owner, puller.Owner, PopupType.Medium);
+                _popup.PopupEntity(Loc.GetString("popup-grab-need-hand"), puller.Owner, PopupType.Medium);
                 return false;
             }
         }

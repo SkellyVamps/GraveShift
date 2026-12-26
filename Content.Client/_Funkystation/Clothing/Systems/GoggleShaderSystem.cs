@@ -1,3 +1,4 @@
+using Content.Goobstation.Common._GraveShift.Goggles;
 using Content.Shared._Funkystation.Clothing.Components;
 using Content.Shared.CCVar;
 using Content.Shared.Inventory;
@@ -5,6 +6,7 @@ using Content.Shared.Inventory.Events;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
+using Robust.Shared.GameStates;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
@@ -25,12 +27,14 @@ public sealed partial class GoggleShaderSystem : EntitySystem
         _overlay = new GoggleShaderOverlay(ProtoMan);
 
         _cfg.OnValueChanged(CCVars.ReducedMotion, value => _overlay.ReducedMotion = value, true);
+        Subs.CVar(_cfg, GoggleCVars.Tint, _ => RefreshOverlay()); // GraveShift: player setting
 
         SubscribeLocalEvent<GoggleShaderComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<GoggleShaderComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<GoggleShaderComponent, GotEquippedEvent>(OnEquip);
         SubscribeLocalEvent<GoggleShaderComponent, GotUnequippedEvent>(OnUnequip);
         SubscribeLocalEvent<GoggleShaderComponent, GoggleShaderToggledEvent>(OnGoggleShaderToggled);
+        SubscribeLocalEvent<GoggleShaderComponent, AfterAutoHandleStateEvent>(OnState); // GraveShift
         SubscribeLocalEvent<LocalPlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<LocalPlayerDetachedEvent>(OnPlayerDetached);
     }
@@ -47,17 +51,23 @@ public sealed partial class GoggleShaderSystem : EntitySystem
 
     private void OnEquip(Entity<GoggleShaderComponent> ent, ref GotEquippedEvent args)
     {
-        if (args.Equipee == _playerManager.LocalEntity && (args.Slot == "head" || args.Slot == "eyes"))
+        if (args.EquipTarget == _playerManager.LocalEntity && (args.Slot == "head" || args.Slot == "eyes"))
             RefreshOverlay();
     }
 
     private void OnUnequip(Entity<GoggleShaderComponent> ent, ref GotUnequippedEvent args)
     {
-        if (args.Equipee == _playerManager.LocalEntity && (args.Slot == "head" || args.Slot == "eyes"))
+        if (args.EquipTarget == _playerManager.LocalEntity && (args.Slot == "head" || args.Slot == "eyes"))
             RefreshOverlay(ignoreEnt: ent.Owner);
     }
 
     private void OnGoggleShaderToggled(Entity<GoggleShaderComponent> ent, ref GoggleShaderToggledEvent args)
+    {
+        RefreshOverlay();
+    }
+
+    // GraveShift: follow the server when it switches the goggles
+    private void OnState(Entity<GoggleShaderComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         RefreshOverlay();
     }
@@ -76,7 +86,7 @@ public sealed partial class GoggleShaderSystem : EntitySystem
     {
         var localPlayer = _playerManager.LocalEntity;
 
-        if (localPlayer == null)
+        if (localPlayer == null || !_cfg.GetCVar(GoggleCVars.Tint)) // GraveShift: player setting
         {
             RemoveOverlay();
             return;

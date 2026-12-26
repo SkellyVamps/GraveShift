@@ -10,10 +10,15 @@
   id: ActionToggleGhostHearingWraith
   components:
   - type: Action
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: hide_chat
-    iconOn: { sprite: _Goobstation/Wraith/actions.rsi, state: show_chat }
+      map: ["enum.ActionVisuals.Icon"]
+    - sprite: _Goobstation/Wraith/actions.rsi
+      state: show_chat
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
 
 - type: entity
   id: ActionHaunt
@@ -24,9 +29,11 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wraith/wraithhaunt.ogg
     useDelay: 30
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: haunt
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:HauntEvent
 
@@ -40,9 +47,11 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wraith/wraithwhisper2.ogg
     useDelay: 2
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: whisper
+      map: ["enum.ActionVisuals.Icon"]
 
 - type: entity
   id: ActionBloodWriting
@@ -51,9 +60,11 @@
   components:
   - type: Action
     useDelay: 5
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: blood_writing
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:BloodWritingEvent
 
@@ -67,9 +78,11 @@
       path: /Audio/_Goobstation/Wraith/wraithsoulsucc1.ogg
     useDelay: 45
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: absorb_corpse
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     deselectOnMiss: true
   - type: EntityTargetAction
@@ -98,9 +111,11 @@
       path: /Audio/_Goobstation/Wraith/wraithspook1.ogg
     itemIconStyle: BigAction
     useDelay: 30
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: spook
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 10
   - type: WorldTargetAction
@@ -118,9 +133,11 @@
       path: /Audio/_Goobstation/Wraith/wraithstaminadrain.ogg
     useDelay: 60
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: decay
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     deselectOnMiss: true
   - type: EntityTargetAction
@@ -141,9 +158,11 @@
   - type: Action
     useDelay: 40
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: command
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 10
   - type: EntityTargetAction
@@ -165,9 +184,11 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wraith/wraithlivingobject.ogg
     useDelay: 60
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: anim_object
+      map: ["enum.ActionVisuals.Icon"]
   - type: ActionWraithPoints
     wpConsume: 200
 
@@ -181,9 +202,11 @@
   - type: Action
     itemIconStyle: BigAction
     useDelay: 150
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: possess_object
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     deselectOnMiss: true
   - type: EntityTargetAction
@@ -263,9 +286,11 @@
   components:
   - type: Action
     useDelay: 0
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: evolve
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:WraithEvolveEvent
   - type: ActionWraithPoints
@@ -282,9 +307,11 @@
       path: /Audio/_Goobstation/Wraith/wraithraise1.ogg
     useDelay: 60
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: skeleton
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 15
     deselectOnMiss: true
@@ -310,12 +337,14 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Wraith/wraithportal.ogg
     useDelay: 180
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: open_portal
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SummonPortalEvent
-  - type: ActionUserWhitelist
+  - type: WraithActionUserWhitelist
     whitelist:
       components:
       - Corporeal
@@ -330,9 +359,11 @@
   components:
   - type: Action
     useDelay: 150
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: summon_creature
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SummonVoidCreatureEvent
   - type: ActionWraithPoints
@@ -346,9 +377,11 @@
   - type: Action
     useDelay: 60
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: revenant
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     deselectOnMiss: true
   - type: EntityTargetAction
@@ -369,7 +402,7 @@
     whitelist:
       requireAll: true
       components:
-      - StatusEffects
+      - StatusEffectReceiver
       - Body
     canTargetSelf: false
     event: !type:ApplyCurseActionEvent
@@ -389,9 +422,11 @@
       path: /Audio/_Goobstation/Wraith/wraithstaminadrain.ogg
     useDelay: 45
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: blind_curse
+      map: ["enum.ActionVisuals.Icon"]
   - type: EntityTargetAction
     event: !type:ApplyCurseActionEvent
       curse: CurseBlindness
@@ -408,9 +443,11 @@
       path: /Audio/_Goobstation/Wraith/wraithstaminadrain.ogg
     useDelay: 45
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: weak_curse
+      map: ["enum.ActionVisuals.Icon"]
   - type: EntityTargetAction
     event: !type:ApplyCurseActionEvent
       curse: CurseWeakness
@@ -428,9 +465,11 @@
       path: /Audio/_Goobstation/Wraith/wraithstaminadrain.ogg
     useDelay: 45
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: blood_curse
+      map: ["enum.ActionVisuals.Icon"]
   - type: EntityTargetAction
     event: !type:ApplyCurseActionEvent
       curse: CurseBlood
@@ -447,9 +486,11 @@
       path: /Audio/_Goobstation/Wraith/wraithstaminadrain.ogg
     useDelay: 45
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: rot_curse
+      map: ["enum.ActionVisuals.Icon"]
   - type: EntityTargetAction
     event: !type:ApplyCurseActionEvent
       curse: CurseRot
@@ -466,9 +507,11 @@
       path: /Audio/_Goobstation/Wraith/wraithstaminadrain.ogg
     useDelay: 45
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: death_curse
+      map: ["enum.ActionVisuals.Icon"]
   - type: EntityTargetAction
     event: !type:ApplyCurseActionEvent
       curse: CurseDeath
@@ -487,9 +530,11 @@
       path: /Audio/_Goobstation/Wraith/wraithstaminadrain.ogg
     useDelay: 50
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: wraith_poison
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     deselectOnMiss: true
   - type: EntityTargetAction
@@ -504,9 +549,11 @@
   components:
   - type: Action
     useDelay: 150
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: summon_rats
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SummonPlagueRatEvent
 
@@ -517,9 +564,11 @@
   components:
   - type: Action
     useDelay: 90
-    icon:
-      sprite: _Goobstation/Wraith/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wraith/actions.rsi
       state: summon_goo
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SummonRotHulkEvent
   - type: ActionWraithPoints

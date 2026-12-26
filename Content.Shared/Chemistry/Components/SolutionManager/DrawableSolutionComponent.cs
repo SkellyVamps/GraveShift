@@ -3,7 +3,7 @@
 namespace Content.Shared.Chemistry.Components.SolutionManager;
 
 /// <summary>
-///     Denotes the solution that can removed  be with syringes.
+/// Denotes the solution that can be removed with syringes.
 /// </summary>
 [RegisterComponent]
 public sealed partial class DrawableSolutionComponent : Component
@@ -11,6 +11,6 @@ public sealed partial class DrawableSolutionComponent : Component
     /// <summary>
     /// Solution name that can be removed with syringes.
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    [DataField]
     public string Solution = "default";
 }

@@ -4,22 +4,26 @@ using Content.Server.Chat.Managers;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Server.StationEvents.Events;
+using Content.Shared.StationEvents.Events;
 using Content.Shared.GameTicking.Components;
 using Robust.Shared.Prototypes;
+using Content.Shared.Station.Systems;
+using Content.Shared.Station.Components;
 
 namespace Content.Goobstation.Server.NTR.Events;
 
 public sealed partial class LateJobUnlockRule : StationEventSystem<LateJobUnlockRuleComponent>
 {
-    [Dependency] private StationJobsSystem _stationJobs = default!;
+    [Dependency] private ServerStationJobsSystem _stationJobs = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private StationSystem _station = default!;
     [Dependency] private IChatManager _chat = default!;
 
-    protected override void Started(EntityUid uid, LateJobUnlockRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<LateJobUnlockRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        base.Started(rule, ref args);
 
+        var (_, component, _) = rule;
         foreach (var station in _station.GetStationsSet())
         {
             if (!HasComp<StationJobsComponent>(station))

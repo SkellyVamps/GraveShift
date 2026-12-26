@@ -603,7 +603,7 @@
   id: ScarEyeLeftSmall
   bodyPart: Head
   markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  speciesRestriction: [Dwarf, Felinid, Human, Oni, Reptilian, SlimePerson] # GraveShift - official species added
   followSkinColor: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/Mobs/Customization/scars.rsi
@@ -613,7 +613,7 @@
   id: ScarEyeRightSmall
   bodyPart: Head
   markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  speciesRestriction: [Dwarf, Felinid, Human, Oni, Reptilian, SlimePerson] # GraveShift - official species added
   followSkinColor: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/Mobs/Customization/scars.rsi

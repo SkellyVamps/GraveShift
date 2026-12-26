@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
 using System.Linq;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Server.StationEvents.Components;
@@ -12,6 +14,7 @@ using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
 using Content.Server.StationEvents;
 using Content.Server.StationEvents.Components;
+using Content.Shared.StationEvents.Components;
 using Content.Shared.Database;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Ghost;
@@ -26,6 +29,8 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Ghost.Components;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Goobstation.Server.StationEvents.SecretPlus;
 
@@ -72,7 +77,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private TagSystem _tag = default!;
-    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
 
     // cvars
     private float _minimumTimeUntilFirstEvent;
@@ -90,8 +95,9 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
         Subs.CVar(_cfg, GoobCVars.RoundstartChaosScoreMultiplier, value => _roundstartChaosScoreMultiplier = value, true);
     }
 
-    protected override void Added(EntityUid uid, SecretPlusComponent scheduler, GameRuleComponent gameRule, GameRuleAddedEvent args)
+    protected override void Added(Entity<SecretPlusComponent, GameRuleComponent> rule, ref GameRuleAddedEvent args)
     {
+        var (uid, scheduler, _) = rule;
         var totalPlayers = GetTotalPlayerCount(_playerManager.Sessions);
         // set up starting chaos score
         scheduler.ChaosScore =
@@ -135,8 +141,8 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
     {
         foreach (var proto in _ticker.GetAllGameRulePrototypes())
         {
-            if (!proto.TryGetComponent<GameRuleComponent>(out var gameRule, _factory)
-                || !proto.TryGetComponent<StationEventComponent>(out var stationEvent, _factory)
+            if (!proto.TryComp<GameRuleComponent>(out var gameRule, _factory)
+                || !proto.TryComp<StationEventComponent>(out var stationEvent, _factory)
             )
                 continue;
 
@@ -167,7 +173,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
         {
             var proto = entry.Key;
             var stationEvent = entry.Value;
-            if (!proto.TryGetComponent<GameRuleComponent>(out var gameRule, _factory))
+            if (!proto.TryComp<GameRuleComponent>(out var gameRule, _factory))
                 continue;
 
             if (scheduler.Comp.DisallowedEvents.Contains(stationEvent.EventType))
@@ -252,7 +258,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
             // on lowpop this may still go no likey even for the primary antag pick and pick thief or something, intended
             GameRuleComponent? ruleComp = null;
             if (!_prototypeManager.TryIndex(pick, out var entProto)
-                || !entProto.TryGetComponent<GameRuleComponent>(out ruleComp, _factory)
+                || !entProto.TryComp<GameRuleComponent>(out ruleComp, _factory)
             )
                 continue;
 
@@ -284,7 +290,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
 
             if (weights.Count == 0
                 || (!scheduler.Comp.IgnoreIncompatible
-                    && entProto.TryGetComponent<TagComponent>(out var tagComp, _factory)
+                    && entProto.TryComp<TagComponent>(out var tagComp, _factory)
                     && _tag.HasTag(tagComp, _loneSpawnTag)
                 )
             )
@@ -313,12 +319,16 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
     /// </summary>
     private void StartRule(Entity<SecretPlusComponent> scheduler, string rule, bool doStart = true, int? players = null)
     {
-        var ruleUid = _ticker.AddGameRule(rule);
+        var ruleUid = _ticker.AddGameRule(rule, true)!.Value.Owner; // forced: SecretPlus already picked it
 
-        if (!doStart && TryComp<GameRuleComponent>(ruleUid, out var ruleComp))
+        // A rule that ended itself while being added has already lost its GameRuleComponent.
+        if (!TryComp<GameRuleComponent>(ruleUid, out var ruleComp))
+            return;
+
+        if (!doStart)
             ruleComp.CancelPresetOnTooFewPlayers = false;
 
-        scheduler.Comp.ChaosScore += GetChaosScore(ruleUid, players)!.Value;
+        scheduler.Comp.ChaosScore += GetChaosScore((ruleUid, ruleComp), players) ?? 0f;
 
         // if we hijack playercount, also hijack how many antags we pick
         if (players != null && TryComp<AntagSelectionComponent>(ruleUid, out var selection))
@@ -393,10 +403,10 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
 
     public float? GetChaosScore(EntityPrototype ruleProto, GameRuleComponent? ruleComp, int? players = null)
     {
-        if (ruleComp == null && !ruleProto.TryGetComponent<GameRuleComponent>(out ruleComp, _factory))
+        if (ruleComp == null && !ruleProto.TryComp<GameRuleComponent>(out ruleComp, _factory))
             return null;
 
-        if (ruleProto.TryGetComponent<AntagSelectionComponent>(out var selection, _factory))
+        if (ruleProto.TryComp<AntagSelectionComponent>(out var selection, _factory))
         {
             var any = false;
             var score = 0f;

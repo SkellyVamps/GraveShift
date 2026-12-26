@@ -248,9 +248,6 @@ reagent-desc-monkey-business = You’ve got to wonder how the monkeys feel about
 reagent-name-moonshine = moonshine
 reagent-desc-moonshine = Artisanal homemade liquor. What could go wrong?
 
-reagent-name-neurotoxin = neurotoxin
-reagent-desc-neurotoxin = A strong neurotoxin that puts the subject into a death-like state.
-
 reagent-name-painkiller = painkiller
 reagent-desc-painkiller = A cure for what ails you.
 
@@ -379,3 +376,7 @@ reagent-desc-zombiecocktail = It gets in your head. Your he-eyeh-ead.
 
 reagent-name-bacchus-blessing = bacchus's blessing
 reagent-desc-bacchus-blessing = You didn't think it was possible for a liquid to be so utterly revolting. Are you sure about this...?
+
+reagent-name-irish-slammer = Grenade Penguin
+
+reagent-desc-irish-slammer = What's black and white and red all over?

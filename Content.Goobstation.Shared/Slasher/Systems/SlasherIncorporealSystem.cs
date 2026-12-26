@@ -53,7 +53,7 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private TagSystem _tags = default!;
     [Dependency] private SharedEyeSystem _eye = default!;
@@ -67,6 +67,9 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private FixtureSystem _fixtures = default!;
     [Dependency] private SlasherFearSystem _fear = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!; // Goob
+
+    private static readonly Robust.Shared.Prototypes.EntProtoId IncorporealMutedEffect = "StatusEffectSlasherIncorporealMuted"; // Goob
 
     private const string FootstepSoundTag = "FootstepSound";
 
@@ -124,7 +127,7 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
         // Check if anyone can see them
         if (_fear.IsObservedByPlayers(ent.Owner, ent.Comp.ObserverCheckRange))
         {
-            _popup.PopupPredicted(Loc.GetString("slasher-incorporealize-fail-seen"), ent.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("slasher-incorporealize-fail-seen"), ent.Owner);
             args.Handled = true;
             return;
         }
@@ -199,7 +202,7 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
 
         if (_fear.IsObservedByPlayers(ent.Owner, ent.Comp.ObserverCheckRange))
         {
-            _popup.PopupPredicted(Loc.GetString("slasher-incorporealize-fail-seen"), ent.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("slasher-incorporealize-fail-seen"), ent.Owner);
             return;
         }
 
@@ -237,8 +240,8 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
 
         // don't wanna let people see them obviously.
         EnsureTrackedComp<StealthComponent>(uid, ent);
-        var stealth = EnsureComp<StealthComponent>(uid);
-        _stealth.SetVisibility(uid, stealth.MinVisibility, stealth);
+        var stealth = _stealth.EnsureStaticStealth(uid);
+        _stealth.SetVisibility(uid, stealth.Data.MinVisibility, stealth);
         _stealth.SetThermalsImmune(uid, true, stealth);
 
         _actions.SetEnabled(ent.Comp.IncorporealizeActionEnt, false);
@@ -253,7 +256,7 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
             _tags.RemoveTag(uid, FootstepSoundTag);
 
         // Mute and block vocal emotes.
-        EnsureTrackedComp<MutedComponent>(uid, ent);
+        _statusEffects.TrySetStatusEffectDuration(uid, IncorporealMutedEffect); // Goob - muted is a new-style status effect, permanent until corporeal
 
         // Disable FOV for full vision while incorporeal.
         _eye.SetDrawFov(uid, false);
@@ -287,6 +290,7 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
         ent.Comp.IncorporealStartTime = null;
 
         RemoveTrackedCompsDeferred(uid, ent);
+        _statusEffects.TryRemoveStatusEffect(uid, IncorporealMutedEffect); // Goob
 
         _actions.SetEnabled(ent.Comp.IncorporealizeActionEnt, true);
         _actions.SetEnabled(ent.Comp.CorporealizeActionEnt, false);
@@ -329,7 +333,7 @@ public sealed partial class SlasherIncorporealSystem : EntitySystem
         if (ent.Comp.AddedIncorporealComponents.Count == 0)
             return;
 
-        foreach (var component in EntityManager.GetComponents(uid))
+        foreach (var component in AllComps(uid))
         {
             var componentName = component.GetType().FullName;
             if (componentName != null && ent.Comp.AddedIncorporealComponents.Contains(componentName))

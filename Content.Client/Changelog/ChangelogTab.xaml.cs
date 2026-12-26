@@ -18,8 +18,8 @@ namespace Content.Client.Changelog;
 [GenerateTypedNameReferences]
 public sealed partial class ChangelogTab : Control
 {
-    [Dependency] private readonly ChangelogManager _changelog = default!;
-    [Dependency] private readonly IResourceCache _resourceCache = default!;
+    [Dependency] private ChangelogManager _changelog = default!;
+    [Dependency] private IResourceCache _resourceCache = default!;
 
     public bool AdminOnly;
 
@@ -54,7 +54,7 @@ public sealed partial class ChangelogTab : Control
             else if (day == today.AddDays(-1))
                 dayNice = Loc.GetString("changelog-yesterday");
             else
-                dayNice = day.ToShortDateString();
+                dayNice = day.Date.ToString("yyyy-MM-dd");
 
             ChangelogBody.AddChild(new Label
             {

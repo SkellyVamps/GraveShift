@@ -5,6 +5,7 @@
     - disconnect
     - help
     - list
+    - loglevel
     - quit
     - hardquit
     - svbind
@@ -41,6 +42,7 @@
     - saveconfig
     - chatwindow
     - voicechat # Goobstation - Voice chat
+    - voicechannels # GraveShift
     - achievements # Goobstation - Achievements
 
 - Flags: DEBUG
@@ -100,3 +102,7 @@
 - Flags: ADMINCHAT
   Commands:
     - achatwindow
+
+- Flags: ADMIN
+  Commands:
+    - admin_overlay

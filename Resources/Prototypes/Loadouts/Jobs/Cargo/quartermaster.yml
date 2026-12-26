@@ -49,12 +49,15 @@
   equipment:
     jumpsuit: ClothingUniformJumpsuitQMFormal
 
+- type: loadout
+  id: QuartermasterFormalDress
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtQMFormalDress
 
 - type: loadout # goob
   id: QuartermasterMJ
   equipment:
     jumpsuit: ClothingUniformJumpsuitMilitaryQM
-
 
 # Head
 - type: loadout

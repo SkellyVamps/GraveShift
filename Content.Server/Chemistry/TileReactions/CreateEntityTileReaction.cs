@@ -16,7 +16,7 @@ namespace Content.Server.Chemistry.TileReactions;
 public sealed partial class CreateEntityTileReaction : ITileReaction
 {
     [DataField(required: true)]
-    public EntProtoId Entity = default!;
+    public EntProtoId Entity;
 
     [DataField]
     public FixedPoint2 Usage = FixedPoint2.New(1);
@@ -67,7 +67,7 @@ public sealed partial class CreateEntityTileReaction : ITileReaction
 
         var center = entityManager.System<TurfSystem>().GetTileCenter(tile);
         var pos = center.Offset(new Vector2(xoffs, yoffs));
-        entityManager.SpawnEntity(Entity, pos);
+        entityManager.SpawnAttachedTo(Entity, pos);
 
         return Usage;
     }

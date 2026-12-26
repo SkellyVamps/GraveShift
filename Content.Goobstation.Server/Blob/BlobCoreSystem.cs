@@ -10,6 +10,7 @@ using Content.Goobstation.Shared.Blob.Components;
 using Content.Goobstation.Shared.Blob.Events;
 using Content.Server.Actions;
 using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.GameTicking;
 using Content.Server.Station.Systems;
@@ -36,6 +37,7 @@ using Robust.Shared.Player;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
 using Robust.Shared.Prototypes;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.Blob;
 
@@ -44,7 +46,7 @@ public sealed partial class BlobCoreSystem : EntitySystem
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private ExplosionSystem _explosionSystem = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private StationSystem _stationSystem = default!;
@@ -59,6 +61,7 @@ public sealed partial class BlobCoreSystem : EntitySystem
     private EntityQuery<BlobFactoryComponent> _factory;
     private EntityQuery<BlobNodeComponent> _node;
 
+    private static readonly EntProtoId BlobRule = "BlobRule";
     private static readonly ProtoId<AlertPrototype> BlobHealth = "BlobHealth";
     private static readonly ProtoId<AlertPrototype> BlobResource = "BlobResource";
     private static readonly ProtoId<CurrencyPrototype> BlobMoney = "BlobPoint";
@@ -70,6 +73,7 @@ public sealed partial class BlobCoreSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<BlobCoreComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<BlobCoreComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<BlobCoreComponent, DestructionEventArgs>(OnDestruction);
         SubscribeLocalEvent<BlobCoreComponent, DamageChangedEvent>(OnDamaged);
         SubscribeLocalEvent<BlobCoreComponent, EntityTerminatingEvent>(OnTerminating);
@@ -132,6 +136,16 @@ public sealed partial class BlobCoreSystem : EntitySystem
         UpdateAllAlerts((uid, component));
         ChangeChem(uid, component.DefaultChem, component);
 
+        ChangeBlobPoint((uid, component), component.StartingMoney, store);
+    }
+
+    // GraveShift: actions may only be spawned once the entity is map-initialized, so this was split out of OnStartup.
+    private void OnMapInit(EntityUid uid, BlobCoreComponent component, MapInitEvent args)
+    {
+        // Same requirements as OnStartup.
+        if (!_tile.HasComponent(uid) || !_node.HasComponent(uid))
+            return;
+
         foreach (var action in component.ActionPrototypes)
         {
             EntityUid? actionUid = null;
@@ -140,8 +154,6 @@ public sealed partial class BlobCoreSystem : EntitySystem
             if (actionUid != null)
                 component.Actions.Add(actionUid.Value);
         }
-
-        ChangeBlobPoint((uid, component), component.StartingMoney, store);
     }
 
     private void OnTerminating(EntityUid uid, BlobCoreComponent component, ref EntityTerminatingEvent args)
@@ -263,7 +275,7 @@ public sealed partial class BlobCoreSystem : EntitySystem
         var blobRule = EntityQuery<BlobRuleComponent>().FirstOrDefault();
         if (blobRule == null)
         {
-            _gameTicker.StartGameRule("BlobRule", out _);
+            _gameTicker.StartGameRule(BlobRule, out _);
         }
 
         var ev = new CreateBlobObserverEvent(userId);
@@ -366,7 +378,7 @@ public sealed partial class BlobCoreSystem : EntitySystem
         }
 
         var blobCoreComp = blobCore.Comp;
-        var blobTileUid = EntityManager.SpawnEntity(blobCoreComp.TilePrototypes[newBlobTile], coordinates);
+        var blobTileUid = SpawnAttachedTo(blobCoreComp.TilePrototypes[newBlobTile], coordinates);
 
         if (!_tile.TryGetComponent(blobTileUid, out var blobTileComp))
         {
@@ -571,7 +583,7 @@ public sealed partial class BlobCoreSystem : EntitySystem
                     continue;
 
                 if(stationUid != null)
-                    _alertLevelSystem.SetLevel(stationUid.Value, "green", true, true, true);
+                    _alertLevelSystem.SetLevel(stationUid.Value, "Green", true, true, true);
 
                 blobRuleComp.Stage = BlobStage.Default;
             }

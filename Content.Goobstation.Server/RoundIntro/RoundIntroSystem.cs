@@ -1,3 +1,4 @@
+using Content.Shared.Antag.Components;
 using Content.Goobstation.Shared.RoundIntro;
 using Content.Server.Antag.Components;
 using Content.Shared.GameTicking;

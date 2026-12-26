@@ -14,38 +14,37 @@
     closeable: true
     closeSound:
       collection: bottleCloseSounds
-  - type: SolutionContainerManager #goob
-    solutions:
-      beaker:
-        maxVol: 30
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 30
   - type: FitsInDispenser
-    solution: beaker
+    solution: drink
   - type: ExaminableSolution
     exactVolume: true # It's a chemistry tool
-    solution: beaker # Goob; this was forgotten during upstreaming, which caused the solution to not be examinable
+    solution: drink # Goob; this was forgotten during upstreaming, which caused the solution to not be examinable
   - type: Spillable
-    solution: beaker
+    solution: drink
   - type: MixableSolution
-    solution: beaker
+    solution: drink
   - type: RefillableSolution
-    solution: beaker
+    solution: drink
   - type: DrainableSolution
-    solution: beaker
+    solution: drink
   - type: DrawableSolution
-    solution: beaker
+    solution: drink
   - type: InjectableSolution
-    solution: beaker
+    solution: drink
   - type: SolutionTransfer
     canChangeTransferAmount: true
   - type: SolutionItemStatus
-    solution: beaker
+    solution: drink
   - type: UserInterface
     interfaces:
       enum.TransferAmountUiKey.Key:
         type: TransferAmountBoundUserInterface
   - type: Edible
     edible: Drink
-    solution: beaker
+    solution: drink
   - type: Tag
     tags:
     - Trash
@@ -75,8 +74,29 @@
     inHandsMaxFillLevels: 4
     fillBaseName: fill-
     inHandsFillBaseName: -fill-
-    solutionName: beaker
+    solutionName: drink
+  - type: DamageOnLand
+    ignoreResistances: true
+    damage:
+      types:
+        Blunt: 3 # can be thrown once without breaking
 
+- type: entity
+  abstract: true
+  parent: [ BaseItem, DrinkBaseMaterialGlass, DrinkBaseEmptyTrash, DrinkVisualsAll ]
+  id: BaseChemistryAmpoule # like a vial, but you can't open, you have to break it.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Spillable
+    canSpillFromHand: false
+    solution: drink
+  - type: ExaminableSolution
+    exactVolume: true # It's a chemistry tool
+  - type: Tag
+    tags:
+    - Trash
+    - CentrifugeCompatible # unique feature of vials
 
 ## Entities
 
@@ -99,28 +119,16 @@
     price: 100
   - type: Destructible
     thresholds:
-    - trigger: &DamageTrigger100
-        !type:DamageTrigger
-        damage: 100
-      behaviors: &OverkillBehavior
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
-        damage: 15 # stronger than base
+        damage: 5
       behaviors:
-      - &SoundGlassBreak !type:PlaySoundBehavior
-        sound:
-          collection: GlassBreak
-      - !type:SpillBehavior { }
       - !type:SpawnEntitiesBehavior
         spawn:
-          ShardGlass: # less glass than base
+          ShardGlass:
             min: 0
             max: 1
         transferForensics: true
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
 
 - type: entity
   parent: BaseChemistryVial
@@ -135,10 +143,9 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 5
     inHandsMaxFillLevels: 4
-  - type: SolutionContainerManager
-    solutions:
-      beaker: #Goob
-        maxVol: 10
+  - type: Solution # GraveShift - was Goob's old-format 'beaker'; official's vials use 'drink'
+    solution:
+      maxVol: 10
   - type: SolutionTransfer
     maxTransferAmount: 10
   - type: StaticPrice
@@ -146,18 +153,37 @@
   - type: PhysicalComposition
     materialComposition:
       Glass: 10
+
+- type: entity
+  parent: [SolutionTiny, BaseChemistryAmpoule]
+  id: ChemistryEmptyAmpoule
+  name: ampoule
+  description: Break to open.
+  components:
+  - type: Item
+    sprite: Objects/Specific/Chemistry/ampoule.rsi
+  - type: Sprite
+    sprite: Objects/Specific/Chemistry/ampoule.rsi
+  - type: SolutionContainerVisuals
+    maxFillLevels: 6
+    inHandsMaxFillLevels: 4
+  - type: StaticPrice
+    price: 100
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 10
   - type: Destructible
     thresholds:
-    - trigger: *DamageTrigger100
-      behaviors: *OverkillBehavior
     - trigger:
         !type:DamageTrigger
-        damage: 5 # smaller so weaker
-      behaviors: # remove glass shard spawn
-      - *SoundGlassBreak
-      - !type:SpillBehavior { }
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
+        damage: 5
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 0
+            max: 1
+        transferForensics: true
 
 ## Reagent filled
 
@@ -167,14 +193,13 @@
   suffix: vestine
   components:
   - type: Label
-    currentLabel: reagent-name-vestine
-  - type: SolutionContainerManager
-    solutions:
-      beaker: #Goob
-        maxVol: 30
-        reagents:
-        - ReagentId: Vestine
-          Quantity: 30
+    localizedLabel: reagent-name-vestine
+  - type: Solution
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Vestine
+        Quantity: 30
   - type: Tag
     tags: &TagVial # Remove trash tag when we have a filled solution
     - CentrifugeCompatible
@@ -185,14 +210,13 @@
   suffix: radium
   components:
   - type: Label
-    currentLabel: reagent-name-radium
-  - type: SolutionContainerManager
-    solutions:
-      beaker: #Goob
-        maxVol: 10 # Goobstation
-        reagents:
-          - ReagentId: Radium
-            Quantity: 5
+    localizedLabel: reagent-name-radium
+  - type: Solution
+    solution:
+      maxVol: 10 # Goobstation
+      reagents:
+        - ReagentId: Radium
+          Quantity: 5
   - type: Tag
     tags: *TagVial
 
@@ -202,14 +226,13 @@
   suffix: chlorine
   components:
   - type: Label
-    currentLabel: reagent-name-chlorine
-  - type: SolutionContainerManager
-    solutions:
-      beaker: #Goob
-        maxVol: 30 # Goobstation
-        reagents:
-          - ReagentId: Chlorine
-            Quantity: 5
+    localizedLabel: reagent-name-chlorine
+  - type: Solution
+    solution:
+      maxVol: 30 # Goobstation
+      reagents:
+        - ReagentId: Chlorine
+          Quantity: 5
   - type: Tag
     tags: *TagVial
 
@@ -219,13 +242,30 @@
   suffix: plasma
   components:
   - type: Label
-    currentLabel: reagent-name-plasma
-  - type: SolutionContainerManager
-    solutions:
-      beaker: #Goob
-        maxVol: 10 # Goobstation
-        reagents:
-          - ReagentId: Plasma
-            Quantity: 10 # Goobstation
+    localizedLabel: reagent-name-plasma
+  - type: Solution
+    solution:
+      maxVol: 10 # Goobstation
+      reagents:
+        - ReagentId: Plasma
+          Quantity: 10 # Goobstation
+  - type: Tag
+    tags: *TagVial
+
+- type: entity
+  parent: ChemistryEmptyAmpoule
+  id: XenoborgOilChemistryAmpoule
+  suffix: xenoborg oil
+  components:
+  - type: Label
+    localizedLabel: reagent-name-xenoborg-oil
+  - type: ThrowingAngle
+    angle: 90
+    angularVelocity: true
+  - type: Solution
+    solution:
+      reagents:
+        - ReagentId: XenoborgOil
+          Quantity: 30
   - type: Tag
     tags: *TagVial

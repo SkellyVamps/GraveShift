@@ -122,6 +122,12 @@ public sealed partial class ConstructionInteractDoAfterEvent : DoAfterEvent
     [DataField("clickLocation")]
     public NetCoordinates ClickLocation;
 
+    /// <summary>
+    /// GraveShift: whether the step builds something up. False for taking apart and when that is unclear.
+    /// </summary>
+    [DataField]
+    public bool Constructive;
+
     private ConstructionInteractDoAfterEvent()
     {
     }
@@ -135,6 +141,6 @@ public sealed partial class ConstructionInteractDoAfterEvent : DoAfterEvent
 }
 
 [Serializable, NetSerializable]
-public sealed partial class WelderRefineDoAfterEvent : SimpleDoAfterEvent
+public sealed partial class ToolRefineDoAfterEvent : SimpleDoAfterEvent
 {
 }

@@ -217,3 +217,22 @@
   technologyPrerequisites:
   - GravityManipulation
   # Goobstation R&D Console rework end
+
+- type: technology
+  id: TeleSci
+  name: research-technology-telesci
+  icon:
+    sprite: Effects/portal.rsi
+    state: portal-artifact
+  discipline: Experimental
+  tier: 3
+  cost: 10000
+  recipeUnlocks:
+  - StationTeleportersControlCircuitboard
+  - StationTeleporterMachineCircuitboard
+  - TeleporterChipBlank
+  # Goobstation R&D Console rework start - GraveShift: placed for official TeleSci tech
+  position: -6,2
+  technologyPrerequisites:
+  - GravityManipulation
+  # Goobstation R&D Console rework end

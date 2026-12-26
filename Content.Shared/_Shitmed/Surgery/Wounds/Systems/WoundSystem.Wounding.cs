@@ -101,7 +101,7 @@ public sealed partial class WoundSystem
 
         wound.HoldingWoundable = EntityUid.Invalid;
 
-        PredictedQueueDel(woundEntity);
+        QueueDel(woundEntity);
     }
 
     private void OnWoundableInserted(EntityUid parentEntity, WoundableComponent parentWoundable, EntInsertedIntoContainerMessage args)

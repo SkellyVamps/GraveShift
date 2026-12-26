@@ -6,7 +6,7 @@ using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared._Goobstation.Heretic.Systems;
 using Content.Shared.Atmos;
 using Content.Shared.Speech.Muting;
-using Content.Shared.StatusEffect;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Temperature.Components;
 
 namespace Content.Server._Goobstation.Heretic.EntitySystems.PathSpecific;
@@ -52,10 +52,10 @@ public sealed class VoidCurseSystem : SharedVoidCurseSystem
         if (TryComp<TemperatureComponent>(ent, out var temp))
         {
             // temperaturesystem is not idiotproof :(
-            var t = temp.CurrentTemperature - 3f * ent.Comp.Stacks;
+            var t = temp.Temperature - 3f * ent.Comp.Stacks;
             _temp.ForceChangeTemperature(ent, Math.Clamp(t, Atmospherics.TCMB, Atmospherics.Tmax), temp);
         }
 
-        _statusEffect.TryAddStatusEffect<MutedComponent>(ent, "Muted", TimeSpan.FromSeconds(5), true);
+        _statusEffect.TryUpdateStatusEffectDuration(ent, MutedStatusEffectSystem.Muted, TimeSpan.FromSeconds(5)); // Goob - new-style mute
     }
 }

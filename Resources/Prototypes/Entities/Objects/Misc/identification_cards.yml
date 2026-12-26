@@ -26,7 +26,8 @@
     - WhitelistChameleon
     - WhitelistChameleonIdCard
   - type: StealTarget
-    stealGroup: IDCard
+    stealGroup:
+    - IDCard
   - type: MiningPoints # DeltaV
   - type: NanoChatCard # DeltaV
   # <Goob>
@@ -59,7 +60,9 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idpassenger
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625 #3 pixels left, 2 pixels up
+      state: Passenger
   - type: PresetIdCard
     job: Passenger
 
@@ -73,7 +76,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idintern-tech
+    - state: stripe_top
+      color: "#ffa62b"
+    - state: stripe_bottom
+      color: "#bc5b00"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: TechnicalAssistant
 
 - type: entity
   parent: PassengerIDCard
@@ -85,7 +94,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idintern-med
+    - state: stripe_top
+      color: "#68aed6"
+    - state: stripe_bottom
+      color: "#325f7a"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: MedicalIntern
 
 - type: entity
   parent: PassengerIDCard
@@ -97,7 +112,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idintern-sci
+    - state: stripe_top
+      color: "#a53aaa"
+    - state: stripe_bottom
+      color: "#652368"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: ResearchAssistant
 
 - type: entity
   parent: PassengerIDCard
@@ -109,7 +130,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idintern-cadet
+    - state: stripe_top
+      color: "#cb0000"
+    - state: stripe_bottom
+      color: "#830000"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: SecurityCadet
 
 - type: entity
   parent: PassengerIDCard
@@ -121,7 +148,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idintern-service
+    - state: stripe_top
+      color: "#639137"
+    - state: stripe_bottom
+      color: "#446326"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: ServiceWorker
 
 - type: entity
   parent: [IDCardStandard, BaseGrandTheftContraband]
@@ -131,7 +164,13 @@
   - type: Sprite
     layers:
     - state: gold
-    - state: idcaptain
+    - state: stripe_top
+      color: "#1b67a5"
+    - state: stripe_bottom
+      color: "#0e4069"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Captain
   - type: Item
     heldPrefix: gold
   - type: PresetIdCard
@@ -143,7 +182,9 @@
     - WhitelistChameleonIdCard
     - HighRiskItem
   - type: StealTarget
-    stealGroup: CaptainIDCard
+    stealGroup:
+    - CaptainIDCard
+    - IDCard
   # <Goob>
   - type: Shreddable
     shredderState: shredding_gold
@@ -157,7 +198,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idsecurityofficer
+    - state: stripe_top
+      color: "#cb0000"
+    - state: stripe_bottom
+      color: "#830000"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: SecurityOfficer
   - type: PresetIdCard
     job: SecurityOfficer
 
@@ -168,8 +215,14 @@
   components:
     - type: Sprite
       layers:
-        - state: default
-        - state: idwarden
+      - state: default
+      - state: stripe_top
+        color: "#cb0000"
+      - state: stripe_bottom
+        color: "#830000"
+      - sprite: Interface/Misc/job_icons.rsi
+        offset: -0.09375, 0.0625
+        state: Warden
     - type: PresetIdCard
       job: Warden
 
@@ -181,7 +234,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idstationengineer
+    - state: stripe_top
+      color: "#ffa62b"
+    - state: stripe_bottom
+      color: "#bc5b00"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: StationEngineer
   - type: PresetIdCard
     job: StationEngineer
 
@@ -193,7 +252,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idmedicaldoctor
+    - state: stripe_top
+      color: "#68aed6"
+    - state: stripe_bottom
+      color: "#325f7a"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: MedicalDoctor
   - type: PresetIdCard
     job: MedicalDoctor
 
@@ -205,7 +270,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idparamedic
+    - state: stripe_top
+      color: "#68aed6"
+    - state: stripe_bottom
+      color: "#325f7a"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Paramedic
   - type: PresetIdCard
     job: Paramedic
 
@@ -216,8 +287,14 @@
   components:
   - type: Sprite
     layers:
-    - state: chemist # Goobstation - Chemist card
-    - state: idchemist
+    - state: default
+    - state: stripe_top
+      color: "#68aed6"
+    - state: stripe_bottom
+      color: "#325f7a"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Chemist
   - type: PresetIdCard
     job: Chemist
   - type: Item # Goobstation - Chemist card
@@ -232,7 +309,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idcargotechnician
+    - state: stripe_top
+      color: "#b18644"
+    - state: stripe_bottom
+      color: "#5b4523"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: CargoTechnician
   - type: PresetIdCard
     job: CargoTechnician
 
@@ -244,7 +327,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idshaftminer
+    - state: stripe_top
+      color: "#b18644"
+    - state: stripe_bottom
+      color: "#5b4523"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: ShaftMiner
   - type: PresetIdCard
     job: SalvageSpecialist
 
@@ -255,8 +344,14 @@
   components:
     - type: Sprite
       layers:
-        - state: silver
-        - state: idquartermaster
+      - state: silver
+      - state: stripe_top
+        color: "#b18644"
+      - state: stripe_bottom
+        color: "#5b4523"
+      - sprite: Interface/Misc/job_icons.rsi
+        offset: -0.09375, 0.0625
+        state: QuarterMaster
     - type: Item
       heldPrefix: silver
     - type: PresetIdCard
@@ -270,7 +365,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idscientist
+    - state: stripe_top
+      color: "#a53aaa"
+    - state: stripe_bottom
+      color: "#652368"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Scientist
   - type: PresetIdCard
     job: Scientist
 
@@ -282,7 +383,10 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idclown
+    - state: stripe_clown
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Clown
   - type: PresetIdCard
     job: Clown
 
@@ -294,7 +398,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idmime
+    - state: stripe_top
+      color: "#2d2d2d"
+    - state: stripe_bottom
+      color: "#1d1d1d"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Mime
   - type: PresetIdCard
     job: Mime
 
@@ -305,8 +415,14 @@
   components:
     - type: Sprite
       layers:
-        - state: default
-        - state: idchaplain
+      - state: default
+      - state: stripe_top
+        color: "#639137"
+      - state: stripe_bottom
+        color: "#446326"
+      - sprite: Interface/Misc/job_icons.rsi
+        offset: -0.09375, 0.0625
+        state: Chaplain
     - type: PresetIdCard
       job: Chaplain
 
@@ -318,7 +434,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idjanitor
+    - state: stripe_top
+      color: "#639137"
+    - state: stripe_bottom
+      color: "#446326"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Janitor
   - type: PresetIdCard
     job: Janitor
 
@@ -330,7 +452,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idbartender
+    - state: stripe_top
+      color: "#639137"
+    - state: stripe_bottom
+      color: "#446326"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Bartender
   - type: PresetIdCard
     job: Bartender
 
@@ -341,12 +469,18 @@
   components:
     - type: Sprite
       layers:
-        - state: default
-        - state: idbartender
+      - state: default
+      - state: stripe_top
+        color: "#639137"
+      - state: stripe_bottom
+        color: "#446326"
+      - sprite: Interface/Misc/job_icons.rsi
+        offset: -0.09375, 0.0625
+        state: Bartender
     - type: PresetIdCard
       job: Bartender
-      name: Pun Pun
-    - type: Tag #  Ignore Chameleon tags
+      name: id-card-preset-pun
+    - type: Tag # Ignore Chameleon tags
       tags:
       - DoorBumpOpener
 
@@ -358,7 +492,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idcook
+    - state: stripe_top
+      color: "#639137"
+    - state: stripe_bottom
+      color: "#446326"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Chef
   - type: PresetIdCard
     job: Chef
 
@@ -369,8 +509,14 @@
   components:
     - type: Sprite
       layers:
-        - state: default
-        - state: idbotanist
+      - state: default
+      - state: stripe_top
+        color: "#639137"
+      - state: stripe_bottom
+        color: "#446326"
+      - sprite: Interface/Misc/job_icons.rsi
+        offset: -0.09375, 0.0625
+        state: Botanist
     - type: PresetIdCard
       job: Botanist
 
@@ -381,8 +527,14 @@
   components:
     - type: Sprite
       layers:
-        - state: default
-        - state: idcurator
+      - state: default
+      - state: stripe_top
+        color: "#639137"
+      - state: stripe_bottom
+        color: "#446326"
+      - sprite: Interface/Misc/job_icons.rsi
+        offset: -0.09375, 0.0625
+        state: Librarian
     - type: PresetIdCard
       job: Librarian
 
@@ -393,8 +545,14 @@
   components:
     - type: Sprite
       layers:
-        - state: default
-        - state: idlawyer
+      - state: default
+      - state: stripe_top
+        color: "#639137"
+      - state: stripe_bottom
+        color: "#446326"
+      - sprite: Interface/Misc/job_icons.rsi
+        offset: -0.09375, 0.0625
+        state: Lawyer
     - type: PresetIdCard
       job: Lawyer
 
@@ -406,7 +564,13 @@
   - type: Sprite
     layers:
     - state: silver
-    - state: idheadofpersonnel
+    - state: stripe_top
+      color: "#639137"
+    - state: stripe_bottom
+      color: "#446326"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: HeadOfPersonnel
   - type: Item
     heldPrefix: silver
   - type: PresetIdCard
@@ -420,7 +584,13 @@
   - type: Sprite
     layers:
     - state: silver
-    - state: idchiefengineer
+    - state: stripe_top
+      color: "#ffa62b"
+    - state: stripe_bottom
+      color: "#bc5b00"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: ChiefEngineer
   - type: Item
     heldPrefix: silver
   - type: PresetIdCard
@@ -434,7 +604,13 @@
   - type: Sprite
     layers:
     - state: silver
-    - state: idchiefmedicalofficer
+    - state: stripe_top
+      color: "#68aed6"
+    - state: stripe_bottom
+      color: "#325f7a"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: ChiefMedicalOfficer
   - type: Item
     heldPrefix: silver
   - type: PresetIdCard
@@ -448,7 +624,13 @@
   - type: Sprite
     layers:
     - state: silver
-    - state: idresearchdirector
+    - state: stripe_top
+      color: "#a53aaa"
+    - state: stripe_bottom
+      color: "#652368"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: ResearchDirector
   - type: Item
     heldPrefix: silver
   - type: PresetIdCard
@@ -462,7 +644,13 @@
   - type: Sprite
     layers:
     - state: silver
-    - state: idheadofsecurity
+    - state: stripe_top
+      color: "#cb0000"
+    - state: stripe_bottom
+      color: "#830000"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: HeadOfSecurity
   - type: Item
     heldPrefix: silver
   - type: PresetIdCard
@@ -476,7 +664,9 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idvisitor
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Visitor
   - type: IdCard
     jobTitle: job-title-visitor
     jobIcon: JobIconVisitor
@@ -491,19 +681,31 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idbrigmedic
+    - state: stripe_top
+      color: "#cb0000"
+    - state: stripe_bottom
+      color: "#830000"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Brigmedic
   - type: PresetIdCard # goob
     job: Brigmedic
 
 - type: entity
   parent: IDCardStandard
   id: CentcomIDCard
-  name: command officer ID card
+  name: CentComm official ID card
   components:
   - type: Sprite
     layers:
     - state: centcom
-    - state: idcentcom
+    - state: stripe_top
+      color: "#134975"
+    - state: stripe_bottom
+      color: "#0d304d"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Nanotrasen
   - type: Item
     heldPrefix: blue
   - type: PresetIdCard
@@ -519,7 +721,13 @@
   - type: Sprite
     layers:
     - state: gold
-    - state: ert_commander
+    - state: stripe_top
+      color: "#134975"
+    - state: stripe_bottom
+      color: "#0d304d"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: ERTLeader
   - type: PresetIdCard
     job: ERTLeader
   - type: Item
@@ -534,8 +742,14 @@
   components:
   - type: Sprite
     layers:
-    - state: gold
-    - state: ert_chaplain # we have the sprite for the id but dont have chaplain ERT equipment for now.
+    - state: centcom
+    - state: stripe_top
+      color: "#639137"
+    - state: stripe_bottom
+      color: "#446326"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: ERTChaplain
   - type: PresetIdCard
     job: ERTChaplain
   - type: Item
@@ -550,8 +764,14 @@
   components:
   - type: Sprite
     layers:
-    - state: gold
-    - state: ert_engineer
+    - state: centcom
+    - state: stripe_top
+      color: "#ffa62b"
+    - state: stripe_bottom
+      color: "#bc5b00"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: ERTEngineer
   - type: PresetIdCard
     job: ERTEngineer
   - type: NanoChatCard # DeltaV
@@ -564,12 +784,36 @@
   components:
   - type: Sprite
     layers:
-    - state: gold
-    - state: ert_janitor
+    - state: centcom
+    - state: stripe_top
+      color: "#639137"
+    - state: stripe_bottom
+      color: "#446326"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: ERTJanitor
   - type: PresetIdCard
     job: ERTJanitor
   - type: NanoChatCard # DeltaV
     listNumber: false
+
+- type: entity
+  parent: IDCardStandard
+  id: TramDriverIDCard
+  name: tram driver ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: stripe_top
+      color: "#ffc500"
+    - state: stripe_bottom
+      color: "#454a50"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: TramDriver
+  - type: PresetIdCard
+    job: TramDriver
 
 - type: entity
   parent: IDCardStandard
@@ -578,12 +822,34 @@
   components:
   - type: Sprite
     layers:
-    - state: gold
-    - state: ert_medic
+    - state: centcom
+    - state: stripe_top
+      color: "#68aed6"
+    - state: stripe_bottom
+      color: "#325f7a"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: ERTMedical
   - type: PresetIdCard
     job: ERTMedical
   - type: NanoChatCard # DeltaV
     listNumber: false
+
+- type: entity
+  parent: CargoIDCard
+  id: SeniorCourierIDCard
+  name: senior courier ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: stripe_top
+      color: "#b18644"
+    - state: stripe_bottom
+      color: "#5b4523"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: SeniorCourier
 
 - type: entity
   parent: IDCardStandard
@@ -592,8 +858,14 @@
   components:
   - type: Sprite
     layers:
-    - state: gold
-    - state: ert_security
+    - state: centcom
+    - state: stripe_top
+      color: "#cb0000"
+    - state: stripe_bottom
+      color: "#830000"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: ERTSecurity
   - type: PresetIdCard
     job: ERTSecurity
   - type: NanoChatCard # DeltaV
@@ -606,8 +878,14 @@
   components:
     - type: Sprite
       layers:
-        - state: default
-        - state: idmusician
+      - state: default
+      - state: stripe_top
+        color: "#6f56b8"
+      - state: stripe_bottom
+        color: "#524089"
+      - sprite: Interface/Misc/job_icons.rsi
+        offset: -0.09375, 0.0625
+        state: Musician
     - type: PresetIdCard
       job: Musician
 
@@ -619,6 +897,13 @@
   - type: Sprite
     layers:
     - state: centcom
+    - state: stripe_top
+      color: "#134975"
+    - state: stripe_bottom
+      color: "#0d304d"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: DeathSquad
   - type: Item
     heldPrefix: blue
   - type: PresetIdCard
@@ -631,17 +916,40 @@
 - type: entity
   parent: [IDCardStandard, BaseChameleon] # Goobstation - IDCardStandard instead of PassengerIDCard, to get rid of PresetIDCard causing access overwrites based on a job
   id: AgentIDCard
+  name: passenger ID card
   suffix: Agent
   components:
+  - type: Sprite
+    layers:
+    - state: default
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Passenger
   - type: Access
     tags:
     - Maintenance
     - SyndicateAgent
-  - type: Sprite # Goobstation? todo
-    layers:
-    - state: default
-    - state: idpassenger
+  - type: AccessStealer
   - type: AgentIDCard
+    iconGroups:
+    - CommandIconGroup
+    - SecurityIconGroup
+    - CargoIconGroup
+    - EngineeringIconGroup
+    - MedicalIconGroup
+    - ScienceIconGroup
+    - ServiceIconGroup
+    - TheatreIconGroup
+    - CivilianIconGroup
+    - SiliconIconGroup
+    - CentCommIconGroup
+    - TaskForceIconGroup
+    - AntagonistIconGroup
+    - MiscIconGroup
+    - BlankIconGroup
+  - type: IdCard
+    jobTitle: job-name-passenger
+    jobIcon: JobIconPassenger
   - type: UIRequiresLock
   - type: ActivatableUI
     key: enum.AgentIDCardUiKey.Key
@@ -660,7 +968,7 @@
       enum.ChameleonUiKey.Key:
         type: ChameleonBoundUserInterface
   - type: NanoChatCard # DeltaV
-    listNumber: false
+    listNumber: true # GraveShift - everyone is listed at the start
 
 - type: entity
   parent: AgentIDCard
@@ -672,6 +980,8 @@
     - Maintenance
     - SyndicateAgent
     - NuclearOperative
+  - type: NanoChatCard # GraveShift
+    listNumber: false
 
 - type: entity
   parent: IDCardStandard
@@ -680,8 +990,14 @@
   components:
   - type: Sprite
     layers:
-    - state: orange
-    - state: idatmospherictechnician
+    - state: default
+    - state: stripe_top
+      color: "#ffa62b"
+    - state: stripe_bottom
+      color: "#bc5b00"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: AtmosphericTechnician
   - type: PresetIdCard
     job: AtmosphericTechnician
 
@@ -693,13 +1009,63 @@
   - type: Sprite
     layers:
     - state: black
-    - state: syndi
+    - state: stripe_top
+      color: "#e80c0c"
+    - state: stripe_bottom
+      color: "#960606"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Syndicate
+  - type: IdCard # GraveShift - upstream job icon
+    jobIcon: JobIconSyndicate
   - type: Access
     tags:
     - NuclearOperative
     - SyndicateAgent
   - type: NanoChatCard # DeltaV
     listNumber: false
+
+- type: entity
+  parent: SyndicateIDCard
+  id: SyndicateIDCardAdaptive
+  name: syndicate ID card
+  suffix: Adaptive
+  components:
+  - type: AgentIDCard
+    iconGroups:
+    - CommandIconGroup
+    - SecurityIconGroup
+    - CargoIconGroup
+    - EngineeringIconGroup
+    - MedicalIconGroup
+    - ScienceIconGroup
+    - ServiceIconGroup
+    - TheatreIconGroup
+    - CivilianIconGroup
+    - SiliconIconGroup
+    - CentCommIconGroup
+    - TaskForceIconGroup
+    - AntagonistIconGroup
+    - MiscIconGroup
+    - BlankIconGroup
+  - type: UIRequiresLock
+  - type: ActivatableUI
+    key: enum.AgentIDCardUiKey.Key
+    verbText: agent-id-open-ui-verb
+  - type: UserInterface
+    interfaces:
+      enum.AgentIDCardUiKey.Key:
+        type: AgentIDCardBoundUserInterface
+  - type: NanoChatCard # GraveShift - it is a disguise, see NanoChatDirectorySystem
+    listNumber: true
+
+- type: entity # Used for reinforcements, means that someone isn't immediately outed because they forget to change their ID on spawning
+  parent: SyndicateIDCardAdaptive
+  id: SyndicateIDCardAdaptivePassenger
+  suffix: Adaptive, Passenger Icon
+  components:
+  - type: IdCard
+    jobIcon: JobIconPassenger
 
 - type: entity
   parent: [ SyndicateIDCard, BaseSyndicateContraband ]
@@ -709,8 +1075,17 @@
   - type: Sprite
     layers:
     - state: black
-    - state: syndi_operative
-  - type: AgentIDCard
+    - state: stripe_top
+      color: "#e80c0c"
+    - state: stripe_bottom
+      color: "#960606"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: SyndicateOperative
+  - type: AccessStealer
+  - type: IdCard
+    jobTitle: job-name-syndicate-operative
+    jobIcon: JobIconSyndicateOperative
 
 - type: entity
   parent: [ SyndiOperativeIDCard, BaseSyndicateContraband ]
@@ -720,7 +1095,16 @@
   - type: Sprite
     layers:
     - state: black
-    - state: syndi_corpsman
+    - state: stripe_top
+      color: "#e80c0c"
+    - state: stripe_bottom
+      color: "#960606"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: SyndicateCorpsman
+  - type: IdCard
+    jobTitle: job-name-syndicate-corpsman
+    jobIcon: JobIconSyndicateCorpsman
 
 - type: entity
   parent: [ SyndiOperativeIDCard, BaseSyndicateContraband ]
@@ -730,7 +1114,16 @@
   - type: Sprite
     layers:
     - state: black
-    - state: syndi_commander
+    - state: stripe_top
+      color: "#e80c0c"
+    - state: stripe_bottom
+      color: "#960606"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: SyndicateCommander
+  - type: IdCard
+    jobTitle: job-name-syndicate-commander
+    jobIcon: JobIconSyndicateCommander
 
 - type: entity
   parent: [ IDCardStandard, BaseMajorContraband ]
@@ -740,6 +1133,9 @@
   - type: Sprite
     layers:
     - state: pirate
+  - type: IdCard
+    jobTitle: job-name-pirate
+    jobIcon: JobIconPirate
   - type: Access
     tags:
     - NuclearOperative
@@ -758,6 +1154,8 @@
   - type: Access
     tags:
     - Xenoborg
+  - type: NanoChatCard # GraveShift - not crew, so not listed at the start
+    listNumber: false
 
 - type: entity
   parent: IDCardStandard
@@ -767,7 +1165,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idpsychologist
+    - state: stripe_top
+      color: "#68aed6"
+    - state: stripe_bottom
+      color: "#325f7a"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Psychologist
   - type: PresetIdCard
     job: Psychologist
 
@@ -779,7 +1183,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idreporter
+    - state: stripe_top
+      color: "#639137"
+    - state: stripe_bottom
+      color: "#446326"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Reporter
   - type: PresetIdCard
     job: Reporter
 
@@ -791,7 +1201,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: iddetective
+    - state: stripe_top
+      color: "#cb0000"
+    - state: stripe_bottom
+      color: "#830000"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Detective
   - type: PresetIdCard
     job: Detective
 
@@ -804,6 +1220,9 @@
   - type: Sprite
     layers:
     - state: orange
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Prisoner
   - type: Item
     heldPrefix: orange
   - type: Access
@@ -838,6 +1257,13 @@
   - type: Sprite
     layers:
     - state: centcom
+    - state: stripe_top
+      color: "#134975"
+    - state: stripe_bottom
+      color: "#0d304d"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: CBURN
   - type: Item
     heldPrefix: blue
   - type: PresetIdCard
@@ -854,13 +1280,19 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idcluwne
+    - state: stripe_top
+      color: "#5dc574"
+    - state: stripe_bottom
+      color: "#3f9b53"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Cluwne
   - type: IdCard
     jobTitle: job-title-cluwne
     jobIcon: JobIconCluwne
   - type: Unremoveable
   - type: NanoChatCard # DeltaV
-    listNumber: false
+    listNumber: true # GraveShift - everyone is listed at the start
 
 - type: entity
   parent: EngineeringIDCard
@@ -870,7 +1302,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idseniorengineer
+    - state: stripe_top
+      color: "#ffa62b"
+    - state: stripe_bottom
+      color: "#bc5b00"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: SeniorEngineer
 
 - type: entity
   parent: ResearchIDCard
@@ -880,7 +1318,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idseniorresearcher
+    - state: stripe_top
+      color: "#a53aaa"
+    - state: stripe_bottom
+      color: "#652368"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: SeniorResearcher
 
 - type: entity
   parent: MedicalIDCard
@@ -890,7 +1334,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idseniorphysician
+    - state: stripe_top
+      color: "#68aed6"
+    - state: stripe_bottom
+      color: "#325f7a"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: SeniorPhysician
 
 - type: entity
   parent: SecurityIDCard
@@ -900,7 +1350,13 @@
   - type: Sprite
     layers:
     - state: default
-    - state: idseniorofficer
+    - state: stripe_top
+      color: "#cb0000"
+    - state: stripe_bottom
+      color: "#830000"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: SeniorOfficer
 
 - type: entity
   parent: IDCardStandard
@@ -913,7 +1369,9 @@
     sprite: Objects/Misc/id_cards.rsi
     layers:
     - state: admin
-    - state: idadmin
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Admin
   - type: Clothing
     sprite: Objects/Misc/id_cards.rsi
   - type: Item
@@ -940,11 +1398,58 @@
   - type: Tag #  Ignore Chameleon tags
     tags:
     - DoorBumpOpener
+  - type: AccessStealer
   - type: AgentIDCard
+    iconGroups:
+    - CommandIconGroup
+    - SecurityIconGroup
+    - CargoIconGroup
+    - EngineeringIconGroup
+    - MedicalIconGroup
+    - ScienceIconGroup
+    - ServiceIconGroup
+    - TheatreIconGroup
+    - CivilianIconGroup
+    - SiliconIconGroup
+    - CentCommIconGroup
+    - TaskForceIconGroup
+    - AntagonistIconGroup
+    - MiscIconGroup
+    - BlankIconGroup
+    - AdminIconGroup
   - type: ActivatableUI
     key: enum.AgentIDCardUiKey.Key
-    inHandsOnly: true
+    verbText: agent-id-open-ui-verb
   - type: UserInterface
     interfaces:
       enum.AgentIDCardUiKey.Key:
         type: AgentIDCardBoundUserInterface
+
+# GraveShift - added from upstream (MERGE_HEAD)
+- type: entity
+  parent: [ IDCardStandard, BaseHighlyIllegalContraband ]
+  id: NinjaIDCard
+  name: ninja ID card
+  suffix: Ninja
+  components:
+  - type: Sprite
+    layers:
+    - state: ninja
+    - state: stripe_top
+      color: "#38D848"
+    - state: stripe_bottom
+      color: "#309000"
+    - sprite: Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Ninja
+  - type: Item
+    heldPrefix: green
+  - type: AccessStealer
+  - type: IdCard
+    jobTitle: job-name-ninja
+    jobIcon: JobIconNinja
+  - type: Access
+    tags:
+    - Maintenance
+  - type: NanoChatCard # GraveShift - not crew, so not listed at the start
+    listNumber: false

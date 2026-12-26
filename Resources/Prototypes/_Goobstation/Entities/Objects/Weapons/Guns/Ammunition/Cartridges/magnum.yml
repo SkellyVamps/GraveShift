@@ -59,13 +59,8 @@
   - type: CartridgeAmmo
     proto: BulletMagnumNeurotoxin
   - type: ChemicalAmmo
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      ammo:
-        reagents:
-        - ReagentId: Amatoxin
-          Quantity: 9
-        - ReagentId: Impedrezene
-          Quantity: 5
+    - SolutionCartridgeMagnumNeurotoxin
   - type: SolutionTransfer
     maxTransferAmount: 9

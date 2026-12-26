@@ -1,4 +1,3 @@
-using Content.Shared.StatusEffect;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
@@ -8,7 +7,7 @@ namespace Content.Goobstation.Shared.Wraith.Minions.Harbinger;
 public sealed partial class SpikerShuffleComponent : Component
 {
     [DataField]
-    public List<ProtoId<StatusEffectPrototype>> StatusEffectsToRemove = new();
+    public List<EntProtoId> StatusEffectsToRemove = new(); // GraveShift
 
     [ViewVariables]
     public EntProtoId StatusEffect = "StatusEffectShuffle";

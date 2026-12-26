@@ -10,6 +10,8 @@ using Content.Shared.Mind;
 using Content.Shared.Verbs;
 using Robust.Server.Player;
 using Robust.Shared.Prototypes;
+using Content.Shared.Ghost.Components;
+using Content.Shared.Ghost.Systems;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
@@ -38,7 +40,7 @@ public sealed class ScryingOrbSystem : SharedScryingOrbSystem
 
     private void OnUnequip(Entity<ScryingOrbComponent> ent, ref GotUnequippedEvent args)
     {
-        AttemptDisableXRay(args.Equipee);
+        AttemptDisableXRay(args.EquipTarget);
     }
 
     private void OnUnequipHand(Entity<ScryingOrbComponent> ent, ref GotUnequippedHandEvent args)
@@ -48,10 +50,10 @@ public sealed class ScryingOrbSystem : SharedScryingOrbSystem
 
     private void OnEquip(Entity<ScryingOrbComponent> ent, ref GotEquippedEvent args)
     {
-        if (!TryComp(args.Equipee, out EyeComponent? eye))
+        if (!TryComp(args.EquipTarget, out EyeComponent? eye))
             return;
 
-        _eye.SetVisibilityMask(args.Equipee, eye.VisibilityMask | (int) VisibilityFlags.Ghost, eye);
+        _eye.SetVisibilityMask(args.EquipTarget, eye.VisibilityMask | (int) VisibilityFlags.Ghost, eye);
     }
 
     private void OnEquipHand(Entity<ScryingOrbComponent> ent, ref GotEquippedHandEvent args)
@@ -105,7 +107,7 @@ public sealed class ScryingOrbSystem : SharedScryingOrbSystem
         if (!_mind.TryGetMind(user, out var mind, out var mindComp))
             return;
 
-        var ghost = Spawn(ObserverProto, Transform(user).Coordinates);
+        var ghost = SpawnAttachedTo(ObserverProto, Transform(user).Coordinates);
         _transformSystem.AttachToGridOrMap(ghost);
         _player.TryGetSessionById(mindComp.UserId, out var session);
         if (!string.IsNullOrWhiteSpace(mindComp.CharacterName))
@@ -114,6 +116,6 @@ public sealed class ScryingOrbSystem : SharedScryingOrbSystem
             _meta.SetEntityName(ghost, session.Name);
 
         _mind.Visit(mind, ghost, mindComp);
-        _ghost.SetCanReturnToBody(Comp<GhostComponent>(ghost), true);
+        _ghost.SetCanReturnToBody((ghost, Comp<GhostComponent>(ghost)), true);
     }
 }

@@ -98,12 +98,9 @@
       speedModifierThresholds:
         250: 0.95
         100: 0.7
-    - type: StatusEffects
+    - type: StatusEffectReceiver
       allowed:
-        - Electrocution
-        - TemporaryBlindness
-        - RadiationProtection
-        - Adrenaline
+        - GraveShiftStatusEffectElectrocution
     - type: PassiveDamage # Mild passive regenation, with the exception of poison and genetic, which cannot be used effectively against it.
       allowedStates:
         - Alive

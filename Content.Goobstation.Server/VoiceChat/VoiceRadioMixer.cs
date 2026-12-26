@@ -1,10 +1,11 @@
 using System.Text;
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Robust.Shared.Network;
 
 namespace Content.Goobstation.Server.VoiceChat;
 
-public readonly record struct VoiceMixTarget(NetEntity Source, VoiceRoute Route, bool Global, float Range);
+public readonly record struct VoiceMixTarget(NetEntity Source, VoiceRoute Route, bool Global, float Range, VoiceAcoustic? Acoustic = null, float Volume = 1f); // GraveShift - acoustics, volume of a speaker
 
 public sealed class VoiceRadioMixer(string channel, IServerNetManager net, Func<ushort> allocateStreamId)
 {
@@ -35,7 +36,7 @@ public sealed class VoiceRadioMixer(string channel, IServerNetManager net, Func<
 
     public bool Idle => _nextFrame == null && _variants.Count == 0;
 
-    public void Push(ushort speaker, short[] pcm, byte level, Dictionary<INetChannel, VoiceMixTarget> recipients, TimeSpan now)
+    public void Push(ushort speaker, short[] pcm, byte level, Dictionary<INetChannel, VoiceMixTarget> recipients, TimeSpan now, VoiceAcoustic? pickup = null) // GraveShift - pickup
     {
         if (!_contributors.TryGetValue(speaker, out var contributor))
         {
@@ -43,6 +44,7 @@ public sealed class VoiceRadioMixer(string channel, IServerNetManager net, Func<
             _contributors[speaker] = contributor;
         }
 
+        contributor.ApplyPickup(pcm, pickup ?? VoiceAcoustic.Clean); // GraveShift
         contributor.Frames.Enqueue((pcm, level));
         while (contributor.Frames.Count > MaxQueuedFrames)
         {
@@ -252,6 +254,8 @@ public sealed class VoiceRadioMixer(string channel, IServerNetManager net, Func<
                 Format = format,
                 Global = target.Global,
                 Range = target.Range,
+                Acoustic = target.Acoustic, // GraveShift
+                Volume = target.Volume, // GraveShift
                 Payload = payload,
                 Contributors = contributors,
             }, recipients);
@@ -279,6 +283,33 @@ public sealed class VoiceRadioMixer(string channel, IServerNetManager net, Func<
         public Dictionary<INetChannel, VoiceMixTarget> Recipients = new();
         public TimeSpan LastPush;
         public bool Primed;
+
+        // GraveShift start - what lies between the speaker and the microphone that picks them up
+        private const float HeavyMuffle = 0.65f;
+        private VoiceEffectProcessor? _pickup;
+
+        public void ApplyPickup(short[] pcm, VoiceAcoustic pickup)
+        {
+            if (pickup.Muffle > 0)
+                _pickup ??= new VoiceEffectProcessor();
+
+            var muffle = pickup.MuffleFactor switch
+            {
+                >= HeavyMuffle => VoiceMuffle.Heavy,
+                > 0f => VoiceMuffle.Light,
+                _ => VoiceMuffle.None,
+            };
+            _pickup?.Process(pcm, 0, pcm.Length, new VoiceEffectSettings(VoiceEffect.None, muffle));
+
+            if (pickup.Gain >= VoiceAcoustic.Steps)
+                return;
+
+            for (var i = 0; i < pcm.Length; i++)
+            {
+                pcm[i] = (short) (pcm[i] * pickup.GainFactor);
+            }
+        }
+        // GraveShift end
     }
 
     private sealed class Variant(ushort streamId)

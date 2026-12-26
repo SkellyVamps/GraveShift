@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
+using Content.Server.Humanoid;
 using Content.Server.Antag;
 using Content.Server.GameTicking.Rules.Components;
-using Content.Server.Humanoid;
 using Content.Server.Preferences.Managers;
+using Content.Shared.Antag;
+using Content.Shared.GameTicking.Rules;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
@@ -12,12 +15,13 @@ using System.Numerics; // Goobstation
 
 namespace Content.Server.GameTicking.Rules;
 
-public sealed class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoadProfileRuleComponent>
+public sealed partial class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoadProfileRuleComponent>
 {
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoid = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IServerPreferencesManager _prefs = default!;
-    [Dependency] private readonly SharedHumanoidAppearanceSystem _sharedHumanoid = default!; // Goobstation
+    [Dependency] private HumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IServerPreferencesManager _prefs = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _sharedHumanoid = default!; // Goobstation
+    [Dependency] private VoiceCharacterBodySystem _characterVoice = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -52,6 +56,9 @@ public sealed class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoadProfile
 
         args.Entity = Spawn(species.Prototype);
         _humanoid.LoadProfile(args.Entity.Value, profile?.WithSpecies(species.ID));
+        // GraveShift - without a player there is nobody whose character it is
+        if (args.Session != null && profile != null)
+            _characterVoice.Set(args.Entity.Value, profile.CharacterVoice, profile.SpeciesVoiceEffect, args.Session.UserId);
 
         // Goobstation start - Make entities spawn at max size for their species
         if (ent.Comp.ForceMaxSize

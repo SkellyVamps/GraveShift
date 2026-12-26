@@ -22,12 +22,12 @@ public sealed class HydrakinSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<HydrakinComponent, ComponentInit>(OnInit);
+        SubscribeLocalEvent<HydrakinComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<HydrakinComponent, HydrakinCoolOffActionEvent>(OnCoolOff);
         SubscribeLocalEvent<HydrakinComponent, CoolOffDoAfterEvent>(OnCoolOffDoAfter);
     }
 
-    private void OnInit(EntityUid uid, HydrakinComponent component, ComponentInit args)
+    private void OnMapInit(EntityUid uid, HydrakinComponent component, MapInitEvent args)
     {
         if (component.CoolOffAction != null)
             return;
@@ -66,11 +66,11 @@ public sealed class HydrakinSystem : EntitySystem
         // Because this doesn't make any real physical sense, we have to do the math backwards to see how many joules
         // we need to take out to get to the new temperature.
 
-        var dT = -(ent.Comp.CoolOffCoefficient * temperatureComponent.CurrentTemperature);
-        var C_h = _temp.GetHeatCapacity(ent);
+        var dT = -(ent.Comp.CoolOffCoefficient * temperatureComponent.Temperature);
+        var C_h = temperatureComponent.HeatCapacity;
         var Q = C_h * dT;
 
-        _temp.ChangeHeat(ent, Q, true);
+        _temp.ChangeHeat((ent.Owner, temperatureComponent), Q, true);
 
         args.Handled = true;
     }

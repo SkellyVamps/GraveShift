@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Medical forms of the document printer. Text lives in Resources/Locale/en-US/_GraveShift/document-printer/forms-medical.ftl.
+
+- type: printedForm
+  id: MedTreatment
+  category: Medical
+  number: 1
+  name: graveshift-form-med-treatment-name
+  description: graveshift-form-med-treatment-desc
+  content: graveshift-form-med-treatment-content
+
+- type: printedForm
+  id: MedSurgeryConsent
+  category: Medical
+  number: 2
+  name: graveshift-form-med-surgery-consent-name
+  description: graveshift-form-med-surgery-consent-desc
+  content: graveshift-form-med-surgery-consent-content
+
+- type: printedForm
+  id: MedPrescription
+  category: Medical
+  number: 3
+  name: graveshift-form-med-prescription-name
+  description: graveshift-form-med-prescription-desc
+  content: graveshift-form-med-prescription-content
+
+- type: printedForm
+  id: MedDeathCertificate
+  category: Medical
+  number: 4
+  name: graveshift-form-med-death-certificate-name
+  description: graveshift-form-med-death-certificate-desc
+  content: graveshift-form-med-death-certificate-content
+
+- type: printedForm
+  id: MedQuarantine
+  category: Medical
+  number: 5
+  name: graveshift-form-med-quarantine-name
+  description: graveshift-form-med-quarantine-desc
+  content: graveshift-form-med-quarantine-content

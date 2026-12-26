@@ -18,7 +18,7 @@ public sealed partial class RevolutionaryComponent : Component
     /// The status icon prototype displayed for revolutionaries
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public ProtoId<FactionIconPrototype> StatusIcon { get; set; } = "RevolutionaryFaction";
+    public ProtoId<StatusIconPrototype> StatusIcon { get; set; } = "RevolutionaryFaction";
 
     /// <summary>
     /// The language revolutionaries can speak
@@ -31,6 +31,12 @@ public sealed partial class RevolutionaryComponent : Component
     /// </summary>
     [DataField]
     public SoundSpecifier RevStartSound = new SoundPathSpecifier("/Audio/_Goobstation/Ambience/Antag/rev_start.ogg"); // Goobstation - custom rev sfx
+
+    /// <summary>
+    /// The duration of the stun when you get deconverted.
+    /// </summary>
+    [DataField]
+    public TimeSpan StunTime = TimeSpan.FromSeconds(4f);
 
     public override bool SessionSpecific => true;
 }

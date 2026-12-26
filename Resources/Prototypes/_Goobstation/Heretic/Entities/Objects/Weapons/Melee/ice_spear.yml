@@ -26,7 +26,9 @@
         - ItemMask
         restitution: 0.3
         friction: 0.2
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
   - type: Sprite
     sprite: _Goobstation/Heretic/Entities/ice_spear.rsi
     layers:
@@ -53,10 +55,9 @@
     slots:
     - back
     - suitStorage
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      melee:
-        maxVol: 5
+    - SolutionMelee5
   - type: MeleeChemicalInjector
     transferAmount: 1
     solution: melee

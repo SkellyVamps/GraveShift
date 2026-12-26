@@ -25,12 +25,12 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private HungerSystem _hunger = default!;
+    [Dependency] private SatiationSystem _satiation = default!; // Goob - Hunger was merged into Satiation upstream (#34166)
     [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
@@ -60,7 +60,7 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
 
         if (!CanRegrow(ent, out var failure))
         {
-            _popup.PopupClient(Loc.GetString(failure), ent, ent);
+            _popup.PopupEntity(Loc.GetString(failure), ent, ent);
             return;
         }
 
@@ -74,7 +74,7 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
         if (!_doAfter.TryStartDoAfter(doAfter))
             return;
 
-        _popup.PopupPredicted(Loc.GetString("slime-regrowth-start-self"),
+        _popup.PopupEntity(Loc.GetString("slime-regrowth-start-self"),
             Loc.GetString("slime-regrowth-start-others", ("user", ent)),
             ent,
             ent);
@@ -100,7 +100,7 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
         var grown = new HashSet<EntityUid>();
         while (TryFindMissingPart(ent, grown.Count == 0 ? null : grown, out var missing))
         {
-            var part = Spawn(missing.Proto, new EntityCoordinates(missing.Parent, Vector2.Zero));
+            var part = SpawnAttachedTo(missing.Proto, new EntityCoordinates(missing.Parent, Vector2.Zero));
             if (!_body.TryCreatePartSlotAndAttach(missing.Parent, missing.Slot, part, missing.Type, missing.Symmetry))
             {
                 Del(part);
@@ -113,8 +113,8 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
         if (grown.Count == 0)
             return;
 
-        if (TryComp<HungerComponent>(ent, out var hunger))
-            _hunger.ModifyHunger(ent, -ent.Comp.HungerCost, hunger);
+        if (TryComp<SatiationComponent>(ent, out var hunger))
+            _satiation.ModifyValue((ent.Owner, hunger), SatiationSystem.Hunger, -ent.Comp.HungerCost);
 
         _bloodstream.TryModifyBloodLevel(ent.Owner, -ent.Comp.BloodCost);
         _body.RestoreMissingOrgans(ent.Owner);
@@ -144,8 +144,9 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
 
         if (!TryFindMissingPart(ent, null, out _))
             failure = "slime-regrowth-nothing-missing";
-        else if (TryComp<HungerComponent>(ent, out var hunger) &&
-                 _hunger.GetHunger(hunger) - ent.Comp.HungerCost < ent.Comp.MinHunger)
+        else if (TryComp<SatiationComponent>(ent, out var hunger) &&
+                 _satiation.GetValueOrNull((ent.Owner, hunger), SatiationSystem.Hunger) is { } hungerValue &&
+                 hungerValue - ent.Comp.HungerCost < ent.Comp.MinHunger)
             failure = "slime-regrowth-too-hungry";
         else if (TryComp<BloodstreamComponent>(ent, out var blood) &&
                  _bloodstream.GetBloodLevel((ent, blood)) < ent.Comp.MinBloodLevel)
@@ -186,7 +187,7 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
                     continue;
 
                 if (prototype.Slots[connection].Part is not { } partProto ||
-                    !_prototype.Index(partProto).TryGetComponent<BodyPartComponent>(out var part, Factory) ||
+                    !_prototype.Index(partProto).TryComp<BodyPartComponent>(out var part, Factory) ||
                     !ent.Comp.Parts.Contains(part.PartType))
                     continue;
 

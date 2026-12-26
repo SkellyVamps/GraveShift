@@ -1,4 +1,4 @@
-﻿using Content.Client.UserInterface.Controls;
+using Content.Client.UserInterface.Controls;
 using Content.Shared._White.RadialSelector;
 using JetBrains.Annotations;
 using Robust.Client.Graphics;
@@ -52,6 +52,6 @@ public sealed class AttachedRadialSelectorMenuBUI(EntityUid owner, Enum uiKey)
     {
         base.Dispose(disposing);
         if (disposing)
-            _menu.Dispose();
+            _menu.Orphan();
     }
 }

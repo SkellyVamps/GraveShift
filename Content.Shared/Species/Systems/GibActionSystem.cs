@@ -14,10 +14,10 @@ namespace Content.Shared.Species;
 
 public sealed partial class GibActionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly SharedBodySystem _bodySystem = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedActionsSystem _actionsSystem = default!;
+    [Dependency] private SharedBodySystem _bodySystem = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
 
     public override void Initialize()
     {
@@ -33,9 +33,8 @@ public sealed partial class GibActionSystem : EntitySystem
         if (!TryComp<MobStateComponent>(uid, out var mobState))
             return;
 
-        if (!_protoManager.TryIndex<EntityPrototype>(comp.ActionPrototype, out var actionProto))
+        if (!ProtoMan.TryIndex<EntityPrototype>(comp.ActionPrototype, out var actionProto))
             return;
-
 
         foreach (var allowedState in comp.AllowedStates)
         {
@@ -61,13 +60,13 @@ public sealed partial class GibActionSystem : EntitySystem
         // Goobstation start
         if (HasComp<MansusGraspBlockTriggerComponent>(args.Action.Owner) && HasComp<MansusGraspAffectedComponent>(args.Performer))
         {
-            _popupSystem.PopupClient(Loc.GetString("mansus-grasp-trigger-fail"), args.Performer, args.Performer);
+            _popupSystem.PopupEntity(Loc.GetString("mansus-grasp-trigger-fail"), args.Performer, args.Performer);
             return;
         }
         // Goobstation end
 
         // When they use the action, gib them.
-        _popupSystem.PopupClient(Loc.GetString(comp.PopupText, ("name", args.Performer)), args.Performer, args.Performer); // Goob
+        _popupSystem.PopupEntity(Loc.GetString(comp.PopupText, ("name", args.Performer)), args.Performer, args.Performer); // Goob
         _bodySystem.GibBody(args.Performer, true); // Goob - the action container can be a polymorph's stored original in nullspace
     }
 

@@ -8,6 +8,7 @@ using Content.Server.Heretic.Components;
 using Content.Server.Heretic.Components.PathSpecific;
 using Content.Server.Popups;
 using Content.Server.Speech.EntitySystems;
+using Content.Shared.Speech.EntitySystems;
 using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared._Shitcode.Heretic.Systems;
 using Content.Shared.Actions;
@@ -17,7 +18,8 @@ using Content.Shared.DoAfter;
 using Content.Shared.Heretic;
 using Content.Shared.Interaction;
 using Content.Shared.Maps;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Content.Shared.Timing;
@@ -27,6 +29,9 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
+using Content.Shared.Timing.Systems;
+using Content.Shared.Timing.Components;
 
 namespace Content.Server.Heretic.EntitySystems;
 
@@ -49,6 +54,8 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
     [Dependency] private readonly SharedActionsSystem _actions = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly HereticSystem _heretic = default!;
+
+    private static readonly ProtoId<TagPrototype> CatwalkTag = "Catwalk";
 
     public static readonly SoundSpecifier DefaultSound = new SoundPathSpecifier("/Audio/Items/welder.ogg");
 
@@ -96,7 +103,7 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
         }
 
         // Death to catwalks
-        if (_tag.HasTag(args.Target.Value, "Catwalk"))
+        if (_tag.HasTag(args.Target.Value, CatwalkTag))
         {
             args.Handled = true;
             InvokeGrasp(args.User, (uid, grasp));
@@ -178,16 +185,14 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
         if (!TryApplyGraspEffectAndMark(user, hereticComp, target, grasp, out var triggerGrasp))
             return false;
 
-        if (triggerGrasp && TryComp(target, out StatusEffectsComponent? status))
+        if (triggerGrasp && HasComp<StatusEffectReceiverComponent>(target))
         {
             _stun.KnockdownOrStun(target, grasp.Comp.KnockdownTime, true);
             _stamina.TakeStaminaDamage(target, grasp.Comp.StaminaDamage);
-            _language.DoRatvarian(target, grasp.Comp.SpeechTime, true, status);
-            _statusEffect.TryAddStatusEffect<MansusGraspAffectedComponent>(target,
-                "MansusGraspAffected",
-                grasp.Comp.AffectedTime,
-                true,
-                status);
+            _language.DoRatvarian(target, grasp.Comp.SpeechTime, true);
+            _statusEffect.TryUpdateStatusEffectDuration(target,
+                TimedStatusEffects.MansusGraspAffected,
+                grasp.Comp.AffectedTime);
         }
 
         _actions.SetCooldown(hereticComp.MansusGraspAction, grasp.Comp.CooldownAfterUse);
@@ -265,7 +270,7 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
         }
 
         // spawn our rune
-        var rune = Spawn(runeProto, args.ClickLocation);
+        var rune = SpawnAttachedTo(runeProto, args.ClickLocation);
         _transform.AttachToGridOrMap(rune);
         var dargs = new DoAfterArgs(EntityManager, args.User, time, new DrawRitualRuneDoAfterEvent(rune, args.ClickLocation), args.User)
         {
@@ -284,6 +289,6 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
         QueueDel(ev.RitualRune);
 
         if (!ev.Cancelled)
-            _transform.AttachToGridOrMap(Spawn("HereticRuneRitual", ev.Coords));
+            _transform.AttachToGridOrMap(SpawnAttachedTo("HereticRuneRitual", ev.Coords));
     }
 }

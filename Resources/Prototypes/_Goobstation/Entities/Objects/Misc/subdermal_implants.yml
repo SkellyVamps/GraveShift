@@ -44,7 +44,7 @@
       deviceNetId: Wireless
       transmitFrequencyId: SuitSensor
     - type: StationLimitedNetwork
-    - type: WirelessNetworkConnection
+    - type: WirelessNetwork
       range: 500
 
 - type: entity
@@ -258,8 +258,12 @@
     - type: Store
     # this shit is broken still CBF to fix it but you need to make it find or add a ling rule, then MakeChangeling it
     removed:
-    - type: Hunger
-    - type: Thirst
+    - type: Satiation # Goob - removes Hunger+Thirst; they were merged into Satiation upstream (#34166)
+      satiations:
+        Hunger:
+          prototype: NormalSatiationHunger
+        Thirst:
+          prototype: NormalSatiationThirst
 
 - type: entity
   parent: BaseSubdermalImplant

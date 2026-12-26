@@ -95,6 +95,7 @@ public sealed partial class AdminOptionsTab : Control
             NotificationsVolumeSlider,
             scale: ContentAudioSystem.AdminNotificationsMultiplier);
         // Goobstation End
+
+        Control.AddOptionCheckBox(CCVars.AdminStripMenuOverlayDefault, EnableAdminStripOverlayDefault);
     }
 }
-

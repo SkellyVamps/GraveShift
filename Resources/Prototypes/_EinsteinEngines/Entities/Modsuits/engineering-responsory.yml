@@ -162,7 +162,7 @@
         outerClothing:
         - state: equipped-OUTERCLOTHING-sealed
         outerClothing-vox:
-        - state: equipped-OUTERCLOTHING-sealed-vox    
+        - state: equipped-OUTERCLOTHING-sealed-vox
     - type: StaminaResistance
       damageCoefficient: 0.5 # 50%
     - type: FireProtection
@@ -202,8 +202,10 @@
   parent: SuitStorageBase
   suffix: Engineering Responsory Modsuit
   components:
-    - type: StorageFill
-      contents:
-        - id: OxygenTankFilled
-        - id: ClothingModsuitResponsoryEngineering
-        - id: ClothingMaskBreath
+    - type: EntityTableContainerFill
+      containers:
+        entity_storage: !type:AllSelector
+          children:
+          - id: OxygenTankFilled
+          - id: ClothingModsuitResponsoryEngineering
+          - id: ClothingMaskBreath

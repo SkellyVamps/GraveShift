@@ -43,13 +43,13 @@ public sealed partial class ModJetpackModuleSystem : EntitySystem
     private void OnActivated(Entity<ModJetpackModuleComponent> ent, ref ModModuleActivatedEvent args)
     {
         if (args.Wearer is { } wearer && TryComp<JetpackComponent>(ent, out var jetpack))
-            _jetpack.SetEnabled(ent, jetpack, true, wearer);
+            _jetpack.SetEnabled((ent.Owner, jetpack), true, wearer);
     }
 
     [SubscribeLocalEvent]
     private void OnDeactivated(Entity<ModJetpackModuleComponent> ent, ref ModModuleDeactivatedEvent args)
     {
         if (TryComp<JetpackComponent>(ent, out var jetpack) && jetpack.JetpackUser is { } user)
-            _jetpack.SetEnabled(ent, jetpack, false, user);
+            _jetpack.SetEnabled((ent.Owner, jetpack), false, user);
     }
 }

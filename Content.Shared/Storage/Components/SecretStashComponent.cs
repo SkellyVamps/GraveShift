@@ -22,10 +22,22 @@ namespace Content.Shared.Storage.Components
     public sealed partial class SecretStashComponent : Component
     {
         /// <summary>
-        ///     Max item size that can be inserted into secret stash.
+        /// Max item size that can be inserted into secret stash.
+        /// If this null, and <see cref="UseItemSizeAsMaxSize"/> is true,
+        ///   uses the stash's <see cref="ItemComponent"/> size (no max size if it doesn't have one).
+        /// If this is null, but <see cref="UseItemSizeAsMaxSize"/> is false, there is no maximum size.
         /// </summary>
-        [DataField("maxItemSize")]
-        public ProtoId<ItemSizePrototype> MaxItemSize = "Small";
+        [DataField]
+        public ProtoId<ItemSizePrototype>? MaxItemSize;
+
+        /// <summary>
+        /// Set this to true to make <see cref="MaxItemSize"/> use
+        /// the stash's <see cref="ItemComponent"/> size as a default value (if its value is null).
+        /// Set it to false to default to no maximum size (assuming <see cref="MaxItemSize"/> is null)
+        /// No effect if <see cref="MaxItemSize"/> is not null.
+        /// </summary>
+        [DataField]
+        public bool UseItemSizeAsMaxSize = true;
 
         /// <summary>
         ///     Entity blacklist for secret stashes.
@@ -61,7 +73,7 @@ namespace Content.Shared.Storage.Components
         public string? SecretStashName;
 
         /// <summary>
-        /// How much damage is delt to something after eating a secret stash that contains an item.
+        /// How much damage is dealt to something after eating a secret stash that contains an item.
         /// </summary>
         [DataField]
         public DamageSpecifier? DamageEatenItemInside;

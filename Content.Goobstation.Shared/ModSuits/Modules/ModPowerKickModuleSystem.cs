@@ -38,7 +38,7 @@ public sealed partial class ModPowerKickModuleSystem : EntitySystem
             return;
 
         _audio.PlayPredicted(ent.Comp.ChargeSound, user, user);
-        _popup.PopupPredicted(Loc.GetString(ent.Comp.ChargePopup), user, user);
+        _popup.PopupEntity(Loc.GetString(ent.Comp.ChargePopup), user);
         _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, ent.Comp.ChargeTime, new ModPowerKickDoAfterEvent(GetNetCoordinates(args.Target), GetNetEntity(args.Entity), CompOrNull<TargetActionComponent>(args.Action)?.Range), ent)
         {
             BreakOnMove = false,
@@ -63,7 +63,7 @@ public sealed partial class ModPowerKickModuleSystem : EntitySystem
         kicking.Module = ent;
         Dirty(user, kicking);
 
-        var target = GetEntity(args.Target) is { } targetEnt && !TerminatingOrDeleted(targetEnt)
+        var target = GetEntity(args.KickTarget) is { } targetEnt && !TerminatingOrDeleted(targetEnt)
             ? Transform(targetEnt).Coordinates
             : GetCoordinates(args.Coordinates);
 
@@ -92,7 +92,7 @@ public sealed partial class ModPowerKickModuleSystem : EntitySystem
         if (!_gravity.IsWeightless(user))
             return false;
 
-        _popup.PopupClient(Loc.GetString("modsuit-power-kick-weightless"), user, user);
+        _popup.PopupEntity(Loc.GetString("modsuit-power-kick-weightless"), user, user);
         return true;
     }
 
@@ -128,8 +128,8 @@ public sealed partial class ModPowerKickDoAfterEvent : DoAfterEvent
     [DataField(required: true)]
     public NetCoordinates Coordinates { get; private set; }
 
-    [DataField]
-    public NetEntity? Target { get; private set; }
+    [DataField("target")]
+    public NetEntity? KickTarget { get; private set; }
 
     [DataField]
     public float? Range { get; private set; }
@@ -139,7 +139,7 @@ public sealed partial class ModPowerKickDoAfterEvent : DoAfterEvent
     public ModPowerKickDoAfterEvent(NetCoordinates coordinates, NetEntity? target, float? range)
     {
         Coordinates = coordinates;
-        Target = target;
+        KickTarget = target;
         Range = range;
     }
 

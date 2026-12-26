@@ -26,6 +26,8 @@
     - Wizard
     - NuclearOperative
     - SyndicateAgent
+  - type: NanoChatCard # GraveShift - not crew, so not listed at the start
+    listNumber: false
 
 # Helldiver
 - type: entity
@@ -61,6 +63,8 @@
     - CentralCommand
     - NanotrasenRepresentative
     - BlueshieldOfficer
+  - type: NanoChatCard # GraveShift - not crew, so not listed at the start
+    listNumber: false
 
 # Blueshield
 - type: entity
@@ -146,6 +150,8 @@
     - CentralCommand
     - NanotrasenRepresentative
     - BlueshieldOfficer
+  - type: NanoChatCard # GraveShift - not crew, so not listed at the start
+    listNumber: false
 
 - type: entity
   parent: ExecutiveIDCard
@@ -184,6 +190,8 @@
     - state: ert_security
   - type: PresetIdCard
     job: NavyCaptain
+  - type: NanoChatCard # GraveShift - not crew, so not listed at the start
+    listNumber: false
 
 # Navy Officer
 
@@ -261,6 +269,8 @@
     heldPrefix: blue
   - type: PresetIdCard
     job: GovernmentMan
+  - type: NanoChatCard # GraveShift - not crew, so not listed at the start
+    listNumber: false
 
 # Syndicate!
 

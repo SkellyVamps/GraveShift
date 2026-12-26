@@ -16,26 +16,33 @@ jobs:
     name: YAML Linter
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4.2.2
       - name: Setup submodule
         run: |
           git submodule update --init --recursive
+
       - name: Pull engine updates
         uses: space-wizards/submodule-dependency@v0.1.5
+
       - name: Update Engine Submodules
         run: |
           cd RobustToolbox/
           git submodule update --init --recursive
+
       - name: Setup .NET Core
         uses: actions/setup-dotnet@v6.0.0
         with:
           dotnet-version: 10.0.403
       - name: Install dependencies
         run: dotnet restore
+
       - name: Build
         id: build
         run: dotnet build --configuration Release --no-restore /p:WarningsAsErrors= /m
+
       - name: Run Linter
         run: dotnet run --project Content.YAMLLinter/Content.YAMLLinter.csproj --configuration Release --no-build
       - name: Run Map Renderer

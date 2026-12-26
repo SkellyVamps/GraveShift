@@ -20,7 +20,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 1.0
         conditions:
           - !type:MetabolizerTypeCondition
@@ -42,8 +43,14 @@
             Brute: -3
             Burn: -1.25
   plantMetabolism:
-    - !type:PlantAdjustWater
-      amount: 0.5
+  - !type:PlantAdjustWater
+    amount: 0.5
+  - !type:DnaImprint
+    reagent: Blood
+    minScale: 5
+    leader: true
+    friendly: true
+    guidebookText: entity-effect-guidebook-dna-imprint
   footstepSound:
     collection: FootstepBlood
     params:
@@ -59,6 +66,13 @@
   color: "#808A51"
   recognizable: true
   physicalDesc: reagent-physical-desc-slimy
+  plantMetabolism:
+  - !type:DnaImprint
+    reagent: InsectBlood
+    minScale: 5
+    leader: true
+    friendly: true
+    guidebookText: entity-effect-guidebook-dna-imprint
 
 - type: reagent
   id: Slime
@@ -77,7 +91,8 @@
     Food:
       # Delicious!
       effects:
-      - !type:SatiateHunger
+      - !type:Satiate
+        satiationType: Hunger
         factor: 1
         conditions:
         - !type:MetabolizerTypeCondition
@@ -92,6 +107,13 @@
     collection: FootstepSlime # makes sense
     params:
       volume: 6
+  plantMetabolism:
+  - !type:DnaImprint
+    reagent: Slime
+    minScale: 5
+    leader: true
+    friendly: true
+    guidebookText: entity-effect-guidebook-dna-imprint
 
 - type: reagent
   id: Sap
@@ -109,14 +131,23 @@
     Food:
       # Sweet!
       effects:
-      - !type:SatiateHunger
+      - !type:Satiate
+        satiationType: Hunger
         factor: 1
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 1
   footstepSound:
     collection: FootstepSlime
     params:
       volume: 6
+  plantMetabolism:
+  - !type:DnaImprint
+    reagent: Sap
+    minScale: 5
+    leader: true
+    friendly: true
+    guidebookText: entity-effect-guidebook-dna-imprint
 
 - type: reagent
   parent: Blood
@@ -128,6 +159,13 @@
   color: "#162581"
   recognizable: true
   physicalDesc: reagent-physical-desc-metallic
+  plantMetabolism:
+  - !type:DnaImprint
+    reagent: CopperBlood
+    minScale: 5
+    leader: true
+    friendly: true
+    guidebookText: entity-effect-guidebook-dna-imprint
 
 - type: reagent
   parent: Blood
@@ -139,6 +177,31 @@
   color: "#7a8bf2"
   recognizable: true
   physicalDesc: reagent-physical-desc-pungent
+  plantMetabolism:
+  - !type:DnaImprint
+    reagent: AmmoniaBlood
+    minScale: 5
+    leader: true
+    friendly: true
+    guidebookText: entity-effect-guidebook-dna-imprint
+
+- type: reagent
+  parent: Blood
+  id: SulfurBlood
+  name: reagent-name-sulfur-blood
+  group: Biological
+  desc: reagent-desc-sulfur-blood
+  flavor: bitter
+  color: "#ccac1f"
+  recognizable: true
+  physicalDesc: reagent-physical-desc-strong-smelling
+  plantMetabolism:
+  - !type:DnaImprint
+    reagent: SulfurBlood
+    minScale: 5
+    leader: true
+    friendly: true
+    guidebookText: entity-effect-guidebook-dna-imprint
 
 - type: reagent
   id: ZombieBlood
@@ -152,7 +215,8 @@
     Drink:
       # Disgusting!
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: -0.5
     Poison:
       effects:
@@ -172,6 +236,31 @@
         probability: 0.25
 
 - type: reagent
+  id: Romerodone
+  name: reagent-name-romerodone
+  group: Biological
+  desc: reagent-desc-romerodone
+  physicalDesc: reagent-physical-desc-necrotic
+  flavor: metallic
+  color: "#e62600"
+  metabolisms:
+    Drink:
+      # Disgusting!
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: -0.5
+    Poison:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 2
+      - !type:Vomit
+        probability: 0.5
+
+
+- type: reagent
   id: Ichor
   name: reagent-name-ichor
   group: Biological
@@ -183,7 +272,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 1.5
       # Goob start
       - !type:SuppressPain
@@ -246,7 +336,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 0.5
       - !type:AdjustReagent
         reagent: Nutriment
@@ -268,7 +359,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateHunger
+      - !type:Satiate
+        satiationType: Hunger
         factor: 1.5
     Poison:
       effects:
@@ -276,3 +368,55 @@
         damage:
           types:
             Cellular: 2
+
+- type: reagent
+  id: LivingTissue
+  name: reagent-name-living-tissue
+  group: Biological
+  desc: reagent-desc-living-tissue
+  flavor: metallic
+  color: "#800000"
+  physicalDesc: reagent-physical-desc-ferrous
+  footstepSound:
+    collection: FootstepBlood
+    params:
+      volume: 6
+
+- type: reagent
+  id: Miniozine
+  name: reagent-name-miniozine
+  desc: reagent-desc-miniozine
+  group: Medicine
+  physicalDesc: reagent-physical-desc-enigmatic
+  contrabandSeverity: Syndicate
+  flavor: magical
+  color: "#d44e99"
+  metabolisms:
+    Medicine: # GraveShift: Goob metabolism group
+      metabolismRate: 5
+      effects:
+      - !type:DnaImprint
+        reagent: Miniozine
+        minScale: 1
+        leader: true
+        friendly: true
+        guidebookText: entity-effect-guidebook-dna-imprint
+
+- type: reagent
+  id: Ragorium
+  name: reagent-name-ragorium
+  desc: reagent-desc-ragorium
+  group: Toxins
+  physicalDesc: reagent-physical-desc-enigmatic
+  contrabandSeverity: Major
+  flavor: metallic
+  color: "#b32e35"
+  metabolisms:
+    Medicine: # GraveShift: Goob metabolism group
+      metabolismRate: 5
+      effects:
+      - !type:DnaImprint
+        reagent: Ragorium
+        minScale: 1
+        target: true
+        guidebookText: entity-effect-guidebook-dna-hunt

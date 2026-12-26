@@ -30,15 +30,10 @@
         - id: Narcotic
         - id: Alcohol
           rateModifier: 2
-    - type: SolutionContainerManager
+    - type: SolutionManager # GraveShift - converted from the old format
       solutions:
-        stomach:
-          maxVol: 30.0
-        food:
-          maxVol: 5
-          reagents:
-          - ReagentId: GreyMatter
-            Quantity: 5
+      - SolutionStomach30
+      - SolutionOrganGreyMatter
 
 - type: entity # Goobstation add
   id: XenobioSentientSlimesCore
@@ -46,12 +41,10 @@
   name: mutated slimes core
   description: "Mutated slime core, looks bigger."
   components:
-    - type: SolutionContainerManager
+    - type: SolutionManager # GraveShift - converted from the old format
       solutions:
-        stomach:
-          maxVol: 50.0 # 2.5u added per sec when slime latched, 20 sec metabolize time, 2.5 * 20 = 50u
-        food:
-          maxVol: 0
+      - SolutionStomach50
+      - SolutionFoodEmpty
     - type: Metabolizer
       maxPoisonsProcessable: 3
       metabolizerTypes: [ Slime, XenobioSlime ]
@@ -93,17 +86,8 @@
       groups:
       - id: Gas
         rateModifier: 100.0
-    - type: SolutionContainerManager
+    - type: SolutionManager # GraveShift - converted from the old format
       solutions:
-        organ:
-          reagents:
-          - ReagentId: Nutriment
-            Quantity: 10
-        Lung:
-          maxVol: 100.0
-          canReact: false
-        food:
-          maxVol: 5
-          reagents:
-          - ReagentId: Slime
-            Quantity: 5
+      - SolutionOrgan
+      - SolutionLung
+      - SolutionOrganFleshSlime

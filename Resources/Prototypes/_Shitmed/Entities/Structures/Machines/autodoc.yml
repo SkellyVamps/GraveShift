@@ -2,7 +2,7 @@
 # Autodocs
 
 - type: entity
-  parent: [ ConstructibleMachine, BaseMachinePowered, BaseAutomatedMachine ] # Goob: Automation
+  parent: [ ConstructibleMachine, BaseMachinePowered, BaseAutomatedMachine, BaseConstructibleMachineDestructible ] # Goob: Automation # GraveShift - official split machine damage into a separate base
   id: Autodoc
   name: Autodoc Mk.XIV
   description: A programmable robotic surgeon capable of automatically operating on patients.
@@ -95,7 +95,7 @@
     guides: [ Autodoc ]
 
 - type: entity
-  parent: Autodoc
+  parent: [ Autodoc, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   id: AutodocSyndie
   # TODO: make it valid
   suffix: Syndie

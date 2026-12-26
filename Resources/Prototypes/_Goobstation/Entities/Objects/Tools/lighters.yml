@@ -21,13 +21,12 @@
       map: ["flame"]
       visible: false
       shader: unshaded
-  - type: SolutionContainerManager
-    solutions:
-      Welder:
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 20
-        maxVol: 20
+  - type: Solution # GraveShift - was an old-format 'Welder' solution; official's parent reads 'welder'
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 20
+      maxVol: 20
   - type: PointLight
     enabled: false
     netsync: false

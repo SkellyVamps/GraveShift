@@ -41,9 +41,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <BoxContainer Orientation="Vertical" Margin="12 9 12 22" SeparationOverride="8">
                     <hull:HazardStripe MinHeight="6" Margin="13 0 13 7" />
 
+                    <!-- GraveShift: the server name has its own line, next to the buttons it was cut off -->
+                    <Label Name="ServerName" Access="Public" StyleClasses="HullHeading" ClipText="True" />
                     <BoxContainer Name="HeaderContainer" Access="Public" Orientation="Horizontal" SeparationOverride="4">
-                        <Label Name="ServerName" Access="Public" StyleClasses="HullHeading" VAlign="Center"
-                               HorizontalExpand="True" ClipText="True" />
+                        <Control HorizontalExpand="True" />
+                        <!-- GraveShift: opens the Service Record (standing and the command exam) through the "merits" console command -->
+                        <cc:CommandButton Name="ServiceRecordButton" Access="Public" Command="merits"
+                                          Text="{Loc 'merits-lobby-button'}" ToolTip="{Loc 'merits-lobby-button-tooltip'}"
+                                          StyleClasses="HullPlate" />
                         <Button Name="LinksButton" Text="{Loc 'ui-lobby-links-button'}" StyleClasses="HullPlate" />
                         <Button Name="ChangelogButton" Text="{Loc 'changelog-button'}" StyleClasses="HullPlate" />
                         <Button Name="AHelpButton" Access="Public" Text="{Loc 'ui-lobby-ahelp-button'}" StyleClasses="HullPlate" />
@@ -77,6 +82,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                             <Label Name="ModeValue" Access="Public" Text="-" StyleClasses="HullFactValue" HorizontalExpand="True" ClipText="True" />
                                         </BoxContainer>
                                     </PanelContainer>
+                                    <!-- GraveShift: light or medium roleplay, hidden until the server has said which -->
+                                    <PanelContainer Name="RoleplayPanel" Access="Public" StyleClasses="HullFact" HorizontalExpand="True" MouseFilter="Stop" Visible="False">
+                                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                                            <Label Text="{Loc 'roleplay-level-lobby-fact'}" StyleClasses="HullFactKey" />
+                                            <Label Name="RoleplayValue" Access="Public" StyleClasses="HullFactValue" HorizontalExpand="True" ClipText="True" />
+                                        </BoxContainer>
+                                    </PanelContainer>
                                     <PanelContainer StyleClasses="HullFact" HorizontalExpand="True">
                                         <BoxContainer Orientation="Horizontal" SeparationOverride="6">
                                             <Label Text="{Loc 'ui-lobby-fact-round'}" StyleClasses="HullFactKey" />
@@ -91,15 +103,20 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                     </PanelContainer>
                                 </BoxContainer>
                                 <BoxContainer Orientation="Vertical" SeparationOverride="6">
-                                    <hull:HazardStripe HorizontalAlignment="Center">
-                                        <Button Name="ReadyButton" Access="Public" ToggleMode="True"
-                                                Text="{Loc 'ui-lobby-ready-up-button'}"
-                                                StyleClasses="HullReadyArt" SetSize="128 64" Margin="4" />
-                                    </hull:HazardStripe>
-                                    <cc:UICommandButton Command="observe" Name="ObserveButton" Access="Public"
-                                                        Text="{Loc 'ui-lobby-observe-button'}"
-                                                        StyleClasses="HullPlate" HorizontalAlignment="Center" MinWidth="100"
-                                                        WindowType="{x:Type lobbyUi:ObserveWarningWindow}" />
+                                    <!-- Official: the join round panel is re-parented into the character setup screen while it is open -->
+                                    <Control Name="JoinRoundStripeBack">
+                                        <BoxContainer Name="JoinRoundPanel" Orientation="Vertical" SeparationOverride="6">
+                                            <hull:HazardStripe HorizontalAlignment="Center">
+                                                <Button Name="ReadyButton" Access="Public" ToggleMode="True"
+                                                        Text="{Loc 'ui-lobby-ready-up-button'}"
+                                                        StyleClasses="HullReadyArt" SetSize="128 64" Margin="4" />
+                                            </hull:HazardStripe>
+                                            <cc:UICommandButton Command="observe" Name="ObserveButton" Access="Public"
+                                                                Text="{Loc 'ui-lobby-observe-button'}"
+                                                                StyleClasses="HullPlate" HorizontalAlignment="Center" MinWidth="100"
+                                                                WindowType="{x:Type lobbyUi:ObserveWarningWindow}" />
+                                        </BoxContainer>
+                                    </Control>
                                     <hull:MetalPanelHatch Name="Hatch" HorizontalAlignment="Center" Margin="0 2 0 0" />
                                 </BoxContainer>
                             </BoxContainer>

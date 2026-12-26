@@ -5,16 +5,8 @@
   name: job-name-bso
   description: job-description-bso
   playTimeTracker: JobBlueshieldOfficer
+  # GraveShift - no playtime requirement, jobs need standing points or are open (_GraveShift/Merits/rules.yml)
   requirements:
-    - !type:DepartmentTimeRequirement
-      department: Command
-      time: 90000 # 25 hours
-    - !type:DepartmentTimeRequirement
-      department: Medical
-      time: 54000 # 15 hours
-    - !type:DepartmentTimeRequirement
-      department: Security
-      time: 90000 # 25 hours
     - !type:AgeRequirement
       requiredAge: 21
     - !type:SpeciesRequirement # Goob - None Felinid
@@ -26,7 +18,6 @@
   - Command
   - Succession
   goobcoins: 45
-  weight: 20
   startingGear: BlueshieldOfficerGear
   icon: "JobIconBlueshield"
   joinNotifyCrew: true

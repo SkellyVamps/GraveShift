@@ -29,18 +29,14 @@
         visualType: SmallCaution
       - !type:ModifyParalysis
         time: 1
-      - !type:GenericStatusEffect
-        key: Muted
-        component: Muted
-        type: Add
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectMuted
+        type: Update
         time: 1
-        refresh: true
-      - !type:GenericStatusEffect
-        key: TemporaryBlindness
-        component: TemporaryBlindness
-        type: Add
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
+        type: Update
         time: 1
-        refresh: true
       - !type:Jitter
         time: 2
       3:
@@ -49,18 +45,14 @@
         visualType: SmallCaution
       - !type:ModifyParalysis
         time: 2
-      - !type:GenericStatusEffect
-        key: Muted
-        component: Muted
-        type: Add
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectMuted
+        type: Update
         time: 2
-        refresh: true
-      - !type:GenericStatusEffect
-        key: TemporaryBlindness
-        component: TemporaryBlindness
-        type: Add
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
+        type: Update
         time: 2
-        refresh: true
       - !type:Jitter
         time: 4
       4:
@@ -69,18 +61,14 @@
         visualType: SmallCaution
       - !type:ModifyParalysis
         time: 4
-      - !type:GenericStatusEffect
-        key: Muted
-        component: Muted
-        type: Add
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectMuted
+        type: Update
         time: 4
-        refresh: true
-      - !type:GenericStatusEffect
-        key: TemporaryBlindness
-        component: TemporaryBlindness
-        type: Add
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
+        type: Update
         time: 4
-        refresh: true
       - !type:Jitter
         time: 8
       6:
@@ -89,18 +77,14 @@
         visualType: Medium
       - !type:ModifyParalysis
         time: 8
-      - !type:GenericStatusEffect
-        key: Muted
-        component: Muted
-        type: Add
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectMuted
+        type: Update
         time: 8
-        refresh: true
-      - !type:GenericStatusEffect
-        key: TemporaryBlindness
-        component: TemporaryBlindness
-        type: Add
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBlindness
+        type: Update
         time: 8
-        refresh: true
       - !type:HealthChange
         damage:
           types:

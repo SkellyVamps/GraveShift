@@ -290,20 +290,22 @@
     sprite: Clothing/Belt/militarywebbing.rsi
   - type: ExplosionResistance
     damageCoefficient: 0.05
-  - type: StorageFill
-    contents:
-    - id: CombatInjector
-      amount: 1
-    - id: TirimolChemistryVial
-      amount: 1
-    - id: OmnizineChemistryVial
-      amount: 1
-    - id: SyriniverChemistryVial
-      amount: 1
-    - id: ProcenylLazideChemistryVial
-      amount: 1
-    - id: EbifinlLazideChemistryVial
-      amount: 1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CombatInjector
+          amount: 1
+        - id: TirimolChemistryVial
+          amount: 1
+        - id: OmnizineChemistryVial
+          amount: 1
+        - id: SyriniverChemistryVial
+          amount: 1
+        - id: ProcenylLazideChemistryVial
+          amount: 1
+        - id: EbifinlLazideChemistryVial
+          amount: 1
 
 - type: entity
   parent: ClothingBeltUtilityFilled
@@ -344,24 +346,26 @@
   name: contractor's chest rig
   description: "A chest rig with deep pockets, often used by contractors and bounty hunters."
   components:
-  - type: StorageFill
-    contents:
-    - id: SyndicateJawsOfLife
-      amount: 1
-    - id: PowerDrill
-      amount: 1
-    - id: WelderExperimental
-      amount: 1
-    - id: Multitool
-      amount: 1
-    - id: MedkitCombatFilled
-      amount: 1
-    - id: ContractorBaton
-      amount: 1
-    - id: Zipties
-      amount: 4
-    - id: SyndicateBusinessCard
-      amount: 1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: SyndicateJawsOfLife
+          amount: 1
+        - id: MedkitCombatFilled
+          amount: 1
+        - id: PowerDrill
+          amount: 1
+        - id: WelderExperimental
+          amount: 1
+        - id: Multitool
+          amount: 1
+        - id: ContractorBaton
+          amount: 1
+        - id: Zipties
+          amount: 4
+        - id: SyndicateBusinessCard
+          amount: 1
 
 - type: entity
   parent: [ClothingBeltBase]
@@ -469,7 +473,7 @@
       - RCD
       - RCDAmmo
       - Welder
-      - TrayScanner
+      - TRayScanner
       - GasAnalyzer
   - type: ItemMapper
     sprite: &BeltOverlay Clothing/Belt/belt_overlay.rsi

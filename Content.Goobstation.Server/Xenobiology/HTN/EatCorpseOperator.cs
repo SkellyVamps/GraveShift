@@ -10,19 +10,17 @@ namespace Content.Goobstation.Server.Xenobiology.HTN;
 public sealed partial class EatCorpseOperator : HTNOperator
 {
     [Dependency] private IEntityManager _entManager = default!;
-    private EatCorpseSystem _eatCorpse = default!;
-    private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private EatCorpseSystem _eatCorpse = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
 
     private EntityQuery<CorpseEaterComponent> _corpseQuery;
 
     [DataField]
     public string CorpseKey = string.Empty;
 
-    public override void Initialize(IEntitySystemManager sysManager)
+    public override void Initialize(IDependencyCollection deps) // GraveShift - HTN operators use IDependencyCollection
     {
-        base.Initialize(sysManager);
-        _eatCorpse = sysManager.GetEntitySystem<EatCorpseSystem>();
-        _doAfter = sysManager.GetEntitySystem<SharedDoAfterSystem>();
+        base.Initialize(deps);
 
         _corpseQuery = _entManager.GetEntityQuery<CorpseEaterComponent>();
     }

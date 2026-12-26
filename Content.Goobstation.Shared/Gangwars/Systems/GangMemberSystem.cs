@@ -24,7 +24,7 @@ public sealed partial class GangMemberSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private DamageableSystem _damageable = default!;
-    [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
@@ -42,6 +42,7 @@ public sealed partial class GangMemberSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<GangMemberComponent, ComponentStartup>(OnMemberStartup);
+        SubscribeLocalEvent<GangMemberComponent, MapInitEvent>(OnMemberMapInit);
         SubscribeLocalEvent<GangMemberComponent, ComponentShutdown>(OnMemberShutdown);
         SubscribeLocalEvent<GangMemberComponent, DidEquipEvent>(OnMemberEquip);
         SubscribeLocalEvent<GangMemberComponent, DidUnequipEvent>(OnMemberUnequip);
@@ -53,6 +54,11 @@ public sealed partial class GangMemberSystem : EntitySystem
     private void OnMemberStartup(Entity<GangMemberComponent> ent, ref ComponentStartup args)
     {
         _alerts.ShowAlert(ent.Owner, ent.Comp.TerritoryAlert, severity: GangBonusDark);
+        Dirty(ent);
+    }
+
+    private void OnMemberMapInit(Entity<GangMemberComponent> ent, ref MapInitEvent args)
+    {
         _actions.AddAction(ent.Owner, ref ent.Comp.ToggleOverlayActionEnt, ent.Comp.ToggleOverlayAction);
         Dirty(ent);
     }

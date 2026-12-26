@@ -35,6 +35,7 @@
   - ChemistryEmptyVialSmall
   - ChemicalPayload # Goobstation?
   - Dropper
+  - CandyBowl
 
 - type: latheRecipePack
   parent: BasicChemistryStatic
@@ -66,6 +67,7 @@
   - OffsetCane
   - OffsetCaneWood
   - JetInjector
+  # GraveShift - VehicleWheelchairFolded is already in Goob's MedicalVehiclesStatic pack
 
 - type: latheRecipePack
   id: RollerBedsStatic

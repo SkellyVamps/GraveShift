@@ -7,12 +7,11 @@
   description: Just a whole glass of meth.
   suffix: DEBUG
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 20
-        reagents:
-          - ReagentId: Desoxyephedrine
-            Quantity: 20
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 20
+      reagents:
+        - ReagentId: Desoxyephedrine
+          Quantity: 20
   - type: Sprite
     sprite: Objects/Consumable/Drinks/beer.rsi

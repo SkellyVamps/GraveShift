@@ -7,7 +7,7 @@
   - type: StationEvent
     weight: 2
   - type: LoadMapRule
-    preloadedGrid: FrontierProspector
+    gridPath: /Maps/_Goobstation/Shuttles/ShuttleEvent/prospector.yml # GraveShift - was preloadedGrid (retired by official)
 
 - type: entity
   id: UnknownShuttleAlienTourist
@@ -20,4 +20,4 @@
   - type: GameRule
     chaosScore: -80
   - type: LoadMapRule
-    preloadedGrid: AlienTourist
+    gridPath: /Maps/_Goobstation/Shuttles/ShuttleEvent/alien_tourist.yml # GraveShift - was preloadedGrid (retired by official)

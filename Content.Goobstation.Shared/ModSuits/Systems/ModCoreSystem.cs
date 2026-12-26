@@ -64,10 +64,10 @@ public sealed partial class ModCoreSystem : EntitySystem
         if (!_powerCell.TryGetBatteryFromEntityOrSlot(ent.Owner, out var battery))
             return;
 
-        var missing = battery.Value.Comp.MaxCharge - _battery.GetCharge(battery.Value.AsNullable());
+        var missing = battery.Value.Comp.MaxCharge - _battery.GetCharge(battery.Value.Owner).Charge;
         if (missing <= 0f)
         {
-            _popup.PopupClient(Loc.GetString("modsuit-core-full"), args.Target, args.User);
+            _popup.PopupEntity(Loc.GetString("modsuit-core-full"), args.Target, args.User);
             return;
         }
 
@@ -80,11 +80,11 @@ public sealed partial class ModCoreSystem : EntitySystem
         }
         else
         {
-            PredictedQueueDel(args.Used);
+            QueueDel(args.Used);
         }
 
         _battery.ChangeCharge(battery.Value.AsNullable(), used * ent.Comp.ChargePerFuel);
         _audio.PlayPredicted(ent.Comp.RefuelSound, args.Target, args.User);
-        _popup.PopupClient(Loc.GetString("modsuit-core-refueled"), args.Target, args.User);
+        _popup.PopupEntity(Loc.GetString("modsuit-core-refueled"), args.Target, args.User);
     }
 }

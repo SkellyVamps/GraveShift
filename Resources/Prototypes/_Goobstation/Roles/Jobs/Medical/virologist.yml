@@ -3,10 +3,7 @@
   name: job-name-virologist
   description: job-description-virologist
   playTimeTracker: JobVirologist
-  requirements:
-    - !type:DepartmentTimeRequirement
-      department: Medical
-      time: 14400 #4 hrs
+  # GraveShift - no playtime requirement, jobs need standing points or are open (_GraveShift/Merits/rules.yml)
   startingGear: VirologistGear
   icon: "JobIconVirologist"
   supervisors: job-supervisors-cmo
@@ -35,6 +32,7 @@
     ears: ClothingHeadsetMedical
     eyes: ClothingEyesHudViro
     belt: ClothingBeltMedicalFilled #No request and still medical so uh delete if want them with no belt I guess
+    gloves: ClothingHandsGlovesLatex # GraveShift - gloves loadout removed upstream (#42423)
   #storage:
     #back:
 

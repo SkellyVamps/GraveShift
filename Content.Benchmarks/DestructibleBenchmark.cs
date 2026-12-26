@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
 using Content.IntegrationTests;
@@ -18,7 +19,6 @@ using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.UnitTesting.Pool;
-using System.IO;
 
 namespace Content.Benchmarks;
 
@@ -116,7 +116,7 @@ public class DestructibleBenchmark
                 foreach (var protoId in _prototypes)
                 {
                     var coords = new EntityCoordinates(_currentMapData.Grid, x + 0.5f, y + 0.5f);
-                    _entMan.SpawnEntity(protoId, coords);
+                    _entMan.SpawnAttachedTo(protoId, coords);
                     y++;
                 }
             }

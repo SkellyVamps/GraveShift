@@ -98,7 +98,7 @@ public abstract partial class SharedContrabandDetectorSystem : EntitySystem
                     itemsToCheck.AddRange(RecursiveFindInStorage(item.Value));
             }
         }
-        
+
         // Check items in hands
         var handEnumerator = _handsSystem.EnumerateHeld(uid);
         foreach (var handItem in handEnumerator)
@@ -185,14 +185,14 @@ public abstract partial class SharedContrabandDetectorSystem : EntitySystem
     }
 
     /// <summary>
-    /// Checks permission for user to have contraband. 
+    /// Checks permission for user to have contraband.
     /// </summary>
     /// <param name="contraband"></param>
     /// <param name="user"></param>
     /// <returns></returns>
     public bool CheckContrabandPermission(EntityUid contraband, EntityUid user, ContrabandComponent? component = null)
     {
-        // No contraband = have permission 
+        // No contraband = have permission
         if (!Resolve(contraband, ref component))
             return true;
 
@@ -202,10 +202,10 @@ public abstract partial class SharedContrabandDetectorSystem : EntitySystem
         List<ProtoId<DepartmentPrototype>> departments = new();
         if (_idCardSystem.TryFindIdCard(user, out var id))
         {
-            departments = id.Comp.JobDepartments;
-            if (id.Comp.LocalizedJobTitle is not null)
+            departments = id.Value.Comp.JobDepartments;
+            if (id.Value.Comp.LocalizedJobTitle is not null)
             {
-                job = id.Comp.LocalizedJobTitle;
+                job = id.Value.Comp.LocalizedJobTitle;
             }
         }
 

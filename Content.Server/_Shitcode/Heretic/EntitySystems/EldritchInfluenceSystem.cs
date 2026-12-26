@@ -19,6 +19,7 @@ using Content.Shared.Interaction;
 using Robust.Server.Player;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Server.Heretic.EntitySystems;
 
@@ -121,7 +122,7 @@ public sealed class EldritchInfluenceSystem : EntitySystem
 
         _heretic.UpdateKnowledge(args.User, knowledge);
 
-        Spawn("EldritchInfluenceIntermediate", Transform(args.Target.Value).Coordinates);
+        SpawnAttachedTo("EldritchInfluenceIntermediate", Transform(args.Target.Value).Coordinates);
         QueueDel(args.Target);
     }
 }

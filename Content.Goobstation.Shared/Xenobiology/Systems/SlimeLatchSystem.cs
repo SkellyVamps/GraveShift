@@ -36,7 +36,7 @@ namespace Content.Goobstation.Server.Xenobiology;
 public sealed partial class SlimeLatchSystem : EntitySystem
 {
     [Dependency] private IGameTiming _gameTiming = default!;
-    [Dependency] private HungerSystem _hunger = default!;
+    [Dependency] private SatiationSystem _satiation = default!; // Goob - Hunger was merged into Satiation upstream (#34166)
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private DamageableSystem _damageable = default!;
@@ -50,7 +50,7 @@ public sealed partial class SlimeLatchSystem : EntitySystem
     [Dependency] private SharedPhysicsSystem _physic = default!;
 
     private EntityQuery<BloodstreamComponent> _bloodstreamQuery;
-    private EntityQuery<HungerComponent> _hungerQuery;
+    private EntityQuery<SatiationComponent> _hungerQuery;
     private EntityQuery<SlimeComponent> _slimeQuery;
     private EntityQuery<XenoVacuumTankComponent> _tankQuery;
     private EntityQuery<MobStateComponent> _mobQuery;
@@ -78,7 +78,7 @@ public sealed partial class SlimeLatchSystem : EntitySystem
         SubscribeLocalEvent<SlimeDamageOvertimeComponent, TryingToSleepEvent>(OnSleepOverride);
 
         _bloodstreamQuery = GetEntityQuery<BloodstreamComponent>();
-        _hungerQuery = GetEntityQuery<HungerComponent>();
+        _hungerQuery = GetEntityQuery<SatiationComponent>();
         _slimeQuery = GetEntityQuery<SlimeComponent>();
         _tankQuery = GetEntityQuery<XenoVacuumTankComponent>();
         _mobQuery = GetEntityQuery<MobStateComponent>();
@@ -116,7 +116,7 @@ public sealed partial class SlimeLatchSystem : EntitySystem
             return;
 
         if (_hungerQuery.TryComp(source, out var hunger))
-            _hunger.ModifyHunger(source, addedHunger, hunger);
+            _satiation.ModifyValue((source, hunger), SatiationSystem.Hunger, addedHunger);
 
         var stomachList = _body.GetBodyOrganEntityComps<StomachComponent>(source);
 
@@ -149,10 +149,10 @@ public sealed partial class SlimeLatchSystem : EntitySystem
             foreach (var stomach in stomachList)
             {
                 var bloodSolution = blood.SplitSolutionWithout(bloodTransfer / stomachCount, ent.Comp.ToxinReagent); // we don't want slime sucking it's own toxin instad of drinking blood
-                _stomach.TryTransferSolution(stomach.Owner, bloodSolution, stomach); // blood first, other chemicals later
+                _stomach.TryTransferSolution((stomach.Owner, stomach.Comp1, null), bloodSolution); // blood first, other chemicals later
 
                 var chemSolution = chem.SplitSolution(chemTransfer / stomachCount);
-                _stomach.TryTransferSolution(stomach.Owner, chemSolution, stomach);
+                _stomach.TryTransferSolution((stomach.Owner, stomach.Comp1, null), chemSolution);
             }
 
             chem.AddReagent(ent.Comp.ToxinReagent, ent.Comp.ToxinUnits);
@@ -247,7 +247,7 @@ public sealed partial class SlimeLatchSystem : EntitySystem
         if (_mobState.IsDead(target))
         {
             var targetDeadPopup = Loc.GetString("slime-latch-fail-target-dead", ("ent", target));
-            _popup.PopupPredicted(targetDeadPopup, ent, ent);
+            _popup.PopupEntity(targetDeadPopup, ent);
 
             return false;
         }
@@ -255,13 +255,13 @@ public sealed partial class SlimeLatchSystem : EntitySystem
         if (ent.Comp.Stomach.Count >= ent.Comp.MaxContainedEntities)
         {
             var maxEntitiesPopup = Loc.GetString("slime-latch-fail-max-entities", ("ent", target));
-            _popup.PopupPredicted(maxEntitiesPopup, ent, ent);
+            _popup.PopupEntity(maxEntitiesPopup, ent);
 
             return false;
         }
 
         var attemptPopup = Loc.GetString("slime-latch-attempt", ("slime", ent), ("ent", target));
-        _popup.PopupPredicted(attemptPopup, ent, ent, PopupType.MediumCaution);
+        _popup.PopupEntity(attemptPopup, ent, PopupType.MediumCaution);
 
         var doAfterArgs = new DoAfterArgs(EntityManager, ent, ent.Comp.LatchDoAfterDuration, new SlimeLatchDoAfterEvent(), ent, target)
         {
@@ -347,7 +347,7 @@ public sealed partial class SlimeLatchSystem : EntitySystem
 
 
         _audio.PlayEntity(ent.Comp.EatSound, ent, ent);
-        _popup.PopupPredicted(Loc.GetString("slime-action-latch-success", ("slime", ent), ("target", target)), ent, ent);
+        _popup.PopupEntity(Loc.GetString("slime-action-latch-success", ("slime", ent), ("target", target)), ent);
 
         Dirty(ent);
         Dirty(target, comp);

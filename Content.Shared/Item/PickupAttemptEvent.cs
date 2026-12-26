@@ -21,8 +21,14 @@ public sealed class GettingPickedUpAttemptEvent : BasePickupAttemptEvent
 }
 
 [Virtual]
-public class BasePickupAttemptEvent : CancellableEntityEventArgs
+public class BasePickupAttemptEvent : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     /// <summary>
     /// The mob that is picking up the item.
     /// </summary>

@@ -21,6 +21,9 @@ internal sealed class CyberneticsSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly SharedBodySystem _body = default!;
+
+    private static readonly ProtoId<DamageTypePrototype> ShockDamage = "Shock";
+
     public override void Initialize()
     {
         SubscribeLocalEvent<CyberneticsComponent, EmpPulseEvent>(OnEmpPulse);
@@ -47,7 +50,7 @@ internal sealed class CyberneticsSystem : EntitySystem
                 if (TryComp(cyberEnt, out DamageableComponent? damageable)
                     && part.Body is not null)
                 {
-                    var shock = new DamageSpecifier(_prototypes.Index<DamageTypePrototype>("Shock"), 30);
+                    var shock = new DamageSpecifier(_prototypes.Index(ShockDamage), 30);
                     var targetPart = _body.GetTargetBodyPart(part);
                     _damageable.ChangeDamage((part.Body.Value, damageable), shock, ignoreResistances: true, targetPart: targetPart);
                     Dirty(cyberEnt, damageable);

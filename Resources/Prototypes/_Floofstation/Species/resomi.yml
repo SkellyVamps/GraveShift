@@ -26,6 +26,14 @@
   defaultWidth: 1
   maxWidth: 1
   # end Goobstation: port EE height/width sliders
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - MaleAvaliEmote
+  - FemaleAvaliEmote
+  - MaleAvaliEmote
+  voices:
+  - MaleAvaliEmote
+  - FemaleAvaliEmote
 
 - type: speciesBaseSprites
   id: MobResomiSprites

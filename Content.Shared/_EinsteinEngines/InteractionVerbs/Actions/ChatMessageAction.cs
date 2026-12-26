@@ -49,7 +49,7 @@ public sealed partial class ChatMessageAction : InteractionAction
         var locString = $"interaction-{proto.ID}-{MessageLocPrefix}-{index}";
 
         var used = args.Used ?? EntityUid.Invalid;
-        if (!Loc.TryGetString(locString, out var message, ("user", args.User), ("target", args.Target), ("used", used)))
+        if (!deps.Loc.TryGetString(locString, out var message, ("user", args.User), ("target", args.Target), ("used", used)))
         {
             Logger.GetSawmill("action.chat_message").Error($"No chat message found for interaction {proto.ID}! Loc string: {locString}.");
             return false;

@@ -8,6 +8,7 @@ using Content.Shared.Body.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Forensics;
+using Content.Shared.Forensics.Systems;
 using Content.Shared.Item.ItemToggle.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
@@ -24,6 +25,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private IComponentFactory _componentFactory = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private ForensicsSystem _forensics = default!;
     [Dependency] private INetManager _netManager = default!;
     [Dependency] private ISerializationManager _serializationManager = default!;
 
@@ -63,8 +65,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             }))
             return;
 
-        var ev = new TransferDnaEvent { Donor = args.User.Value, Recipient = ent };
-        RaiseLocalEvent(args.User.Value, ref ev);
+        _forensics.TransferDna(ent, args.User.Value); // TransferDnaEvent was removed upstream (#40693)
 
         if (_netManager.IsClient) // Fuck sound networking
             return;
@@ -100,7 +101,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
                 return;
             }
 
-            var newPart = Spawn(ent.Comp.NewPartProto, Transform(args.Target.Value).Coordinates);
+            var newPart = SpawnAttachedTo(ent.Comp.NewPartProto, Transform(args.Target.Value).Coordinates);
 
             if (isBodyPart)
             {
@@ -272,8 +273,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             }))
             return;
 
-        var ev = new TransferDnaEvent { Donor = args.User.Value, Recipient = ent };
-        RaiseLocalEvent(args.User.Value, ref ev);
+        _forensics.TransferDna(ent, args.User.Value); // TransferDnaEvent was removed upstream (#40693)
 
         if (_netManager.IsClient) // Fuck sound networking
             return;
@@ -311,7 +311,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
                     return;
                 }
 
-                var newPart = Spawn(entry.NewPartProto, Transform(args.Target.Value).Coordinates);
+                var newPart = SpawnAttachedTo(entry.NewPartProto, Transform(args.Target.Value).Coordinates);
 
                 if (isBodyPart)
                 {
@@ -403,10 +403,9 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             if (HasComp(ent, newComp.GetType()))
                 continue;
 
-            newComp.Owner = ent;
             object? temp = newComp;
             _serializationManager.CopyTo(data.Component, ref temp);
-            EntityManager.AddComponent(ent, (Component) temp!, true);
+            AddComp(ent, (Component) temp!, true);
 
             result.Add(name, data);
         }

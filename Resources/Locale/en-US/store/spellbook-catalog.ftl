@@ -60,6 +60,9 @@ spellbook-slip-desc = Learn the ancient ways of the Janitor and curse your targe
 spellbook-item-recall-name = Item Recall
 spellbook-item-recall-description = Mark a held item and summon it back at any time with just a snap of your fingers!
 
+spellbook-guardian-deck-name = Tarot Deck
+spellbook-guardian-deck-description = A bizarre deck of card that grants you a spectral guardian when used. Disables refunds when bought!
+
 # Goobstation?
 spellbook-tile-toggle-name = Tile Movement
 spellbook-tile-toggle-description = The assistants will not like this.
@@ -102,3 +105,15 @@ spellbook-upgrade-fireball-description = Upgrades Fireball to a maximum of level
 
 spellbook-upgrade-jaunt-name = Ethereal Jaunt Upgrade
 spellbook-upgrade-jaunt-description = Upgrades Jaunt to a maximum of level 3!
+
+spellbook-animate-name = Animate
+
+spellbook-animate-description = Bring an inanimate object to life!
+
+spellbook-cluwne-name = Cluwne's Curse
+
+spellbook-cluwne-desc = For when you really hate someone and Smite isn't enough. Requires Wizard Robe & Hat.
+
+spellbook-staff-animation-name = Staff of Animation
+
+spellbook-staff-animation-description = Bring inanimate objects to life!

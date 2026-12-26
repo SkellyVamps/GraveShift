@@ -8,7 +8,7 @@
       sprite: _Goobstation/Gangs/gang_objective_giver.rsi
       state: icon
     difficulty: 1.5
-    issuer: objective-issuer-gang
+    issuer: GangBoss
 
 - type: entity
   parent: BaseGangObjective
@@ -36,7 +36,7 @@
   - type: Objective
     icon:
       sprite: Objects/Misc/coins.rsi
-      state: coin_gold
+      state: coinGold_1
   - type: NumberObjective
     min: 15000
     max: 30000

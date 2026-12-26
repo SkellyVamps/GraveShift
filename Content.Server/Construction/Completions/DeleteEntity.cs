@@ -5,8 +5,14 @@ using JetBrains.Annotations;
 
 namespace Content.Server.Construction.Completions
 {
-    public sealed class ConstructionBeforeDeleteEvent : CancellableEntityEventArgs
+    public sealed class ConstructionBeforeDeleteEvent : EntityEventArgs, ICancellableEvent
     {
+        /// <inheritdoc/>
+        public bool Cancelled { get; set; }
+
+        /// <inheritdoc/>
+        public void Cancel() => Cancelled = true;
+
         public EntityUid? User;
 
         public ConstructionBeforeDeleteEvent(EntityUid? user)

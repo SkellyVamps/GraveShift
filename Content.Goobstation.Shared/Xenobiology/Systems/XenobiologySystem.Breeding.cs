@@ -10,6 +10,7 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Nutrition.Components;
+using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -27,7 +28,7 @@ public partial class XenobiologySystem
 
     private List<EntityUid> _slimes = new();
     private EntityQuery<BloodstreamComponent> _bloodQuery;
-    private List<Entity<SlimeComponent, MobGrowthComponent, HungerComponent>> _splitting = new();
+    private List<Entity<SlimeComponent, MobGrowthComponent, SatiationComponent>> _splitting = new();
 
     private void SubscribeBreeding()
     {
@@ -66,7 +67,7 @@ public partial class XenobiologySystem
     {
         _splitting.Clear();
         _slimes.Clear();
-        var query = EntityQueryEnumerator<SlimeComponent, MobGrowthComponent, HungerComponent>();
+        var query = EntityQueryEnumerator<SlimeComponent, MobGrowthComponent, SatiationComponent>();
         while (query.MoveNext(out var uid, out var slime, out var growthComp, out var hungerComp))
         {
             if (_timing.CurTime < slime.NextUpdateTime
@@ -80,10 +81,12 @@ public partial class XenobiologySystem
 
         foreach (var ent in _splitting)
         {
-            if (_hunger.GetHunger(ent) > ent.Comp1.MitosisHunger - ent.Comp1.JitterDifference)
+            // Goob - Hunger was merged into Satiation upstream (#34166)
+            var hunger = _satiation.GetValueOrNull((ent.Owner, ent.Comp3), SatiationSystem.Hunger) ?? 0f;
+            if (hunger > ent.Comp1.MitosisHunger - ent.Comp1.JitterDifference)
                 _jitter.DoJitter(ent, TimeSpan.FromSeconds(1), true);
 
-            if (_hunger.GetHunger(ent) < ent.Comp1.MitosisHunger)
+            if (hunger < ent.Comp1.MitosisHunger)
                 continue;
 
             DoMitosis(ent);
@@ -155,13 +158,13 @@ public partial class XenobiologySystem
             var childStomachList = _body.GetBodyOrganEntityComps<StomachComponent>(s);
             foreach (var stomach in childStomachList)
             {
-                _stomach.TryTransferSolution(stomach.Owner, parentStomachSolutionTransfer, stomach);
+                _stomach.TryTransferSolution((stomach.Owner, stomach.Comp1, null), parentStomachSolutionTransfer);
             }
         }
 
         _containerSystem.EmptyContainer(ent.Comp.Stomach);
         _latch.Unlatch(ent);
-        PredictedQueueDel(ent);
+        QueueDel(ent);
     }
 
     // <summary>

@@ -14,7 +14,7 @@ public sealed partial class CosmicCultRuleSystem
     private void OnRoundEndRequestAttempt(ref RoundEndRequestAttemptEvent args)
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var rule, out _))
+        while (query.MoveNext(out var rule, out _, out _))
         {
             if (!IsBlockingEvac(rule))
                 continue;

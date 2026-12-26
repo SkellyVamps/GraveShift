@@ -99,6 +99,10 @@ ui-options-restart-sounds = Round Restart Sounds
 ui-options-event-music = Event Music
 ui-options-admin-sounds = Play Admin Sounds
 ui-options-bwoink-sound = Play AHelp Notification Sound
+ui-options-mute-unfocused = Mute audio when unfocused
+ui-options-audio-device = Output device:
+ui-options-audio-device-default = System default
+ui-options-audio-hrtf = Enable HRTF Audio Processing (Requires Restart)
 ui-options-volume-label = Volume
 # Goobstation - Highlight Volume
 ui-options-highlight-volume = Chat Highlight Ping Volume:
@@ -111,7 +115,7 @@ ui-options-misc-label = Misc
 ui-options-interface-label = Interface
 
 
-ui-options-auto-fill-highlights = Auto-fill the highlights with the character's information
+ui-options-auto-fill-highlights = Automatically set the highlights list based on your character's name and job
 ui-options-highlights-color = Highlights color:
 ui-options-highlights-color-example = This is highlighted text.
 ui-options-show-held-item = Show held item next to cursor
@@ -122,6 +126,9 @@ ui-options-show-looc-on-head = Show LOOC chat above characters head
 ui-options-fancy-speech = Show names in speech bubbles
 ui-options-fancy-name-background = Add background to speech bubble names
 ui-options-vsync = VSync
+ui-options-max-fps = Maximum FPS:
+ui-options-max-fps-display-rate = Display Rate
+ui-options-max-fps-tooltip = Maximum framerate the client should run at. Set to 0 for no limit. This has no effect if VSync is enabled.
 ui-options-fullscreen = Fullscreen
 ui-options-lighting-label = Lighting Quality:
 ui-options-lighting-very-low = Very Low
@@ -144,6 +151,7 @@ ui-options-hud-theme-clockwork = Clockwork
 ui-options-hud-theme-retro = Retro
 ui-options-hud-theme-minimalist = Minimalist
 ui-options-hud-theme-ashen = Ashen
+ui-options-hud-theme-trasen = Trasen-Knox
 ui-options-hud-layout-default = Default
 ui-options-hud-layout-separated = Separated
 ui-options-vp-stretch = Stretch viewport to fit game window
@@ -167,6 +175,7 @@ ui-options-ambient-occlusion = Show Ambient Occlusion
 ui-options-fps-counter = Show FPS counter
 ui-options-vp-width = Viewport width:
 ui-options-hud-layout = HUD layout:
+ui-options-sharpness = Sharpness:
 
 ## Controls menu
 
@@ -383,12 +392,35 @@ cmd-options-help = Usage: options [tab]
 
 ## Accessibility menu
 
-ui-options-accessability-header-visuals = Visuals
-ui-options-accessability-header-content = Content
+ui-options-accessibility-header-reduced-motion = Reduced Motion
+ui-options-accessibility-header-visuals = Visuals
+ui-options-accessibility-header-content = Content
 
 ui-options-enable-color-name = Add colors to character names
 ui-options-colorblind-friendly = Colorblind friendly mode
-ui-options-reduced-motion = Reduce motion of visual effects
+
+ui-options-reduced-motion = Reduce general visual effects
+ui-options-reduced-motion-tooltip = Toggle on to show alternative sprites with reduced motion for some items.
+
+# accessibility option tooltips taken from CVar summary blocks.
+
+ui-options-disable-ai-static = AI camera static
+ui-options-disable-ai-static-tooltip = Replaces the AI static camera effect with a plain gradient.
+ui-options-disable-blurry-vision = Blurry vision
+ui-options-disable-blurry-vision-tooltip = Replaces the movement in the blurry shader with a static effect.
+ui-options-disable-drunk-overlay = Drunk overlay
+ui-options-disable-drunk-overlay-tooltip = Replaces the movement in the drunk shader with a static offset.
+ui-options-disable-flash-effect = Flash
+ui-options-disable-flash-effect-tooltip = Replaces the 'flash' effect with a reduced movement equivalent.
+ui-options-disable-heat-distortion = Heat distortion
+ui-options-disable-heat-distortion-tooltip = Decreases motion on the heat distortion shader.
+ui-options-disable-nv-noise = Night vision overlay
+ui-options-disable-nv-noise-tooltip = Disables the noise effect on the night vision overlay.
+ui-options-disable-rainbow-overlay = Rainbow overlay
+ui-options-disable-rainbow-overlay-tooltip = Replaces the movement in the rainbow overlay shader with a static offset.
+ui-options-disable-singulo-warp = Singularity
+ui-options-disable-singulo-warp-tooltip = Disables the screen warping effect on the singularity.
+
 ui-options-screen-shake-intensity = Screen shake intensity
 
 ui-options-chat-window-opacity = Chat window opacity
@@ -397,6 +429,9 @@ ui-options-speech-bubble-speaker-opacity = Speech bubble speaker opacity
 ui-options-speech-bubble-background-opacity = Speech bubble background opacity
 # Goobstation - Highlight chat sounds!
 ui-options-highlight-sound = Play sound on highlight
+ui-options-chat-preview = Show chat preview bubbles when typing
+ui-options-preview-bubble-background-opacity = Preview bubble background opacity
+ui-options-vacuum-overlay-intensity = Vacuum overlay intensity
 
 ui-options-censor-nudity = Censor character nudity
 
@@ -453,3 +488,86 @@ ui-options-admin-enable-overlay-starting-job = Show starting job
 ui-options-admin-overlay-merge-distance = Stack merge distance
 ui-options-admin-overlay-ghost-fade-distance = Ghost overlay fade range from mouse
 ui-options-admin-overlay-ghost-hide-distance = Ghost overlay hide range from mouse
+
+ui-options-admin-strip-overlay-title = Strip Overlay
+ui-options-admin-strip-overlay-setting = Show strip overlay by default
+
+ui-options-header-text-cursor = Text cursor
+
+ui-options-header-text-cursor-select = Text selecting
+
+ui-options-header-text-edit = Text editing
+
+ui-options-header-text-chat = Chat
+
+ui-options-header-text-other = Text input other
+
+ui-options-function-text-cursor-left = Move cursor left
+
+ui-options-function-text-cursor-right = Move cursor right
+
+ui-options-function-text-cursor-up = Move cursor up
+
+ui-options-function-text-cursor-down = Move cursor down
+
+ui-options-function-text-cursor-word-left = Move cursor left by word
+
+ui-options-function-text-cursor-word-right = Move cursor right by word
+
+ui-options-function-text-cursor-begin = Move cursor to beginning
+
+ui-options-function-text-cursor-end = Move cursor to end
+
+ui-options-function-text-cursor-select = Select text
+
+ui-options-function-text-cursor-select-left = Expand selection left
+
+ui-options-function-text-cursor-select-right = Expand selection right
+
+ui-options-function-text-cursor-select-up = Expand selection up
+
+ui-options-function-text-cursor-select-down = Expand selection down
+
+ui-options-function-text-cursor-select-word-left = Expand selection left by word
+
+ui-options-function-text-cursor-select-word-right = Expand selection right by word
+
+ui-options-function-text-cursor-select-begin = Expand selection to beginning
+
+ui-options-function-text-cursor-select-end = Expand selection to end
+
+ui-options-function-text-backspace = Backspace
+
+ui-options-function-text-delete = Delete
+
+ui-options-function-text-word-backspace = Backspace word
+
+ui-options-function-text-word-delete = Delete word
+
+ui-options-function-text-newline = Newline
+
+ui-options-function-text-submit = Submit
+
+ui-options-function-multiline-text-submit = Submit multiline
+
+ui-options-function-text-select-all = Select all
+
+ui-options-function-text-copy = Copy
+
+ui-options-function-text-cut = Cut
+
+ui-options-function-text-paste = Paste
+
+ui-options-function-text-history-prev = Previous from history
+
+ui-options-function-text-history-next = Next from history
+
+ui-options-function-text-release-focus = Release focus
+
+ui-options-function-text-scroll-to-bottom = Scroll to bottom
+
+ui-options-function-text-tab-complete = Tab completion
+
+ui-options-function-text-complete-next = Complete next
+
+ui-options-function-text-complete-prev = Complete previous

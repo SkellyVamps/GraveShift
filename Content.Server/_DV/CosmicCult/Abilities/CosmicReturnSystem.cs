@@ -26,7 +26,7 @@ public sealed class CosmicReturnSystem : EntitySystem
     private void OnAstralProjectionGlyph(Entity<CosmicGlyphAstralProjectionComponent> uid, ref TryActivateGlyphEvent args)
     {
         _damageable.TryChangeDamage(args.User, uid.Comp.ProjectionDamage, true);
-        var projectionEnt = Spawn(uid.Comp.SpawnProjection, Transform(uid).Coordinates);
+        var projectionEnt = SpawnAttachedTo(uid.Comp.SpawnProjection, Transform(uid).Coordinates);
         if (_mind.TryGetMind(args.User, out var mindId, out var _))
             _mind.TransferTo(mindId, projectionEnt);
         EnsureComp<CosmicBlankComponent>(args.User);

@@ -6,6 +6,10 @@
   components:
   - type: Action
     useDelay: 0.5
-    icon: { sprite: Objects/Tools/seclite.rsi, state: seclite }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Objects/Tools/seclite.rsi
+      state: seclite
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleActionEvent

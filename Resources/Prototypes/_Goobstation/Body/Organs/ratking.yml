@@ -6,14 +6,9 @@
   suffix: "ratking"
   description: "How hungry?"
   components:
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 800
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach800
+    - SolutionOrganFlesh
   - type: Sprite
     state: stomach

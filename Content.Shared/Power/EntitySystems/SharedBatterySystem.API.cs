@@ -11,6 +11,25 @@ namespace Content.Shared.Power.EntitySystems;
 public abstract partial class SharedBatterySystem
 {
     /// <summary>
+    /// Changes the charge of this entity by raising the <see cref="ChangeChargeEvent"/>
+    /// in hopes of finding a battery which has charge.
+    /// Returns the amount of charge removed.
+    /// </summary>
+    /// <param name="gun">The entity we want to take charge from.</param>
+    /// <param name="amount">The amount of charge we're taking.</param>
+    [PublicAPI]
+    public float ChangeCharge(EntityUid gun, float amount)
+    {
+        if (amount == 0)
+            return 0f;
+
+        // Take charge from either the BatteryComponent or PowerCellSlotComponent.
+        var ev = new ChangeChargeEvent(amount);
+        RaiseLocalEvent(gun, ref ev);
+        return ev.Amount - ev.ResidualValue;
+    }
+
+    /// <summary>
     /// Changes the battery's charge by the given amount
     /// and resets the self-recharge cooldown if it exists.
     /// A positive value will add charge, a negative value will remove charge.
@@ -22,7 +41,7 @@ public abstract partial class SharedBatterySystem
         if (!Resolve(ent, ref ent.Comp))
             return 0;
 
-        var oldValue = GetCharge(ent);
+        var oldValue = GetBatteryCharge(ent);
         var newValue = Math.Clamp(oldValue + amount, 0, ent.Comp.MaxCharge);
         var delta = newValue - oldValue;
 
@@ -67,7 +86,7 @@ public abstract partial class SharedBatterySystem
     [PublicAPI]
     public bool TryUseCharge(Entity<BatteryComponent?> ent, float amount)
     {
-        if (!Resolve(ent, ref ent.Comp, false) || amount > GetCharge(ent))
+        if (!float.IsFinite(amount) || amount < 0f || !Resolve(ent, ref ent.Comp, false) || amount > GetBatteryCharge(ent))
             return false;
 
         UseCharge(ent, amount);
@@ -83,7 +102,7 @@ public abstract partial class SharedBatterySystem
         if (!Resolve(ent, ref ent.Comp))
             return;
 
-        var oldValue = GetCharge(ent);
+        var oldValue = GetBatteryCharge(ent);
         var newValue = Math.Clamp(value, 0, ent.Comp.MaxCharge);
         var delta = newValue - oldValue;
 
@@ -115,9 +134,9 @@ public abstract partial class SharedBatterySystem
         if (value == ent.Comp.MaxCharge)
             return;
 
-        var oldCharge = GetCharge(ent);
+        var oldCharge = GetBatteryCharge(ent);
         ent.Comp.MaxCharge = Math.Max(value, 0);
-        ent.Comp.LastCharge = GetCharge(ent); // This clamps it using the new max.
+        ent.Comp.LastCharge = GetBatteryCharge(ent); // This clamps it using the new max.
         var curTime = _timing.CurTime;
         ent.Comp.LastUpdate = curTime;
         Dirty(ent);
@@ -142,7 +161,7 @@ public abstract partial class SharedBatterySystem
 
         var newState = BatteryState.Neither;
 
-        var charge = GetCharge(ent);
+        var charge = GetBatteryCharge(ent);
 
         if (charge >= ent.Comp.MaxCharge)
             newState = BatteryState.Full;
@@ -160,10 +179,38 @@ public abstract partial class SharedBatterySystem
     }
 
     /// <summary>
+    /// Gets the total battery charge from an entity that is available, including the min and max.
+    /// </summary>
+    /// <param name="ent">Entity we want the total charge from.</param>
+    /// <returns>a tuple of the current charge, and maximum charge</returns>
+    [PublicAPI]
+    public (float Charge, float MaxCharge) GetCharge(EntityUid ent)
+    {
+        var ev = new GetChargeEvent();
+        RaiseLocalEvent(ent, ref ev);
+        return (ev.CurrentCharge, ev.MaxCharge);
+    }
+
+    /// <summary>
     /// Gets the battery's current charge.
     /// </summary>
     [PublicAPI]
+    [Obsolete($"Use Tuple version that raises {nameof(GetChargeEvent)} instead.")]
     public float GetCharge(Entity<BatteryComponent?> ent)
+    {
+        return GetBatteryCharge(ent);
+    }
+
+    /// <summary>
+    /// Gets the current charge of this battery alone, without raising <see cref="GetChargeEvent"/>.
+    /// The event handler for that event uses this as well.
+    /// </summary>
+    /// <remarks>
+    /// GraveShift - public, for systems that deal with one particular battery and must not count a cell slot as well.
+    /// <see cref="BatteryComponent.LastCharge"/> is only the charge at the last update, not the current one.
+    /// </remarks>
+    [PublicAPI]
+    public float GetBatteryCharge(Entity<BatteryComponent?> ent)
     {
         if (!Resolve(ent, ref ent.Comp, false))
             return 0f;
@@ -187,7 +234,7 @@ public abstract partial class SharedBatterySystem
         if (ent.Comp.MaxCharge <= 0f)
             return 0f;
 
-        return GetCharge(ent) / ent.Comp.MaxCharge;
+        return GetBatteryCharge(ent) / ent.Comp.MaxCharge;
     }
 
     /// <summary>
@@ -202,7 +249,7 @@ public abstract partial class SharedBatterySystem
         if (!Resolve(ent, ref ent.Comp))
             return 0;
 
-        return (int)(GetCharge(ent) / cost);
+        return (int)(GetBatteryCharge(ent) / cost);
     }
 
     /// <summary>
@@ -231,7 +278,7 @@ public abstract partial class SharedBatterySystem
         if (!Resolve(ent, ref ent.Comp, false))
             return 0f;
 
-        ent.Comp.LastCharge = GetCharge(ent); // Prevent the new rate from modifying the current charge.
+        ent.Comp.LastCharge = GetBatteryCharge(ent); // Prevent the new rate from modifying the current charge.
         var curTime = _timing.CurTime;
         ent.Comp.LastUpdate = curTime;
 
@@ -281,6 +328,26 @@ public abstract partial class SharedBatterySystem
     }
 
     /// <summary>
+    /// GraveShift - Changes the rate of a self-recharging battery and applies it at once.
+    /// Setting the field alone has no effect until something else refreshes the charge rate.
+    /// Does nothing if the rate is unchanged, so it is safe to call from a <see cref="ChargeChangedEvent"/> handler.
+    /// </summary>
+    [PublicAPI]
+    public void SetAutoRechargeRate(Entity<BatterySelfRechargerComponent?> ent, float rate)
+    {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return;
+
+        // ReSharper disable once CompareOfFloatsByEqualityOperator
+        if (ent.Comp.AutoRechargeRate == rate)
+            return;
+
+        ent.Comp.AutoRechargeRate = rate;
+        Dirty(ent);
+        RefreshChargeRate(ent.Owner);
+    }
+
+    /// <summary>
     /// Returns whether the battery is full.
     /// </summary>
     [PublicAPI]
@@ -289,6 +356,6 @@ public abstract partial class SharedBatterySystem
         if (!Resolve(ent, ref ent.Comp))
             return false;
 
-        return GetCharge(ent) >= ent.Comp.MaxCharge;
+        return GetBatteryCharge(ent) >= ent.Comp.MaxCharge;
     }
 }

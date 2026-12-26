@@ -55,9 +55,10 @@ public sealed partial class PTLSystem
             return;
 
         var ptl = ent.Comp;
-        rad.Intensity = power > ptl.RadiationThreshold
+        var intensity = power > ptl.RadiationThreshold
             ? (float) (power / ptl.RadiationThreshold) * ptl.RadiationPerThreshold
             : 0f;
-        rad.Enabled = rad.Intensity > 0;
+        _radiation.SetIntensity((ent, rad), intensity);
+        _radiation.SetSourceEnabled((ent, rad), intensity > 0);
     }
 }

@@ -1,17 +1,19 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Shared.Cuffs.Components;
 using Content.Server.Objectives.Components;
 using Content.Server.Shuttles.Systems;
-using Content.Shared.Cuffs.Components;
+using Content.Shared.Cuffs;
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
 
 namespace Content.Server.Objectives.Systems;
 
-public sealed class EscapeShuttleConditionSystem : EntitySystem
+public sealed partial class EscapeShuttleConditionSystem : EntitySystem
 {
-    [Dependency] private readonly EmergencyShuttleSystem _emergencyShuttle = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] private EmergencyShuttleSystem _emergencyShuttle = default!;
+    [Dependency] private SharedCuffableSystem _cuffable = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
 
     public override void Initialize()
     {
@@ -33,7 +35,7 @@ public sealed class EscapeShuttleConditionSystem : EntitySystem
 
         // You're not escaping if you're restrained!
         // Granting 50% as to allow for partial completion of the objective.
-        if (TryComp<CuffableComponent>(mind.OwnedEntity, out var cuffed) && cuffed.CuffedHandCount > 0)
+        if (TryComp<CuffableComponent>(mind.OwnedEntity.Value, out var cuffable) && _cuffable.IsCuffed((mind.OwnedEntity.Value, cuffable))) // GraveShift - Goob cuffable API
             return _emergencyShuttle.IsTargetEscaping(mind.OwnedEntity.Value) ? 0.5f : 0f;
 
         // Any emergency shuttle counts for this objective, but not pods.

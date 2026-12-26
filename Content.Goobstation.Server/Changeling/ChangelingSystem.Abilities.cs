@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Eye.Blinding.Systems;
 using System.Linq;
 using Content.Goobstation.Common.Atmos;
 using Content.Goobstation.Common.Body.Components;
@@ -37,7 +38,6 @@ using Content.Shared.Popups;
 using Content.Shared.Rejuvenate;
 using Content.Shared.Stealth.Components;
 using Content.Shared.Store.Components;
-using Content.Shared.StatusEffect;
 using Content.Shared.Traits.Assorted;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -54,9 +54,13 @@ namespace Content.Goobstation.Server.Changeling;
 public sealed partial class ChangelingSystem
 {
     #region Dependencies
-    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect
     [Dependency] private WeldableSystem _weldable = default!; //for biodegrade unweld
     #endregion
+
+    private static readonly ProtoId<ReagentPrototype> FerrochromicAcid = "FerrochromicAcid";
+    private static readonly ProtoId<ReagentPrototype> PolytrinicAcid = "PolytrinicAcid";
+    private static readonly EntProtoId ActionLayEgg = "ActionLayEgg";
 
     public void SubscribeAbilities()
     {
@@ -169,7 +173,7 @@ public sealed partial class ChangelingSystem
 
         var dmg = new DamageSpecifier(_proto.Index(AbsorbedDamageGroup), 200);
         _damage.TryChangeDamage(target, dmg, true, false, targetPart: TargetBodyPart.All); // Shitmed Change
-        _blood.ChangeBloodReagent(target, "FerrochromicAcid");
+        _blood.ChangeBloodReagents(target, new([new(FerrochromicAcid, 1)]));
         _blood.SpillAllSolutions(target);
 
         EnsureComp<AbsorbedComponent>(target);
@@ -276,7 +280,7 @@ public sealed partial class ChangelingSystem
         if (!TryComp<EdibleComponent>(target, out var food))
             return;
 
-        if (!TryComp<SolutionContainerManagerComponent>(target, out var solMan))
+        if (!TryComp<SolutionManagerComponent>(target, out var solMan))
             return;
 
         var totalFood = FixedPoint2.New(0);
@@ -319,7 +323,7 @@ public sealed partial class ChangelingSystem
         if (args.Cancelled)
             return;
 
-        if (!TryComp<SolutionContainerManagerComponent>(target, out var solMan))
+        if (!TryComp<SolutionManagerComponent>(target, out var solMan))
             return;
 
         var totalFood = FixedPoint2.New(0);
@@ -477,7 +481,7 @@ public sealed partial class ChangelingSystem
         if (args.Handled)
             return;
 
-        var star = Spawn(BoneShardPrototype, Transform(uid).Coordinates);
+        var star = SpawnAttachedTo(BoneShardPrototype, Transform(uid).Coordinates);
         _hands.TryPickupAnyHand(uid, star);
 
         PlayMeatySound(uid, comp);
@@ -597,7 +601,7 @@ public sealed partial class ChangelingSystem
             return;
 
         var target = args.Target;
-        var fakeArmblade = EntityManager.SpawnEntity(FakeArmbladePrototype, Transform(target).Coordinates);
+        var fakeArmblade = SpawnAttachedTo(FakeArmbladePrototype, Transform(target).Coordinates);
 
         var handsValid = _hands.TryForcePickupAnyHand(target, fakeArmblade);
 
@@ -664,7 +668,7 @@ public sealed partial class ChangelingSystem
         EnsureComp<AbsorbedComponent>(target);
         var dmg = new DamageSpecifier(_proto.Index(AbsorbedDamageGroup), 200);
         _damage.TryChangeDamage(target, dmg, false, false, targetPart: TargetBodyPart.All); // Shitmed Change
-        _blood.ChangeBloodReagent(target, "FerrochromicAcid");
+        _blood.ChangeBloodReagents(target, new([new(FerrochromicAcid, 1)]));
         _blood.SpillAllSolutions(target);
 
         PlayMeatySound(uid, comp);
@@ -708,7 +712,7 @@ public sealed partial class ChangelingSystem
         {
             var cuff = cuffs.Container.ContainedEntities[^1];
 
-            _cuffs.Uncuff(uid, uid, cuff, cuffs);
+            _cuffs.Uncuff((uid, cuffs), uid, cuff);
             QueueDel(cuff);
         }
 
@@ -723,7 +727,7 @@ public sealed partial class ChangelingSystem
         // Goobstation start unwelds containers containing changelling.
         var parent = Transform(uid).ParentUid;
 
-        if (parent != null && TryComp<WeldableComponent>(parent, out var weldable))
+        if (TryComp<WeldableComponent>(parent, out var weldable))
         {
             if (weldable.IsWelded)
             {
@@ -733,7 +737,7 @@ public sealed partial class ChangelingSystem
         // Goobstation end
 
         var soln = new Solution();
-        soln.AddReagent("PolytrinicAcid", 10f);
+        soln.AddReagent(PolytrinicAcid, 10f);
 
         if (_pull.IsPulled(uid))
         {
@@ -743,14 +747,7 @@ public sealed partial class ChangelingSystem
                 _puddle.TrySplashSpillAt(puller.Value, Transform((EntityUid) puller).Coordinates, soln, out _);
                 _stun.KnockdownOrStun(puller.Value, TimeSpan.FromSeconds(1.5), true);
 
-                if (!TryComp(puller.Value, out StatusEffectsComponent? status))
-                    return;
-
-                _statusEffects.TryAddStatusEffect<TemporaryBlindnessComponent>(puller.Value,
-                    "TemporaryBlindness",
-                    TimeSpan.FromSeconds(2f),
-                    true,
-                    status);
+                _statusNew.TryUpdateStatusEffectDuration(puller.Value, BlindnessSystem.BlindingStatusEffect, TimeSpan.FromSeconds(2f));
                 return;
             }
         }
@@ -835,7 +832,7 @@ public sealed partial class ChangelingSystem
             slope: 4,
             maxTileIntensity: 2);
 
-        _actions.AddAction((EntityUid) newUid, "ActionLayEgg");
+        _actions.AddAction((EntityUid) newUid, ActionLayEgg);
 
         PlayMeatySound((EntityUid) newUid, comp);
 

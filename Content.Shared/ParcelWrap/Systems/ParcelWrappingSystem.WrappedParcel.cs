@@ -35,8 +35,10 @@ public sealed partial class ParcelWrappingSystem
         args.Handled = TryStartUnwrapDoAfter(args.User, entity);
     }
 
-    private void OnGetVerbsForWrappedParcel(Entity<WrappedParcelComponent> entity,
-        ref GetVerbsEvent<InteractionVerb> args)
+    private void OnGetVerbsForWrappedParcel(
+        Entity<WrappedParcelComponent> entity,
+        ref GetVerbsEvent<InteractionVerb> args
+    )
     {
         if (!args.CanAccess || !args.CanComplexInteract)
             return;
@@ -59,7 +61,7 @@ public sealed partial class ParcelWrappingSystem
         if (args.Handled || args.Cancelled)
             return;
 
-        if (args.Target is { } target && TryComp<WrappedParcelComponent>(target, out var parcel))
+        if (args.Target is { } target && _wrappedParcelQuery.TryComp(target, out var parcel))
         {
             UnwrapInternal(args.User, (target, parcel));
             args.Handled = true;
@@ -71,9 +73,8 @@ public sealed partial class ParcelWrappingSystem
         // Unwrap the package and if something was in it, show a popup describing "wow something came out!"
         if (UnwrapInternal(user: null, parcel) is { } contents)
         {
-            _popup.PopupPredicted(Loc.GetString("parcel-wrap-popup-parcel-destroyed", ("contents", contents)),
+            _popup.PopupEntity(Loc.GetString("parcel-wrap-popup-parcel-destroyed", ("contents", contents)),
                 contents,
-                null,
                 PopupType.MediumCaution);
         }
     }
@@ -131,7 +132,7 @@ public sealed partial class ParcelWrappingSystem
         // Spawn unwrap trash.
         if (parcel.Comp.UnwrapTrash is { } trashProto)
         {
-            var trash = Spawn(trashProto, parcelTransform.Coordinates);
+            var trash = SpawnAttachedTo(trashProto, parcelTransform.Coordinates);
             _transform.DropNextTo((trash, null), (parcel, parcelTransform));
         }
 

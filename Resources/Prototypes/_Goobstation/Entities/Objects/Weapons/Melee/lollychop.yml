@@ -9,7 +9,6 @@
   - type: Tag
     tags:
     - FireAxe
-  - type: Sharp
   - type: Execution
     doAfterDuration: 4.0
   - type: Sprite
@@ -44,6 +43,7 @@
     qualities:
     - Prying
     - Axing
+    - Slicing # GraveShift - was Sharp
   - type: ToolTileCompatible
   - type: Prying
   - type: UseDelay
@@ -57,10 +57,9 @@
   - type: SurgeryTool
     startSound:
       path: /Audio/_Shitmed/Medical/Surgery/saw.ogg
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      melee:
-        maxVol: 30
+    - SolutionMelee30
   - type: SolutionRegeneration
     solution: melee
     generated:

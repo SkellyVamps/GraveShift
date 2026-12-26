@@ -61,7 +61,7 @@ public sealed partial class SummonRotHulkSystem : EntitySystem
             ? comp.BuffRotHulkProto
             : comp.RotHulkProto;
 
-        Spawn(proto, xform.Coordinates);
+        SpawnAttachedTo(proto, xform.Coordinates);
         _popup.PopupEntity(Loc.GetString("wraith-rot-hulk-emerge"), ent.Owner, ent.Owner);
         _admin.Add(LogType.EntitySpawn, LogImpact.Medium, $"{args.Performer} has summoned a rot hulk");
 

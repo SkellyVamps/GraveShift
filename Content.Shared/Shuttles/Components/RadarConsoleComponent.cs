@@ -16,7 +16,7 @@ public sealed partial class RadarConsoleComponent : Component
         set => IoCManager
             .Resolve<IEntitySystemManager>()
             .GetEntitySystem<SharedRadarConsoleSystem>()
-            .SetRange(Owner, value, this);
+            .SetRangeFromViewVariables(this, value); // GraveShift
     }
 
     [DataField, AutoNetworkedField]

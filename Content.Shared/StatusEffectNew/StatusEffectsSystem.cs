@@ -1,10 +1,11 @@
-using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Rejuvenate;
 using Content.Shared.StatusEffectNew.Components;
+using Content.Shared.Toolshed.TypeParsers;
 using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Content.Shared.StatusEffectNew;
 
@@ -14,16 +15,16 @@ namespace Content.Shared.StatusEffectNew;
 /// </summary>
 public sealed partial class StatusEffectsSystem : EntitySystem
 {
-    [Dependency] private readonly IComponentFactory _factory = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
 
-    private EntityQuery<StatusEffectContainerComponent> _containerQuery;
-    private EntityQuery<StatusEffectComponent> _effectQuery;
+    [Dependency] private EntityQuery<StatusEffectContainerComponent> _containerQuery = default!;
+    [Dependency] private EntityQuery<StatusEffectComponent> _effectQuery = default!;
 
-    public static HashSet<string> StatusEffectPrototypes = [];
+    // TODO: https://github.com/space-wizards/space-station-14/issues/45060
+    [Access(typeof(StatusEffectCompletionParser), Other = AccessPermissions.None)]
+    public readonly HashSet<string> StatusEffectPrototypes = [];
 
     public override void Initialize()
     {
@@ -39,9 +40,6 @@ public sealed partial class StatusEffectsSystem : EntitySystem
         SubscribeLocalEvent<RejuvenateRemovedStatusEffectComponent, StatusEffectRelayedEvent<RejuvenateEvent>>(OnRejuvenate);
 
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
-
-        _containerQuery = GetEntityQuery<StatusEffectContainerComponent>();
-        _effectQuery = GetEntityQuery<StatusEffectComponent>();
 
         ReloadStatusEffectsCache();
     }
@@ -64,7 +62,7 @@ public sealed partial class StatusEffectsSystem : EntitySystem
             if (effect.AppliedTo is null)
                 continue;
 
-            PredictedQueueDel(ent);
+            QueueDel(ent);
         }
     }
 
@@ -81,13 +79,15 @@ public sealed partial class StatusEffectsSystem : EntitySystem
         // Goobstation
         var prototypes = new HashSet<string>();
 
-        foreach (var ent in _proto.EnumeratePrototypes<EntityPrototype>())
+        foreach (var ent in ProtoMan.EnumeratePrototypes<EntityPrototype>())
         {
-            if (ent.TryGetComponent<StatusEffectComponent>(out _, _factory))
+            if (ent.HasComp<StatusEffectComponent>(Factory))
                 prototypes.Add(ent.ID);
         }
 
-        StatusEffectPrototypes = prototypes;
+        // GraveShift - upstream #42762 made this a readonly instance field
+        StatusEffectPrototypes.Clear();
+        StatusEffectPrototypes.UnionWith(prototypes);
     }
 
     private void OnStatusContainerInit(Entity<StatusEffectContainerComponent> ent, ref ComponentInit args)
@@ -107,6 +107,9 @@ public sealed partial class StatusEffectsSystem : EntitySystem
 
     private void OnEntityInserted(Entity<StatusEffectContainerComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
+        if (_timing.ApplyingState)
+            return;
+
         if (args.Container.ID != StatusEffectContainerComponent.ContainerId)
             return;
 
@@ -146,7 +149,7 @@ public sealed partial class StatusEffectsSystem : EntitySystem
     private void OnRejuvenate(Entity<RejuvenateRemovedStatusEffectComponent> ent,
         ref StatusEffectRelayedEvent<RejuvenateEvent> args)
     {
-        PredictedQueueDel(ent.Owner);
+        QueueDel(ent.Owner);
     }
 
     /// <summary>
@@ -169,18 +172,19 @@ public sealed partial class StatusEffectsSystem : EntitySystem
         return true;
     }
 
-    public bool CanAddStatusEffect(EntityUid uid, EntProtoId effectProto)
+    /// <param name="forKnockdown">GraveShift - see <see cref="BeforeStatusEffectAddedEvent.ForKnockdown"/>.</param>
+    public bool CanAddStatusEffect(EntityUid uid, EntProtoId effectProto, bool forKnockdown = false) // GraveShift - forKnockdown
     {
-        if (!_proto.Resolve(effectProto, out var effectProtoData))
+        if (!ProtoMan.Resolve(effectProto, out var effectProtoData))
             return false;
 
-        if (!effectProtoData.TryGetComponent<StatusEffectComponent>(out var effectProtoComp, Factory))
+        if (!effectProtoData.TryComp<StatusEffectComponent>(out var effectProtoComp, Factory))
             return false;
 
         if (!_whitelist.CheckBoth(uid, effectProtoComp.Blacklist, effectProtoComp.Whitelist))
             return false;
 
-        var ev = new BeforeStatusEffectAddedEvent(effectProto);
+        var ev = new BeforeStatusEffectAddedEvent(effectProto, ForKnockdown: forKnockdown); // GraveShift
         RaiseLocalEvent(uid, ref ev);
 
         if (ev.Cancelled)
@@ -195,8 +199,8 @@ public sealed partial class StatusEffectsSystem : EntitySystem
     /// </summary>
     /// <param name="target">The target entity to which the effect should be added.</param>
     /// <param name="effectProto">ProtoId of the status effect entity. Make sure it has StatusEffectComponent on it.</param>
-    /// <param name="duration">Duration of status effect. Leave null and the effect will be permanent until it is removed using <c>TryRemoveStatusEffect</c>.</param>
-    /// <param name="delay">The delay of the effect. Leave null and the effect will be immediate.</param>
+    /// <param name="duration">Duration of status effect. Leave null (default behaviour) and the effect will be permanent until it is removed using <c>TryRemoveStatusEffect</c>.</param>
+    /// <param name="delay">The delay of the effect. Leave null (default behaviour) and the effect will be immediate.</param>
     /// <param name="statusEffect">The EntityUid of the status effect we have just created or null if we couldn't create one.</param>
     public bool TryAddStatusEffect(
         EntityUid target,
@@ -230,7 +234,7 @@ public sealed partial class StatusEffectsSystem : EntitySystem
 
         var endTime = delay == null ? _timing.CurTime + duration : _timing.CurTime + delay + duration;
         SetStatusEffectEndTime((effect.Value, effectComp), endTime);
-        var startTime = delay == null ? TimeSpan.Zero : _timing.CurTime + delay.Value;
+        var startTime = delay == null ? _timing.CurTime : _timing.CurTime + delay.Value;
         SetStatusEffectStartTime(effect.Value, startTime);
 
         TryApplyStatusEffect((statusEffect.Value, effectComp));
@@ -238,6 +242,12 @@ public sealed partial class StatusEffectsSystem : EntitySystem
         return true;
     }
 
+    /// <summary>
+    ///  Sets a new duration for a given status effect (cannot shorten the duration).
+    /// </summary>
+    /// <param name="effect">The status effect entity.</param>
+    /// <param name="duration">New duration for the effect (ends at <c>duration</c> time after current time). If null, effect lasts indefinitely.
+    /// If the new duration is shorter than the existing duration, the existing duration will remain unchanged.</param>
     private void UpdateStatusEffectTime(Entity<StatusEffectComponent?> effect, TimeSpan? duration)
     {
         if (!_effectQuery.Resolve(effect, ref effect.Comp))
@@ -252,7 +262,7 @@ public sealed partial class StatusEffectsSystem : EntitySystem
         if (duration is not null)
         {
             // Don't update time to a smaller timespan...
-            newEndTime = _timing.CurTime + duration;
+            newEndTime = _timing.CurTime + duration.Value;
             if (effect.Comp.EndEffectTime >= newEndTime)
                 return;
         }
@@ -260,6 +270,11 @@ public sealed partial class StatusEffectsSystem : EntitySystem
         SetStatusEffectEndTime(effect, newEndTime);
     }
 
+    /// <summary>
+    ///  Sets a new delay for a given status effect. Does nothing if the effect has already started. Cannot lengthen existing delay; but can make it start sooner/instantly.
+    /// </summary>
+    /// <param name="effect">The status effect entity.</param>
+    /// <param name="delay">New delay for the effect (starts at <c>delay</c> time after current time). If null, the effect starts instantly.</param>
     private void UpdateStatusEffectDelay(Entity<StatusEffectComponent?> effect, TimeSpan? delay)
     {
         if (!_effectQuery.Resolve(effect, ref effect.Comp))
@@ -269,12 +284,12 @@ public sealed partial class StatusEffectsSystem : EntitySystem
         if (_timing.CurTime >= effect.Comp.StartEffectTime)
             return;
 
-        var newStartTime = TimeSpan.Zero;
+        var newStartTime = _timing.CurTime;
 
         if (delay is not null)
         {
             // Don't update time to a smaller timespan...
-            newStartTime = _timing.CurTime + delay.Value;
+            newStartTime += delay.Value;
             if (effect.Comp.StartEffectTime < newStartTime)
                 return;
         }
@@ -282,7 +297,12 @@ public sealed partial class StatusEffectsSystem : EntitySystem
         SetStatusEffectStartTime(effect, newStartTime);
     }
 
-    private void AddStatusEffectTime(Entity<StatusEffectComponent?> effect, TimeSpan delta)
+    /// <summary>
+    /// Adds to the duration of the status effect.
+    /// </summary>
+    /// <param name="effect">The status effect entity.</param>
+    /// <param name="delta">Amount of time to add to the duration of the status effect. If null, effect will last indefinitely. No impact if effect is already indefinite.</param>
+    private void AddStatusEffectTime(Entity<StatusEffectComponent?> effect, TimeSpan? delta)
     {
         if (!_effectQuery.Resolve(effect, ref effect.Comp))
             return;
@@ -291,10 +311,17 @@ public sealed partial class StatusEffectsSystem : EntitySystem
         if (effect.Comp.EndEffectTime is null)
             return;
 
-        // Add to the current end effect time, if we're here we should have one set already, and if it's null it's probably infinite.
-        SetStatusEffectEndTime((effect, effect.Comp), effect.Comp.EndEffectTime.Value + delta);
+        // set the end time to null if delta is null. Otherwise, add delta to the current end time.
+        SetStatusEffectEndTime((effect, effect.Comp),
+            delta is null ? null : effect.Comp.EndEffectTime.Value + delta.Value
+        );
     }
 
+    /// <summary>
+    /// Sets the end time for the status effect.
+    /// </summary>
+    /// <param name="ent">The status effect entity.</param>
+    /// <param name="endTime">The new end time for the status effect. If null, the effect will last indefinitely.</param>
     private void SetStatusEffectEndTime(Entity<StatusEffectComponent?> ent, TimeSpan? endTime)
     {
         if (!_effectQuery.Resolve(ent, ref ent.Comp))
@@ -349,8 +376,10 @@ public readonly record struct StatusEffectRemovedEvent(EntityUid Target);
 /// <summary>
 /// Raised on an entity before a status effect is added to determine if adding it should be cancelled.
 /// </summary>
+/// <param name="ForKnockdown">GraveShift - nothing is being added: the caller only asks about a stun to find out whether
+/// the entity can be knocked down.</param>
 [ByRefEvent]
-public record struct BeforeStatusEffectAddedEvent(EntProtoId Effect, bool Cancelled = false);
+public record struct BeforeStatusEffectAddedEvent(EntProtoId Effect, bool Cancelled = false, bool ForKnockdown = false);
 
 /// <summary>
 /// Raised on an effect entity when its <see cref="StatusEffectComponent.EndEffectTime"/> is updated in any way.

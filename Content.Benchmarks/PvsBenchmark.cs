@@ -2,6 +2,7 @@
 
 #nullable enable
 using System;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
@@ -19,7 +20,6 @@ using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using Robust.UnitTesting.Pool;
-using System.IO;
 
 namespace Content.Benchmarks;
 
@@ -92,7 +92,7 @@ public class PvsBenchmark
             for (var i = 0; i < PlayerCount; i++)
             {
                 var pos = _spawns[i % _spawns.Length];
-                var uid =_entMan.SpawnEntity("MobHuman", pos);
+                var uid =_entMan.SpawnAttachedTo("MobHuman", pos);
                 _pair.Server.ConsoleHost.ExecuteCommand($"setoutfit {_entMan.GetNetEntity(uid)} CaptainGear");
                 mind.ControlMob(_players[i].UserId, uid);
             }
@@ -100,7 +100,8 @@ public class PvsBenchmark
 
         // Repeatedly move players around so that they "explore" the map and see lots of entities.
         // This will populate their PVS data with out-of-view entities.
-        var rng = new Random(42);
+        var rng = new RobustRandom();
+        rng.SetSeed(42);
         ShufflePlayers(rng, 100);
 
         _pair.Server.PvsTick(_players);
@@ -110,7 +111,7 @@ public class PvsBenchmark
         _locations = ents.Select(x => _entMan.GetComponent<TransformComponent>(x).Coordinates).ToArray();
     }
 
-    private void ShufflePlayers(Random rng, int count)
+    private void ShufflePlayers(IRobustRandom rng, int count)
     {
         while (count > 0)
         {
@@ -119,7 +120,7 @@ public class PvsBenchmark
         }
     }
 
-    private void ShufflePlayers(Random rng)
+    private void ShufflePlayers(IRobustRandom rng)
     {
         _pair.Server.PvsTick(_players);
 

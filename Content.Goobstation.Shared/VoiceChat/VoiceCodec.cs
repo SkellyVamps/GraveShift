@@ -8,6 +8,12 @@ public static class VoiceCodec
     public const int FrameBytes = HeaderBytes + FrameSamples / 2;
 
     public const byte FlagTransmissionStart = 1;
+
+    /// <summary>
+    /// GraveShift - said while the page believed that only the speaker hears it: the microphone may be open without a key.
+    /// </summary>
+    public const byte FlagPreview = 2;
+
     public const int StepCount = 89;
 
     private static readonly int[] IndexTable =

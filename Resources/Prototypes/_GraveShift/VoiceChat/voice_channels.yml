@@ -1,0 +1,270 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Partly ported from SkellyVamps/space-station-14 (branch claude/quirky-ritchie-a91d6f), MIT
+
+# Icons of the radio channels in the voice panel. The id is the id of the radio channel.
+- type: voiceRadioIcon
+  id: Common
+  icon: JobIconPassenger
+
+- type: voiceRadioIcon
+  id: Command
+  icon: JobIconCaptain
+
+- type: voiceRadioIcon
+  id: Security
+  icon: JobIconSecurityOfficer
+
+- type: voiceRadioIcon
+  id: Engineering
+  icon: JobIconStationEngineer
+
+- type: voiceRadioIcon
+  id: Medical
+  icon: JobIconMedicalDoctor
+
+- type: voiceRadioIcon
+  id: Science
+  icon: JobIconScientist
+
+- type: voiceRadioIcon
+  id: Supply
+  icon: JobIconCargoTechnician
+
+- type: voiceRadioIcon
+  id: Service
+  icon: JobIconServiceWorker
+
+- type: voiceRadioIcon
+  id: CentCom
+  icon: JobIconNanotrasen
+
+- type: voiceRadioIcon
+  id: Handheld
+  icon: JobIconPassenger
+
+- type: voiceRadioIcon
+  id: Binary
+  icon: JobIconBorg
+
+- type: voiceRadioIcon
+  id: Freelance
+  icon: JobIconPirate
+
+- type: voiceRadioIcon
+  id: RadioShow
+  icon: JobIconRadioHost
+
+- type: voiceRadioIcon
+  id: Future
+  icon: JobIconFuture
+
+- type: voiceRadioIcon
+  id: Syndicate
+  icon: JobIconSyndicate
+
+- type: voiceRadioIcon
+  id: Xenoborg
+  icon: JobIconBorg
+
+- type: voiceRadioIcon
+  id: Mothership
+  icon: JobIconStationAi
+
+- type: voiceRadioIcon
+  id: Gang
+  sprite:
+    sprite: /Textures/_Goobstation/Gangs/gang_markers.rsi
+    state: gang_member
+
+- type: voiceRadioIcon
+  id: CosmicRadio
+  sprite:
+    sprite: /Textures/_DV/CosmicCult/Icons/antag_icons.rsi
+    state: CosmicCult
+
+# Voice-only channels inside the radio channels. Everyone whose radio can talk on radioChannel can use them.
+# An id starts with "Voice", so that it is never the id of a radio channel. Without an icon it shows its radio channel's.
+- type: voiceChannel
+  id: VoiceCommon1
+  name: voice-channel-common-1
+  radioChannel: Common
+  order: 1
+
+- type: voiceChannel
+  id: VoiceCommon2
+  name: voice-channel-common-2
+  radioChannel: Common
+  order: 2
+
+- type: voiceChannel
+  id: VoiceCommon3
+  name: voice-channel-common-3
+  radioChannel: Common
+  order: 3
+
+- type: voiceChannel
+  id: VoiceCommon4
+  name: voice-channel-common-4
+  radioChannel: Common
+  order: 4
+
+- type: voiceChannel
+  id: VoiceCommand1
+  name: voice-channel-command-1
+  radioChannel: Command
+  order: 1
+
+- type: voiceChannel
+  id: VoiceCommand2
+  name: voice-channel-command-2
+  radioChannel: Command
+  order: 2
+
+- type: voiceChannel
+  id: VoiceSecurity1
+  name: voice-channel-security-1
+  radioChannel: Security
+  order: 1
+
+- type: voiceChannel
+  id: VoiceSecurity2
+  name: voice-channel-security-2
+  radioChannel: Security
+  order: 2
+
+- type: voiceChannel
+  id: VoiceBrig
+  name: voice-channel-brig
+  radioChannel: Security
+  icon: JobIconWarden
+  order: 3
+
+- type: voiceChannel
+  id: VoiceInvestigation
+  name: voice-channel-investigation
+  radioChannel: Security
+  icon: JobIconDetective
+  order: 4
+
+- type: voiceChannel
+  id: VoiceEngineering1
+  name: voice-channel-engineering-1
+  radioChannel: Engineering
+  order: 1
+
+- type: voiceChannel
+  id: VoiceEngineering2
+  name: voice-channel-engineering-2
+  radioChannel: Engineering
+  order: 2
+
+- type: voiceChannel
+  id: VoiceAtmospherics
+  name: voice-channel-atmospherics
+  radioChannel: Engineering
+  icon: JobIconAtmosphericTechnician
+  order: 3
+
+- type: voiceChannel
+  id: VoiceMedical1
+  name: voice-channel-medical-1
+  radioChannel: Medical
+  order: 1
+
+- type: voiceChannel
+  id: VoiceMedical2
+  name: voice-channel-medical-2
+  radioChannel: Medical
+  order: 2
+
+- type: voiceChannel
+  id: VoiceChemistry
+  name: voice-channel-chemistry
+  radioChannel: Medical
+  icon: JobIconChemist
+  order: 3
+
+- type: voiceChannel
+  id: VoiceParamedics
+  name: voice-channel-paramedics
+  radioChannel: Medical
+  icon: JobIconParamedic
+  order: 4
+
+- type: voiceChannel
+  id: VoiceScience1
+  name: voice-channel-science-1
+  radioChannel: Science
+  order: 1
+
+- type: voiceChannel
+  id: VoiceScience2
+  name: voice-channel-science-2
+  radioChannel: Science
+  order: 2
+
+- type: voiceChannel
+  id: VoiceRobotics
+  name: voice-channel-robotics
+  radioChannel: Science
+  icon: JobIconRoboticist
+  order: 3
+
+- type: voiceChannel
+  id: VoiceAnomalies
+  name: voice-channel-anomalies
+  radioChannel: Science
+  icon: JobIconResearchAssistant
+  order: 4
+
+- type: voiceChannel
+  id: VoiceArtifacts
+  name: voice-channel-artifacts
+  radioChannel: Science
+  icon: JobIconSeniorResearcher
+  order: 5
+
+- type: voiceChannel
+  id: VoiceSupply1
+  name: voice-channel-supply-1
+  radioChannel: Supply
+  order: 1
+
+- type: voiceChannel
+  id: VoiceSupply2
+  name: voice-channel-supply-2
+  radioChannel: Supply
+  order: 2
+
+- type: voiceChannel
+  id: VoiceSalvage
+  name: voice-channel-salvage
+  radioChannel: Supply
+  icon: JobIconShaftMiner
+  order: 3
+
+- type: voiceChannel
+  id: VoiceService1
+  name: voice-channel-service-1
+  radioChannel: Service
+  order: 1
+
+- type: voiceChannel
+  id: VoiceService2
+  name: voice-channel-service-2
+  radioChannel: Service
+  order: 2
+
+- type: voiceChannel
+  id: VoiceKitchenAndBar
+  name: voice-channel-kitchen-and-bar
+  radioChannel: Service
+  icon: JobIconChef
+  order: 3
+
+- type: voiceChannel
+  id: VoiceBotany
+  name: voice-channel-botany
+  radioChannel: Service
+  icon: JobIconBotanist
+  order: 4

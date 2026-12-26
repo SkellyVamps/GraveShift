@@ -45,6 +45,11 @@
       lateJoinAdditional: true
       mindRoles:
       - MindRoleChangeling
+  # GraveShift: official's Dynamic table (dynamic_rules.yml) lists "Changeling" under a HasBudgetCondition, which here
+  # resolves to Goob's rule. Official's (excluded) changeling costs 75; Goob's is a full roundstart antag, so it is
+  # priced like Traitor (100). CalmLing inherits this.
+  - type: DynamicRuleCost
+    cost: 100
   - type: Tag
     tags:
       - RoundstartAntag
@@ -134,6 +139,8 @@
   components:
   - type: GameRule
     minPlayers: 30
+  - type: NukeopsRule
+    roundEndBehavior: Nothing # GraveShift: dual-antag mode, no automatic shuttle call when the operatives are out
   - type: LoadMapRule
     mapPath: /Maps/_Goobstation/Nonstations/nukieplanet.yml
   - type: AntagSelection
@@ -204,6 +211,7 @@
   - type: GameRule
     minPlayers: 30
   - type: RevolutionaryRule
+    roundEndBehavior: Nothing # GraveShift: dual-antag mode, no automatic shuttle call when command loses; the rule keeps running
   - type: AntagSelection
     selectionTime: IntraPlayerSpawn
     definitions:
@@ -268,6 +276,8 @@
   parent: BaseGameRule
   categories: [ HideSpawnMenu ]
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 150
   - type: StationEvent
     weight: 1
     duration: 1
@@ -301,6 +311,7 @@
     nameFormat: name-format-standard
   - type: NukeopsRule
     localePrefix: "honkops-"
+    roundEndBehavior: Nothing # GraveShift: no automatic shuttle call when the operatives are out
   - type: LoadMapRule
     mapPath: /Maps/_Goobstation/Nonstations/nukieplanet-honkops.yml
   - type: AntagSelection
@@ -381,6 +392,8 @@
   parent: BaseGameRule
   id: Xenoborgs
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 100
   - type: XenoborgsRule
   - type: RuleGrids
   - type: GameRule

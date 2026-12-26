@@ -1,4 +1,7 @@
+using Content.Client.UserInterface.Systems.Info; // GraveShift
+using Content.Goobstation.Common._GraveShift.Roleplay; // GraveShift
 using Content.Shared.GameTicking;
+using Robust.Client.UserInterface; // GraveShift
 using Robust.Shared.Configuration;
 using Content.Goobstation.Common.CCVar;
 
@@ -7,6 +10,7 @@ namespace Content.Goobstation.Client.RoundEnd;
 public sealed partial class NoEorgPopupSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!; // GraveShift
 
     private NoEorgPopup? _window;
     private bool _eorgPopup;
@@ -26,6 +30,10 @@ public sealed partial class NoEorgPopupSystem : EntitySystem
     private void OnRoundEnd(RoundEndMessageEvent ev)
     {
         if (!_eorgPopup)
+            return;
+
+        // GraveShift - the rule it names only applies at medium roleplay
+        if (_ui.GetUIController<InfoUIController>().RoleplayLevel is { Level: RoleplayLevel.Light })
             return;
 
         var now = DateTime.UtcNow;

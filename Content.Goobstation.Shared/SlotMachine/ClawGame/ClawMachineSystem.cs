@@ -81,7 +81,7 @@ public sealed partial class ClawMachineSystem : EntitySystem
             var othersMsgFail = Loc.GetString("clawmachine-fail-other", ("user", args.User));
 
             ent.Comp.IsSpinning = false;
-            _popupSystem.PopupPredicted(selfMsgFail, othersMsgFail, args.User, args.User);
+            _popupSystem.PopupEntity(selfMsgFail, othersMsgFail, args.User, args.User);
 
             _appearance.SetData(ent, ClawMachineVisuals.Spinning, false);
             _appearance.SetData(ent, ClawMachineVisuals.NormalSprite, true);

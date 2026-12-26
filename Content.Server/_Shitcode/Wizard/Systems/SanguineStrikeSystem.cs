@@ -2,6 +2,7 @@
 
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
+using Content.Shared.Body.Systems;
 using Content.Server.Fluids.EntitySystems;
 using Content.Server.Popups;
 using Content.Shared._Goobstation.Wizard.Projectiles;
@@ -91,7 +92,7 @@ public sealed class SanguineStrikeSystem : SharedSanguineStrikeSystem
         var trailQuery = GetEntityQuery<TrailComponent>();
         foreach (var target in targets)
         {
-            var ent = Spawn(particle, xform.Coordinates);
+            var ent = SpawnAttachedTo(particle, xform.Coordinates);
             _transform.SetParent(ent, Transform(ent), user, xform);
 
             if (!trailQuery.TryComp(ent, out var comp))
@@ -110,14 +111,14 @@ public sealed class SanguineStrikeSystem : SharedSanguineStrikeSystem
         base.BloodSteal(user, hitEntities, bloodStealAmount, bloodSpillCoordinates);
 
         var bloodQuery = GetEntityQuery<BloodstreamComponent>();
-        var solutionQuery = GetEntityQuery<SolutionContainerManagerComponent>();
+        var solutionQuery = GetEntityQuery<SolutionManagerComponent>();
 
         // I love solutions :)
         if (!bloodQuery.TryComp(user, out var userBlood) || !solutionQuery.TryComp(user, out var userSolution) ||
             !_solution.ResolveSolution((user, userSolution), userBlood.BloodSolutionName, ref userBlood.BloodSolution))
             return;
 
-        List<Entity<BloodstreamComponent, SolutionContainerManagerComponent>> bloodEntities = new();
+        List<Entity<BloodstreamComponent, SolutionManagerComponent>> bloodEntities = new();
         foreach (var hitEnt in hitEntities)
         {
             if (bloodQuery.TryComp(hitEnt, out var hitBlood) && solutionQuery.TryComp(hitEnt, out var hitSolution))

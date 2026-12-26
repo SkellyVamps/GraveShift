@@ -8,7 +8,7 @@ namespace Content.Server.Revolutionary.Components;
 /// <summary>
 /// Given to heads at round start. Used for assigning traitors to kill heads and for revs to check if the heads died or not.
 /// </summary>
-[RegisterComponent, Access(typeof(RevolutionaryRuleSystem), typeof(MindShieldSystem))] // GoobStation - typeof MindshieldSystem
+[RegisterComponent, Access(typeof(ServerRevolutionaryRuleSystem), typeof(ServerMindShieldSystem))] // GoobStation - typeof ServerMindShieldSystem
 public sealed partial class CommandStaffComponent : Component
 {
     // Goobstation

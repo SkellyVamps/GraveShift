@@ -74,12 +74,12 @@
     state: species
   - type: Organ
     onAdd:
-    - type: Stealth
+    - type: Stealth # GraveShift - StealthOnMove merged into Stealth data (official stealth refactor)
       enabledOnDeath: false
-      maxVisibility: 1.2
-    - type: StealthOnMove
-      passiveVisibilityRate: -0.25
-      movementVisibilityRate: 0.25
+      data:
+        maxVisibility: 1.2
+        passiveVisibilityRate: -0.25
+        movementVisibilityRate: 0.25
 
 - type: entity
   id: OrganDubiousGoliath
@@ -113,7 +113,7 @@
     - type: XenoArtifact
     - type: RandomStatusActivation
       statusEffects:
-        ActivateArtifactEffect: ActivateArtifactEffect
+      - GraveShiftStatusEffectActivateArtifact
 
 - type: entity
   id: OrganDubiousScrambleDna
@@ -125,7 +125,7 @@
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        ScrambleDnaEffect: ScrambleDnaEffect
+      - GraveShiftStatusEffectScrambleDna
 
 - type: entity
   id: OrganDubiousScrambleLocation
@@ -137,7 +137,7 @@
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        ScrambleLocationEffect: ScrambleLocationEffect
+      - GraveShiftStatusEffectScrambleLocation
 
 - type: entity
   id: OrganDubiousSpiderEggs
@@ -151,7 +151,7 @@
       minActivationTime: 120
       maxActivationTime: 360
       statusEffects:
-        SpawnSpiderEggs: SpawnSpiderEggs
+      - GraveShiftStatusEffectSpawnSpiderEggs
 
 - type: entity
   id: OrganDubiousSlimeEggs
@@ -165,7 +165,7 @@
       minActivationTime: 120
       maxActivationTime: 360
       statusEffects:
-        SpawnSlimes: SpawnSlimes
+      - GraveShiftStatusEffectSpawnSlimes
 
 - type: entity
   id: OrganDubiousEMP
@@ -177,7 +177,7 @@
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        SpawnEmp: SpawnEmp
+      - GraveShiftStatusEffectSpawnEmp
 
 - type: entity
   id: OrganDubiousGravityWell
@@ -189,7 +189,7 @@
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        SpawnGravityWell: SpawnGravityWell
+      - GraveShiftStatusEffectSpawnGravityWell
 
 - type: entity
   id: OrganDubiousFlash
@@ -201,7 +201,7 @@
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        SpawnFlash: SpawnFlash
+      - GraveShiftStatusEffectSpawnFlash
 
 - type: entity
   id: OrganDubiousSmoke
@@ -213,7 +213,7 @@
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        SpawnSmoke: SpawnSmoke
+      - GraveShiftStatusEffectSpawnSmoke
 
 - type: entity
   id: OrganDubiousGas
@@ -225,7 +225,7 @@
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        ExpelGas: ExpelGas
+      - GraveShiftStatusEffectExpelGas
 
 - type: entity
   id: OrganDubiousSteptriggerImmune
@@ -246,7 +246,7 @@
         - SlipTile
         - SlipEntity
         - ContrabandDetector
-          
+
 - type: entity
   id: OrganDubiousVentcrawler
   parent: OrganDubiousBase

@@ -2,13 +2,13 @@
 
 using Content.Goobstation.Shared.Skinnable;
 using Content.Server.DoAfter;
-using Content.Server.Kitchen.Components;
 using Content.Server.Popups;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Kitchen.Components;
 using Content.Shared.Popups;
+using Content.Shared.Tools.Systems;
 using Content.Shared.Verbs;
 using Robust.Server.Audio;
 using Robust.Shared.Utility;
@@ -21,6 +21,9 @@ public sealed partial class SkinnableSystem : SharedSkinnableSystem
     [Dependency] private DamageableSystem _damageable = null!;
     [Dependency] private PopupSystem _popups = null!;
     [Dependency] private AudioSystem _audio = null!;
+    [Dependency] private SharedToolSystem _tool = null!;
+
+    private static readonly Robust.Shared.Prototypes.ProtoId<Content.Shared.Tools.ToolQualityPrototype> SlicingQuality = "Slicing";
     public override void Initialize()
     {
         base.Initialize();
@@ -34,7 +37,8 @@ public sealed partial class SkinnableSystem : SharedSkinnableSystem
         if (!args.CanAccess
         || !args.CanInteract
         || !args.CanComplexInteract
-        || !TryComp<SharpComponent>(args.Using, out _)
+        || args.Using is not { } used
+        || !_tool.HasQuality(used, SlicingQuality) // GraveShift - Sharp was replaced by the Slicing tool quality
         || ent.Comp.Skinned)
             return;
 

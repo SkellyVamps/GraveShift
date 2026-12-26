@@ -54,6 +54,7 @@
   id: HolyClaymore
   description: A weapon fit for a crusade! A sword capable of stealing life from evil-doers.
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: Item
     size: Large
   - type: Nullrod
@@ -107,7 +108,6 @@
     flavorKind: station-event-random-sentience-flavor-inanimate
     weight: 0.50
   - type: MedievalAccent
-  - type: Sharp
   - type: Execution # OFF WITH HIS HEAD!!
     doAfterDuration: 3.0
   - type: Scalpel
@@ -255,7 +255,9 @@
     whitelist:
       components:
       - BibleUser
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
   - type: Execution
     doAfterDuration: 4.0
   - type: Scalpel # Why? Because it's funny. That's why.
@@ -337,7 +339,9 @@
     slots:
     - HEAD
     sprite: _ShitChap/Objects/Weapons/Nullrod/atheist.rsi
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
   - type: Scalpel
     speed: 0.5
   - type: DivineIntervention
@@ -569,7 +573,7 @@
   components:
   - type: Wieldable
     wieldSound: !type:SoundPathSpecifier
-      path: /Audio/Weapons/chainsawwield.ogg
+      path: /Audio/Weapons/chainsaw_pull.ogg
       params:
         volume: 1
   - type: MeleeRequiresWield
@@ -579,7 +583,9 @@
         Slash: 50
     UntrainedUseString: nullrod-chainsaw-untrained-usage-popup
   - type: Unremoveable
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
   - type: Sprite
     sprite: _ShitChap/Objects/Weapons/Nullrod/divinechainsaw.rsi
     state: icon
@@ -600,7 +606,7 @@
         Slash: 2
         Blunt: 2
     soundHit:
-      path: /Audio/Weapons/chainsaw.ogg
+      path: /Audio/Weapons/chainsaw_rev.ogg
       params:
         volume: -3
   - type: Item
@@ -610,9 +616,9 @@
     speed: 0.65
   - type: SurgeryTool # Shitmed
     startSound:
-      path: /Audio/Weapons/chainsawwield.ogg
+      path: /Audio/Weapons/chainsaw_pull.ogg
     endSound:
-      path: /Audio/Weapons/chainsaw.ogg
+      path: /Audio/Weapons/chainsaw_rev.ogg
   - type: Tag
     tags:
       - HolyChainsaw
@@ -787,11 +793,12 @@
         - ItemMask
         restitution: 0.3
         friction: 0.2
-  - type: Sharp
-  - type: SolutionContainerManager
+  - type: Tool
+    qualities:
+    - Slicing
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      melee:
-        maxVol: 5 # Goobstation
+    - SolutionMelee5
   - type: MeleeChemicalInjector
     transferAmount: 1 # Goobstation
     solution: melee
@@ -876,27 +883,29 @@
         volume: 5
   - type: ItemToggleActiveSound
     activeSound:
-      path: /Audio/Weapons/chainsawidle.ogg
+      path: /Audio/Weapons/chainsaw_rev.ogg
       params:
         volume: 5
   - type: ComponentToggler
     components:
-    - type: Sharp
+    - type: Tool
+      qualities:
+      - Slicing
     - type: Execution
       doAfterDuration: 4.0
     - type: BoneSaw # Shitmed
       speed: 0.65
     - type: SurgeryTool # Shitmed
       startSound:
-        path: /Audio/Weapons/chainsawwield.ogg
+        path: /Audio/Weapons/chainsaw_pull.ogg
       endSound:
-        path: /Audio/Weapons/chainsaw.ogg
+        path: /Audio/Weapons/chainsaw_rev.ogg
     - type: Unremoveable
   - type: Item
     size: Large
   - type: ItemToggleMeleeWeapon
     activatedSoundOnHit:
-      path: /Audio/Weapons/chainsaw.ogg
+      path: /Audio/Weapons/chainsaw_rev.ogg
       params:
         volume: 3
     activatedDamage:

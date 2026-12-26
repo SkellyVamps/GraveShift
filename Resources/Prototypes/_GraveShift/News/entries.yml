@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: newsEntry
+  id: GraveShiftWelcome
+  title: news-graveshift-welcome-title
+  summary: news-graveshift-welcome-summary
+  date: 2026-12-25
+  document: /ServerInfo/_GraveShift/News/Welcome.xml

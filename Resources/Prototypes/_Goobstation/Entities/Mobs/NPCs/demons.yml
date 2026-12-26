@@ -180,8 +180,18 @@
           Heat: -1
         groups:
           Brute: -1
-    - type: Butcherable
-      spawned:
+    - type: ToolRefinable
+      qualityNeeded: Slicing
+      verbText: refined-slice-verb-name
+      verbDefaultTooltip: refined-slice-verb-message-default
+      toolMissingQualityTooltip: refined-slice-verb-message-tool
+      startRefinePopupType: small
+      popupForUser: refined-butchered-success
+      popupForOther: refined-butchered-success-others
+      verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+      sound: !type:SoundPathSpecifier
+        path: /Audio/Items/Culinary/chop.ogg
+      refineResult:
         - id: MaterialBananium1
           amount: 5
         - id: WeaponBehonkerLaser
@@ -279,8 +289,18 @@
         types:
           Piercing: 20
           Slash: 10
-    - type: Butcherable
-      spawned:
+    - type: ToolRefinable
+      qualityNeeded: Slicing
+      verbText: refined-slice-verb-name
+      verbDefaultTooltip: refined-slice-verb-message-default
+      toolMissingQualityTooltip: refined-slice-verb-message-tool
+      startRefinePopupType: small
+      popupForUser: refined-butchered-success
+      popupForOther: refined-butchered-success-others
+      verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+      sound: !type:SoundPathSpecifier
+        path: /Audio/Items/Culinary/chop.ogg
+      refineResult:
       - id: DiamondOre1 # not unprocessed
         amount: 1
     - type: Bloodstream

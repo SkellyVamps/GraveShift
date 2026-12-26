@@ -13,9 +13,8 @@ namespace Content.Shared.Weapons.Ranged.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class BasicEntityAmmoProviderComponent : AmmoProviderComponent
 {
-    [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("proto")]
-    public EntProtoId? Proto; // Goob edit
+    [DataField]
+    public EntProtoId? Proto; // Goob edit - nullable, not required
 
     // Goobstation
     [DataField]
@@ -24,16 +23,12 @@ public sealed partial class BasicEntityAmmoProviderComponent : AmmoProviderCompo
     /// <summary>
     ///     Max capacity.
     /// </summary>
-    [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("capacity")]
-    [AutoNetworkedField]
+    [DataField, AutoNetworkedField]
     public int? Capacity = null;
 
     /// <summary>
     ///     Actual ammo left. Initialized to capacity unless they are non-null and differ.
     /// </summary>
-    [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("count")]
-    [AutoNetworkedField]
+    [DataField, AutoNetworkedField]
     public int? Count = null;
 }

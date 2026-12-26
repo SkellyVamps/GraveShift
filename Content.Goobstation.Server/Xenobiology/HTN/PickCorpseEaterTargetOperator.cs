@@ -18,10 +18,10 @@ namespace Content.Goobstation.Server.Xenobiology.HTN;
 public sealed partial class PickCorpseEaterTargetOperator : HTNOperator
 {
     [Dependency] private IEntityManager _ent = default!;
-    private NpcFactionSystem _factions = default!;
-    private GoobHungerSystem _hunger = default!;
-    private PathfindingSystem _pathfinding = default!;
-    private EatCorpseSystem _eatCorpse = default!;
+    [Dependency] private NpcFactionSystem _factions = default!;
+    [Dependency] private GoobHungerSystem _hunger = default!;
+    [Dependency] private PathfindingSystem _pathfinding = default!;
+    [Dependency] private EatCorpseSystem _eatCorpse = default!;
 
     private EntityQuery<CorpseEaterComponent> _corpseQuery = default!;
     private EntityQuery<BeingEatenComponent> _eatenQuery = default!;
@@ -50,13 +50,9 @@ public sealed partial class PickCorpseEaterTargetOperator : HTNOperator
     [DataField]
     public string PathfindKey = NPCBlackboard.PathfindKey;
 
-    public override void Initialize(IEntitySystemManager sysManager)
+    public override void Initialize(IDependencyCollection deps) // GraveShift - HTN operators use IDependencyCollection
     {
-        base.Initialize(sysManager);
-        _pathfinding = sysManager.GetEntitySystem<PathfindingSystem>();
-        _factions = sysManager.GetEntitySystem<NpcFactionSystem>();
-        _hunger = sysManager.GetEntitySystem<GoobHungerSystem>();
-        _eatCorpse = sysManager.GetEntitySystem<EatCorpseSystem>();
+        base.Initialize(deps);
 
         _corpseQuery = _ent.GetEntityQuery<CorpseEaterComponent>();
         _eatenQuery = _ent.GetEntityQuery<BeingEatenComponent>();
@@ -69,7 +65,7 @@ public sealed partial class PickCorpseEaterTargetOperator : HTNOperator
 
         if (!blackboard.TryGetValue<float>(RangeKey, out var range, _ent)
         || !_corpseQuery.TryComp(owner, out var eaterComp)
-        || _hunger.IsHungerAboveState(owner, HungerThreshold.Peckish)) // eat corpses only if very hungry
+        || _hunger.IsHungerAboveState(owner, "Peckish")) // eat corpses only if very hungry
             return (false, null);
 
         foreach (var entity in _factions.GetNearbyHostiles(owner, range))

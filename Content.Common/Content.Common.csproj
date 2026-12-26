@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -6,6 +6,11 @@
         <WarningsAsErrors>nullable;RA0049;RA0051</WarningsAsErrors>
     </PropertyGroup>
     <Import Project="../MSBuild/Content.props" />
+
+    <ItemGroup>
+      <!-- Direct reference so that the patched version in Directory.Packages.props is used. -->
+      <PackageReference Include="YamlDotNet" />
+    </ItemGroup>
 
     <ItemGroup>
       <ProjectReference Include="..\Content.ModuleManager\Content.ModuleManager.csproj" />

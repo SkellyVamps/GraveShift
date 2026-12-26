@@ -14,7 +14,7 @@
     damage:
       types:
         Blunt: 10
-        Structural: 10
+        Structural: 6
       woundSeverityMultipliers: #Goob
         Blunt: 1.5
     soundHit:
@@ -24,7 +24,7 @@
     damage:
       types:
         Blunt: 10
-        Structural: 10
+        Structural: 6
   - type: Item
     size: Large
 
@@ -71,11 +71,15 @@
     damage:
       types:
         Blunt: 15
-        Structural: 15
+        Structural: 45
       woundSeverityMultipliers:
         Blunt: 2
   - type: Item
     size: Ginormous
+    shape:
+    - 0,0,3,1
+    - 1,2,2,5
+    storedRotation: -45
   - type: Boomerang # Goobstation
     maxHops: 20
   - type: StaticPrice
@@ -110,7 +114,6 @@
     damage:
       types:
         Blunt: 5
-        Structural: 5
       woundSeverityMultipliers:
         Blunt: 2
     soundHit:
@@ -124,5 +127,9 @@
         Structural: 35 # Goob edit
   - type: Item
     size: Ginormous
+    shape:
+    - 0,0,3,1
+    - 1,2,2,5
+    storedRotation: -45
   - type: StaticPrice
     price: 30000

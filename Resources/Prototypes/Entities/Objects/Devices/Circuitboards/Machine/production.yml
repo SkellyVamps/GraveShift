@@ -21,7 +21,7 @@
   - type: MachineBoard
     prototype: AutolatheHyperConvection
     stackRequirements:
-      Manipulator: 3
+      Manipulator: 4
       Glass: 1
     tagRequirements:
       Igniter:
@@ -80,8 +80,8 @@
       Glass: 1
 
 - type: entity
+  parent: [BaseMachineCircuitboard, BaseSecurityContraband]
   id: SecurityTechFabCircuitboard
-  parent: BaseMachineCircuitboard
   name: security techfab machine board
   description: A machine printed circuit board for a security techfab.
   components:
@@ -97,8 +97,8 @@
           defaultPrototype: Beaker
 
 - type: entity
+  parent: [BaseMachineCircuitboard, BaseSecurityContraband]
   id: AmmoTechFabCircuitboard
-  parent: BaseMachineCircuitboard
   name: ammo techfab circuit board
   description: A machine printed circuit board for an ammo techfab.
   components:
@@ -110,8 +110,8 @@
         Manipulator: 2
 
 - type: entity
+  parent: [BaseMachineCircuitboard, BaseMedicalContraband]
   id: MedicalTechFabCircuitboard
-  parent: BaseMachineCircuitboard
   name: medical techfab machine board
   description: A machine printed circuit board for a medical techfab.
   components:
@@ -126,7 +126,8 @@
           amount: 2
           defaultPrototype: Beaker
     - type: StealTarget
-      stealGroup: MedicalTechFabCircuitboard
+      stealGroup:
+      - MedicalTechFabCircuitboard
 
 - type: entity
   id: CircuitImprinterMachineCircuitboard
@@ -286,6 +287,21 @@
       Manipulator: 2
       Glass: 1
       Steel: 5
+
+- type: entity
+  id: StationTeleporterMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: teleporter machine board
+  description: A machine printed circuit board for a bluespace teleporter.
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: StationTeleporter
+    stackRequirements:
+      Manipulator: 3
+      Cable: 5
+      PlasmaGlass: 10
 
 - type: entity
   parent: BaseMachineCircuitboard
@@ -551,7 +567,7 @@
       stackRequirements:
         Manipulator: 1
         Glass: 1
-        Steel: 3
+        Plastic: 3
       tagRequirements:
         GlassBeaker:
           amount: 2
@@ -687,7 +703,7 @@
       prototype: PowerCageRecharger
       stackRequirements:
         Manipulator: 4
-        Steel: 5
+        Plasteel: 5
         Cable: 10
     - type: PhysicalComposition
       materialComposition:
@@ -852,7 +868,7 @@
     prototype: Thruster
     stackRequirements:
       Manipulator: 4
-      Steel: 5
+      Plasteel: 5
 
 - type: entity
   id: GyroscopeMachineCircuitboard
@@ -1115,6 +1131,7 @@
         Manipulator: 2
         CableHV: 5
         Glass: 2
+        Plasteel: 2
 
 - type: entity
   id: SurveillanceCameraRouterCircuitboard
@@ -1211,7 +1228,7 @@
     - type: MachineBoard
       prototype: BoozeDispenserEmpty
       stackRequirements:
-        Steel: 5
+        Plastic: 5
       tagRequirements:
           GlassBeaker:
             amount: 1
@@ -1233,8 +1250,8 @@
         BSCrystal: 2 # Goobstation
 
 - type: entity
+  parent: [BaseMachineCircuitboard, BaseCargoContraband]
   id: MailTeleporterMachineCircuitboard
-  parent: BaseMachineCircuitboard
   name: mail teleporter machine board
   description: A machine printed circuit board for a mail teleporter.
   components:
@@ -1244,7 +1261,7 @@
     prototype: CargoMailTeleporter
     stackRequirements:
       Manipulator: 2
-      Steel: 5
+      Plasteel: 5
 
 - type: entity
   id: SodaDispenserMachineCircuitboard
@@ -1257,7 +1274,7 @@
     - type: MachineBoard
       prototype: SodaDispenserEmpty
       stackRequirements:
-        Steel: 5
+        Plastic: 5
       tagRequirements:
           GlassBeaker:
             amount: 1
@@ -1278,7 +1295,7 @@
       Cable: 2
 
 - type: entity
-  parent: BaseMachineCircuitboard
+  parent: [BaseMachineCircuitboard, BaseCargoContraband]
   id: SalvageMagnetMachineCircuitboard
   name: salvage magnet machine board
   description: A machine printed circuit board for a salvage magnet.
@@ -1302,7 +1319,7 @@
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: GravityGeneratorMini
+    prototype: GravityGeneratorMiniUncharged
     stackRequirements:
       Manipulator: 7
       Steel: 5
@@ -1319,7 +1336,7 @@
     prototype: StationAnchor
     stackRequirements:
       Manipulator: 7
-      Steel: 10
+      Plasteel: 10
       Glass: 5
       CableHV: 8
       Uranium: 2

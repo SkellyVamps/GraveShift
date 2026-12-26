@@ -11,12 +11,12 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.Effects;
 
-public sealed class ColorFlashEffectSystem : SharedColorFlashEffectSystem
+public sealed partial class ColorFlashEffectSystem : SharedColorFlashEffectSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly AnimationPlayerSystem _animation = default!;
-    [Dependency] private readonly IComponentFactory _factory = default!; // EE Plasmamen Change
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private AnimationPlayerSystem _animation = default!;
+    [Dependency] private IComponentFactory _factory = default!; // EE Plasmamen Change
+    [Dependency] private SpriteSystem _sprite = default!;
     /// <summary>
     /// It's a little on the long side but given we use multiple colours denoting what happened it makes it easier to register.
     /// </summary>
@@ -118,7 +118,6 @@ public sealed class ColorFlashEffectSystem : SharedColorFlashEffectSystem
             if (!TryComp(ent, out AnimationPlayerComponent? player))
             {
                 player = (AnimationPlayerComponent) _factory.GetComponent(typeof(AnimationPlayerComponent));
-                player.Owner = ent;
                 player.NetSyncEnabled = false;
                 AddComp(ent, player);
             }
@@ -129,7 +128,7 @@ public sealed class ColorFlashEffectSystem : SharedColorFlashEffectSystem
                 _animation.Stop(ent, player, AnimationKey);
 
             if (TryComp<ColorFlashEffectComponent>(ent, out var effect))
-                sprite.Color = effect.Color;
+                _sprite.SetColor((ent, sprite), effect.Color);
 
             var animation = GetDamageAnimation(ent, color, sprite, ev.AnimationLength);
 

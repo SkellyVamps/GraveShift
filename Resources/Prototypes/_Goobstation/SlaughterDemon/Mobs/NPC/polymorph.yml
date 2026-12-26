@@ -39,6 +39,8 @@
   - type: ActionGrant
     actions:
     - DemonicWhisperAction
-  - type: Muted # 古布空间站 - ARMOK 1984
+  - type: PermanentStatusEffects # 古布空间站 - ARMOK 1984. GraveShift - Muted is a status effect now
+    statusEffects:
+    - StatusEffectPermanentMuted
   - type: IsDeadIC
     dead: false

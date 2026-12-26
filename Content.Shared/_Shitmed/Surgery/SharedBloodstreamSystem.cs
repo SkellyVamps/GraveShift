@@ -19,7 +19,7 @@ using Content.Shared.Body.Components;
 namespace Content.Shared.Body.Systems;
 
 [UsedImplicitly]
-public abstract partial class SharedBloodstreamSystem
+public sealed partial class BloodstreamSystem
 {
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly WoundSystem _wound = default!;
@@ -354,8 +354,7 @@ public abstract partial class SharedBloodstreamSystem
             return;
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Effects/lightburn.ogg"), bodyPart.Body.Value);
-        _popup.PopupPredicted(Loc.GetString("bloodstream-component-wounds-cauterized"),
-            bodyPart.Body.Value,
+        _popup.PopupEntity(Loc.GetString("bloodstream-component-wounds-cauterized"),
             bodyPart.Body.Value,
             PopupType.Medium);
     }

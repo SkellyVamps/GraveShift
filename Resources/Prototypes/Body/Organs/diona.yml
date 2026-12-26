@@ -17,18 +17,10 @@
   - type: Edible
   - type: Extractable
     grindableSolutionName: organ
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Cellulose
-          Quantity: 5
+    - SolutionOrgan
+    - SolutionOrganFleshDiona
   - type: FlavorProfile
     flavors:
       - people
@@ -76,27 +68,11 @@
       Destroyed: 0
     slotId: brain
   - type: Brain # Shitmed
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        maxVol: 20 # goob edit
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-        - ReagentId: Cognizine # goob edit
-          Quantity: 5 # goob edit
-        - ReagentId: GreyMatter #Goob
-          Quantity: 5 #Goob
-      Lung:
-        maxVol: 100
-        canReact: False
-      food:
-        maxVol: 15 #Goob
-        reagents:
-        - ReagentId: Nutriment #Goob
-          Quantity: 10 #Goob
-        - ReagentId: GreyMatter
-          Quantity: 5
+    - SolutionBrainDiona
+    - SolutionLung
+    - SolutionBrainFleshDiona
   - type: Tag # goob edit
     tags:
     - Meat
@@ -138,15 +114,10 @@
   components:
   - type: Sprite
     state: stomach
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Cellulose
-          Quantity: 5
+    - SolutionStomach50
+    - SolutionOrganFleshDiona
   - type: Organ # Shitmed
     intCap: 175
     integrity: 175
@@ -204,21 +175,11 @@
     groups:
     - id: Gas
       rateModifier: 100.0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      Lung:
-        maxVol: 100
-        canReact: False
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Cellulose
-          Quantity: 5
+    - SolutionOrgan
+    - SolutionLung
+    - SolutionOrganFleshDiona
   - type: Tag # goob edit
     tags:
     - Meat

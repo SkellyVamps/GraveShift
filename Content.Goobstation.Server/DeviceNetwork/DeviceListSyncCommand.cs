@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration;
-using Content.Server.DeviceNetwork.Components;
 using Content.Shared.Administration;
-using Content.Shared.DeviceNetwork.Components;
+using Content.Shared.DeviceConfigurator.Systems;
 using Robust.Shared.Console;
 
 namespace Content.Goobstation.Server.DeviceNetwork;
@@ -26,20 +25,8 @@ public sealed partial class DeviceListSyncCommand : LocalizedCommands
             return;
        }
 
-        var deviceListQuery = _entityManager.AllEntityQueryEnumerator<DeviceListComponent>();
-        var updatedDevices = 0;
-
-        while (deviceListQuery.MoveNext(out var listEnt, out var listComp))
-        {
-            foreach (var device in listComp.Devices)
-            {
-                if (!_entityManager.TryGetComponent(device, out DeviceNetworkComponent? networkComp) || networkComp.DeviceLists.Contains(listEnt))
-                    continue;
-
-                networkComp.DeviceLists.Add(listEnt);
-                updatedDevices++;
-            }
-        }
+        // device <-> list bookkeeping lives on LinkedDeviceNetworkComponent since the device network refactor
+        var updatedDevices = _entityManager.System<DeviceListSystem>().SynchronizeDeviceLists();
 
         shell.WriteLine($"Successfully synchronized {updatedDevices} devices.");
     }

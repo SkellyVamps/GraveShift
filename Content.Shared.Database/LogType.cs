@@ -486,6 +486,16 @@ public enum LogType
     /// </summary>
     Connection = 104,
 
+    /// <summary>
+    /// Silicon law changes.
+    /// </summary>
+    SiliconLaw = 105,
+
+    /// <summary>
+    /// A player has withdrawn from a store
+    /// </summary>
+    StoreWithdrawal = 106,
+
     // Goob start
 
     /// <summary>
@@ -514,4 +524,14 @@ public enum LogType
     SiliconLaws = 10005, // Goobstation
 
     Paint = 10006, // Goobstation
+
+    /// <summary>
+    /// Merits and demerits issued, filed, struck, granted or voided.
+    /// </summary>
+    GraveShiftMerits = 20001, // GraveShift
+
+    /// <summary>
+    /// Crew skills: starting sets, lessons, job moves, hidden training, mishaps and admin edits.
+    /// </summary>
+    GraveShiftSkills = 20002, // GraveShift
 }

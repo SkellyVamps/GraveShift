@@ -95,7 +95,7 @@
     - type: TypingIndicator
       proto: guardian
     - type: Vocal
-      sounds:
+      soundsOverride: # GraveShift - wins over the voice of the character
         Male: SlaughterDemon
         Female: SlaughterDemon
         Unsexed: SlaughterDemon

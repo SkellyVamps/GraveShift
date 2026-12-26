@@ -11,4 +11,5 @@ public enum VoiceRoute : byte
     RadioSpeaker,
     Lobby,
     God,
+    Call, // GraveShift - NanoChat
 }

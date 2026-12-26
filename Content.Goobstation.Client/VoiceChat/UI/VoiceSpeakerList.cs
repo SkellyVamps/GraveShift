@@ -1,5 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using Content.Goobstation.Client._GraveShift.VoiceChat; // GraveShift
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -34,6 +36,21 @@ public sealed class VoiceSpeakerList : Control
         var margin = new Thickness(0, 0, right, bottom);
         if (_entries.Margin != margin)
             _entries.Margin = margin;
+    }
+
+    /// <summary>
+    /// GraveShift: the name on a speaker's card. Active admins also see who a disguised speaker really is.
+    /// </summary>
+    public static string GetName(VoiceChatSystem voice, ushort speaker, out bool hasRealName)
+    {
+        var name = voice.TryGetSpeakerInfo(speaker, out var info)
+            ? info.Name
+            : Loc.GetString("voice-speaker-unknown");
+
+        hasRealName = voice.TryGetRealName(speaker, out var realName);
+        return hasRealName
+            ? Loc.GetString("voice-speaker-real", ("shown", name), ("name", realName!))
+            : name;
     }
 
     public void Update(float frameTime, VoiceChatSystem voice)
@@ -79,31 +96,30 @@ public sealed class VoiceSpeakerList : Control
 
         foreach (var entry in _bySpeaker.Values)
         {
-            var name = voice.TryGetSpeakerInfo(entry.Speaker, out var info)
-                ? info.Name
-                : Loc.GetString("voice-speaker-unknown");
+            var name = GetName(voice, entry.Speaker, out var hasRealName); // GraveShift
+            entry.SetWide(hasRealName); // GraveShift
 
             if (voice.IsSelf(entry.Speaker))
             {
-                entry.Update(frameTime, false, 0f, name, null, Color.White);
+                entry.Update(frameTime, false, 0f, name, null, Color.White, null); // GraveShift - keeps the ear
             }
             else if (voice.Streams.TryGetValue(entry.Speaker, out var stream) && !stream.IsMix)
             {
                 var visibility = stream.Global ? 1f : stream.Audibility;
                 var active = stream.Activity > 0f && visibility >= MinVisibility;
                 var level = stream.Levels.Overall * (0.25f + 0.75f * visibility);
-                entry.Update(frameTime, active, level, name, voice.GetRouteLabel(stream), voice.GetRouteColor(stream));
+                entry.Update(frameTime, active, level, name, voice.GetRouteLabel(stream), voice.GetRouteColor(stream), voice.GetEar(stream)); // GraveShift - ear
             }
             else if (TryFindMix(voice, entry.Speaker, out var mix, out var state))
             {
                 var visibility = mix.Global ? 1f : mix.Audibility;
                 var active = state.Active && visibility >= MinVisibility;
                 var level = state.Level * (0.25f + 0.75f * visibility);
-                entry.Update(frameTime, active, level, name, voice.GetRouteLabel(mix), voice.GetRouteColor(mix));
+                entry.Update(frameTime, active, level, name, voice.GetRouteLabel(mix), voice.GetRouteColor(mix), GetMixEar(voice, entry.Speaker, mix)); // GraveShift - ear
             }
             else
             {
-                entry.Update(frameTime, false, 0f, name, null, Color.White);
+                entry.Update(frameTime, false, 0f, name, null, Color.White, null); // GraveShift - keeps the ear
             }
 
             if (entry.Expired)
@@ -122,18 +138,43 @@ public sealed class VoiceSpeakerList : Control
 
     private static bool TryFindMix(VoiceChatSystem voice, ushort speaker, [NotNullWhen(true)] out VoicePlaybackStream? mix, [NotNullWhen(true)] out VoiceContributorState? state)
     {
+        // GraveShift start: someone can be on both of our channels, so the one they talk on goes first
+        mix = null;
+        state = null;
         foreach (var stream in voice.Streams.Values)
         {
-            if (stream.IsMix && stream.Contributors.TryGetValue(speaker, out state))
+            if (!stream.IsMix || !stream.Contributors.TryGetValue(speaker, out var found) || state != null && !found.Active)
+                continue;
+
+            mix = stream;
+            state = found;
+            if (found.Active)
+                break;
+        }
+
+        return mix != null && state != null;
+        // GraveShift end
+    }
+
+    /// <summary>
+    /// GraveShift: the ear of the mix, or both ears for someone who talks on two channels that are in different ears.
+    /// </summary>
+    private static VoiceEar GetMixEar(VoiceChatSystem voice, ushort speaker, VoicePlaybackStream mix)
+    {
+        var ear = voice.GetEar(mix);
+        foreach (var stream in voice.Streams.Values)
+        {
+            if (stream != mix &&
+                stream.IsMix &&
+                stream.Contributors.TryGetValue(speaker, out var state) &&
+                state.Active &&
+                voice.GetEar(stream) != ear)
             {
-                mix = stream;
-                return true;
+                return VoiceEar.Both;
             }
         }
 
-        mix = null;
-        state = null;
-        return false;
+        return ear;
     }
 
     public void Clear()
@@ -182,6 +223,8 @@ public sealed class VoiceSpeakerEntry : Control
     private const float HoldTime = 1.2f;
     private const float FadeTime = 0.4f;
     private const float MinVisibility = 0.01f;
+    private const float NormalWidth = 200f; // GraveShift
+    private const float WideWidth = 360f; // GraveShift - room for two names
 
     private static readonly Color Background = Color.Black.WithAlpha(0.55f);
 
@@ -194,6 +237,7 @@ public sealed class VoiceSpeakerEntry : Control
     private float _level;
     private float _silentFor;
     private Color _color = Color.White;
+    private VoiceEar _ear = VoiceEar.Both; // GraveShift
 
     public readonly ushort Speaker;
 
@@ -202,7 +246,7 @@ public sealed class VoiceSpeakerEntry : Control
     public VoiceSpeakerEntry(ushort speaker)
     {
         Speaker = speaker;
-        MinSize = new Vector2(200, 22);
+        MinSize = new Vector2(NormalWidth, 22); // GraveShift - named
         RectClipContent = true;
 
         _name = new Label
@@ -228,8 +272,15 @@ public sealed class VoiceSpeakerEntry : Control
         AddChild(row);
     }
 
-    public void Update(float frameTime, bool active, float level, string name, string? route, Color color)
+    // GraveShift
+    public void SetWide(bool wide)
     {
+        MinWidth = wide ? WideWidth : NormalWidth;
+    }
+
+    public void Update(float frameTime, bool active, float level, string name, string? route, Color color, VoiceEar? ear = VoiceEar.Both) // GraveShift - ear; null keeps the last one
+    {
+        _ear = ear ?? _ear; // GraveShift
         _level = active ? level : 0f;
         _silentFor = active ? 0f : _silentFor + frameTime;
         _color = color;
@@ -267,18 +318,28 @@ public sealed class VoiceSpeakerEntry : Control
         var barWidth = width / (HistoryLength - 1);
         var scroll = _sinceSample / SampleInterval * barWidth;
 
-        DrawColumn(handle, width - scroll, width, _level, height, fill);
+        DrawBar(handle, 0f, scroll, width, _level, height, fill); // GraveShift
         for (var i = 0; i < _count; i++)
         {
-            var right = width - scroll - i * barWidth;
-            if (right <= 0f)
+            // GraveShift start: the bars start at the side of the ear
+            var near = scroll + i * barWidth;
+            if (near >= width)
                 break;
+            // GraveShift end
 
             var level = _history[(_head - 1 - i + HistoryLength) % HistoryLength];
-            DrawColumn(handle, MathF.Max(0f, right - barWidth), right, level, height, fill);
+            DrawBar(handle, near, near + barWidth, width, level, height, fill); // GraveShift
         }
 
         handle.DrawRect(new UIBox2(0f, 0f, MathF.Max(2f, 3f * UIScale), height), _color);
+    }
+
+    // GraveShift
+    private void DrawBar(DrawingHandleScreen handle, float near, float far, float width, float level, float height, Color color)
+    {
+        var (first, second) = VoiceBarLayout.GetColumn(_ear, near, far, width);
+        DrawColumn(handle, first.Left, first.Right, level, height, color);
+        DrawColumn(handle, second.Left, second.Right, level, height, color);
     }
 
     private static void DrawColumn(DrawingHandleScreen handle, float left, float right, float level, float height, Color color)

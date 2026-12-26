@@ -1,3 +1,5 @@
+using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
 using Content.Goobstation.Server.Antag;
 using Content.Goobstation.Server.Slasher.Components;
 using Content.Server.Antag;
@@ -11,6 +13,8 @@ using Content.Shared.Tag;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared.Station.Systems;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Goobstation.Server.Slasher.Systems;
 

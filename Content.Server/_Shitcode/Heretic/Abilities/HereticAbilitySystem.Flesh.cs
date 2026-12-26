@@ -11,6 +11,7 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
+using Content.Shared.Chemistry.Components; // GraveShift
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Cloning;
 using Content.Shared.Coordinates;
@@ -34,6 +35,7 @@ namespace Content.Server.Heretic.Abilities;
 public sealed partial class HereticAbilitySystem
 {
     private static readonly ProtoId<CloningSettingsPrototype> Settings = "FleshMimic";
+    private static readonly EntProtoId<SolutionComponent> FleshStomachSolution = "SolutionStomach"; // GraveShift
     private static readonly SoundSpecifier MimicSpawnSound = new SoundCollectionSpecifier("gib");
 
     protected override void SubscribeFlesh()
@@ -162,9 +164,9 @@ public sealed partial class HereticAbilitySystem
         var solName = StomachSystem.DefaultSolutionName;
 
         var fleshStomach = SpawnAttachedTo(null, ent.Owner.ToCoordinates());
-        var solutionContainer = EnsureComp<SolutionContainerManagerComponent>(fleshStomach);
-        _solution.EnsureSolutionPrototype((fleshStomach, solutionContainer), solName, 1984, null, out _);
-        _solution.EnsureAllSolutions((fleshStomach, solutionContainer));
+        // GraveShift - official solutions refactor: solutions are entities managed by SolutionManager
+        if (_solution.EnsureSolutionEntity(fleshStomach, FleshStomachSolution, out _, out var stomachSolution))
+            _solution.SetCapacity(stomachSolution.Value, 1984);
         stomach = EnsureComp<StomachComponent>(fleshStomach);
         stomach.DigestionDelay = TimeSpan.FromSeconds(5);
         organ = EnsureComp<OrganComponent>(fleshStomach);
@@ -297,13 +299,6 @@ public sealed partial class HereticAbilitySystem
         }
 
         AddComp(clone.Value, ghoul);
-
-        if (_statusEffect.TryGetTime(uid, "KnockedDown", out var knockdownStartEnd))
-        {
-            var time = knockdownStartEnd.Value.Item2 - Timing.CurTime;
-            if (time > TimeSpan.Zero)
-                _stun.TryKnockdown(clone.Value, time, true, true, false);
-        }
 
         var damage = EnsureComp<DamageOverTimeComponent>(clone.Value);
         damage.Damage = new DamageSpecifier

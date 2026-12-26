@@ -16,7 +16,12 @@ namespace Content.Goobstation.Server.ServerCurrency
         [Dependency] private IPlayerManager _player = default!;
         private readonly List<Task> _pendingSaveTasks = new();
 
-        public event Action? ClientBalanceChange;
+        /// <remarks>Only the client raises this event, the server has nothing to do with the handlers.</remarks>
+        public event Action? ClientBalanceChange
+        {
+            add { }
+            remove { }
+        }
         public event Action<PlayerBalanceChangeEvent>? BalanceChange;
         private ISawmill _sawmill = default!;
 

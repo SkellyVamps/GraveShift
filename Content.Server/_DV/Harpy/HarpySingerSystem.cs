@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Instruments;
-using Content.Server.Speech.Components;
+using Content.Server.Speech.Components; // Goob - AddAccentClothing
+using Content.Shared.Speech.Components;
 using Content.Shared.Instruments;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Damage;
@@ -12,7 +13,6 @@ using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mobs;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.UserInterface;
 using Content.Shared.Zombies;
@@ -44,7 +44,6 @@ namespace Content.Server._DV.Harpy
             SubscribeLocalEvent<EntityZombifiedEvent>(OnZombified);
             SubscribeLocalEvent<InstrumentComponent, StunnedEvent>(OnStunned);
             SubscribeLocalEvent<InstrumentComponent, SleepStateChangedEvent>(OnSleep);
-            SubscribeLocalEvent<InstrumentComponent, StatusEffectAddedEvent>(OnStatusEffect);
             SubscribeLocalEvent<HarpySingerComponent, BeforeDamageChangedEvent>(OnBeforeDamageChanged);
             SubscribeLocalEvent<HarpySingerComponent, BoundUIClosedEvent>(OnBoundUIClosed);
             SubscribeLocalEvent<HarpySingerComponent, BoundUIOpenedEvent>(OnBoundUIOpened);
@@ -54,15 +53,30 @@ namespace Content.Server._DV.Harpy
             SubscribeLocalEvent<HarpySingerComponent, OpenUiActionEvent>(OnInstrumentOpen, before: new[] { typeof(ActivatableUISystem) });
         }
 
+        /// <summary>
+        /// Whether a worn item makes its wearer mumble (e.g. a muzzle).
+        /// </summary>
+        private bool MakesMumble(EntityUid item)
+        {
+            // official relayed accents (muzzle)
+            if (TryComp<MumbleAccentComponent>(item, out var mumble) && mumble.RelayAccent)
+                return true;
+
+            if (TryComp<ReplacementAccentComponent>(item, out var replacement) && replacement.RelayAccent && replacement.Accent == "mumble")
+                return true;
+
+            // Goob AddAccentClothing
+            return TryComp<AddAccentClothingComponent>(item, out var accent) &&
+                (accent.ReplacementPrototype == "mumble" || accent.Accent == "MumbleAccent");
+        }
+
         private void OnEquip(GotEquippedEvent args)
         {
             // Check if an item that makes the singer mumble is equipped to their face
             // (not their pockets!). As of writing, this should just be the muzzle.
-            if (TryComp<AddAccentClothingComponent>(args.Equipment, out var accent) &&
-                (accent.ReplacementPrototype == "mumble" || accent.Accent == "MumbleAccent") &&
-                args.Slot == "mask")
+            if (MakesMumble(args.Equipment) && args.Slot == "mask")
             {
-                CloseMidiUi(args.Equipee);
+                CloseMidiUi(args.EquipTarget);
             }
         }
 
@@ -85,12 +99,6 @@ namespace Content.Server._DV.Harpy
         private void OnSleep(EntityUid uid, InstrumentComponent component, ref SleepStateChangedEvent args)
         {
             if (args.FellAsleep)
-                CloseMidiUi(uid);
-        }
-
-        private void OnStatusEffect(EntityUid uid, InstrumentComponent component, StatusEffectAddedEvent args)
-        {
-            if (args.Key == "Muted")
                 CloseMidiUi(uid);
         }
 
@@ -143,8 +151,7 @@ namespace Content.Server._DV.Harpy
             var canNotSpeak = !_blocker.CanSpeak(uid);
             var zombified = TryComp<ZombieComponent>(uid, out var _);
             var muzzled = _inventorySystem.TryGetSlotEntity(uid, "mask", out var maskUid) &&
-                TryComp<AddAccentClothingComponent>(maskUid, out var accent) &&
-                (accent.ReplacementPrototype == "mumble" || accent.Accent == "MumbleAccent");
+                MakesMumble(maskUid.Value);
 
             // Set this event as handled when the singer should be incapable of singing in order
             // to stop the ActivatableUISystem event from opening the MIDI UI.

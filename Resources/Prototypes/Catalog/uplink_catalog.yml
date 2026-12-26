@@ -240,13 +240,13 @@
       - ContractorUplink
 
 - type: listing
-  id: UplinkEstoc # goob unbundle
-  name: uplink-estoc-name # goob unbundle
-  description: uplink-estoc-desc # goob unbundle
+  id: UplinkEstocBundle # GraveShift - official bundle, priced for Goob TC economy (60 rifle + 2x7 mags)
+  name: uplink-estoc-bundle-name
+  description: uplink-estoc-bundle-desc
   icon: { sprite: /Textures/Objects/Weapons/Guns/Rifles/estoc.rsi, state: icon }
-  productEntity: WeaponRifleEstoc # goob unbundle
+  productEntity: ClothingBackpackDuffelSyndicateFilledRifle
   cost:
-    Telecrystal: 60 # goob unbundle
+    Telecrystal: 74
   categories:
   - UplinkWeaponry
   #Goobstation
@@ -2193,7 +2193,7 @@
 # Job Specific
 
 - type: listing
-  id: uplinkGatfruitSeeds
+  id: UplinkGatfruitSeeds
   name: uplink-gatfruit-seeds-name
   description: uplink-gatfruit-seeds-desc
   productEntity: GatfruitSeeds
@@ -2208,10 +2208,10 @@
 
 
 - type: listing
-  id: uplinkRiggedBoxingGlovesPassenger # Remove when contractor baton gets added- and yes, i'm working on that - Goobstation, Fenn :3
+  id: UplinkRiggedBoxingGlovesPassenger # Remove when contractor baton gets added- and yes, i'm working on that - Goobstation, Fenn :3
   name: uplink-rigged-boxing-gloves-name
   description: uplink-rigged-boxing-gloves-desc
-  productEntity: ClothingHandsGlovesBoxingRigged
+  productEntity: ClothingHandsGlovesBoxingRiggedBlue # GraveShift - upstream split rigged gloves by colour
   cost:
     Telecrystal: 30 # goob
   categories:
@@ -2241,7 +2241,7 @@
 
 
 - type: listing
-  id: uplinkHolyHandGrenade
+  id: UplinkHolyHandGrenade
   name: uplink-holy-hand-grenade-name
   description: uplink-holy-hand-grenade-desc
   productEntity: HolyHandGrenade
@@ -2256,7 +2256,7 @@
 
 
 - type: listing
-  id: uplinkRevolverCapGunFake
+  id: UplinkRevolverCapGunFake
   name: uplink-revolver-cap-gun-fake-name
   description: uplink-revolver-cap-gun-fake-desc
   productEntity: RevolverCapGunFake
@@ -2319,7 +2319,7 @@
 
 
 - type: listing
-  id: uplinkHotPotato
+  id: UplinkHotPotato
   name: uplink-hot-potato-name
   description: uplink-hot-potato-desc
   productEntity: HotPotato
@@ -2352,7 +2352,7 @@
 
 
 - type: listing
-  id: uplinkProximityMine
+  id: UplinkProximityMine
   name: uplink-proximity-mine-name
   description: uplink-proximity-mine-desc
   productEntity: WetFloorSignMineExplosive
@@ -2479,7 +2479,7 @@
     - MedicalDoctor
 
 - type: listing
-  id: uplinkBriefcaseGun
+  id: UplinkBriefcaseGun
   name: uplink-briefcase-gun-name
   description: uplink-briefcase-gun-desc
   productEntity: WeaponSubMachineGunBriefcase

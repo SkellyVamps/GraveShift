@@ -10,6 +10,8 @@ using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Timing;
 using Robust.Shared.Map.Components;
+using Content.Shared.Timing.Systems;
+using Content.Shared.Timing.Components;
 
 namespace Content.Goobstation.Shared.FloorCleaner;
 
@@ -44,7 +46,7 @@ public sealed partial class FloorCleanerSystem : EntitySystem
 
         var user = args.User;
         var foundEntities = new HashSet<EntityUid>();
-        var foundDecals = new HashSet<(uint Index, Decal Decal)>();
+        var foundDecals = new HashSet<(DecalIndex Index, Decal Decal)>();
         var gridUid = _transform.GetGrid(args.ClickLocation);
 
         _lookup.GetEntitiesInRange(args.ClickLocation,
@@ -75,7 +77,7 @@ public sealed partial class FloorCleanerSystem : EntitySystem
         Entity<FloorCleanerComponent> floorCleaner,
         EntityUid user,
         HashSet<EntityUid> targets,
-        HashSet<(uint Index, Decal Decal)> decals)
+        HashSet<(DecalIndex Index, Decal Decal)> decals)
     {
         var doAfterArgs = new DoAfterArgs(EntityManager,
             user,
@@ -90,7 +92,7 @@ public sealed partial class FloorCleanerSystem : EntitySystem
             MovementThreshold = 0.01f,
         };
 
-        _popup.PopupClient(Loc.GetString("cleaning-tool-scrubbing-start", ("user", user)), user);
+        _popup.PopupEntity(Loc.GetString("cleaning-tool-scrubbing-start", ("user", user)), user, user);
         return _doAfter.TryStartDoAfter(doAfterArgs);
     }
 
@@ -104,7 +106,7 @@ public sealed partial class FloorCleanerSystem : EntitySystem
         {
             if (!StartCleaning(floorCleaner.Owner, ent))
                 continue;
-            PredictedQueueDel(ent);
+            QueueDel(ent);
         }
 
         foreach (var (index, _) in args.Decals)
@@ -130,14 +132,15 @@ public sealed partial class FloorCleanerSystem : EntitySystem
         if (!_solutionContainer.TryGetSolution(uid, absorb.SolutionName, out var absorberSoln))
             return false;
 
+        var absorberSolution = absorberSoln.Value.Comp.Solution; // GraveShift - SolutionComponent is access-restricted upstream
         if (FixedPoint2.Zero ==
-            absorberSoln.Value.Comp.Solution.GetTotalPrototypeQuantity(
-                _puddle.GetAbsorbentReagents(absorberSoln.Value.Comp.Solution)))// no cleaning reagent in scrubber
+            absorberSolution.GetTotalPrototypeQuantity(
+                _puddle.GetAbsorbentReagents(absorberSolution)))// no cleaning reagent in scrubber
             return true;
 
         _absorbent.Mop((uid,absorb), uid, target );
         _useDelay.CancelDelay((uid, useDelay)); // prevents cleaning loop from being aborted
 
-        return true; 
+        return true;
     }
 }

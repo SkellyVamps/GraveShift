@@ -13,6 +13,7 @@ using Content.Shared.Projectiles;
 using Content.Shared.Wieldable;
 using Content.Shared.Damage.Systems;
 
+using ProjectileShotEvent = Content.Shared._Lavaland.Weapons.Ranged.Events.ProjectileShotEvent;
 namespace Content.Server._Lavaland.Pressure;
 
 public sealed class PressureEfficiencyChangeSystem : EntitySystem

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.NodeContainer.NodeGroups;
-using Content.Server.NodeContainer.Nodes;
 using Content.Server.Power.Components;
-using Content.Server.Power.EntitySystems;
+using Content.Shared.APC;
 using Content.Shared.NodeContainer;
 using Content.Shared.NodeContainer.NodeGroups;
 using JetBrains.Annotations;
@@ -13,13 +13,9 @@ namespace Content.Server.Power.NodeGroups
 {
     public interface IApcNet : IBasePowerNet
     {
-        void AddApc(EntityUid uid, ApcComponent apc);
+        void AddPowerProvider(Entity<ApcPowerProviderComponent> provider);
 
-        void RemoveApc(EntityUid uid, ApcComponent apc);
-
-        void AddPowerProvider(ApcPowerProviderComponent provider);
-
-        void RemovePowerProvider(ApcPowerProviderComponent provider);
+        void RemovePowerProvider(Entity<ApcPowerProviderComponent> provider);
 
         void QueueNetworkReconnect();
     }
@@ -28,15 +24,20 @@ namespace Content.Server.Power.NodeGroups
     [UsedImplicitly]
     public sealed partial class ApcNet : BasePowerNet<IApcNet>, IApcNet
     {
-        [ViewVariables] public readonly List<ApcComponent> Apcs = new();
-        [ViewVariables] public readonly List<ApcPowerProviderComponent> Providers = new();
+        [ViewVariables] public readonly List<Entity<ApcPowerProviderComponent>> Providers = new();
+
+        /// <summary>
+        /// Batteries of the APCs on this net. APCs discharge into the net through their power provider,
+        /// so these are cached when that provider joins or leaves.
+        /// </summary>
+        [ViewVariables] public readonly List<Entity<PowerNetworkBatteryComponent>> Apcs = new();
 
         //Debug property
-        [ViewVariables] private int TotalReceivers => Providers.Sum(provider => provider.LinkedReceivers.Count);
+        [ViewVariables] private int TotalReceivers => Providers.Sum(provider => provider.Comp.LinkedReceivers.Count);
 
         [ViewVariables]
         private IEnumerable<ApcPowerReceiverComponent> AllReceivers =>
-            Providers.SelectMany(provider => provider.LinkedReceivers);
+            Providers.SelectMany(provider => provider.Comp.LinkedReceivers);
 
         public override void Initialize(Node sourceNode, IEntityManager entMan)
         {
@@ -51,36 +52,45 @@ namespace Content.Server.Power.NodeGroups
             PowerNetSystem?.DestroyApcNet(this);
         }
 
-        public void AddApc(EntityUid uid, ApcComponent apc)
-        {
-            if (EntMan.TryGetComponent(uid, out PowerNetworkBatteryComponent? netBattery))
-                netBattery.NetworkBattery.LinkedNetworkDischarging = default;
-
-            QueueNetworkReconnect();
-            Apcs.Add(apc);
-        }
-
-        public void RemoveApc(EntityUid uid, ApcComponent apc)
-        {
-            if (EntMan.TryGetComponent(uid, out PowerNetworkBatteryComponent? netBattery))
-                netBattery.NetworkBattery.LinkedNetworkDischarging = default;
-
-            QueueNetworkReconnect();
-            Apcs.Remove(apc);
-        }
-
-        public void AddPowerProvider(ApcPowerProviderComponent provider)
+        public void AddPowerProvider(Entity<ApcPowerProviderComponent> provider)
         {
             Providers.Add(provider);
 
+            if (TryGetApcBattery(provider.Owner, out var netBattery))
+            {
+                netBattery.NetworkBattery.LinkedNetworkDischarging = default;
+                Apcs.Add((provider.Owner, netBattery));
+            }
+
             QueueNetworkReconnect();
         }
 
-        public void RemovePowerProvider(ApcPowerProviderComponent provider)
+        public void RemovePowerProvider(Entity<ApcPowerProviderComponent> provider)
         {
             Providers.Remove(provider);
 
+            // GraveShift - drop the APC's battery by owner instead of looking it up again. When the APC is being
+            // deleted its battery component is already gone by the time this provider is removed, so the lookup
+            // failed, the battery stayed listed and its freed id went back into the solver's network. That threw
+            // in the power solver whenever the net outlived the APC, as it does while an explosion pauses node
+            // group updates.
+            var owner = provider.Owner;
+            for (var i = Apcs.Count - 1; i >= 0; i--)
+            {
+                if (Apcs[i].Owner != owner)
+                    continue;
+
+                Apcs[i].Comp.NetworkBattery.LinkedNetworkDischarging = default;
+                Apcs.RemoveAt(i);
+            }
+
             QueueNetworkReconnect();
+        }
+
+        private bool TryGetApcBattery(EntityUid uid, [NotNullWhen(true)] out PowerNetworkBatteryComponent? netBattery)
+        {
+            netBattery = null;
+            return EntMan.HasComponent<ApcComponent>(uid) && EntMan.TryGetComponent(uid, out netBattery);
         }
 
         public override void QueueNetworkReconnect()
@@ -88,9 +98,9 @@ namespace Content.Server.Power.NodeGroups
             PowerNetSystem?.QueueReconnectApcNet(this);
         }
 
-        protected override void SetNetConnectorNet(IBaseNetConnectorComponent<IApcNet> netConnectorComponent)
+        protected override void SetNetConnectorNet(EntityUid uid, IBaseNetConnectorComponent<IApcNet> netConnectorComponent)
         {
-            netConnectorComponent.Net = this;
+            netConnectorComponent.SetNet(uid, this);
         }
 
         public override string? GetDebugData()

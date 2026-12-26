@@ -4,9 +4,9 @@
   id: WizardBlueGear
   equipment:
     jumpsuit: ClothingUniformJumpsuitColorDarkBlue
-    head: ClothingHeadHatWizard
-    outerClothing: ClothingOuterWizard
-    shoes: ClothingShoesWizard
+    head: ClothingHeadHatWizardBlue
+    outerClothing: ClothingOuterWizardBlue
+    shoes: ClothingShoesSandalsBrown
     id: WizardPDA
     ears: ClothingHeadsetAltWizard
     belt: ClothingBeltWand
@@ -21,7 +21,7 @@
   parent: WizardBlueGear
   equipment:
     jumpsuit: ClothingUniformJumpsuitColorRed
-    head: ClothingHeadHatRedwizard
+    head: ClothingHeadHatWizardRed
     outerClothing: ClothingOuterWizardRed
 
 - type: startingGear
@@ -29,7 +29,7 @@
   parent: WizardBlueGear
   equipment:
     jumpsuit: ClothingUniformJumpsuitColorPurple
-    head: ClothingHeadHatVioletwizard
+    head: ClothingHeadHatWizardViolet
     outerClothing: ClothingOuterWizardViolet
 
 - type: startingGear
@@ -42,6 +42,7 @@
   id: WizardChameleonOutfit
   name: roles-antag-wizard-name
   startingGear: WizardBlueGear
+  icon: "JobIconWizard"
   equipment:
     eyes: ClothingEyesGlassesCheapSunglasses
     mask: ClothingMaskBreath

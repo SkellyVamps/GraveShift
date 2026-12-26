@@ -15,7 +15,7 @@ public sealed class CheckTagHandler : IMarkupTagHandler
 {
     public string Name => "check";
     private static int _checkCounter = 0;
-    
+
     /// <summary>
     /// Font line height set by PaperWindow to ensure buttons match text height
     /// </summary>
@@ -37,7 +37,7 @@ public sealed class CheckTagHandler : IMarkupTagHandler
         var root = clickedButton;
 
         // Find the root container
-        while (root.Parent != null)
+        while (root.Parent != null && root is not PaperWindow) // GraveShift - count only inside this paper window
             root = root.Parent;
 
         // Count check buttons in document order

@@ -8,9 +8,8 @@
 # SPDX-FileCopyrightText: 2024 averystarbit <ribbun.draws@gmail.com>
 # SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 # SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
-
+job-supervisors-nanotrasen = Nanotrasen corporate
 job-supervisors-centcom = Central Command
 job-supervisors-captain = the Captain
 job-supervisors-hop = the Head of Personnel

@@ -13,7 +13,7 @@ public sealed partial class RocketChairComponent : Component
     /// <summary>
     /// Name of the solution container on this entity that holds fuel.
     /// </summary>
-    [DataField] public string FuelSolution = "rocket";
+    [DataField] public string FuelSolution = "fuel"; // GraveShift - was "rocket", which no chair used. Same name as in SolutionRocketFuel
 
     /// <summary>
     /// Reagent prototype ID consumed as fuel.

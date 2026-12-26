@@ -3,7 +3,7 @@
 #chrono/future soldier voidsuit
 
 - type: entity
-  parent: ClothingHeadHardsuitWithLightBase
+  parent: ClothingHeadHardsuitWithLightLegacySpriteBase # GraveShift: RSI uses the old icon-flash / on-equipped-HELMET layout
   id: ClothingHeadHelmetHardsuitChronolegioneer
   name: futuristic helmet
   description: The helmet of the fighters of the future, designed for special timeflow operations.
@@ -47,7 +47,7 @@
 #bso voidsuit
 
 - type: entity
-  parent: ClothingHeadHardsuitWithLightBase
+  parent: ClothingHeadHardsuitWithLightLegacySpriteBase # GraveShift: RSI uses the old icon-flash / on-equipped-HELMET layout
   id: ClothingHeadHelmetHardsuitBlueshield
   name: blueshield hardsuit helmet
   description: The helmet of the captain's bodyguard's hardsuit.
@@ -86,7 +86,7 @@
 # cybersun stealth
 
 - type: entity
-  parent: ClothingHeadHardsuitWithLightBase
+  parent: ClothingHeadHardsuitWithLightLegacySpriteBase # GraveShift: RSI uses the old icon-flash / on-equipped-HELMET layout
   id: ClothingHeadHelmetHardsuitCybersunStealth
   suffix: stealth
   name: cybersun stealth hardsuit helmet
@@ -118,17 +118,20 @@
         Caustic: 0.7
   - type: ClothingGrantComponent
     component:
-    - type: Stealth
+    - type: Stealth # GraveShift - StealthOnMove merged into Stealth data (official stealth refactor); rates were granted by the suit
       enabledOnDeath: false
       enabledOnCrit: false
       thermalsImmune: true # Goobstation
+      data:
+        passiveVisibilityRate: -0.5
+        movementVisibilityRate: 0.6
   - type: FlashImmunity
   - type: FlashSoundSuppression
 
 # cybersun dreadnought
 
 - type: entity
-  parent: ClothingHeadHardsuitWithLightBase
+  parent: ClothingHeadHardsuitWithLightLegacySpriteBase # GraveShift: RSI uses the old icon-flash / on-equipped-HELMET layout
   id: ClothingHeadHelmetHardsuitDreadnought
   name: Cybersun Dreadnought suit helmet
   description: A helmet, looking at this you wonder if there anyone alive.
@@ -164,7 +167,7 @@
 
 # Security
 - type: entity
-  parent: ClothingHeadHardsuitWithLightBase
+  parent: ClothingHeadHardsuitWithLightLegacySpriteBase # GraveShift: RSI uses the old icon-flash / on-equipped-HELMET layout
   id: ClothingHeadHelmetVoidsuitSecurity
   name: security hardsuit helmet
   description: A well-built faceplate attached to the security hardsuit.
@@ -201,7 +204,7 @@
 
 # Head of Security
 - type: entity
-  parent: ClothingHeadHardsuitWithLightBase
+  parent: ClothingHeadHardsuitWithLightLegacySpriteBase # GraveShift: RSI uses the old icon-flash / on-equipped-HELMET layout
   id: ClothingHeadHelmetHardsuitHeadOfSecurityExperimental
   name: head of security's advanced hardsuit helmet
   description: Security hardsuit helmet with the latest top secret NT-HUD software. This one seems more durable than stand issue helmets.
@@ -242,6 +245,11 @@
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Head/Helmets/ntr_experimental_helmet.rsi
+    layers: # GraveShift: this RSI has icon-flash, not icon-unshaded / light-overlay
+    - state: icon
+    - state: icon-flash
+      visible: false
+      map: [ "light" ]
   - type: Clothing
     sprite: _Goobstation/Clothing/Head/Helmets/ntr_experimental_helmet.rsi
     clothingVisuals:
@@ -339,7 +347,7 @@
     - HeadTop
     - HeadSide
     - FacialHair
-  
+
 # Detective's Hardsuit
 
 - type: entity
@@ -359,7 +367,7 @@
     radius: 4
 
 - type: entity
-  parent: ClothingHeadHardsuitWithLightBase
+  parent: ClothingHeadHardsuitWithLightLegacySpriteBase # GraveShift: RSI uses the old icon-flash / on-equipped-HELMET layout
   id: ClothingHeadHelmetHardsuitContractor
   name: contractor hardsuit helmet
   description: A well-built faceplate attached to the contractor hardsuit.

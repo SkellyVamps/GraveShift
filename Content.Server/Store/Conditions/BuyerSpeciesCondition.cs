@@ -17,13 +17,13 @@ public sealed partial class BuyerSpeciesCondition : ListingCondition
     /// <summary>
     /// A whitelist of species that can purchase this listing.
     /// </summary>
-    [DataField("whitelist")]
+    [DataField]
     public HashSet<ProtoId<SpeciesPrototype>>? Whitelist;
 
     /// <summary>
     /// A blacklist of species that cannot purchase this listing.
     /// </summary>
-    [DataField("blacklist")]
+    [DataField]
     public HashSet<ProtoId<SpeciesPrototype>>? Blacklist;
 
     public override bool Condition(ListingConditionArgs args)

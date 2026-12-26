@@ -8,6 +8,13 @@
   markingLimits: MobSynthMarkingLimits
   dollPrototype: AppearanceSynth
   skinColoration: Hues
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - UnisexSilicon
+  - UnisexSilicon
+  - UnisexSilicon
+  voices:
+  - UnisexSilicon
 
 - type: speciesBaseSprites
   id: MobSynthSprites

@@ -17,6 +17,7 @@ public sealed partial class EnthrallOverlay : Overlay
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public override bool RequestScreenTexture => true;
+    private static readonly ProtoId<ShaderPrototype> EnthrallShader = "EnthrallEffect";
     private readonly ShaderInstance _shader;
     private double _startTime = -1;
     private double _lastsFor = 1;
@@ -24,7 +25,7 @@ public sealed partial class EnthrallOverlay : Overlay
     public EnthrallOverlay()
     {
         IoCManager.InjectDependencies(this);
-        _shader = _prototypeManager.Index<ShaderPrototype>("EnthrallEffect").Instance().Duplicate();
+        _shader = _prototypeManager.Index(EnthrallShader).Instance().Duplicate();
     }
 
     public void ReceiveEnthrall(double duration)

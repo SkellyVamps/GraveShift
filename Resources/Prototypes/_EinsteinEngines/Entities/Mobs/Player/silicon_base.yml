@@ -164,6 +164,7 @@
     - type: StatusIcon # Goobstation
       bounds: -0.5,-0.5,0.5,0.5
     - type: HasJobIcons # Goobstation
+    - type: JobStatus # GraveShift - upstream job icons now come from JobStatus (#37038)
     #- type: Bloodstream This is left commented out because it's not necessary for a robot, but you may want it.
     #  damageBleedModifiers: BloodlossIPC
     #  bloodReferenceSolution:
@@ -305,24 +306,12 @@
         - Piercing
         - Heat
         - Shock
-    - type: StatusEffects
+    - type: StatusEffectReceiver
       allowed:
-        - Stun
-        - KnockedDown
-        - SlowedDown
-        - Stutter
-        - SeeingRainbows
-        - Electrocution
-        # - Drunk
-        - SlurredSpeech
-        - PressureImmunity
-        - Muted
-        # - ForcedSleep
-        - TemporaryBlindness
-        - Pacified
-        # - PsionicsDisabled
-        # - PsionicallyInsulated
-        - Flashed # Goobstation
+        - StatusEffectKnockdown
+        - GraveShiftStatusEffectStutter
+        - GraveShiftStatusEffectElectrocution
+        - GraveShiftStatusEffectPacified
     - type: Blindable
     - type: FireVisuals
       alternateState: Standing

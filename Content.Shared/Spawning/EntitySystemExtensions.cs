@@ -3,6 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Physics;
 using Robust.Shared.Map;
+using Robust.Shared.Physics.Dynamics;
 using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.Spawning
@@ -15,12 +16,12 @@ namespace Content.Shared.Spawning
             EntityCoordinates coordinates,
             CollisionGroup collisionLayer,
             in Box2? box = null,
-            SharedPhysicsSystem? physicsManager = null)
+            EntityLookupSystem? lookup = null)
         {
-            physicsManager ??= entityManager.System<SharedPhysicsSystem>();
+            lookup ??= entityManager.System<EntityLookupSystem>();
             var mapCoordinates = entityManager.System<SharedTransformSystem>().ToMapCoordinates(coordinates);
 
-            return entityManager.SpawnIfUnobstructed(prototypeName, mapCoordinates, collisionLayer, box, physicsManager);
+            return entityManager.SpawnIfUnobstructed(prototypeName, mapCoordinates, collisionLayer, box, lookup);
         }
 
         public static EntityUid? SpawnIfUnobstructed(
@@ -29,13 +30,23 @@ namespace Content.Shared.Spawning
             MapCoordinates coordinates,
             CollisionGroup collisionLayer,
             in Box2? box = null,
-            SharedPhysicsSystem? collision = null)
+            EntityLookupSystem? lookup = null)
         {
             var boxOrDefault = box.GetValueOrDefault(Box2.UnitCentered).Translated(coordinates.Position);
-            collision ??= entityManager.System<SharedPhysicsSystem>();
+            lookup ??= entityManager.System<EntityLookupSystem>();
 
-            foreach (var body in collision.GetCollidingEntities(coordinates.MapId, in boxOrDefault))
+            var fixtures = new HashSet<FixtureProxy>();
+            var filter = new QueryFilter
             {
+                LayerBits = -1L,
+                MaskBits = -1L,
+                Flags = QueryFlags.Dynamic | QueryFlags.Static | QueryFlags.Sensors,
+            };
+            lookup.GetFixturesIntersecting(coordinates.MapId, boxOrDefault, fixtures, new FixtureQueryArgs(filter, Approximate: true));
+
+            foreach (var fixture in fixtures)
+            {
+                var body = fixture.Body;
                 if (!body.Hard)
                 {
                     continue;
@@ -50,7 +61,7 @@ namespace Content.Shared.Spawning
                 return null;
             }
 
-            return entityManager.SpawnEntity(prototypeName, coordinates);
+            return entityManager.Spawn(prototypeName, coordinates);
         }
 
         public static bool TrySpawnIfUnobstructed(
@@ -60,9 +71,9 @@ namespace Content.Shared.Spawning
             CollisionGroup collisionLayer,
             [NotNullWhen(true)] out EntityUid? entity,
             Box2? box = null,
-            SharedPhysicsSystem? physicsManager = null)
+            EntityLookupSystem? lookup = null)
         {
-            entity = entityManager.SpawnIfUnobstructed(prototypeName, coordinates, collisionLayer, box, physicsManager);
+            entity = entityManager.SpawnIfUnobstructed(prototypeName, coordinates, collisionLayer, box, lookup);
 
             return entity != null;
         }
@@ -74,9 +85,9 @@ namespace Content.Shared.Spawning
             CollisionGroup collisionLayer,
             [NotNullWhen(true)] out EntityUid? entity,
             in Box2? box = null,
-            SharedPhysicsSystem? physicsManager = null)
+            EntityLookupSystem? lookup = null)
         {
-            entity = entityManager.SpawnIfUnobstructed(prototypeName, coordinates, collisionLayer, box, physicsManager);
+            entity = entityManager.SpawnIfUnobstructed(prototypeName, coordinates, collisionLayer, box, lookup);
 
             return entity != null;
         }

@@ -2,13 +2,14 @@ using Content.Goobstation.Server.StationEvents.Metric.Components;
 using Content.Server.Atmos.Components;
 using Content.Server.GameTicking;
 using Content.Shared.Atmos;
+using Content.Shared.Atmos.Components; // GraveShift - GridAtmosphereComponent moved to Shared
 using Prometheus;
 
 namespace Content.Goobstation.Server.StationEvents.Metric;
 
 public sealed partial class StationAtmosMetricSystem : ChaosMetricSystem<StationAtmosMetricComponent>
 {
-    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
 
     private static readonly Gauge TilesTotal = Metrics.CreateGauge(
         "game_director_metric_atmos_tiles_total",

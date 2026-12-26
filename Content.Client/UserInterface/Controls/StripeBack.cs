@@ -73,19 +73,16 @@ namespace Content.Client.UserInterface.Controls
 
         protected override Vector2 ArrangeOverride(Vector2 finalSize)
         {
-            var box = new UIBox2(Vector2.Zero, finalSize);
-
             var padSize = HasMargins ? PadSize : 0;
 
-            if (HasTopEdge)
-            {
-                box += (0, padSize + EdgeSize, 0, 0);
-            }
-
-            if (HasBottomEdge)
-            {
-                box += (0, 0, 0, -(padSize + EdgeSize));
-            }
+            // GraveShift - build the box in one step and clamp its height at zero. When this control is given
+            // less height than its edge insets, the upstream code built a box with Top > Bottom, which is a debug
+            // assert in UIBox2 (client crash). Release builds already clamp the same way, and nothing changes for
+            // any height that fits the insets.
+            var top = HasTopEdge ? padSize + EdgeSize : 0;
+            var bottom = HasBottomEdge ? padSize + EdgeSize : 0;
+            var box = new UIBox2(0, top, finalSize.X, MathF.Max(top, finalSize.Y - bottom));
+            // GraveShift end
 
             foreach (var child in Children)
             {
@@ -98,24 +95,30 @@ namespace Content.Client.UserInterface.Controls
 
         protected override void Draw(DrawingHandleScreen handle)
         {
-            UIBox2 centerBox = PixelSizeBox;
-
             var padSize = HasMargins ? PadSize : 0;
+
+            // GraveShift - build the boxes in one step and clamp them, as in ArrangeOverride. The upstream code built
+            // boxes with Top > Bottom (debug assert in UIBox2, client crash) when the control is shorter than its
+            // edge insets. That also happens to a control that exactly fits them, because pixel sizes are rounded
+            // down at fractional UI scales. This draws exactly what release builds drew, where UIBox2 clamps.
+            var topInset = HasTopEdge ? (padSize + EdgeSize) * UIScale : 0;
+            var bottomInset = HasBottomEdge ? (padSize + EdgeSize) * UIScale : 0;
+            var centerBottom = MathF.Max(topInset, PixelHeight - bottomInset);
 
             if (HasTopEdge)
             {
-                centerBox += (0, (padSize + EdgeSize) * UIScale, 0, 0);
-                handle.DrawRect(new UIBox2(0, padSize * UIScale, PixelWidth, centerBox.Top), EdgeColor);
+                handle.DrawRect(new UIBox2(0, padSize * UIScale, PixelWidth, topInset), EdgeColor);
             }
 
             if (HasBottomEdge)
             {
-                centerBox += (0, 0, 0, -((padSize + EdgeSize) * UIScale));
-                handle.DrawRect(new UIBox2(0, centerBox.Bottom, PixelWidth, PixelHeight - padSize * UIScale),
+                handle.DrawRect(
+                    new UIBox2(0, centerBottom, PixelWidth, MathF.Max(centerBottom, PixelHeight - padSize * UIScale)),
                     EdgeColor);
             }
 
-            GetActualStyleBox()?.Draw(handle, centerBox, UIScale);
+            GetActualStyleBox()?.Draw(handle, new UIBox2(0, topInset, PixelWidth, centerBottom), UIScale);
+            // GraveShift end
         }
 
         private StyleBox? GetActualStyleBox()

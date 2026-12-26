@@ -40,14 +40,16 @@ public sealed class CosmicCultObjectiveSystem : EntitySystem
         var query = EntityQueryEnumerator<WarpPointComponent>();
         var effigyBlacklist = comp.Blacklist;
 
-        // TODO: Add a blacklist comp to this like ninja now has from upstream #40726
+        // GraveShift - whitelist + blacklist, like upstream ninja (#40758)
         while (query.MoveNext(out var warpUid, out var warp))
         {
-            if (_whitelist.IsWhitelistFail(effigyBlacklist, warpUid)
-                && !string.IsNullOrWhiteSpace(warp?.Location))
-            {
-                warps.Add(warpUid);
-            }
+            if (string.IsNullOrWhiteSpace(warp.Location))
+                continue;
+
+            if (!_whitelist.CheckBoth(warpUid, effigyBlacklist, comp.Whitelist))
+                continue;
+
+            warps.Add(warpUid);
         }
 
         if (warps.Count <= 0)
@@ -68,7 +70,7 @@ public sealed class CosmicCultObjectiveSystem : EntitySystem
         }
         else
         {
-            description = Loc.GetString("objective-condition-effigy", ("location", warp.Location));
+            description = Loc.GetString("objective-condition-effigy", ("location", Loc.GetString(warp.Location.Value))); // GraveShift - warp locations are locale ids now
         }
         _metaData.SetEntityDescription(uid, description, args.Meta);
     }

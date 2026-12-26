@@ -25,6 +25,7 @@ using Content.Goobstation.Shared.MartialArts.Components;
 using Content.Server.Actions;
 using Content.Shared.Atmos.Components;
 using Content.Server.Body.Systems;
+using Content.Shared.Body.Systems;
 using Content.Server.DoAfter;
 using Content.Server.Emp;
 using Content.Server.Explosion.EntitySystems;
@@ -44,6 +45,7 @@ using Content.Shared.Alert;
 using Content.Shared.Camera;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Cuffs;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Damage;
@@ -79,7 +81,6 @@ using Robust.Shared.Timing;
 using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Common.Grab;
-using Content.Shared.Atmos.Components;
 using Content.Shared.Zombies;
 using Content.Server.Ensnaring;
 
@@ -87,6 +88,8 @@ namespace Content.Goobstation.Server.Changeling;
 
 public sealed partial class ChangelingSystem : SharedChangelingSystem
 {
+    private static readonly ProtoId<ReagentPrototype> ChangelingBlood = "BloodChangeling";
+
     // this is one hell of a star wars intro text
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedMindSystem _mind = default!;
@@ -277,10 +280,9 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
         if (!_timing.IsFirstTimePredicted)
             return;
 
-        foreach (var comp in EntityManager.EntityQuery<ChangelingIdentityComponent>())
+        var query = EntityQueryEnumerator<ChangelingIdentityComponent>();
+        while (query.MoveNext(out var uid, out var comp))
         {
-            var uid = comp.Owner;
-
             if (_timing.CurTime < comp.UpdateTimer)
                 continue;
 
@@ -328,7 +330,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
 
     public void PlayMeatySound(EntityUid uid, ChangelingIdentityComponent comp)
     {
-        var rand = _rand.Next(0, comp.SoundPool.Count - 1);
+        var rand = _rand.Next(0, comp.SoundPool.Count); // GraveShift - the upper bound is exclusive
         var sound = comp.SoundPool.ToArray()[rand];
         _audio.PlayPvs(sound, uid, AudioParams.Default.WithVolume(-3f));
     }
@@ -336,22 +338,23 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
     {
         _audio.PlayPvs(comp.ShriekSound, uid);
 
-        var center = Transform(uid).MapPosition;
+        var center = _transform.GetMapCoordinates(uid);
         var gamers = Filter.Empty();
         gamers.AddInRange(center, comp.ShriekPower, _player, EntityManager);
 
         foreach (var gamer in gamers.Recipients)
         {
-            if (gamer.AttachedEntity == null)
+            // GraveShift - shake the screens of the victims, not the changeling's once per victim
+            if (gamer.AttachedEntity is not { } victim || victim == uid)
                 continue;
 
-            var pos = Transform(gamer.AttachedEntity!.Value).WorldPosition;
+            var pos = _transform.GetWorldPosition(victim);
             var delta = center.Position - pos;
 
             if (delta.EqualsApprox(Vector2.Zero))
                 delta = new(.01f, 0);
 
-            _recoil.KickCamera(uid, -delta.Normalized());
+            _recoil.KickCamera(victim, -delta.Normalized()); // GraveShift
         }
     }
 
@@ -473,7 +476,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
         equipment = null;
         if (!comp.Equipment.TryGetValue(proto.Id, out var item))
         {
-            item = Spawn(proto, Transform(uid).Coordinates);
+            item = SpawnAttachedTo(proto, Transform(uid).Coordinates);
             if (!_hands.TryForcePickupAnyHand(uid, (EntityUid) item))
             {
                 _popup.PopupEntity(Loc.GetString("changeling-fail-hands"), uid, uid);
@@ -501,7 +504,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
             var coords = Transform(uid).Coordinates;
             foreach (var (proto, slot) in armors)
             {
-                EntityUid armor = EntityManager.SpawnEntity(proto, coords);
+                EntityUid armor = SpawnAttachedTo(proto, coords);
                 if (!_inventory.TryEquip(uid, armor, slot, force: true))
                 {
                     QueueDel(armor);
@@ -534,7 +537,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
     public bool TryStealDNA(EntityUid uid, EntityUid target, ChangelingIdentityComponent comp, bool countObjective = false)
     {
         if (!TryComp<HumanoidAppearanceComponent>(target, out var appearance)
-        || !TryComp<MetaDataComponent>(target, out var metadata)
+        || !TryComp(target, out MetaDataComponent? metadata)
         || !TryComp<DnaComponent>(target, out var dna)
         || !TryComp<FingerprintComponent>(target, out var fingerprint))
         {
@@ -555,7 +558,8 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
         {
             Name = metadata.EntityName,
             DNA = dna.DNA ?? Loc.GetString("forensics-dna-unknown"),
-            Appearance = appearance
+            Appearance = appearance,
+            AppearanceOwner = target
         };
 
         if (fingerprint.Fingerprint != null)
@@ -627,7 +631,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
         {
             Comp<FingerprintComponent>(newEnt).Fingerprint = data.Fingerprint;
             Comp<DnaComponent>(newEnt).DNA = data.DNA;
-            _humanoid.CloneAppearance(data.Appearance.Owner, newEnt);
+            _humanoid.CloneAppearance(data.AppearanceOwner, newEnt);
             _metaData.SetEntityName(newEnt, data.Name);
             var message = Loc.GetString("changeling-transform-finish", ("target", data.Name));
             _popup.PopupEntity(message, newEnt, newEnt);
@@ -717,8 +721,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
 
     private void OnIdentityMapInit(Entity<ChangelingIdentityComponent> ent, ref MapInitEvent args)
     {
-        RemComp<HungerComponent>(ent);
-        RemComp<ThirstComponent>(ent);
+        RemComp<SatiationComponent>(ent); // Goob - Hunger/Thirst were merged into Satiation upstream (#34166)
         RemComp<CanHostGuardianComponent>(ent);
         RemComp<MartialArtsKnowledgeComponent>(ent);
         RemComp<CanPerformComboComponent>(ent);
@@ -732,7 +735,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
         ent.Comp.TotalEvolutionPoints = _changelingRuleSystem.StartingCurrency;
 
         // make their blood unreal
-        _blood.ChangeBloodReagent(ent.Owner, "BloodChangeling");
+        _blood.ChangeBloodReagents(ent.Owner, new([new(ChangelingBlood, 1)]));
     }
 
     // in the future ChangelingIdentity should have its own system and be ONLY used for holding stored DNA and handling transformations.

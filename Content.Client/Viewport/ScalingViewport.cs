@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
+using Content.Shared.CCVar;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.CustomControls;
+using Robust.Shared.Configuration;
 using Robust.Shared.Graphics;
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using SixLabors.ImageSharp.PixelFormats;
 
@@ -15,11 +18,13 @@ namespace Content.Client.Viewport
     /// <summary>
     ///     Viewport control that has a fixed viewport size and scales it appropriately.
     /// </summary>
-    public sealed class ScalingViewport : Control, IViewportControl
+    public sealed partial class ScalingViewport : Control, IViewportControl
     {
-        [Dependency] private readonly IClyde _clyde = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IInputManager _inputManager = default!;
+        [Dependency] private IClyde _clyde = default!;
+        [Dependency] private IEntityManager _entityManager = default!;
+        [Dependency] private IInputManager _inputManager = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IConfigurationManager _cfg = default!;
 
         // Internal viewport creation is deferred.
         private IClydeViewport? _viewport;
@@ -32,6 +37,10 @@ namespace Content.Client.Viewport
         private int _fixedRenderScale = 1;
 
         private readonly List<CopyPixelsDelegate<Rgba32>> _queuedScreenshots = new();
+
+        private float _sharpnessStrength;
+        private ShaderInstance? _sharpnessShader;
+        private const string SharpnessShader = "Sharpness";
 
         public int CurrentRenderScale => _curRenderScale;
 
@@ -118,6 +127,13 @@ namespace Content.Client.Viewport
         {
             IoCManager.InjectDependencies(this);
             RectClipContent = true;
+
+            _cfg.OnValueChanged(CCVars.ViewportSharpnessStrength, OnSharpnessStrengthChanged, true);
+        }
+
+        private void OnSharpnessStrengthChanged(int value)
+        {
+            _sharpnessStrength = value / 10f;
         }
 
         protected override void KeyBindDown(GUIBoundKeyEventArgs args)
@@ -145,7 +161,7 @@ namespace Content.Client.Viewport
             EnsureViewportCreated();
 
             DebugTools.AssertNotNull(_viewport);
-            var transform = handle.DrawingHandleScreen.GetTransform(); //goobstation 
+            var transform = handle.DrawingHandleScreen.GetTransform(); //goobstation
             _viewport!.Render();
 
             if (_queuedScreenshots.Count != 0)
@@ -169,8 +185,30 @@ namespace Content.Client.Viewport
             //goobstation edit - start
             handle.DrawingHandleScreen.SetTransform(transform);
             //goobstation edit - end
+
+            ApplySharpnessShader(handle);
+
             handle.DrawingHandleScreen.DrawTextureRect(_viewport.RenderTarget.Texture, drawBox);
+
+            if (_sharpnessStrength > 0)
+                handle.DrawingHandleScreen.UseShader(null);
+
             _viewport.RenderScreenOverlaysAbove(handle, this, drawBoxGlobal);
+        }
+
+        private void ApplySharpnessShader(IRenderHandle handle)
+        {
+            if (_sharpnessStrength <= 0)
+                return;
+
+            _sharpnessShader ??= _prototypeManager.Index<ShaderPrototype>(SharpnessShader).InstanceUnique();
+
+            var texture = _viewport!.RenderTarget.Texture;
+            var size = texture.Size;
+            _sharpnessShader.SetParameter("PixelSize", new Vector2(1f / size.X, 1f / size.Y));
+            _sharpnessShader.SetParameter("Strength", _sharpnessStrength);
+
+            handle.DrawingHandleScreen.UseShader(_sharpnessShader);
         }
 
         public void Screenshot(CopyPixelsDelegate<Rgba32> callback)
@@ -178,13 +216,26 @@ namespace Content.Client.Viewport
             _queuedScreenshots.Add(callback);
         }
 
-        // Draw box in pixel coords to draw the viewport at.
-        private UIBox2i GetDrawBox()
+        /// <summary>
+        ///     Draw box in local pixel coordinates where the viewport content is rendered.
+        /// </summary>
+        public UIBox2i GetDrawBox()
         {
-            DebugTools.AssertNotNull(_viewport);
+            return GetDrawBox(PixelSize);
+        }
 
-            var vpSize = _viewport!.Size;
-            var ourSize = (Vector2) PixelSize;
+        /// <summary>
+        ///     Calculates the viewport draw box for a hypothetical control size.
+        /// </summary>
+        public UIBox2i GetDrawBox(Vector2i pixelSize)
+        {
+            return GetDrawBox(pixelSize, GetRenderTargetSize(pixelSize));
+        }
+
+        private UIBox2i GetDrawBox(Vector2i pixelSize, Vector2i viewportSize)
+        {
+            var vpSize = new Vector2i(Math.Max(1, viewportSize.X), Math.Max(1, viewportSize.Y));
+            var ourSize = (Vector2) pixelSize;
 
             if (FixedStretchSize == null)
             {
@@ -217,15 +268,22 @@ namespace Content.Client.Viewport
             }
         }
 
-        private void RegenerateViewport()
+        private Vector2i GetRenderTargetSize(Vector2i pixelSize)
         {
-            DebugTools.AssertNull(_viewport);
+            var renderScale = GetRenderScale(pixelSize);
+            return ViewportSize * renderScale;
+        }
 
+        private int GetRenderScale(Vector2i pixelSize)
+        {
             var vpSizeBase = ViewportSize;
-            var ourSize = PixelSize;
-            var (ratioX, ratioY) = ourSize / (Vector2) vpSizeBase;
+            if (vpSizeBase.X <= 0 || vpSizeBase.Y <= 0)
+                return 1;
+
+            var (ratioX, ratioY) = pixelSize / (Vector2) vpSizeBase;
             var ratio = Math.Min(ratioX, ratioY);
             var renderScale = 1;
+
             switch (_renderScaleMode)
             {
                 case ScalingViewportRenderScaleMode.CeilInt:
@@ -239,8 +297,14 @@ namespace Content.Client.Viewport
                     break;
             }
 
-            // Always has to be at least one to avoid passing 0,0 to the viewport constructor
-            renderScale = Math.Max(1, renderScale);
+            return Math.Max(1, renderScale);
+        }
+
+        private void RegenerateViewport()
+        {
+            DebugTools.AssertNull(_viewport);
+
+            var renderScale = GetRenderScale(PixelSize);
 
             _curRenderScale = renderScale;
 

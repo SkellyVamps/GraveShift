@@ -1,5 +1,6 @@
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.VoiceMask;
 using Content.Server.VoiceMask;
+using Content.Shared.VoiceMask; // GraveShift - upstream moved VoiceMaskComponent to Shared
 using Content.Shared.Chat.RadioIconsEvents;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
@@ -36,7 +37,7 @@ public sealed partial class VoiceMaskSystemGoob : EntitySystem
     private void OnChangeJobIcon(Entity<VoiceMaskComponent> entity, ref VoiceMaskChangeJobIconMessage ev)
     {
         if (!_proto.TryIndex(ev.JobIconProtoId, out var proto)
-            || !proto.AllowSelection)
+            || !IsSelectableIcon(proto)) // Goob - AllowSelection was replaced by job icon groups upstream
             return;
 
         entity.Comp.JobIconProtoId = proto.ID;
@@ -45,5 +46,20 @@ public sealed partial class VoiceMaskSystemGoob : EntitySystem
 
         _popupSystem.PopupEntity(Loc.GetString("voice-mask-popup-success"), entity, ev.Actor);
         _voicemask.UpdateUI(entity);
+    }
+
+    /// <summary>
+    /// Goob - a job icon is selectable if it is part of any <see cref="Content.Shared.StatusIcon.JobIconGroupPrototype"/>
+    /// (what the agent ID card offers).
+    /// </summary>
+    private bool IsSelectableIcon(Content.Shared.StatusIcon.JobIconPrototype icon)
+    {
+        foreach (var group in _proto.EnumeratePrototypes<Content.Shared.StatusIcon.JobIconGroupPrototype>())
+        {
+            if (group.Icons.Contains(icon.ID))
+                return true;
+        }
+
+        return false;
     }
 }

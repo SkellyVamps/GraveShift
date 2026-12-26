@@ -1,7 +1,7 @@
 - type: entity
   id: BaseCustomLawboard
   parent: BaseElectronics
-  abstract: True
+  abstract: true
   components:
   - type: SiliconLawProvider
     laws: Crewsimov # The CustomLawboard component handles the laws, this just keeps it error-free.
@@ -34,7 +34,7 @@
       lawString: law-antimov-2
     - order: 3
       lawString: law-antimov-3
-        
+
 - type: entity
   id: NTCustomLawboard
   parent: [BaseCustomLawboard, BaseCommandContraband]

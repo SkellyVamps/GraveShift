@@ -50,10 +50,10 @@
   - type: Sprite
     drawdepth: Mobs
     noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
+    sprite: Objects/Specific/Mech/Mechs/ripleymkii.rsi # official mech sprite reorganisation (#47036)
     layers:
     - map: [ "enum.MechVisualLayers.Base" ]
-      state: ripleymkii
+      state: base
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
@@ -61,9 +61,6 @@
     footstepSoundCollection:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
   - type: Mech
-    baseState: ripleymkii
-    openState: ripleymkii-open
-    brokenState: ripleymkii-broken
     mechToPilotDamageMultiplier: 0.4
     airtight: true
     pilotWhitelist:
@@ -108,10 +105,10 @@
   - type: Sprite
     drawdepth: Mobs
     noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
+    sprite: Objects/Specific/Mech/Mechs/clarke.rsi # official mech sprite reorganisation (#47036)
     layers:
     - map: [ "enum.MechVisualLayers.Base" ]
-      state: clarke
+      state: moving
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
@@ -119,9 +116,7 @@
     footstepSoundCollection:
       collection: FootstepBorg
   - type: Mech
-    baseState: clarke
-    openState: clarke-open
-    brokenState: clarke-broken
+    baseState: moving # Goob - keep the animated 4-direction Clarke sprite (the old "clarke" state)
     mechToPilotDamageMultiplier: 0.5
     airtight: true
     pilotWhitelist:
@@ -179,10 +174,10 @@
   - type: Sprite
     drawdepth: Mobs
     noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
+    sprite: Objects/Specific/Mech/Mechs/gygax.rsi # official mech sprite reorganisation (#47036)
     layers:
     - map: [ "enum.MechVisualLayers.Base" ]
-      state: gygax
+      state: base
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
@@ -190,9 +185,6 @@
     footstepSoundCollection:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
   - type: Mech
-    baseState: gygax
-    openState: gygax-open
-    brokenState: gygax-broken
     mechToPilotDamageMultiplier: 0.3
     airtight: true
     pilotWhitelist:
@@ -238,10 +230,10 @@
   - type: Sprite
     drawdepth: Mobs
     noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
+    sprite: Objects/Specific/Mech/Mechs/durand.rsi # official mech sprite reorganisation (#47036)
     layers:
     - map: [ "enum.MechVisualLayers.Base" ]
-      state: durand
+      state: base
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
@@ -249,9 +241,6 @@
     footstepSoundCollection:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
   - type: Mech
-    baseState: durand
-    openState: durand-open
-    brokenState: durand-broken
     mechToPilotDamageMultiplier: 0.25
     airtight: true
     maxIntegrity: 400
@@ -305,10 +294,10 @@
   - type: Sprite
     drawdepth: Mobs
     noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
+    sprite: Objects/Specific/Mech/Mechs/marauder.rsi # official mech sprite reorganisation (#47036)
     layers:
     - map: [ "enum.MechVisualLayers.Base" ]
-      state: marauder
+      state: base
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
@@ -316,9 +305,6 @@
     footstepSoundCollection:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
   - type: Mech
-    baseState: marauder
-    openState: marauder-open
-    brokenState: marauder-broken
     mechToPilotDamageMultiplier: 0.1
     airtight: true
     maxIntegrity: 500
@@ -378,10 +364,10 @@
   - type: Sprite
     drawdepth: Mobs
     noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
+    sprite: Objects/Specific/Mech/Mechs/seraph.rsi # official mech sprite reorganisation (#47036)
     layers:
     - map: [ "enum.MechVisualLayers.Base" ]
-      state: seraph
+      state: base
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
@@ -389,9 +375,6 @@
     footstepSoundCollection:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
   - type: Mech
-    baseState: seraph
-    openState: seraph-open
-    brokenState: seraph-broken
     mechToPilotDamageMultiplier: 0.05
     airtight: true
     maxIntegrity: 550
@@ -408,7 +391,7 @@
         Structural: 400
   - type: MovementSpeedModifier
     baseWalkSpeed: 2.2
-    baseSprintSpeed: 2.2 
+    baseSprintSpeed: 2.2
   - type: Damageable
     damageModifierSet: HeavyArmorNT
   - type: CanMoveInAir
@@ -454,10 +437,10 @@
   - type: Sprite
     drawdepth: Mobs
     noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
+    sprite: Objects/Specific/Mech/Mechs/darkgygax.rsi # official mech sprite reorganisation (#47036)
     layers:
     - map: [ "enum.MechVisualLayers.Base" ]
-      state: darkgygax
+      state: base
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
@@ -465,9 +448,6 @@
     footstepSoundCollection:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
   - type: Mech
-    baseState: darkgygax
-    openState: darkgygax-open
-    brokenState: darkgygax-broken
     mechToPilotDamageMultiplier: 0.15
     airtight: true
     maxIntegrity: 300
@@ -527,10 +507,10 @@
   - type: Sprite
     drawdepth: Mobs
     noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
+    sprite: Objects/Specific/Mech/Mechs/mauler.rsi # official mech sprite reorganisation (#47036)
     layers:
     - map: [ "enum.MechVisualLayers.Base" ]
-      state: mauler
+      state: base
     - map: ["enum.PaperLabelVisuals.Layer"]
       sprite: Structures/Storage/Crates/labels.rsi
       state: paper
@@ -538,9 +518,6 @@
     footstepSoundCollection:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
   - type: Mech
-    baseState: mauler
-    openState: mauler-open
-    brokenState: mauler-broken
     mechToPilotDamageMultiplier: 0.1
     airtight: true
     maxIntegrity: 500

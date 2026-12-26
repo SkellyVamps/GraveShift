@@ -61,7 +61,7 @@
 
 - type: entity
   id: GunneryServerLow
-  parent: GunneryServerBase
+  parent: [ GunneryServerBase, BaseMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: low-power gunnery control server
   components:
   - type: Machine
@@ -71,7 +71,7 @@
 
 - type: entity
   id: GunneryServerMedium
-  parent: GunneryServerBase
+  parent: [ GunneryServerBase, BaseMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: medium-power gunnery control server
   components:
   - type: Machine
@@ -87,7 +87,7 @@
 
 - type: entity
   id: GunneryServerHigh
-  parent: GunneryServerBase
+  parent: [ GunneryServerBase, BaseMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: high-power gunnery control server
   components:
   - type: Machine
@@ -103,7 +103,7 @@
 
 - type: entity
   id: GunneryServerUltra
-  parent: [GunneryServerBase]
+  parent: [GunneryServerBase, BaseMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: ultra-high-power gunnery control server
   components:
   - type: Machine
@@ -129,21 +129,18 @@
   components:
   - type: ApcPowerReceiver
     powerLoad: 200
+  - type: PowerState # GraveShift - upstream computers now set power via PowerState
+    idlePowerDraw: 200
+    workingPowerDraw: 1000
   - type: ExtensionCableReceiver
   - type: ActivatableUIRequiresPower
   - type: Sprite
     sprite: _Mono/Structures/Machines/computers.rsi
-    layers:
-    - map: ["computerLayerBody"]
-      state: computer_not_rot
-    - map: ["computerLayerKeyboard"]
-      state: gunnery_keyboard
-    - map: ["computerLayerScreen"]
-      state: gunnery_screen
-    - map: ["computerLayerKeys"]
-      state: gunnery_keys
-    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-      state: generic_panel_open
+  - type: ComputerVisuals # GraveShift: upstream computers declare layer states here, the sprite layers come from BaseComputer
+    stateFrame: computer_not_rot
+    stateKeyboard: gunnery_keyboard
+    stateScreen: gunnery_screen
+    stateKeys: gunnery_keys
   - type: FireControlConsole
   - type: ActivatableUI
     key: enum.FireControlConsoleUiKey.Key

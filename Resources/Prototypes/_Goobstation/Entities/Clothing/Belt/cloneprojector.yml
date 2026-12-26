@@ -49,7 +49,9 @@
         1: 0.45
         0: 0.00
     - type: Vocal
-      sounds:
+      soundsOverride: # GraveShift - wins over the copied voice, for every sex
+        Male: UnisexSilicon
+        Female: UnisexSilicon
         Unsexed: UnisexSilicon
     - type: UnblockableSpeech
     - type: ProtectedFromStepTriggers
@@ -63,13 +65,10 @@
         42: Dead # The Answer to the Ultimate Question of Life, the Universe, and Everything
     - type: Damageable
       damageContainer: SiliconRadiation
-    - type: StatusEffects
+    - type: StatusEffectReceiver
       allowed:
-      - Stun
-      - KnockedDown
-      - SlowedDown
-      - Pacified
-      - Flashed
+      - StatusEffectKnockdown
+      - GraveShiftStatusEffectPacified
     - type: Uncloneable
     - type: Tag
       tags:
@@ -115,13 +114,24 @@
           Bloodloss:
             0
     - type: InjectableSolution
-    - type: SolutionContainerManager
     - type: Dna
     - type: Absorbable
     - type: Fingerprint
     - type: Perishable
-    - type: Hunger
-    - type: Thirst
+    - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+      satiations:
+        Hunger:
+          prototype: NormalSatiationHunger
+        Thirst:
+          prototype: NormalSatiationThirst
+    - type: SatiationSpeedModifier
+      satiations:
+        Hunger:
+          thresholds:
+            Starving: 0.75
+        Thirst:
+          thresholds:
+            Parched: 0.75
     - type: FootprintOwner
     - type: ItemSlots # No infinite batteries.
 
@@ -136,7 +146,7 @@
   - type: Clothing
     sprite: _Goobstation/Clothing/Belt/geminiprojector.rsi
   - type: StealTarget
-    stealGroup: ClothingBeltGeminiHoloProjector
+    stealGroup: [ ClothingBeltGeminiHoloProjector ]
   - type: CloneProjector
     clonedItemBlacklist:
       components:

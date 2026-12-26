@@ -7,6 +7,7 @@
   children:
   - Controls
   - CharacterCreation
+  - GraveShiftCrewSkills # GraveShift
 
 - type: guideEntry
   id: Controls
@@ -14,11 +15,19 @@
   text: "/ServerInfo/Guidebook/NewPlayer/Controls/Controls.xml"
   children:
   - Radio
+  - GraveShiftNanoChat # GraveShift
+  - GraveShiftCharacterVoices # GraveShift
+  - Writing
 
 - type: guideEntry
   id: Radio
   name: guide-entry-radio
-  text: "/ServerInfo/Guidebook/NewPlayer/Controls/Radio.xml" 
+  text: "/ServerInfo/Guidebook/NewPlayer/Controls/Radio.xml"
+
+- type: guideEntry
+  id: Writing
+  name: guide-entry-writing
+  text: "/ServerInfo/Guidebook/Writing.xml"
 
 - type: guideEntry
   id: CharacterCreation
@@ -26,7 +35,7 @@
   text: "/ServerInfo/Guidebook/NewPlayer/CharacterCreation.xml"
   children:
   - YourFirstCharacter
-  - Species 
+  - Species
 
 - type: guideEntry
   id: YourFirstCharacter

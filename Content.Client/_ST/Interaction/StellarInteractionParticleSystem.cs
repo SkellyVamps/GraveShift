@@ -127,7 +127,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
         if (!Exists(performer) || !Exists(target))
             return null;
 
-        if (TryComp<StealthComponent>(performer, out var stealth) && stealth.Enabled)
+        if (HasComp<InStealthComponent>(performer)) // GraveShift - official stealth refactor: a cloaked entity carries InStealthComponent
             return null;
 
         var type = ev.Type;
@@ -161,7 +161,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
         var startPos = _xform.ToCoordinates(frame, _xform.GetMapCoordinates(performer, performerXform)).Position;
         var endPos = _xform.ToCoordinates(frame, _xform.GetMapCoordinates(target, targetXform)).Position;
         var inHandDelta = new Vector2(0, 0.85f);
-        var particle = Spawn(InteractionParticleIds[type], new EntityCoordinates(frame, startPos));
+        var particle = SpawnAttachedTo(InteractionParticleIds[type], new EntityCoordinates(frame, startPos));
 
         if (type == StellarInteractionParticleType.InHand)
         {

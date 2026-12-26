@@ -173,7 +173,8 @@ public sealed partial class AutomationFilterSystem : EntitySystem
             NameFilterMode.Contain => name.Contains(check),
             NameFilterMode.Start => name.StartsWith(check),
             NameFilterMode.End => name.EndsWith(check),
-            NameFilterMode.Match => name == check
+            NameFilterMode.Match => name == check,
+            _ => throw new ArgumentOutOfRangeException(nameof(ent.Comp.Mode), ent.Comp.Mode, null)
         };
         // entity names usually don't change except for the end including a label
         args.CouldAllow = ent.Comp.Mode switch
@@ -229,8 +230,8 @@ public sealed partial class AutomationFilterSystem : EntitySystem
         if (!TryComp<ItemSlotsComponent>(ent, out var slots))
             return;
 
-        if (!_slots.TryGetSlot(ent, CombinedFilterComponent.FilterAName, out var filterA, slots) ||
-            !_slots.TryGetSlot(ent, CombinedFilterComponent.FilterBName, out var filterB, slots))
+        if (!_slots.TryGetSlot((ent.Owner, slots), CombinedFilterComponent.FilterAName, out var filterA) ||
+            !_slots.TryGetSlot((ent.Owner, slots), CombinedFilterComponent.FilterBName, out var filterB))
         {
             Log.Error($"{ToPrettyString(ent)} was missing filter slots!");
             RemCompDeferred<CombinedFilterComponent>(ent);
@@ -254,7 +255,7 @@ public sealed partial class AutomationFilterSystem : EntitySystem
         Dirty(ent);
 
         var msg = Loc.GetString("logic-gate-cycle", ("gate", ent.Comp.Gate.ToString().ToUpper()));
-        _popup.PopupClient(msg, ent, args.User);
+        _popup.PopupEntity(msg, ent, args.User);
     }
 
     private void OnCombinedExamined(Entity<CombinedFilterComponent> ent, ref ExaminedEvent args)
@@ -276,7 +277,8 @@ public sealed partial class AutomationFilterSystem : EntitySystem
             LogicGate.Xor => a != b,
             LogicGate.Nor => !(a || b),
             LogicGate.Nand => !(a && b),
-            LogicGate.Xnor => a == b
+            LogicGate.Xnor => a == b,
+            _ => throw new ArgumentOutOfRangeException(nameof(ent.Comp.Gate), ent.Comp.Gate, null)
         };
         args.CouldAllow = couldAllowA || couldAllowB; // if any subfilter could allow it, this could allow it too
     }
@@ -382,7 +384,7 @@ public sealed partial class AutomationFilterSystem : EntitySystem
         if (!TryComp<ItemSlotsComponent>(ent, out var slots))
             return;
 
-        if (!_slots.TryGetSlot(ent, ent.Comp.FilterSlotId, out var filterSlot, slots))
+        if (!_slots.TryGetSlot((ent.Owner, slots), ent.Comp.FilterSlotId, out var filterSlot))
         {
             Log.Warning($"Missing filter slot {ent.Comp.FilterSlotId} on {ToPrettyString(ent)}");
             RemCompDeferred<FilterSlotComponent>(ent);

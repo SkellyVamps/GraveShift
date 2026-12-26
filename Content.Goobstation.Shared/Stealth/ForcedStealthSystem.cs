@@ -7,7 +7,7 @@ namespace Content.Goobstation.Shared.Stealth;
 public sealed partial class ForcedStealthSystem : EntitySystem
 {
     [Dependency] private StatusEffectsSystem _status = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
 
     public static readonly EntProtoId ForcedStealth = "ForcedStealthStatusEffect";
 
@@ -24,8 +24,7 @@ public sealed partial class ForcedStealthSystem : EntitySystem
 
     private void OnStatusApplied(Entity<ForcedStealthStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
-        var stealth = EnsureComp<StealthComponent>(args.Target);
-        _stealth.SetVisibility(args.Target, ent.Comp.Visibility, stealth);
+        _stealth.EnsureStaticStealth(args.Target, ent.Comp.Visibility);
     }
 
     private void OnStatusRemoved(Entity<ForcedStealthStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)

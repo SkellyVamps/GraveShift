@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Eye.Blinding.Systems;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -64,7 +65,7 @@ using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Speech.Components;
 using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Speech.Muting;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Content.Shared.Weapons.Melee;
@@ -89,6 +90,7 @@ using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Shared._Goobstation.Wizard;
 
@@ -98,7 +100,6 @@ public abstract class SharedSpellsSystem : EntitySystem
 
     [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] protected readonly IRobustRandom Random = default!;
-    [Dependency] protected readonly IPrototypeManager ProtoMan = default!;
     [Dependency] protected readonly SharedTransformSystem TransformSystem = default!;
     [Dependency] protected readonly EntityLookupSystem Lookup = default!;
     [Dependency] protected readonly SharedMapSystem Map = default!;
@@ -118,10 +119,10 @@ public abstract class SharedSpellsSystem : EntitySystem
     [Dependency] protected readonly TagSystem Tag = default!;
     [Dependency] protected readonly SharedActionsSystem Actions = default!;
     [Dependency] private   readonly INetManager _net = default!;
-    [Dependency] private   readonly StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!; // GraveShift - official blindness status effect
     [Dependency] private   readonly InventorySystem _inventory = default!;
     [Dependency] private   readonly SharedJitteringSystem _jitter = default!;
-    [Dependency] private   readonly SharedStutteringSystem _stutter = default!;
+    [Dependency] private   readonly StutteringSystem _stutter = default!;
     [Dependency] private   readonly SharedMagicSystem _magic = default!;
     [Dependency] private   readonly SharedPopupSystem _popup = default!;
     [Dependency] private   readonly SharedGunSystem _gunSystem = default!;
@@ -211,10 +212,10 @@ public abstract class SharedSpellsSystem : EntitySystem
             return;
         }
 
-        if (TryComp(ev.Target, out StatusEffectsComponent? status))
+        if (HasComp<StatusEffectReceiverComponent>(ev.Target))
         {
             Stun.TryUpdateParalyzeDuration(ev.Target, ev.ParalyzeDuration);
-            _jitter.DoJitter(ev.Target, ev.StutterDuration, true, status: status);
+            _jitter.DoJitter(ev.Target, ev.StutterDuration, true);
         }
 
         EnsureComp<CluwneComponent>(ev.Target);
@@ -233,10 +234,10 @@ public abstract class SharedSpellsSystem : EntitySystem
             return;
         }
 
-        if (TryComp(ev.Target, out StatusEffectsComponent? status))
+        if (HasComp<StatusEffectReceiverComponent>(ev.Target))
         {
             Stun.TryUpdateParalyzeDuration(ev.Target, ev.ParalyzeDuration);
-            _jitter.DoJitter(ev.Target, ev.JitterStutterDuration, true, status: status);
+            _jitter.DoJitter(ev.Target, ev.JitterStutterDuration, true);
             _stutter.DoStutter(ev.Target, ev.JitterStutterDuration, true);
         }
 
@@ -261,7 +262,7 @@ public abstract class SharedSpellsSystem : EntitySystem
             return;
         }
 
-        if (!TryComp(ev.Target, out StatusEffectsComponent? status))
+        if (!HasComp<StatusEffectReceiverComponent>(ev.Target))
             return;
 
         Stun.TryUpdateParalyzeDuration(ev.Target, ev.ParalyzeDuration);
@@ -273,7 +274,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         if (!targetWizard)
             MakeMime(ev.Target);
         else
-            _statusEffects.TryAddStatusEffect<MutedComponent>(ev.Target, "Muted", ev.WizardMuteDuration, true, status);
+            _statusNew.TryUpdateStatusEffectDuration(ev.Target, MutedStatusEffectSystem.Muted, ev.WizardMuteDuration); // GraveShift - official muted status effect
 
         ev.Handled = true;
     }
@@ -288,7 +289,7 @@ public abstract class SharedSpellsSystem : EntitySystem
 
         var (coords, mapCoords, spawnCoords, velocity) = GetProjectileData(ev.Performer);
 
-        var targets = Lookup.GetEntitiesInRange<StatusEffectsComponent>(coords, ev.Range, LookupFlags.Dynamic);
+        var targets = Lookup.GetEntitiesInRange<StatusEffectReceiverComponent>(coords, ev.Range, LookupFlags.Dynamic);
         var hasTargets = false;
 
         foreach (var (target, _) in targets)
@@ -391,7 +392,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         var targets = Lookup.GetEntitiesInRange<DamageableComponent>(coords, ev.KnockdownRange);
         var ghostQuery = GetEntityQuery<GhostComponent>();
         var spectralQuery = GetEntityQuery<SpectralComponent>();
-        var statusQuery = GetEntityQuery<StatusEffectsComponent>();
+        var statusQuery = GetEntityQuery<StatusEffectReceiverComponent>();
         var bodyPartQuery = GetEntityQuery<BodyPartComponent>();
         foreach (var (target, damageable) in targets)
         {
@@ -410,7 +411,7 @@ public abstract class SharedSpellsSystem : EntitySystem
                 origin: ev.Performer,
                 targetPart: TargetBodyPart.All);
 
-            if (!statusQuery.TryComp(target, out var status))
+            if (!statusQuery.HasComp(target))
                 continue;
 
             if (HasComp<SiliconComponent>(target) || HasComp<BorgChassisComponent>(target))
@@ -436,20 +437,12 @@ public abstract class SharedSpellsSystem : EntitySystem
         if (HasComp<GhostComponent>(ev.Target) || HasComp<SpectralComponent>(ev.Target))
             return;
 
-        if (!TryComp(ev.Target, out StatusEffectsComponent? status))
+        if (!HasComp<StatusEffectReceiverComponent>(ev.Target))
             return;
 
-        _statusEffects.TryAddStatusEffect<TemporaryBlindnessComponent>(ev.Target,
-            "TemporaryBlindness",
-            ev.BlindDuration,
-            true,
-            status);
+        _statusNew.TryUpdateStatusEffectDuration(ev.Target, BlindnessSystem.BlindingStatusEffect, ev.BlindDuration);
 
-        _statusEffects.TryAddStatusEffect<BlurryVisionComponent>(ev.Target,
-            "BlurryVision",
-            ev.BlurDuration,
-            true,
-            status);
+        _statusNew.TryUpdateStatusEffectDuration(ev.Target, TimedStatusEffects.BlurryVision, ev.BlurDuration);
 
         if (_net.IsServer)
         {
@@ -457,7 +450,7 @@ public abstract class SharedSpellsSystem : EntitySystem
                 Emote(ev.Target, vocal.ScreamId);
 
             if (ev.Effect != null)
-                Spawn(ev.Effect.Value, Transform(ev.Target).Coordinates);
+                SpawnAttachedTo(ev.Effect.Value, Transform(ev.Target).Coordinates);
         }
 
         ev.Handled = true;
@@ -903,7 +896,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         for (var i = 0; i < Math.Min(tiles.Count, ev.Amount); i++)
         {
             var (coords, _) = Random.PickAndTake(tiles);
-            var trap = Spawn(Random.Pick(ev.Traps), coords);
+            var trap = SpawnAttachedTo(Random.Pick(ev.Traps), coords);
             var trapComp = EnsureComp<WizardTrapComponent>(trap);
             trapComp.IgnoredMinds.Add(mind);
             Dirty(trap, trapComp);
@@ -1270,7 +1263,7 @@ public abstract class SharedSpellsSystem : EntitySystem
                 return;
 
             Audio.PlayPvs(swapSound, transform.Coordinates);
-            var effect = Spawn(swapEffect, transform.Coordinates);
+            var effect = SpawnAttachedTo(swapEffect, transform.Coordinates);
             if (TryComp(effect, out TrailComponent? trail))
             {
                 trail.SpawnPosition = TransformSystem.GetWorldPosition(transform);
@@ -1364,7 +1357,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         if (Hands.TryPickup(user, item, hand, false))
             return item;
 
-        PredictedQueueDel(item);
+        QueueDel(item);
         Actions.SetCooldown(action, TimeSpan.FromSeconds(0.5));
         return null;
     }
@@ -1385,12 +1378,12 @@ public abstract class SharedSpellsSystem : EntitySystem
 
     private void Popup(EntityUid uid, string message, PopupType type = PopupType.Small)
     {
-        _popup.PopupClient(Loc.GetString(message), uid, uid, type);
+        _popup.PopupEntity(Loc.GetString(message), uid, uid, type);
     }
 
     private void PopupLoc(EntityUid uid, string locMessage, PopupType type = PopupType.Small)
     {
-        _popup.PopupClient(locMessage, uid, uid, type);
+        _popup.PopupEntity(locMessage, uid, uid, type);
     }
 
     private bool IsTouchSpellDenied(EntityUid target)
@@ -1469,7 +1462,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         {
             _inventory.TryUnequip(uid, slot, true, force, false, inventoryComponent);
 
-            var ent = Spawn(item, Transform(uid).Coordinates);
+            var ent = SpawnAttachedTo(item, Transform(uid).Coordinates);
             if (!_inventory.TryEquip(uid, ent, slot, true, force, false, inventoryComponent))
             {
                 Del(ent);

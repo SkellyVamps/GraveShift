@@ -6,12 +6,14 @@
   components:
   - type: Action
     raiseOnUser: true
-    icon:
-      sprite: _Goobstation/Actions/actions_revenant.rsi
-      state: transmit
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: NoItem
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/actions_revenant.rsi
+      state: transmit
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
     range: 15

@@ -2,6 +2,7 @@
 
 using Content.Server.GameTicking.Rules;
 using Content.Shared.Mind;
+using Content.Shared.Audio;
 using Robust.Shared.Audio;
 
 namespace Content.Goobstation.Server.Blob.GameTicking;
@@ -9,10 +10,10 @@ namespace Content.Goobstation.Server.Blob.GameTicking;
 [RegisterComponent, Access(typeof(BlobRuleSystem), typeof(BlobCoreSystem), typeof(BlobObserverSystem))]
 public sealed partial class BlobRuleComponent : Component
 {
-    [DataField]
+    [DataField, AllowStereo] // GraveShift: global announcement sound
     public SoundSpecifier? DetectedAudio = new SoundPathSpecifier("/Audio/_Goobstation/Announcements/blob_detected.ogg");
 
-    [DataField]
+    [DataField, AllowStereo] // GraveShift: global station event music
     public SoundSpecifier? CriticalAudio = new SoundPathSpecifier("/Audio/_Goobstation/StationEvents/blobin_time.ogg");
 
     [ViewVariables]

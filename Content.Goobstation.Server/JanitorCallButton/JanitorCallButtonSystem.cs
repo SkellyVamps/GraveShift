@@ -1,3 +1,4 @@
+using Content.Shared.Pinpointer; // NavMapSystem moved to Shared
 using Content.Server.Pinpointer;
 using Content.Server.Radio.EntitySystems;
 using Content.Goobstation.Shared.JanitorCallButton;
@@ -12,6 +13,8 @@ public sealed partial class JanitorCallButtonSystem : EntitySystem
     [Dependency] private RadioSystem _radio = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
 
+    private static readonly ProtoId<RadioChannelPrototype> ServiceChannel = "Service";
+
     [SubscribeLocalEvent]
     private void OnButtonPressed(Entity<JanitorCallButtonComponent> ent, ref JanitorCallButtonPressedEvent args)
     {
@@ -25,7 +28,7 @@ public sealed partial class JanitorCallButtonSystem : EntitySystem
             _radio.SendRadioMessage(
                 ent.Owner,
                 message,
-                _prototypeManager.Index<RadioChannelPrototype>("Service"),
+                _prototypeManager.Index(ServiceChannel),
                 ent.Owner);
         }
     }

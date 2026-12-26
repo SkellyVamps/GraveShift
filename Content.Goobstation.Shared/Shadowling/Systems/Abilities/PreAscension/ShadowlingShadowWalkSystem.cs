@@ -15,7 +15,7 @@ namespace Content.Goobstation.Shared.Shadowling.Systems.Abilities.PreAscension;
 public sealed partial class ShadowlingShadowWalkSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeedModifier = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -94,9 +94,8 @@ public sealed partial class ShadowlingShadowWalkSystem : EntitySystem
         var effectEnt = PredictedSpawnAtPosition(comp.ShadowWalkEffectIn, Transform(uid).Coordinates);
         _transform.SetParent(effectEnt, uid);
 
-        var stealth = EnsureComp<StealthComponent>(uid);
+        var stealth = _stealth.EnsureStaticStealth(uid, -1.5f);
         _stealth.SetThermalsImmune(uid, true, stealth);
-        _stealth.SetVisibility(uid, -1.5f, stealth);
 
         args.Handled = true;
     }

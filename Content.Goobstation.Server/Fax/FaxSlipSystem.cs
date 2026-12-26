@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.DeviceNetwork.Systems;
 using Content.Goobstation.Shared.Fax;
-using Content.Server.DeviceNetwork.Systems;
 using Content.Server.Fax;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
-using Content.Shared.DeviceNetwork;
 using Content.Shared.Fax.Components;
 using Content.Shared.Lube;
 using Robust.Shared.Audio.Systems;
@@ -49,20 +48,19 @@ public sealed partial class FaxSlipSystem : EntitySystem
             if (sendEntity == null)
                 return;
 
-            if (args.Fax.Comp.DestinationFaxAddress == null)
+            if (args.Fax.Comp.DestinationFaxAddress is not { } destination)
                 return;
 
-            if (!args.Fax.Comp.KnownFaxes.TryGetValue(args.Fax.Comp.DestinationFaxAddress, out var faxName))
+            if (!args.Fax.Comp.KnownFaxes.TryGetValue(destination, out var faxName))
                 return;
 
-            var payload = new NetworkPayload()
+            var payload = new FaxSendEntityPayload
             {
-                { DeviceNetworkConstants.Command, FaxConstants.FaxSendEntityCommand },
-                { FaxConstants.FaxEntitySentData, args.Fax.Comp.PaperSlot.Item },
-                { FaxConstants.FaxWorkCrossGridData, ent.Comp.CrossGrid }
+                Entity = sendEntity.Value,
+                CrossGrid = ent.Comp.CrossGrid,
             };
 
-            _deviceNetwork.QueuePacket(args.Fax, args.Fax.Comp.DestinationFaxAddress, payload);
+            _deviceNetwork.SendPacket(args.Fax.Owner, destination, ref payload);
 
             var actor = args.Args.Actor;
             if (actor.IsValid())
@@ -70,7 +68,7 @@ public sealed partial class FaxSlipSystem : EntitySystem
                     LogImpact.Low,
                     $"{ToPrettyString(actor):actor} " +
                     $"sent entity {ToPrettyString(sendEntity)} from \"{args.Fax.Comp.FaxName}\" {ToPrettyString(args.Fax):tool} " +
-                    $"to \"{faxName}\" ({args.Fax.Comp.DestinationFaxAddress}) ");
+                    $"to \"{faxName}\" ({destination}) ");
 
             args.Fax.Comp.SendTimeoutRemaining += args.Fax.Comp.SendTimeout;
 

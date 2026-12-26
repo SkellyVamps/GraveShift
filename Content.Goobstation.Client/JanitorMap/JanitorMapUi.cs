@@ -11,6 +11,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Map;
 using Robust.Shared.Utility;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Client.JanitorMap;
 
@@ -55,7 +56,7 @@ public sealed class JanitorMapUiFragment : BoxContainer
         if (player is not { } playerEntity || !entities.TryGetComponent<TransformComponent>(playerEntity, out var transform))
             return;
 
-        var stationSystem = entities.System<SharedStationSystem>();
+        var stationSystem = entities.System<StationSystem>();
         var station = stationSystem.GetOwningStation(playerEntity, transform);
         var grid = station != null
             ? stationSystem.GetLargestGrid((station.Value, null))

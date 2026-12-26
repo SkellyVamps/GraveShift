@@ -6,8 +6,10 @@
   components:
   - type: Action
     itemIconStyle: BigItem
-    icon:
-      sprite: Objects/Misc/fire_extinguisher.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Objects/Misc/fire_extinguisher.rsi
       state: fire_extinguisher_open
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SelfExtinguishEvent

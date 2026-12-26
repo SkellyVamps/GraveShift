@@ -22,7 +22,7 @@
                 <Label Name="SurplusLabel" />
             </BoxContainer>
 
-            <controls:HLine Color="#404040" Thickness="1" Margin="0 4" />
+            <controls:Separator ColorOverride="#404040" Thickness="1" Margin="0 4"/>
 
             <Label Text="{Loc 'ptl-ui-input-controls'}" StyleClasses="LabelHeading" />
             <BoxContainer Orientation="Horizontal">
@@ -42,7 +42,7 @@
                 <Button Name="InputGW" Text="GW" MinWidth="48" StyleClasses="OpenLeft" ToggleMode="True" />
             </BoxContainer>
 
-            <controls:HLine Color="#404040" Thickness="1" Margin="0 4" />
+            <controls:Separator ColorOverride="#404040" Thickness="1" Margin="0 4"/>
 
             <Label Text="{Loc 'ptl-ui-output-controls'}" StyleClasses="LabelHeading" />
             <BoxContainer Orientation="Horizontal">
@@ -61,7 +61,7 @@
             </BoxContainer>
             <Label Name="ObstructedLabel" Text="{Loc 'ptl-ui-obstructed'}" FontColorOverride="#e03c3c" Visible="False" />
 
-            <controls:HLine Color="#404040" Thickness="1" Margin="0 4" />
+            <controls:Separator ColorOverride="#404040" Thickness="1" Margin="0 4"/>
 
             <BoxContainer Orientation="Horizontal">
                 <Label Text="{Loc 'ptl-ui-earnings'}" HorizontalExpand="True" />

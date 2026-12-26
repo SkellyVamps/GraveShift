@@ -3,7 +3,7 @@ using Content.Goobstation.Common.BlockTeleport;
 using Content.Goobstation.Common.Grab;
 using Content.Goobstation.Common.MartialArts;
 using Content.Goobstation.Common.Religion;
-using Content.Goobstation.Shared.Bible;
+using Content.Shared.Bible.Components;
 using Content.Shared._Goobstation.Wizard.FadingTimedDespawn;
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._Shitcode.Heretic.Systems.Abilities;
@@ -16,6 +16,8 @@ using Content.Shared.Timing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Timing;
+using Content.Shared.Timing.Systems;
+using Content.Shared.Timing.Components;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
@@ -62,8 +64,8 @@ public sealed class CosmicRunesSystem : EntitySystem
             _useDelay.IsDelayed((args.Used, useDelay)))
             return;
 
-        _useDelay.TryResetDelay(args.Used, false, useDelay);
-        _audio.PlayPredicted(bible.HealSoundPath, Transform(ent).Coordinates, args.User);
+        _useDelay.TryResetDelay((args.Used, useDelay));
+        _audio.PlayPredicted(bible.HealSound, Transform(ent).Coordinates, args.User);
         EnsureComp<FadingTimedDespawnComponent>(ent).Lifetime = 0f;
         args.Handled = true;
     }
@@ -101,13 +103,13 @@ public sealed class CosmicRunesSystem : EntitySystem
 
         if (HasComp<StarMarkComponent>(user))
         {
-            _popup.PopupClient(Loc.GetString("heretic-cosmic-rune-fail-star-mark"), user, user);
+            _popup.PopupEntity(Loc.GetString("heretic-cosmic-rune-fail-star-mark"), user, user);
             return false;
         }
 
         if (!_transform.InRange(ent.Owner, user, ent.Comp.Range))
         {
-            _popup.PopupClient(Loc.GetString("heretic-cosmic-rune-fail-range"), user, user);
+            _popup.PopupEntity(Loc.GetString("heretic-cosmic-rune-fail-range"), user, user);
             return false;
         }
 

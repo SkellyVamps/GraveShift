@@ -8,6 +8,7 @@ using Content.Shared.Popups;
 using Content.Shared.Timing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
+using Content.Shared.Timing.Systems;
 
 namespace Content.Goobstation.Shared.Gangwars.Systems;
 
@@ -84,7 +85,7 @@ public sealed partial class QuickhackSystem : EntitySystem
 
         if (!canHack && user is { } recipient)
         {
-            _popup.PopupClient(Loc.GetString("quickhack-failed"), recipient, recipient);
+            _popup.PopupEntity(Loc.GetString("quickhack-failed"), recipient, recipient);
             _audio.PlayPredicted(ent.Comp.FailSound, ent, recipient);
         }
 

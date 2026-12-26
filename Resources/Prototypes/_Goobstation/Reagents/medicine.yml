@@ -82,15 +82,14 @@
           inverted: true
         walkSpeedModifier: 0.8
         sprintSpeedModifier: 0.8
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
         conditions:
         - !type:StaminaDamageThreshold
           min: 80
         - !type:ReagentCondition
           reagent: Probital
           min: 20
-        key: Stutter
-        component: StutteringAccent
+        effectProto: GraveShiftStatusEffectStutter
       - !type:ModifyStatusEffect # go to sleep once cycle elapses
         conditions:
         - !type:StaminaDamageThreshold
@@ -163,7 +162,8 @@
       - !type:ModifyBloodLevel
         amount: 3
       # Adding it part of a food as well makes you metabolize it twice as fast. Moved SatiateHunger to Medicine to have it properly be metabolized.
-      - !type:SatiateHunger
+      - !type:Satiate
+        satiationType: Hunger
         factor: 1.5 # 50% less
 
 - type: reagent
@@ -1094,9 +1094,8 @@
           types:
             Poison: -2
             Radiation: -2 # grants 100% protection from rads until higher rad values
-      - !type:GenericStatusEffect
-        key: RadiationProtection
-        component: RadiationProtection
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectRadiationProtection
         time: 2
         type: Add
 
@@ -1138,9 +1137,8 @@
           inverted: true
         walkSpeedModifier: 0.75
         sprintSpeedModifier: 0.75
-      - !type:GenericStatusEffect
-        key: Stutter
-        component: StutteringAccent
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectStutter
       - !type:Jitter
       - !type:ModifyParalysis
         conditions:
@@ -1335,9 +1333,8 @@
       - !type:SuppressPain
         amount: 25
         time: 30
-      - !type:GenericStatusEffect
-        key: Adrenaline
-        component: IgnoreSlowOnDamage
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectAdrenaline
         time: 2
       - !type:HealthChange
         damage:
@@ -1372,9 +1369,8 @@
       - !type:SuppressPain
         amount: 400
         time: 30
-      - !type:GenericStatusEffect
-        key: Adrenaline
-        component: IgnoreSlowOnDamage
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectAdrenaline
         time: 5
       - !type:HealthChange
         damage:
@@ -1460,8 +1456,8 @@
     Narcotic:
       metabolismRate: 0.25
       effects:
-      - !type:GenericStatusEffect
-        key: KnockedDown
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectKnockedDown
         time: 3
         type: Remove
       - !type:ModifyStatusEffect
@@ -1472,9 +1468,8 @@
         effectProto: StatusEffectDrowsiness
         time: 10
         type: Remove
-      - !type:GenericStatusEffect
-        key: Adrenaline
-        component: IgnoreSlowOnDamage
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectAdrenaline
         time: 5
       - !type:TakeStaminaDamage
         amount: -10

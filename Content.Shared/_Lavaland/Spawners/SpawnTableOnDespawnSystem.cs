@@ -1,4 +1,4 @@
-﻿using Content.Shared.EntityTable;
+using Content.Shared.EntityTable;
 using Robust.Shared.Spawners;
 
 namespace Content.Shared._Lavaland.Spawners;
@@ -22,7 +22,7 @@ public sealed class SpawnTableOnDespawnSystem : EntitySystem
         var picked = _table.GetSpawns(comp.Table);
         foreach (var pick in picked)
         {
-            Spawn(pick, xform.Coordinates);
+            SpawnAttachedTo(pick, xform.Coordinates);
         }
     }
 }

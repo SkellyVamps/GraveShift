@@ -254,11 +254,11 @@ public sealed partial class StoreTreeMenu : FancyWindow
         if (listing.ProductEntity is { } entity)
             return _sprite.GetPrototypeIcon(entity).Default;
 
+        // GraveShift - action icons are now the action entity's sprite (ActionComponent.Icon removed upstream)
         if (listing.ProductAction is { } actionId &&
             _proto.TryIndex(actionId, out var actionProto) &&
-            actionProto.TryGetComponent<ActionComponent>(out var action, _entMan.ComponentFactory) &&
-            action.Icon != null)
-            return _sprite.Frame0(action.Icon);
+            actionProto.HasComp<ActionComponent>(_entMan.ComponentFactory))
+            return _sprite.GetPrototypeIcon(actionId).Default;
 
         return null;
     }

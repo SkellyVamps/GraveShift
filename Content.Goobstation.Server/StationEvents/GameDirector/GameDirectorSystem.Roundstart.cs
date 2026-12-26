@@ -1,3 +1,4 @@
+using Content.Shared.Antag.Components;
 using System.Linq;
 using Content.Goobstation.Server.StationEvents.Components;
 using Content.Server.Antag.Components;
@@ -69,7 +70,7 @@ public sealed partial class GameDirectorSystem
             return;
 
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out _, out var scheduler, out _))
+        while (query.MoveNext(out _, out var scheduler, out _, out _))
         {
             var purchases = scheduler.Purchases
                 .Where(p => p.Roundstart && HasComp<AntagSelectionComponent>(p.Rule))

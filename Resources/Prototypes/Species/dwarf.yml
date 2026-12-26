@@ -18,3 +18,10 @@
   defaultWidth: 1
   maxWidth: 1.3
   # end Goobstation: port EE height/width sliders
+  defaultSoundsBySex:
+  - UnisexDwarf
+  - FemaleDwarf
+  - UnisexDwarf
+  voices:
+  - UnisexDwarf
+  - FemaleDwarf

@@ -2,7 +2,6 @@
 
 using Content.Server.Stack;
 using Content.Shared.Construction;
-using Content.Shared.Prototypes;
 using Content.Shared.Stacks;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
@@ -13,10 +12,11 @@ namespace Content.Server.Construction.Completions
     [DataDefinition]
     public sealed partial class SpawnPrototype : IGraphAction
     {
-        [DataField("prototype")]
-        public EntProtoId Prototype { get; private set; } = string.Empty;
-        [DataField("amount")]
-        public int Amount { get; private set; } = 1;
+        [DataField(required: true)]
+        public EntProtoId Prototype;
+
+        [DataField]
+        public int Amount = 1;
 
         public void PerformAction(EntityUid uid, EntityUid? userUid, IEntityManager entityManager)
         {
@@ -25,9 +25,12 @@ namespace Content.Server.Construction.Completions
 
             var coordinates = entityManager.GetComponent<TransformComponent>(uid).Coordinates;
 
-            if (EntityPrototypeHelpers.HasComponent<StackComponent>(Prototype))
+            // TODO: pass the PrototypeManager into IGraphAction.
+            var protoMan = IoCManager.Resolve<IPrototypeManager>();
+
+            if (protoMan.TryIndex(Prototype, out EntityPrototype? proto) && proto.HasComp<StackComponent>(entityManager.ComponentFactory))
             {
-                var stackEnt = entityManager.SpawnEntity(Prototype, coordinates);
+                var stackEnt = entityManager.SpawnAttachedTo(Prototype, coordinates);
                 var stack = entityManager.GetComponent<StackComponent>(stackEnt);
                 entityManager.EntitySysManager.GetEntitySystem<StackSystem>().SetCount((stackEnt, stack), Amount);
             }
@@ -35,7 +38,7 @@ namespace Content.Server.Construction.Completions
             {
                 for (var i = 0; i < Amount; i++)
                 {
-                    entityManager.SpawnEntity(Prototype, coordinates);
+                    entityManager.SpawnAttachedTo(Prototype, coordinates);
                 }
             }
 

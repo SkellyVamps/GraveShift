@@ -23,6 +23,16 @@
   components:
   - type: Sprite
     state: mecha_clamp
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-big
+      right:
+      - state: inhand-right-big
+    size: Ginormous
+    shape:
+    - 0,0,4,3
+  - type: MultiHandedItem
   - type: MechGrabber
     blacklist: # Goobstation blacklist
       tags:
@@ -43,6 +53,16 @@
   components:
   - type: Sprite
     state: mecha_clamp_small
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-small
+      right:
+      - state: inhand-right-small
+    size: Large
+    shape:
+    - 0,0,3,2
+  - type: MultiHandedItem
   - type: MechGrabber
     blacklist: # Goobstation blacklist
       tags:
@@ -51,7 +71,7 @@
       - Mech
     maxContents: 4
     grabDelay: 3
-    grabEnergyDelta: -20
+    grabEnergyCost: 20
   - type: UIFragment
     ui: !type:MechGrabberUi
   - type: ContainerContainer
@@ -71,6 +91,16 @@
   - type: Sprite
     # TODO: use own sprite
     state: mecha_honker
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-honk
+      right:
+      - state: inhand-right-honk
+    size: Ginormous
+    shape:
+    - 0,0,4,3
+  - type: MultiHandedItem
   - type: MechSoundboard
     sounds:
     - collection: BikeHorn

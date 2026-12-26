@@ -830,3 +830,6 @@
 
 - type: Tag
   id: XenobioSlimeFavoriteFood
+
+- type: Tag
+  id: ConveyorAssembly # GraveShift - official removed it; heretic rituals still use it

@@ -2,9 +2,8 @@
 
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Monitor;
+using Content.Shared.DeviceNetwork;
 using Robust.Shared.Prototypes;
-
-namespace Content.Server.Atmos.Monitor.Components;
 
 [RegisterComponent]
 public sealed partial class AtmosMonitorComponent : Component
@@ -65,8 +64,8 @@ public sealed partial class AtmosMonitorComponent : Component
     ///     Registered devices in this atmos monitor. Alerts will be sent directly
     ///     to these devices.
     /// </summary>
-    [DataField("registeredDevices")]
-    public HashSet<string> RegisteredDevices = new();
+    [DataField]
+    public HashSet<DeviceAddress> RegisteredDevices = new();
 
     /// <summary>
     /// Specifies whether this device monitors its own internal pipe network rather than the surrounding atmosphere.

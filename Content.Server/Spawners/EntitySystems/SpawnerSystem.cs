@@ -8,10 +8,10 @@ using Content.Shared._Shitmed.Spawners.EntitySystems; // Shitmed Change
 
 namespace Content.Server.Spawners.EntitySystems;
 
-public sealed class SpawnerSystem : EntitySystem
+public sealed partial class SpawnerSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
     {
@@ -53,7 +53,11 @@ public sealed class SpawnerSystem : EntitySystem
         {
             var entity = _random.Pick(component.Prototypes);
             // Shitmed Change Start
-            var spawnedEnt = SpawnAtPosition(entity, coordinates);
+            EntityUid spawnedEnt;
+            if (component.AllowContainerPlacement)
+                spawnedEnt = SpawnNextToOrDrop(entity, uid);
+            else
+                spawnedEnt = SpawnAtPosition(entity, coordinates);
             var ev = new SpawnerSpawnedEvent(spawnedEnt, HasComp<PettableFriendComponent>(spawnedEnt));
             RaiseLocalEvent(uid, ev);
             // Shitmed Change End

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using System.Linq;
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Lightning;
 using Content.Shared._Goobstation.Wizard.Spellblade;
 using Content.Shared._Shitmed.Targeting;
-using Content.Shared.Atmos.Components;
 using Content.Shared.Damage;
 using Content.Shared.Electrocution;
 using Content.Shared.Mobs.Components;
@@ -16,6 +16,7 @@ using Content.Shared.Weapons.Melee.Events;
 using Content.Server.Atmos.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
+using Content.Shared.Timing.Components;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
@@ -60,7 +61,7 @@ public sealed class SpellbladeSystem : SharedSpellbladeSystem
 
             _damageable.ChangeDamage((uid, damageable), temporal.Damage, targetPart: TargetBodyPart.Chest);
             Audio.PlayPvs(temporal.HitSound, xform.Coordinates);
-            Spawn(temporal.Effect, xform.Coordinates);
+            SpawnAttachedTo(temporal.Effect, xform.Coordinates);
 
             if (temporal.HitsLeft <= 0)
                 RemCompDeferred(uid, temporal);
@@ -139,7 +140,7 @@ public sealed class SpellbladeSystem : SharedSpellbladeSystem
             if (entity == args.User)
                 continue;
 
-            _flammable.AdjustFireStacks(entity, comp.FireStacks, flammable, true);
+            _flammable.AdjustFireStacks((entity, flammable), comp.FireStacks, true);
             success = true;
         }
 
@@ -147,7 +148,7 @@ public sealed class SpellbladeSystem : SharedSpellbladeSystem
             return;
 
         UseDelay.TryResetDelay((uid, useDelay));
-        Spawn(comp.Effect, coords);
+        SpawnAttachedTo(comp.Effect, coords);
         Audio.PlayPvs(comp.Sound, coords);
     }
 

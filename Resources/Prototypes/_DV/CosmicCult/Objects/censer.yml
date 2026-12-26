@@ -43,13 +43,9 @@
     fuelConsumption: 0.5
   - type: RefillableSolution
     solution: Censer
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      Censer:
-        reagents:
-        - ReagentId: Holywater
-          Quantity: 50
-        maxVol: 50
+    - SolutionCosmicCenser
   - type: ItemTogglePointLight
   - type: Spillable
     solution: Censer

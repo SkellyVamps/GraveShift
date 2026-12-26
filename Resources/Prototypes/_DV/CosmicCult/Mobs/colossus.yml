@@ -88,9 +88,6 @@
         - FlyingMobLayer
   - type: WarpPoint
     follow: true
-    blacklist:
-      tags:
-      - GhostOnlyWarp
   - type: Body
     requiredLegs: 0
     prototype: ColossusBody # Goob
@@ -125,7 +122,6 @@
     - CannotSuicide
     - DoorBumpOpener
     - Unimplantable
-    - GhostOnlyWarp # Prevents it from being warped to or being a warp location bombing target
     - TaserImmune
   - type: Damageable
     damageContainer: InorganicMetaphysical
@@ -149,9 +145,19 @@
     allowedStates:
     - Alive
     - Dead
-  - type: Butcherable
-    butcherDelay: 16
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineTime: 16
+    refineResult:
     - id: CosmicCultMindSink
       amount: 1
   - type: PointLight
@@ -177,9 +183,9 @@
     visMask:
     - Normal
     - CosmicCultMonument
-  - type: StatusEffects
+  - type: StatusEffectReceiver
     allowed:
-    - Stutter
+    - GraveShiftStatusEffectStutter
   - type: IntrinsicRadioReceiver
   - type: IntrinsicRadioTransmitter
     channels:

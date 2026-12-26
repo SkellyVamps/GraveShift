@@ -14,8 +14,17 @@ public sealed class ListenEvent : EntityEventArgs
     }
 }
 
-public sealed class ListenAttemptEvent : CancellableEntityEventArgs
+public sealed class ListenAttemptEvent : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
+    /// <inheritdoc/>
+    public void Uncancel() => Cancelled = false;
+
     public readonly EntityUid Source;
 
     public ListenAttemptEvent(EntityUid source)

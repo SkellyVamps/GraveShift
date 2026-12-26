@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
 using Content.Server.Administration.Systems;
 using Content.Server.Antag;
 using Content.Server.Atmos.Components;
@@ -30,7 +31,7 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Nutrition.AnimalHusbandry;
 using Content.Shared.Nutrition.Components;
-using Content.Shared.RatKing;
+using Content.Shared.RatKing.Components;
 using Robust.Server.Audio;
 using Content.Goobstation.Shared.Religion;
 using Content.Server.GameTicking.Rules;
@@ -154,8 +155,7 @@ public sealed class GhoulSystem : EntitySystem
     {
         RemComp<RespiratorComponent>(ent);
         RemComp<BarotraumaComponent>(ent);
-        RemComp<HungerComponent>(ent);
-        RemComp<ThirstComponent>(ent);
+        RemComp<SatiationComponent>(ent); // Goob - Hunger/Thirst were merged into Satiation upstream (#34166)
         RemComp<ReproductiveComponent>(ent);
         RemComp<ReproductivePartnerComponent>(ent);
         RemComp<TemperatureComponent>(ent);
@@ -237,7 +237,7 @@ public sealed class GhoulSystem : EntitySystem
         if (!ent.Comp.GiveBlade || !TryComp(ent, out HandsComponent? hands))
             return;
 
-        var blade = Spawn(ent.Comp.BladeProto, Transform(ent).Coordinates);
+        var blade = SpawnAttachedTo(ent.Comp.BladeProto, Transform(ent).Coordinates);
         EnsureComp<GhoulWeaponComponent>(blade);
         ent.Comp.BoundWeapon = blade;
 
@@ -307,7 +307,7 @@ public sealed class GhoulSystem : EntitySystem
             return;
 
         if (ent.Comp.SpawnOnDeathPrototype != null)
-            Spawn(ent.Comp.SpawnOnDeathPrototype.Value, Transform(ent).Coordinates);
+            SpawnAttachedTo(ent.Comp.SpawnOnDeathPrototype.Value, Transform(ent).Coordinates);
 
         if (!TryComp(ent, out BodyComponent? body))
             return;

@@ -81,11 +81,10 @@ public sealed partial class RepairableSystem
                 FixedPoint2 modifiedBleedStopAbility = 0;
                 healedBleedWound = _wounds.TryHealBleedingWounds(targetedWoundable, repairHealing.BloodlossModifier, out modifiedBleedStopAbility, woundableComp);
                 if (healedBleedWound)
-                    _popup.PopupPredicted(modifiedBleedStopAbility > 0
+                    _popup.PopupEntity(modifiedBleedStopAbility > 0
                             ? Loc.GetString("rebell-medical-item-stop-bleeding-fully")
                             : Loc.GetString("rebell-medical-item-stop-bleeding-partially"),
-                        ent,
-                        user);
+                        ent);
             }
 
             var damageChanged = _damageableSystem.ChangeDamage(targetedWoundable, ent.Comp.Damage, true, false, origin: user);

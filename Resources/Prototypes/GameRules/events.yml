@@ -26,6 +26,7 @@
     - id: SnakeSpawn
     - id: SpiderClownSpawn
     - id: SpiderSpawn
+    - id: VendorMalfunction
     - id: VentClog
     - id: TidemindDevelop # Goobstation - Tidemind
     - id: MothroachSpawn # DeltaV
@@ -35,6 +36,10 @@
     - id: ClownGoblinMigration # Goobstation - New Midrounds
     - !type:NestedSelector # Goobstation
       tableId: FestiveEventTable
+    - !type:NestedSelector # GraveShift - station goal directive
+      tableId: StationGoalEventsTable
+    - !type:NestedSelector # GraveShift - department audit
+      tableId: MeritAuditEventsTable
 
 - type: entityTable
   id: BasicAntagEventsTable
@@ -107,6 +112,16 @@
       max:  20
 
 - type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: BaseStationEventVeryShortDelay
+  components:
+  - type: GameRule
+    delay:
+      min:  5
+      max:  10
+
+- type: entity
   id: BaseStationEventShortDelay
   parent: BaseGameRule
   abstract: true
@@ -143,6 +158,8 @@
   - type: GameRule
     chaosScore: 70
   - type: AnomalySpawnRule
+  - type: DynamicRuleCost
+    cost: 10
 
 - type: entity
   id: BluespaceArtifact
@@ -163,6 +180,8 @@
       Anomaly: 10
     eventType: Chaotic # Goobstation
   - type: BluespaceArtifactRule
+  - type: DynamicRuleCost
+    cost: 10
 
 - type: entity
   id: BluespaceLocker
@@ -180,10 +199,12 @@
   - type: GameRule
     chaosScore: 40
   - type: BluespaceLockerRule
+  - type: DynamicRuleCost
+    cost: 10
 
 - type: entity
-  id: BreakerFlip
   parent: BaseGameRule
+  id: BreakerFlip
   components:
   - type: StationEvent
     weight: 7
@@ -192,14 +213,18 @@
     chaos: # Goobstation
       Power: 30
     eventType: Maintenance # Goobstation
+    startAudio:
+      path: /Audio/Announcements/announce.ogg
   # Goobstation
   - type: GameRule
     chaosScore: 60
   - type: BreakerFlipRule
+  - type: DynamicRuleCost
+    cost: 10
 
 - type: entity
-  id: BureaucraticError
   parent: BaseGameRule
+  id: BureaucraticError
   components:
   - type: StationEvent
     startAnnouncement: station-event-bureaucratic-error-announcement
@@ -217,6 +242,8 @@
     - MedicalIntern
     - SecurityCadet
     - TechnicalAssistant
+  - type: DynamicRuleCost
+    cost: 10
 
 - type: entity
   id: ClericalError
@@ -232,6 +259,8 @@
   - type: GameRule
     chaosScore: 30
   - type: ClericalErrorRule
+  - type: DynamicRuleCost
+    cost: 15
 
 - type: entity
   parent: BaseGameRule
@@ -247,6 +276,8 @@
     chaosScore: 60
   - type: RandomEntityStorageSpawnRule
     prototype: MobSkeletonCloset
+  - type: DynamicRuleCost
+    cost: 50
 
 - type: entity
   parent: BaseGameRule
@@ -333,6 +364,7 @@
     - TerrorObjective
     - MassArrestObjective
     - NinjaSurviveObjective
+    - NinjaKillLimitObjective
   - type: AntagSelection
     agentName: ninja-round-end-agent-name
     definitions:
@@ -413,7 +445,7 @@
       mindRoles:
       - MindRoleParadoxClone
   - type: DynamicRuleCost
-    cost: 50
+    cost: 75
 
 #- type: entity   Goobstaion start - disabled until rework
 #  parent: BaseGameRule
@@ -504,6 +536,8 @@
   - type: GameRule
     chaosScore: 80 # most of the time scrubbers just clean it
   - type: GasLeakRule
+  - type: DynamicRuleCost
+    cost: 25
 
 - type: entity
   id: KudzuGrowth
@@ -523,6 +557,8 @@
   - type: GameRule
     chaosScore: 80
   - type: KudzuGrowthRule
+  - type: DynamicRuleCost
+    cost: 40 #this shit can get insane
 
 - type: entity
   id: PowerGridCheck
@@ -536,8 +572,8 @@
       path: /Audio/Announcements/power_off.ogg
       params:
         volume: -4
-    duration: 60
-    maxDuration: 120
+    duration: 50
+    maxDuration: 100
     chaos: # Goobstation
       Power: 150
     eventType: Interference # Goobstation
@@ -545,6 +581,8 @@
   - type: GameRule
     chaosScore: 80
   - type: PowerGridCheckRule
+  - type: DynamicRuleCost
+    cost: 20
 
 - type: entity
   parent: BaseGameRule
@@ -579,6 +617,26 @@
     extraCount: 2
     lightBreakChancePerSecond: 0.0003
     doorToggleChancePerSecond: 0.001
+  - type: DynamicRuleCost
+    cost: 10
+
+- type: entity
+  parent: BaseStationEventVeryShortDelay
+  id: VendorMalfunction
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-vendor-malfunction-announcement
+    startAudio:
+      path: /Audio/Announcements/announce.ogg
+    weight: 5
+    duration: 1
+    eventType: Neutral # GraveShift: Goob's event type, stated like the other events here (Neutral is also the default)
+  # GraveShift: Goob's SecretPlus needs a chaos score on every rule it can fire; harmless event, priced like MimicVendorRule
+  - type: GameRule
+    chaosScore: 20
+  - type: VendorMalfunctionRule
+  - type: DynamicRuleCost
+    cost: 5
 
 - type: entity
   id: VentClog
@@ -603,13 +661,17 @@
     - Slime
     - SpaceGlue
     - SpaceLube
+  - type: DynamicRuleCost
+    cost: 15
+
+# Critters
 
 - type: entity
   id: SlimesSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAnnouncement: station-event-vent-creatures-start-horde-announcement
     startAudio:
       path: /Audio/Announcements/aliens.ogg
     earliestStart: 20
@@ -627,13 +689,15 @@
     table: !type:GroupSelector # DeltaV: EntityTable instead of spawn entries
       children:
       - id: XenobioSlimeBabySpawner # goob edit - nuke wizden slimes in favor of xenobio
+  - type: DynamicRuleCost
+    cost: 30
 
 - type: entity
   id: SnakeSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAnnouncement: station-event-vent-creatures-start-horde-announcement
     startAudio:
       path: /Audio/Announcements/attention.ogg
     earliestStart: 20
@@ -653,13 +717,15 @@
       - id: MobPurpleSnake
       - id: MobSmallPurpleSnake
       - id: MobCobraSpace
+  - type: DynamicRuleCost
+    cost: 30
 
 - type: entity
   id: SpiderSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAnnouncement: station-event-vent-creatures-start-horde-announcement
     startAudio:
       path: /Audio/Announcements/aliens.ogg
     earliestStart: 20
@@ -674,15 +740,22 @@
   - type: GameRule
     chaosScore: 240
   - type: VentCrittersRule
-    table: # DeltaV: EntityTable instead of spawn entries
-      id: MobGiantSpiderAngry
+    table: !type:GroupSelector # DeltaV: EntityTable instead of spawn entries
+      children:
+      - id: MobGiantSpiderTarantulaAngry
+      - id: MobGiantSpiderHunterAngry
+      - id: MobGiantSpiderGuardAngry
+      - id: MobGiantSpiderMidwifeAngry
+      - id: MobGiantSpiderNurseAngry
+  - type: DynamicRuleCost
+    cost: 30
 
 - type: entity
   id: SpiderClownSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAnnouncement: station-event-vent-creatures-start-horde-announcement
     startAudio:
       path: /Audio/Announcements/attention.ogg
     earliestStart: 45 # DeltaV - was 20
@@ -699,7 +772,9 @@
   - type: VentCrittersRule
     playerRatio: 20 # DeltaV: Clown spiders are very robust
     table: # DeltaV: EntityTable instead of spawn entries
-      id: MobClownSpider
+      id: MobGiantSpiderClownAngry
+  - type: DynamicRuleCost
+    cost: 30
 
 - type: entity
   id: ZombieOutbreak
@@ -708,7 +783,7 @@
   - type: StationEvent
     earliestStart: 60 # Goobstation - was 90 (impossible on goob)
     minimumPlayers: 40
-    weight: 1 # Zombies was happening basically every single survival round, so now it's super rare
+    weight: 1
     duration: 1
     occursDuringRoundEnd: false
     chaos: # Goobstation
@@ -832,6 +907,8 @@
         - CommandStaff
       mindRoles:
       - MindRoleTraitorSleeper
+  - type: DynamicRuleCost
+    cost: 50
 
 - type: entity
   id: MassHallucinations
@@ -854,6 +931,8 @@
     maxSoundDistance: 7
     sounds:
       collection: Paracusia
+  - type: DynamicRuleCost
+    cost: 10
 
 - type: entity
   parent: BaseGameRule
@@ -872,11 +951,15 @@
   - type: GameRule
     chaosScore: 150
   - type: IonStormRule
+  - type: DynamicRuleCost
+    cost: 25
 
 - type: entity
   id: MimicVendorRule
   parent: BaseGameRule
   components:
+  - type: DynamicRuleCost # GraveShift: budget price in the Dynamic game mode
+    cost: 15
   - type: StationEvent
     earliestStart: 0
     minimumPlayers: 20
@@ -917,6 +1000,8 @@
     - Service
     blacklist:
     - External # don't space everything
+  - type: DynamicRuleCost
+    cost: 25
 
 - type: entity
   parent: BaseGameRule
@@ -925,7 +1010,6 @@
   - type: StationEvent
     earliestStart: 0
     duration: 1
-    minimumPlayers: 1
     maxOccurrences: 2
     weight: 10
   - type: RandomSpawnRule
@@ -945,6 +1029,8 @@
     duration: null
   - type: SpaceSpawnRule
     spawnDistance: 0
+  - type: DynamicRuleCost
+    cost: 45
   - type: AntagSpawner
     prototype: PlayerEngineeringBorgDerelictGhostRole
   - type: AntagSelection
@@ -982,6 +1068,8 @@
       min: 1
       max: 1
       pickPlayer: false
+  - type: DynamicRuleCost
+    cost: 45
 
 - type: entity
   parent: BaseGameRule
@@ -1005,6 +1093,8 @@
       min: 1
       max: 1
       pickPlayer: false
+  - type: DynamicRuleCost
+    cost: 45
 
 - type: entity
   parent: BaseGameRule
@@ -1028,6 +1118,8 @@
       min: 1
       max: 1
       pickPlayer: false
+  - type: DynamicRuleCost
+    cost: 45
 
 - type: entity
   parent: BaseGameRule
@@ -1051,6 +1143,8 @@
       min: 1
       max: 1
       pickPlayer: false
+  - type: DynamicRuleCost
+    cost: 45
 
 - type: entity
   parent: BaseGameRule
@@ -1076,3 +1170,5 @@
       min: 1
       max: 1
       pickPlayer: false
+  - type: DynamicRuleCost
+    cost: 45

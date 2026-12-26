@@ -1,8 +1,9 @@
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Goobstation.Shared.Wraith.Events;
+using Content.Shared.Wall;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Maps;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Robust.Shared.Audio.Systems;
@@ -28,13 +29,13 @@ public sealed partial class RevenantShockwaveSystem : EntitySystem
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
-    private EntityQuery<StatusEffectsComponent> _statusEffectsQuery;
+    private EntityQuery<StatusEffectReceiverComponent> _receiverQuery;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        _statusEffectsQuery = GetEntityQuery<StatusEffectsComponent>();
+        _receiverQuery = GetEntityQuery<StatusEffectReceiverComponent>();
 
         SubscribeLocalEvent<RevenantShockwaveComponent, RevenantShockwaveEvent>(OnShockwave);
     }
@@ -50,13 +51,13 @@ public sealed partial class RevenantShockwaveSystem : EntitySystem
 
         foreach (var entity in lookup)
         {
-            if (_tag.HasTag(entity, ent.Comp.WallTag) || _tag.HasTag(entity, ent.Comp.WindowTag))
+            if (HasComp<WallComponent>(entity) || _tag.HasTag(entity, ent.Comp.WindowTag))
             {
                 _damageable.TryChangeDamage(entity, ent.Comp.StructureDamage, true, origin: ent.Owner);
                 continue;
             }
 
-            if (!_statusEffectsQuery.TryComp(entity, out var statusEffect))
+            if (!_receiverQuery.HasComp(entity)) // GraveShift
                 continue;
 
             _stun.KnockdownOrStun(entity, ent.Comp.KnockdownDuration, true);

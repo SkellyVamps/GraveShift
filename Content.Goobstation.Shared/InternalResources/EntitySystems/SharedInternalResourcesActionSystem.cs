@@ -33,7 +33,7 @@ public abstract partial class SharedInternalResourcesActionSystem : EntitySystem
             return;
 
         var popup = action.Comp.DeficitPopup ?? proto.DeficitPopup;
-        _popupSystem.PopupClient(Loc.GetString(popup), args.User, args.User);
+        _popupSystem.PopupEntity(Loc.GetString(popup), args.User, args.User);
 
         args.Cancelled = true;
     }

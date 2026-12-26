@@ -5,94 +5,96 @@
     # hijacks use key, prevents from using artifact, sadly
     #- id: XenoArtifactEffectUniversalIntercom
     #  weight: 10.0
+    - id: XenoArtifactBecomeLamp
+      weight: 10
+    - id: XenoArtifactBecomeRainbowLamp
+      weight: 1
     - id: XenoArtifactSolutionStorage
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactPhasing
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactWandering
-      weight: 4.0
-    - id: XenoArtifactSpeedUp
-      weight: 4.0
+      weight: 4
     - id: XenoArtifactGhost
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactEffectBadFeeling
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactEffectGoodFeeling
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactEffectJunkSpawn
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactEffectLightFlicker
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactPotassiumWave
-      weight: 7.0
+      weight: 7
     - id: XenoArtifactFloraSpawn
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactChemicalPuddle
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactThrowThingsAround
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactColdWave
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactHeatWave
-      weight: 4.0
+      weight: 4
     - id: XenoArtifactFoamMild
-      weight: 8.0
+      weight: 8
     - id: XenoArtifactRandomInstrumentSpawn
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactMonkeySpawn
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactRadioactive
-      weight: 8.0
+      weight: 8
     - id: XenoArtifactChargeBattery
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactKnock
-      weight: 4.0
+      weight: 4
     - id: XenoArtifactMagnet
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactMagnetNegative
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactStealth
-      weight: 1.0
+      weight: 1
     - id: XenoArtifactRareMaterialSpawnSilver
       weight: 1.8 # amount is laughable
     - id: XenoArtifactRareMaterialSpawnPlasma
-      weight: 2.0 # amount is laughable
+      weight: 2 # amount is laughable
     - id: XenoArtifactRareMaterialSpawnGold
       weight: 1.8 # amount is laughable
     - id: XenoArtifactRareMaterialSpawnUranium
-      weight: 1.0 # amount is laughable
+      weight: 1 # amount is laughable
     - id: XenoArtifactAngryCarpSpawn
-      weight: 4.0
+      weight: 4
     - id: XenoArtifactFaunaSpawn
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactHostileFaunaSpawn
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactCashSpawn
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactShatterWindows
-      weight: 8.0
+      weight: 8
     - id: XenoArtifactFoamGood
-      weight: 4.0
+      weight: 4
     - id: XenoArtifactFoamDangerous
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactPuddleRare
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactAnomalySpawn
-      weight: 10.0
+      weight: 10
     - id: XenoArtifactIgnite
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactTeleport
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactEmp
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactPolyMonkey
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactPolyLuminous
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactPolyLizard
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactRadioactiveStrong
-      weight: 3.0
+      weight: 3
     - id: XenoArtifactMaterialSpawnGlass
       weight: 3.3
     - id: XenoArtifactMaterialSpawnSteel
@@ -100,46 +102,48 @@
     - id: XenoArtifactMaterialSpawnPlastic
       weight: 3.3
     - id: XenoArtifactPortal
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactArtifactSpawn
       weight: 0.5
     - id: XenoArtifactShuffle
-      weight: 3.0
+      weight: 3
     - id: XenoArtifactHealAll
-      weight: 1.0
+      weight: 1
     - id: XenoArtifactTesla # Goob edit - funny
       weight: 0.1
     - id: XenoArtifactSingularity
       weight: 0.1
     - id: XenoArtifactExplosionScary
-      weight: 1.0
+      weight: 1
     - id: XenoArtifactBoom
-      weight: 5.0
+      weight: 5
     - id: XenoArtifactEffectCreationGasPlasma
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactEffectCreationGasTritium
-      weight: 2.0
+      weight: 2
     - id: XenoArtifactEffectCreationGasAmmonia
-      weight: 3.0
+      weight: 3
     - id: XenoArtifactEffectCreationGasFrezon
-      weight: 1.0
+      weight: 1
     - id: XenoArtifactEffectCreationGasNitrousOxide
-      weight: 4.0
+      weight: 4
     - id: XenoArtifactEffectCreationGasCarbonDioxide
-      weight: 4.0
+      weight: 4
 
 - type: entityTable
   id: XenoArtifactEffectsHandheldOnlyTable
   table: !type:GroupSelector
     children:
-    #- id: XenoArtifactBecomeRandomInstrument
-    #  weight 10.0 # removed until we have value-based system
+    #- id: XenoArtifactBecomeRandomInstrument # removed until we have value-based system
+    #  weight: 1
     #- id: XenoArtifactGun
-    #  weight 4.0 #it conflicts with default interaction - it should activate artifact nodes
+    #  weight: 0.4 #it conflicts with default interaction - it should activate artifact nodes
     - id: XenoArtifactOmnitool
-      weight: 10.0
+      weight: 1
     - id: XenoArtifactDrill
-      weight: 10.0
+      weight: 1
+    - id: XenoArtifactSpeedUp
+      weight: 4
 
 - type: entity
   id: BaseXenoArtifactEffect
@@ -169,6 +173,27 @@
     group: XenoArtifactNode
 
 - type: entity
+  id: XenoArtifactBecomeLamp
+  parent: BaseOneTimeXenoArtifactEffect
+  description: Emits strange light
+  components:
+  - type: XAEApplyComponents
+    components:
+    - type: PointLight
+    - type: RandomPointLight
+
+- type: entity
+  id: XenoArtifactBecomeRainbowLamp
+  parent: BaseOneTimeXenoArtifactEffect
+  description: Emits shifting light
+  components:
+  - type: XAEApplyComponents
+    components:
+    - type: PointLight
+      radius: 3
+    - type: RgbLightController
+
+- type: entity
   id: XenoArtifactEffectUniversalIntercom
   parent: BaseOneTimeXenoArtifactEffect
   categories: [ HideSpawnMenu ] #goob - clean up spawn menu
@@ -181,6 +206,7 @@
       toggleOnInteract: false
       listenRange: 3
     - type: Speech
+    - type: VoiceRadioDevice # GraveShift - speaker volume and hold to talk
     - type: RadioSpeaker
       toggleOnInteract: false
     - type: ActivatableUI
@@ -257,10 +283,10 @@
   components:
   - type: XAEApplyComponents
     components:
-    - type: SolutionContainerManager
-      solutions:
-        beaker:
-          maxVol: 150
+    - type: Solution
+      id: beaker
+      solution:
+        maxVol: 120
     - type: FitsInDispenser
       solution: beaker
     - type: RefillableSolution
@@ -308,7 +334,9 @@
           Blunt: 4
       soundHit:
         path: /Audio/Weapons/bladeslice.ogg
-    - type: Sharp
+    - type: Tool
+      qualities:
+      - Slicing
 
 - type: entity
   id: XenoArtifactGenerateEnergy
@@ -502,8 +530,7 @@
     - type: EntityTableSpawner
       deleteSpawnerAfterSpawn: false
       table: !type:GroupSelector
-        rolls: !type:RangeNumberSelector
-          range: 1, 4
+        rolls: 1, 4
         children:
         - !type:NestedSelector
           tableId: GenericTrashItems
@@ -532,12 +559,10 @@
     components:
     - type: EntityTableSpawner
       deleteSpawnerAfterSpawn: false
-      table: !type:AllSelector
-        children:
-        - id: FoodBanana
-          rolls: !type:ConstantNumberSelector
-            value: 6
-          prob: 0.5
+      table:
+        id: FoodBanana
+        amount: !type:BinomialNumberSelector
+          trials: 6
   - type: XAECreatePuddle
     chemAmount:
       min: 1
@@ -560,9 +585,8 @@
     components:
     - type: EntityTableSpawner
       deleteSpawnerAfterSpawn: false
-      table: !type:AllSelector
-        children:
-        - id: RandomFloraTree
+      table: !type:NestedSelector
+        tableId: FloraTreeTable
 
 - type: entity
   id: XenoArtifactChemicalPuddle
@@ -665,9 +689,8 @@
     components:
     - type: EntityTableSpawner
       deleteSpawnerAfterSpawn: false
-      table: !type:AllSelector
-        children:
-        - id: RandomInstruments
+      table: !type:NestedSelector
+        tableId: RandomInstrumentTable
 
 - type: entity
   id: XenoArtifactMonkeySpawn
@@ -689,9 +712,9 @@
       table: !type:GroupSelector
         children:
         - id: MobMonkey
-          weight: 95.0
+          weight: 95
         - id: MobGorilla
-          weight: 5.0
+          weight: 5
 
 - type: entity
   id: XenoArtifactRadioactive
@@ -765,41 +788,9 @@
   - type: XAEApplyComponents
     components:
     - type: Stealth
-      hadOutline: true
-    - type: StealthOnMove
-      passiveVisibilityRate: -0.10
-      movementVisibilityRate: 0.10
-
-- type: entity
-  id: XenoArtifactRareMaterialSpawn
-  categories: [ HideSpawnMenu ] #goob - clean up spawn menu
-  parent: BaseXenoArtifactEffect # todo: splice into different well-named effects, amounts should reflect how rare material is
-  description: Create rare materials
-  components:
-  - type: XAEApplyComponents
-    applyIfAlreadyHave: true
-    refreshOnReactivate: true
-    components:
-    - type: EntityTableSpawner
-      deleteSpawnerAfterSpawn: false
-      table: !type:AllSelector
-        children:
-        - id: SilverOre1
-          rolls: !type:ConstantNumberSelector
-            value: 6
-          prob: 0.3
-        - id: PlasmaOre1
-          rolls: !type:ConstantNumberSelector
-            value: 6
-          prob: 0.3
-        - id: GoldOre1
-          rolls: !type:ConstantNumberSelector
-            value: 6
-          prob: 0.3
-        - id: UraniumOre1
-          rolls: !type:ConstantNumberSelector
-            value: 6
-          prob: 0.3
+      data:
+        passiveVisibilityRate: -0.10
+        movementVisibilityRate: 0.10
 
 - type: entity
   id: XenoArtifactRareMaterialSpawnSilver
@@ -818,12 +809,12 @@
     components:
     - type: EntityTableSpawner
       deleteSpawnerAfterSpawn: false
-      table: !type:AllSelector
-        children:
-        - id: SilverOre1
-          rolls: !type:ConstantNumberSelector
-            value: 6
-          prob: 0.3
+      autoStack: true
+      table:
+        id: SilverOre1
+        rolls: !type:ConstantNumberSelector
+          value: 6
+        prob: 0.7
 
 - type: entity
   id: XenoArtifactRareMaterialSpawnPlasma
@@ -842,12 +833,12 @@
     components:
     - type: EntityTableSpawner
       deleteSpawnerAfterSpawn: false
-      table: !type:AllSelector
-        children:
-        - id: PlasmaOre1
-          rolls: !type:ConstantNumberSelector
-            value: 6
-          prob: 0.3
+      autoStack: true
+      table:
+        id: PlasmaOre1
+        rolls: !type:ConstantNumberSelector
+          value: 6
+        prob: 0.3
 
 - type: entity
   id: XenoArtifactRareMaterialSpawnGold
@@ -866,12 +857,12 @@
     components:
     - type: EntityTableSpawner
       deleteSpawnerAfterSpawn: false
-      table: !type:AllSelector
-        children:
-        - id: GoldOre1
-          rolls: !type:ConstantNumberSelector
-            value: 6
-          prob: 0.3
+      autoStack: true
+      table:
+        id: GoldOre1
+        rolls: !type:ConstantNumberSelector
+          value: 6
+        prob: 0.3
 
 - type: entity
   id: XenoArtifactRareMaterialSpawnUranium
@@ -890,12 +881,12 @@
     components:
     - type: EntityTableSpawner
       deleteSpawnerAfterSpawn: false
-      table: !type:AllSelector
-        children:
-        - id: UraniumOre1
-          rolls: !type:ConstantNumberSelector
-            value: 3
-          prob: 0.3
+      autoStack: true
+      table:
+        id: UraniumOre1
+        amount: !type:BinomialNumberSelector
+          trials: 3
+          chance: 0.3
 
 - type: entity
   id: XenoArtifactAngryCarpSpawn
@@ -917,7 +908,6 @@
       table: !type:GroupSelector
         children:
         - id: MobCarpMagic
-          weight: 1.0
         - id: MobCarpHolo
           weight: 1.0
         - id: MobDragonDungeon # Goobstation?
@@ -950,26 +940,19 @@
         - id: MobKangaroo
         - id: MobFox
         - id: MobPenguin
-          amount: !type:RangeNumberSelector
-            range: 1, 2
+          amount: 1, 2
         - id: MobMothroach
-          amount: !type:RangeNumberSelector
-            range: 1, 2
+          amount: 1, 2
         - id: MobCorgiPuppy
-          amount: !type:RangeNumberSelector
-            range: 1, 2
+          amount: 1, 2
         - id: MobCatKitten
-          amount: !type:RangeNumberSelector
-            range: 1, 2
+          amount: 1, 2
         - id: MobCat
-          amount: !type:RangeNumberSelector
-            range: 1, 2
+          amount: 1, 2
         - id: MobBee
-          amount: !type:RangeNumberSelector
-            range: 2, 5
+          amount: 2, 5
         - id: MobGoat
-          amount: !type:RangeNumberSelector
-            range: 1, 3
+          amount: 1, 3
         - id: MobMonkeySyndicateAgent #so lucky
           prob: 0.03
 
@@ -1019,8 +1002,7 @@
     - type: EntityTableSpawner
       deleteSpawnerAfterSpawn: false
       table: !type:GroupSelector
-        rolls: !type:RangeNumberSelector
-          range: 2, 4
+        rolls: 2, 4
         children:
         - id: SpaceCash10
           weight: 0.75
@@ -1226,10 +1208,10 @@
     refreshOnReactivate: true
     components:
     - type: EntityTableSpawner
+      autoStack: true
       deleteSpawnerAfterSpawn: false
-      table: !type:GroupSelector
-        children:
-        - id: SheetGlass
+      table:
+        id: SheetGlass
 
 - type: entity
   id: XenoArtifactMaterialSpawnSteel
@@ -1242,10 +1224,10 @@
     refreshOnReactivate: true
     components:
     - type: EntityTableSpawner
+      autoStack: true
       deleteSpawnerAfterSpawn: false
-      table: !type:GroupSelector
-        children:
-        - id: SheetSteel
+      table:
+        id: SheetSteel
 
 - type: entity
   id: XenoArtifactMaterialSpawnPlastic
@@ -1258,10 +1240,10 @@
     refreshOnReactivate: true
     components:
     - type: EntityTableSpawner
+      autoStack: true
       deleteSpawnerAfterSpawn: false
-      table: !type:GroupSelector
-        children:
-        - id: SheetPlastic
+      table:
+        id: SheetPlastic
 
 - type: entity
   id: XenoArtifactPortal
@@ -1288,9 +1270,8 @@
     components:
     - type: EntityTableSpawner
       deleteSpawnerAfterSpawn: false
-      table: !type:AllSelector
-        children:
-        - id: RandomArtifactSpawner
+      table: !type:NestedSelector
+        tableId: RandomArtifactTable
 
 - type: entity
   id: XenoArtifactShuffle
@@ -1317,9 +1298,13 @@
       components:
       - MobState
     damage:
-      groups:
-        Brute: -300
-        Burn: -300
+      types:
+        Blunt: -100
+        Piercing: -100
+        Slash: -100
+        Heat: -100
+        Cold: -100
+        Shock: -100
 
 - type: entity
   id: XenoArtifactTesla
@@ -1333,9 +1318,8 @@
     components:
     - type: EntityTableSpawner
       deleteSpawnerAfterSpawn: false
-      table: !type:AllSelector
-        children:
-        - id: Singularity
+      table:
+        id: TeslaEnergyBall
 
 - type: entity
   id: XenoArtifactSingularity
@@ -1349,9 +1333,8 @@
     components:
     - type: EntityTableSpawner
       deleteSpawnerAfterSpawn: false
-      table: !type:AllSelector
-        children:
-        - id: TeslaEnergyBall
+      table:
+        id: Singularity
 
 - type: entity
   id: XenoArtifactExplosionScary

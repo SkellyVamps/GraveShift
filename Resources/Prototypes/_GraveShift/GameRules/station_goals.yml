@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Station goal event: Central Command faxes the station one long-term project for the shift.
+# The table is nested into BasicCalmEventsTable (GameRules/events.yml) and DynamicGameRulesTable
+# (GameRules/roundstart.yml). Do not add the rule to the table inside DynamicRule: that path skips
+# EventManagerSystem.CanRun and would not respect the once-per-round limit.
+
+- type: entityTable
+  id: StationGoalEventsTable
+  table: !type:AllSelector
+    children:
+    - id: StationGoalDirective
+
+- type: entity
+  parent: BaseGameRule # no start delay (BaseStationEvent adds one)
+  id: StationGoalDirective
+  components:
+  - type: StationEvent
+    weight: 20
+    earliestStart: 15
+    minimumPlayers: 5
+    maxOccurrences: 1 # once per round
+    duration: null # stays active for the round and keeps evaluating the goal
+    occursDuringRoundEnd: false
+    eventType: Neutral
+  - type: GameRule
+    chaosScore: 0
+  - type: StationGoalRule

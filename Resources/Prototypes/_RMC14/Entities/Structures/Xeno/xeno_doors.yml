@@ -6,6 +6,9 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 3
+    muffle: 0.7
   - type: InteractionOutline
   - type: Sprite
     sprite: _RMC14/Structures/Xenos/xeno_resin_door.rsi
@@ -59,8 +62,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   - type: IconSmooth
-    key: walls
-    mode: NoSprite
+    key: doors # GraveShift - IconSmooth refactor: doors use the doors key, NoSprite mode is gone
   - type: Airlock
     emergencyAccessLayer: false
     animatePanel: false
@@ -104,5 +106,4 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
   - type: IconSmooth
-    key: walls
-    mode: NoSprite
+    key: doors # GraveShift - IconSmooth refactor: doors use the doors key, NoSprite mode is gone

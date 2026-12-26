@@ -1,3 +1,4 @@
+using Content.Shared.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -88,6 +89,6 @@ public sealed partial class ShadowlingAscensionEggComponent : Component
     /// <summary>
     /// The theme that plays on successful ascension.
     /// </summary>
-    [DataField]
+    [DataField, AllowStereo] // GraveShift: global station event music
     public SoundSpecifier AscensionTheme = new SoundPathSpecifier("/Audio/_Goobstation/Shadowling/shadowascension.ogg");
 }

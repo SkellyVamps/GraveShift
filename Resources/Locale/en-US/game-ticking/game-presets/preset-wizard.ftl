@@ -1,4 +1,4 @@
-﻿## Survivor
+## Survivor
 
 roles-antag-survivor-name = Survivor
 # It's a Halo reference
@@ -32,7 +32,7 @@ survivor-round-end-alive-on-shuttle-count =
 
 ## Wizard
 # Goob commented out.
-#objective-issuer-swf = [color=turquoise]The Space Wizards Federation[/color]
+objective-issuer-swf = [color=turquoise]The Space Wizards Federation[/color]
 #
 #wizard-title = Wizard
 #wizard-description = There's a Wizard on the station! You never know what they might do.
@@ -48,3 +48,7 @@ survivor-round-end-alive-on-shuttle-count =
 #wizard-round-end-name = wizard
 
 ## TODO: Wizard Apprentice (Coming sometime post-wizard release)
+
+roles-antag-wizard-objective = Use your mastery of the arcane to sow chaos and discord.
+
+wizard-round-end-name = wizard

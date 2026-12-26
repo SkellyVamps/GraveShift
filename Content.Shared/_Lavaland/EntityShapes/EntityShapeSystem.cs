@@ -1,10 +1,11 @@
-﻿using Content.Shared._Lavaland.Anger.Systems;
+using Content.Shared._Lavaland.Anger.Systems;
 using Content.Shared._Lavaland.EntityShapes.Components;
 using Content.Shared._Lavaland.EntityShapes.Shapes;
 using Content.Shared._Lavaland.Megafauna.Events;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Lavaland.EntityShapes;
@@ -15,7 +16,6 @@ public sealed class EntityShapeSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPrototypeManager _protoMan = default!;
     [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
 
     private EntityQuery<ShapeSpawnerComponent> _spawnerQuery;
     private EntityQuery<ShapeSpawnerCounterComponent> _counterQuery;
@@ -46,7 +46,7 @@ public sealed class EntityShapeSystem : EntitySystem
 
             if (counterComp.Counter == counterComp.MaxCounter)
             {
-                PredictedQueueDel(uid);
+                QueueDel(uid);
                 continue;
             }
 
@@ -143,8 +143,10 @@ public sealed class EntityShapeSystem : EntitySystem
         SpawnEntityShape(spawner.Shape, uid, spawner.Spawn, out _, spawner.AlignCoords);
     }
 
-    private System.Random GetRandom()
+    private IRobustRandom GetRandom()
     {
-        return new System.Random((int) _timing.CurTick.Value);
+        var random = new RobustRandom();
+        random.SetSeed((int) _timing.CurTick.Value);
+        return random;
     }
 }

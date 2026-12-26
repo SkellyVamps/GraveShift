@@ -24,9 +24,9 @@ public abstract partial class SharedCustomLawboardSystem : EntitySystem
     public static List<SiliconLaw> SanitizeLaws(List<SiliconLaw> listToSanitize)
     {
         var sanitizedLaws = new List<SiliconLaw>();
-        foreach (SiliconLaw law in listToSanitize.Take(MaxLaws)) // clamp to maxlaws  
+        foreach (SiliconLaw law in listToSanitize.Take(MaxLaws)) // clamp to maxlaws
         {
-            var sanitizedLaw = law.LawString.Replace("\n", " "); // Remove newlines cause they mess chat up when the law is stated  
+            var sanitizedLaw = law.LawString.Replace("\n", " "); // Remove newlines cause they mess chat up when the law is stated
 
             // clamp max law length
             if (sanitizedLaw.Length > MaxLawLength)
@@ -63,7 +63,7 @@ public abstract partial class SharedCustomLawboardSystem : EntitySystem
 
         if (args.Popup)
         {
-            _popup.PopupClient(Loc.GetString("custom-lawboard-updated"), args.Actor, args.Actor); // This is entirely to make the UI feel responsive
+            _popup.PopupEntity(Loc.GetString("custom-lawboard-updated"), args.Actor, args.Actor); // This is entirely to make the UI feel responsive
         }
     }
 

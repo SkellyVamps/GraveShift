@@ -37,7 +37,7 @@ public sealed class NullspaceRenderer : IDisposable
 
     private const int WallFrameSize = EyeManager.PixelsPerMeter;
     private const string WallRsi = "/Textures/Structures/Walls/solid.rsi";
-    private const string WallState = "solid";
+    private const string WallState = "wall"; // GraveShift - IconSmooth 2.0: solid.rsi is now official's wall0-13 cardinal corner set
 
     private static readonly string[] SpotNames = { "spot0", "spot1", "spot2", "spot3" };
     private static readonly string[] SpotDirectionNames = { "spot0Dir", "spot1Dir", "spot2Dir", "spot3Dir" };
@@ -627,10 +627,12 @@ public sealed class NullspaceRenderer : IDisposable
             var east = frame is 0 or 1;
             var box = UIBox2.FromDimensions(new Vector2(frame * WallFrameSize, 0f), new Vector2(WallFrameSize, WallFrameSize));
 
-            DrawCorner(handle, rsi, east ? 4 : 0, RsiDirection.East, box);
-            DrawCorner(handle, rsi, east ? 1 : 0, RsiDirection.South, box);
-            DrawCorner(handle, rsi, west ? 4 : 0, RsiDirection.West, box);
-            DrawCorner(handle, rsi, west ? 1 : 0, RsiDirection.North, box);
+            // GraveShift - IconSmooth 2.0 (CardinalCornerSpriteSmoothing) numbering: 1 = first cardinal of the corner
+            // connected, 2 = second cardinal connected. Corner order is SE (S, E), NE (E, N), NW (N, W), SW (W, S).
+            DrawCorner(handle, rsi, east ? 1 : 0, RsiDirection.East, box);
+            DrawCorner(handle, rsi, east ? 2 : 0, RsiDirection.South, box);
+            DrawCorner(handle, rsi, west ? 1 : 0, RsiDirection.West, box);
+            DrawCorner(handle, rsi, west ? 2 : 0, RsiDirection.North, box);
         }
     }
 

@@ -10,9 +10,11 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/Magic/disintegrate.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi # Goob edit
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Wizard/actions.rsi
       state: gib
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction

@@ -1,0 +1,11 @@
+- type: entity
+  parent: BaseKey # GraveShift: like all other vehicle keys, tiny
+  id: VehicleKeyJanicart
+  name: janicart keys
+  description: Interesting design.
+  components:
+  - type: Sprite
+    sprite: Objects/Vehicles/janicart.rsi
+    state: keys
+  - type: Tag
+    tags: [ JanicartKeys, VehicleKey ] # GraveShift: VehicleKey

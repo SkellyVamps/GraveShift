@@ -21,7 +21,7 @@ public sealed partial class CreateRQuantityEntityReactionEffectSystem : EntityEf
 
         for (var i = 0; i < quantity; i++)
         {
-            var uid = EntityManager.SpawnEntity(args.Effect.Entity, coords);
+            var uid = Spawn(args.Effect.Entity, coords);
             _transform.AttachToGridOrMap(uid);
         }
     }

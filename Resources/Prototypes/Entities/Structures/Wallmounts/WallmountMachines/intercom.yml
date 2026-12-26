@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: BaseWallmountMachine
+  parent: [ BaseWallmountMachine, StructureHealthMachineWeak ]
   id: BaseIntercom
   name: intercom
   description: An intercom. For when the station just needs to know something.
@@ -21,7 +21,9 @@
     listenRange: 2
     toggleOnInteract: false
   - type: RadioSpeaker
+    powerRequired: true # GraveShift - silent without power
     toggleOnInteract: false
+  - type: VoiceRadioDevice # GraveShift - speaker volume and hold to talk
   - type: ListenBlacklist # Goobstation - its annoying as shit
     blacklist:
       components:
@@ -46,6 +48,7 @@
     noRot: false
     drawdepth: SmallObjects
     sprite: Structures/Wallmounts/intercom.rsi
+    offset: 0, -0.25
     layers:
     - state: base
     - state: unshaded
@@ -68,8 +71,7 @@
     layoutId: Intercom
   - type: ActivatableUIRequiresPower
   - type: ActivatableUI
-    key: enum.IntercomUiKey.Key
-    singleUser: true
+    key: enum.IntercomUiKey.Key # GraveShift - no longer singleUser: several people and the station AI can use it at once
   - type: UserInterface
     interfaces:
       enum.IntercomUiKey.Key:
@@ -84,29 +86,20 @@
     - key_slots
   - type: Destructible
     thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 200
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-      - trigger:
-          !type:DamageTrigger
-          damage: 100
-        behaviors:
-          - !type:DoActsBehavior
-            acts: [ "Destruction" ]
-          - !type:PlaySoundBehavior
-            sound:
-              collection: MetalGlassBreak
-              params:
-                volume: -4
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+          params:
+            volume: -4
+      - !type:EmptyContainersBehaviour
+        containers:
+        - key_slots
   - type: GenericVisualizer
     visuals:
-      enum.WiresVisualLayers.MaintenancePanel:
-        enum.WiresVisualLayers.MaintenancePanel:
-          True: { visible: true }
-          False: { visible: false }
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
           True: { visible: true }
@@ -121,6 +114,7 @@
           False: { visible: false }
 
 - type: entity
+  parent: [ BaseWallmountMetallic, StructureHealthMachineFlimsy ]
   id: IntercomAssembly
   name: intercom assembly
   description: An intercom. It doesn't seem very helpful right now.
@@ -128,11 +122,23 @@
   - type: Sprite
     drawdepth: SmallObjects
     sprite: Structures/Wallmounts/intercom.rsi
+    offset: 0, -0.25
     layers:
     - state: build
     - state: panel
       visible: false
       map: [ "wires" ]
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+          params:
+            volume: -4
   - type: Appearance
   - type: GenericVisualizer
     visuals:

@@ -73,13 +73,13 @@ public sealed partial class EnchanterSystem : EntitySystem
         var user = args.User;
         if (_enchanting.FindEnchanter(item) is not {} enchanter)
         {
-            _popup.PopupClient(Loc.GetString("enchanting-tool-no-enchanter"), user, user);
+            _popup.PopupEntity(Loc.GetString("enchanting-tool-no-enchanter"), user, user);
             return;
         }
 
         if (_userQuery.HasComp(user) == false)
         {
-            _popup.PopupClient(Loc.GetString("enchanter-disallowed-enchant"), user, user);
+            _popup.PopupEntity(Loc.GetString("enchanter-disallowed-enchant"), user, user);
             return;
         }
 
@@ -104,7 +104,7 @@ public sealed partial class EnchanterSystem : EntitySystem
         GetPossibleEnchants(ent, item);
         if (_pool.Count == 0)
         {
-            _popup.PopupClient(Loc.GetString("enchanter-cant-enchant"), item, user);
+            _popup.PopupEntity(Loc.GetString("enchanter-cant-enchant"), item, user);
             return false;
         }
 

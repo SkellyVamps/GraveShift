@@ -4,7 +4,7 @@ using Content.Goobstation.Common.Religion;
 using Content.Server._DV.CosmicCult.Components;
 using Content.Server.Actions;
 using Content.Server.Atmos.Components;
-using Content.Goobstation.Shared.Bible; // Goobstation - Bible
+using Content.Shared.Bible.Components; // Goobstation - Bible
 using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;
@@ -14,7 +14,8 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
+using Content.Shared.StatusEffectNew;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
@@ -67,7 +68,7 @@ public sealed class CosmicRiftSystem : EntitySystem
                 continue;
 
             var pos = riftXform.Coordinates;
-            Spawn(comp.PulseVFX, pos);
+            SpawnAttachedTo(comp.PulseVFX, pos);
             _mobs.Clear();
             _lookup.GetEntitiesInRange<MobStateComponent>(pos, comp.PulseRange, _mobs);
             _mobs.RemoveWhere(target => _chaplainsQuery.HasComp(target) || _cultistsQuery.HasComp(target) || _colossiQuery.HasComp(target));
@@ -78,7 +79,7 @@ public sealed class CosmicRiftSystem : EntitySystem
                 if (!_random.Prob(comp.PulseProb)) continue;
                 var damageMultiplier = Math.Clamp(comp.PulseRange / distance, 1, 10); //0.2 damage per second at max distance, up to 2 per second if closer
                 var effectDuration = _random.Next(10, 40); //2-8 damage at max distance, 20-80 damage at min distance
-                _statusEffects.TryAddStatusEffect<CosmicEntropyDebuffComponent>(mob, "EntropicDegen", TimeSpan.FromSeconds(effectDuration), true);
+                _statusEffects.TryUpdateStatusEffectDuration(mob, TimedStatusEffects.EntropicDegen, TimeSpan.FromSeconds(effectDuration));
                 if (TryComp<CosmicEntropyDebuffComponent>(mob, out var debuff)) debuff.Degen =
                 new(){DamageDict = new(){
                     {"Cold", 0.05 * damageMultiplier},
@@ -140,7 +141,7 @@ public sealed class CosmicRiftSystem : EntitySystem
         args.Handled = true;
         var tgtpos = Transform(target).Coordinates;
         var actionEnt = _actions.AddAction(uid, uid.Comp.CosmicFragmentationAction);
-        Spawn(uid.Comp.AbsorbVFX, tgtpos);
+        SpawnAttachedTo(uid.Comp.AbsorbVFX, tgtpos);
         comp.ActionEntities.Add(actionEnt);
         comp.CosmicFragmentationActionEntity = actionEnt;
         comp.CosmicEmpowered = true;

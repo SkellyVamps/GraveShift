@@ -110,7 +110,7 @@
         mask:
         - Opaque
   - type: StaminaDamageOnCollide
-    damage: 25
+    damage: 17 # GraveShift: two thirds of 25, following the disabler rebalance
   - type: Projectile
     impactEffect: BulletImpactEffectBlueDisabler
     damage:

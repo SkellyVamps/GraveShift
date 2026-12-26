@@ -48,7 +48,7 @@ public sealed partial class LightEaterSystem : EntitySystem
         component.Activated = !component.Activated;
         if (!component.Activated)
         {
-            var lightEater = Spawn(component.LightEaterProto, Transform(uid).Coordinates);
+            var lightEater = SpawnAttachedTo(component.LightEaterProto, Transform(uid).Coordinates);
             component.LightEaterEntity = lightEater;
             if (!_handsSystem.TryPickupAnyHand(uid, lightEater))
             {
@@ -72,7 +72,7 @@ public sealed partial class LightEaterSystem : EntitySystem
         {
             if (HasComp<PoweredLightComponent>(target))
             {
-                Spawn("Ash", Transform(target).Coordinates);
+                SpawnAttachedTo("Ash", Transform(target).Coordinates);
                 QueueDel(target);
                 continue;
             }
@@ -87,7 +87,7 @@ public sealed partial class LightEaterSystem : EntitySystem
                             continue;
 
                         // not checking for point lights cuz of pda lights
-                        Spawn("Ash", Transform(target).Coordinates);
+                        SpawnAttachedTo("Ash", Transform(target).Coordinates);
                         QueueDel(containerItem);
                     }
                 }

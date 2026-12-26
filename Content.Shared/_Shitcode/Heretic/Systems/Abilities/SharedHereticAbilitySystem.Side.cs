@@ -22,7 +22,7 @@ public abstract partial class SharedHereticAbilitySystem
         {
             foreach (var effect in effects)
             {
-                PredictedQueueDel(effect.Owner);
+                QueueDel(effect.Owner);
             }
             args.Handled = true;
             return;
@@ -71,7 +71,7 @@ public abstract partial class SharedHereticAbilitySystem
             return;
         }
 
-        var newSpear = Spawn(spearAction.SpearProto, Transform(ent).Coordinates);
+        var newSpear = SpawnAttachedTo(spearAction.SpearProto, Transform(ent).Coordinates);
         if (!_hands.TryForcePickupAnyHand(ent, newSpear, false, hands))
         {
             QueueDel(newSpear);
@@ -93,7 +93,7 @@ public abstract partial class SharedHereticAbilitySystem
 
         if (!IsTileRust(xform.Coordinates, out _))
         {
-            Popup.PopupClient(Loc.GetString("heretic-ability-fail-tile-underneath-not-rusted"), ent, ent);
+            Popup.PopupEntity(Loc.GetString("heretic-ability-fail-tile-underneath-not-rusted"), ent, ent);
             return;
         }
 

@@ -4,9 +4,9 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.Atmos.Piping.EntitySystems
 {
-    public sealed class AtmosPipeColorSystem : EntitySystem
+    public sealed partial class AtmosPipeColorSystem : EntitySystem
     {
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+        [Dependency] private SharedAppearanceSystem _appearance = default!;
 
         public override void Initialize()
         {
@@ -43,6 +43,20 @@ namespace Content.Server.Atmos.Piping.EntitySystems
 
             var ev = new AtmosPipeColorChangedEvent(color);
             RaiseLocalEvent(uid, ref ev);
+        }
+
+        // GraveShift - the view variables window only knows the component, so look up which entity has it.
+        internal void SetColorFromViewVariables(AtmosPipeColorComponent component, Color color)
+        {
+            var query = AllEntityQuery<AtmosPipeColorComponent>();
+            while (query.MoveNext(out var uid, out var other))
+            {
+                if (!ReferenceEquals(component, other))
+                    continue;
+
+                SetColor(uid, component, color);
+                return;
+            }
         }
     }
 }

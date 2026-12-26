@@ -77,8 +77,18 @@
         0: Alive
         30: Critical
         50: Dead
-    - type: Butcherable
-      spawned:
+    - type: ToolRefinable
+      qualityNeeded: Slicing
+      verbText: refined-slice-verb-name
+      verbDefaultTooltip: refined-slice-verb-message-default
+      toolMissingQualityTooltip: refined-slice-verb-message-tool
+      startRefinePopupType: small
+      popupForUser: refined-butchered-success
+      popupForOther: refined-butchered-success-others
+      verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+      sound: !type:SoundPathSpecifier
+        path: /Audio/Items/Culinary/chop.ogg
+      refineResult:
         - id: FoodMeatFish
           amount: 1
     - type: MeleeWeapon
@@ -109,34 +119,17 @@
     - type: FlavorProfile
       flavors:
       - fishy
-    - type: Thirst
-      startingThirst: 25
-      thresholds:
-        OverHydrated: 35
-        Okay: 25
-        Thirsty: 15
-        Parched: 10
-        Dead: 0
-      baseDecayRate: 0.04
-    - type: Hunger
-      startingHunger: 25
-      thresholds:
-        Overfed: 35
-        Okay: 25
-        Peckish: 15
-        Starving: 10
-        Dead: 0
-      baseDecayRate: 0.04
+    - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+      satiations:
+        Hunger:
+          prototype: GoobCarpHunger
+        Thirst:
+          prototype: GoobCarpThirst
     - type: Extractable
       grindableSolutionName: food
-    - type: SolutionContainerManager
+    - type: SolutionManager # GraveShift - converted from the old format
       solutions:
-        food:
-          reagents:
-          - ReagentId: UncookedAnimalProteins
-            Quantity: 3
-          - ReagentId: CarpoToxin
-            Quantity: 3
+      - SolutionCarpGoldfish
     - type: Clothing
       quickEquip: false
       clothingVisuals:

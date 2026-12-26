@@ -36,27 +36,27 @@ public sealed partial class ObraDinnClockSystem : EntitySystem
 
         if (ent.Comp.Map == null && ent.Comp.Location == null )
         {
-            _popup.PopupPredicted(Loc.GetString("obradinn-activate-fail-case"),args.User,args.User);
+            _popup.PopupEntity(Loc.GetString("obradinn-activate-fail-case"),args.User);
             return;
         }
         if (ent.Comp.Map == null ||  ent.Comp.Map.Value != Transform(args.User).MapID)
         {
-            _popup.PopupPredicted(Loc.GetString("obradinn-activate-fail-map"),args.User,args.User);
+            _popup.PopupEntity(Loc.GetString("obradinn-activate-fail-map"),args.User);
             return;
         }
         if (ent.Comp.Location == null  || !Transform(args.User).Coordinates.TryDistance(EntityManager, ent.Comp.Location.Value, out var distance))
         {
-            _popup.PopupPredicted(Loc.GetString("obradinn-activate-fail-no-distance"),args.User,args.User);
+            _popup.PopupEntity(Loc.GetString("obradinn-activate-fail-no-distance"),args.User);
             return;
         }
 
         if (distance > ent.Comp.DistanceFromCrimeScene)
         {
-            _popup.PopupPredicted(Loc.GetString("obradinn-activate-fail-distance", ("distance",Math.Round(distance))),args.User,args.User);
+            _popup.PopupEntity(Loc.GetString("obradinn-activate-fail-distance", ("distance",Math.Round(distance))),args.User);
             return;
         }
 
-        _popup.PopupPredicted(Loc.GetString("obradinn-activate-success"), args.User,args.User);
+        _popup.PopupEntity(Loc.GetString("obradinn-activate-success"), args.User);
 
         WatchActivates(ent, args.User);
 
@@ -78,7 +78,7 @@ public sealed partial class ObraDinnClockSystem : EntitySystem
 
         if (!_mobstate.IsDead(args.Target.Value) || !TryComp<ObraDinnBodyComponent>(args.Target, out var body))
         {
-            _popup.PopupPredicted(Loc.GetString("obradinn-interact-fail-target"), args.User, args.User);
+            _popup.PopupEntity(Loc.GetString("obradinn-interact-fail-target"), args.User);
             return;
         }
 
@@ -89,7 +89,7 @@ public sealed partial class ObraDinnClockSystem : EntitySystem
         foreach (var witness in body.Witnesses) //if we just copy the list it gets deleted on clear.
             ent.Comp.Witnesses.Add(witness);
 
-        _popup.PopupPredicted(Loc.GetString("obradinn-interact-success"), args.User,args.User);
+        _popup.PopupEntity(Loc.GetString("obradinn-interact-success"), args.User);
         Dirty(ent);
     }
 

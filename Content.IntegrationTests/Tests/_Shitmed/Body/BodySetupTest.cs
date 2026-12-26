@@ -29,6 +29,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
+using Content.Shared.GameTicking;
 
 namespace Content.IntegrationTests.Tests._Shitmed.Body;
 
@@ -85,7 +86,7 @@ public sealed class BodySetupTest
             InnateToolComponent toolComponent = null;
             await server.WaitAssertion(() =>
             {
-                if (!proto.TryGetComponent(out toolComponent, compFactory))
+                if (!proto.TryComp(out toolComponent, compFactory))
                     skip = true;
             });
 

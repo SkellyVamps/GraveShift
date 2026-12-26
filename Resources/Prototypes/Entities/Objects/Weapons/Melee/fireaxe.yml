@@ -9,7 +9,6 @@
   - type: Tag
     tags:
     - FireAxe
-  - type: Sharp
   - type: Execution
     doAfterDuration: 4.0
     decapitation: true # Goobstation - Decapitation
@@ -26,7 +25,7 @@
         # axes are kinda like sharp hammers, you know?
         Blunt: 5
         Slash: 10
-        Structural: 10
+        Structural: 3
       woundSeverityMultipliers:
         Blunt: 2
         Slash: 2.5
@@ -37,8 +36,14 @@
     damage:
       types:
         Slash: 10
-        Structural: 40
+        Structural: 15
   - type: Item
+    shape:
+    - 1,0,2,5
+    - 0,0,0,2
+    storedSprite:
+      state: storage
+      sprite: Objects/Weapons/Melee/fireaxe.rsi # Goob resprite has no storage state; uses the official one
     size: Ginormous
   - type: Clothing
     sprite: _Goobstation/Objects/Weapons/Melee/fireaxe.rsi # Goobstation - resprite
@@ -48,15 +53,17 @@
     - suitStorage  # Goobstation
   - type: Tool
     qualities:
-      - Prying
-      # Goobstation - Fireaxe plating prying
-      - Axing
+    - Prying
+    - Slicing
+    - Sawing
+    - Axing # Goobstation - Fireaxe plating prying
   - type: ToolTileCompatible
   - type: Prying
   - type: UseDelay
     delay: 1
   - type: StealTarget
-    stealGroup: FireAxe
+    stealGroup:
+    - FireAxe
   - type: IgniteOnMeleeHit
     fireStacks: -4
   - type: Scalpel # Shitmed
@@ -70,10 +77,12 @@
 - type: entity
   id: FireAxeFlaming
   name: fire axe
-  parent: [BaseSyndicateContraband, FireAxe]
+  parent: [ BaseSyndicateContraband, FireAxe ]
   description: Why fight fire with an axe when you can fight with fire and axe? Now featuring rugged rubberized handle!
   components:
   - type: MeleeWeapon
+    wideAnimationRotation: 135
+    swingLeft: true
     # Goobstation - fire axe buff
     damage:
       types:
@@ -90,6 +99,14 @@
         Heat: 10
         Slash: 10
         Structural: 80
+  - type: Item
+    shape:
+    - 1,0,2,5
+    - 0,0,0,2
+    storedSprite:
+      state: storage
+      sprite: Objects/Weapons/Melee/fireaxeflaming.rsi # Goob resprite has no storage state; uses the official one
+    size: Ginormous
   - type: IgniteOnMeleeHit
     fireStacks: 5 #Goobchange
   - type: Sprite

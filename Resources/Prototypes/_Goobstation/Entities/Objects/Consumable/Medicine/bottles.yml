@@ -169,14 +169,13 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-heartbreakertoxin
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: HeartbreakerToxin
-          Quantity: 30
+    localizedLabel: reagent-name-heartbreaker-toxin
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: HeartbreakerToxin
+        Quantity: 30
 
 - type: entity
   id: ChemistryBottleMindbreakerToxin
@@ -184,14 +183,13 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-mindbreakertoxin
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: MindbreakerToxin
-          Quantity: 30
+    localizedLabel: reagent-name-mindbreaker-toxin
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: MindbreakerToxin
+        Quantity: 30
 
 - type: entity
   id: ChemistryBottleImpedrezene
@@ -199,14 +197,13 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-impedrezene
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Impedrezene
-          Quantity: 30
+    localizedLabel: reagent-name-impedrezene
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Impedrezene
+        Quantity: 30
 
 - type: entity
   id: ChemistryBottleLexorin
@@ -214,14 +211,13 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-lexorin
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Lexorin
-          Quantity: 30
+    localizedLabel: reagent-name-lexorin
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Lexorin
+        Quantity: 30
 
 
 - type: entity
@@ -230,14 +226,13 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-spacedrugs
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: SpaceDrugs
-          Quantity: 30
+    localizedLabel: reagent-name-space-drugs
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: SpaceDrugs
+        Quantity: 30
 
 - type: entity
   id: ChemistryBottleLipolicide
@@ -245,11 +240,10 @@
   parent: BaseChemistryBottleFilled
   components:
   - type: Label
-    currentLabel: reagent-name-lipolicide
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Lipolicide
-          Quantity: 30
+    localizedLabel: reagent-name-lipolicide
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Lipolicide
+        Quantity: 30

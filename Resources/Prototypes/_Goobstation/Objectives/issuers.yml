@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# GraveShift - official turned objective issuers into prototypes (May 2026).
+# These cover the issuers used by Goob and its downstream antagonists; the names are their existing locale strings.
+
+- type: objectiveIssuer
+  id: AbductorVoices
+  name: objective-issuer-voices
+
+- type: objectiveIssuer
+  id: Abductors
+  name: objective-issuer-abductors
+
+- type: objectiveIssuer
+  id: Blob
+  name: objective-issuer-blob
+
+- type: objectiveIssuer
+  id: CosmicCult
+  name: objective-issuer-cosmiccult
+
+- type: objectiveIssuer
+  id: Devil
+  name: objective-issuer-devil
+
+- type: objectiveIssuer
+  id: GangBoss
+  name: objective-issuer-gang
+
+- type: objectiveIssuer
+  id: Heretic
+  name: objective-issuer-heretic
+
+- type: objectiveIssuer
+  id: Hivemind
+  name: objective-issuer-hivemind
+
+- type: objectiveIssuer
+  id: LordSinguloth
+  name: objective-issuer-lord-singuloth
+
+- type: objectiveIssuer
+  id: NanoTrasen
+  name: objective-issuer-nanotrasen
+
+- type: objectiveIssuer
+  id: Self
+  name: objective-issuer-self
+
+- type: objectiveIssuer
+  id: Shadowling
+  name: objective-issuer-shadowling
+
+- type: objectiveIssuer
+  id: Slasher
+  name: objective-issuer-slasher
+
+- type: objectiveIssuer
+  id: SlaughterBubblegum
+  name: objective-issuer-slaughter-bubblegum
+
+- type: objectiveIssuer
+  id: SlaughterDevil
+  name: objective-issuer-slaughter-devil
+
+- type: objectiveIssuer
+  id: SlaughterSatan
+  name: objective-issuer-slaughter-satan
+
+- type: objectiveIssuer
+  id: SlaughterWizardFirst
+  name: objective-condition-kill-wizard-first
+
+- type: objectiveIssuer
+  id: TigerCooperative
+  name: objective-issuer-tiger
+
+- type: objectiveIssuer
+  id: WizardFederation
+  name: objective-issuer-wizard-federation
+
+- type: objectiveIssuer
+  id: XenomorphHive
+  name: objective-issuer-xenomorph-hive

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.Forensics;
+using Content.Shared.Forensics.Systems;
 using Content.Server.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared._Shitmed.StatusEffects;

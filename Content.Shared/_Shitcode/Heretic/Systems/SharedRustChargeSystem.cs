@@ -8,7 +8,6 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Standing;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Content.Shared.Throwing;
@@ -33,8 +32,8 @@ public abstract class SharedRustChargeSystem : EntitySystem
         SubscribeLocalEvent<RustChargeComponent, LandEvent>(OnLand);
         SubscribeLocalEvent<RustChargeComponent, StopThrowEvent>(OnStopThrow);
         SubscribeLocalEvent<RustChargeComponent, DownAttemptEvent>(OnDownAttempt);
+        SubscribeLocalEvent<RustChargeComponent, KnockDownAttemptEvent>(OnKnockDownAttempt); // GraveShift
         SubscribeLocalEvent<RustChargeComponent, InteractionAttemptEvent>(OnInteractAttempt);
-        SubscribeLocalEvent<RustChargeComponent, BeforeOldStatusEffectAddedEvent>(OnBeforeRustChargeStatusEffect);
         SubscribeLocalEvent<RustChargeComponent, ComponentShutdown>(OnRustChargeShutdown);
     }
 
@@ -46,12 +45,6 @@ public abstract class SharedRustChargeSystem : EntitySystem
         RemCompDeferred<RustObjectsInRadiusComponent>(ent);
     }
 
-    private void OnBeforeRustChargeStatusEffect(Entity<RustChargeComponent> ent, ref BeforeOldStatusEffectAddedEvent args)
-    {
-        if (args.EffectKey == "KnockedDown")
-            args.Cancelled = true;
-    }
-
     private void OnInteractAttempt(Entity<RustChargeComponent> ent, ref InteractionAttemptEvent args)
     {
         args.Cancelled = true;
@@ -60,6 +53,12 @@ public abstract class SharedRustChargeSystem : EntitySystem
     private void OnDownAttempt(Entity<RustChargeComponent> ent, ref DownAttemptEvent args)
     {
         args.Cancel();
+    }
+
+    // GraveShift - knockdowns only: a stun still works during the charge
+    private void OnKnockDownAttempt(Entity<RustChargeComponent> ent, ref KnockDownAttemptEvent args)
+    {
+        args.Cancelled = true;
     }
 
     private void OnPreventCollide(Entity<RustChargeComponent> ent, ref PreventCollideEvent args)

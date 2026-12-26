@@ -15,7 +15,7 @@ public abstract partial class SharedChangelingRegenerateSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedBloodstreamSystem _blood = default!;
+    [Dependency] private BloodstreamSystem _blood = default!;
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
@@ -69,7 +69,7 @@ public abstract partial class SharedChangelingRegenerateSystem : EntitySystem
         if (missingLimbs)
             _audio.PlayPredicted(ent.Comp.RegenSound, ent, ent);
 
-        _popup.PopupClient(Loc.GetString(missingLimbs ? ent.Comp.LimbRegenPopup : ent.Comp.RegenPopup), ent, ent);
+        _popup.PopupEntity(Loc.GetString(missingLimbs ? ent.Comp.LimbRegenPopup : ent.Comp.RegenPopup), ent, ent);
 
         args.Handled = true;
     }

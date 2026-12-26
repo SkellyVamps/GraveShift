@@ -39,13 +39,9 @@
     delay: 12 # contracts take slightly longer to eat so shitters can't weaponize the explosions
     forceFeedDelay: 12
   - type: BadFood
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      food:
-        maxVol: 1
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 1
+    - SolutionPaperSheet
   - type: FlavorProfile
     flavors:
     - paper

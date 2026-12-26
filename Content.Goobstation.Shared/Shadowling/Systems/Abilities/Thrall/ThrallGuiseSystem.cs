@@ -15,7 +15,7 @@ namespace Content.Goobstation.Shared.Shadowling.Systems.Abilities.Thrall;
 public sealed partial class ThrallGuiseSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
 
     public override void Initialize()
@@ -83,8 +83,7 @@ public sealed partial class ThrallGuiseSystem : EntitySystem
         component.NextUpdate = component.GuiseDuration + _timing.CurTime;
         component.Active = true;
 
-        var stealth = EnsureComp<StealthComponent>(uid);
-        _stealth.SetVisibility(uid, -1f, stealth);
+        _stealth.EnsureStaticStealth(uid, -1f);
         args.Handled = true;
     }
 }

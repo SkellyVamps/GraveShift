@@ -1,6 +1,7 @@
 using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.CCVar;
+using Content.Shared.Cloning.Events;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Inventory;
@@ -19,9 +20,6 @@ public sealed partial class DamageableSystem
         SubscribeLocalEvent<DamageableComponent, ComponentGetState>(DamageableGetState);
         SubscribeLocalEvent<DamageableComponent, OnIrradiatedEvent>(OnIrradiated);
         SubscribeLocalEvent<DamageableComponent, RejuvenateEvent>(OnRejuvenate);
-
-        _appearanceQuery = GetEntityQuery<AppearanceComponent>();
-        _damageableQuery = GetEntityQuery<DamageableComponent>();
 
         // Damage modifier CVars are updated and stored here to be queried in other systems.
         // Note that certain modifiers requires reloading the guidebook.
@@ -129,11 +127,11 @@ public sealed partial class DamageableSystem
     {
         if (
             ent.Comp.DamageContainerID is null ||
-            !_prototypeManager.Resolve(ent.Comp.DamageContainerID, out var damageContainerPrototype)
+            !ProtoMan.Resolve(ent.Comp.DamageContainerID, out var damageContainerPrototype)
         )
         {
             // No DamageContainerPrototype was given. So we will allow the container to support all damage types
-            foreach (var type in _prototypeManager.EnumeratePrototypes<DamageTypePrototype>())
+            foreach (var type in ProtoMan.EnumeratePrototypes<DamageTypePrototype>())
             {
                 ent.Comp.Damage.DamageDict.TryAdd(type.ID, FixedPoint2.Zero);
             }
@@ -149,7 +147,7 @@ public sealed partial class DamageableSystem
 
             foreach (var groupId in damageContainerPrototype.SupportedGroups)
             {
-                var group = _prototypeManager.Index(groupId);
+                var group = ProtoMan.Index(groupId);
                 foreach (var type in group.DamageTypes)
                 {
                     ent.Comp.Damage.DamageDict.TryAdd(type, FixedPoint2.Zero);
@@ -157,7 +155,7 @@ public sealed partial class DamageableSystem
             }
         }
 
-        ent.Comp.Damage.GetDamagePerGroup(_prototypeManager, ent.Comp.DamagePerGroup);
+        ent.Comp.Damage.GetDamagePerGroup(ProtoMan, ent.Comp.DamagePerGroup);
         ent.Comp.TotalDamage = ent.Comp.Damage.GetTotal();
     }
 
@@ -191,6 +189,9 @@ public sealed partial class DamageableSystem
         ent.Comp.DamageContainerID = state.DamageContainerId;
         ent.Comp.DamageModifierSetId = state.ModifierSetId;
         ent.Comp.HealthBarThreshold = state.HealthBarThreshold;
+        // Goob's GetState (DamageableSystem.cs) builds the state; only apply the displacement when it was actually sent.
+        if (state.Displacement != null)
+            ent.Comp.Displacement = state.Displacement;
 
         // Has the damage actually changed?
         DamageSpecifier newDamage = new() { DamageDict = new Dictionary<string, FixedPoint2>(state.DamageDict) };
@@ -312,4 +313,24 @@ public sealed partial class DamageChangedEvent : EntityEventArgs // Goob - made 
 
         InterruptsDoAfters = interruptsDoAfters && DamageIncreased;
     }
+}
+
+/// <summary>
+/// Event raised when an entity with <see cref="DamageableComponent" /> has taken some amount of damage.
+/// </summary>
+/// <param name="Damage">The amount of damage the entity is being subject to.</param>
+/// <param name="Origin">The originator of the damage</param>
+/// <param name="InterruptsDoAfters">If the damage being dealt will interrupt do-afters</param>
+[ByRefEvent]
+public readonly record struct DamageDealtEvent(DamageSpecifier Damage, EntityUid? Origin, bool InterruptsDoAfters)
+{
+    /// <summary>
+    /// A cached version of <see cref="DamageSpecifier.AnyPositive"/> for <see cref="Damage"/>.
+    /// </summary>
+    public readonly bool AnyPositive = Damage.AnyPositive();
+
+    /// <summary>
+    /// A cached value of <see cref="DamageSpecifier.GetTotal"/> for <see cref="Damage"/>.
+    /// </summary>
+    public readonly FixedPoint2 Total = Damage.GetTotal();
 }

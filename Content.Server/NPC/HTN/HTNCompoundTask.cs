@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 
-
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.NPC.HTN;
@@ -13,6 +12,6 @@ namespace Content.Server.NPC.HTN;
 /// </remarks>
 public sealed partial class HTNCompoundTask : HTNTask, IHTNCompound
 {
-    [DataField("task", required: true)]
+    [DataField(required: true)]
     public ProtoId<HTNCompoundPrototype> Task = string.Empty;
 }

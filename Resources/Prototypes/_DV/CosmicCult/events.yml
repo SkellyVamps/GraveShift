@@ -2,6 +2,8 @@
   parent: BaseGameRule
   id: ColossusSpawn
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 75
   - type: GameRule # Goobstation, same as dragon?
     chaosScore: 600
   - type: StationEvent

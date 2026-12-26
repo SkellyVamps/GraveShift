@@ -85,7 +85,7 @@ public sealed partial class BlobObserverSystem : SharedBlobObserverSystem
     {
         _hands.AddHand(ent.Owner,"BlobHand",HandLocation.Middle);
 
-        ent.Comp.VirtualItem = Spawn(MobObserverBlobController, Transform(ent).Coordinates);
+        ent.Comp.VirtualItem = SpawnAttachedTo(MobObserverBlobController, Transform(ent).Coordinates);
         var comp = EnsureComp<BlobObserverControllerComponent>(ent.Comp.VirtualItem);
         comp.Blob = ent;
         Dirty(ent);
@@ -106,7 +106,7 @@ public sealed partial class BlobObserverSystem : SharedBlobObserverSystem
 
     private void OnCreateBlobObserver(EntityUid blobCoreUid, BlobCoreComponent core, CreateBlobObserverEvent args)
     {
-        var observer = Spawn(core.ObserverBlobPrototype, Transform(blobCoreUid).Coordinates);
+        var observer = SpawnAttachedTo(core.ObserverBlobPrototype, Transform(blobCoreUid).Coordinates);
 
         core.Observer = observer;
 
@@ -331,7 +331,7 @@ public sealed partial class BlobObserverSystem : SharedBlobObserverSystem
         }
 
         QueueDel(blobTile.Value);
-        var newCore = Spawn(blobCoreComponent.TilePrototypes[BlobTileType.Core], args.Target);
+        var newCore = SpawnAttachedTo(blobCoreComponent.TilePrototypes[BlobTileType.Core], args.Target);
 
         blobCoreComponent.CanSplit = false;
         _action.RemoveAction(args.Action.Owner);

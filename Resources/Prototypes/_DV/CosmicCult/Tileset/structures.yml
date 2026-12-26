@@ -449,4 +449,7 @@
         acts: [ "Destruction" ]
   - type: IconSmooth
     key: cosmictable
-    base: state_
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:CornerSpriteSmoothing
+      mask: [ cosmictable ]
+      base: state_

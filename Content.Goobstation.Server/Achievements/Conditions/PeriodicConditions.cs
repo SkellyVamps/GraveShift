@@ -11,6 +11,8 @@ using Robust.Server.Player;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Content.Shared.Station.Systems;
+using Content.Shared.Objectives.Components;
 
 namespace Content.Goobstation.Server.Achievements.Conditions;
 
@@ -117,7 +119,7 @@ public sealed partial class CarryingStackConditionSystem : PeriodicConditionSyst
 
 public sealed partial class DistanceFromStationConditionSystem : PeriodicConditionSystem<DistanceFromStationCondition>
 {
-    [Dependency] private SharedStationSystem _station = default!;
+    [Dependency] private StationSystem _station = default!;
     [Dependency] private TransformSystem _transform = default!;
 
     protected override void Check()
@@ -125,7 +127,7 @@ public sealed partial class DistanceFromStationConditionSystem : PeriodicConditi
         var grids = new List<MapCoordinates>();
         foreach (var station in _station.GetStations())
         {
-            if (_station.GetLargestGrid(station) is { } grid)
+            if (_station.GetLargestGrid(station.Owner) is { } grid)
                 grids.Add(_transform.GetMapCoordinates(grid));
         }
 
@@ -228,13 +230,20 @@ public sealed partial class BandConditionSystem : PeriodicConditionSystem<BandCo
 {
     protected override TimeSpan Interval => TimeSpan.FromSeconds(10);
 
+    // Goob - InstrumentComponent.InstrumentPlayer was removed upstream
+    private EntityUid? GetInstrumentPlayer(EntityUid instrument)
+    {
+        return CompOrNull<Content.Shared.UserInterface.ActivatableUIComponent>(instrument)?.CurrentSingleUser
+               ?? CompOrNull<Robust.Shared.Player.ActorComponent>(instrument)?.PlayerSession.AttachedEntity;
+    }
+
     protected override void Check()
     {
         var bands = new Dictionary<EntityUid, HashSet<EntityUid>>();
         var query = EntityQueryEnumerator<InstrumentComponent>();
         while (query.MoveNext(out var uid, out var instrument))
         {
-            if (!instrument.Playing || instrument.Master is not { } master || instrument.InstrumentPlayer is not { } player)
+            if (!instrument.Playing || instrument.Master is not { } master || GetInstrumentPlayer(uid) is not { } player)
                 continue;
 
             if (!bands.TryGetValue(master, out var members))
@@ -242,7 +251,7 @@ public sealed partial class BandConditionSystem : PeriodicConditionSystem<BandCo
                 members = new HashSet<EntityUid>();
                 bands[master] = members;
 
-                if (TryComp<InstrumentComponent>(master, out var masterInstrument) && masterInstrument.InstrumentPlayer is { } leader)
+                if (HasComp<InstrumentComponent>(master) && GetInstrumentPlayer(master) is { } leader)
                     members.Add(leader);
             }
 

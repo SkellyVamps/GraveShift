@@ -41,7 +41,7 @@ namespace Content.Client._Shitcode.Wizard.Refund
 
         public void Populate()
         {
-            ButtonContainer.DisposeAllChildren();
+            ButtonContainer.RemoveAllChildren();
             AddButtons();
         }
 

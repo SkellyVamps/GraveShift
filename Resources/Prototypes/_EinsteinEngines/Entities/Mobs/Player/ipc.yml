@@ -21,7 +21,7 @@
     program: 52
   - type: SwappableInstrument
     instrumentList:
-      "Daw": { 0: 0 }
+      swappable-instrument-style-daw: { 0: 0 }
   - type: UserInterface
     interfaces:
       enum.InstrumentUiKey.Key:

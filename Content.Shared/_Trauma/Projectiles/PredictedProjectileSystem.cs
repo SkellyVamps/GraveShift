@@ -193,9 +193,20 @@ public sealed class PredictedProjectileSystem : EntitySystem
                 _color.RaiseEffect(Color.Red, new List<EntityUid> { target }, Filter.Pvs(target, entityManager: EntityManager));
             }
 
-            _adminLogger.Add(LogType.BulletHit,
-                LogImpact.Medium,
-                $"Projectile {ToPrettyString(uid):projectile} shot by {ToPrettyString(component.Shooter!.Value):user} hit {otherName:target} and dealt {damage:damage} damage");
+            // GraveShift: official's fix (#47403) - log the shooter as an actor so the admin log search finds it,
+            // and do not dereference a deleted shooter.
+            if (Exists(component.Shooter))
+            {
+                _adminLogger.Add(LogType.BulletHit,
+                    LogImpact.Medium,
+                    $"Projectile {ToPrettyString(uid):projectile} shot by {ToPrettyString(component.Shooter!.Value):actor} hit {otherName:target} and dealt {damage:damage} damage");
+            }
+            else
+            {
+                _adminLogger.Add(LogType.BulletHit,
+                    LogImpact.Medium,
+                    $"Projectile {ToPrettyString(uid):projectile} shot by a now deleted entity (grenade?) hit {otherName:target} and dealt {damage:damage} damage");
+            }
 
             component.ProjectileSpent = !TryPenetrate((uid, component), damage, damageRequired, target); // Goob
         }
@@ -231,7 +242,7 @@ public sealed class PredictedProjectileSystem : EntitySystem
         }
 
         if ((component.DeleteOnCollide && component.ProjectileSpent) || (component.NoPenetrateMask & otherFixture.CollisionLayer) != 0) // Goobstation - Make x-ray arrows not penetrate blob
-            PredictedQueueDel(uid);
+            QueueDel(uid);
 
         if (component.ImpactEffect != null && TryComp(uid, out TransformComponent? xform))
         {

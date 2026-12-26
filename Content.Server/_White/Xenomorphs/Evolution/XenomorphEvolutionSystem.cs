@@ -108,7 +108,7 @@ public sealed class XenomorphEvolutionSystem : EntitySystem
         args.Handled = true;
 
         var coordinates = _transform.GetMoverCoordinates(uid);
-        var newXeno = Spawn(args.Choice, coordinates);
+        var newXeno = SpawnAttachedTo(args.Choice, coordinates);
 
         _mind.TransferTo(mindUid, newXeno, mind:mind);
         _mind.UnVisit(mindUid, mind);
@@ -164,7 +164,7 @@ public sealed class XenomorphEvolutionSystem : EntitySystem
     {
         if (evolveTo == null
             || !_protoManager.TryIndex(evolveTo, out var xenomorphPrototype)
-            || !xenomorphPrototype.TryGetComponent<XenomorphComponent>(out var xenomorph, _componentFactory)) // Goobstation
+            || !xenomorphPrototype.TryComp<XenomorphComponent>(out var xenomorph, _componentFactory)) // Goobstation
             return false;
 
         var ev = new BeforeXenomorphEvolutionEvent(xenomorph.Caste, checkNeedCasteDeath);

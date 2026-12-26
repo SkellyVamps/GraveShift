@@ -1,3 +1,6 @@
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
+using Content.Goobstation.Server._GraveShift.VoiceChat; // GraveShift
+using Content.Goobstation.Server._GraveShift.VoiceChat.Dsp; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using NWaves.Effects;
 using NWaves.Effects.Base;
@@ -15,7 +18,16 @@ public enum VoiceMuffle : byte
     Heavy,
 }
 
-public readonly record struct VoiceEffectSettings(VoiceEffect Effect, VoiceMuffle Muffle, bool Megaphone = false);
+/// <param name="Character">GraveShift - the character's voice, the touch of the species and what is worn over the mouth.</param>
+/// <param name="Preview">GraveShift - the player listens to themselves in the lobby. Nobody else may get this sound.</param>
+/// <param name="Body">GraveShift - who talks. Not set for a voice that needs no change.</param>
+public readonly record struct VoiceEffectSettings(
+    VoiceEffect Effect,
+    VoiceMuffle Muffle,
+    bool Megaphone = false,
+    CharacterVoiceSettings Character = default,
+    bool Preview = false,
+    EntityUid Body = default);
 
 public sealed class VoiceEffectProcessor
 {
@@ -25,13 +37,40 @@ public sealed class VoiceEffectProcessor
 
     private VoiceEffect _effect = VoiceEffect.None;
     private VoiceMuffle _muffle = VoiceMuffle.None;
-    private bool _megaphone;
     private IOnlineFilter? _voice;
-    private IOnlineFilter? _megaphoneFilter;
+    // GraveShift start - the megaphone is part of the character's chain, or comes after a radio sound in one of its own
+    private CharacterVoiceChain _character = CreateChain();
+    private CharacterVoiceChain? _afterRadio;
+    private float[] _samples = [];
+    private VoiceEffectSettings _last;
+
+    /// <summary>
+    /// GraveShift - nothing is left to play, so a voice that needs no change passes as it is.
+    /// </summary>
+    public bool Idle => _voice == null && _muffleFilter == null && _character.Idle && _afterRadio is not { Idle: false };
+    // GraveShift end
     private IOnlineFilter? _muffleFilter;
 
-    public void Process(short[] buffer, int offset, int count, VoiceEffectSettings settings)
+    // GraveShift - start: the speaker begins to talk; false if every sample stayed as it was
+    public bool Process(short[] buffer, int offset, int count, VoiceEffectSettings settings, bool start = false)
     {
+        // GraveShift start
+        var otherVoice = IsOtherVoice(settings, _last);
+        if (otherVoice)
+        {
+            // A reset would keep the volume that was found for the old voice, and so tell something about it.
+            _character = CreateChain();
+            _afterRadio = null;
+        }
+        else if (start)
+        {
+            _character.Reset();
+            _afterRadio?.Reset();
+        }
+
+        _last = settings;
+        // GraveShift end
+
         var effect = settings.Effect;
         var muffle = settings.Muffle;
         if (effect == VoiceEffect.Muffled)
@@ -52,28 +91,97 @@ public sealed class VoiceEffectProcessor
             _muffleFilter = CreateMuffle(muffle);
         }
 
-        if (settings.Megaphone != _megaphone)
+        // GraveShift start
+        // Heavy muffling covers what is worn over the mouth.
+        var character = muffle == VoiceMuffle.Heavy
+            ? settings.Character with { Covering = VoiceCovering.None }
+            : settings.Character;
+        var afterRadio = effect == VoiceEffect.Radio;
+        if (_voice == null && _muffleFilter == null && _afterRadio is not { Idle: false })
+            return _character.Process(buffer.AsSpan(offset, count), character, settings.Megaphone);
+
+        if (_samples.Length < count)
+            _samples = new float[count];
+
+        var samples = _samples.AsSpan(0, count);
+        for (var i = 0; i < count; i++)
         {
-            _megaphone = settings.Megaphone;
-            _megaphoneFilter = _megaphone ? CreateMegaphone() : null;
+            samples[i] = buffer[offset + i] / 32768f;
         }
 
-        if (_voice == null && _megaphoneFilter == null && _muffleFilter == null)
+        // A radio sound is laid over the character's voice. The other effects replace that voice, and what is worn
+        // muffles them.
+        if (!afterRadio)
+            Run(_voice, samples);
+
+        _character.Process(samples, character, settings.Megaphone && !afterRadio);
+
+        if (afterRadio)
+        {
+            Run(_voice, samples);
+            if (settings.Megaphone)
+                _afterRadio ??= CreateChain();
+        }
+
+        _afterRadio?.Process(samples, default, settings.Megaphone && afterRadio);
+        Run(_muffleFilter, samples);
+
+        for (var i = 0; i < count; i++)
+        {
+            buffer[offset + i] = (short) Math.Clamp(samples[i] * 32767f, short.MinValue, short.MaxValue);
+        }
+
+        return true;
+        // GraveShift end
+    }
+
+    // GraveShift start
+    /// <summary>
+    /// Whether the sound of one voice must not run on into the other: it is another person, disguise or character.
+    /// What someone puts on or picks up blends in instead, and so do the sliders of a preview.
+    /// </summary>
+    private static bool IsOtherVoice(VoiceEffectSettings settings, VoiceEffectSettings last)
+    {
+        if (settings.Effect != last.Effect || settings.Preview != last.Preview)
+            return true;
+
+        if (settings.Preview)
+            return false;
+
+        return settings.Character.Voice != last.Character.Voice ||
+               settings.Character.Species != last.Character.Species ||
+               settings.Body != last.Body && settings.Body.IsValid() && last.Body.IsValid();
+    }
+
+    private static CharacterVoiceChain CreateChain()
+    {
+        return new CharacterVoiceChain(SampleRate, createMegaphone: CreateMegaphone);
+    }
+
+    private static void Run(IOnlineFilter? filter, Span<float> samples)
+    {
+        if (filter == null)
             return;
 
-        for (var i = offset; i < offset + count; i++)
+        foreach (ref var sample in samples)
         {
-            var sample = buffer[i] / 32768f;
-            if (_voice != null)
-                sample = _voice.Process(sample);
-            if (_megaphoneFilter != null)
-                sample = _megaphoneFilter.Process(sample);
-            if (_muffleFilter != null)
-                sample = _muffleFilter.Process(sample);
-
-            buffer[i] = (short) Math.Clamp(sample * 32767f, short.MinValue, short.MaxValue);
+            sample = filter.Process(sample);
         }
     }
+
+    private sealed class FilterProcessor(IOnlineFilter filter) : IVoiceProcessor
+    {
+        public void Process(Span<float> samples)
+        {
+            Run(filter, samples);
+        }
+
+        public void Reset()
+        {
+            filter.Reset();
+        }
+    }
+    // GraveShift end
 
     private static IOnlineFilter? CreateVoice(VoiceEffect effect)
     {
@@ -104,13 +212,13 @@ public sealed class VoiceEffectProcessor
         };
     }
 
-    private static IOnlineFilter CreateMegaphone()
+    private static IVoiceProcessor CreateMegaphone() // GraveShift - for the character's chain
     {
-        return Chain(
+        return new FilterProcessor(Chain(
             new HighPassFilter(500.0 / SampleRate, 0.9),
             new LowPassFilter(3600.0 / SampleRate, 0.9),
             Mix(new DistortionEffect(DistortionMode.HardClipping, 12f, -8f), 1f),
-            new LowPassFilter(4200.0 / SampleRate, 0.707));
+            new LowPassFilter(4200.0 / SampleRate, 0.707)));
     }
 
     private static IOnlineFilter? CreateMuffle(VoiceMuffle muffle)

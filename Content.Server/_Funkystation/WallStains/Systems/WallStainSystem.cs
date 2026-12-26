@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.Wall;
 using Content.Server.Atmos.Components;
 using Content.Shared._Funkystation.WallStains;
 using Content.Shared._Funkystation.WallStains.Components;
@@ -16,7 +17,6 @@ using Content.Shared.Forensics.Systems;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
-using Content.Server.Forensics;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
@@ -29,7 +29,6 @@ namespace Content.Server._Funkystation.WallStains.Systems;
 public sealed partial class WallStainSystem : EntitySystem
 {
     private static readonly ProtoId<TagPrototype> WindowTag = "Window";
-    private static readonly ProtoId<TagPrototype> WallTag = "Wall";
     private static readonly ProtoId<TagPrototype> SoapTag = "Soap";
 
     private static readonly ProtoId<ReagentPrototype> WaterReagent = "Water";
@@ -117,7 +116,7 @@ public sealed partial class WallStainSystem : EntitySystem
 
     private bool IsWall(EntityUid uid)
     {
-        return HasComp<AirtightComponent>(uid) || _tag.HasTag(uid, WallTag) || _tag.HasTag(uid, WindowTag);
+        return HasComp<AirtightComponent>(uid) || HasComp<WallComponent>(uid) || _tag.HasTag(uid, WindowTag);
     }
 
     private FixedPoint2 ApplyStainToWall(EntityUid wallUid, Solution solution, Vector2i direction, float fraction = 1.0f)
@@ -144,7 +143,7 @@ public sealed partial class WallStainSystem : EntitySystem
 
         if (stainUid == EntityUid.Invalid)
         {
-            stainUid = Spawn("WallStain", Transform(wallUid).Coordinates);
+            stainUid = SpawnAttachedTo("WallStain", Transform(wallUid).Coordinates);
             _transform.SetParent(stainUid, wallUid);
 
             var baseOffset = new Vector2(direction.X * 0.48f, direction.Y * 0.48f);
@@ -176,8 +175,11 @@ public sealed partial class WallStainSystem : EntitySystem
                 _solution.TryAddSolution(stainSolution.Value, split);
 
                 var wallForensics = EnsureComp<ForensicsComponent>(wallUid);
-                var dnas = _forensics.GetSolutionsDNA(split);
-                wallForensics.DNAs.UnionWith(dnas);
+                // GraveShift - one entry per DNA string, stamped with the time it was left
+                foreach (var (dna, leftAt) in _forensics.GetSolutionsDNA(split))
+                {
+                    _forensics.AddDna(wallForensics, dna, leftAt);
+                }
             }
         }
 
@@ -234,8 +236,9 @@ public sealed partial class WallStainSystem : EntitySystem
         direction.X = Math.Clamp(direction.X, -1, 1);
         direction.Y = Math.Clamp(direction.Y, -1, 1);
 
-        var maxPour = FixedPoint2.Min(FixedPoint2.New(15), solComp.Value.Comp.Solution.Volume);
-        var pourSolution = solComp.Value.Comp.Solution.Clone().SplitSolution(maxPour);
+        var sourceSolution = solComp.Value.Comp.Solution; // GraveShift - SolutionComponent is access-restricted upstream
+        var maxPour = FixedPoint2.Min(FixedPoint2.New(15), sourceSolution.Volume);
+        var pourSolution = sourceSolution.Clone().SplitSolution(maxPour);
 
         var transferred = ApplyStainToWall(wallUid, pourSolution, direction, fraction: 1.0f);
 
@@ -414,7 +417,7 @@ public sealed partial class WallStainSystem : EntitySystem
                 continue;
             var parent = Transform(uid).ParentUid;
 
-            Spawn("WallStainSparkle", Transform(uid).Coordinates);
+            SpawnAttachedTo("WallStainSparkle", Transform(uid).Coordinates);
 
             QueueDel(uid);
 

@@ -7,7 +7,7 @@ using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared.Damage.Components;
 using Content.Shared.Heretic;
-using Content.Shared.CombatMode.Pacification;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Robust.Shared.Timing;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared.Heretic.Components.PathSpecific;
@@ -38,7 +38,7 @@ public sealed partial class HereticAbilitySystem
         RemCompDeferred<DelayedKnockdownComponent>(ent);
 
         _statusNew.TryRemoveStatusEffect(ent, SleepingSystem.StatusEffectForcedSleeping);
-        _statusEffect.TryRemoveStatusEffect(ent, "Drowsiness");
+        _statusNew.TryRemoveStatusEffect(ent, SharedStunSystem.StunId); // GraveShift
 
         if (TryComp<StaminaComponent>(ent, out var stam))
         {
@@ -51,8 +51,8 @@ public sealed partial class HereticAbilitySystem
 
         _standing.Stand(ent);
         _pulling.StopAllPulls(ent, stopPuller: false);
-        if (_statusEffect.TryAddStatusEffect<PacifiedComponent>(ent, "Pacified", TimeSpan.FromSeconds(10f), true))
-            _statusEffect.TryAddStatusEffect<RealignmentComponent>(ent, "Realignment", TimeSpan.FromSeconds(10f), true);
+        if (_statusNew.TryUpdateStatusEffectDuration(ent, TimedStatusEffects.Pacified, TimeSpan.FromSeconds(10f)))
+            _statusNew.TryUpdateStatusEffectDuration(ent, TimedStatusEffects.Realignment, TimeSpan.FromSeconds(10f));
 
         args.Handled = true;
     }

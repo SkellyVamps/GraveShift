@@ -2,6 +2,8 @@
   parent: BaseGameRule
   id: XenomorphsInfestation
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 100
   - type: StationEvent
     weight: 1
     duration: null

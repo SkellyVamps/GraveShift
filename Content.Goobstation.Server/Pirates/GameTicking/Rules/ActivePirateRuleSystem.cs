@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
+using Content.Shared.GameTicking;
 using Content.Goobstation.Common.Pirates;
-using Content.Goobstation.Shared.Pirates.Roles;
 using Content.Goobstation.Shared.Pirates.Roles;
 using Content.Server.Antag;
 using Content.Server.GameTicking;
@@ -9,9 +10,12 @@ using Content.Server.GameTicking.Rules;
 using Content.Server.Mind;
 using Content.Server.Roles;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
+using Content.Shared.GameTicking.Rules;
+using Content.Shared.Roles;
 
 namespace Content.Goobstation.Server.Pirates.GameTicking.Rules;
 
@@ -23,6 +27,7 @@ public sealed partial class ActivePirateRuleSystem : GameRuleSystem<ActivePirate
     [Dependency] private NpcFactionSystem _npcFaction = default!;
 
     private static readonly SoundSpecifier BriefingSound = new SoundPathSpecifier("/Audio/Ambience/Antag/pirate_start.ogg");
+    private static readonly ProtoId<NpcFactionPrototype> PirateFaction = "PirateFaction";
     private static readonly EntProtoId MindRole = "MindRolePirate";
 
     public override void Initialize()
@@ -45,8 +50,10 @@ public sealed partial class ActivePirateRuleSystem : GameRuleSystem<ActivePirate
         args.Briefing = briefingShort;
     }
 
-    protected override void AppendRoundEndText(EntityUid uid, ActivePirateRuleComponent component, GameRuleComponent gameRule, ref RoundEndTextAppendEvent args)
+    protected override void AppendRoundEndText(Entity<ActivePirateRuleComponent> rule, ref RoundEndTextAppendEvent args)
     {
+        var uid = rule.Owner;
+        var component = rule.Comp;
         if (component.BoundSiphon != null
         && TryComp<ResourceSiphonComponent>(component.BoundSiphon, out var siphon)
         && siphon.Active)
@@ -73,7 +80,7 @@ public sealed partial class ActivePirateRuleSystem : GameRuleSystem<ActivePirate
         var briefing = Loc.GetString("antag-pirate-briefing");
         _antag.SendBriefing(target, briefing, Color.OrangeRed, BriefingSound);
 
-        _npcFaction.AddFaction(target, "PirateFaction"); // yaml fucking sucks!!!
+        _npcFaction.AddFaction(target, PirateFaction); // yaml fucking sucks!!!
 
         return true;
     }

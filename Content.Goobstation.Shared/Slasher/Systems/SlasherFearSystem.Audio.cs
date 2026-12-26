@@ -4,6 +4,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Goobstation.Shared.Slasher.Systems;
 
@@ -48,7 +49,7 @@ public sealed partial class SlasherFearSystem
         Dirty(ent);
 
         var message = ent.Comp.IsMusicMuted ? "slasher-fear-music-muted" : "slasher-fear-music-unmuted";
-        _popup.PopupClient(Loc.GetString(message), ent, ent);
+        _popup.PopupEntity(Loc.GetString(message), ent, ent);
         args.Handled = true;
     }
 

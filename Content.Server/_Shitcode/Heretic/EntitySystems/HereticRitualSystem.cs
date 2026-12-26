@@ -173,7 +173,7 @@ public sealed partial class HereticRitualSystem : EntitySystem
 
         foreach (var ((ent, stack), amount) in toSplit)
         {
-            _stack.SetCount(ent, stack.Count - amount, stack);
+            _stack.SetCount((ent, stack), stack.Count - amount);
         }
 
         var ghoulQuery = GetEntityQuery<GhoulComponent>();
@@ -184,7 +184,7 @@ public sealed partial class HereticRitualSystem : EntitySystem
         {
             for (var i = 0; i < output[ent]; i++)
             {
-                var spawned = Spawn(ent, Transform(platform).Coordinates);
+                var spawned = SpawnAttachedTo(ent, Transform(platform).Coordinates);
 
                 if (ghoulQuery.TryComp(spawned, out var ghoul))
                     _ghoul.SetBoundHeretic(spawned, performer);
@@ -284,6 +284,6 @@ public sealed partial class HereticRitualSystem : EntitySystem
     {
         _audio.PlayPvs(RitualSuccessSound, ent, AudioParams.Default.WithVolume(-3f));
         _popup.PopupEntity(Loc.GetString("heretic-ritual-success"), ent, user);
-        Spawn("HereticRuneRitualAnimation", Transform(ent).Coordinates);
+        SpawnAttachedTo("HereticRuneRitualAnimation", Transform(ent).Coordinates);
     }
 }

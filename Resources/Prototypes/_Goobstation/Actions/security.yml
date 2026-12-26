@@ -9,9 +9,11 @@
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Actions/modsuit.rsi
-      state: stim
     useDelay: 70
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/modsuit.rsi
+      state: stim
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ActionActivateAutoInjectorEvent {}

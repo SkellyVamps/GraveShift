@@ -7,9 +7,11 @@
   - type: Action
     useDelay: 2
     itemIconStyle: BigAction
-    icon:
-      sprite: Interface/Actions/changeling.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Interface/Actions/changeling.rsi
       state: armblade
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:OnRetractableItemActionEvent
   - type: RetractableItemAction
@@ -18,4 +20,3 @@
       collection: gib # Placeholder
     retractSounds:
       collection: gib # Placeholder
-

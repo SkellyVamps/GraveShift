@@ -1,8 +1,8 @@
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Goobstation.Shared.Wraith.Components.Mobs;
 using Content.Goobstation.Shared.Wraith.Events;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
@@ -17,7 +17,7 @@ public sealed partial class RushdownSystem : EntitySystem
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
-    private readonly HashSet<Entity<StatusEffectsComponent>> _statusEffects = new();
+    private readonly HashSet<Entity<StatusEffectReceiverComponent>> _statusEffects = new();
     public override void Initialize()
     {
         base.Initialize();
@@ -74,7 +74,7 @@ public sealed partial class RushdownSystem : EntitySystem
     }
     private void OnRushdown(Entity<RushdownComponent> ent, ref RushdownEvent args)
     {
-        _popup.PopupClient(Loc.GetString("wraith-voidhound-rushdown-leap"), ent.Owner, ent.Owner);
+        _popup.PopupEntity(Loc.GetString("wraith-voidhound-rushdown-leap"), ent.Owner, ent.Owner);
 
         ent.Comp.IsLeaping = true;
         Dirty(ent);

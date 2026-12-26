@@ -20,6 +20,14 @@
   defaultWidth: 0.90
   maxWidth: 1.10
   # end Goobstation: port EE height/width sliders
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - MaleFelinid
+  - FemaleFelinid
+  - MaleFelinid
+  voices:
+  - MaleFelinid
+  - FemaleFelinid
 
 - type: markingPoints
   id: MobTajaranMarkingLimits

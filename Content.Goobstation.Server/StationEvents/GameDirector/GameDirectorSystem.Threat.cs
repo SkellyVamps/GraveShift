@@ -1,3 +1,4 @@
+using Content.Shared.Antag.Components;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Server.StationEvents.Components;
@@ -6,12 +7,14 @@ using Content.Goobstation.Shared.StationEvents;
 using Content.Server.Antag.Components;
 using Content.Server.Polymorph.Components;
 using Content.Server.StationEvents.Components;
+using Content.Shared.StationEvents.Components;
 using Content.Shared.Antag;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Mind;
 using Content.Shared.Roles;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
+using Content.Shared.GameTicking;
 
 namespace Content.Goobstation.Server.StationEvents.GameDirector;
 
@@ -74,8 +77,9 @@ public sealed partial class GameDirectorSystem
         var counted = new HashSet<EntityUid>();
         var threat = 0f;
 
-        var rules = EntityQueryEnumerator<AntagSelectionComponent, GameRuleComponent, MetaDataComponent>();
-        while (rules.MoveNext(out _, out var selection, out _, out var meta))
+        // No GameRuleComponent in the query: it is removed when a rule ends, and its antags still count.
+        var rules = EntityQueryEnumerator<AntagSelectionComponent, MetaDataComponent>();
+        while (rules.MoveNext(out _, out var selection, out var meta))
         {
             var value = RuleThreat(table, meta.EntityPrototype?.ID);
             foreach (var (mind, _) in selection.AssignedMinds)
@@ -297,9 +301,9 @@ public sealed partial class GameDirectorSystem
         var ghostRole = midround;
         foreach (var def in selection.Definitions)
         {
-            var defMin = def.MinRange?.Min ?? def.Min;
+            var defMin = (int?) def.MinRange?.Min ?? def.Min;
             min += defMin;
-            max += Math.Max(defMin, def.MaxRange?.Max ?? def.Max);
+            max += Math.Max(defMin, (int?) def.MaxRange?.Max ?? def.Max);
             ghostRole &= def.SpawnerPrototype != null
                          && (!def.PickPlayer || selection.SelectionTime == AntagSelectionTime.PrePlayerSpawn);
         }
@@ -313,7 +317,7 @@ public sealed partial class GameDirectorSystem
 
     private EntityUid StartPurchase(GameDirectorComponent scheduler, AntagPick pick, bool roundstart, TimeSpan now)
     {
-        var rule = GameTicker.AddGameRule(pick.Proto);
+        var rule = GameTicker.AddGameRule(pick.Proto, true)!.Value.Owner; // forced: the director already decided to run it
         if (TryComp<GameRuleComponent>(rule, out var gameRule))
             gameRule.CancelPresetOnTooFewPlayers = false;
 
@@ -342,8 +346,8 @@ public sealed partial class GameDirectorSystem
         if (defs.Count == 0)
             return;
 
-        var mins = defs.Select(d => d.MinRange?.Min ?? d.Min).ToArray();
-        var maxes = defs.Select((d, i) => Math.Max(mins[i], d.MaxRange?.Max ?? d.Max)).ToArray();
+        var mins = defs.Select(d => (int?) d.MinRange?.Min ?? d.Min).ToArray();
+        var maxes = defs.Select((d, i) => Math.Max(mins[i], (int?) d.MaxRange?.Max ?? d.Max)).ToArray();
         var scalable = Enumerable.Range(0, defs.Count).Where(i => maxes[i] > mins[i]).ToList();
         var baseTotal = mins.Sum();
         var counts = new int[defs.Count];

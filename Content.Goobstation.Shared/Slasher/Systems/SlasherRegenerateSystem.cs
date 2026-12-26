@@ -24,7 +24,7 @@ public sealed partial class SlasherRegenerateSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
 
     [SubscribeLocalEvent]
-    private void OnStartup(Entity<SlasherRegenerateComponent> ent, ref ComponentStartup args)
+    private void OnMapInit(Entity<SlasherRegenerateComponent> ent, ref MapInitEvent args)
     {
         _actions.AddAction(ent.Owner, ref ent.Comp.ActionEnt, ent.Comp.ActionId);
         UpdateActionState(ent);
@@ -55,7 +55,7 @@ public sealed partial class SlasherRegenerateSystem : EntitySystem
 
         if (!comp.HasSoulAvailable)
         {
-            _popup.PopupClient(Loc.GetString("slasher-regenerate-no-soul"), uid, uid);
+            _popup.PopupEntity(Loc.GetString("slasher-regenerate-no-soul"), uid, uid);
             return;
         }
 

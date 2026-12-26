@@ -84,13 +84,9 @@
     flavors:
     - paper
   - type: BadFood
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      food:
-        maxVol: 1
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 1
+    - SolutionPaperSheet
   - type: Tag       # Goob Balloon Edit
     tags:           # Just so it can be picked up by ore bag
     - Ore

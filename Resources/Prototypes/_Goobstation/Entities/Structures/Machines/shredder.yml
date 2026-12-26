@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseMachinePowered
+  parent: [ BaseMachinePowered, BaseMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: paper shredder
   id: Shredder
   description: Used for shredding paper, DON'T stick your hand in it.

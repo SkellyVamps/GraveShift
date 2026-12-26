@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Eye;
+using Content.Shared.DeviceNetwork;
 using Content.Shared.SurveillanceCamera;
 using Robust.Client.UserInterface;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client.SurveillanceCamera.UI;
 
@@ -38,9 +40,10 @@ public sealed class SurveillanceCameraMonitorBoundUserInterface : BoundUserInter
         _window.SetEntity(Owner); // Goobstation
     }
 
-    private void OnCameraSelected(string address)
+    private void OnCameraSelected(DeviceAddress address)
     {
-        SendMessage(new SurveillanceCameraMonitorSwitchMessage(address));
+        // Goobstation - the map-based monitor UI has no subnet selector, so no subnet is sent.
+        SendMessage(new SurveillanceCameraMonitorSwitchMessage(address, null));
     }
 
     private void OnCameraSwitchTimer()
@@ -108,6 +111,9 @@ public sealed class SurveillanceCameraMonitorBoundUserInterface : BoundUserInter
         }
     }
 
+    // Goobstation - official's camera map update message (SurveillanceCameraMonitorMapUpdateMessage) is not
+    // handled here: Goob's monitor window draws its own nav map from the cameras in the UI state.
+
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
@@ -116,11 +122,6 @@ public sealed class SurveillanceCameraMonitorBoundUserInterface : BoundUserInter
         {
             _eyeLerpingSystem.RemoveEye(_currentCamera.Value);
             _currentCamera = null;
-        }
-
-        if (disposing)
-        {
-            _window?.Dispose();
         }
     }
 }

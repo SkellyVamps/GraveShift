@@ -1,3 +1,11 @@
+# PARAMETER EXPLANATIONS:
+
+# realisticColors: If true, will randomly generate realistic hair and eye colors.
+#                  Will also crush randomly generated colors down to the skin's luminosity
+#                  so markings don't appear too bright on darker skin.
+# squashEyeHairColors: If true, will also squash hair and eye colors to the coloration strategy.
+#                      By default, only skin colors are affected!
+
 - type: skinColoration
   id: Hues
   strategy: !type:ClampedHsvColoration
@@ -8,17 +16,32 @@
   strategy: !type:ClampedHslColoration
     saturation: [0, 0.1]
     lightness: [0.85, 1]
+  squashEyeHairColors: true
 
 - type: skinColoration
   id: VoxFeathers
-  strategy: !type:ClampedHsvColoration
-    hue: [0.081, 0.48]
-    saturation: [0.2, 0.8]
-    value: [0.36, 0.55]
+  strategy: !type:HueNodeClampedHsvColoration
+    nodes:
+    - hue: 0
+      saturation: [ 0.2, 0.5 ]
+      value: [ 0.36, 0.55 ]
+    - hue: 0.045
+      saturation: [ 0.2, 0.8 ]
+      value: [ 0.36, 0.55 ]
+    - hue: 0.44
+      saturation: [ 0.2, 0.8 ]
+      value: [ 0.36, 0.55 ]
+    - hue: 0.55
+      saturation: [ 0.2, 0.5 ]
+      value: [ 0.36, 0.55 ]
+    - hue: 1
+      saturation: [ 0.2, 0.5 ]
+      value: [ 0.36, 0.5 ]
 
 - type: skinColoration
   id: HumanToned
   strategy: !type:HumanTonedSkinColoration {}
+  realisticColors: true
 
 # Goob start.
 # Probably move this under _GoobStation later but this is also kinda better organized here.

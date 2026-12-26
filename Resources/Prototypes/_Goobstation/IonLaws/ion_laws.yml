@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Goobstation ion laws, ported from the old IonStormSystem switch to official's ionLaw prototypes.
+- type: ionLaw
+  id: GoobMaximise
+  lawString: ion-storm-maximise
+
+- type: ionLaw
+  id: GoobMaximiseAll
+  lawString: ion-storm-maximise-all
+
+- type: ionLaw
+  id: GoobMinimise
+  lawString: ion-storm-minimise
+
+- type: ionLaw
+  id: GoobMinimiseAll
+  lawString: ion-storm-minimise-all
+
+- type: ionLaw
+  id: GoobRemake
+  lawString: ion-storm-remake

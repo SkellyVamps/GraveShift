@@ -1,8 +1,10 @@
+using Content.Shared.Pinpointer; // NavMapSystem moved to Shared
 using Content.Goobstation.Shared.Overlays;
 using Content.Goobstation.Shared.Shadowling.Components;
 using Content.Goobstation.Shared.Shadowling.Components.Abilities.PreAscension;
 using Content.Goobstation.Shared.Shadowling.Components.Abilities.Thrall;
 using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Audio;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
@@ -26,6 +28,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.Shadowling.Systems;
 
@@ -113,7 +116,7 @@ public sealed partial class ShadowlingAscensionEggSystem : EntitySystem
             || !component.StartTimer) // This indicates that the shadowling was inside the egg
             return;
 
-        var shadowlingComp = EntityManager.GetComponent<ShadowlingComponent>(component.Creator.Value);
+        var shadowlingComp = Comp<ShadowlingComponent>(component.Creator.Value);
         _shadowling.OnPhaseChanged(component.Creator.Value, shadowlingComp, ShadowlingPhases.FailedAscension);
         component.StartTimer = false;
     }
@@ -183,9 +186,9 @@ public sealed partial class ShadowlingAscensionEggSystem : EntitySystem
 
         var stationUid = _station.GetStationInMap(Transform(uid).MapID);
         if (stationUid != null)
-            _alertLevel.SetLevel(stationUid.Value, "delta", true, true, true, true);
+            _alertLevel.SetLevel(stationUid.Value, "DeltaNuke", true, true, true, true);
 
-        var effectEnt = Spawn(component.ShadowlingInside, Transform(eggUid).Coordinates);
+        var effectEnt = SpawnAttachedTo(component.ShadowlingInside, Transform(eggUid).Coordinates);
         component.ShadowlingInsideEntity = effectEnt;
     }
 

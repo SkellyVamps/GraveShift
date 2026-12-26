@@ -12,6 +12,11 @@ namespace Content.Shared.Body.Components;
 [RegisterComponent, NetworkedComponent, Access(typeof(LungSystem))]
 public sealed partial class LungComponent : Component
 {
+    /// <summary>
+    /// GraveShift: the solution that every lung gets. It is called what <see cref="SolutionName"/> says.
+    /// </summary>
+    public static readonly EntProtoId<SolutionComponent> LungSolution = "SolutionLung";
+
     [DataField]
     [Access(typeof(LungSystem), Other = AccessPermissions.ReadExecute)] // FIXME Friends
     public GasMixture Air = new()

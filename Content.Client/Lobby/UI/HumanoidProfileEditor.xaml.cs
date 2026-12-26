@@ -2,6 +2,7 @@
 
 using System.IO;
 using System.Linq;
+using Content.Shared.Chat.Prototypes; // GraveShift - voice selection
 using System.Numerics;
 using Content.Client.Humanoid;
 using Content.Client.Lobby.UI.Loadouts;
@@ -98,6 +99,7 @@ namespace Content.Client.Lobby.UI
         public HumanoidCharacterProfile? Profile;
 
         private List<SpeciesPrototype> _species = new();
+        private List<EmoteSoundsPrototype> _voices = new();
 
         private List<(string, RequirementsSelector)> _jobPriorities = new();
 
@@ -180,8 +182,8 @@ namespace Content.Client.Lobby.UI
 
             NameEdit.OnTextChanged += args => { SetName(args.Text); };
             NameEdit.IsValid = args => args.Length <= _maxNameLength;
-            NameRandomize.OnPressed += args => RandomizeName();
-            RandomizeEverythingButton.OnPressed += args => { RandomizeEverything(); };
+            NameRandomize.OnPressed += args => RandomizeName(); // Goob - keep the name randomize button
+            RandomizeUnlockedButton.OnPressed += args => { RandomizeProfile(); };
             WarningLabel.SetMarkup($"[color=red]{Loc.GetString("humanoid-profile-editor-naming-rules-warning")}[/color]");
 
             #endregion Name
@@ -200,6 +202,16 @@ namespace Content.Client.Lobby.UI
             };
 
             #endregion Sex
+
+            #region Voice
+
+            VoiceButton.OnItemSelected += args =>
+            {
+                VoiceButton.SelectId(args.Id);
+                SetVoice(_voices[args.Id]);
+            };
+
+            #endregion
 
             #region Age
 
@@ -238,6 +250,8 @@ namespace Content.Client.Lobby.UI
             }
 
             #endregion
+
+            InitializeCharacterVoice(); // GraveShift
 
             RefreshSpecies();
 
@@ -443,7 +457,7 @@ namespace Content.Client.Lobby.UI
                 (int) PreferenceUnavailableMode.StayInLobby);
             PreferenceUnavailableButton.AddItem(
                 Loc.GetString("humanoid-profile-editor-unavailable-overflow", // Goob
-                              ("overflowJob", Loc.GetString(SharedGameTicker.FallbackOverflowJobName))),
+                              ("overflowJob", Loc.GetString(GameTicker.FallbackOverflowJobName))),
                 (int) PreferenceUnavailableMode.SpawnAsOverflow);
 
             PreferenceUnavailableButton.OnItemSelected += args =>
@@ -529,8 +543,6 @@ namespace Content.Client.Lobby.UI
 
                 TabContainer.RemoveChild(_flavorText);
                 _flavorText.OnFlavorTextChanged -= OnFlavorTextChange;
-                _flavorText.Dispose();
-                _flavorTextEdit?.Dispose();
                 _flavorTextEdit = null;
                 _flavorText = null;
             }
@@ -799,7 +811,7 @@ namespace Content.Client.Lobby.UI
         /// </summary>
         public void RefreshLoadouts()
         {
-            _loadoutWindow?.Dispose();
+            _loadoutWindow?.Orphan();
         }
 
         /// <summary>
@@ -847,6 +859,7 @@ namespace Content.Client.Lobby.UI
             UpdateNameEdit();
             UpdateFlavorTextEdit();
             UpdateSexControls();
+            UpdateVoiceControls();
             UpdateGenderControls();
             UpdateSkinColor();
             UpdateSpawnPriorityControls();
@@ -855,6 +868,7 @@ namespace Content.Client.Lobby.UI
             UpdateSaveButton();
             UpdateMarkings();
             UpdateBarkVoice(); // Goob Station - Barks
+            UpdateCharacterVoice(); // GraveShift
             UpdateHairPickers();
             UpdateCMarkingsHair();
             UpdateCMarkingsFacialHair();
@@ -916,6 +930,10 @@ namespace Content.Client.Lobby.UI
         /// </summary>
         public void RefreshJobs()
         {
+            // GraveShift - the standing points row above the job list
+            var counters = new Content.Client._GraveShift.Lobby.JobTabCountersEvent(StandingRow);
+            _entManager.EventBus.RaiseEvent(EventSource.Local, ref counters);
+
             JobList.RemoveAllChildren();
             _jobCategories.Clear();
             _jobPriorities.Clear();
@@ -990,7 +1008,8 @@ namespace Content.Client.Lobby.UI
                     .Where(job => job.SetPreference)
                     .ToArray();
 
-                Array.Sort(jobs, JobUIComparer.Instance);
+                if (JobUIComparer.TryCreate(_prototypeManager, null, out var comparer))
+                    Array.Sort(jobs, comparer);
 
                 foreach (var job in jobs)
                 {
@@ -1015,7 +1034,8 @@ namespace Content.Client.Lobby.UI
                     selector.Setup(items, job.LocalizedName, 200, job.LocalizedDescription, icon, job.Guides);
                     selector.SelectedColors = JobPriorityColors; // Goob
 
-                    if (!_requirements.IsAllowed(job, (HumanoidCharacterProfile?) _preferencesManager.Preferences?.SelectedCharacter, out var reason))
+                    // GraveShift - the standing points never lock a priority here, a note says what they ask
+                    if (!_requirements.IsAllowed(job, (HumanoidCharacterProfile?) _preferencesManager.Preferences?.SelectedCharacter, out var reason, meritGate: false))
                     {
                         selector.LockRequirements(reason);
                     }
@@ -1095,6 +1115,12 @@ namespace Content.Client.Lobby.UI
                     jobContainer.AddChild(selector);
                     jobContainer.AddChild(loadoutWindowBtn);
                     category.AddChild(jobContainer);
+
+                    // GraveShift - what a point-gated job asks for, under its row
+                    var pointNote = new Content.Client._GraveShift.Lobby.JobPointNoteEvent(job.ID);
+                    _entManager.EventBus.RaiseEvent(EventSource.Local, ref pointNote);
+                    if (pointNote.Note is { } noteText)
+                        category.AddChild(new Content.Client._GraveShift.Lobby.JobPointNoteLabel(job.ID, noteText));
                 }
             }
 
@@ -1104,7 +1130,7 @@ namespace Content.Client.Lobby.UI
 
         private void OpenLoadout(JobPrototype? jobProto, RoleLoadout roleLoadout, RoleLoadoutPrototype roleLoadoutProto, string? title = null)
         {
-            _loadoutWindow?.Dispose();
+            _loadoutWindow?.Orphan();
             _loadoutWindow = null;
             var collection = IoCManager.Instance;
 
@@ -1223,16 +1249,6 @@ namespace Content.Client.Lobby.UI
             ReloadProfilePreview();
         }
 
-        protected override void Dispose(bool disposing)
-        {
-            base.Dispose(disposing);
-            if (!disposing)
-                return;
-
-            _loadoutWindow?.Dispose();
-            _loadoutWindow = null;
-        }
-
         protected override void EnteredTree()
         {
             base.EnteredTree();
@@ -1244,6 +1260,9 @@ namespace Content.Client.Lobby.UI
             base.ExitedTree();
             _entManager.DeleteEntity(PreviewDummy);
             PreviewDummy = EntityUid.Invalid;
+
+            _loadoutWindow?.Orphan();
+            _loadoutWindow = null;
         }
 
         private void SetAge(int newAge)
@@ -1269,9 +1288,48 @@ namespace Content.Client.Lobby.UI
                     break;
             }
 
+            // this does the same as above but for voice
+            if (_prototypeManager.TryIndex(Profile?.Species, out var prototype))
+                SetVoice(prototype.DefaultSoundsBySex[(int)newSex]);
+
             UpdateGenderControls();
+            UpdateVoiceControls();
             Markings.SetSex(newSex);
             ReloadPreview();
+        }
+
+        private void SetVoice(ProtoId<EmoteSoundsPrototype> newVoice)
+        {
+            Profile = Profile?.WithVoice(newVoice);
+            SetDirty();
+        }
+
+        private void UpdateVoiceControls()
+        {
+            if (Profile == null)
+                return;
+
+            VoiceButton.Clear();
+            _voices.Clear();
+
+            var speciesPrototype = _prototypeManager.Index(Profile.Species);
+            var availableVoices = speciesPrototype.Voices;
+
+            _voices.AddRange(availableVoices.Select(protoId => _prototypeManager.Index(protoId)));
+
+            if (_voices.All(proto => Profile?.Voice != proto.ID))
+                SetVoice(speciesPrototype.DefaultSoundsBySex[(int)Profile.Sex]);
+
+            for (var i = 0; i < availableVoices.Count; i++)
+            {
+                var name = Loc.GetString(_voices[i].VoiceSelectorName);
+                VoiceButton.AddItem(name, i);
+
+                if (Profile?.Voice.Equals(_voices[i].ID) == true)
+                {
+                    VoiceButton.SelectId(i);
+                }
+            }
         }
 
         private void SetGender(Gender newGender)
@@ -1293,9 +1351,11 @@ namespace Content.Client.Lobby.UI
             // In case there's species restrictions for loadouts
             RefreshLoadouts();
             UpdateSexControls(); // update sex for new species
+            UpdateVoiceControls();
             UpdateSpeciesGuidebookIcon();
             ReloadPreview();
             UpdateBarkVoice(); // Goob Station - Barks
+            UpdateCharacterVoice(); // GraveShift
             // begin Goobstation: port EE height/width sliders
             // Changing species provides inaccurate sliders without these
             UpdateHeightWidthSliders();
@@ -1593,7 +1653,7 @@ namespace Content.Client.Lobby.UI
 
             var species = _species.Find(x => x.ID == Profile.Species) ?? _species.First();
             //  TODO: Remove obsolete method
-            _prototypeManager.Index(species.Prototype).TryGetComponent<FixturesComponent>(out var fixture, _entManager.ComponentFactory);
+            _prototypeManager.Index(species.Prototype).TryComp<FixturesComponent>(out var fixture, _entManager.ComponentFactory);
 
             if (fixture != null)
             {
@@ -1728,9 +1788,14 @@ namespace Content.Client.Lobby.UI
             SpriteView.OverrideDirection = (Direction) ((int) direction % 4 * 2);
         }
 
-        private void RandomizeEverything()
+        /// <summary>
+        /// Randomize values selectively while respecting locked values.
+        /// </summary>
+        private void RandomizeProfile()
         {
-            Profile = HumanoidCharacterProfile.Random();
+            Profile = Profile == null
+                ? HumanoidCharacterProfile.Random()
+                : HumanoidCharacterProfile.Random(RandomizeLockButton.RandomizeCfg, Profile!);
             SetProfile(Profile, CharacterSlot);
             SetDirty();
         }

@@ -9,8 +9,11 @@ namespace Content.Shared.Interaction
     ///     Raised when an entity is interacted with that is out of the user entity's range of direct use.
     /// </summary>
     [PublicAPI]
-    public sealed class RangedInteractEvent : HandledEntityEventArgs
+    public sealed class RangedInteractEvent : EntityEventArgs, IHandleableEvent
     {
+        /// <inheritdoc/>
+        public bool Handled { get; set; }
+
         /// <summary>
         ///     Entity that triggered the interaction.
         /// </summary>

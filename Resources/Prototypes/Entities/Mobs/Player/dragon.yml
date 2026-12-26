@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: [ SimpleSpaceMobBase, FlyingMobBase ]
+  parent: [ SimpleSpaceMobBase, FlyingMobBase, BaseSlicingRefinableButchering, MobNightVision, BaseMobIrradiated ]
   id: BaseMobDragon
   suffix: ""
   name: space dragon
@@ -19,7 +19,7 @@
     bloodReferenceSolution:
       reagents:
       - ReagentId: Blood
-        Quantity: 650
+        Quantity: 1300
     bleedReductionAmount: 5 #goob
   - type: GhostRole
     allowMovement: true
@@ -80,6 +80,7 @@
         BaseUnshaded: alive-unshaded
       Critical:
         Base: crit
+        BaseUnshaded: crit-unshaded
       Dead:
         Base: dead
         BaseUnshaded: dead-unshaded
@@ -107,6 +108,13 @@
       0: Alive
       450: Critical
       500: Dead
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 600
+      behaviors:
+      - !type:GibBehavior
   - type: SlowOnDamage
     speedModifierThresholds:
       250: 0.7
@@ -115,13 +123,10 @@
   - type: Flammable
     damage:
       types: {}
-  - type: StatusEffects # Overwriting basesimplemob to remove flash, getting flashed as dragon just feelsbad
+  - type: StatusEffectReceiver # GraveShift
     allowed:
-    - Electrocution
-    - TemporaryBlindness
-    - Pacified
-    - RadiationProtection
-    - Adrenaline
+    - GraveShiftStatusEffectElectrocution
+    - GraveShiftStatusEffectPacified
   - type: Temperature
   - type: TemperatureDamage
     heatDamageThreshold: 2400
@@ -132,8 +137,8 @@
     groups:
     - id: Medicine
     - id: Poison
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeatDragon
       amount: 2
   - type: InteractionPopup
@@ -166,8 +171,8 @@
       - MobState
       - Door
       - Item
-      tags:
       - Wall
+  - type: AntiRottingContainer
   - type: Tag
     tags:
     - CannotSuicide
@@ -195,6 +200,11 @@
   - type: CombatPower # Goobstation
     factor: 4 # times more dangerous than a crew-member
   - type: Fauna # Lavaland Change
+  - type: Grammar
+    attributes:
+      proper: true
+  - type: NameIdentifier
+    group: null  # Strips the numeric identifier from the dragon's name, since they already have randomly-generated names anyway
   - type: Prying
     pryPowered: true
     force: true
@@ -208,6 +218,10 @@
     understands:
     - TauCetiBasic
     - Carptongue
+  - type: InnateWaypointer
+    waypointerProtoIds:
+    - NTStationWaypointer
+    - DragonRiftWaypointer
 
 - type: entity
   parent: BaseMobDragon
@@ -223,13 +237,14 @@
   - type: GhostRole
     mindRoles:
     - MindRoleDragon
-  #- type: ActionGun # Goobstation - remove fireball because it's tied to lungs now
-  #  action: ActionDragonsBreath
-  #  gunProto: DragonsBreathGun
+  #- type: ActionGrant # Goobstation - remove fireball because it's tied to lungs now (OrganDragonLungs)
+  #  actions:
+  #  - ActionDragonsBreath
   - type: GuideHelp
     guides:
     - MinorAntagonists
 
+# Goobstation - kept: still used by OrganDragonLungs (_Shitmed/Body/Organs/Animal/space.yml)
 - type: entity
   categories: [ HideSpawnMenu ]
   id: DragonsBreathGun
@@ -268,14 +283,13 @@
       0: Alive
       200: Dead
   # less meat spawned since it's a lot easier to kill
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeatDragon
-      amount: 1
   - type: MeleeWeapon
     damage:
-      groups:
-        Brute: 12
+      types:
+        Piercing: 12
 
 - type: entity
   parent: BaseAction
@@ -284,11 +298,12 @@
   description: Summons a carp rift that will periodically spawns carps.
   components:
   - type: Action
-    icon:
-      sprite: Interface/Actions/carp_rift.rsi
-      state: icon
     useDelay: 1
     priority: 3
+  - type: Sprite
+    sprite: Interface/Actions/carp_rift.rsi
+    layers:
+    - state: icon
   - type: InstantAction
     event: !type:DragonSpawnRiftActionEvent
 
@@ -299,10 +314,16 @@
   description: Attempt to break a structure with your jaws or swallow a creature.
   components:
   - type: Action
-    icon: { sprite : Interface/Actions/devour.rsi, state: icon }
-    iconOn: { sprite : Interface/Actions/devour.rsi, state: icon-on }
     itemIconStyle: BigAction
     priority: 1
+  - type: Sprite
+    sprite: Interface/Actions/devour.rsi
+    layers:
+    - state: icon
+      map: ["enum.ActionVisuals.Icon"]
+    - state: icon-on
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
   - type: TargetAction
   - type: EntityTargetAction
     canTargetSelf: false
@@ -311,7 +332,6 @@
       - MobState
       - Door
       - Item # Goobstation
-      tags:
       - Wall
     event: !type:DevourActionEvent
 
@@ -322,15 +342,24 @@
   description: Spew out flames at anyone foolish enough to attack you!
   components:
   - type: Action
+    useDelay: 5
     # TODO: actual sprite and iconOn
-    icon: { sprite : Objects/Weapons/Guns/Projectiles/magic.rsi, state: fireball }
     itemIconStyle: BigAction
     priority: 2
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Animals/space_dragon_breath.ogg
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/magic.rsi
+    layers:
+    - state: fireball
   - type: TargetAction
     checkCanAccess: false
     range: 0
   - type: WorldTargetAction
-    event: !type:ActionGunShootEvent
+    event: !type:ProjectileSpellEvent
+      prototype: ProjectileDragonsBreath
+      projectileSpeed: 5
+      rearVelocityCompensation: 1.0 # slow projectile, speed it up if shooting backwards
 
 # Goobstation start: dragon rework
 - type: entity
@@ -340,11 +369,12 @@
   description: Summons 3 carps on the spot to protect you from danger!
   components:
   - type: Action
-    icon:
-      sprite: _Goobstation/Actions/dragon.rsi
-      state: carp_horde
     useDelay: 90
     priority: 4
+  - type: Sprite
+    sprite: _Goobstation/Actions/dragon.rsi
+    layers:
+    - state: carp_horde
   - type: InstantAction
     event: !type:DragonSpawnCarpHordeActionEvent
 
@@ -355,11 +385,25 @@
   description: Flap your wings to stun all enemies around you!
   components:
   - type: Action
-    icon:
-      sprite: _Goobstation/Actions/dragon.rsi
-      state: wing_flap
     useDelay: 45
     priority: 5
+  - type: Sprite
+    sprite: _Goobstation/Actions/dragon.rsi
+    layers:
+    - state: wing_flap
   - type: InstantAction
     event: !type:DragonRoarActionEvent
 # Goobstation end
+
+- type: entity
+  parent: Smoke
+  id: BloodSmoke
+  name: smoke
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Smoke
+    spreadAmount: 3
+    duration: 2
+  - type: Sprite
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke_white

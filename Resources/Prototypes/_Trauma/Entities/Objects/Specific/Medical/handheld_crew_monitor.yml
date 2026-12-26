@@ -6,7 +6,8 @@
   components:
   - type: Sprite
     sprite: Objects/Specific/Medical/syndihandheldcrewmonitor.rsi
-    state: syndiscanner
+    layers: # GraveShift - official's monitor now uses base + screen layers this RSI does not have
+    - state: syndiscanner
   - type: Item
     sprite: Objects/Specific/Medical/syndihandheldcrewmonitor.rsi
   - type: PowerCellDraw

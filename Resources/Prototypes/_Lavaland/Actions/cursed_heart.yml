@@ -8,12 +8,14 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon:
-      sprite: _Lavaland/Objects/Specific/Lavaland/loot.rsi
-      state: cursed_heart
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: BigAction
     useDelay: 1
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Lavaland/Objects/Specific/Lavaland/loot.rsi
+      state: cursed_heart
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:PumpHeartActionEvent

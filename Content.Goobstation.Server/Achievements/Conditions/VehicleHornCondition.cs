@@ -17,15 +17,15 @@ public sealed partial class VehicleHornConditionSystem : AchievementConditionSys
     {
         base.Initialize();
 
-        SubscribeLocalEvent<VehicleComponent, VehicleHornedEvent>(OnHorned);
+        SubscribeLocalEvent<VehicleExtrasComponent, VehicleHornedEvent>(OnHorned);
     }
 
-    private void OnHorned(Entity<VehicleComponent> ent, ref VehicleHornedEvent args)
+    private void OnHorned(Entity<VehicleExtrasComponent> ent, ref VehicleHornedEvent args)
     {
         foreach (var (proto, condition) in Entries)
         {
             if (_whitelist.IsWhitelistPassOrNull(condition.Whitelist, ent))
-                Achievements.AddProgress(args.Driver, proto);
+                Achievements.AddProgress(args.Operator, proto);
         }
     }
 }

@@ -1,0 +1,202 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Paper spawned by the document printer. One entity per department, because the fax machine re-spawns a
+# copied sheet from its prototype id and the copy should keep its department mark.
+
+- type: entity
+  parent: Paper
+  id: GraveShiftPrintedForm
+  name: printed form
+  description: A form from a document printer. It means nothing until somebody signs it.
+  components:
+  - type: Paper
+    editingDisabled: true # printed wording cannot be rewritten with a pen; blanks, tick boxes, signatures and stamps still work
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#E8E0CC"
+    - state: paper_words
+      color: "#E8E0CC"
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: acquisition_form_header
+      color: "#8C3B1F"
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: PaperVisuals
+    backgroundImagePath: "/Textures/Interface/Paper/paper_background_default.svg.96dpi.png"
+    backgroundModulate: "#E8E0CC"
+    backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
+    contentMargin: 16.0, 16.0, 16.0, 16.0
+
+- type: entity
+  parent: GraveShiftPrintedForm
+  id: GraveShiftPrintedFormCommand
+  suffix: Command
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#E8E0CC"
+    - state: paper_words
+      color: "#E8E0CC"
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: acquisition_form_header
+      color: "#1F3A5F"
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+
+- type: entity
+  parent: GraveShiftPrintedForm
+  id: GraveShiftPrintedFormPersonnel
+  suffix: Personnel
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#E8E0CC"
+    - state: paper_words
+      color: "#E8E0CC"
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: acquisition_form_header
+      color: "#2F5D62"
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+
+- type: entity
+  parent: GraveShiftPrintedForm
+  id: GraveShiftPrintedFormLegal
+  suffix: Legal
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#E8E0CC"
+    - state: paper_words
+      color: "#E8E0CC"
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: acquisition_form_header
+      color: "#3A3A3F"
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+
+- type: entity
+  parent: GraveShiftPrintedForm
+  id: GraveShiftPrintedFormSecurity
+  suffix: Security
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#E8E0CC"
+    - state: paper_words
+      color: "#E8E0CC"
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: acquisition_form_header
+      color: "#6E1A1A"
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+
+- type: entity
+  parent: GraveShiftPrintedForm
+  id: GraveShiftPrintedFormMedical
+  suffix: Medical
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#E8E0CC"
+    - state: paper_words
+      color: "#E8E0CC"
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: acquisition_form_header
+      color: "#1F6F8B"
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+
+- type: entity
+  parent: GraveShiftPrintedForm
+  id: GraveShiftPrintedFormScience
+  suffix: Science
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#E8E0CC"
+    - state: paper_words
+      color: "#E8E0CC"
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: acquisition_form_header
+      color: "#6B2F7A"
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+
+- type: entity
+  parent: GraveShiftPrintedForm
+  id: GraveShiftPrintedFormEngineering
+  suffix: Engineering
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#E8E0CC"
+    - state: paper_words
+      color: "#E8E0CC"
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: acquisition_form_header
+      color: "#A65A00"
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+
+- type: entity
+  parent: GraveShiftPrintedForm
+  id: GraveShiftPrintedFormSupply
+  suffix: Supply
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#E8E0CC"
+    - state: paper_words
+      color: "#E8E0CC"
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: acquisition_form_header
+      color: "#5E4A2E"
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+
+- type: entity
+  parent: GraveShiftPrintedForm
+  id: GraveShiftPrintedFormService
+  suffix: Service
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+      color: "#E8E0CC"
+    - state: paper_words
+      color: "#E8E0CC"
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: acquisition_form_header
+      color: "#4F6B4A"
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false

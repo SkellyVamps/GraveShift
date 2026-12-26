@@ -9,10 +9,10 @@ using Content.Shared.Weapons.Ranged.Components;
 
 namespace Content.Shared.Weapons.Ranged.Systems;
 
-public sealed class ActionGunSystem : EntitySystem
+public sealed partial class ActionGunSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedGunSystem _gun = default!;
 
     public override void Initialize()
     {
@@ -33,7 +33,7 @@ public sealed class ActionGunSystem : EntitySystem
             return;
 
         var coords = new EntityCoordinates(ent.Comp.ActionEntity.Value, Vector2.Zero);
-        ent.Comp.Gun = Spawn(ent.Comp.GunProto, coords);
+        ent.Comp.Gun = SpawnAttachedTo(ent.Comp.GunProto, coords);
         Dirty(ent);
         // </Trauma>
     }
@@ -41,7 +41,7 @@ public sealed class ActionGunSystem : EntitySystem
     private void OnShutdown(Entity<ActionGunComponent> ent, ref ComponentShutdown args)
     {
         if (ent.Comp.Gun is { } gun)
-            PredictedQueueDel(gun); // Trauma - predicted
+            QueueDel(gun); // Trauma - predicted
         _actions.RemoveAction(ent.Comp.ActionEntity); // Trauma - don't leave the action behind
     }
 

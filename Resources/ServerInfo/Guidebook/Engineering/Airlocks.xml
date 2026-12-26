@@ -135,7 +135,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   [color=#a4885c]AI Access Light (AIA)[/color]
   - [color=yellow]Pulse the wire[/color]: Does nothing.
-  - [color=red]Cut the wire[/color]: Disables AI access. The AI can no longer control the door.
+  - [color=red]Cut the wire[/color]: Disables AI access. The AI can no longer control the door or read its access log.
   - [color=green]Mend the wire[/color]: Re-enables AI access.
 
 </Document>

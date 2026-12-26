@@ -6,10 +6,12 @@
   name: Combat hardsuit crate
   description: Contains an advanced security hardsuit. Requires Armory access to open.
   components:
-  - type: StorageFill
-    contents:
-      - id: ClothingOuterHardsuitCombatOfficer
-        amount: 1
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingOuterHardsuitCombatOfficer
+          amount: 1
 
 - type: entity
   id: CrateArmoryCombatMedicalHardsuit
@@ -17,10 +19,12 @@
   name: Combat medical hardsuit crate
   description:  Contains an advanced medical security hardsuit, less defence but much less cumbersome. Requires Armory access to open.
   components:
-  - type: StorageFill
-    contents:
-      - id: ClothingOuterHardsuitCombatMedical
-        amount: 1
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingOuterHardsuitCombatMedical
+          amount: 1
 
 - type: entity
   id: CrateArmoryCombatRiotHardsuit
@@ -28,10 +32,12 @@
   name: Riot hardsuit crate
   description: Contains an advanced riot security hardsuit, very high defence but much also very cumbersome. Requires Armory access to open.
   components:
-  - type: StorageFill
-    contents:
-      - id: ClothingOuterHardsuitCombatRiot
-        amount: 1
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingOuterHardsuitCombatRiot
+          amount: 1
 
 - type: entity
   id: CrateArmoryCombatShotgunAntelope
@@ -39,9 +45,11 @@
   name: Antelope crate
   description: Contains two Antelope magfed Shotguns and 4 Shotgun magazines. Requires Armory access to open.
   components:
-  - type: StorageFill
-    contents:
-    - id: WeaponShotgunAntelope
-      amount: 2
-    - id: MagazineShotgun
-      amount: 4
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponShotgunAntelope
+          amount: 2
+        - id: MagazineShotgun
+          amount: 4

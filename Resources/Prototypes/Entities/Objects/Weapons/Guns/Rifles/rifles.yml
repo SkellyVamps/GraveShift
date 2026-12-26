@@ -27,9 +27,13 @@
       - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/batrifle.ogg
+      params:
+        variation: 0.075
   - type: ChamberMagazineAmmoProvider
     soundRack:
       path: /Audio/Weapons/Guns/Cock/sf_rifle_cock.ogg
+      params:
+        variation: 0.075
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -88,9 +92,9 @@
   # Goobstation edit end
 
 - type: entity
-  name: AKM
   parent: [BaseWeaponRifle, BaseSecurityContraband]
   id: WeaponRifleAk
+  name: AKM
   description: A somewhat battered combat rifle of a design originating from old Earth. Favored by criminals, militias, and terrorists due to its famed reliability and easy-to-manufacture design. Feeds from .30 Rifle magazines.
   components:
   - type: Sprite
@@ -100,13 +104,22 @@
         map: ["enum.GunVisualLayers.Base"]
       - state: mag-0
         map: ["enum.GunVisualLayers.Mag"]
+  - type: GunWieldBonus
+    minAngle: -20
+    maxAngle: -16
   - type: Gun
+    angleIncrease: 1.5
+    angleDecay: 9.5
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/rifle2.ogg
+      params:
+        variation: 0.075
   - type: ChamberMagazineAmmoProvider
     boltClosed: null # Goobstation
     soundRack:
       path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+      params:
+        variation: 0.075
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -198,10 +211,17 @@
         map: ["enum.GunVisualLayers.Mag"]
   - type: Clothing
     sprite: Objects/Weapons/Guns/Rifles/lecter.rsi
+  - type: GunWieldBonus
+    minAngle: -20
+    maxAngle: -18
   - type: Gun
     fireRate: 5 # Goobstation?
+    angleIncrease: 1
+    angleDecay: 9.5
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/ltrifle.ogg
+      params:
+        variation: 0.075
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -226,7 +246,7 @@
       gun_chamber: !type:ContainerSlot
   - type: MagazineVisuals
     magState: mag
-    steps: 1 # Goobstation?
+    steps: 5
     zeroVisible: true
   - type: Appearance
 
@@ -278,6 +298,8 @@
   - type: Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/estocshot.ogg
+      params:
+        variation: 0.075
     minAngle: 30 # Goob
     maxAngle: 45 # Goob
     shotsPerBurst: 3

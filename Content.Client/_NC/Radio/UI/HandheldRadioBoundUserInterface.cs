@@ -1,3 +1,4 @@
+using Content.Client.Radio.Ui; // GraveShift
 using Content.Shared._NC.Radio;
 using JetBrains.Annotations;
 
@@ -36,6 +37,10 @@ public sealed class HandheldRadioBoundUserInterface : BoundUserInterface
             else
                 SendMessage(new SelectHandheldRadioFrequencyMessage(-1)); // Query the current frequency
         };
+
+        // GraveShift
+        if (IoCManager.Instance is { } ioc && ioc.TryResolveType<IVoiceRadioControls>(out var voice))
+            _menu.VoiceControls.AddChild(voice.Create(this));
 
         _menu.OnClose += Close;
         _menu.OpenCentered();

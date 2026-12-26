@@ -70,13 +70,9 @@
     delay: 15
     forceFeedDelay: 15
   - type: BadFood
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 10
+    - SolutionBook
   - type: FlavorProfile
     flavors:
     - paper
@@ -115,13 +111,9 @@
     delay: 15
     forceFeedDelay: 15
   - type: BadFood
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 10
+    - SolutionBook
   - type: FlavorProfile
     flavors:
     - paper

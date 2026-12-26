@@ -23,6 +23,17 @@ public sealed partial class DamageableSystem
     ///     Useful for some unfriendly folk. Also ensures that cached values are updated and that a damage changed
     ///     event is raised.
     /// </remarks>
+    // GraveShift - official helper, used by explosions
+    public DamageModifierSet? GetDamageModifierSet(Entity<DamageableComponent?> entity)
+    {
+        if (!_damageableQuery.Resolve(entity, ref entity.Comp, false)
+            || entity.Comp.DamageModifierSetId is not { } proto
+            || !ProtoMan.Resolve(proto, out var modifierSet))
+            return null;
+
+        return modifierSet;
+    }
+
     public void SetDamage(Entity<DamageableComponent?> ent, DamageSpecifier damage)
     {
         if (!_damageableQuery.Resolve(ent, ref ent.Comp, false))
@@ -199,7 +210,7 @@ public sealed partial class DamageableSystem
         {
             if (
                 ent.Comp.DamageModifierSetId != null &&
-                _prototypeManager.Resolve(ent.Comp.DamageModifierSetId, out var modifierSet)
+                ProtoMan.Resolve(ent.Comp.DamageModifierSetId, out var modifierSet)
             )
                 damage = DamageSpecifier.ApplyModifierSet(damage,
                     DamageSpecifier.PenetrateArmor(modifierSet, damage.ArmorPenetration)); // Goob edit
@@ -503,7 +514,7 @@ public sealed partial class DamageableSystem
     public DamageSpecifier GetDamage(Entity<DamageableComponent> ent, ProtoId<DamageGroupPrototype> group)
     {
         // No damage if no group exists...
-        if (!_prototypeManager.Resolve(group, out var groupProto))
+        if (!ProtoMan.Resolve(group, out var groupProto))
             return new DamageSpecifier();
 
         var damage = new DamageSpecifier();
@@ -635,5 +646,28 @@ public sealed partial class DamageableSystem
         // </Woundmed>
 
         Dirty(ent);
+    }
+
+    // GraveShift: official API used by its newer systems, answered from Goob's damage model.
+    public FixedPoint2 GetTotalDamage(Entity<DamageableComponent?> ent)
+    {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return FixedPoint2.Zero;
+
+        return ent.Comp.TotalDamage;
+    }
+
+    public IReadOnlyDictionary<ProtoId<DamageGroupPrototype>, FixedPoint2> GetDamagePerGroup(Entity<DamageableComponent?> ent)
+    {
+        var result = new Dictionary<ProtoId<DamageGroupPrototype>, FixedPoint2>();
+        if (!Resolve(ent, ref ent.Comp, false))
+            return result;
+
+        foreach (var (group, value) in ent.Comp.DamagePerGroup)
+        {
+            result[group] = value;
+        }
+
+        return result;
     }
 }

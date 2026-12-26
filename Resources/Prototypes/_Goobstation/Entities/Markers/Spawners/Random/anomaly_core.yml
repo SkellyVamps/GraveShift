@@ -45,6 +45,9 @@
     - id: AnomalyCoreTech
     - id: AnomalyCoreSanta
       weight: 0.4 #same % value as AnomalySpawner
+      conditions: # GraveShift: festive season only, as official gates the Santa anomaly
+      - !type:HolidayCondition
+        holiday: FestiveSeason
 
 - type: entityTable
   id: RandomAnomalyCoreInertTable
@@ -63,3 +66,6 @@
     - id: AnomalyCoreTechInert
     - id: AnomalyCoreSantaInert
       weight: 0.4 #same % value as AnomalySpawner
+      conditions: # GraveShift: festive season only, as official gates the Santa anomaly
+      - !type:HolidayCondition
+        holiday: FestiveSeason

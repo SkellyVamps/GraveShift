@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
@@ -16,7 +17,7 @@ public sealed partial class BossMusicPrototype : IPrototype
     [DataField("fade")]
     public bool FadeIn;
 
-    [DataField(required: true)]
+    [DataField(required: true), AllowStereo] // GraveShift: boss music is only played globally on the client
     public SoundSpecifier Sound = default!;
 
     [DataField]

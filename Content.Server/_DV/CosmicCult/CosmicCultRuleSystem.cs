@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
+using Content.Shared.GameTicking;
 using Content.Server._DV.CosmicCult.Components;
 using Content.Server.Actions;
 using Content.Server.Administration.Logs;
@@ -65,12 +67,14 @@ using System.Collections.Immutable;
 using System.Linq;
 using Content.Goobstation.Common.Religion;
 using Content.Server.Station.Systems;
-using Content.Shared.Cuffs.Components;
 using Content.Server.Cuffs;
 using Content.Shared.Light.Components;
 using Content.Shared.Roles.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
+using Content.Shared.Station.Systems;
+using Content.Shared.GameTicking.Rules;
+using Content.Shared.RoundEnd;
 
 namespace Content.Server._DV.CosmicCult;
 
@@ -112,7 +116,6 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
     [Dependency] private readonly VisibilitySystem _visibility = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly CuffableSystem _cuffable = default!; // goob edit
 
     private ISawmill _sawmill = default!;
     private TimeSpan _t3RevealDelay = default!;
@@ -164,9 +167,9 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
     }
 
     #region Starting Events
-    protected override void Started(EntityUid uid, CosmicCultRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<CosmicCultRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        component.StewardVoteTimer = _timing.CurTime + _voteDelay;
+        rule.Comp1.StewardVoteTimer = _timing.CurTime + _voteDelay;
     }
 
     protected override void ActiveTick(EntityUid uid, CosmicCultRuleComponent component, GameRuleComponent gameRule, float frameTime)
@@ -252,7 +255,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
             if (TryComp<VisibilityComponent>(component.MonumentInGame, out var visComp))
                 _visibility.SetLayer((component.MonumentInGame, visComp), 1);
 
-            component.MonumentSlowZone = Spawn("MonumentSlowZone", Transform(component.MonumentInGame).Coordinates); // spawn The Monument's slowing fixture entity that supresses non-cult / non-mindshielded / non-chaplain crew.
+            component.MonumentSlowZone = SpawnAttachedTo("MonumentSlowZone", Transform(component.MonumentInGame).Coordinates); // spawn The Monument's slowing fixture entity that supresses non-cult / non-mindshielded / non-chaplain crew.
             _monument.SetCanTierUp(component.MonumentInGame, true);
             UpdateCultData(component.MonumentInGame); //instantly go up a tier if they manage it.
             _ui.SetUiState(component.MonumentInGame.Owner, MonumentKey.Key, new MonumentBuiState(component.MonumentInGame.Comp)); //not sure if this is needed but I'll be safe
@@ -381,7 +384,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
     {
         if (TryFindRandomTile(out var _, out var _, out var _, out var coords))
         {
-            Spawn("CosmicMalignRift", coords);
+            SpawnAttachedTo("CosmicMalignRift", coords);
         }
     }
 
@@ -406,7 +409,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
     private void OnGodSpawn(Entity<CosmicGodComponent> uid, ref ComponentInit args)
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out var ruleUid, out _, out var cultRule, out _))
+        while (query.MoveNext(out var ruleUid, out var cultRule, out _, out _))
         {
             SetWinType((ruleUid, cultRule), WinType.CultComplete); // There's no coming back from this. Cult wins this round
             QueueDel(cultRule.MonumentInGame); // The monument doesn't need to stick around postround! Into the bin with you.
@@ -436,18 +439,18 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
             return;
         if (cultRule.Cultists.Contains(player))
         {
-            var mob = Spawn(cultRule.CosmicAscended, spawnTgt);
+            var mob = SpawnAttachedTo(cultRule.CosmicAscended, spawnTgt);
             _mind.TransferTo(mind, mob);
             _metaData.SetEntityName(mob, Loc.GetString("cosmiccult-astral-ascendant", ("name", player))); //Renames cultists' ascendant forms to "[CharacterName], Ascendant"
         }
         else
         {
-            var mob = Spawn(_rand.Pick(cultRule.CosmicMobs), spawnTgt);
+            var mob = SpawnAttachedTo(_rand.Pick(cultRule.CosmicMobs), spawnTgt);
             _mind.TransferTo(mind, mob);
             _metaData.SetEntityName(mob, Loc.GetString("cosmiccult-astral-minion", ("name", player))); //Renames non-cultists to "[CharacterName], Malign"
         }
-        Spawn(cultRule.WarpVFX, spawnTgt);
-        Spawn(cultRule.WarpVFX, Transform(player).Coordinates);
+        SpawnAttachedTo(cultRule.WarpVFX, spawnTgt);
+        SpawnAttachedTo(cultRule.WarpVFX, Transform(player).Coordinates);
         _audio.PlayPvs(cultRule.WarpSFX, spawnTgt, AudioParams.Default.WithVolume(3f));
         _body.GibBody(player); // you don't need that body anymore
     }
@@ -470,7 +473,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
 
         var query = QueryActiveRules();
 
-        while (query.MoveNext(out var uid, out _, out var cultRule, out _))
+        while (query.MoveNext(out var uid, out var cultRule, out _, out _))
             ConfirmWinState((uid, cultRule)); //If so, let's consult our Winconditions and set an appropriate WinType.
     }
 
@@ -504,7 +507,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
 
         var query = QueryActiveRules();
 
-        while (query.MoveNext(out var ruleUid, out _, out var ruleComp, out _))
+        while (query.MoveNext(out var ruleUid, out var ruleComp, out _, out _))
             ConfirmWinState((ruleUid, ruleComp));
     }
 
@@ -567,11 +570,10 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
             SetWinType(ent, WinType.CrewMajor); // There's still cultists registered, but if we got here, that means they're all dead or in cuffs
     }
 
-    protected override void AppendRoundEndText(EntityUid uid,
-        CosmicCultRuleComponent component,
-        GameRuleComponent gameRule,
-        ref RoundEndTextAppendEvent args)
+    protected override void AppendRoundEndText(Entity<CosmicCultRuleComponent> rule, ref RoundEndTextAppendEvent args)
     {
+        var uid = rule.Owner;
+        var component = rule.Comp;
         var ftlKey = component.WinType.ToString().ToLower();
         var winType = Loc.GetString($"cosmiccult-roundend-{ftlKey}");
         var summaryText = Loc.GetString($"cosmiccult-summary-{ftlKey}");
@@ -747,6 +749,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
         Dirty(uid, cultComp);
 
         rule.Comp.Cultists.Add(uid);
+        RaiseLocalEvent(rule.Owner, new CosmicCultAddedCultistEvent()); // GraveShift - nothing raised it
     }
 
     private void OnAssociateRule(ref CosmicCultAssociateRuleEvent args)
@@ -870,6 +873,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
 
         cult.Comp.TotalCult++;
         cult.Comp.Cultists.Add(uid);
+        RaiseLocalEvent(cult.Owner, new CosmicCultAddedCultistEvent()); // GraveShift - nothing raised it
 
         AdjustCultObjectiveConversion(1);
         UpdateCultData(cult.Comp.MonumentInGame);
@@ -940,7 +944,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
         }
 
         UpdateCultData(cosmicGamerule.MonumentInGame);
-        _movementSpeed.RefreshMovementSpeedModifiers(uid);
+        _movementSpeed.RefreshMovementSpeedModifiers(uid.Owner);
     }
     #endregion
 }

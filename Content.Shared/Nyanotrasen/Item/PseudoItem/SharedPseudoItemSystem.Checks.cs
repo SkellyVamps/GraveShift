@@ -11,26 +11,26 @@ public partial class SharedPseudoItemSystem
     ///   Checks if the pseudo-item can be inserted into the specified storage entity.
     /// </summary>
     /// <remarks>
-    ///   This function creates and uses a fake item component if the entity doesn't have one.
+    ///   This function uses the size and shape of the pseudo-item if the entity doesn't have an item component.
     /// </remarks>
     public bool CheckItemFits(Entity<PseudoItemComponent?> itemEnt, Entity<StorageComponent?> storageEnt)
     {
         if (!Resolve(itemEnt, ref itemEnt.Comp) || !Resolve(storageEnt, ref storageEnt.Comp))
             return false;
 
-        if (!TryComp<MetaDataComponent>(itemEnt, out var metadata))
+        if (!TryComp(itemEnt.Owner, out MetaDataComponent? _))
             return false;
 
-        TryComp<ItemComponent>(itemEnt, out var item);
-        // If the entity doesn't have an item comp, create a fake one
-        // The fake component is never actually added to the entity
-        item ??= new ItemComponent
+        // GraveShift - no longer makes up an item component that belongs to no entity
+        if (!TryComp<ItemComponent>(itemEnt, out var item))
         {
-            Owner = itemEnt,
-            Shape = itemEnt.Comp.Shape,
-            Size = itemEnt.Comp.Size,
-            StoredOffset = itemEnt.Comp.StoredOffset
-        };
+            return _storage.CanInsert((storageEnt.Owner, storageEnt.Comp),
+                itemEnt.Owner,
+                itemEnt.Comp.Size,
+                itemEnt.Comp.Shape,
+                out _,
+                ignoreStacks: true);
+        }
 
         return _storage.CanInsert(storageEnt, itemEnt, out _, storageEnt.Comp, item, ignoreStacks: true);
     }

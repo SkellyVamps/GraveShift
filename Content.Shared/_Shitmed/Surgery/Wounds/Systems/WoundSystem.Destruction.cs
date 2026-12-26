@@ -37,7 +37,7 @@ public sealed partial class WoundSystem
         if (bodyPart.Body == null)
         {
             DropWoundableOrgans(woundableEntity, woundableComp);
-            PredictedQueueDel(woundableEntity);
+            QueueDel(woundableEntity);
         }
         else
         {
@@ -102,7 +102,7 @@ public sealed partial class WoundSystem
             _body.DetachPart(parentWoundableEntity, bodyPartId.Remove(0, SharedBodySystem.PartSlotContainerIdPrefix.Length), woundableEntity);
             DestroyWoundableChildren(woundableEntity, woundableComp);
 
-            PredictedQueueDel(woundableEntity);
+            QueueDel(woundableEntity);
         }
     }
 
@@ -305,9 +305,11 @@ public sealed partial class WoundSystem
     public bool TryFumble(string message, SoundPathSpecifier sound, EntityUid body, float odds)
     {
         var seed = unchecked((int) _timing.CurTick.Value + GetNetEntity(body).Id * 92821);
-        if (new System.Random(seed).NextFloat() < odds)
+        var random = new RobustRandom();
+        random.SetSeed(seed);
+        if (random.NextFloat() < odds)
         {
-            _popup.PopupClient(Loc.GetString(message), body, PopupType.Medium);
+            _popup.PopupEntity(Loc.GetString(message), body, body, PopupType.Medium);
             var ev = new DropHandItemsEvent();
             RaiseLocalEvent(body, ref ev, false);
             _audio.PlayPredicted(sound, body, body);

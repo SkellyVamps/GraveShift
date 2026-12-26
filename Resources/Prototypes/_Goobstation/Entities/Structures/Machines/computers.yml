@@ -4,18 +4,9 @@
   name: virology console
   description: Used to view information about analyzed diseases and to name them.
   components:
-  - type: Sprite
-    layers:
-    - map: ["computerLayerBody"]
-      state: computer
-    - map: ["computerLayerKeyboard"]
-      state: generic_keyboard
-    - map: ["computerLayerScreen"]
-      state: viro
-    - map: ["computerLayerKeys"]
-      state: med_key
-    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-      state: generic_panel_open
+  - type: ComputerVisuals # GraveShift: upstream computers declare layer states here, the sprite layers come from BaseComputer
+    stateScreen: viro
+    stateKeys: med_key
   - type: PointLight
     radius: 1.5
     energy: 1.6
@@ -34,5 +25,5 @@
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: VirologyServer
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 1200

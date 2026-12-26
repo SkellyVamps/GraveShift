@@ -19,17 +19,26 @@
     species: Synth
     hideLayersOnEquip:
     - Hair
-  - type: Hunger
-    baseDecayRate: 0.02
-    starvingSlowdownModifier: 0.75
-  - type: Thirst
+  - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+    satiations:
+      Hunger:
+        prototype: GoobSynthHunger
+      Thirst:
+        prototype: NormalSatiationThirst
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Starving: 0.75
+      Thirst:
+        thresholds:
+          Parched: 0.75
   - type: Puller
     needsHands: false
   - type: Body
     prototype: Synth
     requiredLegs: 2
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: OrganSynthAppendix
       amount: 5
@@ -93,7 +102,7 @@
   - type: GrabIntent
   - type: Grabbable
   - type: Carriable
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
   - type: Bloodstream
     bloodlossDamage:
       types:

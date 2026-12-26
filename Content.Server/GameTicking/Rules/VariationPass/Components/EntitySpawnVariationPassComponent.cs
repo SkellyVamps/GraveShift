@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Random;
 using Content.Shared.Storage;
 
 namespace Content.Server.GameTicking.Rules.VariationPass.Components;

@@ -16,10 +16,9 @@ namespace Content.Shared.Inventory;
 
 public partial class InventorySystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IViewVariablesManager _vvm = default!;
-    [Dependency] private readonly RandomHelperSystem _randomHelper = default!; // Shitmed Change
-    [Dependency] private readonly IGameTiming _gameTiming = default!; // Goob
+    [Dependency] private IViewVariablesManager _vvm = default!;
+    [Dependency] private RandomHelperSystem _randomHelper = default!; // Shitmed Change
+    [Dependency] private IGameTiming _gameTiming = default!; // Goob
 
     private void InitializeSlots()
     {
@@ -75,7 +74,7 @@ public partial class InventorySystem : EntitySystem
 
     protected virtual void UpdateInventoryTemplate(Entity<InventoryComponent> ent)
     {
-        if (!_prototypeManager.Resolve(ent.Comp.TemplateId, out var invTemplate))
+        if (!ProtoMan.Resolve(ent.Comp.TemplateId, out var invTemplate))
             return;
 
         // Remove any containers that aren't in the new template.
@@ -224,6 +223,20 @@ public partial class InventorySystem : EntitySystem
         ent.Comp.TemplateId = newTemplate;
         UpdateInventoryTemplate(ent);
         Dirty(ent);
+    }
+
+    // GraveShift - the view variables window only knows the component, so look up which entity has it.
+    internal void SetTemplateIdFromViewVariables(InventoryComponent component, ProtoId<InventoryTemplatePrototype> newTemplate)
+    {
+        var query = AllEntityQuery<InventoryComponent>();
+        while (query.MoveNext(out var uid, out var other))
+        {
+            if (!ReferenceEquals(component, other))
+                continue;
+
+            SetTemplateId((uid, component), newTemplate);
+            return;
+        }
     }
 
     /// <summary>

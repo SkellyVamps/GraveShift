@@ -1,6 +1,6 @@
-using Content.Shared._White.StatusIcon;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using Content.Shared.StatusIcon;
 
 namespace Content.Shared._White.Xenomorphs.Infection;
 
@@ -11,7 +11,7 @@ public abstract partial class SharedXenomorphInfectionComponent : Component
     /// A set of prototype IDs for status icons representing different growth stages of the infection.
     /// </summary>
     [DataField]
-    public Dictionary<int, ProtoId<InfectionIconPrototype>> InfectedIcons = new();
+    public Dictionary<int, ProtoId<StatusIconPrototype>> InfectedIcons = new();
 
     /// <summary>
     /// Current stage of infection development.

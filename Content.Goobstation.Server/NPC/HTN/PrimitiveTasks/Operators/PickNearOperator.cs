@@ -16,9 +16,9 @@ public sealed partial class PickNearOperator : HTNOperator
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IRobustRandom _random = default!;
 
-    private SharedMapSystem _map = default!;
-    private SharedTransformSystem _transform = default!;
-    private TurfSystem _turf = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private TurfSystem _turf = default!;
 
     [DataField]
     public string? OriginEntityKey;
@@ -40,14 +40,6 @@ public sealed partial class PickNearOperator : HTNOperator
 
     [DataField]
     public CollisionGroup BlockedBy = CollisionGroup.Impassable;
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-        _map = sysManager.GetEntitySystem<SharedMapSystem>();
-        _transform = sysManager.GetEntitySystem<SharedTransformSystem>();
-        _turf = sysManager.GetEntitySystem<TurfSystem>();
-    }
 
     public override async Task<(bool Valid, Dictionary<string, object>? Effects)> Plan(NPCBlackboard blackboard,
         CancellationToken cancelToken)

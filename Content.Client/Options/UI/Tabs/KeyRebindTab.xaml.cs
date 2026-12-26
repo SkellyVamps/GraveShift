@@ -29,8 +29,8 @@ namespace Content.Client.Options.UI.Tabs
             EngineKeyFunctions.HideUI,
         };
 
-        [Dependency] private readonly IInputManager _inputManager = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
+        [Dependency] private IInputManager _inputManager = default!;
+        [Dependency] private IConfigurationManager _cfg = default!;
 
         private BindButton? _currentlyRebinding;
 
@@ -240,6 +240,10 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.CycleChatChannelBackward);
             AddButton(ContentKeyFunctions.VoicePushToTalk); // Goobstation - Voice chat
             AddButton(ContentKeyFunctions.VoicePushToTalkRadio); // Goobstation - Voice chat
+            AddButton(ContentKeyFunctions.VoicePushToTalkRadio2); // GraveShift
+            AddButton(ContentKeyFunctions.VoicePushToTalkDevice); // GraveShift
+            AddButton(ContentKeyFunctions.VoiceCycleMode); // GraveShift
+            AddButton(ContentKeyFunctions.VoiceToggleDisguise); // GraveShift
             AddButton(ContentKeyFunctions.OpenCharacterMenu);
             AddButton(ContentKeyFunctions.OpenCraftingMenu);
             AddButton(ContentKeyFunctions.OpenGuidebook);

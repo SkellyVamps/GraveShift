@@ -14,10 +14,10 @@ namespace Content.Shared.Power.EntitySystems;
 /// </summary>
 public abstract partial class SharedBatterySystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _containers = default!; // WD EDIT
+    [Dependency] private SharedContainerSystem _containers = default!; // WD EDIT
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
 
     private EntityQuery<EmpDisabledComponent> _disabledQuery; // Goobstation
 
@@ -38,6 +38,10 @@ public abstract partial class SharedBatterySystem : EntitySystem
         SubscribeLocalEvent<BatterySelfRechargerComponent, RefreshChargeRateEvent>(OnRefreshChargeRate);
         SubscribeLocalEvent<BatterySelfRechargerComponent, ComponentStartup>(OnRechargerStartup);
         SubscribeLocalEvent<BatterySelfRechargerComponent, ComponentRemove>(OnRechargerRemove);
+        // GraveShift - stop and restart the self-recharge with the EMP, see BatterySelfRechargerComponent.CanEmp
+        SubscribeLocalEvent<BatterySelfRechargerComponent, EmpPulseEvent>(OnRechargerEmpPulse);
+        SubscribeLocalEvent<BatterySelfRechargerComponent, EmpDisabledRemovedEvent>(OnRechargerEmpRemoved);
+        SubscribeLocalEvent<EmpDisabledComponent, ComponentInit>(OnEmpDisabledInit);
         SubscribeLocalEvent<BatteryVisualsComponent, ChargeChangedEvent>(OnVisualsChargeChanged);
         SubscribeLocalEvent<BatteryVisualsComponent, BatteryStateChangedEvent>(OnVisualsStateChanged);
     }
@@ -78,7 +82,7 @@ public abstract partial class SharedBatterySystem : EntitySystem
             return;
 
         var chargePercentRounded = 0;
-        var currentCharge = GetCharge(ent.AsNullable());
+        var currentCharge = GetBatteryCharge(ent.AsNullable());
         if (ent.Comp.MaxCharge != 0)
             chargePercentRounded = (int)(100 * currentCharge / ent.Comp.MaxCharge);
         args.PushMarkup(
@@ -95,7 +99,7 @@ public abstract partial class SharedBatterySystem : EntitySystem
     /// </summary>
     private void CalculateBatteryPrice(Entity<BatteryComponent> ent, ref PriceCalculationEvent args)
     {
-        args.Price += GetCharge(ent.AsNullable()) * ent.Comp.PricePerJoule;
+        args.Price += GetBatteryCharge(ent.AsNullable()) * ent.Comp.PricePerJoule;
     }
 
     private void OnChangeCharge(Entity<BatteryComponent> ent, ref ChangeChargeEvent args)
@@ -108,7 +112,7 @@ public abstract partial class SharedBatterySystem : EntitySystem
 
     private void OnGetCharge(Entity<BatteryComponent> ent, ref GetChargeEvent args)
     {
-        args.CurrentCharge += GetCharge(ent.AsNullable());
+        args.CurrentCharge += GetBatteryCharge(ent.AsNullable());
         args.MaxCharge += ent.Comp.MaxCharge;
     }
 
@@ -116,6 +120,12 @@ public abstract partial class SharedBatterySystem : EntitySystem
     {
         if (_timing.CurTime < ent.Comp.NextAutoRecharge)
             return; // Still on cooldown
+
+        // GraveShift - no recharge during an EMP. The component still exists while its removal event is raised.
+        if (ent.Comp.CanEmp
+            && _disabledQuery.TryComp(ent.Owner, out var disabled)
+            && disabled.LifeStage <= ComponentLifeStage.Running)
+            return;
 
         args.NewChargeRate += ent.Comp.AutoRechargeRate;
     }
@@ -167,6 +177,34 @@ public abstract partial class SharedBatterySystem : EntitySystem
         RefreshChargeRate(ent.Owner);
     }
 
+    // GraveShift - official batteries are not disabled by an EMP, so ask for it where the recharge depends on it.
+    private void OnRechargerEmpPulse(Entity<BatterySelfRechargerComponent> ent, ref EmpPulseEvent args)
+    {
+        if (ent.Comp.CanEmp)
+            args.Disabled = true;
+    }
+
+    // GraveShift
+    private void OnEmpDisabledInit(Entity<EmpDisabledComponent> ent, ref ComponentInit args)
+    {
+        if (TryComp<BatterySelfRechargerComponent>(ent, out var recharger))
+            RefreshEmpableRecharge((ent.Owner, recharger));
+    }
+
+    // GraveShift
+    private void OnRechargerEmpRemoved(Entity<BatterySelfRechargerComponent> ent, ref EmpDisabledRemovedEvent args)
+    {
+        RefreshEmpableRecharge(ent);
+    }
+
+    // GraveShift
+    private void RefreshEmpableRecharge(Entity<BatterySelfRechargerComponent> ent)
+    {
+        // The client receives the new rate with the battery's own state.
+        if (ent.Comp.CanEmp && !_timing.ApplyingState)
+            RefreshChargeRate(ent.Owner);
+    }
+
     private void OnVisualsChargeChanged(Entity<BatteryVisualsComponent> ent, ref ChargeChangedEvent args)
     {
         // Update the appearance data for the charge rate.
@@ -192,7 +230,7 @@ public abstract partial class SharedBatterySystem : EntitySystem
         if (!Resolve(uid, ref battery))
             return 0;
 
-        return (battery.MaxCharge - battery.LastCharge);
+        return battery.MaxCharge - GetBatteryCharge((uid, battery)); // GraveShift - was the charge at the last update
     }
 
     // WD EDIT START

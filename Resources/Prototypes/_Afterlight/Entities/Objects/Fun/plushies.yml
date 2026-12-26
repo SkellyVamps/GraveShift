@@ -1,5 +1,5 @@
 - type: entity
-  parent: BasePlushie
+  parent: BasePlushieSmall # GraveShift - official moved the secret stash onto the sized bases
   id: PlushieSynth
   name: Synth Plushie
   description: Marketable and stylish, with built-in speakers to remind everybody why people call Synths "beepers".

@@ -51,7 +51,7 @@ public sealed partial class ShadowlingSonicScreechComponent : Component
     /// The prototype of the flash that gets thrown on the targets of this ability.
     /// </summary>
     [DataField]
-    public EntProtoId ProtoFlash = "EffectScreech";
+    public EntProtoId ProtoFlash = "EffectScreechShadowling"; // GraveShift - renamed, official owns EffectScreech
 
     /// <summary>
     /// The sound that plays once the ability is used.

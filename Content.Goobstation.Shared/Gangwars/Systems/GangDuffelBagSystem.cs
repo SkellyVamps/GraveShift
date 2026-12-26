@@ -47,7 +47,7 @@ public sealed partial class GangDuffelBagSystem : EntitySystem
                 NeedHand = true,
             };
             _doAfter.TryStartDoAfter(doAfterArgs);
-            _popup.PopupClient(Loc.GetString("gang-duffel-bag-untrapping"), ent, user);
+            _popup.PopupEntity(Loc.GetString("gang-duffel-bag-untrapping"), ent, user);
         }
     }
 
@@ -68,7 +68,7 @@ public sealed partial class GangDuffelBagSystem : EntitySystem
 
         ent.Comp.State = GangDuffelBagState.Closed;
         Dirty(ent);
-        _popup.PopupClient(Loc.GetString("gang-duffel-bag-untrapped"), ent, args.User);
+        _popup.PopupEntity(Loc.GetString("gang-duffel-bag-untrapped"), ent, args.User);
         _status.TryAddStatusEffectDuration(args.User, GangDuffelBagComponent.TrappedStatusEffect, ent.Comp.SlowDuration);
         _movementSpeed.RefreshMovementSpeedModifiers(args.User);
     }

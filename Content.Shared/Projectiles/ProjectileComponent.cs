@@ -12,7 +12,7 @@ using Robust.Shared.Map; // Goobstation
 
 namespace Content.Shared.Projectiles;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class ProjectileComponent : Component
 {
     /// <summary>
@@ -40,10 +40,31 @@ public sealed partial class ProjectileComponent : Component
     public EntityUid? Weapon;
 
     /// <summary>
-    ///     The projectile spawns inside the shooter most of the time, this prevents entities from shooting themselves.
+    /// How much time after being shot the projectile can collide with the shooter.
     /// </summary>
+    /// <remarks>
+    /// Since projectiles spawn inside the shooter,
+    /// they have to ignore the shooter for a little while while they fly away.
+    /// </remarks>
     [DataField, AutoNetworkedField]
-    public bool IgnoreShooter = true;
+    public TimeSpan DelayToAcknowledgeShooter = TimeSpan.FromSeconds(1);
+
+    /// <summary>
+    /// Time from which after the projectile can hit the shooter.
+    /// </summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
+    [AutoPausedField]
+    public TimeSpan? WhenToStopIgnoringShooter;
+
+    // GraveShift - official replaced the IgnoreShooter bool with the timestamp above (#45247).
+    // Goob code (portals, StoreOnCollide, ProjectileHitShooterAfterDelay) still sets IgnoreShooter = false,
+    // so keep it as a shim over the timestamp. Not networked/serialized.
+    [ViewVariables]
+    public bool IgnoreShooter
+    {
+        get => WhenToStopIgnoringShooter != null && WhenToStopIgnoringShooter != TimeSpan.Zero;
+        set => WhenToStopIgnoringShooter = value ? TimeSpan.FromDays(3650) : TimeSpan.Zero; // not MaxValue: the auto-pause adds to this field
+    }
 
     /// <summary>
     ///     The amount of damage the projectile will do.

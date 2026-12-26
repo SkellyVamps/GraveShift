@@ -41,17 +41,17 @@ public sealed partial class LoudSpeakerSystem : EntitySystem
         if (!args.SlotFlags.HasFlag(comp.RequiredSlot))
             return;
 
-        EnsureComp<LoudspeakerHolderComponent>(args.Equipee).Loudspeakers.Add(uid);
+        EnsureComp<LoudspeakerHolderComponent>(args.EquipTarget).Loudspeakers.Add(uid);
     }
 
     private void OnUnequipped(EntityUid uid, LoudspeakerComponent comp, GotUnequippedEvent args)
     {
-        if (!TryComp<LoudspeakerHolderComponent>(args.Equipee, out var holder))
+        if (!TryComp<LoudspeakerHolderComponent>(args.EquipTarget, out var holder))
             return;
 
         holder.Loudspeakers.Remove(uid);
 
-        DoRemovalCheck(args.Equipee, holder);
+        DoRemovalCheck(args.EquipTarget, holder);
     }
 
     private void OnEquippedHands(EntityUid uid, LoudspeakerComponent comp, GotEquippedHandEvent args)
@@ -155,7 +155,7 @@ public sealed partial class LoudSpeakerSystem : EntitySystem
         var state = !loudspeaker.Comp.IsActive ? "on" : "off";
 
         _audio.PlayPredicted(loudspeaker.Comp.ToggleSound, user, user);
-        _popup.PopupClient(Loc.GetString("loudspeaker-toggle-popup", ("state", state)), user, user);
+        _popup.PopupEntity(Loc.GetString("loudspeaker-toggle-popup", ("state", state)), user, user);
     }
 
     #endregion

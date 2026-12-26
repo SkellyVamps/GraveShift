@@ -31,9 +31,9 @@
     activatedDamage:
       types:
         Heat: 1
-  - type: Stunbaton
-    energyPerUse: 40
-    lightAttackEnergyMultiplier: 2
+  - type: ItemToggleExaminableStatus
+  - type: ItemToggleRequiresCharge
+    requiredCharge: 40
   - type: MeleeWeapon
     angle: 0
     wideAnimationRotation: -135
@@ -46,11 +46,16 @@
     soundHit:
       path: /Audio/_Goobstation/Weapons/Effects/metalcrush.ogg
   - type: StaminaDamageOnHit
-    damage: 15
-    overtime: 45
+    damage: 10 # GraveShift: 15 and 45, scaled by two thirds like the stun baton
+    overtime: 30
     lightAttackDamageMultiplier: 5
     lightAttackOvertimeDamageMultiplier: 0
     sound: /Audio/Weapons/egloves.ogg
+  - type: MeleeBatteryHitsLeft
+  - type: StaminaDamageOnHitRequiresToggle
+  - type: StaminaDamageOnHitRequiresCharge
+    requiredCharge: 40
+    lightAttackChargeMultiplier: 2 # Goob edit
   - type: LandAtCursor
   - type: Battery
     maxCharge: 600
@@ -87,10 +92,9 @@
     state: icon
   - type: Item
     size: Small
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      injector:
-        maxVol: 5
+    - SolutionCombatInjector
   - type: Injector
     activeModeProtoId: CombatInjectorDynamicMode # SyringeDrawMode #Goob start
     allowedModes:

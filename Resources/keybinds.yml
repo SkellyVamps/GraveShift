@@ -58,6 +58,16 @@ binds:
 - function: VoicePushToTalkRadio # Goobstation - Voice chat
   type: State
   key: M
+- function: VoicePushToTalkRadio2 # GraveShift - M is the primary channel. The first one is the one that is shown
+  type: State
+  key: M
+  mod1: Alt
+- function: VoicePushToTalkRadio2 # GraveShift - held with the thumb, so that both hands stay on movement and aiming
+  type: State
+  key: MouseButton4
+- function: VoiceCycleMode # GraveShift
+  type: State
+  key: J
 - function: NamePeek # Goob
   type: State
   key: Alt
@@ -311,10 +321,6 @@ binds:
   type: State
   key: c
   mod1: Alt
-- function: MouseMiddle
-  type: State
-  key: MouseMiddle
-  canFocus: true
 - function: RotateObjectClockwise
   type: State
   key: R
@@ -512,7 +518,7 @@ binds:
   type: State
   key: F8
 - function: ToggleRoundEndSummaryWindow
-  type: Toggle
+  type: State
   key: F9
 - function: OpenSandboxWindow
   type: State

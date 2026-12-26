@@ -8,13 +8,12 @@
   abstract: true
   components:
   - type: Anchorable
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: Water
-          Quantity: 30
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Water
+        Quantity: 30
   - type: Sprite
     sprite: /Textures/_Goobstation/Structures/Decoration/vase.rsi
     state: vase-0

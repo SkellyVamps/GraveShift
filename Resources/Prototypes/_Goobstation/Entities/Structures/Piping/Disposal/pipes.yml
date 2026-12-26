@@ -12,18 +12,17 @@
     layers:
     - map: [ "pipe" ]
       state: conpipe-blocker
-  - type: DisposalTube
-    containerId: DisposalBlocker
+  - type: DisposalTube # GraveShift - official disposals rework
+    exits:
+    - South
+    - North
   - type: DisposalBlocker
-  - type: ContainerContainer
-    containers:
-      DisposalBlocker: !type:Container
   - type: GenericVisualizer
     visuals:
-      enum.DisposalTubeVisuals.VisualState:
+      enum.AnchorVisuals.Anchored:
         pipe:
-          Free: { state: conpipe-blocker }
-          Anchored: { state: pipe-blocker }
+          False: { state: conpipe-blocker }
+          True: { state: pipe-blocker }
   - type: Construction
     graph: DisposalPipe
     node: blocker

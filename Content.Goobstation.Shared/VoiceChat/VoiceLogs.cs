@@ -1,3 +1,4 @@
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Shared.Eui;
 using Robust.Shared.Serialization;
 
@@ -24,7 +25,20 @@ public sealed record VoiceLogRound(int RoundId, long StartMs, long EndMs, bool C
 public sealed record VoiceLogSpeaker(Guid UserId, string Username, float TalkSeconds);
 
 [Serializable, NetSerializable]
-public sealed record VoiceLogSegment(long StartMs, VoiceLogFlags Flags, string Name, string Channel, byte[] Levels);
+public sealed record VoiceLogSegment(
+    long StartMs,
+    VoiceLogFlags Flags,
+    string Name,
+    string Channel,
+    byte[] Levels,
+    // GraveShift start - what others heard. The recording itself has the real voice.
+    bool Disguised = false, // Others were shown another name
+    bool ByDisguiser = false, // By the voice disguiser, not an old mask
+    string? ShownName = null, // Only if disguised
+    VoiceEffect ShownVoice = VoiceEffect.None,
+    VoiceProfile CharacterVoice = default,
+    VoiceSpeciesColour SpeciesVoice = VoiceSpeciesColour.None);
+    // GraveShift end
 
 [Serializable, NetSerializable]
 public sealed class VoiceLogsEuiState : EuiStateBase

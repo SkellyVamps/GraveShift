@@ -16,7 +16,6 @@ const DEFAULT_SETTINGS = {
     threshold: -45,
     gain: 1,
     muted: false,
-    effect: "none",
     deviceId: "",
     noiseSuppression: true,
     echoCancellation: true,
@@ -46,8 +45,6 @@ const ui = {
     gainValue: el("gain-value"),
     mute: el("mute"),
     device: el("device"),
-    effectRow: el("effect-row"),
-    effect: el("effect"),
     noiseSuppression: el("noise-suppression"),
     echoCancellation: el("echo-cancellation"),
     autoGainControl: el("auto-gain-control"),
@@ -231,7 +228,6 @@ function onWorkerMessage(event) {
         case "ready":
             socketReady = true;
             retrying = false;
-            sendEffect();
             break;
         case "state":
             serverState = message.state;
@@ -269,11 +265,6 @@ function onWorkerMessage(event) {
     }
 
     render();
-}
-
-function sendEffect() {
-    if (worker && socketReady)
-        worker.postMessage({ type: "send", text: JSON.stringify({ t: "effect", effect: settings.effect }) });
 }
 
 function pushConfig() {
@@ -417,7 +408,6 @@ function render() {
     const transmitting = !!lastLevel.transmitting;
     document.body.classList.toggle("transmitting", transmitting);
     ui.thresholdRow.hidden = settings.mode !== "vad";
-    ui.effectRow.hidden = !(serverState && serverState.voiceChanger);
     ui.meterThreshold.hidden = settings.mode !== "vad";
     setText(ui.mute, settings.muted ? "Unmute" : "Mute");
     ui.mute.classList.toggle("negative", settings.muted);
@@ -427,6 +417,8 @@ function render() {
         setText(ui.indicatorLabel, "Microphone off");
     else if (settings.muted)
         setText(ui.indicatorLabel, "Muted");
+    else if (transmitting && serverState && serverState.preview) // GraveShift
+        setText(ui.indicatorLabel, "Only you hear this");
     else if (transmitting)
         setText(ui.indicatorLabel, "Transmitting");
     else if (settings.mode === "ptt")
@@ -451,6 +443,10 @@ function render() {
         setStatus("Muted by an admin.", "", "error");
     else if (state.selfMuted)
         setStatus(name, "Your mic is muted in game.", "warn");
+    else if (state.preview) // GraveShift
+        setStatus(name, settings.muted
+            ? "You are trying a voice in the game, but the microphone is muted here."
+            : "The microphone is open while you try a voice in the game. Only you hear it.", "warn");
     else if (state.lobby)
         setStatus(name, state.canSpeak ? "In the lobby. Everyone in the lobby hears you." : "Lobby voice is off.", "neutral");
     else if (!state.inGame)
@@ -511,13 +507,6 @@ function bindControls() {
         saveSettings();
         pushConfig();
         render();
-    });
-
-    ui.effect.value = settings.effect;
-    ui.effect.addEventListener("change", () => {
-        settings.effect = ui.effect.value;
-        saveSettings();
-        sendEffect();
     });
 
     ui.device.addEventListener("change", () => {

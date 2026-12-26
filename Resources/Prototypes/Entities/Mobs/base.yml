@@ -123,6 +123,7 @@
         damage: 40
       behaviors:
       - !type:VomitBehavior
+  - type: DamageOverlay
   - type: RadiationReceiver
   - type: Stamina
   - type: StunVisuals
@@ -138,6 +139,7 @@
       - ActionCritSuccumb
       - ActionCritFakeDeath
       - ActionCritLastWords
+  - type: StoreDamageTakenOnMind
   - type: Deathgasp
   - type: HealthExaminable
     examinableTypes:
@@ -148,6 +150,8 @@
     - Shock
     - Cold
     - Caustic
+    - Asphyxiation
+    - Radiation
   - type: DamageOnHighSpeedImpact
     damage:
       types:
@@ -158,6 +162,24 @@
   - type: LightningTarget
     priority: 2
     lightningExplode: false
+  - type: GhostOnMove
+    mustBeDead: true
+
+# Used for mobs that apply the popup and vomit from radiation
+# GraveShift: intentionally empty, for the same reason as BaseMobDestructible below. MobDamageable already has the
+# radiation popup and vomit thresholds, so repeating them here would run them twice on every mob using this.
+- type: entity
+  abstract: true
+  id: BaseMobIrradiated
+
+# Used as a simple default for mob destruction
+# GraveShift: intentionally empty. The mob Destructible (Goob: ashing disabled) stays on MobDamageable so Goob's
+# species/silicon/xeno bases keep it, and every BaseMobDestructible user also inherits MobDamageable. Destructible
+# thresholds use [AlwaysPushInheritance], so repeating them here would duplicate every behavior on those mobs.
+- type: entity
+  abstract: true
+  parent: BaseMobIrradiated
+  id: BaseMobDestructible
 
 # Used for mobs that can enter combat mode and can attack.
 - type: entity
@@ -171,8 +193,8 @@
     soundHit:
       collection: MetalThud
     damage:
-      groups:
-        Brute: 5
+      types:
+        Blunt: 5
 
 # Used for mobs that are affected by atmospherics, pressure, and heat
 - type: entity
@@ -182,8 +204,6 @@
   components:
   - type: AtmosExposed
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
   - type: TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 0
@@ -217,9 +237,6 @@
     shiveringHeatRegulation: 500
     normalBodyTemperature: 310.15
     thermalRegulationTemperatureThreshold: 2
-  - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
   - type: TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 260
@@ -271,7 +288,7 @@
   id: MobBloodstream
   abstract: true
   components:
-  - type: SolutionContainerManager
+  - type: SolutionManager
   - type: InjectableSolution
     solution: bloodstream
   - type: Bloodstream
@@ -281,3 +298,14 @@
     bloodlossHealDamage:
       types:
         Bloodloss: -1
+
+# Used for mobs that should slightly see in the dark
+- type: entity
+  save: false
+  id: MobNightVision
+  abstract: true
+  components:
+  - type: LowLightVision # GraveShift - official faint mob night vision (Goob NightVision is the goggles effect)
+    prioritized: false
+    relayOverlay: false # In case default value ever changes
+    lightingColor: '#FFFFFF15' # Basically makes it impossible for things to be "Pitch black" but can still be dark.

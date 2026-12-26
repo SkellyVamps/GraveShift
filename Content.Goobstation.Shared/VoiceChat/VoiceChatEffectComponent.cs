@@ -1,5 +1,8 @@
+using Robust.Shared.Serialization; // GraveShift
+
 namespace Content.Goobstation.Shared.VoiceChat;
 
+[Serializable, NetSerializable] // GraveShift - part of the voice disguise state
 public enum VoiceEffect : byte
 {
     None,

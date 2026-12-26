@@ -1,10 +1,14 @@
 - type: entity
-  parent: BaseVehicle
+  parent: BaseVehicleKeyed # GraveShift
   id: VehicleSkeletonMotorcycle
   name: skeleton motorcycle
   description: Bad to the Bone.
   components:
-    - type: Vehicle
+    - type: GenericKeyedVehicle # GraveShift
+      keyWhitelist:
+        tags:
+          - SkeletonMotorcycleKeys
+    - type: VehicleExtras # GraveShift
       renderOver: North, NorthEast, East, SouthEast, South, SouthWest, West, NorthWest
     - type: Sprite
       sprite: Objects/Vehicles/motorbike.rsi

@@ -58,6 +58,8 @@ public abstract partial class InteractionAction
         [Dependency] public readonly IRobustRandom Random = default!;
         [Dependency] public readonly IGameTiming Timing = default!;
         [Dependency] public readonly ISerializationManager Serialization = default!;
-        [Dependency] public readonly EntityWhitelistSystem WhitelistSystem = default!;
+        [Dependency] public readonly ILocalizationManager Loc = default!;
+        // GraveShift - resolved from the entity system manager; it can't live in plain IoC now that it injects EntityQuery fields
+        public EntityWhitelistSystem WhitelistSystem => EntMan.System<EntityWhitelistSystem>();
     }
 }

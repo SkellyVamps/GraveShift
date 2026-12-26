@@ -35,7 +35,7 @@ public sealed class TileBaseDoll : IDisposable
         _nextApply = TimeSpan.Zero;
 
         if (_proto.TryIndex<SpeciesPrototype>(species, out var speciesProto))
-            Entity = _entMan.SpawnEntity(speciesProto.DollPrototype, MapCoordinates.Nullspace);
+            Entity = _entMan.Spawn(speciesProto.DollPrototype, MapCoordinates.Nullspace);
 
         return true;
     }

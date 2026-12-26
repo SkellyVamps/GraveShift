@@ -39,7 +39,7 @@ public sealed partial class SlasherSummonMeatSpikeSystem : EntitySystem
     private void OnSummon(Entity<SlasherSummonMeatSpikeComponent> ent, ref SlasherSummonMeatSpikeEvent args)
     {
         _audio.PlayPredicted(ent.Comp.SummonSound, ent.Owner, ent.Owner);
-        _popup.PopupPredicted(Loc.GetString("slasher-summon-meatspike-popup"), ent.Owner, ent.Owner, PopupType.MediumCaution);
+        _popup.PopupEntity(Loc.GetString("slasher-summon-meatspike-popup"), ent.Owner, PopupType.MediumCaution);
         PredictedSpawnAtPosition(ent.Comp.MeatSpikePrototype, _xform.GetMoverCoordinates(ent.Owner));
         args.Handled = true;
     }

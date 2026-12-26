@@ -20,6 +20,7 @@ using Content.Shared.Mind;
 using Content.Shared.Stacks;
 using Content.Shared.Station.Components;
 using Robust.Server.GameObjects;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.Pirates.Siphon;
 
@@ -173,8 +174,8 @@ public sealed partial class ResourceSiphonSystem : EntitySystem
     {
         DeactivateSiphon(ent, "broken");
 
-        var speso = Spawn("SpaceCash", Transform(ent).Coordinates);
-        _stack.SetCount(speso, (int) ent.Comp.Credits);
+        var speso = SpawnAttachedTo("SpaceCash", Transform(ent).Coordinates);
+        _stack.SetCount((speso, null), (int) ent.Comp.Credits);
     }
     #endregion
 

@@ -3,17 +3,15 @@
 using System.Linq;
 using Content.Server.Administration;
 using Content.Server.GameTicking;
-using Content.Server.GameTicking.Rules;
 using Content.Server.StationEvents.Components;
 using Content.Shared.Administration;
 using Content.Shared.EntityTable;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.GameTicking.Rules;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Toolshed;
-using Robust.Shared.Toolshed.TypeParsers;
-using Robust.Shared.Utility;
 
 namespace Content.Server.StationEvents
 {
@@ -22,24 +20,21 @@ namespace Content.Server.StationEvents
     ///     game presets use.
     /// </summary>
     [UsedImplicitly]
-    public sealed class BasicStationEventSchedulerSystem : GameRuleSystem<BasicStationEventSchedulerComponent>
+    public sealed partial class BasicStationEventSchedulerSystem : GameRuleSystem<BasicStationEventSchedulerComponent>
     {
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly EventManagerSystem _event = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private EventManagerSystem _event = default!;
 
-        protected override void Started(EntityUid uid, BasicStationEventSchedulerComponent component, GameRuleComponent gameRule,
-            GameRuleStartedEvent args)
+        protected override void Started(Entity<BasicStationEventSchedulerComponent, GameRuleComponent> ent, ref GameRuleStartedEvent args)
         {
             // A little starting variance so schedulers dont all proc at once.
-            component.TimeUntilNextEvent = RobustRandom.NextFloat(component.MinimumTimeUntilFirstEvent, component.MinimumTimeUntilFirstEvent + 120);
+            ent.Comp1.TimeUntilNextEvent = RobustRandom.NextFloat(ent.Comp1.MinimumTimeUntilFirstEvent, ent.Comp1.MinimumTimeUntilFirstEvent + 120);
         }
 
-        protected override void Ended(EntityUid uid, BasicStationEventSchedulerComponent component, GameRuleComponent gameRule,
-            GameRuleEndedEvent args)
+        protected override void Ended(Entity<BasicStationEventSchedulerComponent> rule, ref GameRuleEndedEvent args)
         {
-            component.TimeUntilNextEvent = component.MinimumTimeUntilFirstEvent;
+            rule.Comp.TimeUntilNextEvent = rule.Comp.MinimumTimeUntilFirstEvent;
         }
-
 
         public override void Update(float frameTime)
         {
@@ -51,7 +46,7 @@ namespace Content.Server.StationEvents
             var query = EntityQueryEnumerator<BasicStationEventSchedulerComponent, GameRuleComponent>();
             while (query.MoveNext(out var uid, out var eventScheduler, out var gameRule))
             {
-                if (!GameTicker.IsGameRuleActive(uid, gameRule))
+                if (!GameTicker.IsGameRuleActive((uid, gameRule)))
                     continue;
 
                 if (eventScheduler.TimeUntilNextEvent > 0)
@@ -81,6 +76,7 @@ namespace Content.Server.StationEvents
         private EntityTableSystem? _entityTable;
         private IComponentFactory? _compFac;
         private IRobustRandom? _random;
+        private IPrototypeManager? _protoMan;
 
         /// <summary>
         ///     Estimates the expected number of times an event will run over the course of X rounds, taking into account weights and
@@ -89,7 +85,7 @@ namespace Content.Server.StationEvents
         /// </summary>
         /// <remarks>
         ///     This isn't perfect. Code path eventually goes into <see cref="EventManagerSystem.CanRun"/>, which requires
-        ///     state from <see cref="GameTicker"/>. As a result, you should probably just run this locally and not doing
+        ///     state from <see cref="ServerGameTicker"/>. As a result, you should probably just run this locally and not doing
         ///     a real round (it won't pollute the state, but it will get contaminated by previously ran events in the actual round)
         ///     and things like `MaxOccurrences` and `ReoccurrenceDelay` won't be respected.
         ///
@@ -103,6 +99,7 @@ namespace Content.Server.StationEvents
             _entityTable ??= GetSys<EntityTableSystem>();
             _compFac ??= IoCManager.Resolve<IComponentFactory>();
             _random ??= IoCManager.Resolve<IRobustRandom>();
+            _protoMan ??= IoCManager.Resolve<IPrototypeManager>();
 
             var occurrences = new Dictionary<string, int>();
 
@@ -113,7 +110,7 @@ namespace Content.Server.StationEvents
 
             var eventScheduler = IoCManager.Resolve<IPrototypeManager>().Index(eventSchedulerProto);
 
-            if (!eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
+            if (!eventScheduler.TryComp<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
             {
                 return occurrences.Select(p => (p.Key, (float)p.Value)).OrderByDescending(p => p.Item2);
             }
@@ -138,15 +135,14 @@ namespace Content.Server.StationEvents
                         continue; // doesnt break because maybe the time is preventing events being available.
                     }
 
-                    var ev = _stationEvent.FindEvent(selectedEvents);
-                    if (ev == null)
+                    if (_stationEvent.FindEvent(selectedEvents) is not { } ev)
                         continue;
 
                     occurrences[ev] += 1;
                 }
             }
 
-            return occurrences.Select(p => (p.Key, (float) p.Value)).OrderByDescending(p => p.Item2);
+            return occurrences.Select(p => (p.Key, (float)p.Value)).OrderByDescending(p => p.Item2);
         }
 
         [CommandImplementation("lsprob")]
@@ -154,10 +150,11 @@ namespace Content.Server.StationEvents
         {
             _compFac ??= IoCManager.Resolve<IComponentFactory>();
             _stationEvent ??= GetSys<EventManagerSystem>();
+            _protoMan ??= IoCManager.Resolve<IPrototypeManager>();
 
             var eventScheduler = IoCManager.Resolve<IPrototypeManager>().Index(eventSchedulerProto);
 
-            if (!eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
+            if (!eventScheduler.TryComp<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
                 yield break;
 
             var available = _stationEvent.AvailableEvents();
@@ -177,10 +174,11 @@ namespace Content.Server.StationEvents
         {
             _compFac ??= IoCManager.Resolve<IComponentFactory>();
             _stationEvent ??= GetSys<EventManagerSystem>();
+            _protoMan ??= IoCManager.Resolve<IPrototypeManager>();
 
             var eventScheduler = IoCManager.Resolve<IPrototypeManager>().Index(eventSchedulerProto);
 
-            if (!eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
+            if (!eventScheduler.TryComp<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
                 yield break;
 
             var timemins = time * 60;
@@ -204,10 +202,11 @@ namespace Content.Server.StationEvents
         {
             _compFac ??= IoCManager.Resolve<IComponentFactory>();
             _stationEvent ??= GetSys<EventManagerSystem>();
+            _protoMan ??= IoCManager.Resolve<IPrototypeManager>();
 
             var eventScheduler = IoCManager.Resolve<IPrototypeManager>().Index(eventSchedulerProto);
 
-            if (!eventScheduler.TryGetComponent<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
+            if (!eventScheduler.TryComp<BasicStationEventSchedulerComponent>(out var basicScheduler, _compFac))
                 return 0f;
 
             var available = _stationEvent.AvailableEvents();
@@ -216,9 +215,13 @@ namespace Content.Server.StationEvents
 
             var totalWeight = events.Sum(x => x.Value.Weight); // same subsetting issue as lsprob.
             var weight = 0f;
-            if (events.TryFirstOrNull(p => p.Key.ID == eventId, out var pair))
+            foreach (var (proto, stationEvent) in events) // GraveShift - Goob keeps the prototype-keyed event dictionary
             {
-                weight = pair.Value.Value.Weight;
+                if (proto.ID != eventId)
+                    continue;
+
+                weight = stationEvent.Weight;
+                break;
             }
 
             return weight / totalWeight;

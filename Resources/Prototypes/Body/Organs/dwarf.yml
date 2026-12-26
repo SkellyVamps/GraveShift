@@ -30,15 +30,10 @@
       Normal: 190
       Damaged: 110
       Destroyed: 0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 75
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach75
+    - SolutionOrganFlesh
   - type: Stomach
   - type: Metabolizer
     # mm very yummy

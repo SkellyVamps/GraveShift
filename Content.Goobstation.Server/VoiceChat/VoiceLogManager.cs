@@ -3,6 +3,8 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
+using Content.Goobstation.Server._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Robust.Shared.ContentPack;
 
@@ -16,9 +18,14 @@ public sealed partial class VoiceLogManager
     private const string DirectoryName = "voice_logs";
     private const string FileExtension = ".vlog";
     private const string RoundFile = "round.meta";
-    private const byte Version = 1;
+    private const byte Version = 3; // GraveShift - 1 had no ShownRecord, 2 no CharacterRecord
+    private const byte OldestVersion = 1; // GraveShift
     private const byte FrameRecord = 1;
     private const byte MetaRecord = 2;
+    private const byte ShownRecord = 3; // GraveShift - marks, voice, name; holds until the next one
+    private const byte CharacterRecord = 4; // GraveShift - seven numbers, touch of the species; holds until the next one
+    private const byte DisguisedMark = 1 << 0; // GraveShift
+    private const byte DisguiserMark = 1 << 1; // GraveShift
     private const int FrameRecordBytes = 1 + 8 + 2 + 1 + 1 + VoiceCodec.FrameBytes;
     private const long SegmentGapMs = 300;
     private const int MaxSequenceGap = 25;
@@ -48,6 +55,15 @@ public sealed partial class VoiceLogManager
             return;
         }
 
+        Open(rootDir, _sawmill); // GraveShift
+    }
+
+    /// <summary>
+    /// GraveShift - public for tests, whose server has no directory on disk.
+    /// </summary>
+    public void Open(string rootDir, ISawmill sawmill)
+    {
+        _sawmill = sawmill;
         _root = Path.Combine(rootDir, DirectoryName);
         Directory.CreateDirectory(_root);
 
@@ -65,12 +81,12 @@ public sealed partial class VoiceLogManager
         _thread?.Join(TimeSpan.FromSeconds(5));
     }
 
-    public void Record(int round, Guid user, string username, long timeMs, ushort sequence, VoiceLogFlags flags, byte[] payload, string name, string channel)
+    public void Record(int round, Guid user, string username, long timeMs, ushort sequence, VoiceLogFlags flags, byte[] payload, string name, string channel, VoiceShownIdentity shown = default) // GraveShift - shown
     {
         if (_root == null || _writes.IsAddingCompleted || payload.Length != VoiceCodec.FrameBytes)
             return;
 
-        _writes.Add(() => WriteFrame(round, user, username, timeMs, sequence, flags, payload, name, channel));
+        _writes.Add(() => WriteFrame(round, user, username, timeMs, sequence, flags, payload, name, channel, shown)); // GraveShift
     }
 
     public void StartRound(int round, long startMs, int keepRounds)
@@ -153,7 +169,9 @@ public sealed partial class VoiceLogManager
                 var segments = new List<VoiceLogSegment>(index.Segments.Count);
                 foreach (var segment in index.Segments)
                 {
-                    segments.Add(new VoiceLogSegment(segment.StartMs, segment.Flags, segment.Name, segment.Channel, segment.Levels.ToArray()));
+                    segments.Add(new VoiceLogSegment(segment.StartMs, segment.Flags, segment.Name, segment.Channel, segment.Levels.ToArray(),
+                        segment.Shown.Disguised, segment.Shown.ByDisguiser, segment.Shown.Disguised ? segment.Shown.Name : null, segment.Shown.Voice,
+                        segment.Shown.Character.Voice, segment.Shown.Character.Species)); // GraveShift
                 }
 
                 return (index.Username, segments);
@@ -227,7 +245,7 @@ public sealed partial class VoiceLogManager
         _writers.Clear();
     }
 
-    private void WriteFrame(int round, Guid user, string username, long timeMs, ushort sequence, VoiceLogFlags flags, byte[] payload, string name, string channel)
+    private void WriteFrame(int round, Guid user, string username, long timeMs, ushort sequence, VoiceLogFlags flags, byte[] payload, string name, string channel, VoiceShownIdentity shown) // GraveShift - shown
     {
         var writer = GetWriter(round, user, username);
         if (writer.Name != name || writer.Channel != channel)
@@ -238,6 +256,34 @@ public sealed partial class VoiceLogManager
             writer.Name = name;
             writer.Channel = channel;
         }
+
+        // GraveShift start
+        shown = shown with { Name = shown.Disguised ? shown.Name : string.Empty };
+        if (writer.Shown is not { } written || written with { Character = shown.Character } != shown)
+        {
+            var marks = (shown.Disguised ? DisguisedMark : 0) | (shown.ByDisguiser ? DisguiserMark : 0);
+            writer.Output.Write(ShownRecord);
+            writer.Output.Write((byte) marks);
+            writer.Output.Write((byte) shown.Voice);
+            writer.Output.Write(shown.Name);
+        }
+
+        if ((writer.Shown?.Character ?? default) != shown.Character || writer.Shown == null)
+        {
+            var voice = shown.Character.Voice;
+            writer.Output.Write(CharacterRecord);
+            writer.Output.Write(voice.Pitch);
+            writer.Output.Write(voice.Formant);
+            writer.Output.Write(voice.Brightness);
+            writer.Output.Write(voice.Roughness);
+            writer.Output.Write(voice.Breathiness);
+            writer.Output.Write(voice.Nasality);
+            writer.Output.Write(voice.Tremble);
+            writer.Output.Write((byte) shown.Character.Species);
+        }
+
+        writer.Shown = shown;
+        // GraveShift end
 
         writer.Output.Write(FrameRecord);
         writer.Output.Write(timeMs);
@@ -370,7 +416,7 @@ public sealed partial class VoiceLogManager
             if (!index.HeaderRead)
             {
                 var magic = reader.ReadBytes(Magic.Length);
-                if (!magic.AsSpan().SequenceEqual(Magic) || reader.ReadByte() != Version)
+                if (!magic.AsSpan().SequenceEqual(Magic) || reader.ReadByte() is < OldestVersion or > Version) // GraveShift
                 {
                     index.Parsed = stream.Length;
                     return;
@@ -391,6 +437,25 @@ public sealed partial class VoiceLogManager
                     index.Name = name;
                     index.Channel = channel;
                 }
+                // GraveShift start - in files of any version: an older one may have been continued by this one
+                else if (type == ShownRecord)
+                {
+                    var marks = reader.ReadByte();
+                    var voice = (VoiceEffect) reader.ReadByte();
+                    var shownName = reader.ReadString();
+                    index.Shown = new VoiceShownIdentity((marks & DisguisedMark) != 0, (marks & DisguiserMark) != 0, voice, shownName)
+                    {
+                        Character = index.Shown.Character,
+                    };
+                }
+                else if (type == CharacterRecord)
+                {
+                    var voice = new VoiceProfile(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle(),
+                        reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle());
+                    var species = (VoiceSpeciesColour) reader.ReadByte();
+                    index.Shown = index.Shown with { Character = new CharacterVoiceSettings(voice, species) };
+                }
+                // GraveShift end
                 else if (type == FrameRecord)
                 {
                     if (stream.Length - stream.Position < FrameRecordBytes - 1)
@@ -427,12 +492,13 @@ public sealed partial class VoiceLogManager
             segment.Flags != flags ||
             segment.Name != index.Name ||
             segment.Channel != index.Channel ||
+            segment.Shown != index.Shown || // GraveShift
             time - segment.LastTimeMs > SegmentGapMs ||
             slot < segment.Offsets.Count ||
             slot - segment.Offsets.Count >= MaxSequenceGap ||
             slot >= MaxSegmentFrames)
         {
-            segment = new SegmentIndex(time, sequence, flags, index.Name, index.Channel);
+            segment = new SegmentIndex(time, sequence, flags, index.Name, index.Channel, index.Shown); // GraveShift
             index.Segments.Add(segment);
             slot = 0;
         }
@@ -454,6 +520,7 @@ public sealed partial class VoiceLogManager
         public readonly BinaryWriter Output = new(stream);
         public string? Name;
         public string? Channel;
+        public VoiceShownIdentity? Shown; // GraveShift - null until written once
 
         public void Dispose()
         {
@@ -468,17 +535,19 @@ public sealed partial class VoiceLogManager
         public bool HeaderRead;
         public string Name = string.Empty;
         public string Channel = string.Empty;
+        public VoiceShownIdentity Shown = VoiceShownIdentity.None; // GraveShift
         public long TotalFrames;
         public readonly List<SegmentIndex> Segments = new();
     }
 
-    private sealed partial class SegmentIndex(long startMs, ushort firstSequence, VoiceLogFlags flags, string name, string channel)
+    private sealed partial class SegmentIndex(long startMs, ushort firstSequence, VoiceLogFlags flags, string name, string channel, VoiceShownIdentity shown) // GraveShift - shown
     {
         public readonly long StartMs = startMs;
         public readonly ushort FirstSequence = firstSequence;
         public readonly VoiceLogFlags Flags = flags;
         public readonly string Name = name;
         public readonly string Channel = channel;
+        public readonly VoiceShownIdentity Shown = shown; // GraveShift
         public readonly List<long> Offsets = new();
         public readonly List<byte> Levels = new();
         public long LastTimeMs = startMs;

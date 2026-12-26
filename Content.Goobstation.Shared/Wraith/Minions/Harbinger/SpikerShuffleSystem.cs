@@ -10,7 +10,6 @@ namespace Content.Goobstation.Shared.Wraith.Minions.Harbinger;
 
 public sealed partial class SpikerShuffleSystem : EntitySystem
 {
-    [Dependency] private Content.Shared.StatusEffect.StatusEffectsSystem _statusOld = default!;
     [Dependency] private StatusEffectsSystem _statusNew = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -30,7 +29,7 @@ public sealed partial class SpikerShuffleSystem : EntitySystem
     {
         // first remove all status effects
         foreach (var statusEffect in ent.Comp.StatusEffectsToRemove)
-            _statusOld.TryRemoveStatusEffect(ent.Owner, statusEffect);
+            _statusNew.TryRemoveStatusEffect(ent.Owner, statusEffect); // GraveShift
 
         _statusNew.TryAddStatusEffect(ent.Owner, ent.Comp.StatusEffect, out _, ent.Comp.Duration);
         _statusNew.TryAddStatusEffect(ent.Owner, ent.Comp.StatusAbilityDisable, out _, ent.Comp.Duration); // disable using actions
@@ -40,7 +39,7 @@ public sealed partial class SpikerShuffleSystem : EntitySystem
 
     private void OnApplied(Entity<SpikerShuffleEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
-        _popup.PopupClient(Loc.GetString("wraith-spiker-shuffle"), args.Target, args.Target, PopupType.Medium);
+        _popup.PopupEntity(Loc.GetString("wraith-spiker-shuffle"), args.Target, args.Target, PopupType.Medium);
         _appearance.SetData(args.Target, ShuffleVisuals.Shuffling, true);
 
         if (TryComp<FixturesComponent>(args.Target, out var fixtures) && fixtures.FixtureCount >= 1)
@@ -54,7 +53,7 @@ public sealed partial class SpikerShuffleSystem : EntitySystem
 
     private void OnRemoved(Entity<SpikerShuffleEffectComponent> ent, ref StatusEffectRemovedEvent args)
     {
-        _popup.PopupClient(Loc.GetString("wraith-spiker-shuffle-removed"), args.Target, args.Target, PopupType.Medium);
+        _popup.PopupEntity(Loc.GetString("wraith-spiker-shuffle-removed"), args.Target, args.Target, PopupType.Medium);
         _appearance.SetData(args.Target, ShuffleVisuals.Shuffling, false);
 
         if (TryComp<FixturesComponent>(args.Target, out var fixtures) && fixtures.FixtureCount >= 1)
@@ -66,4 +65,3 @@ public sealed partial class SpikerShuffleSystem : EntitySystem
         }
     }
 }
-

@@ -12,11 +12,14 @@ namespace Content.Client.Radio.Ui;
 [GenerateTypedNameReferences]
 public sealed partial class IntercomMenu : FancyWindow
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     public event Action<bool>? OnMicPressed;
     public event Action<bool>? OnSpeakerPressed;
     public event Action<string>? OnChannelSelected;
+    public event Action? OnAllChannelsSelected; // GraveShift
+
+    private const int AllChannels = -1; // GraveShift - the id of this choice in the list
 
     private readonly List<string> _channels = new();
 
@@ -27,6 +30,23 @@ public sealed partial class IntercomMenu : FancyWindow
 
         MicButton.OnPressed += args => OnMicPressed?.Invoke(args.Button.Pressed);
         SpeakerButton.OnPressed += args => OnSpeakerPressed?.Invoke(args.Button.Pressed);
+
+        // GraveShift - moved here from Update, which added it again each time and so sent every choice several times
+        ChannelOptions.OnItemSelected += args =>
+        {
+            if (args.Id == AllChannels)
+            {
+                ChannelOptions.SelectId(args.Id);
+                OnAllChannelsSelected?.Invoke();
+                return;
+            }
+
+            if (!_channels.TryGetValue(args.Id, out var proto))
+                return;
+
+            ChannelOptions.SelectId(args.Id);
+            OnChannelSelected?.Invoke(proto);
+        };
     }
 
     public void Update(Entity<IntercomComponent> entity)
@@ -53,19 +73,19 @@ public sealed partial class IntercomMenu : FancyWindow
                 ChannelOptions.Select(i);
         }
 
+        // GraveShift start
+        if (entity.Comp.SupportedChannels.Count > 1)
+        {
+            ChannelOptions.AddItem(Loc.GetString("intercom-options-all"), AllChannels);
+            if (entity.Comp.AllChannels)
+                ChannelOptions.SelectId(AllChannels);
+        }
+        // GraveShift end
+
         if (entity.Comp.SupportedChannels.Count == 0)
         {
             ChannelOptions.AddItem(Loc.GetString("intercom-options-none"), 0);
             ChannelOptions.Select(0);
         }
-
-        ChannelOptions.OnItemSelected += args =>
-        {
-            if (!_channels.TryGetValue(args.Id, out var proto))
-                return;
-
-            ChannelOptions.SelectId(args.Id);
-            OnChannelSelected?.Invoke(proto);
-        };
     }
 }

@@ -6,10 +6,12 @@
   name: MOD cores crate
   description: Contains three MOD cores inside.
   components:
-  - type: StorageFill
-    contents:
-    - id: ModsuitCoreStandard
-      amount: 3
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ModsuitCoreStandard
+          amount: 3
 
 - type: entity
   id: CrateScienceResearchServerFilled
@@ -17,9 +19,11 @@
   name: R&D server crate
   description: Contains a flatpack of a R&D server and a few R&D computers. Requires Science access to open.
   components:
-  - type: StorageFill
-    contents:
-    - id: ResearchAndDevelopmentServerMachineFlatpack
-      amount: 1
-    - id: ResearchComputerFlatpack
-      amount: 3
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ResearchAndDevelopmentServerMachineFlatpack
+          amount: 1
+        - id: ResearchComputerFlatpack
+          amount: 3

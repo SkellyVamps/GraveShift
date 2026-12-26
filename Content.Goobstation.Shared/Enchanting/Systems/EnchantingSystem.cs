@@ -80,7 +80,7 @@ public sealed partial class EnchantingSystem : EntitySystem
         var factory = EntityManager.ComponentFactory;
         foreach (var proto in _proto.EnumeratePrototypes<EntityPrototype>())
         {
-            if (proto.TryGetComponent<EnchantComponent>(out var comp, factory))
+            if (proto.TryComp<EnchantComponent>(out var comp, factory))
                 _enchants.Add(proto.ID, comp);
         }
     }

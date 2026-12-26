@@ -95,6 +95,8 @@
   parent: BaseGameRule
   id: FloorGoblinMidRound
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 15
   - type: StationEvent
     weight: 15
     earliestStart: 15
@@ -116,6 +118,8 @@
   parent: BaseGameRule
   id: TunnelClownMidround
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 50
   - type: StationEvent
     weight: 1.5
     duration: null
@@ -151,6 +155,8 @@
   parent: BaseGameRule
   id: SingulothKnightsMidround
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 75
   - type: StationEvent
     weight: 1
     duration: null
@@ -253,6 +259,8 @@
   parent: BaseGameRule
   id: MimeAssassinMidround
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 75
   - type: StationEvent
     weight: 1.2
     duration: null
@@ -292,6 +300,8 @@
   parent: BaseGameRule
   id: DarkPriestMidround
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 75
   - type: StationEvent
     weight: 0.05
     duration: null
@@ -330,6 +340,8 @@
   parent: BaseGameRule
   id: VoxRaidersMidround
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 100
   - type: AntagObjectives
     objectives:
     - EscapeThiefShuttleObjective
@@ -378,6 +390,8 @@
   id: ClownGoblinMigration
   parent: BaseGameRule
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 10
   - type: StationEvent
     weight: 15
     earliestStart: 15
@@ -399,6 +413,8 @@
   parent: BaseGameRule
   id: SlasherSpawn
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 75
   - type: StationEvent
     weight: 3
     duration: null
@@ -594,7 +610,9 @@
             components:
             - type: BoogeymanShadow
             - type: SprintDisabled
-            - type: Muted
+            - type: PermanentStatusEffects # GraveShift - Muted is a status effect now
+              statusEffects:
+              - StatusEffectPermanentMuted
             - type: MovementSpeedModifier
               baseSprintSpeed: 5.0
         postSelectionComponents:
@@ -626,10 +644,12 @@
           - type: GunBlocked
             popupText: slasher-cannot-use-guns # Seems to be broken inside AntagSelection
           - type: WeakToHoly
-          - type: Hunger
-            baseDecayRate: 0
-          - type: Thirst
-            baseDecayRate: 0
+          - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+            satiations:
+              Hunger:
+                prototype: GoobNoDecayHunger
+              Thirst:
+                prototype: GoobNoDecayThirst
           - type: MobThresholds
             thresholds:
               0: Alive

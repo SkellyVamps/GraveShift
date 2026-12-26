@@ -4,6 +4,7 @@ using Robust.Client.UserInterface.Controls;
 
 namespace Content.Goobstation.UIKit.UserInterface.Lobby;
 
+[Virtual]
 public partial class TintButton : Button
 {
     [Dependency] private IResourceCache _cache = default!;

@@ -56,20 +56,6 @@
 
 - type: entity
   parent: BaseKey
-  id: VehicleKeyJanicart
-  name: janicart keys
-  description: Interesting design.
-  components:
-  - type: Sprite
-    sprite: Objects/Vehicles/janicart.rsi
-    state: keys
-  - type: Tag
-    tags:
-    - VehicleKey
-    - JanicartKeys
-
-- type: entity
-  parent: BaseKey
   id: VehicleKeyForklift
   name: forklift keys
   description: Keys to the lift!

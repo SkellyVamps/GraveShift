@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Goobstation.Shared.Shadowling;
 using Content.Goobstation.Shared.Shadowling.Components;
 using Content.Goobstation.Shared.Shadowling.Components.Abilities.PreAscension;
@@ -7,7 +8,6 @@ using Content.Server.Temperature.Components;
 using Content.Shared.Actions;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Temperature.Components;
 using Robust.Shared.Audio;
@@ -29,6 +29,7 @@ public sealed partial class ShadowlingIcyVeinsSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private Content.Server.Temperature.Systems.TemperatureSystem _temperature = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -62,8 +63,8 @@ public sealed partial class ShadowlingIcyVeinsSystem : EntitySystem
 
                 if (target.Timer <= 0)
                 {
-                    temp.CurrentTemperature -= target.DecreaseTempByValue;
-                    if (temp.CurrentTemperature <= target.MinTargetTemperature)
+                    _temperature.ForceChangeTemperature(uid, temp.Temperature - target.DecreaseTempByValue, temp); // Goob - Temperature is access-restricted now
+                    if (temp.Temperature <= target.MinTargetTemperature)
                         RemComp<IcyVeinsTargetComponent>(uid);
 
                     target.Timer = target.TimeUntilNextDecrease;
@@ -99,7 +100,7 @@ public sealed partial class ShadowlingIcyVeinsSystem : EntitySystem
         EnsureComp<IcyVeinsTargetComponent>(target);
         _popup.PopupEntity(Loc.GetString("shadowling-icy-veins-activated"), target, target, PopupType.MediumCaution);
 
-        if (!TryComp<StatusEffectsComponent>(target, out var statusEffectsComponent))
+        if (!HasComp<StatusEffectReceiverComponent>(target)) // GraveShift
             return;
 
         _stun.TryUpdateParalyzeDuration(target, TimeSpan.FromSeconds(component.ParalyzeTime));

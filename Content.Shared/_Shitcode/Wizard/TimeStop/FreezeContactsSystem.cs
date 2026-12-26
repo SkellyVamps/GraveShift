@@ -126,7 +126,7 @@ public sealed class FreezeContactsSystem : EntitySystem
         args.Cancelled = true;
     }
 
-    private void OnAttempt(EntityUid uid, FrozenComponent component, CancellableEntityEventArgs args)
+    private void OnAttempt(EntityUid uid, FrozenComponent component, ICancellableEvent args)
     {
         args.Cancel();
     }

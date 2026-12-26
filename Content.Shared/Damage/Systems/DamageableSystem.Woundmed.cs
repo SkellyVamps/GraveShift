@@ -175,7 +175,7 @@ public sealed partial class DamageableSystem
     /// <summary>
     ///     [Woundmed]
     ///     Gets a List[BodyPartComponent, DamageableComponent]
-    ///     from an Entity[BodyComponent] using a <see cref="TargetBodyPart"/> as a mask. 
+    ///     from an Entity[BodyComponent] using a <see cref="TargetBodyPart"/> as a mask.
     /// </summary>
     /// <param name="body"></param>
     /// <param name="mask"></param>
@@ -408,7 +408,7 @@ public sealed partial class DamageableSystem
             var isVital = false;
             foreach (var group in VitalOnlyDamageTypes)
             {
-                if (!_prototypeManager.Index(group).DamageTypes.Contains(type))
+                if (!ProtoMan.Index(group).DamageTypes.Contains(type))
                     continue;
 
                 isVital = true;
@@ -495,7 +495,7 @@ public sealed partial class DamageableSystem
 
     /// <summary>
     ///     [Woundmed]
-    ///     Applies the provided <see cref="SplitDamageBehavior"/> onto the given body parts with the provided <see cref="DamageSpecifier"/>  
+    ///     Applies the provided <see cref="SplitDamageBehavior"/> onto the given body parts with the provided <see cref="DamageSpecifier"/>
     /// </summary>
     /// <param name="splitDamageBehavior"></param>
     /// <param name="damage"></param>
@@ -616,7 +616,7 @@ public sealed partial class DamageableSystem
         }
 
         // Update cached values
-        ent.Comp.Damage.GetDamagePerGroup(_prototypeManager, ent.Comp.DamagePerGroup);
+        ent.Comp.Damage.GetDamagePerGroup(ProtoMan, ent.Comp.DamagePerGroup);
         ent.Comp.TotalDamage = ent.Comp.Damage.GetTotal();
 
         if (_woundableQuery.TryComp(ent, out var woundable))

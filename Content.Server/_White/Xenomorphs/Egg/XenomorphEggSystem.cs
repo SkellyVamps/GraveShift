@@ -12,6 +12,7 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Random;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Server._White.Xenomorphs.Egg;
 
@@ -114,7 +115,7 @@ public sealed class XenomorphEggSystem : EntitySystem
         _appearance.SetData(uid, XenomorphEggKey.Key, XenomorphEggVisualsStatus.Burst);
 
         var coordinates = Transform(uid).Coordinates;
-        var spawned = Spawn(component.FaceHuggerPrototype, coordinates);
+        var spawned = SpawnAttachedTo(component.FaceHuggerPrototype, coordinates);
 
         if (!TryComp<FaceHuggerComponent>(spawned, out var equipOn))
             return;

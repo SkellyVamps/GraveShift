@@ -16,6 +16,9 @@
   - type: ImmovableRod
     minSpeed: 15 # Goobstation
     maxSpeed: 15 # Goobstation
+    damage:
+      types:
+        Blunt: 190
   - type: GravityAffected
   - type: Physics
     bodyType: Dynamic
@@ -40,13 +43,7 @@
         - MidImpassable
   - type: WarpPoint
     follow: true
-    location: immovable rod
-    blacklist:
-      tags:
-      - GhostOnlyWarp
-  - type: Tag # DeltaV - Prevent the warp point from being chosen for bombing/effigy targets
-    tags:
-      - GhostOnlyWarp
+    location: location-immovable-rod
 
 - type: entity
   parent: ImmovableRod

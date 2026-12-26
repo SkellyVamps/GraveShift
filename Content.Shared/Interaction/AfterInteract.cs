@@ -7,8 +7,11 @@ using Robust.Shared.Map;
 namespace Content.Shared.Interaction
 {
     [PublicAPI]
-    public abstract class InteractEvent : HandledEntityEventArgs
+    public abstract class InteractEvent : EntityEventArgs, IHandleableEvent
     {
+        /// <inheritdoc/>
+        public bool Handled { get; set; }
+
         /// <summary>
         ///     Entity that triggered the interaction.
         /// </summary>

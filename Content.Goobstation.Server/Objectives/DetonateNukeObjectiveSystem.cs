@@ -1,3 +1,4 @@
+using Content.Shared.Station.Components;
 using Content.Server._White.GameTicking.Rules;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Nuke;
@@ -19,7 +20,7 @@ public sealed class DetonateNukeObjectiveSystem : EntitySystem
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRestart);
 
-        SubscribeLocalEvent<NukeExplodedEvent>(OnNuke, before: [typeof(XenomorphsRuleSystem), typeof(NukeopsRuleSystem)]);
+        SubscribeLocalEvent<NukeExplodedEvent>(OnNuke, before: [typeof(XenomorphsRuleSystem), typeof(ServerNukeopsRuleSystem)]);
     }
 
     private void OnNuke(NukeExplodedEvent ev)

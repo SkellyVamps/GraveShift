@@ -1,0 +1,830 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# What is inside creatures, structures and items that hold their solutions as entities of their own, listed under
+# SolutionManager. The id of the Solution component is the name under which everything else looks the solution up.
+
+- type: entity
+  parent: Solution
+  id: SolutionMelee5
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: melee
+    solution:
+      maxVol: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionMelee10
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: melee
+    solution:
+      maxVol: 10
+
+- type: entity
+  parent: Solution
+  id: SolutionMelee30
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: melee
+    solution:
+      maxVol: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionMeleeFermid
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: melee
+    solution:
+      maxVol: 80
+      reagents:
+      - ReagentId: SulfuricAcid
+        Quantity: 80
+
+# Change this to rat spit once that disease effect exists.
+- type: entity
+  parent: Solution
+  id: SolutionMeleeDiseasedRat
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: melee
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Toxin
+        Quantity: 100
+
+- type: entity
+  parent: Solution
+  id: SolutionMeleeVoidSpiker
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: melee
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Nocturine
+        Quantity: 100
+
+- type: entity
+  parent: Solution
+  id: SolutionMeleeNukieCarp
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: melee
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: CarpoToxin
+        Quantity: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionCarpGoldfish
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 6
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 3
+      - ReagentId: CarpoToxin
+        Quantity: 3
+
+- type: entity
+  parent: Solution
+  id: SolutionBook
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 10
+
+- type: entity
+  parent: Solution
+  id: SolutionPaperSheet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 1
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 1
+
+- type: entity
+  parent: Solution
+  id: SolutionWallReinforced
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 40
+      reagents:
+      - ReagentId: Iron
+        Quantity: 33
+      - ReagentId: Carbon
+        Quantity: 7
+
+- type: entity
+  parent: Solution
+  id: SolutionWallSolid
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Iron
+        Quantity: 28
+      - ReagentId: Carbon
+        Quantity: 2
+
+- type: entity
+  parent: Solution
+  id: SolutionNevcottaBark
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: NevcottaPowder
+        Quantity: 5
+      - ReagentId: Fiber
+        Quantity: 4
+
+- type: entity
+  parent: Solution
+  id: SolutionSaltLine
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 1
+      reagents:
+      - ReagentId: TableSalt
+        Quantity: 1
+
+- type: entity
+  parent: Solution
+  id: SolutionSlimeExtractFlesh
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Slime
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionVolatileOrganFlesh
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Slime
+        Quantity: 15
+
+- type: entity
+  parent: Solution
+  id: SolutionMossPale
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 2
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 2
+
+- type: entity
+  parent: Solution
+  id: SolutionFlowersAsh
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 2
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 2
+
+- type: entity
+  parent: Solution
+  id: SolutionFlowersPale
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionSlimeExtract
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: extract
+    solution:
+      maxVol: 100
+
+- type: entity
+  parent: Solution
+  id: SolutionTankWeldbot
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 100
+
+- type: entity
+  parent: Solution
+  id: SolutionTankPlantbot
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Water
+        Quantity: 100
+
+- type: entity
+  parent: Solution
+  id: SolutionTankGasCondenser
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 400
+
+- type: entity
+  parent: Solution
+  id: SolutionTankFirefighter
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 1200
+      reagents:
+      - ReagentId: Water
+        Quantity: 1200
+
+- type: entity
+  parent: Solution
+  id: SolutionRocketChairFuel
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: fuel
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Water
+        Quantity: 100
+
+- type: entity
+  parent: Solution
+  id: SolutionBinglePit
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: drainBuffer
+    solution:
+      maxVol: 1000
+
+- type: entity
+  parent: Solution
+  id: SolutionWallStain
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: stain
+    solution:
+      maxVol: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionBroomstick
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: absorbed
+    solution:
+      maxVol: 60
+
+# Does not react, so that chemicals cannot mix while they are transferred.
+- type: entity
+  parent: Solution
+  id: SolutionPortableChemicalMixer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: buffer
+    solution:
+      maxVol: 600
+      canReact: false
+
+- type: entity
+  parent: Solution
+  id: SolutionDartGun
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: solution
+    solution:
+      maxVol: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionJokerCard
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: injector
+    solution:
+      maxVol: 4
+      reagents:
+      - ReagentId: Bananadine
+        Quantity: 1.5
+      - ReagentId: Honk
+        Quantity: 0.5
+      - ReagentId: Laughter
+        Quantity: 2
+
+- type: entity
+  parent: Solution
+  id: SolutionJokerCardSyndicate
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: injector
+    solution:
+      maxVol: 7
+      reagents:
+      - ReagentId: Tirizene
+        Quantity: 3
+      - ReagentId: Bananadine
+        Quantity: 1.5
+      - ReagentId: Honk
+        Quantity: 0.5
+      - ReagentId: Laughter
+        Quantity: 2
+
+- type: entity
+  parent: Solution
+  id: SolutionCombatInjector
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: injector
+    solution:
+      maxVol: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionCartridgeAutoinjector
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: hypospray
+    solution:
+      maxVol: 10
+
+- type: entity
+  parent: Solution
+  id: SolutionCentCommHypo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: hypospray
+    solution:
+      maxVol: 50
+
+- type: entity
+  parent: Solution
+  id: SolutionCosmicMedipen
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: pen
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: AntiEntropy
+        Quantity: 10
+
+# Called drink like a bottle's, because the ChemMaster looks for that name.
+- type: entity
+  parent: Solution
+  id: SolutionMedicalPatch
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 20
+
+- type: entity
+  parent: Solution
+  id: SolutionMedicalPatchLarge
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 40
+
+- type: entity
+  parent: Solution
+  id: SolutionMedicalPatchPrefilled
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionMedicalPatchBicaridine
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Bicaridine
+        Quantity: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionMedicalPatchDermaline
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: drink
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Dermaline
+        Quantity: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionPepperSpray
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: spray
+    solution:
+      maxVol: 50
+      reagents:
+      - ReagentId: OleoresinCapsaicin
+        Quantity: 50
+
+- type: entity
+  parent: Solution
+  id: SolutionModsuitMister
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: spray
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Water
+        Quantity: 100
+
+- type: entity
+  parent: Solution
+  id: SolutionModsuitJanitorMister
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: spray
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: SpaceCleaner
+        Quantity: 100
+
+- type: entity
+  parent: Solution
+  id: SolutionCartridgeMagnumNeurotoxin
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: ammo
+    solution:
+      maxVol: 14
+      reagents:
+      - ReagentId: Amatoxin
+        Quantity: 9
+      - ReagentId: Impedrezene
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionBulletMagnumNeurotoxin
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: ammo
+    solution:
+      maxVol: 15
+
+- type: entity
+  parent: Solution
+  id: SolutionBulletSleepshot
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: ammo
+    solution:
+      maxVol: 1.5
+      reagents:
+      - ReagentId: Haloperidol
+        Quantity: 1.5
+
+- type: entity
+  parent: Solution
+  id: SolutionBulletDartGun
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: ammo
+    solution:
+      maxVol: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionCartridgeTranquilizer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: ammo
+    solution:
+      maxVol: 3.5
+      reagents:
+      - ReagentId: Nocturine
+        Quantity: 2.5
+      - ReagentId: MuteToxin
+        Quantity: 1
+
+- type: entity
+  parent: Solution
+  id: SolutionCartridgePoison
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: ammo
+    solution:
+      maxVol: 1.5
+      reagents:
+      - ReagentId: Lexorin
+        Quantity: 1.5
+
+- type: entity
+  parent: Solution
+  id: SolutionBulletTranquilizer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: ammo
+    solution:
+      maxVol: 3.5
+
+- type: entity
+  parent: Solution
+  id: SolutionBulletPoison
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: ammo
+    solution:
+      maxVol: 2.5
+
+- type: entity
+  parent: Solution
+  id: SolutionPaint
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: paint
+    solution:
+      maxVol: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionPaintRed
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: paint
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: PaintRed
+        Quantity: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionPaintYellow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: paint
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: PaintYellow
+        Quantity: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionPaintGreen
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: paint
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: PaintGreen
+        Quantity: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionPaintBlue
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: paint
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: PaintBlue
+        Quantity: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionPaintViolet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: paint
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: PaintViolet
+        Quantity: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionPaintBlack
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: paint
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: PaintBlack
+        Quantity: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionPaintWhite
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: paint
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: PaintWhite
+        Quantity: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionCosmicCenser
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: Censer
+    solution:
+      maxVol: 50
+      reagents:
+      - ReagentId: Holywater
+        Quantity: 50
+
+- type: entity
+  parent: Solution
+  id: SolutionChitzite
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: chitzite
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: Uranium
+        Quantity: 2.5
+      - ReagentId: Radium
+        Quantity: 2.5
+
+- type: entity
+  parent: Solution
+  id: SolutionHairball
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: hairball
+    solution:
+      maxVol: 25
+      reagents:
+      - ReagentId: Protein
+        Quantity: 2
+
+- type: entity
+  parent: Solution
+  id: SolutionBottleOfTickles
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: liquid
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Laughter
+        Quantity: 15
+
+- type: entity
+  parent: Solution
+  id: SolutionBottleOfBlood
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: liquid
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Blood
+        Quantity: 15
+
+# What the grinder gets out of a syndicate cigarette: less omnizine than a smoker does.
+- type: entity
+  parent: Solution
+  id: SolutionCigaretteSyndicateGround
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: grinded
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Nicotine
+        Quantity: 10
+      - ReagentId: Omnizine
+        Quantity: 5

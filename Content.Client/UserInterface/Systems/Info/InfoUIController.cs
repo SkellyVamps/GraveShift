@@ -2,6 +2,7 @@
 
 using Content.Client.Gameplay;
 using Content.Client.Info;
+using Content.Goobstation.Common._GraveShift.Roleplay; // GraveShift
 using Content.Shared.Guidebook;
 using Content.Shared.Info;
 using Robust.Client.Console;
@@ -12,11 +13,11 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.UserInterface.Systems.Info;
 
-public sealed class InfoUIController : UIController, IOnStateExited<GameplayState>
+public sealed partial class InfoUIController : UIController, IOnStateExited<GameplayState>
 {
-    [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IClientConsoleHost _consoleHost = default!;
+    [Dependency] private INetManager _netManager = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     private RulesPopup? _rulesPopup;
     private RulesAndInfoWindow? _infoWindow;
@@ -24,6 +25,13 @@ public sealed class InfoUIController : UIController, IOnStateExited<GameplayStat
     private static readonly ProtoId<GuideEntryPrototype> DefaultRuleset = "DefaultRuleset";
 
     public ProtoId<GuideEntryPrototype> RulesEntryId = DefaultRuleset;
+
+    /// <summary>
+    /// GraveShift - the roleplay level that applies now, or null before the server has sent it.
+    /// </summary>
+    public RoleplayLevelInfo? RoleplayLevel { get; private set; }
+
+    public event Action? RoleplayLevelChanged; // GraveShift
 
     protected override string SawmillName => "rules";
 
@@ -39,13 +47,17 @@ public sealed class InfoUIController : UIController, IOnStateExited<GameplayStat
             "",
             (_, _, _) =>
         {
-            OnAcceptPressed();
+            OnAcceptPressed(true);
         });
     }
 
     private void OnRulesInformationMessage(SendRulesInformationMessage message)
     {
         RulesEntryId = message.CoreRules;
+
+        // GraveShift
+        RoleplayLevel = message.RoleplayLevel;
+        RoleplayLevelChanged?.Invoke();
 
         if (message.ShouldShowRules)
             ShowRules(message.PopupTime);
@@ -56,7 +68,7 @@ public sealed class InfoUIController : UIController, IOnStateExited<GameplayStat
         if (_infoWindow == null)
             return;
 
-        _infoWindow.Dispose();
+        _infoWindow.Orphan();
         _infoWindow = null;
     }
 
@@ -81,9 +93,10 @@ public sealed class InfoUIController : UIController, IOnStateExited<GameplayStat
         _consoleHost.ExecuteCommand("quit");
     }
 
-    private void OnAcceptPressed()
+    private void OnAcceptPressed(bool fuckRules)
     {
-        _netManager.ClientSendMessage(new RulesAcceptedMessage());
+        var message = new RulesAcceptedMessage() { FuckRules = fuckRules };
+        _netManager.ClientSendMessage(message);
 
         _rulesPopup?.Orphan();
         _rulesPopup = null;

@@ -284,7 +284,7 @@ public partial class ListingData : IEquatable<ListingData>
 /// <summary>
 ///     Defines a set item listing that is available in a store
 /// </summary>
-[Prototype("listing")]
+[Prototype]
 [DataDefinition]
 public sealed partial class ListingPrototype : ListingData, IPrototype
 {
@@ -328,6 +328,12 @@ public sealed partial class ListingDataWithCostModifiers : ListingData
     /// </summary>
     [DataField]
     public Dictionary<string, Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2>> CostModifiersBySourceId = new();
+
+    /// <summary>
+    /// If true, then this entry was locked.
+    /// </summary>
+    [DataField]
+    public bool Locked = false;
 
     /// <inheritdoc />
     public ListingDataWithCostModifiers(ListingData listingData)
@@ -381,11 +387,10 @@ public sealed partial class ListingDataWithCostModifiers : ListingData
     /// <param name="modifiers">Values for cost modification.</param>
     public void AddCostModifier(string modifierSourceId, Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> modifiers)
     {
-        CostModifiersBySourceId.Add(modifierSourceId, modifiers);
+        CostModifiersBySourceId.TryAdd(modifierSourceId, modifiers);
+
         if (_costModified != null)
-        {
             _costModified = ApplyAllModifiers();
-        }
     }
 
     /// <summary> Remove cost modifier with passed sourceId. </summary>
@@ -475,6 +480,12 @@ public sealed partial class ListingDataWithCostModifiers : ListingData
                 applyTo[currency] = modifiedAmount;
             }
         }
+    }
+
+    // Makes the listings readable via VV
+    public override string ToString()
+    {
+        return $"{ID} - {Name}";
     }
 }
 

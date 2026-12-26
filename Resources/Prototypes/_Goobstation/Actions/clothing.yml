@@ -11,9 +11,11 @@
     checkCanInteract: true
     checkConsciousness: true
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Actions/modsuit.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/modsuit.rsi
       state: activate
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ModSuitActivateActionEvent
 
@@ -141,11 +143,13 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon:
-      sprite: _Goobstation/Objects/Specific/Robotics/mod_modules.rsi
-      state: mine_missile
     useDelay: 3
     checkCanInteract: false
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Objects/Specific/Robotics/mod_modules.rsi
+      state: mine_missile
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
     range: 8
@@ -165,9 +169,11 @@
     checkCanInteract: false
     checkConsciousness: true
     itemIconStyle: NoItem
-    icon:
-      sprite: Mobs/Silicon/station_ai.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Mobs/Silicon/station_ai.rsi
       state: default
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:CloneProjectorActivatedEvent {}
 
@@ -178,6 +184,10 @@
   description: Audibly hail nearby crew, useful for giving quick orders.
   components:
   - type: Action
-    icon: { sprite: Clothing/Mask/gassecurity.rsi, state: icon }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Clothing/Mask/gassecurity.rsi
+      state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:HailerActionEvent

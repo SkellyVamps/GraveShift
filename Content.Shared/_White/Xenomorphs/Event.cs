@@ -66,8 +66,14 @@ public sealed class AfterXenomorphEvolutionEvent(EntityUid evolvedInto, EntityUi
     public ProtoId<XenomorphCastePrototype> Caste = caste;
 }
 
-public sealed class BeforeXenomorphEvolutionEvent(ProtoId<XenomorphCastePrototype> caste, bool checkNeedCasteDeath = true) : CancellableEntityEventArgs
+public sealed class BeforeXenomorphEvolutionEvent(ProtoId<XenomorphCastePrototype> caste, bool checkNeedCasteDeath = true) : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public ProtoId<XenomorphCastePrototype> Caste = caste;
     public bool CheckNeedCasteDeath = checkNeedCasteDeath;
 }

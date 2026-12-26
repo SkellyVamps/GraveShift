@@ -15,7 +15,7 @@ public sealed partial class ModTrayScannerModuleSystem : EntitySystem
             return;
 
         ent.Comp.User = wearer;
-        var user = EnsureComp<TrayScannerUserComponent>(wearer);
+        var user = EnsureComp<TRayScannerUserComponent>(wearer);
         user.Count++;
         if (user.Count == 1)
             _eye.RefreshVisibilityMask(wearer);
@@ -28,7 +28,7 @@ public sealed partial class ModTrayScannerModuleSystem : EntitySystem
             return;
 
         ent.Comp.User = null;
-        if (!TryComp<TrayScannerUserComponent>(wearer, out var user))
+        if (!TryComp<TRayScannerUserComponent>(wearer, out var user))
             return;
 
         user.Count--;

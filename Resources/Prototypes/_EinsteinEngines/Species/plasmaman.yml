@@ -16,6 +16,13 @@
   naming: FirstRoman
   sexes:
   - Unsexed
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - UnisexPlasmaman
+  - UnisexPlasmaman
+  - UnisexPlasmaman
+  voices:
+  - UnisexPlasmaman
 
 - type: speciesBaseSprites
   id: MobPlasmamanSprites

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.DeviceLinking.Systems;
 using Content.Goobstation.Shared.Factory.Slots;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
@@ -12,7 +13,7 @@ namespace Content.Goobstation.Shared.Factory;
 public sealed partial class ExclusiveSlotsSystem : EntitySystem
 {
     [Dependency] private AutomationSystem _automation = default!;
-    [Dependency] private SharedDeviceLinkSystem _device = default!;
+    [Dependency] private DeviceLinkSystem _device = default!;
 
     private EntityQuery<ExclusiveInputSlotComponent> _inputQuery;
     private EntityQuery<ExclusiveOutputSlotComponent> _outputQuery;
@@ -27,12 +28,12 @@ public sealed partial class ExclusiveSlotsSystem : EntitySystem
         SubscribeLocalEvent<ExclusiveInputSlotComponent, ComponentInit>(OnInputInit);
         SubscribeLocalEvent<ExclusiveInputSlotComponent, LinkAttemptEvent>(OnInputLinkAttempt);
         SubscribeLocalEvent<ExclusiveInputSlotComponent, NewLinkEvent>(OnInputNewLink);
-        SubscribeLocalEvent<ExclusiveInputSlotComponent, PortDisconnectedEvent>(OnPortDisconnected);
+        SubscribeLocalEvent<ExclusiveInputSlotComponent, SinkPortDisconnectedEvent>(OnInputPortDisconnected);
 
         SubscribeLocalEvent<ExclusiveOutputSlotComponent, ComponentInit>(OnOutputInit);
         SubscribeLocalEvent<ExclusiveOutputSlotComponent, LinkAttemptEvent>(OnOutputLinkAttempt);
         SubscribeLocalEvent<ExclusiveOutputSlotComponent, NewLinkEvent>(OnOutputNewLink);
-        SubscribeLocalEvent<ExclusiveOutputSlotComponent, PortDisconnectedEvent>(OnPortDisconnected);
+        SubscribeLocalEvent<ExclusiveOutputSlotComponent, SourcePortDisconnectedEvent>(OnOutputPortDisconnected);
     }
 
     #region Non-generic glue
@@ -45,7 +46,7 @@ public sealed partial class ExclusiveSlotsSystem : EntitySystem
     private void OnInputLinkAttempt(Entity<ExclusiveInputSlotComponent> ent, ref LinkAttemptEvent args)
     {
         if (TryCancelLink((ent, ent.Comp), args.Sink, args.SinkPort, args.Source, args.SourcePort))
-            args.Cancel();
+            args.Cancelled = true;
     }
 
     private void OnInputNewLink(Entity<ExclusiveInputSlotComponent> ent, ref NewLinkEvent args)
@@ -62,12 +63,23 @@ public sealed partial class ExclusiveSlotsSystem : EntitySystem
     private void OnOutputLinkAttempt(Entity<ExclusiveOutputSlotComponent> ent, ref LinkAttemptEvent args)
     {
         if (TryCancelLink((ent, ent.Comp), args.Source, args.SourcePort, args.Sink, args.SinkPort))
-            args.Cancel();
+            args.Cancelled = true;
     }
 
     private void OnOutputNewLink(Entity<ExclusiveOutputSlotComponent> ent, ref NewLinkEvent args)
     {
         NewLink(ent, args.Source, args.SourcePort, args.Sink, args.SinkPort);
+    }
+
+    // official split PortDisconnectedEvent into sink and source events
+    private void OnInputPortDisconnected(Entity<ExclusiveInputSlotComponent> ent, ref SinkPortDisconnectedEvent args)
+    {
+        OnPortDisconnected(ent, args.Port);
+    }
+
+    private void OnOutputPortDisconnected(Entity<ExclusiveOutputSlotComponent> ent, ref SourcePortDisconnectedEvent args)
+    {
+        OnPortDisconnected(ent, args.Port);
     }
     #endregion
 
@@ -95,13 +107,10 @@ public sealed partial class ExclusiveSlotsSystem : EntitySystem
         Dirty(ent);
     }
 
-    private void OnPortDisconnected<T>(Entity<T> ent, ref PortDisconnectedEvent args)
+    private void OnPortDisconnected<T>(Entity<T> ent, string port)
         where T: IExclusiveSlotComponent
     {
-        // this event is shit and doesnt have source/sink entity and port just 1 string
-        // so if you made InputPort and OutputPort the same string it would silently break
-        // absolute supercode
-        if (args.Port != ent.Comp.PortId)
+        if (port != ent.Comp.PortId)
             return;
 
         ent.Comp.LinkedMachine = null;

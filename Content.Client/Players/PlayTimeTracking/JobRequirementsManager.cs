@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using Content.Goobstation.Shared._GraveShift.Merits; // GraveShift
 using Content.Shared.CCVar;
 using Content.Shared.Players;
 using Content.Shared.Players.JobWhitelist;
@@ -17,14 +18,14 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.Players.PlayTimeTracking;
 
-public sealed class JobRequirementsManager : ISharedPlaytimeManager
+public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
 {
-    [Dependency] private readonly IBaseClient _client = default!;
-    [Dependency] private readonly IClientNetManager _net = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private IBaseClient _client = default!;
+    [Dependency] private IClientNetManager _net = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IEntityManager _entManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     private readonly Dictionary<string, TimeSpan> _roles = new();
     private readonly List<ProtoId<JobPrototype>> _jobBans = new();
@@ -34,6 +35,8 @@ public sealed class JobRequirementsManager : ISharedPlaytimeManager
     private ISawmill _sawmill = default!;
 
     public event Action? Updated;
+
+    public void NotifyUpdated() => Updated?.Invoke(); // GraveShift - lets the merits client refresh job lists
 
     public void Initialize()
     {
@@ -136,7 +139,8 @@ public sealed class JobRequirementsManager : ISharedPlaytimeManager
     public bool IsAllowed(
         JobPrototype job,
         HumanoidCharacterProfile? profile,
-        [NotNullWhen(false)] out FormattedMessage? reason)
+        [NotNullWhen(false)] out FormattedMessage? reason,
+        bool meritGate = true) // GraveShift - the character editor shows a note instead of this lock
     {
         // Check the player's bans
         if (_jobBans.Contains(job.ID))
@@ -153,6 +157,16 @@ public sealed class JobRequirementsManager : ISharedPlaytimeManager
         var reqs = _entManager.System<SharedRoleSystem>().GetRoleRequirements(job);
         if (!CheckRoleRequirements(reqs, profile, out reason))
             return false;
+
+        // GraveShift - merits gate
+        var meritLock = new MeritJobLockQueryEvent(job.ID);
+        if (meritGate)
+            _entManager.EventBus.RaiseEvent(EventSource.Local, ref meritLock);
+        if (meritLock.Reason != null)
+        {
+            reason = meritLock.Reason;
+            return false;
+        }
 
         return true;
     }

@@ -1,0 +1,576 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# What is inside organs and body parts. An organ lists these under SolutionManager. The id of the Solution component is
+# the name under which everything else looks the solution up: "organ" is what a grinder gets out of it, "food" is what
+# somebody who eats it gets. Empty ones are what the organ can hold. SolutionLung is in ../Objects/solutions.yml.
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganFlesh
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganGreyMatter
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: GreyMatter
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganFleshSlime
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: Slime
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganFleshDiona
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: Cellulose
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganFleshSynth
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: Iron
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganFleshPlasmaman
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: Plasma
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganFleshPlasmamanStomach
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 8
+      reagents:
+      - ReagentId: Plasma
+        Quantity: 8
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganFleshHydrakin
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fat
+        Quantity: 5
+      - ReagentId: AmmoniaBlood
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganFleshXenomorph
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 5
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 3
+      - ReagentId: SulfuricAcid
+        Quantity: 2
+
+- type: entity
+  parent: Solution
+  id: SolutionBodyPart
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 15
+
+- type: entity
+  parent: Solution
+  id: SolutionBodyPartSynth
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Iron
+        Quantity: 10
+      - ReagentId: Carbon
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionBrainFlesh
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 5
+      - ReagentId: GreyMatter
+        Quantity: 5
+      - ReagentId: Cognizine
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionBrainFleshDiona
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: GreyMatter
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionBrainFleshSlime
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: GreyMatter
+        Quantity: 5
+      - ReagentId: Cognizine
+        Quantity: 5
+      - ReagentId: Slime
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionBrainFleshPlasmaman
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: GreyMatter
+        Quantity: 5
+      - ReagentId: Plasma
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionBrainFleshShadowkin
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: GreyMatter
+        Quantity: 5
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 10
+
+- type: entity
+  parent: Solution
+  id: SolutionBrainFleshAbductor
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: GreyMatter
+        Quantity: 15
+
+- type: entity
+  parent: Solution
+  id: SolutionBrainFleshXenomorph
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: food
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: FluorosulfuricAcid
+        Quantity: 5
+      - ReagentId: GreyMatter
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionOrgan
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganYowie
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 20
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganSlime
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Slime
+        Quantity: 10
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganSynth
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Nanites
+        Quantity: 10
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganIPC
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Oil
+        Quantity: 10
+
+# Not very nutritious.
+- type: entity
+  parent: Solution
+  id: SolutionOrganPlasmaman
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 7.5
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5
+      - ReagentId: Plasma
+        Quantity: 2.5
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganPlasmamanStomach
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 12
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 8
+      - ReagentId: Plasma
+        Quantity: 4
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganHydrakin
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Fat
+        Quantity: 10
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganXenomorph
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: SulfuricAcid
+        Quantity: 10
+
+- type: entity
+  parent: Solution
+  id: SolutionBrain
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 10
+      - ReagentId: Cognizine
+        Quantity: 5
+      - ReagentId: GreyMatter
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionBrainDiona
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Cognizine
+        Quantity: 5
+      - ReagentId: GreyMatter
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionBrainSlime
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Slime
+        Quantity: 10
+      - ReagentId: Cognizine
+        Quantity: 5
+      - ReagentId: GreyMatter
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionBrainPlasmaman
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 12.5
+      reagents:
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 5
+      - ReagentId: Plasma
+        Quantity: 2.5
+      - ReagentId: GreyMatter
+        Quantity: 5
+
+# A telepathic species thinks a lot.
+- type: entity
+  parent: Solution
+  id: SolutionBrainShadowkin
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Cognizine
+        Quantity: 10
+      - ReagentId: GreyMatter
+        Quantity: 5
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionBrainAnimal
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: GreyMatter
+        Quantity: 5
+
+# A telepathic species thinks a lot.
+- type: entity
+  parent: Solution
+  id: SolutionBrainAbductor
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 25
+      reagents:
+      - ReagentId: Cognizine
+        Quantity: 10
+      - ReagentId: GreyMatter
+        Quantity: 15
+
+- type: entity
+  parent: Solution
+  id: SolutionBrainXenomorph
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: FluorosulfuricAcid
+        Quantity: 10
+      - ReagentId: GreyMatter
+        Quantity: 5
+
+- type: entity
+  parent: Solution
+  id: SolutionStomach30
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: stomach
+    solution:
+      maxVol: 30
+
+- type: entity
+  parent: Solution
+  id: SolutionStomach40
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: stomach
+    solution:
+      maxVol: 40
+
+# Also the size for the core of a xenobiology slime: a latched one takes in 2.5u a second and metabolizes for 20 seconds.
+- type: entity
+  parent: Solution
+  id: SolutionStomach50
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: stomach
+    solution:
+      maxVol: 50
+
+- type: entity
+  parent: Solution
+  id: SolutionStomach75
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: stomach
+    solution:
+      maxVol: 75
+
+- type: entity
+  parent: Solution
+  id: SolutionStomach80
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: stomach
+    solution:
+      maxVol: 80
+
+- type: entity
+  parent: Solution
+  id: SolutionStomach800
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: stomach
+    solution:
+      maxVol: 800

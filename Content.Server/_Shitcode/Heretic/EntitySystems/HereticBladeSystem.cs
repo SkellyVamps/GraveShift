@@ -1,5 +1,7 @@
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Systems;
+using Content.Shared.Body.Systems;
 using Content.Shared._Shitcode.Heretic.Systems;
 using Content.Shared.Teleportation;
 using Content.Server.Fluids.EntitySystems;
@@ -22,7 +24,7 @@ public sealed class HereticBladeSystem : SharedHereticBladeSystem
     {
         base.ApplyAshBladeEffect(target);
 
-        _flammable.AdjustFireStacks(target, 2.5f, null, true, 0.5f);
+        _flammable.AdjustFireStacks(target, 2.5f, true, 0.5f);
     }
 
     protected override void ApplyFleshBladeEffect(EntityUid target)

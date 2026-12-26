@@ -10,7 +10,6 @@ using Content.Shared.Maps;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
-using Content.Shared.StatusEffect;
 using Content.Shared.StatusIcon.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee;
@@ -25,11 +24,10 @@ public partial class SharedDiseaseSystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedFlashSystem _flash = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private StatusEffectsSystem _status = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private TileSystem _tile = default!;
     [Dependency] private MovementModStatusSystem _movemod = default!;
@@ -54,10 +52,10 @@ public partial class SharedDiseaseSystem
         foreach (var (compName, _) in ent.Comp.Components)
         {
             if (!Factory.TryGetRegistration(compName, out var registration)
-                || EntityManager.HasComponent(args.Ent, registration.Type))
+                || HasComp(args.Ent, registration.Type))
                 continue;
             var component = _factory.GetComponent(registration.Type);
-            EntityManager.AddComponent(args.Ent, component);
+            AddComp(args.Ent, component);
         }
     }
 
@@ -66,7 +64,7 @@ public partial class SharedDiseaseSystem
         foreach (var (compName, _) in ent.Comp.Components)
         {
             if (Factory.TryGetRegistration(compName, out var registration))
-                EntityManager.RemoveComponent(args.Ent, registration.Type);
+                RemComp(args.Ent, registration.Type);
         }
     }
 
@@ -148,8 +146,8 @@ public partial class SharedDiseaseSystem
         if (_net.IsClient) // flashes twice if ran on both server and client
             return;
 
-        // migrate this to new status effects once flashes are
-        _status.TryAddStatusEffect<FlashedComponent>(args.Ent, _flash.FlashedKey.Id, ent.Comp.Duration * GetScale(args, ent.Comp), true);
+        // Goob - flash is a new-style status effect now
+        _statusNew.TryUpdateStatusEffectDuration(args.Ent, SharedFlashSystem.FlashedKey, ent.Comp.Duration * GetScale(args, ent.Comp));
         _movemod.TryUpdateMovementSpeedModDuration(args.Ent.Owner,  MovementModStatusSystem.FlashSlowdown, ent.Comp.Duration * GetScale(args, ent.Comp), ent.Comp.SlowTo, ent.Comp.SlowTo);
 
         if (ent.Comp.StunDuration != null)
@@ -224,7 +222,7 @@ public partial class SharedDiseaseSystem
         var weights = new Dictionary<string, float>(effects.Weights);
         if (negativeOnly)
             weights = weights.Where(w => _proto.TryIndex<EntityPrototype>(w.Key, out var effProto)
-                                         && effProto.TryGetComponent<DiseaseEffectComponent>(out var effComp, EntityManager.ComponentFactory))
+                                         && effProto.TryComp<DiseaseEffectComponent>(out var effComp, EntityManager.ComponentFactory))
                 .ToDictionary(w => w.Key, w => w.Value);
 
         foreach (var diseaseEffect in ent.Comp.Effects.ContainedEntities) // no rolling effects we have
@@ -243,7 +241,7 @@ public partial class SharedDiseaseSystem
         var protoId = new EntProtoId(_random.Pick(weights));
         var proto = _proto.Index(protoId);
         Entity<DiseaseEffectComponent>? effect = null;
-        if (proto.TryGetComponent<DiseaseEffectComponent>(out var effectComp, _factory))
+        if (proto.TryComp<DiseaseEffectComponent>(out var effectComp, _factory))
             TryAdjustEffect((ent, ent.Comp), proto, out effect, _random.NextFloat(effectComp.MinSeverity, 1f));
 
         Dirty(ent);

@@ -6,7 +6,7 @@ namespace Content.Shared._White.Xenomorphs.Stealth;
 
 public sealed class StealthOnWalkSystem : EntitySystem
 {
-    [Dependency] private readonly SharedStealthSystem _stealth = default!;
+    [Dependency] private readonly StealthSystem _stealth = default!;
 
     public override void Initialize()
     {

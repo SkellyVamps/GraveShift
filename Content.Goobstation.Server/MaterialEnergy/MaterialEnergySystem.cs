@@ -64,8 +64,8 @@ namespace Content.Goobstation.Server.MaterialEnergy
             if (chargeToAdd <= 0)
                 return;
 
-            if (_batterySystem.TryGetBatteryComponent(cutter, out var batteryComponent, out _))
-                _batterySystem.SetCharge(cutter, batteryComponent.LastCharge + chargeToAdd);
+            if (_batterySystem.TryGetBatteryComponent(cutter, out var batteryComponent, out var batteryUid))
+                _batterySystem.SetCharge(cutter, _batterySystem.GetBatteryCharge((batteryUid.Value, batteryComponent)) + chargeToAdd); // GraveShift - current charge
 
             var toDel = _stack.Split(
                 (EntityUid) _material,

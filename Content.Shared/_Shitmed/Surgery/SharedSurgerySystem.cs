@@ -189,7 +189,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             if (_stackQuery.HasComp(tool))
                 _stack.ReduceCount(tool, 1);
             else
-                PredictedQueueDel(tool);
+                QueueDel(tool);
         }
 
         RefreshUI(ent);
@@ -502,7 +502,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
                 return true;
         }
 
-        _popup.PopupClient(Loc.GetString("surgery-error-laying"), user, user);
+        _popup.PopupEntity(Loc.GetString("surgery-error-laying"), user, user);
         return false;
     }
 
@@ -529,7 +529,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
         _allSurgeries.Clear();
         foreach (var entity in _prototypes.EnumeratePrototypes<EntityPrototype>())
-            if (entity.HasComponent<SurgeryComponent>())
+            if (entity.HasComp<SurgeryComponent>(_compFactory))
                 _allSurgeries.Add(new EntProtoId(entity.ID));
     }
 }

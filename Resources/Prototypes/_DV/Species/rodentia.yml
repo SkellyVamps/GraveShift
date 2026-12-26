@@ -23,6 +23,14 @@
   defaultWidth: 0.80
   maxWidth: 1.10
   # end Goobstation: port EE height/width sliders
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - MaleRodentia
+  - FemaleRodentia
+  - MaleRodentia
+  voices:
+  - MaleRodentia
+  - FemaleRodentia
 
 - type: speciesBaseSprites
   id: MobRodentiaSprites

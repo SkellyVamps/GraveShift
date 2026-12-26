@@ -8,10 +8,19 @@
   components:
   - type: Sprite
     sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
-  - type: Butcherable
-    butcheringType: Knife
-    butcherDelay: 4.0
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineTime: 4.0
+    refineResult:
     - id: SheetPlasma1
       amount: 1
   - type: IgniteFromGasPart
@@ -24,7 +33,7 @@
         color: "#743474"
       Burn:
         sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
-  - type: Damageable # Shitmed 
+  - type: Damageable # Shitmed
     damageModifierSet: Plasmaman
 
 - type: entity
@@ -34,9 +43,19 @@
   components:
   - type: Sprite
     state: chest_m
-  - type: Butcherable
-    butcherDelay: 6.0
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineTime: 6.0
+    refineResult:
     - id: SheetPlasma1
       amount: 3
   - type: IgniteFromGasPart
@@ -49,9 +68,19 @@
   components:
   - type: Sprite
     state: groin_m
-  - type: Butcherable
-    butcherDelay: 6.0
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineTime: 6.0
+    refineResult:
     - id: SheetPlasma1
       amount: 3
   - type: IgniteFromGasPart
@@ -64,8 +93,19 @@
   components:
   - type: Sprite
     state: head_m
-  - type: Butcherable
-    butcherDelay: 5.0
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineTime: 5.0
+    refineResult: []
   - type: IgniteFromGasPart
     fireStacks: 0.02
 
@@ -96,8 +136,19 @@
   components:
   - type: Sprite
     state: l_hand
-  - type: Butcherable
-    butcherDelay: 3.0
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineTime: 3.0
+    refineResult: []
   - type: IgniteFromGasPart
     fireStacks: 0.01
 
@@ -108,8 +159,19 @@
   components:
   - type: Sprite
     state: r_hand
-  - type: Butcherable
-    butcherDelay: 3.0
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineTime: 3.0
+    refineResult: []
   - type: IgniteFromGasPart
     fireStacks: 0.01
 
@@ -140,8 +202,19 @@
   components:
   - type: Sprite
     state: l_foot
-  - type: Butcherable
-    butcherDelay: 3.0
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineTime: 3.0
+    refineResult: []
   - type: IgniteFromGasPart
     fireStacks: 0.01
 
@@ -152,7 +225,18 @@
   components:
   - type: Sprite
     state: r_foot
-  - type: Butcherable
-    butcherDelay: 3.0
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    startRefinePopupType: small
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineTime: 3.0
+    refineResult: []
   - type: IgniteFromGasPart
     fireStacks: 0.01

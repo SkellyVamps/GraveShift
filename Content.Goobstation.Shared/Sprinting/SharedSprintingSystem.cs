@@ -121,7 +121,7 @@ public abstract partial class SharedSprintingSystem : EntitySystem
         if (!sprinterComponent.CanSprint)
         {
             if (message.State == BoundKeyState.Down) // Without this check the message triggers when holding and releasing.
-                _popupSystem.PopupClient(Loc.GetString("sprint-disabled"), session.AttachedEntity.Value, session.AttachedEntity.Value, PopupType.Medium);
+                _popupSystem.PopupEntity(Loc.GetString("sprint-disabled"), session.AttachedEntity.Value, session.AttachedEntity.Value, PopupType.Medium);
 
             return;
         }
@@ -169,7 +169,7 @@ public abstract partial class SharedSprintingSystem : EntitySystem
         // Awaiting on a wizden PR that refactors gravity from whatever the fuck this is.
         if (_gravity.IsWeightless(uid))
         {
-            _popupSystem.PopupClient(Loc.GetString("no-sprint-while-weightless"), uid, uid, PopupType.Medium);
+            _popupSystem.PopupEntity(Loc.GetString("no-sprint-while-weightless"), uid, uid, PopupType.Medium);
             return false;
         }
 
@@ -184,7 +184,7 @@ public abstract partial class SharedSprintingSystem : EntitySystem
         if (component.CanStillInteract)
             return;
 
-        _popupSystem.PopupClient(Loc.GetString("no-sprint-while-restrained"), uid, uid, PopupType.Medium);
+        _popupSystem.PopupEntity(Loc.GetString("no-sprint-while-restrained"), uid, uid, PopupType.Medium);
         args.Cancel();
     }
 
@@ -193,7 +193,7 @@ public abstract partial class SharedSprintingSystem : EntitySystem
         if (!_standing.IsDown(uid))
             return;
 
-        _popupSystem.PopupClient(Loc.GetString("no-sprint-while-lying"), uid, uid, PopupType.Medium);
+        _popupSystem.PopupEntity(Loc.GetString("no-sprint-while-lying"), uid, uid, PopupType.Medium);
         args.Cancel();
     }
 

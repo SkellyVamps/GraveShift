@@ -1,3 +1,4 @@
+using Content.Shared.Suicide;
 using Content.Goobstation.Common.Changeling;
 using Content.Goobstation.Shared.Changeling.Actions;
 using Content.Goobstation.Shared.Changeling.Components;
@@ -34,7 +35,7 @@ public abstract partial class SharedChangelingStasisSystem : EntitySystem
     [Dependency] private MobStateSystem _state = default!;
     [Dependency] private PullingSystem _pull = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
-    [Dependency] private SharedBloodstreamSystem _blood = default!;
+    [Dependency] private BloodstreamSystem _blood = default!;
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStunSystem _stun = default!;
@@ -330,12 +331,12 @@ public abstract partial class SharedChangelingStasisSystem : EntitySystem
 
     private void DoPopup(Entity<ChangelingStasisComponent> ent, LocId popup)
     {
-        _popup.PopupClient(Loc.GetString(popup), ent, ent);
+        _popup.PopupEntity(Loc.GetString(popup), ent, ent);
     }
 
     private void DoPopupOthers(Entity<ChangelingStasisComponent> ent, string popup)
     {
-        _popup.PopupPredicted(popup, ent, ent);
+        _popup.PopupEntity(popup, ent);
     }
 
     #endregion

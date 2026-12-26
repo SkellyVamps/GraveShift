@@ -99,7 +99,7 @@
     - type: DeviceNetwork
       deviceNetId: Wireless
       receiveFrequencyId: BasicDevice
-    - type: WirelessNetworkConnection
+    - type: WirelessNetwork
       range: 200
 
 - type: entity
@@ -137,6 +137,9 @@
   id: PortableGeneratorPacman
   suffix: Plasma, 30 kW
   components:
+    - type: Damageable # GraveShift - official base no longer provides Damageable
+      damageContainer: StructuralInorganic
+      damageModifierSet: StructuralMetallic
     - type: Sprite
       layers:
         - state: portgen0
@@ -198,6 +201,9 @@
   id: PortableGeneratorSuperPacman
   suffix: Uranium, 50 kW
   components:
+    - type: Damageable # GraveShift - official base no longer provides Damageable
+      damageContainer: StructuralInorganic
+      damageModifierSet: StructuralMetallic
     - type: Sprite
       layers:
         - state: portgen1
@@ -246,15 +252,18 @@
       supplyRampTolerance: 2500
 
 - type: entity
+  parent: [SolutionTank, SolutionSmall, PortableGeneratorBase]
+  id: PortableGeneratorJrPacman
   name: J.R.P.A.C.M.A.N.-type portable generator
   description: |-
     A small generator capable of powering individual rooms, in case of emergencies.
     Runs off welding fuel and is rated for up to 8 kW.
     Rated ages 3 and up.
-  parent: PortableGeneratorBase
-  id: PortableGeneratorJrPacman
   suffix: Welding Fuel, 8 kW
   components:
+    - type: Damageable # GraveShift - official base no longer provides Damageable
+      damageContainer: StructuralInorganic
+      damageModifierSet: StructuralMetallic
     - type: ESVerbAnchorable # Goob
     - type: AmbientSound
       range: 4
@@ -305,10 +314,6 @@
       solution: tank
       reagents:
         WeldingFuel: 1
-    - type: SolutionContainerManager
-      solutions:
-        tank:
-          maxVol: 50
     - type: RefillableSolution
       solution: tank
     - type: PortableGenerator

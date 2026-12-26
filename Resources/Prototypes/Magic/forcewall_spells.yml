@@ -13,9 +13,10 @@
     itemIconStyle: BigAction
     sound: !type:SoundPathSpecifier
       path: /Audio/Magic/forcewall.ogg
-    icon:
-      sprite: _Goobstation/Wizard/actions.rsi # Goob edit
-      state: shield_greater # Goob edit
+  - type: Sprite
+    sprite: _Goobstation/Wizard/actions.rsi # Goob edit
+    layers:
+    - state: shield_greater # Goob edit
   - type: InstantAction
     event: !type:InstantSpawnSpellEvent
       prototype: WallForce

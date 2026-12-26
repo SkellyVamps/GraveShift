@@ -28,8 +28,7 @@
   - type: Clothing
     sprite: _Goobstation/Clothing/Head/Helmets/helldiver.rsi
   - type: TemperatureProtection
-    heatingCoefficient: 0.1
-    coolingCoefficient: 0.1
+    coefficient: 0.1
   - type: HideLayerClothing
     slots:
     - Hair
@@ -106,6 +105,8 @@
   name: dark lord hood
   description: What began as a simple cosplay hood was illegally reinforced with armored plates, transforming it into a functional piece of armor. Looks like it's even capable of protecting the user from the lack of pressure in space.
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Hoods/voidcloak.rsi
     state: icon
@@ -322,7 +323,7 @@
     - WhitelistChameleon
   - type: HideLayerClothing
     layers: {}
-    
+
 - type: entity
   parent: ClothingHeadHatHelmetTemplar
   id: ClothingHeadHatHoodSchemaMonk

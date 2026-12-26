@@ -3,7 +3,7 @@
 # Bun
 
 - type: entity
-  parent: FoodBreadSliceBase
+  parent: [FoodBreadSliceBase, BaseSlicingRefinableFood]
   id: FoodBreadBun
   name: bun
   description: A hamburger bun. Round and convenient to hold.
@@ -12,20 +12,10 @@
     sprite: Objects/Consumable/Food/burger.rsi
     layers:
     - state: bun
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6.66 # 1/3 of a loaf of bread, technically losing 0.01 nutriment per batch of three buns over making bread loaves/slices
-  - type: Butcherable
-    butcherDelay: 1
-    spawned:
-      - id: FoodBreadBunTop
-        amount: 1
-      - id: FoodBreadBunBottom
-        amount: 1
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodBreadBunTop
+    - id: FoodBreadBunBottom
 
 - type: entity
   parent: FoodBreadSliceBase
@@ -46,21 +36,20 @@
     key: Burger
     acceptAll: true # Goobstation - anythingburgers
     maxLayers: 12 # Goobstation - anythingburgers
-    startPosition: 0, 0
-    offset: 0, 0.07
-    minLayerOffset: -0.05, 0
-    maxLayerOffset: 0.05, 0
+    startPosition: 0, 0.0625 # 2 pixels above
+    offset: 0, 0.046875 # 1.5 pixels above
+    minLayerOffset: -0.0625, -0.015625 # 2px left, 0.5px down
+    maxLayerOffset: 0.0625, 0.015625 # 2px right, 0.5px up
     nameGeneration: food-sequence-burger-gen
   - type: Appearance
   - type: FoodMetamorphableByAdding
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 5
-        canReact: false # Dont want cause reactions inside burgers after merging ingredients
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 3.3 # 1/2 of a bun
+  - type: Solution
+    solution:
+      maxVol: 7.5
+      canReact: false # Dont want cause reactions inside burgers after merging ingredients, TODO Remove
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5 # 1/2 of a bun
 
 - type: entity
   parent: FoodBreadSliceBase
@@ -72,13 +61,13 @@
     sprite: Objects/Consumable/Food/burger_sequence.rsi
     layers:
     - state: bun_top
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 3.3 # 1/2 of a bun
+  - type: Solution
+    solution:
+      maxVol: 7.5
+      canReact: false # Dont want cause reactions inside burgers after merging ingredients, TODO Remove
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5 # 1/2 of a bun
   - type: FoodSequenceElement
     entries:
       Burger: BunTopBurger
@@ -96,26 +85,30 @@
       - meaty
   - type: Sprite
     sprite: Objects/Consumable/Food/burger.rsi
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10 # Goobstation - cooked food more useful
-        - ReagentId: Vitamin
-          Quantity: 5 # Goobstation - cooked food more useful
+  - type: Solution
+    solution:
+      maxVol: 70 # GraveShift - fits Goob's amounts
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 43 # Goobstation - cooked food more useful
+      - ReagentId: Protein
+        Quantity: 10
+      - ReagentId: Vitamin
+        Quantity: 17 # Goobstation - cooked food more useful
   - type: Item
     sprite: Objects/Consumable/Food/burger.rsi
     shape:
     - 0,0,1,0
+  - type: Tag
+    tags:
+    - FinishedMeal
 
 # Custom Burger Example
 
 - type: entity
-  name: jelly burger
   parent: FoodBurgerBase
   id: FoodBurgerJelly
+  name: jelly burger
   description: Culinary delight..?
   components:
   - type: FlavorProfile
@@ -146,9 +139,9 @@
 # Burger
 
 - type: entity
-  name: appendix burger
   parent: FoodBurgerBase
   id: FoodBurgerAppendix
+  name: appendix burger
   description: Tastes like appendicitis.
   components:
   - type: FlavorProfile
@@ -157,19 +150,9 @@
       - grass
   - type: Sprite
     state: appendix
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 2
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 6
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -188,9 +171,9 @@
 # Tastes like bun, grass.
 
 - type: entity
-  name: bacon burger
   parent: FoodBurgerBase
   id: FoodBurgerBacon
+  name: bacon burger
   description: The perfect combination of all things American.
   components:
   - type: FlavorProfile
@@ -199,17 +182,18 @@
       - bacon
   - type: Sprite
     state: bacon
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 30
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 19
-        - ReagentId: Vitamin
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 35
+      - ReagentId: Protein
+        Quantity: 5
+      - ReagentId: Vitamin
+        Quantity: 5
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -228,9 +212,9 @@
 # Tastes like bun, bacon.
 
 - type: entity
-  name: baseball burger
-  parent: FoodBurgerBase
+  parent: [ FoodBurgerBase, BaseSportsBall ]
   id: FoodBurgerBaseball
+  name: baseball burger
   description: It's still warm. The steam coming off of it smells kinda sweaty.
   components:
   - type: FlavorProfile
@@ -239,20 +223,18 @@
       - homerun
   - type: Sprite
     state: baseball
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 3
-        - ReagentId: Protein
-          Quantity: 5
-        - ReagentId: Vitamin
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Cellulose
+        Quantity: 30
+      - ReagentId: Vitamin
+        Quantity: 5
   - type: Tag
     tags:
-    - Meat
+    - FinishedMeal
   - type: Item
     inhandVisuals:
       left:
@@ -283,23 +265,23 @@
       - meaty
   - type: Sprite
     state: bearger
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10 # Goobstation - cooked food more useful
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 5
+  - type: Solution
+    solution:
+      maxVol: 21 # GraveShift - fits Goob's amounts
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10 # Goobstation - cooked food more useful
+      - ReagentId: Protein
+        Quantity: 6
+      - ReagentId: Vitamin
+        Quantity: 5
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 
 - type: entity
-  parent: FoodBurgerBase
+  parent: [SolutionNormal, FoodBurgerBase]
   id: FoodBurgerBig
   name: big bite burger
   description: Forget the Big Mac. THIS is the future!
@@ -307,7 +289,6 @@
   - type: Item
     size: Normal
     shape:
-    - 0,0,1,1
     storedOffset: 0,3
     inhandVisuals:
       left:
@@ -319,19 +300,20 @@
       - meaty
       - oily
       - cheesy
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 33
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 20 # Goobstation - cooked food more useful
-        - ReagentId: Vitamin
-          Quantity: 10 # Goobstation - cooked food more useful
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 83 # Goobstation - cooked food more useful
+      - ReagentId: Vitamin
+        Quantity: 8 # Goobstation - cooked food more useful
+      - ReagentId: Allicin
+        Quantity: 2
   - type: Sprite
     state: bigbite
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 # Tastes like bun, silver, magic.
 
@@ -354,19 +336,9 @@
       - meaty
   - type: Sprite
     state: brain
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 5
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 # Tastes like bun, brains.
 
@@ -392,25 +364,15 @@
       - bun
       - meaty
       - cat
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: Protein
-          Quantity: 3
-        - ReagentId: Vitamin
-          Quantity: 2
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 
 - type: entity
-  name: cheese burger
   parent: FoodBurgerBase
   id: FoodBurgerCheese
+  name: cheese burger
   description: This noble burger stands proudly clad in golden cheese.
   components:
   - type: FlavorProfile
@@ -420,19 +382,16 @@
       - cheesy
   - type: Sprite
     state: cheese
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5 # Goobstation - cooked food more useful
-        - ReagentId: Vitamin
-          Quantity: 7
-        - ReagentId: Protein
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 32 # Goobstation - cooked food more useful
+      - ReagentId: Protein
+        Quantity: 10
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -451,9 +410,9 @@
 # Tastes like bun, beef patty, cheese.
 
 - type: entity
-  name: chicken sandwich # Burger for you euro-cucks
   parent: FoodBurgerBase
   id: FoodBurgerChicken
+  name: chicken sandwich
   description: A delicious chicken sandwich, it is said the proceeds from this treat helps criminalize disarming people on the space frontier.
   components:
   - type: FlavorProfile
@@ -462,21 +421,21 @@
       - chicken
   - type: Sprite
     state: chicken
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5 # Goobstation - cooked food more useful
-        - ReagentId: Protein
-          Quantity: 10 # Goobstation - cooked food more useful
-        - ReagentId: Vitamin
-          Quantity: 5 # Goobstation - cooked food more useful
-        - ReagentId: Mayo
-          Quantity: 3
+  - type: Solution
+    solution:
+      maxVol: 96 # GraveShift - fits Goob's amounts
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 30 # Goobstation - cooked food more useful
+      - ReagentId: Protein
+        Quantity: 14 # Goobstation - cooked food more useful
+      - ReagentId: Vitamin
+        Quantity: 50 # Goobstation - cooked food more useful
+      - ReagentId: Mayo
+        Quantity: 2
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -513,25 +472,15 @@
       - funny
   - type: Sprite
     state: clown
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 4
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 6
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 
 - type: entity
-  name: corger #not curger
   parent: FoodBurgerBase
   id: FoodBurgerCorgi
+  name: corger #not curger
   description: The Head of Personnel's favorite!
   components:
   - type: FlavorProfile
@@ -540,17 +489,18 @@
       - validhunting
   - type: Sprite
     state: ian
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 25
-        reagents:
-        - ReagentId: Bicaridine #keeping it somewhat consistent with the meat itself
-          Quantity: 7
-        - ReagentId: Vitamin
-          Quantity: 12
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 20
+      - ReagentId: Bicaridine #keeping it somewhat consistent with the meat itself
+        Quantity: 20
+      - ReagentId: Vitamin
+        Quantity: 10
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -560,9 +510,9 @@
       - state: dog-inhand-right
 
 - type: entity
-  name: crab burger
   parent: FoodBurgerBase
   id: FoodBurgerCrab
+  name: crab burger
   description: A delicious patty of the crabby kind, slapped in between a bun.
   components:
   - type: FlavorProfile
@@ -571,19 +521,9 @@
       - crabby
   - type: Sprite
     state: crab
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 4
-        - ReagentId: Protein
-          Quantity: 5
-        - ReagentId: Vitamin
-          Quantity: 4
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -601,7 +541,7 @@
         color: "#7e1a07"
 
 - type: entity
-  parent: FoodBurgerBase
+  parent: [SolutionNormal, FoodBurgerBase]
   id: FoodBurgerCrazy
   name: crazy hamburger # Burger for you euro-cucks
   description: This looks like the sort of food that a demented clown in a trenchcoat would make.
@@ -609,7 +549,7 @@
   - type: Item
     size: Normal
     shape:
-    - 0,0,1,1
+    - 0,0,1,2
     storedOffset: -2,0
     inhandVisuals:
       left:
@@ -624,23 +564,48 @@
       - flare
   - type: Sprite
     state: crazy
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 25
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 4
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: CapsaicinOil
-          Quantity: 3
-        - ReagentId: Vitamin
-          Quantity: 8
-        - ReagentId: Sulfur # What you get for eating something with a flare in it
-          Quantity: 5
+  - type: Solution
+    solution:
+      maxVol: 210 # GraveShift - fits Goob's amounts
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 100 # Adds up to 180, completely filled to the brim.
+      - ReagentId: Protein
+        Quantity: 20
+      - ReagentId: CapsaicinOil
+        Quantity: 10
+      - ReagentId: Vitamin
+        Quantity: 10
+      - ReagentId: MindbreakerToxin
+        Quantity: 10
+      - ReagentId: Iron
+        Quantity: 10
+      - ReagentId: Phosphorus
+        Quantity: 6
+      - ReagentId: Carbon
+        Quantity: 2
+      - ReagentId: Oxygen
+        Quantity: 4
+      - ReagentId: Charcoal
+        Quantity: 4
+      - ReagentId: Sulfur
+        Quantity: 4 # What you get for eating something with a flare in it
+      # Taken from flare entity :)
+      - ReagentId: Iron
+        Quantity: 10
+      - ReagentId: Phosphorus
+        Quantity: 6
+      - ReagentId: Carbon
+        Quantity: 2
+      - ReagentId: Oxygen
+        Quantity: 4
+      - ReagentId: Charcoal
+        Quantity: 4
+      - ReagentId: Sulfur
+        Quantity: 4
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 
 - type: entity
@@ -670,19 +635,19 @@
       - duck
   - type: Sprite
     state: chicken
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5 # Goobstation - cooked food more useful
-        - ReagentId: Protein
-          Quantity: 10 # Goobstation - cooked food more useful
-        - ReagentId: Vitamin
-          Quantity: 5 # Goobstation - cooked food more useful
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5 # Goobstation - cooked food more useful
+      - ReagentId: Protein
+        Quantity: 10 # Goobstation - cooked food more useful
+      - ReagentId: Vitamin
+        Quantity: 5 # Goobstation - cooked food more useful
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 # Tastes like bun, duck.
 
@@ -705,15 +670,15 @@
     flavors:
       - bun
       - shocking
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10 # Goobstation - cooked food more useful
-        - ReagentId: Licoxide
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 12 # Goobstation - cooked food more useful
+      - ReagentId: Plasma
+        Quantity: 20
+      - ReagentId: Licoxide
+        Quantity: 10
 # Tastes like bun, pure electricity.
 
 - type: entity
@@ -745,11 +710,12 @@
     state: fish
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 # Tastes like bun, fish.
 
 - type: entity
-  parent: FoodBurgerBase
+  parent: [SolutionNormal, FoodBurgerBase]
   id: FoodBurgerFive
   name: five alarm burger
   description: HOT! HOT! HOT!
@@ -757,7 +723,6 @@
   - type: Item
     size: Normal
     shape:
-    - 0,0,1,1
     storedOffset: 0,1
     inhandVisuals:
       left:
@@ -770,21 +735,22 @@
       - spicy
   - type: Sprite
     state: fivealarm
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: CapsaicinOil
-          Quantity: 5
-        - ReagentId: Blackpepper
-          Quantity: 5
-        - ReagentId: Vitamin
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 45
+      - ReagentId: Protein
+        Quantity: 10
+      - ReagentId: CapsaicinOil
+        Quantity: 30
+      - ReagentId: Blackpepper
+        Quantity: 3
+      - ReagentId: Vitamin
+        Quantity: 12
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 
 # Tastes like bun, HEAT.
@@ -796,9 +762,8 @@
   description: Too spooky!
   components:
   - type: Item
-    size: Normal
+    size: Normal # Just annoying to store not actually that big :)
     shape:
-    - 0,0,1,1
     storedOffset: 0,3
     inhandVisuals:
       left:
@@ -821,19 +786,20 @@
       - spooky
   - type: Sprite
     state: ghost
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 25
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 7
-        - ReagentId: Vitamin
-          Quantity: 12
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Vitamin
+        Quantity: 10
+      - ReagentId: Fresium
+        Quantity: 15
   - type: Tag
     tags:
-      - ClothMade
-      - Meat
+    - ClothMade
+    - FinishedMeal
+    - Meat
 # Tastes like bun, ectoplasm.
 
 - type: entity
@@ -848,19 +814,9 @@
       - people
   - type: Sprite
     state: human
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 2
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 5
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -896,23 +852,24 @@
       - egg
   - type: Sprite
     state: mcguffin
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 2
-        - ReagentId: Protein
-          Quantity: 7
-        - ReagentId: Vitamin
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 25
+      - ReagentId: EggCooked
+        Quantity: 6
+      - ReagentId: Protein
+        Quantity: 5
+      - ReagentId: Vitamin
+        Quantity: 5
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 
 - type: entity
-  parent: FoodBurgerBase
+  parent: [SolutionNormal, FoodBurgerBase]
   id: FoodBurgerMcrib
   name: BBQ Rib Sandwich
   description: An elusive rib shaped burger with limited availability across the galaxy. Not as good as you remember it.
@@ -926,23 +883,27 @@
       - bacon
   - type: Sprite
     state: mcrib
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 30
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10 # Goobstation - cooked food more useful
-        - ReagentId: Protein
-          Quantity: 10 # Goobstation - cooked food more useful
-        - ReagentId: Vitamin
-          Quantity: 10 # Goobstation - cooked food more useful
-        - ReagentId: BbqSauce
-          Quantity: 1
+  - type: Solution
+    solution:
+      maxVol: 121 # GraveShift - fits Goob's amounts
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 64 # Goobstation - cooked food more useful
+      - ReagentId: Protein
+        Quantity: 30 # Goobstation - cooked food more useful
+      - ReagentId: BbqSauce
+        Quantity: 10
+      - ReagentId: Allicin
+        Quantity: 5
+      - ReagentId: Vitamin
+        Quantity: 12 # Goobstation - cooked food more useful
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
+    size: Normal
+    shape:
     inhandVisuals:
       left:
       - state: bun-inhand-left
@@ -970,19 +931,15 @@
       - nothing
   - type: Sprite
     state: mime
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 25
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 6
-        - ReagentId: Protein
-          Quantity: 9
-        - ReagentId: Vitamin
-          Quantity: 4
-        - ReagentId: Nothing
-          Quantity: 1
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Vitamin
+        Quantity: 5
+      - ReagentId: Nothing
+        Quantity: 30
   - type: Item
     inhandVisuals:
       left:
@@ -1003,19 +960,19 @@
       - meaty
   - type: Sprite
     state: plain
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 25
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5 # Goobstation - cooked food more useful
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 3
+  - type: Solution
+    solution:
+      maxVol: 25
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5 # Goobstation - cooked food more useful
+      - ReagentId: Protein
+        Quantity: 6
+      - ReagentId: Vitamin
+        Quantity: 3
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -1036,19 +993,20 @@
       - meaty
   - type: Sprite
     state: rat
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 3
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 15
+      - ReagentId: Protein
+        Quantity: 5
+      - ReagentId: Vitamin
+        Quantity: 5
+      - ReagentId: Fat
+        Quantity: 1
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -1074,17 +1032,26 @@
       - metallic
   - type: Sprite
     state: ro
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5
-        - ReagentId: SulfuricAcid
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 15
+      - ReagentId: Vitamin
+        Quantity: 5
+      - ReagentId: SulfuricAcid
+        Quantity: 5
+      - ReagentId: Oil
+        Quantity: 5
+      - ReagentId: Phosphorus
+        Quantity: 5
+      - ReagentId: Iron
+        Quantity: 9
+      - ReagentId: Carbon
+        Quantity: 1
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -1131,17 +1098,15 @@
       - soy
   - type: Sprite
     state: soylent
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 4
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 5
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 37
+      - ReagentId: Protein
+        Quantity: 8
+      - ReagentId: Vitamin
+        Quantity: 5
 # Tastes like bun, redditors.
 
 - type: entity
@@ -1166,17 +1131,6 @@
       - magical
   - type: Sprite
     state: spell
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 4
-        - ReagentId: Protein
-          Quantity: 5
-        - ReagentId: Vitamin
-          Quantity: 10
 # Tastes like bun, silver.
 
 - type: entity
@@ -1188,7 +1142,6 @@
   - type: Item
     size: Normal
     shape:
-    - 0,0,1,1
     storedOffset: 0,4
     inhandVisuals:
       left:
@@ -1200,23 +1153,25 @@
       - meaty
       - oily
       - cheesy
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 90
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 44
-        - ReagentId: Vitamin
-          Quantity: 24
-        - ReagentId: TableSalt
-          Quantity: 5
-        - ReagentId: Blackpepper
-          Quantity: 5
+  - type: Solution
+    solution:
+      maxVol: 120 # GraveShift - fits Goob's amounts
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 79
+      - ReagentId: Protein
+        Quantity: 20
+      - ReagentId: Vitamin
+        Quantity: 11
+      - ReagentId: TableSalt
+        Quantity: 1
+      - ReagentId: Blackpepper
+        Quantity: 1
   - type: Sprite
     state: superbite
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
 # Tastes like bun, diabetes.
 
@@ -1232,17 +1187,15 @@
       - tofu
   - type: Sprite
     state: tofu
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 3
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 3
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 16
+      - ReagentId: Protein
+        Quantity: 9
+      - ReagentId: Vitamin
+        Quantity: 5
   - type: Item
     inhandVisuals:
       left:
@@ -1272,19 +1225,9 @@
       - acid
   - type: Sprite
     state: x
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 3
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 5
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat
   - type: Item
     inhandVisuals:
@@ -1326,17 +1269,17 @@
       - light
   - type: Sprite
     state: mothroach
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5 # Goobstation - cooked food more useful
-        - ReagentId: Protein
-          Quantity: 4
-        - ReagentId: Vitamin
-          Quantity: 7
+  - type: Solution
+    solution:
+      maxVol: 16 # GraveShift - fits Goob's amounts
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5 # Goobstation - cooked food more useful
+      - ReagentId: Protein
+        Quantity: 4
+      - ReagentId: Vitamin
+        Quantity: 7
   - type: Tag
     tags:
+    - FinishedMeal
     - Meat

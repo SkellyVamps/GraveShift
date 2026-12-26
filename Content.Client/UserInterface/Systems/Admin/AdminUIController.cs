@@ -25,16 +25,16 @@ using static Robust.Client.UserInterface.Controls.BaseButton;
 namespace Content.Client.UserInterface.Systems.Admin;
 
 [UsedImplicitly]
-public sealed class AdminUIController : UIController,
+public sealed partial class AdminUIController : UIController,
     IOnStateEntered<GameplayState>,
     IOnStateEntered<LobbyState>,
     IOnSystemChanged<AdminSystem>
 {
-    [Dependency] private readonly IClientAdminManager _admin = default!;
-    [Dependency] private readonly IClientConGroupController _conGroups = default!;
-    [Dependency] private readonly IClientConsoleHost _conHost = default!;
-    [Dependency] private readonly IInputManager _input = default!;
-    [Dependency] private readonly VerbMenuUIController _verb = default!;
+    [Dependency] private IClientAdminManager _admin = default!;
+    [Dependency] private IClientConGroupController _conGroups = default!;
+    [Dependency] private IClientConsoleHost _conHost = default!;
+    [Dependency] private IInputManager _input = default!;
+    [Dependency] private VerbMenuUIController _verb = default!;
 
     private AdminMenuWindow? _window;
     private MenuButton? AdminButton => UIManager.GetActiveUIWidgetOrNull<MenuBar.Widgets.GameTopMenuBar>()?.AdminButton;
@@ -82,7 +82,10 @@ public sealed class AdminUIController : UIController,
     public void OnSystemUnloaded(AdminSystem system)
     {
         if (_window != null)
-            _window.Dispose();
+        {
+            _window.Orphan();
+            OnWindowRemoved();
+        }
 
         _admin.AdminStatusUpdated -= AdminStatusUpdated;
 
@@ -91,11 +94,8 @@ public sealed class AdminUIController : UIController,
 
     private void EnsureWindow()
     {
-        if (_window is { Disposed: false })
+        if (_window != null)
             return;
-
-        if (_window?.Disposed ?? false)
-            OnWindowDisposed();
 
         _window = UIManager.CreateWindow<AdminMenuWindow>();
         LayoutContainer.SetAnchorPreset(_window, LayoutContainer.LayoutPreset.Center);
@@ -107,7 +107,6 @@ public sealed class AdminUIController : UIController,
         _window.ObjectsTabControl.OnEntryKeyBindDown += ObjectsTabEntryKeyBindDown;
         _window.OnOpen += OnWindowOpen;
         _window.OnClose += OnWindowClosed;
-        _window.OnDisposed += OnWindowDisposed;
     }
 
     public void UnloadButton()
@@ -140,7 +139,7 @@ public sealed class AdminUIController : UIController,
         AdminButton?.SetClickPressed(false);
     }
 
-    private void OnWindowDisposed()
+    private void OnWindowRemoved()
     {
         if (AdminButton != null)
             AdminButton.Pressed = false;
@@ -152,7 +151,6 @@ public sealed class AdminUIController : UIController,
         _window.ObjectsTabControl.OnEntryKeyBindDown -= ObjectsTabEntryKeyBindDown;
         _window.OnOpen -= OnWindowOpen;
         _window.OnClose -= OnWindowClosed;
-        _window.OnDisposed -= OnWindowDisposed;
         _window = null;
     }
 

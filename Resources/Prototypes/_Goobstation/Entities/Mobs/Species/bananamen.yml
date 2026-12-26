@@ -6,14 +6,25 @@
   name: Urist McPotassium
   abstract: true
   components:
-  - type: Hunger
+  - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+    satiations:
+      Hunger:
+        prototype: NormalSatiationHunger
+      Thirst:
+        prototype: NormalSatiationThirst
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Starving: 0.75
+      Thirst:
+        thresholds:
+          Parched: 0.75
   - type: Icon
     sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
     state: full
-  - type: Thirst
   - type: SlipperyOnLayingDown
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodBanana
       amount: 5

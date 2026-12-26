@@ -515,7 +515,7 @@ namespace Content.Client.HealthAnalyzer.UI
             {
                 var groupTitleText = $"{Loc.GetString(
                     "group-solution-name",
-                    ("solution", data.Name ?? Loc.GetString("group-solution-unknown"))
+                    ("solution", (_entityManager.TryGetEntity(ent, out var solEnt) && _entityManager.TryGetComponent<SolutionComponent>(solEnt, out var solComp) ? solComp.Id : null) ?? Loc.GetString("group-solution-unknown"))
                 )}";
 
                 var groupContainer = new BoxContainer
@@ -695,27 +695,27 @@ namespace Content.Client.HealthAnalyzer.UI
                 var baseRsiPath = new ResPath($"/Textures/_Shitmed/Interface/Targeting/Status/{enumName.ToLowerInvariant()}.rsi");
                 var rsi = new SpriteSpecifier.Rsi(baseRsiPath, $"{enumName.ToLowerInvariant()}_{enumValue}");
                 // Shitcode with love from Russia :)
-                CreateOrAddToLayer(sprite, rsi, layer);
+                CreateOrAddToLayer((_spriteViewEntity, sprite), rsi, layer);
                 layer++;
 
                 if (bleeding.TryGetValue(bodyPart, out var isBleeding) && isBleeding)
                 {
                     var bleedRsi = new SpriteSpecifier.Rsi(baseRsiPath, $"{enumName.ToLowerInvariant()}_bleed");
-                    CreateOrAddToLayer(sprite, bleedRsi, layer);
+                    CreateOrAddToLayer((_spriteViewEntity, sprite), bleedRsi, layer);
                     layer++;
                 }
             }
             return _spriteViewEntity;
         }
 
-        private void CreateOrAddToLayer(SpriteComponent sprite, SpriteSpecifier rsi, int layer)
+        private void CreateOrAddToLayer(Entity<SpriteComponent?> sprite, SpriteSpecifier rsi, int layer)
         {
-            if (!sprite.TryGetLayer(layer, out _))
-                sprite.AddLayer(_spriteSystem.Frame0(rsi));
+            if (!_spriteSystem.TryGetLayer(sprite, layer, out _, false))
+                _spriteSystem.AddTextureLayer(sprite, _spriteSystem.Frame0(rsi));
             else
-                sprite.LayerSetTexture(layer, _spriteSystem.Frame0(rsi));
+                _spriteSystem.LayerSetTexture(sprite, layer, _spriteSystem.Frame0(rsi));
 
-            sprite.LayerSetScale(layer, new Vector2(3f, 3f));
+            _spriteSystem.LayerSetScale(sprite, layer, new Vector2(3f, 3f));
         }
         // Shitmed Change End
     }

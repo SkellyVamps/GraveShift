@@ -196,12 +196,9 @@
       25: Dead
   #- type: Flash # Goobstation - Remove drone flashing.
   - type: NoSlip
-  - type: StatusEffects
+  - type: StatusEffectReceiver
     allowed:
-    - Stun
-    - KnockedDown
-    - SlowedDown
-    - Flashed # Goobstation - counter to shitter drones
+    - StatusEffectKnockdown
   - type: SlowOnDamage
     speedModifierThresholds:
       30: 0.7

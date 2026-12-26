@@ -1,9 +1,11 @@
+using Content.Shared.Ghost.Components;
 using Content.Goobstation.Server.Devil.Contract;
 using Content.Goobstation.Shared.Slasher.Components;
 using Content.Goobstation.Shared.Slasher;
 using Content.Goobstation.Shared.Slasher.Objectives;
 using Content.Goobstation.Shared.Slasher.Systems;
 using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Audio;
 using Content.Server.Chat.Systems;
@@ -38,6 +40,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Roles;
 using Content.Shared.Station;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.Slasher.Systems;
 
@@ -70,8 +73,10 @@ public sealed partial class SlasherSoulStealSystem : EntitySystem
     [Dependency] private PoweredLightSystem _light = default!;
     [Dependency] private SlasherRegenerateSystem _regenerate = default!;
     [Dependency] private InventorySystem _inventory = default!;
-    [Dependency] private SharedStationSpawningSystem _spawning = default!;
+    [Dependency] private StationSpawningSystem _spawning = default!;
     [Dependency] private AlertsSystem _alerts = default!;
+
+    private static readonly EntProtoId<WeatherStatusEffectComponent> StormWeather = "WeatherStorm";
 
     [SubscribeLocalEvent]
     private void OnMapInit(Entity<SlasherSoulStealComponent> ent, ref MapInitEvent args)
@@ -243,11 +248,11 @@ public sealed partial class SlasherSoulStealSystem : EntitySystem
             if (station != null)
             {
                 // Set station to red alert
-                _alertLevel.SetLevel(station.Value, "red", true, true, true, false);
+                _alertLevel.SetLevel(station.Value, "Red", true, true, true, false);
 
                 // Make it rain in space
                 var xform = Transform(user);
-                _weather.SetWeather(xform.MapID, _protoMan.Index<WeatherPrototype>("Storm"), null);
+                _weather.TrySetWeather(xform.MapID, StormWeather, out _);
 
                 // Swap clothing if the kit defines ascension gear
                 if (comp.AscensionGear != null)
@@ -442,8 +447,8 @@ public sealed partial class SlasherSoulStealSystem : EntitySystem
                     handled = true;
                 else
                 {
-                    var ev = new GhostBooEvent();
-                    RaiseLocalEvent(entity, ev);
+                    var ev = new GhostBooEvent(GhostBooIntensity.Normal);
+                    RaiseLocalEvent(entity, ref ev);
                     handled = ev.Handled;
                 }
             }

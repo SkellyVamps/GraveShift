@@ -1,5 +1,5 @@
 using Content.Goobstation.Common.Kitchen;
-using Content.Goobstation.Shared.Bible;
+using Content.Goobstation.Common.Religion;
 using Content.Server.Access.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Holiday.Christmas;
@@ -170,7 +170,7 @@ public sealed partial class MicrowaveIdConditionSystem : AchievementConditionSys
 
 public sealed partial class ArtifactExplosionConditionSystem : AchievementConditionSystem<ArtifactExplosionCondition>
 {
-    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
 
     public override void Initialize()
     {

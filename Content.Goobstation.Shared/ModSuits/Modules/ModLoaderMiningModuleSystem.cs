@@ -44,7 +44,6 @@ public sealed partial class ModLoaderMiningModuleSystem : EntitySystem
     [Dependency] private SharedWeatherSystem _weather = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
-    [Dependency] private EntityQuery<WeatherComponent> _weatherQuery = default!;
 
     private const float MagnetDropOffset = 1f;
     private const float MagnetPullRange = 1.5f;
@@ -83,7 +82,7 @@ public sealed partial class ModLoaderMiningModuleSystem : EntitySystem
     private void OnAshShutdown(Entity<ModAshCoatComponent> ent, ref ComponentShutdown args)
     {
         if (!TerminatingOrDeleted(ent) && ent.Comp.Layers >= ent.Comp.MaxLayers)
-            _movementSpeed.RefreshMovementSpeedModifiers(ent);
+            _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
     }
 
     private void UpdateAsh(float frameTime)
@@ -139,20 +138,20 @@ public sealed partial class ModLoaderMiningModuleSystem : EntitySystem
 
     private bool InAccretionWeather(ModAshCoatComponent coat, TransformComponent xform, Entity<MapGridComponent> grid, TileRef tile)
     {
-        if (coat.AccretionWeather.Count == 0 || !_weatherQuery.TryComp(xform.MapUid, out var weather))
+        if (xform.MapUid is not { } map)
             return false;
 
         var raging = false;
         foreach (var id in coat.AccretionWeather)
         {
-            if (weather.Weather.TryGetValue(id, out var data) && data.State == WeatherState.Running)
+            if (_weather.IsFullStrength(map, id))
             {
                 raging = true;
                 break;
             }
         }
 
-        return raging && _weather.CanWeatherAffect(grid, grid.Comp, tile);
+        return raging && _weather.CanWeatherAffect((grid.Owner, grid.Comp, null), tile);
     }
 
     private void SetLayers(Entity<ModAshCoatComponent> ent, int layers)
@@ -167,7 +166,7 @@ public sealed partial class ModLoaderMiningModuleSystem : EntitySystem
 
         var max = ent.Comp.MaxLayers;
         if (layers == max || old == max)
-            _movementSpeed.RefreshMovementSpeedModifiers(ent);
+            _movementSpeed.RefreshMovementSpeedModifiers(ent.Owner);
 
         if (layers == max)
         {
@@ -212,7 +211,7 @@ public sealed partial class ModLoaderMiningModuleSystem : EntitySystem
 
         if (FindMagnetTarget(ent, user, target) is not { } locker)
         {
-            _popup.PopupClient(Loc.GetString("modsuit-magnet-invalid"), user, user);
+            _popup.PopupEntity(Loc.GetString("modsuit-magnet-invalid"), user, user);
             return;
         }
 

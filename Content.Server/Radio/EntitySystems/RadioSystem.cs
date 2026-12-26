@@ -4,6 +4,8 @@ using System.Linq;  // goob - intermap transmitters
 using Content.Goobstation.Shared.Communications; // goob - intermap transmitters
 using Content.Goobstation.Shared.Loudspeaker.Events; // goob - loudspeakers
 using Content.Server.Administration.Logs;
+using Content.Server.Administration.Managers; // GraveShift
+using Content.Server.Chat.Managers; // GraveShift
 using Content.Server.Chat.Systems;
 using Content.Server._EinsteinEngines.Language;
 using Content.Server.Power.Components;
@@ -12,6 +14,7 @@ using Content.Shared.Database;
 using Content.Shared._EinsteinEngines.Language;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
+using Content.Shared.Radio.EntitySystems;
 using Content.Shared.Speech;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
@@ -25,29 +28,27 @@ using Content.Shared.Chat.RadioIconsEvents; // Goobstation
 using Content.Shared.Whitelist; // Goobstation
 using Content.Shared.StatusIcon; // Goobstation
 using Content.Goobstation.Shared.Radio; // Goobstation
-using Content.Shared.Ghost; // Nuclear-14
+using Content.Shared.Ghost.Components; // Nuclear-14
 
 namespace Content.Server.Radio.EntitySystems;
 
-/// <summary>
-///     This system handles intrinsic radios and the general process of converting radio messages into chat messages.
-/// </summary>
-public sealed partial class RadioSystem : EntitySystem
+/// <inheritdoc/>
+public sealed partial class RadioSystem : SharedRadioSystem
 {
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly IReplayRecordingManager _replay = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly RadioJobIconSystem _radioIconSystem = default!; // Goobstation - radio icons
-    [Dependency] private readonly LanguageSystem _language = default!; // Einstein Engines - Language
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!; // Goobstation - Whitelisted radio channels
+    [Dependency] private INetManager _netMan = default!;
+    [Dependency] private IReplayRecordingManager _replay = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private EntityQuery<TelecomExemptComponent> _exemptQuery = default!;
+    [Dependency] private RadioJobIconSystem _radioIconSystem = default!; // Goobstation - radio icons
+    [Dependency] private LanguageSystem _language = default!; // Einstein Engines - Language
+    [Dependency] private EntityWhitelistSystem _whitelist = default!; // Goobstation - Whitelisted radio channels
+    [Dependency] private IAdminManager _admin = default!; // GraveShift
+    [Dependency] private IChatManager _chatManager = default!; // GraveShift
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
-
-    private EntityQuery<TelecomExemptComponent> _exemptQuery;
 
     public override void Initialize()
     {
@@ -55,8 +56,6 @@ public sealed partial class RadioSystem : EntitySystem
         SubscribeLocalEvent<IntrinsicRadioReceiverComponent, RadioReceiveEvent>(OnIntrinsicReceive);
         SubscribeLocalEvent<IntrinsicRadioTransmitterComponent, EntitySpokeEvent>(OnIntrinsicSpeak);
         SubscribeLocalEvent<IntrinsicRadioReceiverComponent, RadioReceiveAttemptEvent>(OnIntrinsicReceiveAttempt); // Goobstation
-
-        _exemptQuery = GetEntityQuery<TelecomExemptComponent>();
     }
 
     private void OnIntrinsicSpeak(EntityUid uid, IntrinsicRadioTransmitterComponent component, EntitySpokeEvent args)
@@ -76,10 +75,21 @@ public sealed partial class RadioSystem : EntitySystem
     /// </summary>
     public int GetFrequency(EntityUid source, RadioChannelPrototype channel)
     {
-        if (TryComp<RadioMicrophoneComponent>(source, out var radioMicrophone))
+        // GraveShift - an intercom on several channels uses the frequency of each
+        if (TryComp<RadioMicrophoneComponent>(source, out var radioMicrophone) &&
+            !(TryComp<IntercomComponent>(source, out var intercom) && intercom.AllChannels))
             return radioMicrophone.Frequency;
 
-        return channel.Frequency;
+        return GetChannelFrequency(channel);
+    }
+
+    /// <summary>
+    /// Official now stores channel frequencies as a DeviceFrequency, whose id is already in tenths (145.9 -> 1459),
+    /// which is what Nuclear-14's tunable radios use.
+    /// </summary>
+    public static int GetChannelFrequency(RadioChannelPrototype channel)
+    {
+        return channel.Frequency.FrequencyId;
     }
 
     private void OnIntrinsicReceive(EntityUid uid, IntrinsicRadioReceiverComponent component, ref RadioReceiveEvent args)
@@ -87,15 +97,52 @@ public sealed partial class RadioSystem : EntitySystem
         if (TryComp(uid, out ActorComponent? actor))
         {
             // Einstein Engines - Languages begin
-            var listener = component.Owner;
             var msg = args.OriginalChatMsg;
 
-            if (listener != null && !_language.CanUnderstand(listener, args.Language.ID))
+            if (!_language.CanUnderstand(uid, args.Language.ID))
                 msg = args.LanguageObfuscatedChatMsg;
 
+            msg = ForListener(msg, uid, actor.PlayerSession, args.MessageSource); // GraveShift
             _netMan.ServerSendMessage(new MsgChatMessage { Message = msg }, actor.PlayerSession.Channel);
             // Einstein Engines - Languages end
         }
+    }
+
+    /// <summary>
+    /// GraveShift - what one listener is sent. No radio message tells players which entity spoke: leaving it out for
+    /// disguised speakers alone would mark them. Speakers still get their own, so that their chat knows the message as
+    /// theirs, and active admins get everyone's, with a name that leads to the speaker.
+    /// </summary>
+    public ChatMessage ForListener(ChatMessage message, EntityUid receiver, ICommonSession listener, EntityUid messageSource)
+    {
+        if (_admin.IsAdmin(listener))
+            return WithSender(message, messageSource, true);
+
+        return receiver == messageSource ? WithSender(message, messageSource, false) : message;
+    }
+
+    /// <summary>
+    /// GraveShift - a copy that names the entity of the speaker, and optionally links the name to it.
+    /// </summary>
+    private ChatMessage WithSender(ChatMessage message, EntityUid messageSource, bool link)
+    {
+        var sender = GetNetEntity(messageSource);
+        var wrapped = message.WrappedMessage;
+        if (link)
+        {
+            // The name comes before anything the speaker has typed, so the first one is the link.
+            var nobody = NameLinkTarget(NetEntity.Invalid);
+            var start = wrapped.IndexOf(nobody, StringComparison.Ordinal);
+            if (start >= 0)
+                wrapped = wrapped.Remove(start, nobody.Length).Insert(start, NameLinkTarget(sender));
+        }
+
+        return new ChatMessage(message.Channel, message.Message, wrapped, sender, message.SenderKey);
+    }
+
+    private static string NameLinkTarget(NetEntity entity)
+    {
+        return $"entity=\"{entity}\" color=";
     }
 
     // Goobstation - Whitelisted radio channels
@@ -116,7 +163,17 @@ public sealed partial class RadioSystem : EntitySystem
         LanguagePrototype? language = null,
         bool escapeMarkup = true)
     {
-        SendRadioMessage(messageSource, message, _prototype.Index(channel), radioSource, escapeMarkup: escapeMarkup, frequency: frequency, language: language); // Einstein Engines - Language | Nuclear-14 - Frequency
+        SendRadioMessage(messageSource, message, ProtoMan.Index(channel), radioSource, escapeMarkup: escapeMarkup, frequency: frequency, language: language); // Einstein Engines - Language | Nuclear-14 - Frequency
+    }
+
+    /// <inheritdoc/>
+    public override void SendRadioMessage(EntityUid messageSource, string message, RadioChannelPrototype channel, EntityUid radioSource, bool escapeMarkup = true)
+    {
+        // Goob - official's shared radio code (e.g. SharedRadioDeviceSystem.OnListen) calls this overload.
+        // Route it to the language/frequency aware one below.
+        // Nuclear-14: a radio microphone (handheld radio, intercom) transmits on its own frequency.
+        int? frequency = HasComp<RadioMicrophoneComponent>(radioSource) ? GetFrequency(radioSource, channel) : null; // GraveShift
+        SendRadioMessage(messageSource, message, channel, radioSource, language: null, frequency: frequency, escapeMarkup: escapeMarkup);
     }
 
     /// <summary>
@@ -149,8 +206,10 @@ public sealed partial class RadioSystem : EntitySystem
         RaiseLocalEvent(messageSource, evt);
 
         // Goob - Job icons
-        if (_radioIconSystem.TryGetJobIcon(messageSource, out var jobIcon, out var jobName))
+        // GraveShift - without an ID card a disguised speaker would have no icon at all, which gives them away
+        if (_radioIconSystem.TryGetJobIcon(messageSource, out var jobIcon, out var jobName) || evt.Disguised)
         {
+            jobIcon ??= "JobIconNoId"; // GraveShift
             var iconEvent = new TransformSpeakerJobIconEvent(messageSource, jobIcon.Value, jobName);
             RaiseLocalEvent(messageSource, iconEvent);
 
@@ -158,14 +217,12 @@ public sealed partial class RadioSystem : EntitySystem
             jobName = iconEvent.JobName;
         }
 
+        var key = _chatManager.CreateMessageKey(messageSource); // GraveShift - in place of the entity, see ForListener
         var name = evt.VoiceName;
-        name = FormattedMessage.EscapeText(name);
+        name = _chat.ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(name)}\" {NameLinkTarget(NetEntity.Invalid)}\"{channel.Color.ToHex()}\"]" : FormattedMessage.EscapeText(name); // GraveShift - no entity
 
-        SpeechVerbPrototype speech;
-        if (evt.SpeechVerb != null && _prototype.Resolve(evt.SpeechVerb, out var evntProto))
-            speech = evntProto;
-        else
-            speech = _chat.GetSpeechVerb(messageSource, message);
+        // GraveShift - only a disguised voice brings its own verb. Otherwise WrapRadioMessage uses the speaker's, as before.
+        var speech = evt.Disguised ? _chat.GetSpeechVerb(messageSource, message, evt) : null;
 
         var content = escapeMarkup
             ? FormattedMessage.EscapeText(message)
@@ -179,7 +236,7 @@ public sealed partial class RadioSystem : EntitySystem
         //     ("channel", $"\\[{channel.LocalizedName}\\]"),
         //     ("name", name),
         //     ("message", content));
-        var wrappedMessage = WrapRadioMessage(messageSource, channel, name, content, language, jobIcon, jobName, frequency); // Einstein Engines - Language | Nuclear-14 - Frequency
+        var wrappedMessage = WrapRadioMessage(messageSource, channel, name, content, language, jobIcon, jobName, frequency, speech); // Einstein Engines - Language | Nuclear-14 - Frequency | GraveShift - speech
 
         // most radios are relayed to chat, so lets parse the chat message beforehand
         // var chat = new ChatMessage(
@@ -192,14 +249,14 @@ public sealed partial class RadioSystem : EntitySystem
         // var ev = new RadioReceiveEvent(message, messageSource, channel, radioSource, chatMsg);
         // Goobstation - Chat Pings
         // Added GetNetEntity(messageSource), to source
-        var msg = new ChatMessage(ChatChannel.Radio, content, wrappedMessage, GetNetEntity(messageSource), null);
+        var msg = new ChatMessage(ChatChannel.Radio, content, wrappedMessage, NetEntity.Invalid, key); // GraveShift - no entity
 
         // Einstein Engines - Language begin
         var obfuscated = _language.ObfuscateSpeech(content, language);
         // Goobstation - Chat Pings
         // Added GetNetEntity(messageSource), to source
-        var obfuscatedWrapped = WrapRadioMessage(messageSource, channel, name, obfuscated, language, jobIcon, jobName, frequency); // Nuclear-14 - Frequency
-        var notUdsMsg = new ChatMessage(ChatChannel.Radio, obfuscated, obfuscatedWrapped, GetNetEntity(messageSource), null);
+        var obfuscatedWrapped = WrapRadioMessage(messageSource, channel, name, obfuscated, language, jobIcon, jobName, frequency, speech); // Nuclear-14 - Frequency | GraveShift - speech
+        var notUdsMsg = new ChatMessage(ChatChannel.Radio, obfuscated, obfuscatedWrapped, NetEntity.Invalid, key); // GraveShift - no entity
         var ev = new RadioReceiveEvent(messageSource, channel, msg, notUdsMsg, language, radioSource);
         // Einstein Engines - Language end
 
@@ -253,7 +310,7 @@ public sealed partial class RadioSystem : EntitySystem
         else
             _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Radio message from {ToPrettyString(messageSource):user} on {channel.LocalizedName}: {message}");
 
-        _replay.RecordServerMessage(msg); // Einstein Engines - Language
+        _replay.RecordServerMessage(WithSender(msg, messageSource, true)); // Einstein Engines - Language | GraveShift - replays name the speaker
         _messages.Remove(message);
     }
 
@@ -266,10 +323,11 @@ public sealed partial class RadioSystem : EntitySystem
         LanguagePrototype language,
         ProtoId<JobIconPrototype>? jobIcon, // Goob edit
         string? jobName = null, // Gaby Radio icons
-        int? frequency = null) // Nuclear-14
+        int? frequency = null, // Nuclear-14
+        SpeechVerbPrototype? speech = null) // GraveShift
     {
         // TODO: code duplication with ChatSystem.WrapMessage
-        var speech = _chat.GetSpeechVerb(source, message);
+        speech ??= _chat.GetSpeechVerb(source, message); // GraveShift
         var languageColor = channel.Color;
 
         // Goobstation - Bolded Language Overrides begin
@@ -335,17 +393,19 @@ public sealed partial class RadioSystem : EntitySystem
     // Einstein Engines - Language end
 
     // Goobstation - Voice chat
-    public void GetVoiceReceivers(EntityUid radioSource, RadioChannelPrototype channel, List<EntityUid> receivers)
+    // GraveShift - returns false if this radio cannot send at all, such as near a jammer
+    public bool GetVoiceReceivers(EntityUid radioSource, RadioChannelPrototype channel, List<EntityUid> receivers)
     {
         var sendAttemptEv = new RadioSendAttemptEvent(channel, radioSource);
         RaiseLocalEvent(ref sendAttemptEv);
         RaiseLocalEvent(radioSource, ref sendAttemptEv);
         if (sendAttemptEv.Cancelled)
-            return;
+            return false; // GraveShift
 
         var sourceMapId = Transform(radioSource).MapID;
         var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
         var sourceServerExempt = _exemptQuery.HasComp(radioSource);
+        var frequency = GetFrequency(radioSource, channel); // GraveShift
 
         var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
         while (radioQuery.MoveNext(out var receiver, out var radio, out var transform))
@@ -356,6 +416,10 @@ public sealed partial class RadioSystem : EntitySystem
                                                              !intercom.SupportedChannels.Contains(channel.ID)))
                     continue;
             }
+
+            // GraveShift - voice goes by the frequency, as typed messages do
+            if (!HasComp<GhostComponent>(receiver) && GetFrequency(receiver, channel) != frequency)
+                continue;
 
             if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive
                 && !(HasActiveTransmitter(transform.MapID) && HasActiveTransmitter(sourceMapId)))
@@ -372,6 +436,19 @@ public sealed partial class RadioSystem : EntitySystem
 
             receivers.Add(receiver);
         }
+
+        return true; // GraveShift
+    }
+
+    /// <summary>
+    /// GraveShift - whether voice from this radio gets anywhere on the channel: it needs a working telecommunications
+    /// server on its map, unless the channel or the radio does without one.
+    /// </summary>
+    public bool HasVoiceServer(EntityUid radioSource, RadioChannelPrototype channel)
+    {
+        return channel.LongRange ||
+               _exemptQuery.HasComp(radioSource) ||
+               HasActiveServer(Transform(radioSource).MapID, channel.ID);
     }
 
     /// <inheritdoc cref="TelecomServerComponent"/>
