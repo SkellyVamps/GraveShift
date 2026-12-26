@@ -141,3 +141,9 @@ Entries:
     message: "The clown car takes up one hand instead of two."
   id: 13
   time: '2026-12-26T15:37:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The station AI can read who last used a door or console that checks IDs. Right-click it and choose Read access log. It doesn't work without power or with the AI wire cut."
+  id: 14
+  time: '2026-12-26T17:30:00.0000000+00:00'

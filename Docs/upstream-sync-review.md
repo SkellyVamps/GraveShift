@@ -2618,3 +2618,12 @@ Owner's answers:
 - No change in play: the softer acceleration and friction that official writes on the box and the base vehicle have no effect, because the movement system overwrites those fields when the entity is made. The lines are kept to match official.
 - For the second half (mechs): delete `PacifistMechAttackSystem`, which guards mechs with a pilot until they are vehicles themselves. Decide whether somebody in handcuffs may drive a mech, since the handcuff rule only looks at `VehicleExtras`.
 - Seen in a running game: all vehicles draw, and the janicart was driven with its key (one hand taken, drawn right from all sides). Sounds and the clown car's driver were not checked.
+
+### Access logs for the station AI, 2026-12-26
+
+- Owner's request: the station AI can find out who last used a door, console and so on.
+- Owner's decisions: one device at a time, by right-clicking it, with no list for the whole station. Devices without power or with the AI wire cut can't be read. Public doors stay anonymous.
+- Found while building: doors without an ID check do keep a log, which the log probe can read. The question to the owner said they don't. The AI doesn't get the option on them, which matches the answer. The log probe is unchanged.
+- It covers devices the AI can control that check IDs. Lockers are not among them, because the AI has no link to them.
+- As before, a device keeps its last 20 uses, a cut log wire stops new entries, and the name comes from the ID that was used.
+- Owner's decision for the mechs (follow-up 12, second half): somebody in handcuffs can't drive one.
