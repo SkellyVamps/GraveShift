@@ -2541,9 +2541,9 @@ The owner tested the server and reported that an intercom's window opened for th
 
 ## Bigger official features (started 2026-12-26)
 
-Order: small ones and battery repairs, weather, vehicles, mechs, antagonist selection, guardians, Vulpkanin, body system
-last. The predicted batteries of follow-up 3 turned out to be in already, since official's own battery code came with the
-final merge. Only repairs to Goob's battery features remain.
+Order: small ones and battery repairs, weather, vehicles, mechs, antagonist selection, guardians, body system,
+Vulpkanin last (owner, 2026-12-26). The predicted batteries of follow-up 3 turned out to be in already, since official's
+own battery code came with the final merge. Only repairs to Goob's battery features remain.
 
 Owner's answers:
 
@@ -2561,6 +2561,17 @@ Owner's answers:
 | Mech speed, health, punches and damage to the pilot | Goob's numbers for all mechs |
 | Mech walking | Uses battery power at half of official's rate, so 1 per second. The lamp stays free, as today |
 | Mech battery and equipment | Can be changed while someone is inside, as today |
+| Guardian at the end of its leash | Dragged along with its host, as today |
+| Releasing a guardian | Makes official's sound |
+| Wizard's spellbook | Sells both the magical lamp and official's tarot deck, 2 points each |
+| When Vulpkanin move to official's species | After the body system |
+| Vulpkanin look | Official's body and markings, every Goob-only marking kept. The owner sees pictures of popular markings first |
+| Vulpkanin colours | Any colour, as today |
+| Vulpkanin leap | Yes, with official's numbers |
+| Vulpkanin spilling drinks | Yes, as official |
+| Vulpkanin in hot and cold air | Official's rules, and 15% less cold damage |
+| Vulpkanin claws | Goob's 2 blunt and 3 slash |
+| Vulpkanin blood | Official's sulfur blood, if transfusions, blood packs and blood-based antagonists still work. Otherwise ask again |
 
 ### Voice picker (follow-up 13), 2026-12-26
 
