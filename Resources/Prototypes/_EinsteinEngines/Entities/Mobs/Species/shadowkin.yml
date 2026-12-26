@@ -118,8 +118,7 @@
       - ReagentId: BlackBlood
         Quantity: 200
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 46
+    specificHeat: 3286 # GraveShift - was 46 on the old scale (42 = a human, now 3000)
   - type: TemperatureDamage
     heatDamageThreshold: 330
     coldDamageThreshold: 195

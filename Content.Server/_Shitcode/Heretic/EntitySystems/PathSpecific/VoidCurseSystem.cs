@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Shared._GraveShift.Temperature; // GraveShift
 using Content.Server.Temperature.Components;
 using Content.Server.Temperature.Systems;
 using Content.Shared._Goobstation.Heretic.Components;
@@ -15,6 +16,7 @@ public sealed class VoidCurseSystem : SharedVoidCurseSystem
 {
     [Dependency] private readonly TemperatureSystem _temp = default!;
     [Dependency] private readonly StatusEffectsSystem _statusEffect = default!;
+    [Dependency] private readonly BodyRewarmingSystem _rewarming = default!; // GraveShift
 
     public override void Update(float frameTime)
     {
@@ -51,6 +53,8 @@ public sealed class VoidCurseSystem : SharedVoidCurseSystem
     {
         if (TryComp<TemperatureComponent>(ent, out var temp))
         {
+            _rewarming.StartRewarming(ent.Owner); // GraveShift - bodies are too heavy now to recover from this on their own
+
             // temperaturesystem is not idiotproof :(
             var t = temp.Temperature - 3f * ent.Comp.Stacks;
             _temp.ForceChangeTemperature(ent, Math.Clamp(t, Atmospherics.TCMB, Atmospherics.Tmax), temp);

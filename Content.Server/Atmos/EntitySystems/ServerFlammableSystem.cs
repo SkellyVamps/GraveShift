@@ -415,7 +415,7 @@ public sealed partial class ServerFlammableSystem : FlammableSystem // Goob - Go
                 var source = EnsureComp<IgnitionSourceComponent>(uid);
                 IgnitionSourceSystem.SetIgnited((uid, source));
 
-                _temperatureSystem.ChangeHeat(uid, _addHeatFirestack * flammable.FireStacks, false); // Goob - 12500 -> 1500 cvar
+                _temperatureSystem.ChangeHeat(uid, _addHeatFirestack * flammable.FireStacks, false); // Goob - cvar. GraveShift - official's 37500 again
 
                 var ev = new GetFireProtectionEvent(uid); // Goob - fire prot needs target bruh
                 // let the thing on fire handle it

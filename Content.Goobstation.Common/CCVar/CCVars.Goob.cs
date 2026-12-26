@@ -701,10 +701,11 @@ public sealed partial class GoobCVars
         CVarDef.Create("misc.detailed_examine", true, CVar.CLIENT | CVar.ARCHIVE | CVar.REPLICATED);
 
     /// <summary>
-    /// Fire damage
+    /// Body heat in joules that each fire stack adds per second.
+    /// GraveShift: 1500 -> official's 37500, because bodies now have official's heat capacity.
     /// </summary>
     public static readonly CVarDef<int> FireStackHeat =
-        CVarDef.Create("misc.fire_stack_heat", 1500, CVar.SERVER);
+        CVarDef.Create("misc.fire_stack_heat", 37500, CVar.SERVER);
 
     /// <summary>
     /// Set to true to enable the dynamic hostname system.

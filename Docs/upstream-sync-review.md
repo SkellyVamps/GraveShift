@@ -488,7 +488,7 @@ You asked for a review of all earlier merge work. Two checks were run across eve
 - Two more Goob maps place "do not map" items (Serpentcrest and the nukie planet, a weh auto-injector) and were added to the map-test whitelist with the others you chose to keep. Official's Sushi map places a removed Goob plushie, which now maps to nothing.
 - When a Goob temporary mind is deleted, bodies that still remember it as their last mind forget it (it crashed the server otherwise).
 - The station-records search no longer builds strings in a way the client sandbox forbids.
-- Official now sets an entity's heat capacity from its mass when it spawns. Spider webs and Lavaland's pale moss got that value written into their prototypes, and four Goob blob tiles were marked as not map-saveable (like the blob core), so the map-save test passes.
+- Official now sets an entity's heat capacity from its mass when it spawns. Spider webs and Lavaland's pale moss got that value written into their prototypes, and four Goob blob tiles were marked as not map-saveable (like the blob core), so the map-save test passes. Correction, 2026-12-26: official had also moved the bodies' own numbers to a new, 71 times larger scale, and the merge kept the old ones on our species. See "Body temperature, 2026-12-26".
 - The admin satchel got official's Colossal item size, to match the larger items it can now hold.
 - **Tests adapted to Goob:** the stun baton test now checks Goob's baton (stamina per hit times its light-attack multiplier, two charges per hit, delayed knockdown) and gives the test grid gravity, because official now refuses knockdowns while weightless. Official's rigged-baton test deleted the baton before injecting it and passed only because the plasma poisoned the bystander. It now injects the baton.
 
@@ -2729,3 +2729,56 @@ Decided by the owner: Hike keeps its few jobs and stays in the rotation; the lob
 Chosen while building it: the note is orange, under the job in the character editor. While no map is chosen it names the
 maps that can come next and lack the job (more than three are counted instead). Jobs can still be picked, since the
 choice is kept for later rounds.
+
+### Body temperature, 2026-12-26
+
+Official moved bodies to real heat capacities (#42785). The merge took the code but kept the old numbers of our species, so
+people froze and overheated 71 times faster than official meant, while clothing, animals and official's medicines were
+already on the new scale.
+
+Decided by the owner:
+
+| Question | Answer |
+|---|---|
+| Speed at which bodies cool and warm | Official's: 3000 J per kg and kelvin for every body |
+| Fire | `misc.fire_stack_heat` goes from 1500 to official's 37500. Goob's lower direct burn damage stays |
+| Cold and heat weapons of the old scale | About 10 times today's number. The freezing arrow has less for now, see below; the owner has not confirmed that |
+| Magical lamp in the wizard's spellbook | One purchase, like the tarot deck. Its refund rule is unchanged |
+
+Not changed: when and how much heat and cold hurt (Goob's), all clothing, the watts of diseases and of the body's own
+regulation, and the small differences between fork species (shadowkin, plasmaman and chitinid 3286, resomi 3571, synth 2143).
+
+Measured in the game's tests, on naked humans in still air:
+
+| Situation | Result |
+|---|---|
+| Space | Slowed by a fifth after 77 seconds, cold damage after 2 minutes 12 seconds. The owner was told about 2 minutes. Lack of air and pressure still act first |
+| Five fire stacks | Overheating starts to hurt after 19 seconds. The owner was told about 18. Direct burn damage is far quicker, about 18 a second at five stacks, and this change doesn't touch it |
+| Four temperature gun hits | 19 degrees colder, no cold damage. The owner was told about 20 |
+| Freezing arrows on a human, on top of 25 direct damage each | One: 291 K. Two: 273 K, no cold damage. Three: 254 K, about 7 cold damage, healed again by itself. Four: 235 K, 47 after five minutes |
+| Freezing arrows on a reptilian | One: no cold damage. Two: 34 after five minutes. Three: 64 after five minutes, 105 after fifteen |
+| Freezing arrows on a corgi | One: 108 cold damage. Two: 673 |
+| Changeling's cryogenic sting | 10 degrees colder. No longer cold enough to slow by itself, though fresium slows directly. The guidebook promised 0 C and now says 10 degrees |
+
+Chosen while building it:
+
+- **Void Curse, Icy Veins and the wizard's ice cube** take degrees, so their victims would have needed about a quarter of an hour to recover. One shared helper (`_GraveShift/Temperature`) gives the lost warmth back at the pace of the old light bodies in room air. It returns people to the temperature they had before, at most normal body temperature, and gives up 60 seconds after the last use. A full Void Curse still blocks all warming.
+- For the cube and the curse the helper runs from the start, because the old bodies also warmed up during these effects. Without it the cube would no longer melt by itself. Next to a body on the old scale: the cube melts after about 20 seconds in both, and the highest cold damage is 6 against 5 (cube), 3.5 against 4.5 (curse of three) and 31 against 30 (full curse).
+- The helper doesn't look at the surroundings. In space, victims of these powers now warm up too, which they did not before, and then cool down again slowly.
+- Icy Veins now ends. On the old bodies in a warm room the victim warmed up as fast as the power cooled them, so it never reached the 200 K at which it stops: 25 cold damage after 110 seconds and rising. Now it is over after 14 seconds, the victim is warm again 13 seconds later and takes about 4 damage. A Void Curse at the same time doesn't start the warming early; without that, Icy Veins would last over a minute and leave the victim cold.
+- Medicines on the old scale got the factor 10 that official used for leporazine: ibuprofen, the cold burn medicine and herignis (also on the skin), Mono's peranol, and the hydrakin parts of leporazine and frezon. Official's medicines are unchanged.
+- **Stasizium** keeps its old number (-50000), so a pen cools by about 5 degrees. With the factor 10 a pen brought patients to 263 K. Humans take no damage there, but a reptilian (damage below 285 K) would have taken roughly 50 cold damage in five minutes from the medicine that revived them, and small animals far more. For the owner to confirm.
+- **The freezing hardlight arrow** went from -1200000 to -4000000, as much as four temperature gun hits, and not to -12000000. At 10 times, two arrows left a human at 198 K with about 100 cold damage after five minutes, on top of the 50 direct. For the owner to confirm.
+- **Animals** were on official's scale before this change, so the larger numbers of cold weapons hit them harder than before: a corgi takes about 108 cold damage from four temperature gun hits or one freezing arrow. For the owner to decide.
+- **Void Adaption** (changeling) only counted as active, with its popup, alert and chemical price, when one step of cooling was at least a degree. Heavy bodies cool in smaller steps, so its protection from cold air would have been free. It now starts when it begins to hold the body at its safe temperature (294 K for a human) and ends a quarter of a degree above that.
+- The basilisk's ray and Goob's energy gun temperature bolts count as such weapons too.
+- IPCs have their insulation back (`thermalConductivity: 75`): they exchange heat at half a human's rate. The drone, the xenomorphs and Goob's xenos spawn at 310 K again instead of 293 K.
+- Field names that the game silently ignored are gone, Vulpkanin's included. That line did nothing since the merge, so nothing changes for them, but their guidebook page still says that their fur insulates them. To correct when they move to official's species.
+- Lava's extra heat (10000 per step) is unchanged and now hardly matters. Lava still sets people on fire.
+- A test fails if a prototype uses the old scale or the old field names again; the linter doesn't notice either.
+
+For a play test: 15 units of herignis warm a healthy human to 50 C, two degrees below the threshold.
+
+Not checked: how any of this feels in a real round, bodies in clothing, and whether the live server's own configuration sets
+`misc.fire_stack_heat`; if it does, the new default has no effect there. Room figures use air that keeps its temperature.
+- Open check: five fire stacks deal about 18 burn damage a second to a naked human, although the data says 0.5 per stack. The call is the same as Goob's and this change does not touch it. Find out whether the damage is counted for each body part, and whether Goob's own build does the same.

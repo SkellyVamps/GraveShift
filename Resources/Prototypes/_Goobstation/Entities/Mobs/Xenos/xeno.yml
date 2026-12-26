@@ -111,7 +111,7 @@
   - type: TypingIndicator
     proto: alien
   - type: Temperature
-    currentTemperature: 310.15
+    temperature: 310.15 # GraveShift - was currentTemperature, which the game ignores
   - type: TemperatureDamage
     heatDamageThreshold: 360
     coldDamageThreshold: -150

@@ -89,6 +89,12 @@ public abstract partial class SharedVoidAdaptionSystem : EntitySystem
         TryRemoveDebuff(ent);
     }
 
+    /// <summary>
+    /// GraveShift - how far, in kelvin, the body has to warm up above the temperature it is held at before the adaption
+    /// ends. Its own heat lifts it a little between two updates, and that must not switch the adaption off and on.
+    /// </summary>
+    private const float LeaveLowTempMargin = 0.25f;
+
     private void BeforeTemperatureChangeAttempt(Entity<VoidAdaptionComponent> ent, ref BeforeTemperatureChange args)
     {
         if (!FireValidCheck(ent))
@@ -98,10 +104,10 @@ public abstract partial class SharedVoidAdaptionSystem : EntitySystem
         var safeT = compareT + 1f;
 
         var newTemp = args.CurrentTemperature;
-        var lastTemp = args.LastTemperature;
-        var diff = args.TemperatureDelta;
 
-        if (newTemp <= compareT
+        // GraveShift - starts when OnTemperatureImmunityCheck holds the body. Heavy bodies cool in small steps, so they
+        // never reach compareT itself, and the immunity would cost nothing.
+        if (newTemp < safeT
             && !ent.Comp.AdaptingLowTemp)
         {
             DoSituationPopup(ent, ent.Comp.EnterLowTempPopup);
@@ -110,8 +116,7 @@ public abstract partial class SharedVoidAdaptionSystem : EntitySystem
             ent.Comp.AdaptingLowTemp = true;
             DirtyField(ent, ent.Comp, nameof(VoidAdaptionComponent.AdaptingLowTemp));
         }
-        else if (newTemp > compareT
-            && lastTemp > safeT + diff
+        else if (newTemp > safeT + LeaveLowTempMargin // GraveShift
             && ent.Comp.AdaptingLowTemp)
         {
             ent.Comp.AdaptingLowTemp = false;

@@ -114,7 +114,7 @@
       types:
         Cold: 25
   - type: ChangeTemperatureOnCollide
-    heat: -1200000
+    heat: -4000000 # GraveShift - was -1200000, for official's heavier bodies. Not 10 times like the other weapons: two hits would kill
 
 - type: entity
   parent: [BaseHardlightArrow, BaseHardlightEmbeddableArrow]

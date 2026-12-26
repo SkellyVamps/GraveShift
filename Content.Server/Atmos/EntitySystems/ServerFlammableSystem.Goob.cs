@@ -20,7 +20,7 @@ public sealed partial class ServerFlammableSystem
     [Dependency] private SpellbladeSystem _spellblade = default!;
     [Dependency] private SharedBodySystem _body = default!;
 
-    private int _addHeatFirestack = 1500;
+    private int _addHeatFirestack; // GraveShift - set from the cvar
     private void InitializeGoob()
     {
 

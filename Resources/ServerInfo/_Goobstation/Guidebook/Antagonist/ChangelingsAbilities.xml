@@ -158,7 +158,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <Box>
     [color=#999999][italic] 2 Evolution Points / 20 Chems [italic][/color]
   </Box>
-  - Changeling injects organic with 10 units of fresium, dropping their temperature to 0 degrees Celsius in most cases.
+  - Changeling injects organic with 10 units of fresium, cooling them by about 10 degrees over 20 seconds and slowing them for that time.
   - Cold organics move far slower.
   - Can be used while cuffed or in lesser form.
   - Can stack with itself.

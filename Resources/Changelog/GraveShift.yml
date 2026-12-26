@@ -213,3 +213,23 @@ Entries:
     message: "A released guardian no longer stays behind when its host changes body."
   id: 20
   time: '2026-12-26T20:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Bodies cool down and warm up more slowly. Without a suit, the cold of space starts to hurt after about two minutes instead of two seconds, and warming up again takes longer too."
+  - type: Fix
+    message: "Winter coats and emergency suits protect against the cold properly again."
+  - type: Fix
+    message: "Leporazine, ignisol and cryo medicines no longer heat and cool patients far too much."
+  - type: Tweak
+    message: "Temperature guns and other cold and heat weapons match the new body temperatures. Four temperature gun hits cool you by about 20 degrees."
+  - type: Tweak
+    message: "The changeling's cryogenic sting cools its victim by about 10 degrees."
+  - type: Fix
+    message: "Icy Veins wears off in a warm room."
+  - type: Fix
+    message: "IPCs have their insulation against heat and cold back, and xenomorphs and drones no longer start chilled."
+  - type: Tweak
+    message: "Wizards can buy the magical lamp only once."
+  id: 21
+  time: '2026-12-26T21:05:00.0000000+00:00'

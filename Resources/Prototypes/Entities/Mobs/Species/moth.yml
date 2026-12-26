@@ -80,9 +80,7 @@
     damage:
       types:
         Heat: 1.5 # moths burn more easily # Goobstation
-  - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 46
+  - type: Temperature # GraveShift - official's body heat capacity (3000 J/(kg*K), the default)
   - type: TemperatureDamage # Moths hate the heat and thrive in the cold.
     heatDamageThreshold: 320
     coldDamageThreshold: 230

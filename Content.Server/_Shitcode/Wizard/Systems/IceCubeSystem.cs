@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Goobstation.Shared._GraveShift.Temperature; // GraveShift
 using Content.Server._Goobstation.Wizard.Components;
 using Content.Server.Temperature.Components;
 using Content.Server.Temperature.Systems;
@@ -31,6 +32,7 @@ public sealed class IceCubeSystem : SharedIceCubeSystem
     [Dependency] private readonly ActionBlockerSystem _blocker = default!;
     [Dependency] private readonly TemperatureSystem _temperature = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private readonly BodyRewarmingSystem _rewarming = default!; // GraveShift
 
     private const string IceCubeFixture = "ice-cube-fixture";
 
@@ -168,6 +170,9 @@ public sealed class IceCubeSystem : SharedIceCubeSystem
 
         if (TryComp(uid, out TemperatureComponent? temperature))
         {
+            // GraveShift - bodies are too heavy now to melt the cube and recover on their own.
+            _rewarming.StartRewarming(uid, comp.UnfreezeTemperatureThreshold + 1f);
+
             _temperature.ForceChangeTemperature(uid,
                 MathF.Min(temperature.Temperature, comp.FrozenTemperature),
                 temperature);

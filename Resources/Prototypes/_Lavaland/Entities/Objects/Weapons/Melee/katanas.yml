@@ -73,7 +73,7 @@
       - state: blade-equipped-BELT
         color: "#00FFFF"
   - type: ChangeTemperatureOnHit
-    heat: -100000 # Low temperature also slows you down, so the change is lower than on lava katana
+    heat: -1000000 # GraveShift - 10 times Goob's -100000, for official's heavier bodies. Low temperature also slows you down, so the change is lower than on lava katana
 
 - type: entity
   name: lava katana
@@ -111,7 +111,7 @@
       - state: blade-equipped-BELT
         color: "#FF6600"
   - type: ChangeTemperatureOnHit
-    heat: 150000
+    heat: 1500000 # GraveShift - 10 times Goob's 150000, for official's heavier bodies
 
 - type: entity
   name: shadow katana

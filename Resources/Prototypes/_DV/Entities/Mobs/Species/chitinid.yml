@@ -69,8 +69,7 @@
       Female: UnisexChitinid
       Unsexed: UnisexChitinid
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 46
+    specificHeat: 3286 # GraveShift - was 46 on the old scale (42 = a human, now 3000)
   - type : TemperatureDamage # Ants hate the cold
     heatDamageThreshold: 320
     coldDamageThreshold: 230

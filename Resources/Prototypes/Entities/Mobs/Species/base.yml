@@ -282,9 +282,7 @@
   - type: Fingerprint
   - type: Blindable
   # Other
-  - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
+  - type: Temperature # GraveShift - official's body heat capacity (3000 J/(kg*K), the default)
   - type: TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 260

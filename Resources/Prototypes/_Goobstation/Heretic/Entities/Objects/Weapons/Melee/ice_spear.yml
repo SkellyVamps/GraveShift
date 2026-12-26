@@ -78,5 +78,5 @@
   - type: UseDelay
   - type: ThrowableBlocked
   - type: ChangeTemperatureOnHit
-    heat: -50000
+    heat: -500000 # GraveShift - 10 times Goob's -50000, for official's heavier bodies
   - type: IceSpear

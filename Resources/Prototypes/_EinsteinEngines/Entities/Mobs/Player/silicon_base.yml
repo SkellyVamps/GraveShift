@@ -69,9 +69,7 @@
         1: 0.45
         0: 0.00
     - type: Temperature
-      currentTemperature: 310.15 # Goob note: 310K is the standard operating temperature of a home circuit breaker
-      specificHeat: 42
-      atmosTemperatureTransferEfficiency: 0.05
+      thermalConductivity: 75 # GraveShift - half the default. Keeps the insulation of the old atmosTemperatureTransferEfficiency: 0.05
     - type: TemperatureDamage # Goob?
       heatDamageThreshold: 450 # Another goob edit: Wanted to do 363.15 for le realism, but reptiles have 400K limit which is ????
       coldDamageThreshold: 260

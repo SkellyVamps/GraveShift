@@ -265,7 +265,7 @@
         conditions:
         - !type:TemperatureCondition
           min: 160.15
-        amount: -30000
+        amount: -300000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
     Extinguish:
       methods: [ Touch ]
       effects:
@@ -301,7 +301,7 @@
         conditions:
         - !type:TemperatureCondition
           min: 160.15 # not quite enough for cryo, but can speed it up if you wanna take the risk
-        amount: -10000
+        amount: -100000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
       - !type:MovementSpeedModifier
         conditions:
         - !type:ReagentCondition

@@ -49,8 +49,6 @@
     coefficient: 0.1
   - type: Flammable
     firestackFade: -0.08 # until you light it up, cuz it's oily too. 20% lower than default
-  - type: Temperature
-    currentTemperature: 311.76  # Body temperature of cat
   - type: TemperatureDamage
     coldDamageThreshold: 248.15 # -25 degrees centigrade, like 12 degrees below normal "takes cold damage"
     coldDamage:
@@ -60,7 +58,7 @@
       types:
         Heat: 1.80 # in line with heat dmg received up
   - type: ThermalRegulator
-    normalBodyTemperature: 311.76
+    normalBodyTemperature: 311.76 # Body temperature of cat. GraveShift - also the spawn temperature
   - type: InteractionPopup
     successChance: 1
     interactSuccessString: petting-success-soft-floofy

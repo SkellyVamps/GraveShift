@@ -745,5 +745,5 @@
         - !type:MetabolizerTypeCondition
           type:
           - Hydrakin # i hate them
-        amount: -10000
+        amount: -100000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
         # Goob end

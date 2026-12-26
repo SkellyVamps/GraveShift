@@ -733,7 +733,7 @@
           min: 215.15
         - !type:MetabolizerTypeCondition # Fuck you
           type: [Hydrakin]
-        amount: -75000
+        amount: -750000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
 
 - type: reagent
   id: Barozine

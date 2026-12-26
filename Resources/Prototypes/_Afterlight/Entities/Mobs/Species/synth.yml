@@ -80,8 +80,7 @@
     normalBodyTemperature: 310.15
     thermalRegulationTemperatureThreshold: 4
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 30
+    specificHeat: 2143 # GraveShift - was 30 on the old scale (42 = a human, now 3000)
   - type: TemperatureDamage
     heatDamageThreshold: 360
     coldDamageThreshold: 220

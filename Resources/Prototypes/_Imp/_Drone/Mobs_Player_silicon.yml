@@ -204,8 +204,7 @@
       30: 0.7
       50: 0.5
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
+    temperature: 310.15 # GraveShift - was currentTemperature, which the game ignores. Heat capacity is official's default
   - type: TemperatureDamage
     heatDamageThreshold: 5000
     heatDamage:

@@ -41,7 +41,7 @@
           conditions:
           - !type:TemperatureCondition
             min: 263.15
-          amount: -50000
+          amount: -50000 # GraveShift - not 10 times as much like the other medicines: a pen would then freeze reptilians and animals
 
 # Normal, but little gimmicky meds
 
@@ -728,12 +728,12 @@
         conditions:
         - !type:TemperatureCondition
           max: 293.15
-        amount: 10000
+        amount: 100000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
       - !type:AdjustTemperature
         conditions:
         - !type:TemperatureCondition
           min: 293.15
-        amount: -1000
+        amount: -10000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
       - !type:HealthChange
         damage:
           types:
@@ -1237,7 +1237,7 @@
         conditions:
         - !type:TemperatureCondition
           min: 160.15
-        amount: -10000
+        amount: -100000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
   metabolisms:
     Medicine:
       effects:
@@ -1257,8 +1257,8 @@
       - !type:AdjustTemperature
         conditions:
         - !type:TemperatureCondition
-          min: 160.15 # entire syringe lands you at -20 degrees celcius, not incredibly dangerous
-        amount: -10000
+          min: 160.15 # GraveShift - an entire syringe now cools you by about 14 degrees
+        amount: -100000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
       - !type:AdjustSolutionThermalEnergy
         delta: -150
 
@@ -1293,7 +1293,7 @@
         conditions:
         - !type:TemperatureCondition
           max: 420
-        amount: 10000
+        amount: 100000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
   metabolisms:
     Medicine:
       effects:
@@ -1313,8 +1313,8 @@
       - !type:AdjustTemperature
         conditions:
         - !type:TemperatureCondition
-          max: 420 # ends at 70 degrees, but just in case
-        amount: 10000
+          max: 420 # GraveShift - an entire syringe now warms you by about 14 degrees
+        amount: 100000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
       - !type:AdjustSolutionThermalEnergy
         delta: 150
 
