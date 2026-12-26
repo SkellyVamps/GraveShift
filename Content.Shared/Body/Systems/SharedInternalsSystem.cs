@@ -206,7 +206,12 @@ public abstract partial class SharedInternalsSystem : EntitySystem
     public void DisconnectTank(Entity<InternalsComponent> ent, bool forced = false)
     {
         if (TryComp(ent.Comp.GasTankEntity, out GasTankComponent? tank))
-            _gasTank.DisconnectFromInternals((ent.Comp.GasTankEntity.Value, tank), forced: forced);
+        {
+            // GraveShift: the tank refuses while its delay runs. It must let go too, or it keeps pointing at this body.
+            Entity<GasTankComponent> tankEnt = (ent.Comp.GasTankEntity.Value, tank);
+            if (!_gasTank.DisconnectFromInternals(tankEnt, forced: forced))
+                _gasTank.DisconnectFromInternals(tankEnt, forced: true);
+        }
 
         ent.Comp.GasTankEntity = null;
         Dirty(ent);
