@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Goobstation.Common._GraveShift.AccessLogs;
 using Content.Goobstation.Shared._GraveShift.AccessLogs;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -31,11 +32,13 @@ public sealed partial class AiAccessLogSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<AccessReaderComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
+        SubscribeLocalEvent<AccessReaderComponent, StationAiReadAccessLogEvent>(OnMenu);
+        SubscribeLocalEvent<AccessReaderComponent, ReadAccessLogRequestEvent>(OnDoorControl);
     }
 
     private void OnGetVerbs(Entity<AccessReaderComponent> ent, ref GetVerbsEvent<Verb> args)
     {
-        if (!args.CanInteract || !args.CanAccess || !HasComp<StationAiHeldComponent>(args.User) || !ChecksIds(ent))
+        if (!args.CanInteract || !args.CanAccess || !HasComp<StationAiHeldComponent>(args.User) || !_access.ChecksIds(ent))
             return;
 
         var user = args.User;
@@ -48,10 +51,26 @@ public sealed partial class AiAccessLogSystem : EntitySystem
         });
     }
 
+    private void OnMenu(Entity<AccessReaderComponent> ent, ref StationAiReadAccessLogEvent args)
+    {
+        ShowLog(ent, args.User);
+    }
+
+    private void OnDoorControl(Entity<AccessReaderComponent> ent, ref ReadAccessLogRequestEvent args)
+    {
+        ShowLog(ent, args.User);
+    }
+
     private void ShowLog(Entity<AccessReaderComponent> ent, EntityUid user)
     {
-        if (!TryComp<ActorComponent>(user, out var actor))
+        if (!HasComp<StationAiHeldComponent>(user) || !TryComp<ActorComponent>(user, out var actor))
             return;
+
+        if (!_access.ChecksIds(ent))
+        {
+            _popup.PopupEntity(Loc.GetString("ai-access-log-no-ids"), user, user);
+            return;
+        }
 
         if (!CanRead(ent))
         {
@@ -71,12 +90,5 @@ public sealed partial class AiAccessLogSystem : EntitySystem
         return TryComp<StationAiWhitelistComponent>(device, out var whitelist) &&
                whitelist.Enabled &&
                _power.IsPowered(device);
-    }
-
-    private bool ChecksIds(Entity<AccessReaderComponent> ent)
-    {
-        return _access.GetMainAccessReader(ent, out var main) &&
-               main.Value.Comp is { Enabled: true } reader &&
-               (reader.AccessLists.Count > 0 || reader.AccessKeys.Count > 0);
     }
 }

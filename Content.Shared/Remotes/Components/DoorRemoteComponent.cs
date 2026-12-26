@@ -93,5 +93,6 @@ public enum OperatingMode : byte
     OpenClose,
     ToggleBolts,
     ToggleEmergencyAccess,
-    ToggleOvercharge
+    ToggleOvercharge,
+    ReadAccessLog // GraveShift - only the station AI has it
 }

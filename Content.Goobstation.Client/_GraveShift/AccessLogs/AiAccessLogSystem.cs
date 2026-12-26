@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared._GraveShift.AccessLogs;
+using Content.Shared.Access.Components;
+using Content.Shared.Access.Systems;
+using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Player;
+using Robust.Shared.Utility;
 
 namespace Content.Goobstation.Client._GraveShift.AccessLogs;
 
@@ -10,6 +14,11 @@ namespace Content.Goobstation.Client._GraveShift.AccessLogs;
 /// </summary>
 public sealed partial class AiAccessLogSystem : EntitySystem
 {
+    [Dependency] private AccessReaderSystem _access = default!;
+
+    private static readonly SpriteSpecifier Icon =
+        new SpriteSpecifier.Rsi(new ResPath("/Textures/_GraveShift/Interface/Actions/ai_access_log.rsi"), "access_log");
+
     private AiAccessLogWindow? _window;
 
     public AiAccessLogWindow? Window => _window is { IsOpen: true } ? _window : null;
@@ -19,6 +28,7 @@ public sealed partial class AiAccessLogSystem : EntitySystem
         base.Initialize();
 
         SubscribeNetworkEvent<AiAccessLogEvent>(OnLog);
+        SubscribeLocalEvent<AccessReaderComponent, GetStationAiRadialEvent>(OnGetRadial);
         SubscribeLocalEvent<LocalPlayerDetachedEvent>(_ => CloseWindow());
     }
 
@@ -26,6 +36,20 @@ public sealed partial class AiAccessLogSystem : EntitySystem
     {
         base.Shutdown();
         CloseWindow();
+    }
+
+    private void OnGetRadial(Entity<AccessReaderComponent> ent, ref GetStationAiRadialEvent args)
+    {
+        if (!_access.ChecksIds(ent))
+            return;
+
+        args.Actions.Add(new StationAiRadial
+        {
+            Sprite = Icon,
+            Tooltip = Loc.GetString("ai-access-log-verb"),
+            Event = new StationAiReadAccessLogEvent(),
+            Order = 4,
+        });
     }
 
     private void OnLog(AiAccessLogEvent ev)

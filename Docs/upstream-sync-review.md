@@ -2624,6 +2624,7 @@ Owner's answers:
 - Owner's request: the station AI can find out who last used a door, console and so on.
 - Owner's decisions: one device at a time, by right-clicking it, with no list for the whole station. Devices without power or with the AI wire cut can't be read. Public doors stay anonymous.
 - Found while building: doors without an ID check do keep a log, which the log probe can read. The question to the owner said they don't. The AI doesn't get the option on them, which matches the answer. The log probe is unchanged.
+- Owner's follow-up: the log can also be read with the AI's door control. It is a mode of the "Set door action" button, so that a click on a door shows its log, and a button in the menu of a door itself. Reading leaves no entry in the log. In that mode a public door answers that it doesn't check IDs.
 - It covers devices the AI can control that check IDs. Lockers are not among them, because the AI has no link to them.
 - As before, a device keeps its last 20 uses, a cut log wire stops new entries, and the name comes from the ID that was used.
 - Owner's decision for the mechs (follow-up 12, second half): somebody in handcuffs can't drive one.

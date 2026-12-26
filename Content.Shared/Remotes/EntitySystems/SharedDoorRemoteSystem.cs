@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Goobstation.Common._GraveShift.AccessLogs; // GraveShift
 using Content.Shared.Access.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
@@ -81,6 +82,14 @@ public abstract partial class SharedDoorRemoteSystem : EntitySystem
         if (!_powerReceiver.IsPowered(target))
         {
             _popup.PopupEntity(Loc.GetString("door-remote-no-power"), user, user);
+            return true;
+        }
+
+        // GraveShift - before the access check, which would add the reader to the log.
+        if (remote.Comp.Mode == OperatingMode.ReadAccessLog)
+        {
+            var readEv = new ReadAccessLogRequestEvent(user);
+            RaiseLocalEvent(target, ref readEv);
             return true;
         }
 

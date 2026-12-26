@@ -536,6 +536,12 @@
     voice: Borg
   - type: DoorRemote
     requireInRangeUnoccluded: false
+    options: # GraveShift - added to the inherited ones
+    - mode: ReadAccessLog
+      tooltip: ai-access-log-door-mode
+      icon:
+        sprite: /Textures/_GraveShift/Interface/Actions/ai_access_log.rsi
+        state: access_log
 
 # Hologram projection that the AI's eye tracks.
 - type: entity
