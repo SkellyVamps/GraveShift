@@ -191,3 +191,9 @@ Entries:
     message: "Mech guns only fire from a mech, no longer by hand. Server owners can change it with mech.gun_outside_mech."
   id: 18
   time: '2026-12-26T18:35:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The job list in the lobby marks jobs that the next station doesn't have, such as Chief Engineer on Hike Habitat."
+  id: 19
+  time: '2026-12-26T19:20:00.0000000+00:00'

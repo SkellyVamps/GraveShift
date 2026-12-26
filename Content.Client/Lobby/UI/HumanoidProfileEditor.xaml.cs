@@ -1121,6 +1121,12 @@ namespace Content.Client.Lobby.UI
                     _entManager.EventBus.RaiseEvent(EventSource.Local, ref pointNote);
                     if (pointNote.Note is { } noteText)
                         category.AddChild(new Content.Client._GraveShift.Lobby.JobPointNoteLabel(job.ID, noteText));
+
+                    // GraveShift - whether the coming map has the job at all
+                    var mapNote = new Content.Client._GraveShift.Lobby.JobMapNoteEvent(job.ID);
+                    _entManager.EventBus.RaiseEvent(EventSource.Local, ref mapNote);
+                    if (mapNote.Note is { } mapNoteText)
+                        category.AddChild(new Content.Client._GraveShift.Lobby.JobMapNoteLabel(job.ID, mapNoteText));
                 }
             }
 

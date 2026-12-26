@@ -2687,3 +2687,15 @@ Chosen while building it:
 
 Decided by the owner afterwards: ordinary ghosts hear the Dead channel in both ears, whatever ear they picked while alive.
 Their panel therefore has no ear buttons; the volume slider stays. Admin ghosts still pick an ear for each of their channels.
+
+### Jobs the coming map lacks (2026-12-26)
+
+The owner asked for Chief Engineer on a fresh server and became an Assistant. The points gate was not the cause: the round
+was on Hike Habitat, which has no place for that job (nor for the Chief Medical Officer, Research Director, Quartermaster,
+Warden and some others), so the game gave the next choice.
+
+Decided by the owner: Hike keeps its few jobs and stays in the rotation; the lobby says so instead.
+
+Chosen while building it: the note is orange, under the job in the character editor. While no map is chosen it names the
+maps that can come next and lack the job (more than three are counted instead). Jobs can still be picked, since the
+choice is kept for later rounds.

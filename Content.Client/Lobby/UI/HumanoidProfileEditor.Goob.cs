@@ -367,8 +367,15 @@ public sealed partial class HumanoidProfileEditor
         foreach (var category in _jobCategories.Values)
         {
             var anyVisible = false;
+            var rowVisible = true; // GraveShift
             foreach (var child in category.Children)
             {
+                // GraveShift - the notes under a job are hidden with its row
+                if (child is Content.Client._GraveShift.Lobby.JobPointNoteLabel or Content.Client._GraveShift.Lobby.JobMapNoteLabel)
+                    child.Visible = rowVisible;
+                else
+                    rowVisible = child.Visible;
+
                 if (child is BoxContainer row && row.Visible && row.ChildCount > 0 && row.GetChild(0) is Roles.RequirementsSelector)
                     anyVisible = true;
             }
