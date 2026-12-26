@@ -30,6 +30,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using Content.Shared._EinsteinEngines.Silicon.IPC; // DeltaV
 using Content.Shared.Whitelist; // Goobstation
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 
 namespace Content.Shared.Station.Systems;
 
@@ -56,6 +57,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
     [Dependency] private SharedPdaSystem _pdaSystem = default!;
     [Dependency] private InternalEncryptionKeySpawner _internalEncryption = default!; // DeltaV
     [Dependency] private EntityWhitelistSystem _whitelist = default!; // Goobstation
+    [Dependency] private VoiceCharacterBodySystem _characterVoice = default!; // GraveShift
 
     [Dependency] private EntityQuery<HandsComponent> _handsQuery;
     [Dependency] private EntityQuery<InventoryComponent> _inventoryQuery;
@@ -384,6 +386,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
         if (profile != null)
         {
             _humanoidSystem.LoadProfile(entity.Value, profile);
+            _characterVoice.Set(entity.Value, profile.CharacterVoice, profile.SpeciesVoiceEffect); // GraveShift
             _metadata.SetEntityName(entity.Value, profile.Name);
 
             if (profile.FlavorText != "" && _configurationManager.GetCVar(CCVars.FlavorText))

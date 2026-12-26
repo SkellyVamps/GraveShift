@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Security.Cryptography;
+using Content.Goobstation.Common._GraveShift.VoiceChat;
 using Content.Goobstation.Shared.VoiceChat;
 using Robust.Shared.Network;
 
@@ -114,5 +115,10 @@ public sealed class VoiceIdentitySet(Func<ushort> allocateId, Action<ushort> ret
 /// <param name="Voice">The voice others heard.</param>
 public readonly record struct VoiceShownIdentity(bool Disguised, bool ByDisguiser, VoiceEffect Voice, string Name)
 {
+    /// <summary>
+    /// The character's voice and the touch of the species, as others heard them.
+    /// </summary>
+    public CharacterVoiceSettings Character { get; init; }
+
     public static readonly VoiceShownIdentity None = new(false, false, VoiceEffect.None, string.Empty);
 }

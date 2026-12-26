@@ -45,6 +45,7 @@ public sealed class VoiceWebServer : IDisposable
     private static readonly TimeSpan KeepAliveInterval = TimeSpan.FromSeconds(15);
     private static readonly TimeSpan KeepAliveTimeout = TimeSpan.FromSeconds(30);
     private static readonly TimeSpan CloseGrace = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan StartGap = TimeSpan.FromMilliseconds(500); // GraveShift
 
     private readonly ISawmill _sawmill;
     private readonly Func<string, NetUserId?> _validateToken;
@@ -361,7 +362,8 @@ public sealed class VoiceWebServer : IDisposable
         var effect = _userEffects.GetValueOrDefault(connection.User);
         var raw = payload.ToArray();
         // GraveShift start - rather no voice than the real one
-        if (connection.ApplyEffect(payload, effect) is not { } data)
+        var start = (message[2] & VoiceCodec.FlagTransmissionStart) != 0;
+        if (connection.ApplyEffect(payload, effect, start) is not { } data)
         {
             Interlocked.Decrement(ref _queuedFrames);
             return;
@@ -606,6 +608,7 @@ public sealed class VoiceWebServer : IDisposable
         private VoiceEffectSettings _lastEffect;
         private int _predictor;
         private int _index;
+        private long _lastFrame; // GraveShift
         private double _frameBudget = FrameBurst;
         private long _lastRefill = Stopwatch.GetTimestamp();
 
@@ -653,8 +656,14 @@ public sealed class VoiceWebServer : IDisposable
         /// <summary>
         /// GraveShift - null if the voice has to be changed but cannot be.
         /// </summary>
-        public byte[]? ApplyEffect(ReadOnlySpan<byte> payload, VoiceEffectSettings effect)
+        public byte[]? ApplyEffect(ReadOnlySpan<byte> payload, VoiceEffectSettings effect, bool start)
         {
+            // GraveShift start - the page may not say that a transmission starts
+            var now = Stopwatch.GetTimestamp();
+            start |= Stopwatch.GetElapsedTime(_lastFrame, now) > StartGap;
+            _lastFrame = now;
+            // GraveShift end
+
             if (effect != _lastEffect)
             {
                 _lastEffect = effect;
@@ -662,14 +671,16 @@ public sealed class VoiceWebServer : IDisposable
                 _index = 0;
             }
 
-            if (effect == default)
+            if (effect == default && _effects.Idle) // GraveShift - Idle
                 return payload.ToArray();
 
             // GraveShift - used to pass the voice on unchanged
             if (!VoiceCodec.Decode(payload, _pcm))
                 return null;
 
-            _effects.Process(_pcm, 0, _pcm.Length, effect);
+            // GraveShift - a voice that needs no change is not encoded again
+            if (!_effects.Process(_pcm, 0, _pcm.Length, effect, start))
+                return payload.ToArray();
 
             var output = new byte[VoiceCodec.FrameBytes];
             VoiceCodec.Encode(_pcm, ref _predictor, ref _index, output);

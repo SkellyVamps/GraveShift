@@ -1,6 +1,7 @@
 # Voice step 4b: voices for characters (design)
 
-Status: choices answered by the owner on 2026-12-25, being built.
+Status: choices answered by the owner on 2026-12-25, built. What was chosen while building is in
+`Docs/upstream-sync-review.md`, under "Character voices, server part" and "Character voices, editor".
 
 | Question | Owner's answer |
 |---|---|

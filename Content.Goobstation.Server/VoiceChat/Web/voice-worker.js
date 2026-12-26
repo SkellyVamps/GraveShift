@@ -44,6 +44,8 @@ function pushTransmit() {
         type: "config",
         allowed: ready && !!state && (state.inGame || state.lobby) && !state.muted && !state.selfMuted,
         pushToTalk: !!(state && state.pushToTalk),
+        // GraveShift - the player tries a character's voice in the game, and only they hear it
+        preview: !!(state && state.preview),
     });
 }
 

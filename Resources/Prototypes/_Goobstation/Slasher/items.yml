@@ -269,6 +269,8 @@
   categories: [ HideSpawnMenu ]
   description: A face-covering mask. You can smell the fear through it.
   components:
+  - type: VoiceCovering # GraveShift
+    kind: GasMask
   - type: Sprite
     sprite: Clothing/Mask/gas.rsi
   - type: Clothing
@@ -351,6 +353,8 @@
   categories: [ HideSpawnMenu ]
   description: There's no slasher without cult hoods.
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Hoods/cult.rsi
   - type: Clothing
@@ -419,6 +423,8 @@
   categories: [ HideSpawnMenu ]
   description: A smiling paper bag. Somehow more unsettling than any mask.
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Hats/papersacksmile.rsi
   - type: Clothing
@@ -496,6 +502,8 @@
   categories: [ HideSpawnMenu ]
   description: A tall white chef's hat, stained with more than just grease.
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Hats/chefhat.rsi
   - type: Clothing
@@ -626,6 +634,8 @@
   categories: [ HideSpawnMenu ]
   description: A true prankster's facial attire. The slasher has claimed it as their own.
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Mask/clown.rsi
   - type: Clothing

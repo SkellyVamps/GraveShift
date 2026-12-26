@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Security.Cryptography;
+using Content.Goobstation.Common._GraveShift.VoiceChat;
 using Content.Goobstation.Server._GraveShift.VoiceChat;
 using Content.Goobstation.Shared._GraveShift.VoiceChat;
 using Content.Goobstation.Shared.VoiceChat;
@@ -62,13 +63,31 @@ public sealed partial class VoiceChatSystem
     }
 
     /// <summary>
+    /// Call this when a preview starts, changes or ends. The page opens and closes the microphone with it.
+    /// </summary>
+    public void OnPreviewChanged(NetUserId user)
+    {
+        UpdateEffect(user);
+        SendState(user, false);
+    }
+
+    /// <summary>
     /// The effect is applied on the threads of the web server, so frames from before a switch can arrive after it.
-    /// Muffling and megaphones do not count: they hide nobody.
+    /// Muffling, coverings and megaphones do not count: they hide nobody. In a preview the voice does not count either,
+    /// or it would be silent while a slider moves.
     /// </summary>
     private bool HasRequiredVoice(Speaker speaker, VoiceWebFrame frame)
     {
-        if (frame.Applied.Effect == speaker.AppliedEffect.Effect)
+        var applied = frame.Applied;
+        var required = speaker.AppliedEffect;
+        if (applied.Preview == required.Preview &&
+            (required.Preview ||
+             applied.Effect == required.Effect &&
+             applied.Character.Voice == required.Character.Voice &&
+             applied.Character.Species == required.Character.Species))
+        {
             return true;
+        }
 
         _voice.SetEffect(speaker.User, speaker.AppliedEffect);
         return false;
@@ -92,7 +111,10 @@ public sealed partial class VoiceChatSystem
             name = Loc.GetString("job-name-station-ai");
 
         speaker.Use(real ? speaker.Real.Get(name) : speaker.Other.Get(name, own));
-        speaker.Shown = new VoiceShownIdentity(!real, nameEv.Disguised, speaker.AppliedEffect.Effect, real ? string.Empty : name);
+        speaker.Shown = new VoiceShownIdentity(!real, nameEv.Disguised, speaker.AppliedEffect.Effect, real ? string.Empty : name)
+        {
+            Character = speaker.AppliedEffect.Character with { Covering = VoiceCovering.None },
+        };
     }
 
     /// <summary>
@@ -102,7 +124,28 @@ public sealed partial class VoiceChatSystem
     {
         ResolveIdentity(speaker, uid);
         SendSelf(session, speaker, levels, VoiceSelfFlags.None);
+        SendBack(session, speaker, frame, VoiceRoute.Direct);
+    }
 
+    /// <summary>
+    /// Plays the voice of a character back to the player alone. It is not recorded either.
+    /// </summary>
+    private void HandlePreviewFrame(ICommonSession session, VoiceWebFrame frame, TimeSpan now)
+    {
+        var speaker = GetSpeaker(frame.User);
+        var levels = speaker.Measure(frame.Payload, out _);
+        if (now - speaker.LastAttempt > TransmissionGap)
+            speaker.ForgetInfo();
+
+        speaker.LastAttempt = now;
+        speaker.Use(speaker.Real.Get(session.Name));
+        UpdateEffect(frame.User);
+        SendSelf(session, speaker, levels, VoiceSelfFlags.None);
+        SendBack(session, speaker, frame, VoiceRoute.Lobby);
+    }
+
+    private void SendBack(ICommonSession session, Speaker speaker, VoiceWebFrame frame, VoiceRoute route)
+    {
         if (!HasRequiredVoice(speaker, frame) || speaker.Outgoing(frame.Payload, _format) is not { } payload)
             return;
 
@@ -116,7 +159,7 @@ public sealed partial class VoiceChatSystem
             Speaker = speaker.Id,
             Sequence = sequence,
             Flags = flags,
-            Route = VoiceRoute.Direct,
+            Route = route,
             Format = _format,
             Global = true,
             Range = 0f,

@@ -7,6 +7,8 @@
   parent: SimpleSpaceMobBase
   categories: [ HideSpawnMenu ]
   components:
+    - type: VoiceCovering # GraveShift
+      kind: Cloth
     - type: ZombieImmune
     - type: TriggerOnMobstateChange
       mobState:

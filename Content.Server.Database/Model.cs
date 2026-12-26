@@ -466,6 +466,16 @@ namespace Content.Server.Database
         public float Height { get; set; } = 1f; // Goobstation: port EE height/width sliders
         public float Width { get; set; } = 1f; // Goobstation: port EE height/width sliders
         public string BarkVoice { get; set; } = null!; // Goob Station - Barks
+        // GraveShift start - the character's voice in voice chat. All 0 and false is the player's real voice.
+        public float VoicePitch { get; set; }
+        public float VoiceFormant { get; set; }
+        public float VoiceBrightness { get; set; }
+        public float VoiceRoughness { get; set; }
+        public float VoiceBreathiness { get; set; }
+        public float VoiceNasality { get; set; }
+        public float VoiceTremble { get; set; }
+        public bool VoiceSpeciesEffect { get; set; }
+        // GraveShift end
         [Column(TypeName = "jsonb")] public JsonDocument? Markings { get; set; } = null!;
         public string HairName { get; set; } = null!;
         public string HairColor { get; set; } = null!;

@@ -417,6 +417,8 @@ function render() {
         setText(ui.indicatorLabel, "Microphone off");
     else if (settings.muted)
         setText(ui.indicatorLabel, "Muted");
+    else if (transmitting && serverState && serverState.preview) // GraveShift
+        setText(ui.indicatorLabel, "Only you hear this");
     else if (transmitting)
         setText(ui.indicatorLabel, "Transmitting");
     else if (settings.mode === "ptt")
@@ -441,6 +443,10 @@ function render() {
         setStatus("Muted by an admin.", "", "error");
     else if (state.selfMuted)
         setStatus(name, "Your mic is muted in game.", "warn");
+    else if (state.preview) // GraveShift
+        setStatus(name, settings.muted
+            ? "You are trying a voice in the game, but the microphone is muted here."
+            : "The microphone is open while you try a voice in the game. Only you hear it.", "warn");
     else if (state.lobby)
         setStatus(name, state.canSpeak ? "In the lobby. Everyone in the lobby hears you." : "Lobby voice is off.", "neutral");
     else if (!state.inGame)

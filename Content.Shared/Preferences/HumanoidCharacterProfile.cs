@@ -61,6 +61,7 @@ using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Roles;
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Common.Barks; // Goob Station - Barks
 using Content.Shared.Speech.Components;
 using Content.Shared.Traits;
@@ -134,6 +135,21 @@ namespace Content.Shared.Preferences
 
         [DataField] // Goob Station - Barks
         public ProtoId<BarkPrototype> BarkVoice { get; set; } = SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks
+
+        // GraveShift start
+        /// <summary>
+        /// How this character sounds in voice chat. Nothing to do with <see cref="Voice"/>, which is for emotes. By default
+        /// the player's real voice, which characters from before there were such voices keep.
+        /// </summary>
+        [DataField]
+        public VoiceProfile CharacterVoice { get; private set; }
+
+        /// <summary>
+        /// Whether the species adds its touch to the voice. Only new characters start with it.
+        /// </summary>
+        [DataField]
+        public bool SpeciesVoiceEffect { get; private set; }
+        // GraveShift end
 
         [DataField]
         public int Age { get; set; } = 18;
@@ -265,6 +281,10 @@ namespace Content.Shared.Preferences
                 new Dictionary<string, RoleLoadout>(other.Loadouts),
                 other.BarkVoice) // Goob Station - Barks
         {
+            // GraveShift start
+            CharacterVoice = other.CharacterVoice;
+            SpeciesVoiceEffect = other.SpeciesVoiceEffect;
+            // GraveShift end
         }
 
         /// <summary>
@@ -289,6 +309,7 @@ namespace Content.Shared.Preferences
             {
                 Species = species,
                 Appearance = HumanoidCharacterAppearance.DefaultWithSpecies(species),
+                SpeciesVoiceEffect = true, // GraveShift
             };
         }
 
@@ -397,7 +418,7 @@ namespace Content.Shared.Preferences
         public static HumanoidCharacterProfile Random(HashSet<string>? ignoredSpecies = null)
         {
             var config = RandomizeConfigAll;
-            var baseProfile = new HumanoidCharacterProfile();
+            var baseProfile = new HumanoidCharacterProfile { SpeciesVoiceEffect = true }; // GraveShift - effect
             if (ignoredSpecies != null)
             {
                 baseProfile.Species = RandomSpecies(ignoredSpecies);
@@ -454,6 +475,11 @@ namespace Content.Shared.Preferences
             profile.BarkVoice = barkVoices.Length > 0 ? new ProtoId<BarkPrototype>(random.Pick(barkVoices).ID) : baseProfile.BarkVoice;
             // Goob Station - Barks End
 
+            // GraveShift start - the voice is not drawn at random: it changes the player's own
+            profile.CharacterVoice = baseProfile.CharacterVoice;
+            profile.SpeciesVoiceEffect = baseProfile.SpeciesVoiceEffect;
+            // GraveShift end
+
             return profile;
         }
 
@@ -468,7 +494,7 @@ namespace Content.Shared.Preferences
 
             return Random(
                 RandomizeConfigAll ^ RandomizeCfg.Species,
-                new HumanoidCharacterProfile().WithSpecies(species)
+                new HumanoidCharacterProfile { SpeciesVoiceEffect = true }.WithSpecies(species) // GraveShift - effect
             );
         }
 
@@ -534,6 +560,18 @@ namespace Content.Shared.Preferences
             return new(this) { BarkVoice = barkVoice };
         }
         // Goob Station - Barks End
+
+        // GraveShift start
+        public HumanoidCharacterProfile WithCharacterVoice(VoiceProfile voice)
+        {
+            return new(this) { CharacterVoice = voice };
+        }
+
+        public HumanoidCharacterProfile WithSpeciesVoiceEffect(bool enabled)
+        {
+            return new(this) { SpeciesVoiceEffect = enabled };
+        }
+        // GraveShift end
 
         public HumanoidCharacterProfile WithJobPriorities(IEnumerable<KeyValuePair<ProtoId<JobPrototype>, JobPriority>> jobPriorities)
         {
@@ -723,6 +761,7 @@ namespace Content.Shared.Preferences
             if (Height != other.Height) return false; // Goobstation: port EE height/width sliders
             if (Width != other.Width) return false; // Goobstation: port EE height/width sliders
             if (BarkVoice != other.BarkVoice) return false; // Goob Station - Barks
+            if (CharacterVoice != other.CharacterVoice || SpeciesVoiceEffect != other.SpeciesVoiceEffect) return false; // GraveShift
             if (PreferenceUnavailable != other.PreferenceUnavailable) return false;
             if (SpawnPriority != other.SpawnPriority) return false;
             if (!_jobPriorities.SequenceEqual(other._jobPriorities)) return false;
@@ -880,6 +919,8 @@ namespace Content.Shared.Preferences
             Width = width; // Goobstation: port EE height/width sliders
             Sex = sex;
             Voice = voice;
+            // GraveShift - kept while the server has these voices switched off
+            CharacterVoice = CharacterVoice.Clamped(configManager.GetCVar(CharacterVoiceCVars.MaxPitch), configManager.GetCVar(CharacterVoiceCVars.MaxFormant));
             Gender = gender;
             Appearance = appearance;
             SpawnPriority = spawnPriority;
@@ -1006,6 +1047,8 @@ namespace Content.Shared.Preferences
             hashCode.Add((int)Gender);
             hashCode.Add(Appearance);
             hashCode.Add(BarkVoice); // Goob Station - Barks
+            hashCode.Add(CharacterVoice); // GraveShift
+            hashCode.Add(SpeciesVoiceEffect); // GraveShift
             hashCode.Add((int) SpawnPriority);
             hashCode.Add((int) PreferenceUnavailable);
             return hashCode.ToHashCode();

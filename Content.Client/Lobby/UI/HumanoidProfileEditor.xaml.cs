@@ -251,6 +251,8 @@ namespace Content.Client.Lobby.UI
 
             #endregion
 
+            InitializeCharacterVoice(); // GraveShift
+
             RefreshSpecies();
 
             SpeciesButton.OnItemSelected += args =>
@@ -866,6 +868,7 @@ namespace Content.Client.Lobby.UI
             UpdateSaveButton();
             UpdateMarkings();
             UpdateBarkVoice(); // Goob Station - Barks
+            UpdateCharacterVoice(); // GraveShift
             UpdateHairPickers();
             UpdateCMarkingsHair();
             UpdateCMarkingsFacialHair();
@@ -1352,6 +1355,7 @@ namespace Content.Client.Lobby.UI
             UpdateSpeciesGuidebookIcon();
             ReloadPreview();
             UpdateBarkVoice(); // Goob Station - Barks
+            UpdateCharacterVoice(); // GraveShift
             // begin Goobstation: port EE height/width sliders
             // Changing species provides inaccurate sliders without these
             UpdateHeightWidthSliders();

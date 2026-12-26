@@ -5,6 +5,8 @@
   id: ClothingHeadBandBase
   abstract: true
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Foldable
     folded: true
   - type: Mask

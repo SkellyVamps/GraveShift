@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Server.Humanoid;
 using Content.Server.Antag;
 using Content.Server.GameTicking.Rules.Components;
@@ -20,6 +21,7 @@ public sealed partial class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoa
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IServerPreferencesManager _prefs = default!;
     [Dependency] private SharedHumanoidAppearanceSystem _sharedHumanoid = default!; // Goobstation
+    [Dependency] private VoiceCharacterBodySystem _characterVoice = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -54,6 +56,9 @@ public sealed partial class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoa
 
         args.Entity = Spawn(species.Prototype);
         _humanoid.LoadProfile(args.Entity.Value, profile?.WithSpecies(species.ID));
+        // GraveShift - without a player there is nobody whose character it is
+        if (args.Session != null && profile != null)
+            _characterVoice.Set(args.Entity.Value, profile.CharacterVoice, profile.SpeciesVoiceEffect, args.Session.UserId);
 
         // Goobstation start - Make entities spawn at max size for their species
         if (ent.Comp.ForceMaxSize

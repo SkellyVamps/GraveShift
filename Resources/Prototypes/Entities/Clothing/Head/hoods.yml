@@ -7,6 +7,8 @@
   suffix: Generic
   description: A hood that protects the head and face from biological contaminants.
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Hoods/Bio/general.rsi
   - type: Clothing
@@ -185,6 +187,8 @@
   name: radiation hood
   description: A hood of the hazmat suit, designed for protection from high radioactivity.
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Hoods/rad.rsi
   - type: Clothing
@@ -252,6 +256,8 @@
   name: carp hood
   description: A gnarly hood adorned with plastic space carp teeth.
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Hoods/carpsuit.rsi
   - type: Clothing

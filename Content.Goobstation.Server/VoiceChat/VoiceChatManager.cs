@@ -17,7 +17,7 @@ using Robust.Shared.Network;
 
 namespace Content.Goobstation.Server.VoiceChat;
 
-public readonly record struct VoiceWebState(string Name, bool InGame, bool CanSpeak, bool Muted, bool PushToTalk, bool Broadcasting, string? Radio, bool Lobby = false, bool SelfMuted = false); // GraveShift - without the voice changer, which is picked in the game now
+public readonly record struct VoiceWebState(string Name, bool InGame, bool CanSpeak, bool Muted, bool PushToTalk, bool Broadcasting, string? Radio, bool Lobby = false, bool SelfMuted = false, bool Preview = false); // GraveShift - Preview: they listen to a character's voice, so the page opens the microphone. The voice changer is picked in the game now
 
 public sealed partial class VoiceChatManager
 {
@@ -162,6 +162,7 @@ public sealed partial class VoiceChatManager
             broadcasting = state.Broadcasting,
             radio = state.Radio,
             lobby = state.Lobby,
+            preview = state.Preview, // GraveShift
         }, JsonOptions));
     }
 

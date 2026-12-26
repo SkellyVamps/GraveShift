@@ -1,5 +1,6 @@
 using System.Linq; // GraveShift
 using System.Numerics;
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Server._GraveShift.NanoChat; // GraveShift
 using Content.Goobstation.Server._GraveShift.VoiceChat; // GraveShift
@@ -76,6 +77,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
     [Dependency] private VoiceLogSystem _voiceLog = default!;
     [Dependency] private NanoChatCallSystem _calls = default!; // GraveShift
     [Dependency] private VoiceDisguiseSystem _disguise = default!; // GraveShift
+    [Dependency] private CharacterVoiceSystem _characterVoice = default!; // GraveShift
     [Dependency] private VoiceRadioDeviceSystem _devices = default!; // GraveShift
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
 
@@ -310,6 +312,17 @@ public sealed partial class VoiceChatSystem : EntitySystem
         if (_speakers.TryGetValue(frame.User, out var existing) && existing.SelfMuted)
             return;
 
+        // GraveShift - nobody else hears someone who listens to their character's voice
+        if (_characterVoice.IsPreviewing(session))
+        {
+            HandlePreviewFrame(session, frame, now);
+            return;
+        }
+
+        // GraveShift - said while they listened to themselves, and only handled now: neither for others nor for the recordings
+        if (frame.Applied.Preview || (frame.Flags & VoiceCodec.FlagPreview) != 0)
+            return;
+
         if (TryHandleGodFrame(session, frame, now))
             return;
 
@@ -473,7 +486,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         return false;
     }
 
-    private bool IsInLobby(ICommonSession session)
+    public bool IsInLobby(ICommonSession session) // GraveShift - public
     {
         return session.AttachedEntity == null && !_gameTicker.UserHasJoinedGame(session);
     }
@@ -497,6 +510,11 @@ public sealed partial class VoiceChatSystem : EntitySystem
         speaker.LastAttempt = now;
         SendSelf(session, speaker, levels, VoiceSelfFlags.None);
         _voiceLog.Record(session, frame, VoiceLogFlags.Lobby, string.Empty, string.Empty);
+
+        // GraveShift - the last frames of a preview, or of a disguise from the round, are not for the lobby
+        UpdateEffect(frame.User);
+        if (!HasRequiredVoice(speaker, frame))
+            return;
 
         CollectLobby();
         _lobbyChannels.Clear();
@@ -1235,10 +1253,17 @@ public sealed partial class VoiceChatSystem : EntitySystem
         var speaker = GetSpeaker(user);
         var settings = default(VoiceEffectSettings);
 
-        if (_player.TryGetSessionById(user, out var session) && session.AttachedEntity is { } uid && !_ghostQuery.HasComp(uid))
+        // GraveShift start
+        if (_player.TryGetSessionById(user, out var session) && !_characterVoice.TryGetPreview(session, out settings) &&
+            session.AttachedEntity is { } uid && !_ghostQuery.HasComp(uid))
         {
-            settings = new VoiceEffectSettings(_disguise.GetVoice(uid), GetMuffle(uid), HasActiveMegaphone(uid)); // GraveShift
+            var voice = _disguise.GetVoice(uid);
+            var character = _disguise.KeepsCharacterVoice(uid) ? _characterVoice.GetVoice(uid, user) : default;
+            settings = new VoiceEffectSettings(voice, GetMuffle(uid), HasActiveMegaphone(uid), character with { Covering = GetCovering(uid, voice) });
+            if (settings != default)
+                settings = settings with { Body = uid };
         }
+        // GraveShift end
 
         if (settings == speaker.AppliedEffect && !force) // GraveShift
             return;
@@ -1256,16 +1281,35 @@ public sealed partial class VoiceChatSystem : EntitySystem
             return VoiceMuffle.Heavy;
         }
 
+        return VoiceMuffle.None; // GraveShift - see GetCovering
+    }
+
+    /// <summary>
+    /// GraveShift - what muffles the voice from close by: a mask that covers the mouth, or else a closed helmet. A mask
+    /// that changes the voice itself adds nothing else.
+    /// </summary>
+    private VoiceCovering GetCovering(EntityUid uid, VoiceEffect voice)
+    {
         if (_inventory.TryGetSlotEntity(uid, "mask", out var mask) && CoversMouth(mask.Value))
-            return VoiceMuffle.Light;
+        {
+            return voice != VoiceEffect.None && _disguise.IsVoiceFromMask(uid, mask.Value)
+                ? VoiceCovering.None
+                : GetCoveringKind(mask.Value, VoiceCovering.Cloth);
+        }
 
         if (_inventory.TryGetSlotEntity(uid, "head", out var head) &&
             (HasComp<PressureProtectionComponent>(head) || CoversMouth(head.Value)))
         {
-            return VoiceMuffle.Light;
+            return GetCoveringKind(head.Value, VoiceCovering.Helmet);
         }
 
-        return VoiceMuffle.None;
+        return VoiceCovering.None;
+    }
+
+    // GraveShift
+    private VoiceCovering GetCoveringKind(EntityUid item, VoiceCovering otherwise)
+    {
+        return TryComp<VoiceCoveringComponent>(item, out var covering) ? covering.Kind : otherwise;
     }
 
     private bool CoversMouth(EntityUid item)
@@ -1364,6 +1408,7 @@ public sealed partial class VoiceChatSystem : EntitySystem
         {
             PushToTalk = speaker.PushToTalk || speaker.RadioKeyHeld, // GraveShift
             SelfMuted = speaker.SelfMuted,
+            Preview = _player.TryGetSessionById(user, out var session) && _characterVoice.IsPreviewing(session), // GraveShift
         };
         if (!force && speaker.LastState == state)
             return;

@@ -69,6 +69,17 @@ medium_days = "Saturday,Sunday"
 # UTC is used, with an error in the log, if the name is not known.
 time_zone = "America/New_York"
 
+[voice]
+# These are only the settings for the voices of characters. The other settings of voice chat start with "voice." too.
+# Whether characters can have a voice of their own in voice chat: the player's voice, changed as they chose, with a light
+# touch of the species. When false, everyone is heard with their real voice at once. What players chose is kept.
+character_voices = true
+# How far a character's pitch may be from the player's own, in semitones, from 0 to 4. Disguisers go further than that.
+character_max_pitch = 4.0
+# How far the size of a character's voice may be from the player's own, in semitones, from 0 to 3.
+# When a limit is lowered, stronger voices are cut down to it at once, and for good when the character is next loaded or saved.
+character_max_formant = 3.0
+
 [events]
 # Controls if the game should run station events. (Meteors, Sleeper Syndicates, etc.)
 enabled = true

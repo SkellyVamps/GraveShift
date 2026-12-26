@@ -229,6 +229,35 @@ public sealed partial class VoiceDisguiseSystem : EntitySystem
     }
 
     /// <summary>
+    /// Whether the character's own voice still sounds through the one of <see cref="GetVoice"/>, which has to be asked
+    /// first. Old masks set to no voice, a radio or muffling lay themselves over it; everything else takes its place.
+    /// </summary>
+    public bool KeepsCharacterVoice(EntityUid uid)
+    {
+        if (TryComp<VoiceChatEffectComponent>(uid, out var builtIn) && builtIn.Effect != VoiceEffect.None)
+            return false;
+
+        if (!TryComp<VoiceDisguiseComponent>(uid, out var disguise))
+            return true;
+
+        if (disguise.Active || IsTesting(uid))
+            return false;
+
+        return !disguise.MaskUnlocked ||
+               VoiceDisguiseVoices.Picked(disguise) is VoiceEffect.None or VoiceEffect.Radio or VoiceEffect.Muffled;
+    }
+
+    /// <summary>
+    /// Whether the voice of <see cref="GetVoice"/> comes from this worn mask.
+    /// </summary>
+    public bool IsVoiceFromMask(EntityUid uid, EntityUid item)
+    {
+        return TryComp<VoiceMaskComponent>(item, out var mask) && mask.Active &&
+               TryComp<VoiceDisguiseComponent>(uid, out var disguise) && disguise.MaskUnlocked && !disguise.Active && !IsTesting(uid) &&
+               !(TryComp<VoiceChatEffectComponent>(uid, out var builtIn) && builtIn.Effect != VoiceEffect.None);
+    }
+
+    /// <summary>
     /// Whether the player listens to their own changed voice, so that nobody else hears them.
     /// </summary>
     public bool IsTesting(EntityUid uid)

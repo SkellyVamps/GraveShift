@@ -49,3 +49,13 @@ Entries:
     message: "Radio jammers no longer block the Syndicate and Xenoborg channels."
   id: 4
   time: '2026-12-25T22:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "You can choose a voice for each character in the character editor. It changes how your microphone sounds in voice chat, and you can listen to it in the lobby first."
+  - type: Add
+    message: "Masks and helmets have their own sound in voice chat."
+  - type: Add
+    message: "Many species add a light touch to the voice, such as a hiss or a purr. New characters have it, and you can turn it off for each character."
+  id: 5
+  time: '2026-12-25T23:00:00.0000000+00:00'

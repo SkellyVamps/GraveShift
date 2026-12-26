@@ -1,3 +1,4 @@
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Shared.Eui;
 using Robust.Shared.Serialization;
 
@@ -34,7 +35,9 @@ public sealed record VoiceLogSegment(
     bool Disguised = false, // Others were shown another name
     bool ByDisguiser = false, // By the voice disguiser, not an old mask
     string? ShownName = null, // Only if disguised
-    VoiceEffect ShownVoice = VoiceEffect.None);
+    VoiceEffect ShownVoice = VoiceEffect.None,
+    VoiceProfile CharacterVoice = default,
+    VoiceSpeciesColour SpeciesVoice = VoiceSpeciesColour.None);
     // GraveShift end
 
 [Serializable, NetSerializable]

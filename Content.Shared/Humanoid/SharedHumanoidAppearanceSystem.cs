@@ -13,6 +13,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.Preferences;
 using Content.Shared._EinsteinEngines.HeightAdjust;
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Common.Barks; // Goob Station - Barks
 using Robust.Shared;
 using Robust.Shared.Configuration;
@@ -47,6 +48,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
     [Dependency] private readonly MarkingManager _markingManager = default!;
     [Dependency] private readonly GrammarSystem _grammarSystem = default!;
     [Dependency] private readonly IdentitySystem _identity = default!;
+    [Dependency] private readonly VoiceCharacterBodySystem _characterVoice = default!; // GraveShift
 
     public static readonly ProtoId<SpeciesPrototype> DefaultSpecies = "Human";
     public static readonly ProtoId<BarkPrototype> DefaultBarkVoice = "Alto"; // Goob Station - Barks
@@ -185,6 +187,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         _identity.QueueIdentityUpdate(target);
         Dirty(target, targetHumanoid);
         RaiseMarkingsChanged(target); // Goob
+        _characterVoice.Copy(source, target); // GraveShift
     }
 
     /// <summary>

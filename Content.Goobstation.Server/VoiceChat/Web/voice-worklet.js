@@ -5,6 +5,8 @@ const PREROLL_FRAMES = 5;
 const VAD_HANGOVER_FRAMES = 20;
 const LEVEL_REPORT_FRAMES = 3;
 const FLAG_TRANSMISSION_START = 1;
+const FLAG_PREVIEW = 2; // GraveShift - meant for the speaker alone, so the server drops it once the preview is over
+const PREVIEW_TAIL_FRAMES = 75; // GraveShift - 1.5 seconds, see markPreview
 
 const INDEX_TABLE = [-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8];
 const STEP_TABLE = [
@@ -174,6 +176,8 @@ class VoiceCaptureProcessor extends AudioWorkletProcessor {
         this.muted = false;
         this.allowed = false;
         this.pushToTalk = false;
+        this.preview = false; // GraveShift
+        this.previewTail = 0; // GraveShift - how many more frames keep the mark after the preview
         this.net = null;
         this.emit = this.emit.bind(this);
         this.port.onmessage = event => this.configure(event.data);
@@ -189,7 +193,7 @@ class VoiceCaptureProcessor extends AudioWorkletProcessor {
         if (message.type !== "config")
             return;
 
-        for (const key of ["mode", "threshold", "gain", "muted", "allowed", "pushToTalk"]) {
+        for (const key of ["mode", "threshold", "gain", "muted", "allowed", "pushToTalk", "preview"]) {
             if (key in message)
                 this[key] = message[key];
         }
@@ -230,8 +234,9 @@ class VoiceCaptureProcessor extends AudioWorkletProcessor {
         }
 
         const encoded = this.encoder.encode(this.pcm);
-        const wanted = this.mode === "vad" ? this.vadOpen : this.pushToTalk;
+        const wanted = this.mode === "vad" ? this.vadOpen : this.pushToTalk || this.preview; // GraveShift - preview
         const transmitting = wanted && this.allowed && !this.muted;
+        this.markPreview(transmitting); // GraveShift
 
         if (transmitting) {
             if (!this.transmitting) {
@@ -271,7 +276,22 @@ class VoiceCaptureProcessor extends AudioWorkletProcessor {
         this.peakDb = -100;
     }
 
+    // GraveShift - whoever is still talking when the preview ends believes to be alone, so the rest of the sentence keeps the
+    // mark. Not for long: with noise in voice activation nobody would hear them again.
+    markPreview(transmitting) {
+        if (this.preview)
+            this.previewTail = PREVIEW_TAIL_FRAMES;
+        else if (!transmitting)
+            this.previewTail = 0;
+        else if (this.previewTail > 0)
+            this.previewTail--;
+    }
+
     send(payload, flags) {
+        // GraveShift
+        if (this.previewTail > 0)
+            flags |= FLAG_PREVIEW;
+
         if (this.net)
             this.net.postMessage({ flags, payload: payload.buffer }, [payload.buffer]);
     }

@@ -5,6 +5,8 @@
   parent: Clothing
   id: ClothingMaskBase
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     state: icon
   - type: Item

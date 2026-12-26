@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Server.Clothing.Systems;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.KillTracking;
@@ -32,6 +33,7 @@ public sealed partial class DeathMatchRuleSystem : GameRuleSystem<DeathMatchRule
     [Dependency] private StationSpawningSystem _stationSpawning = default!;
     [Dependency] private EntityTableSystem _entityTable = default!;
     [Dependency] private KillTrackingSystem _killTracking = default!;
+    [Dependency] private VoiceCharacterBodySystem _characterVoice = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -59,6 +61,7 @@ public sealed partial class DeathMatchRuleSystem : GameRuleSystem<DeathMatchRule
             var mob = mobMaybe!.Value;
 
             _mind.TransferTo(newMind, mob);
+            _characterVoice.Join(mob, ev.Player.UserId); // GraveShift - nobody else reports this way of joining
             _outfitSystem.SetOutfit(mob, dm.Gear);
             // We need to ensure any spawned player has the kill tracker, and that Critical is used for the DeathMatch gamemode.
             var killTracker = EnsureComp<KillTrackerComponent>(mob);

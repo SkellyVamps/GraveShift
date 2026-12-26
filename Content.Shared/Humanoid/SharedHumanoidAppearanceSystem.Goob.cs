@@ -44,6 +44,7 @@ public abstract partial class SharedHumanoidAppearanceSystem
         _identity.QueueIdentityUpdate(target);
         Dirty(target, targetHumanoid);
         RaiseMarkingsChanged(target);
+        _characterVoice.Copy(source, target); // GraveShift
     }
 
     protected void RaiseMarkingsChanged(EntityUid uid)

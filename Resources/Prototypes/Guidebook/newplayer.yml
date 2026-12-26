@@ -16,6 +16,7 @@
   children:
   - Radio
   - GraveShiftNanoChat # GraveShift
+  - GraveShiftCharacterVoices # GraveShift
   - Writing
 
 - type: guideEntry

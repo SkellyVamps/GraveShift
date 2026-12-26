@@ -1421,6 +1421,38 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("text")
                         .HasColumnName("voice");
 
+                    b.Property<float>("VoiceBreathiness")
+                        .HasColumnType("real")
+                        .HasColumnName("voice_breathiness");
+
+                    b.Property<float>("VoiceBrightness")
+                        .HasColumnType("real")
+                        .HasColumnName("voice_brightness");
+
+                    b.Property<float>("VoiceFormant")
+                        .HasColumnType("real")
+                        .HasColumnName("voice_formant");
+
+                    b.Property<float>("VoiceNasality")
+                        .HasColumnType("real")
+                        .HasColumnName("voice_nasality");
+
+                    b.Property<float>("VoicePitch")
+                        .HasColumnType("real")
+                        .HasColumnName("voice_pitch");
+
+                    b.Property<float>("VoiceRoughness")
+                        .HasColumnType("real")
+                        .HasColumnName("voice_roughness");
+
+                    b.Property<bool>("VoiceSpeciesEffect")
+                        .HasColumnType("boolean")
+                        .HasColumnName("voice_species_effect");
+
+                    b.Property<float>("VoiceTremble")
+                        .HasColumnType("real")
+                        .HasColumnName("voice_tremble");
+
                     b.Property<float>("Width")
                         .HasColumnType("real")
                         .HasColumnName("width");

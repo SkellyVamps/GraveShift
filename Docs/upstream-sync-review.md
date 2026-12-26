@@ -2434,3 +2434,70 @@ Chosen while building it:
 
 The owner answered the open questions the same day; the answers are under "Owner's answers after the rebrand (2026-12-25)" and are
 built in, except that the station AI cannot use "Hold to talk" yet.
+
+## Character voices, server part (2026-12-25)
+
+Steps 2, 4 and 5 of `Docs/Designs/character-voices-design.md`: the sound, the saved character, bodies, the server side of the
+preview, the admin parts and the guide page. The character editor came after it, see the next section. Nobody has heard
+these voices with a real microphone.
+
+| Topic | Choice |
+|---|---|
+| How the voices sound | The owner listened to the samples (computer voice, 2026-12-25) and approved every ready-made voice, mask, helmet and species except Breathy. That one was made softer: of three new versions the owner chose C, warm with only a little breath |
+| New characters | Start with the player's own voice and the touch of the species. The random button of the editor keeps the voice. Characters the server makes up have the touch too |
+| Saved characters and old files | Characters saved before this, and character files without the field, keep the player's real voice: all numbers 0 and no touch of the species |
+| Limits | 4 semitones of pitch and 3 of size, `voice.character_max_pitch` and `voice.character_max_formant`. A lowered limit counts at once and cuts a saved voice when the character is next loaded or saved. `voice.character_voices` switches everything off and keeps what players chose |
+| What the owner can change without code | The ready-made voices and the list of species, in `Resources/Prototypes/_GraveShift/VoiceChat/`. How each touch sounds stays in code (`VoiceColouring`) |
+| Kinds of masks and helmets | `VoiceCovering` on the base prototypes. Masks are cloth unless they are gas or plague masks, so breath and surgical masks are cloth. Headgear is a helmet unless it is a hood, a bandana, a gas mask or a soft costume head. Hard shells over the face count as helmets too: welding masks, the slasher, spring, boogeyman and hockey masks, the pumpkin, the cardborg. Open hats still do nothing |
+| Items that only close by code | Without a kind, a mask sounds like cloth and headgear like a helmet |
+| Coverings and disguises | What is worn also muffles a disguiser and built-in voices, as before. An old voice mask with a voice switched on adds nothing of its own |
+| Old voice masks | The character's voice stays with "none", "radio" and "muffled"; the other voices replace it |
+| IPCs and others with a built-in voice | The built-in voice wins, in the preview too |
+| Bodies without a player's character | Ghost roles, animals, ghosts, the lobby, the AI and cyborgs have the real or the built-in voice |
+| Copies | The voice goes wherever the looks are copied: clones, changelings, humanoid polymorphs, holograms. The wizard's mirror and scrambled DNA leave it; after a new species the mirror gives the touch of that species |
+| Changes while talking | Another voice, species, body or disguise starts at once, with nothing left of the old one, not even its volume. A mask or megaphone blends in |
+| Frames changed with an old voice | Dropped, in the round and in the lobby. A mask or helmet does not count, because it hides nobody. While a slider moves in a preview nothing is dropped either |
+| Preview | Only in the lobby and only with voice chat on. 30 seconds in all, however often the voice is changed. A change that arrives after the end starts nothing: only the button does. The lobby and the voice of god don't get what the player says meanwhile |
+| Recordings | Hold the real voice, as before, and a note of the character's voice that others heard. While disguised there is no such note. Files of the first two versions still read, and can be continued |
+| Admin log | Joining with changed numbers is logged, in a deathmatch at every respawn. The touch of the species alone is not, nor are fighters in the Thunderdome and bodies that an admin spawns |
+| `charactervoicereset` | For moderators. Until the round ends, the player has their real voice in every body, also one with someone else's voice, and so does everyone in a body with the voice of that player. A second time takes that back. The private preview is not affected |
+
+To know:
+
+- New characters have the touch of their species, and players can turn it off in the editor. Characters that exist
+  already are not affected. The server can switch all of it off with `voice.character_voices`.
+- With a changed pitch or size the voice comes about 36 ms later, and with push-to-talk the last 36 ms of a sentence are lost.
+- The database needs a backup before the update, as always. The migration only adds columns.
+- 40 people talking at the same time, all with everything switched on, took about a quarter of one core on the build machine. 40
+  disguisers take about a fifth. This measures the sound alone, not the connections.
+
+## Character voices, editor (2026-12-25)
+
+Step 3 of `Docs/Designs/character-voices-design.md`: "Voice in voice chat" on the Identity tab of the character editor, and
+listening to it.
+
+| Topic | Choice |
+|---|---|
+| Name and place | "Voice in voice chat", under the barks. "Voice" above it stays the one for screams and laughs |
+| Own mix | Shown as "Custom, from Gravelly", or just "Custom" if it came from the player's own voice. This button is always there, greyed out while a ready-made voice is chosen, so that the sliders do not move away from the mouse. The sliders only change pitch and size, so the other five numbers tell which ready-made voice it came from. Numbers that fit none, such as from a changed file, are shown as "Custom" |
+| Sliders | Steps of 0.1. Voice size runs from small on the left to large on the right. Each has its own reset, back to the chosen voice. A slider whose limit on the server is 0 is hidden |
+| Lowered limits | The editor shows the voice as far as it is allowed. The saved numbers only change when the player changes or saves the character |
+| IPCs and others with a built-in voice | A note says so and the voices and sliders are greyed out. What was chosen is kept for another species. Listening still works and plays the built-in voice |
+| Microphone while listening | Opens by itself, without the talk key: the editor may have the keyboard, and one hand is on the sliders. The voice page says that the microphone is open and that only the player hears it. With voice activation on the page nothing changes, it still waits for a voice |
+| Nothing gets out afterwards | The page marks what it sends while the microphone is open for this. The server drops marked sound once the listening is over, also when the page hears of the end a little later. Someone who is still talking at the end keeps the mark until they pause, for at most 1.5 seconds, so that the lobby does not hear the rest of the sentence. The limit is there because noise could otherwise keep a player with voice activation unheard |
+| Muted microphone | Stays muted, both by the button in the game and by the one on the page. The editor says so for the first; it cannot see the second, so when it hears only silence for the first 3 seconds, or for 10 seconds later on, it says to look there |
+| Listening ends | With the Stop button, after 30 seconds, when the editor closes, another tab of it or another character is opened, the voice page closes, the player gets a body, or the server switches the voices off. Saving, importing and the random button go on with the new voice |
+| Slider moves while listening | Sent at most every 0.3 seconds, because the server takes five requests in a second. The last value always goes out. If the server gets too many at once, such as after a hang, it keeps the last one and takes it when the second is over |
+| End of a sentence with push-to-talk | Left as it is: with a changed pitch or size the last 36 ms are lost. Sending a little longer after the key is released is not safe, because the server decides by the key where the voice goes. The end of a sentence for the room could then go out on a radio channel that is always on |
+
+To know:
+
+- A voice page that was open before the update must be loaded again. Until then listening needs the talk key.
+- Checked on a real PostgreSQL 16 server, the kind of database the owner uses (2026-12-25): every migration ran from an empty
+  database, and the new one on a database with 20,000 characters, which came out unchanged and with the real voice. A backup
+  made with `pg_dump` came back complete. A real client saved a changed voice, which was still there after a restart of
+  server and client.
+- Not tried with a real microphone.
+- Seen on the way and older than this: the buttons of the lobby and the character editor are darker in some starts of the
+  client than in others. Probably equally strong style rules win by chance, because `BaseStylesheet.Sheetlets.cs` goes through
+  a set without an order. Not repaired yet.

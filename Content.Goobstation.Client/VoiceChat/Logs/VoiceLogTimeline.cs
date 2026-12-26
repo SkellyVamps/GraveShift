@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Goobstation.Client._GraveShift.VoiceChat; // GraveShift
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared._GraveShift.NanoChat; // GraveShift
 using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
@@ -334,6 +335,17 @@ public sealed partial class VoiceLogLane : VoiceLogTimelineControl
                 ("shown", segment.ShownName ?? string.Empty),
                 ("voice", VoiceDisguiseControl.GetVoiceName(segment.ShownVoice)));
         }
+
+        if (!segment.CharacterVoice.IsNeutral)
+        {
+            var voice = VoicePresetPrototype.Find(prototype, segment.CharacterVoice) is { } preset
+                ? Loc.GetString(preset.Name)
+                : segment.CharacterVoice.ToString();
+            name = Loc.GetString("voice-logs-character-voice", ("name", name), ("voice", voice));
+        }
+
+        if (segment.SpeciesVoice != VoiceSpeciesColour.None)
+            name = Loc.GetString("voice-logs-species-voice", ("name", name));
 
         var (radio, partner) = NanoChatCallLog.Split(segment.Channel);
         if (partner != null)

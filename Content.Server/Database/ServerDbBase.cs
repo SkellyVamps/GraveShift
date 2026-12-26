@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Shared._RMC14.LinkAccount;
@@ -299,7 +300,18 @@ namespace Content.Server.Database
                 traits.ToHashSet(),
                 loadouts,
                 barkVoice // Goob Station - Barks
-            );
+            )
+                // GraveShift start
+                .WithCharacterVoice(new VoiceProfile(
+                    profile.VoicePitch,
+                    profile.VoiceFormant,
+                    profile.VoiceBrightness,
+                    profile.VoiceRoughness,
+                    profile.VoiceBreathiness,
+                    profile.VoiceNasality,
+                    profile.VoiceTremble))
+                .WithSpeciesVoiceEffect(profile.VoiceSpeciesEffect);
+            // GraveShift end
         }
 
         private static Profile ConvertProfiles(HumanoidCharacterProfile humanoid, int slot, Profile? profile = null)
@@ -353,6 +365,16 @@ namespace Content.Server.Database
             );
 
             profile.BarkVoice = humanoid.BarkVoice; // Goob Station - Barks
+            // GraveShift start
+            profile.VoicePitch = humanoid.CharacterVoice.Pitch;
+            profile.VoiceFormant = humanoid.CharacterVoice.Formant;
+            profile.VoiceBrightness = humanoid.CharacterVoice.Brightness;
+            profile.VoiceRoughness = humanoid.CharacterVoice.Roughness;
+            profile.VoiceBreathiness = humanoid.CharacterVoice.Breathiness;
+            profile.VoiceNasality = humanoid.CharacterVoice.Nasality;
+            profile.VoiceTremble = humanoid.CharacterVoice.Tremble;
+            profile.VoiceSpeciesEffect = humanoid.SpeciesVoiceEffect;
+            // GraveShift end
 
             profile.Loadouts.Clear();
 

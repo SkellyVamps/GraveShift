@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.SlaughterDemon;
 using Content.Server.Guardian;
 using Content.Server.Humanoid;
@@ -30,6 +31,7 @@ public sealed class WizardMirrorSystem : SharedWizardMirrorSystem
     [Dependency] private readonly MetaDataSystem _meta = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly MindSystem _mind = default!;
+    [Dependency] private readonly VoiceCharacterBodySystem _characterVoice = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -108,6 +110,7 @@ public sealed class WizardMirrorSystem : SharedWizardMirrorSystem
             {
                 RemCompDeferred<PolymorphedEntityComponent>(newUid.Value);
                 humanoid = EnsureComp<HumanoidAppearanceComponent>(newUid.Value);
+                _characterVoice.Copy(target, newUid.Value); // GraveShift - before target changes
                 target = newUid.Value;
                 _humanoid.SetSpecies(target, profile.Species, false, humanoid);
             }

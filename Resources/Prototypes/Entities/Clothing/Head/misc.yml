@@ -28,6 +28,8 @@
   name: chicken head
   description: "It's a chicken head. Bok bok bok!"
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Misc/chickenhead.rsi
   - type: Clothing
@@ -132,6 +134,8 @@
   name: richard
   description: 'Do you like hurting people?'
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Misc/richard.rsi
   - type: Clothing
@@ -153,6 +157,8 @@
   name: skub hat
   description: 'Best paired with the Skub Suit.'
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Misc/skubhead.rsi
   - type: Clothing
@@ -286,6 +292,8 @@
   name: squiddy
   description: "Scare your friends with this eldritch mask."
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Misc/squiddy.rsi
   - type: Clothing

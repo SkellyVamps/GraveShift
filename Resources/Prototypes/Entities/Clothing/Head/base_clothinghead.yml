@@ -5,6 +5,8 @@
   parent: [SolutionFood, SolutionToolSmall, Clothing]
   id: ClothingHeadBase
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Helmet
   - type: Clothing
     slots:
     - HEAD
@@ -161,6 +163,8 @@
   name: base hardsuit helmet
   categories: [ HideSpawnMenu ]
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Helmet
 # SlotBlocker blocked until UI change
 #  - type: SlotBlock
 #    slots: [ears, eyes, mask]

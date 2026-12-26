@@ -7,6 +7,8 @@
   name: base modsuit helmet
   categories: [ HideSpawnMenu ]
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Helmet
   - type: Sprite
     state: icon
   - type: Clickable

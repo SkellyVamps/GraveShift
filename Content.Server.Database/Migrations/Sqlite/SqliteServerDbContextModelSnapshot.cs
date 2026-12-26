@@ -1346,6 +1346,38 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("voice");
 
+                    b.Property<float>("VoiceBreathiness")
+                        .HasColumnType("REAL")
+                        .HasColumnName("voice_breathiness");
+
+                    b.Property<float>("VoiceBrightness")
+                        .HasColumnType("REAL")
+                        .HasColumnName("voice_brightness");
+
+                    b.Property<float>("VoiceFormant")
+                        .HasColumnType("REAL")
+                        .HasColumnName("voice_formant");
+
+                    b.Property<float>("VoiceNasality")
+                        .HasColumnType("REAL")
+                        .HasColumnName("voice_nasality");
+
+                    b.Property<float>("VoicePitch")
+                        .HasColumnType("REAL")
+                        .HasColumnName("voice_pitch");
+
+                    b.Property<float>("VoiceRoughness")
+                        .HasColumnType("REAL")
+                        .HasColumnName("voice_roughness");
+
+                    b.Property<bool>("VoiceSpeciesEffect")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("voice_species_effect");
+
+                    b.Property<float>("VoiceTremble")
+                        .HasColumnType("REAL")
+                        .HasColumnName("voice_tremble");
+
                     b.Property<float>("Width")
                         .HasColumnType("REAL")
                         .HasColumnName("width");
