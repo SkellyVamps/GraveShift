@@ -65,19 +65,19 @@ Your answers on every judgement call made up to March 2026. "Applied" means chan
 In this order unless you say otherwise:
 1. **Warnings as errors:** clean up compiler warnings, then turn `TreatWarningsAsErrors` back on in `MSBuild/Content.props`.
 2. ~~**Solution access:** convert Goob systems that read reagent solutions directly to the chemistry API, then restore official's access lock.~~ No longer needed: official removed the lock in its April 2026 solutions refactor.
-3. **Predicted batteries:** port official's `PredictedBattery` onto Goob's battery code (stun baton, stun prod, mechs).
-4. **Research "Rediscover" button** (#32931): port onto Goob's research code.
+3. ~~**Predicted batteries.**~~ Done 2026-12-26: they came with the final merge, and Goob's battery features were repaired to match.
+4. ~~**Research "Rediscover" button** (#32931).~~ Dropped (owner, 2026-12-26): official took it out again after two weeks, and our console shows the whole technology tree, so there is nothing to reroll.
 5. **Defibrillator test:** write a Shitmed-aware version of official's revive test and un-skip it.
 6. **Vulpkanin:** move to official's Vulpkanin species, porting Goob's extras onto it.
 7. **Body system:** move Shitmed (surgery, wounds, limbs) onto official's new body system ("Nubody"). This is the largest of these and unblocks the official content that is currently skipped or converted.
 8. **Rebrand** to "The Grave Yard Shift" (see `Docs/Branding/graveyard-shift-concepts.md`), keeping Goob's patron features for your own Patreon or admin hand-outs.
-9. **Admin help name links and AFK ping:** port official's clickable "quick info" player names and AFK ping (June 2026) onto Goob's admin help system. The name links are done (2026-12-25).
+9. ~~**Admin help name links and AFK ping.**~~ Done: the name links on 2026-12-25, and on 2026-12-26 writing in admin help counts as activity, as in official.
 10. **Guardian (holoparasite):** move Goob's server guardian, including the magical lamp, onto official's shared guardian code (official moved it in June 2026).
 11. ~~**Old-format overrides:**~~ Done in April (you chose "Now, before May"). See the Month 12 review decisions.
 12. **Vehicles:** port official's vehicle system (keys, new wheelchair and janicart, vehicle-driven mechs) onto Goob's mechs and vehicles.
-13. **Voice picker:** make the character editor's voice choice drive emote sounds (Goob still takes them from the character's sex).
+13. ~~**Voice picker.**~~ Done 2026-12-26: the voice chosen in the character editor decides emote sounds.
 14. **Antag selection:** move to official's rewritten selection (#43191: one shared draw across all rules, job whitelists, ghost roles for unfilled slots, the all-presets test), keeping Goob's fairness: playtime-since-last-antag weighting in official's weight hook, Goob's late-join odds and the Thunderdome exclusion. 86 antag definitions (58 Goob-only) and 53 code files to convert.
-15. **Weather:** move Goob's weather (Lavaland) onto official's entity-based weather.
+15. ~~**Weather.**~~ Done 2026-12-26: Goob's weather runs on official's entity-based weather.
 16. **Integrated voice fork features (last, after everything is current):** bring over the work on `SkellyVamps/space-station-14`, branch `feature/integrated-voice`: radio channel selection for voice, the who-is-talking list and its visual effects, voice range selection and keybind, and showing the source a voice comes from.
 
 **Original features to design and build ourselves (chosen 2026-12-21, after the merge).** These are inspired by features seen on Imperial Space. Imperial's code, text and art are all rights reserved, so nothing is copied or ported: each is designed from the behaviour described in `Docs/imperial-feature-inventory.md` and built on our own code, names, numbers and art.
@@ -154,7 +154,7 @@ _Added month by month below._
   - Traitor objective weights: official made "die a glorious death" four times as likely (0.05 to 0.2); Goob's 0.05 kept, with Goob's hijack objective still on.
   - Lobby screens and lobby UI: official reworked lobby backgrounds (artist credits per screen). Goob's lobby kept, since the rebrand will replace lobby art anyway. Official's format is worth revisiting during the rebrand.
   - Wizard objectives stay commented out as Goob had them. README and Patrons stay Goob's until the rebrand.
-- **Not ported yet:** official's predicted batteries (#41379, #41600 and related). Goob's battery code doesn't have the `PredictedBattery` component, so the stun baton, stun prod and mech construction keep the plain `Battery`. Later months may lean on this more; I'll note each time it comes up.
+- **Not ported yet:** official's predicted batteries (#41379, #41600 and related). Goob's battery code doesn't have the `PredictedBattery` component, so the stun baton, stun prod and mech construction keep the plain `Battery`. Later months may lean on this more; I'll note each time it comes up. (Came with the final merge; see "Battery repairs" below.)
 - Official deleted the old basic hardsuit helmet sprites (#41490), which nothing used; Goob's leftover Hydrakin image in that folder went with them.
 
 ### Month 8: official through 2025-12-31 (e9932ec0ea)
@@ -2538,3 +2538,67 @@ The owner tested the server and reported that an intercom's window opened for th
 | Channels | The list has "All channels": sends to and plays every channel the intercom has. Intercoms still start on one channel (owner) |
 | Voice-only channels, such as Security 1 or Brig | They stay separate. An intercom or headset on plain Security is not heard on them (owner) |
 | Our choices | "All channels" only shows with two or more channels. Typed words that come in on several channels are spoken once. If keys are taken out until one channel is left, the intercom is on that one |
+
+## Bigger official features (started 2026-12-26)
+
+Order: small ones and battery repairs, weather, vehicles, mechs, antagonist selection, guardians, Vulpkanin, body system
+last. The predicted batteries of follow-up 3 turned out to be in already, since official's own battery code came with the
+final merge. Only repairs to Goob's battery features remain.
+
+Owner's answers:
+
+| Topic | Choice |
+|---|---|
+| Research "Rediscover" button | Dropped |
+| Emote voice when a character's sex changes in the round | Changes to the usual voice of the new sex |
+| Buildable ship guns | Recharge only with power and drain without it. The L85, Whirlwind and Vanyk keep the recharge speed they have now |
+| Volume of snow and rainstorms | Goob's quiet level |
+| Hits on a vehicle | Only the vehicle takes the damage, not the rider |
+| Janicart | Goob's speed and toughness with official's trash bag slot and look |
+| Wheelchair | Goob's speed, price and horn |
+| Vehicles that need a hand | Official's way: getting on drops a held item, and you get off by unbuckling |
+| Pacifists | Cannot attack a vehicle, mech or cardboard box while someone drives it |
+| Mech speed, health, punches and damage to the pilot | Goob's numbers for all mechs |
+| Mech walking | Uses battery power at half of official's rate, so 1 per second. The lamp stays free, as today |
+| Mech battery and equipment | Can be changed while someone is inside, as today |
+
+### Voice picker (follow-up 13), 2026-12-26
+
+- Voice picker: the voice chosen in the character editor now decides screams, laughs, cries and other emote sounds. Voice chat voices and bark voices are separate and unchanged.
+- Owner's decision: when a character's sex changes during a round, the voice changes to the usual one for the new sex. This covers the chemical and the wizard's mirror. If the mirror leaves the sex alone, the picked voice stays, also in a new species that offers it.
+- A saved voice that is empty, unknown or not offered by the species becomes the usual one for the character's sex. The same goes for character files from before the voice setting.
+- Some characters will sound different: a voice saved against the character's sex did nothing before and now counts.
+- Each species has its own voice list, copied from the sounds its body already had. Added for Chitinid, Feroxi, Harpy, Hydrakin, IPC, Plasmaman, Resomi, Rodentia, Shadowkin, Synth, Tajaran, Vulpkanin, Felinid, Kobold, Monkey and Scurret.
+- Judgement call: moths are offered Goob's masculine and feminine moth voices. Official's neutral moth voice is no longer offered; saved characters with it get the one for their sex, which is how they sounded before.
+- Judgement call: what replaces a voice for a while still wins, and the character's own voice returns afterwards: zombies, cluwnes, the shadow cloak and the cosmic cult helmet. The slaughter demon heart also still wins, but removing it takes away the body's voice component altogether, as before.
+- Judgement call: holo-clones use robot sounds for every sex. The data named them only for unsexed people, so holograms of men and women had no emote sounds.
+- Clones, changelings in disguise and other full copies have the voice of the original. Copies that keep their own species take the voice only if that species has it.
+- Bug fix: kobolds and scurrets made monkey noises, because the monkey sound table they inherit won over their own sounds. Confirmed from the data, not by listening in game.
+- Not changed: a lich's body gets its sex set directly, without a voice update. All skeleton voices are the same, so nothing is audible.
+
+### Battery repairs (follow-up 3), 2026-12-26
+
+- Follow-up 3 (predicted batteries): already merged, since official folded them into the normal battery on 2025-12-19 and we have that code. What remained was a clean-up of Goob systems that still read batteries the old way, now written. The month 7 'Not ported yet' note and line 121 of the handoff document are out of date. Mechs stay with the vehicle and mech port.
+- Ship guns (owner): recharge with power, drain without it. The L85 (550), Whirlwind (60) and Vanyk (60) keep the recharge speed of their prototype; their written powered speeds were 100, 250 and 350.
+- Ship guns, consequence: network load while recharging follows the recharge speed. L85 200 to 650 W, Whirlwind 450 to 260 W, Vanyk 950 to 660 W.
+- Ship guns, other speeds: the Bofors and Kargil also have a mismatch (12000 written on the battery, 800 and 700 as powered speed). They pause for 300 seconds after a shot, after which the powered speed already applied, so nothing changes in practice.
+- Ship guns, correction: the old switch depended on timing. A gun placed next to a live power source could have picked up its written speed by chance; the speeds the owner was shown are the ones guns normally had.
+- Energy shield, deathsquad shield and battery-powered medical beam guns: unlock at 10% charge, checked once a second. The energy shield recharges at 2 per second when drained and 3 otherwise, the deathsquad shield at 100 and 150.
+- Microreactor cell: stops recharging for the length of the EMP. It is also marked as disabled by the EMP, with the usual examine text and sparks. Other batteries are unaffected.
+- IPC battery drain: same amount as before, but sent as a steady rate. A drain that changes with temperature is updated at most once a second and only if it differs by more than about half a percent. Death, ghosting or removing the cell end it at once.
+- Known limit: only the server knows the steady IPC drain, so a client may show that battery without it. Nothing reads it there today.
+- The Rubicon, Marauder and Dymere launchers have a powered speed written down but do not recharge at all. Left as they are.
+
+### Weather as map status effects (follow-up 15), 2026-12-26
+
+- Weather (follow-up 15): official's entity-based weather (#41427 with its later fixes #45370 and #45880) replaces the old weather system. Each weather is now a status effect on the map, and several can run at once.
+- Owner's decision: medium snow, heavy snow, the Void heretic's snow and the rainstorm keep Goob's quiet level (-20 dB). Official uses -6 dB for the three weathers it shares with us.
+- Lavaland ash storms are meant to play as before: 10 to 15 minutes of calm, light ash for 90 to 120 seconds, the storm for 90 to 120 seconds, then 30 seconds of light ash, each fading into the next over 15 seconds. The storm deals 4 heat about once a second to living mobs in the open, nothing while fading in or out, and nothing to the dead, those under a roof or those immune to weather.
+- The timetable's old quirk is kept on purpose: when it works out the overlap it looks one stage too far ahead, so light ash is scheduled to last 30 seconds beyond its stage and the storm 15 seconds. Changing that would change how long storms hurt.
+- Official weather has no damage. Ours is a separate part added to the ash storm (WeatherDamage), so any other weather can be given damage in data.
+- Judgement call: removing weather that is already fading out does not make it last longer. Official restarts the 15 seconds; Goob did not.
+- Judgement call: weather sound stops as soon as a player has no body, for example after returning to the lobby. Neither official nor the old code did this reliably.
+- The official weather trigger effect treats a duration as an end time, so timed weather would last too long. Ours is corrected. No prototype uses the effect today.
+- Admins: the `weather` command is replaced by `weatherset`, `weatheradd` and `weatherremove`, and weather names now start with Weather (WeatherStorm, WeatherAshfall). Clearing weather still clears everything on that map, so the death of the last ascended Void heretic also ends a Slasher's storm, as before.
+- Weather is sent to every client, wherever the player is, as in official. Bandwidth has not been measured with many players.
+- No map file was changed.
