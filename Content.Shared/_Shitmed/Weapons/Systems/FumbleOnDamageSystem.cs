@@ -40,7 +40,7 @@ public sealed class FumbleOnDamageSystem : EntitySystem
             foreach (var part in _body.GetBodyChildrenOfType(uid, BodyPartType.Hand))
             {
                 // Holy shit I need to add slotId assignment to each part this is so ass :wilted_rose:
-                if (SharedBodySystem.GetPartSlotContainerId(part.Component.ParentSlot?.Id ?? "") == hand)
+                if (SharedBodySystem.GetHandName(part.Component) == hand) // GraveShift
                 {
                     ev2 = new AttemptHandsMeleeEvent(part.Component.Symmetry);
                     RaiseLocalEvent(part.Id, ev2);
@@ -73,7 +73,7 @@ public sealed class FumbleOnDamageSystem : EntitySystem
         {
             foreach (var part in _body.GetBodyChildrenOfType(uid, BodyPartType.Hand))
             {
-                if (SharedBodySystem.GetPartSlotContainerId(part.Component.ParentSlot?.Id ?? "") == hand)
+                if (SharedBodySystem.GetHandName(part.Component) == hand) // GraveShift
                 {
                     ev2 = new AttemptHandsShootEvent(part.Component.Symmetry);
                     RaiseLocalEvent(part.Id, ev2);

@@ -202,7 +202,7 @@ public sealed partial class ServerHealthAnalyzerSystem : HealthAnalyzerSystem
                 break;
 
             case HealthAnalyzerMode.Organs:
-                bleeding = FetchBleedData(body);
+                bleeding = FetchBleedData((target, body)); // GraveShift
                 var organs = FetchOrganData(target);
                 _uiSystem.ServerSendUiMessage(healthAnalyzer.Owner, HealthAnalyzerUiKey.Key, new HealthAnalyzerOrgansMessage(
                     GetNetEntity(target),
@@ -217,7 +217,7 @@ public sealed partial class ServerHealthAnalyzerSystem : HealthAnalyzerSystem
                 break;
 
             case HealthAnalyzerMode.Chemicals:
-                bleeding = FetchBleedData(body);
+                bleeding = FetchBleedData((target, body)); // GraveShift
                 var chemicals = FetchChemicalData(target);
                 _uiSystem.ServerSendUiMessage(healthAnalyzer.Owner, HealthAnalyzerUiKey.Key, new HealthAnalyzerChemicalsMessage(
                     GetNetEntity(target),
@@ -243,7 +243,7 @@ public sealed partial class ServerHealthAnalyzerSystem : HealthAnalyzerSystem
         pain = new();
         bleeding = new();
 
-        if (body.RootContainer.ContainedEntity is not { } rootPart)
+        if (_bodySystem.GetRootPartOrNull((target, body)) is not { } rootPart) // GraveShift
             return;
 
         foreach (var (woundable, component) in _woundSystem.GetAllWoundableChildren(rootPart))
@@ -255,11 +255,11 @@ public sealed partial class ServerHealthAnalyzerSystem : HealthAnalyzerSystem
         }
     }
 
-    private Dictionary<TargetBodyPart, bool> FetchBleedData(BodyComponent body)
+    private Dictionary<TargetBodyPart, bool> FetchBleedData(Entity<BodyComponent?> body) // GraveShift
     {
         var bleeding = new Dictionary<TargetBodyPart, bool>();
 
-        if (body.RootContainer.ContainedEntity is not { } rootPart)
+        if (_bodySystem.GetRootPartOrNull(body) is not { } rootPart) // GraveShift
             return bleeding;
 
         foreach (var (woundable, component) in _woundSystem.GetAllWoundableChildren(rootPart))

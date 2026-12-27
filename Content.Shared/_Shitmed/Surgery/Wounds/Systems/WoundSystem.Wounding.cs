@@ -25,8 +25,7 @@ public sealed partial class WoundSystem
     {
         SubscribeLocalEvent<WoundableComponent, ComponentInit>(OnWoundableInit);
         SubscribeLocalEvent<WoundableComponent, MapInitEvent>(OnWoundableMapInit);
-        SubscribeLocalEvent<WoundableComponent, EntInsertedIntoContainerMessage>(OnWoundableInserted);
-        SubscribeLocalEvent<WoundableComponent, EntRemovedFromContainerMessage>(OnWoundableRemoved);
+        // GraveShift: the body system links and unlinks the wounds of limbs itself
         SubscribeLocalEvent<WoundComponent, EntGotInsertedIntoContainerMessage>(OnWoundInserted);
         SubscribeLocalEvent<WoundComponent, EntGotRemovedFromContainerMessage>(OnWoundRemoved);
         SubscribeLocalEvent<WoundableComponent, AttemptEntityContentsGibEvent>(OnWoundableContentsGibAttempt);
@@ -102,30 +101,6 @@ public sealed partial class WoundSystem
         wound.HoldingWoundable = EntityUid.Invalid;
 
         QueueDel(woundEntity);
-    }
-
-    private void OnWoundableInserted(EntityUid parentEntity, WoundableComponent parentWoundable, EntInsertedIntoContainerMessage args)
-    {
-        if (!TryComp<WoundableComponent>(args.Entity, out var childWoundable))
-            return;
-
-        InternalAddWoundableToParent(parentEntity, args.Entity, parentWoundable, childWoundable);
-
-        if (TryComp<BodyPartComponent>(parentEntity, out var bodyPart)
-            && bodyPart.Body is { } body)
-            _trauma.UpdateBodyBoneAlert(body);
-    }
-
-    private void OnWoundableRemoved(EntityUid parentEntity, WoundableComponent parentWoundable, EntRemovedFromContainerMessage args)
-    {
-        if (!TryComp<WoundableComponent>(args.Entity, out var childWoundable))
-            return;
-
-        InternalRemoveWoundableFromParent(parentEntity, args.Entity, parentWoundable, childWoundable);
-
-        if (TryComp<BodyPartComponent>(parentEntity, out var bodyPart)
-            && bodyPart.Body is { } body)
-            _trauma.UpdateBodyBoneAlert(body);
     }
 
     private void OnWoundableContentsGibAttempt(EntityUid uid, WoundableComponent comp, ref AttemptEntityContentsGibEvent args)

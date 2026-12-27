@@ -217,7 +217,7 @@ public partial class TraumaSystem
 
         bool hasBrokenBones = false;
 
-        var rootPart = bodyComp.RootContainer?.ContainedEntity;
+        var rootPart = _body.GetRootPartOrNull((body, bodyComp)); // GraveShift
         if (rootPart.HasValue)
         {
             foreach (var (_, woundable) in _wound.GetAllWoundableChildren(rootPart.Value))

@@ -531,6 +531,10 @@ public sealed partial class WoundSystem
     /// <summary>
     /// Parents a woundable to another
     /// </summary>
+    /// <remarks>
+    /// GraveShift: the only place where the wounds of a limb are linked to those of its parent. The body system calls it
+    /// for every limb that is put onto another, so nothing else has to.
+    /// </remarks>
     /// <param name="parentEntity">Owner of the new parent</param>
     /// <param name="childEntity">Owner of the woundable we want to attach</param>
     /// <param name="parentWoundable">The new parent woundable component</param>
@@ -543,17 +547,20 @@ public sealed partial class WoundSystem
         WoundableComponent? childWoundable = null)
     {
         if (!Resolve(parentEntity, ref parentWoundable, false)
-            || !Resolve(childEntity, ref childWoundable, false)
-            || childWoundable.ParentWoundable == null)
+            || !Resolve(childEntity, ref childWoundable, false)) // GraveShift: works without an earlier parent
             return false;
 
         InternalAddWoundableToParent(parentEntity, childEntity, parentWoundable, childWoundable);
+        UpdateBoneAlertOf(parentEntity); // GraveShift
         return true;
     }
 
     /// <summary>
     /// Removes a woundable from its parent (if present)
     /// </summary>
+    /// <remarks>
+    /// GraveShift: the only place where that link is broken. The body system calls it for every limb that comes off.
+    /// </remarks>
     /// <param name="parentEntity">Owner of the parent woundable</param>
     /// <param name="childEntity">Owner of the child woundable</param>
     /// <param name="parentWoundable"></param>
@@ -566,12 +573,20 @@ public sealed partial class WoundSystem
         WoundableComponent? childWoundable = null)
     {
         if (!Resolve(parentEntity, ref parentWoundable, false)
-            || !Resolve(childEntity, ref childWoundable, false)
-            || childWoundable.ParentWoundable == null)
+            || !Resolve(childEntity, ref childWoundable, false)) // GraveShift: works without a known parent
             return false;
 
         InternalRemoveWoundableFromParent(parentEntity, childEntity, parentWoundable, childWoundable);
+        UpdateBoneAlertOf(parentEntity); // GraveShift
         return true;
+    }
+
+    // GraveShift: a limb that comes or goes can bring or take broken bones
+    private void UpdateBoneAlertOf(EntityUid limb)
+    {
+        if (TryComp<BodyPartComponent>(limb, out var bodyPart)
+            && bodyPart.Body is { } body)
+            _trauma.UpdateBodyBoneAlert(body);
     }
 
     private void FixWoundableRoots(EntityUid targetEntity, WoundableComponent targetWoundable)

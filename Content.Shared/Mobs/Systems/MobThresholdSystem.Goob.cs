@@ -25,7 +25,7 @@ public sealed partial class MobThresholdSystem
             body.BodyType != BodyType.Complex)
             return damage;
 
-        if (body.RootContainer?.ContainedEntity is not { } rootPart)
+        if (_body.GetRootPartOrNull((target, body)) is not { } rootPart) // GraveShift
             return damage;
 
         FixedPoint2 result = FixedPoint2.Zero;

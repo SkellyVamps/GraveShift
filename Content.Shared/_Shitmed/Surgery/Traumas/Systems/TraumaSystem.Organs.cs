@@ -252,17 +252,17 @@ public partial class TraumaSystem
 
         organ.OrganIntegrity = FixedPoint2.Clamp(organ.IntegrityCap - totalDamage, 0, organ.IntegrityCap);
 
-        _container.TryGetContainingContainer((uid, Transform(uid), MetaData(uid)), out var container);
+        var limb = _body.GetParentPartOrNull(uid); // GraveShift
 
         if (oldIntegrity != organ.OrganIntegrity)
         {
             var ev = new OrganIntegrityChangedEvent(oldIntegrity, organ.OrganIntegrity);
             RaiseLocalEvent(uid, ref ev);
 
-            if (container != null)
+            if (limb != null)
             {
                 var ev1 = new OrganIntegrityChangedEventOnWoundable((uid, organ), oldIntegrity, organ.OrganIntegrity);
-                RaiseLocalEvent(container.Owner, ref ev1);
+                RaiseLocalEvent(limb.Value, ref ev1);
             }
         }
 
@@ -284,10 +284,10 @@ public partial class TraumaSystem
         {
             var ev = new OrganDamageSeverityChanged(organ.OrganSeverity, nearestSeverity);
             RaiseLocalEvent(uid, ref ev);
-            if (container != null)
+            if (limb != null)
             {
                 var ev1 = new OrganDamageSeverityChangedOnWoundable((uid, organ), organ.OrganSeverity, nearestSeverity);
-                RaiseLocalEvent(container.Owner, ref ev1);
+                RaiseLocalEvent(limb.Value, ref ev1);
             }
         }
 

@@ -395,7 +395,7 @@ public sealed partial class WoundSystem : EntitySystem
                 && bodyPart.Body.HasValue
                 && TryComp<BodyComponent>(bodyPart.Body.Value, out var bodyComp))
             {
-                var rootPart = bodyComp.RootContainer?.ContainedEntity;
+                var rootPart = _body.GetRootPartOrNull((bodyPart.Body.Value, bodyComp)); // GraveShift
                 if (rootPart.HasValue)
                 {
                     foreach (var woundable in GetAllWoundableChildren(rootPart.Value))

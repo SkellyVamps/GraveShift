@@ -36,8 +36,9 @@ public partial class SharedBodySystem
         // TODO: This doesn't handle comp removal on child ents.
 
         // If you modify this also see the Body partial for root parts.
-        SubscribeLocalEvent<BodyPartComponent, EntInsertedIntoContainerMessage>(OnBodyPartInserted);
-        SubscribeLocalEvent<BodyPartComponent, EntRemovedFromContainerMessage>(OnBodyPartRemoved);
+        // GraveShift: these also link and unlink the wounds, see SharedBodySystem.Storage.cs
+        SubscribeLocalEvent<BodyPartComponent, EntInsertedIntoContainerMessage>(OnInsertedIntoPart);
+        SubscribeLocalEvent<BodyPartComponent, EntRemovedFromContainerMessage>(OnRemovedFromPart);
 
         // Shitmed Change
         SubscribeLocalEvent<BodyPartComponent, MapInitEvent>(OnMapInit);

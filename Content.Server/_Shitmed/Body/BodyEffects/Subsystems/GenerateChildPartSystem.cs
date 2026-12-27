@@ -4,7 +4,6 @@ using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared._Shitmed.BodyEffects.Subsystems;
 using Robust.Shared.Map;
-using Robust.Shared.Containers;
 using System.Numerics;
 
 namespace Content.Server._Shitmed.BodyEffects.Subsystems;
@@ -12,7 +11,6 @@ namespace Content.Server._Shitmed.BodyEffects.Subsystems;
 public sealed class GenerateChildPartSystem : EntitySystem
 {
     [Dependency] private readonly SharedBodySystem _bodySystem = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -31,12 +29,9 @@ public sealed class GenerateChildPartSystem : EntitySystem
         if (component.ChildPart == null || TerminatingOrDeleted(component.ChildPart))
             return;
 
-        if (!_container.TryGetContainingContainer(
-                (component.ChildPart.Value, Transform(component.ChildPart.Value), MetaData(component.ChildPart.Value)),
-                out var container))
+        if (!_bodySystem.ForceDetachPart(component.ChildPart.Value)) // GraveShift
             return;
 
-        _container.Remove(component.ChildPart.Value, container, false, true);
         QueueDel(component.ChildPart);
     }
 

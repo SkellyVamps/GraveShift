@@ -109,8 +109,7 @@ namespace Content.Server.Body.Commands
 
             part.SlotId = part.GetHashCode().ToString();
             // Shitmed Change End
-            // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
-            if (body.RootContainer.ContainedEntity != null)
+            if (bodySystem.GetRootPartOrNull((bodyId, body)) != null) // GraveShift
             {
                 bodySystem.AttachPartToRoot(bodyId, partUid.Value, body, part);
             }

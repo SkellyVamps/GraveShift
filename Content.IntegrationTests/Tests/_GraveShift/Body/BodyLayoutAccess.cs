@@ -8,7 +8,6 @@ using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.FixedPoint;
-using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Body;
@@ -32,7 +31,7 @@ public static class BodyLayoutAccess
     /// </summary>
     public static string HandName(string hand)
     {
-        return hand.Replace(SharedBodySystem.PartSlotContainerIdPrefix, "");
+        return SharedBodySystem.GetSlotOfHand(hand) ?? hand;
     }
 
     /// <summary>
@@ -57,14 +56,10 @@ public static class BodyLayoutAccess
     /// </summary>
     public static IEnumerable<(string Slot, EntityUid? Organ)> OrganSlots(IEntityManager entMan, EntityUid limb)
     {
-        var containers = entMan.System<SharedContainerSystem>();
+        var bodies = entMan.System<SharedBodySystem>();
         foreach (var slot in entMan.GetComponent<BodyPartComponent>(limb).Organs.Keys)
         {
-            EntityUid? organ = null;
-            if (containers.TryGetContainer(limb, SharedBodySystem.GetOrganContainerId(slot), out var container)
-                && container.ContainedEntities.Count > 0)
-                organ = container.ContainedEntities[0];
-
+            bodies.TryGetOrganSlotContent(limb, slot, out var organ);
             yield return (slot, organ);
         }
     }

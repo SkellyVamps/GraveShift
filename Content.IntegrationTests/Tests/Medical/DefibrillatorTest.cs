@@ -4,6 +4,7 @@ using Content.IntegrationTests.Tests.Helpers;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Shared._Shitmed.Body; // GraveShift
 using Content.Shared.Body.Components; // GraveShift
+using Content.Shared.Body.Systems; // GraveShift
 using Content.Shared.Buckle;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Chat;
@@ -187,7 +188,7 @@ public sealed class DefibrillatorTest : InteractionTest
     {
         if (SEntMan.TryGetComponent(target, out BodyComponent? body)
             && body.BodyType == BodyType.Complex
-            && body.RootContainer?.ContainedEntity is { } rootPart
+            && SEntMan.System<SharedBodySystem>().GetRootPartOrNull((target, body)) is { } rootPart
             && SEntMan.TryGetComponent(rootPart, out DamageableComponent? rootDamageable))
         {
             damageableSystem.SetDamage((rootPart, rootDamageable), damage);

@@ -8,13 +8,13 @@ using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Damage.Prototypes;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 
 namespace Content.Server.Ghost;
 
 public sealed partial class GhostSystem
 {
     [Dependency] private readonly GhostVisibilitySystem _ghostVisibility = default!;
+    [Dependency] private readonly SharedBodySystem _body = default!; // GraveShift
 
 
     private static readonly ProtoId<DamageTypePrototype> IonDamageType = "Ion";
@@ -35,7 +35,7 @@ public sealed partial class GhostSystem
     {
         if (TryComp<BodyComponent>(playerEntity, out var body)
             && body.BodyType == BodyType.Complex
-            && body.RootContainer.ContainedEntities.FirstOrNull() is { } root)
+            && _body.GetRootPartOrNull((playerEntity, body)) != null) // GraveShift
             return TargetBodyPart.All;
         return null;
     }

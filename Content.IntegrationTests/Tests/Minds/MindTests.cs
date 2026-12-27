@@ -13,6 +13,7 @@ using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
+using Content.Shared.Body.Systems; // GraveShift
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
@@ -159,7 +160,7 @@ public sealed partial class MindTests : GameTest
 
             if (entMan.TryGetComponent(entity, out BodyComponent? body) &&
                 body.BodyType == BodyType.Complex &&
-                body.RootContainer?.ContainedEntity is EntityUid rootPart)
+                entMan.System<SharedBodySystem>().GetRootPartOrNull((entity, body)) is { } rootPart) // GraveShift
             {
                 foreach (var (woundable, _) in woundSystem.GetAllWoundableChildren(rootPart))
                 {

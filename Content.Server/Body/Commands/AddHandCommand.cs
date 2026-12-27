@@ -115,7 +115,9 @@ namespace Content.Server.Body.Commands
                     return;
             }
 
-            if (!_entManager.TryGetComponent(entity, out BodyComponent? body) || body.RootContainer.ContainedEntity == null)
+            var bodySystem = _entManager.System<BodySystem>(); // GraveShift: moved up
+
+            if (!_entManager.TryGetComponent(entity, out BodyComponent? body) || bodySystem.GetRootPartOrNull((entity, body)) == null) // GraveShift
             {
                 var location = _entManager.GetComponentOrNull<BodyPartComponent>(hand)?.Symmetry switch
                 {
@@ -136,8 +138,6 @@ namespace Content.Server.Body.Commands
                 shell.WriteLine($"Hand entity {hand} does not have a {nameof(BodyPartComponent)} component.");
                 return;
             }
-
-            var bodySystem = _entManager.System<BodySystem>();
 
             var attachAt = bodySystem.GetBodyChildrenOfType(entity, BodyPartType.Arm, body).FirstOrDefault();
             if (attachAt == default)

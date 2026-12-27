@@ -93,7 +93,7 @@ public sealed partial class WoundSystem
             return false;
 
         // Get the root part of the body
-        var rootPart = component.RootContainer.ContainedEntity;
+        var rootPart = _body.GetRootPartOrNull((body, component)); // GraveShift
         if (!rootPart.HasValue)
             return false;
 

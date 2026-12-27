@@ -133,7 +133,7 @@ namespace Content.Server.Hands.Systems
         }
 
         private void HandleBodyPartEnabled(EntityUid uid, HandsComponent component, ref BodyPartEnabledEvent args) =>
-            TryAddHand(uid, component, args.Part, SharedBodySystem.GetPartSlotContainerId(args.Part.Comp.ParentSlot?.Id ?? string.Empty));
+            TryAddHand(uid, component, args.Part, SharedBodySystem.GetHandName(args.Part.Comp)); // GraveShift
 
         private void HandleBodyPartDisabled(EntityUid uid, HandsComponent component, ref BodyPartDisabledEvent args)
         {
@@ -142,7 +142,7 @@ namespace Content.Server.Hands.Systems
                 || args.Part.Comp.PartType != BodyPartType.Hand)
                 return;
 
-            RemoveHand(uid, SharedBodySystem.GetPartSlotContainerId(args.Part.Comp.ParentSlot?.Id ?? string.Empty));
+            RemoveHand(uid, SharedBodySystem.GetHandName(args.Part.Comp)); // GraveShift
         }
 
         #region interactions

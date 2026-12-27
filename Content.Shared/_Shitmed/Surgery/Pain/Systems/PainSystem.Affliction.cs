@@ -80,7 +80,7 @@ public partial class PainSystem
             || bodyPart.Body == null)
             return;
 
-        var rootPart = Comp<BodyComponent>(bodyPart.Body.Value).RootContainer.ContainedEntity;
+        var rootPart = _body.GetRootPartOrNull(bodyPart.Body.Value); // GraveShift
 
         if (!rootPart.HasValue
             || !_consciousness.TryGetNerveSystem(bodyPart.Body.Value, out var nerveSys))

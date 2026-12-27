@@ -81,7 +81,7 @@ public sealed partial class WoundSystem
             if (IsWoundableRoot(woundableEntity, woundableComp))
                 return;
 
-            if (!_container.TryGetContainingContainer(parentWoundableEntity, woundableEntity, out var container))
+            if (!_body.TryGetSlotOfPart(parentWoundableEntity, woundableEntity, out var slotId)) // GraveShift
                 return;
 
             if (TryComp<InventoryComponent>(body, out var inventory) // Prevent error for non-humanoids
@@ -91,7 +91,6 @@ public sealed partial class WoundSystem
                 foreach (var containerName in containerNames)
                     _inventory.DropSlotContents(body, containerName, inventory);
             }
-            var bodyPartId = container.ID;
 
             // Prevent anomalous behaviour
             if (bodyPart.PartType is BodyPartType.Hand or BodyPartType.Arm)
@@ -99,7 +98,7 @@ public sealed partial class WoundSystem
 
             DropWoundableOrgans(woundableEntity, woundableComp);
 
-            _body.DetachPart(parentWoundableEntity, bodyPartId.Remove(0, SharedBodySystem.PartSlotContainerIdPrefix.Length), woundableEntity);
+            _body.DetachPart(parentWoundableEntity, slotId, woundableEntity); // GraveShift
             DestroyWoundableChildren(woundableEntity, woundableComp);
 
             QueueDel(woundableEntity);
@@ -188,11 +187,10 @@ public sealed partial class WoundSystem
         var bodyPart = Comp<BodyPartComponent>(parentWoundableEntity);
 
         if (!bodyPart.Body.HasValue
-            || !_container.TryGetContainingContainer(parentWoundableEntity, woundableEntity, out var container))
+            || !_body.TryGetSlotOfPart(parentWoundableEntity, woundableEntity, out var slotId)) // GraveShift
             return;
 
         var body = bodyPart.Body.Value;
-        var bodyPartId = container.ID;
         woundableComp.WoundableSeverity = WoundableSeverity.Severed;
 
         if (TryComp<TargetingComponent>(body, out var targeting))
@@ -221,7 +219,7 @@ public sealed partial class WoundSystem
 
         // Still does the funny popping, if the children are critted. for the funny :3
         DestroyWoundableChildren(woundableEntity, woundableComp, amputateChildrenSafely);
-        _body.DetachPart(parentWoundableEntity, bodyPartId.Remove(0, SharedBodySystem.PartSlotContainerIdPrefix.Length), woundableEntity);
+        _body.DetachPart(parentWoundableEntity, slotId, woundableEntity); // GraveShift
     }
 
     private void DestroyWoundableChildren(EntityUid woundableEntity,

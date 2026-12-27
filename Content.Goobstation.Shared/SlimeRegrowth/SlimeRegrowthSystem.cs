@@ -11,7 +11,6 @@ using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Popups;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -27,7 +26,6 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private SharedBodySystem _body = default!;
-    [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SatiationSystem _satiation = default!; // Goob - Hunger was merged into Satiation upstream (#34166)
@@ -176,10 +174,9 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
                 if (!visited.Add(connection))
                     continue;
 
-                if (_container.TryGetContainer(current.Part, SharedBodySystem.GetPartSlotContainerId(connection), out var container) &&
-                    container.ContainedEntities.Count > 0)
+                if (_body.TryGetPartInSlot(current.Part, connection, out var attached)) // GraveShift
                 {
-                    frontier.Enqueue((connection, container.ContainedEntities[0]));
+                    frontier.Enqueue((connection, attached.Value));
                     continue;
                 }
 
