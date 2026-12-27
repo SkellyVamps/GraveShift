@@ -68,7 +68,7 @@ public sealed partial class CloningSystem : SharedCloningSystem
         if (!TryComp<HumanoidAppearanceComponent>(original, out var humanoid) && !settings.AllowNonHumanoid || humanoid == null)
             return false; // whatever body was to be cloned, was not a humanoid
 
-        if (!ProtoMan.Resolve(humanoid.Species, out var speciesPrototype))
+        if (!_humanoidSystem.TryGetSpecies(original, out var species) || !ProtoMan.Resolve(species, out var speciesPrototype)) // GraveShift
             return false; // invalid species
 
         var proto = speciesPrototype?.Prototype.ToString() ?? Prototype(original)?.ID;

@@ -352,7 +352,7 @@ public sealed class MagicMirrorSystem : SharedMagicMirrorSystem
     {
         component.DoAfter = null;
 
-        if (args.Handled || args.Target == null || args.Cancelled || !TryComp(component.Target, out HumanoidAppearanceComponent? humanoid))
+        if (args.Handled || args.Target == null || args.Cancelled || !_humanoid.TryGetSpecies(component.Target, out var species)) // GraveShift
             return;
 
         MarkingCategories category;
@@ -369,7 +369,7 @@ public sealed class MagicMirrorSystem : SharedMagicMirrorSystem
                 return;
         }
 
-        var marking = _markings.MarkingsByCategoryAndSpecies(category, humanoid.Species).Keys.FirstOrDefault();
+        var marking = _markings.MarkingsByCategoryAndSpecies(category, species).Keys.FirstOrDefault();
 
         if (string.IsNullOrEmpty(marking))
             return;

@@ -15,6 +15,7 @@ public abstract class SharedMagicMirrorSystem : EntitySystem
     [Dependency] private readonly SharedInteractionSystem _interaction = default!;
     [Dependency] protected readonly SharedUserInterfaceSystem UISystem = default!;
     [Dependency] private readonly IGameTiming _timing = default!; // Goobstation
+    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -65,25 +66,25 @@ public abstract class SharedMagicMirrorSystem : EntitySystem
 
     protected void UpdateInterface(EntityUid mirrorUid, EntityUid targetUid, MagicMirrorComponent component)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(targetUid, out var humanoid))
+        if (!_humanoid.TryGetSpecies(targetUid, out var species)) // GraveShift
             return;
 
         component.Target ??= targetUid;
 
-        var hair = humanoid.MarkingSet.TryGetCategory(MarkingCategories.Hair, out var hairMarkings)
+        var hair = _humanoid.TryGetMarkings(targetUid, MarkingCategories.Hair, out var hairMarkings)
             ? new List<Marking>(hairMarkings)
             : new();
 
-        var facialHair = humanoid.MarkingSet.TryGetCategory(MarkingCategories.FacialHair, out var facialHairMarkings)
+        var facialHair = _humanoid.TryGetMarkings(targetUid, MarkingCategories.FacialHair, out var facialHairMarkings)
             ? new List<Marking>(facialHairMarkings)
             : new();
 
         var state = new MagicMirrorUiState(
-            humanoid.Species,
+            species,
             hair,
-            humanoid.MarkingSet.PointsLeft(MarkingCategories.Hair) + hair.Count,
+            _humanoid.GetMarkingPointsLeft(targetUid, MarkingCategories.Hair) + hair.Count,
             facialHair,
-            humanoid.MarkingSet.PointsLeft(MarkingCategories.FacialHair) + facialHair.Count);
+            _humanoid.GetMarkingPointsLeft(targetUid, MarkingCategories.FacialHair) + facialHair.Count);
 
         // TODO: Component states
         component.Target = targetUid;

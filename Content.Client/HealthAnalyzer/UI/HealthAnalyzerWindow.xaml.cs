@@ -166,9 +166,8 @@ namespace Content.Client.HealthAnalyzer.UI
             NameLabel.SetMessage(name);
 
             SpeciesLabel.Text =
-                _entityManager.TryGetComponent<HumanoidAppearanceComponent>(_target.Value,
-                    out var humanoidAppearanceComponent)
-                    ? Loc.GetString(_prototypes.Index<SpeciesPrototype>(humanoidAppearanceComponent.Species).Name)
+                _entityManager.System<SharedHumanoidAppearanceSystem>().TryGetSpecies(_target.Value, out var species) // GraveShift
+                    ? Loc.GetString(_prototypes.Index(species).Name)
                     : Loc.GetString("health-analyzer-window-entity-unknown-species-text");
 
             // Basic Diagnostic

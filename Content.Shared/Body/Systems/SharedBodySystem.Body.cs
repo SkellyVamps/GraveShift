@@ -497,7 +497,7 @@ public partial class SharedBodySystem
 
     private void OnProfileLoadFinished(EntityUid uid, BodyComponent component, ProfileLoadFinishedEvent args)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid)
+        if (!HasComp<HumanoidAppearanceComponent>(uid)
             || TerminatingOrDeleted(uid)
             || !Initialized(uid))
             return;
@@ -505,8 +505,7 @@ public partial class SharedBodySystem
         foreach (var part in GetBodyChildren(uid, component))
             EnsureComp<BodyPartAppearanceComponent>(part.Id);
 
-        humanoid.ProfileLoaded = true;
-        Dirty(uid, humanoid);
+        _humanoid.MarkProfileLoaded(uid); // GraveShift
     }
 
     private void OnStandAttempt(Entity<BodyComponent> ent, ref StandAttemptEvent args)

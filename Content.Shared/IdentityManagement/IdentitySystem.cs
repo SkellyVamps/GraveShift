@@ -266,7 +266,7 @@ public sealed partial class IdentitySystem : EntitySystem
     /// Gets an 'identity representation' of an entity, with their true name being the entity name
     /// and their 'presumed name' and 'presumed job' being the name/job on their ID card, if they have one.
     /// </summary>
-    private IdentityRepresentation GetIdentityRepresentation(Entity<InventoryComponent?, HumanoidAppearanceComponent?> target,
+    private IdentityRepresentation GetIdentityRepresentation(Entity<InventoryComponent?> target,
     bool raiseIdentityRepresentationEntityEvent = true // Goobstation start
         )
     {
@@ -285,16 +285,16 @@ public sealed partial class IdentitySystem : EntitySystem
         var species = SharedHumanoidAppearanceSystem.DefaultSpecies;
 
         // Always use their actual age and gender, since that can't really be changed by an ID.
-        if (Resolve(target, ref target.Comp2, false))
+        if (_humanoid.TryGetTraits(target, out var traits)) // GraveShift
         {
-            gender = target.Comp2.Gender;
-            age = target.Comp2.Age;
-            species = target.Comp2.Species;
+            gender = traits.Gender;
+            age = traits.Age;
+            species = traits.Species;
         }
 
         var ageString = _humanoid.GetAgeRepresentation(species, age);
         var trueName = Name(target);
-        if (!Resolve(target, ref target.Comp1, false))
+        if (!Resolve(target, ref target.Comp, false))
             return new(trueName, gender, ageString, string.Empty);
 
         string? presumedJob = null;

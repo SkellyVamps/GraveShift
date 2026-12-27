@@ -26,6 +26,7 @@ public sealed partial class WaggingSystem : EntitySystem
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private MarkingManager _markingManager = default!; // Goob
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -93,7 +94,7 @@ public sealed partial class WaggingSystem : EntitySystem
         if (desired == ent.Comp.Wagging)
             return false;
 
-        if (!humanoid.MarkingSet.Markings.TryGetValue(MarkingCategories.Tail, out var markings))
+        if (!_humanoid.TryGetMarkings(ent, MarkingCategories.Tail, out var markings)) // GraveShift
             return false;
 
         if (markings.Count == 0)
@@ -119,39 +120,12 @@ public sealed partial class WaggingSystem : EntitySystem
                 continue;
             }
 
-            SetMarkingId((ent, humanoid), MarkingCategories.Tail, idx, newMarkingId);
+            _humanoid.SetMarkingId(ent, MarkingCategories.Tail, idx, newMarkingId, humanoid); // GraveShift
         }
 
         ent.Comp.Wagging = wag; // Goob - SetMarkingId raises HumanoidMarkingsChangedEvent which refreshes Wagging
         DirtyField(ent, nameof(WaggingComponent.Wagging));
         return true;
-    }
-
-    /// <summary>
-    /// Goob - shared copy of the server HumanoidAppearanceSystem.SetMarkingId, since this system moved to shared.
-    /// Replaces the marking at an index in a category, keeping its colors.
-    /// </summary>
-    private void SetMarkingId(Entity<HumanoidAppearanceComponent> humanoid, MarkingCategories category, int index, string markingId)
-    {
-        if (index < 0
-            || !_markingManager.MarkingsByCategory(category).TryGetValue(markingId, out var markingPrototype)
-            || !humanoid.Comp.MarkingSet.TryGetCategory(category, out var markings)
-            || index >= markings.Count)
-        {
-            return;
-        }
-
-        var marking = markingPrototype.AsMarking();
-        for (var i = 0; i < marking.MarkingColors.Count && i < markings[index].MarkingColors.Count; i++)
-        {
-            marking.SetColor(i, markings[index].MarkingColors[i]);
-        }
-
-        humanoid.Comp.MarkingSet.Replace(category, index, marking);
-        Dirty(humanoid);
-
-        var ev = new HumanoidMarkingsChangedEvent();
-        RaiseLocalEvent(humanoid, ref ev);
     }
 
     // Goob start - formerly Content.Server/Wagging/WaggingSystem.Goob.cs
@@ -202,8 +176,7 @@ public sealed partial class WaggingSystem : EntitySystem
     public bool HasWaggableTail(Entity<WaggingComponent> ent, out bool wagging)
     {
         wagging = false;
-        if (!TryComp<HumanoidAppearanceComponent>(ent, out var humanoid)
-            || !humanoid.MarkingSet.Markings.TryGetValue(MarkingCategories.Tail, out var markings))
+        if (!_humanoid.TryGetMarkings(ent, MarkingCategories.Tail, out var markings)) // GraveShift
             return false;
 
         var waggable = false;

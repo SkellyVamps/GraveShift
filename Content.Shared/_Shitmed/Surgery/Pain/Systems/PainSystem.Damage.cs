@@ -656,9 +656,7 @@ public partial class PainSystem
         {
             if (_mobState.IsCritical(body))
             {
-                var sex = Sex.Unsexed;
-                if (TryComp<HumanoidAppearanceComponent>(body, out var humanoid))
-                    sex = humanoid.Sex;
+                var sex = _humanoid.GetSex(body); // GraveShift
 
                 CleanupSounds(nerveSys);
                 if (_trauma.HasBodyTrauma(body, TraumaSystem.OrganDamage) && _random.Prob(0.22f))
@@ -798,9 +796,7 @@ public partial class PainSystem
         if (!_net.IsServer)
             return;
 
-        var sex = Sex.Unsexed;
-        if (TryComp<HumanoidAppearanceComponent>(body, out var humanoid))
-            sex = humanoid.Sex;
+        var sex = _humanoid.GetSex(body); // GraveShift
 
         switch (reaction)
         {

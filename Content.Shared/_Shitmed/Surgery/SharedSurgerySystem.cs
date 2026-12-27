@@ -62,6 +62,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
     [Dependency] private readonly PainSystem _pain = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
     [Dependency] protected readonly StatusEffectsSystem Status = default!;
 
     private EntityQuery<BodyComponent> _bodyQuery;
@@ -421,8 +422,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     {
         var markingCategory = MarkingCategoriesConversion.FromHumanoidVisualLayers(ent.Comp.MarkingCategory);
 
-        var hasMarking = TryComp(args.Body, out HumanoidAppearanceComponent? bodyAppearance)
-            && bodyAppearance.MarkingSet.Markings.TryGetValue(markingCategory, out var markingList)
+        var hasMarking = _humanoid.TryGetMarkings(args.Body, markingCategory, out var markingList) // GraveShift
             && markingList.Any(marking => marking.MarkingId.Contains(ent.Comp.MatchString));
 
         if ((!ent.Comp.Inverse && hasMarking) || (ent.Comp.Inverse && !hasMarking))

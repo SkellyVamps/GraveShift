@@ -118,8 +118,7 @@ public sealed partial class LayeredTextureControl : Control
         _hidden.Clear();
 
         if (_hiddenCategory is not { } category
-            || !_entMan.TryGetComponent<HumanoidAppearanceComponent>(doll, out var humanoid)
-            || !humanoid.MarkingSet.Markings.TryGetValue(category, out var markings))
+            || !_entMan.System<SharedHumanoidAppearanceSystem>().TryGetMarkings(doll, category, out var markings)) // GraveShift
             return;
 
         foreach (var marking in markings)

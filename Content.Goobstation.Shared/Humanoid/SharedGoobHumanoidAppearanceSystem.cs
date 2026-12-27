@@ -15,12 +15,14 @@ public sealed partial class SharedGoobHumanoidAppearanceSystem : EntitySystem
 
     public void SwapSex(EntityUid uid, HumanoidAppearanceComponent? humanoid = null)
     {
-        if (!Resolve(uid, ref humanoid) || humanoid.Sex == Sex.Unsexed)
+        if (!Resolve(uid, ref humanoid)
+            || !_humanoidAppearanceSystem.TryGetTraits(uid, out var traits) // GraveShift
+            || traits.Sex == Sex.Unsexed)
             return;
 
-        var newSex = humanoid.Sex;
-        var newGender = humanoid.Gender;
-        switch (humanoid.Sex)
+        var newSex = traits.Sex;
+        var newGender = traits.Gender;
+        switch (traits.Sex)
         {
             case Sex.Unsexed:
             default: break;

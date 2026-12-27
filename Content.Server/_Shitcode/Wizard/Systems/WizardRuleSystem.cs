@@ -55,6 +55,7 @@ public sealed class WizardRuleSystem : GameRuleSystem<WizardRuleComponent>
     [Dependency] private readonly NpcFactionSystem _faction = default!;
     [Dependency] private readonly IAdminLogManager _log = default!;
     [Dependency] private readonly IChatManager _chatManager = default!;
+    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     public static readonly ProtoId<NpcFactionPrototype> Faction = "Wizard";
 
@@ -286,12 +287,11 @@ public sealed class WizardRuleSystem : GameRuleSystem<WizardRuleComponent>
 
         _antag.SendBriefing(target, Loc.GetString("wizard-role-greeting", ("station", station)), Color.Cyan, null);
 
-        if (!TryComp(target, out HumanoidAppearanceComponent? humanoid) || humanoid.Age >= 60)
+        if (!_humanoid.TryGetTraits(target, out var traits) || traits.Age >= 60) // GraveShift
             return true;
 
         // Wizards are old
-        humanoid.Age = _random.Next(60, 121);
-        Dirty(target, humanoid);
+        _humanoid.SetAgeGenderSex(target, _random.Next(60, 121)); // GraveShift
 
         return true;
     }

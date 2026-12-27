@@ -2983,3 +2983,21 @@ Bodies in saved maps lose damage, wound severity, wound links and blood. Living 
 
 **Odd, may be intended:** the leg from an autosurgeon comes without a foot, the devil's contract takes the leg but leaves the foot,
 and a Diona gibbed without organs still leaves two nymphs.
+
+## Body system, stages 1 and 3, 2026-12-27
+
+Limbs, organs and looks are now reached only through `SharedBodySystem` and `SharedHumanoidAppearanceSystem`. Nothing changes for
+players. `BodyStorageNamesTest` and `LooksDoorsTest` fail when new code goes around these functions, and name the file and line.
+
+Judgement calls, all in cases that should not occur in play:
+
+- Some places that threw an error for half-made bodies now stop quietly: destroying a limb that lies in the chest cavity, the end of
+  a pain for a limb whose body is gone, and an augment tool panel whose augment is in no limb.
+- The cosmic lapse on somebody without looks would use the human form instead of throwing an error. Its action only allows humanoids.
+
+Faults met and left as they are, from reading only (their origin was not looked up):
+
+- Lich resurrection and the wizard spell that moves a mind to a new body set the sex without adapting markings and voice.
+- The changeling can't copy the looks of a victim whose body was deleted before the transformation.
+- The surgery that adds a marking stops as soon as the body has any list for that kind of marking, even an empty one.
+- Taking off the second skin does not restore special body layers that were there before, for example a hulk's.

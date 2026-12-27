@@ -234,7 +234,7 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
     }
     private bool TryGenerateClone(Entity<CloneProjectorComponent> projector, EntityUid performer, bool force = false, bool removeMind = false)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(performer, out var appearance))
+        if (!_humanoidAppearance.TryGetSpecies(performer, out var speciesId)) // GraveShift
         {
             _sawmill.Error($"Could not resolve {nameof(HumanoidAppearanceComponent)} for {ToPrettyString(performer)}");
             return false;
@@ -243,8 +243,6 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
         if (performer == projector.Comp.CurrentHost
             && !force)
             return false;
-
-        var speciesId = appearance.Species;
 
         if (!_protoManager.TryIndex(speciesId, out var species))
         {

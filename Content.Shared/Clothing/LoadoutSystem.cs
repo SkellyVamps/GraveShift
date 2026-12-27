@@ -24,6 +24,7 @@ public sealed partial class LoadoutSystem : EntitySystem
     [Dependency] private ActorSystem _actors = default!;
     [Dependency] private StationSpawningSystem _station = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -188,9 +189,9 @@ public sealed partial class LoadoutSystem : EntitySystem
 
     public HumanoidCharacterProfile GetProfile(EntityUid? uid)
     {
-        if (TryComp(uid, out HumanoidAppearanceComponent? appearance))
+        if (_humanoid.TryGetSpecies(uid, out var species)) // GraveShift
         {
-            return HumanoidCharacterProfile.DefaultWithSpecies(appearance.Species);
+            return HumanoidCharacterProfile.DefaultWithSpecies(species);
         }
 
         return HumanoidCharacterProfile.Random();

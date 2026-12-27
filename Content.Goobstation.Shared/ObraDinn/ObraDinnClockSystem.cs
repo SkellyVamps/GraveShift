@@ -111,8 +111,7 @@ public sealed partial class ObraDinnClockSystem : EntitySystem
             _metaData.SetEntityName(hologram, Loc.GetString("obradinn-hologram-name"));
             _mobstate.ChangeMobState(hologram, witness.MobState);
 
-            if (TryComp<HumanoidAppearanceComponent>(hologram, out var humanoidAppearance))
-                humanoidAppearance.MarkingSet = new MarkingSet(witness.Markings); // Makes sure Hair stays the same as when the death happened
+            _humanoidAppearance.SetMarkings(hologram, witness.Markings); // GraveShift - makes sure Hair stays the same as when the death happened
 
             //add despawn
             var despawn = EnsureComp<TimedDespawnComponent>(hologram);

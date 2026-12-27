@@ -598,7 +598,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
 
         if (data != null)
         {
-            if (!_proto.TryIndex(data.Appearance.Species, out var species))
+            if (!_proto.TryIndex(_humanoid.GetStoredSpecies(data.Appearance), out var species)) // GraveShift
                 return null;
             pid = species.Prototype;
         }

@@ -55,6 +55,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
     [Dependency] private DisplacementMapSystem _displacement = default!;
     [Dependency] private InventorySystem _inventorySystem = default!;
     [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     [Dependency] private EntityQuery<InventorySlotsComponent> _inventorySlotsQuery;
     [Dependency] private EntityQuery<SpriteComponent> _spriteQuery;
@@ -344,8 +345,8 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         // Select displacement maps
         var displacementData = inventory.Displacements.GetValueOrDefault(slot); //Default unsexed map
 
-        var equipeeSex = CompOrNull<HumanoidAppearanceComponent>(equipee)?.Sex;
-        if (equipeeSex != null)
+        var equipeeSex = _humanoid.GetSex(equipee); // GraveShift
+        if (equipeeSex != Sex.Unsexed)
         {
             switch (equipeeSex)
             {

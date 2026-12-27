@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Content.Goobstation.Shared.CloneProjector;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.Cloning;
+using Content.Server.NPC.HTN;
 using Content.Server.Zombies;
 using Content.Shared._Goobstation.Wizard.MagicMirror;
 using Content.Shared._Goobstation.Wizard.Mutate;
@@ -144,6 +145,12 @@ public sealed class SpecialLooksTest : LooksTest
                 var before = Everyone<ZombieComponent>();
                 _zombies.ZombifyEntity(SpawnCharacter(profile));
                 var zombies = Everyone<ZombieComponent>().Except(before).ToList();
+                foreach (var zombie in zombies)
+                {
+                    // It would attack those who stand next to it.
+                    SEntMan.RemoveComponent<HTNComponent>(zombie);
+                }
+
                 cases.Add((species.ID, usual, hulk, skin, painted, zombies.Count == 0 ? null : zombies.Single(), SizedClone(usual, species)));
             }
         });

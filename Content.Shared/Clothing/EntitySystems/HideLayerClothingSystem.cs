@@ -51,7 +51,6 @@ public sealed partial class HideLayerClothingSystem : EntitySystem // Goob
 
         hideLayers &= IsEnabled(clothing!);
 
-        var hideable = user.Comp.HideLayersOnEquip;
         var inSlot = clothing.Comp2.InSlotFlag ?? SlotFlags.NONE;
 
         // This method should only be getting called while the clothing is equipped (though possibly currently in
@@ -66,7 +65,7 @@ public sealed partial class HideLayerClothingSystem : EntitySystem // Goob
         // the clothing is (or was)equipped in a matching slot.
         foreach (var (layer, validSlots) in clothing.Comp1.Layers)
         {
-            if (!hideable.Contains(layer))
+            if (!_humanoid.CanClothesHide(user, layer)) // GraveShift
                 continue;
 
             // Only update this layer if we are currently equipped to the relevant slot.
@@ -82,7 +81,7 @@ public sealed partial class HideLayerClothingSystem : EntitySystem // Goob
         {
             foreach (var layer in slots)
             {
-                if (hideable.Contains(layer))
+                if (_humanoid.CanClothesHide(user, layer)) // GraveShift
                     _humanoid.SetLayerVisibility(user!, layer, !hideLayers, inSlot, ref dirty);
             }
         }

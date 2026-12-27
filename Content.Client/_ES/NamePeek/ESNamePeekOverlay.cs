@@ -48,6 +48,7 @@ public sealed class ESNamePeekOverlay : Overlay
     private readonly StealthSystem _stealth;
     private readonly StationAiSystem _stationAi;
     private readonly StatusEffectsSystem _statusEffects; // GraveShift
+    private readonly SharedHumanoidAppearanceSystem _humanoid; // GraveShift
     private readonly ShaderInstance _shader;
 
     private readonly HashSet<Entity<MobStateComponent>> _nearbyEntities = new();
@@ -67,6 +68,7 @@ public sealed class ESNamePeekOverlay : Overlay
         _stealth = _entityManager.System<StealthSystem>();
         _stationAi = _entityManager.System<StationAiSystem>();
         _statusEffects = _entityManager.System<StatusEffectsSystem>(); // GraveShift - flash is a new status effect
+        _humanoid = _entityManager.System<SharedHumanoidAppearanceSystem>(); // GraveShift
 
         _shader = _prototypeManager.Index(UnshadedShader).Instance();
     }
@@ -161,10 +163,10 @@ public sealed class ESNamePeekOverlay : Overlay
 
             handle.DrawString(font, (pos - dimensions / 2f).Rounded(), text, scale, color, outline);
 
-            if (!_entityManager.TryGetComponent<HumanoidAppearanceComponent>(ent, out var humanoid))
+            if (!_humanoid.TryGetTraits(ent, out var traits))
                 continue;
 
-            var pronouns = _loc.GetString(humanoid.Gender switch
+            var pronouns = _loc.GetString(traits.Gender switch
             {
                 Gender.Male => "humanoid-profile-editor-pronouns-male-text",
                 Gender.Female => "humanoid-profile-editor-pronouns-female-text",

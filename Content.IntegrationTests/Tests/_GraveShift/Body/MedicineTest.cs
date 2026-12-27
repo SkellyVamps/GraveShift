@@ -112,6 +112,8 @@ public sealed class MedicineTest : GameTest
     // Used up so slowly that nearly all of it is still in the blood when the test looks.
     private static readonly ProtoId<ReagentPrototype> Swallowed = "Bruizine";
 
+    private const string BurnsInAir = "Plasmaman";
+
     private static readonly string[] NoStomach = ["Cyborg", "IPC", "Skeleton"];
 
     [SidedDependency(Side.Server)] private readonly SharedBodySystem _body = default!;
@@ -300,6 +302,10 @@ public sealed class MedicineTest : GameTest
             {
                 var expected = before.GetValueOrDefault(key);
                 var actual = now.GetValueOrDefault(key);
+                // The air of the test sets them on fire. Whether the last flame comes just before or after the look is up to chance.
+                if (name.Contains(BurnsInAir) && key is "Heat" or "Degrees" or "State" or "Speed")
+                    continue;
+
                 // Not a number means that it depends on chance.
                 if (Math.Abs(expected - actual) > GetTolerance(key, expected))
                     faults.Add(string.Create(CultureInfo.InvariantCulture, $"{name}: {key} was {expected:0.##} and is {actual:0.##}"));

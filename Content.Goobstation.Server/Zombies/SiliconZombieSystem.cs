@@ -22,6 +22,7 @@ public sealed partial class SiliconZombieSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     private static readonly ProtoId<DamageTypePrototype> PoisonType = "Poison";
     private static readonly ProtoId<DamageTypePrototype> IonType = "Ion";
@@ -63,20 +64,9 @@ public sealed partial class SiliconZombieSystem : EntitySystem
 
     private void TintMarkings(EntityUid uid)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid)
-            || !TryComp<ZombieComponent>(uid, out var zombie))
-            return;
-
-        foreach (var (category, markings) in humanoid.MarkingSet.Markings)
-        {
-            if (category is MarkingCategories.Hair or MarkingCategories.FacialHair)
-                continue;
-
-            foreach (var marking in markings)
-                marking.SetColor(zombie.SkinColor);
-        }
-
-        Dirty(uid, humanoid);
+        // GraveShift
+        if (TryComp<ZombieComponent>(uid, out var zombie))
+            _humanoid.SetMarkingsColor(uid, zombie.SkinColor, MarkingCategories.Hair, MarkingCategories.FacialHair);
     }
 
     [SubscribeLocalEvent]

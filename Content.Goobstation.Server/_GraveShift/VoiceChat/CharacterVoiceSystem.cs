@@ -34,6 +34,7 @@ public sealed partial class CharacterVoiceSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!;
     [Dependency] private VoiceCharacterBodySystem _bodies = default!;
     [Dependency] private VoiceChatSystem _voice = default!;
 
@@ -126,7 +127,7 @@ public sealed partial class CharacterVoiceSystem : EntitySystem
     {
         if (!_enabled ||
             !TryComp<VoiceCharacterComponent>(uid, out var character) ||
-            !TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) ||
+            !_humanoid.TryGetSpecies(uid, out var species) ||
             _reset.Contains(speaker) ||
             character.ChosenBy is { } chosenBy && _reset.Contains(chosenBy))
         {
@@ -134,7 +135,7 @@ public sealed partial class CharacterVoiceSystem : EntitySystem
         }
 
         return new CharacterVoiceSettings(character.Voice.Clamped(_maxPitch, _maxFormant),
-            character.SpeciesEffect ? GetColour(humanoid.Species) : VoiceSpeciesColour.None);
+            character.SpeciesEffect ? GetColour(species) : VoiceSpeciesColour.None);
     }
 
     /// <summary>

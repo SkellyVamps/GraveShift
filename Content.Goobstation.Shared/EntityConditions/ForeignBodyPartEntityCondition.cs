@@ -8,12 +8,16 @@ namespace Content.Goobstation.Shared.EntityConditions;
 public sealed partial class ForeignBodyPartEntityConditionSystem : EntityConditionSystem<HumanoidAppearanceComponent, ForeignBodyPartCondition>
 {
     [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     protected override void Condition(Entity<HumanoidAppearanceComponent> entity, ref EntityConditionEvent<ForeignBodyPartCondition> args)
     {
+        if (!_humanoid.TryGetSpecies(entity, out var species)) // GraveShift
+            return;
+
         foreach (var (_, part) in _body.GetBodyChildren(entity))
         {
-            if (string.IsNullOrEmpty(part.Species) || part.Species == entity.Comp.Species.Id)
+            if (string.IsNullOrEmpty(part.Species) || part.Species == species.Id)
                 continue;
 
             args.Result = true;

@@ -206,8 +206,8 @@ public sealed partial class ChangelingSystem
                 && bioComp.ResourceData != null)
                 biomassMaxIncrease = bioComp.ResourceData.MaxAmount / 2;
 
-            if (!TryComp<HumanoidAppearanceComponent>(target, out var targetForm)
-                || targetForm.Species == "Monkey") // if they are a headslug or in monkey form
+            if (!_humanoid.TryGetSpecies(target, out var targetSpecies) // GraveShift
+                || targetSpecies == "Monkey") // if they are a headslug or in monkey form
                 popup = Loc.GetString("changeling-absorb-end-self-ling-incompatible");
         }
         else if (!HasComp<PartialAbsorbableComponent>(target))

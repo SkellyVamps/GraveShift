@@ -478,7 +478,7 @@ public abstract partial class SharedSurgerySystem
 
         if (!TryComp(args.Tool, out MarkingContainerComponent? markingComp)
             || !HasComp(args.Tool, organType.Component.GetType())
-            || bodyAppearance.MarkingSet.Markings.TryGetValue(markingCategory, out var markingList))
+            || _humanoid.TryGetMarkings(args.Body, markingCategory, out var markingList)) // GraveShift
             return;
 
         markingList ??= new List<Marking>();
@@ -504,8 +504,7 @@ public abstract partial class SharedSurgerySystem
     {
         var markingCategory = MarkingCategoriesConversion.FromHumanoidVisualLayers(ent.Comp.MarkingCategory);
 
-        if (!TryComp(args.Body, out HumanoidAppearanceComponent? bodyAppearance)
-            || !bodyAppearance.MarkingSet.Markings.TryGetValue(markingCategory, out var markingList)
+        if (!_humanoid.TryGetMarkings(args.Body, markingCategory, out var markingList) // GraveShift
             || !markingList.Any(marking => marking.MarkingId.Contains(ent.Comp.MatchString)))
             args.Cancelled = true;
     }

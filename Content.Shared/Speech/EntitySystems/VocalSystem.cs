@@ -23,6 +23,7 @@ public sealed partial class VocalSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedChatSystem _chat = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     [SubscribeLocalEvent]
     private void OnMapInit(Entity<VocalComponent> ent, ref MapInitEvent args)
@@ -177,15 +178,15 @@ public sealed partial class VocalSystem : EntitySystem
     private void LoadSounds(Entity<VocalComponent> ent, Sex? sex = null)
     {
         // GraveShift start
-        var humanoid = CompOrNull<HumanoidAppearanceComponent>(ent.Owner);
-        sex ??= humanoid?.Sex ?? Sex.Unsexed;
+        var humanoidVoice = _humanoid.TryGetTraits(ent, out var traits) ? traits.EmoteVoice : null;
+        sex ??= _humanoid.GetSex(ent);
 
         ProtoId<EmoteSoundsPrototype> protoId;
         if (ent.Comp.SoundsOverride != null
             && ent.Comp.SoundsOverride.TryGetValue(sex.Value, out var overrideId)
             && ProtoMan.HasIndex(overrideId))
             protoId = overrideId;
-        else if (humanoid?.EmoteVoice is { } voice && ProtoMan.HasIndex(voice))
+        else if (humanoidVoice is { } voice && ProtoMan.HasIndex(voice))
             protoId = voice;
         else if (ent.Comp.Sounds != null
                  && ent.Comp.Sounds.TryGetValue(sex.Value, out var sexId)

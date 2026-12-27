@@ -12,6 +12,7 @@ public sealed partial class ClientInnerBodyAnomalySystem : SharedInnerBodyAnomal
 {
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private DisplacementMapSystem _displacement = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     [Dependency] private EntityQuery<InnerBodyAnomalyVisualsComponent> _visualsQuery = default!;
     [Dependency] private EntityQuery<InnerBodyAnomalyComponent> _anomalyQuery = default!;
@@ -34,8 +35,8 @@ public sealed partial class ClientInnerBodyAnomalySystem : SharedInnerBodyAnomal
 
         var index = _sprite.LayerMapReserve((ent.Owner, sprite), ent.Comp1.LayerMap);
 
-        if (TryComp<HumanoidAppearanceComponent>(ent, out var humanoidAppearance) &&
-            ent.Comp1.SpeciesSprites.TryGetValue(humanoidAppearance.Species, out var speciesSprite))
+        if (_humanoid.TryGetSpecies(ent, out var species) && // GraveShift
+            ent.Comp1.SpeciesSprites.TryGetValue(species, out var speciesSprite))
         {
             _sprite.LayerSetSprite((ent.Owner, sprite), index, speciesSprite);
         }

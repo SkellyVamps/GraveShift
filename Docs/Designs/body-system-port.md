@@ -142,13 +142,21 @@ Stages 0 to 5 are small to medium and go out one by one. Stages 6 and 8 are very
 
 ## 11. Stages
 
-**Done:** 0a, 0b and 0c (2026-12-27). What they taught:
+**Done:** 0a, 0b, 0c, 1 and 3 (2026-12-27). What they taught:
 
 - Attaching checks the kind of limb but not the side today. The new attach code must check the side too.
 - A loaded body has no wound links, damage or blood today, so the rewritten `SaveLoadReparentTest` can't compare them with today.
   Wound links after loading are a new requirement.
 - The only places in the tests that read inner fields are `BodyLayoutAccess`, `LimbTestAccess`, `LooksAccess`, `CharacterLooks` and
   `MedicinePatients`, apart from a few reads of limb, organ, wound and bone components in the tests themselves.
+- Wounds are linked and unlinked by `WoundSystem.AddWoundableToParent` and `RemoveWoundableFromParent`. `SharedBodySystem` calls them
+  from its container event handlers, not from attach and detach: only those also cover spawning, map load, deletion and the client.
+- For stage 6: `EyesSystem.OnEyesRemoved` does nothing today, because the eyes no longer know their body by then; it could start to
+  act. `XenomorphLarvaSystem` takes the larva out of whatever holds it. The slot in the limb added and removed events is the hand
+  name and must keep its value. A limb put into the chest is linked to it as a wound child.
+- For stage 8: the second skin, hulk, zombie and wizard mirror change looks without sending them and send the component themselves,
+  so the functions must then send the organs. The changeling stores a component and the Obra Dinn clock a `MarkingSet`; both change
+  again. `MarkingGridPicker` is the one named exception and is replaced there.
 
 ### 0a. Safety net: body behaviour
 

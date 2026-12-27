@@ -3,6 +3,7 @@ using Content.Shared._Shitmed.Medical.Surgery.Pain.Systems;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared.Alert;
 using Content.Shared.Body.Systems;
+using Content.Shared.Humanoid; // GraveShift
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.VirtualItem;
@@ -48,6 +49,7 @@ public sealed partial class TraumaSystem : EntitySystem
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly AlertsSystem _alert = default!;
+    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     private string _brokenBonesAlertId = "BrokenBones";
     public override void Initialize()

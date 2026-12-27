@@ -108,6 +108,7 @@ public sealed class SpellsSystem : SharedSpellsSystem
     [Dependency] private readonly PuddleSystem _puddle = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private readonly DivineInterventionSystem _divineIntervention = default!;
+    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -314,17 +315,13 @@ public sealed class SpellsSystem : SharedSpellsSystem
         int? age = null;
         Gender? gender = null;
         Sex? sex = null;
-        if (TryComp(oldEnt, out HumanoidAppearanceComponent? humanoid))
+        if (_humanoid.TryGetTraits(oldEnt, out var traits)) // GraveShift
         {
-            age = humanoid.Age;
-            gender = humanoid.Gender;
-            sex = humanoid.Sex;
-            if (TryComp(newEntity, out HumanoidAppearanceComponent? newHumanoid))
+            age = traits.Age;
+            gender = traits.Gender;
+            sex = traits.Sex;
+            if (_humanoid.SetAgeGenderSex(newEntity, age, gender, sex))
             {
-                newHumanoid.Age = age.Value;
-                newHumanoid.Gender = gender.Value;
-                newHumanoid.Sex = sex.Value;
-                Dirty(newEntity, newHumanoid);
                 if (TryComp(newEntity, out GrammarComponent? grammar))
                     Grammar.SetGender((newEntity, grammar), gender.Value);
                 var identity = Identity.Entity(newEntity, EntityManager);

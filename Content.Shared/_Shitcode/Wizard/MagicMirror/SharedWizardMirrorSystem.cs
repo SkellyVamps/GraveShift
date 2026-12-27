@@ -14,6 +14,7 @@ namespace Content.Shared._Goobstation.Wizard.MagicMirror;
 public abstract class SharedWizardMirrorSystem : EntitySystem
 {
     [Dependency] private readonly SharedInteractionSystem _interaction = default!;
+    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
     [Dependency] protected readonly SharedUserInterfaceSystem UISystem = default!;
 
     public override void Initialize()
@@ -67,40 +68,10 @@ public abstract class SharedWizardMirrorSystem : EntitySystem
 
     protected void UpdateInterface(EntityUid mirrorUid, EntityUid targetUid, WizardMirrorComponent component)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(targetUid, out var humanoid))
+        if (!_humanoid.TryGetCurrentProfile(targetUid, out var profile)) // GraveShift
             return;
 
         component.Target ??= targetUid;
-
-        var hair = (HairStyles.DefaultHairStyle, humanoid.CachedHairColor ?? Color.Black);
-        if (humanoid.MarkingSet.TryGetCategory(MarkingCategories.Hair, out var hairMarkings) && hairMarkings.Count > 0)
-        {
-            var hairMarking = hairMarkings[0];
-            hair = (hairMarking.MarkingId, hairMarking.MarkingColors.FirstOrNull() ?? Color.Black);
-        }
-
-        var facialHair = (HairStyles.DefaultFacialHairStyle, humanoid.CachedFacialHairColor ?? Color.Black);
-        if (humanoid.MarkingSet.TryGetCategory(MarkingCategories.FacialHair, out var facialHairMarkings) &&
-            facialHairMarkings.Count > 0)
-        {
-            var facialHairMarking = facialHairMarkings[0];
-            facialHair = (facialHairMarking.MarkingId, facialHairMarking.MarkingColors.FirstOrNull() ?? Color.Black);
-        }
-
-        var appearance = new HumanoidCharacterAppearance(hair.Item1,
-            hair.Item2,
-            facialHair.Item1,
-            facialHair.Item2,
-            humanoid.EyeColor,
-            humanoid.SkinColor,
-            humanoid.MarkingSet.GetForwardEnumerator().ToList());
-
-        var profile = new HumanoidCharacterProfile().WithGender(humanoid.Gender)
-            .WithSex(humanoid.Sex)
-            .WithSpecies(humanoid.Species)
-            .WithName(MetaData(targetUid).EntityName)
-            .WithAge(humanoid.Age)
-            .WithCharacterAppearance(appearance);
 
         var state = new WizardMirrorUiState(profile);
 

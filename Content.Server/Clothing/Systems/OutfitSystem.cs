@@ -33,6 +33,7 @@ public sealed partial class OutfitSystem : EntitySystem
     [Dependency] private SharedStorageSystem _storageSystem = default!; // Goobstation
     [Dependency] private InternalEncryptionKeySpawner _encryptionSystem = default!; // Goobstation
     [Dependency] private ItemSlotsSystem _itemSlotsSystem = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     public bool SetOutfit(EntityUid target, string gear, Action<EntityUid, EntityUid>? onEquipped = null, bool unremovable = false,
         bool doSpecial = false // Goobstation?
@@ -154,8 +155,8 @@ public sealed partial class OutfitSystem : EntitySystem
                 break;
 
             // Don't require a player, so this works on Urists
-            profile ??= TryComp<HumanoidAppearanceComponent>(target, out var comp)
-                ? HumanoidCharacterProfile.DefaultWithSpecies(comp.Species)
+            profile ??= _humanoid.TryGetSpecies(target, out var species) // GraveShift
+                ? HumanoidCharacterProfile.DefaultWithSpecies(species)
                 : new HumanoidCharacterProfile();
             // Try to get the user's existing loadout for the role
             profile.Loadouts.TryGetValue(jobProtoId, out var roleLoadout);

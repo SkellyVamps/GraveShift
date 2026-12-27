@@ -31,6 +31,7 @@ public partial class SharedDiseaseSystem
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private TileSystem _tile = default!;
     [Dependency] private MovementModStatusSystem _movemod = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     public float MaxEffectSeverity = 1f; // magic numbers are EVIL and BAD
 
@@ -82,7 +83,7 @@ public partial class SharedDiseaseSystem
     private void OnAudioEffect(Entity<DiseaseAudioEffectComponent> ent, ref DiseaseEffectEvent args)
     {
         var sound = ent.Comp.Sound;
-        if (ent.Comp.SoundFemale != null && TryComp<HumanoidAppearanceComponent>(args.Ent, out var humanoid) && humanoid.Sex == Sex.Female)
+        if (ent.Comp.SoundFemale != null && _humanoid.GetSex(args.Ent) == Sex.Female) // GraveShift
             sound = ent.Comp.SoundFemale;
 
         _audio.PlayPvs(sound,args.Ent);

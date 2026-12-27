@@ -30,6 +30,7 @@ public abstract partial class SharedSecondSkinSystem : EntitySystem
     [Dependency] private SharedItemSystem _itemSys = default!;
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private ItemSlotsSystem _slots = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     [Dependency] protected SharedAppearanceSystem Appearance = default!;
     [Dependency] protected SharedContainerSystem Container = default!;
@@ -167,10 +168,11 @@ public abstract partial class SharedSecondSkinSystem : EntitySystem
 
     private void InitializeUser(Entity<SecondSkinUserComponent> user, Entity<SecondSkinComponent> secondSkin)
     {
-        if (!TryComp(user, out HumanoidAppearanceComponent? appearance))
+        if (!TryComp(user, out HumanoidAppearanceComponent? appearance)
+            || !_humanoid.TryGetSpecies(user, out var speciesId)) // GraveShift
             return;
 
-        var species = _proto.Index(appearance.Species);
+        var species = _proto.Index(speciesId);
         var spriteSet = _proto.Index(species.SpriteSet);
 
         foreach (var layer in user.Comp.Layers)
@@ -178,7 +180,8 @@ public abstract partial class SharedSecondSkinSystem : EntitySystem
             string? id = null;
             if (spriteSet.Sprites.TryGetValue(layer, out var spriteLayer))
                 id = spriteLayer;
-            appearance.CustomBaseLayers[layer] = new CustomBaseLayerInfo(id, secondSkin.Comp.Color, user.Comp.Shader);
+            // GraveShift
+            _humanoid.SetCustomBaseLayer(user, layer, new CustomBaseLayerInfo(id, secondSkin.Comp.Color, user.Comp.Shader), false, appearance);
         }
 
         Dirty(user.Owner, appearance);
@@ -195,7 +198,7 @@ public abstract partial class SharedSecondSkinSystem : EntitySystem
 
         foreach (var layer in ent.Comp.Layers)
         {
-            appearance.CustomBaseLayers.Remove(layer);
+            _humanoid.SetCustomBaseLayer(ent, layer, null, false, appearance); // GraveShift
         }
 
         Dirty(ent.Owner, appearance);

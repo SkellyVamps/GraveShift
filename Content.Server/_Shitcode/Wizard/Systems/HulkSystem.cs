@@ -57,7 +57,7 @@ public sealed class HulkSystem : SharedHulkSystem
                 _humanoidAppearance.SetBaseLayerId(uid, layer, info.Id, false, humanoid);
             }
 
-            humanoid.EyeColor = comp.OldEyeColor;
+            _humanoidAppearance.SetEyeColor(uid, comp.OldEyeColor, false, humanoid); // GraveShift
             _humanoidAppearance.SetSkinColor(uid, comp.OldSkinColor, true, false, humanoid);
         }
 
@@ -78,14 +78,14 @@ public sealed class HulkSystem : SharedHulkSystem
 
         if (TryComp(uid, out HumanoidAppearanceComponent? humanoid))
         {
-            comp.OldSkinColor = humanoid.SkinColor;
-            comp.OldEyeColor = humanoid.EyeColor;
-            comp.OldCustomBaseLayers = new(humanoid.CustomBaseLayers);
+            // GraveShift
+            _humanoidAppearance.TryGetColors(uid, out comp.OldSkinColor, out comp.OldEyeColor);
+            comp.OldCustomBaseLayers = _humanoidAppearance.CopyCustomBaseLayers(uid);
 
             _humanoidAppearance.SetSkinColor(uid, comp.SkinColor, true, false, humanoid);
 
             if (comp.LaserEyes)
-                humanoid.EyeColor = comp.EyeColor;
+                _humanoidAppearance.SetEyeColor(uid, comp.EyeColor, false, humanoid); // GraveShift
 
             _humanoidAppearance.SetBaseLayerId(uid, HumanoidVisualLayers.Tail, comp.BaseLayerExternal, false, humanoid);
             _humanoidAppearance.SetBaseLayerId(uid,

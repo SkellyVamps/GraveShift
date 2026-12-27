@@ -596,13 +596,8 @@ public partial class SharedBodySystem
         // I cant think of a better way to do this, basically ents get their profile loaded twice when they are initialized.
         // If I try to add PartAppearance to them before this, then only the default urist colors/markings get loaded, so we track if it has been done
         // via this param. However by doing that I also prevent PartAppearance from being ensured on newly attached parts, therefore we have this shitcod.
-        if (parentPart.Body is { } body
-            && TryComp<HumanoidAppearanceComponent>(body, out var humanoid)
-            && !humanoid.ProfileLoaded)
-        {
-            humanoid.ProfileLoaded = true;
-            Dirty(body, humanoid);
-        }
+        if (parentPart.Body is { } body)
+            _humanoid.MarkProfileLoaded(body); // GraveShift
 
         return Containers.Insert(partId, container);
     }

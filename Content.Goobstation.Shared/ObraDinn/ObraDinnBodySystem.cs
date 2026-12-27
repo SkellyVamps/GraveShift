@@ -13,6 +13,7 @@ namespace Content.Goobstation.Shared.ObraDinn;
 public sealed partial class ObraDinnBodySystem : EntitySystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
 
     public override void Initialize()
@@ -47,10 +48,8 @@ public sealed partial class ObraDinnBodySystem : EntitySystem
             if(!TryComp<MobStateComponent>(possibleWitness, out var mobStateComponent) )
                 continue;
 
-            MarkingSet markings = new MarkingSet();
             // copy the markings to make sure the markings e.g. hair and beard at the time of death is stored
-            if (TryComp<HumanoidAppearanceComponent>(possibleWitness, out var appearanceComponent))
-                markings = new MarkingSet(appearanceComponent.MarkingSet);
+            var markings = _humanoid.CopyMarkings(possibleWitness); // GraveShift
 
             ent.Comp.Witnesses.Add( new ObraDinnWitness( possibleWitness,
                 Transform(possibleWitness).Coordinates,

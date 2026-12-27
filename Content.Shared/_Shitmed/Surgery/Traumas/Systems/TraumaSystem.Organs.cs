@@ -95,9 +95,7 @@ public partial class TraumaSystem
         if (_consciousness.TryGetNerveSystem(body.Value, out var nerveSys)
             && !_mobState.IsDead(body.Value))
         {
-            var sex = Sex.Unsexed;
-            if (TryComp<HumanoidAppearanceComponent>(body, out var humanoid))
-                sex = humanoid.Sex;
+            var sex = _humanoid.GetSex(body.Value); // GraveShift
 
             if (nerveSys.Value.Comp.OrganDestructionReflexSounds.TryGetValue(sex, out var reflexSound))
                 _pain.PlayPainSoundWithCleanup(

@@ -35,7 +35,7 @@ public sealed partial class DnaScrambleOnTriggerSystem : XOnTriggerSystem<DnaScr
     /// <param name="humanoid"></param>
     public void Scramble(EntityUid target, HumanoidAppearanceComponent? humanoid = null)
     {
-        if (!Resolve(target, ref humanoid, false))
+        if (!_humanoidAppearance.TryGetSpecies(target, out var species)) // GraveShift
             return;
 
         // Randomness will mispredict
@@ -43,7 +43,7 @@ public sealed partial class DnaScrambleOnTriggerSystem : XOnTriggerSystem<DnaScr
         if (_net.IsClient)
             return;
 
-        var newProfile = HumanoidCharacterProfile.RandomWithSpecies(humanoid.Species);
+        var newProfile = HumanoidCharacterProfile.RandomWithSpecies(species);
         _humanoidAppearance.LoadProfile(target, newProfile, humanoid);
         _metaData.SetEntityName(target, newProfile.Name, raiseEvents: false); // raising events would update ID card, station record, etc.
 
