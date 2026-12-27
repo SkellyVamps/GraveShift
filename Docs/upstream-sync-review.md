@@ -3001,3 +3001,30 @@ Faults met and left as they are, from reading only (their origin was not looked 
 - The changeling can't copy the looks of a victim whose body was deleted before the transformation.
 - The surgery that adds a marking stops as soon as the body has any list for that kind of marking, even an empty one.
 - Taking off the second skin does not restore special body layers that were there before, for example a hulk's.
+
+## Body system, stages 2 and 4, 2026-12-27
+
+Nothing changes for players.
+
+**Stage 2, names.** Goob's organ component is now `SurgicalOrgan` in the data, and the extra body fields (gib sound, legs, thermal
+visibility and so on) sit in `SurgicalBody`. The tag `Organ` is unchanged. The admin command `destroymechanism` still takes the word
+"organ". No map in the repository holds an old name; grids that an admin saved elsewhere with an old name would lose that part.
+
+**Stage 4, markings.** All 4,028 markings use official's format. 458 of the 760 that official has too are now word for word the same,
+before it was none, so merges get easier. After a merge from Goob or official:
+
+1. Run `python3 Tools/_GraveShift/convert_markings.py`, then again with `--check`. It converts files in the old format and names
+   whatever has to be sorted out by hand.
+2. When official adds a marking for `[Human]`, dwarves only get it if `Dwarf` is added to the line. Every species has a group of its
+   own here, because 54 markings differ between humans and dwarves.
+
+Without its species list a marking is open to almost every species, so `MarkingFilesTest` fails on every unknown field.
+
+Faults met and left as they are:
+
+- `TailCable`, `TailPede` and `MothBeetleTail` name layers for pictures that don't exist, so those parts are drawn in the normal layer.
+- `EarsDeer` and `EarsDeer2` link the colours of cow ears. `GoatHorns` has a colour rule for a misspelt picture.
+- Goob meant the harpy's bionic wings to glow and cat ears to be white inside. The old format ignored both. The lines are kept as
+  comments and can be switched on.
+- Three chest markings for moths name two sexes, but the field holds one: only unsexed moths can wear them.
+- The bone rattle of skeletons and plasmamen (`gibSound` of the body) is never played, also in Goob.

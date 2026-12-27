@@ -142,7 +142,7 @@ Stages 0 to 5 are small to medium and go out one by one. Stages 6 and 8 are very
 
 ## 11. Stages
 
-**Done:** 0a, 0b, 0c, 1 and 3 (2026-12-27). What they taught:
+**Done:** 0a, 0b, 0c, 1, 2, 3 and 4 (2026-12-27). What they taught:
 
 - Attaching checks the kind of limb but not the side today. The new attach code must check the side too.
 - A loaded body has no wound links, damage or blood today, so the rewritten `SaveLoadReparentTest` can't compare them with today.
@@ -157,6 +157,27 @@ Stages 0 to 5 are small to medium and go out one by one. Stages 6 and 8 are very
 - For stage 8: the second skin, hulk, zombie and wizard mirror change looks without sending them and send the component themselves,
   so the functions must then send the organs. The changeling stores a component and the Obra Dinn clock a `MarkingSet`; both change
   again. `MarkingGridPicker` is the one named exception and is replaced there.
+
+From stage 2 (names):
+
+- Limbs must never get `SurgicalOrganComponent`. Many checks ask "is it an organ, else is it a limb": both EMP handlers,
+  `CyberneticsSystem`, `EatCorpseSystem`, the flesh heretic's multiplier, the container handlers of `SharedBodySystem`, the cavity
+  surgery, `GoobInventorySystem`, `BodyPrototypeSlotsSerializer`, the mechanism commands and five lists in the data. Keep all of them
+  on our component. Official's `bounties.yml` names `Organ` as a component: don't take that line, or limbs count as organs.
+- Two classes can't both be `BodyComponent`, so official's comes in when ours goes (stage 6). Official's files under
+  `Resources/Prototypes/Body` use the IDs of most of our organs and of 13 player mobs. `Body/Animals/dishes.yml` exists in both.
+  Leave official's `Metabolism` folder out: ours stays.
+- `SharedBodySystem` adds `SurgicalBody` when a `Body` starts, an event that official's `BodySystem` listens to as well. Move it to
+  the prototypes and the map start in stage 6. The root limb field was left for stage 6 too.
+
+From stage 4 (markings):
+
+- Colours: official falls back to the skin colour where we fall back to white. 48 markings would change. Keep our default.
+- Official's `CategoryColoring` ignores the category it names. 344 colour rules need our version.
+- 406 markings have a category that differs from their body part (`markingCategory`, our own field) and would move in official's
+  editor. 487 pictures have their own layer and 377 a linked colour; only those need Goob's drawing.
+- Official's species files bring groups with the names we use in `_GraveShift/markings_groups.yml`. Remove ours then. The groups hold
+  no limits yet. Vulpkanin markings use `parent`, `abstract` and `strategy`, which our class doesn't read yet.
 
 ### 0a. Safety net: body behaviour
 
