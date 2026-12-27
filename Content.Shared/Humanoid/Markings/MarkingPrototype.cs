@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 
 namespace Content.Shared.Humanoid.Markings
 {
@@ -16,11 +15,17 @@ namespace Content.Shared.Humanoid.Markings
         [DataField("bodyPart", required: true)]
         public HumanoidVisualLayers BodyPart { get; private set; } = default!;
 
-        [DataField("markingCategory", required: true)]
-        public MarkingCategories MarkingCategory { get; private set; } = default!;
+        // GraveShift: only written in the files where it differs from what the body part gives.
+        [DataField("markingCategory")]
+        private MarkingCategories? _markingCategory;
 
-        [DataField("speciesRestriction")]
-        public List<string>? SpeciesRestrictions { get; private set; }
+        public MarkingCategories MarkingCategory => _markingCategory ?? MarkingCategoriesConversion.FromHumanoidVisualLayers(BodyPart);
+
+        /// <summary>
+        ///     A list of markings groups that are able to use this marking.
+        /// </summary>
+        [DataField]
+        public List<ProtoId<MarkingsGroupPrototype>>? GroupWhitelist; // GraveShift: official's groups instead of a list of species
 
         [DataField("sexRestriction")]
         public Sex? SexRestriction { get; private set; }
@@ -41,50 +46,11 @@ namespace Content.Shared.Humanoid.Markings
         [DataField]
         public bool CanBeDisplaced { get; private set; } = true;
 
+        /// <summary>
+        ///     A list of layers associated with this marking. Layer, linked colour and shader are fields of each layer.
+        /// </summary>
         [DataField("sprites", required: true)]
-        public List<SpriteSpecifier> Sprites { get; private set; } = default!;
-
-        /// Impstation start
-        [DataField]
-        public string? Shader { get; private set; } = null;
-        /// Impstation end
-
-        /// <summary>
-        /// Allows specific images to be put into any arbitrary layer on the mob.
-        /// Whole point of this is to have things like tails be able to be
-        /// behind the mob when facing south-east-west, but in front of the mob
-        /// when facing north. This requires two+ sprites, each in a different
-        /// layer.
-        /// Is a dictionary: sprite name -> layer name,
-        /// e.g. "tail-cute-vulp" -> "tail-back", "tail-cute-vulp-oversuit" -> "tail-oversuit"
-        /// also, FLOOF ADD =3
-        /// </summary>
-        [DataField("layering")]
-        public Dictionary<string, string>? Layering { get; private set; }
-
-        /// <summary>
-        /// Allows you to link a specific sprite's coloring to another sprite's coloring.
-        /// This is useful for things like tails, which while they have two sets of sprites,
-        /// the two sets of sprites should be treated as one sprite for the purposes of
-        /// coloring. Just more intuitive that way~
-        /// Format: spritename getting colored -> spritename which colors it
-        /// so if we have a Tail Behind with 'cooltail' as the sprite name, and a Tail Oversuit
-        /// with 'cooltail-oversuit' as the sprite name, and we want to have the Tail Behind
-        /// inherit the color of the Tail Oversuit, we would do:
-        /// cooltail -> cooltail-oversuit
-        /// cooltail will be hidden from the color picker, and just use whatevers set for
-        /// cooltail-oversuit. Easy huh?
-        /// also, FLOOF ADD =3
-        /// </summary>
-        [DataField("colorLinks")]
-        public Dictionary<string, string>? ColorLinks { get; private set; }
-
-        /// <summary>
-        ///     Optional dictionary allowing assignment of shaders to sprite layers in a marking.
-        ///     This implementation is very messy but unfortunately Robust doesn't like shaders in SpriteSpecifiers.
-        /// </summary>
-        [DataField]
-        public Dictionary<string, string>? Shaders { get; private set; }
+        public List<MarkingLayerData> Sprites { get; private set; } = default!; // GraveShift: official's layer data
 
         public Marking AsMarking()
         {
@@ -138,35 +104,26 @@ namespace Content.Shared.Humanoid.Markings
  *   Note, you'll need extra sprites for every layer you want to add.
  *   This includes things like colorable accessories, which will need to be
  *   added to the new layers as well.
- * Next, add in a 'layering' entry to the marking prototype.
- * Then, add in a new entry to the 'layering' dictionary, like so:
- *   layering:
- *     name_of_image: LayerToPutItIn
- *     name_of_another_image: LayerToPutItIn
- *   I'll have a complete example later, but this is the basic idea.
- *   The first part of the entry is what you put for the state of that sprite
- *     Its how the game knows which sprite to mess with!
- *   The second part is the layer you want to put it in.
- *     This points to an entry in the enum stored in this file:
- *       Content.Shared/Humanoid/HumanoidVisualLayers.cs
- *     Capitalization matters!
- * todo: a way to link the colorations between layers
+ * GraveShift: the layer is now written with the picture.
+ * Next, add a 'layer' to each sprite that shouldn't be drawn in the layer of the body part.
+ *   This points to an entry in the enum stored in this file:
+ *     Content.Shared/Humanoid/HumanoidVisualLayers.cs
+ *   Capitalization matters!
+ * If a sprite should take the color of another sprite, add a 'colorLink' with the state of that other sprite.
+ *   It then has no color of its own in the character editor.
  *
- * Heres an example from Resources/Prototypes/Floof/Entities/Mobs/Customization/Markings/debug.yml
+ * Heres an example:
  *
 - type: marking
   id: TailDebugPro
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Reptilian, SlimePerson, IPC, Rodentia, Vulpkanin, Felinid, Human, Oni]
-  layering:
-    tail_oversuit: TailOversuit <--------------\
-    tail_behind: TailBehind   <----------------+--------\
-  sprites:                                     |        |
-  - sprite: _Floof/Mobs/Customization/debug.rsi |        |
-    state: tail_oversuit   >-------------------/        |
-  - sprite: _Floof/Mobs/Customization/debug.rsi          |
-    state: tail_behind   >------------------------------/
- *
- * (dont include the arrows lol)
+  groupWhitelist: [Reptilian, Slime, IPC, Rodentia, Vulpkanin, Felinid, Human, Oni]
+  sprites:
+  - sprite: _Floof/Mobs/Customization/debug.rsi
+    state: tail_oversuit
+    layer: TailOversuit
+  - sprite: _Floof/Mobs/Customization/debug.rsi
+    state: tail_behind
+    layer: TailBehind
+    colorLink: tail_oversuit
  */

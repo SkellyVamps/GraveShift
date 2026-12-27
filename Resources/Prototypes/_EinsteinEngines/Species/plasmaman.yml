@@ -6,6 +6,7 @@
   sprites: MobPlasmamanSprites
   defaultSkinTone: "#a349a4"
   markingLimits: MobPlasmamanMarkingLimits
+  markingsGroup: Plasmaman # GraveShift: the group that markings name
   dollPrototype: MobPlasmamanDummy
   skinColoration: Hues
   youngAge: 60

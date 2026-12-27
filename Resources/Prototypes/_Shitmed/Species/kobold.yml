@@ -10,6 +10,7 @@
   skinColoration: Hues
   defaultSkinTone: "#9a7c5a"
   markingLimits: MobKoboldMarkingLimits
+  markingsGroup: Kobold # GraveShift: the group that markings name
   # GraveShift - voices for the emote sounds
   defaultSoundsBySex:
   - MaleReptilian

@@ -2,8 +2,7 @@
 - type: marking
   id: FeroxiEars
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi #RedTerror Goob Resprite
     state: feroxi-ears
@@ -13,8 +12,7 @@
 - type: marking
   id: FeroxiTailAndDorsal
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -24,8 +22,7 @@
 - type: marking
   id: FeroxiSnout
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/snout_markings.rsi #RedTerror Goob Resprite
     state: feroxi-snout
@@ -34,8 +31,7 @@
 - type: marking
   id: FeroxiEarsTips
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi #RedTerror Goob Resprite
     state: feroxi-ears
@@ -48,8 +44,7 @@
 - type: marking
   id: FeroxiSnoutStripe
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/snout_markings.rsi #RedTerror Goob Resprite
     state: feroxi-snout
@@ -59,8 +54,7 @@
 - type: marking
   id: FeroxiSnoutCountershading
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/snout_markings.rsi #RedTerror Goob Resprite
     state: feroxi-snout
@@ -70,8 +64,7 @@
 - type: marking
   id: FeroxiSnoutCountershadingStripe
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/snout_markings.rsi #RedTerror Goob Resprite
     state: feroxi-snout
@@ -83,8 +76,7 @@
 - type: marking
   id: FeroxiSnoutNurse
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/snout_markings.rsi #RedTerror Goob Resprite
     state: feroxi-snout
@@ -94,8 +86,7 @@
 - type: marking
   id: FeroxiSnoutNurseCountershading
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/snout_markings.rsi #RedTerror Goob Resprite
     state: feroxi-snout
@@ -108,8 +99,7 @@
 - type: marking
   id: FeroxiTail
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -117,8 +107,7 @@
 - type: marking
   id: FeroxiStripedTail
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -128,8 +117,7 @@
 - type: marking
   id: FeroxiStripedTailAndDorsal
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -143,8 +131,7 @@
 - type: marking
   id: FeroxiTipTail
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -158,8 +145,7 @@
 - type: marking
   id: FeroxiTipTailAndDorsal
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -177,8 +163,7 @@
 - type: marking
   id: FeroxiTailBlitz
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -198,8 +183,7 @@
 - type: marking
   id: FeroxiTailBlitzNoDorsal
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -215,8 +199,7 @@
 - type: marking
   id: FeroxiTwoToneTail
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -226,8 +209,7 @@
 - type: marking
   id: FeroxiTwoToneTailAndDorsal
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -239,8 +221,7 @@
 - type: marking
   id: FeroxiStripeTwoToneTail
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -252,8 +233,7 @@
 - type: marking
   id: FeroxiStripeTwoToneTailAndDorsal
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -269,8 +249,7 @@
 - type: marking
   id: FeroxiTipTwoToneTail
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -286,8 +265,7 @@
 - type: marking
   id: FeroxiTipTwoToneTailAndDorsal
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi #RedTerror Goob Resprite
     state: feroxi-tail
@@ -308,8 +286,7 @@
 - type: marking
   id: FeroxiHeadStripesTiger
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi #RedTerror Goob Resprite
     state: feroxi-head-stripes-tiger
@@ -317,8 +294,7 @@
 - type: marking
   id: FeroxiTorsoStripesBlitz
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi #RedTerror Goob Resprite
     state: feroxi-torso-stripes-blitz
@@ -326,8 +302,7 @@
 - type: marking
   id: FeroxiTorsoCountershadingF
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi #RedTerror Goob Resprite
     state: feroxi-torso-countershading-f
@@ -335,8 +310,7 @@
 - type: marking
   id: FeroxiTorsoCountershadingM
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi #RedTerror Goob Resprite
     state: feroxi-torso-countershading-m
@@ -344,8 +318,7 @@
 - type: marking
   id: FeroxiTorsoStripesTiger
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi #RedTerror Goob Resprite
     state: feroxi-torso-stripes-tiger
@@ -355,7 +328,7 @@
   id: FeroxiLLegStripesBlitz #RedTerror Goob Resprite
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi #RedTerror Goob Resprite
     state: feroxi-Lleg-stripes-blitz #RedTerror Goob Resprite
@@ -364,7 +337,7 @@
   id: FeroxiRLegStripesBlitz #RedTerror Goob Resprite
   bodyPart: RLeg #RedTerror Goob Resprite
   markingCategory: Legs
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi #RedTerror Goob Resprite
     state: feroxi-Rleg-stripes-blitz #RedTerror Goob Resprite
@@ -373,7 +346,7 @@
   id: FeroxiLLegStripesTiger #RedTerror Goob Resprite
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi #RedTerror Goob Resprite
     state: feroxi-Lleg-stripes-tiger #RedTerror Goob Resprite
@@ -382,7 +355,7 @@
   id: FeroxiRLegStripesTiger #RedTerror Goob Resprite
   bodyPart: RLeg #RedTerror Goob Resprite
   markingCategory: Legs
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi #RedTerror Goob Resprite
     state: feroxi-Rleg-stripes-tiger #RedTerror Goob Resprite
@@ -392,7 +365,7 @@
   id: FeroxiLArmStripesBlitz #RedTerror Goob Resprite
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi #RedTerror Goob Resprite
     state: feroxi-Larm-stripes-blitz #RedTerror Goob Resprite
@@ -401,7 +374,7 @@
   id: FeroxiRArmStripesBlitz #RedTerror Goob Resprite
   bodyPart: RArm #RedTerror Goob Resprite
   markingCategory: Arms
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi #RedTerror Goob Resprite
     state: feroxi-Rarm-stripes-blitz #RedTerror Goob Resprite
@@ -410,7 +383,7 @@
   id: FeroxiLArmStripesTiger #RedTerror Goob Resprite
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi #RedTerror Goob Resprite
     state: feroxi-Larm-stripes-tiger #RedTerror Goob Resprite
@@ -419,7 +392,7 @@
   id: FeroxiRArmStripesTiger #RedTerror Goob Resprite
   bodyPart: RArm #RedTerror Goob Resprite
   markingCategory: Arms
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi #RedTerror Goob Resprite
     state: feroxi-Rarm-stripes-tiger #RedTerror Goob Resprite
@@ -429,8 +402,7 @@
 - type: marking
   id: FeroxiEarsTiger
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi
     state: feroxi-ears
@@ -442,8 +414,7 @@
 - type: marking
   id: FeroxiEarsPierced
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi
     state: feroxi-ears-pierced
@@ -451,8 +422,7 @@
 - type: marking
   id: FeroxiEarsPiercedTiger
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi
     state: feroxi-ears-pierced
@@ -462,8 +432,7 @@
 - type: marking
   id: FeroxiEarsAlt
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi
     state: feroxi-ears-alt
@@ -473,8 +442,7 @@
 - type: marking
   id: FeroxiEarsAltTips
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi
     state: feroxi-ears-alt
@@ -486,8 +454,7 @@
 - type: marking
   id: FeroxiEarsAltTiger
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi
     state: feroxi-ears-alt
@@ -501,8 +468,7 @@
 - type: marking
   id: FeroxiFullTipTail
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-tail
@@ -514,8 +480,7 @@
 - type: marking
   id: FeroxiFullTipTailAndDorsal
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-tail
@@ -531,8 +496,7 @@
 - type: marking
   id: FeroxiTailBlitzFullTip
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-tail
@@ -550,8 +514,7 @@
 - type: marking
   id: FeroxiTailBlitzNoDorsalFullTip
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-tail
@@ -565,8 +528,7 @@
 - type: marking
   id: FeroxiFullTipTwoToneTail
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-tail
@@ -580,8 +542,7 @@
 - type: marking
   id: FeroxiFullTipTwoToneTailAndDorsal
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-tail
@@ -600,8 +561,7 @@
 - type: marking
   id: FeroxiHeadStripesTigerAlt
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi
     state: feroxi-head-stripes-tiger-alt
@@ -609,8 +569,7 @@
 - type: marking
   id: FeroxiTorsoStripesTigerAlt
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi
     state: feroxi-torso-stripes-tiger-alt
@@ -620,8 +579,7 @@
 - type: marking
   id: FeroxiLHandTip
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi
     state: feroxi-Lhand-tip
@@ -629,8 +587,7 @@
 - type: marking
   id: FeroxiRHandTip
   bodyPart: RHand
-  markingCategory: RightHand
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi
     state: feroxi-Rhand-tip
@@ -639,8 +596,7 @@
 - type: marking
   id: FeroxiLHandStripesTiger
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi
     state: feroxi-Lhand-stripes-tiger
@@ -648,8 +604,7 @@
 - type: marking
   id: FeroxiRHandStripesTiger
   bodyPart: RHand
-  markingCategory: RightHand
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi
     state: feroxi-Rhand-stripes-tiger
@@ -658,8 +613,7 @@
 - type: marking
   id: FeroxiLFootTip
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi
     state: feroxi-Lfoot-tip
@@ -667,8 +621,7 @@
 - type: marking
   id: FeroxiRFootTip
   bodyPart: RFoot
-  markingCategory: RightFoot
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi
     state: feroxi-Rfoot-tip
@@ -676,8 +629,7 @@
 - type: marking
   id: FeroxiLFootStripesTiger
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi
     state: feroxi-Lfoot-stripes-tiger
@@ -685,8 +637,7 @@
 - type: marking
   id: FeroxiRFootStripesTiger
   bodyPart: RFoot
-  markingCategory: RightFoot
-  speciesRestriction: [ Feroxi ]
+  groupWhitelist: [ Feroxi ]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi
     state: feroxi-Rfoot-stripes-tiger

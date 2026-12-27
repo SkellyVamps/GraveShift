@@ -351,8 +351,8 @@ public sealed partial class MarkingGridPicker : BoxContainer
             var layers = new List<MarkingTileLayer>();
             for (var i = 0; i < art.Sprites.Count; i++)
             {
-                var animation = art == animated ? _sprite.RsiStateLike(art.Sprites[i]) : null;
-                layers.Add(new MarkingTileLayer(_sprite.Frame0(art.Sprites[i]), MarkingTileTint.Marking, i, HumanoidTileArt.SlotFor(art, i), animation));
+                var animation = art == animated ? _sprite.RsiStateLike(art.Sprites[i].Sprite) : null;
+                layers.Add(new MarkingTileLayer(_sprite.Frame0(art.Sprites[i].Sprite), MarkingTileTint.Marking, i, HumanoidTileArt.SlotFor(art, i), animation));
             }
 
             var colors = new MarkingTileColors();
@@ -674,17 +674,7 @@ public sealed partial class MarkingGridPicker : BoxContainer
 
     private static bool IsColorLinked(MarkingPrototype proto, int layer)
     {
-        if (proto.ColorLinks is not { Count: > 0 })
-            return false;
-
-        var name = proto.Sprites[layer] switch
-        {
-            SpriteSpecifier.Rsi rsi => rsi.RsiState,
-            SpriteSpecifier.Texture texture => texture.TexturePath.Filename,
-            _ => null,
-        };
-
-        return name != null && proto.ColorLinks.ContainsKey(name);
+        return proto.Sprites[layer].ColorLink != null; // GraveShift: the link is in the layer data
     }
 
     private static List<string> GetMarkingStateNames(MarkingPrototype marking)
@@ -692,12 +682,7 @@ public sealed partial class MarkingGridPicker : BoxContainer
         var result = new List<string>();
         foreach (var state in marking.Sprites)
         {
-            result.Add(state switch
-            {
-                SpriteSpecifier.Rsi rsi => Loc.GetString($"marking-{marking.ID}-{rsi.RsiState}"),
-                SpriteSpecifier.Texture texture => Loc.GetString($"marking-{marking.ID}-{texture.TexturePath.Filename}"),
-                _ => string.Empty,
-            });
+            result.Add(state.GetLayerName(marking.ID)); // GraveShift: official's layer data
         }
 
         return result;

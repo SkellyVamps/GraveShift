@@ -7,6 +7,7 @@
   prototype: MobOni
   dollPrototype: MobOniDummy
   markingLimits: MobOniMarkingLimits
+  markingsGroup: Oni # GraveShift: the group that markings name
   sprites: MobHumanSprites
   skinColoration: Hues
   maleFirstNames: NamesOniFirstMale

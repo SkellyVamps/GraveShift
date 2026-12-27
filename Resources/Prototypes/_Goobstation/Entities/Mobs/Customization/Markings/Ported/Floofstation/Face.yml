@@ -3,8 +3,7 @@
 - type: marking
   id: IronJaw
   bodyPart: Face
-  markingCategory: Face
-  speciesRestriction: [Dwarf, Human, Oni]
+  groupWhitelist: [Dwarf, Human, Oni]
   coloring:
     default:
       type:

@@ -3,8 +3,7 @@
 - type: marking
   id: VulpClawsFootLeft
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -17,8 +16,7 @@
 - type: marking
   id: VulpPointsCrestFootLeft
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -31,8 +29,7 @@
 - type: marking
   id: VulpPointsFadeFootLeft
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -45,8 +42,7 @@
 - type: marking
   id: WFMeridianMarkingBovineLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Tajaran, Vulpkanin]
+  groupWhitelist: [Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -61,8 +57,7 @@
 - type: marking
   id: WFMeridianMarkingBovineSpotLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Tajaran, Vulpkanin]
+  groupWhitelist: [Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -77,8 +72,7 @@
 - type: marking
   id: WFMeridianMarkingClawTipsLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Reptilian, Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Reptilian, Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: claw_tips_l_foot
@@ -86,8 +80,7 @@
 - type: marking
   id: WFMeridianMarkingDalmatianLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -102,8 +95,7 @@
 - type: marking
   id: WFMeridianMarkingDatasharkLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Feroxi]
+  groupWhitelist: [Feroxi]
   coloring:
     default:
       type:
@@ -118,8 +110,7 @@
 - type: marking
   id: WFMeridianMarkingDogSpotLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -134,8 +125,7 @@
 - type: marking
   id: WFMeridianMarkingHarpyClawsLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Harpy]
+  groupWhitelist: [Harpy]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: harpy_claws_l_foot
@@ -143,8 +133,7 @@
 - type: marking
   id: WFMeridianMarkingHarpyLowerLegsLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Harpy]
+  groupWhitelist: [Harpy]
   coloring:
     default:
       type:
@@ -157,8 +146,7 @@
 - type: marking
   id: WFMeridianMarkingHyenaLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -173,8 +161,7 @@
 - type: marking
   id: WFMeridianMarkingLoversGrayscaleLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -187,8 +174,7 @@
 - type: marking
   id: WFMeridianMarkingOtieLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -203,8 +189,7 @@
 - type: marking
   id: WFMeridianMarkingPantherLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Felinid, Tajaran]
+  groupWhitelist: [Felinid, Tajaran]
   coloring:
     default:
       type:
@@ -219,8 +204,7 @@
 - type: marking
   id: WFMeridianMarkingPossumSockLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -235,8 +219,7 @@
 - type: marking
   id: WFMeridianMarkingRaggedGrayscaleLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Rodentia, Vulpkanin, Yowie]
+  groupWhitelist: [Rodentia, Vulpkanin, Yowie]
   coloring:
     default:
       type:
@@ -249,8 +232,7 @@
 - type: marking
   id: WFMeridianMarkingReddishGrayscaleLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -263,8 +245,7 @@
 - type: marking
   id: WFMeridianMarkingSabresuneLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -279,8 +260,7 @@
 - type: marking
   id: WFMeridianMarkingSplotchesLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: splotches_l_foot
@@ -288,8 +268,7 @@
 - type: marking
   id: WFMeridianMarkingTigerStripeLFoot
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Shadowkin, Tajaran]
+  groupWhitelist: [Shadowkin, Tajaran]
   coloring:
     default:
       type:

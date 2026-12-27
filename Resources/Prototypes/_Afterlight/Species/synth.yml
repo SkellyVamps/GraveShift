@@ -6,6 +6,7 @@
   sprites: MobSynthSprites
   defaultSkinTone: "#ffffff"
   markingLimits: MobSynthMarkingLimits
+  markingsGroup: Synth # GraveShift: the group that markings name
   dollPrototype: AppearanceSynth
   skinColoration: Hues
   # GraveShift - voices for the emote sounds

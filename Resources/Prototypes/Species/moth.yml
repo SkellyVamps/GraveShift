@@ -8,6 +8,7 @@
   sprites: MobMothSprites
   defaultSkinTone: "#ffda93"
   markingLimits: MobMothMarkingLimits
+  markingsGroup: Moth # GraveShift: the group that markings name
   dollPrototype: MobMothDummy
   skinColoration: Hues
   maleFirstNames: NamesMothFirstMale

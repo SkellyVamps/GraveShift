@@ -165,13 +165,13 @@ public sealed partial class MarkingSet
                     continue;
                 }
 
-                if (onlyWhitelisted && prototype.SpeciesRestrictions == null)
+                if (onlyWhitelisted && prototype.GroupWhitelist == null)
                 {
                     toRemove.Add((category, marking.MarkingId));
                 }
 
-                if (prototype.SpeciesRestrictions != null
-                    && !prototype.SpeciesRestrictions.Contains(species))
+                if (prototype.GroupWhitelist != null
+                    && !prototype.GroupWhitelist.Contains(speciesProto.MarkingsGroup))
                 {
                     toRemove.Add((category, marking.MarkingId));
                 }

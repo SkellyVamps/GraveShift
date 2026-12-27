@@ -4,7 +4,7 @@
   id: LizardHeadLEDVisor
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   coloring:
     default:
       type:
@@ -22,7 +22,7 @@
   id: SyntheticScreen
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [Human]
+  groupWhitelist: [Human]
   coloring:
     default:
       type:

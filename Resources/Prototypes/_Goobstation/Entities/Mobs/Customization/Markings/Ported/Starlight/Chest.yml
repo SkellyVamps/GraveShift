@@ -3,8 +3,7 @@
 - type: marking
   id: BodyHairBack
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Human]
+  groupWhitelist: [Dwarf, Human]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/human_body_hair.rsi
     state: hair_back
@@ -12,8 +11,7 @@
 - type: marking
   id: BodyHairChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Human]
+  groupWhitelist: [Dwarf, Human]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/human_body_hair.rsi
     state: hair_chest
@@ -21,8 +19,7 @@
 - type: marking
   id: MarkingStandardChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_FarHorizons/Mobs/Customization/ipc/standard/standard_main.rsi
     state: torso_m
@@ -30,8 +27,7 @@
 - type: marking
   id: VulpBellySkunk
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vulpkanin/body_markings.rsi
     state: skunk

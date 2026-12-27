@@ -128,8 +128,8 @@ public sealed partial class LayeredTextureControl : Control
 
             foreach (var specifier in proto.Sprites)
             {
-                if (specifier is SpriteSpecifier.Rsi rsi
-                    && spriteSystem.LayerMapTryGet(doll.AsNullable(), $"{proto.ID}-{rsi.RsiState}", out var index, false))
+                // GraveShift: official's layer data
+                if (spriteSystem.LayerMapTryGet(doll.AsNullable(), specifier.GetLayerID(proto.ID), out var index, false))
                     _hidden.Add(index);
             }
         }

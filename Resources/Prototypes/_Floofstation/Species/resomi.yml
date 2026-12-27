@@ -8,6 +8,7 @@
   sprites: MobResomiSprites
   defaultSkinTone: "#faf7f7"
   markingLimits: MobResomiMarkingLimits
+  markingsGroup: Resomi # GraveShift: the group that markings name
   dollPrototype: MobResomiDummy
   skinColoration: Hues
   maleFirstNames: NamesResomiMale

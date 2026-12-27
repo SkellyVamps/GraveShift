@@ -7,6 +7,7 @@
   prototype: MobAbductor
   sprites: MobAbductorSprites
   markingLimits: MobHumanMarkingLimits
+  markingsGroup: Abductor # GraveShift: the group that markings name
   dollPrototype: MobAbductorDummy
   skinColoration: HumanToned
   defaultSkinTone: "#BFC2C7"

@@ -11,7 +11,6 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Client.Utility;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 using static Robust.Client.UserInterface.Controls.BoxContainer;
 
 namespace Content.Client.Humanoid;
@@ -190,15 +189,7 @@ public sealed partial class MarkingPicker : Control
         List<string> result = new();
         foreach (var markingState in marking.Sprites)
         {
-            switch (markingState)
-            {
-                case SpriteSpecifier.Rsi rsi:
-                    result.Add(Loc.GetString($"marking-{marking.ID}-{rsi.RsiState}"));
-                    break;
-                case SpriteSpecifier.Texture texture:
-                    result.Add(Loc.GetString($"marking-{marking.ID}-{texture.TexturePath.Filename}"));
-                    break;
-            }
+            result.Add(markingState.GetLayerName(marking.ID)); // GraveShift: official's layer data
         }
 
         return result;
@@ -230,7 +221,7 @@ public sealed partial class MarkingPicker : Control
                 continue;
             }
 
-            var item = CMarkingsUnused.AddItem($"{GetMarkingName(marking)}", _sprite.Frame0(marking.Sprites[0]));
+            var item = CMarkingsUnused.AddItem($"{GetMarkingName(marking)}", _sprite.Frame0(marking.Sprites[0].Sprite));
             item.Metadata = marking;
         }
 
@@ -264,7 +255,7 @@ public sealed partial class MarkingPicker : Control
             var _item = new ItemList.Item(CMarkingsUsed)
             {
                 Text = text,
-                Icon = _sprite.Frame0(newMarking.Sprites[0]),
+                Icon = _sprite.Frame0(newMarking.Sprites[0].Sprite),
                 Selectable = true,
                 Metadata = newMarking,
                 IconModulate = marking.MarkingColors[0]
@@ -412,22 +403,7 @@ public sealed partial class MarkingPicker : Control
         {
             // first, check if the coloration is parented to another marking
             // and if so, just kinda sorta dont display it
-            var skipdraw = false;
-            if (prototype.ColorLinks?.Count > 0)
-            {
-                var name = prototype.Sprites[i] switch
-                {
-                    SpriteSpecifier.Rsi rsi => rsi.RsiState,
-                    SpriteSpecifier.Texture texture => texture.TexturePath.Filename,
-                    _ => null
-                };
-
-                if (name != null && prototype.ColorLinks.ContainsKey(name))
-                {
-                    // dont show it, cus its parented to another marking
-                    skipdraw = true;
-                }
-            }
+            var skipdraw = prototype.Sprites[i].ColorLink != null; // GraveShift: the link is in the layer data
             var colorContainer = new BoxContainer
             {
                 Orientation = LayoutOrientation.Vertical,
@@ -546,7 +522,7 @@ public sealed partial class MarkingPicker : Control
         var item = new ItemList.Item(CMarkingsUsed)
         {
             Text = Loc.GetString("marking-used", ("marking-name", $"{GetMarkingName(marking)}"), ("marking-category", Loc.GetString($"markings-category-{marking.MarkingCategory}"))),
-            Icon = _sprite.Frame0(marking.Sprites[0]),
+            Icon = _sprite.Frame0(marking.Sprites[0].Sprite),
             Selectable = true,
             Metadata = marking,
         };
@@ -570,7 +546,7 @@ public sealed partial class MarkingPicker : Control
 
         if (marking.MarkingCategory == _selectedMarkingCategory)
         {
-            var item = CMarkingsUnused.AddItem($"{GetMarkingName(marking)}", _sprite.Frame0(marking.Sprites[0]));
+            var item = CMarkingsUnused.AddItem($"{GetMarkingName(marking)}", _sprite.Frame0(marking.Sprites[0].Sprite));
             item.Metadata = marking;
         }
         _selectedMarking = null;

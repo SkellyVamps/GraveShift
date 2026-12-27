@@ -1,8 +1,7 @@
 - type: marking
   id: VoxScarEyeRight
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   sprites:
   - sprite: Mobs/Customization/vox_scars.rsi
     state: vox_scar_eye_right
@@ -15,8 +14,7 @@
 - type: marking
   id: VoxScarEyeLeft
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/vox_scars.rsi
@@ -30,8 +28,7 @@
 - type: marking
   id: VoxScarTopSurgeryShort
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/vox_scars.rsi
@@ -45,8 +42,7 @@
 - type: marking
   id: VoxScarTopSurgeryLong
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/vox_scars.rsi
@@ -60,8 +56,7 @@
 - type: marking
   id: VoxScarChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/vox_scars.rsi
@@ -75,8 +70,7 @@
 - type: marking
   id: VoxScarNeck
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/vox_scars.rsi
@@ -90,8 +84,7 @@
 - type: marking
   id: VoxScarChestBullets
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/vox_scars.rsi
@@ -105,8 +98,7 @@
 - type: marking
   id: VoxScarStomachBullets
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/vox_scars.rsi
@@ -120,8 +112,7 @@
 - type: marking
   id: VoxScarFace1
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/vox_scars.rsi
@@ -135,8 +126,7 @@
 - type: marking
   id: VoxScarFace2
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/vox_scars.rsi
@@ -150,8 +140,7 @@
 - type: marking
   id: VoxScarEyeRightSmall
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/vox_scars.rsi
@@ -165,8 +154,7 @@
 - type: marking
   id: VoxScarEyeLeftSmall
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/vox_scars.rsi

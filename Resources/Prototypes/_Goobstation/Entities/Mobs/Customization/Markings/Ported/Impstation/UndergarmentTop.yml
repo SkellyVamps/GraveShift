@@ -3,8 +3,7 @@
 - type: marking
   id: UndergarmentTopBinderVulpkanin
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type: null
@@ -16,8 +15,7 @@
 - type: marking
   id: UndergarmentTopBraVulpkanin
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type: null
@@ -29,8 +27,7 @@
 - type: marking
   id: UndergarmentTopSportsbraVulpkanin
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type: null
@@ -42,8 +39,7 @@
 - type: marking
   id: UndergarmentTopTanktopVulpkanin
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type: null
@@ -55,8 +51,7 @@
 - type: marking
   id: UndershirtDefaultF
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Dwarf, Felinid, Feroxi, Harpy, Human, Hydrakin, Moth, Oni, Reptilian, Resomi, Rodentia, Shadowkin, Tajaran, Vox, Vulpkanin, Yowie]
+  groupWhitelist: [Dwarf, Felinid, Feroxi, Harpy, Human, Hydrakin, Moth, Oni, Reptilian, Resomi, Rodentia, Shadowkin, Tajaran, Vox, Vulpkanin, Yowie]
   sexRestriction: [Female]
   coloring:
     default:
@@ -70,8 +65,7 @@
 - type: marking
   id: UndershirtRolledF
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Dwarf, Felinid, Feroxi, Harpy, Human, Hydrakin, Moth, Oni, Reptilian, Rodentia, Shadowkin, Tajaran, Vox, Vulpkanin, Yowie]
+  groupWhitelist: [Dwarf, Felinid, Feroxi, Harpy, Human, Hydrakin, Moth, Oni, Reptilian, Rodentia, Shadowkin, Tajaran, Vox, Vulpkanin, Yowie]
   sexRestriction: [Female]
   coloring:
     default:

@@ -325,12 +325,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
 
         foreach (var sprite in prototype.Sprites)
         {
-            if (sprite is not SpriteSpecifier.Rsi rsi)
-            {
-                continue;
-            }
-
-            var layerId = $"{marking.MarkingId}-{rsi.RsiState}";
+            var layerId = sprite.GetLayerID(marking.MarkingId); // GraveShift: official's layer data
             if (!_sprite.LayerMapTryGet(spriteEnt.AsNullable(), layerId, out var index, false))
             {
                 continue;
@@ -382,31 +377,19 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
         var colorDict = new Dictionary<string, Color>();
         for (var i = 0; i < markingPrototype.Sprites.Count; i++)
         {
-            var spriteName = markingPrototype.Sprites[i] switch
-            {
-                SpriteSpecifier.Rsi rsi => rsi.RsiState,
-                SpriteSpecifier.Texture texture => texture.TexturePath.Filename,
-                _ => null
-            };
-
-            if (spriteName != null)
-            {
-                if (colors != null && i < colors.Count)
-                    colorDict.Add(spriteName, colors[i]);
-                else
-                    colorDict.Add(spriteName, Color.White);
-            }
+            var spriteName = markingPrototype.Sprites[i].GetLayerStateId(); // GraveShift: official's layer data
+            if (colors != null && i < colors.Count)
+                colorDict.Add(spriteName, colors[i]);
+            else
+                colorDict.Add(spriteName, Color.White);
         }
         // now, rearrange them, copying any parented colors to children set to
         // inherit them
-        if (markingPrototype.ColorLinks != null)
+        foreach (var layer in markingPrototype.Sprites) // GraveShift: the link is in the layer data
         {
-            foreach (var (child, parent) in markingPrototype.ColorLinks)
+            if (layer.ColorLink != null && colorDict.TryGetValue(layer.ColorLink, out var color))
             {
-                if (colorDict.TryGetValue(parent, out var color))
-                {
-                    colorDict[child] = color;
-                }
+                colorDict[layer.GetLayerStateId()] = color;
             }
         }
         // and, since we can't rely on the iterator knowing where the heck to put
@@ -417,22 +400,10 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
         for (var j = 0; j < markingPrototype.Sprites.Count; j++)
         {
             // FLOOF CHANGE START
+            // GraveShift: layer and shader are in the layer data
             var markingSprite = markingPrototype.Sprites[j];
-            if (markingSprite is not SpriteSpecifier.Rsi rsi)
-            {
-                continue;
-            }
-
-            var layerSlot = markingPrototype.BodyPart;
-            // first, try to see if there are any custom layers for this marking
-            if (markingPrototype.Layering != null)
-            {
-                var name = rsi.RsiState;
-                if (markingPrototype.Layering.TryGetValue(name, out var layerName))
-                {
-                    layerSlot = Enum.Parse<HumanoidVisualLayers>(layerName);
-                }
-            }
+            var rsi = markingSprite.Sprite;
+            var layerSlot = markingSprite.Layer ?? markingPrototype.BodyPart;
             // update the layerDict
             // if it doesnt have this, add it at 0, otherwise increment it
             if (layerDict.TryGetValue(layerSlot.ToString(), out var layerIndex))
@@ -453,7 +424,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
             visible &= humanoid.BaseLayers.TryGetValue(markingPrototype.BodyPart, out var setting)
                && setting.AllowsMarkings;
 
-            var layerId = $"{markingPrototype.ID}-{rsi.RsiState}";
+            var layerId = markingSprite.GetLayerID(markingPrototype.ID);
             // FLOOF CHANGE END
 
             if (!_sprite.LayerMapTryGet((entity.Owner, sprite), layerId, out _, false))
@@ -463,15 +434,15 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
                 // everything. fun! FLOOF ADD =3
                 // var targLayerAdj = targetLayer == 0 ? 0 + j : targetLayer + j + 1;
                 var targLayerAdj = targetLayer + layerDict[layerSlot.ToString()] + 1;
-                var layer = _sprite.AddLayer((entity.Owner, sprite), markingSprite, targLayerAdj);
+                var layer = _sprite.AddLayer((entity.Owner, sprite), rsi, targLayerAdj);
                 _sprite.LayerMapSet((entity.Owner, sprite), layerId, layer);
                 _sprite.LayerSetSprite((entity.Owner, sprite), layerId, rsi);
             }
             // imp special via beck. check if there's a shader defined in the markingPrototype's shader datafield, and if there is...
-			if (markingPrototype.Shader != null)
+			if (markingSprite.Shader != null)
 			{
 			// use spriteComponent's layersetshader function to set the layer's shader to that which is specified.
-				sprite.LayerSetShader(layerId, markingPrototype.Shader);
+				sprite.LayerSetShader(layerId, markingSprite.Shader);
 			}
             // end imp special
             _sprite.LayerSetVisible((entity.Owner, sprite), layerId, visible);

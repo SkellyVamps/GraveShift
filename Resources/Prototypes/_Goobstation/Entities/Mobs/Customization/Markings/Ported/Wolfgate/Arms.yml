@@ -4,7 +4,7 @@
   id: SynthLArmCore
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi
     state: arm_core_l
@@ -13,7 +13,7 @@
   id: SynthLArmStreak
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi
     state: arm_streak_l
@@ -22,7 +22,7 @@
   id: SynthRArmCore
   bodyPart: RArm
   markingCategory: Arms
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi
     state: arm_core_r
@@ -31,7 +31,7 @@
   id: SynthRArmStreak
   bodyPart: RArm
   markingCategory: Arms
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi
     state: arm_streak_r
@@ -40,7 +40,7 @@
   id: WFMeridianMarkingDatasharkLArm
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [Feroxi]
+  groupWhitelist: [Feroxi]
   coloring:
     default:
       type:
@@ -56,7 +56,7 @@
   id: WFMeridianMarkingDatasharkRArm
   bodyPart: RArm
   markingCategory: Arms
-  speciesRestriction: [Feroxi]
+  groupWhitelist: [Feroxi]
   coloring:
     default:
       type:
@@ -72,7 +72,7 @@
   id: WFMeridianMarkingOakwormGrayscaleLArm
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   coloring:
     default:
       type:
@@ -86,7 +86,7 @@
   id: WFMeridianMarkingOakwormGrayscaleRArm
   bodyPart: RArm
   markingCategory: Arms
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   coloring:
     default:
       type:
@@ -100,7 +100,7 @@
   id: WFMeridianMarkingSynthCollarLightsLArm
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   coloring:
     default:
       type:
@@ -116,7 +116,7 @@
   id: WFMeridianMarkingSynthCollarLightsRArm
   bodyPart: RArm
   markingCategory: Arms
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   coloring:
     default:
       type:
@@ -132,7 +132,7 @@
   id: WFMeridianMarkingWitchwingGrayscaleLArm
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   coloring:
     default:
       type:
@@ -146,7 +146,7 @@
   id: WFMeridianMarkingWitchwingGrayscaleRArm
   bodyPart: RArm
   markingCategory: Arms
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   coloring:
     default:
       type:

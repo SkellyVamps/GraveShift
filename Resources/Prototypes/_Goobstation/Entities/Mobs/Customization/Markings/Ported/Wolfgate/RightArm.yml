@@ -3,8 +3,7 @@
 - type: marking
   id: VulpPointsCrestArmRight
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -17,8 +16,7 @@
 - type: marking
   id: VulpPointsFadeArmRight
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -31,8 +29,7 @@
 - type: marking
   id: VulpPointsSharpArmRight
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -45,8 +42,7 @@
 - type: marking
   id: VulpPointsSharpLongArmRight
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -59,8 +55,7 @@
 - type: marking
   id: WFMeridianMarkingBandsAndStripesAltRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   coloring:
     default:
       type:
@@ -75,8 +70,7 @@
 - type: marking
   id: WFMeridianMarkingBandsAndStripesRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi
     state: bands_and_stripes_r_arm
@@ -84,8 +78,7 @@
 - type: marking
   id: WFMeridianMarkingBeeRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Chitinid]
+  groupWhitelist: [Chitinid]
   coloring:
     default:
       type:
@@ -100,8 +93,7 @@
 - type: marking
   id: WFMeridianMarkingBovineRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Tajaran, Vulpkanin]
+  groupWhitelist: [Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -116,8 +108,7 @@
 - type: marking
   id: WFMeridianMarkingBurntOffGrayscaleRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Dwarf, Human, Oni]
+  groupWhitelist: [Dwarf, Human, Oni]
   coloring:
     default:
       type:
@@ -130,8 +121,7 @@
 - type: marking
   id: WFMeridianMarkingChitinRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Arachnid, Chitinid]
+  groupWhitelist: [Arachnid, Chitinid]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi
     state: chitin_r_arm
@@ -139,8 +129,7 @@
 - type: marking
   id: WFMeridianMarkingColorBandsRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Reptilian, Tajaran]
+  groupWhitelist: [Reptilian, Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi
     state: color_bands_r_arm
@@ -148,8 +137,7 @@
 - type: marking
   id: WFMeridianMarkingDalmatianRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -164,8 +152,7 @@
 - type: marking
   id: WFMeridianMarkingDogSpotRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -180,8 +167,7 @@
 - type: marking
   id: WFMeridianMarkingFennecRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -196,8 +182,7 @@
 - type: marking
   id: WFMeridianMarkingFlooferSockRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Shadowkin, Vulpkanin]
+  groupWhitelist: [Shadowkin, Vulpkanin]
   coloring:
     default:
       type:
@@ -212,8 +197,7 @@
 - type: marking
   id: WFMeridianMarkingGothicGrayscaleRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Dwarf, Human, Oni]
+  groupWhitelist: [Dwarf, Human, Oni]
   coloring:
     default:
       type:
@@ -226,8 +210,7 @@
 - type: marking
   id: WFMeridianMarkingGuilmonMarkRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Hydrakin, Reptilian]
+  groupWhitelist: [Hydrakin, Reptilian]
   coloring:
     default:
       type:
@@ -242,8 +225,7 @@
 - type: marking
   id: WFMeridianMarkingGuilmonRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Hydrakin, Reptilian]
+  groupWhitelist: [Hydrakin, Reptilian]
   coloring:
     default:
       type:
@@ -258,8 +240,7 @@
 - type: marking
   id: WFMeridianMarkingHuskyRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -274,8 +255,7 @@
 - type: marking
   id: WFMeridianMarkingHyenaRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -290,8 +270,7 @@
 - type: marking
   id: WFMeridianMarkingJackalBackFurAccentsRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi
     state: jackal_back_fur_accents_r_arm
@@ -299,8 +278,7 @@
 - type: marking
   id: WFMeridianMarkingJackalBackFurRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi
     state: jackal_back_fur_r_arm
@@ -308,8 +286,7 @@
 - type: marking
   id: WFMeridianMarkingLoversGrayscaleRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -322,8 +299,7 @@
 - type: marking
   id: WFMeridianMarkingLowerLimbRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -338,8 +314,7 @@
 - type: marking
   id: WFMeridianMarkingPantherRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Felinid, Tajaran]
+  groupWhitelist: [Felinid, Tajaran]
   coloring:
     default:
       type:
@@ -354,8 +329,7 @@
 - type: marking
   id: WFMeridianMarkingRaggedGrayscaleRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Rodentia, Vulpkanin, Yowie]
+  groupWhitelist: [Rodentia, Vulpkanin, Yowie]
   coloring:
     default:
       type:
@@ -368,8 +342,7 @@
 - type: marking
   id: WFMeridianMarkingRatSpotRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -384,8 +357,7 @@
 - type: marking
   id: WFMeridianMarkingRedPandaRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -400,8 +372,7 @@
 - type: marking
   id: WFMeridianMarkingReddishGrayscaleRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -414,8 +385,7 @@
 - type: marking
   id: WFMeridianMarkingSabresuneRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -430,8 +400,7 @@
 - type: marking
   id: WFMeridianMarkingShepherdRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -446,8 +415,7 @@
 - type: marking
   id: WFMeridianMarkingSplotchesRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi
     state: splotches_r_arm
@@ -455,8 +423,7 @@
 - type: marking
   id: WFMeridianMarkingTattooHeartRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   coloring:
     default:
       type:
@@ -469,8 +436,7 @@
 - type: marking
   id: WFMeridianMarkingTattooInfinityRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   coloring:
     default:
       type:
@@ -483,8 +449,7 @@
 - type: marking
   id: WFMeridianMarkingTattooTigerRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   coloring:
     default:
       type:
@@ -497,8 +462,7 @@
 - type: marking
   id: WFMeridianMarkingTigerStripeRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Shadowkin, Tajaran]
+  groupWhitelist: [Shadowkin, Tajaran]
   coloring:
     default:
       type:
@@ -513,8 +477,7 @@
 - type: marking
   id: WFMeridianMarkingUpperLimbRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   coloring:
     default:
       type:
@@ -529,8 +492,7 @@
 - type: marking
   id: WFMeridianMarkingWhiteflyGrayscaleRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Chitinid, Moth]
+  groupWhitelist: [Chitinid, Moth]
   coloring:
     default:
       type:
@@ -543,8 +505,7 @@
 - type: marking
   id: WFMeridianMarkingWolfSpotRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:

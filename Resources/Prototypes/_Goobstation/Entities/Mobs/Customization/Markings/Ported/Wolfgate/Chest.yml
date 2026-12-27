@@ -3,8 +3,7 @@
 - type: marking
   id: FoxBelly
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi
     state: vulp_belly-torso
@@ -12,8 +11,7 @@
 - type: marking
   id: SynthChestCore
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
     state: core
@@ -21,8 +19,7 @@
 - type: marking
   id: SynthChestCross
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
     state: cross
@@ -30,8 +27,7 @@
 - type: marking
   id: SynthChestFracture
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
     state: fracture
@@ -39,8 +35,7 @@
 - type: marking
   id: SynthChestScutes
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
     state: scutes
@@ -48,8 +43,7 @@
 - type: marking
   id: SynthChestStar
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
     state: star
@@ -57,8 +51,7 @@
 - type: marking
   id: SynthChestStreak
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi
     state: streak
@@ -66,8 +59,7 @@
 - type: marking
   id: WFMeridianMarkingBackStripeChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
     state: back_stripe_chest
@@ -75,8 +67,7 @@
 - type: marking
   id: WFMeridianMarkingBeeChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Chitinid]
+  groupWhitelist: [Chitinid]
   coloring:
     default:
       type:
@@ -91,8 +82,7 @@
 - type: marking
   id: WFMeridianMarkingBellyOutlineChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -107,8 +97,7 @@
 - type: marking
   id: WFMeridianMarkingBellySlimAltTonageChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -121,8 +110,7 @@
 - type: marking
   id: WFMeridianMarkingBellySlimChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -137,8 +125,7 @@
 - type: marking
   id: WFMeridianMarkingBodyTonageChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -151,8 +138,7 @@
 - type: marking
   id: WFMeridianMarkingBodyWeightChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
     state: body_weight_chest
@@ -160,8 +146,7 @@
 - type: marking
   id: WFMeridianMarkingBodyWeightChestFeminine
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sexRestriction: [Female]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
@@ -170,8 +155,7 @@
 - type: marking
   id: WFMeridianMarkingChitinChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Arachnid, Chitinid]
+  groupWhitelist: [Arachnid, Chitinid]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
     state: chitin_chest
@@ -179,8 +163,7 @@
 - type: marking
   id: WFMeridianMarkingColorBandsChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
     state: color_bands_chest
@@ -188,8 +171,7 @@
 - type: marking
   id: WFMeridianMarkingCorgiChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -204,8 +186,7 @@
 - type: marking
   id: WFMeridianMarkingCorvidChestFeminine
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Harpy, Resomi, Vox]
+  groupWhitelist: [Harpy, Resomi, Vox]
   sexRestriction: [Female]
   coloring:
     default:
@@ -221,8 +202,7 @@
 - type: marking
   id: WFMeridianMarkingDalmatianChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -237,8 +217,7 @@
 - type: marking
   id: WFMeridianMarkingDatasharkChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Feroxi, IPC]
+  groupWhitelist: [Feroxi, IPC]
   coloring:
     default:
       type:
@@ -253,8 +232,7 @@
 - type: marking
   id: WFMeridianMarkingDogChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -269,8 +247,7 @@
 - type: marking
   id: WFMeridianMarkingDogSpotChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -285,8 +262,7 @@
 - type: marking
   id: WFMeridianMarkingDrakeBoneChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Hydrakin, Reptilian]
+  groupWhitelist: [Hydrakin, Reptilian]
   coloring:
     default:
       type:
@@ -299,8 +275,7 @@
 - type: marking
   id: WFMeridianMarkingEeveeChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -315,8 +290,7 @@
 - type: marking
   id: WFMeridianMarkingFennecChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -331,8 +305,7 @@
 - type: marking
   id: WFMeridianMarkingFennecChestFeminine
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sexRestriction: [Female]
   coloring:
     default:
@@ -348,8 +321,7 @@
 - type: marking
   id: WFMeridianMarkingFloofChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia, Shadowkin, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Shadowkin, Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -364,8 +336,7 @@
 - type: marking
   id: WFMeridianMarkingFoxChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -380,8 +351,7 @@
 - type: marking
   id: WFMeridianMarkingFoxChestFeminine
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sexRestriction: [Female]
   coloring:
     default:
@@ -397,8 +367,7 @@
 - type: marking
   id: WFMeridianMarkingGuilmonChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   coloring:
     default:
       type:
@@ -413,8 +382,7 @@
 - type: marking
   id: WFMeridianMarkingGuilmonMarkChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   coloring:
     default:
       type:
@@ -429,8 +397,7 @@
 - type: marking
   id: WFMeridianMarkingHarlequinChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -445,8 +412,7 @@
 - type: marking
   id: WFMeridianMarkingHarlequinChestFeminine
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sexRestriction: [Female]
   coloring:
     default:
@@ -462,8 +428,7 @@
 - type: marking
   id: WFMeridianMarkingHarlequinReversedChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -478,8 +443,7 @@
 - type: marking
   id: WFMeridianMarkingHarlequinReversedChestFeminine
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sexRestriction: [Female]
   coloring:
     default:
@@ -495,8 +459,7 @@
 - type: marking
   id: WFMeridianMarkingHawkChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Harpy]
+  groupWhitelist: [Harpy]
   coloring:
     default:
       type:
@@ -511,8 +474,7 @@
 - type: marking
   id: WFMeridianMarkingHyenaChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -527,8 +489,7 @@
 - type: marking
   id: WFMeridianMarkingHyenaSideChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -543,8 +504,7 @@
 - type: marking
   id: WFMeridianMarkingJackalBackFurAccentsChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
     state: jackal_back_fur_accents_chest
@@ -552,8 +512,7 @@
 - type: marking
   id: WFMeridianMarkingJackalBackFurChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
     state: jackal_back_fur_chest
@@ -561,8 +520,7 @@
 - type: marking
   id: WFMeridianMarkingLightBellyChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia, Shadowkin, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Shadowkin, Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -577,8 +535,7 @@
 - type: marking
   id: WFMeridianMarkingLightbearerChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Tajaran, Vulpkanin]
+  groupWhitelist: [Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -591,8 +548,7 @@
 - type: marking
   id: WFMeridianMarkingOtieChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -607,8 +563,7 @@
 - type: marking
   id: WFMeridianMarkingOtieChestFeminine
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   sexRestriction: [Female]
   coloring:
     default:
@@ -624,8 +579,7 @@
 - type: marking
   id: WFMeridianMarkingOtieSpotChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -640,8 +594,7 @@
 - type: marking
   id: WFMeridianMarkingOtieSpotChestFeminine
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   sexRestriction: [Female]
   coloring:
     default:
@@ -657,8 +610,7 @@
 - type: marking
   id: WFMeridianMarkingPantherChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Shadowkin, Tajaran]
+  groupWhitelist: [Shadowkin, Tajaran]
   coloring:
     default:
       type:
@@ -673,8 +625,7 @@
 - type: marking
   id: WFMeridianMarkingPossumChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -689,8 +640,7 @@
 - type: marking
   id: WFMeridianMarkingRaccoonChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -705,8 +655,7 @@
 - type: marking
   id: WFMeridianMarkingRatSpotChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -721,8 +670,7 @@
 - type: marking
   id: WFMeridianMarkingRatSpotChestFeminine
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   sexRestriction: [Female]
   coloring:
     default:
@@ -738,8 +686,7 @@
 - type: marking
   id: WFMeridianMarkingRedPandaChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -754,8 +701,7 @@
 - type: marking
   id: WFMeridianMarkingSabresuneChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -770,8 +716,7 @@
 - type: marking
   id: WFMeridianMarkingScolipedeChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Chitinid]
+  groupWhitelist: [Chitinid]
   coloring:
     default:
       type:
@@ -786,8 +731,7 @@
 - type: marking
   id: WFMeridianMarkingScolipedeSpikesChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Chitinid]
+  groupWhitelist: [Chitinid]
   coloring:
     default:
       type:
@@ -802,8 +746,7 @@
 - type: marking
   id: WFMeridianMarkingSharkChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Feroxi]
+  groupWhitelist: [Feroxi]
   coloring:
     default:
       type:
@@ -818,8 +761,7 @@
 - type: marking
   id: WFMeridianMarkingShepherdChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -834,8 +776,7 @@
 - type: marking
   id: WFMeridianMarkingShepherdSpotChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -850,8 +791,7 @@
 - type: marking
   id: WFMeridianMarkingSimpleLightBellyChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
     state: simple_light_belly_chest
@@ -859,8 +799,7 @@
 - type: marking
   id: WFMeridianMarkingSimpleLightBellyChestFeminine
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sexRestriction: [Female]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
@@ -869,8 +808,7 @@
 - type: marking
   id: WFMeridianMarkingSkunkChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -885,8 +823,7 @@
 - type: marking
   id: WFMeridianMarkingSplotchesChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
     state: splotches_chest
@@ -894,8 +831,7 @@
 - type: marking
   id: WFMeridianMarkingSynthCollarLightsChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   coloring:
     default:
       type:
@@ -910,8 +846,7 @@
 - type: marking
   id: WFMeridianMarkingSynthLightsChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   coloring:
     default:
       type:
@@ -926,8 +861,7 @@
 - type: marking
   id: WFMeridianMarkingTattooButterflyChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Human, Oni]
+  groupWhitelist: [Dwarf, Human, Oni]
   coloring:
     default:
       type:
@@ -940,8 +874,7 @@
 - type: marking
   id: WFMeridianMarkingTattooHeartChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Human, Oni]
+  groupWhitelist: [Dwarf, Human, Oni]
   coloring:
     default:
       type:
@@ -954,8 +887,7 @@
 - type: marking
   id: WFMeridianMarkingTattooInfinityChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Human, Oni]
+  groupWhitelist: [Dwarf, Human, Oni]
   coloring:
     default:
       type:
@@ -968,8 +900,7 @@
 - type: marking
   id: WFMeridianMarkingTattooTigerChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Human, Oni]
+  groupWhitelist: [Dwarf, Human, Oni]
   coloring:
     default:
       type:
@@ -982,8 +913,7 @@
 - type: marking
   id: WFMeridianMarkingTigerSpotChestFeminine
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sexRestriction: [Female]
   coloring:
     default:
@@ -999,8 +929,7 @@
 - type: marking
   id: WFMeridianMarkingTigerStripeChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   coloring:
     default:
       type:
@@ -1015,8 +944,7 @@
 - type: marking
   id: WFMeridianMarkingTopSurgeryScarsChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Human, Oni]
+  groupWhitelist: [Dwarf, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi
     state: top_surgery_scars_chest
@@ -1024,8 +952,7 @@
 - type: marking
   id: WFMeridianMarkingWhiteflyGrayscaleChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   coloring:
     default:
       type:
@@ -1038,8 +965,7 @@
 - type: marking
   id: WFMeridianMarkingWolfChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -1054,8 +980,7 @@
 - type: marking
   id: WFMeridianMarkingWolfSpotChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:

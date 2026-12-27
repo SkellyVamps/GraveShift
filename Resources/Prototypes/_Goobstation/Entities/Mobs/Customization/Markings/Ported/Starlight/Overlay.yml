@@ -4,7 +4,7 @@
   id: GauzeVulpBoxerwrapLeft
   bodyPart: LHand
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -18,7 +18,7 @@
   id: GauzeVulpBoxerwrapRight
   bodyPart: RHand
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -32,7 +32,7 @@
   id: GauzeVulpLeftArm
   bodyPart: LArm
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -46,7 +46,7 @@
   id: GauzeVulpLowerArmRight
   bodyPart: RHand
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -60,7 +60,7 @@
   id: GauzeVulpLowerLegLeft
   bodyPart: LFoot
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -74,7 +74,7 @@
   id: GauzeVulpLowerLegRight
   bodyPart: RFoot
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -88,7 +88,7 @@
   id: GauzeVulpShoulder
   bodyPart: Chest
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -102,7 +102,7 @@
   id: GauzeVulpStomach
   bodyPart: Chest
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -115,8 +115,7 @@
 - type: marking
   id: VoxAllSeeing
   bodyPart: Eyes
-  markingCategory: Overlay
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vox.rsi
     state: allseeingeyes
@@ -126,8 +125,7 @@
 - type: marking
   id: VoxThirdEye
   bodyPart: Eyes
-  markingCategory: Overlay
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vox.rsi
     state: thirdeye

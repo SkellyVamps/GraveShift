@@ -6,7 +6,7 @@
   id: PlasmamanEyesCylon
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ Plasmaman ]
+  groupWhitelist: [ Plasmaman ]
   sprites:
   - sprite: _EinsteinEngines/Mobs/Customization/plasmaman.rsi
     state: cylon
@@ -15,7 +15,7 @@
   id: PlasmamanEyesCyclop
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ Plasmaman ]
+  groupWhitelist: [ Plasmaman ]
   sprites:
   - sprite: _EinsteinEngines/Mobs/Customization/plasmaman.rsi
     state: cyclop
@@ -24,7 +24,7 @@
   id: PlasmamanEyesExecutor
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ Plasmaman ]
+  groupWhitelist: [ Plasmaman ]
   sprites:
   - sprite: _EinsteinEngines/Mobs/Customization/plasmaman.rsi
     state: executor
@@ -33,7 +33,7 @@
   id: PlasmamanEyesSubordinate
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ Plasmaman ]
+  groupWhitelist: [ Plasmaman ]
   sprites:
   - sprite: _EinsteinEngines/Mobs/Customization/plasmaman.rsi
     state: subordinate
@@ -42,7 +42,7 @@
   id: PlasmamanEyesCompound
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ Plasmaman ]
+  groupWhitelist: [ Plasmaman ]
   sprites:
   - sprite: _EinsteinEngines/Mobs/Customization/plasmaman.rsi
     state: compound
@@ -51,7 +51,7 @@
   id: PlasmamanEyesBig
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ Plasmaman ]
+  groupWhitelist: [ Plasmaman ]
   sprites:
   - sprite: _EinsteinEngines/Mobs/Customization/plasmaman.rsi
     state: big
@@ -60,7 +60,7 @@
   id: PlasmamanEyesAngry
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ Plasmaman ]
+  groupWhitelist: [ Plasmaman ]
   sprites:
   - sprite: _EinsteinEngines/Mobs/Customization/plasmaman.rsi
     state: angry
@@ -69,7 +69,7 @@
   id: PlasmamanEyesAnalytical
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ Plasmaman ]
+  groupWhitelist: [ Plasmaman ]
   sprites:
   - sprite: _EinsteinEngines/Mobs/Customization/plasmaman.rsi
     state: analytical
@@ -78,7 +78,7 @@
   id: PlasmamanEyesNose
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ Plasmaman ]
+  groupWhitelist: [ Plasmaman ]
   sprites:
   - sprite: _EinsteinEngines/Mobs/Customization/plasmaman.rsi
     state: nose

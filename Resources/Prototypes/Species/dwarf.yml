@@ -7,6 +7,7 @@
   prototype: MobDwarf
   sprites: MobHumanSprites
   markingLimits: MobHumanMarkingLimits
+  markingsGroup: Dwarf # GraveShift: the group that markings name
   dollPrototype: MobDwarfDummy
   skinColoration: HumanToned
   # begin Goobstation: port EE height/width sliders

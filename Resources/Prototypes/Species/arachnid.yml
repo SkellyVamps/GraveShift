@@ -8,6 +8,7 @@
   sprites: MobArachnidSprites
   defaultSkinTone: "#385878"
   markingLimits: MobArachnidMarkingLimits
+  markingsGroup: Arachnid # GraveShift: the group that markings name
   dollPrototype: MobArachnidDummy
   skinColoration: Hues
   maleFirstNames: NamesArachnidFirst

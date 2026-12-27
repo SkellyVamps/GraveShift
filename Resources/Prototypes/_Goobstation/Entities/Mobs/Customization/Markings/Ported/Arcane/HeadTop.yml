@@ -3,8 +3,7 @@
 - type: marking
   id: AndroidAntennaLeft
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   coloring:
     default:
       type:
@@ -17,8 +16,7 @@
 - type: marking
   id: AndroidAntennaRight
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   coloring:
     default:
       type:
@@ -31,8 +29,7 @@
 - type: marking
   id: AndroidHeadBulbs
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   coloring:
     default:
       type:
@@ -45,8 +42,7 @@
 - type: marking
   id: AndroidTempleLed
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   coloring:
     default:
       type:
@@ -59,8 +55,7 @@
 - type: marking
   id: AntennaDownFluff
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/antennas.rsi
     state: down-fluff
@@ -68,8 +63,7 @@
 - type: marking
   id: AntennaSadFluff
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/antennas.rsi
     state: sad-fluff
@@ -77,8 +71,7 @@
 - type: marking
   id: AntennaUp
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/antennas_long.rsi
     state: up-antennas
@@ -86,8 +79,7 @@
 - type: marking
   id: DragonHorns
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi
     state: dragon-horns
@@ -95,8 +87,7 @@
 - type: marking
   id: FeathersHeadTop
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi
     state: feathers-up
@@ -106,8 +97,7 @@
 - type: marking
   id: RamHorns
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi
     state: ram-horns
@@ -115,8 +105,7 @@
 - type: marking
   id: RobotAntennaHoly
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/holy_head.rsi
     state: holy_head
@@ -124,8 +113,7 @@
 - type: marking
   id: RodentiaHeadTopMouseEars2
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Rodentia/ears.rsi
     state: mouse_ears
@@ -133,8 +121,7 @@
 - type: marking
   id: TajaranInears
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_head.rsi
     state: inears
@@ -142,8 +129,7 @@
 - type: marking
   id: TajaranOutears
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_head.rsi
     state: outears

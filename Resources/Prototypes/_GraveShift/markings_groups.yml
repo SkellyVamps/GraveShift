@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# One group for every species. A marking names in "groupWhitelist" who may wear it, and the species names its group in "markingsGroup".
+# Groups that official has too have official's names. In official, dwarves use the group Human. Here they have their own, because
+# some markings are only for humans or only for dwarves.
+# "onlyGroupWhitelisted" says the same as "onlyWhitelisted" in the marking limits of the species, which decides for now.
+
+- type: markingsGroup
+  id: Abductor
+
+- type: markingsGroup
+  id: Arachnid
+  onlyGroupWhitelisted: true
+
+- type: markingsGroup
+  id: BananaMen
+
+- type: markingsGroup
+  id: Chitinid
+  onlyGroupWhitelisted: true
+
+- type: markingsGroup
+  id: Cyborg
+
+- type: markingsGroup
+  id: Diona
+  onlyGroupWhitelisted: true
+
+- type: markingsGroup
+  id: Dwarf
+
+- type: markingsGroup
+  id: Felinid
+
+- type: markingsGroup
+  id: Feroxi
+
+- type: markingsGroup
+  id: Gingerbread
+
+- type: markingsGroup
+  id: Harpy
+
+- type: markingsGroup
+  id: Human
+
+- type: markingsGroup
+  id: Hydrakin
+
+- type: markingsGroup
+  id: IPC
+
+- type: markingsGroup
+  id: Kobold
+
+- type: markingsGroup
+  id: Monkey
+
+- type: markingsGroup
+  id: Moth
+  onlyGroupWhitelisted: true
+
+- type: markingsGroup
+  id: Oni
+
+- type: markingsGroup
+  id: Plasmaman
+  onlyGroupWhitelisted: true
+
+- type: markingsGroup
+  id: Reptilian
+  onlyGroupWhitelisted: true
+
+- type: markingsGroup
+  id: Resomi
+
+- type: markingsGroup
+  id: Rodentia
+
+- type: markingsGroup
+  id: Scurret
+
+- type: markingsGroup
+  id: Shadow
+
+- type: markingsGroup
+  id: Shadowkin
+
+- type: markingsGroup
+  id: Shadowling
+
+- type: markingsGroup
+  id: Skeleton
+
+- type: markingsGroup
+  id: Slime
+
+- type: markingsGroup
+  id: Synth
+
+- type: markingsGroup
+  id: Tajaran
+
+- type: markingsGroup
+  id: Vox
+  onlyGroupWhitelisted: true
+
+- type: markingsGroup
+  id: Vulpkanin
+
+- type: markingsGroup
+  id: Yowie
+
+# These species don't exist here. Markings from other forks name them.
+
+- type: markingsGroup
+  id: Arachne
+
+- type: markingsGroup
+  id: HumanoidFoxes
+
+- type: markingsGroup
+  id: Lamia

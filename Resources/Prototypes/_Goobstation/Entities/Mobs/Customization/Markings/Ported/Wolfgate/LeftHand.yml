@@ -3,8 +3,7 @@
 - type: marking
   id: VulpClawsHandLeft
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -17,8 +16,7 @@
 - type: marking
   id: VulpPointsCrestHandLeft
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -31,8 +29,7 @@
 - type: marking
   id: VulpPointsFadeHandLeft
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -45,8 +42,7 @@
 - type: marking
   id: WFMeridianMarkingBandsAndStripesLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi
     state: bands_and_stripes_l_hand
@@ -54,8 +50,7 @@
 - type: marking
   id: WFMeridianMarkingChitinLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Arachnid, Chitinid]
+  groupWhitelist: [Arachnid, Chitinid]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi
     state: chitin_l_hand
@@ -63,8 +58,7 @@
 - type: marking
   id: WFMeridianMarkingClawTipsLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Reptilian, Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Reptilian, Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi
     state: claw_tips_l_hand
@@ -72,8 +66,7 @@
 - type: marking
   id: WFMeridianMarkingColorBandsLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Reptilian, Tajaran]
+  groupWhitelist: [Reptilian, Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi
     state: color_bands_l_hand
@@ -81,8 +74,7 @@
 - type: marking
   id: WFMeridianMarkingDalmatianLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -97,8 +89,7 @@
 - type: marking
   id: WFMeridianMarkingDogLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -113,8 +104,7 @@
 - type: marking
   id: WFMeridianMarkingDrakeBoneLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Hydrakin, Reptilian]
+  groupWhitelist: [Hydrakin, Reptilian]
   coloring:
     default:
       type:
@@ -127,8 +117,7 @@
 - type: marking
   id: WFMeridianMarkingGuilmonLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   coloring:
     default:
       type:
@@ -143,8 +132,7 @@
 - type: marking
   id: WFMeridianMarkingGuilmonMarkLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Hydrakin, Reptilian]
+  groupWhitelist: [Hydrakin, Reptilian]
   coloring:
     default:
       type:
@@ -159,8 +147,7 @@
 - type: marking
   id: WFMeridianMarkingPantherLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Felinid, Tajaran]
+  groupWhitelist: [Felinid, Tajaran]
   coloring:
     default:
       type:
@@ -175,8 +162,7 @@
 - type: marking
   id: WFMeridianMarkingPossumSockLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -191,8 +177,7 @@
 - type: marking
   id: WFMeridianMarkingRaccoonLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -207,8 +192,7 @@
 - type: marking
   id: WFMeridianMarkingSabresuneLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -223,8 +207,7 @@
 - type: marking
   id: WFMeridianMarkingSplotchesLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi
     state: splotches_l_hand
@@ -232,8 +215,7 @@
 - type: marking
   id: WFMeridianMarkingTattooTigerLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   coloring:
     default:
       type:
@@ -246,8 +228,7 @@
 - type: marking
   id: WFMeridianMarkingTigerStripeLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Shadowkin, Tajaran]
+  groupWhitelist: [Shadowkin, Tajaran]
   coloring:
     default:
       type:

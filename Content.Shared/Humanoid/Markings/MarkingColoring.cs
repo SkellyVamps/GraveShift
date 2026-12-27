@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: MIT
 
-using Robust.Shared.Utility;
-
 namespace Content.Shared.Humanoid.Markings;
 
 /// <summary>
@@ -16,11 +14,7 @@ public sealed partial class MarkingColors
     [DataField("default", true)]
     public LayerColoringDefinition Default = new LayerColoringDefinition();
 
-    /// <summary>
-    ///     Layers with their own coloring type and properties
-    /// </summary>
-    [DataField("layers", true)]
-    public Dictionary<string, LayerColoringDefinition>? Layers;
+    // GraveShift: layers with their own coloring have it in their MarkingLayerData.
 }
 
 public static class MarkingColoring
@@ -42,46 +36,13 @@ public static class MarkingColoring
         // Coloring from default properties
         var defaultColor = prototype.Coloring.Default.GetColor(skinColor, eyeColor, markingSet);
 
-        if (prototype.Coloring.Layers == null)
+        // GraveShift: the coloring of a single layer is in its MarkingLayerData.
+        foreach (var layer in prototype.Sprites)
         {
-            // If layers is not specified, then every layer must be default
-            for (var i = 0; i < prototype.Sprites.Count; i++)
-            {
-                colors.Add(defaultColor);
-            }
-            return colors;
+            colors.Add(layer.Coloring?.GetColor(skinColor, eyeColor, markingSet) ?? defaultColor);
         }
-        else
-        {
-            // If some layers are specified.
-            for (var i = 0; i < prototype.Sprites.Count; i++)
-            {
-                // Getting layer name
-                string? name = prototype.Sprites[i] switch
-                {
-                    SpriteSpecifier.Rsi rsi => rsi.RsiState,
-                    SpriteSpecifier.Texture texture => texture.TexturePath.Filename,
-                    _ => null
-                };
-                if (name == null)
-                {
-                    colors.Add(defaultColor);
-                    continue;
-                }
 
-                // All specified layers must be colored separately, all unspecified must depend on default coloring
-                if (prototype.Coloring.Layers.TryGetValue(name, out var layerColoring))
-                {
-                    var marking_color = layerColoring.GetColor(skinColor, eyeColor, markingSet);
-                    colors.Add(marking_color);
-                }
-                else
-                {
-                    colors.Add(defaultColor);
-                }
-            }
-            return colors;
-        }
+        return colors;
     }
 }
 

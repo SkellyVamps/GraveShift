@@ -5,6 +5,7 @@
   prototype: MobShadow
   sprites: MobShadowSprites
   markingLimits: MobHumanMarkingLimits
+  markingsGroup: Shadow # GraveShift: the group that markings name
   dollPrototype: MobShadowDummy
   skinColoration: HumanToned
 

@@ -3,8 +3,7 @@
 - type: marking
   id: ResomiGauzeBlindfold
   bodyPart: Eyes
-  markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -17,7 +16,7 @@
   id: ResomiGauzeBoxerwrapLeft
   bodyPart: LHand
   markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -30,7 +29,7 @@
   id: ResomiGauzeBoxerwrapRight
   bodyPart: RHand
   markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -43,7 +42,7 @@
   id: ResomiGauzeFootLeft
   bodyPart: LFoot
   markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -56,7 +55,7 @@
   id: ResomiGauzeFootRight
   bodyPart: RFoot
   markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -69,7 +68,7 @@
   id: ResomiGauzeHead
   bodyPart: Head
   markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -82,7 +81,7 @@
   id: ResomiGauzeLeftArm
   bodyPart: LArm
   markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -95,7 +94,7 @@
   id: ResomiGauzeLegLeft
   bodyPart: LLeg
   markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -108,7 +107,7 @@
   id: ResomiGauzeLegRight
   bodyPart: RLeg
   markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -121,7 +120,7 @@
   id: ResomiGauzeRightArm
   bodyPart: RArm
   markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -134,7 +133,7 @@
   id: ResomiGauzeShoulderLeft
   bodyPart: Chest
   markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -147,7 +146,7 @@
   id: ResomiGauzeShoulderRight
   bodyPart: Chest
   markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -160,7 +159,7 @@
   id: ResomiGauzeStomach
   bodyPart: Chest
   markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -172,8 +171,7 @@
 - type: marking
   id: ResomiLeftEyePad
   bodyPart: Eyes
-  markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -185,8 +183,7 @@
 - type: marking
   id: ResomiLeftEyePatch
   bodyPart: Eyes
-  markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -198,8 +195,7 @@
 - type: marking
   id: ResomiRightEyePad
   bodyPart: Eyes
-  markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null
@@ -211,8 +207,7 @@
 - type: marking
   id: ResomiRightEyePatch
   bodyPart: Eyes
-  markingCategory: Overlay
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   coloring:
     default:
       type: null

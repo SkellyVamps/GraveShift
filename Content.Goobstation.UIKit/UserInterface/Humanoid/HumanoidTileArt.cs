@@ -1,6 +1,5 @@
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
-using Robust.Shared.Utility;
 
 namespace Content.Goobstation.UIKit.UserInterface.Humanoid;
 
@@ -23,14 +22,6 @@ public static class HumanoidTileArt
 
     public static HumanoidVisualLayers SlotFor(MarkingPrototype proto, int sprite)
     {
-        if (proto.Layering != null
-            && proto.Sprites[sprite] is SpriteSpecifier.Rsi rsi
-            && proto.Layering.TryGetValue(rsi.RsiState, out var layerName)
-            && Enum.TryParse<HumanoidVisualLayers>(layerName, out var layer))
-        {
-            return layer;
-        }
-
-        return proto.BodyPart;
+        return proto.Sprites[sprite].Layer ?? proto.BodyPart; // GraveShift: the layer is in the layer data
     }
 }

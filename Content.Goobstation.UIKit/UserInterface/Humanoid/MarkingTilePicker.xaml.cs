@@ -195,7 +195,7 @@ public sealed partial class MarkingTilePicker : BoxContainer
             var layers = new List<MarkingTileLayer>();
             for (var i = 0; i < proto.Sprites.Count; i++)
             {
-                layers.Add(new MarkingTileLayer(_sprite.Frame0(proto.Sprites[i]), proto.FollowSkinColor ? MarkingTileTint.Skin : MarkingTileTint.Marking, i, HumanoidTileArt.SlotFor(proto, i)));
+                layers.Add(new MarkingTileLayer(_sprite.Frame0(proto.Sprites[i].Sprite), proto.FollowSkinColor ? MarkingTileTint.Skin : MarkingTileTint.Marking, i, HumanoidTileArt.SlotFor(proto, i)));
             }
 
             AddTile(id, Loc.GetString($"marking-{id}"), layers, region);

@@ -74,12 +74,12 @@ namespace Content.Shared.Humanoid.Markings
                 if (!markingPoints.Points.ContainsKey(category))
                     continue;
 
-                if ((markingPoints.OnlyWhitelisted || markingPoints.Points[category].OnlyWhitelisted) && marking.SpeciesRestrictions == null)
+                if ((markingPoints.OnlyWhitelisted || markingPoints.Points[category].OnlyWhitelisted) && marking.GroupWhitelist == null)
                 {
                     continue;
                 }
 
-                if (marking.SpeciesRestrictions != null && !marking.SpeciesRestrictions.Contains(species))
+                if (marking.GroupWhitelist != null && !marking.GroupWhitelist.Contains(speciesProto.MarkingsGroup))
                 {
                     continue;
                 }
@@ -137,12 +137,12 @@ namespace Content.Shared.Humanoid.Markings
 
             foreach (var (key, marking) in MarkingsByCategory(category))
             {
-                if (onlyWhitelisted && marking.SpeciesRestrictions == null)
+                if (onlyWhitelisted && marking.GroupWhitelist == null)
                 {
                     continue;
                 }
 
-                if (marking.SpeciesRestrictions != null && !marking.SpeciesRestrictions.Contains(species))
+                if (marking.GroupWhitelist != null && !marking.GroupWhitelist.Contains(speciesProto.MarkingsGroup))
                 {
                     continue;
                 }
@@ -179,7 +179,7 @@ namespace Content.Shared.Humanoid.Markings
             }
 
             if (proto.MarkingCategory != category ||
-                proto.SpeciesRestrictions != null && !proto.SpeciesRestrictions.Contains(species) ||
+                proto.GroupWhitelist != null && !proto.GroupWhitelist.Contains(_prototypeManager.Index<SpeciesPrototype>(species).MarkingsGroup) ||
                 proto.SexRestriction != null && proto.SexRestriction != sex)
             {
                 return false;
@@ -211,13 +211,13 @@ namespace Content.Shared.Humanoid.Markings
                 return false;
             }
 
-            if (onlyWhitelisted && prototype.SpeciesRestrictions == null)
+            if (onlyWhitelisted && prototype.GroupWhitelist == null)
             {
                 return false;
             }
 
-            if (prototype.SpeciesRestrictions != null
-                && !prototype.SpeciesRestrictions.Contains(species))
+            if (prototype.GroupWhitelist != null
+                && !prototype.GroupWhitelist.Contains(speciesProto.MarkingsGroup))
             {
                 return false;
             }
@@ -237,13 +237,13 @@ namespace Content.Shared.Humanoid.Markings
             var speciesProto = prototypeManager.Index<SpeciesPrototype>(species);
             var onlyWhitelisted = prototypeManager.Index(speciesProto.MarkingPoints).OnlyWhitelisted;
 
-            if (onlyWhitelisted && prototype.SpeciesRestrictions == null)
+            if (onlyWhitelisted && prototype.GroupWhitelist == null)
             {
                 return false;
             }
 
-            if (prototype.SpeciesRestrictions != null &&
-                !prototype.SpeciesRestrictions.Contains(species))
+            if (prototype.GroupWhitelist != null &&
+                !prototype.GroupWhitelist.Contains(speciesProto.MarkingsGroup))
             {
                 return false;
             }

@@ -8,6 +8,7 @@
   sprites: MobVulpkaninSprites
   defaultSkinTone: "#985629"
   markingLimits: MobVulpkaninMarkingLimits
+  markingsGroup: Vulpkanin # GraveShift: the group that markings name
   dollPrototype: MobVulpkaninDummy
   skinColoration: Hues
   maleFirstNames: NamesVulpakinMale

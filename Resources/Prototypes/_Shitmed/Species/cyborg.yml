@@ -8,6 +8,7 @@
   sprites: CyborgSprites
   defaultSkinTone: "#fff9e2"
   markingLimits: MobHumanMarkingLimits
+  markingsGroup: Cyborg # GraveShift: the group that markings name
   maleFirstNames: NamesBorg
   femaleFirstNames: NamesBorg
   dollPrototype: BorgChassisSelectable

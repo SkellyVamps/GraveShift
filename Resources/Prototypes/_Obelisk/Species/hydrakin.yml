@@ -8,6 +8,7 @@
   sprites: MobHydrakinSprites
   defaultSkinTone: "#ffffff"
   markingLimits: MobHydrakinMarkingLimits
+  markingsGroup: Hydrakin # GraveShift: the group that markings name
   dollPrototype: MobHydrakinDummy
   skinColoration: Hues
   maleFirstNames: NamesHydrakin

@@ -4,7 +4,7 @@
   id: LegDollJointsTattooLeftIPCONLY
   bodyPart: LLeg
   markingCategory: Overlay
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   coloring:
     default:
       type:
@@ -18,7 +18,7 @@
   id: LegDollJointsTattooRightIPCONLY
   bodyPart: LLeg
   markingCategory: Overlay
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   coloring:
     default:
       type:

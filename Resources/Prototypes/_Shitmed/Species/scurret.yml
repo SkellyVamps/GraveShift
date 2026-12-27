@@ -8,6 +8,7 @@
   skinColoration: Hues
   defaultSkinTone: "#ffffff"
   markingLimits: MobScurretMarkingLimits
+  markingsGroup: Scurret # GraveShift: the group that markings name
   # GraveShift - voices for the emote sounds
   defaultSoundsBySex:
   - Scurret

@@ -6,7 +6,7 @@
   id: DwarfConstellationChest
   bodyPart: Chest
   markingCategory: Overlay
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -15,14 +15,13 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/chest.rsi
     state: constellation
-  shader: unshaded
+    shader: unshaded
 
 
 - type: marking
   id: DwarfMarkBear
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -31,14 +30,13 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/chest.rsi
     state: markbear
-  shader: unshaded
+    shader: unshaded
 
 
 - type: marking
   id: DwarfMarkCobra
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -47,14 +45,13 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/chest.rsi
     state: markcobra
-  shader: unshaded
+    shader: unshaded
 
 
 - type: marking
   id: DwarfMarkSpider
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -63,13 +60,12 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/chest.rsi
     state: markspider
-  shader: unshaded
+    shader: unshaded
 
 - type: marking
   id: DwarfTattooShootingStar
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -78,26 +74,25 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/chest.rsi
     state: shootingstar
-  shader: unshaded
+    shader: unshaded
 
 # Head
 
 - type: marking
   id: DwarfBearCheeks
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   forcedColoring: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/head.rsi
     state: bearcheeks
-  shader: unshaded
+    shader: unshaded
 
 - type: marking
   id: DwarfConstellationHead
   bodyPart: Head
   markingCategory: Overlay
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -106,18 +101,17 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/head.rsi
     state: constellation
-  shader: unshaded
+    shader: unshaded
 
 - type: marking
   id: DwarfHeadGlow
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   forcedColoring: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/head.rsi
     state: glow
-  shader: unshaded
+    shader: unshaded
 
 
 # Snout
@@ -130,7 +124,7 @@
   id: DwarfConstellationRArm
   bodyPart: RArm
   markingCategory: Overlay
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -139,7 +133,7 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/rarm.rsi
     state: constellation
-  shader: unshaded
+    shader: unshaded
 
 # LArm
 
@@ -147,7 +141,7 @@
   id: DwarfConstellationLArm
   bodyPart: LArm
   markingCategory: Overlay
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -156,7 +150,7 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/larm.rsi
     state: constellation
-  shader: unshaded
+    shader: unshaded
 
 # RLeg
 
@@ -164,7 +158,7 @@
   id: DwarfConstellationRLeg
   bodyPart: RLeg
   markingCategory: Overlay
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -173,7 +167,7 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/rleg.rsi
     state: constellation
-  shader: unshaded
+    shader: unshaded
 
 # LLeg
 
@@ -181,7 +175,7 @@
   id: DwarfConstellationLLeg
   bodyPart: LLeg
   markingCategory: Overlay
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -190,7 +184,7 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/lleg.rsi
     state: constellation
-  shader: unshaded
+    shader: unshaded
 
 # UndergarmentBottom
 
@@ -202,7 +196,7 @@
   id: DwarfConstellationLFoot
   bodyPart: LFoot
   markingCategory: Overlay
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -211,7 +205,7 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/lfoot.rsi
     state: constellation
-  shader: unshaded
+    shader: unshaded
 
 # RFoot
 
@@ -219,7 +213,7 @@
   id: DwarfConstellationRFoot
   bodyPart: RFoot
   markingCategory: Overlay
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -228,7 +222,7 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/rfoot.rsi
     state: constellation
-  shader: unshaded
+    shader: unshaded
 
 # LHand
 
@@ -236,7 +230,7 @@
   id: DwarfConstellationLHand
   bodyPart: LHand
   markingCategory: Overlay
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -245,13 +239,12 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/lhand.rsi
     state: constellation
-  shader: unshaded
+    shader: unshaded
 
 - type: marking
   id: DwarfMarkKangarooLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -260,7 +253,7 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/lhand.rsi
     state: markkangaroo
-  shader: unshaded
+    shader: unshaded
 
 # RHand
 
@@ -268,7 +261,7 @@
   id: DwarfConstellationRHand
   bodyPart: RHand
   markingCategory: Overlay
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -277,13 +270,12 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/rhand.rsi
     state: constellation
-  shader: unshaded
+    shader: unshaded
 
 - type: marking
   id: DwarfMarkKangarooRHand
   bodyPart: RHand
-  markingCategory: RightHand
-  speciesRestriction: [ Dwarf, Human, Oni ]
+  groupWhitelist: [ Dwarf, Human, Oni ]
   coloring:
     default:
       type:
@@ -292,7 +284,7 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/Dwarf/rhand.rsi
     state: markkangaroo
-  shader: unshaded
+    shader: unshaded
 
 # FacialHair
 

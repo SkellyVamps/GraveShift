@@ -8,6 +8,7 @@
   sprites: MobSlimeSprites
   defaultSkinTone: "#b8b8b8"
   markingLimits: MobSlimeMarkingLimits
+  markingsGroup: Slime # GraveShift: the group that markings name
   dollPrototype: MobSlimePersonDummy
   skinColoration: Hues
   defaultSoundsBySex:

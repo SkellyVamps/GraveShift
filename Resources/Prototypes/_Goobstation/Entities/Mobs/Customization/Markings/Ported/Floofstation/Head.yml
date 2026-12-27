@@ -4,7 +4,7 @@
   id: Beholder
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: false
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/augments/headaugs.rsi
@@ -13,8 +13,7 @@
 - type: marking
   id: DionaPollenDust
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Diona]
+  groupWhitelist: [Diona]
   forcedColoring: false
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Impstation/Mobs/Customization/animatedmarkings.rsi
@@ -23,8 +22,7 @@
 - type: marking
   id: HumanTattooSkull
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi
     state: tattoo_skull
@@ -32,8 +30,7 @@
 - type: marking
   id: HumanTattooSkullFace
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi
     state: tattoo_skull_face
@@ -42,7 +39,7 @@
   id: Malstrem
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: false
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/augments/headaugs.rsi
@@ -52,7 +49,7 @@
   id: ReptilianLineEyes
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi
     state: lineeyes
@@ -61,7 +58,7 @@
   id: SingleAntenna
   bodyPart: HeadTop
   markingCategory: Head
-  speciesRestriction: [Chitinid, IPC, Moth, Synth]
+  groupWhitelist: [Chitinid, IPC, Moth, Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi
     state: singleantennaprimary

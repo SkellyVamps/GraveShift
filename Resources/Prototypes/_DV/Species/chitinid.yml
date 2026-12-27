@@ -6,6 +6,7 @@
   sprites: MobChitinidSprites
   defaultSkinTone: "#ffda93"
   markingLimits: MobChitinidMarkingLimits
+  markingsGroup: Chitinid # GraveShift: the group that markings name
   dollPrototype: MobChitinidDummy
   skinColoration: Hues
   maleFirstNames: NamesChitinidFirstMale

@@ -10,7 +10,6 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Maths;
 using Robust.Shared.Physics;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Body.Looks;
 
@@ -129,12 +128,12 @@ public sealed class LooksAccess(IEntityManager entMan, IPrototypeManager protoMa
 
     public Picture[] Pictures(MarkingPrototype marking)
     {
-        return marking.Sprites.OfType<SpriteSpecifier.Rsi>()
-            .Select(sprite => new Picture(
-                marking.Layering?.GetValueOrDefault(sprite.RsiState) ?? marking.BodyPart.ToString(),
-                sprite.RsiPath.ToString(),
-                sprite.RsiState,
-                marking.ColorLinks?.GetValueOrDefault(sprite.RsiState)))
+        return marking.Sprites
+            .Select(layer => new Picture(
+                (layer.Layer ?? marking.BodyPart).ToString(),
+                layer.Sprite.RsiPath.ToString(),
+                layer.Sprite.RsiState,
+                layer.ColorLink))
             .ToArray();
     }
 
@@ -143,7 +142,7 @@ public sealed class LooksAccess(IEntityManager entMan, IPrototypeManager protoMa
     /// </summary>
     public bool ChangesWhenSevered(MarkingPrototype marking, string state)
     {
-        return marking.Shader != null || Pictures(marking).Any(p => p.State == state && p.ColorFrom != null);
+        return marking.Sprites.Any(l => l.Shader != null) || Pictures(marking).Any(p => p.State == state && p.ColorFrom != null);
     }
 
     /// <summary>
@@ -181,8 +180,8 @@ public sealed class LooksAccess(IEntityManager entMan, IPrototypeManager protoMa
             kinds.Add("several pictures");
         if (pictures.Any(picture => picture.ColorFrom != null))
             kinds.Add("linked colours");
-        if (marking.Shader != null)
-            kinds.Add($"shader {marking.Shader}");
+        foreach (var layer in marking.Sprites.Where(l => l.Shader != null))
+            kinds.Add($"shader {layer.Shader}");
         if (marking.ForcedColoring)
             kinds.Add("forced colours");
         if (WaggingVariant(marking.ID) != null)

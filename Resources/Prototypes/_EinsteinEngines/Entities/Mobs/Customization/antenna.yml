@@ -1,19 +1,17 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: marking
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   id: RobotAntennaTv
   bodyPart: HeadTop
-  markingCategory: HeadTop
   sprites:
     - sprite: _EinsteinEngines/Mobs/Customization/ipc_antenna.rsi
       state: ipc_antenna_tv
 
 - type: marking
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   id: RobotAntennaTesla
   bodyPart: HeadTop
-  markingCategory: HeadTop
   sprites:
     - sprite: _EinsteinEngines/Mobs/Customization/ipc_antenna.rsi
       state: ipc_antenna_tesla
@@ -37,10 +35,9 @@
 #       state: ipc_antenna_light
 
 - type: marking
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   id: RobotAntennaCyberhead
   bodyPart: HeadTop
-  markingCategory: HeadTop
   sprites:
     - sprite: _EinsteinEngines/Mobs/Customization/ipc_antenna.rsi
       state: ipc_antenna_cyberhead
@@ -55,37 +52,33 @@
 #       state: ipc_antenna_sidelights
 
 - type: marking
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   id: RobotAntennaAntlers
   bodyPart: HeadTop
-  markingCategory: HeadTop
   sprites:
     - sprite: _EinsteinEngines/Mobs/Customization/ipc_antenna.rsi
       state: ipc_antenna_antlers
 
 - type: marking
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   id: RobotAntennaDroneeyes
   bodyPart: HeadTop
-  markingCategory: HeadTop
   sprites:
     - sprite: _EinsteinEngines/Mobs/Customization/ipc_antenna.rsi
       state: ipc_antenna_droneeyes
 
 - type: marking
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   id: RobotAntennaCrowned
   bodyPart: HeadTop
-  markingCategory: HeadTop
   sprites:
     - sprite: _EinsteinEngines/Mobs/Customization/ipc_antenna.rsi
       state: ipc_antenna_crowned
 
 - type: marking
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   id: RobotAntennaTowers
   bodyPart: HeadTop
-  markingCategory: HeadTop
   sprites:
     - sprite: _EinsteinEngines/Mobs/Customization/ipc_antenna.rsi
       state: ipc_antenna_towers

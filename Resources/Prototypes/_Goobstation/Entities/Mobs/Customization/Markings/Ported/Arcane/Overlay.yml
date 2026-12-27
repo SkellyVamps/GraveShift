@@ -4,7 +4,7 @@
   id: CyberlimbLFootMorpheus
   bodyPart: LFoot
   markingCategory: Overlay
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -18,7 +18,7 @@
   id: CyberlimbLFootZenghu
   bodyPart: LFoot
   markingCategory: Overlay
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -32,7 +32,7 @@
   id: CyberlimbRFootMorpheus
   bodyPart: RFoot
   markingCategory: Overlay
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -46,7 +46,7 @@
   id: CyberlimbRFootZenghu
   bodyPart: RFoot
   markingCategory: Overlay
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -60,7 +60,7 @@
   id: PiercingBellybutton
   bodyPart: Chest
   markingCategory: Overlay
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/piercing.rsi
     state: piercing_bellybutton
@@ -69,7 +69,7 @@
   id: PiercingLeftEar
   bodyPart: HeadSide
   markingCategory: Overlay
-  speciesRestriction: [Dwarf, Felinid, Human, Oni, Rodentia, Shadowkin, Tajaran, Vulpkanin]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni, Rodentia, Shadowkin, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/piercing.rsi
     state: piercing_left_ear
@@ -78,7 +78,7 @@
   id: PiercingRightEar
   bodyPart: HeadSide
   markingCategory: Overlay
-  speciesRestriction: [Dwarf, Felinid, Human, Oni, Rodentia, Shadowkin, Tajaran, Vulpkanin]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni, Rodentia, Shadowkin, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/piercing.rsi
     state: piercing_right_ear
@@ -87,7 +87,7 @@
   id: TajaranBlotsBody
   bodyPart: Chest
   markingCategory: Overlay
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_overlay.rsi
     state: blots_body
@@ -96,7 +96,7 @@
   id: TajaranPatch
   bodyPart: Chest
   markingCategory: Overlay
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_overlay.rsi
     state: patch
@@ -105,7 +105,7 @@
   id: TajaranSkeletonBody
   bodyPart: Chest
   markingCategory: Overlay
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_overlay.rsi
     state: skeleton_body
@@ -114,7 +114,7 @@
   id: TajaranStripesBody
   bodyPart: Chest
   markingCategory: Overlay
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_overlay.rsi
     state: stripes_body

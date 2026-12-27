@@ -8,6 +8,7 @@
   sprites: MobReptilianSprites
   defaultSkinTone: "#34a223"
   markingLimits: MobReptilianMarkingLimits
+  markingsGroup: Reptilian # GraveShift: the group that markings name
   dollPrototype: MobReptilianDummy
   skinColoration: Hues
   maleFirstNames: NamesReptilianMale

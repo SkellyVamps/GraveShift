@@ -6,6 +6,7 @@
   sprites: MobFeroxiSprites
   defaultSkinTone: "#8DB9D6"
   markingLimits: MobFeroxiMarkingLimits
+  markingsGroup: Feroxi # GraveShift: the group that markings name
   dollPrototype: MobFeroxiDummy
   skinColoration: Hues
   maleFirstNames: NamesFeroxiFirstMale

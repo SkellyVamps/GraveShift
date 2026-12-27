@@ -6,7 +6,6 @@ using Content.Shared._Shitmed.Body.Part;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Robust.Client.GameObjects;
-using Robust.Shared.Utility;
 // Shitmed Change End
 
 namespace Content.Client.Body.Systems;
@@ -24,16 +23,12 @@ public sealed class ClientSurgicalBodySystem : SharedBodySystem
     {
         for (var j = 0; j < markingPrototype.Sprites.Count; j++)
         {
-            var markingSprite = markingPrototype.Sprites[j];
-
-            if (markingSprite is not SpriteSpecifier.Rsi rsi)
-                continue;
-
-            var layerId = $"{markingPrototype.ID}-{rsi.RsiState}";
+            var rsi = markingPrototype.Sprites[j].Sprite; // GraveShift: official's layer data
+            var layerId = markingPrototype.Sprites[j].GetLayerID(markingPrototype.ID);
 
             if (!_sprite.LayerMapTryGet(sprite, layerId, out _, false))
             {
-                var layer = _sprite.AddLayer(sprite, markingSprite, j + 1);
+                var layer = _sprite.AddLayer(sprite, rsi, j + 1);
                 _sprite.LayerMapSet(sprite, layerId, layer);
                 _sprite.LayerSetSprite(sprite, layerId, rsi);
             }

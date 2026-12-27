@@ -3,8 +3,7 @@
 - type: marking
   id: CatEars
   bodyPart: Special
-  markingCategory: Special
-  speciesRestriction: []
+  groupWhitelist: []
   coloring:
     default:
       type: !type:CategoryColoring
@@ -16,15 +15,15 @@
     state: ears_cat_outer
   - sprite: Mobs/Customization/cat_parts.rsi
     state: ears_cat_inner
-    coloring:
-      type: !type:SimpleColoring
-        color: '#FFFFFF'
+    # GraveShift: had no effect in the old format
+    # coloring:
+    #   type: !type:SimpleColoring
+    #     color: '#FFFFFF'
 
 - type: marking
   id: CatTail
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: []
+  groupWhitelist: []
   coloring:
     default:
       type: !type:CategoryColoring

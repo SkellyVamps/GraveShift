@@ -3,8 +3,7 @@
 - type: marking
   id: SnoutBigBeak
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Harpy, Resomi, Vox]
+  groupWhitelist: [Harpy, Resomi, Vox]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_bigbeak_primary
@@ -12,8 +11,7 @@
 - type: marking
   id: SnoutBigBeakShort
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Harpy, Resomi, Vox]
+  groupWhitelist: [Harpy, Resomi, Vox]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_bigbeakshort_primary
@@ -21,8 +19,7 @@
 - type: marking
   id: SnoutBird
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Harpy, Resomi, Vox]
+  groupWhitelist: [Harpy, Resomi, Vox]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_bird_primary
@@ -34,8 +31,7 @@
 - type: marking
   id: SnoutBirdSkull
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Reptilian, Vulpkanin]
+  groupWhitelist: [Reptilian, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/snouts.rsi
     state: skullbird
@@ -43,8 +39,7 @@
 - type: marking
   id: SnoutBirdSmall
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Harpy, Resomi, Vox]
+  groupWhitelist: [Harpy, Resomi, Vox]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_birdsmall_primary
@@ -56,8 +51,7 @@
 - type: marking
   id: SnoutBug
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Chitinid]
+  groupWhitelist: [Chitinid]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_bug_primary
@@ -67,8 +61,7 @@
 - type: marking
   id: SnoutCanidAlt2
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_canid_alt2
@@ -76,8 +69,7 @@
 - type: marking
   id: SnoutCheesegal
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_DEN/Mobs/Customization/Vulpkanin/cheesegal.rsi
     state: sergsnoutredux-1
@@ -87,8 +79,7 @@
 - type: marking
   id: SnoutFLCanid
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_flcanid_primary
@@ -98,8 +89,7 @@
 - type: marking
   id: SnoutFSCanid
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_fscanid_primary
@@ -109,8 +99,7 @@
 - type: marking
   id: SnoutHAnubus
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_hanubus_primary
@@ -120,8 +109,7 @@
 - type: marking
   id: SnoutHShark
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Feroxi]
+  groupWhitelist: [Feroxi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_hshark_primary
@@ -131,8 +119,7 @@
 - type: marking
   id: SnoutHSpots
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_hspots_primary
@@ -142,8 +129,7 @@
 - type: marking
   id: SnoutHookBeak
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Harpy, Resomi, Vox]
+  groupWhitelist: [Harpy, Resomi, Vox]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_hookbeak_primary
@@ -151,8 +137,7 @@
 - type: marking
   id: SnoutHusky
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_husky_primary
@@ -162,8 +147,7 @@
 - type: marking
   id: SnoutLeporid
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_leporid_primary
@@ -173,8 +157,7 @@
 - type: marking
   id: SnoutMagusSkull
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/snouts.rsi
     state: extra_magus
@@ -182,8 +165,7 @@
 - type: marking
   id: SnoutNTajaran
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_ntajaran
@@ -191,8 +173,7 @@
 - type: marking
   id: SnoutOtie
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_otie_primary
@@ -202,8 +183,7 @@
 - type: marking
   id: SnoutPede
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Chitinid]
+  groupWhitelist: [Chitinid]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_pede_primary
@@ -213,8 +193,7 @@
 - type: marking
   id: SnoutRat
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_rat_primary
@@ -224,8 +203,7 @@
 - type: marking
   id: SnoutRodent
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_rodent_primary
@@ -233,8 +211,7 @@
 - type: marking
   id: SnoutRound
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_round
@@ -242,8 +219,7 @@
 - type: marking
   id: SnoutShark
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Feroxi]
+  groupWhitelist: [Feroxi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_shark_primary
@@ -251,8 +227,7 @@
 - type: marking
   id: SnoutSharkBlubber
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Feroxi]
+  groupWhitelist: [Feroxi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_sharkblubber_primary
@@ -262,8 +237,7 @@
 - type: marking
   id: SnoutSharp
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Reptilian, Vulpkanin]
+  groupWhitelist: [Reptilian, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_sharp
@@ -271,8 +245,7 @@
 - type: marking
   id: SnoutSlimBeak
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Harpy, Resomi, Vox]
+  groupWhitelist: [Harpy, Resomi, Vox]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_slimbeak_primary
@@ -280,8 +253,7 @@
 - type: marking
   id: SnoutSlimBeakShort
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Harpy, Resomi, Vox]
+  groupWhitelist: [Harpy, Resomi, Vox]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_slimbeakshort_primary
@@ -289,8 +261,7 @@
 - type: marking
   id: SnoutToucan
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Harpy, Vox]
+  groupWhitelist: [Harpy, Vox]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_toucan_primary
@@ -300,8 +271,7 @@
 - type: marking
   id: SnoutWah
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_wah_primary

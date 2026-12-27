@@ -3,8 +3,7 @@
 - type: marking
   id: AndroidDefaultHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi
     state: head_f
@@ -12,8 +11,7 @@
 - type: marking
   id: AndroidHeadFemaleSynt
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   coloring:
     default:
       type:
@@ -26,8 +24,7 @@
 - type: marking
   id: AnkylosaurusHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi
     state: ankylosaurus-head
@@ -39,8 +36,7 @@
 - type: marking
   id: AxolotlHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi
     state: axolotl-head-himera
@@ -58,8 +54,7 @@
 - type: marking
   id: IPSHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: ips_head
@@ -67,8 +62,7 @@
 - type: marking
   id: PachycephalosaurusHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi
     state: pachycephalosaurus-head
@@ -82,8 +76,7 @@
 - type: marking
   id: PawsitronsHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: pawsitrons_head
@@ -91,8 +84,7 @@
 - type: marking
   id: RaptorHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi
     state: raptor-head
@@ -102,8 +94,7 @@
 - type: marking
   id: SGMHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: sgmipc_head
@@ -111,8 +102,7 @@
 - type: marking
   id: SnakeHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi
     state: snake-hood
@@ -128,8 +118,7 @@
 - type: marking
   id: SteampunkHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: staripc_head
@@ -137,8 +126,7 @@
 - type: marking
   id: TRexHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi
     state: t-rex-head
@@ -150,8 +138,7 @@
 - type: marking
   id: TajaranEyeStripesHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_head.rsi
     state: eye_stripes_head
@@ -159,8 +146,7 @@
 - type: marking
   id: TajaranManeHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_head.rsi
     state: mane_head
@@ -168,8 +154,7 @@
 - type: marking
   id: TajaranPatch2
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_head.rsi
     state: patch_2
@@ -177,8 +162,7 @@
 - type: marking
   id: TajaranRaccoon-head
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_head.rsi
     state: raccoon-head
@@ -186,8 +170,7 @@
 - type: marking
   id: TajaranStarHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_head.rsi
     state: star_head
@@ -195,8 +178,7 @@
 - type: marking
   id: TajaranTigerFace
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_head.rsi
     state: tiger_face
@@ -204,8 +186,7 @@
 - type: marking
   id: TajaranTigerHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_head.rsi
     state: tiger_head
@@ -213,8 +194,7 @@
 - type: marking
   id: TriceratopsHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi
     state: triceratops-head

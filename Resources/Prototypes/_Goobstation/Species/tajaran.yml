@@ -7,6 +7,7 @@
   prototype: MobTajaran
   sprites: MobTajaranSprites
   markingLimits: MobTajaranMarkingLimits
+  markingsGroup: Tajaran # GraveShift: the group that markings name
   dollPrototype: MobTajaranDummy
   skinColoration: AnimalFur
   maleFirstNames: NamesTajaranFirst

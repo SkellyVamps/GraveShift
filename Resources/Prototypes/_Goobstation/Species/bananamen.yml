@@ -7,6 +7,7 @@
   prototype: MobBananaMen
   sprites: MobBananaMenSprites
   markingLimits: MobHumanMarkingLimits
+  markingsGroup: BananaMen # GraveShift: the group that markings name
   dollPrototype: MobBananaMenDummy
   skinColoration: TintedHues
 

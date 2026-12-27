@@ -4,7 +4,7 @@
   id: MothStrippedArms
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   canBeDisplaced: false
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/arms.rsi

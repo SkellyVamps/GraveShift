@@ -3,8 +3,7 @@
 - type: marking
   id: HydrakinEarsFinPainted
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Monolith/_Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: ears_fin

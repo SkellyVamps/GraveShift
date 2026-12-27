@@ -5,8 +5,7 @@
 - type: marking
   id: bubble
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/chest.rsi
     state: bubble
@@ -14,8 +13,7 @@
 - type: marking
   id: fishbowl
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/chest.rsi
     state: fishbowl1
@@ -25,8 +23,7 @@
 - type: marking
   id: SlimeBonechest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -39,8 +36,7 @@
 - type: marking
   id: SlimeCore
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   followSkinColor: false
   coloring:
     default:
@@ -53,8 +49,7 @@
 - type: marking
   id: SlimeCoreGlowing
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   followSkinColor: false
   coloring:
     default:
@@ -63,14 +58,13 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/chest.rsi
     state: core
-  shader: unshaded
+    shader: unshaded
 
 
 - type: marking
   id: SlimeLungs
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/chest.rsi
@@ -82,22 +76,24 @@
   id: FadingStars
   bodyPart: LLeg
   markingCategory: Overlay
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/head.rsi
     state: fadingstars1
+    shader: unshaded
   - sprite: _Impstation/Mobs/Customization/SlimePerson/head.rsi
     state: fadingstars2
+    shader: unshaded
   - sprite: _Impstation/Mobs/Customization/SlimePerson/head.rsi
     state: fadingstars3
-  shader: unshaded
+    shader: unshaded
 
 
 - type: marking
   id: fizz
   bodyPart: LLeg
   markingCategory: Overlay
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/head.rsi
     state: fizz
@@ -105,8 +101,7 @@
 - type: marking
   id: SlimeBonehead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -119,8 +114,7 @@
 - type: marking
   id: SlimeNose
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   forcedColoring: true
   followSkinColor: true
   sprites:
@@ -130,8 +124,7 @@
 - type: marking
   id: SlimeMouth
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/head.rsi
@@ -140,8 +133,7 @@
 - type: marking
   id: SlimeBrain
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/head.rsi
@@ -155,7 +147,7 @@
   id: SlimeEyeglow
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -164,13 +156,13 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/eyes.rsi
     state: glow
-  shader: unshaded
+    shader: unshaded
 
 - type: marking
   id: SlimeEyesDroopy
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -184,7 +176,7 @@
   id: SlimeEyesDroopyGlowing
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -193,14 +185,14 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/eyes.rsi
     state: droopyglow
-  shader: unshaded
+    shader: unshaded
 
 
 - type: marking
   id: SlimeEyesCyclops
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -214,7 +206,7 @@
   id: SlimeEyesCyclopsGlowing
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -223,7 +215,7 @@
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/eyes.rsi
     state: cyclopsglow
-  shader: unshaded
+    shader: unshaded
 
 
 # RArm
@@ -231,8 +223,7 @@
 - type: marking
   id: SlimeBonearmright
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -247,8 +238,7 @@
 - type: marking
   id: SlimeBonearmleft
   bodyPart: LArm
-  markingCategory: LeftArm
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -263,8 +253,7 @@
 - type: marking
   id: SlimeBonelegright
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -279,8 +268,7 @@
 - type: marking
   id: SlimeBonelegleft
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -299,8 +287,7 @@
 - type: marking
   id: SlimeBonefootleft
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -315,8 +302,7 @@
 - type: marking
   id: SlimeBonefootright
   bodyPart: RFoot
-  markingCategory: RightFoot
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -331,8 +317,7 @@
 - type: marking
   id: SlimeBonehandleft
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:
@@ -347,8 +332,7 @@
 - type: marking
   id: SlimeBonehandright
   bodyPart: RHand
-  markingCategory: RightHand
-  speciesRestriction: [ SlimePerson ]
+  groupWhitelist: [ Slime ]
   coloring:
     default:
       type:

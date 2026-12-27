@@ -3,8 +3,7 @@
 - type: marking
   id: FelinidCatSnout
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Felinid]
+  groupWhitelist: [Felinid]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Felinids/felinid_snouts.rsi
     state: snout_cat
@@ -14,8 +13,7 @@
 - type: marking
   id: VulpSnoutShortAlt1
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Vulpkanin/short_snout.rsi
     state: m_snout_fscanidalt_FRONT_primary
@@ -27,8 +25,7 @@
 - type: marking
   id: VulpSnouted
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Vulpkanin/parts.rsi
     state: snout

@@ -3,8 +3,7 @@
 - type: marking
   id: WristBraceletRight
   bodyPart: RHand
-  markingCategory: RightHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -18,8 +17,7 @@
 - type: marking
   id: WristBraceletLeft
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -32,8 +30,7 @@
 - type: marking
   id: WristBraceletArmRight
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -46,8 +43,7 @@
 - type: marking
   id: WristBraceletArmLeft
   bodyPart: LArm
-  markingCategory: LeftArm
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -60,8 +56,7 @@
 - type: marking
   id: WristWatchRight
   bodyPart: RHand
-  markingCategory: RightHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -74,8 +69,7 @@
 - type: marking
   id: WristWatchLeft
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -88,8 +82,7 @@
 - type: marking
   id: WristWatchSilverRight
   bodyPart: RHand
-  markingCategory: RightHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -102,8 +95,7 @@
 - type: marking
   id: WristWatchSilverLeft
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -116,8 +108,7 @@
 - type: marking
   id: WristWatchGoldRight
   bodyPart: RHand
-  markingCategory: RightHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -130,8 +121,7 @@
 - type: marking
   id: WristWatchGoldLeft
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -144,8 +134,7 @@
 - type: marking
   id: WristWatchHoloRight
   bodyPart: RHand
-  markingCategory: RightHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -158,8 +147,7 @@
 - type: marking
   id: WristWatchHoloLeft
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -172,8 +160,7 @@
 - type: marking
   id: WristWatchLeatherRight
   bodyPart: RHand
-  markingCategory: RightHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -186,8 +173,7 @@
 - type: marking
   id: WristWatchLeatherLeft
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -200,8 +186,7 @@
 - type: marking
   id: WristWatchColorableRight
   bodyPart: RHand
-  markingCategory: RightHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Diona, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -216,8 +201,7 @@
 - type: marking
   id: WristWatchColorableLeft
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Human, Dwarf, SlimePerson, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
+  groupWhitelist: [Human, Dwarf, Slime, Arachnid, Reptilian, Felinid, Oni, Vulpkanin, Gingerbread, Arachne, Yowie] # goob edit - yowies
   coloring:
     default:
       type:

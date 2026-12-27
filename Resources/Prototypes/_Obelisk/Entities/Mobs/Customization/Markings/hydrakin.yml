@@ -3,8 +3,7 @@
 - type: marking
   id: HydrakinEyesDefault
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   coloring:
     default:
       type:
@@ -16,8 +15,7 @@
 - type: marking
   id: HydrakinEyesOmega
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: eyes_omega
@@ -25,8 +23,7 @@
 - type: marking
   id: HydrakinEyesQuad
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: eyes_quad
@@ -34,8 +31,7 @@
 - type: marking
   id: HydrakinEyesSaint
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: eyes_saint
@@ -43,8 +39,7 @@
 - type: marking
   id: HydrakinEyesHex
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: eyes_hex
@@ -52,8 +47,7 @@
 - type: marking
   id: HydrakinEyesRing
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: eyes_ring
@@ -62,8 +56,7 @@
 - type: marking
   id: HydrakinTailDefault
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: tail_default
@@ -71,8 +64,7 @@
 - type: marking
   id: HydrakinTailNub
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: tail_nub
@@ -82,8 +74,7 @@
 - type: marking
   id: HydrakinTailFeathers
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: tail_feathers
@@ -93,8 +84,7 @@
 - type: marking
   id: HydrakinTailSpiny
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: tail_spiny
@@ -104,8 +94,7 @@
 - type: marking
   id: HydrakinTailFins
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: tail_fins
@@ -116,8 +105,7 @@
 - type: marking
   id: HydrakinEarsDefault
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: ears_default
@@ -125,8 +113,7 @@
 - type: marking
   id: HydrakinEarsOld
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: ears_old
@@ -134,8 +121,7 @@
 - type: marking
   id: HydrakinEarsFin
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: ears_fin
@@ -143,8 +129,7 @@
 - type: marking
   id: HydrakinEarsFrilled
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: ears_frilled
@@ -155,7 +140,7 @@
   id: HydrakinProtoFace1
   bodyPart: Head
   markingCategory: Overlay
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydraproto_parts.rsi
     state: face_1
@@ -164,7 +149,7 @@
   id: HydrakinProtoFace2
   bodyPart: Head
   markingCategory: Overlay
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydraproto_parts.rsi
     state: face_2
@@ -173,7 +158,7 @@
   id: HydrakinProtoFace3
   bodyPart: Head
   markingCategory: Overlay
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydraproto_parts.rsi
     state: face_3
@@ -182,7 +167,7 @@
   id: HydrakinProtoFace4
   bodyPart: Head
   markingCategory: Overlay
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydraproto_parts.rsi
     state: face_4
@@ -191,7 +176,7 @@
   id: HydrakinProtoFace5
   bodyPart: Head
   markingCategory: Overlay
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydraproto_parts.rsi
     state: face_5
@@ -201,7 +186,7 @@
   id: HydrakinProtoVisor
   bodyPart: Head
   markingCategory: Overlay
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydraproto_parts.rsi
     state: visor
@@ -209,8 +194,7 @@
 - type: marking
   id: HydrakinProtoChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydraproto_parts.rsi
     state: chest
@@ -219,7 +203,7 @@
   id: HydrakinProtoLeftArm
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydraproto_parts.rsi
     state: arm_left
@@ -228,7 +212,7 @@
   id: HydrakinProtoRightArm
   bodyPart: RArm
   markingCategory: Arms
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydraproto_parts.rsi
     state: arm_right
@@ -237,7 +221,7 @@
   id: HydrakinProtoLeftLeg
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydraproto_parts.rsi
     state: leg_left
@@ -246,7 +230,7 @@
   id: HydrakinProtoRightLeg
   bodyPart: RLeg
   markingCategory: Legs
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydraproto_parts.rsi
     state: leg_right
@@ -257,7 +241,7 @@
   id: HydrakinEnforcerHead
   bodyPart: Head
   markingCategory: HeadSide
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi
     state: hydrakin_head_enforcer
@@ -265,8 +249,7 @@
 - type: marking
   id: HydrakinEnforcerChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi
     state: hydrakin_torso_enforcer
@@ -275,7 +258,7 @@
   id: HydrakinEnforcerLeftArm
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi
     state: hydrakin_arm_enforcer_L
@@ -284,7 +267,7 @@
   id: HydrakinEnforcerRightArm
   bodyPart: RArm
   markingCategory: Arms
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi
     state: hydrakin_arm_enforcer_R
@@ -293,7 +276,7 @@
   id: HydrakinEnforcerLeftLeg
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi
     state: hydrakin_leg_enforcer_L
@@ -302,7 +285,7 @@
   id: HydrakinEnforcerRightLeg
   bodyPart: RLeg
   markingCategory: Legs
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi
     state: hydrakin_leg_enforcer_R
@@ -313,7 +296,7 @@
   id: HydrakinHydraFaceMask
   bodyPart: Head
   markingCategory: Overlay
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi
     state: hydra_face_mask
@@ -321,8 +304,7 @@
 - type: marking
   id: HydrakinHydraSeerMarking
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi
     state: hydra_seer_marking
@@ -331,7 +313,7 @@
   id: HydrakinHydraMantleMaw
   bodyPart: Head
   markingCategory: Overlay
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi
     state: hydra_mantle_maw
@@ -339,8 +321,7 @@
 - type: marking
   id: HydrakinHydraUnderbelly
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi
     state: hydra_underbelly
@@ -349,7 +330,7 @@
   id: HydrakinHydraLeftArm
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi
     state: hydra_seer_arm_left
@@ -358,7 +339,7 @@
   id: HydrakinHydraRightArm
   bodyPart: RArm
   markingCategory: Arms
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi
     state: hydra_seer_arm_right
@@ -367,7 +348,7 @@
   id: HydrakinHydraLeftLeg
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi
     state: hydra_seer_leg_left
@@ -376,7 +357,7 @@
   id: HydrakinHydraRightLeg
   bodyPart: RLeg
   markingCategory: Legs
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi
     state: hydra_seer_leg_right
@@ -384,8 +365,7 @@
 - type: marking
   id: HydrakinHydraTailFeathers
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi
     state: hydra_seer_tail_feathers
@@ -395,8 +375,7 @@
 - type: marking
   id: HydrakinHydraSeerEars
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi
     state: hydra_seer_ears
@@ -407,7 +386,7 @@
   id: HydrakinMysticHead
   bodyPart: Head
   markingCategory: HeadSide
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_mystic.rsi
     state: hydrakin_head_mystic
@@ -415,8 +394,7 @@
 - type: marking
   id: HydrakinMysticChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_mystic.rsi
     state: hydrakin_torso_mystic
@@ -425,7 +403,7 @@
   id: HydrakinMysticLeftArm
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_mystic.rsi
     state: hydrakin_arm_mystic_L
@@ -434,7 +412,7 @@
   id: HydrakinMysticRightArm
   bodyPart: RArm
   markingCategory: Arms
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_mystic.rsi
     state: hydrakin_arm_mystic_R
@@ -443,7 +421,7 @@
   id: HydrakinMysticLeftLeg
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_mystic.rsi
     state: hydrakin_leg_mystic_L
@@ -452,7 +430,7 @@
   id: HydrakinMysticRightLeg
   bodyPart: RLeg
   markingCategory: Legs
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_mystic.rsi
     state: hydrakin_leg_mystic_R
@@ -463,7 +441,7 @@
   id: HydrakinRebelHead
   bodyPart: Head
   markingCategory: HeadSide
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_rebel.rsi
     state: hydrakin_head_rebel
@@ -471,8 +449,7 @@
 - type: marking
   id: HydrakinRebelChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_rebel.rsi
     state: hydrakin_torso_rebel
@@ -481,7 +458,7 @@
   id: HydrakinRebelLeftArm
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_rebel.rsi
     state: hydrakin_arm_rebel_L
@@ -490,7 +467,7 @@
   id: HydrakinRebelRightArm
   bodyPart: RArm
   markingCategory: Arms
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_rebel.rsi
     state: hydrakin_arm_rebel_R
@@ -499,7 +476,7 @@
   id: HydrakinRebelLeftLeg
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_rebel.rsi
     state: hydrakin_leg_rebel_L
@@ -508,7 +485,7 @@
   id: HydrakinRebelRightLeg
   bodyPart: RLeg
   markingCategory: Legs
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_rebel.rsi
     state: hydrakin_leg_rebel_R
@@ -519,7 +496,7 @@
   id: HydrakinTribalHead
   bodyPart: Head
   markingCategory: HeadSide
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_tribal.rsi
     state: hydrakin_head_tribal
@@ -527,8 +504,7 @@
 - type: marking
   id: HydrakinTribalChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_tribal.rsi
     state: hydrakin_torso_tribal
@@ -537,7 +513,7 @@
   id: HydrakinTribalLeftArm
   bodyPart: LArm
   markingCategory: Arms
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_tribal.rsi
     state: hydrakin_arm_tribal_L
@@ -546,7 +522,7 @@
   id: HydrakinTribalRightArm
   bodyPart: RArm
   markingCategory: Arms
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_tribal.rsi
     state: hydrakin_arm_tribal_R
@@ -555,7 +531,7 @@
   id: HydrakinTribalLeftLeg
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_tribal.rsi
     state: hydrakin_leg_tribal_L
@@ -564,7 +540,7 @@
   id: HydrakinTribalRightLeg
   bodyPart: RLeg
   markingCategory: Legs
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   sprites:
   - sprite: _Obelisk/Mobs/Customization/hydrakin_tribal.rsi
     state: hydrakin_leg_tribal_R

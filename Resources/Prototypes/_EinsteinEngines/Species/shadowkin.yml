@@ -8,6 +8,7 @@
   sprites: MobShadowkinSprites
   defaultSkinTone: "#FFFFFF"
   markingLimits: MobShadowkinMarkingLimits
+  markingsGroup: Shadowkin # GraveShift: the group that markings name
   dollPrototype: MobShadowkinDummy
   skinColoration: Hues
   naming: First

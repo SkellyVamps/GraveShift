@@ -8,6 +8,7 @@
   sprites: MobRodentiaSprites
   defaultSkinTone: "#747474"
   markingLimits: MobRodentiaMarkingLimits
+  markingsGroup: Rodentia # GraveShift: the group that markings name
   dollPrototype: MobRodentiaDummy
   skinColoration: Hues
   maleFirstNames: NamesRodentiaMale

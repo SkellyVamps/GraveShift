@@ -2,8 +2,7 @@
   id: FelinidLeopard
   wagging: FelinidLeopardAnimated
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Felinid, Tajaran, Human]
+  groupWhitelist: [Felinid, Tajaran, Human]
   sprites:
     - sprite: _RMC14/Mobs/Felinids/leopard_tail.rsi
       state: m_tail_leopard_primary
@@ -13,8 +12,7 @@
 - type: marking
   id: FelinidLeopardAnimated
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Felinid, Tajaran, Human]
+  groupWhitelist: [Felinid, Tajaran, Human]
   sprites:
     - sprite: _RMC14/Mobs/Felinids/leopard_tail.rsi
       state: m_tail_leopard_primary_wag
@@ -25,8 +23,7 @@
   id: FelinidCatBig
   wagging: FelinidCatBigAnimated
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Felinid, Tajaran, Human]
+  groupWhitelist: [Felinid, Tajaran, Human]
   sprites:
     - sprite: _RMC14/Mobs/Felinids/catbig_tail.rsi
       state: m_tail_catbig_primary
@@ -34,8 +31,7 @@
 - type: marking
   id: FelinidCatBigAnimated
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Felinid, Tajaran, Human]
+  groupWhitelist: [Felinid, Tajaran, Human]
   sprites:
     - sprite: _RMC14/Mobs/Felinids/catbig_tail.rsi
       state: m_tail_catbig_primary_wag
@@ -44,8 +40,7 @@
   id: FelinidTigerDouble
   wagging: FelinidTigerDoubleAnimated
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Felinid, Tajaran, Human]
+  groupWhitelist: [Felinid, Tajaran, Human]
   sprites:
     - sprite: _RMC14/Mobs/Felinids/tigerdouble_tail.rsi
       state: m_tail_tiger2_
@@ -57,8 +52,7 @@
 - type: marking
   id: FelinidTigerDoubleAnimated
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Felinid, Tajaran, Human]
+  groupWhitelist: [Felinid, Tajaran, Human]
   sprites:
     - sprite: _RMC14/Mobs/Felinids/tigerdouble_tail.rsi
       state: m_waggingtail_tiger2_primary
@@ -71,8 +65,7 @@
   id: FelinidDouble
   wagging: FelinidDoubleAnimated
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Felinid, Tajaran, Human]
+  groupWhitelist: [Felinid, Tajaran, Human]
   sprites:
     - sprite: _RMC14/Mobs/Felinids/double_tail.rsi
       state: m_tail_twocat
@@ -80,8 +73,7 @@
 - type: marking
   id: FelinidDoubleAnimated
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Felinid, Tajaran, Human]
+  groupWhitelist: [Felinid, Tajaran, Human]
   sprites:
     - sprite: _RMC14/Mobs/Felinids/double_tail.rsi
       state: m_waggingtail_twocat
