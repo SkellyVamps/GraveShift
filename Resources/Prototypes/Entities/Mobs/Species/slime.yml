@@ -2,7 +2,7 @@
 
 - type: entity
   name: Urist McSlime
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodySlime, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobSlimePerson
   abstract: true
   components:
@@ -24,7 +24,6 @@
     sprite: Mobs/Species/Slime/parts.rsi
     state: full
   - type: Body
-    prototype: Slime
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   # they like eat it idk lol

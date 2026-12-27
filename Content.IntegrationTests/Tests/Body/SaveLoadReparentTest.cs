@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
 using System.Collections.Generic;
 using System.Linq;
+using Content.IntegrationTests.Tests._GraveShift.Body; // GraveShift
 using Content.Shared.Body.Components;
+using Content.Shared.Body.Part; // GraveShift
 using Content.Shared.Body.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.EntitySerialization.Systems;
@@ -20,9 +23,7 @@ public sealed class SaveLoadReparentTest
 - type: entity
   name: HumanBodyDummy
   id: HumanBodyDummy
-  components:
-  - type: Body
-    prototype: Human
+  parent: InitialBodyHuman # GraveShift
 ";
 
     [Test]
@@ -78,9 +79,8 @@ public sealed class SaveLoadReparentTest
                     Assert.Multiple(() =>
                     {
                         Assert.That(slot.Id, Is.EqualTo(slotId));
-                        var container =
-                            containerSystem.GetContainer(id, SharedBodySystem.GetPartSlotContainerId(slotId));
-                        Assert.That(container.ContainedEntities, Is.Not.Empty);
+                        Assert.That(bodySystem.TryGetPartInSlot(id, slotId, out var child), Is.True); // GraveShift
+                        Assert.That(containerSystem.TryGetContainingContainer((child!.Value, null, null), out var container) && container.Owner == human); // GraveShift
                     });
                 }
             }
@@ -95,6 +95,41 @@ public sealed class SaveLoadReparentTest
                     Assert.That(parent, Is.Not.Null);
                     Assert.That(parent.Value, Is.Not.EqualTo(default(EntityUid)));
                 });
+            }
+
+            // GraveShift - every limb and organ with the limb it hangs on or is in, and its slot there.
+            List<(string Name, string Parent, string Slot)> Places(EntityUid body)
+            {
+                var limbs = bodySystem.GetBodyChildren(body).Select(limb => limb.Id).ToList();
+                return limbs.Concat(bodySystem.GetBodyOrgans(body).Select(organ => organ.Id))
+                    .Select(uid => (uid, place: bodySystem.GetParentPartAndSlotOrNull(uid)))
+                    .Select(e => (Name(e.uid), e.place is { } place ? Name(place.Parent) : null, e.place?.Slot))
+                    .Concat(limbs.SelectMany(limb => OrganSlots(limb)))
+                    .Concat(limbs.SelectMany(limb => WoundLinks(limb)))
+                    .ToList();
+            }
+
+            IEnumerable<(string Name, string Parent, string Slot)> OrganSlots(EntityUid limb)
+            {
+                foreach (var slot in entities.GetComponent<BodyPartComponent>(limb).Organs.Keys)
+                {
+                    if (bodySystem.TryGetOrganSlotContent(limb, slot, out var organ) && organ is { } uid)
+                        yield return (Name(uid), Name(limb), slot);
+                }
+            }
+
+            // GraveShift - what the wounds of a limb are linked to
+            IEnumerable<(string Name, string Parent, string Slot)> WoundLinks(EntityUid limb)
+            {
+                Assert.That(LimbTestAccess.WoundParent(entities, limb), Is.EqualTo(bodySystem.GetParentPartOrNull(limb)));
+                yield return (Name(limb), Name(LimbTestAccess.WoundRoot(entities, limb)), "root of the wounds");
+                foreach (var child in LimbTestAccess.WoundChildren(entities, limb))
+                    yield return (Name(child), Name(limb), "linked wounds");
+            }
+
+            string Name(EntityUid uid)
+            {
+                return entities.GetComponent<MetaDataComponent>(uid).EntityPrototype?.ID;
             }
 
             // Converts an entity query enumerator to an enumerable.
@@ -114,6 +149,7 @@ public sealed class SaveLoadReparentTest
                 Is.Not.Empty
             );
 
+            var places = Places(human); // GraveShift
             var mapPath = new ResPath($"/{nameof(SaveLoadReparentTest)}{nameof(Test)}map.yml");
 
             Assert.That(mapLoader.TrySaveMap(mapId, mapPath));
@@ -131,6 +167,7 @@ public sealed class SaveLoadReparentTest
             foreach (var (uid, body) in query)
             {
                 human = uid;
+                Assert.That(Places(human), Is.EquivalentTo(places)); // GraveShift
                 parts = bodySystem.GetBodyChildren(human).Skip(1).ToArray();
                 organs = bodySystem.GetBodyOrgans(human).ToArray();
 
@@ -156,9 +193,8 @@ public sealed class SaveLoadReparentTest
                         Assert.Multiple(() =>
                         {
                             Assert.That(slot.Id, Is.EqualTo(slotId));
-                            var container =
-                                containerSystem.GetContainer(id, SharedBodySystem.GetPartSlotContainerId(slotId));
-                            Assert.That(container.ContainedEntities, Is.Not.Empty);
+                            Assert.That(bodySystem.TryGetPartInSlot(id, slotId, out var child), Is.True); // GraveShift
+                            Assert.That(containerSystem.TryGetContainingContainer((child!.Value, null, null), out var container) && container.Owner == human); // GraveShift
                         });
                     }
                 }

@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ BaseMobSpeciesNonPerishable ]
+  parent: [ InitialBodyPlasmaman, BaseMobSpeciesNonPerishable ] # GraveShift
   id: BaseMobPlasmaman
   name: Urist McPlasma
   abstract: true
@@ -67,7 +67,6 @@
       state: "creampie_human"
       visible: false
   - type: Body
-    prototype: Plasmaman
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
     gibSound: /Audio/Effects/bone_rattle.ogg

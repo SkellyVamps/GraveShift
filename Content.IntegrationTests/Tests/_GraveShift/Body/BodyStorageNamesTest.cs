@@ -4,13 +4,15 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Content.Shared.Body;
 using Content.Shared.Body.Systems;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Body;
 
 /// <summary>
 /// Only the body system may know how limbs and organs are stored. This reads the source files of the game and looks for
-/// the names of the containers in all other files. It cannot see code that finds a limb or organ through any container
+/// the names of the containers in all other files. The list of organs in official's BodyComponent is not among them,
+/// because too much else is called Organs. It cannot see code that finds a limb or organ through any container
 /// or through the parent of its transform, so that is still for people to watch.
 /// </summary>
 [TestFixture]
@@ -27,6 +29,10 @@ public sealed class BodyStorageNamesTest
         "Content.Shared/Body/Systems/SharedBodySystem",
         "Content.Shared/_Shitmed/Body/Systems/SharedBodySystem",
         "Content.Shared/_GraveShift/Body/Systems/SharedBodySystem",
+        // Official's part of it.
+        "Content.Shared/Body/BodyComponent.cs",
+        "Content.Shared/Body/BodySystem",
+        "Content.Shared/Body/InitialBodySystem.cs",
     ];
 
     /// <summary>
@@ -34,13 +40,14 @@ public sealed class BodyStorageNamesTest
     /// </summary>
     private static readonly Dictionary<string, string> Exceptions = new()
     {
-        ["Content.Shared/Body/Components/BodyComponent.cs"] = "Holds the container of the first limb for the body system.",
-        ["Content.IntegrationTests/Tests/Body/SaveLoadReparentTest.cs"] = "Checks the containers themselves. It is rewritten when the way of storage changes.",
+        ["Content.IntegrationTests/Tests/Body/InitialBodySpawnTest.cs"] = "Official's test of the container itself.",
         [Self] = "Has the names to look for.",
     };
 
     private static readonly Regex Names = new(
-        @"\b(PartSlotContainerIdPrefix|OrganSlotContainerIdPrefix|BodyRootContainerId|GetPartSlotContainerId\w*|GetOrganContainerId|GetPartContainers|GetBodyContainers|RootPartSlot)\b" +
+        @"\b(SeveredContainerId|BodyComponent\.ContainerID)\b|body_organs|severed_limb" +
+        // The names from before limbs and organs were stored official's way. Goob's code still comes with them.
+        @"|\b(PartSlotContainerIdPrefix|OrganSlotContainerIdPrefix|BodyRootContainerId|GetPartSlotContainerId\w*|GetOrganContainerId|GetPartContainers|GetBodyContainers|RootPartSlot)\b" +
         @"|\.RootContainer\b|\bRootContainer(\.\w+)*\s*:" + // The second is for patterns such as "is { RootContainer: ... }".
         @"|body_part_slot|body_organ_slot|body_root_part",
         RegexOptions.CultureInvariant);

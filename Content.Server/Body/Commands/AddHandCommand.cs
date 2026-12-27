@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
 using System.Linq;
 using Content.Server.Administration;
 using Content.Server.Body.Systems;
@@ -148,7 +149,7 @@ namespace Content.Server.Body.Commands
             part.SlotId = part.GetHashCode().ToString();
 
 
-            if (!bodySystem.TryCreatePartSlotAndAttach(attachAt.Id, slotId, hand, BodyPartType.Hand, BodyPartSymmetry.Right, attachAt.Component, part))
+            if (!bodySystem.TryCreatePartSlotAndAttach(attachAt.Id, slotId, hand, BodyPartType.Hand, part.Symmetry, attachAt.Component, part)) // GraveShift - its own side, was always right
             {
                 shell.WriteError($"Couldn't create a slot with id {slotId} on entity {_entManager.ToPrettyString(entity)}");
                 return;

@@ -24,7 +24,7 @@ public static class BodyLayoutAccess
     /// </summary>
     public static string BodyName(IEntityManager entMan, EntityUid body)
     {
-        return entMan.GetComponent<BodyComponent>(body).Prototype?.Id ?? "none";
+        return entMan.GetComponent<SurgicalBodyComponent>(body).Layout?.Id ?? "none";
     }
 
     /// <summary>
@@ -32,7 +32,7 @@ public static class BodyLayoutAccess
     /// </summary>
     public static string HandName(string hand)
     {
-        return SharedBodySystem.GetSlotOfHand(hand) ?? hand;
+        return hand;
     }
 
     /// <summary>

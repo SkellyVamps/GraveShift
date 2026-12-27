@@ -162,7 +162,7 @@ From stage 2 (names):
 
 - Limbs must never get `SurgicalOrganComponent`. Many checks ask "is it an organ, else is it a limb": both EMP handlers,
   `CyberneticsSystem`, `EatCorpseSystem`, the flesh heretic's multiplier, the container handlers of `SharedBodySystem`, the cavity
-  surgery, `GoobInventorySystem`, `BodyPrototypeSlotsSerializer`, the mechanism commands and five lists in the data. Keep all of them
+  surgery, `GoobInventorySystem`, the mechanism commands and five lists in the data. Keep all of them
   on our component. Official's `bounties.yml` names `Organ` as a component: don't take that line, or limbs count as organs.
 - Two classes can't both be `BodyComponent`, so official's comes in when ours goes (stage 6). Official's files under
   `Resources/Prototypes/Body` use the IDs of most of our organs and of 13 player mobs. `Body/Animals/dishes.yml` exists in both.
@@ -173,12 +173,11 @@ From stage 2 (names):
 From stage 5 (new body lists, the prepared part):
 
 - `Resources/Prototypes/_GraveShift/Body/body_layouts.yml` holds the 74 bodies in official's shape (`organs`, `relationships`) with
-  our slots and sides. `Tools/_GraveShift/write_body_layouts.py` writes it, `--check` changes nothing, and `--initial-body FILE`
-  writes official's `InitialBody` form for the switch. `BodyLayoutListTest` fails when a body and its list drift apart.
-- Ears and appendix stand apart under `laterOrgans`, for the eight bodies that official gives them to. The appendix goes into the
-  groin. **Owner's decision, 2026-12-27:** species that official lacks get the ones that are already made for them here, too: Synth and
-  Shadowkin get ears and an appendix, Abductor, Felinid and IPC get ears. They do nothing yet. This is part of stage 6, in the same
-  step as the eight species of official.
+  our slots and sides. Since stage 6 it is the source, see below.
+- Ears go into the head and the appendix into the groin, for the eight bodies that official gives them to. **Owner's decision,
+  2026-12-27:** species that official lacks get the ones that are already made for them here, too: Synth and Shadowkin get ears and
+  an appendix, Abductor, Felinid and IPC get ears. They do nothing yet. This is part of stage 6, in the same step as the eight
+  species of official.
 - Our organs, limbs, 13 player mobs and marking groups stay in stage 6. Official's species files name looks components that only
   come in stage 8, so which of them to take is decided there. Stage 6 adds the `InitialBody` lists as parents of our mobs.
 - Limbs and organs used twice in one body (the drone's arms and hands, the second stomach, liver and kidneys) are the same
@@ -198,6 +197,34 @@ the design. One flat container, official's relations and `SharedBodySystem` as t
 - Before a limb is gibbed, what hangs on it or is in it is dropped, so the results stay the same.
 - `BodySystem.Relay.cs`, `HandOrganComponent.cs` and `InitialBodySystem.cs` need small marked edits.
 - A right arm in the left place is refused now. Before, it was accepted and didn't work.
+
+From stage 6 (the storage switch, with ears and appendix):
+
+- All limbs and organs of a body are in official's one container on the body. `ChildOrgan` says which limb they hang on, our
+  `BodySlot` in which slot. A limb that is off holds what hangs on it in its own container. `SharedBodySystem.Storage.cs` does it all.
+- `body_layouts.yml` is the only place where a body is written. `Tools/_GraveShift/write_initial_bodies.py` writes
+  `initial_bodies.yml` from it (`--check` changes nothing), one abstract `InitialBody<ID>` for each body. A mob gets its body by taking
+  that as its first parent. The old `body` prototypes and `BodyPrototype` are gone. `BodyLayoutListTest` compares all of them.
+- To take over a body change from Goob, make it in `body_layouts.yml` by hand and run the tool.
+- Goob's code answers events of a body through `SurgicalBodyComponent`, because official's `BodySystem` already answers many of
+  them for `BodyComponent` and only one system may.
+- Limbs and organs are made, and brought back by rejuvenation, in the order of `organs` in `body_layouts.yml`. A heart asks whether
+  a brain is there already, so the order matters.
+- The body's container and the one of a severed limb refuse everything that `SharedBodySystem` doesn't put there itself. Otherwise the
+  engine drops things into them that leave a limb, for example an animal that bursts out of a chest.
+- Being in the same body doesn't mean being in reach: `SharedInteractionSystem.CanAccess` asks `CanReachInBody` first.
+- Ears and appendix carry `InertOrgan`: wounds don't damage them, the devil takes them last and slimes leave them in the limb. Take it
+  off an organ as soon as it gets a use. The ones of Arachnid, Moth, Reptilian, Vox and Vulpkanin are in
+  `_GraveShift/Body/ears_and_appendix.yml` with official's IDs and go when official's species files come (stage 8).
+- Wounds of a body on a saved map are linked again when it is loaded (`WoundSystem.RestoreWoundLink`).
+- Something that a system works out from limb or organ events and that the client needs too must be sent by the server, as the list of
+  installed augments is now.
+- While the client takes over the server's state, limb added and removed events stay silent. `LimbShownEvent` and `LimbHiddenEvent`
+  tell the two places that draw.
+- Marked edits in official's files: four events of the looks in `BodySystem.Relay.cs` are off until stage 8, and small ones in
+  `HandOrganComponent.cs` and `InitialBodySystem.cs`.
+- Limbs and organs don't have official's `GibbableOrgan`. With it a dragon without a rift would drop its limbs and organs, which it
+  doesn't today. Whoever moves gibbing to official's way has to decide this.
 
 From stage 4 (markings):
 

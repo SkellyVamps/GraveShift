@@ -12,6 +12,9 @@
       Normal: 10000
       Damaged: 1
       Destroyed: 0
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: Edible
   - type: Extractable
     grindableSolutionName: organ

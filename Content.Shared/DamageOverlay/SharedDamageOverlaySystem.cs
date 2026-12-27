@@ -1,3 +1,4 @@
+using Content.Shared.Body; // GraveShift
 using Content.Shared.Damage.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components; // Shitmed Change
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Systems; // Shitmed Change

@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ SimpleMobBase, BaseSlicingRefinableButchering, BaseMobDestructible, BaseExaminableHunger ] # Goob - Goob body system, no Nubody parent
+  parent: [ InitialBodyAnimalRuminant, SimpleMobBase, BaseSlicingRefinableButchering, BaseMobDestructible, BaseExaminableHunger ] # Goob - Goob body system, no Nubody parent; GraveShift - body list
   id: MobCow
   name: cow
   description: Moo.
@@ -77,7 +77,6 @@
     - Chef
     - FoodRecipes
   - type: Body
-    prototype: AnimalRuminant
 
 - type: entity
   parent: SolutionLarge

@@ -2,7 +2,7 @@
 
 - type: entity
   name: Urist McTajaran
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyTajaran, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobTajaran
   abstract: true
   components:
@@ -41,7 +41,6 @@
   - type: HumanoidAppearance
     species: Tajaran
   - type: Body
-    prototype: Tajaran
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Damageable

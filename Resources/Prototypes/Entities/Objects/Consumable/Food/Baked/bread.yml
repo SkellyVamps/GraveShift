@@ -913,11 +913,10 @@
 - type: entity
   name: bread dog
   id: MobBreadDog
-  parent: [SimpleMobBase, BaseMobDestructible, SolutionLarge, FoodBase, BaseSlicingRefinableFood]
+  parent: [ InitialBodyBreadDog, SimpleMobBase, BaseMobDestructible, SolutionLarge, FoodBase, BaseSlicingRefinableFood ] # GraveShift
   description: It's a bread. It's a dog. It's a... breaddog?
   components:
   - type: Body # GraveShift: Shitmed body has no body_organs container; bread dog organs (slices, since sausages don't exist) come from the BreadDog body prototype instead of upstream's EntityTableContainerFill
-    prototype: BreadDog
   - type: Edible
     requireDead: false
   - type: CollisionWake

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# The limbs and organs of every body for official's way of storing them. Nothing uses them yet, see Docs/Designs/body-system-port.md.
-# Written by Tools/_GraveShift/write_body_layouts.py from the body prototypes. Run it again when a body changes.
-# "laterOrgans" don't exist in today's bodies. They come with the switch.
+# The limbs, organs and slots of every body. The names in "organs" and "relationships" are official's organ categories.
+# After a change run Tools/_GraveShift/write_initial_bodies.py, which writes initial_bodies.yml from this.
+# Ears and appendix do nothing yet, see InertOrganComponent.
 
 - type: bodyLayout
   id: Animal
@@ -94,6 +94,7 @@
       limbs:
         feet: { category: Feet, type: Foot }
 
+# Official fills the cak and the bread dog from a table. Here the same organs (Body/Animals/dishes.yml) are given like all others.
 - type: bodyLayout
   id: Cak
   root: Torso
@@ -275,6 +276,7 @@
       limbs:
         feet: { category: Feet, type: Foot }
 
+# Two organs may not share a slotId, so the second stomach has a prototype of its own.
 - type: bodyLayout
   id: AnimalRuminant
   root: Torso
@@ -482,11 +484,13 @@
     Brain: OrganHumanBrain
     Eyes: OrganArachnidEyes
     Tongue: OrganArachnidTongue
+    Ears: OrganArachnidEars
     Groin: GroinArachnid
     Stomach: OrganArachnidStomach
     Liver: OrganArachnidLiver
     Kidneys: OrganArachnidKidneys
     Butt: Butt
+    Appendix: OrganArachnidAppendix
     HandRight: RightHandArachnid
     HandLeft: LeftHandArachnid
     LegRight: RightLegArachnid
@@ -497,8 +501,8 @@
     Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs, Stomach2, Liver2, Kidneys2 ]
     ArmRight: [ HandRight ]
     ArmLeft: [ HandLeft ]
-    Head: [ Brain, Eyes, Tongue ]
-    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
     LegRight: [ FootRight ]
     LegLeft: [ FootLeft ]
   slots:
@@ -516,23 +520,18 @@
       limbs:
         left hand: { category: HandLeft, type: Hand, side: Left }
     Head:
-      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
     Groin:
       limbs:
         right leg: { category: LegRight, type: Leg, side: Right }
         left leg: { category: LegLeft, type: Leg, side: Left }
-      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
     LegRight:
       limbs:
         right foot: { category: FootRight, type: Foot, side: Right }
     LegLeft:
       limbs:
         left foot: { category: FootLeft, type: Foot, side: Left }
-  laterOrgans:
-    Head:
-      Ears: OrganHumanEars
-    Groin:
-      Appendix: OrganHumanAppendix
 
 - type: bodyLayout
   id: Bot
@@ -544,6 +543,7 @@
       limbs:
         left hand: { category: HandLeft, type: Hand, side: Left }
 
+# It's like a medibot or a cleanbot except it has two arms to hug :)
 - type: bodyLayout
   id: HugBot
   root: Torso
@@ -641,10 +641,12 @@
     Liver: OrganDwarfLiver
     Kidneys: OrganHumanKidneys
     Butt: Butt
+    Appendix: OrganHumanAppendix
     Head: HeadHuman
     Brain: OrganHumanBrain
     Eyes: OrganHumanEyes
     Tongue: OrganHumanTongue
+    Ears: OrganHumanEars
     HandRight: RightHandDwarf
     HandLeft: LeftHandDwarf
     LegRight: RightLegHuman
@@ -655,8 +657,8 @@
     Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
     ArmRight: [ HandRight ]
     ArmLeft: [ HandLeft ]
-    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
-    Head: [ Brain, Eyes, Tongue ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
     LegRight: [ FootRight ]
     LegLeft: [ FootLeft ]
   slots:
@@ -677,20 +679,15 @@
       limbs:
         right leg: { category: LegRight, type: Leg, side: Right }
         left leg: { category: LegLeft, type: Leg, side: Left }
-      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
     Head:
-      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
     LegRight:
       limbs:
         right foot: { category: FootRight, type: Foot, side: Right }
     LegLeft:
       limbs:
         left foot: { category: FootLeft, type: Foot, side: Left }
-  laterOrgans:
-    Head:
-      Ears: OrganHumanEars
-    Groin:
-      Appendix: OrganHumanAppendix
 
 - type: bodyLayout
   id: Gingerbread
@@ -705,10 +702,12 @@
     Stomach: OrganHumanStomach
     Liver: OrganHumanLiver
     Kidneys: OrganHumanKidneys
+    Appendix: OrganHumanAppendix
     Head: HeadGingerbread
     Brain: OrganHumanBrain
     Eyes: OrganHumanEyes
     Tongue: OrganHumanTongue
+    Ears: OrganHumanEars
     HandRight: RightHandGingerbread
     HandLeft: LeftHandGingerbread
     LegRight: RightLegGingerbread
@@ -719,8 +718,8 @@
     Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
     ArmRight: [ HandRight ]
     ArmLeft: [ HandLeft ]
-    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
-    Head: [ Brain, Eyes, Tongue ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Appendix ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
     LegRight: [ FootRight ]
     LegLeft: [ FootLeft ]
   slots:
@@ -741,20 +740,15 @@
       limbs:
         right leg: { category: LegRight, type: Leg, side: Right }
         left leg: { category: LegLeft, type: Leg, side: Left }
-      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, appendix: Appendix }
     Head:
-      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
     LegRight:
       limbs:
         right foot: { category: FootRight, type: Foot, side: Right }
     LegLeft:
       limbs:
         left foot: { category: FootLeft, type: Foot, side: Left }
-  laterOrgans:
-    Head:
-      Ears: OrganHumanEars
-    Groin:
-      Appendix: OrganHumanAppendix
 
 - type: bodyLayout
   id: Human
@@ -768,12 +762,14 @@
     Liver: OrganHumanLiver
     Kidneys: OrganHumanKidneys
     Butt: Butt
+    Appendix: OrganHumanAppendix
     ArmRight: RightArmHuman
     ArmLeft: LeftArmHuman
     Head: HeadHuman
     Brain: OrganHumanBrain
     Eyes: OrganHumanEyes
     Tongue: OrganHumanTongue
+    Ears: OrganHumanEars
     LegRight: RightLegHuman
     LegLeft: LeftLegHuman
     HandRight: RightHandHuman
@@ -782,10 +778,10 @@
     FootLeft: LeftFootHuman
   relationships:
     Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
-    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
     ArmRight: [ HandRight ]
     ArmLeft: [ HandLeft ]
-    Head: [ Brain, Eyes, Tongue ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
     LegRight: [ FootRight ]
     LegLeft: [ FootLeft ]
   slots:
@@ -800,7 +796,7 @@
       limbs:
         right leg: { category: LegRight, type: Leg, side: Right }
         left leg: { category: LegLeft, type: Leg, side: Left }
-      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
     ArmRight:
       limbs:
         right hand: { category: HandRight, type: Hand, side: Right }
@@ -808,18 +804,13 @@
       limbs:
         left hand: { category: HandLeft, type: Hand, side: Left }
     Head:
-      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
     LegRight:
       limbs:
         right foot: { category: FootRight, type: Foot, side: Right }
     LegLeft:
       limbs:
         left foot: { category: FootLeft, type: Foot, side: Left }
-  laterOrgans:
-    Head:
-      Ears: OrganHumanEars
-    Groin:
-      Appendix: OrganHumanAppendix
 
 - type: bodyLayout
   id: Moth
@@ -835,10 +826,12 @@
     Liver: OrganAnimalLiver
     Kidneys: OrganHumanKidneys
     Butt: Butt
+    Appendix: OrganMothAppendix
     Head: HeadMoth
     Brain: OrganHumanBrain
     Eyes: OrganHumanEyes
     Tongue: OrganHumanTongue
+    Ears: OrganMothEars
     HandRight: RightHandMoth
     HandLeft: LeftHandMoth
     LegRight: RightLegMoth
@@ -849,8 +842,8 @@
     Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
     ArmRight: [ HandRight ]
     ArmLeft: [ HandLeft ]
-    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
-    Head: [ Brain, Eyes, Tongue ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
     LegRight: [ FootRight ]
     LegLeft: [ FootLeft ]
   slots:
@@ -871,20 +864,15 @@
       limbs:
         right leg: { category: LegRight, type: Leg, side: Right }
         left leg: { category: LegLeft, type: Leg, side: Left }
-      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
     Head:
-      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
     LegRight:
       limbs:
         right foot: { category: FootRight, type: Foot, side: Right }
     LegLeft:
       limbs:
         left foot: { category: FootLeft, type: Foot, side: Left }
-  laterOrgans:
-    Head:
-      Ears: OrganHumanEars
-    Groin:
-      Appendix: OrganHumanAppendix
 
 - type: bodyLayout
   id: Primate
@@ -965,10 +953,12 @@
     Liver: OrganAnimalLiver
     Kidneys: OrganHumanKidneys
     Butt: Butt
+    Appendix: OrganReptilianAppendix
     Head: HeadReptilian
     Brain: OrganHumanBrain
     Eyes: OrganHumanEyes
     Tongue: OrganHumanTongue
+    Ears: OrganReptilianEars
     HandRight: RightHandReptilian
     HandLeft: LeftHandReptilian
     LegRight: RightLegReptilian
@@ -979,8 +969,8 @@
     Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
     ArmRight: [ HandRight ]
     ArmLeft: [ HandLeft ]
-    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
-    Head: [ Brain, Eyes, Tongue ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
     LegRight: [ FootRight ]
     LegLeft: [ FootLeft ]
   slots:
@@ -1001,20 +991,15 @@
       limbs:
         right leg: { category: LegRight, type: Leg, side: Right }
         left leg: { category: LegLeft, type: Leg, side: Left }
-      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
     Head:
-      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
     LegRight:
       limbs:
         right foot: { category: FootRight, type: Foot, side: Right }
     LegLeft:
       limbs:
         left foot: { category: FootLeft, type: Foot, side: Left }
-  laterOrgans:
-    Head:
-      Ears: OrganHumanEars
-    Groin:
-      Appendix: OrganHumanAppendix
 
 - type: bodyLayout
   id: Skeleton
@@ -1132,10 +1117,12 @@
     Liver: OrganVoxLiver
     Kidneys: OrganVoxKidneys
     Butt: Butt
+    Appendix: OrganVoxAppendix
     Head: HeadVox
     Brain: OrganHumanBrain
     Eyes: OrganVoxEyes
     Tongue: OrganVoxTongueA
+    Ears: OrganVoxEars
     HandRight: RightHandVox
     HandLeft: LeftHandVox
     LegRight: RightLegVox
@@ -1146,8 +1133,8 @@
     Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
     ArmRight: [ HandRight ]
     ArmLeft: [ HandLeft ]
-    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
-    Head: [ Brain, Eyes, Tongue ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
     LegRight: [ FootRight ]
     LegLeft: [ FootLeft ]
   slots:
@@ -1168,20 +1155,15 @@
       limbs:
         right leg: { category: LegRight, type: Leg, side: Right }
         left leg: { category: LegLeft, type: Leg, side: Left }
-      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
     Head:
-      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
     LegRight:
       limbs:
         right foot: { category: FootRight, type: Foot, side: Right }
     LegLeft:
       limbs:
         left foot: { category: FootLeft, type: Foot, side: Left }
-  laterOrgans:
-    Head:
-      Ears: OrganHumanEars
-    Groin:
-      Appendix: OrganHumanAppendix
 
 - type: bodyLayout
   id: Felinid
@@ -1201,6 +1183,7 @@
     Brain: OrganHumanBrain
     Eyes: OrganHumanEyes
     Tongue: OrganHumanTongue
+    Ears: OrganFelinidEars
     HandRight: RightHandFelinid
     HandLeft: LeftHandFelinid
     LegRight: RightLegFelinid
@@ -1212,7 +1195,7 @@
     ArmRight: [ HandRight ]
     ArmLeft: [ HandLeft ]
     Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
-    Head: [ Brain, Eyes, Tongue ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
     LegRight: [ FootRight ]
     LegLeft: [ FootLeft ]
   slots:
@@ -1235,7 +1218,7 @@
         left leg: { category: LegLeft, type: Leg, side: Left }
       organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
     Head:
-      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
     LegRight:
       limbs:
         right foot: { category: FootRight, type: Foot, side: Right }
@@ -1255,12 +1238,14 @@
     Stomach: OrganSynthStomach
     Liver: OrganSynthLiver
     Kidneys: OrganSynthKidneys
+    Appendix: OrganSynthAppendix
     ArmRight: RightArmSynth
     ArmLeft: LeftArmSynth
     Head: HeadSynth
     Brain: OrganSynthBrain
     Eyes: OrganSynthEyes
     Tongue: OrganSynthTongue
+    Ears: OrganSynthEars
     LegRight: RightLegSynth
     LegLeft: LeftLegSynth
     HandRight: RightHandSynth
@@ -1269,10 +1254,10 @@
     FootLeft: LeftFootSynth
   relationships:
     Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs, Battery ]
-    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Appendix ]
     ArmRight: [ HandRight ]
     ArmLeft: [ HandLeft ]
-    Head: [ Brain, Eyes, Tongue ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
     LegRight: [ FootRight ]
     LegLeft: [ FootLeft ]
   slots:
@@ -1287,7 +1272,7 @@
       limbs:
         right leg: { category: LegRight, type: Leg, side: Right }
         left leg: { category: LegLeft, type: Leg, side: Left }
-      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, appendix: Appendix }
     ArmRight:
       limbs:
         right hand: { category: HandRight, type: Hand, side: Right }
@@ -1295,7 +1280,7 @@
       limbs:
         left hand: { category: HandLeft, type: Hand, side: Left }
     Head:
-      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
     LegRight:
       limbs:
         right foot: { category: FootRight, type: Foot, side: Right }
@@ -1615,12 +1600,14 @@
     Liver: OrganAnimalLiver
     Kidneys: OrganHumanKidneys
     Butt: Butt
+    Appendix: OrganVulpkaninAppendix
     ArmRight: RightArmVulpkanin
     ArmLeft: LeftArmVulpkanin
     Head: HeadVulpkanin
     Brain: OrganHumanBrain
     Eyes: OrganHumanEyes
     Tongue: OrganHumanTongue
+    Ears: OrganVulpkaninEars
     LegRight: RightLegVulpkanin
     LegLeft: LeftLegVulpkanin
     HandRight: RightHandVulpkanin
@@ -1629,10 +1616,10 @@
     FootLeft: LeftFootVulpkanin
   relationships:
     Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
-    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
     ArmRight: [ HandRight ]
     ArmLeft: [ HandLeft ]
-    Head: [ Brain, Eyes, Tongue ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
     LegRight: [ FootRight ]
     LegLeft: [ FootLeft ]
   slots:
@@ -1647,7 +1634,7 @@
       limbs:
         right leg: { category: LegRight, type: Leg, side: Right }
         left leg: { category: LegLeft, type: Leg, side: Left }
-      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
     ArmRight:
       limbs:
         right hand: { category: HandRight, type: Hand, side: Right }
@@ -1655,18 +1642,13 @@
       limbs:
         left hand: { category: HandLeft, type: Hand, side: Left }
     Head:
-      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
     LegRight:
       limbs:
         right foot: { category: FootRight, type: Foot, side: Right }
     LegLeft:
       limbs:
         left foot: { category: FootLeft, type: Foot, side: Left }
-  laterOrgans:
-    Head:
-      Ears: OrganHumanEars
-    Groin:
-      Appendix: OrganHumanAppendix
 
 - type: bodyLayout
   id: Squackroach
@@ -1699,6 +1681,7 @@
     Head: HeadIPC
     Eyes: OrganIPCEyes
     Tongue: OrganIPCTongue
+    Ears: OrganIPCEars
     HandRight: RightHandIPC
     HandLeft: LeftHandIPC
     LegRight: RightLegIPC
@@ -1710,7 +1693,7 @@
     ArmRight: [ HandRight ]
     ArmLeft: [ HandLeft ]
     Groin: [ LegRight, LegLeft ]
-    Head: [ Eyes, Tongue ]
+    Head: [ Eyes, Tongue, Ears ]
     LegRight: [ FootRight ]
     LegLeft: [ FootLeft ]
   slots:
@@ -1733,7 +1716,7 @@
         left leg: { category: LegLeft, type: Leg, side: Left }
       organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
     Head:
-      organs: { eyes: Eyes, tongue: Tongue }
+      organs: { eyes: Eyes, tongue: Tongue, ears: Ears }
     LegRight:
       limbs:
         right foot: { category: FootRight, type: Foot, side: Right }
@@ -1872,12 +1855,14 @@
     Liver: OrganShadowkinLiver
     Kidneys: OrganShadowkinKidneys
     Butt: Butt
+    Appendix: OrganShadowkinAppendix
     ArmRight: RightArmShadowkin
     ArmLeft: LeftArmShadowkin
     Head: HeadShadowkin
     Brain: OrganShadowkinBrain
     Eyes: OrganShadowkinEyes
     Tongue: OrganShadowkinTongue
+    Ears: OrganShadowkinEars
     LegRight: RightLegShadowkin
     LegLeft: LeftLegShadowkin
     HandRight: RightHandShadowkin
@@ -1886,10 +1871,10 @@
     FootLeft: LeftFootShadowkin
   relationships:
     Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
-    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
     ArmRight: [ HandRight ]
     ArmLeft: [ HandLeft ]
-    Head: [ Brain, Eyes, Tongue ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
     LegRight: [ FootRight ]
     LegLeft: [ FootLeft ]
   slots:
@@ -1904,7 +1889,7 @@
       limbs:
         right leg: { category: LegRight, type: Leg, side: Right }
         left leg: { category: LegLeft, type: Leg, side: Left }
-      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
     ArmRight:
       limbs:
         right hand: { category: HandRight, type: Hand, side: Right }
@@ -1912,7 +1897,7 @@
       limbs:
         left hand: { category: HandLeft, type: Hand, side: Left }
     Head:
-      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
     LegRight:
       limbs:
         right foot: { category: FootRight, type: Foot, side: Right }
@@ -2277,6 +2262,7 @@
       limbs:
         left foot: { category: FootLeft, type: Foot, side: Left }
 
+# The lungs prevent airloss, the heart gives the blood crawl ability.
 - type: bodyLayout
   id: SlaughterDemon
   root: Torso
@@ -2462,6 +2448,7 @@
         tail: { category: Tail, type: Tail }
       organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
 
+# The lungs breathe fire.
 - type: bodyLayout
   id: SpaceDragon
   root: Torso
@@ -2492,6 +2479,7 @@
       limbs:
         feet: { category: Feet, type: Foot }
 
+# The heart gives a slower version of their tentacles.
 - type: bodyLayout
   id: Goliath
   root: Torso
@@ -2522,6 +2510,7 @@
       limbs:
         feet: { category: Feet, type: Foot }
 
+# Shitmed - this is just a copy of human body but with animal organs.
 - type: bodyLayout
   id: Kobold
   root: Torso
@@ -2617,6 +2606,7 @@
       limbs:
         feet: { category: Feet, type: Foot }
 
+# Shitmed - this is just a copy of human body but with animal organs.
 - type: bodyLayout
   id: Monkey
   root: Torso
@@ -2903,6 +2893,7 @@
     Brain: OrganAbductorBrain
     Eyes: OrganAbductorEyes
     Tongue: OrganHumanTongue
+    Ears: OrganAbductorEars
     LegRight: RightLegAbductor
     LegLeft: LeftLegAbductor
     HandRight: RightHandAbductor
@@ -2914,7 +2905,7 @@
     Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
     ArmRight: [ HandRight ]
     ArmLeft: [ HandLeft ]
-    Head: [ Brain, Eyes, Tongue ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
     LegRight: [ FootRight ]
     LegLeft: [ FootLeft ]
   slots:
@@ -2937,7 +2928,7 @@
       limbs:
         left hand: { category: HandLeft, type: Hand, side: Left }
     Head:
-      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
     LegRight:
       limbs:
         right foot: { category: FootRight, type: Foot, side: Right }
@@ -2945,6 +2936,7 @@
       limbs:
         left foot: { category: FootLeft, type: Foot, side: Left }
 
+# It's a silicon that has a hand. And nothing else.
 - type: bodyLayout
   id: SiliconHand
   root: ArmRight

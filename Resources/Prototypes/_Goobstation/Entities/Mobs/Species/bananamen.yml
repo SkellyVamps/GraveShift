@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyBananaMen, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobBananaMen
   name: Urist McPotassium
   abstract: true
@@ -29,7 +29,6 @@
     - id: FoodBanana
       amount: 5
   - type: Body
-    prototype: BananaMen
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: HumanoidAppearance

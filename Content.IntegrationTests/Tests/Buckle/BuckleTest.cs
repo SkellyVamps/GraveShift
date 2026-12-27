@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #nullable enable
+using Content.Shared.Body; // GraveShift
 using System.Numerics;
 using Content.Server.Body.Systems;
 
@@ -33,6 +34,7 @@ public sealed partial class BuckleTest : GameTest
 - type: entity
   name: {BuckleDummyId}
   id: {BuckleDummyId}
+  parent: InitialBodyHuman # GraveShift
   components:
   - type: Buckle
   - type: Hands
@@ -40,8 +42,6 @@ public sealed partial class BuckleTest : GameTest
   - type: InputMover
   - type: Physics
     bodyType: KinematicController
-  - type: Body
-    prototype: Human
   - type: StandingState
 
 - type: entity

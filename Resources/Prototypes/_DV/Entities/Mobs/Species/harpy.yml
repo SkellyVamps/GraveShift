@@ -3,7 +3,7 @@
 - type: entity
   save: false
   name: Urist McHarpy
-  parent: BaseMobHuman
+  parent: [ InitialBodyHarpy, BaseMobHuman ] # GraveShift
   id: MobHarpyBase
   abstract: true
   components:
@@ -116,7 +116,6 @@
         layer:
         - MobLayer
   - type: Body
-    prototype: Harpy
   - type: Damageable
     damageModifierSet: Harpy
   - type: MeleeWeapon

@@ -4,7 +4,7 @@
 - type: entity
   name: scurret
   id: MobBaseScurret
-  parent: MobBaseAncestor
+  parent: [ InitialBodyScurret, MobBaseAncestor ] # GraveShift
   abstract: true
   components:
   # Custom names
@@ -14,7 +14,6 @@
   - type: HumanoidAppearance
     species: Scurret
   - type: Body
-    prototype: Scurret
   - type: SurgicalBody # GraveShift
     bodyType: Complex
     requiredLegs: 2

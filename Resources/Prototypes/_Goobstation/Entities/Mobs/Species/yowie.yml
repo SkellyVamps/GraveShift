@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyYowie, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobYowie
   name: Urist McYowie
   abstract: true
@@ -41,7 +41,6 @@
     - SolCommon # They originate from Australia - Durk
     - YowKriol
   - type: Body
-    prototype: Yowie
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: HumanoidAppearance

@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseMobXenomorph
+  parent: [ InitialBodyXenomorphLarva, BaseMobXenomorph ] # GraveShift
   id: BaseMobXenomorphLarva
   name: xenomorph larva
   description: An early stage of development characterized by small size, a worm-like body shape, and the absence of distinct limbs.
@@ -26,7 +26,6 @@
   #  - ActionTransferPlasma
   - type: VentCrawler
   - type: Body
-    prototype: XenomorphLarva
   - type: SurgicalBody # GraveShift
   - type: Fixtures
     fixtures:
@@ -63,6 +62,9 @@
     price: 250
   - type: SurgicalOrgan # GraveShift
     slotId: xenomorph_larva
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   # - type: GuideHelp
   #   guides:
   #   - XenomorphLarva

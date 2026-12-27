@@ -9,6 +9,9 @@
     state: embryon
   - type: SurgicalOrgan # GraveShift
     slotId: xenomorph_larva
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: StaticPrice
     price: 2000
   - type: XenomorphInfection

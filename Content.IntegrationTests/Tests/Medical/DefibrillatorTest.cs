@@ -1,4 +1,5 @@
 #nullable enable
+using Content.Shared.Body; // GraveShift
 using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq;
 using Content.IntegrationTests.Tests.Helpers;

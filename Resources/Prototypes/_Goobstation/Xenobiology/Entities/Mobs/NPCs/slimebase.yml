@@ -1,6 +1,6 @@
 - type: entity
   abstract: true
-  parent: [ SimpleMobBase, MobCombat ]
+  parent: [ InitialBodyXenobioSlimes, SimpleMobBase, MobCombat ] # GraveShift
   id: BaseMobSlimeXenobio
   name: basic slime
   description: It looks so much like jelly. I wonder what it tastes like?
@@ -109,7 +109,6 @@
         messages: [ "slime-hurt-by-water-popup" ]
         probability: 0.25
   - type: Body
-    prototype: XenobioSlimes
   - type: SurgicalBody # GraveShift
     requiredLegs: 1
   - type: MeleeWeapon
@@ -136,6 +135,7 @@
     organBlacklist:
       components:
       - BadFood
+      - InertOrgan # GraveShift - goes with its limb, so that a corpse takes as many bites as before
     bodyPartBlacklist:
       components:
       - BadFood

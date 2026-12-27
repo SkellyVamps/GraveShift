@@ -117,6 +117,9 @@
       canBeWiped: false # Goob - sorry shitters
     - type: SurgicalOrgan # GraveShift
       slotId: posbrain
+    - type: Organ # GraveShift
+    - type: ChildOrgan # GraveShift
+    - type: InternalChildOrgan # GraveShift
     - type: Brain
     - type: BlockMovement
     - type: Examiner

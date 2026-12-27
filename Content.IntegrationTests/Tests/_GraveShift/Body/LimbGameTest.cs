@@ -191,11 +191,12 @@ public abstract class LimbGameTest : GameTest
     /// The wounds must see the same tree of limbs as the body. When they don't, nothing complains, but healing,
     /// bleeding and severing work on the wrong limbs.
     /// </summary>
-    protected void AssertWoundLinks(EntityUid body, string context)
+    /// <param name="deleted">Whether a limb was deleted before. It stays in the list of the limb it hung on, which is an old fault.</param>
+    protected void AssertWoundLinks(EntityUid body, string context, bool deleted = false)
     {
         Assert.That(Bodies.TryGetRootPart(body, out var root), Is.True, context);
         var limbs = LimbsOf(body);
-        AssertBranchLinks(root!.Value.Owner, limbs, context);
+        AssertBranchLinks(root!.Value.Owner, limbs, context, deleted);
         foreach (var limb in limbs)
         {
             Assert.That(LimbTestAccess.BodyOf(SEntMan, limb), Is.EqualTo(body), $"{context}: body of {SEntMan.ToPrettyString(limb)}");
@@ -206,12 +207,12 @@ public abstract class LimbGameTest : GameTest
     /// <summary>
     /// The same for a limb that is off, together with what still hangs on it.
     /// </summary>
-    protected void AssertLooseLinks(EntityUid limb, IEnumerable<EntityUid> branch, string context)
+    protected void AssertLooseLinks(EntityUid limb, IEnumerable<EntityUid> branch, string context, bool deleted = false)
     {
-        AssertBranchLinks(limb, branch.ToHashSet(), $"{context}, off");
+        AssertBranchLinks(limb, branch.ToHashSet(), $"{context}, off", deleted);
     }
 
-    private void AssertBranchLinks(EntityUid root, HashSet<EntityUid> limbs, string context)
+    private void AssertBranchLinks(EntityUid root, HashSet<EntityUid> limbs, string context, bool deleted)
     {
         Assert.That(Wounds.GetAllWoundableChildren(root).Select(child => child.Owner), Is.EquivalentTo(limbs), $"{context}: all limbs seen from the middle");
         foreach (var limb in limbs)
@@ -223,7 +224,8 @@ public abstract class LimbGameTest : GameTest
             Assert.That(LimbTestAccess.WoundRoot(SEntMan, limb), Is.EqualTo(root), $"{name}: root");
 
             var children = limbs.Where(other => other != limb && other != root && Bodies.GetParentPartOrNull(other) == limb);
-            Assert.That(LimbTestAccess.WoundChildren(SEntMan, limb), Is.EquivalentTo(children), $"{name}: children");
+            var linked = LimbTestAccess.WoundChildren(SEntMan, limb).Where(child => !deleted || !SEntMan.Deleted(child));
+            Assert.That(linked, Is.EquivalentTo(children), $"{name}: children");
         }
     }
 

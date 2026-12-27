@@ -22,6 +22,9 @@
     state: tail
   - type: BodyPart
     partType: Tail
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
   - type: MovementBodyPart
     walkSpeed: 2.5
     sprintSpeed: 3.5

@@ -14,6 +14,9 @@
       Normal: 120
       Damaged: 75
       Destroyed: 0
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: Edible
   - type: Extractable
     grindableSolutionName: organ
@@ -238,7 +241,7 @@
 # Nymphs that the organs will turn into
 - type: entity
   id: OrganDionaNymphBrain
-  parent: MobDionaNymph
+  parent: [ InitialBodyAnimalNymphBrain, MobDionaNymph ] # GraveShift
   categories: [ HideSpawnMenu ]
   name: diona nymph
   suffix: Brain
@@ -246,11 +249,10 @@
   components:
   - type: IsDeadIC
   - type: Body
-    prototype: AnimalNymphBrain
 
 - type: entity
   id: OrganDionaNymphStomach
-  parent: MobDionaNymphAccent
+  parent: [ InitialBodyAnimalNymphStomach, MobDionaNymphAccent ] # GraveShift
   categories: [ HideSpawnMenu ]
   name: diona nymph
   suffix: Stomach
@@ -258,11 +260,10 @@
   components:
   - type: IsDeadIC
   - type: Body
-    prototype: AnimalNymphStomach
 
 - type: entity
   id: OrganDionaNymphLungs
-  parent: MobDionaNymphAccent
+  parent: [ InitialBodyAnimalNymphLungs, MobDionaNymphAccent ] # GraveShift
   categories: [ HideSpawnMenu ]
   name: diona nymph
   suffix: Lungs
@@ -270,4 +271,3 @@
   components:
   - type: IsDeadIC
   - type: Body
-    prototype: AnimalNymphLungs

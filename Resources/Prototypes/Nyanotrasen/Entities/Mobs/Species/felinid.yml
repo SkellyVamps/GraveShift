@@ -3,7 +3,7 @@
 - type: entity
   save: false
   name: Urist McFelinid
-  parent: BaseMobHuman
+  parent: [ InitialBodyFelinid, BaseMobHuman ] # GraveShift
   id: MobFelinidBase
   abstract: true
   components:
@@ -26,7 +26,6 @@
         layer:
         - MobLayer
   - type: Body
-    prototype: Felinid
   - type: Damageable
     damageModifierSet: Felinid
   # Goobstation - Siouxcide, felinids have standard slow on damage numbers

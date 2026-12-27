@@ -3,6 +3,7 @@
 - type: entity
   name: gondola
   parent:
+    - InitialBodyAnimal # GraveShift
     - MobRespirator
     - MobAtmosStandard
     - BaseSimpleMob
@@ -116,7 +117,6 @@
     rootTask:
       task: IdleCompound
   - type: Body
-    prototype: Animal
   - type: SurgicalBody # GraveShift
     bodyType: Simple
   - type: Climbing
@@ -308,7 +308,7 @@
 - type: entity
   name: space carp
   id: MobCarpSentient
-  parent: [ SimpleSpaceMobBase, FlyingMobBase, MobCombat ]
+  parent: [ InitialBodyCarp, SimpleSpaceMobBase, FlyingMobBase, MobCombat ] # GraveShift
   description: It's a space carp. Used to be a person.
   components:
   - type: InputMover
@@ -397,7 +397,6 @@
     interactFailureSound:
       path: /Audio/Effects/bite.ogg
   - type: Body # Shitmed: Special carp organs
-    prototype: Carp
   - type: SurgicalBody # GraveShift
     bodyType: Simple
   - type: SurgeryTarget # Shitmed

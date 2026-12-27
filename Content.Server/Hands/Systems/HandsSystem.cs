@@ -35,8 +35,7 @@ namespace Content.Server.Hands.Systems
 {
     public sealed partial class HandsSystem : SharedHandsSystem
     {
-        [Dependency] private readonly SharedBodySystem _bodySystem = default!; // Shitmed Change
-
+        // GraveShift - official's HandOrganSystem gives and takes the hands of limbs
         // Trauma - moved throwing dependencies, query and DropHeldItemsSpread to PredictedHandsSystem
 
         public override void Initialize()
@@ -45,14 +44,9 @@ namespace Content.Server.Hands.Systems
 
             // Trauma - moved OnDisarmed to PredictedHandsSystem
 
-            SubscribeLocalEvent<HandsComponent, BodyPartAddedEvent>(HandleBodyPartAdded);
-            SubscribeLocalEvent<HandsComponent, BodyPartRemovedEvent>(HandleBodyPartRemoved);
-
             SubscribeLocalEvent<HandsComponent, ComponentGetState>(GetComponentState);
 
             SubscribeLocalEvent<HandsComponent, BeforeExplodeEvent>(OnExploded);
-            SubscribeLocalEvent<HandsComponent, BodyPartEnabledEvent>(HandleBodyPartEnabled); // Shitmed Change
-            SubscribeLocalEvent<HandsComponent, BodyPartDisabledEvent>(HandleBodyPartDisabled); // Shitmed Change
 
             // Trauma - moved OnDropHandItems and HandleThrowItem to PredictedHandsSystem
         }
@@ -96,54 +90,6 @@ namespace Content.Server.Hands.Systems
         }
 
         // Trauma - moved OnDisarmed to PredictedHandsSystem
-
-        // Shitmed Change Start
-        private void TryAddHand(EntityUid uid, HandsComponent component, Entity<BodyPartComponent> part, string slot)
-        {
-            if (part.Comp.PartType != BodyPartType.Hand)
-                return;
-
-            // If this annoys you, which it should.
-            // Ping Smugleaf.
-            var location = part.Comp.Symmetry switch
-            {
-                BodyPartSymmetry.None => HandLocation.Middle,
-                BodyPartSymmetry.Left => HandLocation.Left,
-                BodyPartSymmetry.Right => HandLocation.Right,
-                _ => throw new ArgumentOutOfRangeException(nameof(part.Comp.Symmetry))
-            };
-
-            if (part.Comp.Enabled
-                && _bodySystem.TryGetParentBodyPart(part, out var _, out var parentPartComp)
-                && parentPartComp.Enabled)
-                AddHand(uid, slot, location);
-        }
-
-        private void HandleBodyPartAdded(Entity<HandsComponent> ent, ref BodyPartAddedEvent args)
-        {
-            TryAddHand(ent.Owner, ent.Comp, args.Part, args.Slot);
-        }
-
-        private void HandleBodyPartRemoved(EntityUid uid, HandsComponent component, ref BodyPartRemovedEvent args)
-        {
-            if (args.Part.Comp is null
-                || args.Part.Comp.PartType != BodyPartType.Hand)
-                return;
-            RemoveHand(uid, args.Slot);
-        }
-
-        private void HandleBodyPartEnabled(EntityUid uid, HandsComponent component, ref BodyPartEnabledEvent args) =>
-            TryAddHand(uid, component, args.Part, SharedBodySystem.GetHandName(args.Part.Comp)); // GraveShift
-
-        private void HandleBodyPartDisabled(EntityUid uid, HandsComponent component, ref BodyPartDisabledEvent args)
-        {
-            if (TerminatingOrDeleted(uid)
-                || args.Part.Comp is null
-                || args.Part.Comp.PartType != BodyPartType.Hand)
-                return;
-
-            RemoveHand(uid, SharedBodySystem.GetHandName(args.Part.Comp)); // GraveShift
-        }
 
         #region interactions
 

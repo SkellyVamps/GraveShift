@@ -3,6 +3,7 @@
 - type: entity
   save: false
   parent:
+  - InitialBodyShadowkin # GraveShift
   - BaseMobSpeciesOrganic
   id: MobShadowkinBase
   name: Urist McShadow
@@ -90,7 +91,6 @@
     sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
     state: full
   - type: Body
-    prototype: Shadowkin
   - type: Flammable
     damage:
       types:

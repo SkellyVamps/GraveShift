@@ -27,6 +27,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Goobstation.Common.Clothing;
 using Content.Shared.Actions;
 using Content.Shared.Body.Components;
@@ -726,8 +727,8 @@ public sealed partial class ToggleableClothingSystem : EntitySystem
     /// <returns>An enum indicating the equipment ability status</returns>
     public EquipAbility CheckEquipped(EntityUid equipTarget, EntityUid toEquip, string slot)
     {
-        if (!TryComp(equipTarget, out BodyComponent? targetBody)
-            || targetBody.Prototype == null
+        if (!TryComp(equipTarget, out SurgicalBodyComponent? targetBody) // GraveShift
+            || targetBody.Layout == null
             || HasComp<BorgChassisComponent>(equipTarget))
             return EquipAbility.CannotEquip;
 
@@ -742,11 +743,8 @@ public sealed partial class ToggleableClothingSystem : EntitySystem
         // Is there a body part associated with the slot?
         if (_body.TryGetPartFromSlotContainer(slot, out var bodyPart)) // If this fails, that means there's not an associated part.
         {
-            var bodyPartString = bodyPart.Value.ToString().ToLower();
-            var prototype = _prototypes.Index(targetBody.Prototype.Value);
-
-            var hasPartConnection = prototype.Slots.Values.Any(protoSlot =>
-                protoSlot.Connections.Contains(bodyPartString));
+            var layout = _prototypes.Index(targetBody.Layout.Value); // GraveShift
+            var hasPartConnection = layout.HasSingleLimb(bodyPart.Value); // GraveShift
 
             // If this is a slot that requires a body part, and the part is missing
             if (hasPartConnection && !_body.GetBodyChildrenOfType(equipTarget, bodyPart.Value).Any())

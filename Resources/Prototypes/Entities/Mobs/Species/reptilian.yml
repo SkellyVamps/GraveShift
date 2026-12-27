@@ -3,7 +3,7 @@
 - type: entity
   save: false
   name: Urisst' Mzhand
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyReptilian, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobReptilian
   abstract: true
   components:
@@ -34,7 +34,6 @@
     sprite: Mobs/Species/Reptilian/parts.rsi
     state: full
   - type: Body
-    prototype: Reptilian
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Butcherable

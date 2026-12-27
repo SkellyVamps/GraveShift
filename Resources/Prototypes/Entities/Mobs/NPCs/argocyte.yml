@@ -2,7 +2,7 @@
 
 - type: entity
   save: false
-  parent: [ BaseSimpleMob, MobCombat, BaseMobDestructible ]
+  parent: [ InitialBodyAnimal, BaseSimpleMob, MobCombat, BaseMobDestructible ] # GraveShift
   id: BaseMobArgocyte
   suffix: AI
   description: A dangerous alien found on the wrong side of planets, known for their propensity for munching on ruins.
@@ -45,7 +45,6 @@
       types:
         Slash: 5
   - type: Body
-    prototype: Animal
   - type: SurgicalBody # GraveShift
     bodyType: Simple
   - type: Flammable

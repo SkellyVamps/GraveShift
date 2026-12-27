@@ -7,6 +7,7 @@ using System.Text;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
 using Content.Shared._Afterlight.Silicons.Synths.Body;
+using Content.Shared._GraveShift.Body.Components;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Atmos;
 using Content.Shared.Body.Components;
@@ -213,7 +214,8 @@ public sealed class MedicinePatients(IEntityManager entMan, EntityUid map)
 
         look["State"] = (int) entMan.GetComponent<MobStateComponent>(uid).CurrentState;
         look["Parts"] = _body.GetBodyChildren(uid).Count();
-        look["Organs"] = _body.GetBodyOrgans(uid).Count();
+        // The record is from before ears and appendix, which do nothing. InertOrganTest looks after those.
+        look["Organs"] = _body.GetBodyOrgans(uid).Count(organ => !entMan.HasComponent<InertOrganComponent>(organ.Id));
         foreach (var effect in _status.EnumerateStatusEffects(uid))
         {
             look[$"Effect:{entMan.GetComponent<MetaDataComponent>(effect).EntityPrototype?.ID}"] = 1;

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: BaseMobHuman
+  parent: [ InitialBodyOni, BaseMobHuman ] # GraveShift
   name: Urist McOni
   id: MobOniBase
   abstract: true
@@ -35,7 +35,6 @@
         Asphyxiation: 1.25
         Structural: 1.25
   - type: Body
-    prototype: Oni
   - type: Damageable # Goob-Fixes
     damageModifierSet: Oni
   - type: LightweightDrunk

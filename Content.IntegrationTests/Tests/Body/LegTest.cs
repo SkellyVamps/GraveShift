@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
 using System.Numerics;
 using Content.Server.Body.Systems;
 using Content.Shared.Body.Components;
@@ -20,10 +21,9 @@ namespace Content.IntegrationTests.Tests.Body
 - type: entity
   name: HumanBodyAndAppearanceDummy
   id: HumanBodyAndAppearanceDummy
+  parent: InitialBodyHuman # GraveShift
   components:
   - type: Appearance
-  - type: Body
-    prototype: Human
   - type: StandingState
 ";
 

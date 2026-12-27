@@ -25,6 +25,9 @@
       Normal: 120
       Damaged: 60
       Destroyed: 0
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: Edible
   - type: Extractable
     grindableSolutionName: organ
@@ -164,6 +167,9 @@
     - state: appendix
     - state: appendix-inflamed
       visible: false
+  - type: SurgicalOrgan # GraveShift
+    slotId: appendix
+  - type: InertOrgan # GraveShift
 
 - type: entity
   id: OrganHumanEars
@@ -174,6 +180,9 @@
   - type: Sprite
     state: ears
   - type: Ears # Shitmed Change
+  - type: SurgicalOrgan # GraveShift
+    slotId: ears
+  - type: InertOrgan # GraveShift
 
 - type: entity
   id: OrganHumanLungs

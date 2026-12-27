@@ -22,6 +22,9 @@
     damageContainer: Inorganic # Shitmed Change
   - type: BodyPart
     partComposition: Inorganic
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
   - type: SurgeryTool # Shitmed Change
     startSound:
       path: /Audio/_Shitmed/Medical/Surgery/organ1.ogg
@@ -72,6 +75,9 @@
         id: heart
       lungs:
         id: lungs
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
   - type: Woundable
     damageContainer: Inorganic
     integrity: 600
@@ -131,6 +137,9 @@
         id: liver
       kidneys:
         id: kidneys
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
   - type: Woundable
     integrity: 100
     integrityCap: 100
@@ -184,6 +193,9 @@
         id: eyes
       tongue:
         id: tongue
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
   - type: Input
     context: "ghost"
   - type: Tag # Goobstation
@@ -244,6 +256,9 @@
       left hand:
         id: left hand
         type: Hand
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: LArm
@@ -281,6 +296,9 @@
       right hand:
         id: right hand
         type: Hand
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: RArm
@@ -314,6 +332,13 @@
     partType: Hand
     symmetry: Left
     toolName: "a left hand" # Shitmed Change
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
+  - type: HandOrgan # GraveShift
+    handID: left hand
+    data:
+      location: Left
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: LHand
@@ -347,6 +372,13 @@
     partType: Hand
     symmetry: Right
     toolName: "a right hand" # Shitmed Change
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
+  - type: HandOrgan # GraveShift
+    handID: right hand
+    data:
+      location: Right
   - type: Woundable
     integrity: 60
     integrityCap: 60
@@ -384,6 +416,9 @@
       left foot:
         id: left foot
         type: Foot
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
   - type: MovementBodyPart
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
@@ -422,6 +457,9 @@
       right foot:
         id: right foot
         type: Foot
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
   - type: MovementBodyPart
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
@@ -456,6 +494,9 @@
     partType: Foot
     symmetry: Left
     toolName: "a left foot" # Shitmed Change
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: LFoot
@@ -489,6 +530,9 @@
     partType: Foot
     symmetry: Right
     toolName: "a right foot" # Shitmed Change
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: RFoot

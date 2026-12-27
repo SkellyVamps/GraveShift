@@ -1,6 +1,6 @@
 - type: entity
   name: Wisp
-  parent: [ BaseSimpleMob, FlyingMobBase ]
+  parent: [ InitialBodyAnimal, BaseSimpleMob, FlyingMobBase ] # GraveShift
   id: MobCosmicWisp
   components:
   - type: AntagImmune
@@ -24,7 +24,6 @@
         layer:
         - FlyingMobLayer
   - type: Body
-    prototype: Animal
   - type: SurgicalBody # GraveShift
   - type: Speech
     speechSounds: Alto

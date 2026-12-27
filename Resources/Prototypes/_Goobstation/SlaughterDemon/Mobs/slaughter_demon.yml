@@ -1,5 +1,6 @@
 - type: entity
   parent:
+    - InitialBodySlaughterDemon # GraveShift
     - SimpleSpaceMobBase
     - MobPolymorphable
   id: BaseMobSlaughterDemon
@@ -125,7 +126,6 @@
     defaultRotation: 90
     horizontalRotation: 90
   - type: Body
-    prototype: SlaughterDemon
   - type: StandingState
   - type: Fixtures
     fixtures:

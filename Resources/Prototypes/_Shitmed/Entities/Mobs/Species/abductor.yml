@@ -4,6 +4,7 @@
   save: false
   name: Urist McAlien
   parent:
+  - InitialBodyAbductor # GraveShift
   - MobBloodstream
   - MobFlammable
   - BaseMobSpecies
@@ -22,7 +23,6 @@
   - type: Fingerprint
   - type: Blindable
   - type: Body
-    prototype: Abductor
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: FireVisuals

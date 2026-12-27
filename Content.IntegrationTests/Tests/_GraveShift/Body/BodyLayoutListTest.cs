@@ -6,11 +6,11 @@ using System.Text;
 using System.Threading.Tasks;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
+using Content.Shared._GraveShift.Body.Components;
 using Content.Shared._GraveShift.Body.Prototypes;
 using Content.Shared.Body;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
-using Content.Shared.Body.Prototypes;
 using Content.Shared.Body.Systems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -24,9 +24,9 @@ using Robust.Shared.Serialization.Markdown.Sequence;
 namespace Content.IntegrationTests.Tests._GraveShift.Body;
 
 /// <summary>
-/// Compares the lists of limbs and organs for official's way of storing bodies with today's bodies.
+/// Compares the layouts, which name all limbs and organs with their slots, with the bodies that are made from them.
 /// </summary>
-/// <remarks>If it fails after a change to a body, run Tools/_GraveShift/write_body_layouts.py.</remarks>
+/// <remarks>If it fails after a change to a layout, run Tools/_GraveShift/write_initial_bodies.py.</remarks>
 [TestOf(typeof(BodyLayoutPrototype))]
 public sealed class BodyLayoutListTest : GameTest
 {
@@ -52,19 +52,50 @@ public sealed class BodyLayoutListTest : GameTest
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() => Assert.Multiple(() =>
         {
-            var bodies = SProtoMan.EnumeratePrototypes<BodyPrototype>().Where(b => !Pair.IsTestPrototype(b)).ToList();
-            Assert.That(bodies, Is.Not.Empty);
-            Assert.That(SProtoMan.EnumeratePrototypes<BodyLayoutPrototype>().Select(l => l.ID), Is.EquivalentTo(bodies.Select(b => b.ID)));
-
-            foreach (var body in bodies)
+            var layouts = SProtoMan.EnumeratePrototypes<BodyLayoutPrototype>().ToList();
+            Assert.That(layouts, Is.Not.Empty);
+            foreach (var layout in layouts)
             {
-                if (!SProtoMan.TryIndex<BodyLayoutPrototype>(body.ID, out var layout))
-                    continue;
-
-                var uid = SEntMan.SpawnAtPosition(Dummy, map.GridCoords, BodyOnly(body.ID));
-                Assert.That(DescribeList(layout), Is.EqualTo(DescribeBody(uid)), $"The list of {body.ID} differs from the body.");
+                var uid = SEntMan.SpawnAtPosition(Dummy, map.GridCoords, BodyOnly(layout));
+                Assert.That(DescribeList(layout), Is.EqualTo(DescribeBody(uid)), $"The list of {layout.ID} differs from the body.");
                 SEntMan.DeleteEntity(uid);
             }
+        }));
+    }
+
+    [Test]
+    [Description("Official's component makes the limbs and organs of a mob, and our layout gives them their slots. Both have to list the same.")]
+    public async Task EveryMobIsMadeFromItsLayout()
+    {
+        await Server.WaitAssertion(() => Assert.Multiple(() =>
+        {
+            var checkedMobs = 0;
+            foreach (var mob in SProtoMan.EnumeratePrototypes<EntityPrototype>())
+            {
+                var hasBody = mob.TryComp<SurgicalBodyComponent>(out var body, SEntMan.ComponentFactory);
+                var hasList = mob.TryComp<InitialBodyComponent>(out var list, SEntMan.ComponentFactory);
+                if (!hasBody || body!.Layout is not { } layoutId)
+                {
+                    Assert.That(!hasList || list!.Organs.Count == 0 || !hasBody, $"{mob.ID} has limbs and organs, but no layout.");
+                    continue;
+                }
+
+                checkedMobs++;
+                var layout = SProtoMan.Index(layoutId);
+                Assert.That(hasList, $"{mob.ID} has a layout, but no limbs and organs.");
+                if (!hasList)
+                    continue;
+
+                Assert.That(list!.Organs.Select(o => (o.Key, o.Value.Id)), Is.EqualTo(layout.Organs.Select(o => (o.Key, o.Value.Id))), $"{mob.ID}: limbs and organs");
+                var relationships = list.Relationships ?? [];
+                Assert.That(relationships.Keys, Is.EquivalentTo(layout.Relationships.Keys), $"{mob.ID}: relationships");
+                foreach (var (limb, children) in relationships)
+                {
+                    Assert.That(children, Is.EquivalentTo(layout.Relationships.GetValueOrDefault(limb) ?? []), $"{mob.ID}: what hangs on {limb}");
+                }
+            }
+
+            Assert.That(checkedMobs, Is.GreaterThan(0));
         }));
     }
 
@@ -102,16 +133,6 @@ public sealed class BodyLayoutListTest : GameTest
                     foreach (var (name, category) in slots.Organs)
                     {
                         Assert.That(Kind(category), Is.EqualTo(Kind(OrganCategory(name))), $"{layout.ID}: {limb}, {name}");
-                    }
-                }
-
-                foreach (var (limb, organs) in layout.LaterOrgans)
-                {
-                    Assert.That(layout.Organs, Does.ContainKey(limb), layout.ID);
-                    foreach (var (category, organ) in organs)
-                    {
-                        Assert.That(layout.Organs, Does.Not.ContainKey(category), layout.ID);
-                        Assert.That(SProtoMan.Index(organ).HasComp<SurgicalOrganComponent>(SEntMan.ComponentFactory), organ.Id);
                     }
                 }
             }
@@ -163,11 +184,24 @@ public sealed class BodyLayoutListTest : GameTest
     /// <summary>
     /// The components that give the dummy a body.
     /// </summary>
-    private ComponentRegistry BodyOnly(string body)
+    private ComponentRegistry BodyOnly(BodyLayoutPrototype layout)
     {
+        var organs = new MappingDataNode();
+        foreach (var (category, organ) in layout.Organs)
+        {
+            organs.Add(category, organ.Id);
+        }
+
+        var relationships = new MappingDataNode();
+        foreach (var (category, children) in layout.Relationships)
+        {
+            relationships.Add(category, new SequenceDataNode(children.Select(child => child.Id).ToArray()));
+        }
+
         var node = new SequenceDataNode(
-            new MappingDataNode { { "type", "SurgicalBody" } },
-            new MappingDataNode { { "type", "Body" }, { "prototype", body } });
+            new MappingDataNode { { "type", "SurgicalBody" }, { "layout", layout.ID } },
+            new MappingDataNode { { "type", "Body" } },
+            new MappingDataNode { { "type", "InitialBody" }, { "organs", organs }, { "relationships", relationships } });
         return _serialization.Read<ComponentRegistry>(node, notNullableOverride: true);
     }
 

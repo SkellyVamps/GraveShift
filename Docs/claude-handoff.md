@@ -125,8 +125,9 @@ Added by the owner the same day for the voice work:
 **Now (since 2026-12-26):** the full move to official's body system (follow-up 7), stage by stage as in
 `Docs/Designs/body-system-port.md`. The faults that the merge had caused on today's bodies are repaired. Stage 0, the safety
 tests, is done; "Safety tests for the body system" in `Docs/upstream-sync-review.md` lists the game faults they found that are not
-repaired yet. Stages 1 to 5 are done too; the trial of stage 5 worked for all 74 bodies. Stage 6,
-the storage switch, is in progress and is pushed only when complete. Vulpkanin (follow-up 6) come after stage 10.
+repaired yet. Stages 1 to 6 are done too: bodies are stored
+official's way, and `body_layouts.yml` is where a body is written. The owner play-tests stage 6. Stage 7, the database, is next.
+Vulpkanin (follow-up 6) come after stage 10.
 
 Then the other follow-ups in `Docs/upstream-sync-review.md` that are not struck out. Guardians (follow-up 10) and antagonist selection (follow-up 14) were done on 2026-12-26, see their sections there.
 The rebrand (follow-up 8) is done, see "Rebrand" in `Docs/upstream-sync-review.md`.

@@ -62,6 +62,9 @@
   - type: Liver # Shitmed Change
   - type: SurgicalOrgan # Shitmed Change, GraveShift
     slotId: liver # Shitmed Change
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: Metabolizer # The liver metabolizes certain chemicals only, like alcohol.
     maxPoisonsProcessable: 1
     metabolizerTypes: [Human]
@@ -91,6 +94,9 @@
     heldPrefix: lungs
   - type: SurgicalOrgan # GraveShift
     slotId: lungs
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: Lung
   - type: Metabolizer
     removeEmpty: true

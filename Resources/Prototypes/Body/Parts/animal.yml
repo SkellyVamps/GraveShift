@@ -32,6 +32,10 @@
     partType: Hand
     #symmetry: Left
     slotId: hands # Shitmed
+  - type: HandOrgan # GraveShift
+    handID: hands
+    data:
+      location: Middle
 
 - type: entity
   parent: PartAnimalBase

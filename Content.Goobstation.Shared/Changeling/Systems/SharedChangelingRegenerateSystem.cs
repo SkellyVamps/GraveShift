@@ -1,3 +1,5 @@
+using Content.Shared._GraveShift.Body.Components; // GraveShift
+using Content.Shared.Body; // GraveShift
 using Content.Goobstation.Shared.Changeling.Actions;
 using Content.Goobstation.Shared.Changeling.Components;
 using Content.Shared.Actions;
@@ -52,10 +54,10 @@ public abstract partial class SharedChangelingRegenerateSystem : EntitySystem
         if (_bodyQuery.TryComp(ent, out var bodyComp))
         {
             var partsCount = _body.GetBodyChildren(ent, bodyComp).Count();
-            var bodyProto = _proto.Index(bodyComp.Prototype);
+            var bodyProto = _proto.Index(CompOrNull<SurgicalBodyComponent>(ent)?.Layout); // GraveShift
 
             if (bodyProto != null)
-                missingLimbs = bodyProto.Slots.Count > partsCount;
+                missingLimbs = bodyProto.LimbCount > partsCount; // GraveShift
 
             RegenerateChangelingBody(ent, bodyComp);
         }

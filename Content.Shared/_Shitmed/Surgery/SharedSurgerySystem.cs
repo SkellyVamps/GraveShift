@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Components; // GraveShift
+using Content.Shared.Body; // GraveShift
 using System.Linq;
 using Content.Shared._Shitmed.Medical.Surgery.Conditions;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Systems;
@@ -336,7 +338,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
     private void OnBodyConditionValid(Entity<SurgeryBodyConditionComponent> ent, ref SurgeryValidEvent args)
     {
-        if (_bodyQuery.CompOrNull(args.Body)?.Prototype is { } bodyId)
+        if (CompOrNull<SurgicalBodyComponent>(args.Body)?.Layout is { } bodyId) // GraveShift
             args.Cancelled |= ent.Comp.Accepted.Contains(bodyId) == ent.Comp.Inverse;
     }
 

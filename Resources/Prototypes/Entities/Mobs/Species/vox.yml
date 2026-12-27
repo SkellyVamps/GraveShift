@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: [ BaseMobSpeciesNonPerishable ] # Goobstation - unperishable voxes
+  parent: [ InitialBodyVox, BaseMobSpeciesNonPerishable ] # Goobstation - unperishable voxes; GraveShift - body list
   id: BaseMobVox
   abstract: true
   components:
@@ -26,7 +26,6 @@
     sprite: Mobs/Species/Vox/parts.rsi
     state: vox_m
   - type: Body
-    prototype: Vox
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: HumanoidAppearance
@@ -311,7 +310,7 @@
     subtleState: vox
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyVox, BaseSpeciesDummy ] # GraveShift
   id: MobVoxDummy
   categories: [ HideSpawnMenu ]
   components:
@@ -326,7 +325,6 @@
             sprite: Mobs/Species/Vox/displacement.rsi
             state: hair
   - type: Body
-    prototype: Vox
   - type: Inventory
     speciesId: vox
     displacements:

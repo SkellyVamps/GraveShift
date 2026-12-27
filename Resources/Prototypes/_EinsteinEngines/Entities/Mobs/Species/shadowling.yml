@@ -1,7 +1,7 @@
 - type: entity
   save: false
   name: Urist McSling
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyShadowling, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobShadowling
   categories: [HideSpawnMenu]
   abstract: true
@@ -24,7 +24,6 @@
   - type: Insulated
   - type: ProtectedFromStepTriggers
   - type: Body
-    prototype: Shadowling
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Tag

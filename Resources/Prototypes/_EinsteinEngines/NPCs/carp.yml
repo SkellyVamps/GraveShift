@@ -2,7 +2,7 @@
 
 - type: entity
   name: space goldfish
-  parent: BaseMobCarp
+  parent: [ InitialBodyAnimal, BaseMobCarp ] # GraveShift
   id: MobCarpGoldfish
   description: A domesticated variety of space carp, much smaller but no less aggressive.
   components:
@@ -106,8 +106,7 @@
         - !type:GibBehavior
           gibContents: Skip
           recursive: false
-    - type: Body #shitmed
-      prototype: Animal # goob edits start
+    - type: Body #shitmed # goob edits start
     - type: MovementSpeedModifier
       baseSprintSpeed : 5
     - type: NpcFactionMember

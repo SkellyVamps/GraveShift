@@ -2,7 +2,7 @@
 
 - type: entity
   name: squackroach
-  parent: MobCockroach
+  parent: [ InitialBodySquackroach, MobCockroach ] # GraveShift
   id: MobSquackroach
   description: This is just a horrific genetic stew of a specimen.
   components:
@@ -151,7 +151,6 @@
     factions:
     - Mouse
   - type: Body
-    prototype: Squackroach
   - type: Destructible
     thresholds:
     - trigger:

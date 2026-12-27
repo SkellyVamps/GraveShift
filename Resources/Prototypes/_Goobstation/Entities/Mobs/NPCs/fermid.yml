@@ -3,13 +3,12 @@
 - type: entity
   name: fermid
   id: MobFermidBase
-  parent: [ SimpleSpaceMobBase, MobCombat ]
+  parent: [ InitialBodySpaceSpider, SimpleSpaceMobBase, MobCombat ] # GraveShift
   abstract: true
   description: Extremely hostile asteroid-dwelling bugs. Best to avoid them wherever possible.
   components:
   - type: VentCrawler # goobstation - Ventcrawl
   - type: Body # Shitmed Change
-    prototype: SpaceSpider
   - type: SurgeryTarget # Shitmed
   - type: UserInterface # Shitmed
     interfaces:

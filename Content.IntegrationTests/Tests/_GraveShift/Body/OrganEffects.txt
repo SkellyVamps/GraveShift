@@ -3,22 +3,24 @@
 
 SLOT
 ORGAN LavalandCursedHeart
-ORGAN OrganAbductorEars
-ORGAN OrganFelinidEars
 ORGAN OrganFelinidTail
-ORGAN OrganHumanAppendix
-ORGAN OrganHumanEars
-ORGAN OrganIPCEars
-ORGAN OrganShadowkinAppendix
-ORGAN OrganShadowkinEars
 ORGAN OrganSlimesLungs
-ORGAN OrganSynthAppendix
-ORGAN OrganSynthEars
   fits nowhere
 
 SLOT acid_gland
 ORGAN OrganXenomorphAcidGland
   gives: ActionAcid, XenomorphAcid
+
+SLOT appendix
+ORGAN OrganArachnidAppendix
+ORGAN OrganHumanAppendix
+ORGAN OrganMothAppendix
+ORGAN OrganReptilianAppendix
+ORGAN OrganShadowkinAppendix
+ORGAN OrganSynthAppendix
+ORGAN OrganVoxAppendix
+ORGAN OrganVulpkaninAppendix
+  no effect on the body
 
 SLOT armImplant
 ORGAN AugmentBotanyPanel
@@ -42,6 +44,20 @@ ORGAN AugmentRechargerAPC
   gives: BatteryDrinker, InstalledAugments
 ORGAN AugmentRechargerStation
   gives: AugmentStationRecharge, InstalledAugments
+
+SLOT ears
+ORGAN OrganAbductorEars
+ORGAN OrganArachnidEars
+ORGAN OrganFelinidEars
+ORGAN OrganHumanEars
+ORGAN OrganIPCEars
+ORGAN OrganMothEars
+ORGAN OrganReptilianEars
+ORGAN OrganShadowkinEars
+ORGAN OrganSynthEars
+ORGAN OrganVoxEars
+ORGAN OrganVulpkaninEars
+  no effect on the body
 
 SLOT egg_sack
 ORGAN OrganMouseEggSack

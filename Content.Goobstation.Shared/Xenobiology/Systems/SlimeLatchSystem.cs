@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
 using Content.Goobstation.Common.Sleeping;
 using Content.Shared.FixedPoint;
 using Content.Goobstation.Shared.Xenobiology;

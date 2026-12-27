@@ -3,7 +3,7 @@
 - type: entity
   save: false
   name: Urist McRaptor
-  parent: BaseMobHuman
+  parent: [ InitialBodyResomi, BaseMobHuman ] # GraveShift
   id: BaseMobResomi
   abstract: true
   components:
@@ -46,7 +46,6 @@
     sprite: _Floofstation/Mobs/Species/Resomi/parts.rsi
     state: full
   - type: Body
-    prototype: Resomi
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Speech

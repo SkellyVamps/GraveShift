@@ -76,11 +76,10 @@
 - type: entity
   name: space bear
   id: MobBearSpace
-  parent: [MobSpaceBasic, BaseSlicingRefinableButchering, BaseMobDestructible]
+  parent: [ InitialBodySpaceBear, MobSpaceBasic, BaseSlicingRefinableButchering, BaseMobDestructible ] # GraveShift
   description: It looks friendly. Why don't you give it a hug?
   components:
   - type: Body # Shitmed Change
-    prototype: SpaceBear
   - type: SurgeryTarget # Shitmed
   - type: UserInterface # Shitmed
     interfaces:
@@ -133,11 +132,10 @@
 - type: entity
   name: space kangaroo
   id: MobKangarooSpace
-  parent: [MobSpaceBasic, StripableInventoryBase, BaseSlicingRefinableButchering, BaseMobDestructible]
+  parent: [ InitialBodySpaceKangaroo, MobSpaceBasic, StripableInventoryBase, BaseSlicingRefinableButchering, BaseMobDestructible ] # GraveShift
   description: It looks friendly. Why don't you give it a hug?
   components:
   - type: Body # Shitmed Change
-    prototype: SpaceKangaroo
   - type: SurgeryTarget # Shitmed
   - type: UserInterface # Shitmed
     interfaces:
@@ -204,12 +202,11 @@
 - type: entity
   name: space spider
   id: MobSpiderSpace
-  parent: [MobSpaceBasic, BaseSlicingRefinableButchering, BaseMobDestructible]
+  parent: [ InitialBodySpaceSpider, MobSpaceBasic, BaseSlicingRefinableButchering, BaseMobDestructible ] # GraveShift
   description: It's so glowing, it looks dangerous.
   components:
   - type: VentCrawler # goobstation - Ventcrawl
   - type: Body # Shitmed Change
-    prototype: SpaceSpider
   - type: SurgeryTarget # Shitmed
   - type: UserInterface # Shitmed
     interfaces:
@@ -324,11 +321,10 @@
 - type: entity
   name: space cobra
   id: MobCobraSpace
-  parent: [MobSpaceBasic, BaseSlicingRefinableButchering, BaseMobDestructible]
+  parent: [ InitialBodySpaceCobra, MobSpaceBasic, BaseSlicingRefinableButchering, BaseMobDestructible ] # GraveShift
   description: Long fangs and a glowing hood, and the alluring look begs to come closer.
   components:
   - type: Body # Shitmed Change
-    prototype: SpaceCobra
   - type: SurgeryTarget # Shitmed
   - type: UserInterface # Shitmed
     interfaces:
@@ -543,13 +539,12 @@
         Quantity: 10
 
 - type: entity
-  parent: [SimpleSpaceMobBase, SolutionVermin, MobNightVision] # Goob - no BaseMobAnimal
+  parent: [ InitialBodySnail, SimpleSpaceMobBase, SolutionVermin, MobNightVision ] # Goob - no BaseMobAnimal; GraveShift - body list
   id: MobSnail
   name: snail
   description: Revolting unless you're french.
   components:
   - type: Body
-    prototype: Snail
   - type: GhostRole
     makeSentient: true
     allowSpeech: false
@@ -728,12 +723,11 @@
   - type: MovementAlwaysTouching
 
 - type: entity
-  parent: MobSnail
+  parent: [ InitialBodyMothroach, MobSnail ] # GraveShift
   id: MobSnailMoth
   name: snoth
   components:
   - type: Body
-    prototype: Mothroach
   - type: GhostRole
     name: ghost-role-information-snoth-name
     description: ghost-role-information-snoth-description

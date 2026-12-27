@@ -3,7 +3,7 @@
 - type: entity
   save: false
   name: Urist McHydra
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyHydrakin, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobHydrakin
   abstract: true
   components:
@@ -47,7 +47,6 @@
       types:
         Slash: 5
   - type: Body
-    prototype: Hydrakin
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Temperature

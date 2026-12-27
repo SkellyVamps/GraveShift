@@ -3,7 +3,7 @@
 - type: entity
   save: false
   name: Urist McFluff
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyMoth, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobMoth
   abstract: true
   components:
@@ -29,7 +29,6 @@
     sprite: Mobs/Species/Moth/parts.rsi
     state: full
   - type: Body
-    prototype: Moth
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Damageable

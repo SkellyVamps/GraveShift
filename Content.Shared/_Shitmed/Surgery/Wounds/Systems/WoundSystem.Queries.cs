@@ -1,3 +1,4 @@
+using Content.Shared.Body; // GraveShift
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._Shitmed.Medical.Surgery.Pain.Components;
@@ -472,6 +473,7 @@ public sealed partial class WoundSystem
         WoundableComponent childWoundable)
     {
         parentWoundable.ChildWoundables.Add(childEntity);
+        Dirty(parentEntity, parentWoundable); // GraveShift - the client no longer works this out itself
         childWoundable.ParentWoundable = parentEntity;
         childWoundable.RootWoundable = parentWoundable.RootWoundable;
 
@@ -504,6 +506,7 @@ public sealed partial class WoundSystem
             return;
 
         parentWoundable.ChildWoundables.Remove(childEntity);
+        Dirty(parentEntity, parentWoundable); // GraveShift - the client no longer works this out itself
         childWoundable.ParentWoundable = null;
         childWoundable.RootWoundable = childEntity;
 
@@ -579,6 +582,26 @@ public sealed partial class WoundSystem
         InternalRemoveWoundableFromParent(parentEntity, childEntity, parentWoundable, childWoundable);
         UpdateBoneAlertOf(parentEntity); // GraveShift
         return true;
+    }
+
+    /// <summary>
+    /// GraveShift: links two limbs of a body from a saved map again. Nothing new was attached, so nobody is told.
+    /// Does nothing if one of them has not started yet. It is called again for that one.
+    /// </summary>
+    public void RestoreWoundLink(EntityUid parent, EntityUid child)
+    {
+        if (!TryComp<WoundableComponent>(parent, out var parentWoundable)
+            || !TryComp<WoundableComponent>(child, out var childWoundable)
+            || !parentWoundable.Initialized
+            || !childWoundable.Initialized
+            || !parentWoundable.ChildWoundables.Add(child))
+            return;
+
+        childWoundable.ParentWoundable = parent;
+        childWoundable.RootWoundable = parentWoundable.RootWoundable;
+        FixWoundableRoots(child, childWoundable);
+        Dirty(parent, parentWoundable);
+        Dirty(child, childWoundable);
     }
 
     // GraveShift: a limb that comes or goes can bring or take broken bones

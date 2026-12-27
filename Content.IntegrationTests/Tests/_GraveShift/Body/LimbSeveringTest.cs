@@ -194,6 +194,84 @@ public sealed class LimbSeveringTest : LimbGameTest
     }
 
     [Test]
+    [Description("A limb that is deleted takes what hangs on it and its organs along, and the rest of the body stays in order. What a hand held falls.")]
+    public async Task DeletedLimbs()
+    {
+        await Prepare();
+        await Server.WaitAssertion(() => Assert.Multiple(() =>
+        {
+            foreach (var target in Severable)
+            {
+                var context = $"{target}, deleted";
+                var body = SpawnMob(Human);
+                var before = LimbsOf(body);
+                var organs = Bodies.GetBodyOrgans(body).Select(organ => organ.Id).ToList();
+                var held = Sides.ToDictionary(side => side, side => Hold(body, side));
+                var limb = Limb(body, target);
+                var branch = Branch(limb);
+                var gone = branch.SelectMany(part => Bodies.GetPartOrgans(part)).Select(organ => organ.Id).ToList();
+
+                SEntMan.DeleteEntity(limb);
+                Assert.That(branch.Concat(gone).Where(uid => !SEntMan.Deleted(uid)), Is.Empty, $"{context}: left over");
+                Assert.That(LimbsOf(body), Is.EquivalentTo(before.Except(branch)), $"{context}: limbs");
+                Assert.That(Bodies.GetBodyOrgans(body).Select(organ => organ.Id), Is.EquivalentTo(organs.Except(gone)), $"{context}: organs");
+                AssertWoundLinks(body, context, deleted: true);
+                if (target != TargetBodyPart.Head) // The brain is what feels.
+                    AssertNerves(body, context);
+
+                foreach (var (side, item) in held)
+                {
+                    var lost = HandSide(target) == side;
+                    Assert.That(FindHand(body, side) == null, Is.EqualTo(lost), $"{context}: {side} hand");
+                    if (lost)
+                        Assert.That(IsLyingOnTheFloor(item), Is.True, $"{context}: the item didn't fall");
+                }
+
+                SEntMan.DeleteEntity(body);
+            }
+        }));
+    }
+
+    [Test]
+    [Description("The same for limbs that are off already.")]
+    public async Task DeletedLooseLimbs()
+    {
+        await Prepare();
+        await Server.WaitAssertion(() => Assert.Multiple(() =>
+        {
+            var body = SpawnMob(Human);
+            foreach (var (target, outer) in new[] { (TargetBodyPart.LeftArm, TargetBodyPart.LeftHand), (TargetBodyPart.RightLeg, TargetBodyPart.RightFoot) })
+            {
+                var limb = Limb(body, target);
+                var end = Limb(body, outer);
+                TakeOffWhole(limb);
+                SEntMan.DeleteEntity(end);
+                Assert.That(Branch(limb), Is.EqualTo(new[] { limb }), $"{target} without its end");
+                AssertLooseLinks(limb, [limb], $"{target} without its end", deleted: true);
+                SEntMan.DeleteEntity(limb);
+            }
+
+            var head = Limb(body, TargetBodyPart.Head);
+            var organs = Bodies.GetPartOrgans(head).Select(organ => organ.Id).ToList();
+            var arm = Limb(body, TargetBodyPart.RightArm);
+            var hand = Limb(body, TargetBodyPart.RightHand);
+            Assert.That(organs, Is.Not.Empty);
+            TakeOffWhole(head);
+            TakeOffWhole(arm);
+            SEntMan.DeleteEntity(head);
+            SEntMan.DeleteEntity(arm);
+            Assert.That(organs.Append(hand).Where(uid => !SEntMan.Deleted(uid)), Is.Empty, "left over");
+            AssertWoundLinks(body, "without the loose limbs");
+        }));
+    }
+
+    private void TakeOffWhole(EntityUid limb)
+    {
+        var (parent, slot) = Bodies.GetParentPartAndSlotOrNull(limb)!.Value;
+        Assert.That(Bodies.DetachPart(parent, slot, limb), Is.True, $"{SEntMan.ToPrettyString(limb)} stayed on");
+    }
+
+    [Test]
     [Description("Taken off whole, an arm keeps its hand and a leg its foot, and both go back together.")]
     public async Task WholeLimbs()
     {
@@ -322,6 +400,43 @@ public sealed class LimbSeveringTest : LimbGameTest
             Hold(body, HandLocation.Left);
             Assert.That(Bodies.GetBodyChildren(body).Select(limb => limb.Id), Does.Not.Contain(hand));
         }));
+    }
+
+    [Test]
+    [Description("A right limb doesn't go into a left place, nor the other way around. Its own place still takes it.")]
+    public async Task SidesOfLimbs()
+    {
+        await Prepare();
+        (TargetBodyPart Left, TargetBodyPart Right)[] pairs =
+        [
+            (TargetBodyPart.LeftHand, TargetBodyPart.RightHand),
+            (TargetBodyPart.LeftArm, TargetBodyPart.RightArm),
+            (TargetBodyPart.LeftFoot, TargetBodyPart.RightFoot),
+            (TargetBodyPart.LeftLeg, TargetBodyPart.RightLeg),
+        ];
+        foreach (var species in Species)
+        {
+            await Server.WaitAssertion(() => Assert.Multiple(() =>
+            {
+                foreach (var (leftTarget, rightTarget) in pairs)
+                {
+                    var what = $"{species} {leftTarget}";
+                    var body = SpawnMob(species);
+                    var left = Limb(body, leftTarget);
+                    var right = Limb(body, rightTarget);
+                    var leftPlace = Bodies.GetParentPartAndSlotOrNull(left)!.Value;
+                    var rightPlace = Bodies.GetParentPartAndSlotOrNull(right)!.Value;
+                    Wounds.AmputateWoundableSafely(leftPlace.Parent, left, amputateChildrenSafely: true);
+                    Wounds.AmputateWoundableSafely(rightPlace.Parent, right, amputateChildrenSafely: true);
+
+                    Assert.That(Bodies.AttachPart(leftPlace.Parent, leftPlace.Slot, right), Is.False, what);
+                    Assert.That(Bodies.AttachPart(rightPlace.Parent, rightPlace.Slot, left), Is.False, what);
+                    Assert.That(Bodies.AttachPart(leftPlace.Parent, leftPlace.Slot, left), Is.True, what);
+                    Assert.That(Bodies.AttachPart(rightPlace.Parent, rightPlace.Slot, right), Is.True, what);
+                    SEntMan.DeleteEntity(body);
+                }
+            }));
+        }
     }
 
     [Test]

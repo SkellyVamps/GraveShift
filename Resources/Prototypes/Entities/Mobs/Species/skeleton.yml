@@ -4,6 +4,7 @@
   save: false
   name: Urist McSkelly
   parent:
+  - InitialBodySkeleton # GraveShift
   - MobFlammable
   - BaseMobSpecies
   id: BaseMobSkeletonPerson
@@ -16,7 +17,6 @@
     sprite: Mobs/Species/Skeleton/parts.rsi
     state: full
   - type: Body
-    prototype: Skeleton
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
     gibSound: /Audio/Effects/bone_rattle.ogg

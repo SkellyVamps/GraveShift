@@ -3,6 +3,7 @@
 - type: entity
   id: BaseMobAsteroid
   parent:
+  - InitialBodyAnimal # GraveShift
   - BaseMob
   - MobDamageable
   - MobAtmosExposed
@@ -15,7 +16,6 @@
       Extinguish: [Touch]
       Acidic: [Touch, Ingestion]
   - type: Body
-    prototype: Animal
   - type: SurgicalBody # GraveShift
   - type: Climbing
   - type: NameIdentifier
@@ -31,12 +31,11 @@
 
 - type: entity
   id: MobGoliath
-  parent: [ BaseMobAsteroid, MobBloodstream, BaseSlicingRefinableButchering, BaseMobDestructible ]
+  parent: [ InitialBodyGoliath, BaseMobAsteroid, MobBloodstream, BaseSlicingRefinableButchering, BaseMobDestructible ] # GraveShift
   name: goliath
   description: A massive beast that uses long tentacles to ensnare its prey, threatening them is not advised under any conditions.
   components:
   - type: Body # Shitmed Change
-    prototype: Goliath
   - type: SurgicalBody # GraveShift
   - type: SurgeryTarget # Shitmed
   - type: UserInterface # Shitmed

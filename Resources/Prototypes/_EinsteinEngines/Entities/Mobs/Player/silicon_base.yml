@@ -3,7 +3,7 @@
 - type: entity
   save: false
   id: PlayerSiliconHumanoidBase
-  parent: [BaseMob, MobDamageable, MobCombat, MobAtmosExposed, MobFlammable]
+  parent: [ InitialBodyIPC, BaseMob, MobDamageable, MobCombat, MobAtmosExposed, MobFlammable ] # GraveShift
   abstract: true
   components:
     - type: VoiceChatEffect # Goobstation - Voice chat
@@ -252,7 +252,6 @@
     - type: HumanoidAppearance
       species: IPC
     - type: Body
-      prototype: IPC
     - type: SurgicalBody # GraveShift
       requiredLegs: 2
     - type: Ensnareable

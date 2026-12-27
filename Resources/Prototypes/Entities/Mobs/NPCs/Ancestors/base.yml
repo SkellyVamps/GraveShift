@@ -2,7 +2,7 @@
 - type: entity
   name: genetic ancestor
   id: MobBaseAncestor
-  parent: [SimpleMobBase, StripableInventoryBase, BaseMobDisgust, BaseMobDestructible] # Goob edit
+  parent: [ InitialBodyMonkey, SimpleMobBase, StripableInventoryBase, BaseMobDisgust, BaseMobDestructible ] # Goob edit; GraveShift - body list
   description: The genetic bipedal ancestor of... Uh... Something. Yeah, there's definitely something on the station that descended from whatever this is.
   abstract: true
   components:
@@ -98,7 +98,6 @@
           True: { visible: true }
           False: { visible: false }
   - type: Body # Shitmed Change
-    prototype: Monkey
   - type: SurgicalBody # GraveShift
     bodyType: Complex
     requiredLegs: 2

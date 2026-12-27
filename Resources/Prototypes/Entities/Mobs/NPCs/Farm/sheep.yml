@@ -1,6 +1,6 @@
 - type: entity
   abstract: true
-  parent: [ SimpleMobBase, BaseSlicingRefinableButchering, BaseExaminableHunger ] # GraveShift - Goob body system (official uses BaseMobRuminant)
+  parent: [ InitialBodyAnimalRuminant, SimpleMobBase, BaseSlicingRefinableButchering, BaseExaminableHunger ] # GraveShift - Goob body system (official uses BaseMobRuminant)
   id: MobSheepBase
   name: sheepBase
   description: A sheep.
@@ -127,7 +127,6 @@
     - Chef
     - FoodRecipes
   - type: Body # GraveShift - Goob body system
-    prototype: AnimalRuminant
 
 - type: entity
   parent: [ MobSheepBase, SimpleMobBase, BaseMobDestructible ]

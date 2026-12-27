@@ -2,7 +2,7 @@
 - type: entity
   save: false
   name: Urist McShadow
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyShadow, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobShadow
   abstract: true
   components:
@@ -18,7 +18,6 @@
   - type: Inventory
     speciesId: shadowling
   - type: Body
-    prototype: Shadow
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Tag

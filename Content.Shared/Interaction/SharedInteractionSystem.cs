@@ -7,6 +7,7 @@ using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._ST.Interaction; // Goob
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
+using Content.Shared.Body.Systems; // GraveShift
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.CombatMode;
@@ -67,6 +68,7 @@ namespace Content.Shared.Interaction
         [Dependency] private InventorySystem _inventory = default!;
         [Dependency] private PullingSystem _pullSystem = default!;
         [Dependency] private RotateToFaceSystem _rotateToFaceSystem = default!;
+        [Dependency] private SharedBodySystem _body = default!; // GraveShift
         [Dependency] private SharedContainerSystem _containerSystem = default!;
         [Dependency] private SharedPhysicsSystem _broadphase = default!;
         [Dependency] private SharedTransformSystem _transform = default!;
@@ -1395,6 +1397,10 @@ namespace Content.Shared.Interaction
 
         public bool CanAccess(EntityUid user, EntityUid target)
         {
+            // GraveShift - being in the same body is not enough
+            if (_body.CanReachInBody(user, target) is { } reach)
+                return reach || CanAccessViaStorage(user, target);
+
             if (_containerSystem.IsInSameOrParentContainer(user, target, out _, out var container))
                 return true;
 

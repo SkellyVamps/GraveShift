@@ -13,6 +13,9 @@
       Normal: 150
       Damaged: 60
       Destroyed: 0
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
 
 - type: entity
   abstract: true

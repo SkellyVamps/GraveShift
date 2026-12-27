@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ SimpleMobBase, BaseSlicingRefinableButchering, BaseMobDestructible, BaseExaminableHunger ] # Goob - Goob body system, no Nubody parent
+  parent: [ InitialBodyAnimalRuminant, SimpleMobBase, BaseSlicingRefinableButchering, BaseMobDestructible, BaseExaminableHunger ] # Goob - Goob body system, no Nubody parent; GraveShift - body list
   id: MobGoat
   name: goat
   description: Her spine consists of long sharp segments, no wonder she is so grumpy.
@@ -89,7 +89,6 @@
     rootTask:
       task: RuminantHostileCompound
   - type: Body
-    prototype: AnimalRuminant
 
 - type: entity
   parent: SolutionUdder

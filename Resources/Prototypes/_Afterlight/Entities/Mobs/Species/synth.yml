@@ -1,7 +1,7 @@
 - type: entity
   save: false
   abstract: true
-  parent: [BaseInventorySynth, BaseMobSpecies, MobAtmosStandard, MobFlammable]
+  parent: [ InitialBodySynth, BaseInventorySynth, BaseMobSpecies, MobAtmosStandard, MobFlammable ] # GraveShift
   id: BaseMobSynth
   name: Urist McBeeper
   components:
@@ -36,7 +36,6 @@
   - type: Puller
     needsHands: false
   - type: Body
-    prototype: Synth
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Butcherable

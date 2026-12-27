@@ -196,8 +196,11 @@
     mindRoles:
     - MindRoleGhoul
   - type: Body
-    prototype: null
+  - type: InitialBody # GraveShift - neither limbs nor organs
+    organs: {}
+    relationships: {}
   - type: SurgicalBody # GraveShift
+    layout: null
     bodyType: Simple
   - type: IgniteOnMeleeHit
     fireStacks: 2

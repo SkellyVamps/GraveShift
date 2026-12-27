@@ -11,6 +11,7 @@ using Content.Server._Shitmed.DelayedDeath;
 using Content.Server.Body.Systems;
 using Content.Shared._EinsteinEngines.Power.Components;
 using Content.Shared._Shitmed.Body.Organ;
+using Content.Shared._Shitmed.Cybernetics;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
 using Content.Shared.Actions;
 using Content.Shared.Administration.Systems;
@@ -70,6 +71,11 @@ public sealed class OrganTest : BodyFeatureTest
         return SEntMan.HasComponent<T>(uid);
     }
 
+    private bool IsLyingOnTheFloor(EntityUid uid)
+    {
+        return SEntMan.GetComponent<TransformComponent>(uid).ParentUid == Coords.EntityId;
+    }
+
     private (EntityUid Limb, string Slot) Place(EntityUid body, EntityUid organ)
     {
         foreach (var (limb, _) in Body.GetBodyChildren(body))
@@ -104,7 +110,7 @@ public sealed class OrganTest : BodyFeatureTest
         {
             var body = SpawnHere(Human);
             var before = Body.GetBodyOrgans(body).Select(o => o.Id).ToArray();
-            Assert.That(before, Has.Length.EqualTo(9));
+            Assert.That(before, Has.Length.EqualTo(11));
             using (Assert.EnterMultipleScope())
             {
                 foreach (var organ in before)
@@ -158,6 +164,49 @@ public sealed class OrganTest : BodyFeatureTest
                 OutAndIn(body,
                     Organ<ButtComponent>(body),
                     inside => Assert.That(SEntMan.GetComponent<FartComponent>(body).Buttless, Is.Not.EqualTo(inside), "butt"));
+            }
+        });
+    }
+
+    /// <summary>
+    /// The eyes go and come back with the head, without any harm to them.
+    /// </summary>
+    [Test]
+    public async Task SightReturnsWithTheHead()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var species in new[] { Human, "MobIPC" })
+            {
+                var body = SpawnHere(species);
+                var head = Limb(body, BodyPartType.Head);
+                var (parent, slot) = Body.GetParentPartAndSlotOrNull(head)!.Value;
+                Assert.That(SEntMan.GetComponent<BlindableComponent>(body).EyeDamage, Is.Zero, species);
+                Sever(head);
+                Assert.That(Body.AttachPart(parent, slot, head), species);
+                using (Assert.EnterMultipleScope())
+                {
+                    Assert.That(SEntMan.GetComponent<BlindableComponent>(body).EyeDamage, Is.Zero, species);
+                    Assert.That(SEntMan.GetComponent<BlindableComponent>(body).IsBlind, Is.False, species);
+                }
+
+                Assert.That(Body.RemoveOrgan(Organ<EyesComponent>(body)), species);
+                Assert.That(SEntMan.GetComponent<BlindableComponent>(body).IsBlind, species);
+            }
+        });
+    }
+
+    /// <summary>
+    /// An organ that brings an action brings it once.
+    /// </summary>
+    [Test]
+    public async Task ActionsOfOrgansComeOnce()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var (mob, action) in new[] { ("MobMouse", "MouseMultiply"), ("MobXenomorphDrone", "ToggleThermalVisionXenomorph") })
+            {
+                Assert.That(_actions.GetActions(SpawnHere(mob)).Count(a => Prototype(a) == action), Is.EqualTo(1), $"{mob}: {action}");
             }
         });
     }
@@ -287,7 +336,7 @@ public sealed class OrganTest : BodyFeatureTest
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(Count(body, BodyPartType.Head), Is.Zero);
-                Assert.That(names, Has.Length.EqualTo(3));
+                Assert.That(names, Has.Length.EqualTo(4));
                 Assert.That(OrganNames(head), Is.EqualTo(names), "The severed head lost organs.");
                 Assert.That(OrganNames(body), Is.EqualTo(rest));
                 Assert.That(BodyLayoutAccess.OrganIn(SEntMan, head, slot), Is.EqualTo(brain));
@@ -472,8 +521,14 @@ public sealed class OrganTest : BodyFeatureTest
             Assert.That(Body.RemoveOrgan(old));
             Assert.That(Body.InsertOrgan(head, SpawnHere("BasicCyberneticEyes"), slot));
             AssertSees(body, true, "before");
+            var leg = Limb(body, BodyPartType.Leg, BodyPartSymmetry.Left);
+            var (hip, legSlot) = Body.GetParentPartAndSlotOrNull(leg)!.Value;
+            Sever(leg);
+            leg = SpawnHere("LeftLegCybernetic");
+            Assert.That(Body.AttachPart(hip, legSlot, leg));
             _emp.EmpPulse(Coords, 1f, 0f, TimeSpan.FromSeconds(0.5));
             AssertSees(body, false, "pulse");
+            Assert.That(SEntMan.GetComponent<CyberneticsComponent>(leg).Disabled, "The leg still works.");
             Assert.That(SEntMan.GetComponent<BlindableComponent>(human).IsBlind, Is.False, "Own eyes stopped working.");
         });
         await RunSeconds(1);
@@ -531,6 +586,29 @@ public sealed class OrganTest : BodyFeatureTest
                 }
 
                 Assert.That(SEntMan.GetComponent<BlindableComponent>(body).EyeDamage, Is.Zero);
+                Assert.That(HasComp<DelayedDeathComponent>(body), Is.False);
+            }
+        });
+    }
+
+    /// <summary>
+    /// The heart has to come after the brain, as in a new body. The other way around it dies soon after it was healed.
+    /// </summary>
+    [Test]
+    public async Task RejuvenationWithoutHeartAndBrain()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            // Both organs are in the chest.
+            var body = SpawnHere("MobCorgiSmart");
+            Assert.That(Body.RemoveOrgan(Organ<HeartComponent>(body)));
+            Assert.That(Body.RemoveOrgan(Organ<BrainComponent>(body)));
+            Assert.That(HasComp<DelayedDeathComponent>(body));
+            _rejuvenate.PerformRejuvenate(body);
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(Organ<HeartComponent>(body), Is.Not.EqualTo(EntityUid.Invalid));
+                Assert.That(Organ<BrainComponent>(body), Is.Not.EqualTo(EntityUid.Invalid));
                 Assert.That(HasComp<DelayedDeathComponent>(body), Is.False);
             }
         });
@@ -678,6 +756,7 @@ public sealed class OrganTest : BodyFeatureTest
                 Assert.That(OrganNames(body), Is.EqualTo(organs), "An item in the chest is no organ.");
                 Assert.That(_itemSlots.TryEject(chest, cavity, null, out var ejected));
                 Assert.That(ejected, Is.EqualTo(item));
+                Assert.That(IsLyingOnTheFloor(item), "The item is still in the body.");
 
                 // An animal can break out.
                 var animal = SpawnHere(Animal);
@@ -688,6 +767,16 @@ public sealed class OrganTest : BodyFeatureTest
                 RaiseDoAfter(animal, animal, chest, new BurstDoAfterEvent());
                 Assert.That(cavity.Item, Is.Null);
                 Assert.That(HasComp<InsideBodyPartComponent>(animal), Is.False);
+                Assert.That(IsLyingOnTheFloor(animal), "The animal is still in the body.");
+
+                // The same out of a loose limb with something else in it.
+                var head = Limb(body, BodyPartType.Head);
+                Sever(head);
+                var transform = SEntMan.System<SharedTransformSystem>();
+                transform.DropNextTo(item, Body.GetPartOrgans(head).First().Id);
+                Assert.That(IsLyingOnTheFloor(item), "The item went into the head.");
+                transform.DropNextTo(item, Organ<HeartComponent>(body));
+                Assert.That(IsLyingOnTheFloor(item), "The item went into the body.");
             }
         });
     }

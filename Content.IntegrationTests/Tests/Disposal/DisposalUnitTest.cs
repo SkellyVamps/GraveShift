@@ -68,9 +68,8 @@ public sealed partial class DisposalUnitTest : GameTest
 - type: entity
   name: {HumanDisposalDummy}
   id: {HumanDisposalDummy}
+  parent: InitialBodyHuman # GraveShift
   components:
-  - type: Body
-    prototype: Human
   - type: MobState
   - type: MobThresholds
     thresholds:

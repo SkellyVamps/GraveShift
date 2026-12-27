@@ -1,3 +1,4 @@
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Goobstation.Common.Medical;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -39,7 +40,7 @@ public sealed partial class VomitSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<BodyComponent, TryVomitEvent>(TryBodyVomitSolution);
+        SubscribeLocalEvent<SurgicalBodyComponent, TryVomitEvent>(TryBodyVomitSolution); // GraveShift - official's system answers for its component
     }
 
     private const float ChemMultiplier = 0.1f;
@@ -51,7 +52,7 @@ public sealed partial class VomitSystem : EntitySystem
     private readonly SoundSpecifier _vomitSound = new SoundCollectionSpecifier(VomitCollection,
         AudioParams.Default.WithVariation(0.2f).WithVolume(-4f));
 
-    private void TryBodyVomitSolution(Entity<BodyComponent> ent, ref TryVomitEvent args)
+    private void TryBodyVomitSolution(Entity<SurgicalBodyComponent> ent, ref TryVomitEvent args) // GraveShift
     {
         if (args.Handled)
             return;

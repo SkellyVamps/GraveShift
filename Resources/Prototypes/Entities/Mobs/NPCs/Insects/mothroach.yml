@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ BaseCockroach, BaseSlicingRefinableButchering ] # Goob - Goob body system, no Nubody parent
+  parent: [ InitialBodyMothroach, BaseCockroach, BaseSlicingRefinableButchering ] # Goob - Goob body system, no Nubody parent; GraveShift - body list
   id: MobMothroach
   name: mothroach
   description: This is the adorable by-product of multiple attempts at genetically mixing mothpeople with cockroaches.
@@ -178,7 +178,6 @@
     - Moffic
     - TauCetiBasic
   - type: Body
-    prototype: Mothroach
   - type: EatToGrow # Goobstation Eat To Grow System
     growth: 0.05
     maxGrowth: 2

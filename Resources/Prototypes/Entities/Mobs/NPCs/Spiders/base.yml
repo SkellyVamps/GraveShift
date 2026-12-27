@@ -2,7 +2,7 @@
 # random sprite state when you spawn it.
 - type: entity
   abstract: true
-  parent: [ SimpleMobBase, MobCombat, BaseSlicingRefinableButchering, BaseMobDestructible ] # Goob - no BaseMobHemocyanin (Shitmed body below), no MobNightVision (Goob NightVision below)
+  parent: [ InitialBodyAnimalHemocyanin, SimpleMobBase, MobCombat, BaseSlicingRefinableButchering, BaseMobDestructible ] # Goob - no BaseMobHemocyanin (Shitmed body below), no MobNightVision (Goob NightVision below); GraveShift - body list
   id: MobSpiderBase
   components:
   - type: VentCrawler # goobstation - Ventcrawl
@@ -24,7 +24,6 @@
       amount: 2
   - type: CombatMode
   - type: Body # Goob - Shitmed body instead of BaseMobHemocyanin
-    prototype: AnimalHemocyanin
   - type: MobThresholds
     thresholds:
       0: Alive

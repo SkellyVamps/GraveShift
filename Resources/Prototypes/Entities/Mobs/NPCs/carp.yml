@@ -2,7 +2,7 @@
 
 - type: entity
   abstract: true
-  parent: [ SimpleSpaceMobBase, FlyingMobBase, MobCombat, BaseSlicingRefinableButchering, BaseMobDestructible ] # Goob - no MobNightVision, carps have Goob NightVision below
+  parent: [ InitialBodyCarp, SimpleSpaceMobBase, FlyingMobBase, MobCombat, BaseSlicingRefinableButchering, BaseMobDestructible ] # Goob - no MobNightVision, carps have Goob NightVision below; GraveShift - body list
   id: BaseMobCarp
   name: space carp
   description: It's a space carp.
@@ -98,7 +98,6 @@
       interactFailureSound:
         path: /Audio/Effects/bite.ogg
     - type: Body # Shitmed: Special carp organs
-      prototype: Carp
     - type: NightVision # Goobstation - Nigthvision
       color: "#808080"
       activateSound: null
@@ -218,7 +217,7 @@
         Slash: 6
 
 - type: entity
-  parent: BaseMobCarp # Goob - Shitmed Bloodsucker body below instead of BaseMobBloodsucker; butchering comes from BaseMobCarp
+  parent: [ InitialBodyBloodsucker, BaseMobCarp ] # Goob - Shitmed Bloodsucker body below instead of BaseMobBloodsucker; butchering comes from BaseMobCarp; GraveShift - body list
   id: MobShark
   name: sharkminnow
   description: A dangerous shark from the blackness of endless space, who loves to drink blood.
@@ -264,7 +263,6 @@
         enum.DamageStateVisualLayers.BaseUnshaded:
           mouth: ""
     - type: Body
-      prototype: Bloodsucker
     - type: SurgicalBody # GraveShift
       requiredLegs: 1
     - type: ToolRefinable

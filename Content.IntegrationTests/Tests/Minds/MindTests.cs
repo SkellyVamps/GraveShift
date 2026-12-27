@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #nullable enable
+using Content.Shared.Body; // GraveShift
 using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Shared.FixedPoint;
 using Content.Server.Database;
@@ -42,12 +43,11 @@ public sealed partial class MindTests : GameTest
     private const string Prototypes = @"
 - type: entity
   id: MindTestEntityDamageable
+  parent: InitialBodyHuman # GraveShift
   components:
   - type: MindContainer
   - type: Damageable
     damageContainer: Biological
-  - type: Body
-    prototype: Human
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: MobState

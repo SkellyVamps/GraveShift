@@ -1,7 +1,7 @@
 - type: entity
   save: false
   name: Urist McAnt
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyChitinid, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobChitinid
   abstract: true
   components:
@@ -37,7 +37,6 @@
     sprite: _DV/Mobs/Species/Chitinid/parts.rsi
     state: full
   - type: Body
-    prototype: Chitinid
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Damageable

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Numerics;
 using Content.Server.Body.Components;
 using Content.Server.Ghost;
@@ -38,7 +40,7 @@ public sealed partial class ServerSurgicalBodySystem : SharedBodySystem // Shitm
         base.Initialize();
 
         SubscribeLocalEvent<BodyComponent, MoveInputEvent>(OnRelayMoveInput);
-        SubscribeLocalEvent<BodyComponent, ApplyMetabolicMultiplierEvent>(OnApplyMetabolicMultiplier);
+        SubscribeLocalEvent<SurgicalBodyComponent, ApplyMetabolicMultiplierEvent>(OnApplyMetabolicMultiplier); // GraveShift
         SubscribeLocalEvent<BodyPartComponent, AttemptEntityGibEvent>(OnGibTorsoAttempt); // Shitmed Change
     }
 
@@ -59,10 +61,10 @@ public sealed partial class ServerSurgicalBodySystem : SharedBodySystem // Shitm
     }
 
     private void OnApplyMetabolicMultiplier(
-        Entity<BodyComponent> ent,
+        Entity<SurgicalBodyComponent> ent, // GraveShift - official's system answers for its component
         ref ApplyMetabolicMultiplierEvent args)
     {
-        foreach (var organ in GetBodyOrgans(ent, ent))
+        foreach (var organ in GetBodyOrgans(ent)) // GraveShift
         {
             RaiseLocalEvent(organ.Id, ref args);
         }

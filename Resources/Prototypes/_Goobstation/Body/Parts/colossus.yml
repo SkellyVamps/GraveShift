@@ -40,6 +40,9 @@
       collection: MetalThud
   - type: BodyPart
     partComposition: Inorganic
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
   - type: SurgeryTool # Shitmed Change
     startSound:
       path: /Audio/_Shitmed/Medical/Surgery/organ1.ogg
@@ -155,11 +158,3 @@
         ents: [ ]
       Bone: !type:Container # Shitmed Change
         ents: [ ]
-
-- type: body
-  id: ColossusBody
-  name: colossusbody
-  root: chest
-  slots:
-    chest:
-      part: ChestColossus

@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Ears and appendix of the species that have their own in official's Body/Species files, with the same IDs and pictures.
+# Those files replace these. The human ones are in Body/Organs/human.yml.
+
+- type: entity
+  parent: OrganHumanAppendix
+  id: OrganArachnidAppendix
+  suffix: Arachnid
+
+- type: entity
+  parent: OrganHumanEars
+  id: OrganArachnidEars
+  suffix: Arachnid
+
+- type: entity
+  parent: OrganHumanAppendix
+  id: OrganMothAppendix
+  suffix: Moth
+
+- type: entity
+  parent: OrganHumanEars
+  id: OrganMothEars
+  suffix: Moth
+
+- type: entity
+  parent: OrganHumanAppendix
+  id: OrganReptilianAppendix
+  suffix: Reptilian
+
+- type: entity
+  parent: OrganHumanEars
+  id: OrganReptilianEars
+  suffix: Reptilian
+
+- type: entity
+  parent: OrganHumanAppendix
+  id: OrganVoxAppendix
+  suffix: Vox
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Vox/organs.rsi
+    layers:
+    - state: appendix
+
+- type: entity
+  parent: OrganHumanEars
+  id: OrganVoxEars
+  suffix: Vox
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Vox/organs.rsi
+
+- type: entity
+  parent: OrganHumanAppendix
+  id: OrganVulpkaninAppendix
+  suffix: Vulpkanin
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Vulpkanin/organs.rsi
+    layers:
+    - state: appendix
+
+- type: entity
+  parent: OrganHumanEars
+  id: OrganVulpkaninEars
+  suffix: Vulpkanin
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Vulpkanin/organs.rsi

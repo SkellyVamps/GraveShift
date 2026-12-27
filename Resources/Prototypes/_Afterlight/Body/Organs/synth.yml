@@ -217,6 +217,9 @@
   components:
   - type: SurgicalOrgan # GraveShift
     slotId: battery
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: SynthPowerCell
   - type: Tag
     tags:

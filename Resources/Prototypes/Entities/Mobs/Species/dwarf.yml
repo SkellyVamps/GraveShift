@@ -3,7 +3,7 @@
 - type: entity
   save: false
   name: Urist McHands The Dwarf
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyDwarf, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobDwarf
   abstract: true
   components:
@@ -50,7 +50,6 @@
         layer:
         - MobLayer
   - type: Body
-    prototype: Dwarf
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Butcherable

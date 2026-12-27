@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
 using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;

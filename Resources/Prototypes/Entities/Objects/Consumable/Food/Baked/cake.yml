@@ -1040,11 +1040,10 @@
 - type: entity
   name: cak
   id: MobCatCake
-  parent: [MobCat, SolutionLarge, FoodBase]
+  parent: [ InitialBodyCak, MobCat, SolutionLarge, FoodBase ] # GraveShift
   description: It's a cake. It's a cat. It's a cak.
   components:
   - type: Body # GraveShift: Shitmed body has no body_organs container; cak organs come from the Cak body prototype instead of upstream's EntityTableContainerFill
-    prototype: Cak
   - type: Edible
     requireDead: false
   - type: CollisionWake

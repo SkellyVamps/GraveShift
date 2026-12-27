@@ -96,7 +96,7 @@
 
 - type: entity
   name: crab
-  parent: [ SimpleMobBase, BaseSlicingRefinableButchering, BaseMobDestructible ]
+  parent: [ InitialBodyAnimalHemocyanin, SimpleMobBase, BaseSlicingRefinableButchering, BaseMobDestructible ] # GraveShift
   id: MobCrab
   description: A folk legend goes around that his claw snaps spacemen out of existence over distasteful remarks. Be polite and tolerant for your own safety.
   components:
@@ -167,7 +167,6 @@
     rootTask:
       task: RuminantCompound
   - type: Body
-    prototype: AnimalHemocyanin
 
 # Note that we gotta make this bitch vomit someday when you feed it anthrax or sumthin. Needs to be a small item thief too and aggressive if attacked.
 - type: entity
@@ -1889,7 +1888,7 @@
 
 # GraveShift - smart corgi kept (official removed it in July 2026)
 - type: entity
-  parent: MobCorgiBase
+  parent: [ InitialBodySmartCorgi, MobCorgiBase ] # GraveShift
   id: MobCorgiSmart
   name: smart corgi
   description: An unusually smart dog.
@@ -1938,7 +1937,6 @@
   - type: ComplexInteraction
   # Implement custom borgi body type
   - type: Body
-    prototype: SmartCorgi
   - type: RotationVisuals
     defaultRotation: 90
     horizontalRotation: 180

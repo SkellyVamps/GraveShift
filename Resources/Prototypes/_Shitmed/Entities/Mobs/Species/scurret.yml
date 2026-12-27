@@ -1,6 +1,6 @@
 - type: entity
   save: false
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyScurret, BaseSpeciesDummy ] # GraveShift
   id: MobScurretDummy
   categories: [ HideSpawnMenu ]
   description: A dummy scurret meant to be used in character setup.
@@ -12,7 +12,6 @@
   - type: HumanoidAppearance
     species: Scurret
   - type: Body
-    prototype: Scurret
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: UserInterface

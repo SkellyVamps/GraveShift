@@ -6,7 +6,6 @@ using System.Numerics;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
-using Content.Shared.Body.Prototypes;
 using Content.Shared.DragDrop;
 using Content.Shared.Gibbing.Components;
 using Content.Shared.Gibbing.Events;
@@ -48,9 +47,9 @@ public partial class SharedBodySystem
 {
     /*
      * tl;dr of how bobby works
-     * - BodyComponent uses a BodyPrototype as a template.
-     * - On MapInit we spawn the root entity in the prototype and spawn all connections outwards from here
-     * - Each "connection" is a body part (e.g. arm, hand, etc.) and each part can also contain organs.
+     * GraveShift - see SharedBodySystem.Storage.cs for where limbs and organs are.
+     * - InitialBodyComponent makes all limbs and organs on MapInit, SurgicalBodyComponent names the layout with their slots.
+     * - From the root part outwards, every body part can hold other body parts (e.g. arm, hand, etc.) and organs.
      */
 
     //[Dependency] private readonly InventorySystem _inventory = default!; goob todo marty kill later prob.
@@ -72,14 +71,7 @@ public partial class SharedBodySystem
 
     private void InitializeBody()
     {
-        // Body here to handle root body parts.
-        SubscribeLocalEvent<BodyComponent, EntInsertedIntoContainerMessage>(OnBodyInserted);
-        SubscribeLocalEvent<BodyComponent, EntRemovedFromContainerMessage>(OnBodyRemoved);
-
-        SubscribeLocalEvent<BodyComponent, ComponentInit>(OnBodyInit);
-        SubscribeLocalEvent<BodyComponent, ComponentRemove>(OnBodyCompRemoved); // GraveShift
-        SubscribeLocalEvent<BodyComponent, MapInitEvent>(OnBodyMapInit);
-        SubscribeLocalEvent<BodyComponent, CanDragEvent>(OnBodyCanDrag);
+        SubscribeLocalEvent<BodyComponent, ComponentRemove>(OnBodyCompRemoved); // GraveShift - the containers are official's now, see SharedBodySystem.Storage.cs
         SubscribeLocalEvent<BodyComponent, StandAttemptEvent>(OnStandAttempt); // Shitmed Change
         SubscribeLocalEvent<BodyComponent, ProfileLoadFinishedEvent>(OnProfileLoadFinished); // Shitmed change
         SubscribeLocalEvent<BodyComponent, IsEquippingAttemptEvent>(OnBeingEquippedAttempt); // Shitmed Change
@@ -105,198 +97,12 @@ public partial class SharedBodySystem
         args.Cancelled = true;
     }
 
-    private void OnBodyInserted(Entity<BodyComponent> ent, ref EntInsertedIntoContainerMessage args)
-    {
-        // Root body part?
-        var slotId = args.Container.ID;
-
-        if (slotId != BodyRootContainerId)
-            return;
-
-        var insertedUid = args.Entity;
-
-        if (TryComp(insertedUid, out BodyPartComponent? part))
-        {
-            AddPart((ent, ent), (insertedUid, part), slotId);
-            RecursiveBodyUpdate((insertedUid, part), ent);
-        }
-
-        if (TryComp(insertedUid, out SurgicalOrganComponent? organ))
-        {
-            AddOrgan((insertedUid, organ), ent, ent);
-        }
-    }
-
-    private void OnBodyRemoved(Entity<BodyComponent> ent, ref EntRemovedFromContainerMessage args)
-    {
-        // Root body part?
-        var slotId = args.Container.ID;
-
-        if (slotId != BodyRootContainerId)
-            return;
-
-        var removedUid = args.Entity;
-        DebugTools.Assert(!TryComp(removedUid, out BodyPartComponent? b) || b.Body == ent);
-        DebugTools.Assert(!TryComp(removedUid, out SurgicalOrganComponent? o) || o.Body == ent);
-
-        if (TryComp(removedUid, out BodyPartComponent? part))
-        {
-            RemovePart((ent, ent), (removedUid, part), slotId);
-            RecursiveBodyUpdate((removedUid, part), null);
-        }
-
-        if (TryComp(removedUid, out SurgicalOrganComponent? organ))
-            RemoveOrgan((removedUid, organ), ent);
-    }
-
-    private void OnBodyInit(Entity<BodyComponent> ent, ref ComponentInit args)
-    {
-        // Setup the initial container.
-        ent.Comp.RootContainer = Containers.EnsureContainer<ContainerSlot>(ent, BodyRootContainerId);
-        EnsureComp<SurgicalBodyComponent>(ent); // GraveShift - for bodies that don't come from a prototype
-    }
-
     // GraveShift - a body that is taken away and given again starts afresh
     private void OnBodyCompRemoved(Entity<BodyComponent> ent, ref ComponentRemove args)
     {
         // The server tells the client about both.
         if (!_timing.ApplyingState && !TerminatingOrDeleted(ent))
             RemComp<SurgicalBodyComponent>(ent);
-    }
-
-    private void OnBodyMapInit(Entity<BodyComponent> ent, ref MapInitEvent args)
-    {
-        if (ent.Comp.Prototype is null)
-            return;
-
-        // One-time setup
-        // Obviously can't run in Init to avoid double-spawns on save / load.
-        var prototype = Prototypes.Index(ent.Comp.Prototype.Value);
-        MapInitBody(ent, prototype);
-        EnsureComp<SurgeryTargetComponent>(ent); // Shitmed change
-    }
-
-    private void MapInitBody(EntityUid bodyEntity, BodyPrototype prototype)
-    {
-        var protoRoot = prototype.Slots[prototype.Root];
-        if (protoRoot.Part is null)
-            return;
-
-        // This should already handle adding the entity to the root.
-        var rootPartUid = SpawnInContainerOrDrop(protoRoot.Part, bodyEntity, BodyRootContainerId);
-        var rootPart = Comp<BodyPartComponent>(rootPartUid);
-        rootPart.Body = bodyEntity;
-        Dirty(rootPartUid, rootPart);
-
-        // Setup the rest of the body entities.
-        SetupOrgans((rootPartUid, rootPart), protoRoot.Organs);
-        MapInitParts(bodyEntity, rootPartUid, rootPart, prototype); // Shitmed Change
-    }
-
-    private void OnBodyCanDrag(Entity<BodyComponent> ent, ref CanDragEvent args)
-    {
-        args.Handled = true;
-    }
-
-    /// <summary>
-    /// Sets up all of the relevant body parts for a particular body entity and root part.
-    /// </summary>
-    private void MapInitParts(EntityUid body, EntityUid rootPartId, BodyPartComponent rootPart, BodyPrototype prototype) // Shitmed Change
-    {
-        // Start at the root part and traverse the body graph, setting up parts as we go.
-        // Basic BFS pathfind.
-        var rootSlot = prototype.Root;
-        var frontier = new Queue<string>();
-        frontier.Enqueue(rootSlot);
-
-        // Child -> Parent connection.
-        var cameFrom = new Dictionary<string, string>();
-        cameFrom[rootSlot] = rootSlot;
-        // Maps slot to its relevant entity.
-        var cameFromEntities = new Dictionary<string, EntityUid>();
-        cameFromEntities[rootSlot] = rootPartId;
-
-        while (frontier.TryDequeue(out var currentSlotId))
-        {
-            var currentSlot = prototype.Slots[currentSlotId];
-
-            foreach (var connection in currentSlot.Connections)
-            {
-                // Already been handled
-                if (!cameFrom.TryAdd(connection, currentSlotId))
-                    continue;
-
-                // Setup part
-                var connectionSlot = prototype.Slots[connection];
-                var parentEntity = cameFromEntities[currentSlotId];
-                var parentPartComponent = Comp<BodyPartComponent>(parentEntity);
-
-                // Spawn the entity on the target
-                // then get the body part type, create the slot, and finally
-                // we can insert it into the container.
-                var childPart = SpawnAttachedTo(connectionSlot.Part, new EntityCoordinates(parentEntity, Vector2.Zero));
-                cameFromEntities[connection] = childPart;
-
-                var childPartComponent = Comp<BodyPartComponent>(childPart);
-                TryCreatePartSlot(parentEntity, connection, childPartComponent.PartType, childPartComponent.Symmetry, out var partSlot, parentPartComponent);
-                // Shitmed Change Start
-                childPartComponent.Body = body;
-                childPartComponent.ParentSlot = partSlot;
-                Dirty(childPart, childPartComponent);
-                // Shitmed Change End
-                var cont = Containers.GetContainer(parentEntity, GetPartSlotContainerId(connection));
-
-                if (partSlot is null || !Containers.Insert(childPart, cont))
-                {
-                    Log.Error($"Could not create slot for connection {connection} in body {prototype.ID}");
-                    QueueDel(childPart);
-                    continue;
-                }
-
-                // Add organs
-                SetupOrgans((childPart, childPartComponent), connectionSlot.Organs);
-
-                // Enqueue it so we can also get its neighbors.
-                frontier.Enqueue(connection);
-            }
-        }
-    }
-
-    private void SetupOrgans(Entity<BodyPartComponent> ent, Dictionary<string, string> organs)
-    {
-        foreach (var (organSlotId, organProto) in organs)
-        {
-            TryCreateOrganSlot(ent, organSlotId, out var slot); // Shitmed Change
-            SpawnInContainerOrDrop(organProto, ent, GetOrganContainerId(organSlotId));
-
-            if (slot is null)
-            {
-                Log.Error($"Could not create organ for slot {organSlotId} in {ToPrettyString(ent)}");
-            }
-        }
-    }
-
-    /// <summary>
-    /// Gets all body containers on this entity including the root one.
-    /// </summary>
-    public IEnumerable<BaseContainer> GetBodyContainers(
-        EntityUid id,
-        BodyComponent? body = null,
-        BodyPartComponent? rootPart = null)
-    {
-        if (!Resolve(id, ref body, logMissing: false)
-            || body.RootContainer.ContainedEntity is null
-            || !Resolve(body.RootContainer.ContainedEntity.Value, ref rootPart))
-        {
-            yield break;
-        }
-
-        yield return body.RootContainer;
-
-        foreach (var childContainer in GetPartContainers(body.RootContainer.ContainedEntity.Value, rootPart))
-        {
-            yield return childContainer;
-        }
     }
 
     /// <summary>
@@ -308,16 +114,13 @@ public partial class SharedBodySystem
         BodyPartComponent? rootPart = null)
     {
         if (id is null
-            || !Resolve(id.Value, ref body, logMissing: false)
-            || body is null // Shitmed Change
-            || body.RootContainer == null // Shitmed Change
-            || body.RootContainer.ContainedEntity is null
-            || !Resolve(body.RootContainer.ContainedEntity.Value, ref rootPart))
+            || GetRootPartOrNull((id.Value, body)) is not { } root
+            || !Resolve(root, ref rootPart, logMissing: false))
         {
             yield break;
         }
 
-        foreach (var child in GetBodyPartChildren(body.RootContainer.ContainedEntity.Value, rootPart))
+        foreach (var child in GetBodyPartChildren(root, rootPart))
         {
             yield return child;
         }
@@ -330,16 +133,13 @@ public partial class SharedBodySystem
         BodyPartComponent? rootPart = null)
     {
         if (id is null
-            || !Resolve(id.Value, ref body, logMissing: false)
-            || body is null // Shitmed Change
-            || body.RootContainer == null // Shitmed Change
-            || body.RootContainer.ContainedEntity is null
-            || !Resolve(body.RootContainer.ContainedEntity.Value, ref rootPart))
+            || GetRootPartOrNull((id.Value, body)) is not { } root
+            || !Resolve(root, ref rootPart, logMissing: false))
         {
             yield break;
         }
 
-        foreach (var child in GetBodyPartChildren(body.RootContainer.ContainedEntity.Value, rootPart))
+        foreach (var child in GetBodyPartChildren(root, rootPart))
         {
             if ((int) (child.Component.PartType & BodyPartType.Vital) != 0)
                 yield return child;
@@ -373,13 +173,12 @@ public partial class SharedBodySystem
         EntityUid bodyId,
         BodyComponent? body = null)
     {
-        if (!Resolve(bodyId, ref body, logMissing: false)
-            || body.RootContainer.ContainedEntity is null)
+        if (GetRootPartOrNull((bodyId, body)) is not { } root)
         {
             yield break;
         }
 
-        foreach (var slot in GetAllBodyPartSlots(body.RootContainer.ContainedEntity.Value))
+        foreach (var slot in GetAllBodyPartSlots(root))
         {
             yield return slot;
         }
@@ -408,40 +207,48 @@ public partial class SharedBodySystem
         if (TryGetRootPart(bodyId, out var root) && TryComp(root.Value.Owner, out GibbableComponent? gibbable)) // ShitMed - TryGet
             gibSoundOverride ??= gibbable.GibSound;
 
+        // GraveShift - before the limbs go: what is in a hand falls together with it
+        var items = HasComp<InventoryComponent>(bodyId) ? _inventory.GetHandOrInventoryEntities(bodyId).ToArray() : [];
 
         var parts = GetBodyChildren(bodyId, body).ToArray();
         gibs.EnsureCapacity(parts.Length);
         foreach (var part in parts)
         {
+            // GraveShift - what is in the limb or hangs on it drops first, it used to be inside
+            if (gibOrgans || contents != GibContentsOption.Skip)
+                DropChildren(bodyId, part.Id, ref gibs, splatDirection, splatModifier, splatCone);
 
             _gibbingSystem.TryGibEntityWithRef(bodyId, part.Id, gib, contents, ref gibs, playAudio: false,
                 launchGibs: true, launchDirection: splatDirection, launchImpulse: GibletLaunchImpulse * splatModifier,
                 launchImpulseVariance: GibletLaunchImpulseVariance, launchCone: splatCone,
                 allowedContainers: allowedContainers, excludedContainers: excludedContainers);
-
-            if (!gibOrgans)
-                continue;
-
-            foreach (var organ in GetPartOrgans(part.Id, part.Component))
-            {
-                _gibbingSystem.TryGibEntityWithRef(bodyId, organ.Id, GibType.Drop, GibContentsOption.Skip,
-                    ref gibs, playAudio: false, launchImpulse: GibletLaunchImpulse * splatModifier,
-                    launchImpulseVariance: GibletLaunchImpulseVariance, launchCone: splatCone,
-                    allowedContainers: allowedContainers, excludedContainers: excludedContainers);
-            }
         }
 
         var bodyTransform = Transform(bodyId);
-        if (TryComp<InventoryComponent>(bodyId, out var inventory))
+        foreach (var item in items) // GraveShift
         {
-            foreach (var item in _inventory.GetHandOrInventoryEntities(bodyId))
-            {
-                SharedTransform.DropNextTo(item, (bodyId, bodyTransform));
-                gibs.Add(item);
-            }
+            if (TerminatingOrDeleted(item))
+                continue;
+
+            SharedTransform.DropNextTo(item, (bodyId, bodyTransform));
+            gibs.Add(item);
         }
         _audioSystem.PlayPredicted(gibSoundOverride, bodyTransform.Coordinates, null);
         return gibs;
+    }
+
+    // GraveShift
+    private void DropChildren(EntityUid outer, EntityUid limb, ref HashSet<EntityUid> gibs, Vector2? direction, float modifier, Angle cone)
+    {
+        if (!_parentQuery.TryComp(limb, out var parent))
+            return;
+
+        foreach (var child in parent.Children.ToArray())
+        {
+            _gibbingSystem.TryGibEntityWithRef(outer, child, GibType.Drop, GibContentsOption.Skip, ref gibs, playAudio: false,
+                launchDirection: direction, launchImpulse: GibletLaunchImpulse * modifier,
+                launchImpulseVariance: GibletLaunchImpulseVariance, launchCone: cone);
+        }
     }
 
     // Shitmed Change Start
@@ -461,6 +268,7 @@ public partial class SharedBodySystem
             || part.Body is not null)
             return gibs;
 
+        DropChildren(partId, partId, ref gibs, splatDirection, splatModifier, splatCone); // GraveShift
         _gibbingSystem.TryGibEntityWithRef(partId, partId, GibType.Gib, GibContentsOption.Drop, ref gibs,
                 playAudio: true, launchGibs: true, launchDirection: splatDirection, launchImpulse: GibletLaunchImpulse * splatModifier,
                 launchImpulseVariance: GibletLaunchImpulseVariance, launchCone: splatCone);
@@ -529,8 +337,8 @@ public partial class SharedBodySystem
 
     private void OnBeingEquippedAttempt(Entity<BodyComponent> ent, ref IsEquippingAttemptEvent args)
     {
-        if (!TryComp(args.EquipTarget, out BodyComponent? targetBody)
-            || targetBody.Prototype == null
+        if (!TryComp(args.EquipTarget, out SurgicalBodyComponent? targetBody) // GraveShift
+            || targetBody.Layout == null
             || HasComp<BorgChassisComponent>(args.EquipTarget))
             return;
 
@@ -538,9 +346,8 @@ public partial class SharedBodySystem
             && bodyPart is not null)
         {
             var bodyPartString = bodyPart.Value.ToString().ToLower();
-            var prototype = Prototypes.Index(targetBody.Prototype.Value);
-            var hasPartConnection = prototype.Slots.Values.Any(slot =>
-                slot.Connections.Contains(bodyPartString));
+            var layout = Prototypes.Index(targetBody.Layout.Value); // GraveShift
+            var hasPartConnection = layout.HasSingleLimb(bodyPart.Value); // GraveShift
 
             if (hasPartConnection
                 && !GetBodyChildrenOfType(args.EquipTarget, bodyPart.Value).Any())
@@ -566,144 +373,20 @@ public partial class SharedBodySystem
         var ent = entity.Owner;
         var body = entity.Comp;
 
-        if (body.Prototype == null)
+        // GraveShift start
+        if (!_surgicalQuery.TryComp(ent, out var surgicalBody)
+            || surgicalBody.Layout == null
+            || GetRootPartOrNull(ent) == null)
             return;
 
-        var prototype = Prototypes.Index(body.Prototype.Value);
-
-        if (!TryGetRootPart(ent, out var rootPart))
-            return;
-
-        var rootSlot = prototype.Root;
-        foreach (var organ in prototype.Slots[rootSlot].Organs)
+        Restore((ent, surgicalBody), true, organ =>
         {
-            if (!Containers.TryGetContainer(rootPart.Value.Owner, GetOrganContainerId(organ.Key), out var organContainer))
-                continue;
-
-            var organEnt = organContainer.ContainedEntities.FirstOrNull();
-            if (organEnt != null)
+            foreach (var modifier in Comp<SurgicalOrganComponent>(organ).IntegrityModifiers)
             {
-                foreach (var modifier in Comp<SurgicalOrganComponent>(organEnt.Value).IntegrityModifiers)
-                {
-                    _trauma.TryRemoveOrganDamageModifier(organEnt.Value, modifier.Key.Item2, modifier.Key.Item1);
-                }
+                _trauma.TryRemoveOrganDamageModifier(organ, modifier.Key.Item2, modifier.Key.Item1);
             }
-            else
-            {
-                SpawnInContainerOrDrop(organ.Value, rootPart.Value.Owner, GetOrganContainerId(organ.Key));
-            }
-        }
-
-        Dirty(rootPart.Value.Owner, rootPart.Value.Comp);
-
-        var frontier = new Queue<string>();
-        frontier.Enqueue(rootSlot);
-
-        var cameFrom = new Dictionary<string, string>();
-        cameFrom[rootSlot] = rootSlot;
-
-        var cameFromEntities = new Dictionary<string, EntityUid>();
-        cameFromEntities[rootSlot] = rootPart.Value.Owner;
-
-        while (frontier.TryDequeue(out var currentSlotId))
-        {
-            var currentSlot = prototype.Slots[currentSlotId];
-
-            foreach (var connection in currentSlot.Connections)
-            {
-                if (!cameFrom.TryAdd(connection, currentSlotId))
-                    continue;
-
-                var connectionSlot = prototype.Slots[connection];
-                var parentEntity = cameFromEntities[currentSlotId];
-                var parentPartComponent = Comp<BodyPartComponent>(parentEntity);
-
-                if (Containers.TryGetContainer(parentEntity, GetPartSlotContainerId(connection), out var container))
-                {
-                    if (container.ContainedEntities.Count > 0)
-                    {
-                        var containedEnt = container.ContainedEntities[0];
-                        var containedPartComp = Comp<BodyPartComponent>(containedEnt);
-                        cameFromEntities[connection] = containedEnt;
-
-                        foreach (var organ in connectionSlot.Organs)
-                        {
-                            if (Containers.TryGetContainer(containedEnt, GetOrganContainerId(organ.Key), out var organContainer))
-                            {
-                                var organEnt = organContainer.ContainedEntities.FirstOrNull();
-                                if (organEnt != null)
-                                {
-                                    foreach (var modifier in Comp<SurgicalOrganComponent>(organEnt.Value).IntegrityModifiers)
-                                    {
-                                        _trauma.TryRemoveOrganDamageModifier(organEnt.Value, modifier.Key.Item2, modifier.Key.Item1);
-                                    }
-                                }
-                                else
-                                {
-                                    SpawnInContainerOrDrop(organ.Value, containedEnt, GetOrganContainerId(organ.Key));
-                                }
-                            }
-                            else
-                            {
-                                var slot = CreateOrganSlot((containedEnt, containedPartComp), organ.Key);
-                                SpawnInContainerOrDrop(organ.Value, containedEnt, GetOrganContainerId(organ.Key));
-
-                                if (slot is null)
-                                {
-                                    Log.Error($"Could not create organ for slot {organ.Key} in {ToPrettyString(ent)}");
-                                }
-                            }
-                        }
-                    }
-                    else
-                    {
-                        var childPart = SpawnAttachedTo(connectionSlot.Part, new EntityCoordinates(parentEntity, Vector2.Zero));
-                        cameFromEntities[connection] = childPart;
-
-                        var childPartComponent = Comp<BodyPartComponent>(childPart);
-
-                        var partSlot = new BodyPartSlot(connection, childPartComponent.PartType, childPartComponent.Symmetry);
-                        childPartComponent.ParentSlot = partSlot;
-                        parentPartComponent.Children.TryAdd(connection, partSlot);
-
-                        Dirty(parentEntity, parentPartComponent);
-                        Dirty(childPart, childPartComponent);
-
-                        Containers.Insert(childPart, container);
-
-                        SetupOrgans((childPart, childPartComponent), connectionSlot.Organs);
-                    }
-                }
-                else
-                {
-                    var childPart = SpawnAttachedTo(connectionSlot.Part, new EntityCoordinates(parentEntity, Vector2.Zero));
-                    cameFromEntities[connection] = childPart;
-
-                    var childPartComponent = Comp<BodyPartComponent>(childPart);
-
-                    var partSlot = CreatePartSlot(parentEntity, connection, childPartComponent.PartType, childPartComponent.Symmetry, parentPartComponent);
-                    childPartComponent.ParentSlot = partSlot;
-
-                    Dirty(parentEntity, parentPartComponent);
-                    Dirty(childPart, childPartComponent);
-
-                    if (partSlot is null)
-                    {
-                        Log.Error($"Could not create slot for connection {connection} in body {prototype.ID}");
-                        QueueDel(childPart);
-                        continue;
-                    }
-
-                    container = Containers.GetContainer(parentEntity, GetPartSlotContainerId(connection));
-                    Containers.Insert(childPart, container);
-
-                    SetupOrgans((childPart, childPartComponent), connectionSlot.Organs);
-                }
-
-                frontier.Enqueue(connection);
-            }
-        }
-
+        });
+        // GraveShift end
 
         if (_trauma.TryGetBodyTraumas(ent, out var traumas, bodyComp: body))
             foreach (var trauma in traumas)
@@ -734,16 +417,13 @@ public partial class SharedBodySystem
         where T : IComponent
     {
         if (id is null
-            || !Resolve(id.Value, ref body, logMissing: false)
-            || body is null
-            || body.RootContainer == null
-            || body.RootContainer.ContainedEntity is null
-            || !Resolve(body.RootContainer.ContainedEntity.Value, ref rootPart))
+            || GetRootPartOrNull((id.Value, body)) is not { } root
+            || !Resolve(root, ref rootPart, logMissing: false))
         {
             yield break;
         }
 
-        foreach (var child in GetBodyPartChildrenWithComponent<T>(body.RootContainer.ContainedEntity.Value, rootPart))
+        foreach (var child in GetBodyPartChildrenWithComponent<T>(root, rootPart))
         {
             yield return child;
         }
@@ -768,20 +448,12 @@ public partial class SharedBodySystem
 
         foreach (var slotId in part.Children.Keys)
         {
-            var containerSlotId = GetPartSlotContainerId(slotId);
+            if (ContentOf(partId, slotId, false) is not { } child || !_limbQuery.TryComp(child, out var childPart))
+                continue;
 
-            if (Containers.TryGetContainer(partId, containerSlotId, out var container))
+            foreach (var value in GetBodyPartChildrenWithComponent<T>(child, childPart))
             {
-                foreach (var containedEnt in container.ContainedEntities)
-                {
-                    if (!TryComp(containedEnt, out BodyPartComponent? childPart))
-                        continue;
-
-                    foreach (var value in GetBodyPartChildrenWithComponent<T>(containedEnt, childPart))
-                    {
-                        yield return value;
-                    }
-                }
+                yield return value;
             }
         }
     }

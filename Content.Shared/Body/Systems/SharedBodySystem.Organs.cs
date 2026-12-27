@@ -20,7 +20,7 @@ public partial class SharedBodySystem
 
     private void InitializeOrgans()
     {
-        SubscribeLocalEvent<SurgicalOrganComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<SurgicalOrganComponent, MapInitEvent>(OnMapInit, after: [typeof(InitialBodySystem)]); // GraveShift - the same order everywhere in one system
         SubscribeLocalEvent<SurgicalOrganComponent, OrganEnableChangedEvent>(OnOrganEnableChanged);
     }
 
@@ -82,7 +82,6 @@ public partial class SharedBodySystem
         if (!Resolve(parentEnt, ref parentEnt.Comp, logMissing: false))
             return null;
 
-        Containers.EnsureContainer<ContainerSlot>(parentEnt, GetOrganContainerId(slotId));
         // Shitmed Change: Don't throw when a slot already exists
         if (parentEnt.Comp.Organs.TryGetValue(slotId, out var existing))
             return existing;
@@ -108,7 +107,6 @@ public partial class SharedBodySystem
             return false;
         }
 
-        Containers.EnsureContainer<ContainerSlot>(parent.Value, GetOrganContainerId(slotId));
         slot = new OrganSlot(slotId);
 
         // Shitmed Change Start
@@ -157,10 +155,7 @@ public partial class SharedBodySystem
             return false;
         }
 
-        var containerId = GetOrganContainerId(slotId);
-
-        return Containers.TryGetContainer(partId, containerId, out var container)
-            && Containers.Insert(organId, container);
+        return PutInto(partId, organId, slotId, true); // GraveShift
     }
 
     /// <summary>
@@ -168,13 +163,7 @@ public partial class SharedBodySystem
     /// </summary>
     public bool RemoveOrgan(EntityUid organId, SurgicalOrganComponent? organ = null)
     {
-        if (!Containers.TryGetContainingContainer((organId, null, null), out var container))
-            return false;
-
-        var parent = container.Owner;
-
-        return HasComp<BodyPartComponent>(parent)
-            && Containers.Remove(organId, container);
+        return TakeOut(organId); // GraveShift
     }
 
     /// <summary>

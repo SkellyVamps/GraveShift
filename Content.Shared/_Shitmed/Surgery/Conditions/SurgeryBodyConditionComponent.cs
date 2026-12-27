@@ -2,7 +2,7 @@
 
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Content.Shared.Body.Prototypes;
+using Content.Shared._GraveShift.Body.Prototypes;
 
 namespace Content.Shared._Shitmed.Medical.Surgery.Conditions;
 
@@ -13,7 +13,7 @@ namespace Content.Shared._Shitmed.Medical.Surgery.Conditions;
 public sealed partial class SurgeryBodyConditionComponent : Component
 {
     [DataField(required: true)]
-    public HashSet<ProtoId<BodyPrototype>> Accepted = default!;
+    public HashSet<ProtoId<BodyLayoutPrototype>> Accepted = default!;
 
     [DataField]
     public bool Inverse;

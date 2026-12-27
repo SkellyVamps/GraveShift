@@ -12,6 +12,9 @@
       Normal: 65
       Damaged: 30
       Destroyed: 0
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: Edible
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi

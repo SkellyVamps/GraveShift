@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using Content.Shared.Body;
 using Content.Shared.Humanoid;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Body.Looks;

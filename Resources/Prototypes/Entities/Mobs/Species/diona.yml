@@ -3,7 +3,7 @@
 - type: entity
   save: false
   name: Urist McPlants
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyDiona, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobDiona
   abstract: true
   components:
@@ -31,7 +31,6 @@
     sprite: Mobs/Species/Diona/parts.rsi
     state: full
   - type: Body
-    prototype: Diona
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Damageable

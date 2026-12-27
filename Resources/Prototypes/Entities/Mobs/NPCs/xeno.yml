@@ -379,12 +379,11 @@
 
 - type: entity
   name: space adder
-  parent: [SimpleSpaceMobBase, BaseSlicingRefinableButchering, BaseMobDestructible]
+  parent: [ InitialBodySpaceAdder, SimpleSpaceMobBase, BaseSlicingRefinableButchering, BaseMobDestructible ] # GraveShift
   id: MobPurpleSnake
   description: A menacing purple snake from Kepler-283c.
   components:
   - type: Body # Shitmed Change
-    prototype: SpaceAdder
   - type: SurgeryTarget # Shitmed
   - type: UserInterface # Shitmed
     interfaces:
@@ -464,13 +463,12 @@
 
 - type: entity
   name: space adder
-  parent: [MobPurpleSnake, BaseSlicingRefinableButchering]
+  parent: [ InitialBodySpaceAdder, MobPurpleSnake, BaseSlicingRefinableButchering ] # GraveShift
   id: MobSmallPurpleSnake
   suffix: small
   description: A smaller version of the menacing purple snake from Kepler-283c.
   components:
   - type: Body # Shitmed Change
-    prototype: SpaceAdder
   - type: SurgeryTarget # Shitmed
   - type: UserInterface # Shitmed
     interfaces:

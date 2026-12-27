@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Events; // GraveShift
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
@@ -32,7 +33,36 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
     private const string BleedingSuffix = "Bleeding";
     private const string MinorSuffix = "Minor";
     #endregion
+    // GraveShift - limbs that came or went. While the server's state is applied, a limb may not know yet what it hangs on.
+    private readonly HashSet<EntityUid> _moved = [];
+
     #region Initialization
+    // GraveShift
+    public override void FrameUpdate(float frameTime)
+    {
+        base.FrameUpdate(frameTime);
+        if (_moved.Count == 0)
+            return;
+
+        // The blood of a hand or foot is drawn on its arm or leg, together with the blood of that. So they come last.
+        foreach (var limb in _moved.Where(uid => HasComp<WoundableVisualsComponent>(uid)).OrderBy(uid => Comp<WoundableVisualsComponent>(uid).BleedingOverlay == null))
+        {
+            if (!TryComp(limb, out BodyPartComponent? part))
+                continue;
+
+            var shownOn = part.Body ?? limb;
+            while (part.Body == null && _body.GetParentPartOrNull(shownOn) is { } parent)
+            {
+                shownOn = parent;
+            }
+
+            if (TryComp(shownOn, out SpriteComponent? sprite))
+                UpdateWoundableVisuals((limb, Comp<WoundableVisualsComponent>(limb)), (shownOn, sprite));
+        }
+
+        _moved.Clear();
+    }
+
     public override void Initialize()
     {
         base.Initialize();
@@ -40,6 +70,8 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
         SubscribeLocalEvent<WoundableVisualsComponent, AfterAutoHandleStateEvent>(OnAfterAutoHandleState);
         SubscribeLocalEvent<WoundableVisualsComponent, BodyPartRemovedEvent>(OnWoundableRemoved);
         SubscribeLocalEvent<WoundableVisualsComponent, BodyPartAddedEvent>(OnWoundableConnected);
+        SubscribeLocalEvent<WoundableVisualsComponent, LimbShownEvent>((uid, comp, args) => Connect((uid, comp), args.Body)); // GraveShift
+        SubscribeLocalEvent<WoundableVisualsComponent, LimbHiddenEvent>((uid, comp, args) => Disconnect((uid, comp), args.Body)); // GraveShift
         SubscribeLocalEvent<WoundableVisualsComponent, WoundableIntegrityChangedEvent>(OnWoundableIntegrityChanged);
     }
 
@@ -80,8 +112,13 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
 
     private void OnWoundableConnected(Entity<WoundableVisualsComponent> ent, ref BodyPartAddedEvent args)
     {
-        var bodyPart = args.Part.Comp;
-        if (bodyPart.Body is not { } bodyUid || !HasComp<HumanoidAppearanceComponent>(bodyUid))
+        if (args.Part.Comp.Body is { } body) // GraveShift
+            Connect(ent, body);
+    }
+
+    private void Connect(Entity<WoundableVisualsComponent> ent, EntityUid bodyUid) // GraveShift
+    {
+        if (!HasComp<HumanoidAppearanceComponent>(bodyUid))
             return;
 
         if (ent.Comp.DamageOverlayGroups != null)
@@ -106,6 +143,7 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
         }
 
         UpdateWoundableVisuals(ent, bodyUid);
+        _moved.Add(ent); // GraveShift
     }
 
     private void OnWoundableRemoved(Entity<WoundableVisualsComponent> ent, ref BodyPartRemovedEvent args)
@@ -122,6 +160,15 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
             if (TryComp(ent, out SpriteComponent? pieceSprite))
                 UpdateWoundableVisuals((part.Id, woundableVisuals), (ent, pieceSprite));
         }
+    }
+
+    // GraveShift - every limb gets the event itself here
+    private void Disconnect(Entity<WoundableVisualsComponent> ent, EntityUid body)
+    {
+        RemoveWoundableLayers(body, ent);
+        if (TryComp(ent, out SpriteComponent? sprite))
+            UpdateWoundableVisuals(ent, (ent, sprite));
+        _moved.Add(ent);
     }
 
     private void OnWoundableIntegrityChanged(Entity<WoundableVisualsComponent> ent, ref WoundableIntegrityChangedEvent args)

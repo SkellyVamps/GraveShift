@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyFeroxi, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobFeroxi
   name: Urist McFin
   save: false
@@ -29,7 +29,6 @@
     sprite: _Goobstation/Mobs/Species/Feroxi/parts.rsi #RedTerror Goob Resprite
     state: full
   - type: Body
-    prototype: Feroxi
   - type: Speech
     speechSounds: Tenor
     speechVerb: Feroxi

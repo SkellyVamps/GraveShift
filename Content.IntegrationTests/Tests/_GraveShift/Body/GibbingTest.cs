@@ -32,6 +32,7 @@ using Content.Shared.GameTicking;
 using Content.Shared.Gibbing;
 using Content.Shared.Gibbing.Components;
 using Content.Shared.Construction;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Implants;
 using Content.Shared.Inventory;
 using Content.Shared.Kitchen;
@@ -180,6 +181,28 @@ public sealed class GibbingTest : GameTest
     {
         await PrepareVictim();
         await AssertRemains(() => _body.GibBody(_victim, gibOrgans));
+    }
+
+    [Test]
+    [Description("What was in a hand is one of the pieces, like what was worn. A detective finds the owner's DNA on both, and the crusher keeps both.")]
+    public async Task HeldAndWornItems()
+    {
+        await PrepareVictim();
+        await Server.WaitAssertion(() =>
+        {
+            var held = SEntMan.SpawnAtPosition("Crowbar", _coords);
+            Assert.That(SEntMan.System<SharedHandsSystem>().TryPickupAnyHand(_victim, held));
+            var pieces = _body.GibBody(_victim);
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(pieces, Is.SupersetOf(new[] { held, _worn }));
+                foreach (var item in new[] { held, _worn })
+                {
+                    Assert.That(SEntMan.GetComponent<TransformComponent>(item).ParentUid, Is.EqualTo(_coords.EntityId));
+                    Assert.That(SEntMan.TryGetComponent(item, out ForensicsComponent? forensics) && forensics.DNAs.Count > 0, SEntMan.ToPrettyString(item).ToString());
+                }
+            }
+        });
     }
 
     [Test]

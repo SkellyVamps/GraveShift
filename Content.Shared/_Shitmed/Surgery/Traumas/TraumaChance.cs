@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Medical.Surgery.Pain.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
@@ -120,7 +121,8 @@ public sealed partial class OrganTraumaChance : TraumaChance
         var hasOrgan = false;
         foreach (var organ in body.GetPartOrgans(args.Target, args.Part))
         {
-            if (organ.Component.OrganIntegrity <= 0)
+            if (organ.Component.OrganIntegrity <= 0
+                || args.EntityManager.HasComponent<InertOrganComponent>(organ.Id)) // GraveShift
                 continue;
 
             hasOrgan = true;

@@ -1,5 +1,5 @@
 - type: entity
-  parent: [SimpleMobBase, SolutionVermin, BaseSlicingRefinableButchering] # Goob - no BaseMobAnimal
+  parent: [ InitialBodyMouse, SimpleMobBase, SolutionVermin, BaseSlicingRefinableButchering ] # Goob - no BaseMobAnimal; GraveShift - body list
   id: MobMouse
   name: mouse
   description: Squeak!
@@ -171,7 +171,6 @@
   - type: VentCrawler # goobstation - Ventcrawl
     enterDelay: 0.5
   - type: Body
-    prototype: Mouse
   - type: SolutionManager # GraveShift - converted from the old format. The food solution is SolutionVermin's
     solutions:
     - SolutionMeleeMouse

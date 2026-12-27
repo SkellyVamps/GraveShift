@@ -2,7 +2,7 @@
 
 - type: entity
   abstract: true
-  parent: [ SimpleMobBase, MobCombat, BaseSlicingRefinableButchering, BaseMobDestructible ] # Goob - no BaseMobSlimes (Nubody), no MobNightVision
+  parent: [ InitialBodySlimes, SimpleMobBase, MobCombat, BaseSlicingRefinableButchering, BaseMobDestructible ] # Goob - no BaseMobSlimes (Nubody), no MobNightVision; GraveShift - body list
   id: BaseMobAdultSlime # Goob
   name: basic slime
   description: It looks so much like jelly. I wonder what it tastes like?
@@ -92,7 +92,6 @@
         messages: [ "slime-hurt-by-water-popup" ]
         probability: 0.25
   - type: Body
-    prototype: Slimes
   - type: SurgicalBody # GraveShift
     requiredLegs: 1
   - type: MeleeWeapon

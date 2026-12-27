@@ -7,6 +7,7 @@ using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Shared._Shitmed.Body.Organ;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared._Shitmed.Targeting;
+using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
@@ -83,6 +84,20 @@ public sealed class SavedBodyTest : GameTest
     }
 
     /// <summary>
+    /// The limbs of a body or of a severed limb whose wounds have wrong links to those of other limbs.
+    /// </summary>
+    private List<string> WrongLinks(EntityUid root)
+    {
+        var limbs = _body.GetBodyPartChildren(root).Select(limb => limb.Id).ToList();
+        return limbs.Where(limb =>
+                LimbTestAccess.WoundRoot(SEntMan, limb) != root
+                || LimbTestAccess.WoundParent(SEntMan, limb) != (limb == root ? null : _body.GetParentPartOrNull(limb))
+                || !LimbTestAccess.WoundChildren(SEntMan, limb).ToHashSet().SetEquals(limbs.Where(child => child != root && _body.GetParentPartOrNull(child) == limb)))
+            .Select(NameOf)
+            .ToList();
+    }
+
+    /// <summary>
     /// The limbs that lie around, with what is still attached to them.
     /// </summary>
     private List<string> DescribeLooseLimbs(EntityUid map)
@@ -130,9 +145,10 @@ public sealed class SavedBodyTest : GameTest
     }
 
     [Test]
-    [Description("A missing arm stays missing and lies next to the body, a transplanted heart stays, and every wound is still on its part. "
+    [Description("A missing arm and leg stay missing and lie next to the body, the leg with its foot, a transplanted heart stays, and every wound is still on its part. "
                  + "The arm can be put back on. "
-                 + "Not covered, because it is lost today: the damage, the blood, how bad a wound is, and the links between limbs that wounds use.")]
+                 + "The wounds see the same tree of limbs as the body. "
+                 + "Not covered, because it is lost today: the damage, the blood and how bad a wound is.")]
     public async Task HurtBodiesComeBack()
     {
         var before = new Dictionary<string, (string Parts, string Wounds)>();
@@ -141,6 +157,8 @@ public sealed class SavedBodyTest : GameTest
         var mended = new Dictionary<string, string>();
         List<string> limbs = [];
         List<string> loadedLimbs = [];
+        List<string> wrongLinks = [];
+        List<string> legs = [];
         // The asserts are on the thread of the test: on the server's, NUnit writes them down for the test that started the server.
         await Server.WaitPost(() =>
         {
@@ -153,6 +171,11 @@ public sealed class SavedBodyTest : GameTest
                 var (parent, slot) = _body.GetParentPartAndSlotOrNull(arm)!.Value;
                 arms.Add(prototype, (NameOf(arm), slot));
                 _wounds.AmputateWoundableSafely(parent, arm);
+
+                // With its foot.
+                var leg = _body.GetBodyChildrenOfType(body, BodyPartType.Leg, symmetry: BodyPartSymmetry.Left).Single().Id;
+                legs.Add(NameOf(leg));
+                _body.TryDetachPart(leg);
 
                 var chest = _body.GetBodyChildrenOfType(body, BodyPartType.Chest).Single().Id;
                 foreach (var heart in _body.GetBodyOrganEntityComps<HeartComponent>(body))
@@ -178,11 +201,13 @@ public sealed class SavedBodyTest : GameTest
 
             var loadedMap = loaded.Value.Owner;
             loadedLimbs = DescribeLooseLimbs(loadedMap);
+            wrongLinks.AddRange(legs.SelectMany(leg => WrongLinks(GetLooseLimb(loadedMap, leg))));
             foreach (var (prototype, body) in GetBodies(loadedMap))
             {
                 after.Add(prototype, (DescribeParts(body), DescribeWounds(body)));
 
                 var chest = _body.GetBodyChildrenOfType(body, BodyPartType.Chest).Single().Id;
+                wrongLinks.AddRange(WrongLinks(chest));
                 _body.AttachPart(chest, arms[prototype].Slot, GetLooseLimb(loadedMap, arms[prototype].Name));
                 mended.Add(prototype, DescribeLimbs(body));
             }
@@ -192,7 +217,9 @@ public sealed class SavedBodyTest : GameTest
         {
             Assert.That(before[Bodies[0]].Parts, Does.Contain(Heart.Id));
             Assert.That(limbs, Has.Count.GreaterThanOrEqualTo(Bodies.Length));
+            Assert.That(limbs.Count(limb => limb.Contains("Foot") && limb.Contains("Leg")), Is.EqualTo(Bodies.Length));
             Assert.That(loadedLimbs, Is.EqualTo(limbs));
+            Assert.That(wrongLinks, Is.Empty);
             Assert.That(after.Keys, Is.EquivalentTo(before.Keys));
             foreach (var (prototype, (parts, wounds)) in after)
             {

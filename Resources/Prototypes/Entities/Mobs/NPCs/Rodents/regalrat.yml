@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: [ SimpleMobBase, MobCombat ] # Goob - no BaseMobRat (Nubody), Goob body/nightvision/butchering below
+  parent: [ InitialBodyRatKing, SimpleMobBase, MobCombat ] # Goob - no BaseMobRat (Nubody), Goob body/nightvision/butchering below; GraveShift - body list
   id: MobRatKing
   name: rat king
   description: He's da rat. He make da roolz.
@@ -94,8 +94,7 @@
     understands:
     - TauCetiBasic
     - Mouse
-  - type: Body
-    prototype: RatKing # Goobstation?
+  - type: Body # Goobstation?
   - type: SurgicalBody # GraveShift
     requiredLegs: 0 # TODO: Make more than 1 leg, set to 0 to avoid sprint speed being reset by the body system
   - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
@@ -206,7 +205,7 @@
     - MinorAntagonists
 
 - type: entity
-  parent: [ SimpleMobBase, MobCombat ] # Goob - no BaseMobRat (Nubody)
+  parent: [ InitialBodyRat, SimpleMobBase, MobCombat ] # Goob - no BaseMobRat (Nubody); GraveShift - body list
   id: MobRatServant
   categories: [ HideSpawnMenu ] #Must be configured to a King or the AI breaks.
   name: rat servant
@@ -318,7 +317,6 @@
     - Mouse
     - TauCetiBasic
   - type: Body
-    prototype: Rat
   - type: SurgicalBody # GraveShift
     requiredLegs: 0 # TODO: Make more than 1 leg, set to 0 to avoid sprint speed being reset by the body system
   - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)

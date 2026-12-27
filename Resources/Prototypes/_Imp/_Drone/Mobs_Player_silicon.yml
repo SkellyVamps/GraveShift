@@ -4,6 +4,7 @@
   save: false
   abstract: true
   id: PlayerSiliconBase #for player controlled silicons. it's a shitty name, idk why they did it like that.
+  parent: InitialBodyDrone # GraveShift
   components:
   - type: VoiceChatEffect # Goobstation - Voice chat
     effect: Robot
@@ -70,7 +71,6 @@
     showInHands: false
   - type: ComplexInteraction
   - type: Body
-    prototype: Drone
   - type: SurgicalBody # GraveShift
   - type: IntrinsicRadioReceiver
   - type: IntrinsicRadioTransmitter

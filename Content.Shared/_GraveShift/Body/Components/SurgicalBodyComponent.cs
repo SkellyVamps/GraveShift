@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Prototypes;
 using Content.Shared._Shitmed.Body;
-using Content.Shared.Body.Components;
+using Content.Shared.Body;
 using Content.Shared.Body.Systems;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._GraveShift.Body.Components;
 
 /// <summary>
-/// What Goob's limbs, wounds and surgery need to know about a body. These fields were part of
-/// <see cref="BodyComponent"/>, which is to be replaced by official's.
+/// What Goob's limbs, wounds and surgery need to know about a body, next to official's <see cref="BodyComponent"/>.
 /// </summary>
 /// <remarks>
 /// Everything with a body has this too. Prototypes must name both, see BodyComponentsTest. If a body is added in
@@ -20,6 +21,24 @@ namespace Content.Shared._GraveShift.Body.Components;
 [Access(typeof(SharedBodySystem))]
 public sealed partial class SurgicalBodyComponent : Component
 {
+    /// <summary>
+    /// Names the slots of its limbs, and what belongs into them.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public ProtoId<BodyLayoutPrototype>? Layout;
+
+    /// <summary>
+    /// The limb that all others hang on.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public EntityUid? RootPart;
+
+    /// <summary>
+    /// False while official's system still puts a new body together.
+    /// </summary>
+    [DataField]
+    public bool Ready;
+
     [DataField, AutoNetworkedField]
     public SoundSpecifier GibSound = new SoundCollectionSpecifier("gib");
 

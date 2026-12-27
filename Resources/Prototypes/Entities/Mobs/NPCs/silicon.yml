@@ -77,7 +77,7 @@
 - type: entity
   save: false
   abstract: true
-  parent: MobRobotic
+  parent: [ InitialBodyBot, MobRobotic ] # GraveShift
   id: MobSiliconBase
   components:
   - type: NpcFactionMember
@@ -137,7 +137,6 @@
     - Unimplantable
     - SiliconMob
   - type: Body
-    prototype: Bot
   - type: SurgicalBody # GraveShift
     bodyType: Simple
   - type: Speech
@@ -524,7 +523,7 @@
     rotation: -90
 
 - type: entity
-  parent: [ MobSiliconBase, MobCombat ]
+  parent: [ InitialBodyHugBot, MobSiliconBase, MobCombat ] # GraveShift
   id: MobHugBot
   name: hugbot
   description: Awww, who needs a hug?
@@ -551,7 +550,6 @@
   - type: ComplexInteraction # Hugging is a complex interaction, apparently.
   - type: HugBot
   - type: Body
-    prototype: HugBot
   - type: HTN
     rootTask:
       task: HugBotCompound

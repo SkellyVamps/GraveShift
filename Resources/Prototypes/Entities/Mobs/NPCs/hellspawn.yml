@@ -3,6 +3,7 @@
 - type: entity
   name: hellspawn
   parent:
+  - InitialBodyAnimal # GraveShift
   - BaseSimpleMob
   - MobCombat
   - MobBloodstream
@@ -32,7 +33,6 @@
     factions:
       - SimpleHostile
   - type: Body
-    prototype: Animal
   - type: SurgicalBody # GraveShift
     bodyType: Simple
   - type: Damageable

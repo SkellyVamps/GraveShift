@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
 using Content.Server.Body.Systems;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Components;
@@ -88,6 +89,7 @@ namespace Content.Server._Shitmed.Body.Systems
         private void OnEyesRemoved(EntityUid uid, EyesComponent component, EntGotRemovedFromContainerMessage args)
         {
             if (TerminatingOrDeleted(uid)
+                || _bodySystem.GetParentPartOrNull(uid) != null // GraveShift - they are still in their head, which comes off
                 || !TryComp(args.Entity, out SurgicalOrganComponent? organ)
                 || !organ.Body.HasValue
                 || !TryComp(organ.Body.Value, out BlindableComponent? blindable))

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
 using Content.Server.Atmos.Components;
 using Content.Shared.Atmos.Components; // GraveShift
 using Content.Server.Atmos.EntitySystems;
@@ -28,10 +29,9 @@ namespace Content.IntegrationTests.Tests.Body
 - type: entity
   name: HumanLungDummy
   id: HumanLungDummy
+  parent: InitialBodyHuman # GraveShift
   components:
   - type: SolutionManager # GraveShift - was the old format
-  - type: Body
-    prototype: Human
   - type: MobState
     allowedStates:
       - Alive

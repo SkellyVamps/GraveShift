@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ BaseSimpleMob, FlyingMobBase ]
+  parent: [ InitialBodyColossusBody, BaseSimpleMob, FlyingMobBase ] # GraveShift
   abstract: true
   id: MobCosmicColossusBase
   name: entropic colossus
@@ -88,8 +88,7 @@
         - FlyingMobLayer
   - type: WarpPoint
     follow: true
-  - type: Body
-    prototype: ColossusBody # Goob
+  - type: Body # Goob
   - type: SurgicalBody # GraveShift
     requiredLegs: 0
   - type: Emoting

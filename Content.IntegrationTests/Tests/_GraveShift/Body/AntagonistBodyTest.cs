@@ -41,6 +41,7 @@ using Content.Shared.EntityEffects;
 using Content.Shared.EntityEffects.Effects.Body;
 using Content.Shared.FixedPoint;
 using Content.Shared.Heretic;
+using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Magic.Events;
 using Content.Shared.Mind;
@@ -72,6 +73,7 @@ public sealed class AntagonistBodyTest : BodyFeatureTest
     [SidedDependency(Side.Server)] private readonly FaceHuggerSystem _faceHuggers = default!;
     [SidedDependency(Side.Server)] private readonly MobStateSystem _mobStates = default!;
     [SidedDependency(Side.Server)] private readonly SharedEntityEffectsSystem _effects = default!;
+    [SidedDependency(Side.Server)] private readonly SharedInteractionSystem _interactions = default!;
     [SidedDependency(Side.Server)] private readonly SharedMindSystem _minds = default!;
     [SidedDependency(Side.Server)] private readonly SharedSolutionContainerSystem _solutions = default!;
     [SidedDependency(Side.Server)] private readonly ZombieSystem _zombies = default!;
@@ -280,6 +282,7 @@ public sealed class AntagonistBodyTest : BodyFeatureTest
             var all = Pieces();
             var head = Limb(body, BodyPartType.Head);
             var brain = Organ<BrainComponent>(body);
+            var ears = Organ<EarsComponent>(body);
             using (Assert.EnterMultipleScope())
             {
                 var bites = new List<string>();
@@ -292,11 +295,11 @@ public sealed class AntagonistBodyTest : BodyFeatureTest
                 Assert.That(bites,
                     Is.EqualTo(new[]
                     {
-                        // They don't want the brain, so that it goes with the head.
-                        "OrganHumanTongue", "OrganHumanEyes", "HeadHuman+OrganHumanBrain",
+                        // They don't want the brain, the ears and the appendix, so that those go with the limb.
+                        "OrganHumanTongue", "OrganHumanEyes", "HeadHuman+OrganHumanBrain+OrganHumanEars",
                         "LeftHandHuman", "LeftArmHuman", "RightHandHuman", "RightArmHuman",
                         "LeftFootHuman", "LeftLegHuman", "RightFootHuman", "RightLegHuman",
-                        "Butt", "OrganHumanKidneys", "OrganHumanLiver", "OrganHumanStomach", "GroinHuman",
+                        "Butt", "OrganHumanKidneys", "OrganHumanLiver", "OrganHumanStomach", "GroinHuman+OrganHumanAppendix",
                         "OrganHumanLungs", "OrganHumanHeart",
                     }));
                 Assert.That(Body.GetBodyChildren(body).Select(p => p.Component.PartType), Is.EqualTo(new[] { BodyPartType.Chest }));
@@ -305,7 +308,7 @@ public sealed class AntagonistBodyTest : BodyFeatureTest
                 Assert.That(all.Where(p => Prototype(p) != "ChestHuman").Where(p => !SEntMan.EntityExists(p) || SEntMan.IsQueuedForDeletion(p)),
                     Is.Empty,
                     "Pieces are gone.");
-                Assert.That(Body.GetPartOrgans(head).Select(o => o.Id), Is.EqualTo(new[] { brain }));
+                Assert.That(Body.GetPartOrgans(head).Select(o => o.Id), Is.EqualTo(new[] { brain, ears }));
             }
 
             List<EntityUid> Pieces()
@@ -426,9 +429,17 @@ public sealed class AntagonistBodyTest : BodyFeatureTest
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(OrganNames(body), Does.Not.Contain("XenomorphInfection"), "The embryo is still there.");
-                Assert.That(SEntMan.GetComponent<TransformComponent>(larva).ParentUid, Is.EqualTo(chest));
+                Assert.That(Body.GetParentPartOrNull(larva), Is.EqualTo(chest));
+                Assert.That(_interactions.CanAccess(larva, chest));
+                foreach (var other in new[] { body, Limb(body, BodyPartType.Arm), Organ<HeartComponent>(body) })
+                {
+                    Assert.That(_interactions.CanAccess(larva, other), Is.False, $"The larva reaches {Prototype(other)}.");
+                    Assert.That(other == body || !_interactions.CanAccess(body, other), $"The body reaches into itself for {Prototype(other)}.");
+                }
+
                 RaiseDoAfter(larva, larva, body, new LarvaBurstDoAfterEvent());
-                Assert.That(SEntMan.GetComponent<TransformComponent>(larva).ParentUid, Is.Not.EqualTo(chest));
+                Assert.That(Body.GetParentPartOrNull(larva), Is.Null);
+                Assert.That(SEntMan.GetComponent<TransformComponent>(larva).ParentUid, Is.EqualTo(SEntMan.GetComponent<TransformComponent>(body).ParentUid), "The larva is still in the body.");
                 Assert.That(SEntMan.HasComponent<XenomorphLarvaVictimComponent>(body), Is.False);
                 Assert.That(Body.GetBodyChildren(body).Count(), Is.EqualTo(11));
             }

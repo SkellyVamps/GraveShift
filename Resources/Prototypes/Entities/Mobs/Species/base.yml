@@ -3,6 +3,7 @@
 - type: entity
   save: false
   parent:
+  - InitialBodyHuman # GraveShift
   - BaseMob
   - MobDamageable
   - MobPolymorphable
@@ -138,7 +139,6 @@
     - GraveShiftStatusEffectVulgarity # Goobstation - add Profanol
     - GraveShiftStatusEffectDementia # Goobstation - Amnestic spray!
   - type: Body
-    prototype: Human
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Identity
@@ -343,7 +343,7 @@
 - type: entity
   save: false
   id: BaseSpeciesDummy
-  parent: InventoryBase
+  parent: [ InitialBodyHuman, InventoryBase ] # GraveShift
   abstract: true
   components:
   - type: Hands
@@ -405,7 +405,6 @@
   - type: HumanoidAppearance
     species: Human
   - type: Body
-    prototype: Human
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Absorbable # Goobstation - changelings

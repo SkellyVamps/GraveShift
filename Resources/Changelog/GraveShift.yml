@@ -315,3 +315,13 @@ Entries:
     message: "Voice masks, voice modulators and voice disguisers no longer offer the icons of the senior jobs and of admins."
   id: 26
   time: '2026-12-27T14:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Bodies are built in the official way inside. Surgery, wounds and limbs work as before."
+  - type: Add
+    message: "Many species have ears and an appendix as organs. They do nothing yet."
+  - type: Fix
+    message: "Blood and damage show on a hand or foot again after its whole arm or leg was put back on."
+  id: 27
+  time: '2026-12-27T19:00:00.0000000+00:00'

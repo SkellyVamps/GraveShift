@@ -5,6 +5,7 @@ using System.Numerics;
 using Content.Client.Examine;
 using Content.Client.Gameplay;
 using Content.Client.Popups;
+using Content.Shared.Body.Systems; // GraveShift
 using Content.Shared.CCVar;
 using Content.Shared.Examine;
 using Content.Shared.Tag;
@@ -33,6 +34,7 @@ namespace Content.Client.Verbs
         [Dependency] private IStateManager _stateManager = default!;
         [Dependency] private IEyeManager _eyeManager = default!;
         [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private SharedBodySystem _body = default!; // GraveShift
         [Dependency] private SharedContainerSystem _containers = default!;
         [Dependency] private IConfigurationManager _cfg = default!;
         [Dependency] private EntityLookupSystem _lookup = default!;
@@ -117,7 +119,8 @@ namespace Content.Client.Verbs
                     // E.g., if a security guard is on a segway and gets thrown in a locker, this wouldn't let you see the guard.
                     foreach (var ent in container.ContainedEntities)
                     {
-                        if (!entities.Contains(ent))
+                        // GraveShift - something that lives in a body does not see all limbs and organs
+                        if (!entities.Contains(ent) && _body.CanReachInBody(player, ent) != false)
                             entities.Add(ent);
                     }
                 }

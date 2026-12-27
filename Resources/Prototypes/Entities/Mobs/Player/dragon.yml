@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: [ SimpleSpaceMobBase, FlyingMobBase, BaseSlicingRefinableButchering, MobNightVision, BaseMobIrradiated ]
+  parent: [ InitialBodySpaceDragon, SimpleSpaceMobBase, FlyingMobBase, BaseSlicingRefinableButchering, MobNightVision, BaseMobIrradiated ] # GraveShift
   id: BaseMobDragon
   suffix: ""
   name: space dragon
@@ -9,7 +9,6 @@
   abstract: true
   components:
   - type: Body # Shitmed
-    prototype: SpaceDragon
   - type: SurgeryTarget # Shitmed
   - type: UserInterface # Shitmed
     interfaces:

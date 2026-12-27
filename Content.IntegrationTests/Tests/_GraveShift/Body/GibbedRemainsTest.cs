@@ -42,13 +42,13 @@ public sealed partial class GibbedRemainsTest : BodyFeatureTest
     // A chest is never left.
     private const string Expected = """
         MobHuman gibbed:
-            Butt OrganHumanBrain OrganHumanEyes OrganHumanHeart OrganHumanKidneys OrganHumanLiver
-            OrganHumanLungs OrganHumanStomach OrganHumanTongue Puddle
+            Butt OrganHumanAppendix OrganHumanBrain OrganHumanEars OrganHumanEyes OrganHumanHeart OrganHumanKidneys
+            OrganHumanLiver OrganHumanLungs OrganHumanStomach OrganHumanTongue Puddle
         MobHuman without organs:
             Puddle
         MobHuman in pieces:
-            Butt GroinHuman HeadHuman LeftArmHuman LeftFootHuman LeftHandHuman LeftLegHuman OrganHumanBrain
-            OrganHumanEyes OrganHumanHeart OrganHumanKidneys OrganHumanLiver OrganHumanLungs OrganHumanStomach
+            Butt GroinHuman HeadHuman LeftArmHuman LeftFootHuman LeftHandHuman LeftLegHuman OrganHumanAppendix
+            OrganHumanBrain OrganHumanEars OrganHumanEyes OrganHumanHeart OrganHumanKidneys OrganHumanLiver OrganHumanLungs OrganHumanStomach
             OrganHumanTongue Puddle RightArmHuman RightFootHuman RightHandHuman RightLegHuman
         MobMouse gibbed:
             OrganAnimalHeart OrganAnimalKidneys OrganAnimalLiver OrganAnimalLungs OrganMouseEggSack
@@ -66,10 +66,10 @@ public sealed partial class GibbedRemainsTest : BodyFeatureTest
             GroinSlime HeadSlime LeftArmSlime LeftFootSlime LeftHandSlime LeftLegSlime OrganSlimeLungs Puddle
             RightArmSlime RightFootSlime RightHandSlime RightLegSlime SentientSlimeCore
         MobIPC gibbed:
-            OrganIPCEyes OrganIPCPump OrganIPCTongue PositronicBrain
+            OrganIPCEars OrganIPCEyes OrganIPCPump OrganIPCTongue PositronicBrain
         MobIPC without organs:
         MobIPC in pieces:
-            GroinIPC HeadIPC LeftArmIPC LeftFootIPC LeftHandIPC LeftLegIPC OrganIPCEyes OrganIPCPump
+            GroinIPC HeadIPC LeftArmIPC LeftFootIPC LeftHandIPC LeftLegIPC OrganIPCEars OrganIPCEyes OrganIPCPump
             OrganIPCTongue PositronicBrain RightArmIPC RightFootIPC RightHandIPC RightLegIPC
         MobDiona gibbed:
             OrganDionaNymphBrain OrganDionaNymphLungs OrganDionaNymphStomach Puddle

@@ -2954,7 +2954,7 @@ Limbs and wounds:
 - Broken bones and hurt arms never slow work, and broken bones never cause fumbling. Only a badly hurt hand does.
 - Walking speed follows a bone one change late, and the loss of a foot only at the next change of a bone.
 - A limb that a surgeon cut off and put back can't be healed until it is hurt again, and a wounded limb no longer hurts.
-- A right arm put in the free left arm place is accepted, but does not work.
+- A right arm put in the free left arm place is accepted, but does not work. Repaired in stage 6: it is refused.
 - Gloves and shoes stay on after both hands or feet are lost. A tourniquet can't go on a stump.
 - The body picture shows a lost limb only after another limb changes.
 - Wounds under 6 damage on the chest never disappear.
@@ -2979,7 +2979,7 @@ Looks:
 - The first wound of a limb is often drawn late.
 - A marking with a wrong number of colours turns white. The converter of stage 7 handles this.
 
-Bodies in saved maps lose damage, wound severity, wound links and blood. Living mobs are normally not saved with a map.
+Bodies in saved maps lose damage, wound severity and blood, and until stage 6 also the links between the wounds of their limbs. Living mobs are normally not saved with a map.
 
 **Odd, may be intended:** the leg from an autosurgeon comes without a foot, the devil's contract takes the leg but leaves the foot,
 and a Diona gibbed without organs still leaves two nymphs.
@@ -3068,3 +3068,49 @@ Files in `Resources/Prototypes/_GraveShift/Partial/` add to prototypes written e
 The first use is the talk key and speaker volume of handheld radios and intercoms, which moved there unchanged.
 
 Judgement calls: only that folder is used for such additions, and the linter reports an addition whose original is gone.
+
+## Body system, stage 6, the storage switch, 2026-12-27
+
+Limbs and organs are stored official's way. Our organs, limbs, species and looks stay. How it
+works and how to change a body is in `Docs/Designs/body-system-port.md`, "From stage 6".
+
+What changes for players, all old faults:
+
+- A right limb no longer goes into a left place, and the other way around.
+- When an arm is deleted while it is on, its hand goes with it and the held item falls. Before, a hand without a limb stayed.
+- Mice have one Multiply button instead of two.
+- Bleeding and damage of a hand are drawn on the body again after its whole arm was put back on, the same for a foot.
+
+Judgement calls:
+
+- The admin command `addhand` gives the new slot the side of the hand it adds. It always said "right" before.
+- Dragons and others gibbed by official's code still leave no limbs or organs, as today (`GibbableOrgan` is not used).
+
+Found, left as it is (also before):
+
+- A limb that is deleted stays in the wound list of the limb it hung on. `LimbSeveringTest` accepts both.
+- Mice never get the actions to call and gather other mice (`ActionMouseCall`, `ActionMouseSwarm`): the actions of their egg sack
+  replace them. The actions exist now without being given to the mouse.
+- Whoever lost the brain and is then rejuvenated stays stunned and marked as brainless, see "Organs" above.
+
+New and harmless: 13 kinds of xenomorph carry an unused second copy of their thermal vision action. They see one button, as before.
+
+### Ears and appendix
+
+By the owner's decisions of 2026-12-26 and 2026-12-27, ears are in the head and an appendix is in the groin of Human, Dwarf,
+Gingerbread, Arachnid, Moth, Reptilian, Vox, Vulpkanin, Synth and Shadowkin. Abductor, Felinid and IPC have ears only. The recorded
+files `BodyLayouts.txt` and `OrganEffects.txt` changed by exactly these organs. Vulpkanin have official's pictures of the two.
+
+They do nothing, and to keep it so they carry `InertOrgan`:
+
+- Wounds never damage them. Otherwise brain and eyes would be hit less often, and losing an ear would stun like losing a liver.
+- The devil's clause that costs an organ takes them only when no other organ is left. Otherwise it could cost nothing.
+- Slimes that eat a corpse leave them in the head and the groin, so that a corpse takes as many bites as before.
+
+What players notice: both lie there after gibbing, and ears also after a head is destroyed. The health analyser lists them as healthy
+organs. No operation takes them out or puts them in.
+
+As loose items they are organs like any other, as the ears on some maps already are: except for those of the IPC they are food,
+five biomass each and an organ in heretic rituals, and all count for the organ bounty. A gibbed body gives two of those more than before.
+
+`MedicinePatients` counts the organs without these two, so the recorded medicine files stay as they were.

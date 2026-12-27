@@ -3,7 +3,7 @@
 - type: entity
   save: false
   name: Urist McRat
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyRodentia, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobRodentia
   abstract: true
   components:
@@ -30,7 +30,6 @@
     sprite: _DV/Mobs/Species/Rodentia/parts.rsi
     state: full
   - type: Body
-    prototype: Rodentia
   - type: Speech
     speechVerb: Rodentia
     speechSounds: Squeak

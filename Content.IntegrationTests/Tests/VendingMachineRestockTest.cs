@@ -39,11 +39,10 @@ public sealed class VendingMachineRestockTest : GameTest
 - type: entity
   name: {HumanVendingDummy}
   id: {HumanVendingDummy}
+  parent: InitialBodyHuman # GraveShift
   components:
   - type: Hands
   - type: ComplexInteraction
-  - type: Body
-    prototype: Human
 
 - type: entity
   parent: FoodSnackBase

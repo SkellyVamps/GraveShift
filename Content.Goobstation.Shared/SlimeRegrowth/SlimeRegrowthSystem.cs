@@ -1,3 +1,5 @@
+using Content.Shared._GraveShift.Body.Components; // GraveShift
+using Content.Shared.Body; // GraveShift
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared._Shitmed.Damage;
@@ -157,38 +159,33 @@ public sealed partial class SlimeRegrowthSystem : EntitySystem
     {
         missing = default;
 
-        if (!TryComp<BodyComponent>(ent, out var body) ||
-            body.Prototype is not { } protoId ||
-            !_prototype.TryIndex(protoId, out var prototype) ||
-            !_body.TryGetRootPart(ent, out var root, body))
+        // GraveShift - goes through the new layouts
+        if (!TryComp<SurgicalBodyComponent>(ent, out var body) ||
+            !_prototype.TryIndex(body.Layout, out var layout) ||
+            _body.GetRootPartOrNull(ent.Owner) is not { } root)
             return false;
 
-        var visited = new HashSet<string> { prototype.Root };
-        var frontier = new Queue<(string Slot, EntityUid Part)>();
-        frontier.Enqueue((prototype.Root, root.Value.Owner));
+        var frontier = new Queue<(ProtoId<OrganCategoryPrototype> Category, EntityUid Part)>();
+        frontier.Enqueue((layout.Root, root));
 
         while (frontier.TryDequeue(out var current))
         {
-            foreach (var connection in prototype.Slots[current.Slot].Connections)
+            foreach (var (slot, category, partProto) in layout.GetLimbs(current.Category))
             {
-                if (!visited.Add(connection))
-                    continue;
-
-                if (_body.TryGetPartInSlot(current.Part, connection, out var attached)) // GraveShift
+                if (_body.TryGetPartInSlot(current.Part, slot, out var attached))
                 {
-                    frontier.Enqueue((connection, attached.Value));
+                    frontier.Enqueue((category, attached.Value));
                     continue;
                 }
 
                 if (parents != null && !parents.Contains(current.Part))
                     continue;
 
-                if (prototype.Slots[connection].Part is not { } partProto ||
-                    !_prototype.Index(partProto).TryComp<BodyPartComponent>(out var part, Factory) ||
+                if (!_prototype.Index(partProto).TryComp<BodyPartComponent>(out var part, Factory) ||
                     !ent.Comp.Parts.Contains(part.PartType))
                     continue;
 
-                missing = new MissingPart(current.Part, connection, partProto, part.PartType, part.Symmetry);
+                missing = new MissingPart(current.Part, slot, partProto, part.PartType, part.Symmetry);
                 return true;
             }
         }

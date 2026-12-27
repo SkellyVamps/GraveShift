@@ -12,12 +12,12 @@ public sealed partial class AugmentComponent : Component;
 /// <summary>
 /// Component that tracks which augments are installed on this body
 /// </summary>
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // GraveShift - the client no longer works out the list itself
 public sealed partial class InstalledAugmentsComponent : Component
 {
     /// <summary>
     /// The augments that are installed.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField] // GraveShift
     public HashSet<NetEntity> InstalledAugments = new();
 }
