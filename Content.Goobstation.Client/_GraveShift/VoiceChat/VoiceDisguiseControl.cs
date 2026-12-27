@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.StatusIcon;
 using System.Linq;
 using System.Numerics;
 using Content.Client.Stylesheets;
@@ -320,10 +321,8 @@ public sealed partial class VoiceDisguiseControl : PanelContainer
             SpeechVerb.AddItem(Loc.GetString(verb.Name));
         }
 
-        // The same icons as on an agent ID card.
-        var selectable = _proto.EnumeratePrototypes<JobIconGroupPrototype>()
-            .SelectMany(group => group.Icons)
-            .ToHashSet();
+        // The same icons as in a voice mask.
+        var selectable = SelectableJobIcons.GetAll(_proto);
         JobIcon.AddItem(Loc.GetString("voice-disguise-icon-default"));
         foreach (var icon in _proto.EnumeratePrototypes<JobIconPrototype>()
                      .Where(icon => icon.ID != NoIdIcon.Id && selectable.Contains(icon.ID))

@@ -3048,14 +3048,14 @@ Lost in the merge and repaired:
 - The ninja suit gave its throwing star and nanostrap actions only while held in the hand, not while worn.
 - Shadowling eggs held no air inside.
 
-Open questions for the owner, all left as they are:
+Decided by the owner on 2026-12-27 and done:
 
-- The spray flower pin gives no water action when worn, also in Goob. The repair would be `restrictedSlots: [ NECK ]`.
-- The radioactive xenoborg module reaches much further than in official: about 1 rad at 4 tiles and 0.27 at 15 tiles, by
-  calculation, where official stops at 4 tiles. Goob's radiation has no such limit, and Goob has no such module.
-- The light of the ship plasma projectile is white, as in Goob, although its data suggests purple.
-- The Senior Officer, Engineer, Physician and Researcher icons can probably be chosen in the voice modulator and voice mask. Goob
-  forbade that. Read from the code, not tried.
+- The spray flower pin gives its action while worn (`restrictedSlots: [ NECK ]`). In Goob it never did.
+- The radioactive xenoborg module stops at 4 tiles, as in official. Goob's radiation knows no `slope`, so the module uses
+  `terminalDecayDistance: 2` and `terminalDecaySlope: 0.5`: 4, 2, 0.83 and 0 rad at 1, 2, 3 and 4 tiles (official 3, 2, 1 and 0).
+- The light of the ship plasma projectile is purple, the colour of its radar blip.
+- The four senior job icons can't be picked in the voice mask and voice modulator, as in Goob. The Admin icon was blocked in Goob
+  too and is blocked again. Our voice disguiser follows the same list (`SelectableJobIcons`). The agent ID card never offered them.
 
 Two maps set a radiation slope that has no effect here: `Ruins/displaced_telescience.yml` and `Shuttles/ShuttleEvent/quark.yml`.
 

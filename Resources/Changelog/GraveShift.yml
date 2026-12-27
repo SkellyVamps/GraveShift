@@ -303,3 +303,15 @@ Entries:
     message: "Ordered mousetraps arrive in a crate again, and flippo lighters shine further."
   id: 25
   time: '2026-12-27T09:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "The flower pin can spray water while it is worn."
+  - type: Tweak
+    message: "The radiation of the radioactive xenoborg module ends at 4 tiles."
+  - type: Tweak
+    message: "Ship plasma shots glow purple."
+  - type: Fix
+    message: "Voice masks, voice modulators and voice disguisers no longer offer the icons of the senior jobs and of admins."
+  id: 26
+  time: '2026-12-27T14:30:00.0000000+00:00'

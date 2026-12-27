@@ -316,3 +316,4 @@
     - ActionShootWater
   - type: ItemActionGrant
     activeIfWorn: true
+    restrictedSlots: [ NECK ] # GraveShift - without this the action never appears while the pin is worn

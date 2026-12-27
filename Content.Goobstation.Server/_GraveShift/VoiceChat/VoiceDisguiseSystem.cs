@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.StatusIcon;
 using System.Linq;
 using Content.Goobstation.Server.Blob;
 using Content.Goobstation.Server.IntrinsicVoiceModulator;
@@ -567,7 +568,7 @@ public sealed partial class VoiceDisguiseSystem : EntitySystem
             !ent.Comp.Available ||
             !TryCountChange(session.UserId) ||
             speechVerb is { } verb && !_prototypes.HasIndex(verb) ||
-            jobIcon is { } icon && !IsSelectableIcon(icon))
+            jobIcon is { } icon && !SelectableJobIcons.IsSelectable(_prototypes, icon))
         {
             return false;
         }
@@ -653,20 +654,6 @@ public sealed partial class VoiceDisguiseSystem : EntitySystem
 
         _changes[user] = (changes.Start, changes.Count + 1);
         return true;
-    }
-
-    /// <summary>
-    /// The same icons as on an agent ID card.
-    /// </summary>
-    private bool IsSelectableIcon(ProtoId<JobIconPrototype> icon)
-    {
-        foreach (var group in _prototypes.EnumeratePrototypes<JobIconGroupPrototype>())
-        {
-            if (group.Icons.Contains(icon))
-                return true;
-        }
-
-        return false;
     }
 
     #endregion

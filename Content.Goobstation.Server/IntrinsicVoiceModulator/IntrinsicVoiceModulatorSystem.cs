@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Shared._GraveShift.StatusIcon; // GraveShift
 using Content.Goobstation.Shared.IntrinsicVoiceModulator; // Goobstation
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.Components; // Goobstation
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.Events; // Goobstation
@@ -113,7 +114,7 @@ public sealed partial class IntrinsicVoiceModulatorSystem : EntitySystem
     private void OnJobIconChanged(Entity<IntrinsicVoiceModulatorComponent> ent, ref IntrinsicVoiceModulatorJobIconChangedMessage args)
     {
         if (!_proto.TryIndex(args.JobIconProtoId, out var proto)
-            || !IsSelectableIcon(proto)) // Goob - AllowSelection was replaced by job icon groups upstream
+            || !SelectableJobIcons.IsSelectable(_proto, proto.ID)) // GraveShift - Goob's AllowSelection was replaced by job icon groups upstream
             return;
 
         ent.Comp.JobIconProtoId = proto.ID;
@@ -137,20 +138,5 @@ public sealed partial class IntrinsicVoiceModulatorSystem : EntitySystem
         var buiState = new IntrinsicVoiceModulatorBoundUserInterfaceState(comp.VoiceName, comp.SpeechVerbProtoId, comp.JobIconProtoId);
 
         _ui.SetUiState(uid, IntrinsicVoiceModulatorUiKey.Key, buiState);
-    }
-
-    /// <summary>
-    /// Goob - a job icon is selectable if it is part of any <see cref="Content.Shared.StatusIcon.JobIconGroupPrototype"/>
-    /// (what the agent ID card offers).
-    /// </summary>
-    private bool IsSelectableIcon(Content.Shared.StatusIcon.JobIconPrototype icon)
-    {
-        foreach (var group in _proto.EnumeratePrototypes<Content.Shared.StatusIcon.JobIconGroupPrototype>())
-        {
-            if (group.Icons.Contains(icon.ID))
-                return true;
-        }
-
-        return false;
     }
 }

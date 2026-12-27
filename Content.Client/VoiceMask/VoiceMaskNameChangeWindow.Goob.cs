@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.StatusIcon; // GraveShift
 using System.Linq;
 using System.Numerics;
 using Content.Client.Stylesheets;
@@ -28,9 +29,7 @@ public sealed partial class VoiceMaskNameChangeWindow
     public void ReloadJobIcons()
     {
         // AllowSelection was replaced upstream by job icon groups: an icon is selectable if it is in any group.
-        var selectable = _protoManager.EnumeratePrototypes<JobIconGroupPrototype>()
-            .SelectMany(group => group.Icons)
-            .ToHashSet();
+        var selectable = SelectableJobIcons.GetAll(_protoManager); // GraveShift
         var icons = _protoManager.EnumeratePrototypes<JobIconPrototype>()
             .Where(icon => selectable.Contains(icon.ID))
             .ToList();

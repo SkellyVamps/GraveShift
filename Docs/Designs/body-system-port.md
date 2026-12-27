@@ -176,7 +176,9 @@ From stage 5 (new body lists, the prepared part):
   our slots and sides. `Tools/_GraveShift/write_body_layouts.py` writes it, `--check` changes nothing, and `--initial-body FILE`
   writes official's `InitialBody` form for the switch. `BodyLayoutListTest` fails when a body and its list drift apart.
 - Ears and appendix stand apart under `laterOrgans`, for the eight bodies that official gives them to. The appendix goes into the
-  groin. Which of the species that official lacks get them is for the owner.
+  groin. **Owner's decision, 2026-12-27:** species that official lacks get the ones that are already made for them here, too: Synth and
+  Shadowkin get ears and an appendix, Abductor, Felinid and IPC get ears. They do nothing yet. This is part of stage 6, in the same
+  step as the eight species of official.
 - Our organs, limbs, 13 player mobs and marking groups stay in stage 6. Official's species files name looks components that only
   come in stage 8, so which of them to take is decided there. Stage 6 adds the `InitialBody` lists as parents of our mobs.
 - Limbs and organs used twice in one body (the drone's arms and hands, the second stomach, liver and kidneys) are the same

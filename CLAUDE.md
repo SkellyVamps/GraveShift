@@ -11,6 +11,9 @@ GraveShift is a fork of Goob Station (Space Station 14) that has been brought up
 - Keep licence headers (AGPL/MIT) and asset attribution files intact.
 - Before committing: `dotnet build --configuration Release`, the YAML linter, and `Content.IntegrationTests` must pass.
   Never skip, disable or weaken a test to get green.
+- Every push must pass the GitHub workflow "Run Pre-Commit Checks" (owner's rule, 2026-12-27). It only starts after a push, so run
+  the same check on the committed state first and push only when it passes, see "Checks". After the push, confirm that the
+  workflow passed.
 - Ask the owner before deciding a balance number, a choice between Goob and official behaviour, or a new or changed
   player-facing feature or rule. Small details inside something the owner has already agreed (wording, window layout,
   log text) can go ahead; say what was chosen in the report. Record each judgement call and each answer in
@@ -41,6 +44,14 @@ dotnet build --configuration Release
 dotnet run --project Content.YAMLLinter --configuration Release --no-build
 dotnet test Content.IntegrationTests --configuration Release --no-build -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed
 ```
+
+Before every push, after committing (`BASE` is the base commit of the open pull request):
+
+```
+pre-commit run --from-ref BASE --to-ref HEAD
+```
+
+It repairs files itself when it finds something. Commit those repairs and run it again until it passes.
 
 Keep `NUnit.MapWarningTo=Failed`: without it, a check that fails on the server's thread in a test that reuses a server is
 reported as "Skipped" instead of "Failed".
