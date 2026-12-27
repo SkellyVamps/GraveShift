@@ -23,7 +23,6 @@
   - type: RadioSpeaker
     powerRequired: true # GraveShift - silent without power
     toggleOnInteract: false
-  - type: VoiceRadioDevice # GraveShift - speaker volume and hold to talk
   - type: ListenBlacklist # Goobstation - its annoying as shit
     blacklist:
       components:

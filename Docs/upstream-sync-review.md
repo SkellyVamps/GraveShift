@@ -3058,3 +3058,13 @@ Open questions for the owner, all left as they are:
   forbade that. Read from the code, not tried.
 
 Two maps set a radiation slope that has no effect here: `Ruins/displaced_telescience.yml` and `Shuttles/ShuttleEvent/quark.yml`.
+
+## Body system, stage 5, prepared part, 2026-12-27
+
+Nothing changes for players. All 74 bodies now also exist as lists in official's shape, and a test compares them with today's bodies.
+Nothing reads the lists yet.
+
+Files in `Resources/Prototypes/_GraveShift/Partial/` add to prototypes written elsewhere, so official's files need fewer edits of ours.
+The first use is the talk key and speaker volume of handheld radios and intercoms, which moved there unchanged.
+
+Judgement calls: only that folder is used for such additions, and the linter reports an addition whose original is gone.

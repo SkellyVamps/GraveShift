@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Files in this folder add to prototypes that are written elsewhere: write the same type and ID, and only what is
+# added or changed. The folder is registered in Content.Shared/Entry/EntryPoint.cs. Rules:
+# - Only in this folder, never with "!Partial" in other files (the YAML linter would call it a duplicate).
+# - One entry for each prototype, and mainly whole components that the original does not have.
+# - A list is added to the original's list, a single value replaces it. Children get the change, unless they set the
+#   same thing themselves. A parent is added behind the original's parents, so it only fills in what they don't set.
+# - "!Clear [ A, B ]" or "!Clear { A: B }" replaces a whole list or dictionary. "field: !Remove" takes a field away.
+#   An empty value without "!Clear" is ignored.
+# - Don't use "!PartialOnly": without it the linter tells us when the original is gone.
+# - After editing one of the original files while the game runs, restart the game: the reload loses these additions.
+
+# Speaker volume and hold to talk
+- type: entity
+  id: RadioHandheld
+  components:
+  - type: VoiceRadioDevice
+
+- type: entity
+  id: BaseIntercom
+  components:
+  - type: VoiceRadioDevice

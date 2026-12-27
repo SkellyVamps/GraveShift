@@ -38,7 +38,7 @@ Claims that were wrong:
 - "Adding a groin in our own file gives legs two parents." No. `InitialBody.Relationships` has no AlwaysPushInheritance, so a child entry replaces the parent's list.
 - "Surgery leaves the hand on the arm." No. `AmputateWoundableSafely` always takes child limbs off first. Only direct `DetachPart` callers (autosurgeon, corpse eating) can carry children along.
 
-Better than both: the engine supports partial prototypes (`!Partial`, `!Clear`, `!CombineIndex`), so changes to official YAML entries can sit in our own files. The release notes say the linter supports them. We don't use them yet: UNTESTED, to be proven in stage 5. Fallback: small marked edits written by a re-runnable script.
+Better than both: the engine supports partial prototypes (`!Partial`, `!Clear`, `!CombineIndex`), so changes to official YAML entries can sit in our own files. The release notes say the linter supports them. Proven in stage 5: they work in the game and in the linter. The rules are at the top of `Resources/Prototypes/_GraveShift/Partial/voice_radio.yml`.
 
 ## 2. Types
 
@@ -169,6 +169,19 @@ From stage 2 (names):
   Leave official's `Metabolism` folder out: ours stays.
 - `SharedBodySystem` adds `SurgicalBody` when a `Body` starts, an event that official's `BodySystem` listens to as well. Move it to
   the prototypes and the map start in stage 6. The root limb field was left for stage 6 too.
+
+From stage 5 (new body lists, the prepared part; the trial on one species is reported separately):
+
+- `Resources/Prototypes/_GraveShift/Body/body_layouts.yml` holds the 74 bodies in official's shape (`organs`, `relationships`) with
+  our slots and sides. `Tools/_GraveShift/write_body_layouts.py` writes it, `--check` changes nothing, and `--initial-body FILE`
+  writes official's `InitialBody` form for the switch. `BodyLayoutListTest` fails when a body and its list drift apart.
+- Ears and appendix stand apart under `laterOrgans`, for the eight bodies that official gives them to. The appendix goes into the
+  groin. Which of the species that official lacks get them is for the owner.
+- Our organs, limbs, 13 player mobs and marking groups stay in stage 6. Official's species files name looks components that only
+  come in stage 8, so which of them to take is decided there. Stage 6 adds the `InitialBody` lists as parents of our mobs.
+- Limbs and organs used twice in one body (the drone's arms and hands, the second stomach, liver and kidneys) are the same
+  prototype. Official's category can't tell them apart: the new code must find them by slot.
+- Official's `MobDwarf` builds on `MobHuman`, `MobDionaReformed` on `MobDiona`, and `MobGingerbreadAI` on `MobGingerbread`.
 
 From stage 4 (markings):
 

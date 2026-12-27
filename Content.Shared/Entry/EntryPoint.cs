@@ -31,6 +31,7 @@ namespace Content.Shared.Entry
 #endif
 
         private readonly ResPath _ignoreFileDirectory = new("/IgnoredPrototypes/");
+        private readonly ResPath _partialDirectory = new("/Prototypes/_GraveShift/Partial/"); // GraveShift
 
         public override void PreInit()
         {
@@ -42,6 +43,7 @@ namespace Content.Shared.Entry
         public override void Init()
         {
             IgnorePrototypes();
+            _prototypeManager.PartialDirectory(_partialDirectory, 0); // GraveShift - adds to prototypes that are written elsewhere
         }
 
         public override void PostInit()

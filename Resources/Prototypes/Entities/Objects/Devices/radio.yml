@@ -15,7 +15,6 @@
     toggleOnInteract: false # Nuclear-14
     channels:
     - Handheld
-  - type: VoiceRadioDevice # GraveShift - speaker volume and talk key
   - type: ListenBlacklist # Goobstation - annoying as shit
     blacklist:
       components:

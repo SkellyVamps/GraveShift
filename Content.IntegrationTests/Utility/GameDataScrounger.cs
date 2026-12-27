@@ -169,6 +169,10 @@ public static partial class GameDataScrounger
             // Take a directory off the stack.
             var dir = explorationStack.Pop();
 
+            // GraveShift - these files add to prototypes that are indexed elsewhere
+            if (Path.GetFullPath(dir) == Path.GetFullPath($"{resDir}{PartialDirectory}"))
+                continue;
+
             var ignoredDir = ignoreList.Contains(Path.GetFullPath(dir));
 
             explorationStack.AddRange(Directory.EnumerateDirectories(dir));
@@ -191,8 +195,49 @@ public static partial class GameDataScrounger
             }
         }
 
+        AddPartialPrototypes($"{resDir}{PartialDirectory}"); // GraveShift
         PushInheritanceAndIndex();
     }
+
+    // GraveShift - start
+    /// <summary>
+    ///     Prototypes in this folder add to the ones with the same ID, see EntryPoint.
+    /// </summary>
+    private const string PartialDirectory = "/Prototypes/_GraveShift/Partial";
+
+    /// <summary>
+    ///     Adds the parents and components of partial prototypes to the entities they belong to.
+    /// </summary>
+    private static void AddPartialPrototypes(string directory)
+    {
+        if (!Directory.Exists(directory))
+            return;
+
+        foreach (var file in Directory.EnumerateFiles(directory, "*.yml", SearchOption.AllDirectories))
+        {
+            var stream = new YamlStream();
+            using var reader = File.OpenText(file);
+            stream.Load(reader);
+            foreach (var entry in stream.SelectMany(document => ((YamlSequenceNode)document.RootNode).Children).Cast<YamlMappingNode>())
+            {
+                if (entry[TypeNode].AsString() != "entity"
+                    || !_entitiesMetaIndex!.TryGetValue(entry[IdNode].AsString(), out var entity))
+                    continue;
+
+                if (entry.TryGetNode("components", out YamlSequenceNode? components))
+                    entity.Components.UnionWith(components.Children.Select(x => x[TypeNode].AsString()));
+
+                if (!entry.TryGetNode("parent", out var parent))
+                    continue;
+
+                if (!parent.Tag.IsEmpty && parent.Tag.Value == "!Clear")
+                    entity.Parents.Clear();
+
+                entity.Parents.AddRange(parent is YamlSequenceNode list ? list.Children.Select(x => x.AsString()) : [parent.AsString()]);
+            }
+        }
+    }
+    // GraveShift - end
 
     private static readonly YamlScalarNode IdNode = new("id");
     private static readonly YamlScalarNode TypeNode = new("type");

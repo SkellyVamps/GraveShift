@@ -90,7 +90,7 @@ namespace Content.YAMLLinter
             await instance.WaitPost(() =>
             {
                 var engineErrors = protoMan.ValidateDirectory(new ResPath("/EnginePrototypes"), out var engPrototypes);
-                yamlErrors = protoMan.ValidateDirectory(new ResPath("/Prototypes"), out var prototypes);
+                yamlErrors = protoMan.ValidateDirectory(new ResPath("/Prototypes"), out var prototypes, partialNoOriginalError: true); // GraveShift
 
                 // Merge engine & content prototypes
                 foreach (var (kind, instances) in engPrototypes)
