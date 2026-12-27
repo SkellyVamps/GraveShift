@@ -12,6 +12,13 @@ drafts that were judged against each other; "First" and "Second" are those draft
 - Saved characters (2026-12-26): there is no active database. We make our own test database, test the update on it and write the
   results down in `Docs/upstream-sync-review.md`. No copy of a real database is needed, and the looks switch doesn't wait for one.
 - Vulpkanin come after the body system.
+- Marking limits (2026-12-26): where one body area holds several of today's types, the old limits are added together.
+- Official's marking window replaces today's in the character editor. The height and width sliders and the bark and voice choices stay.
+- Ears and an appendix are added as organs, as in official's bodies. They exist and drop when somebody is gibbed, but do nothing else
+  for now. This goes against the design's recommendation; add them in stage 5 with the new body lists, and let the recorded body lists
+  of stage 0 change by exactly these two organs in stage 6.
+- Random markings only come with the random button in the character editor, with official's chance of 60 percent for each free place.
+  Random crew, ghost roles and scrambled DNA stay without.
 
 ## 1. Verdict on the two designs
 
@@ -275,9 +282,4 @@ differences are written down and explained. An empty database is started too. Th
 
 ## 14. Questions for the owner
 
-Not answered yet. They are asked before the stage that needs them.
-
-1. The new system counts how many markings fit on each body area; today's counts by marking type. Where one area now holds several types, may we add the old limits together? Recommended: yes. Nobody loses a marking, and some species can wear slightly more than today.
-2. May official's new marking window replace today's in the character editor? It has a section for each body area, and markings can be sorted by dragging. The sliders for height and width and the choices for bark and voice stay. Recommended: yes, because keeping the old window means rebuilding it for the new system.
-3. Official bodies also have ears and an appendix as organs. Shall we add them? Recommended: no for now. No surgery here uses them, and medical play stays as players know it.
-4. Should randomly made characters also get random markings such as scars, tattoos and tails? This would affect the random button in the editor, random crew, ghost roles and people whose DNA is scrambled. Recommended: only the button in the editor, with official's chance of 60 percent for each free place.
+All four questions were answered on 2026-12-26, see the answers at the top.
