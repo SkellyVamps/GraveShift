@@ -476,6 +476,11 @@ namespace Content.Server.Database
         public float VoiceTremble { get; set; }
         public bool VoiceSpeciesEffect { get; set; }
         // GraveShift end
+        // GraveShift start - official's column for looks, and what the old ones held before the first save in official's form.
+        // Both stay empty until stage 8 of Docs/Designs/body-system-port.md.
+        [Column(TypeName = "jsonb")] public JsonDocument? OrganMarkings { get; set; } = null!;
+        [Column(TypeName = "jsonb")] public JsonDocument? OldLooks { get; set; }
+        // GraveShift end
         [Column(TypeName = "jsonb")] public JsonDocument? Markings { get; set; } = null!;
         public string HairName { get; set; } = null!;
         public string HairColor { get; set; } = null!;

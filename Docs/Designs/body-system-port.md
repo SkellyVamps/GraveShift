@@ -142,7 +142,7 @@ Stages 0 to 5 are small to medium and go out one by one. Stages 6 and 8 are very
 
 ## 11. Stages
 
-**Done:** 0a, 0b, 0c, 1, 2, 3 and 4 (2026-12-27). What they taught:
+**Done:** 0 to 7 (2026-12-27). What they taught:
 
 - Attaching checks the kind of limb but not the side today. The new attach code must check the side too.
 - A loaded body has no wound links, damage or blood today, so the rewritten `SaveLoadReparentTest` can't compare them with today.
@@ -234,6 +234,64 @@ From stage 4 (markings):
   editor. 487 pictures have their own layer and 377 a linked colour; only those need Goob's drawing.
 - Official's species files bring groups with the names we use in `_GraveShift/markings_groups.yml`. Remove ours then. The groups hold
   no limits yet. Vulpkanin markings use `parent`, `abstract` and `strategy`, which our class doesn't read yet.
+
+From stage 7 (database column and converter, nothing uses them in play yet):
+
+- Where it is: `LooksConverter` in `Content.Shared/_GraveShift/Humanoid` converts, reads files and compares. `SavedLooks` in
+  `Content.Server/_GraveShift/Database` reads and writes the columns. In stage 8 loading a character calls `SavedLooks.Read`, saving
+  one calls `SavedLooks.Write`, both with `EnsureValid`, and `FromStream` uses `ReadFile`.
+- Columns: `OrganMarkings` (official's name and type) and `OldLooks` (ours): the untouched texts of hair, beard, their colours, eyes,
+  skin and markings, with species and sex. Size, bark and voice are not in it, the switch doesn't change them.
+- **Official's migration `OrganMarkings` (`20260118084622` and `20260118084629`) must stay out of every merge.** We have its commit
+  already, without those files. Ours, `GraveShiftOrganMarkings`, adds the same column. Both together add it twice, and then neither
+  a new nor an old database starts. The tests with empty databases would fail. The line in `Model.cs`, the conversion in
+  `ModelSqlite.cs` and the entry in the two snapshots are the same as official's.
+  If a server was started once with both, taking official's files out again is not enough: its migration is older, so it ran and is
+  recorded, and ours fails at every start. Restore the backup, or, only while `GraveShiftOrganMarkings` is **not** in
+  `__EFMigrationsHistory`: drop the column `organ_markings` of `profile` (it holds nothing then) and delete the row of official's
+  `OrganMarkings` from `__EFMigrationsHistory`. Tried on both engines with 19439 characters, all came through unchanged.
+  Take over a later migration of official that changes this column as usual.
+- Own types, because two of official's names are taken today: `OrganLooks` stands for official's `HumanoidCharacterAppearance` and
+  has the same three parts. It holds today's `Marking` class, not official's struct. In stage 8 replace `OrganLooks` by official's
+  class, take official's `Marking`, and remove `WriteMarkings` and the reading by hand if they are not needed. `OldLooks` stays as long
+  as old characters and files exist. Official's layers `Overlay` and `TailOverlay` don't exist here yet; nothing needs them.
+- The layer owners are one table in `LooksConverter`. In stage 8 the organs' `VisualOrganMarkings` say it, and `GetOwners` reads them.
+  Slimes, Diona, Skeleton, Banana Men and Yowie have no eyes, so there the head owns the layers `Eyes` and `OverEyes`, or
+  71 markings that are allowed today would have no place. Their heads need these layers in stage 8.
+- The names of organs and layers in a saved file or column are ignored: each marking goes where its prototype belongs. That also covers
+  markings that move to another layer later.
+- A database doesn't keep the order of organs and layers. Within a layer the order is kept, between layers it is fixed.
+- The limit of a layer is the sum of the limits of all categories that can have a marking there. If a layer holds more, only markings
+  above today's limit of their own category go, the last ones first. So nothing goes that is worn today, but some characters that are
+  above today's limits keep more than today. The editor of stage 8 needs the same limits (`GetLimit`). Official's own check drops the
+  earliest and doesn't know the categories, so ours stays.
+- **Default markings are never saved.** `EnsureValid` doesn't add them, `Dress` does, for a body or the picture in the lobby only.
+  Otherwise the tail, ears or IPC limbs that nobody chose would keep their old colour when the player changes the skin colour. `Dress`
+  adds them as `MarkingSet.EnsureDefault` does it today, also for categories that aren't called required, but never one that is there
+  already. Official's `EnsureValidLimits` puts them into the saved looks, so stage 8 must not take that part.
+- `Dress` also sets the colours that the game sets itself (skin colour on some layers, markings with a forced colour). In stage 8
+  official's `ResolveMarkings` does that.
+- Order within a layer: the first marking lies on top. Today a body in a round and the lobby don't always agree on it. The lobby starts
+  with an empty list, while a body had the default looks before, and what is left of them mixes up the order of the categories
+  (`GetWornNow` does the same steps, tests hold it against real bodies and the real lobby picture). `Dress` gives the
+  order of the lobby: the saved order, a forced colour behind the others of its category, a category with nothing but forced colours
+  behind the other categories, and default markings at the very bottom. Official's `ResolveMarkings` puts every forced colour behind
+  everything else, which would hide more face paint under snouts than today. So stage 8 must keep the order of `Dress`.
+- The version before draws the categories in the order of the old list. So `ConvertBack` keeps the order of the old list as far as the
+  order within each layer allows it.
+- Official's form has no hair colour for somebody without hair. When a character is saved it is taken from the old columns. In a file
+  it is lost.
+- `visible` of a marking isn't saved in the new form, as in official's. No saved marking has it off.
+- Saving the old way empties `OrganMarkings`. If stage 8 is taken back to stage 7, a character saved then isn't hidden by its old
+  value. Versions before stage 7 don't know the column and can't do that: go back to stage 7 at most.
+- The copy `OldLooks` is made whenever `OrganMarkings` is empty, because then the old columns were last written the old way. Normally
+  that is once. After stage 8, back to stage 7 and forward again there is a second copy, with the first one inside ("earlier").
+- A colour in the old columns that isn't in the form `#RRGGBBAA`, for example "Red", is read if possible but always reported: today such
+  a character can't be loaded at all.
+- A marking without a place is kept in the copy of the first save. If a marking is removed from the game after that, the next save drops
+  it, as today.
+- Before stage 8 goes live, a host runs `checksavedlooks` on the server. It changes nothing and lists each difference in the console and
+  the log, also another order than in a round today.
 
 ### 0a. Safety net: body behaviour
 
@@ -345,8 +403,8 @@ Remove old appearance types and temporary readers. Record the lasting difference
 4. Each marking goes to the organ that owns its layer. Order stays. All colours stay in place, also the ones hidden because they are linked.
 5. If the number of colours is wrong, keep those present and fill the rest. Today the whole marking is reset to white.
 6. A marking that can't be placed is logged and stays in the copy of the old looks.
-7. Limits are never stricter than today, so no valid character is trimmed. If trimming is needed, the earliest markings stay. Missing required ones, such as an IPC's body, are added.
-8. The first save in the new format copies the untouched old values once. Later saves of that character don't overwrite the copy. It is deleted with the character.
+7. Limits are never stricter than today, so no valid character is trimmed. If trimming is needed, the earliest markings stay. Missing required ones, such as an IPC's body, are added when the character is drawn, but not saved.
+8. The first save in the new format copies the untouched old values once. Later saves of that character don't overwrite the copy. If the old way of saving was used again in between, a new copy holds the first one. It is deleted with the character.
 9. The old columns keep being written, with hair and beard only in their own columns. The previous version then still shows the characters, apart from things only the new format can hold.
 10. Our old export files go through the same converter. Official's two file versions are accepted, with the beard fix for the first.
 

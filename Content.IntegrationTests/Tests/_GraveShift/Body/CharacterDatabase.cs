@@ -9,6 +9,8 @@ using System.Text.Json;
 using Content.Server.Database;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql;
 using NpgsqlTypes;
 using Robust.Shared.Configuration;
@@ -93,6 +95,27 @@ public sealed class CharacterDatabase : IAsyncDisposable
 
         _opened.Add(db);
         return db;
+    }
+
+    /// <summary>
+    /// The game's own model of the database, to read and change characters past the game's functions.
+    /// </summary>
+    public ServerDbContext OpenContext()
+    {
+        return _engine == Postgres
+            ? new PostgresServerDbContext(new DbContextOptionsBuilder<PostgresServerDbContext>().UseNpgsql(ConnectionString).Options)
+            : new SqliteServerDbContext(new DbContextOptionsBuilder<SqliteServerDbContext>().UseSqlite(ConnectionString).Options);
+    }
+
+    /// <summary>
+    /// Brings the tables to what they were after a migration, forwards or back.
+    /// </summary>
+    /// <param name="name">The name of the migration, without its date.</param>
+    public async Task Migrate(string name)
+    {
+        await using var context = OpenContext();
+        var migration = context.Database.GetMigrations().Single(id => id.EndsWith($"_{name}", StringComparison.Ordinal));
+        await context.GetService<IMigrator>().MigrateAsync(migration);
     }
 
     public async Task<DbConnection> Connect()

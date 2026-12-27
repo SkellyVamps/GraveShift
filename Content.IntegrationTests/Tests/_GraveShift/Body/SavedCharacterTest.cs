@@ -50,7 +50,7 @@ public sealed class SavedCharacterTest : GameTest
     private static readonly string[] OddRows = ["unknown marking", "too many and too few colours", "marking of another species", "above the limits", "no list of markings", "broken markings",
         "no body markings", "skin of no human", "too large and too thin", "hair and beard that are gone", "hair of another species", "marking of another sex", "above the limits of an IPC"];
 
-    private static readonly NetUserId User = new(new Guid("640bd619-fc8d-4fe2-bf3c-4a5fb17d6ddd"));
+    internal static readonly NetUserId User = new(new Guid("640bd619-fc8d-4fe2-bf3c-4a5fb17d6ddd"));
 
     // What the server's thread has to do goes into Read, and the asserts are on the thread of the test: on the server's, NUnit writes
     // them down for the test that started the server, which can be over already.
@@ -75,7 +75,7 @@ public sealed class SavedCharacterTest : GameTest
 
     private Task<CharacterDatabase> CreateDatabase(string engine) => CharacterDatabase.Create(engine, _cfg, _log);
 
-    private static async Task<Dictionary<string, HumanoidCharacterProfile>> Load(ServerDbBase db)
+    internal static async Task<Dictionary<string, HumanoidCharacterProfile>> Load(ServerDbBase db)
     {
         var preferences = await db.GetPlayerPreferencesAsync(User);
         Assert.That(preferences, Is.Not.Null);
@@ -240,7 +240,7 @@ public sealed class SavedCharacterTest : GameTest
         Assert.That(faults, Is.Empty, $"{faults.Count} faults, the first ones:\n{string.Join('\n', faults.Take(20))}");
     }
 
-    private static void AssertSame(Dictionary<string, string> now, Dictionary<string, string> before)
+    internal static void AssertSame(Dictionary<string, string> now, Dictionary<string, string> before)
     {
         Assert.Multiple(() =>
         {
@@ -282,7 +282,7 @@ public sealed class SavedCharacterTest : GameTest
         AssertSame(after, texts);
     }
 
-    private static (Dictionary<string, List<Dictionary<string, string?>>> Rows, Dictionary<string, (string Stored, string Played)> Looks) ReadOldCharacters()
+    internal static (Dictionary<string, List<Dictionary<string, string?>>> Rows, Dictionary<string, (string Stored, string Played)> Looks) ReadOldCharacters()
     {
         var rows = JsonSerializer.Deserialize<Dictionary<string, List<Dictionary<string, string?>>>>(RecordedData.Read(OldRowsFile))!;
         var looks = new Dictionary<string, (string, string)>();

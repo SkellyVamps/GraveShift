@@ -3124,3 +3124,72 @@ five biomass each and an organ in heretic rituals, and all count for the organ b
   sack gives "Multiply" through `OrganActions` now. No other organ gives an `ActionGrant`.
 - A dragon that is gibbed for having no rift leaves its limbs, except for the chest, and its organs. In official it leaves nothing,
   because dragons have no organs there.
+
+## Body system, stage 7, saved looks, 2026-12-27
+
+The database has two new empty columns, and there is code that turns the looks of a character into official's form and back. The game
+doesn't use either yet, so players notice nothing. How it works, and what must not come in with a merge, is in
+`Docs/Designs/body-system-port.md`, "From stage 7".
+
+New command for hosts: `checksavedlooks`. It converts all saved characters without saving anything and lists what would be different.
+
+Judgement calls:
+
+- The layer for eyes belongs to the head in species without eyes.
+- The limit of a layer is the sum of today's limits of all kinds of markings that go there.
+- Above that limit only markings go that are above the limit of their own kind, the last ones first.
+- A default marking that is there already isn't added a second time, and default markings are only drawn, never saved.
+- Within a layer the markings lie as the lobby shows them today, not as official orders them, and default markings lie under all.
+- A second copy of the old looks holds the first one, if a server went back to stage 7 and forward again.
+- A colour that can't be read becomes white, or black for hair, beard and eyes, and is logged. The rest of the character is kept.
+  Today such a character can't be loaded.
+- Saving a character empties the new column (one marked line in `ServerDbBase.cs`), see the design.
+
+Of the 57 recorded characters 50 are the same before and after. The other seven, of which the last six were made to be odd:
+
+| Character | Difference |
+| --- | --- |
+| species Vox | On the snout another marking lies on top than in a round today (see below). |
+| unknown marking | The marking that doesn't exist is reported. It isn't shown today either. |
+| broken markings | Three texts that are no markings are reported. |
+| hair and beard that are gone | Both are reported. Bald, as today. The old names stay in the copy. |
+| too many and too few colours | Two markings keep their colours. Today they turn white. |
+| above the limits, above the limits of an IPC | Some markings that are cut off today stay, because limits count for a layer now. |
+
+Every marking and every hair and beard on every species and sex that may wear it comes back the same. In play there are two more
+differences, **both for the owner before stage 8**:
+
+- A harpy who chose the standard wing in a colour of their own gets that wing a second time today, and the second one takes the colour
+  away: the wing is drawn in the colour of the hair, or brown. In the new form the chosen colour shows. (Vox scales are doubled the same
+  way, but the game sets their colour itself, so nobody sees a difference.)
+- Where markings of different kinds share a layer, a round and the lobby can disagree today about which one lies on top. Mostly it
+  happens to Vox: a stripe on the beak lies over the beak in a round, but under it in the lobby. The new form shows what the lobby shows.
+
+### Proof with databases of the version before, 2026-12-27
+
+As section 12 of the design asks for. The version of commit 0597812aef2 made an SQLite database and a PostgreSQL 16 database, with its own
+code. Each has 19439 characters: all 33 species, each with every marking (3052 different ones), hair (867) and beard (78) that it may wear
+in one of its sexes, 26933 pairs in all, with beards in another colour than the hair, seven sizes from smallest to largest, all the emote
+voices and barks of the species, different voice settings, and the odd characters of `SampleCharacters`. 31 markings of the game may be
+worn by nobody and are not in it. The results are the same on both engines:
+
+| Step | Result |
+| --- | --- |
+| Update by the new version | No value changed in any table, both new columns empty. Every character has the same saved looks, size, voices, jobs and so on, and looks the same on a body in a round. |
+| Converted there and back, in memory | One difference: the marking that doesn't exist (`unknown marking`). |
+| Compared with a round today | 13 characters differ: seven only in what lies on top, one Vox in that and in a doubled default marking, another Vox and a harpy only in a doubled one, and three are odd ones from the table above. In all, the order differs on 10 layers. Against the lobby no order differs. |
+| Saved in the new form, then read | All 19439 the same as before. The copies hold the old texts. |
+| Old columns after that | Only the list of `unknown marking` is shorter. Every character looks the same in the new and in the previous version. |
+| Previous version on the updated and converted database | Its real server started, and its code loaded all 19439 characters as before. |
+| New version on an empty database | Its real server started, and shut down cleanly. |
+| `checksavedlooks`, typed into the console of a real server | Lists the 13 characters. No value was changed. |
+
+The proof also found a fault: the old list was written back in another order, and 97 characters then looked different in the previous
+version. That is repaired (`OrderAs`) and tested. The program for the proof isn't kept in the repository.
+
+Not tried: a copy of the real database.
+
+Found, left as it is: `borg_name` is a column that no code uses any more. Going back by a migration on SQLite removes it.
+
+`DataNodeJsonExtensions.cs` is official's file, unchanged. `LooksConverterTest` and `SavedLooksDatabaseTest` are the tests; the second
+also starts with a database of the version before, with characters and empty.
