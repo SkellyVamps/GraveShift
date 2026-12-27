@@ -325,3 +325,11 @@ Entries:
     message: "Blood and damage show on a hand or foot again after its whole arm or leg was put back on."
   id: 27
   time: '2026-12-27T19:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Mice can call other mice and gather them into a swarm again."
+  - type: Tweak
+    message: "A dragon that dies for having no rift leaves its limbs and organs behind."
+  id: 28
+  time: '2026-12-27T19:30:00.0000000+00:00'

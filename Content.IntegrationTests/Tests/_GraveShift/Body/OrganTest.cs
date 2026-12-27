@@ -6,9 +6,13 @@ using System.Threading.Tasks;
 using Content.Goobstation.Shared.Augments;
 using Content.Goobstation.Shared.Body;
 using Content.Goobstation.Shared.Emoting;
+using Content.Goobstation.Shared.MobCall;
+using Content.Goobstation.Shared.MouseSwarm;
+using Content.Goobstation.Shared.Xenomorph;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._Shitmed.DelayedDeath;
 using Content.Server.Body.Systems;
+using Content.Server.NPC.HTN;
 using Content.Shared._EinsteinEngines.Power.Components;
 using Content.Shared._Shitmed.Body.Organ;
 using Content.Shared._Shitmed.Cybernetics;
@@ -31,6 +35,7 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Flash.Components;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Mind;
+using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Speech.Muting;
 using Content.Shared.Weapons.Melee.Events;
@@ -60,6 +65,7 @@ public sealed class OrganTest : BodyFeatureTest
     [SidedDependency(Side.Server)] private readonly ItemToggleSystem _toggle = default!;
     [SidedDependency(Side.Server)] private readonly RespiratorSystem _respirator = default!;
     [SidedDependency(Side.Server)] private readonly RejuvenateSystem _rejuvenate = default!;
+    [SidedDependency(Side.Server)] private readonly SatiationSystem _satiation = default!;
     [SidedDependency(Side.Server)] private readonly SharedActionsSystem _actions = default!;
     [SidedDependency(Side.Server)] private readonly SharedEmpSystem _emp = default!;
     [SidedDependency(Side.Server)] private readonly SharedMindSystem _minds = default!;
@@ -207,6 +213,42 @@ public sealed class OrganTest : BodyFeatureTest
             foreach (var (mob, action) in new[] { ("MobMouse", "MouseMultiply"), ("MobXenomorphDrone", "ToggleThermalVisionXenomorph") })
             {
                 Assert.That(_actions.GetActions(SpawnHere(mob)).Count(a => Prototype(a) == action), Is.EqualTo(1), $"{mob}: {action}");
+            }
+        });
+    }
+
+    [Test]
+    [Description("A mouse can multiply with its egg sack, and can call and gather other mice with or without it.")]
+    public async Task ActionsOfMice()
+    {
+        const string multiply = "MouseMultiply";
+        const string call = "ActionMouseCall";
+        const string swarm = "ActionMouseSwarm";
+        await Server.WaitAssertion(() =>
+        {
+            var mouse = SpawnHere(Animal);
+            string?[] Names() => _actions.GetActions(mouse).Select(a => Prototype(a)).Where(a => a is multiply or call or swarm).ToArray();
+            void Use(string name, BaseActionEvent? ev = null) =>
+                _actions.PerformAction(mouse, _actions.GetActions(mouse).Single(a => Prototype(a) == name), ev, false);
+
+            using (Assert.EnterMultipleScope())
+            {
+                OutAndIn(mouse,
+                    Organ<EggSackComponent>(mouse),
+                    inside => Assert.That(Names(), Is.EquivalentTo(inside ? new[] { multiply, call, swarm } : [call, swarm])));
+
+                var mice = OnMap<MouseSwarmComponent>().Count();
+                _satiation.ModifyValue((mouse, SEntMan.GetComponent<SatiationComponent>(mouse)), SatiationSystem.Hunger, 50);
+                Use(multiply);
+                Assert.That(OnMap<MouseSwarmComponent>().Count(), Is.EqualTo(mice + 1), "It didn't multiply.");
+
+                var other = SpawnHere(Animal);
+                Use(call);
+                Assert.That(SEntMan.GetComponent<HTNComponent>(other).Blackboard.ContainsKey(SEntMan.GetComponent<MobCallSourceComponent>(mouse).Key),
+                    "The other mouse wasn't called.");
+
+                Use(swarm, new MouseSwarmActionEvent { Target = other });
+                Assert.That(SEntMan.GetComponent<MouseSwarmComponent>(mouse).Members, Has.Count.EqualTo(1), "The other mouse didn't join.");
             }
         });
     }

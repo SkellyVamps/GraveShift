@@ -471,4 +471,33 @@ public sealed class GibbingTest : GameTest
             Assert.That(SEntMan.HasComponent<PreventSelfRevivalComponent>(_victim), Is.False);
         }));
     }
+
+    [Test]
+    [Description("A dragon without a rift leaves its limbs, except for the chest, and its organs.")]
+    public async Task RemainsOfTheDragon()
+    {
+        EntityUid dragon = default;
+        EntityUid[] remains = [];
+        await Prepare();
+        await Server.WaitAssertion(() =>
+        {
+            dragon = SEntMan.SpawnAtPosition("MobDragon", _coords);
+            var chest = _body.GetRootPartOrNull(dragon)!.Value;
+            remains = _body.GetBodyChildren(dragon).Select(limb => limb.Id).Where(limb => limb != chest)
+                .Concat(_body.GetBodyOrgans(dragon).Select(organ => organ.Id))
+                .ToArray();
+            Assert.That(remains, Has.Length.EqualTo(8));
+            SEntMan.GetComponent<DragonComponent>(dragon).RiftAccumulator = 10000f;
+        });
+        await RunTicksSync(5);
+        await Server.WaitAssertion(() => Assert.Multiple(() =>
+        {
+            Assert.That(SEntMan.Deleted(dragon));
+            foreach (var part in remains)
+            {
+                Assert.That(SEntMan.EntityExists(part), "Something of the dragon is gone.");
+                Assert.That(!SEntMan.EntityExists(part) || !_containers.IsEntityInContainer(part));
+            }
+        }));
+    }
 }

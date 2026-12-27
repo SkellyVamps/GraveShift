@@ -5,7 +5,9 @@ using Content.Server.Popups;
 using Content.Shared.Actions;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Dragon;
+using Content.Shared.Body.Systems; // GraveShift
 using Content.Shared.Gibbing;
+using Content.Shared.Gibbing.Events; // GraveShift
 using Content.Shared.Maps;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
@@ -34,6 +36,7 @@ public sealed partial class DragonSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private GibbingSystem _gibbing = default!;
+    [Dependency] private SharedBodySystem _body = default!; // GraveShift
     [Dependency] private SmokeSystem _smoke = default!;
     [Dependency] private StatusEffectsSystem _status = default!;
 
@@ -93,7 +96,11 @@ public sealed partial class DragonSystem : EntitySystem
                 var smoke = SpawnAttachedTo(comp.SmokePrototype, Transform(uid).Coordinates);
                 if (TryComp<SmokeComponent>(smoke, out var smokeComp))
                     _smoke.StartSmoke(smoke, comp.SmokeSolution, smokeComp.Duration, smokeComp.SpreadAmount, smokeComp);
-                _gibbing.Gib(uid);
+                // GraveShift start - limbs and organs are left
+                _body.GibBody(uid, gib: GibType.Drop);
+                if (!EntityManager.IsQueuedForDeletion(uid))
+                    _gibbing.Gib(uid);
+                // GraveShift end
             }
         }
     }

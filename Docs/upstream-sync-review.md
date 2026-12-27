@@ -3084,13 +3084,11 @@ What changes for players, all old faults:
 Judgement calls:
 
 - The admin command `addhand` gives the new slot the side of the hand it adds. It always said "right" before.
-- Dragons and others gibbed by official's code still leave no limbs or organs, as today (`GibbableOrgan` is not used).
+- Others gibbed by official's code leave no limbs or organs, as today (`GibbableOrgan` is not used). Dragons do, see below.
 
 Found, left as it is (also before):
 
 - A limb that is deleted stays in the wound list of the limb it hung on. `LimbSeveringTest` accepts both.
-- Mice never get the actions to call and gather other mice (`ActionMouseCall`, `ActionMouseSwarm`): the actions of their egg sack
-  replace them. The actions exist now without being given to the mouse.
 - Whoever lost the brain and is then rejuvenated stays stunned and marked as brainless, see "Organs" above.
 
 New and harmless: 13 kinds of xenomorph carry an unused second copy of their thermal vision action. They see one button, as before.
@@ -3110,7 +3108,19 @@ They do nothing, and to keep it so they carry `InertOrgan`:
 What players notice: both lie there after gibbing, and ears also after a head is destroyed. The health analyser lists them as healthy
 organs. No operation takes them out or puts them in.
 
+**Owner's answers, 2026-12-27:** both stay in the list of the health analyser, and both count for the organ bounty.
+
 As loose items they are organs like any other, as the ears on some maps already are: except for those of the IPC they are food,
 five biomass each and an organ in heretic rituals, and all count for the organ bounty. A gibbed body gives two of those more than before.
 
 `MedicinePatients` counts the organs without these two, so the recorded medicine files stay as they were.
+
+### Mice and dragons
+
+**Owner's decisions, 2026-12-27:**
+
+- Mice get their actions to call other mice and to gather them (`ActionMouseCall`, `ActionMouseSwarm`). Goob's mice have both; the
+  conversion of the egg sack to official's egg laying had lost them, because its `ActionGrant` replaced the one of the mouse. The egg
+  sack gives "Multiply" through `OrganActions` now. No other organ gives an `ActionGrant`.
+- A dragon that is gibbed for having no rift leaves its limbs, except for the chest, and its organs. In official it leaves nothing,
+  because dragons have no organs there.

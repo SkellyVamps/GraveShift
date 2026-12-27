@@ -8,6 +8,7 @@
   components:
   - type: Action
     useDelay: 120
+    raiseOnUser: true # GraveShift - the action is in the egg sack, the mouse multiplies
     sound: !type:SoundPathSpecifier
       path: /Audio/Effects/pop.ogg
   - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor

@@ -27,7 +27,7 @@
     - type: EntityProducer
       table:
         id: MobMouse
-    - type: ActionGrant
-      actions:
-      - MouseMultiply
+  - type: OrganActions # GraveShift - an ActionGrant here would replace the one of the mouse
+    actions:
+    - MouseMultiply
   - type: EggSack # only for surgery whitelist, doesn't do anything

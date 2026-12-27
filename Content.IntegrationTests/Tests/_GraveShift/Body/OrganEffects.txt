@@ -61,7 +61,7 @@ ORGAN OrganVulpkaninEars
 
 SLOT egg_sack
 ORGAN OrganMouseEggSack
-  gives: ActionGrant, EntityProducer, EntityProducerAction, MouseMultiply, SatiationProduction
+  gives: EntityProducer, EntityProducerAction, MouseMultiply, SatiationProduction
 ORGAN OrganXenomorphEggSack
   gives: ActionSpawnXenomorphEgg
 
