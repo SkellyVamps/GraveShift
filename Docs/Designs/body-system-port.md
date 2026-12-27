@@ -170,7 +170,7 @@ From stage 2 (names):
 - `SharedBodySystem` adds `SurgicalBody` when a `Body` starts, an event that official's `BodySystem` listens to as well. Move it to
   the prototypes and the map start in stage 6. The root limb field was left for stage 6 too.
 
-From stage 5 (new body lists, the prepared part; the trial on one species is reported separately):
+From stage 5 (new body lists, the prepared part):
 
 - `Resources/Prototypes/_GraveShift/Body/body_layouts.yml` holds the 74 bodies in official's shape (`organs`, `relationships`) with
   our slots and sides. `Tools/_GraveShift/write_body_layouts.py` writes it, `--check` changes nothing, and `--initial-body FILE`
@@ -182,6 +182,20 @@ From stage 5 (new body lists, the prepared part; the trial on one species is rep
 - Limbs and organs used twice in one body (the drone's arms and hands, the second stomach, liver and kidneys) are the same
   prototype. Official's category can't tell them apart: the new code must find them by slot.
 - Official's `MobDwarf` builds on `MobHuman`, `MobDionaReformed` on `MobDiona`, and `MobGingerbreadAI` on `MobGingerbread`.
+
+From the trial of stage 5 (2026-12-27, thrown away afterwards except as the start of stage 6). Result: go on, with these changes to
+the design. One flat container, official's relations and `SharedBodySystem` as the facade work for all 74 bodies.
+
+- `InitialBody` has no place for slot names. `SurgicalBody` names its list (`layout`), and a small component of ours on each limb and
+  organ (`BodySlot`) holds the slot it is in.
+- Code never looks up limbs by organ category. The first spawn finds them by parent and prototype, so parts used twice are no problem.
+- Every removal goes through official's `OrganRemovedFromEvent`, and our events come after the limb has left the container, as before.
+- A deleted limb no longer takes its hand and organs along by itself. The facade does it.
+- While the client takes over the server's state, `BodyPartAdded` and `BodyPartRemoved` stay silent; otherwise a client drops held
+  items when somebody walks out of sight. Two events of our own tell the parts that only draw something.
+- Before a limb is gibbed, what hangs on it or is in it is dropped, so the results stay the same.
+- `BodySystem.Relay.cs`, `HandOrganComponent.cs` and `InitialBodySystem.cs` need small marked edits.
+- A right arm in the left place is refused now. Before, it was accepted and didn't work.
 
 From stage 4 (markings):
 
