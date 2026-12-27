@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
@@ -9,7 +10,6 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Destructible;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
-using Content.Shared.Gibbing;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
@@ -29,7 +29,7 @@ namespace Content.Shared.Tools.Systems;
 public sealed partial class ToolRefinableSystem : EntitySystem
 {
     [Dependency] private SharedToolSystem _toolSystem = default!;
-    [Dependency] private GibbingSystem _gib = default!;
+    [Dependency] private SharedBodySystem _body = default!; // GraveShift
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedContainerSystem _container = default!;
@@ -186,8 +186,11 @@ public sealed partial class ToolRefinableSystem : EntitySystem
         if (component.Sound != null)
             _audio.PlayPredicted(component.Sound, Transform(uid).Coordinates, args.User, AudioParams.Default.WithVolume(-2));
 
-        _gib.Gib(uid);
-        _destructible.DestroyEntity(uid);
+        // GraveShift start - bodies leave their organs, and nothing is destroyed twice
+        _body.GibAny(uid);
+        if (!EntityManager.IsQueuedForDeletion(uid))
+            _destructible.DestroyEntity(uid);
+        // GraveShift end
     }
 
     private void SpawnRefinement(List<EntitySpawnEntry> spawnList, EntityUid source, IRobustRandom rng)

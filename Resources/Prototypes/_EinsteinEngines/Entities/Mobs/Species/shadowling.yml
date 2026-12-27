@@ -40,6 +40,7 @@
       types:
         Heat: 10
   - type: PassiveDamage
+    intervalHaltOnDamageTaken: 5s # GraveShift - like every species
     allowedStates:
     - Alive
     damageCap: 40

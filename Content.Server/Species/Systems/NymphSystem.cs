@@ -42,7 +42,10 @@ public sealed partial class NymphSystem : EntitySystem
             _zombie.ZombifyEntity(nymph);
 
         // Move the mind if there is one and it's supposed to be transferred
-        if (comp.TransferMind == true && _mindSystem.TryGetMind(args.OldBody, out var mindId, out var mind))
+        // GraveShift - the brain may already have taken the mind out of the body, depending on which system hears of it first
+        if (comp.TransferMind == true
+            && (_mindSystem.TryGetMind(uid, out var mindId, out var mind)
+                || _mindSystem.TryGetMind(args.OldBody, out mindId, out mind)))
             _mindSystem.TransferTo(mindId, nymph, mind: mind);
 
         // Delete the old organ

@@ -2,6 +2,7 @@
 
 using Content.Shared.Body.Components;
 using Content.Server.Administration.Logs;
+using Content.Server.Body.Systems;
 using Content.Server.Chat.Managers;
 using Content.Server.Jittering;
 using Content.Server.Mind;
@@ -11,7 +12,6 @@ using Content.Shared.Anomaly.Components;
 using Content.Shared.Anomaly.Effects;
 using Content.Shared.Chat;
 using Content.Shared.Database;
-using Content.Shared.Gibbing;
 using Content.Shared.Mobs;
 using Content.Shared.Popups;
 using Content.Shared.Whitelist;
@@ -26,7 +26,7 @@ public sealed partial class InnerBodyAnomalySystem : SharedInnerBodyAnomalySyste
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private ServerAnomalySystem _anomaly = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private GibbingSystem _gibbing = default!;
+    [Dependency] private BodySystem _body = default!; // GraveShift
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
@@ -131,10 +131,10 @@ public sealed partial class InnerBodyAnomalySystem : SharedInnerBodyAnomalySyste
 
     private void OnAnomalySupercritical(Entity<InnerBodyAnomalyComponent> ent, ref AnomalySupercriticalEvent args)
     {
-        if (!TryComp<BodyComponent>(ent, out var body))
+        if (!HasComp<BodyComponent>(ent))
             return;
 
-        _gibbing.Gib(ent.Owner);
+        _body.GibAny(ent, true, 5f); // GraveShift - bodies leave their organs
     }
 
     private void OnSeverityChanged(Entity<InnerBodyAnomalyComponent> ent, ref AnomalySeverityChangedEvent args)

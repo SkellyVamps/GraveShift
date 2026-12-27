@@ -1,15 +1,15 @@
+using Content.Server.Body.Systems;
 using Content.Server.Objectives;
 using Content.Shared.GameTicking;
 using Content.Shared.Gibbing.Components;
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Systems;
-using Content.Shared.Gibbing;
 using Content.Shared.Inventory;
 
 namespace Content.Server.Gibbing.Systems;
 public sealed partial class GibOnRoundEndSystem : EntitySystem
 {
-    [Dependency] private GibbingSystem _gibbing = default!;
+    [Dependency] private BodySystem _body = default!; // GraveShift
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedObjectivesSystem _objectives = default!;
     [Dependency] private InventorySystem _inventory = default!;
@@ -54,7 +54,7 @@ public sealed partial class GibOnRoundEndSystem : EntitySystem
             if (gibComp.SpawnProto != null)
                 SpawnAtPosition(gibComp.SpawnProto, Transform(uid).Coordinates);
 
-            _gibbing.Gib(uid);
+            _body.GibAny(uid, splatModifier: 5f); // GraveShift - bodies leave their organs
         }
     }
 }

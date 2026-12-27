@@ -67,7 +67,7 @@ In this order unless you say otherwise:
 2. ~~**Solution access:** convert Goob systems that read reagent solutions directly to the chemistry API, then restore official's access lock.~~ No longer needed: official removed the lock in its April 2026 solutions refactor.
 3. ~~**Predicted batteries.**~~ Done 2026-12-26: they came with the final merge, and Goob's battery features were repaired to match.
 4. ~~**Research "Rediscover" button** (#32931).~~ Dropped (owner, 2026-12-26): official took it out again after two weeks, and our console shows the whole technology tree, so there is nothing to reroll.
-5. **Defibrillator test:** write a Shitmed-aware version of official's revive test and un-skip it.
+5. ~~**Defibrillator test:** write a Shitmed-aware version of official's revive test and un-skip it.~~ Done 2026-12-26, see "Body repairs, 2026-12-26".
 6. **Vulpkanin:** move to official's Vulpkanin species, porting Goob's extras onto it.
 7. **Body system:** move Shitmed (surgery, wounds, limbs) onto official's new body system ("Nubody"). This is the largest of these and unblocks the official content that is currently skipped or converted.
 8. **Rebrand** to "The Grave Yard Shift" (see `Docs/Branding/graveyard-shift-concepts.md`), keeping Goob's patron features for your own Patreon or admin hand-outs.
@@ -187,10 +187,10 @@ Goob's surgery, wounds, limb damage, consciousness and organ systems (Shitmed) a
   - The ninja ID card.
 - **Goob kept:**
   - The handheld health analyzer: Goob's Shitmed window with per-limb damage.
-  - Body gibbing goes through Shitmed's `GibBody` (limbs and organs drop) in the recycler, gib action, magic, destructibles and FTL crushes.
+  - Body gibbing goes through Shitmed's `GibBody` (organs drop, the limbs that held them are destroyed) in the recycler, gib action, magic, destructibles and FTL crushes.
   - Health examine text, CentComm gear id (`CentcomGear`; official renamed it to `CentcommGear`), and the CentComm salvage corpses.
   - Boxer and Zookeeper ID cards stay removed, as Goob had them.
-- **Test marked as skipped:** official's new `DefibrillatorTest.KillAndReviveTest`. It assumes official's total-damage death threshold, but under Shitmed damage is capped per body part and death comes from consciousness, so it can't pass as written. It is marked `[Ignore]` with that reason rather than deleted. **Worth writing a Shitmed-aware version.**
+- **Test marked as skipped:** official's new `DefibrillatorTest.KillAndReviveTest`. It assumes official's total-damage death threshold, but under Shitmed damage is capped per body part and death comes from consciousness, so it can't pass as written. It is marked `[Ignore]` with that reason rather than deleted. ~~**Worth writing a Shitmed-aware version.**~~ Done 2026-12-26, see "Body repairs, 2026-12-26".
 - Duplicates removed: admin anomaly scanner, floor decoration base, planet floor base, syndicate medicine duffel.
 - The chameleon projector's sprite metadata now matches official's new single-frame icon.
 
@@ -865,7 +865,7 @@ Merged in one step from the September base (989c2caf16) at the owner's direction
 - Official's Marathon fixes landed in `Resources/Maps/.marathon.yml` (official's copy, disabled here). Goob's own Marathon (`Resources/Maps/_Goobstation/marathon.yml`) is a different file and did not receive the cryosleep/vent/glass fixes.
 - Tram2: detective slots 2 to 1, as official.
 - Result on this state: build 0 errors; YAML linter no errors; Content.IntegrationTests 6,568 passed, 0 failed (6,418 main with 4 not run, plus 42 + 36 + 76 event-scheduler cases).
-- Tests reported as skipped, for the record: `StationPowerTests` (Goob marked the fixture Explicit before this work), `InnateToolTest`, `FindBadPrototype`, `MouseMoveOverTest` (Explicit), `TestProperty` and `SpawnAndDirtyAllEntities` (ignored by official), `StoreDiscountAndRefundWithClient`, `KillAndReviveTest` (ignored here, follow-up 5), `MaterialSpawnLoopTest("ReagentGrinderIndustrial")` (official's own "cannot reclaim" skip), and `TestSprayingSpaceCleaner`, which is inconclusive because one of official's setup assumptions does not hold here. That last one should be looked at: it may point at a real difference in Goob's spray or puddle code.
+- Tests reported as skipped, for the record: `StationPowerTests` (Goob marked the fixture Explicit before this work), `InnateToolTest`, `FindBadPrototype`, `MouseMoveOverTest` (Explicit), `TestProperty` and `SpawnAndDirtyAllEntities` (ignored by official), `StoreDiscountAndRefundWithClient`, `KillAndReviveTest` (ignored here, follow-up 5; runs again since 2026-12-26), `MaterialSpawnLoopTest("ReagentGrinderIndustrial")` (official's own "cannot reclaim" skip), and `TestSprayingSpaceCleaner`, which is inconclusive because one of official's setup assumptions does not hold here. That last one should be looked at: it may point at a real difference in Goob's spray or puddle code.
 
 ## Review of the owner's map commits and follow-up fixes (2026-12-22)
 
@@ -2853,7 +2853,73 @@ Owner's decisions:
 - Characters blink where official has eyelid pictures that fit. Other species stay as they are until somebody draws them.
 - The slow healing by oneself pauses for 5 seconds after every hit, for all species, also those with their own healing.
 - When Vulpkanin come was left unanswered, so the earlier answer stands: after the body system.
+- The healing pause also covers playable creatures such as xenomorphs and rat kings (asked separately).
+- Saved characters: there is no active database, so the move is tested on a database we make ourselves and the results are written
+  down here.
+
+The design with its stages, risks and open questions is in `Docs/Designs/body-system-port.md`.
 
 Found by the study, repaired first because the merge caused them: a gibbed body no longer raises the event that spills blood, leaves
 DNA and empties storage implants. The meat spike, immovable rod, artifact crusher, gib triggers, butchering, an anomaly host's death
 and gibbing at the end of the round no longer leave limbs, organs and brain. People who are nearly blind can no longer close their eyes.
+
+## Body repairs, 2026-12-26
+
+Repairs on today's bodies, before the move to official's body system. The tests are in
+`Content.IntegrationTests/Tests/_GraveShift/Body/` and failed before the repairs, apart from a few that guard what already worked.
+They should keep passing after the move. The defibrillator item was only a repair of the test in `Tests/Medical`: the
+defibrillator itself worked.
+
+**Gibbing.** `BodySystem.GibBody` now also raises official's `GibbedBeforeDeletionEvent`. Blood is spilled, DNA lands on the
+remains, storage implants are emptied, rotten bodies release their gas, and cyborgs drop their brain, battery and modules again.
+The seven callers that used official's whole-entity gibbing now go through one helper, `SharedBodySystem.GibAny`. It uses the body
+version when the target has a body and official's version for everything else, on the server only. As in Goob, the organs, the brain
+and everything worn are left, while the limbs themselves are destroyed. Goob's settings are kept: pieces fly five times as far for
+the inner body anomaly and at the end of the round.
+
+- The rod destroyed its victim before gibbing it, which would have left nothing. It now only asks whether the victim can be destroyed.
+- Butchering gibs first. Things without a body are no longer told twice that they were destroyed.
+- The artifact crusher deletes things without a body and goes on, instead of trying to gib something it has just deleted.
+- Nothing drops twice. The tests count the organs and the brain and require the event to come exactly once. An emagged recycler
+  or grinder now empties what it takes out of a body before the body is gibbed. Otherwise the liquid of a reagent slime would come
+  out twice, as it did in Goob. Ordinary people were not affected.
+- Dragon: a dragon that is gibbed for having no rift took the people inside with it. Goob's code listened only to the body event,
+  and deleted the dragon anyway. The devour code now listens to `GibbedBeforeDeletionEvent`, as official does, so people come out
+  however the dragon is gibbed. The dragon itself still goes through official's gibbing.
+
+**Closing damaged eyes.** From 6 eye damage up to just before full blindness, people get the "toggle eyes" button, as in Goob, on
+official's `EyeBlinkingComponent`. It goes away, and the eyes open, when they are treated or go fully blind. Creatures that could
+always close their eyes keep their own button. The dead get it back when revived, a clone does not inherit it, and Goob's opening
+and closing sounds, heard only by the player, are back.
+
+**Rushed metabolism.** Hypersomnolene's effect now speeds up the organs of a sleeping patient by its own number (0.66666 of the
+usual time between steps) and stops with the effect. The handlers are official's.
+
+**Diona.** The player was left without a body when their Diona lost its brain or was gibbed: the brain had already taken the mind
+when the nymph code looked for it in the body. It now looks in the brain first, so the player goes on as the brain nymph.
+
+**Slow self-healing** pauses for 5 seconds after damage (`intervalHaltOnDamageTaken`) on:
+
+- every species, through the two shared species bases and the ones with their own healing: slime people, vox, shadowkin,
+  shadowlings (not the ascended form) and shadows;
+- living lights and spiders, which already had it from official.
+- playable creatures (owner, 2026-12-26: "Creatures too"): both kinds of bingles, xenomorphs, wraith, Conquest, ascended
+  shadowling, Hastur, rat king and cosmic colossus. This makes them weaker in a fight. Official has no pause on its rat king, which
+  has no such healing at all.
+
+Animals and things that heal through the same component, such as fish, rat servants and the bingle pit, heal as before.
+
+A body held by a wraith's revenant decays through the same component. Its decay is damage, so the pause would have made it five
+times slower. The revenant therefore switches the pause off and gives it back afterwards. Not changed: on a human the decay only
+reaches limbs that are hurt already and stops at 20 damage, because it runs by the rules of their healing. Goob has the same rules.
+
+**Defibrillator test (follow-up 5).** `KillAndReviveTest` runs again. It puts the damage on the chest as well as on the mob, and
+reads the damage on the vital parts, which is what Goob's rules use to decide about death. All of official's steps are still
+checked: dead at the death threshold, not revived but hurt by the shock, still dead after treatment, revived into critical by the
+next shock.
+
+Judgement calls:
+
+- People swallowed by a dragon are released in every case, as official does. Goob lost them when the dragon was deleted for having
+  no rift.
+- The recycler no longer doubles the liquid of a reagent slime, although Goob's did.

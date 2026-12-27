@@ -261,3 +261,21 @@ Entries:
     message: "Admins: the options that make someone an antagonist now add exactly the antagonist they name."
   id: 22
   time: '2026-12-26T22:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Gibbed bodies spill their blood and leave DNA on the remains again. Items hidden in a storage implant drop, and gibbed cyborgs drop their brain, battery and modules."
+  - type: Fix
+    message: "The meat spike, artifact crusher, immovable rod, gib implants, butchering, inner anomalies and gibbing at the end of the round leave organs and the brain again."
+  - type: Fix
+    message: "People swallowed by a space dragon now also come out when it is torn apart for having no rift."
+  - type: Fix
+    message: "People who are nearly blind from eye damage can close their eyes again."
+  - type: Fix
+    message: "Hypersomnolene now speeds up the metabolism of sleeping patients, as its alert says."
+  - type: Fix
+    message: "A Diona who loses their brain or is gibbed goes on as the brain nymph."
+  - type: Tweak
+    message: "The slow healing by oneself pauses for 5 seconds after you take damage, for all species and for creatures such as xenomorphs, bingles and rat kings."
+  id: 23
+  time: '2026-12-26T23:50:00.0000000+00:00'

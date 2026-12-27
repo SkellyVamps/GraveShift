@@ -1,0 +1,283 @@
+# Moving to official's body system: design
+
+Written 2026-12-26 from a study of our code, official's `master` and Goob's. The owner chose "Move everything" for the body system.
+Goob's surgery, wounds and limbs are kept and rebuilt on official's storage and looks.
+
+**Status:** design only. Nothing here was built or run when it was written. "UNTESTED" marks judgement. Section 1 compares two
+drafts that were judged against each other; "First" and "Second" are those drafts.
+
+**Owner's answers so far**
+
+- Move everything (2026-12-26). Characters blink. The 5-second healing pause is for every species and for playable creatures.
+- Saved characters (2026-12-26): there is no active database. We make our own test database, test the update on it and write the
+  results down in `Docs/upstream-sync-review.md`. No copy of a real database is needed, and the looks switch doesn't wait for one.
+- Vulpkanin come after the body system.
+
+## 1. Verdict on the two designs
+
+Both agree on the core, and it holds: official's flat container `body_organs` becomes the only storage. Limbs are official organs that also carry Goob's parts. `SharedBodySystem` stays as a facade with today's function names and events. Severed limbs stay single items.
+
+| Point | Taken from | Reason, checked in code |
+|---|---|---|
+| Goob's own fields | Second (own component) | Official's `BodySystem` subscribes to `BodyComponent` for ComponentInit, container insert and remove, CanDragEvent, ApplyMetabolicMultiplierEvent and TryVomitEvent. Ours subscribe to the same pairs. The engine throws "Duplicate Subscriptions". Extra fields on official's class (the first of two drafts) don't solve this |
+| When a new body is ready | Second | Goob's component listens to MapInitEvent with `after: InitialBodySystem`. No official file changes |
+| Medicine | First | Goob's metabolizer works per organ with groups, a random order and a cap. Nine C# files name it, one of them a test. Keeping it needs no hook in official's code and no change to about 418 reagent entries |
+| Marking file format as its own early stage | Second | It takes about 4,016 entries out of the one big looks stage |
+| Reading looks through functions before the switch | First | 143 C# files name `HumanoidAppearanceComponent` |
+| Tail layers | Second (torso), with one extra rule | See section 6 |
+| Copy of the old looks | First (column) | `SaveCharacterSlotAsync` updates the existing row in place, so a column survives saves and goes when the character is deleted |
+
+Claims that were wrong:
+- "Adding a groin in our own file gives legs two parents." No. `InitialBody.Relationships` has no AlwaysPushInheritance, so a child entry replaces the parent's list.
+- "Surgery leaves the hand on the arm." No. `AmputateWoundableSafely` always takes child limbs off first. Only direct `DetachPart` callers (autosurgeon, corpse eating) can carry children along.
+
+Better than both: the engine supports partial prototypes (`!Partial`, `!Clear`, `!CombineIndex`), so changes to official YAML entries can sit in our own files. The release notes say the linter supports them. We don't use them yet: UNTESTED, to be proven in stage 5. Fallback: small marked edits written by a re-runnable script.
+
+## 2. Types
+
+- Official `BodyComponent`, `OrganComponent`, `BodySystem`, `OrganRelationSystem`, `InitialBodySystem` and `HandOrganSystem` are taken unedited.
+- `SurgicalBodyComponent` (new): RootPart, LegEntities, RequiredLegs, GibSound, BodyType, ThermalVisibility, HealAt.
+- `SurgicalOrganComponent`: today's Goob `OrganComponent`, renamed, on INTERNAL organs only. "All organs" loops then can't pick up a limb, and the compiler shows each place to change. It also protects checks such as CyberneticsSystem's "is this an organ, else is it a limb", which would silently take the wrong branch once limbs are official organs.
+- `BodyPart`, `Woundable`, `Nerve`, the bone and wound containers and the chest cavity slot stay on the limb.
+- Our server and client `BodySystem` classes are renamed. `SharedBodySystem` keeps its name.
+- `HumanoidVisualLayers` gains official's TailOverlay and Overlay. Ours (Wings, Face, Groin, TailBehind, TailBehindBackpack, TailOversuit) go last. Characters store marking names, not these numbers.
+
+## 3. Body layout
+
+- Tree: Torso > Head, both Arms, Groin, Heart, Lungs. Groin > both Legs, Stomach, Liver, Kidneys, Butt. Head > Brain, Eyes, Tongue. Arm > Hand. Leg > Foot.
+- Our own categories: Groin, Butt, Tail, Core, Posbrain, Pump, Battery, second stomach and brain, the xenomorph organs, one per augment slot, and numbered ones for Drone's repeated arms.
+- `BodyPart.Children` and `BodyPart.Organs` stay as the list of what a limb MAY hold. A slot is taken when a related child carries that slot name. Surgery and antagonists that add slots keep their calls.
+- The facade lists limbs in the order of `BodyPart.Children`. Official keeps children in an unordered set, and today's order decides damage rounding and every "first" pick.
+
+## 4. Attach, detach, first spawn
+
+First spawn: official inserts everything, then relates it. The facade only notes parts until its own MapInit runs. It then walks from the root once, sets Goob's Body fields, links wounds and raises Goob's events, parent before child.
+
+Attach:
+1. Check slot, type and symmetry as today.
+2. `Relate`.
+3. Insert the limb, then what it carries. Undo everything if one insert fails.
+4. Set the Body fields, wound links, legs and speed.
+5. Raise the events in today's order.
+
+Official raises its insert event BEFORE it sets `organ.Body`, so the facade uses the event's target.
+
+Detach: raise Goob's removal events, unlink wounds, `Orphan` the limb only, take the limb and its descendants out, and put the descendants into a container `severed_limb` on the limb. Relations below the limb stay, so surgery on a severed head works. Official's `DetachableOrganSystem` isn't used, because it wraps the limb in a second body.
+
+Wound links: today `WoundSystem.Wounding.cs` makes them when a limb enters its PARENT LIMB's container. In a flat body that never fires, and nothing would crash. Stage 1 moves this into one method that the facade calls. `OnBodyPartInserted` also gives up everything except its chest cavity branch.
+
+Client: the facade does nothing while the engine applies server state.
+
+## 5. Hands and gibbing
+
+- Official's `HandOrganSystem` becomes the only code that adds and removes hands. Goob's code in both `HandsSystem` files is deleted in the same change.
+- Extra hands get their own hand ID before insertion.
+- Held items must fall before the hand is gone.
+- Today a hand still on its arm isn't added or removed when the arm moves through a direct attach or detach, because only the arm raises an event. The new path handles this. It's a small repair to record.
+- A cybernetic arm hit by an EMP doesn't lose its hand today: `BodyPartEnableChangedEvent` has no listener, and nothing raises the enabled and disabled events that the hands listen for. The port keeps that.
+- Gibbing: `GibBody` keeps its options, works on a copied list and empties the body. `GibbableOrgan` also goes on limbs and organs, so future official callers drop them too. Nothing drops twice, because the second path finds an empty body.
+
+## 6. Looks
+
+- Each limb gets `VisualOrgan` and `VisualOrganMarkings`. The look stays on the limb, so it leaves and returns with it.
+- `HumanoidAppearanceSystem` stays as a facade. A reduced Goob component keeps size, bark, custom base layers and shader. The height and width code scales the whole mob and stays.
+- Exactly one organ owns each layer. Official throws an error on two owners and silently drops markings with none. Wings, Special and all tail layers belong to the Torso, Face to the Head, Groin to the Groin.
+- Why tails belong to the torso: official's torso entry already lists Tail in a set that only adds on inheritance, and official's saved and exported format files tails there. Today losing the groin hides the tail, so a small Goob rule hides tail layers while the groin is missing.
+- `MarkingLayerData` gets two optional fields, `Layer` and `ColorLink`. `MarkingPrototype` keeps `Wagging`. One marked line in the client's `VisualBodySystem` sends markings that use them to Goob's drawing. Layer names stay `{marking}-{state}`, as in both systems.
+- Prosthetics and special limbs carry a component that restores their own colour, because official tints every organ with skin colour.
+- Base pictures come from the SPECIES sprite set, not from the limb item. The study found 39 of 352 limbs where they differ. BananaMen need their own limb prototypes.
+- An IPC's visible body IS its required markings, so limits must never remove them.
+- Limits: each layer gets the sum of today's category limits that can reach it, and stays unlimited where a category is unlimited today.
+
+## 7. Data conversion
+
+- A tool in `Tools/_GraveShift`, repeatable, edits text and keeps comments and licence headers.
+- Limb and organ names (HeadHuman, OrganHumanBrain and so on) stay. 38 map files hold loose limbs or organs. My search found no map storing our Body, Organ, BodyPart or HumanoidAppearance component, and no file under Resources naming the old containers. No map is edited.
+- Official's limb bases become parents of our limbs. Internal organs keep our definitions, because official's metabolizer blocks don't fit Goob's.
+- By hand: Drone, "hand 1", box and right-arm root bodies, borgs, mobs with a Body but no body prototype, two gauze markings with two body parts, and three markings whose layering names a missing picture.
+
+## 8. Future merges
+
+Official's body C# stays unedited except: the layer list, two marking fields, one drawing line, the beard fix, and the size, bark and voice fields that are already ours. Lasting differences: Goob's metabolizer, the groin, severed limbs as items. A test fails if a species lacks a groin, a layer has no owner or two, a limb lacks Goob's parts, or no organ in the game can process a reagent.
+
+## 9. Size
+
+Stages 0 to 5 are small to medium and go out one by one. Stages 6 and 8 are very large, and each goes out as one piece. `SaveLoadReparentTest` reads nested containers directly and must be rewritten for the flat layout: every limb and organ keeps its body, parent and slot after save and load, plus wound links. That checks more than today.
+
+## 10. How each feature survives
+
+- **Wounds, bleeding and healing:** The components and the wound container stay on the limb. Links between parent and child limbs are made by the facade instead of by nested containers. Tests from stage 0 cover them.
+- **Aiming at 11 body parts:** Aiming uses body part type and side, which don't change. The groin is an organ of our own on every body that has one today.
+- **Severing and reattaching:** The same amputation code and rules; only the final container step changes. The limb stays one item, and what it carries waits in a container on the limb.
+- **Surgery:** Surgery keeps calling AttachPart, InsertOrgan, RemoveOrgan and the calls that add slots. The one surgery condition that reads a body prototype is moved to the new body list.
+- **Bones:** The bone stays in its container inside the limb. The bone alert is updated when the facade links or unlinks limbs.
+- **Pain and nerves:** They keep listening to Goob's limb added and removed events, raised for the same limbs and in the same order as today.
+- **Consciousness and death by missing parts:** They listen to the same limb and organ events. Because a new body is assembled in a different order, the facade raises them once after the body is complete.
+- **Tourniquets:** They act on the limb and its wounds, which don't change. A test is written first.
+- **Armour per body part:** Coverage uses body part type and side, unchanged. A test records the damage for each part first.
+- **Prosthetics and cybernetics:** They stay limbs with the same names. A small component restores their colour after official's skin tint. Reaction to EMPs stays as it is today.
+- **Augments:** They stay internal organs with the same events and get a category per slot. The augment tool panel must stop assuming that the augment sits inside the limb entity.
+- **Health doll and health analyzer:** They get the same limb list from the facade. The analyzer's two direct container reads are replaced in stage 1.
+- **Organ damage and transplants:** All of Goob's organ values move unchanged into the renamed component.
+- **Antagonists that use limbs or organs:** Slasher, Devil, Heretic, Changeling, xenomorph larvae, Wizard, slimes and others call facade functions that keep their names. Heretic's replacement stomach stays inside the same lookup function.
+- **Hands and held items:** Official's hand organ replaces Goob's hand code in one step. Extra hands get their own IDs, and items drop first.
+- **Legs and speed:** The leg list and the required number of legs move to Goob's own body component and are updated on attach and detach.
+- **Gibbing:** The repairs already agreed come first. After that, one copied list of limbs and organs is dropped, so nothing falls twice or goes missing.
+- **Chest cavity items, larva bursting, slime regrowth, nymphs:** The cavity slot stays on the limb. Regrowth reads the new body list. Nymphs use the same organ removed event.
+- **Height and width sliders:** They scale the whole character and don't depend on organs. Database columns and limits per species stay.
+- **All markings:** No marking name changes. The files are converted in their own stage, and a test proves that everything allowed before is allowed after, for every species and sex.
+- **Tails behind and in front, linked colours, glowing markings, wagging:** Each picture of a marking can name its own layer and the picture it takes its colour from. Glow uses official's field for each picture. Wagging swaps the marking through the facade.
+- **Looks on loose limbs, second skin, Hulk and zombie colours:** The look is stored on the limb and drawn on the item too. Special base layers stay in Goob's reduced component.
+- **Fitted clothing and displacement:** Marking displacement moves to the organ. Clothing and held items keep theirs.
+- **Cloning, mirrors, disguises, holograms:** They use the appearance facade. Direct reads of the old component are replaced by functions before the switch.
+- **Medicine strength and speed:** Goob's metabolizer, stomach, lungs and reagent files stay. Recorded numbers are compared after the switch.
+- **Voices, barks and character voice:** Their fields and database columns are not touched.
+
+## 11. Stages
+
+### 0a. Safety net: body behaviour
+
+First let the agreed gibbing repairs land. Then write tests in Content.IntegrationTests/Tests/_GraveShift/Body on today's bodies: sever and reattach every limb by damage and by surgery, with the hand and its item; remove and insert every organ, also in a severed head; parent and child wound links; bones and leg speed; augments in and out; damage per body part with and without armour; tourniquets; death by missing head, brain, heart and chest; an extra hand; cavity items; what a gibbed body drops; limbs, organs, parents and slots of all 74 bodies; limb use by Slasher, Devil, Heretic, Changeling and larva.
+
+- **Pushed on its own:** yes
+- **Checks:** The tests use only facade functions and visible results, never container names, so they can run unchanged later. They must pass on today's code. For each group, break the code once on purpose and see the test fail. Faults found on the way are reported, not recorded as correct.
+
+### 0b. Safety net: looks of every species
+
+Record the drawn layers of each species and sex as text files in the test project: order, picture, colour, visibility, shader. Do it bare, with one marking of each kind (behind and in front, linked colours, glowing, wagging, forced colour), after losing each limb, with a prosthetic, and with hiding clothes. Also record the list of allowed markings and limits per species and sex.
+
+- **Pushed on its own:** yes
+- **Checks:** Two runs give the same files. First confirm that the headless test client exposes sprite layers. If it doesn't, record the appearance data and make screenshots instead. One picture per species is kept for comparison by eye.
+
+### 0c. Safety net: saved characters and medicine
+
+Save, close and load characters through the real database code: every marking on every allowed species, a beard with a different colour from the hair, bald with a beard, two-picture hair, wings with a tail, a character at its limits, size, bark, voice, and an unknown marking. Also save and load a body on a map. Record healing, amount used and time for every reagent on a human, plus species with their own organs and cybernetic organs, with a fixed random seed.
+
+- **Pushed on its own:** yes
+- **Checks:** All pass on today's code. The old database rows are kept as fixed test data for the converter in stage 7. Test on SQLite, and on Postgres where it is available.
+
+### 1. Close the side doors to the body containers
+
+Replace every use of container names, slot name prefixes and RootContainer outside SharedBodySystem with facade functions: about 16 files plus three tests, including WoundSystem.Destruction, FumbleOnDamage, AugmentToolPanel, SlimeRegrowth, both hand and limb commands and the health analyzer. Put wound linking into one method. No change in behaviour.
+
+- **Pushed on its own:** yes
+- **Checks:** All stage 0 tests unchanged. A search test fails if a container name is used outside the facade.
+
+### 2. Names and separation
+
+Rename Goob's OrganComponent to SurgicalOrganComponent in code and YAML. Move Goob's extra body fields to SurgicalBodyComponent. Rename our server and client BodySystem. No change in behaviour.
+
+- **Pushed on its own:** yes
+- **Checks:** Build, linter, stage 0 tests. Search prototypes and maps for the old names. Read every check for "has an organ component" by hand.
+
+### 3. Close the side doors to the looks
+
+Replace direct reads and writes of HumanoidAppearanceComponent and MarkingSet outside the humanoid folders with functions. No change in behaviour.
+
+- **Pushed on its own:** yes
+- **Checks:** Looks records from 0b are identical. A search test covers new direct uses.
+
+### 4. Marking files in the new format
+
+The tool rewrites the marking files: groups instead of species lists, one entry per picture with colour rule, shader, layer and linked colour. Add the marking groups per species. The old code reads the new files and still applies today's category limits. Five odd markings are done by hand.
+
+- **Pushed on its own:** yes
+- **Checks:** Looks records and allowed lists from 0b are identical. The number of markings in and out is equal. The tool lists every field it couldn't convert.
+
+### 5. Prepare the new bodies without using them
+
+Add organ categories and relations. The tool writes the new body lists for all 74 bodies. Prove partial prototypes on one small case with the game and the linter. Try the facade on one species in a local copy and throw that copy away.
+
+- **Pushed on its own:** yes
+- **Checks:** The generated lists match today's bodies exactly: limbs, organs, parents and slots. If the local trial fails, stop here and report; nothing players use has changed.
+
+### 6. Storage switch
+
+Official's body, organ, relation, first spawn and hand code become active. The inside of SharedBodySystem is rewritten: attach, detach, severed limbs, wound links, legs, gibbing, regrowth. All bodies change together. BodyPrototype is removed and SaveLoadReparentTest is rewritten. The old appearance system still draws. Work in small local commits.
+
+- **Pushed on its own:** no, only when complete
+- **Checks:** Nothing is pushed until the stage is complete; then it goes out as one change. All stage 0 tests, official's body tests, every map loads, spawn and gib every body. A real client with two players for prediction, late joining and losing limbs. Measure server time with many bodies. A played round before stage 8 starts.
+
+### 7. Database column and converter in the background
+
+New migrations for SQLite and Postgres add two nullable columns: official's organ markings and a copy of the old looks. Write the converter in both directions. The game still reads and writes the old way.
+
+- **Pushed on its own:** yes
+- **Checks:** Migrations on an empty database and on a copy of a real one. The converter runs on all test data from 0c, and a command lists every difference on a copy of the real database.
+
+### 8. Looks switch
+
+Pushed as one piece, built in this order: visual organs and drawing; the appearance facade, limb items and prosthetic colours; species, limits and base pictures; official's marking editor with our sliders, bark and voice; export and import; then saved characters go live. Needs stages 3, 4, 6 and 7.
+
+- **Pushed on its own:** no, only when complete
+- **Checks:** Looks records from 0b match, or each difference is explained. Everything allowed before is allowed now. One owner per layer in every species. Create, save, load, export and import a character of every species. The converter run on a fresh database copy has no unexplained line. Pictures of every species compared by eye. Database backup, then a played round.
+
+### 9. Agreed extras
+
+Blinking where official's eyelids fit, hidden when the head or eyes are gone. Random markings as the owner decides. The 5-second healing pause doesn't depend on the port and can go in at any time.
+
+- **Pushed on its own:** yes
+- **Checks:** Normal checks and a blink test per species.
+
+### 10. Clean-up, then Vulpkanin
+
+Remove old appearance types and temporary readers. Record the lasting differences in Docs/upstream-sync-review.md and update Docs/claude-handoff.md. Try a merge of newer official commits. Vulpkanin start after that, with their torso cut into chest and groin.
+
+- **Pushed on its own:** yes
+- **Checks:** Normal checks. The old database columns and the copy of the old looks stay until the owner agrees to remove them.
+
+## 12. Saved characters
+
+**Today**: hair, beard, their colours, eyes, skin, size, bark and voice have their own columns. Other markings are a JSON list of texts, "name@colour,colour". Official adds one column, OrganMarkings: organ > layer > markings.
+
+**Official's conversion can't be used as it is** (checked in code):
+- It reads the hair name and colour twice and never the beard. Every beard is lost and hair is doubled.
+- It skips hair and beard completely when the old marking list is empty in the database (null).
+- It drops markings that are unknown or whose layer has no organ, without a message.
+- It throws an error when two organs own one layer. Official's save code fails the same way.
+- Over the limit it walks from the end of the list, so the FIRST markings are removed.
+- When saving, it also writes hair and beard into the old marking list. Going back to our previous version would show them twice.
+
+**Ours**:
+1. Two new nullable columns: official's organ markings and a copy of the old looks. No old column changes.
+2. Load: use the new column if filled. Otherwise convert in memory. Nothing is written until the player saves that character, so a faulty converter can be corrected.
+3. Hair and beard are each read once, with their own colour, also when the marking list is empty. A style with several pictures gets that one colour for all of them, as the server does today.
+4. Each marking goes to the organ that owns its layer. Order stays. All colours stay in place, also the ones hidden because they are linked.
+5. If the number of colours is wrong, keep those present and fill the rest. Today the whole marking is reset to white.
+6. A marking that can't be placed is logged and stays in the copy of the old looks.
+7. Limits are never stricter than today, so no valid character is trimmed. If trimming is needed, the earliest markings stay. Missing required ones, such as an IPC's body, are added.
+8. The first save in the new format copies the untouched old values once. Later saves of that character don't overwrite the copy. It is deleted with the character.
+9. The old columns keep being written, with hair and beard only in their own columns. The previous version then still shows the characters, apart from things only the new format can hold.
+10. Our old export files go through the same converter. Official's two file versions are accepted, with the beard fix for the first.
+
+**Before it goes live**: a fresh PostgreSQL database and an SQLite one are filled with characters made by today's version: every
+species, every marking, beards in another colour than the hair, tails, wings, sizes and voices. The update runs on both. Every
+character is compared before and after for hair, beard, markings, order, colours, eyes, skin, size, bark and voice, and the
+differences are written down and explained. An empty database is started too. The live server uses PostgreSQL.
+
+## 13. Risks
+
+- Nothing was built or run. The facade over official's storage is still only an idea; stage 5 tries it on one species before anything depends on it.
+- Wound links can break without any error: bleeding, healing and amputation would just be wrong. The stage 0a tests must cover this before stage 1.
+- A new body is assembled in another order: official inserts all parts first and relates them later. Code that runs when a body is created, such as consciousness, may find no limbs yet. Every such listener must be checked.
+- Goob's metabolizer creates the blood solution when an organ is created, if the organ already knows its body. In the new order it may not, so this must also happen when the organ is inserted.
+- Parts and their relations reach the client separately. Hands, tails or the health doll may flicker. Only a test with a real client shows this.
+- Organs will sit directly in the mob instead of in the limb. One place that relies on this is known (augment tool panel). How heat, radiation, EMPs and similar effects that go through containers behave was not checked.
+- The game asks for a body's limbs very often. Reading them through relations may be slower than today and must be measured with many players.
+- Stages 6 and 8 are very large and each goes out in one piece. Other work on bodies, species or markings would conflict while one of them is open.
+- Partial prototypes are documented in the engine but unused here. If they don't work for this, about ten official YAML entries need marked edits that a script repeats after each merge.
+- Drawing order can change where several markings overlap. The layer records help, but somebody must look at pictures of every species.
+- The looks records depend on the test client giving access to sprite layers. This wasn't checked; without it the net for looks is weaker.
+- Once a player saves a character in the new format, only the copy of the old looks or the database backup brings back the exact old state.
+- Goob's medicine, the groin and severed limbs as items stay different from official. New official species, organs and reagents need small additions each time; tests should catch missing ones.
+- A tight limit on test time (20 minutes) means that the new tests need the longer setting described in CLAUDE.md.
+- The study's figures for mismatched limb art (39 of 352) and layers fed by several categories were not counted again.
+
+## 14. Questions for the owner
+
+Not answered yet. They are asked before the stage that needs them.
+
+1. The new system counts how many markings fit on each body area; today's counts by marking type. Where one area now holds several types, may we add the old limits together? Recommended: yes. Nobody loses a marking, and some species can wear slightly more than today.
+2. May official's new marking window replace today's in the character editor? It has a section for each body area, and markings can be sorted by dragging. The sliders for height and width and the choices for bark and voice stay. Recommended: yes, because keeping the old window means rebuilding it for the new system.
+3. Official bodies also have ears and an appendix as organs. Shall we add them? Recommended: no for now. No surgery here uses them, and medical play stays as players know it.
+4. Should randomly made characters also get random markings such as scars, tattoos and tails? This would affect the random button in the editor, random crew, ghost roles and people whose DNA is scrambled. Recommended: only the button in the editor, with official's chance of 60 percent for each free place.

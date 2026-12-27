@@ -122,8 +122,11 @@ Added by the owner the same day for the voice work:
 - Build the voice connection (the websocket) into the game client, so no browser has to be opened and everything is
   controlled in game. Check first how their other repo and Goob's voice chat each connect today.
 
-Then follow-ups 1-15 in `Docs/upstream-sync-review.md` (the ones not struck out are open: Nubody,
-Vulpkanin, ...). Guardians (follow-up 10) and antagonist selection (follow-up 14) were done on 2026-12-26, see their sections there.
+**Now (since 2026-12-26):** the full move to official's body system (follow-up 7), stage by stage as in
+`Docs/Designs/body-system-port.md`. The faults that the merge had caused on today's bodies are repaired. Next is stage 0, the safety
+tests. Vulpkanin (follow-up 6) come after it.
+
+Then the other follow-ups in `Docs/upstream-sync-review.md` that are not struck out. Guardians (follow-up 10) and antagonist selection (follow-up 14) were done on 2026-12-26, see their sections there.
 The rebrand (follow-up 8) is done, see "Rebrand" in `Docs/upstream-sync-review.md`.
 
 ## Left for the owner in the map editor

@@ -164,7 +164,7 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
 
                 // Goob - chemicals must be spawned before the body is gibbed, since it gets deleted
                 if (component.ReclaimSolutions)
-                    SpawnChemicalsFromComposition(uid, item, completion, false, component, xform); // Gibbing already make the noise!
+                    SpawnChemicalsFromComposition(uid, item, completion, false, component, xform, emptySource: true); // Gibbing already make the noise! // GraveShift - emptySource
 
                 GoobRaiseRecyclerGibbed(uid, item); // Goob
                 _body.GibBody(item, true); // Goob - Shitmed body gibbing
@@ -215,7 +215,8 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
         bool sound = true,
         MaterialReclaimerComponent? reclaimerComponent = null,
         TransformComponent? xform = null,
-        PhysicalCompositionComponent? composition = null)
+        PhysicalCompositionComponent? composition = null,
+        bool emptySource = false) // GraveShift - gibbing spills what is left in the body, so nothing may come out twice
     {
         if (!Resolve(reclaimer, ref reclaimerComponent, ref xform))
             return;
@@ -242,17 +243,21 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
         if (reclaimerComponent.OnlyReclaimDrainable)
         {
             // Are we a recycler? Only use drainable solution.
-            if (_solutionContainer.TryGetDrainableSolution(item, out _, out var drainableSolution))
+            if (_solutionContainer.TryGetDrainableSolution(item, out var drainable, out var drainableSolution)) // GraveShift - drainable
             {
                 totalChemicals.AddSolution(drainableSolution, ProtoMan);
+                if (emptySource) // GraveShift
+                    _solutionContainer.RemoveAllSolution(drainable.Value);
             }
         }
         else
         {
             // Are we an industrial reagent grinder? Use extractable solution.
-            if (_solutionContainer.TryGetExtractableSolution(item, out _, out var extractableSolution))
+            if (_solutionContainer.TryGetExtractableSolution(item, out var extractable, out var extractableSolution)) // GraveShift - extractable
             {
                 totalChemicals.AddSolution(extractableSolution, ProtoMan);
+                if (emptySource) // GraveShift
+                    _solutionContainer.RemoveAllSolution(extractable.Value);
             }
         }
 

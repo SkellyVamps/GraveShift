@@ -77,6 +77,7 @@ public abstract partial class EyeBlinkingSystem : EntitySystem
         SetStatusFlag(ent, BlinkStatus.EyesClosed, (ent.Comp.Status & BlinkStatus.EyesClosed) == BlinkStatus.Normal);
 
         _blindable.UpdateIsBlind(args.Performer);
+        PlayToggleSound(ent, args.Performer); // GraveShift
     }
 
     [SubscribeLocalEvent]
@@ -96,7 +97,7 @@ public abstract partial class EyeBlinkingSystem : EntitySystem
 
         // Make sure to set the datafields before adding the component so that the correct action gets spawned on map init.
         var cloneComp = Factory.GetComponent<EyeBlinkingComponent>();
-        cloneComp.EyeToggleAction = ent.Comp.EyeToggleAction;
+        cloneComp.EyeToggleAction = ent.Comp.ClosableFromDamage ? null : ent.Comp.EyeToggleAction; // GraveShift - a clone has its own eye damage
 
         cloneComp.EyelidsSprite = ent.Comp.EyelidsSprite;
         cloneComp.EyelidsColor = ent.Comp.EyelidsColor;

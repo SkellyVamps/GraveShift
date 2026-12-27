@@ -142,6 +142,12 @@ public sealed partial class EyeBlinkingComponent : Component
     public EntityUid? EyeToggleActionEntity;
 
     /// <summary>
+    /// GraveShift - whether <see cref="EyeToggleAction"/> is only there because the eyes are badly damaged.
+    /// </summary>
+    [DataField]
+    public bool ClosableFromDamage;
+
+    /// <summary>
     /// List of all EyelidState objects for the entity. Each EyelidState represents the state of a single eyelid layer,
     /// including whether it is closed, whether it is a complete blink, and the scheduled times for closing and opening.
     /// </summary>

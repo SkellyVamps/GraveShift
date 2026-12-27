@@ -47,6 +47,7 @@
             sound:
               collection: MeatLaserImpact
   - type: PassiveDamage # Slight passive regen. Assuming one damage type, comes out to about 4 damage a minute.
+    intervalHaltOnDamageTaken: 5s # GraveShift - like every species
     allowedStates:
       - Alive
     damageCap: 20

@@ -60,6 +60,8 @@ public sealed partial class WraithRevenantSystem : EntitySystem
         if (ent.Comp.HadPassive)
         {
             comp.Damage = ent.Comp.OldDamageSpecifier;
+            comp.IntervalHaltOnDamageTaken = ent.Comp.OldIntervalHalt; // GraveShift
+            Dirty(ent.Owner, comp); // GraveShift
             return;
         }
 
@@ -72,6 +74,9 @@ public sealed partial class WraithRevenantSystem : EntitySystem
         {
             ent.Comp.HadPassive = true;
             ent.Comp.OldDamageSpecifier = passive.Damage;
+            // GraveShift - the decay is damage itself, so it would pause itself after every step
+            ent.Comp.OldIntervalHalt = passive.IntervalHaltOnDamageTaken;
+            passive.IntervalHaltOnDamageTaken = TimeSpan.Zero;
             passive.Damage = newDamage;
             Dirty(ent.Owner, passive);
         }

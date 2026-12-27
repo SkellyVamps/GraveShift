@@ -43,13 +43,16 @@ public sealed class DefibrillatorTest : InteractionTest
 
     /// <summary>
     /// Kills a target mob, heals them and then revives them with a defibrillator.
+    /// GraveShift: the damage goes on the body the way Goob's death rules read it, see SetBodyDamage and VitalDamage.
     /// </summary>
     [Test]
-    [Ignore("GraveShift: assumes upstream's total-damage death threshold. Goob's Shitmed body caps per-part damage and decides death via consciousness, so this needs a Shitmed-aware rewrite. See Docs/upstream-sync-review.md.")]
     public async Task KillAndReviveTest()
     {
         var damageableSystem = SEntMan.System<DamageableSystem>();
         var mobThresholdsSystem = SEntMan.System<MobThresholdSystem>();
+
+        // GraveShift: the damage that decides between life and death is the one on the head, chest and groin.
+        FixedPoint2 VitalDamage() => mobThresholdsSystem.CheckVitalDamage(STarget.Value, Comp<DamageableComponent>());
 
         // Don't let the player and target suffocate.
         await AddAtmosphere();
@@ -73,14 +76,14 @@ public sealed class DefibrillatorTest : InteractionTest
         var deathDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), deathThreshold);
 
         // Kill the target by applying blunt damage.
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), deathDamage));
+        await Server.WaitPost(() => SetBodyDamage(damageableSystem, STarget.Value, targetDamageable, deathDamage));
         await RunTicks(3);
 
         // Check that the target is dead.
         Assert.Multiple(() =>
         {
             Assert.That(targetMobState.CurrentState, Is.EqualTo(MobState.Dead), "Target mob did not die from deadly damage amount.");
-            Assert.That(targetDamageable.TotalDamage, Is.EqualTo(deathThreshold), "Target mob had the wrong total damage amount after being killed.");
+            Assert.That(VitalDamage(), Is.EqualTo(deathThreshold), "Target mob had the wrong total damage amount after being killed.");
         });
 
         // Spawn a defib and activate it.
@@ -92,17 +95,18 @@ public sealed class DefibrillatorTest : InteractionTest
 
         // ZAP!
         await Interact();
+        var zapped = VitalDamage(); // GraveShift
 
         // Check that the target is still dead since it is over the crit threshold.
         // And it should have taken some extra damage.
         Assert.Multiple(() =>
         {
             Assert.That(targetMobState.CurrentState, Is.EqualTo(MobState.Dead), "Target mob was revived despite being over the death damage threshold.");
-            Assert.That(targetDamageable.TotalDamage, Is.GreaterThan(deathThreshold), "Target mob did not take damage from being defibrillated.");
+            Assert.That(zapped, Is.GreaterThan(deathThreshold), "Target mob did not take damage from being defibrillated.");
         });
 
         // Set the damage halfway between the crit and death thresholds so that the target can be revived.
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), critDamage));
+        await Server.WaitPost(() => SetBodyDamage(damageableSystem, STarget.Value, targetDamageable, critDamage));
         await RunTicks(3);
 
         // Check that the target is still dead.

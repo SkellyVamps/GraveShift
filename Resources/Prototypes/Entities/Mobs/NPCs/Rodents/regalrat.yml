@@ -160,6 +160,7 @@
   - type: CombatPower # Goobstation
     factor: 2
   - type: PassiveDamage #passive Healing
+    intervalHaltOnDamageTaken: 5s # GraveShift - like every species
     allowedStates:
     - Alive
     damage:

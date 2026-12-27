@@ -11,6 +11,7 @@
   - type: MindContainer
   - type: MindExaminable #show that its dead
   - type: PassiveDamage #passive Healing
+    intervalHaltOnDamageTaken: 5s # GraveShift - like every species
     allowedStates:
     - Alive
     damage:

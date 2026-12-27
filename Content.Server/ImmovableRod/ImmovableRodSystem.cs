@@ -13,7 +13,6 @@ using Content.Shared.Body;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.Examine;
-using Content.Shared.Gibbing;
 using Content.Shared.Popups;
 using Content.Shared.Storage.Components;
 using Content.Shared.Tag;
@@ -32,7 +31,7 @@ public sealed partial class ImmovableRodSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
 
-    [Dependency] private GibbingSystem _gibbing = default!;
+    [Dependency] private BodySystem _body = default!; // GraveShift
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -146,7 +145,7 @@ public sealed partial class ImmovableRodSystem : EntitySystem
 
             _adminLogger.Add(LogType.Gib, LogImpact.Medium, $"Entity {ToPrettyString(uid)} hit {ToPrettyString(ent)} at X:{coords.X} Y:{coords.Y}");
 
-            if (!component.ShouldGib || !_destructible.DestroyEntity(ent))
+            if (!component.ShouldGib || !_destructible.CanDestroy(ent)) // GraveShift - only ask. Destroying the victim first would leave no remains
             {
                 if (component.Damage is null)
                     return;
@@ -158,7 +157,7 @@ public sealed partial class ImmovableRodSystem : EntitySystem
                 return;
             }
 
-            _gibbing.Gib(ent);
+            _body.GibAny(ent); // GraveShift - bodies leave their organs
             _popup.PopupEntity(Loc.GetString("immovable-rod-penetrated-mob", ("rod", uid), ("mob", ent)), uid, PopupType.LargeCaution);
             return;
         }

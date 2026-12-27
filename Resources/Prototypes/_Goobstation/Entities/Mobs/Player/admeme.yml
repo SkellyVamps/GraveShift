@@ -465,6 +465,7 @@
   - type: Stamina
     baseCritThreshold: 100000
   - type: PassiveDamage
+    intervalHaltOnDamageTaken: 5s # GraveShift - like every species
     allowedStates:
     - Alive
     - Critical

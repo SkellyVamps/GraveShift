@@ -142,6 +142,11 @@ public sealed partial class BodySystem : SharedBodySystem // Shitmed change: mad
         var ev = new BeingGibbedEvent(gibs);
         RaiseLocalEvent(bodyId, ref ev);
 
+        // GraveShift start - official's event, which spills the blood, leaves DNA and empties implants and cyborgs
+        var beforeDeletion = new Content.Shared.Gibbing.GibbedBeforeDeletionEvent(gibs);
+        RaiseLocalEvent(bodyId, ref beforeDeletion);
+        // GraveShift end
+
         QueueDel(bodyId);
 
         return gibs;

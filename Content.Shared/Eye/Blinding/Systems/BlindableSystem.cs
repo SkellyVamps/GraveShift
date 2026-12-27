@@ -2,6 +2,7 @@
 
 using Content.Shared.Camera;
 using Content.Shared.Eye.Blinding.Components;
+using Content.Shared.Eye.Blinking;
 using Content.Shared.Inventory;
 using Content.Shared.Rejuvenate;
 using JetBrains.Annotations;
@@ -17,6 +18,7 @@ namespace Content.Shared.Eye.Blinding.Systems;
 public sealed partial class BlindableSystem : EntitySystem
 {
     [Dependency] private BlurryVisionSystem _blurriness = default!;
+    [Dependency] private EyeBlinkingSystem _eyelids = default!; // Goob
     [Dependency] private SharedBodySystem _body = default!; // Shitmed Change
     [Dependency] private TraumaSystem _trauma = default!; // Shitmed Change
 
@@ -31,6 +33,7 @@ public sealed partial class BlindableSystem : EntitySystem
     private void OnDamageChanged(Entity<BlindableComponent> ent, ref EyeDamageChangedEvent args)
     {
         _blurriness.UpdateBlurMagnitude((ent.Owner, ent.Comp));
+        _eyelids.UpdateEyesClosable((ent.Owner, ent.Comp)); // Goob - nearly blind people can close their eyes
     }
 
     [SubscribeLocalEvent]

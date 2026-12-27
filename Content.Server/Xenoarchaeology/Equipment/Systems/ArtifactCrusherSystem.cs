@@ -3,7 +3,6 @@
 using Content.Server.Body.Systems;
 using Content.Server.Stack;
 using Content.Shared.Body.Components;
-using Content.Shared.Gibbing;
 using Content.Shared.Storage.Components;
 using Content.Shared.Whitelist;
 using Content.Shared.Xenoarchaeology.Equipment;
@@ -17,7 +16,7 @@ namespace Content.Server.Xenoarchaeology.Equipment.Systems;
 public sealed partial class ArtifactCrusherSystem : SharedArtifactCrusherSystem
 {
     [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private GibbingSystem _gibbing = default!;
+    [Dependency] private BodySystem _body = default!; // GraveShift
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
 
@@ -44,10 +43,15 @@ public sealed partial class ArtifactCrusherSystem : SharedArtifactCrusherSystem
                 }
             }
 
-            if (!TryComp<BodyComponent>(contained, out var body))
+            // GraveShift start - bodies leave their organs
+            if (!HasComp<BodyComponent>(contained))
+            {
                 Del(contained);
+                continue;
+            }
 
-            var gibs = _gibbing.Gib(contained);
+            var gibs = _body.GibAny(contained, true);
+            // GraveShift end
             foreach (var gib in gibs)
             {
                 ContainerSystem.Insert((gib, null, null, null), crusher.OutputContainer);

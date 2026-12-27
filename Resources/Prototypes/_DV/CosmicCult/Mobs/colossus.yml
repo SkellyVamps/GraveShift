@@ -278,6 +278,7 @@
     autoDisable: false
     corruptionReduction: 0
   - type: PassiveDamage
+    intervalHaltOnDamageTaken: 5s # GraveShift - like every species
     allowedStates:
     - Alive
     damage:
