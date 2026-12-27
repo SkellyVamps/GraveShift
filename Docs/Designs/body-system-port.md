@@ -142,6 +142,14 @@ Stages 0 to 5 are small to medium and go out one by one. Stages 6 and 8 are very
 
 ## 11. Stages
 
+**Done:** 0a, 0b and 0c (2026-12-27). What they taught:
+
+- Attaching checks the kind of limb but not the side today. The new attach code must check the side too.
+- A loaded body has no wound links, damage or blood today, so the rewritten `SaveLoadReparentTest` can't compare them with today.
+  Wound links after loading are a new requirement.
+- The only places in the tests that read inner fields are `BodyLayoutAccess`, `LimbTestAccess`, `LooksAccess`, `CharacterLooks` and
+  `MedicinePatients`, apart from a few reads of limb, organ, wound and bone components in the tests themselves.
+
 ### 0a. Safety net: body behaviour
 
 First let the agreed gibbing repairs land. Then write tests in Content.IntegrationTests/Tests/_GraveShift/Body on today's bodies: sever and reattach every limb by damage and by surgery, with the hand and its item; remove and insert every organ, also in a severed head; parent and child wound links; bones and leg speed; augments in and out; damage per body part with and without armour; tourniquets; death by missing head, brain, heart and chest; an extra hand; cavity items; what a gibbed body drops; limbs, organs, parents and slots of all 74 bodies; limb use by Slasher, Devil, Heretic, Changeling and larva.

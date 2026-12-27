@@ -1,0 +1,797 @@
+How the client draws the markings of the kind HeadTop. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== not drawn, or not completely, on anybody who may choose it. Probably a fault, see _NotSeen.txt
+SlimeEarsBunks: bunks
+SlimeEarsCarblunkle: carblunkle
+SlimeEarsHoppers: hoppers
+SlimeEarsStalks: stalks
+SlimeEarsStalksSmall: stalks_small
+SlimeEarsThorns: thorns
+WFMeridianEarsCurvedRabbitEarsLarge: curved_rabbit_ears_large_primary, curved_rabbit_ears_large_secondary, curved_rabbit_ears_large_tertiary, curved_rabbit_ears_large_primary_BEHIND, curved_rabbit_ears_large_secondary_BEHIND
+WFMeridianEarsFloppedRabbitEarsLarge: flopped_rabbit_ears_large_primary, flopped_rabbit_ears_large_primary_BEHIND
+
+== on Arachnid Unsexed, starts with skin hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi, colours 1 2
+WFMeridianEarsFourEars3: four_ears_3_primary, four_ears_3_tertiary
+
+== on Arachnid Unsexed, starts with skin hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears_32x48.rsi, colours 1 2
+WFMeridianEarsFourEars1: four_ears_1_primary, four_ears_1_tertiary
+
+== on Arachnid Unsexed, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2 1 2
+EarsPede: m_ears_pede_FRONT_primary, m_ears_pede_FRONT_secondary, m_ears_pede_ADJ_primary, m_ears_pede_ADJ_secondary
+
+== on Chitinid Male, starts with skin: over HeadTop _DV/Mobs/Customization/Chitinid/chitinid_antennas.rsi, colours 1
+ChitinidAntennasBee: bee
+ChitinidAntennasCurly: curly
+ChitinidAntennasDefault: default
+ChitinidAntennasGray: gray
+ChitinidAntennasLong: long
+ChitinidAntennasRadar: radar
+ChitinidAntennasShort: short
+ChitinidAntennasSlick: slick
+ChitinidAntennasSpeed: speed
+
+== on Chitinid Male, starts with skin: over HeadTop _DV/Mobs/Customization/Chitinid/chitinid_antennas.rsi, colours 1 2
+ChitinidAntennasFirefly: firefly_primary, firefly_secondary
+
+== on Chitinid Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 1
+EarsAntennaSimple1: m_ears_antenna_simple1_FRONT_primary, m_ears_antenna_simple1_ADJ_primary
+EarsAntennaSimple2: m_ears_antenna_simple2_FRONT_primary, m_ears_antenna_simple2_ADJ_primary
+
+== on Chitinid Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2 1
+EarsFourEars2: m_ears_four_ears_2_FRONT_primary, m_ears_four_ears_2_FRONT_tertiary, m_ears_four_ears_2_ADJ_primary
+
+== on Chitinid Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2 1 2
+EarsAntennaFuzzball: m_ears_antenna_fuzzball_FRONT_secondary, m_ears_antenna_fuzzball_FRONT_tertiary, m_ears_antenna_fuzzball_ADJ_secondary, m_ears_antenna_fuzzball_ADJ_tertiary
+
+== on Chitinid Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi, colours 1
+WFMeridianEarsBasicAntenna: basic_antenna
+WFMeridianEarsGeniculateAntenna: geniculate_antenna
+WFMeridianEarsMediumSetaceousAntenna: medium_setaceous_antenna
+WFMeridianEarsRoyalAntenna: royal_antenna
+WFMeridianEarsSetaceousAntenna: setaceous_antenna
+WFMeridianEarsStraightAntenna: straight_antenna
+
+== on Chitinid Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears_32x48.rsi, colours 1
+WFMeridianEarsEyeAntenna: eye_antenna
+
+== on Diona Male, starts with #7D562CFF: over HeadTop Mobs/Customization/diona.rsi, colours 1
+DionaShrubHeadTop: shrub
+
+== on Diona Male, starts with #819C4AFF: over HeadTop Mobs/Customization/diona.rsi, colours 1
+DionaLeafyHeadTop: leafy
+
+== on Diona Male, starts with #849956FF: over HeadTop Mobs/Customization/diona.rsi, colours 1
+DionaMeadowHeadTop: meadow
+
+== on Diona Male, starts with eyes: over HeadTop _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Diona/head.rsi, colours 1 2 3 4
+DionaSunflower: sunflower_base, sunflower_eyes, sunflower_petals1, sunflower_petals2
+
+== on Diona Male, starts with eyes: over HeadTop _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Diona/head.rsi, shader unshaded, colours 1
+DionaSunflowerEyesUnshaded: sunflower_eyes
+
+== on Diona Male, starts with skin #819C4AFF: over HeadTop Mobs/Customization/diona.rsi, colours 1 2
+DionaVineHeadTop: vine_branches, vine_vines
+
+== on Diona Male, starts with skin: over Head _Impstation/Mobs/Customization/Diona/head.rsi, colours 1 2
+Amanita: amanita1, amanita2
+
+== on Diona Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2 1 2
+EarsEvolox: m_ears_evolox_FRONT_primary, m_ears_evolox_FRONT_secondary, m_ears_evolox_ADJ_primary, m_ears_evolox_ADJ_secondary
+EarsEvoloxAlt: m_ears_evolox_alt_FRONT_primary, m_ears_evolox_alt_FRONT_secondary, m_ears_evolox_alt_ADJ_primary, m_ears_evolox_alt_ADJ_secondary
+
+== on Diona Male, starts with white: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/accessories.rsi, colours 1
+WFMeridianPodHairCabbage: cabbage
+WFMeridianPodHairFig: fig
+WFMeridianPodHairHibiscus: hibiscus
+WFMeridianPodHairIvy: ivy
+WFMeridianPodHairOrchid: orchid
+WFMeridianPodHairPrayer: prayer
+WFMeridianPodHairRose: rose
+WFMeridianPodHairShrub: shrub
+WFMeridianPodHairSpinach: spinach
+WFMeridianPodHairVine: vine
+
+== on Felinid Male, starts with skin: over HeadTop Nyanotrasen/Mobs/Customization/felinid_ears.rsi, colours 1 2
+FelinidEarsCurled: curled_outer, curled_inner
+FelinidEarsDroopy: droopy_outer, droopy_inner
+FelinidEarsFuzzy: basic_outer, fuzzy_inner
+FelinidEarsStubby: stubby_outer, stubby_inner
+FelinidEarsTorn: torn_outer, torn_inner
+FelinidEarsWide: wide_outer, wide_inner
+
+== on Felinid Male, starts with skin: over HeadTop Nyanotrasen/Mobs/Customization/felinid_ears.rsi, colours 1 2 3
+FelinidEarsTall: tall_outer, tall_inner, tall_fuzz
+
+== on Felinid Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2 1 2
+EarsMiqote: m_ears_miqote_FRONT_primary, m_ears_miqote_FRONT_secondary, m_ears_miqote_ADJ_primary, m_ears_miqote_ADJ_secondary
+EarsPerky: m_ears_perky_FRONT_primary, m_ears_perky_FRONT_secondary, m_ears_perky_ADJ_primary, m_ears_perky_ADJ_secondary
+
+== on Felinid Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Felinids/felinid_ears.rsi, colours 1 2
+FelinidEarsFlat: flat, flat_inner
+
+== on Feroxi Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi, colours 1
+FeroxiEarsPierced: feroxi-ears-pierced
+
+== on Feroxi Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi, colours 1 2
+FeroxiEars: feroxi-ears, feroxi-ears-inner
+FeroxiEarsAlt: feroxi-ears-alt, feroxi-ears-alt-inner
+FeroxiEarsPiercedTiger: feroxi-ears-pierced, feroxi-ears-tiger
+
+== on Feroxi Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi, colours 1 2 3
+FeroxiEarsAltTiger: feroxi-ears-alt, feroxi-ears-alt-inner, feroxi-ears-alt-tiger
+FeroxiEarsAltTips: feroxi-ears-alt, feroxi-ears-alt-inner, feroxi-ears-alt-tips
+FeroxiEarsTiger: feroxi-ears, feroxi-ears-inner, feroxi-ears-tiger
+FeroxiEarsTips: feroxi-ears, feroxi-ears-inner, feroxi-ears-tips
+
+== on Feroxi Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 1
+EarsFish: m_ears_fish_FRONT, m_ears_fish_ADJ
+EarsJellyfish: m_ears_jellyfish_FRONT, m_ears_jellyfish_ADJ
+
+== on Feroxi Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2
+EarsHammerhead: m_ears_hammerhead_FRONT_primary, m_ears_hammerhead_FRONT_secondary
+
+== on Harpy Male, starts with hair: over Head _DV/Mobs/Customization/Harpy/harpy_ears.rsi, colours 1
+HarpyEarsDefault: harpy_ears_default
+
+== on Harpy Male, starts with hair: over Head _EinsteinEngines/Mobs/Customization/Harpy/harpy_ears.rsi, colours 1
+HarpyEarsLarge: harpy_ears_large
+
+== on Harpy Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 1
+EarsHawk: m_ears_hawk_FRONT_primary, m_ears_hawk_ADJ_primary
+
+== on Human Male, starts with #664228FF: over HeadTop _DV/Mobs/Customization/Rodentia/ear_markings.rsi, colours 1 2
+RodentiaHeadTopEarDefault: mouse, mouse_overlay
+
+== on Human Male, starts with hair white: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/Mobs/Customization/kemonomimi-ears.rsi, colours 1 2
+BunnyEars: bunnyearstone1, bunnyearstone2
+
+== on Human Male, starts with hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/Mobs/Customization/kemonomimi-ears.rsi, colours 1
+BullishHorns: bullishhorns
+BunnyEarsAlt: bunnyearsalt
+FoxEars: foxears
+
+== on Human Male, starts with hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/Mobs/Customization/kemonomimi-ears.rsi, colours 1 2
+GoatHorns: goathornstone1, goathornstone2
+
+== on Human Male, starts with skin hair skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi, colours 1; over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi, colours 1 2
+WFMeridianEarsCatBigColorableInner: cat_big_colorable_inner_primary_BEHIND, cat_big_colorable_inner_primary, cat_big_colorable_inner_secondary
+WFMeridianEarsCatFoldColorableInner: cat_fold_colorable_inner_primary_BEHIND, cat_fold_colorable_inner_primary, cat_fold_colorable_inner_secondary
+WFMeridianEarsCatLynxColorableInner: cat_lynx_colorable_inner_primary_BEHIND, cat_lynx_colorable_inner_primary, cat_lynx_colorable_inner_secondary
+WFMeridianEarsCatMiqoteColorableInner: cat_miqo_te_colorable_inner_primary_BEHIND, cat_miqo_te_colorable_inner_primary, cat_miqo_te_colorable_inner_secondary
+WFMeridianEarsCatRoundColorableInner: cat_round_colorable_inner_primary_BEHIND, cat_round_colorable_inner_primary, cat_round_colorable_inner_secondary
+
+== on Human Male, starts with skin, always has #99633DFF: over HeadTop Mobs/Customization/ears.rsi, colours 1
+HumanLongEars: long_ears_standard
+LongEarsSmall: long_ears_small
+LongEarsTall: long_ears_tall
+LongEarsThin: long_ears_thin
+LongEarsUpwards: long_ears_upwards
+LongEarsWide: long_ears_wide
+
+== on Human Male, starts with skin, always has #99633DFF: over HeadTop _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/ears.rsi, colours 1
+LongEarsDrow: drow
+
+== on Human Male, starts with skin: over Eyes _Goobstation/Mobs/Customization/Ported/LoneStar/_LoneStar/Entities/Mobs/Markings/hairextensions.rsi, colours 1
+Hairbangs: hairbangs
+
+== on Human Male, starts with skin: over HeadTop Nyanotrasen/Mobs/Customization/felinid_ears.rsi, colours 1 2
+FelinidEarsBasic: basic_outer, basic_inner
+
+== on Human Male, starts with skin: over HeadTop _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi, colours 1 2
+VulpEar: vulp, vulp-inner
+
+== on Human Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 1
+EarsElf: m_ears_elf_FRONT, m_ears_elf_ADJ
+EarsElfBroad: m_ears_elfbroad_FRONT, m_ears_elfbroad_ADJ
+EarsElfLonger: m_ears_elflonger_FRONT, m_ears_elflonger_ADJ
+EarsElfWide: m_ears_elfwide_FRONT, m_ears_elfwide_ADJ
+
+== on Human Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 3 4 3 4
+EarsCatNormal: m_ears_catnormal_ADJ_primary, m_ears_catnormal_ADJ_secondary, m_ears_catnormal_FRONT_primary, m_ears_catnormal_FRONT_secondary
+
+== on Human Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/misc_markings.rsi, colours 1
+wfbangslong: bangs_long
+wfbangsshort: bangs_short
+wgbangsmed: bangs_medium
+
+== on Human Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/Hairmarkings/drillandbunhair.rsi, colours 1
+Drillandbunhair: hair_drillandbun
+
+== on Human Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/Hairmarkings/hairextensions.rsi, colours 1
+Hairafro2generic: hairafro2generic
+Hairafrogeneric: hairafrogeneric
+Hairantennageneric: hairantennageneric
+Hairbedheadgeneric: hairbedheadgeneric
+Hairbedheadv2generic: hairbedheadv2genric
+Hairbedheadv3generic: hairbedheadv3generic
+Hairbeehivegeneric: hairbeehivegeneric
+Hairbeehivev2generic: hairbeehivev2generic
+Hairbgeneric: hairbgeneric
+Hairbigafrogeneric: hairbigafrogeneric
+Hairbigflattopgeneric: hairbigflattopgeneric
+Hairbigpompadourgeneric: hairbigpompadourgeneric
+Hairbobcurlgeneric: hairbobcurlgeneric
+Hairbobcutgeneric: hairbobcutgeneric
+Hairbobgeneric: hairbobgeneric
+Hairbraid2generic: hairbraid2generic
+Hairbraidgeneric: hairbraidgeneric
+Hairbraidtailgeneric: hairbraidtailgeneric
+Hairbungeneric: hairbungeneric
+Hairbunhead2generic: hairbunhead2generic
+Hairbusiness2generic: hairbusiness2generic
+Hairbusiness3generic: hairbusiness3generic
+Hairbusiness4generic: hairbusiness4generic
+Hairbusinessgeneric: hairbusinessgeneric
+Haircgeneric: haircgeneric
+Haircombovergeneric: haircombovergeneric
+Haircrewcutgeneric: haircrewcutgeneric
+Haircurlsgeneric: haircurlsgeneric
+Hairdevillockgeneric: hairdevillockgeneric
+Hairdrillhairextendedgeneric: hairdrillhairextendedgeneric
+Hairdrillhairgeneric: hairdrillhairgeneric
+Hairemogeneric: hairemogeneric
+Hairfeathergeneric: hairfeathergeneric
+Hairgelledgeneric: hairgelledgeneric
+Hairgentlegeneric: hairgentlegeneric
+Hairhbraidgeneric: hairhbraidgeneric
+Hairhedgehoggeneric: hairhedgehoggeneric
+Hairhighponytailgeneric: hairhighponytailgeneric
+Hairhightoptailgeneric: hairhightopgeneric
+Hairhimecut2generic: hairhimecut2generic
+Hairhimecutgeneric: hairhimecutgeneric
+Hairhimecutupgeneric: hairhimeupgeneric
+Hairjensengeneric: hairjensengeneric
+Hairkagamigeneric: hairkagamigeneric
+Hairkeanugeneric: hairkeanugeneric
+Hairkusanagigeneric: hairkusanagigeneric
+Hairlargebungeneric: hairlargebungeneric
+Hairlong2generic: hairlong2generic
+Hairlong3generic: hairlong3generic
+Hairlongemogeneric: hairlongemogeneric
+Hairlongest2generic: hairlongest2generic
+Hairlongfringegeneric: hairlongfringegeneric
+Hairlonggeneric: hairlonggeneric
+Hairlongovereyegeneric: hairlongovereyegeneric
+Hairlongsidepartgeneric: hairlongsidepartgeneric
+Hairlongstraightponytailgeneric: hairlongstraightponytailgeneric
+Hairmegaeyebrowsgeneric: hairmegaeyebrowsgeneric
+Hairmessygeneric: hairmessygeneric
+Hairodangogeneric: hairodangogeneric
+Hairombregeneric: hairombregeneric
+Haironeshouldergeneric: haironeshouldergeneric
+Hairpartedgeneric: hairpartedgeneric
+Hairpartgeneric: hairpartgeneric
+Hairpigtails2generic: hairpigtails2generic
+Hairpigtailsgeneric: hairpigtailsgeneric
+Hairpixiegeneric: hairpixiegeneric
+Hairpompadourgeneric: hairpompadourgeneric
+Hairponytail2generic: hairponytail2generic
+Hairponytail3generic: hairponytail3generic
+Hairponytail4generic: hairponytail4generic
+Hairponytail5generic: hairponytail5generic
+Hairprotagonistgeneric: hairprotagonistgeneric
+Hairquiffgeneric: hairquiffgeneric
+Hairsargeantgeneric: hairsargeantgeneric
+Hairshortbraidgeneric: hairshortbraidgeneric
+Hairshorthair2generic: hairshorthair2generic
+Hairshorthair3generic: hairshorthair3generic
+Hairshortovereyegeneric: hairshortovereyegeneric
+Hairsidecutgeneric: hairsidecutgeneric
+Hairsidetail2generic: hairsidetail2generic
+Hairsidetail3generic: hairsidetail3generic
+Hairsidetail4generic: hairsidetail4generic
+Hairsidetailgeneric: hairsidetailgeneric
+Hairspikeygeneric: hairspikeygeneric
+Hairspiky2generic: hairspiky2generic
+Hairsweptgeneric: hairsweptgeneric
+Hairtressshouldergeneric: hairtressshouldergeneric
+Hairupdogeneric: hairupdogeneric
+
+== on Human Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/LoneStar/_LoneStar/Entities/Mobs/Markings/hairextensions.rsi, colours 1
+DrillsBigFront: drills-big-front
+DrillsFront: drills-front
+
+== on Human Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/dog_markings.rsi, colours 1
+dogEars: dog_ears_standard
+dogEarsWag: dog_ears_animated
+
+== on Human Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/accessories_32x48.rsi, colours 1; over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/accessories_32x48.rsi, colours 1
+WFMeridianHeadDoubleHalo: double_halo_BEHIND, double_halo
+WFMeridianHeadHalo: halo_BEHIND, halo
+
+== on Hydrakin Unsexed, starts with #555555FF: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/horns.rsi, colours 1
+WFMeridianHornsBroken: broken
+WFMeridianHornsBrokenLeft: broken_left
+WFMeridianHornsBrokenRight: broken_right
+WFMeridianHornsCurly: curly
+WFMeridianHornsDragon: dragon
+WFMeridianHornsDrake: drake
+WFMeridianHornsKnight: knight
+WFMeridianHornsLifted: lifted
+WFMeridianHornsSideSweptBack: side_swept_back
+WFMeridianHornsUpwards: upwards
+
+== on Hydrakin Unsexed, starts with #555555FF: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/horns_32x48.rsi, colours 1
+WFMeridianHornsAntlersPalmated: antlers_palmated
+
+== on Hydrakin Unsexed, starts with #555555FF: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/horns.rsi, colours 1; over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/horns.rsi, colours 1
+WFMeridianHornsBroadCurls: broad_curls_BEHIND, broad_curls
+WFMeridianHornsCrippledBull: crippled_bull_BEHIND, crippled_bull
+WFMeridianHornsHopefulHorns: hopeful_horns_BEHIND, hopeful_horns
+WFMeridianHornsTicketRack: ticket_rack_BEHIND, ticket_rack
+WFMeridianHornsUni: uni_BEHIND, uni
+
+== on Hydrakin Unsexed, starts with #555555FF: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/horns_32x48.rsi, colours 1; over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/horns_32x48.rsi, colours 1
+WFMeridianHornsAntlers: antlers_BEHIND, antlers
+WFMeridianHornsHighRiseHorns: high_rise_horns_BEHIND, high_rise_horns
+WFMeridianHornsImpala: impala_BEHIND, impala
+WFMeridianHornsImpalaBig: impala_big_BEHIND, impala_big
+WFMeridianHornsPaintedPoints: painted_points_BEHIND, painted_points
+WFMeridianHornsWhosHorns: who_s_horns_BEHIND, who_s_horns
+
+== on Hydrakin Unsexed, starts with skin hair hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears_32x48.rsi, colours 1 2 3
+WFMeridianEarsAcradorLongAlt1: acrador_long_alt_1_primary, acrador_long_alt_1_secondary, acrador_long_alt_1_tertiary
+WFMeridianEarsAcradorShortAlt1: acrador_short_alt_1_primary, acrador_short_alt_1_secondary, acrador_short_alt_1_tertiary
+
+== on Hydrakin Unsexed, starts with skin hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi, colours 1 2
+WFMeridianEarsRamatan: ramatan_primary, ramatan_secondary
+WFMeridianEarsRamatanDroopy: ramatan_droopy_primary, ramatan_droopy_secondary
+WFMeridianEarsRamatanFluffy: ramatan_fluffy_primary, ramatan_fluffy_secondary
+WFMeridianEarsRamatanLongFlop: ramatan_long_flop_primary, ramatan_long_flop_secondary
+WFMeridianEarsRamatanSharp: ramatan_sharp_primary, ramatan_sharp_secondary
+WFMeridianEarsRamatanTall: ramatan_tall_primary, ramatan_tall_secondary
+
+== on Hydrakin Unsexed, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1
+EarsHorn1: m_ears_horn1_FRONT
+EarsVirtuasaurHorns: m_horns_virtuasaur
+
+== on Hydrakin Unsexed, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 1
+EarsAxolotl: m_ears_axolotl_FRONT, m_ears_axolotl_ADJ
+
+== on Hydrakin Unsexed, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2
+EarsDeer2: m_ears_deer2_ADJ, m_ears_deer2_FRONT
+EarsDeer: m_ears_deer_ADJ, m_ears_deer_FRONT
+
+== on Hydrakin Unsexed, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Monolith/_Obelisk/Mobs/Customization/hydrakin_parts.rsi, colours 1 2
+HydrakinEarsFinPainted: ears_fin, ears_fin_overlay
+
+== on Hydrakin Unsexed, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi, colours 1
+WFMeridianEarsRamatanShort: ramatan_short_primary
+
+== on Hydrakin Unsexed, starts with skin: over HeadTop _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi, colours 1
+HydrakinHydraSeerEars: hydra_seer_ears
+
+== on Hydrakin Unsexed, starts with skin: over HeadTop _Obelisk/Mobs/Customization/hydrakin_parts.rsi, colours 1
+HydrakinEarsDefault: ears_default
+HydrakinEarsFin: ears_fin
+HydrakinEarsFrilled: ears_frilled
+HydrakinEarsOld: ears_old
+
+== on IPC Unsexed, starts with #BF3F3FFF: over HeadTop _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi, colours 1
+AndroidAntennaLeft: head_antenna_l
+AndroidAntennaRight: head_antenna_r
+
+== on IPC Unsexed, starts with skin: over HeadTop _EinsteinEngines/Mobs/Customization/ipc_antenna.rsi, colours 1
+RobotAntennaAntlers: ipc_antenna_antlers
+RobotAntennaCrowned: ipc_antenna_crowned
+RobotAntennaCyberhead: ipc_antenna_cyberhead
+RobotAntennaDroneeyes: ipc_antenna_droneeyes
+RobotAntennaTesla: ipc_antenna_tesla
+RobotAntennaTowers: ipc_antenna_towers
+RobotAntennaTv: ipc_antenna_tv
+
+== on IPC Unsexed, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/holy_head.rsi, colours 1
+RobotAntennaHoly: holy_head
+
+== on IPC Unsexed, starts with white: over HeadTop _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi, colours 1
+AndroidHeadBulbs: head_bulbs
+AndroidTempleLed: temple_led
+
+== on Kobold Male, starts with skin: over HeadTop Mobs/Customization/reptilian_parts.rsi, colours 1
+LizardHornsDemonic: horns_demonic
+LizardHornsKoboldEars: horns_kobold_ears
+
+== on Kobold Male, starts with skin: over HeadTop _White/Mobs/Customization/reptilian_parts.rsi, colours 1 2
+LizardHornsArgali: horns_argali_l, horns_argali_r
+LizardHornsAyrshire: horns_ayrshire_l, horns_ayrshire_r
+LizardHornsBighorn: horns_bighorn_l, horns_bighorn_r
+LizardHornsMyrsore: horns_myrsore_l, horns_myrsore_r
+
+== on Moth Male, starts with skin, always has skin: over HeadTop _Impstation/Mobs/Customization/Moth/headtop.rsi, colours 1
+MothBeetleHorn1: beetlehorn1
+MothBeetleHorn2: beetlehorn2
+
+== on Moth Male, starts with skin: over HeadTop Mobs/Customization/Moth/moth_antennas.rsi, colours 1
+MothAntennasCharred: charred
+MothAntennasDbushy: dbushy
+MothAntennasDcurvy: dcurvy
+MothAntennasDefault: default
+MothAntennasDfan: dfan
+MothAntennasDpointy: dpointy
+MothAntennasFeathery: feathery
+MothAntennasFirewatch: firewatch
+MothAntennasGray: gray
+MothAntennasJungle: jungle
+MothAntennasMaple: maple
+MothAntennasMoffra: moffra
+MothAntennasOakworm: oakworm
+MothAntennasPlasmafire: plasmafire
+MothAntennasRoyal: royal
+MothAntennasStriped: striped
+MothAntennasWhitefly: whitefly
+MothAntennasWitchwing: witchwing
+
+== on Moth Male, starts with skin: over HeadTop Mobs/Customization/Moth/moth_antennas.rsi, colours 1 2
+MothAntennasUnderwing: underwing_primary, underwing_secondary
+
+== on Moth Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/antennas.rsi, colours 1
+AntennaDownFluff: down-fluff
+AntennaSadFluff: sad-fluff
+
+== on Moth Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/antennas_long.rsi, colours 1
+AntennaUp: up-antennas
+
+== on Moth Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2 1 2
+EarsLunasune: m_ears_lunasune_FRONT_primary, m_ears_lunasune_FRONT_secondary, m_ears_lunasune_ADJ_primary, m_ears_lunasune_ADJ_secondary
+
+== on Moth Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/Moth/moth_antennae.rsi, colours 1
+MothAntennaeBushyAlt: bushyalt
+MothAntennaeEnlarged: enlarged
+
+== on Moth Male, starts with skin: over HeadTop _Impstation/Mobs/Customization/Moth/headtop.rsi, colours 1
+AntennaCockroach: cockroach
+AntennaFly: fly
+AntennaShort: nub
+
+== on Moth Male, starts with skin: over HeadTop _Impstation/Mobs/Customization/Moth/headtop.rsi, colours 1 2
+AntennaHeart: heart1, heart2
+
+== on Moth Male, starts with skin: over HeadTop _Impstation/Mobs/Customization/Moth/headtop.rsi, shader unshaded, colours 1
+MothGlowAntenna: glowantenna
+
+== on Moth Male, starts with white: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/antennae.rsi, colours 1; over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/antennae.rsi, colours 1
+WFMeridianAntennaeDipped: dipped_BEHIND, dipped
+
+== on Oni Male, starts with #555555FF: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/horns.rsi, colours 1; over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/horns.rsi, colours 1
+WFMeridianHornsOni: oni_BEHIND, oni
+WFMeridianHornsOniLarge: oni_large_BEHIND, oni_large
+
+== on Oni Male, starts with skin: over HeadTop Nyanotrasen/Mobs/Customization/oni_horns.rsi, colours 1
+OniHornDoubleCurved: double_curved
+OniHornDoubleCurvedOutwards: double_curved_outwards
+OniHornDoubleLeftBrokeCurved: double_left_broke_curved
+OniHornDoubleRightBrokeCurved: double_right_broke_curved
+OniHornSingleCurved: single_curved
+OniHornSingleLeftCurved: single_left_curved
+OniHornSingleRightCurved: single_right_curved
+
+== on Oni Male, starts with skin: over HeadTop _EinsteinEngines/Mobs/Customization/Oni/oni_horns.rsi, colours 1
+OniHornAries: aries
+OniHornCrowned: crowned
+OniHornDoubleThick: double_thick
+OniHornErebia: erebia
+OniHornInclined: inclined
+OniHornNepeta: nepeta
+OniHornPisces: pisces
+OniHornSagittarius: sagittarius
+OniHornSerket: serket
+OniHornTaurus: taurus
+OniHornTavris: tavris
+OniHornUnicorn: unicorn
+OniHornVantas: vantas
+OniHornVirgo: virgo
+OniHornWavy: wavy
+
+== on Oni Male, starts with skin: over HeadTop _EinsteinEngines/Mobs/Customization/Oni/oni_horns.rsi, colours 1 2
+OniHornAntlers: antlers_2tone_1, antlers_2tone_2
+OniHornDoubleThick2Tone: double_thick_2tone_1, double_thick_2tone_2
+OniHornErebiaRings: erebia, erebia_rings
+OniHornPisces2Tone: pisces_2tone_1, pisces_2tone_2
+OniHornTaurus2Tone: taurus_2tone_1, taurus_2tone_2
+OniHornWavy2Tone: wavy_2tone_1, wavy_2tone_2
+
+== on Oni Male, starts with skin: over HeadTop _EinsteinEngines/Mobs/Customization/Oni/oni_horns.rsi, colours 1 2 3
+OniHornAntlers3Tone: antlers_3tone_1, antlers_3tone_2, antlers_3tone_3
+OniHornAries3Tone: aries_3tone_1, aries_3tone_2, aries_3tone_3
+OniHornDoubleCurved3Tone: double_curved_3tone_1, double_curved_3tone_2, double_curved_3tone_3
+OniHornDoubleCurvedOutwards3Tone: double_curved_outwards_3tone_1, double_curved_outwards_3tone_2, double_curved_outwards_3tone_3
+OniHornDoubleThick3Tone: double_thick_3tone_1, double_thick_3tone_2, double_thick_3tone_3
+OniHornErebia3Tone: erebia_3tone_1, erebia_3tone_2, erebia_3tone_3
+OniHornInclined3Tone: inclined_3tone_1, inclined_3tone_2, inclined_3tone_3
+OniHornNepeta3Tone: nepeta_3tone_1, nepeta_3tone_2, nepeta_3tone_3
+OniHornPisces3Tone: pisces_3tone_1, pisces_3tone_2, pisces_3tone_3
+OniHornSagittarius3Tone: sagittarius_3tone_1, sagittarius_3tone_2, sagittarius_3tone_3
+OniHornSerket3Tone: serket_3tone_1, serket_3tone_2, serket_3tone_3
+OniHornTaurus3Tone: taurus_3tone_1, taurus_3tone_2, taurus_3tone_3
+OniHornTavris3Tone: tavris_3tone_1, tavris_3tone_2, tavris_3tone_3
+OniHornVantas3Tone: vantas_3tone_1, vantas_3tone_2, vantas_3tone_3
+OniHornVirgo3Tone: virgo_3tone_1, virgo_3tone_2, virgo_3tone_3
+OniHornWavy3Tone: wavy_3tone_1, wavy_3tone_2, wavy_3tone_3
+
+== on Oni Male, starts with skin: over HeadTop _EinsteinEngines/Mobs/Customization/Oni/oni_horns48x48.rsi, colours 1
+OniHornMakara: makara
+OniHornTallBull: tall_bull
+OniHornTallCurved: tall_curved
+
+== on Oni Male, starts with skin: over HeadTop _EinsteinEngines/Mobs/Customization/Oni/oni_horns48x48.rsi, colours 1 2
+OniHornMakara2Tone: makara_2tone_1, makara_2tone_2
+
+== on Oni Male, starts with skin: over HeadTop _EinsteinEngines/Mobs/Customization/Oni/oni_horns48x48.rsi, colours 1 2 3
+OniHornMakara3Tone: makara_3tone_1, makara_3tone_2, makara_3tone_3
+OniHornTallBull3Tone: tall_bull_3tone_1, tall_bull_3tone_2, tall_bull_3tone_3
+OniHornTallCurved3Tone: tall_curved_3tone_1, tall_curved_3tone_2, tall_curved_3tone_3
+
+== on Reptilian Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/SectorUmbra/_Umbra/Mobs/Customization/aquaticheadfrills.rsi, colours 1
+LizardHeadAquaticFrills: AquaticHeadFrills
+
+== on Reptilian Male, starts with skin: over HeadTop Mobs/Customization/reptilian_parts.rsi, colours 1
+LizardHornsAngler: horns_angler
+
+== on Reptilian Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi, colours 1
+DragonHorns: dragon-horns
+RamHorns: ram-horns
+
+== on Reptilian Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi, colours 1 2
+FeathersHeadTop: feathers-up, feathers-up-tassels
+
+== on Reptilian Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi, colours 1
+ReptilianHornsBaran: horns_baran
+ReptilianHornsBullhorns: horns_bullhorns
+ReptilianHornsCrown: horns_crown
+ReptilianHornsFive: horns_five
+ReptilianHornsHighback: horns_highback
+ReptilianHornsJacksonchameleon: horns_jacksonchameleon
+ReptilianHornsLong: horns_long
+ReptilianHornsStagbeetle: horns_stagbeetle
+ReptilianHornsSuperlong: horns_superlong
+ReptilianHornsTwoago: horns_twoago
+
+== on Reptilian Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/reptilian_ears.rsi, colours 1
+EarsDragonLong: dragonlong
+
+== on Reptilian Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/reptilian_ears.rsi, colours 1 2
+EarsEasternD: easternd_ears, easternd_horns
+EarsMagus: magus_ears, magus_neck
+
+== on Reptilian Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/reptilian_ears.rsi, colours 1 2 3
+EarsLovelox: lovelox_primary, lovelox_secondary, lovelox_tertiary
+
+== on Reptilian Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Reptilian/crest_large.rsi, colours 1 2
+LizardCrestLargeTop: primary, secondary
+
+== on Reptilian Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2
+EarsCobraHood: m_ears_cobrahood_ADJ_primary, m_ears_cobrahood_ADJ_secondary
+
+== on Reptilian Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/Floof/Mobs/Customization/Reptilian/fin.rsi, colours 1 2
+LizardFinTop: primary, secondary
+
+== on Reptilian Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/reptilian.rsi, colours 1 2
+LizardHornsEasternDragon: dragon-antlers-left, dragon-antlers-right
+
+== on Reptilian Male, starts with skin: over HeadTop _Impstation/Mobs/Customization/Reptilian/headtop.rsi, colours 1
+LizardFrill: frill
+LizardHeadFlat: flat
+LizardHornsNubby: nubby
+LizardLittleHorns: little
+
+== on Reptilian Male, starts with skin: over HeadTop _Impstation/Mobs/Customization/Reptilian/headtop.rsi, colours 1 2
+LizardHornsKoboldEarspiercings: koboldears, koboldearspiercings
+
+== on Reptilian Male, starts with skin: over HeadTop _White/Mobs/Customization/reptilian_parts.rsi, colours 1 2
+LizardHornsCurled: horns_curled_l, horns_curled_r
+LizardHornsDouble: horns_double_l, horns_double_r
+LizardHornsRam: horns_ram_l, horns_ram_r
+LizardHornsShort: horns_short_l, horns_short_r
+LizardHornsSimple: horns_simple_l, horns_simple_r
+
+== on Resomi Unsexed, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_head_markings.rsi, colours 1
+ResomiHeadJewelleryFourLeft: resomi_earring_4_2
+ResomiHeadJewelleryOneLeft: resomi_earring_1_2
+ResomiHeadJewelleryThreeLeft: resomi_earring_3_2
+ResomiHeadJewelleryTwoLeft: resomi_earring_2_2
+
+== on Resomi Unsexed, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Resomi/Resomi_headtop.rsi, colours 1
+ResomiEars: resomi_ears
+
+== on Rodentia Male, starts with skin hair hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi, colours 1 2 3
+WFMeridianEarsFloppy: floppy_primary, floppy_secondary, floppy_tertiary
+
+== on Rodentia Male, starts with skin hair hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears_32x48.rsi, colours 1 2 3
+WFMeridianEarsRabbitLarge: rabbit_large_primary, rabbit_large_secondary, rabbit_large_tertiary
+WFMeridianEarsTallTippedEars: tall_tipped_ears_primary, tall_tipped_ears_secondary, tall_tipped_ears_tertiary
+
+== on Rodentia Male, starts with skin: over HeadTop _DV/Mobs/Customization/Rodentia/ear_markings.rsi, colours 1
+RodentiaHeadTopEarBat: bat
+RodentiaHeadTopEarBatLarge: bat_large
+RodentiaHeadTopEarNone: none
+RodentiaHeadTopEarPointy: pointy
+RodentiaHeadTopEarSmall: small
+
+== on Rodentia Male, starts with skin: over HeadTop _DV/Mobs/Customization/Rodentia/ear_markings.rsi, colours 1 2
+RodentiaHeadTopEarHamster: hamster, hamster_overlay
+RodentiaHeadTopEarLong: long, long_overlay
+RodentiaHeadTopEarMouse: mouse, mouse_overlay
+RodentiaHeadTopEarMouseLarge: mouse_large, mouse_large_overlay
+RodentiaHeadTopEarRabbit: rabbit, rabbit_overlay
+
+== on Rodentia Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Rodentia/ears.rsi, colours 1
+RodentiaHeadTopMouseEars2: mouse_ears
+
+== on Rodentia Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2 1 2
+EarsKangaroo: m_ears_kangaroo_FRONT_primary, m_ears_kangaroo_FRONT_secondary, m_ears_kangaroo_ADJ_primary, m_ears_kangaroo_ADJ_secondary
+EarsMurid: m_ears_murid_FRONT_primary, m_ears_murid_FRONT_secondary, m_ears_murid_ADJ_primary, m_ears_murid_ADJ_secondary
+EarsPossum: m_ears_possum_FRONT_primary, m_ears_possum_FRONT_secondary, m_ears_possum_ADJ_primary, m_ears_possum_ADJ_secondary
+EarsRabbit: m_ears_rabbit_FRONT_primary, m_ears_rabbit_FRONT_secondary, m_ears_rabbit_ADJ_primary, m_ears_rabbit_ADJ_secondary
+EarsRabbitAlt: m_ears_rabbitalt_FRONT_primary, m_ears_rabbitalt_FRONT_secondary, m_ears_rabbitalt_ADJ_primary, m_ears_rabbitalt_ADJ_secondary
+EarsRabbitLop: m_ears_rabbitlop_FRONT_primary, m_ears_rabbitlop_FRONT_secondary, m_ears_rabbitlop_ADJ_primary, m_ears_rabbitlop_ADJ_secondary
+EarsRaccoon: m_ears_raccoon_FRONT_primary, m_ears_raccoon_FRONT_secondary, m_ears_raccoon_ADJ_primary, m_ears_raccoon_ADJ_secondary
+EarsSkunk: m_ears_skunk_FRONT_primary, m_ears_skunk_FRONT_secondary, m_ears_skunk_ADJ_primary, m_ears_skunk_ADJ_secondary
+EarsSquirrel: m_ears_squirrel_FRONT_primary, m_ears_squirrel_FRONT_secondary, m_ears_squirrel_ADJ_primary, m_ears_squirrel_ADJ_secondary
+
+== on Rodentia Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2 3 1 2
+EarsMouse2: m_ears_mouse_two_FRONT_primary, m_ears_mouse_two_FRONT_secondary, m_ears_mouse_two_FRONT_tertiary, m_ears_mouse_two_ADJ_primary, m_ears_mouse_two_ADJ_secondary
+EarsMouse: m_ears_mouse_FRONT_primary, m_ears_mouse_FRONT_secondary, m_ears_mouse_FRONT_tertiary, m_ears_mouse_ADJ_primary, m_ears_mouse_ADJ_secondary
+
+== on Rodentia Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 2 2 3
+EarsBunny: m_ears_bunny_ADJ_primary, m_ears_bunny_FRONT_primary, m_ears_bunny_ADJ_secondary
+
+== on Rodentia Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 2 2 3 3
+EarsBunnyAlt: m_ears_bunnyalt_ADJ_primary, m_ears_bunnyalt_FRONT_primary, m_ears_bunnyalt_FRONT_secondary, m_ears_bunnyalt_ADJ_secondary
+
+== on Shadowkin Male, starts with skin white: over HeadTop _EinsteinEngines/Mobs/Customization/Shadowkin/ears.rsi, colours 1 2
+EarsShadowkinStriped: shadowkin, shadowkin_stripes
+
+== on Shadowkin Male, starts with skin white: over HeadTop _EinsteinEngines/Mobs/Customization/Shadowkin/ears.rsi, colours 1; over HeadTop _ADT/Mobs/Customization/Shadekin/shadekin_ears_32x32.rsi, colours 2
+EarsShadekinMotley: shadowkin, motley_secondary
+EarsShadekinPiercingAll: shadowkin, piercing_all
+EarsShadekinPiercingLeft: shadowkin, piercing_left
+EarsShadekinPiercingRight: shadowkin, piercing_right
+EarsShadekinRingedAll: shadowkin, ringed_all_secondary
+EarsShadekinRingedLeft: shadowkin, ringed_left_secondary
+EarsShadekinRingedRight: shadowkin, ringed_right_secondary
+
+== on Shadowkin Male, starts with skin, always has skin: over HeadTop _EinsteinEngines/Mobs/Customization/Shadowkin/ears.rsi, colours 1
+EarsShadowkin: shadowkin
+
+== on Shadowkin Male, starts with skin: over HeadTop _ADT/Mobs/Customization/Shadekin/shadekin_ears_32x32.rsi, colours 1
+EarsShadekinAqua: aqua_default
+EarsShadekinBull: bull_default
+EarsShadekinFluffy: fluffy_default
+EarsShadekinSaggy: saggy_default
+EarsShadekinShady: shady
+EarsShadekinShort: short_default
+
+== on Shadowkin Male, starts with skin: over HeadTop _ADT/Mobs/Customization/Shadekin/shadekin_ears_32x32.rsi, colours 1 2
+EarsShadekinAquaIncolor: aqua_default, aqua_incolor
+EarsShadekinBullSmooth: bull_default, bull_smooth
+EarsShadekinFluffyButterfly: fluffy_default, fluffy_butterfly
+EarsShadekinFluffyCowling: fluffy_default, fluffy_cowling
+EarsShadekinFluffyCrow: fluffy_default, fluffy_crow
+EarsShadekinFluffyMotley: fluffy_default, fluffy_motley
+EarsShadekinFluffyRingedAll: fluffy_default, fluffy_ringed_all
+EarsShadekinFluffyRingedLeft: fluffy_default, fluffy_ringed_left
+EarsShadekinFluffyRingedRight: fluffy_default, fluffy_ringed_right
+EarsShadekinFluffySpidy: fluffy_default, fluffy_spidy
+EarsShadekinSaggyBrawly: saggy_default, saggy_brawly
+EarsShadekinSaggyGauzedAll: saggy_default, saggy_gauze_all
+EarsShadekinSaggyGauzedLeft: saggy_default, saggy_gauze_l
+EarsShadekinSaggyGauzedRight: saggy_default, saggy_gauze_r
+EarsShadekinSaggyGradient: saggy_default, saggy_gradient
+EarsShadekinSaggyZebra: saggy_default, saggy_zebra
+EarsShadekinShortButterfly: short_default, short_butterfly
+EarsShadekinShortRingedAll: short_default, short_ringed_all
+EarsShadekinShortRingedLeft: short_default, short_ringed_left
+EarsShadekinShortRingedRight: short_default, short_ringed_right
+
+== on Shadowkin Male, starts with skin: over HeadTop _EinsteinEngines/Mobs/Customization/Shadowkin/ears.rsi, colours 1; over HeadTop _ADT/Mobs/Customization/Shadekin/shadekin_ears_32x32.rsi, colours 2
+EarsShadekinGauzedAll: shadowkin, gauze_ear_all_default
+EarsShadekinGauzedLeft: shadowkin, gauze_ear_l_default
+EarsShadekinGauzedRight: shadowkin, gauze_ear_r_default
+
+== on Shadowkin Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2
+EarsBat: m_ears_bat_ADJ_primary, m_ears_bat_ADJ_secondary
+
+== on Shadowkin Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2 3
+EarsFaeFox: m_ears_faefox_primary, m_ears_faefox_secondary, m_ears_faefox_tertiary
+
+== on Shadowling Male, starts with skin: over HeadTop _EinsteinEngines/Mobs/Customization/Shadow/abomination_horns.rsi, colours 1
+AbominationHorns: abomination_horns
+
+== on Synth Male, starts with skin: over HeadTop _Afterlight/Mobs/Customization/Synth/antenna.rsi, colours 1
+SynthAntenna: antenna_synth
+SynthAntennaCurl: antenna_curl
+SynthAntennaCurlSoft: antenna_curl_soft
+SynthAntennaLight: antenna_light
+SynthAntennaMajestic: antenna_majestic
+SynthAntennaSharp: antenna_sharp
+SynthAntennaSlash: antenna_slash
+SynthAntennaThick: antenna_thick
+SynthAntennaTwin: antenna_twin
+
+== on Synth Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/SectorUmbra/_CD/Mobs/Customization/Synthliz/antennas.rsi, colours 1
+SyntheticHornCurl: horn_antenna_curl
+SyntheticHornSharp: horn_antenna_sharp
+SyntheticHornShort: horn_antenna_short
+SyntheticHornSlash: horn_antenna_slash
+SyntheticHornThick: horn_antenna_thick
+SyntheticHornTwin: horn_antenna_twin
+
+== on Tajaran Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_head.rsi, colours 1
+TajaranInears: inears
+TajaranOutears: outears
+
+== on Tajaran Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Tajaran/ears.rsi, colours 1
+TajaranEarsRetro: ears
+TajaranEarsRetroNear: ears_near
+
+== on Tajaran Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Tajaran/ears.rsi, colours 1 2
+TajaranEarsSeparate: outears, inears
+TajaranEarsSeparateNear: outears_near, inears_near
+
+== on Tajaran Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi, colours 1 2
+TajaranEarsBasic: basic_outer, basic_inner
+TajaranEarsCurled: curled_outer, curled_inner
+TajaranEarsDroopy: droopy_outer, droopy_inner
+TajaranEarsFuzzy: basic_outer, fuzzy_inner
+TajaranEarsStubby: stubby_outer, stubby_inner
+TajaranEarsTorn: torn_outer, torn_inner
+TajaranEarsWide: wide_outer, wide_inner
+
+== on Tajaran Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi, colours 1 2 3
+TajaranEarsTall: tall_outer, tall_inner, tall_fuzz
+
+== on Vulpkanin Male, starts with skin hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi, colours 1 2
+WFMeridianEarsBigWolf: big_wolf_primary, big_wolf_secondary
+WFMeridianEarsFennecLargeFlatSharp: fennec_large_flat_sharp_primary, fennec_large_flat_sharp_secondary
+WFMeridianEarsJackal: jackal_primary, jackal_secondary
+
+== on Vulpkanin Male, starts with skin hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears_32x48.rsi, colours 1 2
+WFMeridianEarsFennecLarge: fennec_large_primary, fennec_large_secondary
+
+== on Vulpkanin Male, starts with skin white hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears_32x48.rsi, colours 1 2 3
+WFMeridianEarsSandfoxLarge: sandfox_large_primary, sandfox_large_secondary, sandfox_large_tertiary
+
+== on Vulpkanin Male, starts with skin: over HeadTop _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi, colours 1
+VulpEarCoyote: coyote
+VulpEarDalmatian: dalmatian
+VulpEarFox: fox
+VulpEarShock: shock
+
+== on Vulpkanin Male, starts with skin: over HeadTop _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi, colours 1 2
+VulpEarFade: vulp, vulp-fade
+VulpEarFennec: fennec, fennec-inner
+VulpEarJackal: jackal, jackal-inner
+VulpEarOtie: otie, otie-inner
+VulpEarSharp: vulp, vulp-sharp
+VulpEarTajaran: msai, msai-inner
+VulpEarTerrier: terrier, terrier-inner
+VulpEarWolf: wolf, wolf-inner
+
+== on Vulpkanin Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_DEN/Mobs/Customization/Vulpkanin/cheesegal.rsi, colours 1 2
+EarsCheesegal: sergears-1, sergears-2
+
+== on Vulpkanin Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 1
+EarsSabresuneExtra: m_ears_extra_sabresune_FRONT, m_ears_extra_sabresune_ADJ
+
+== on Vulpkanin Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2
+EarsFox: ears_fox_primary, ears_fox_secondary
+
+== on Vulpkanin Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 2 1 2
+EarsFennec: m_ears_fennec_FRONT_primary, m_ears_fennec_FRONT_tertiary, m_ears_fennec_ADJ_primary, m_ears_fennec_ADJ_tertiary
+EarsWolf: m_ears_wolf_FRONT_primary, m_ears_wolf_FRONT_tertiary, m_ears_wolf_ADJ_primary, m_ears_wolf_ADJ_tertiary
+
+== on Vulpkanin Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Vulpkanin/ear_markings.rsi, colours 1 2
+VulpEarFloppy: floppy, floppy-inner
+
+== on Vulpkanin Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vulpkanin/ear_markings.rsi, colours 1
+VulpEarPossum: possum
+
+== on Vulpkanin Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Vulpkanin/ear_markings.rsi, colours 1
+VulpEarSpaniel: spaniel
+
+== on Vulpkanin Male, starts with white: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi, colours 1
+WFMeridianEarsBigWolfALT: big_wolf_alt_inner
+
+== on Yowie Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 1
+EarsBear: m_ears_bear_FRONT, m_ears_bear_ADJ

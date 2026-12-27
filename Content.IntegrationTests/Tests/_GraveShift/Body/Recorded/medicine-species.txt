@@ -1,0 +1,652 @@
+# The difference to a body that got nothing, after 5.5 seconds. That body itself is under (nothing). "?" depends on chance. Written by MedicineTest.
+(nothing) Abductor: Asphyxiation=6 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Heat=5.94 Holy=6 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=3.15 State=1 TiredBy=0
+(nothing) Arachnid: Asphyxiation=5.04 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=12 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) BananaMen: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=7 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Chitinid: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.05 Heat=5.94 Holy=6 Hunger=99.92 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=3.6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Diona: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.08 Heat=5.94 Holy=6 Hunger=99.96 Organs=3 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=4.5 State=1 Thirst=99.83 TiredBy=0
+(nothing) Dwarf: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Felinid: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Feroxi: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.34 TiredBy=0
+(nothing) Gingerbread: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=309.94 Heat=5.94 Holy=6 Organs=8 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=3.15 State=1 TiredBy=0
+(nothing) Harpy: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=309.87 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.63 State=1 Thirst=99.67 TiredBy=0
+(nothing) Human: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Hydrakin: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=210.95 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) IPC: Blunt=5.94 Degrees=310.11 Heat=5.94 Ion=5.94 Organs=4 Parts=11 Piercing=5.94 Radiation=6 Shock=5.94 Slash=5.94 Speed=4.5 State=1 TiredBy=0
+(nothing) Kobold: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=309.87 Effect:StatusEffectClumsyKobold=1 Heat=5.94 Holy=6 Hunger=99.94 Organs=8 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=3.15 State=1 Thirst=99.82 TiredBy=0
+(nothing) Monkey: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=309.87 Effect:StatusEffectClumsyMonkey=1 Heat=5.94 Holy=6 Hunger=99.94 Organs=8 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=3.15 State=1 Thirst=99.82 TiredBy=0
+(nothing) Moth: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.03 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.2 State=1 Thirst=99.67 TiredBy=0
+(nothing) Oni: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.08 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Plasmaman: Asphyxiation=4.02 Bleeding=0 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=271.19 Heat=34.76 Holy=6 Organs=9 Parts=11 Piercing=5.94 Poison=40.92 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.25 State=1 TiredBy=0
+(nothing) Reptilian: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Resomi: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.03 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Rodentia: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=309.91 Heat=5.94 Holy=6 Hunger=99.9 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Scurret: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=309.87 Effect:StatusEffectClumsyScurret=1 Heat=5.94 Holy=6 Hunger=99.67 Organs=8 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=3.15 State=1 TiredBy=0
+(nothing) Shadow: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Organs=8 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=3.15 State=1 TiredBy=0
+(nothing) Shadowkin: Asphyxiation=6 Bleeding=0.11 BloodPercent=100 Bloodloss=5.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=309.94 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Skeleton: Blunt=5.94 Heat=5.94 Organs=0 Parts=11 Piercing=5.94 Shock=5.94 Slash=5.94 Speed=4.5 State=1 TiredBy=0
+(nothing) SlimePerson: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=2 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Synth: Asphyxiation=6 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=7.17 Cold=5.94 Degrees=309.98 Heat=5.94 Holy=6 Hunger=99.96 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Tajaran: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=311.76 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Vox: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=9.48 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Vulpkanin: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) Yowie: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.09 Heat=5.94 Holy=6 Hunger=99.93 Organs=8 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+Abductor Allicin: Used=1.25
+Abductor Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Poison=9.99 Speed=-2.02 Used=10
+Abductor Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Abductor Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Abductor CarbonDioxide, breathed: Poison=7.98 Speed=-0.9 Used=10
+Abductor Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Abductor Iron: Used=3
+Abductor Milk: Used=2.5
+Abductor Morphine: Used=0.5
+Abductor Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.9 Used=2.5
+Abductor Nitrogen, breathed: Asphyxiation=? Used=10
+Abductor Oxygen, breathed: Asphyxiation=? Speed=? Used=10
+Abductor Plasma, breathed: Poison=0.99 Used=10
+Abductor Potash: Used=2.5
+Abductor RobustHarvest: Used=2.5
+Abductor Saline: Used=2.5
+Abductor Theobromine: Used=0.25
+Abductor UncookedAnimalProteins: Effect:VomitingSlowdownStatusEffect=1 Poison=3.96 Speed=-1.57 Used=10
+Abductor Water, breathed: Used=10
+Abductor WeldingFuel: Poison=4.95 Used=2.5
+Arachnid Allicin: Used=0.75
+Arachnid Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Arachnid Bicaridine: Blunt=-2.31 Effect:StatusEffectDrunk=1 Piercing=-2.31 Slash=-2.31 Used=1.5
+Arachnid Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Arachnid CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.67 Used=10
+Arachnid Ethanol: Effect:StatusEffectDrunk=1 Used=0.3
+Arachnid Iron: Poison=0.27 Used=3.3
+Arachnid Milk: Thirst=24 Used=3
+Arachnid Morphine: Used=0.3
+Arachnid Nanites: Bleeding=0.11 Blunt=2.97 Piercing=2.97 Slash=2.97 Speed=-0.67 Used=1.5
+Arachnid Nitrogen, breathed: Asphyxiation=? Used=10
+Arachnid Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Arachnid Plasma, breathed: Poison=0.99 Used=10
+Arachnid Potash: Used=3
+Arachnid RobustHarvest: Used=1.5
+Arachnid Saline: Thirst=36 Used=3
+Arachnid Theobromine: Effect:VomitingSlowdownStatusEffect=1 Hunger=-24 Poison=1.17 Speed=-1.18 Thirst=-24 Used=8.13
+Arachnid UncookedAnimalProteins: Blunt=-1.1 Hunger=7.49 Piercing=-1.1 Slash=-1.1 Used=3
+Arachnid Water, breathed: Used=10
+Arachnid WeldingFuel: Poison=5.94 Used=3
+BananaMen Allicin: Used=1.25
+BananaMen Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+BananaMen Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+BananaMen Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+BananaMen CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.67 Used=10
+BananaMen Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+BananaMen Iron: Used=3
+BananaMen Milk: Thirst=20 Used=2.5
+BananaMen Morphine: Used=0.5
+BananaMen Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+BananaMen Nitrogen, breathed: Asphyxiation=? Used=10
+BananaMen Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+BananaMen Plasma, breathed: Poison=0.99 Used=10
+BananaMen Potash: Used=2.5
+BananaMen RobustHarvest: Used=2.5
+BananaMen Saline: Thirst=30 Used=2.5
+BananaMen Theobromine: Used=0.25
+BananaMen UncookedAnimalProteins: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=3.96 Speed=-1.18 Thirst=-32 Used=10
+BananaMen Water, breathed: Used=10
+BananaMen WeldingFuel: Poison=4.95 Used=2.5
+Chitinid Allicin: Used=1.25
+Chitinid Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.98 Poison=9.99 Speed=-1.48 Thirst=-80 Used=10
+Chitinid Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Speed=1.01 Used=2.5
+Chitinid Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Chitinid CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Used=10
+Chitinid Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Chitinid Iron: Used=3
+Chitinid Milk: Thirst=20 Used=2.5
+Chitinid Morphine: Used=0.5
+Chitinid Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Chitinid Nitrogen, breathed: Asphyxiation=? Used=10
+Chitinid Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Chitinid Plasma, breathed: Poison=0.99 Used=10
+Chitinid Potash: Used=2.5
+Chitinid RobustHarvest: Used=2.5
+Chitinid Saline: Thirst=30 Used=2.5
+Chitinid Theobromine: Used=0.25
+Chitinid UncookedAnimalProteins: Blunt=-0.88 Hunger=5.99 Piercing=-0.88 Slash=-0.88 Used=2.5
+Chitinid Water, breathed: Used=10
+Chitinid WeldingFuel: Poison=4.95 Used=2.5
+Diona Allicin: Used=1.25
+Diona Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Thirst=-80 Used=10
+Diona Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Diona Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Diona CarbonDioxide, breathed: Used=10
+Diona Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Diona Iron: Used=0.5
+Diona Milk: Thirst=20 Used=2.5
+Diona Morphine: Used=0.5
+Diona Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Used=2.5
+Diona Nitrogen, breathed: Asphyxiation=? Used=10
+Diona Oxygen, breathed: Asphyxiation=? Speed=? Used=10
+Diona Plasma, breathed: Poison=0.99 Used=10
+Diona Potash: Hunger=7.49 Used=2.5
+Diona RobustHarvest: Blunt=-5.94 Piercing=-5.94 Poison=-6 Slash=-5.94 Used=2.5
+Diona Saline: Thirst=30 Used=2.5
+Diona Theobromine: Used=0.25
+Diona UncookedAnimalProteins: Poison=1.2 Used=2.5
+Diona Water, breathed: Used=10
+Diona WeldingFuel: Poison=4.95 Used=2.5
+Dwarf Allicin: Used=1.25
+Dwarf Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Dwarf Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Dwarf Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Dwarf CarbonDioxide, breathed: Asphyxiation=2.97 Poison=7.98 Speed=-0.67 Used=10
+Dwarf Ethanol: Blunt=-1.65 Caustic=-1.1 Cold=-1.1 Effect:StatusEffectDrunk=1 Heat=-1.1 Piercing=-1.65 Shock=-1.1 Slash=-1.65 Used=0.25
+Dwarf Iron: Used=3
+Dwarf Milk: Thirst=20 Used=2.5
+Dwarf Morphine: Used=0.5
+Dwarf Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Dwarf Nitrogen, breathed: Asphyxiation=? Used=10
+Dwarf Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Dwarf Plasma, breathed: Poison=0.99 Used=10
+Dwarf Potash: Used=2.5
+Dwarf RobustHarvest: Used=2.5
+Dwarf Saline: Thirst=30 Used=2.5
+Dwarf Theobromine: Used=0.25
+Dwarf UncookedAnimalProteins: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=3.96 Speed=-1.18 Thirst=-32 Used=10
+Dwarf Water, breathed: Used=10
+Dwarf WeldingFuel: Poison=4.95 Used=2.5
+Felinid Allicin: Poison=0.45 Used=1.25
+Felinid Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Felinid Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Felinid Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Felinid CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.67 Used=10
+Felinid Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Felinid Iron: Used=3
+Felinid Milk: Thirst=20 Used=2.5
+Felinid Morphine: Used=0.5
+Felinid Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Felinid Nitrogen, breathed: Asphyxiation=? Used=10
+Felinid Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Felinid Plasma, breathed: Poison=0.99 Used=10
+Felinid Potash: Used=2.5
+Felinid RobustHarvest: Used=2.5
+Felinid Saline: Thirst=30 Used=2.5
+Felinid Theobromine: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=1.56 Speed=-1.18 Thirst=-32 Used=10
+Felinid UncookedAnimalProteins: Blunt=-0.88 Hunger=5.99 Piercing=-0.88 Slash=-0.88 Used=2.5
+Felinid Water, breathed: Used=10
+Felinid WeldingFuel: Poison=4.95 Used=2.5
+Feroxi Allicin: Poison=0.45 Used=1.25
+Feroxi Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Feroxi Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Feroxi Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Feroxi CarbonDioxide, breathed: Asphyxiation=3.96 Poison=7.98 Speed=-0.67 Used=10
+Feroxi Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Feroxi Iron: Used=3
+Feroxi Milk: Thirst=20 Used=2.5
+Feroxi Morphine: Used=0.5
+Feroxi Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Feroxi Nitrogen, breathed: Asphyxiation=? Used=10
+Feroxi Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Feroxi Plasma, breathed: Poison=0.99 Used=10
+Feroxi Potash: Used=2.5
+Feroxi RobustHarvest: Used=2.5
+Feroxi Saline: Thirst=10 Used=2.5
+Feroxi Theobromine: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=1.56 Speed=-1.18 Thirst=-32 Used=10
+Feroxi UncookedAnimalProteins: Blunt=-0.88 Hunger=5.99 Piercing=-0.88 Slash=-0.88 Used=2.5
+Feroxi Water, breathed: Asphyxiation=1.98 Poison=3.99 Thirst=20 Used=10
+Feroxi WeldingFuel: Poison=4.95 Used=2.5
+Gingerbread Allicin: Used=1.25
+Gingerbread Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Poison=9.99 Speed=-2.02 Used=10
+Gingerbread Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Gingerbread Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Gingerbread CarbonDioxide, breathed: Asphyxiation=1.47 Poison=7.98 Speed=-0.9 Used=10
+Gingerbread Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Gingerbread Iron: Used=3
+Gingerbread Milk: Used=2.5
+Gingerbread Morphine: Used=0.5
+Gingerbread Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.9 Used=2.5
+Gingerbread Nitrogen, breathed: Asphyxiation=? Used=10
+Gingerbread Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Gingerbread Plasma, breathed: Poison=0.99 Used=10
+Gingerbread Potash: Used=2.5
+Gingerbread RobustHarvest: Used=2.5
+Gingerbread Saline: Used=2.5
+Gingerbread Theobromine: Used=0.25
+Gingerbread UncookedAnimalProteins: Effect:VomitingSlowdownStatusEffect=1 Poison=3.96 Speed=-1.57 Used=10
+Gingerbread Water, breathed: Used=10
+Gingerbread WeldingFuel: Poison=4.95 Used=2.5
+Harpy Allicin: Used=1.25
+Harpy Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.92 Thirst=-80 Used=10
+Harpy Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Harpy Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Harpy CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.75 Used=10
+Harpy Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Harpy Iron: Used=3
+Harpy Milk: Thirst=20 Used=2.5
+Harpy Morphine: Used=0.5
+Harpy Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.75 Used=2.5
+Harpy Nitrogen, breathed: Asphyxiation=? Used=10
+Harpy Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Harpy Plasma, breathed: Poison=0.99 Used=10
+Harpy Potash: Used=2.5
+Harpy RobustHarvest: Used=2.5
+Harpy Saline: Thirst=30 Used=2.5
+Harpy Theobromine: Used=0.25
+Harpy UncookedAnimalProteins: Blunt=-0.88 Hunger=5.99 Piercing=-0.88 Slash=-0.88 Used=2.5
+Harpy Water, breathed: Used=10
+Harpy WeldingFuel: Poison=4.95 Used=2.5
+Human Allicin: Used=1.25
+Human Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Human Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Human Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Human CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.67 Used=10
+Human Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Human Iron: Used=3
+Human Milk: Thirst=20 Used=2.5
+Human Morphine: Used=0.5
+Human Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Human Nitrogen, breathed: Asphyxiation=? Used=10
+Human Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Human Plasma, breathed: Poison=0.99 Used=10
+Human Potash: Used=2.5
+Human RobustHarvest: Used=2.5
+Human Saline: Thirst=30 Used=2.5
+Human Theobromine: Used=0.25
+Human UncookedAnimalProteins: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=3.96 Speed=-1.18 Thirst=-32 Used=10
+Human Water, breathed: Used=10
+Human WeldingFuel: Poison=4.95 Used=2.5
+Hydrakin Allicin: Poison=0.45 Used=1.25
+Hydrakin Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Hydrakin Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Hydrakin Blood: Blunt=-0.33 Effect:VomitingSlowdownStatusEffect=? Hunger=? Piercing=-0.33 Poison=? Slash=-0.33 Speed=? Thirst=? Used=?
+Hydrakin CarbonDioxide, breathed: Used=10
+Hydrakin Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Hydrakin Iron: Used=3
+Hydrakin Milk: Thirst=20 Used=2.5
+Hydrakin Morphine: Used=0.5
+Hydrakin Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Hydrakin Nitrogen, breathed: Asphyxiation=? Used=10
+Hydrakin Oxygen, breathed: Asphyxiation=? Speed=? Used=10
+Hydrakin Plasma, breathed: Heat=-5.94 Used=10
+Hydrakin Potash: Used=2.5
+Hydrakin RobustHarvest: Used=2.5
+Hydrakin Saline: Thirst=30 Used=2.5
+Hydrakin Theobromine: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=1.56 Speed=-1.18 Thirst=-32 Used=10
+Hydrakin UncookedAnimalProteins: Blunt=-0.88 Hunger=5.99 Piercing=-0.88 Slash=-0.88 Used=2.5
+Hydrakin Water, breathed: Used=10
+Hydrakin WeldingFuel: Poison=4.95 Used=2.5
+IPC Allicin: Used=10
+IPC Ammonia, breathed: Used=10
+IPC Bicaridine: Used=10
+IPC Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+IPC CarbonDioxide, breathed: Used=10
+IPC Ethanol: Used=10
+IPC Iron: Used=10
+IPC Milk: Used=10
+IPC Morphine: Used=10
+IPC Nanites: Used=10
+IPC Nitrogen, breathed: Asphyxiation=? Used=10
+IPC Oxygen, breathed: Asphyxiation=? Speed=? Used=10
+IPC Plasma, breathed: Used=10
+IPC Potash: Used=10
+IPC RobustHarvest: Used=10
+IPC Saline: Used=10
+IPC Theobromine: Used=10
+IPC UncookedAnimalProteins: Used=10
+IPC Water, breathed: Used=10
+IPC WeldingFuel: Used=10
+Kobold Allicin: Poison=0.45 Used=1.25
+Kobold Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.98 Poison=9.99 Speed=-2.31 Thirst=-79.96 Used=10
+Kobold Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Kobold Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Kobold CarbonDioxide, breathed: Asphyxiation=2.97 Poison=7.98 Speed=-0.9 Used=10
+Kobold Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Kobold Iron: Used=3
+Kobold Milk: Thirst=19.96 Used=2.5
+Kobold Morphine: Used=0.5
+Kobold Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.9 Used=2.5
+Kobold Nitrogen, breathed: Asphyxiation=? Used=10
+Kobold Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Kobold Plasma, breathed: Poison=0.99 Used=10
+Kobold Potash: Used=2.5
+Kobold RobustHarvest: Used=2.5
+Kobold Saline: Thirst=29.96 Used=2.5
+Kobold Theobromine: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=1.56 Speed=-1.57 Thirst=-32 Used=10
+Kobold UncookedAnimalProteins: Blunt=-0.88 Hunger=0.06 Piercing=-0.88 Slash=-0.88 Used=2.5
+Kobold Water, breathed: Used=10
+Kobold WeldingFuel: Poison=4.95 Used=2.5
+Monkey Allicin: Poison=0.45 Used=1.25
+Monkey Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.98 Poison=9.99 Speed=-2.31 Thirst=-79.96 Used=10
+Monkey Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Monkey Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Monkey CarbonDioxide, breathed: Asphyxiation=2.97 Poison=7.98 Speed=-0.9 Used=10
+Monkey Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Monkey Iron: Used=3
+Monkey Milk: Thirst=19.96 Used=2.5
+Monkey Morphine: Used=0.5
+Monkey Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.9 Used=2.5
+Monkey Nitrogen, breathed: Asphyxiation=? Used=10
+Monkey Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Monkey Plasma, breathed: Poison=0.99 Used=10
+Monkey Potash: Used=2.5
+Monkey RobustHarvest: Used=2.5
+Monkey Saline: Thirst=29.96 Used=2.5
+Monkey Theobromine: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=1.56 Speed=-1.57 Thirst=-32 Used=10
+Monkey UncookedAnimalProteins: Blunt=-0.88 Hunger=0.06 Piercing=-0.88 Slash=-0.88 Used=2.5
+Monkey Water, breathed: Used=10
+Monkey WeldingFuel: Poison=4.95 Used=2.5
+Moth Allicin: Poison=0.45 Used=1.25
+Moth Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.61 Thirst=-80 Used=10
+Moth Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Moth Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Moth CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.63 Used=10
+Moth Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Moth Iron: Used=3
+Moth Milk: Thirst=20 Used=2.5
+Moth Morphine: Used=0.5
+Moth Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.63 Used=2.5
+Moth Nitrogen, breathed: Asphyxiation=? Used=10
+Moth Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Moth Plasma, breathed: Poison=0.99 Used=10
+Moth Potash: Used=2.5
+Moth RobustHarvest: Used=2.5
+Moth Saline: Thirst=30 Used=2.5
+Moth Theobromine: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=1.56 Speed=-1.1 Thirst=-32 Used=10
+Moth UncookedAnimalProteins: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=3.96 Speed=-1.1 Thirst=-32 Used=10
+Moth Water, breathed: Used=10
+Moth WeldingFuel: Poison=4.95 Used=2.5
+Oni Allicin: Used=1.25
+Oni Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Oni Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Oni Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Oni CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.67 Used=10
+Oni Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Oni Iron: Used=3
+Oni Milk: Thirst=20 Used=2.5
+Oni Morphine: Used=0.5
+Oni Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Oni Nitrogen, breathed: Asphyxiation=? Used=10
+Oni Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Oni Plasma, breathed: Poison=0.99 Used=10
+Oni Potash: Used=2.5
+Oni RobustHarvest: Used=2.5
+Oni Saline: Thirst=30 Used=2.5
+Oni Theobromine: Used=0.25
+Oni UncookedAnimalProteins: Blunt=-0.88 Hunger=5.99 Piercing=-0.88 Slash=-0.88 Used=2.5
+Oni Water, breathed: Used=10
+Oni WeldingFuel: Poison=4.95 Used=2.5
+Plasmaman Allicin: Used=1.25
+Plasmaman Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Poison=9.99 Speed=-1.13 Used=10
+Plasmaman Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Plasmaman Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Plasmaman CarbonDioxide, breathed: Asphyxiation=3.96 Poison=7.98 Used=10
+Plasmaman Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Plasmaman Iron: Used=3
+Plasmaman Milk: Blunt=-1.1 Caustic=-1.1 Heat=-1.1 Piercing=-1.1 Shock=-1.1 Slash=-1.1 Used=2.5
+Plasmaman Morphine: Used=0.5
+Plasmaman Nanites: Blunt=4.95 Piercing=4.95 Slash=4.95 Used=2.5
+Plasmaman Nitrogen, breathed: Asphyxiation=? Used=10
+Plasmaman Oxygen, breathed: Asphyxiation=? Poison=35.07 Speed=? State=1 Used=10
+Plasmaman Plasma, breathed: Used=10
+Plasmaman Potash: Used=2.5
+Plasmaman RobustHarvest: Used=2.5
+Plasmaman Saline: Used=2.5
+Plasmaman Theobromine: Used=0.25
+Plasmaman UncookedAnimalProteins: Effect:VomitingSlowdownStatusEffect=1 Poison=3.96 Speed=-1.13 Used=10
+Plasmaman Water, breathed: Used=10
+Plasmaman WeldingFuel: Degrees=0.96 Heat=33 Poison=4.95 Used=2.5
+Reptilian Allicin: Poison=0.45 Used=1.25
+Reptilian Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Reptilian Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Reptilian Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Reptilian CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.67 Used=10
+Reptilian Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Reptilian Iron: Used=3
+Reptilian Milk: Thirst=20 Used=2.5
+Reptilian Morphine: Used=0.5
+Reptilian Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Reptilian Nitrogen, breathed: Asphyxiation=? Used=10
+Reptilian Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Reptilian Plasma, breathed: Poison=0.99 Used=10
+Reptilian Potash: Used=2.5
+Reptilian RobustHarvest: Used=2.5
+Reptilian Saline: Thirst=30 Used=2.5
+Reptilian Theobromine: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=1.56 Speed=-1.18 Thirst=-32 Used=10
+Reptilian UncookedAnimalProteins: Blunt=-0.88 Hunger=5.99 Piercing=-0.88 Slash=-0.88 Used=2.5
+Reptilian Water, breathed: Used=10
+Reptilian WeldingFuel: Poison=4.95 Used=2.5
+Resomi Allicin: Used=1.25
+Resomi Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Resomi Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Resomi Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Resomi CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.67 Used=10
+Resomi Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Resomi Iron: Used=3
+Resomi Milk: Thirst=20 Used=2.5
+Resomi Morphine: Used=0.5
+Resomi Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Resomi Nitrogen, breathed: Asphyxiation=? Used=10
+Resomi Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Resomi Plasma, breathed: Poison=0.99 Used=10
+Resomi Potash: Used=2.5
+Resomi RobustHarvest: Used=2.5
+Resomi Saline: Thirst=30 Used=2.5
+Resomi Theobromine: Used=0.25
+Resomi UncookedAnimalProteins: Blunt=-0.88 Hunger=5.99 Piercing=-0.88 Slash=-0.88 Used=2.5
+Resomi Water, breathed: Used=10
+Resomi WeldingFuel: Poison=4.95 Used=2.5
+Rodentia Allicin: Poison=0.45 Used=1.25
+Rodentia Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.98 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Rodentia Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Rodentia Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Rodentia CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.67 Used=10
+Rodentia Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Rodentia Iron: Used=3
+Rodentia Milk: Thirst=20 Used=2.5
+Rodentia Morphine: Used=0.5
+Rodentia Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Rodentia Nitrogen, breathed: Asphyxiation=? Used=10
+Rodentia Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Rodentia Plasma, breathed: Poison=0.99 Used=10
+Rodentia Potash: Used=2.5
+Rodentia RobustHarvest: Used=2.5
+Rodentia Saline: Thirst=30 Used=2.5
+Rodentia Theobromine: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=1.56 Speed=-1.18 Thirst=-32 Used=10
+Rodentia UncookedAnimalProteins: Blunt=-0.88 Hunger=5.98 Piercing=-0.88 Slash=-0.88 Used=2.5
+Rodentia Water, breathed: Used=10
+Rodentia WeldingFuel: Poison=4.95 Used=2.5
+Scurret Allicin: Poison=0.45 Used=1.25
+Scurret Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.91 Poison=9.99 Speed=-2.02 Used=10
+Scurret Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Scurret Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Scurret CarbonDioxide, breathed: Asphyxiation=2.97 Poison=7.98 Speed=-0.9 Used=10
+Scurret Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Scurret Iron: Used=3
+Scurret Milk: Used=2.5
+Scurret Morphine: Used=0.5
+Scurret Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.9 Used=2.5
+Scurret Nitrogen, breathed: Asphyxiation=? Used=10
+Scurret Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Scurret Plasma, breathed: Poison=0.99 Used=10
+Scurret Potash: Used=2.5
+Scurret RobustHarvest: Used=2.5
+Scurret Saline: Used=2.5
+Scurret Theobromine: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=1.56 Speed=-1.57 Used=10
+Scurret UncookedAnimalProteins: Blunt=-0.88 Hunger=0.3 Piercing=-0.88 Slash=-0.88 Used=2.5
+Scurret Water, breathed: Used=10
+Scurret WeldingFuel: Poison=4.95 Used=2.5
+Shadow Allicin: Used=1.25
+Shadow Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Poison=9.99 Speed=-2.02 Used=10
+Shadow Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Shadow Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Shadow CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.9 Used=10
+Shadow Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Shadow Iron: Used=3
+Shadow Milk: Used=2.5
+Shadow Morphine: Used=0.5
+Shadow Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.9 Used=2.5
+Shadow Nitrogen, breathed: Asphyxiation=? Used=10
+Shadow Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Shadow Plasma, breathed: Poison=0.99 Used=10
+Shadow Potash: Used=2.5
+Shadow RobustHarvest: Used=2.5
+Shadow Saline: Used=2.5
+Shadow Theobromine: Used=0.25
+Shadow UncookedAnimalProteins: Effect:VomitingSlowdownStatusEffect=1 Poison=3.96 Speed=-1.57 Used=10
+Shadow Water, breathed: Used=10
+Shadow WeldingFuel: Poison=4.95 Used=2.5
+Shadowkin Allicin: Used=1.25
+Shadowkin Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Shadowkin Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Shadowkin Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Shadowkin CarbonDioxide, breathed: Poison=7.98 Speed=-0.67 Used=10
+Shadowkin Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Shadowkin Iron: Used=3
+Shadowkin Milk: Thirst=20 Used=2.5
+Shadowkin Morphine: Used=0.5
+Shadowkin Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Shadowkin Nitrogen, breathed: Asphyxiation=? Used=10
+Shadowkin Oxygen, breathed: Asphyxiation=? Speed=? Used=10
+Shadowkin Plasma, breathed: Poison=0.99 Used=10
+Shadowkin Potash: Used=2.5
+Shadowkin RobustHarvest: Used=2.5
+Shadowkin Saline: Thirst=30 Used=2.5
+Shadowkin Theobromine: Used=0.25
+Shadowkin UncookedAnimalProteins: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=3.96 Speed=-1.52 Thirst=-32 Used=10
+Shadowkin Water, breathed: Used=10
+Shadowkin WeldingFuel: Poison=4.95 Speed=-0.67 Used=2.5
+Skeleton Allicin: Used=10
+Skeleton Ammonia, breathed: Used=10
+Skeleton Bicaridine: Used=10
+Skeleton Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Skeleton CarbonDioxide, breathed: Used=10
+Skeleton Ethanol: Used=10
+Skeleton Iron: Used=10
+Skeleton Milk: Used=10
+Skeleton Morphine: Used=10
+Skeleton Nanites: Used=10
+Skeleton Nitrogen, breathed: Asphyxiation=? Used=10
+Skeleton Oxygen, breathed: Asphyxiation=? Speed=? Used=10
+Skeleton Plasma, breathed: Used=10
+Skeleton Potash: Used=10
+Skeleton RobustHarvest: Used=10
+Skeleton Saline: Used=10
+Skeleton Theobromine: Used=10
+Skeleton UncookedAnimalProteins: Used=10
+Skeleton Water, breathed: Used=10
+Skeleton WeldingFuel: Used=10
+SlimePerson Allicin: Used=1.25
+SlimePerson Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+SlimePerson Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+SlimePerson Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+SlimePerson CarbonDioxide, breathed: Asphyxiation=1.17 Poison=7.98 Speed=-0.67 Used=10
+SlimePerson Ethanol: Effect:StatusEffectDrunk=1 Used=0.6
+SlimePerson Iron: Used=0.5
+SlimePerson Milk: Thirst=20 Used=2.5
+SlimePerson Morphine: Used=0.5
+SlimePerson Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+SlimePerson Nitrogen, breathed: Asphyxiation=? Used=10
+SlimePerson Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+SlimePerson Plasma, breathed: Poison=0.99 Used=10
+SlimePerson Potash: Used=2.5
+SlimePerson RobustHarvest: Used=2.5
+SlimePerson Saline: Thirst=30 Used=2.5
+SlimePerson Theobromine: Used=0.25
+SlimePerson UncookedAnimalProteins: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=3.96 Speed=-1.18 Thirst=-32 Used=10
+SlimePerson Water, breathed: Heat=29.92 Speed=-0.67 Used=10
+SlimePerson WeldingFuel: Poison=4.95 Used=2.5
+Synth Allicin: Used=1.25
+Synth Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Synth Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Synth Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Synth CarbonDioxide, breathed: Poison=7.98 Speed=-0.67 Used=10
+Synth Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Synth Iron: Hunger=2.39 Used=3
+Synth Milk: Thirst=20 Used=2.5
+Synth Morphine: Used=0.5
+Synth Nanites: Bleeding=-0.11 Bloodloss=-2.01 Blunt=-4.95 Caustic=-4.95 Cellular=-7.17 Cold=-4.95 Heat=-4.95 Piercing=-4.95 Poison=-6 Radiation=-6 Shock=-4.95 Slash=-4.95 Speed=1.01 Used=2.5
+Synth Nitrogen, breathed: Asphyxiation=? Used=10
+Synth Oxygen, breathed: Asphyxiation=? Speed=? Used=10
+Synth Plasma, breathed: Poison=0.99 Used=10
+Synth Potash: Used=2.5
+Synth RobustHarvest: Used=2.5
+Synth Saline: Thirst=30 Used=2.5
+Synth Theobromine: Used=0.25
+Synth UncookedAnimalProteins: Used=2.5
+Synth Water, breathed: Used=10
+Synth WeldingFuel: Poison=4.95 Used=2.5
+Tajaran Allicin: Poison=0.45 Used=1.25
+Tajaran Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Tajaran Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Tajaran Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Tajaran CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.67 Used=10
+Tajaran Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Tajaran Iron: Used=3
+Tajaran Milk: Thirst=20 Used=2.5
+Tajaran Morphine: Used=0.5
+Tajaran Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Tajaran Nitrogen, breathed: Asphyxiation=? Used=10
+Tajaran Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Tajaran Plasma, breathed: Poison=0.99 Used=10
+Tajaran Potash: Used=2.5
+Tajaran RobustHarvest: Used=2.5
+Tajaran Saline: Thirst=30 Used=2.5
+Tajaran Theobromine: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=1.56 Speed=-1.18 Thirst=-32 Used=10
+Tajaran UncookedAnimalProteins: Blunt=-0.88 Hunger=5.99 Piercing=-0.88 Slash=-0.88 Used=2.5
+Tajaran Water, breathed: Used=10
+Tajaran WeldingFuel: Poison=4.95 Used=2.5
+Vox Allicin: Used=1.25
+Vox Ammonia, breathed: Asphyxiation=1.98 Poison=9.99 Speed=-0.67 Used=10
+Vox Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Vox Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Vox CarbonDioxide, breathed: Asphyxiation=1.98 Used=10
+Vox Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Vox Iron: Used=3
+Vox Milk: Thirst=20 Used=2.5
+Vox Morphine: Used=0.5
+Vox Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Vox Nitrogen, breathed: Asphyxiation=? Poison=9.99 Speed=-0.67 Used=10
+Vox Oxygen, breathed: Asphyxiation=? Poison=6.99 Speed=? Used=10
+Vox Plasma, breathed: Poison=0.99 Used=10
+Vox Potash: Used=2.5
+Vox RobustHarvest: Used=2.5
+Vox Saline: Thirst=30 Used=2.5
+Vox Theobromine: Used=0.25
+Vox UncookedAnimalProteins: Blunt=-0.44 Hunger=2.99 Piercing=-0.44 Slash=-0.44 Used=2.5
+Vox Water, breathed: Used=10
+Vox WeldingFuel: Thirst=5 Used=2.5
+Vulpkanin Allicin: Poison=0.45 Used=1.25
+Vulpkanin Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+Vulpkanin Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Vulpkanin Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Vulpkanin CarbonDioxide, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.67 Used=10
+Vulpkanin Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Vulpkanin Iron: Used=3
+Vulpkanin Milk: Thirst=20 Used=2.5
+Vulpkanin Morphine: Used=0.5
+Vulpkanin Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Vulpkanin Nitrogen, breathed: Asphyxiation=? Used=10
+Vulpkanin Oxygen, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Vulpkanin Plasma, breathed: Poison=0.99 Used=10
+Vulpkanin Potash: Used=2.5
+Vulpkanin RobustHarvest: Used=2.5
+Vulpkanin Saline: Thirst=30 Used=2.5
+Vulpkanin Theobromine: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=1.56 Speed=-1.18 Thirst=-32 Used=10
+Vulpkanin UncookedAnimalProteins: Blunt=-0.88 Hunger=5.99 Piercing=-0.88 Slash=-0.88 Used=2.5
+Vulpkanin Water, breathed: Used=10
+Vulpkanin WeldingFuel: Poison=4.95 Used=2.5
+Yowie Allicin: Used=1.25
+Yowie Ammonia, breathed: Used=10
+Yowie Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Yowie Blood: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Yowie CarbonDioxide, breathed: Asphyxiation=1.98 Used=10
+Yowie Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+Yowie Iron: Poison=0.45 Used=3
+Yowie Milk: Thirst=20 Used=2.5
+Yowie Morphine: Blunt=-1.65 Cold=-2.2 Heat=-2.2 Piercing=-1.65 Radiation=-2.4 Shock=-2.2 Slash=-1.65 Speed=1.01 Used=0.5
+Yowie Nanites: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Yowie Nitrogen, breathed: Asphyxiation=? Used=10
+Yowie Oxygen, breathed: Asphyxiation=? Speed=? Used=10
+Yowie Plasma, breathed: Used=10
+Yowie Potash: Used=2.5
+Yowie RobustHarvest: Used=2.5
+Yowie Saline: Thirst=30 Used=2.5
+Yowie Theobromine: Used=0.25
+Yowie UncookedAnimalProteins: Used=2.5
+Yowie Water, breathed: Used=10
+Yowie WeldingFuel: Poison=4.95 Used=2.5

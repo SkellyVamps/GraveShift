@@ -1,0 +1,2524 @@
+# Every creature with a body as it is right after spawning. Written by BodyLayoutRecordTest, see there.
+# Limbs are in the order in which the game lists them.
+
+BODY Abductor
+MOB MobAbductor
+MOB MobAbductorAgent
+MOB MobAbductorScientist
+MOB MobLoneAbductor
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestAbductor: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganAbductorHeart
+    organ slot "lungs": OrganAbductorLungs
+  GroinAbductor: Groin, on ChestAbductor in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganAbductorStomach
+    organ slot "liver": OrganAbductorLiver
+    organ slot "kidneys": OrganAbductorKidneys
+    organ slot "butt": Butt
+  RightLegAbductor: Right Leg, on GroinAbductor in "right leg"
+    limb slot "right foot": Foot
+  RightFootAbductor: Right Foot, on RightLegAbductor in "right foot"
+  LeftLegAbductor: Left Leg, on GroinAbductor in "left leg"
+    limb slot "left foot": Foot
+  LeftFootAbductor: Left Foot, on LeftLegAbductor in "left foot"
+  RightArmAbductor: Right Arm, on ChestAbductor in "right arm"
+    limb slot "right hand": Hand
+  RightHandAbductor: Right Hand, on RightArmAbductor in "right hand"
+  LeftArmAbductor: Left Arm, on ChestAbductor in "left arm"
+    limb slot "left hand": Hand
+  LeftHandAbductor: Left Hand, on LeftArmAbductor in "left hand"
+  HeadAbductor: Head, on ChestAbductor in "head"
+    organ slot "brain": OrganAbductorBrain
+    organ slot "eyes": OrganAbductorEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY Animal
+MOB BaseMobGlutton
+MOB BaseMobShadowlingAscendant
+MOB BaseMobShadowlingAscendantAdminSpawn
+MOB BeeAmatoxin
+MOB BeeBuzzochloricBees
+MOB BeeChloralHydrate
+MOB BeeImpedrezene
+MOB BeeLaughter
+MOB BeeLead
+MOB BeeLexorin
+MOB BeeLicoxide
+MOB BeeLipolicide
+MOB BeeMindbreakerToxin
+MOB BeeMuteToxin
+MOB BeePax
+MOB BeeRazorium
+MOB BeeToxin
+MOB BeeUnstableMutagen
+MOB CMMobXenoBurrower
+MOB CMMobXenoBurrowerSentient
+MOB CMMobXenoCrusher
+MOB CMMobXenoCrusherSentient
+MOB CMMobXenoDrone
+MOB CMMobXenoDroneSentient
+MOB CMMobXenoKing
+MOB CMMobXenoKingSentient
+MOB CMMobXenoQueen
+MOB CMMobXenoQueenSentient
+MOB CMMobXenoRavager
+MOB CMMobXenoRavagerSentient
+MOB CMMobXenoRogueKing
+MOB CMMobXenoRogueKingSentient
+MOB CMMobXenoWarrior
+MOB CMMobXenoWarriorSentient
+MOB FishAlien
+MOB FishAngler
+MOB FishBass
+MOB FishBingle
+MOB FishBlob
+MOB FishBlueFintuna
+MOB FishBoyFisher
+MOB FishCat
+MOB FishGib
+MOB FishIan
+MOB FishMutant
+MOB FishNukeDisk
+MOB FishNuker
+MOB FishPuffer
+MOB FishSilver
+MOB FishToxic
+MOB FishTropical
+MOB FishTropicalClown
+MOB FishTropicalSun
+MOB MobAbomination
+MOB MobAbyssCrawler
+MOB MobAlexander
+MOB MobAngryBee
+MOB MobAngryBeeWeak
+MOB MobArgocyteBarrier
+MOB MobArgocyteCrawler
+MOB MobArgocyteEnforcer
+MOB MobArgocyteFounder
+MOB MobArgocyteGlider
+MOB MobArgocyteHarvester
+MOB MobArgocyteLeviathing
+MOB MobArgocyteMolder
+MOB MobArgocytePouncer
+MOB MobArgocyteSkitter
+MOB MobArgocyteSlurva
+MOB MobArgocyteSwiper
+MOB MobBandito
+MOB MobBasilisk
+MOB MobBat
+MOB MobBatRemilia
+MOB MobBearGoon
+MOB MobBearGoonWraith
+MOB MobBee
+MOB MobBehonkerElectrical
+MOB MobBehonkerGrav
+MOB MobBehonkerIce
+MOB MobBehonkerPyro
+MOB MobBingle
+MOB MobBingleCargo
+MOB MobBinglePrime
+MOB MobBingleUpgraded
+MOB MobBingus
+MOB MobBlobBlobbernaut
+MOB MobBlobPod
+MOB MobBoxingKangaroo
+MOB MobBrullbar
+MOB MobBrullbarKing
+MOB MobBrullbarWraith
+MOB MobButterfly
+MOB MobCarpGoldfish
+MOB MobCat
+MOB MobCatCalico
+MOB MobCatCaracal
+MOB MobCatException
+MOB MobCatFloppa
+MOB MobCatKitten
+MOB MobCatRuntime
+MOB MobCatSpace
+MOB MobCatSyndy
+MOB MobChicken
+MOB MobChicken1
+MOB MobChicken2
+MOB MobClownGoblin
+MOB MobCockroach
+MOB MobCorgi
+MOB MobCorgiCerberus
+MOB MobCorgiIan
+MOB MobCorgiIanClown
+MOB MobCorgiIanOld
+MOB MobCorgiIanPup
+MOB MobCorgiLisa
+MOB MobCorgiMouse
+MOB MobCorgiNarsi
+MOB MobCorgiPuppy
+MOB MobCosmicWisp
+MOB MobCreature
+MOB MobCreatureWizard
+MOB MobDionaNymph
+MOB MobDionaNymphAccent
+MOB MobDuckBrown
+MOB MobDuckMallard
+MOB MobDuckWhite
+MOB MobFerret
+MOB MobFleshClamp
+MOB MobFleshClampSalvage
+MOB MobFleshGolem
+MOB MobFleshGolemSalvage
+MOB MobFleshJared
+MOB MobFleshJaredSalvage
+MOB MobFleshLover
+MOB MobFleshLoverSalvage
+MOB MobFlockBit
+MOB MobFlockDrone
+MOB MobFloorGoblin
+MOB MobFox
+MOB MobFoxRenault
+MOB MobFrog
+MOB MobGhoulProphet
+MOB MobGhoulStalker
+MOB MobGlockroach
+MOB MobGondola
+MOB MobGoose
+MOB MobGorilla
+MOB MobGorillaAngry
+MOB MobGorillaAngryTemp
+MOB MobGorillaWizard
+MOB MobGrenadePenguin
+MOB MobHamster
+MOB MobHamsterHamlet
+MOB MobHamsterHamletSlippery
+MOB MobHastur
+MOB MobHasturClone
+MOB MobHeadcrab
+MOB MobHellspawn
+MOB MobHereticFleshAscend
+MOB MobHivelord
+MOB MobHivelordBrood
+MOB MobHomunculus
+MOB MobHorse
+MOB MobKangaroo
+MOB MobKangarooWillow
+MOB MobLegion
+MOB MobLegionSkull
+MOB MobLivingCurse
+MOB MobLizard
+MOB MobLootbug
+MOB MobMcGriff
+MOB MobMimic
+MOB MobNanites
+MOB MobNukieBehonker
+MOB MobPaperwork
+MOB MobParrot
+MOB MobPenguin
+MOB MobPig
+MOB MobPollyParrot
+MOB MobPossum
+MOB MobPossumMorty
+MOB MobPossumMortyOld
+MOB MobPossumOld
+MOB MobPossumPoppy
+MOB MobRaccoon
+MOB MobRaccoonMorticia
+MOB MobReindeerBuck
+MOB MobReindeerDoe
+MOB MobSheepSpace
+MOB MobSloth
+MOB MobSlug
+MOB MobSnake
+MOB MobSpookyGhost1
+MOB MobSyndieAngryBee
+MOB MobTick
+MOB MobTickSalvage
+MOB MobTrevor
+MOB MobTurkle
+MOB MobTurkleUpgraded
+MOB MobVoidHound
+MOB MobVoidHoundWraith
+MOB MobVoidSpiker
+MOB MobVoidSpikerWraith
+MOB MobWalter
+MOB MobWatcherIcewing
+MOB MobWatcherLavaland
+MOB MobWatcherMagmawing
+MOB MobWatcherPride
+MOB MobWhiteWolf
+MOB MobXeno
+MOB MobXenoDrone
+MOB MobXenoLonePraetorianNoGhost
+MOB MobXenoPraetorian
+MOB MobXenoQueen
+MOB MobXenoRavager
+MOB MobXenoRouny
+MOB MobXenoRunner
+MOB MobXenoSpitter
+MOB MonkeyTurretDartBase
+MOB SpaceLeviathan
+MOB SpaceLeviathanDespawn
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY AnimalHemocyanin
+MOB MobCrab
+MOB MobCrabAtmos
+MOB MobGiantSpiderClown
+MOB MobGiantSpiderClownAngry
+MOB MobGiantSpiderGuard
+MOB MobGiantSpiderGuardAngry
+MOB MobGiantSpiderHunter
+MOB MobGiantSpiderHunterAngry
+MOB MobGiantSpiderMidwife
+MOB MobGiantSpiderMidwifeAngry
+MOB MobGiantSpiderNurse
+MOB MobGiantSpiderNurseAngry
+MOB MobGiantSpiderTarantula
+MOB MobGiantSpiderTarantulaAngry
+MOB MobGiantSpiderWizard
+MOB MobNukieSpider
+MOB MobSpiderShiva
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganArachnidHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY AnimalNymphBrain
+MOB OrganDionaNymphBrain
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+    organ slot "brain": OrganDionaBrain
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY AnimalNymphLungs
+MOB OrganDionaNymphLungs
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganDionaLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY AnimalNymphStomach
+MOB OrganDionaNymphStomach
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganDionaStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY AnimalRuminant
+MOB MobCow
+MOB MobGoat
+MOB MobSheep
+MOB MobSheepRainbow
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalRuminantStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+    organ slot "stomach2": OrganAnimalRuminantStomach2
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY Arachnid
+MOB MobArachnid
+MOB MobArachnidRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestArachnid: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganArachnidHeart
+    organ slot "lungs": OrganArachnidLungs
+    organ slot "stomach": OrganArachnidStomach
+    organ slot "liver": OrganArachnidLiver
+    organ slot "kidneys": OrganArachnidKidneys
+  GroinArachnid: Groin, on ChestArachnid in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganArachnidStomach
+    organ slot "liver": OrganArachnidLiver
+    organ slot "kidneys": OrganArachnidKidneys
+    organ slot "butt": Butt
+  RightLegArachnid: Right Leg, on GroinArachnid in "right leg"
+    limb slot "right foot": Foot
+  RightFootArachnid: Right Foot, on RightLegArachnid in "right foot"
+  LeftLegArachnid: Left Leg, on GroinArachnid in "left leg"
+    limb slot "left foot": Foot
+  LeftFootArachnid: Left Foot, on LeftLegArachnid in "left foot"
+  RightArmArachnid: Right Arm, on ChestArachnid in "right arm"
+    limb slot "right hand": Hand
+  RightHandArachnid: Right Hand, on RightArmArachnid in "right hand"
+  LeftArmArachnid: Left Arm, on ChestArachnid in "left arm"
+    limb slot "left hand": Hand
+  LeftHandArachnid: Left Hand, on LeftArmArachnid in "left hand"
+  HeadArachnid: Head, on ChestArachnid in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganArachnidEyes
+    organ slot "tongue": OrganArachnidTongue
+
+BODY BananaMen
+MOB MobBananaMen
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestHuman: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganBananaMenHeart
+    organ slot "lungs": OrganBananaMenLungs
+  GroinHuman: Groin, on ChestHuman in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganBananaMenStomach
+    organ slot "liver": OrganBananaMenLiver
+    organ slot "kidneys": OrganBananaMenKidneys
+  RightLegHuman: Right Leg, on GroinHuman in "right leg"
+    limb slot "right foot": Foot
+  RightFootHuman: Right Foot, on RightLegHuman in "right foot"
+  LeftLegHuman: Left Leg, on GroinHuman in "left leg"
+    limb slot "left foot": Foot
+  LeftFootHuman: Left Foot, on LeftLegHuman in "left foot"
+  RightArmHuman: Right Arm, on ChestHuman in "right arm"
+    limb slot "right hand": Hand
+  RightHandBananamen: Right Hand, on RightArmHuman in "right hand"
+  LeftArmHuman: Left Arm, on ChestHuman in "left arm"
+    limb slot "left hand": Hand
+  LeftHandBananamen: Left Hand, on LeftArmHuman in "left hand"
+  HeadHuman: Head, on ChestHuman in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": empty
+    organ slot "tongue": OrganHumanTongue
+
+BODY Bloodsucker
+MOB MobShark
+MOB MobSharkDragon
+MOB MobSharkSalvage
+  hands:
+  legs: 1, needed: 1
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganBloodsuckerHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganBloodsuckerStomach
+    organ slot "liver": OrganBloodsuckerLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY Bot
+MOB MobAnnoyingDuckBot
+MOB MobCleanBot
+MOB MobFireBot
+MOB MobGoidaBot
+MOB MobHonkBot
+MOB MobJonkBot
+MOB MobMedibot
+MOB MobMimeBot
+MOB MobMineBot
+MOB MobPlantbot
+MOB MobSupplyBot
+MOB MobWeldbot
+  hands:
+  legs: 0, needed: 0
+  LeftArmBorg: Left Arm
+    limb slot "left hand": Hand
+
+BODY BreadDog
+MOB MobBreadDog
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganBreadDogLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganBreadDogStomach
+    organ slot "liver": OrganBreadDogLiver
+    organ slot "kidneys": OrganBreadDogKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY Cak
+MOB MobCatCake
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganCakLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganCakStomach
+    organ slot "liver": OrganCakLiver
+    organ slot "kidneys": OrganCakKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY Carp
+MOB MobCarp
+MOB MobCarpCaller
+MOB MobCarpDragon
+MOB MobCarpDungeon
+MOB MobCarpHolo
+MOB MobCarpMagic
+MOB MobCarpRainbow
+MOB MobCarpSalvage
+MOB MobCarpSentient
+MOB MobNukieCarp
+  hands:
+  legs: 0, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    limb slot "tail": Tail
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  TailCarp: Tail, on GroinAnimal in "tail"
+
+BODY Chitinid
+MOB MobChitinid
+MOB MobChitinidRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestChitinid: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganHumanHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinChitinid: Groin, on ChestChitinid in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganChitinidStomach
+    organ slot "liver": OrganChitinidLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegChitinid: Right Leg, on GroinChitinid in "right leg"
+    limb slot "right foot": Foot
+  RightFootChitinid: Right Foot, on RightLegChitinid in "right foot"
+  LeftLegChitinid: Left Leg, on GroinChitinid in "left leg"
+    limb slot "left foot": Foot
+  LeftFootChitinid: Left Foot, on LeftLegChitinid in "left foot"
+  RightArmChitinid: Right Arm, on ChestChitinid in "right arm"
+    limb slot "right hand": Hand
+  RightHandChitinid: Right Hand, on RightArmChitinid in "right hand"
+  LeftArmChitinid: Left Arm, on ChestChitinid in "left arm"
+    limb slot "left hand": Hand
+  LeftHandChitinid: Left Hand, on LeftArmChitinid in "left hand"
+  HeadChitinid: Head, on ChestChitinid in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY ColossusBody
+MOB MobCosmicColossus
+MOB MobCosmicColossusLone
+  hands:
+  legs: 0, needed: 0
+  ChestColossus: Chest
+
+BODY Diona
+MOB MobDiona
+MOB MobDionaRandom
+MOB MobDionaReformed
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestDiona: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": empty
+    organ slot "lungs": OrganDionaLungsNymph
+  GroinDiona: Groin, on ChestDiona in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganDionaStomachNymph
+    organ slot "liver": empty
+    organ slot "kidneys": empty
+  RightLegDiona: Right Leg, on GroinDiona in "right leg"
+    limb slot "right foot": Foot
+  RightFootDiona: Right Foot, on RightLegDiona in "right foot"
+  LeftLegDiona: Left Leg, on GroinDiona in "left leg"
+    limb slot "left foot": Foot
+  LeftFootDiona: Left Foot, on LeftLegDiona in "left foot"
+  RightArmDiona: Right Arm, on ChestDiona in "right arm"
+    limb slot "right hand": Hand
+  RightHandDiona: Right Hand, on RightArmDiona in "right hand"
+  LeftArmDiona: Left Arm, on ChestDiona in "left arm"
+    limb slot "left hand": Hand
+  LeftHandDiona: Left Hand, on LeftArmDiona in "left hand"
+  HeadDiona: Head, on ChestDiona in "head"
+    organ slot "brain": OrganDionaBrainNymph
+    organ slot "eyes": empty
+    organ slot "tongue": empty
+
+BODY Drone
+MOB Drone
+  hands: right hand (Right), right hand 2 (Right), right hand 3 (Right), right hand 4 (Right), left hand (Left), left hand 2 (Left)
+  legs: 0, needed: 0
+  TorsoBorg: Chest
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    limb slot "right arm 2": Right Arm
+    limb slot "right arm 3": Right Arm
+    limb slot "right arm 4": Right Arm
+    limb slot "left arm 2": Left Arm
+    organ slot "heart": empty
+    organ slot "lungs": empty
+  RightArmBorg: Right Arm, on TorsoBorg in "right arm"
+    limb slot "right hand": Hand
+  RightHandHuman: Right Hand, on RightArmBorg in "right hand"
+  LeftArmBorg: Left Arm, on TorsoBorg in "left arm"
+    limb slot "left hand": Hand
+  LeftHandHuman: Left Hand, on LeftArmBorg in "left hand"
+  RightArmBorg: Right Arm, on TorsoBorg in "right arm 2"
+    limb slot "right hand": Hand
+    limb slot "right hand 2": Right Hand
+  RightHandHuman: Right Hand, on RightArmBorg in "right hand 2"
+  RightArmBorg: Right Arm, on TorsoBorg in "right arm 3"
+    limb slot "right hand": Hand
+    limb slot "right hand 3": Right Hand
+  RightHandHuman: Right Hand, on RightArmBorg in "right hand 3"
+  RightArmBorg: Right Arm, on TorsoBorg in "right arm 4"
+    limb slot "right hand": Hand
+    limb slot "right hand 4": Right Hand
+  RightHandHuman: Right Hand, on RightArmBorg in "right hand 4"
+  LeftArmBorg: Left Arm, on TorsoBorg in "left arm 2"
+    limb slot "left hand": Hand
+    limb slot "left hand 2": Left Hand
+  LeftHandHuman: Left Hand, on LeftArmBorg in "left hand 2"
+
+BODY Dwarf
+MOB MobDwarf
+MOB MobDwarfRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestHuman: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganDwarfHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinHuman: Groin, on ChestHuman in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganDwarfStomach
+    organ slot "liver": OrganDwarfLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegHuman: Right Leg, on GroinHuman in "right leg"
+    limb slot "right foot": Foot
+  RightFootHuman: Right Foot, on RightLegHuman in "right foot"
+  LeftLegHuman: Left Leg, on GroinHuman in "left leg"
+    limb slot "left foot": Foot
+  LeftFootHuman: Left Foot, on LeftLegHuman in "left foot"
+  RightArmHuman: Right Arm, on ChestHuman in "right arm"
+    limb slot "right hand": Hand
+  RightHandDwarf: Right Hand, on RightArmHuman in "right hand"
+  LeftArmHuman: Left Arm, on ChestHuman in "left arm"
+    limb slot "left hand": Hand
+  LeftHandDwarf: Left Hand, on LeftArmHuman in "left hand"
+  HeadHuman: Head, on ChestHuman in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY Felinid
+MOB MobFelinid
+MOB MobFelinidRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestFelinid: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinFelinid: Groin, on ChestFelinid in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganVulpkaninStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegFelinid: Right Leg, on GroinFelinid in "right leg"
+    limb slot "right foot": Foot
+  RightFootFelinid: Right Foot, on RightLegFelinid in "right foot"
+  LeftLegFelinid: Left Leg, on GroinFelinid in "left leg"
+    limb slot "left foot": Foot
+  LeftFootFelinid: Left Foot, on LeftLegFelinid in "left foot"
+  RightArmFelinid: Right Arm, on ChestFelinid in "right arm"
+    limb slot "right hand": Hand
+  RightHandFelinid: Right Hand, on RightArmFelinid in "right hand"
+  LeftArmFelinid: Left Arm, on ChestFelinid in "left arm"
+    limb slot "left hand": Hand
+  LeftHandFelinid: Left Hand, on LeftArmFelinid in "left hand"
+  HeadFelinid: Head, on ChestFelinid in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY Feroxi
+MOB MobFeroxi
+MOB MobFeroxiRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestFeroxi: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganFeroxiLungs
+  GroinFeroxi: Groin, on ChestFeroxi in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganFeroxiStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegFeroxi: Right Leg, on GroinFeroxi in "right leg"
+    limb slot "right foot": Foot
+  RightFootFeroxi: Right Foot, on RightLegFeroxi in "right foot"
+  LeftLegFeroxi: Left Leg, on GroinFeroxi in "left leg"
+    limb slot "left foot": Foot
+  LeftFootFeroxi: Left Foot, on LeftLegFeroxi in "left foot"
+  RightArmFeroxi: Right Arm, on ChestFeroxi in "right arm"
+    limb slot "right hand": Hand
+  RightHandFeroxi: Right Hand, on RightArmFeroxi in "right hand"
+  LeftArmFeroxi: Left Arm, on ChestFeroxi in "left arm"
+    limb slot "left hand": Hand
+  LeftHandFeroxi: Left Hand, on LeftArmFeroxi in "left hand"
+  HeadFeroxi: Head, on ChestFeroxi in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY Gingerbread
+MOB MobGingerbread
+MOB MobGingerbreadAI
+MOB MobGingerbreadRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestGingerbread: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganHumanHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinGingerbread: Groin, on ChestGingerbread in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganHumanStomach
+    organ slot "liver": OrganHumanLiver
+    organ slot "kidneys": OrganHumanKidneys
+  RightLegGingerbread: Right Leg, on GroinGingerbread in "right leg"
+    limb slot "right foot": Foot
+  RightFootGingerbread: Right Foot, on RightLegGingerbread in "right foot"
+  LeftLegGingerbread: Left Leg, on GroinGingerbread in "left leg"
+    limb slot "left foot": Foot
+  LeftFootGingerbread: Left Foot, on LeftLegGingerbread in "left foot"
+  RightArmGingerbread: Right Arm, on ChestGingerbread in "right arm"
+    limb slot "right hand": Hand
+  RightHandGingerbread: Right Hand, on RightArmGingerbread in "right hand"
+  LeftArmGingerbread: Left Arm, on ChestGingerbread in "left arm"
+    limb slot "left hand": Hand
+  LeftHandGingerbread: Left Hand, on LeftArmGingerbread in "left hand"
+  HeadGingerbread: Head, on ChestGingerbread in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY Goliath
+MOB MobGoliath
+MOB MobLavalandGoliath
+MOB MobLavalandGoliathAncient
+  hands:
+  legs: 1, needed: 0
+  ChestGoliath: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganGoliathHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinGoliath: Groin, on ChestGoliath in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsGoliath: Leg, on GroinGoliath in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsGoliath in "feet"
+
+BODY Harpy
+MOB MobHarpy
+MOB MobHarpyRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestHarpy: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganHumanHeart
+    organ slot "lungs": OrganHarpyLungs
+  GroinHarpy: Groin, on ChestHarpy in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+    organ slot "butt": Butt
+  RightLegHarpy: Right Leg, on GroinHarpy in "right leg"
+    limb slot "right foot": Foot
+  RightFootHarpy: Right Foot, on RightLegHarpy in "right foot"
+  LeftLegHarpy: Left Leg, on GroinHarpy in "left leg"
+    limb slot "left foot": Foot
+  LeftFootHarpy: Left Foot, on LeftLegHarpy in "left foot"
+  RightArmHarpy: Right Arm, on ChestHarpy in "right arm"
+    limb slot "right hand": Hand
+  RightHandHarpy: Right Hand, on RightArmHarpy in "right hand"
+  LeftArmHarpy: Left Arm, on ChestHarpy in "left arm"
+    limb slot "left hand": Hand
+  LeftHandHarpy: Left Hand, on LeftArmHarpy in "left hand"
+  HeadHarpy: Head, on ChestHarpy in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY HugBot
+MOB MobHugBot
+  hands: right hand (Right), left hand (Left)
+  legs: 0, needed: 0
+  TorsoBorg: Chest
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "heart": empty
+    organ slot "lungs": empty
+  RightArmBorg: Right Arm, on TorsoBorg in "right arm"
+    limb slot "right hand": Hand
+  RightHandHuman: Right Hand, on RightArmBorg in "right hand"
+  LeftArmBorg: Left Arm, on TorsoBorg in "left arm"
+    limb slot "left hand": Hand
+  LeftHandHuman: Left Hand, on LeftArmBorg in "left hand"
+
+BODY Human
+MOB AppearanceSynth
+MOB BlueShieldDeputy
+MOB LeadIntern
+MOB MobAbductorDummy
+MOB MobArachnidDummy
+MOB MobBananaMenDummy
+MOB MobChitinidDummy
+MOB MobCivilian
+MOB MobCluwne
+MOB MobCluwneRandom
+MOB MobContractor
+MOB MobDebugCounter
+MOB MobDebugRandomCounter
+MOB MobDebugRandomLess
+MOB MobDionaDummy
+MOB MobDwarfDummy
+MOB MobFelinidDummy
+MOB MobFeroxiDummy
+MOB MobGingerbreadDummy
+MOB MobHarpyDummy
+MOB MobHuman
+MOB MobHumanApprenticeArcane
+MOB MobHumanApprenticeBase
+MOB MobHumanApprenticeChaos
+MOB MobHumanApprenticeDestruction
+MOB MobHumanApprenticeEthereal
+MOB MobHumanApprenticeGun
+MOB MobHumanApprenticeRobeless
+MOB MobHumanApprenticeSanguine
+MOB MobHumanApprenticeSummon
+MOB MobHumanBSOBase
+MOB MobHumanBSOSuit
+MOB MobHumanBrigmedic
+MOB MobHumanBrigmedicSuit
+MOB MobHumanCaptainDebug
+MOB MobHumanCaptainHardsuit
+MOB MobHumanChangelingArmor
+MOB MobHumanChosenOne
+MOB MobHumanDarkLord
+MOB MobHumanDarkPriest
+MOB MobHumanDummy
+MOB MobHumanHereticArmor
+MOB MobHumanHoSSuit
+MOB MobHumanHos
+MOB MobHumanLoneNuclearOperative
+MOB MobHumanLoneNuclearOperativeSuit
+MOB MobHumanLoneNuclearOperativeSuitCommander
+MOB MobHumanLoneNuclearOperativeSuitCommanderDebug
+MOB MobHumanLoneNuclearOperativeSuitDebug
+MOB MobHumanLoneNuclearOperativeSuitDread
+MOB MobHumanLoneNuclearOperativeSuitDreadDebug
+MOB MobHumanLoneNuclearOperativeSuitElite
+MOB MobHumanLoneNuclearOperativeSuitEliteDebug
+MOB MobHumanLoneNuclearOperativeSuitJugg
+MOB MobHumanLoneNuclearOperativeSuitJuggDebug
+MOB MobHumanLoneNuclearOperativeSuitMedic
+MOB MobHumanLoneNuclearOperativeSuitMedicDebug
+MOB MobHumanLoneNuclearOperativeSuitStealth
+MOB MobHumanLoneNuclearOperativeSuitStealthDebug
+MOB MobHumanMeritInspector
+MOB MobHumanMimeAssassin
+MOB MobHumanNinjaArmor
+MOB MobHumanNukeOp
+MOB MobHumanPathDummy
+MOB MobHumanRandom
+MOB MobHumanSecurityBase
+MOB MobHumanSecurityOfficerBasicArmorHelmet
+MOB MobHumanSecurityOfficerBulletproofArmorHelmet
+MOB MobHumanSecurityOfficerReflectiveArmorHelmet
+MOB MobHumanSecurityOfficerRiotArmorHelmet
+MOB MobHumanSecurityOfficerSuit
+MOB MobHumanSingulothKnight
+MOB MobHumanSyndicateAgent
+MOB MobHumanSyndicateAgentBase
+MOB MobHumanSyndicateAgentMedic
+MOB MobHumanSyndicateAgentNukeops
+MOB MobHumanSyndicateAgentSpy
+MOB MobHumanSyndicateAgentThief
+MOB MobHumanTunnelClown
+MOB MobHumanWarden
+MOB MobHumanWardenSuit
+MOB MobHumanWizardDebug
+MOB MobHumanWizardDebugSuit
+MOB MobHydrakinDummy
+MOB MobIPCDummy
+MOB MobMothDummy
+MOB MobOniDummy
+MOB MobPlasmamanDummy
+MOB MobRandomCargoCorpse
+MOB MobRandomCommandCorpse
+MOB MobRandomEngineerCorpse
+MOB MobRandomMedicCorpse
+MOB MobRandomScienceCorpse
+MOB MobRandomSecurityCorpse
+MOB MobRandomServiceCorpse
+MOB MobReptilianDummy
+MOB MobResomiDummy
+MOB MobRodentiaDummy
+MOB MobSalvager
+MOB MobShadowDummy
+MOB MobShadowkinDummy
+MOB MobShadowlingDummy
+MOB MobSkeletonPersonDummy
+MOB MobSlasher
+MOB MobSlimePersonDummy
+MOB MobSpirate
+MOB MobSyndicateFootsoldier
+MOB MobSyndicateFootsoldierPilot
+MOB MobTajaranDummy
+MOB MobVulpkaninDummy
+MOB MobYowieDummy
+MOB NTIntern
+MOB NTNerdIntern
+MOB SalvageHumanCorpse
+MOB SantaClaus
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestHuman: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganHumanHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinHuman: Groin, on ChestHuman in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganHumanStomach
+    organ slot "liver": OrganHumanLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegHuman: Right Leg, on GroinHuman in "right leg"
+    limb slot "right foot": Foot
+  RightFootHuman: Right Foot, on RightLegHuman in "right foot"
+  LeftLegHuman: Left Leg, on GroinHuman in "left leg"
+    limb slot "left foot": Foot
+  LeftFootHuman: Left Foot, on LeftLegHuman in "left foot"
+  RightArmHuman: Right Arm, on ChestHuman in "right arm"
+    limb slot "right hand": Hand
+  RightHandHuman: Right Hand, on RightArmHuman in "right hand"
+  LeftArmHuman: Left Arm, on ChestHuman in "left arm"
+    limb slot "left hand": Hand
+  LeftHandHuman: Left Hand, on LeftArmHuman in "left hand"
+  HeadHuman: Head, on ChestHuman in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY Hydrakin
+MOB MobHydrakin
+MOB MobHydrakinRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  TorsoHydrakin: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganHydrakinHeart
+    organ slot "lungs": OrganHydrakinLungs
+  GroinHydrakin: Groin, on TorsoHydrakin in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganHydrakinStomach
+    organ slot "liver": OrganHydrakinLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegHydrakin: Right Leg, on GroinHydrakin in "right leg"
+    limb slot "right foot": Foot
+  RightFootHydrakin: Right Foot, on RightLegHydrakin in "right foot"
+  LeftLegHydrakin: Left Leg, on GroinHydrakin in "left leg"
+    limb slot "left foot": Foot
+  LeftFootHydrakin: Left Foot, on LeftLegHydrakin in "left foot"
+  RightArmHydrakin: Right Arm, on TorsoHydrakin in "right arm"
+    limb slot "right hand": Hand
+  RightHandHydrakin: Right Hand, on RightArmHydrakin in "right hand"
+  LeftArmHydrakin: Left Arm, on TorsoHydrakin in "left arm"
+    limb slot "left hand": Hand
+  LeftHandHydrakin: Left Hand, on LeftArmHydrakin in "left hand"
+  HeadHydrakin: Head, on TorsoHydrakin in "head"
+    organ slot "brain": OrganHydrakinBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY IPC
+MOB MobIPC
+MOB MobIPCRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestIPC: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "posbrain": PositronicBrain
+    organ slot "pump": OrganIPCPump
+  GroinIPC: Groin, on ChestIPC in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": empty
+    organ slot "liver": empty
+    organ slot "kidneys": empty
+  RightLegIPC: Right Leg, on GroinIPC in "right leg"
+    limb slot "right foot": Foot
+  RightFootIPC: Right Foot, on RightLegIPC in "right foot"
+  LeftLegIPC: Left Leg, on GroinIPC in "left leg"
+    limb slot "left foot": Foot
+  LeftFootIPC: Left Foot, on LeftLegIPC in "left foot"
+  RightArmIPC: Right Arm, on ChestIPC in "right arm"
+    limb slot "right hand": Hand
+  RightHandIPC: Right Hand, on RightArmIPC in "right hand"
+  LeftArmIPC: Left Arm, on ChestIPC in "left arm"
+    limb slot "left hand": Hand
+  LeftHandIPC: Left Hand, on LeftArmIPC in "left hand"
+  HeadIPC: Head, on ChestIPC in "head"
+    organ slot "eyes": OrganIPCEyes
+    organ slot "tongue": OrganIPCTongue
+
+BODY Kobold
+MOB MobBaseSyndicateKobold
+MOB MobKobold
+MOB MobKoboldAngry
+MOB MobKoboldDummy
+MOB MobKoboldSyndicateAgent
+MOB MobKoboldSyndicateAgentNukeops
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestKobold: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinKobold: Groin, on ChestKobold in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  RightLegKobold: Right Leg, on GroinKobold in "right leg"
+    limb slot "right foot": Foot
+  RightFootKobold: Right Foot, on RightLegKobold in "right foot"
+  LeftLegKobold: Left Leg, on GroinKobold in "left leg"
+    limb slot "left foot": Foot
+  LeftFootKobold: Left Foot, on LeftLegKobold in "left foot"
+  RightArmKobold: Right Arm, on ChestKobold in "right arm"
+    limb slot "right hand": Hand
+  RightHandKobold: Right Hand, on RightArmKobold in "right hand"
+  LeftArmKobold: Left Arm, on ChestKobold in "left arm"
+    limb slot "left hand": Hand
+  LeftHandKobold: Left Hand, on LeftArmKobold in "left hand"
+  HeadKobold: Head, on ChestKobold in "head"
+    organ slot "brain": OrganAnimalBrain
+    organ slot "eyes": OrganAnimalEyes
+    organ slot "tongue": OrganAnimalTongue
+
+BODY LaserRaptor
+MOB MobLaserRaptor
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    limb slot "head": Head
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+  HeadAnimal: Head, on ChestAnimal in "head"
+    organ slot "brain": empty
+    organ slot "eyes": OrganLaserEyes
+    organ slot "tongue": empty
+
+BODY Monkey
+MOB MobBaseSyndicateMonkey
+MOB MobGuidebookMonkey
+MOB MobMonkey
+MOB MobMonkeyAngry
+MOB MobMonkeyAngryTemp
+MOB MobMonkeyDummy
+MOB MobMonkeyPunpun
+MOB MobMonkeySyndicateAgent
+MOB MobMonkeySyndicateAgentNukeops
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestMonkey: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinMonkey: Groin, on ChestMonkey in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  RightLegMonkey: Right Leg, on GroinMonkey in "right leg"
+    limb slot "right foot": Foot
+  RightFootMonkey: Right Foot, on RightLegMonkey in "right foot"
+  LeftLegMonkey: Left Leg, on GroinMonkey in "left leg"
+    limb slot "left foot": Foot
+  LeftFootMonkey: Left Foot, on LeftLegMonkey in "left foot"
+  RightArmMonkey: Right Arm, on ChestMonkey in "right arm"
+    limb slot "right hand": Hand
+  RightHandMonkey: Right Hand, on RightArmMonkey in "right hand"
+  LeftArmMonkey: Left Arm, on ChestMonkey in "left arm"
+    limb slot "left hand": Hand
+  LeftHandMonkey: Left Hand, on LeftArmMonkey in "left hand"
+  HeadMonkey: Head, on ChestMonkey in "head"
+    organ slot "brain": OrganAnimalBrain
+    organ slot "eyes": OrganAnimalEyes
+    organ slot "tongue": OrganAnimalTongue
+
+BODY Moth
+MOB MobMoth
+MOB MobMothRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestMoth: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinMoth: Groin, on ChestMoth in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganMothStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegMoth: Right Leg, on GroinMoth in "right leg"
+    limb slot "right foot": Foot
+  RightFootMoth: Right Foot, on RightLegMoth in "right foot"
+  LeftLegMoth: Left Leg, on GroinMoth in "left leg"
+    limb slot "left foot": Foot
+  LeftFootMoth: Left Foot, on LeftLegMoth in "left foot"
+  RightArmMoth: Right Arm, on ChestMoth in "right arm"
+    limb slot "right hand": Hand
+  RightHandMoth: Right Hand, on RightArmMoth in "right hand"
+  LeftArmMoth: Left Arm, on ChestMoth in "left arm"
+    limb slot "left hand": Hand
+  LeftHandMoth: Left Hand, on LeftArmMoth in "left hand"
+  HeadMoth: Head, on ChestMoth in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY Mothroach
+MOB MobMoproach
+MOB MobMothSyndy
+MOB MobMothroach
+MOB MobMothroachCecropia
+MOB MobMothroachLeopard
+MOB MobMothroachLunar
+MOB MobMothroachMustard
+MOB MobSnailMoth
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganMothStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY Mouse
+MOB MobMouse
+MOB MobMouse1
+MOB MobMouse2
+MOB MobMouseBlob
+MOB MobMouseCancer
+MOB MobMouseDead
+MOB MobMousePandemic
+MOB MobMousePlague
+MOB MobMouseSentient
+MOB MobNukieMouse
+MOB MouseMenace
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganMouseStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+    organ slot "egg_sack": OrganMouseEggSack
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY Oni
+MOB MobOni
+MOB MobOniRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestOni: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganHumanHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinOni: Groin, on ChestOni in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganOniStomach
+    organ slot "liver": OrganOniLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegOni: Right Leg, on GroinOni in "right leg"
+    limb slot "right foot": Foot
+  RightFootOni: Right Foot, on RightLegOni in "right foot"
+  LeftLegOni: Left Leg, on GroinOni in "left leg"
+    limb slot "left foot": Foot
+  LeftFootOni: Left Foot, on LeftLegOni in "left foot"
+  RightArmOni: Right Arm, on ChestOni in "right arm"
+    limb slot "right hand": Hand
+  RightHandOni: Right Hand, on RightArmOni in "right hand"
+  LeftArmOni: Left Arm, on ChestOni in "left arm"
+    limb slot "left hand": Hand
+  LeftHandOni: Left Hand, on LeftArmOni in "left hand"
+  HeadOni: Head, on ChestOni in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY Plasmaman
+MOB MobPlasmaman
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestPlasmaman: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganPlasmamanHeart
+    organ slot "lungs": OrganPlasmamanLungs
+  GroinPlasmaman: Groin, on ChestPlasmaman in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganPlasmamanStomach
+    organ slot "liver": OrganPlasmamanLiver
+    organ slot "kidneys": OrganPlasmamanKidneys
+    organ slot "butt": Butt
+  RightLegPlasmaman: Right Leg, on GroinPlasmaman in "right leg"
+    limb slot "right foot": Foot
+  RightFootPlasmaman: Right Foot, on RightLegPlasmaman in "right foot"
+  LeftLegPlasmaman: Left Leg, on GroinPlasmaman in "left leg"
+    limb slot "left foot": Foot
+  LeftFootPlasmaman: Left Foot, on LeftLegPlasmaman in "left foot"
+  RightArmPlasmaman: Right Arm, on ChestPlasmaman in "right arm"
+    limb slot "right hand": Hand
+  RightHandPlasmaman: Right Hand, on RightArmPlasmaman in "right hand"
+  LeftArmPlasmaman: Left Arm, on ChestPlasmaman in "left arm"
+    limb slot "left hand": Hand
+  LeftHandPlasmaman: Left Hand, on LeftArmPlasmaman in "left hand"
+  HeadPlasmaman: Head, on ChestPlasmaman in "head"
+    organ slot "brain": OrganPlasmamanBrain
+    organ slot "eyes": OrganPlasmamanEyes
+    organ slot "tongue": OrganPlasmamanTongue
+
+BODY Primate
+MOB MobHoloClownGuardian
+  hands: hands (Middle)
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    limb slot "hands": Hand
+    limb slot "legs": Leg
+    limb slot "head": Head
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  HandsAnimal: Hand, on ChestAnimal in "hands"
+  LegsAnimal: Leg, on ChestAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+  HeadAnimal: Head, on ChestAnimal in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": empty
+
+BODY Rat
+MOB MobRatServant
+  hands:
+  legs: 1, needed: 0
+  ChestRat: Chest
+    limb slot "groin": Groin
+    limb slot "legs": Leg
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganRatLungs
+    organ slot "stomach": OrganRatStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on ChestRat in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY RatKing
+MOB MobRatKing
+MOB MobRatKingBuff
+  hands:
+  legs: 1, needed: 0
+  ChestRat: Chest
+    limb slot "groin": Groin
+    limb slot "legs": Leg
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganRatLungs
+    organ slot "stomach": OrganRatKingStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on ChestRat in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY Reptilian
+MOB MobReptilian
+MOB MobReptilianRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestReptilian: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinReptilian: Groin, on ChestReptilian in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganReptilianStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegReptilian: Right Leg, on GroinReptilian in "right leg"
+    limb slot "right foot": Foot
+  RightFootReptilian: Right Foot, on RightLegReptilian in "right foot"
+  LeftLegReptilian: Left Leg, on GroinReptilian in "left leg"
+    limb slot "left foot": Foot
+  LeftFootReptilian: Left Foot, on LeftLegReptilian in "left foot"
+  RightArmReptilian: Right Arm, on ChestReptilian in "right arm"
+    limb slot "right hand": Hand
+  RightHandReptilian: Right Hand, on RightArmReptilian in "right hand"
+  LeftArmReptilian: Left Arm, on ChestReptilian in "left arm"
+    limb slot "left hand": Hand
+  LeftHandReptilian: Left Hand, on LeftArmReptilian in "left hand"
+  HeadReptilian: Head, on ChestReptilian in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY Resomi
+MOB MobResomi
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestResomi: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganHumanHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinResomi: Groin, on ChestResomi in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganResomiStomach
+    organ slot "liver": OrganHumanLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegResomi: Right Leg, on GroinResomi in "right leg"
+    limb slot "right foot": Foot
+  RightFootResomi: Right Foot, on RightLegResomi in "right foot"
+  LeftLegResomi: Left Leg, on GroinResomi in "left leg"
+    limb slot "left foot": Foot
+  LeftFootResomi: Left Foot, on LeftLegResomi in "left foot"
+  RightArmResomi: Right Arm, on ChestResomi in "right arm"
+    limb slot "right hand": Hand
+  RightHandResomi: Right Hand, on RightArmResomi in "right hand"
+  LeftArmResomi: Left Arm, on ChestResomi in "left arm"
+    limb slot "left hand": Hand
+  LeftHandResomi: Left Hand, on LeftArmResomi in "left hand"
+  HeadResomi: Head, on ChestResomi in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY Rodentia
+MOB MobRodentia
+MOB MobRodentiaRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestRodentia: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinRodentia: Groin, on ChestRodentia in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegRodentia: Right Leg, on GroinRodentia in "right leg"
+    limb slot "right foot": Foot
+  RightFootRodentia: Right Foot, on RightLegRodentia in "right foot"
+  LeftLegRodentia: Left Leg, on GroinRodentia in "left leg"
+    limb slot "left foot": Foot
+  LeftFootRodentia: Left Foot, on LeftLegRodentia in "left foot"
+  RightArmRodentia: Right Arm, on ChestRodentia in "right arm"
+    limb slot "right hand": Hand
+  RightHandRodentia: Right Hand, on RightArmRodentia in "right hand"
+  LeftArmRodentia: Left Arm, on ChestRodentia in "left arm"
+    limb slot "left hand": Hand
+  LeftHandRodentia: Left Hand, on LeftArmRodentia in "left hand"
+  HeadRodentia: Head, on ChestRodentia in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY Scurret
+MOB MobEmotionalSupportScurret
+MOB MobScurret
+MOB MobScurretDummy
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestScurret: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinScurret: Groin, on ChestScurret in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  RightLegScurret: Right Leg, on GroinScurret in "right leg"
+    limb slot "right foot": Foot
+  RightFootScurret: Right Foot, on RightLegScurret in "right foot"
+  LeftLegScurret: Left Leg, on GroinScurret in "left leg"
+    limb slot "left foot": Foot
+  LeftFootScurret: Left Foot, on LeftLegScurret in "left foot"
+  RightArmScurret: Right Arm, on ChestScurret in "right arm"
+    limb slot "right hand": Hand
+  RightHandScurret: Right Hand, on RightArmScurret in "right hand"
+  LeftArmScurret: Left Arm, on ChestScurret in "left arm"
+    limb slot "left hand": Hand
+  LeftHandScurret: Left Hand, on LeftArmScurret in "left hand"
+  HeadScurret: Head, on ChestScurret in "head"
+    organ slot "brain": OrganAnimalBrain
+    organ slot "eyes": OrganAnimalEyes
+    organ slot "tongue": OrganAnimalTongue
+
+BODY Shadow
+MOB MobShadow
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestShadow: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganHumanHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinShadow: Groin, on ChestShadow in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganHumanStomach
+    organ slot "liver": OrganHumanLiver
+    organ slot "kidneys": OrganHumanKidneys
+  RightLegShadow: Right Leg, on GroinShadow in "right leg"
+    limb slot "right foot": Foot
+  RightFootShadow: Right Foot, on RightLegShadow in "right foot"
+  LeftLegShadow: Left Leg, on GroinShadow in "left leg"
+    limb slot "left foot": Foot
+  LeftFootShadow: Left Foot, on LeftLegShadow in "left foot"
+  RightArmShadow: Right Arm, on ChestShadow in "right arm"
+    limb slot "right hand": Hand
+  RightHandShadow: Right Hand, on RightArmShadow in "right hand"
+  LeftArmShadow: Left Arm, on ChestShadow in "left arm"
+    limb slot "left hand": Hand
+  LeftHandShadow: Left Hand, on LeftArmShadow in "left hand"
+  HeadShadow: Head, on ChestShadow in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY Shadowkin
+MOB MobShadowkin
+MOB MobShadowkinRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestShadowkin: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganShadowkinHeart
+    organ slot "lungs": OrganShadowkinCore
+  GroinShadowkin: Groin, on ChestShadowkin in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganShadowkinStomach
+    organ slot "liver": OrganShadowkinLiver
+    organ slot "kidneys": OrganShadowkinKidneys
+    organ slot "butt": Butt
+  RightLegShadowkin: Right Leg, on GroinShadowkin in "right leg"
+    limb slot "right foot": Foot
+  RightFootShadowkin: Right Foot, on RightLegShadowkin in "right foot"
+  LeftLegShadowkin: Left Leg, on GroinShadowkin in "left leg"
+    limb slot "left foot": Foot
+  LeftFootShadowkin: Left Foot, on LeftLegShadowkin in "left foot"
+  RightArmShadowkin: Right Arm, on ChestShadowkin in "right arm"
+    limb slot "right hand": Hand
+  RightHandShadowkin: Right Hand, on RightArmShadowkin in "right hand"
+  LeftArmShadowkin: Left Arm, on ChestShadowkin in "left arm"
+    limb slot "left hand": Hand
+  LeftHandShadowkin: Left Hand, on LeftArmShadowkin in "left hand"
+  HeadShadowkin: Head, on ChestShadowkin in "head"
+    organ slot "brain": OrganShadowkinBrain
+    organ slot "eyes": OrganShadowkinEyes
+    organ slot "tongue": OrganShadowkinTongue
+
+BODY Shadowling
+MOB MobShadowling
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestShadowling: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganHumanHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinShadowling: Groin, on ChestShadowling in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganHumanStomach
+    organ slot "liver": OrganHumanLiver
+    organ slot "kidneys": OrganHumanKidneys
+  RightLegShadowling: Right Leg, on GroinShadowling in "right leg"
+    limb slot "right foot": Foot
+  RightFootShadowling: Right Foot, on RightLegShadowling in "right foot"
+  LeftLegShadowling: Left Leg, on GroinShadowling in "left leg"
+    limb slot "left foot": Foot
+  LeftFootShadowling: Left Foot, on LeftLegShadowling in "left foot"
+  RightArmShadowling: Right Arm, on ChestShadowling in "right arm"
+    limb slot "right hand": Hand
+  RightHandShadowling: Right Hand, on RightArmShadowling in "right hand"
+  LeftArmShadowling: Left Arm, on ChestShadowling in "left arm"
+    limb slot "left hand": Hand
+  LeftHandShadowling: Left Hand, on LeftArmShadowling in "left hand"
+  HeadShadowling: Head, on ChestShadowling in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY SiliconHand
+MOB MobFillBot
+  hands: right hand (Right)
+  legs: 0, needed: 0
+  RightArmSiliconIndestructible: Right Arm
+    limb slot "right hand": Hand
+  RightHandSiliconIndestructible: Right Hand, on RightArmSiliconIndestructible in "right hand"
+
+BODY Skeleton
+MOB MobSkeletonBiker
+MOB MobSkeletonCloset
+MOB MobSkeletonPerson
+MOB MobSkeletonPirate
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestSkeleton: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": empty
+    organ slot "lungs": empty
+  GroinSkeleton: Groin, on ChestSkeleton in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": empty
+    organ slot "liver": empty
+    organ slot "kidneys": empty
+  RightLegSkeleton: Right Leg, on GroinSkeleton in "right leg"
+    limb slot "right foot": Foot
+  RightFootSkeleton: Right Foot, on RightLegSkeleton in "right foot"
+  LeftLegSkeleton: Left Leg, on GroinSkeleton in "left leg"
+    limb slot "left foot": Foot
+  LeftFootSkeleton: Left Foot, on LeftLegSkeleton in "left foot"
+  RightArmSkeleton: Right Arm, on ChestSkeleton in "right arm"
+    limb slot "right hand": Hand
+  RightHandSkeleton: Right Hand, on RightArmSkeleton in "right hand"
+  LeftArmSkeleton: Left Arm, on ChestSkeleton in "left arm"
+    limb slot "left hand": Hand
+  LeftHandSkeleton: Left Hand, on LeftArmSkeleton in "left hand"
+  HeadSkeleton: Head, on ChestSkeleton in "head"
+    organ slot "brain": empty
+    organ slot "eyes": empty
+    organ slot "tongue": empty
+
+BODY SlaughterDemon
+MOB BaseMobSlaughterDemon
+MOB MobLaughterDemon
+MOB MobLesserSlaughterDemon
+  hands: right hand (Right), left hand (Left)
+  legs: 0, needed: 0
+  ChestSlaughter: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Right Arm
+    limb slot "left arm": Left Arm
+    organ slot "heart": OrganSlaughterHeart
+    organ slot "lungs": OrganSpaceAnimalLungs
+  GroinSlaughter: Groin, on ChestSlaughter in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  RightArmSlaughter: Right Arm, on ChestSlaughter in "right arm"
+    limb slot "right hand": Hand
+  RightHandSlaughter: Right Hand, on RightArmSlaughter in "right hand"
+  LeftArmSlaughter: Left Arm, on ChestSlaughter in "left arm"
+    limb slot "left hand": Hand
+  LeftHandSlaughter: Left Hand, on LeftArmSlaughter in "left hand"
+
+BODY Slime
+MOB MobSlimePerson
+MOB MobSlimePersonRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestSlime: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": empty
+    organ slot "lungs": OrganSlimeLungs
+  GroinSlime: Groin, on ChestSlime in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": empty
+    organ slot "liver": empty
+    organ slot "kidneys": empty
+    organ slot "core": SentientSlimeCore
+  RightLegSlime: Right Leg, on GroinSlime in "right leg"
+    limb slot "right foot": Foot
+  RightFootSlime: Right Foot, on RightLegSlime in "right foot"
+  LeftLegSlime: Left Leg, on GroinSlime in "left leg"
+    limb slot "left foot": Foot
+  LeftFootSlime: Left Foot, on LeftLegSlime in "left foot"
+  RightArmSlime: Right Arm, on ChestSlime in "right arm"
+    limb slot "right hand": Hand
+  RightHandSlime: Right Hand, on RightArmSlime in "right hand"
+  LeftArmSlime: Left Arm, on ChestSlime in "left arm"
+    limb slot "left hand": Hand
+  LeftHandSlime: Left Hand, on LeftArmSlime in "left hand"
+  HeadSlime: Head, on ChestSlime in "head"
+    organ slot "brain": empty
+    organ slot "eyes": empty
+    organ slot "tongue": empty
+
+BODY Slimes
+MOB MobAdultSlimesBlue
+MOB MobAdultSlimesBlueAngry
+MOB MobAdultSlimesGreen
+MOB MobAdultSlimesGreenAngry
+MOB MobAdultSlimesYellow
+MOB MobAdultSlimesYellowAngry
+MOB MobSlimesPet
+MOB ReagentSlime
+MOB ReagentSlimeBeer
+MOB ReagentSlimeBicaridine
+MOB ReagentSlimeEphedrine
+MOB ReagentSlimeMuteToxin
+MOB ReagentSlimeNapalm
+MOB ReagentSlimeNocturine
+MOB ReagentSlimeNorepinephricAcid
+MOB ReagentSlimeOmnizine
+MOB ReagentSlimePax
+MOB ReagentSlimeRobustHarvest
+MOB ReagentSlimeTHC
+MOB ReagentSlimeToxin
+  hands:
+  legs: 1, needed: 1
+  ChestSlime: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": empty
+    organ slot "lungs": OrganSlimesLungs
+    organ slot "core": SentientSlimesCore
+  GroinSlime: Groin, on ChestSlime in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    limb slot "legs": Leg
+    organ slot "stomach": empty
+    organ slot "liver": empty
+    organ slot "kidneys": empty
+  LegsAnimal: Leg, on GroinSlime in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY SmartCorgi
+MOB MobCorgiSmart
+  hands: right hand (Right), left hand (Left)
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    limb slot "right hand": Right Hand
+    limb slot "left hand": Left Hand
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+    organ slot "brain": OrganHumanBrain
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+  RightHandSmartCorgi: Right Hand, on ChestAnimal in "right hand"
+  LeftHandSmartCorgi: Left Hand, on ChestAnimal in "left hand"
+
+BODY Snail
+MOB MobSnail
+MOB MobSnailInstantDeath
+MOB MobSnailSpeed
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganMouseStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY SpaceAdder
+MOB MobPurpleSnake
+MOB MobSmallPurpleSnake
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY SpaceBear
+MOB MobBearSpace
+MOB MobBearSpaceSalvage
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY SpaceCobra
+MOB MobCobraSpace
+MOB MobCobraSpaceSalvage
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganCobraHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY SpaceDragon
+MOB MobDragon
+MOB MobDragonDungeon
+  hands:
+  legs: 1, needed: 0
+  ChestDragon: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganDragonLungs
+  GroinDragon: Groin, on ChestDragon in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsDragon: Leg, on GroinDragon in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsDragon in "feet"
+
+BODY SpaceKangaroo
+MOB MobKangarooSpace
+MOB MobKangarooSpaceSalvage
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY SpaceSpider
+MOB MobFermidLarge
+MOB MobFermidQueen
+MOB MobFermidSmall
+MOB MobFermidWarrior
+MOB MobSpiderSpace
+MOB MobSpiderSpaceSalvage
+  hands:
+  legs: 1, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganAnimalLungs
+  GroinAnimal: Groin, on ChestAnimal in "groin"
+    limb slot "legs": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+  LegsAnimal: Leg, on GroinAnimal in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY Squackroach
+MOB MobSquackroach
+  hands:
+  legs: 0, needed: 0
+  ChestAnimal: Chest
+    limb slot "groin": Groin
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganHarpyLungs
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganAnimalKidneys
+
+BODY Synth
+MOB MobSynth
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestSynth: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganSynthHeart
+    organ slot "lungs": OrganSynthLungs
+    organ slot "battery": OrganSynthPowerCell
+  GroinSynth: Groin, on ChestSynth in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganSynthStomach
+    organ slot "liver": OrganSynthLiver
+    organ slot "kidneys": OrganSynthKidneys
+  RightLegSynth: Right Leg, on GroinSynth in "right leg"
+    limb slot "right foot": Foot
+  RightFootSynth: Right Foot, on RightLegSynth in "right foot"
+  LeftLegSynth: Left Leg, on GroinSynth in "left leg"
+    limb slot "left foot": Foot
+  LeftFootSynth: Left Foot, on LeftLegSynth in "left foot"
+  RightArmSynth: Right Arm, on ChestSynth in "right arm"
+    limb slot "right hand": Hand
+  RightHandSynth: Right Hand, on RightArmSynth in "right hand"
+  LeftArmSynth: Left Arm, on ChestSynth in "left arm"
+    limb slot "left hand": Hand
+  LeftHandSynth: Left Hand, on LeftArmSynth in "left hand"
+  HeadSynth: Head, on ChestSynth in "head"
+    organ slot "brain": OrganSynthBrain
+    organ slot "eyes": OrganSynthEyes
+    organ slot "tongue": OrganSynthTongue
+
+BODY Tajaran
+MOB MobTajaran
+MOB MobTajaranRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestTajaran: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinTajaran: Groin, on ChestTajaran in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganAnimalStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegTajaran: Right Leg, on GroinTajaran in "right leg"
+    limb slot "right foot": Foot
+  RightFootTajaran: Right Foot, on RightLegTajaran in "right foot"
+  LeftLegTajaran: Left Leg, on GroinTajaran in "left leg"
+    limb slot "left foot": Foot
+  LeftFootTajaran: Left Foot, on LeftLegTajaran in "left foot"
+  RightArmTajaran: Right Arm, on ChestTajaran in "right arm"
+    limb slot "right hand": Hand
+  RightHandTajaran: Right Hand, on RightArmTajaran in "right hand"
+  LeftArmTajaran: Left Arm, on ChestTajaran in "left arm"
+    limb slot "left hand": Hand
+  LeftHandTajaran: Left Hand, on LeftArmTajaran in "left hand"
+  HeadTajaran: Head, on ChestTajaran in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY Vox
+MOB MobVox
+MOB MobVoxDummy
+MOB MobVoxRaider
+MOB MobVoxRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestVox: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganVoxHeart
+    organ slot "lungs": OrganVoxLungs
+  GroinVox: Groin, on ChestVox in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganVoxStomach
+    organ slot "liver": OrganVoxLiver
+    organ slot "kidneys": OrganVoxKidneys
+    organ slot "butt": Butt
+  RightLegVox: Right Leg, on GroinVox in "right leg"
+    limb slot "right foot": Foot
+  RightFootVox: Right Foot, on RightLegVox in "right foot"
+  LeftLegVox: Left Leg, on GroinVox in "left leg"
+    limb slot "left foot": Foot
+  LeftFootVox: Left Foot, on LeftLegVox in "left foot"
+  RightArmVox: Right Arm, on ChestVox in "right arm"
+    limb slot "right hand": Hand
+  RightHandVox: Right Hand, on RightArmVox in "right hand"
+  LeftArmVox: Left Arm, on ChestVox in "left arm"
+    limb slot "left hand": Hand
+  LeftHandVox: Left Hand, on LeftArmVox in "left hand"
+  HeadVox: Head, on ChestVox in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganVoxEyes
+    organ slot "tongue": OrganVoxTongueA
+
+BODY Vulpkanin
+MOB MobVulpkanin
+MOB MobVulpkaninRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestVulpkanin: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganAnimalHeart
+    organ slot "lungs": OrganHumanLungs
+  GroinVulpkanin: Groin, on ChestVulpkanin in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganVulpkaninStomach
+    organ slot "liver": OrganAnimalLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegVulpkanin: Right Leg, on GroinVulpkanin in "right leg"
+    limb slot "right foot": Foot
+  RightFootVulpkanin: Right Foot, on RightLegVulpkanin in "right foot"
+  LeftLegVulpkanin: Left Leg, on GroinVulpkanin in "left leg"
+    limb slot "left foot": Foot
+  LeftFootVulpkanin: Left Foot, on LeftLegVulpkanin in "left foot"
+  RightArmVulpkanin: Right Arm, on ChestVulpkanin in "right arm"
+    limb slot "right hand": Hand
+  RightHandVulpkanin: Right Hand, on RightArmVulpkanin in "right hand"
+  LeftArmVulpkanin: Left Arm, on ChestVulpkanin in "left arm"
+    limb slot "left hand": Hand
+  LeftHandVulpkanin: Left Hand, on LeftArmVulpkanin in "left hand"
+  HeadVulpkanin: Head, on ChestVulpkanin in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": OrganHumanEyes
+    organ slot "tongue": OrganHumanTongue
+
+BODY XenobioSlimes
+MOB MobSlimeXenobioAdult
+MOB MobSlimeXenobioBaby
+  hands:
+  legs: 1, needed: 1
+  ChestSlime: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": empty
+    organ slot "lungs": OrganSlimesLungs
+    organ slot "core": XenobioSentientSlimesCore
+  GroinSlime: Groin, on ChestSlime in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    limb slot "legs": Leg
+    organ slot "stomach": empty
+    organ slot "liver": empty
+    organ slot "kidneys": empty
+  LegsAnimal: Leg, on GroinSlime in "legs"
+    limb slot "feet": Foot
+  FeetAnimal: Foot, on LegsAnimal in "feet"
+
+BODY XenomorphDrone
+MOB MobXenomorphDrone
+MOB MobXenomorphDroneDungeon
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 0
+  ChestXenomorph: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": empty
+    organ slot "lungs": empty
+    organ slot "plasma_vessel": OrganXenomorphPlasmaVesselLarge
+  GroinXenomorph: Groin, on ChestXenomorph in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganXenomorphStomach
+    organ slot "liver": OrganXenomorphLiver
+    organ slot "kidneys": empty
+  RightLegXenomorph: Right Leg, on GroinXenomorph in "right leg"
+    limb slot "right foot": Foot
+  RightFootXenomorph: Right Foot, on RightLegXenomorph in "right foot"
+  LeftLegXenomorph: Left Leg, on GroinXenomorph in "left leg"
+    limb slot "left foot": Foot
+  LeftFootXenomorph: Left Foot, on LeftLegXenomorph in "left foot"
+  RightArmXenomorph: Right Arm, on ChestXenomorph in "right arm"
+    limb slot "right hand": Hand
+  RightHandXenomorph: Right Hand, on RightArmXenomorph in "right hand"
+  LeftArmXenomorph: Left Arm, on ChestXenomorph in "left arm"
+    limb slot "left hand": Hand
+  LeftHandXenomorph: Left Hand, on LeftArmXenomorph in "left hand"
+  HeadXenomorph: Head, on ChestXenomorph in "head"
+    organ slot "brain": OrganXenomorphBrain
+    organ slot "eyes": OrganXenomorphEyes
+    organ slot "tongue": empty
+    organ slot "hive_node": OrganXenomorphHiveNode
+    organ slot "resin_spinner": OrganXenomorphResinSpinner
+    organ slot "acid_gland": OrganXenomorphAcidGland
+
+BODY XenomorphHunter
+MOB MobXenomorphHunter
+MOB MobXenomorphHunterDungeon
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 0
+  ChestXenomorph: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": empty
+    organ slot "lungs": empty
+    organ slot "plasma_vessel": OrganXenomorphPlasmaVesselSmall
+  GroinXenomorph: Groin, on ChestXenomorph in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganXenomorphStomach
+    organ slot "liver": OrganXenomorphLiver
+    organ slot "kidneys": empty
+  RightLegXenomorph: Right Leg, on GroinXenomorph in "right leg"
+    limb slot "right foot": Foot
+  RightFootXenomorph: Right Foot, on RightLegXenomorph in "right foot"
+  LeftLegXenomorph: Left Leg, on GroinXenomorph in "left leg"
+    limb slot "left foot": Foot
+  LeftFootXenomorph: Left Foot, on LeftLegXenomorph in "left foot"
+  RightArmXenomorph: Right Arm, on ChestXenomorph in "right arm"
+    limb slot "right hand": Hand
+  RightHandXenomorph: Right Hand, on RightArmXenomorph in "right hand"
+  LeftArmXenomorph: Left Arm, on ChestXenomorph in "left arm"
+    limb slot "left hand": Hand
+  LeftHandXenomorph: Left Hand, on LeftArmXenomorph in "left hand"
+  HeadXenomorph: Head, on ChestXenomorph in "head"
+    organ slot "brain": OrganXenomorphBrain
+    organ slot "eyes": OrganXenomorphEyes
+    organ slot "tongue": empty
+    organ slot "hive_node": OrganXenomorphHiveNode
+
+BODY XenomorphLarva
+MOB MobXenomorphLarva
+MOB MobXenomorphLarvaDungeon
+MOB RoundStartMobXenomorphLarva
+  hands:
+  legs: 0, needed: 0
+  ChestXenomorph: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": empty
+    organ slot "lungs": empty
+    organ slot "liver": OrganXenomorphLiver
+    organ slot "plasma_vessel": OrganXenomorphPlasmaVesselTiny
+  HeadXenomorph: Head, on ChestXenomorph in "head"
+    organ slot "brain": OrganXenomorphBrain
+    organ slot "eyes": OrganXenomorphEyes
+    organ slot "tongue": empty
+    organ slot "hive_node": OrganXenomorphHiveNode
+
+BODY XenomorphPraetorian
+MOB MobXenomorphPraetorian
+MOB MobXenomorphPraetorianDungeon
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 0
+  ChestXenomorph: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": empty
+    organ slot "lungs": empty
+    organ slot "plasma_vessel": OrganXenomorphPlasmaVesselLarge
+  GroinXenomorph: Groin, on ChestXenomorph in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganXenomorphStomach
+    organ slot "liver": OrganXenomorphLiver
+    organ slot "kidneys": empty
+  RightLegXenomorph: Right Leg, on GroinXenomorph in "right leg"
+    limb slot "right foot": Foot
+  RightFootXenomorph: Right Foot, on RightLegXenomorph in "right foot"
+  LeftLegXenomorph: Left Leg, on GroinXenomorph in "left leg"
+    limb slot "left foot": Foot
+  LeftFootXenomorph: Left Foot, on LeftLegXenomorph in "left foot"
+  RightArmXenomorph: Right Arm, on ChestXenomorph in "right arm"
+    limb slot "right hand": Hand
+  RightHandXenomorph: Right Hand, on RightArmXenomorph in "right hand"
+  LeftArmXenomorph: Left Arm, on ChestXenomorph in "left arm"
+    limb slot "left hand": Hand
+  LeftHandXenomorph: Left Hand, on LeftArmXenomorph in "left hand"
+  HeadXenomorph: Head, on ChestXenomorph in "head"
+    organ slot "brain": OrganXenomorphBrain
+    organ slot "eyes": OrganXenomorphEyes
+    organ slot "tongue": empty
+    organ slot "hive_node": OrganXenomorphHiveNode
+    organ slot "resin_spinner": OrganXenomorphResinSpinner
+    organ slot "neurotoxin_gland": OrganXenomorphNeurotoxinGland
+    organ slot "acid_gland": OrganXenomorphAcidGland
+
+BODY XenomorphQueen
+MOB MobXenomorphQueen
+MOB MobXenomorphQueenDungeon
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 0
+  ChestXenomorph: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": empty
+    organ slot "lungs": empty
+    organ slot "plasma_vessel": OrganXenomorphPlasmaVesselLargeQueen
+  GroinXenomorph: Groin, on ChestXenomorph in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganXenomorphStomach
+    organ slot "liver": OrganXenomorphLiver
+    organ slot "kidneys": empty
+    organ slot "egg_sack": OrganXenomorphEggSack
+  RightLegXenomorph: Right Leg, on GroinXenomorph in "right leg"
+    limb slot "right foot": Foot
+  RightFootXenomorph: Right Foot, on RightLegXenomorph in "right foot"
+  LeftLegXenomorph: Left Leg, on GroinXenomorph in "left leg"
+    limb slot "left foot": Foot
+  LeftFootXenomorph: Left Foot, on LeftLegXenomorph in "left foot"
+  RightArmXenomorph: Right Arm, on ChestXenomorph in "right arm"
+    limb slot "right hand": Hand
+  RightHandXenomorph: Right Hand, on RightArmXenomorph in "right hand"
+  LeftArmXenomorph: Left Arm, on ChestXenomorph in "left arm"
+    limb slot "left hand": Hand
+  LeftHandXenomorph: Left Hand, on LeftArmXenomorph in "left hand"
+  HeadXenomorph: Head, on ChestXenomorph in "head"
+    organ slot "brain": OrganXenomorphBrain
+    organ slot "eyes": OrganXenomorphEyes
+    organ slot "tongue": empty
+    organ slot "hive_node": OrganXenomorphHiveNode
+    organ slot "resin_spinner": OrganXenomorphResinSpinner
+    organ slot "neurotoxin_gland": OrganXenomorphNeurotoxinGland
+    organ slot "acid_gland": OrganXenomorphAcidGland
+
+BODY XenomorphSentinel
+MOB MobXenomorphSentinel
+MOB MobXenomorphSentinelDungeon
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 0
+  ChestXenomorph: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": empty
+    organ slot "lungs": empty
+    organ slot "plasma_vessel": OrganXenomorphPlasmaVessel
+  GroinXenomorph: Groin, on ChestXenomorph in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganXenomorphStomach
+    organ slot "liver": OrganXenomorphLiver
+    organ slot "kidneys": empty
+  RightLegXenomorph: Right Leg, on GroinXenomorph in "right leg"
+    limb slot "right foot": Foot
+  RightFootXenomorph: Right Foot, on RightLegXenomorph in "right foot"
+  LeftLegXenomorph: Left Leg, on GroinXenomorph in "left leg"
+    limb slot "left foot": Foot
+  LeftFootXenomorph: Left Foot, on LeftLegXenomorph in "left foot"
+  RightArmXenomorph: Right Arm, on ChestXenomorph in "right arm"
+    limb slot "right hand": Hand
+  RightHandXenomorph: Right Hand, on RightArmXenomorph in "right hand"
+  LeftArmXenomorph: Left Arm, on ChestXenomorph in "left arm"
+    limb slot "left hand": Hand
+  LeftHandXenomorph: Left Hand, on LeftArmXenomorph in "left hand"
+  HeadXenomorph: Head, on ChestXenomorph in "head"
+    organ slot "brain": OrganXenomorphBrain
+    organ slot "eyes": OrganXenomorphEyes
+    organ slot "tongue": empty
+    organ slot "hive_node": OrganXenomorphHiveNode
+    organ slot "neurotoxin_gland": OrganXenomorphNeurotoxinGland
+    organ slot "acid_gland": OrganXenomorphAcidGland
+
+BODY Yowie
+MOB MobYowie
+MOB MobYowieRandom
+  hands: right hand (Right), left hand (Left)
+  legs: 2, needed: 2
+  ChestYowie: Chest
+    limb slot "groin": Groin
+    limb slot "right arm": Arm
+    limb slot "left arm": Arm
+    limb slot "head": Head
+    organ slot "heart": OrganYowieHeart
+    organ slot "lungs": OrganYowieLungs
+  GroinYowie: Groin, on ChestYowie in "groin"
+    limb slot "right leg": Leg
+    limb slot "left leg": Leg
+    organ slot "stomach": OrganYowieStomach
+    organ slot "liver": OrganYowieLiver
+    organ slot "kidneys": OrganHumanKidneys
+    organ slot "butt": Butt
+  RightLegYowie: Right Leg, on GroinYowie in "right leg"
+    limb slot "right foot": Foot
+  RightFootYowie: Right Foot, on RightLegYowie in "right foot"
+  LeftLegYowie: Left Leg, on GroinYowie in "left leg"
+    limb slot "left foot": Foot
+  LeftFootYowie: Left Foot, on LeftLegYowie in "left foot"
+  RightArmYowie: Right Arm, on ChestYowie in "right arm"
+    limb slot "right hand": Hand
+  RightHandYowie: Right Hand, on RightArmYowie in "right hand"
+  LeftArmYowie: Left Arm, on ChestYowie in "left arm"
+    limb slot "left hand": Hand
+  LeftHandYowie: Left Hand, on LeftArmYowie in "left hand"
+  HeadYowie: Head, on ChestYowie in "head"
+    organ slot "brain": OrganHumanBrain
+    organ slot "eyes": empty
+    organ slot "tongue": OrganHumanTongue
+
+BODY none
+MOB BorgChassisDerelict
+MOB BorgChassisDerelictSyndicateAssault
+MOB BorgChassisEngineer
+MOB BorgChassisEngineerAntique
+MOB BorgChassisEngineerBasic
+MOB BorgChassisEngineerBugborg
+MOB BorgChassisEngineerBugborgAtmos
+MOB BorgChassisEngineerBugborgAtmosBag
+MOB BorgChassisEngineerBugborgBag
+MOB BorgChassisEngineerCricket
+MOB BorgChassisEngineerNoble
+MOB BorgChassisEngineerRover
+MOB BorgChassisEngineerStandart
+MOB BorgChassisGeneric
+MOB BorgChassisGenericBugborg
+MOB BorgChassisJanitor
+MOB BorgChassisJanitorBasic
+MOB BorgChassisJanitorBugborg
+MOB BorgChassisJanitorBugborgCentipede
+MOB BorgChassisJanitorCricket
+MOB BorgChassisJanitorCustodi
+MOB BorgChassisJanitorMopbot
+MOB BorgChassisJanitorNoble
+MOB BorgChassisJanitorRover
+MOB BorgChassisJanitorStandart
+MOB BorgChassisMedical
+MOB BorgChassisMedicalAdvanced
+MOB BorgChassisMedicalBugborg
+MOB BorgChassisMedicalBugborgCybersun
+MOB BorgChassisMedicalCricket
+MOB BorgChassisMedicalMedbot
+MOB BorgChassisMedicalNeedles
+MOB BorgChassisMedicalNoble
+MOB BorgChassisMedicalQualified
+MOB BorgChassisMedicalRover
+MOB BorgChassisMedicalStandart
+MOB BorgChassisMining
+MOB BorgChassisMiningAdvanced
+MOB BorgChassisMiningBasic
+MOB BorgChassisMiningBugborg
+MOB BorgChassisMiningBugborgBag
+MOB BorgChassisMiningCoffin
+MOB BorgChassisMiningCricket
+MOB BorgChassisMiningLavaland
+MOB BorgChassisMiningNoble
+MOB BorgChassisMiningSquat
+MOB BorgChassisSEC
+MOB BorgChassisSelectable
+MOB BorgChassisService
+MOB BorgChassisServiceBrobot
+MOB BorgChassisServiceBugdj
+MOB BorgChassisServiceBugtractor
+MOB BorgChassisServiceCricket
+MOB BorgChassisServiceKent
+MOB BorgChassisServiceNoble
+MOB BorgChassisServiceRich
+MOB BorgChassisServiceRover
+MOB BorgChassisServiceSlenderbug
+MOB BorgChassisServiceStandart
+MOB BorgChassisServiceWaitress
+MOB BorgChassisSyndicateAssault
+MOB BorgChassisSyndicateMedical
+MOB BorgChassisSyndicateSaboteur
+MOB BorgChassisUrist
+MOB EngineeringBorgChassisDerelict
+MOB JanitorBorgChassisDerelict
+MOB MedicalBorgChassisDerelict
+MOB MiningBorgChassisDerelict
+MOB MobGhoulFireShark
+MOB MobGhoulRustWalker
+MOB MobStickman
+MOB MobStickmanTemp
+MOB PlayerBorgBattery
+MOB PlayerBorgDerelict
+MOB PlayerBorgDerelictGhostRole
+MOB PlayerBorgDerelictSyndicateAssaultBattery
+MOB PlayerBorgDerelictSyndicateAssaultGhostRole
+MOB PlayerBorgEngineer
+MOB PlayerBorgGeneric
+MOB PlayerBorgJanitor
+MOB PlayerBorgMedical
+MOB PlayerBorgMining
+MOB PlayerBorgService
+MOB PlayerBorgSyndicateAssaultBattery
+MOB PlayerBorgSyndicateAssaultGhostRole
+MOB PlayerBorgSyndicateDerelictGhostRole
+MOB PlayerBorgSyndicateMedicalBattery
+MOB PlayerBorgSyndicateSaboteurBattery
+MOB PlayerBorgSyndicateSaboteurGhostRole
+MOB PlayerBorgUrist
+MOB PlayerBorgUristGhostRole
+MOB PlayerEngineeringBorgDerelict
+MOB PlayerEngineeringBorgDerelictGhostRole
+MOB PlayerJanitorBorgDerelict
+MOB PlayerJanitorBorgDerelictGhostRole
+MOB PlayerMedicalBorgDerelict
+MOB PlayerMedicalBorgDerelictGhostRole
+MOB PlayerMiningBorgDerelict
+MOB PlayerMiningBorgDerelictGhostRole
+MOB PlayerSyndicateAssaultBorgDerelict
+MOB SyndicateAssaultBorgChassisDerelict
+MOB XenoborgEngi
+MOB XenoborgEngiPrinted
+MOB XenoborgHeavy
+MOB XenoborgHeavyPrinted
+MOB XenoborgScout
+MOB XenoborgScoutPrinted
+MOB XenoborgStealth
+MOB XenoborgStealthPrinted
+  hands:
+  legs: 0, needed: 0

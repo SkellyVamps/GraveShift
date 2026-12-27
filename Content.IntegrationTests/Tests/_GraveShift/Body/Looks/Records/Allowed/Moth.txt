@@ -1,0 +1,120 @@
+What a character of Moth may look like. LooksRecord says how to renew this file.
+* takes the colour of the skin. ^ is kept, but isn't offered in the character editor. ! is offered, but isn't kept (probably a fault).
+
+== skin
+#000000 becomes #2C2C2CFF
+#FFFFFF is allowed
+#808080 is allowed
+#FF0000 is allowed
+#00FF00 is allowed
+#0000FF is allowed
+#7F55AA is allowed
+#F5C9A3 is allowed
+#3B2A1D is allowed
+
+== Male
+[Arms] 41 allowed, all fit at once, limit none
+  ChimeraArmLeftMoth HandChimeraLeftMoth HandProstheticLeftMoth HandProstheticRightMoth HandTwistingLeftMoth
+  HandTwistingRightMoth MothLArmCharred MothLArmDeathhead MothLArmFan MothLArmFirewatch MothLArmGothic MothLArmJungle
+  MothLArmMoonfly MothLArmOakworm MothLArmPointy MothLArmRagged MothLArmRoyal MothLArmWhitefly MothLArmWitchwing
+  MothRArmCharred MothRArmDeathhead MothRArmFan MothRArmFirewatch MothRArmGothic MothRArmJungle MothRArmMoonfly
+  MothRArmOakworm MothRArmPointy MothRArmRagged MothRArmRoyal MothRArmWhitefly MothRArmWitchwing MothStrippedArms
+  ProstheticArmLeftMoth ProstheticArmRightMoth TwistingArmLeftMoth TwistingArmRightMoth
+  WFMeridianMarkingOakwormGrayscaleLArm WFMeridianMarkingOakwormGrayscaleRArm WFMeridianMarkingWitchwingGrayscaleLArm
+  WFMeridianMarkingWitchwingGrayscaleRArm
+[Chest] 25 allowed, at most 8, limit 8
+  ChestBelly ChestStarMoth MothBodyClaw MothChestCharred MothChestDeathhead MothChestFan MothChestFirewatch
+  MothChestGlow MothChestGothic MothChestJungle MothChestMoonfly MothChestOakworm MothChestPointy MothChestRagged
+  MothChestRoyal MothChestWhitefly MothChestWitchwing MothChitinidBodyMarkings ScarChest ScarChestBullets
+  ScarStomachBullets ScarTopSurgeryLong ScarTopSurgeryShort TorsoIncisionMoth WFMeridianMarkingWhiteflyGrayscaleChest
+[Face] 2 allowed, all fit at once, limit none
+  MakeupMothBlush MakeupMothLips
+[Hair] 12 allowed, NONE IS WORN (probably a fault), limit 0
+  MothBraid MothCurly MothHairHighPonytail MothHairShortCut MothHairShortMessy MothHairSidePonytail MothHairSideSwept
+  MothHairTuft MothNeat MothWild MothWildLong MothWings
+[Head] 37 allowed, at most 1, limit 1
+  BadmoltMoth BlinkingEyeBoth BlinkingEyeLeft BlinkingEyeRight EyebagsMoth HeadChimeraMoth HeadTwistingMoth
+  HeterochromiaMoth MothBiggerEyes MothBurnLeft MothBurnRight MothEmoTuft MothFaceClaw MothHeadCharred MothHeadDeathhead
+  MothHeadFan MothHeadFirewatch MothHeadGlow MothHeadGothic MothHeadJungle MothHeadMoonfly MothHeadOakworm
+  MothHeadPointy MothHeadRagged MothHeadRoyal MothHeadTuft MothHeadWhitefly MothHeadWitchwing MothSlashLeft
+  MothSlashRight MothTinyTuft MothTuftBangs MothVerticalTuft ScarFace1 ScarFace2 SingleAntenna
+  WFMeridianMarkingInsectAntennaeHead
+[HeadSide] 17 allowed, at most 8, limit 8
+  FluffyCheeks PlateBlunt PlateDaisy PlateHeart PlateHorn PlateSmallSpike WFMeridianFluffDeathshead
+  WFMeridianFluffFirewatch WFMeridianFluffInsectFemaleTertiary WFMeridianFluffInsectMaleTertiary WFMeridianFluffJungle
+  WFMeridianFluffMoonFly WFMeridianFluffOakWorm WFMeridianFluffSnowDualColor WFMeridianFluffThick
+  WFMeridianFluffWhiteFly WFMeridianFluffWitchWing
+[HeadTop] 41 allowed, at most 6, limit 6, required, given if none is chosen: MothAntennasDefault
+  AntennaCockroach AntennaDownFluff AntennaFly AntennaHeart AntennaSadFluff AntennaShort AntennaUp EarsAntennaFuzzball
+  EarsAntennaSimple1 EarsAntennaSimple2 EarsLunasune MothAntennaeBushyAlt MothAntennaeEnlarged MothAntennasCharred
+  MothAntennasDbushy MothAntennasDcurvy MothAntennasDefault MothAntennasDfan MothAntennasDpointy MothAntennasFeathery
+  MothAntennasFirewatch MothAntennasGray MothAntennasJungle MothAntennasMaple MothAntennasMoffra MothAntennasOakworm
+  MothAntennasPlasmafire MothAntennasRoyal MothAntennasStriped MothAntennasUnderwing MothAntennasWhitefly
+  MothAntennasWitchwing MothBeetleHorn1 MothBeetleHorn2 MothGlowAntenna WFMeridianAntennaeDipped
+  WFMeridianEarsBasicAntenna WFMeridianEarsMediumSetaceousAntenna WFMeridianEarsRoyalAntenna
+  WFMeridianEarsSetaceousAntenna WFMeridianEarsStraightAntenna
+[LeftArm] 3 allowed, at most 2, limit 2
+  CyberLimbsMarkingBishopLArm CyberLimbsMarkingHesphiastosLArm WFMeridianMarkingWhiteflyGrayscaleLArm
+[LeftFoot] 2 allowed, all fit at once, limit 2
+  CyberLimbsMarkingBishopLFoot CyberLimbsMarkingHesphiastosLFoot
+[LeftHand] 2 allowed, all fit at once, limit 2
+  CyberLimbsMarkingBishopLHand CyberLimbsMarkingHesphiastosLHand
+[LeftLeg] 3 allowed, at most 2, limit 2
+  CyberLimbsMarkingBishopLLeg CyberLimbsMarkingHesphiastosLLeg WFMeridianMarkingWhiteflyGrayscaleLLeg
+[Legs] 37 allowed, all fit at once, limit none
+  FootChimeraLeftMoth FootProstheticLeftMoth FootProstheticRightMoth LegChimeraLeftMoth LegProstheticLeftMoth
+  LegProstheticRightMoth LegTwistingLeftMoth LegTwistingRightMoth MothLLegCharred MothLLegDeathhead MothLLegFan
+  MothLLegFirewatch MothLLegGothic MothLLegJungle MothLLegMoonfly MothLLegOakworm MothLLegPointy MothLLegRagged
+  MothLLegRoyal MothLLegWhitefly MothLLegWitchwing MothRLegCharred MothRLegDeathhead MothRLegFan MothRLegFirewatch
+  MothRLegGothic MothRLegJungle MothRLegMoonfly MothRLegOakworm MothRLegPointy MothRLegRagged MothRLegRoyal
+  MothRLegWhitefly MothRLegWitchwing WFMeridianMarkingWitchwingGrayscaleLFoot WFMeridianMarkingWitchwingGrayscaleLLeg
+  WFMeridianMarkingWitchwingGrayscaleRLeg
+[Overlay] 19 allowed, all fit at once, limit none
+  GauzeHead GauzeMothBlindfold GauzeMothLeftEyePad GauzeMothLeftEyePatch GauzeMothLowerLegLeft GauzeMothLowerLegRight
+  GauzeMothRightEyePad GauzeMothRightEyePatch GauzeMothShoulder GauzeMothStomach GauzeMothUpperArmLeft
+  GauzeMothUpperArmRight GauzeMothUpperLegLeft GauzeMothUpperLegRight MothFireflyOverlay MothMarkingRing
+  TattooEyeMothLeft TattooEyeMothRight WFMeridianMarkingWitchwingGrayscaleRFoot
+[RightArm] 3 allowed, at most 2, limit 2
+  CyberLimbsMarkingBishopRArm CyberLimbsMarkingHesphiastosRArm WFMeridianMarkingWhiteflyGrayscaleRArm
+[RightFoot] 2 allowed, all fit at once, limit 2
+  CyberLimbsMarkingBishopRFoot CyberLimbsMarkingHesphiastosRFoot
+[RightHand] 2 allowed, all fit at once, limit 2
+  CyberLimbsMarkingBishopRHand CyberLimbsMarkingHesphiastosRHand
+[RightLeg] 3 allowed, at most 2, limit 2
+  CyberLimbsMarkingBishopRLeg CyberLimbsMarkingHesphiastosRLeg WFMeridianMarkingWhiteflyGrayscaleRLeg
+[Snout] 7 allowed, at most 1, limit 1
+  MouthpartsFulgoridae MouthpartsFulgoridaeUpturned MouthpartsHymenoptera MouthpartsHymenopteraLarge
+  MouthpartsProboscisDownturned MouthpartsProboscisUpturned MouthpartsSchistocerca
+[Tail] 71 allowed, at most 1, limit 1, required, given if none is chosen: MothWingsDefault
+  CoyoteWingsSepulchre DeadheadWings FairyWings FairyWingsBubber InsectWingsBubber LeopardWings LowJewelTopWingsBubber
+  LowWingsBubber LunaWings MelancholicWings MoonWings MothBee MothBeetleTail MothDSwirlWings MothFirefly MothGlasswing
+  MothRhinoBeetle MothSnoth MothTrueButterfly MothWingsAspen MothWingsAtlas MothWingsBrown MothWingsCharred
+  MothWingsClassicSelene MothWingsDbushy MothWingsDeathhead MothWingsDeathshead MothWingsDefault MothWingsDfan
+  MothWingsFan MothWingsFeathery MothWingsFirewatch MothWingsGothic MothWingsJungle MothWingsLadybug MothWingsLovers
+  MothWingsLuna MothWingsMaple MothWingsMembral MothWingsMoffra MothWingsMonarch MothWingsOakworm MothWingsPlain
+  MothWingsPlasmafire MothWingsPointy MothWingsPoison MothWingsRagged MothWingsReddish MothWingsRosy MothWingsRoyal
+  MothWingsSnow MothWingsStellar MothWingsStriped MothWingsSwirly MothWingsUnderwing MothWingsWhitefly
+  MothWingsWitchking MothWingsWitchwing PentadactylaWings WFMeridianWingsMothBluespace WFMeridianWingsMothCitheronia
+  WFMeridianWingsMothClockwork WFMeridianWingsMothLightbearer WFMeridianWingsMothStrawberry WFMeridianWingsTriWings
+  WhiteWings WingsBackstabbed WingsDragonfly WingsFly WingsLanternfly WingsPyrausta
+[UndergarmentBottom] 8 allowed, all fit at once, limit 8
+  UndergarmentBottomBoxers UndergarmentBottomBriefs UndergarmentBottomSatin UnderwearBriefs UnderwearDefault
+  UnderwearLowriders UnderwearSatin UnderwearTanga
+[UndergarmentTop] 14 allowed, at most 1, limit 1
+  UndergarmentTopBinder UndergarmentTopBra UndergarmentTopSportsbra UndergarmentTopTanktop UndershirtBinder
+  UndershirtBraClassic UndershirtBraSports UndershirtBraStrapless UndershirtDefault UndershirtGrossSleeveless
+  UndershirtNanotrasen UndershirtRolled UndershirtRolledSleeveless UndershirtSleeveless
+
+== Female: compared with Male
+[Chest] 27 allowed, at most 8, limit 8
+- 25
+- ScarTopSurgeryLong
++ 27
++ ChestChimeraFemaleMoth
++ ChestTwistingLeftFemaleMoth
++ ChestTwistingRightFemaleMoth
+[UndergarmentTop] 16 allowed, at most 1, limit 1
+- 14
++ 16
++ UndershirtDefaultF
++ UndershirtRolledF

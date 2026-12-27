@@ -1,0 +1,272 @@
+version: 1
+profile:
+  _traitPreferences:
+  - ByondYourPrime
+  _loadouts:
+    JobCaptain:
+      selectedLoadouts:
+        CaptainHead:
+        - prototype: CaptainHead
+        CaptainNeck: []
+        CaptainJumpsuit:
+        - prototype: CaptainJumpsuit
+        CaptainMask: []
+        CaptainBackpack:
+        - prototype: CaptainBackpack
+        CaptainOuterClothing:
+        - prototype: CaptainOuterClothing
+        CaptainShoes:
+        - prototype: LaceupShoes
+        AssistiveItems: []
+        Survival:
+        - prototype: EmergencyOxygen
+        Trinkets: []
+        Animals: []
+        GroupSpeciesBreathTool: []
+        CaptainEnvirohelm: []
+        CaptainEnvirosuit: []
+        CaptainEnvirogloves: []
+        CaptainGloves:
+        - prototype: CaptainGloves
+      role: JobCaptain
+      entityName: null
+  _jobPriorities:
+    Captain: High
+    Passenger: Low
+  _antagPreferences:
+  - Traitor
+  width: 0.95
+  voice: MaleReptilian
+  speciesVoiceEffect: True
+  species: Reptilian
+  spawnPriority: Cryosleep
+  sex: Female
+  preferenceUnavailable: StayInLobby
+  name: Old Export
+  height: 1.1
+  gender: Epicene
+  flavorText: >-
+    Says "hi", it's Zoë
+
+    and 100% {fine}; [bold]--
+  characterVoice:
+    tremble: 0.4
+    roughness: 0.2
+    pitch: -1.5
+    nasality: 0.6
+    formant: 1.25
+    brightness: -0.3
+    breathiness: 0.1
+  barkVoice: Alto
+  appearance:
+    skinColor: '#34A223FF'
+    markings:
+    - markingColor:
+      - '#CAAAC8FF'
+      visible: True
+      markingId: FacepaintLipstickSnout
+    - markingColor:
+      - '#D1C91B80'
+      - '#D8E86EFF'
+      - '#DF07C1FF'
+      - '#E62614FF'
+      - '#ED4567FF'
+      visible: True
+      markingId: SnakeHead
+    - markingColor:
+      - '#F464BA80'
+      visible: True
+      markingId: LizardHeadAquaticFrills
+    - markingColor:
+      - '#FB830DFF'
+      visible: True
+      markingId: ReptilianHornsJacksonchameleon
+    - markingColor:
+      - '#02A260FF'
+      - '#09C1B3FF'
+      visible: True
+      markingId: WFMeridianHornsHighRiseHorns
+    - markingColor:
+      - '#10E006FF'
+      visible: True
+      markingId: EarringsCrescentLeft
+    - markingColor:
+      - '#17FF5980'
+      - '#1E1EACFF'
+      visible: True
+      markingId: EarringsDangleBasicRight
+    - markingColor:
+      - '#253DFFFF'
+      - '#2C5C52FF'
+      visible: True
+      markingId: EarringsGemstoneBasicLeft
+    - markingColor:
+      - '#337BA5FF'
+      visible: True
+      markingId: EarringsHoopMiniRight
+    - markingColor:
+      - '#3A9AF880'
+      - '#41B94BFF'
+      visible: True
+      markingId: LizardFrillsHood
+    - markingColor:
+      - '#48D89EFF'
+      visible: True
+      markingId: WFMeridianFrillsHorns
+    - markingColor:
+      - '#4FF7F1FF'
+      visible: True
+      markingId: FaceEyebrowLeft
+    - markingColor:
+      - '#561644FF'
+      visible: True
+      markingId: FaceNeckSlim
+    - markingColor:
+      - '#5D359780'
+      visible: True
+      markingId: LizardSnoutTall
+    - markingColor:
+      - '#6454EAFF'
+      - '#6B733DFF'
+      - '#729290FF'
+      visible: True
+      markingId: ChestHeavyTattoos
+    - markingColor:
+      - '#79B1E3FF'
+      visible: True
+      markingId: LizardChestBackspikes
+    - markingColor:
+      - '#80D03680'
+      visible: True
+      markingId: LizardChestSpinesLongMembraneWithoutTail
+    - markingColor:
+      - '#87EF89FF'
+      visible: True
+      markingId: LizardChestTiger
+    - markingColor:
+      - '#8E0EDCFF'
+      visible: True
+      markingId: ReptilianDrawingSkeleton
+    - markingColor:
+      - '#952D2FFF'
+      visible: True
+      markingId: ScarTopSurgeryLong
+    - markingColor:
+      - '#9C4C82FF'
+      visible: True
+      markingId: TattooCode2
+    - markingColor:
+      - '#A36BD580'
+      visible: True
+      markingId: TorsoIncision
+    - markingColor:
+      - '#AA8A28FF'
+      visible: True
+      markingId: UndershirtBraStrapless
+    - markingColor:
+      - '#B1A97BFF'
+      visible: True
+      markingId: UnderwearDefault
+    - markingColor:
+      - '#B8C8CEFF'
+      visible: True
+      markingId: BadMoltRArm
+    - markingColor:
+      - '#BFE721FF'
+      visible: True
+      markingId: WFMeridianMarkingColorBandsRArm
+    - markingColor:
+      - '#C6067480'
+      visible: True
+      markingId: HandDollJointsTattooRight
+    - markingColor:
+      - '#CD25C7FF'
+      visible: True
+      markingId: WFMeridianMarkingColorBandsRHand
+    - markingColor:
+      - '#D4441AFF'
+      visible: True
+      markingId: WristWatchHoloRight
+    - markingColor:
+      - '#DB636DFF'
+      visible: True
+      markingId: ArmTwistingLeft
+    - markingColor:
+      - '#E282C0FF'
+      visible: True
+      markingId: WFMeridianMarkingColorBandsLArm
+    - markingColor:
+      - '#E9A11380'
+      visible: True
+      markingId: HandDollJointsTattooLeft
+    - markingColor:
+      - '#F0C066FF'
+      visible: True
+      markingId: WFMeridianMarkingColorBandsLHand
+    - markingColor:
+      - '#F7DFB9FF'
+      visible: True
+      markingId: WristWatchHoloLeft
+    - markingColor:
+      - '#FEFE0CFF'
+      visible: True
+      markingId: LegDollJointsTattooRight
+    - markingColor:
+      - '#051D5FFF'
+      visible: True
+      markingId: ReptilianTattoSkeletLegR
+    - markingColor:
+      - '#0C3CB280'
+      - '#135B05FF'
+      visible: True
+      markingId: CyberLimbsMarkingHesphiastosRFoot
+    - markingColor:
+      - '#1A7A58FF'
+      visible: True
+      markingId: WFMeridianMarkingClawTipsRFoot
+    - markingColor:
+      - '#2199ABFF'
+      visible: True
+      markingId: LegDollJointsTattooLeft
+    - markingColor:
+      - '#28B8FEFF'
+      visible: True
+      markingId: ReptilianTattoSkeletLegL
+    - markingColor:
+      - '#2FD75180'
+      - '#36F6A4FF'
+      visible: True
+      markingId: CyberLimbsMarkingHesphiastosLFoot
+    - markingColor:
+      - '#3D15F7FF'
+      visible: True
+      markingId: WFMeridianMarkingClawTipsLFoot
+    - markingColor:
+      - '#44344AFF'
+      visible: True
+      markingId: WingsDragon
+    - markingColor:
+      - '#4B539DFF'
+      - '#5272F080'
+      - '#599143FF'
+      - '#60B096FF'
+      - '#67CFE9FF'
+      - '#6EEE3CFF'
+      visible: True
+      markingId: TailRaptor
+    - markingColor:
+      - '#750D8F80'
+      visible: True
+      markingId: GauzeLizardFootLeft
+    - markingColor:
+      - '#7C2CE2FF'
+      visible: True
+      markingId: SpeciesAdaptorReptilianLFoot
+    hair: HairBald
+    hairColor: '#859DDFFF'
+    facialHair: FacialHairShaved
+    facialHairColor: '#CBD31DFF'
+    eyeColor: '#11095BFF'
+  age: 42
+forkId: ""
+...

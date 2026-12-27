@@ -1,0 +1,320 @@
+# What changes on a human who gets an organ in the place of the own one. Written by BodyLayoutRecordTest, see there.
+# When the organ is taken out again, all of it has to be undone.
+
+SLOT
+ORGAN LavalandCursedHeart
+ORGAN OrganAbductorEars
+ORGAN OrganFelinidEars
+ORGAN OrganFelinidTail
+ORGAN OrganHumanAppendix
+ORGAN OrganHumanEars
+ORGAN OrganIPCEars
+ORGAN OrganShadowkinAppendix
+ORGAN OrganShadowkinEars
+ORGAN OrganSlimesLungs
+ORGAN OrganSynthAppendix
+ORGAN OrganSynthEars
+  fits nowhere
+
+SLOT acid_gland
+ORGAN OrganXenomorphAcidGland
+  gives: ActionAcid, XenomorphAcid
+
+SLOT armImplant
+ORGAN AugmentBotanyPanel
+ORGAN AugmentPaperworkPanel
+ORGAN AugmentSurgicalPanel
+ORGAN AugmentToolsPanel
+  gives: ActionAugmentOpenToolsPanel, InstalledAugments
+ORGAN AugmentStrength
+  gives: ActionAugmentToggleStrength, InstalledAugments
+
+SLOT battery
+ORGAN OrganSynthPowerCell
+  no effect on the body
+
+SLOT butt
+ORGAN Butt
+  no effect on the body
+
+SLOT charger
+ORGAN AugmentRechargerAPC
+  gives: BatteryDrinker, InstalledAugments
+ORGAN AugmentRechargerStation
+  gives: AugmentStationRecharge, InstalledAugments
+
+SLOT egg_sack
+ORGAN OrganMouseEggSack
+  gives: ActionGrant, EntityProducer, EntityProducerAction, MouseMultiply, SatiationProduction
+ORGAN OrganXenomorphEggSack
+  gives: ActionSpawnXenomorphEgg
+
+SLOT eyes
+ORGAN BasicCyberneticEyes
+  gives: EyeProtection, FlashImmunity
+  takes away: BlurryVision
+ORGAN BioSynthEyes
+ORGAN OrganAbductorEyes
+ORGAN OrganAnimalEyes
+ORGAN OrganArachnidEyes
+ORGAN OrganHumanEyes
+ORGAN OrganIPCEyes
+ORGAN OrganPlasmamanEyes
+ORGAN OrganSynthEyes
+ORGAN OrganVoxEyes
+  takes away: BlurryVision
+ORGAN DiagnosticCyberneticEyes
+ORGAN MedicalCyberneticEyes
+  gives: ShowHealthBars, ShowHealthIcons
+  takes away: BlurryVision
+ORGAN OrganDionaEyes
+  no effect on the body
+ORGAN OrganLaserEyes
+  gives: Battery, BatteryAmmoProvider, BatterySelfRecharger, Gun
+  takes away: BlurryVision
+ORGAN OrganShadowkinEyes
+  gives: FlashVulnerable, NightVision, ToggleNightVision
+  takes away: BlurryVision
+ORGAN OrganXenomorphEyes
+  gives: ThermalVision, ToggleThermalVisionXenomorph
+  takes away: BlurryVision
+ORGAN SecurityCyberneticEyes
+  gives: EyeProtection, FlashImmunity, ShowCriminalRecordIcons, ShowJobIcons, ShowMindShieldIcons
+  takes away: BlurryVision
+
+SLOT heart
+ORGAN BasicCyberneticHeart
+ORGAN UpgradedCyberneticHeart
+  gives: StaminaModifierStatusEffect
+  takes away: DelayedDeath
+ORGAN BioSynthHeart
+ORGAN OrganAbductorHeart
+ORGAN OrganAnimalHeart
+ORGAN OrganArachnidHeart
+ORGAN OrganBananaMenHeart
+ORGAN OrganBloodsuckerHeart
+ORGAN OrganDubiousHealth
+ORGAN OrganDwarfHeart
+ORGAN OrganHumanHeart
+ORGAN OrganHydrakinHeart
+ORGAN OrganPlasmamanHeart
+ORGAN OrganShadowkinHeart
+ORGAN OrganSynthHeart
+ORGAN OrganVoxHeart
+ORGAN OrganYowieHeart
+  takes away: DelayedDeath
+ORGAN OrganCobraHeart
+ORGAN OrganDubiousInvisible
+  gives: InStealth, Stealth
+  takes away: DelayedDeath
+ORGAN OrganDubiousAA
+  gives: Access
+  takes away: DelayedDeath
+ORGAN OrganDubiousArtifact
+  gives: ActionArtifactActivate, RandomStatusActivation, XenoArtifact
+  takes away: DelayedDeath
+ORGAN OrganDubiousEMP
+ORGAN OrganDubiousFlash
+ORGAN OrganDubiousGas
+ORGAN OrganDubiousGravityWell
+ORGAN OrganDubiousScrambleDna
+ORGAN OrganDubiousScrambleLocation
+ORGAN OrganDubiousSlimeEggs
+ORGAN OrganDubiousSmoke
+ORGAN OrganDubiousSpiderEggs
+  gives: RandomStatusActivation
+  takes away: DelayedDeath
+ORGAN OrganDubiousGoliath
+ORGAN OrganGoliathHeart
+  gives: ActionGoliathTentacleCrew, GoliathTentacle
+  takes away: DelayedDeath
+ORGAN OrganDubiousRepairable
+  gives: Repairable
+  takes away: DelayedDeath
+ORGAN OrganDubiousShock
+  gives: Insulated, LightningArcShooter
+  takes away: DelayedDeath
+ORGAN OrganDubiousSpaceAdaptation
+  gives: BreathingImmunity, PressureImmunity
+  takes away: DelayedDeath
+ORGAN OrganDubiousSteptriggerImmune
+  gives: StepTriggerImmune
+  takes away: DelayedDeath
+ORGAN OrganDubiousVentcrawler
+  gives: VentCrawler
+  takes away: DelayedDeath
+ORGAN OrganHeartSandevistan
+ORGAN OrganHeartStatvekaSandevistan
+  gives: ActionToggleSandevistan, SandevistanUser
+  takes away: DelayedDeath
+ORGAN OrganMagicSlaughterHeart
+  gives: BloodCrawl, BloodCrawlAction, DemonicAccent, DemonicWhisperAction, SlaughterDevour, WeakToHoly
+  takes away: DelayedDeath
+ORGAN OrganSlaughterHeart
+  gives: BloodCrawl, BloodCrawlAction
+  takes away: DelayedDeath
+ORGAN OrganSpaceAnimalHeart
+  gives: PressureImmunity
+  takes away: DelayedDeath
+ORGAN SyndicateBerserkerHeart
+  gives: ActionActivateBerserkerImplant
+  takes away: DelayedDeath
+ORGAN SyndicateJumpstarterHeart
+  gives: InjectOnMobState
+  takes away: DelayedDeath
+ORGAN XenobioVolatileOrgan
+  gives: LightningArcShooter
+  takes away: DelayedDeath
+
+SLOT hive_node
+ORGAN OrganXenomorphHiveNode
+  gives: Access, FacehuggerImmune
+
+SLOT kidneys
+ORGAN OrganAbductorKidneys
+ORGAN OrganAnimalKidneys
+ORGAN OrganArachnidKidneys
+ORGAN OrganBananaMenKidneys
+ORGAN OrganBreadDogKidneys
+ORGAN OrganCakKidneys
+ORGAN OrganHumanKidneys
+ORGAN OrganPlasmamanKidneys
+ORGAN OrganShadowkinKidneys
+ORGAN OrganSynthKidneys
+ORGAN OrganVoxKidneys
+  no effect on the body
+
+SLOT liver
+ORGAN BasicCyberneticLiver
+ORGAN BioSynthLiver
+ORGAN OrganAbductorLiver
+ORGAN OrganAnimalLiver
+ORGAN OrganArachnidLiver
+ORGAN OrganBananaMenLiver
+ORGAN OrganBloodsuckerLiver
+ORGAN OrganBreadDogLiver
+ORGAN OrganCakLiver
+ORGAN OrganChitinidLiver
+ORGAN OrganDwarfLiver
+ORGAN OrganHumanLiver
+ORGAN OrganHydrakinLiver
+ORGAN OrganOniLiver
+ORGAN OrganPlasmamanLiver
+ORGAN OrganShadowkinLiver
+ORGAN OrganSynthLiver
+ORGAN OrganVoxLiver
+ORGAN OrganXenomorphLiver
+ORGAN OrganYowieLiver
+  no effect on the body
+
+SLOT lungs
+ORGAN BasicCyberneticLungs
+ORGAN BioSynthLungs
+ORGAN OrganAbductorLungs
+ORGAN OrganAnimalLungs
+ORGAN OrganArachnidLungs
+ORGAN OrganBananaMenLungs
+ORGAN OrganBreadDogLungs
+ORGAN OrganCakLungs
+ORGAN OrganDionaLungs
+ORGAN OrganDionaLungsNymph
+ORGAN OrganFeroxiLungs
+ORGAN OrganHarpyLungs
+ORGAN OrganHumanLungs
+ORGAN OrganHydrakinLungs
+ORGAN OrganPlasmamanLungs
+ORGAN OrganRatLungs
+ORGAN OrganShadowkinCore
+ORGAN OrganSlimeLungs
+ORGAN OrganSynthLungs
+ORGAN OrganVoxLungs
+ORGAN OrganYowieLungs
+  no effect on the body
+ORGAN OrganDragonLungs
+  gives: ActionDragonsBreath, ActionGun
+ORGAN OrganSpaceAnimalLungs
+  gives: BreathingImmunity
+ORGAN UpgradedCyberneticLungs
+  gives: ActiveStamina, StaminaRegeneration
+
+SLOT neurotoxin_gland
+ORGAN OrganXenomorphNeurotoxinGland
+  gives: ActionAcidSpit, Gun, PlasmaAmmoProvider, RechargeBasicEntityAmmo
+
+SLOT plasma_vessel
+ORGAN OrganXenomorphPlasmaVessel
+ORGAN OrganXenomorphPlasmaVesselLarge
+ORGAN OrganXenomorphPlasmaVesselLargeQueen
+ORGAN OrganXenomorphPlasmaVesselSmall
+  gives: ActionSpawnResinWeedNode, ActionTransferPlasma, PlasmaVessel
+ORGAN OrganXenomorphPlasmaVesselTiny
+  gives: ActionTransferPlasma, PlasmaVessel
+
+SLOT powerCell
+ORGAN AugmentPowerCellSlot
+  gives: HasAugmentPowerCellSlot, InstalledAugments
+
+SLOT pump
+ORGAN OrganIPCPump
+  no effect on the body
+
+SLOT resin_spinner
+ORGAN OrganXenomorphResinSpinner
+  gives: ActionSpawnResinDoor, ActionSpawnResinNest, ActionSpawnWallResin
+
+SLOT stomach
+ORGAN OrganAbductorStomach
+ORGAN OrganAnimalRuminantStomach
+ORGAN OrganAnimalStomach
+ORGAN OrganArachnidStomach
+ORGAN OrganBananaMenStomach
+ORGAN OrganBloodsuckerStomach
+ORGAN OrganBreadDogStomach
+ORGAN OrganCakStomach
+ORGAN OrganChitinidStomach
+ORGAN OrganDionaStomach
+ORGAN OrganDionaStomachNymph
+ORGAN OrganDwarfStomach
+ORGAN OrganFeroxiStomach
+ORGAN OrganHumanStomach
+ORGAN OrganHydrakinStomach
+ORGAN OrganMothStomach
+ORGAN OrganMouseStomach
+ORGAN OrganOniStomach
+ORGAN OrganPlasmamanStomach
+ORGAN OrganRatKingStomach
+ORGAN OrganRatStomach
+ORGAN OrganReptilianStomach
+ORGAN OrganResomiStomach
+ORGAN OrganShadowkinStomach
+ORGAN OrganSynthStomach
+ORGAN OrganVoxStomach
+ORGAN OrganVulpkaninStomach
+ORGAN OrganXenomorphStomach
+ORGAN OrganYowieStomach
+  no effect on the body
+
+SLOT stomach2
+ORGAN OrganAnimalRuminantStomach2
+  no effect on the body
+
+SLOT tongue
+ORGAN OrganAnimalTongue
+ORGAN OrganArachnidTongue
+ORGAN OrganHumanTongue
+ORGAN OrganIPCTongue
+ORGAN OrganPlasmamanTongue
+ORGAN OrganShadowkinTongue
+ORGAN OrganSynthTongue
+ORGAN OrganVoxTongueA
+ORGAN OrganVoxTongueB
+ORGAN OrganXenomorphTongue
+  takes away: Tongueless
+
+SLOT xenomorph_larva
+ORGAN MobXenomorphLarva
+ORGAN MobXenomorphLarvaDungeon
+ORGAN RoundStartMobXenomorphLarva
+  no effect on the body
+ORGAN XenomorphInfection
+  gives: XenomorphInfected

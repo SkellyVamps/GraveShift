@@ -1,0 +1,5 @@
+How the client draws the markings of the kind Special. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== nobody may choose it, shown on Human, starts with hair: over Special Mobs/Customization/cat_parts.rsi, colours 1 2
+CatEars: ears_cat_outer, ears_cat_inner

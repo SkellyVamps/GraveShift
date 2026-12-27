@@ -1,0 +1,18 @@
+What a character of Cyborg may look like. LooksRecord says how to renew this file.
+* takes the colour of the skin. ^ is kept, but isn't offered in the character editor. ! is offered, but isn't kept (probably a fault).
+
+== skin
+#000000 becomes #D8D8D8FF
+#FFFFFF is allowed
+#808080 becomes #D8D8D8FF
+#FF0000 becomes #DCD4D4FF
+#00FF00 becomes #D4DCD4FF
+#0000FF becomes #D4D4DCFF
+#7F55AA becomes #D8D4DCFF
+#F5C9A3 becomes #DCD8D4FF
+#3B2A1D becomes #DCD8D4FF
+
+== Male
+[none] this creature has no character's looks
+
+== Female: the same as Male

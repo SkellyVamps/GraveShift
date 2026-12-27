@@ -129,16 +129,16 @@ public sealed class VoiceSiliconTest : VoiceRadioDeviceGameTest
                 {
                     // The core of the mothership is not a cyborg, although it is built like one.
                     if (prototype.Abstract ||
-                        !prototype.TryGetComponent<BorgChassisComponent>(out _, SEntMan.ComponentFactory) ||
+                        !prototype.TryComp<BorgChassisComponent>(out _, SEntMan.ComponentFactory) ||
                         prototype.ID.StartsWith("MothershipCore"))
                     {
                         continue;
                     }
 
                     seen++;
-                    Assert.That(prototype.TryGetComponent<IntrinsicRadioTransmitterComponent>(out var transmitter, SEntMan.ComponentFactory) &&
+                    Assert.That(prototype.TryComp<IntrinsicRadioTransmitterComponent>(out var transmitter, SEntMan.ComponentFactory) &&
                                 transmitter.Channels.Contains(VoiceChannels.Silicon), Is.True, $"{prototype.ID} cannot talk on it.");
-                    Assert.That(prototype.TryGetComponent<ActiveRadioComponent>(out var radio, SEntMan.ComponentFactory) &&
+                    Assert.That(prototype.TryComp<ActiveRadioComponent>(out var radio, SEntMan.ComponentFactory) &&
                                 radio.Channels.Contains(VoiceChannels.Silicon), Is.True, $"{prototype.ID} cannot hear it.");
                 }
             });

@@ -1,0 +1,296 @@
+The looks of Skeleton. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Male, bare
+TailBehind: empty
+Groin: Mobs/Species/Skeleton/parts.rsi groin_m, #D8D4DCFF
+Chest: Mobs/Species/Skeleton/parts.rsi chest_m, #D8D4DCFF
+Head: Mobs/Species/Skeleton/parts.rsi head_m, #D8D4DCFF
+Snout: empty
+Eyes: empty
+RArm: Mobs/Species/Skeleton/parts.rsi r_arm, #D8D4DCFF
+LArm: Mobs/Species/Skeleton/parts.rsi l_arm, #D8D4DCFF
+RLeg: Mobs/Species/Skeleton/parts.rsi r_leg, #D8D4DCFF
+LLeg: Mobs/Species/Skeleton/parts.rsi l_leg, #D8D4DCFF
+UndergarmentBottom: empty
+UndergarmentTop: empty
+jumpsuit: empty
+LFoot: Mobs/Species/Skeleton/parts.rsi l_foot, #D8D4DCFF
+RFoot: Mobs/Species/Skeleton/parts.rsi r_foot, #D8D4DCFF
+LHand: Mobs/Species/Skeleton/parts.rsi l_hand, #D8D4DCFF
+RHand: Mobs/Species/Skeleton/parts.rsi r_hand, #D8D4DCFF
+Face: empty
+gloves: empty
+shoes: empty
+ears: empty
+eyes: empty
+id: empty
+outerClothing: empty
+TailBehindBackpack: empty
+belt: empty
+back: empty
+TailOversuit: empty
+neck: empty
+SnoutCover: empty
+FacialHair: empty
+HeadSide: empty
+maskalt: empty
+Hair: empty
+mask: empty
+HeadTop: empty
+Tail: empty
+Wings: empty
+head: empty
+pocket1: empty
+pocket2: empty
+Handcuffs: empty
+clownedon: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Female, bare (compared with: Male, bare)
+~ Groin: Mobs/Species/Skeleton/parts.rsi groin_f, #D8D4DCFF
+~ Chest: Mobs/Species/Skeleton/parts.rsi chest_f, #D8D4DCFF
+~ Head: Mobs/Species/Skeleton/parts.rsi head_f, #D8D4DCFF
+
+== Male, jumpsuit, shoes, gloves and backpack (compared with: Male, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over jumpsuit]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== Female, jumpsuit, shoes, gloves and backpack (compared with: Female, bare)
++ jumpsuit-0-displacement: Mobs/Species/Human/displacement.rsi jumpsuit-female, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== dressed up: one marking of each category (compared with: Male, bare)
+no difference
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+no difference
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET [over head]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING [over outerClothing]
+
+== without groin (compared with: Female, bare)
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+
+== severed with the groin: GroinSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi groin_m, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+
+== severed with the groin: RightLegSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi r_leg, #D8D4DCFF
+
+== severed with the groin: RightFootSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi r_foot, #D8D4DCFF
+
+== severed with the groin: LeftLegSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi l_leg, #D8D4DCFF
+
+== severed with the groin: LeftFootSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi l_foot, #D8D4DCFF
+
+== without head (compared with: Female, bare)
+~ Head: empty
+
+== severed with the head: HeadSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi skull_icon, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+
+== severed with the groin: GroinSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi groin_m, #D8D4DCFF
+
+== severed with the groin: RightLegSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi r_leg, #D8D4DCFF
+
+== severed with the groin: RightFootSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi r_foot, #D8D4DCFF
+
+== severed with the groin: LeftLegSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi l_leg, #D8D4DCFF
+
+== severed with the groin: LeftFootSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi l_foot, #D8D4DCFF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+
+== severed with the head: HeadSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi skull_icon, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+~ LHand: empty
+
+== severed with the left arm: LeftArmSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi l_arm, #D8D4DCFF
+
+== severed with the left arm: LeftHandSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi l_hand, #D8D4DCFF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+
+== severed with the left foot: LeftFootSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi l_foot, #D8D4DCFF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+
+== severed with the left hand: LeftHandSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi l_hand, #D8D4DCFF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+~ LFoot: empty
+
+== severed with the left leg: LeftLegSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi l_leg, #D8D4DCFF
+
+== severed with the left leg: LeftFootSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi l_foot, #D8D4DCFF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+~ RHand: empty
+
+== severed with the right arm: RightArmSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi r_arm, #D8D4DCFF
+
+== severed with the right arm: RightHandSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi r_hand, #D8D4DCFF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+
+== severed with the right foot: RightFootSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi r_foot, #D8D4DCFF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+
+== severed with the right hand: RightHandSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi r_hand, #D8D4DCFF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+~ RFoot: empty
+
+== severed with the right leg: RightLegSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi r_leg, #D8D4DCFF
+
+== severed with the right leg: RightFootSkeleton
+limb: Mobs/Species/Skeleton/parts.rsi r_foot, #D8D4DCFF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.85 x 0.8 (hitbox 0.289, zoom 1), usual 1 x 1 (hitbox 0.35, zoom 1), largest 1.15 x 1.2 (hitbox 0.411, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+no difference
+
+== Male, bare, for players who don't want to see nudity (compared with: Male, bare)
+no difference
+
+== Female, bare, for players who don't want to see nudity (compared with: Female, bare)
+no difference

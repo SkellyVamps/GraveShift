@@ -1,0 +1,29 @@
+species: Reptilian
+sex: Female
+size: 1.1 0.95
+emote voice: MaleReptilian
+bark: Alto
+character voice: -1.5 1.25 -0.3 0.2 0.1 0.6 0.4
+species voice effect: True
+hair: HairBald #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #34A223FF
+  Chest: ChestHeavyTattoos #6454EAFF #6B733DFF #729290FF; LizardChestBackspikes #79B1E3FF; LizardChestSpinesLongMembraneWithoutTail #80D03680; LizardChestTiger #87EF89FF; ReptilianDrawingSkeleton #8E0EDCFF; TattooCode2 #9C4C82FF; TorsoIncision #A36BD580
+  Face: FaceEyebrowLeft #4FF7F1FF; FaceNeckSlim #561644FF
+  Head: SnakeHead #D1C91B80 #D8E86EFF #DF07C1FF #E62614FF #ED4567FF; LizardHeadAquaticFrills #F464BA80
+  HeadSide: EarringsCrescentLeft #10E006FF; EarringsDangleBasicRight #17FF5980 #1E1EACFF; EarringsGemstoneBasicLeft #253DFFFF #2C5C52FF; EarringsHoopMiniRight #337BA5FF; LizardFrillsHood #3A9AF880 #41B94BFF; WFMeridianFrillsHorns #48D89EFF
+  HeadTop: ReptilianHornsJacksonchameleon #FB830DFF; WFMeridianHornsHighRiseHorns #02A260FF #09C1B3FF
+  LArm: ArmTwistingLeft #DB636DFF; WFMeridianMarkingColorBandsLArm #E282C0FF
+  LFoot: CyberLimbsMarkingHesphiastosLFoot #2FD75180 #36F6A4FF; WFMeridianMarkingClawTipsLFoot #3D15F7FF; GauzeLizardFootLeft #750D8F80; SpeciesAdaptorReptilianLFoot #7C2CE2FF
+  LHand: HandDollJointsTattooLeft #E9A11380; WFMeridianMarkingColorBandsLHand #F0C066FF; WristWatchHoloLeft #F7DFB9FF
+  LLeg: LegDollJointsTattooLeft #2199ABFF; ReptilianTattoSkeletLegL #28B8FEFF
+  RArm: BadMoltRArm #B8C8CEFF; WFMeridianMarkingColorBandsRArm #BFE721FF
+  RFoot: CyberLimbsMarkingHesphiastosRFoot #0C3CB280 #135B05FF; WFMeridianMarkingClawTipsRFoot #1A7A58FF
+  RHand: HandDollJointsTattooRight #C6067480; WFMeridianMarkingColorBandsRHand #CD25C7FF; WristWatchHoloRight #D4441AFF
+  RLeg: LegDollJointsTattooRight #FEFE0CFF; ReptilianTattoSkeletLegR #051D5FFF
+  Snout: FacepaintLipstickSnout #CAAAC8FF; LizardSnoutTall #5D359780
+  Tail: TailRaptor #4B539DFF #5272F080 #599143FF #60B096FF #67CFE9FF #6EEE3CFF
+  UndergarmentBottom: UnderwearDefault #B1A97BFF
+  UndergarmentTop: UndershirtBraStrapless #AA8A28FF
+  Wings: WingsDragon #44344AFF

@@ -1,0 +1,230 @@
+How the client draws the markings of the kind Snout. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== not drawn, or not completely, on anybody who may choose it. Probably a fault, see _NotSeen.txt
+IPCsnoutysmile: ipc_screen_snoutysmile
+SlimeSnout: snout
+
+== on Arachnid Unsexed, starts with skin hair: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, colours 1 2
+WFMeridianSnoutBugNoAntennaeBelowHair: bug_no_antennae_below_hair_primary, bug_no_antennae_below_hair_secondary
+
+== on Arachnid Unsexed, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, colours 1
+WFMeridianSnoutMandiblesTop: mandibles_top_primary
+
+== on Chitinid Male, starts with skin hair: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, colours 1 2
+WFMeridianSnoutDragonfly: dragonfly_primary, dragonfly_secondary
+
+== on Chitinid Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1 2
+SnoutBug: snout_bug_primary, snout_bug_secondary
+SnoutPede: snout_pede_primary, snout_pede_secondary
+
+== on Felinid Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Felinids/felinid_snouts.rsi, colours 1 2
+FelinidCatSnout: snout_cat, snout_cat_nose
+
+== on Feroxi Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Feroxi/snout_markings.rsi, colours 1
+FeroxiSnout: feroxi-snout
+
+== on Feroxi Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Feroxi/snout_markings.rsi, colours 1 2
+FeroxiSnoutCountershading: feroxi-snout, feroxi-snout-countershading
+FeroxiSnoutNurse: feroxi-snout, feroxi-snout-nurse
+FeroxiSnoutStripe: feroxi-snout, feroxi-snout-stripe
+
+== on Feroxi Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Feroxi/snout_markings.rsi, colours 1 2 3
+FeroxiSnoutCountershadingStripe: feroxi-snout, feroxi-snout-countershading, feroxi-snout-stripe
+FeroxiSnoutNurseCountershading: feroxi-snout, feroxi-snout-countershading, feroxi-snout-nurse
+
+== on Feroxi Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1
+SnoutShark: snout_shark_primary
+
+== on Feroxi Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1 2
+SnoutHShark: snout_hshark_primary, snout_hshark_secondary
+SnoutSharkBlubber: snout_sharkblubber_primary, snout_sharkblubber_secondary
+
+== on Harpy Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi, colours 1
+BonemaskBeak: beakBonemask-marking-head
+
+== on Harpy Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1
+SnoutBigBeak: snout_bigbeak_primary
+SnoutBigBeakShort: snout_bigbeakshort_primary
+SnoutHookBeak: snout_hookbeak_primary
+SnoutSlimBeak: snout_slimbeak_primary
+SnoutSlimBeakShort: snout_slimbeakshort_primary
+
+== on Harpy Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1 2
+SnoutToucan: snout_toucan_primary, snout_toucan_tertiary
+
+== on Harpy Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1 2 3
+SnoutBird: snout_bird_primary, snout_bird_secondary, snout_bird_tertiary
+SnoutBirdSmall: snout_birdsmall_primary, snout_birdsmall_secondary, snout_birdsmall_tertiary
+
+== on Harpy Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, colours 1
+WFMeridianSnoutCorvidBeak: corvid_beak_primary
+
+== on Human Male, starts with #FFC833FF: over Snout _Impstation/Mobs/Customization/Humanoid/snout.rsi, colours 1
+HeadSeptum: septum
+
+== on Human Male, starts with skin, always has #99633DFF: over Snout Mobs/Customization/human_noses.rsi, colours 1
+HumanNoseBlob: blob
+HumanNoseDroop: droop
+HumanNoseNubby: nubby
+HumanNoseSchnozz: schnozz
+HumanNoseUppie: uppie
+
+== on Moth Male, starts with #7FA954FF: over Snout _Impstation/Mobs/Customization/Moth/snout.rsi, colours 1
+MouthpartsProboscisDownturned: proboscisdownturned
+MouthpartsProboscisUpturned: proboscisupturned
+
+== on Moth Male, starts with skin, always has skin: over Snout _Impstation/Mobs/Customization/Moth/snout.rsi, colours 1
+MouthpartsFulgoridae: fulgoridae
+MouthpartsFulgoridaeUpturned: fulgoridaeupturned
+MouthpartsHymenoptera: hymenoptera
+MouthpartsHymenopteraLarge: hymenopteralarge
+MouthpartsSchistocerca: schistocerca
+
+== on Reptilian Male, starts with skin hair hair: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, colours 1 2 3
+WFMeridianSnoutAcrador1NormalAlt: acrador_1_normal_alt_primary, acrador_1_normal_alt_secondary, acrador_1_normal_alt_tertiary
+WFMeridianSnoutSnaggletooth: snaggletooth_primary, snaggletooth_secondary, snaggletooth_tertiary
+
+== on Reptilian Male, starts with skin hair: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, colours 1 2
+WFMeridianSnoutSharpDualTone: sharp_dual_tone_primary, sharp_dual_tone_secondary
+
+== on Reptilian Male, starts with skin, always has skin: over Snout Mobs/Customization/reptilian_parts.rsi, colours 1
+LizardSnoutRound: snout_round
+LizardSnoutSharp: snout_sharp
+
+== on Reptilian Male, starts with skin, always has skin: over Snout _Impstation/Mobs/Customization/Reptilian/snout.rsi, colours 1
+LizardSnoutTall: tall
+
+== on Reptilian Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi, colours 1
+BonemaskFlat: FlatBonemask-marking-head
+
+== on Reptilian Male, starts with skin: over Snout Mobs/Customization/reptilian_parts.rsi, colours 1
+LizardSnoutVisageRound: visage_round
+LizardSnoutVisageSharp: visage_sharp
+
+== on Reptilian Male, starts with skin: over Snout Mobs/Customization/reptilian_parts.rsi, colours 1 2
+LizardSnoutSplotch: snout_splotch_primary, snout_splotch_secondary
+
+== on Reptilian Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi, colours 1 2
+CrocodileSnout: crocodile-snout, crocodile-snout-chin
+
+== on Reptilian Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/snouts.rsi, colours 1
+SnoutBirdSkull: skullbird
+SnoutMagusSkull: extra_magus
+
+== on Reptilian Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1
+SnoutSharp: snout_sharp
+
+== on Reptilian Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/SectorUmbra/_CD/Mobs/Customization/Synthliz/snouts.rsi, colours 1 2 3 4 5
+LizardSnoutSynth: synthsnout_eyes, synthsnout_visor, synthsnout_frame, synthsnout_snout, synthsnout_jaw
+
+== on Reptilian Male, starts with skin: over Snout _Impstation/Mobs/Customization/Reptilian/snout.rsi, colours 1
+LizardDroopySnout: droopy
+LizardUpperSnout: upper
+
+== on Reptilian Male, starts with skin: over Snout _White/Mobs/Customization/snouts.rsi, colours 1 2
+LizardShoutEasternDragon: eastern_dragon, eastern_dragon_overlay
+
+== on Reptilian Male, starts with skin: over Snout _White/Mobs/Customization/snouts.rsi, colours 1 2 3
+LizardShoutEasternDragonUsiki: eastern_dragon, eastern_dragon_overlay, eastern_dragon_usiki
+
+== on Rodentia Male, starts with skin hair hair: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, colours 1 2 3
+WFMeridianSnoutRamatanRound: ramatan_round_primary, ramatan_round_secondary, ramatan_round_tertiary
+
+== on Rodentia Male, starts with skin hair: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, colours 1 2
+WFMeridianSnoutRoundDualTone: round_dual_tone_primary, round_dual_tone_secondary
+
+== on Rodentia Male, starts with skin: over Snout _DV/Mobs/Customization/Rodentia/snout_markings.rsi, colours 1 2
+RodentiaSnoutBat: bat, bat_nose
+RodentiaSnoutFlat: flat, flat_nose
+RodentiaSnoutRound: round, round_nose
+
+== on Rodentia Male, starts with skin: over Snout _DV/Mobs/Customization/Rodentia/snout_markings.rsi, colours 1 2 3
+RodentiaSnoutBatCounter: bat, bat_nose, bat_overlay
+RodentiaSnoutFlatCounter: flat, flat_nose, flat_overlay
+RodentiaSnoutRoundCounter: round, round_nose, round_overlay
+
+== on Rodentia Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1
+SnoutRodent: snout_rodent_primary
+SnoutRound: snout_round
+
+== on Rodentia Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1 2
+SnoutLeporid: snout_leporid_primary, snout_leporid_secondary
+SnoutOtie: snout_otie_primary, snout_otie_secondary
+SnoutRat: snout_rat_primary, snout_rat_tertiary
+
+== on Rodentia Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1 2 3
+SnoutWah: snout_wah_primary, snout_wah_secondary, snout_wah_tertiary
+
+== on Synth Male, starts with skin: over Snout _Afterlight/Mobs/Customization/Synth/snout.rsi, colours 1 2
+SynthSnout: nose, chin
+SynthSnoutBox: nose_box, chin
+
+== on Synth Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/synthliz.rsi, colours 1
+synthliz_barless_basic: m_snout_synthliz_barless_basic
+synthliz_basic: m_snout_synthliz_basic
+synthliz_long: m_snout_synthliz_long
+synthliz_thick: m_snout_synthliz_thick
+synthliz_thicklong: m_snout_synthliz_thicklong
+
+== on Tajaran Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_head.rsi, colours 1
+TajaranMuzzle: muzzle
+TajaranMuzzleinears: muzzleinears
+TajaranNose: nose
+
+== on Tajaran Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1
+SnoutNTajaran: snout_ntajaran
+
+== on Tajaran Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1 2
+SnoutHSpots: snout_hspots_primary, snout_hspots_secondary
+
+== on Vox Unsexed, starts with #937E3DFF, always has #937E3DFF: over Snout Mobs/Customization/vox_parts.rsi, colours 1
+VoxBeak: beak
+VoxBeakHooked: beak_hooked
+VoxBeakShaved: beak_shaved
+VoxBeakSquareCere: beak_squarecere
+
+== on Vox Unsexed, starts with skin: over Snout _Impstation/Mobs/Customization/Vox/snout.rsi, colours 1
+VoxBeakColor: color
+VoxBeakTipped: tipped
+
+== on Vox Unsexed, starts with skin: over Snout _Impstation/Mobs/Customization/Vox/snout.rsi, colours 1 2
+VoxBeakSplit: split1, split2
+
+== on Vulpkanin Male, starts with skin hair hair: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, colours 1 2 3
+WFMeridianSnoutCanineAlt: canine_alt_primary, canine_alt_secondary, canine_alt_tertiary
+
+== on Vulpkanin Male, starts with skin hair: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, colours 1 2
+WFMeridianSnoutVulpTwoshade: vulp_twoshade_primary, vulp_twoshade_secondary
+
+== on Vulpkanin Male, starts with skin: over Snout _DV/Mobs/Customization/Vulpkanin/head_markings.rsi, colours 1
+VulpSnoutBlaze: blaze
+VulpSnoutNose: nose
+VulpSnoutPatch: patch
+VulpSnoutSwift: vulpine-lines
+
+== on Vulpkanin Male, starts with skin: over Snout _DV/Mobs/Customization/Vulpkanin/head_markings.rsi, colours 1 2
+VulpSnout: muzzle, nose
+VulpSnoutAlt: muzzle_alt, nose
+VulpSnoutFade: muzzle_fade, nose
+VulpSnoutMask: mask, nose
+VulpSnoutSharp: muzzle_sharp, nose
+VulpSnoutVulpine: vulpine, vulpine-lines
+
+== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_DEN/Mobs/Customization/Vulpkanin/cheesegal.rsi, colours 1 2
+SnoutCheesegal: sergsnoutredux-1, sergsnoutredux-2
+
+== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1
+SnoutCanidAlt2: snout_canid_alt2
+
+== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1 2
+SnoutFLCanid: snout_flcanid_primary, snout_flcanid_secondary
+SnoutFSCanid: snout_fscanid_primary, snout_fscanid_secondary
+SnoutHAnubus: snout_hanubus_primary, snout_hanubus_secondary
+SnoutHusky: snout_husky_primary, snout_husky_secondary
+
+== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Vulpkanin/parts.rsi, colours 1
+VulpSnouted: snout
+
+== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Vulpkanin/short_snout.rsi, colours 1 2 3
+VulpSnoutShortAlt1: m_snout_fscanidalt_FRONT_primary, m_snout_fscanidalt_FRONT_secondary, m_snout_fscanidalt_FRONT_tertiary

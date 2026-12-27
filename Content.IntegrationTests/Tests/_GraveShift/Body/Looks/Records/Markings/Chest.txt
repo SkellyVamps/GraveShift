@@ -1,0 +1,569 @@
+How the client draws the markings of the kind Chest. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== nobody may choose it, shown on Human, starts with #659BC1FF: over Chest _Impstation/Mobs/Customization/Moth/chest.rsi, colours 1
+ChestChimeraMaleMoth: chimeram
+
+== nobody may choose it, shown on Human, starts with skin: over Chest _Impstation/Mobs/Customization/Moth/chest.rsi, colours 1
+ChestTwistingLeftMaleMoth: twistingleftm
+ChestTwistingRightMaleMoth: twistingrightm
+
+== on Arachnid Unsexed, starts with eyes: over Chest Mobs/Customization/Arachnid/chest.rsi, colours 1
+ArachnidTorsoArrows: arrows
+ArachnidTorsoCore: core
+ArachnidTorsoCross: cross
+ArachnidTorsoFiddleback: fiddleback
+ArachnidTorsoHeart: heart
+ArachnidTorsoHourglass: hourglass
+ArachnidTorsoNailAndHammer: nail-and-hammer
+ArachnidTorsoSkull: skull
+ArachnidTorsoSlashes: slashes
+ArachnidTorsoStar: star
+ArachnidTorsoStripes: stripes
+ArachnidTorsoTarget: target
+ArachnidTorsoX: x
+
+== on Arachnid Unsexed, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingChitinChest: chitin_chest
+
+== on Arachnid Unsexed, starts with skin: over Chest _Impstation/Mobs/Customization/Arachnid/chest.rsi, colours 1
+SpiderMirror: mirror
+
+== on Arachnid Unsexed, starts with skin: over Chest _Impstation/Mobs/Customization/Arachnid/chest.rsi, colours 1 2
+ArachnidTorsoSegments: segments1, segments2
+
+== on Chitinid Male, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingBeeChest: bee_chest
+WFMeridianMarkingScolipedeChest: scolipede_chest
+WFMeridianMarkingScolipedeSpikesChest: scolipede_spikes_chest
+
+== on Chitinid Male, starts with skin: over Chest _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi, colours 1
+ChitinidChestCharred: charred_chest
+ChitinidChestPlated: plated_chest
+ChitinidChestRadiant: radiant_chest
+ChitinidChestSpotted: spotted_chest
+ChitinidChestStripes: stripes_chest
+ChitinidChestToxic: toxic_chest
+
+== on Diona Male, starts with #99794DFF #8B81CCFF: over Chest Mobs/Customization/diona.rsi, colours 1 2
+DionaFlowersBody: flowers_body_vine, flowers_body_flowers
+
+== on Diona Male, starts with skin: over Chest Mobs/Customization/diona.rsi, colours 1
+DionaLeafCover: leaf_cover
+
+== on Diona Male, starts with skin: over Chest _Impstation/Mobs/Customization/Diona/chest.rsi, colours 1
+DionaLivingNymph: livingnymph
+DionaMossChest: moss
+MycenaChest: mycena
+ShelfChest: shelf
+
+== on Diona Male, starts with skin: over Chest _Impstation/Mobs/Customization/Diona/chest.rsi, shader unshaded, colours 1
+DionaFirefly: firefly
+MycenaChestGlow: mycena
+
+== on Diona Male, starts with white: over Chest Mobs/Customization/diona.rsi, colours 1
+DionaThornsBody: thorns_body
+
+== on Dwarf Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/FractalSector/_Impstation/Mobs/Customization/markingsbundle1.rsi, colours 1
+DwarfChestHair: dwarfchesthair
+
+== on Feroxi Male, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingDatasharkChest: datashark_chest
+WFMeridianMarkingSharkChest: shark_chest
+
+== on Feroxi Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi, colours 1
+FeroxiTorsoCountershadingF: feroxi-torso-countershading-f
+FeroxiTorsoCountershadingM: feroxi-torso-countershading-m
+FeroxiTorsoStripesBlitz: feroxi-torso-stripes-blitz
+FeroxiTorsoStripesTiger: feroxi-torso-stripes-tiger
+FeroxiTorsoStripesTigerAlt: feroxi-torso-stripes-tiger-alt
+
+== on Feroxi Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Floofstation/DeltaV/Mobs/Species/Feroxi/parts.rsi, colours 1
+SpeciesAdaptorFeroxiTorsoFemale: torso_f
+
+== on Harpy Female, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingCorvidChestFeminine: corvid_chest_f
+
+== on Harpy Male, starts with hair: over Chest _DV/Mobs/Customization/Harpy/harpy_chest.rsi, colours 1 2
+HarpyChestDefault: upper, lower
+
+== on Harpy Male, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingHawkChest: hawk_chest
+
+== on Human Male, starts with #112222FF: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingTattooButterflyChest: tattoo_butterfly_chest
+WFMeridianMarkingTattooHeartChest: tattoo_heart_chest
+WFMeridianMarkingTattooInfinityChest: tattoo_infinity_chest
+WFMeridianMarkingTattooTigerChest: tattoo_tiger_chest
+
+== on Human Male, starts with #379D0EFF: over Chest _Impstation/Mobs/Customization/Humanoid/chest.rsi, colours 1
+TattooVinesHumanoid: vines
+
+== on Human Male, starts with #3894C5FF: over Chest _Impstation/Mobs/Customization/Humanoid/chest.rsi, colours 1
+TattooAnchor: anchor
+
+== on Human Male, starts with #664228FF: over Chest Mobs/Customization/scars.rsi, colours 1
+ScarChest: scar_chest
+ScarChestBullets: scar_chest_bullets
+ScarStomachBullets: scar_stomach_bullets
+ScarTopSurgeryLong: scar_top_surgery_long
+ScarTopSurgeryShort: scar_top_surgery_short
+
+== on Human Male, starts with #664228FF: over Chest Mobs/Customization/tattoos.rsi, colours 1
+TattooHiveChest: tattoo_hive_chest
+TattooNanotrasenChest: tattoo_nanotrasen_chest
+TattooNightlingChest: tattoo_nightling
+
+== on Human Male, starts with #664228FF: over Chest _Goobstation/Mobs/Customization/tattoos.rsi, colours 1
+TattooLoops: loops
+TattooTribal1: tribal1
+
+== on Human Male, starts with #664228FF: over Chest _Impstation/Mobs/Customization/Humanoid/chest.rsi, colours 1
+ChestCutHere: cuthere
+
+== on Human Male, starts with #664228FF: over Chest _Impstation/Mobs/Customization/Humanoid/chest.rsi, colours 1 2 3
+ChestHeavyTattoos: heavy1, heavy2, heavy3
+
+== on Human Male, starts with #E4E4E4FF: over Chest _Impstation/Mobs/Customization/Humanoid/chest.rsi, colours 1
+ProstheticShoulderL: prostheticshoulderleft
+ProstheticShoulderR: prostheticshoulderright
+
+== on Human Male, starts with #FFC833FF: over Chest _Impstation/Mobs/Customization/Humanoid/chest.rsi, colours 1
+ChestNecklace: necklace
+
+== on Human Male, starts with #FFE5D6FF, always has #FFE5D6FF: over Chest _Impstation/Mobs/Customization/Humanoid/chest.rsi, colours 1
+VitiligoChestF: vitiligo
+VitiligoChestSpots: vitiligospots
+
+== on Human Male, starts with skin: over Chest Mobs/Customization/scars.rsi, colours 1
+BuffChest: buff
+
+== on Human Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi, colours 1
+HumanTattooChurchdomes: tattoo_churchdomes
+HumanTattooElysiumPatriotism: tattoo_elysium_patriotism
+HumanTattooKarabel: tattoo_karabel
+HumanTattooKrenelMercenary: tattoo_KrenelMercenary
+HumanTattooNarsi: tattoo_narsi
+HumanTattooRose: tattoo_Rose
+HumanTattooSerpentTemptation: tattoo_serpenttemptation
+HumanTattooSymbolElysium: tattoo_symbol_elysium
+
+== on Human Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/human_body_hair.rsi, colours 1
+BodyHairBack: hair_back
+BodyHairChest: hair_chest
+
+== on Human Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingTopSurgeryScarsChest: top_surgery_scars_chest
+
+== on Human Male, starts with skin: over Chest _Goobstation/Mobs/Customization/scars.rsi, colours 1
+BodyScarr: bodyscar_r
+
+== on Human Male, starts with skin: over Chest _Impstation/Mobs/Customization/Humanoid/chest.rsi, colours 1
+ChestBackstabbed: backstabbed
+ChestStar: star
+ChestTwistingLeft: twistingleft
+ChestTwistingRight: twistingright
+HumanoidAbs: muscular
+TorsoIncision: incision
+
+== on Human Male, starts with skin: over Chest _Impstation/Mobs/Customization/Humanoid/chest.rsi, colours 1 2
+TattooDragon: dragontattoo1, dragontattoo2
+
+== on Human Male, starts with white: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/bishop.rsi, colours 1
+CyberlimbTorsoBishop: torso
+
+== on Human Male, starts with white: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/hephaestus.rsi, colours 1
+CyberlimbTorsoHephaestus: torso
+
+== on Human Male, starts with white: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/hephaestus_titan.rsi, colours 1
+CyberlimbTorsoHephaestusTitan: torso
+
+== on Human Male, starts with white: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/morpheus.rsi, colours 1
+CyberlimbTorsoMorpheus: torso
+
+== on Human Male, starts with white: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/nanotrasen.rsi, colours 1
+CyberlimbTorsoNanotrasen: torso
+
+== on Human Male, starts with white: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/xion.rsi, colours 1
+CyberlimbTorsoXion: torso
+
+== on Human Male, starts with white: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/zenghu.rsi, colours 1
+CyberlimbTorsoZenghu: torso
+
+== on Human Male, starts with white: over Chest _Impstation/Mobs/Customization/Dwarf/chest.rsi, shader unshaded, colours 1
+DwarfMarkBear: markbear
+DwarfMarkCobra: markcobra
+DwarfMarkSpider: markspider
+DwarfTattooShootingStar: shootingstar
+
+== on Human Male, starts with white: over Chest _Impstation/Mobs/Customization/Humanoid/chest.rsi, colours 1
+TattooCode1: code1
+TattooCode2: code2
+TattooCode3: code3
+
+== on Hydrakin Unsexed, starts with #CCCCCCFF: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingDrakeBoneChest: drake_bone_chest
+
+== on Hydrakin Unsexed, starts with skin: over Chest _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi, colours 1
+HydrakinEnforcerChest: hydrakin_torso_enforcer
+
+== on Hydrakin Unsexed, starts with skin: over Chest _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi, colours 1
+HydrakinHydraUnderbelly: hydra_underbelly
+
+== on Hydrakin Unsexed, starts with skin: over Chest _Obelisk/Mobs/Customization/hydrakin_mystic.rsi, colours 1
+HydrakinMysticChest: hydrakin_torso_mystic
+
+== on Hydrakin Unsexed, starts with skin: over Chest _Obelisk/Mobs/Customization/hydrakin_rebel.rsi, colours 1
+HydrakinRebelChest: hydrakin_torso_rebel
+
+== on Hydrakin Unsexed, starts with skin: over Chest _Obelisk/Mobs/Customization/hydrakin_tribal.rsi, colours 1
+HydrakinTribalChest: hydrakin_torso_tribal
+
+== on Hydrakin Unsexed, starts with skin: over Chest _Obelisk/Mobs/Customization/hydraproto_parts.rsi, colours 1
+HydrakinProtoChest: chest
+
+== on IPC Unsexed, starts with skin: over Chest _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi, colours 1 2
+CyberLimbsMarkingBishopChest: torso-primary, torso-secondary
+
+== on IPC Unsexed, starts with skin: over Chest _EinsteinEngines/Mobs/Species/Cybernetics/hesphiastos/hesphiastos_main.rsi, colours 1 2
+CyberLimbsMarkingHesphiastosChest: torso-1, torso-2
+
+== on IPC Unsexed, starts with skin: over Chest _EinsteinEngines/Mobs/Species/Cybernetics/shellguard/shellguard_main.rsi, colours 1 2
+CyberLimbsMarkingShellguardChest: torso-1, torso-2
+
+== on IPC Unsexed, starts with skin: over Chest _EinsteinEngines/Mobs/Species/Cybernetics/wardtakahashi/wardtakahashi_main.rsi, colours 1
+CyberLimbsMarkingWardtakahashiChest: torso
+
+== on IPC Unsexed, starts with skin: over Chest _EinsteinEngines/Mobs/Species/Cybernetics/xion/xion_main.rsi, colours 1 2
+CyberLimbsMarkingXionChest: torso-1, torso-2
+
+== on IPC Unsexed, starts with skin: over Chest _EinsteinEngines/Mobs/Species/Cybernetics/zenghu/zenghu_main.rsi, colours 1 2
+CyberLimbsMarkingZenghuChest: torso-1, torso-2
+
+== on IPC Unsexed, starts with skin: over Chest _EinsteinEngines/Mobs/Species/IPC/parts.rsi, colours 1
+MobIPCChestDefault: chest_m
+MobIPCChestFemaleDefault: chest_f
+
+== on IPC Unsexed, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi, colours 1
+AndroidTorsoFemaleStandart: body_f
+AndroidTorsoMale: body_m
+
+== on IPC Unsexed, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi, colours 1
+BS2Chest: bs2ipc_chest
+BSHChest: bshipc_chest
+HI2Chest: hi2ipc_chest
+HSIChest: hsiipc_chest
+IPCChest: ipc_chest
+IPSChest: ips_chest
+PawsitronsChest: pawsitrons_chest
+SGMChest: sgmipc_chest
+SteampunkChest: staripc_chest
+WTMChest: wtmipc_chest
+XM2Chest: xm2ipc_chest
+XMGChest: xmgipc_chest
+
+== on IPC Unsexed, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Starlight/_FarHorizons/Mobs/Customization/ipc/standard/standard_main.rsi, colours 1
+MarkingStandardChest: torso_m
+
+== on IPC Unsexed, starts with white: over Chest _EinsteinEngines/Mobs/Species/Cybernetics/morpheus/morpheus_main.rsi, colours 1
+CyberLimbsMarkingMorpheusChest: torso
+
+== on IPC Unsexed, starts with white: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi, colours 1
+AndroidTorsoFemaleSynt: body_f_synt
+AndroidTorsoMaleSynt: body_m_synt
+
+== on Moth Female, starts with #7FA954FF: over Chest _Impstation/Mobs/Customization/Moth/chest.rsi, colours 1
+ChestChimeraFemaleMoth: chimeraf
+
+== on Moth Female, starts with skin: over Chest _Impstation/Mobs/Customization/Moth/chest.rsi, colours 1
+ChestTwistingLeftFemaleMoth: twistingleftf
+ChestTwistingRightFemaleMoth: twistingrightf
+
+== on Moth Male, starts with #7FA954FF: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/body.rsi, colours 1
+ChestBelly: belly
+
+== on Moth Male, starts with skin: over Chest Mobs/Customization/Moth/moth_parts.rsi, colours 1
+MothChestCharred: charred_chest
+MothChestDeathhead: deathhead_chest
+MothChestFan: fan_chest
+MothChestFirewatch: firewatch_chest
+MothChestGothic: gothic_chest
+MothChestJungle: jungle_chest
+MothChestMoonfly: moonfly_chest
+MothChestOakworm: oakworm_chest
+MothChestPointy: pointy_chest
+MothChestRagged: ragged_chest
+MothChestRoyal: royal_chest
+MothChestWhitefly: whitefly_chest
+MothChestWitchwing: witchwing_chest
+
+== on Moth Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Moth/ChitinidMarkings/bodyparts.rsi, colours 1
+MothChitinidBodyMarkings: torso_m
+
+== on Moth Male, starts with skin: over Chest _Impstation/Mobs/Customization/Moth/chest.rsi, colours 1
+ChestStarMoth: star
+MothBodyClaw: claw
+TorsoIncisionMoth: incision
+
+== on Moth Male, starts with skin: over Chest _Impstation/Mobs/Customization/Moth/chest.rsi, shader unshaded, colours 1
+MothChestGlow: glow
+
+== on Moth Male, starts with white: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingWhiteflyGrayscaleChest: whitefly_grayscale_chest
+
+== on Reptilian Male, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingGuilmonChest: guilmon_chest
+WFMeridianMarkingGuilmonMarkChest: guilmon_mark_chest
+
+== on Reptilian Male, starts with skin: over Chest Mobs/Customization/reptilian_parts.rsi, colours 1
+LizardChestBackspikes: body_backspikes
+LizardChestFin: body_fin
+LizardChestTiger: body_tiger
+LizardChestUnderbelly: body_underbelly
+
+== on Reptilian Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Floofstation/Mobs/Species/Reptilian/parts.rsi, colours 1
+SpeciesAdaptorReptilianTorsoMale: torso_m
+
+== on Reptilian Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi, colours 1
+ReptilianDrawingSkeletBody: drawing_skelet_body
+ReptilianDrawingSkeleton: drawing_skeleton
+ReptilianDrawingSun: drawing_sun
+ReptilianDrawingWarpaint: drawing_warpaint
+
+== on Reptilian Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Reptilian/underbellyfemale.rsi, colours 1
+LizardChestUnderbellyFeminine: body_underbelly
+
+== on Reptilian Male, starts with skin: over Chest _Impstation/Mobs/Customization/Reptilian/chest.rsi, colours 1
+BadMoltChest: badmolt
+
+== on Reptilian Male, starts with skin: over Chest _White/Mobs/Customization/reptilian.rsi, colours 1
+LizardChestSpinesAquatic: spines_aquatic
+LizardChestSpinesAquaticWithoutTail: spines_aquatic_alt
+LizardChestSpinesLong: spines_long
+LizardChestSpinesLongMembrane: spines_longmembrane
+LizardChestSpinesLongMembraneWithoutTail: spines_longmembrane_alt
+LizardChestSpinesLongWithoutTail: spines_long_alt
+LizardChestSpinesShort: spines_short
+LizardChestSpinesShortMembrane: spines_shortmembrane
+LizardChestSpinesShortMembraneWithoutTail: spines_shortmembrane_alt
+LizardChestSpinesShortWithoutTail: spines_short_alt
+
+== on Resomi Unsexed, starts with skin: over Chest _Floofstation/Mobs/Customization/resomi_parts.rsi, colours 1
+ResomiFluff: fluff
+
+== on Resomi Unsexed, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_markings.rsi, colours 1
+ResomiBackPatch: back_patch
+ResomiBackPatchFull: back_patch_full
+ResomiBelly: belly
+ResomiBodyCoat: body_coat
+ResomiBodyLines: body_lines
+ResomiBodyRings: body_rings
+ResomiBodyStripes: body_stripes
+ResomiFluffGroin: fluff_groin
+ResomiGroinStripes: groin_stripes
+
+== on Resomi Unsexed, starts with skin: over Tail _Goobstation/Mobs/Customization/Resomi/Resomi_chest.rsi, colours 1
+ResomiFluffyChest: resomifluffchest
+
+== on Rodentia Female, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingOtieChestFeminine: otie_chest_f
+WFMeridianMarkingOtieSpotChestFeminine: otie_spot_chest_f
+WFMeridianMarkingRatSpotChestFeminine: rat_spot_chest_f
+
+== on Rodentia Female, starts with skin: over Chest _DV/Mobs/Customization/Rodentia/body_markings.rsi, colours 1
+RodentiaChestCountershadeF: countershade_f
+RodentiaChestHoodedF: hooded_f
+
+== on Rodentia Female, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingBodyWeightChestFeminine: body_weight_chest_f
+WFMeridianMarkingSimpleLightBellyChestFeminine: simple_light_belly_chest_f
+
+== on Rodentia Male, starts with #555555FF: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingBellySlimAltTonageChest: belly_slim_alt_tonage_chest
+WFMeridianMarkingBodyTonageChest: body_tonage_chest
+
+== on Rodentia Male, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingBellyOutlineChest: belly_outline_chest
+WFMeridianMarkingBellySlimChest: belly_slim_chest
+WFMeridianMarkingFloofChest: floof_chest
+WFMeridianMarkingLightBellyChest: light_belly_chest
+WFMeridianMarkingOtieChest: otie_chest
+WFMeridianMarkingOtieSpotChest: otie_spot_chest
+WFMeridianMarkingPossumChest: possum_chest
+WFMeridianMarkingRaccoonChest: raccoon_chest
+WFMeridianMarkingRatSpotChest: rat_spot_chest
+WFMeridianMarkingRedPandaChest: red_panda_chest
+WFMeridianMarkingSkunkChest: skunk_chest
+
+== on Rodentia Male, starts with skin: over Chest _DV/Mobs/Customization/Rodentia/body_markings.rsi, colours 1
+RodentiaChestCountershade: countershade
+RodentiaChestFawn: fawn
+RodentiaChestHooded: hooded
+
+== on Rodentia Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Floofstation/DeltaV/Mobs/Species/Rodentia/parts.rsi, colours 1
+SpeciesAdaptorRodentiaTorsoFemale: torso_f
+
+== on Rodentia Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingBackStripeChest: back_stripe_chest
+WFMeridianMarkingBodyWeightChest: body_weight_chest
+WFMeridianMarkingColorBandsChest: color_bands_chest
+WFMeridianMarkingSimpleLightBellyChest: simple_light_belly_chest
+
+== on Shadowkin Male, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingPantherChest: panther_chest
+
+== on Shadowkin Male, starts with skin: over Chest _ADT/Mobs/Customization/Shadekin/shadekin_overlay.rsi, colours 1
+BodyShadekinNeck: body_neck
+
+== on Shadowling Male, starts with skin: over Chest _EinsteinEngines/Mobs/Customization/Shadow/abomination_torso.rsi, colours 1
+AbominationTorso: abomination_torso
+
+== on SlimePerson Male, starts with #F8F8F8FF: over Chest _Impstation/Mobs/Customization/SlimePerson/chest.rsi, colours 1
+SlimeBonechest: bone
+
+== on SlimePerson Male, starts with eyes: over Chest _Impstation/Mobs/Customization/SlimePerson/chest.rsi, colours 1
+SlimeCore: core
+
+== on SlimePerson Male, starts with eyes: over Chest _Impstation/Mobs/Customization/SlimePerson/chest.rsi, shader unshaded, colours 1
+SlimeCoreGlowing: core
+
+== on SlimePerson Male, starts with skin: over Chest _Impstation/Mobs/Customization/SlimePerson/chest.rsi, colours 1
+SlimeLungs: lungs
+bubble: bubble
+
+== on SlimePerson Male, starts with skin: over Chest _Impstation/Mobs/Customization/SlimePerson/chest.rsi, colours 1 2
+fishbowl: fishbowl1, fishbowl2
+
+== on Synth Male, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingSynthCollarLightsChest: synth_collar_lights_chest
+WFMeridianMarkingSynthLightsChest: synth_lights_chest
+
+== on Synth Male, starts with skin: over Chest _Afterlight/Mobs/Customization/Synth/chest.rsi, colours 1
+SynthChestLight: chest_light
+SynthChestStarCross: star_cross
+
+== on Synth Male, starts with skin: over Chest _Afterlight/Mobs/Customization/Synth/chest.rsi, colours 1 2
+SynthChestComposite: composite, composite_frame
+
+== on Synth Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/SectorUmbra/_CD/Mobs/Customization/Synthliz/body_markings.rsi, colours 1
+SyntheticBodyPlate: body_plate
+SyntheticBodyScute: body_scute
+
+== on Synth Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/SectorUmbra/_CD/Mobs/Customization/Synthliz/body_markings.rsi, colours 1 2
+SyntheticBodyLights: body_lights_primary, body_lights_secondary
+SyntheticBodyPecs: body_pecs_primary, body_pecs_secondary
+
+== on Synth Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/chest.rsi, colours 1
+SynthChestCore: core
+SynthChestCross: cross
+SynthChestFracture: fracture
+SynthChestScutes: scutes
+SynthChestStar: star
+SynthChestStreak: streak
+
+== on Tajaran Female, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingTigerSpotChestFeminine: tiger_spot_chest_f
+
+== on Tajaran Male, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingTigerStripeChest: tiger_stripe_chest
+
+== on Tajaran Male, starts with hair: over Chest _Goobstation/Mobs/Customization/Tajaran/leopard_markings.rsi, colours 1
+TajaranLeopardAltChest: leopard_alt_chest
+TajaranLeopardChest: leopard_chest
+
+== on Tajaran Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_chest.rsi, colours 1
+TajaranBelly1: belly1
+TajaranBelly3: belly3
+TajaranChest: chest
+
+== on Tajaran Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Tajaran/torso.rsi, colours 1
+TajaranTorsoBelly: belly
+TajaranTorsoCrest: crest
+TajaranTorsoFullBelly: fullbelly
+
+== on Tajaran Male, starts with white: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingLightbearerChest: lightbearer_chest
+
+== on Vox Unsexed, starts with #4C3366FF: over Chest Mobs/Customization/vox_scars.rsi, colours 1
+VoxScarChest: vox_scar_chest
+VoxScarChestBullets: vox_scar_chest_bullets
+VoxScarStomachBullets: vox_scar_stomach_bullets
+VoxScarTopSurgeryLong: vox_top_surgery_long
+VoxScarTopSurgeryShort: vox_top_surgery_short
+
+== on Vox Unsexed, starts with #4C3366FF: over Chest Mobs/Customization/vox_tattoos.rsi, colours 1
+TattooVoxHiveChest: hive_s
+TattooVoxNightbelt: nightbelt
+TattooVoxNightlingChest: nightling_s
+TattooVoxUnderbelly: underbelly
+
+== on Vox Unsexed, starts with #4C3366FF: over Chest Mobs/Customization/vox_tattoos.rsi, colours 1 2
+TattooVoxChestV: chest_v_1, chest_v_2
+
+== on Vox Unsexed, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 1
+AurelianVoxRoboticChest: robotic_chest
+
+== on Vox Unsexed, starts with skin: over Chest _Impstation/Mobs/Customization/Vox/chest.rsi, colours 1
+VoxBelly: belly
+VoxChestPlumage: plumage
+VoxScarIncision: scarincision
+VoxScarMangled: scarmangled
+VoxScarSpinal: scarspinal
+
+== on Vox Unsexed, starts with skin: over Chest _Impstation/Mobs/Customization/Vox/chest.rsi, colours 1 2
+SpotsChest: spots1, spots2
+
+== on Vox Unsexed, starts with skin: over Chest _Impstation/Mobs/Customization/Vox/chest.rsi, colours 1 2 3
+VChest: v1, v2, v3
+
+== on Vox Unsexed, starts with white: over Chest _Impstation/Mobs/Customization/Vox/chest.rsi, colours 1
+ScarsVoxClawTorso: claw
+
+== on Vulpkanin Female, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingFennecChestFeminine: fennec_chest_f
+WFMeridianMarkingFoxChestFeminine: fox_chest_f
+WFMeridianMarkingHarlequinChestFeminine: harlequin_chest_f
+WFMeridianMarkingHarlequinReversedChestFeminine: harlequin_reversed_chest_f
+
+== on Vulpkanin Male, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingCorgiChest: corgi_chest
+WFMeridianMarkingDalmatianChest: dalmatian_chest
+WFMeridianMarkingDogChest: dog_chest
+WFMeridianMarkingDogSpotChest: dog_spot_chest
+WFMeridianMarkingEeveeChest: eevee_chest
+WFMeridianMarkingFennecChest: fennec_chest
+WFMeridianMarkingFoxChest: fox_chest
+WFMeridianMarkingHarlequinChest: harlequin_chest
+WFMeridianMarkingHarlequinReversedChest: harlequin_reversed_chest
+WFMeridianMarkingHyenaChest: hyena_chest
+WFMeridianMarkingHyenaSideChest: hyena_side_chest
+WFMeridianMarkingSabresuneChest: sabresune_chest
+WFMeridianMarkingShepherdChest: shepherd_chest
+WFMeridianMarkingShepherdSpotChest: shepherd_spot_chest
+WFMeridianMarkingWolfChest: wolf_chest
+WFMeridianMarkingWolfSpotChest: wolf_spot_chest
+
+== on Vulpkanin Male, starts with skin: over Chest _DV/Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+VulpBellyCrest: belly_crest
+VulpBellyFox: belly_fox
+VulpBellyFull: belly_full
+
+== on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Floofstation/DeltaV/Mobs/Species/Vulpkanin/parts.rsi, colours 1
+SpeciesAdaptorVulpkaninTorsoMale: torso_m
+
+== on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Floofstation/_DEN/Mobs/Customization/Vulpkanin/vulpkanin.rsi, colours 1
+NeckChestfluff: chestfloof
+
+== on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vulpkanin/body_markings.rsi, colours 1
+VulpBellySkunk: skunk
+
+== on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi, colours 1
+FoxBelly: vulp_belly-torso
+
+== on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+WFMeridianMarkingJackalBackFurAccentsChest: jackal_back_fur_accents_chest
+WFMeridianMarkingJackalBackFurChest: jackal_back_fur_chest
+WFMeridianMarkingSplotchesChest: splotches_chest
+
+== on Yowie Male, starts with white: over Chest _Goobstation/Mobs/Customization/yowie_fur.rsi, colours 1
+YowieFurChest: yowie_fur_chest

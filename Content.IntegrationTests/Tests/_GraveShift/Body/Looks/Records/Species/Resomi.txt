@@ -1,0 +1,518 @@
+The looks of Resomi. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Unsexed, bare
+Groin: _Floofstation/Mobs/Species/Resomi/parts.rsi groin_m, #7F55AAFF
+Chest: _Floofstation/Mobs/Species/Resomi/parts.rsi chest_m, #7F55AAFF
+Head: _Floofstation/Mobs/Species/Resomi/parts.rsi head_m, #7F55AAFF
+Snout: empty
+Eyes: _Floofstation/Mobs/Customization/eyes.rsi resomi, #1EC864FF
+LArm: _Floofstation/Mobs/Species/Resomi/parts.rsi l_arm, #7F55AAFF
+RArm: _Floofstation/Mobs/Species/Resomi/parts.rsi r_arm, #7F55AAFF
+LLeg: _Floofstation/Mobs/Species/Resomi/parts.rsi l_leg, #7F55AAFF
+RLeg: _Floofstation/Mobs/Species/Resomi/parts.rsi r_leg, #7F55AAFF
+LFoot: _Floofstation/Mobs/Species/Resomi/parts.rsi l_foot, #7F55AAFF
+RFoot: _Floofstation/Mobs/Species/Resomi/parts.rsi r_foot, #7F55AAFF
+LHand: _Floofstation/Mobs/Species/Resomi/parts.rsi l_hand, #7F55AAFF
+RHand: _Floofstation/Mobs/Species/Resomi/parts.rsi r_hand, #7F55AAFF
+Tail: empty
+ResomiTailFeathers-tail_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi tail_feathers, #7F55AAFF
+ResomiTail-tail: _Floofstation/Mobs/Customization/resomi_parts.rsi tail, #7F55AAFF
+jumpsuit: empty
+Handcuffs: empty
+gloves: empty
+shoes: empty
+ears: empty
+outerClothing: empty
+belt: empty
+eyes: empty
+id: empty
+back: empty
+neck: empty
+FacialHair: empty
+HeadSide: empty
+maskalt: empty
+Hair: empty
+mask: empty
+HeadTop: empty
+suitstorage: empty
+head: empty
+pocket1: empty
+pocket2: empty
+clownedon: empty
+UndergarmentBottom: empty
+UndergarmentTop: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Male, bare (compared with: Unsexed, bare)
+no difference
+
+== Female, bare (compared with: Unsexed, bare)
+~ Groin: _Floofstation/Mobs/Species/Resomi/parts.rsi groin_f, #7F55AAFF
+~ Chest: _Floofstation/Mobs/Species/Resomi/parts.rsi chest_f, #7F55AAFF
+~ Head: _Floofstation/Mobs/Species/Resomi/parts.rsi head_f, #7F55AAFF
+
+== Unsexed, jumpsuit, shoes, gloves and backpack (compared with: Unsexed, bare)
++ jumpsuit-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi hands, bends gloves-0 [over gloves]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND, shader DisplacedDraw [over gloves-0-displacement]
++ shoes-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi feet, bends shoes-0 [over shoes]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF, shader DisplacedDraw [over shoes-0-displacement]
++ shoes-1-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi feet, bends shoes-1 [over shoes-0]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET, shader DisplacedDraw [over shoes-1-displacement]
++ back-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi back, bends back-0 [over back]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK, shader DisplacedDraw [over back-0-displacement]
+
+== Male, jumpsuit, shoes, gloves and backpack (compared with: Male, bare)
++ jumpsuit-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi hands, bends gloves-0 [over gloves]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND, shader DisplacedDraw [over gloves-0-displacement]
++ shoes-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi feet, bends shoes-0 [over shoes]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF, shader DisplacedDraw [over shoes-0-displacement]
++ shoes-1-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi feet, bends shoes-1 [over shoes-0]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET, shader DisplacedDraw [over shoes-1-displacement]
++ back-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi back, bends back-0 [over back]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK, shader DisplacedDraw [over back-0-displacement]
+
+== Female, jumpsuit, shoes, gloves and backpack (compared with: Female, bare)
++ jumpsuit-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi hands, bends gloves-0 [over gloves]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND, shader DisplacedDraw [over gloves-0-displacement]
++ shoes-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi feet, bends shoes-0 [over shoes]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF, shader DisplacedDraw [over shoes-0-displacement]
++ shoes-1-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi feet, bends shoes-1 [over shoes-0]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET, shader DisplacedDraw [over shoes-1-displacement]
++ back-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi back, bends back-0 [over back]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK, shader DisplacedDraw [over back-0-displacement]
+
+== marking ADTAllShavedFemale - kind Hair, over Hair (compared with: Unsexed, bare)
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over Hair]
+
+== marking BlinkingEyeBoth - kind Head, over Eyes (compared with: Unsexed, bare)
++ BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF [over Eyes]
+
+== marking BonemaskBeak - kind Snout, over Head (compared with: Unsexed, bare)
++ BonemaskBeak-beakBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi beakBonemask-marking-head, #AA1111FF [over Head]
+
+== marking FeatheryWingsBubber - kind Tail, over Tail, several pictures (compared with: Unsexed, bare)
+- ResomiTail-tail: _Floofstation/Mobs/Customization/resomi_parts.rsi tail, #7F55AAFF
++ FeatheryWingsBubber-m_wings_feathery_behind_primary: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_feathery_behind_primary, #AA1111FF [over ResomiTailFeathers-tail_feathers]
++ FeatheryWingsBubber-m_wings_feathery_behind_secondary: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_feathery_behind_secondary, #11AA11FF [over FeatheryWingsBubber-m_wings_feathery_behind_primary]
++ FeatheryWingsBubber-m_wings_feathery_behind_tertiary: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_feathery_behind_tertiary, #1111AAFF [over FeatheryWingsBubber-m_wings_feathery_behind_secondary]
+
+== marking ResomiBackPatch - kind Chest, over Chest (compared with: Unsexed, bare)
++ ResomiBackPatch-back_patch: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_markings.rsi back_patch, #AA1111FF [over Chest]
+
+== marking ResomiEars - kind HeadTop, over HeadTop (compared with: Unsexed, bare)
++ ResomiEars-resomi_ears: _Goobstation/Mobs/Customization/Resomi/Resomi_headtop.rsi resomi_ears, #AA1111FF [over HeadTop]
+
+== marking ResomiGauzeBoxerwrapLeft - kind Overlay, over LHand (compared with: Unsexed, bare)
++ ResomiGauzeBoxerwrapLeft-gauze_boxerwrap_l_resomi: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi gauze_boxerwrap_l_resomi, #AA1111FF [over LHand]
+
+== marking ResomiHeadFluff - kind HeadSide, over HeadSide (compared with: Unsexed, bare)
++ ResomiHeadFluff-head_fluff: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_head_markings.rsi head_fluff, #AA1111FF [over HeadSide]
+
+== marking ResomiLArmCoat - kind LeftArm, over LArm (compared with: Unsexed, bare)
++ ResomiLArmCoat-l_arm_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_coat, #AA1111FF [over LArm]
+
+== marking ResomiLArmFade - kind LeftHand, over LHand (compared with: Unsexed, bare)
++ ResomiLArmFade-l_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_fade, #AA1111FF [over LHand]
+
+== marking ResomiLFootFade - kind RightFoot, over RFoot (compared with: Unsexed, bare)
++ ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_foot_fade, #AA1111FF [over RFoot]
+
+== marking ResomiLLegCoat - kind LeftLeg, over LLeg (compared with: Unsexed, bare)
++ ResomiLLegCoat-l_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_leg_coat, #AA1111FF [over LLeg]
+
+== marking ResomiLLegFeathers - kind LeftFoot, over LFoot (compared with: Unsexed, bare)
++ ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF [over LFoot]
+
+== marking ResomiRArmCoat - kind RightArm, over RArm (compared with: Unsexed, bare)
++ ResomiRArmCoat-r_arm_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_coat, #AA1111FF [over RArm]
+
+== marking ResomiRArmFade - kind RightHand, over RHand (compared with: Unsexed, bare)
++ ResomiRArmFade-r_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_fade, #AA1111FF [over RHand]
+
+== marking ResomiRLegCoat - kind RightLeg, over RLeg (compared with: Unsexed, bare)
++ ResomiRLegCoat-r_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi r_leg_coat, #AA1111FF [over RLeg]
+
+== marking ResomiTail - forced colours, kind Tail, over Tail (compared with: Unsexed, bare)
+no difference
+
+== marking SnoutBigBeak - kind Snout, over Snout (compared with: Unsexed, bare)
++ SnoutBigBeak-snout_bigbeak_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_bigbeak_primary, #AA1111FF [over Snout]
+
+== marking UndershirtDefaultF - kind UndergarmentTop, over UndergarmentTop (compared with: Female, bare)
++ UndershirtDefaultF-undershirtf: _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Humanoid/undergarmenttop.rsi undershirtf, #AA1111FF [over UndergarmentTop]
+
+== marking WFMeridianMarkingCorvidLLeg - kind Legs, over LLeg (compared with: Unsexed, bare)
++ WFMeridianMarkingCorvidLLeg-corvid_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_l_leg, #AA1111FF [over LLeg]
+
+== dressed up: one marking of each category (compared with: Unsexed, bare)
++ ResomiBackPatch-back_patch: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_markings.rsi back_patch, #AA1111FF [over Chest]
++ BonemaskBeak-beakBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi beakBonemask-marking-head, #AA1111FF [over Head]
++ BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF [over Eyes]
++ ResomiLArmCoat-l_arm_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_coat, #AA1111FF [over LArm]
++ ResomiRArmCoat-r_arm_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_coat, #AA1111FF [over RArm]
++ WFMeridianMarkingCorvidLLeg-corvid_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_l_leg, #AA1111FF [over LLeg]
++ ResomiLLegCoat-l_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_leg_coat, #AA1111FF [over WFMeridianMarkingCorvidLLeg-corvid_l_leg]
++ ResomiRLegCoat-r_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi r_leg_coat, #AA1111FF [over RLeg]
++ ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF [over LFoot]
++ ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_foot_fade, #AA1111FF [over RFoot]
++ ResomiLArmFade-l_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_fade, #AA1111FF [over LHand]
++ ResomiGauzeBoxerwrapLeft-gauze_boxerwrap_l_resomi: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi gauze_boxerwrap_l_resomi, #AA1111FF [over ResomiLArmFade-l_arm_fade]
++ ResomiRArmFade-r_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_fade, #AA1111FF [over RHand]
+- ResomiTail-tail: _Floofstation/Mobs/Customization/resomi_parts.rsi tail, #7F55AAFF
++ FeatheryWingsBubber-m_wings_feathery_behind_primary: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_feathery_behind_primary, #AA1111FF [over ResomiTailFeathers-tail_feathers]
++ FeatheryWingsBubber-m_wings_feathery_behind_secondary: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_feathery_behind_secondary, #11AA11FF [over FeatheryWingsBubber-m_wings_feathery_behind_primary]
++ FeatheryWingsBubber-m_wings_feathery_behind_tertiary: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_feathery_behind_tertiary, #1111AAFF [over FeatheryWingsBubber-m_wings_feathery_behind_secondary]
++ ResomiHeadFluff-head_fluff: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_head_markings.rsi head_fluff, #AA1111FF [over HeadSide]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over Hair]
++ ResomiEars-resomi_ears: _Goobstation/Mobs/Customization/Resomi/Resomi_headtop.rsi resomi_ears, #AA1111FF [over HeadTop]
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+- ResomiGauzeBoxerwrapLeft-gauze_boxerwrap_l_resomi: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi gauze_boxerwrap_l_resomi, #AA1111FF
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
++ head-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi head, bends head-0 [over head]
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET, shader DisplacedDraw [over head-0-displacement]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
++ head-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi head, bends head-0 [over head]
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET, shader DisplacedDraw [over head-0-displacement]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0-displacement: _Floofstation/Mobs/Species/Resomi/displacement.rsi mask, bends mask-0 [over mask]
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK, shader DisplacedDraw [over mask-0-displacement]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING-resomi [over outerClothing]
+
+== without groin (compared with: Male, bare)
+~ Groin: empty
+~ LLeg: empty
+~ RLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+- ResomiTailFeathers-tail_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi tail_feathers, #7F55AAFF
+- ResomiTail-tail: _Floofstation/Mobs/Customization/resomi_parts.rsi tail, #7F55AAFF
+
+== severed with the groin: GroinResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi groin_m, #7F55AAFF
+ResomiTail-tail: _Floofstation/Mobs/Customization/resomi_parts.rsi tail, #7F55AAFF
+ResomiTailFeathers-tail_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi tail_feathers, #7F55AAFF
+
+== severed with the groin: RightLegResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_leg, #7F55AAFF
+
+== severed with the groin: RightFootResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_leg, #7F55AAFF
+
+== severed with the groin: LeftFootResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_foot, #7F55AAFF
+
+== without head (compared with: Male, bare)
+~ Head: empty
+~ Eyes: empty
+
+== severed with the head: HeadResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi head_m, #7F55AAFF
+
+== without groin (compared with: Female, bare)
+~ Groin: empty
+~ LLeg: empty
+~ RLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+- ResomiTailFeathers-tail_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi tail_feathers, #7F55AAFF
+- ResomiTail-tail: _Floofstation/Mobs/Customization/resomi_parts.rsi tail, #7F55AAFF
+
+== severed with the groin: GroinResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+ResomiTail-tail: _Floofstation/Mobs/Customization/resomi_parts.rsi tail, #7F55AAFF
+ResomiTailFeathers-tail_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi tail_feathers, #7F55AAFF
+
+== severed with the groin: RightLegResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_leg, #7F55AAFF
+
+== severed with the groin: RightFootResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_leg, #7F55AAFF
+
+== severed with the groin: LeftFootResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_foot, #7F55AAFF
+
+== without head (compared with: Female, bare)
+~ Head: empty
+~ Eyes: empty
+
+== severed with the head: HeadResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+~ Groin: empty
+~ LLeg: empty
+- WFMeridianMarkingCorvidLLeg-corvid_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_l_leg, #AA1111FF
+- ResomiLLegCoat-l_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_leg_coat, #AA1111FF
+~ RLeg: empty
+- ResomiRLegCoat-r_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi r_leg_coat, #AA1111FF
+~ LFoot: empty
+- ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF
+~ RFoot: empty
+- ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_foot_fade, #AA1111FF
+- ResomiTailFeathers-tail_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi tail_feathers, #7F55AAFF
+- FeatheryWingsBubber-m_wings_feathery_behind_primary: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_feathery_behind_primary, #AA1111FF
+- FeatheryWingsBubber-m_wings_feathery_behind_secondary: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_feathery_behind_secondary, #11AA11FF
+- FeatheryWingsBubber-m_wings_feathery_behind_tertiary: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_feathery_behind_tertiary, #1111AAFF
+
+== severed with the groin: GroinResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi groin_m, #7F55AAFF
+FeatheryWingsBubber-m_wings_feathery_behind_primary: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_feathery_behind_primary, #AA1111FF
+FeatheryWingsBubber-m_wings_feathery_behind_secondary: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_feathery_behind_secondary, #11AA11FF
+FeatheryWingsBubber-m_wings_feathery_behind_tertiary: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_feathery_behind_tertiary, #1111AAFF
+ResomiTailFeathers-tail_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi tail_feathers, #7F55AAFF
+
+== severed with the groin: RightLegResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_leg, #7F55AAFF
+ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_foot_fade, #AA1111FF
+ResomiRLegCoat-r_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi r_leg_coat, #AA1111FF
+
+== severed with the groin: RightFootResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_foot, #7F55AAFF
+ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_foot_fade, #AA1111FF
+
+== severed with the groin: LeftLegResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_leg, #7F55AAFF
+ResomiLLegCoat-l_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_leg_coat, #AA1111FF
+ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF
+
+== severed with the groin: LeftFootResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_foot, #7F55AAFF
+ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+- BonemaskBeak-beakBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi beakBonemask-marking-head, #AA1111FF
+~ Eyes: empty
+- BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF
+- ResomiHeadFluff-head_fluff: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_head_markings.rsi head_fluff, #AA1111FF
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
+- ResomiEars-resomi_ears: _Goobstation/Mobs/Customization/Resomi/Resomi_headtop.rsi resomi_ears, #AA1111FF
+
+== severed with the head: HeadResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi head_m, #7F55AAFF
+ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
+BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF
+BonemaskBeak-beakBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi beakBonemask-marking-head, #AA1111FF
+ResomiEars-resomi_ears: _Goobstation/Mobs/Customization/Resomi/Resomi_headtop.rsi resomi_ears, #AA1111FF
+ResomiHeadFluff-head_fluff: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_head_markings.rsi head_fluff, #AA1111FF
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+- ResomiLArmCoat-l_arm_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_coat, #AA1111FF
+~ LHand: empty
+- ResomiLArmFade-l_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_fade, #AA1111FF
+
+== severed with the left arm: LeftArmResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_arm, #7F55AAFF
+ResomiLArmCoat-l_arm_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_coat, #AA1111FF
+ResomiLArmFade-l_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_fade, #AA1111FF
+
+== severed with the left arm: LeftHandResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_hand, #7F55AAFF
+ResomiLArmFade-l_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_fade, #AA1111FF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+- ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF
+
+== severed with the left foot: LeftFootResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_foot, #7F55AAFF
+ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+- ResomiLArmFade-l_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_fade, #AA1111FF
+
+== severed with the left hand: LeftHandResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_hand, #7F55AAFF
+ResomiLArmFade-l_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_fade, #AA1111FF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+- WFMeridianMarkingCorvidLLeg-corvid_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_l_leg, #AA1111FF
+- ResomiLLegCoat-l_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_leg_coat, #AA1111FF
+~ LFoot: empty
+- ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF
+
+== severed with the left leg: LeftLegResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_leg, #7F55AAFF
+ResomiLLegCoat-l_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_leg_coat, #AA1111FF
+ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF
+
+== severed with the left leg: LeftFootResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_foot, #7F55AAFF
+ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+- ResomiRArmCoat-r_arm_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_coat, #AA1111FF
+~ RHand: empty
+- ResomiRArmFade-r_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_fade, #AA1111FF
+
+== severed with the right arm: RightArmResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_arm, #7F55AAFF
+ResomiRArmCoat-r_arm_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_coat, #AA1111FF
+ResomiRArmFade-r_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_fade, #AA1111FF
+
+== severed with the right arm: RightHandResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_hand, #7F55AAFF
+ResomiRArmFade-r_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_fade, #AA1111FF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+- ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_foot_fade, #AA1111FF
+
+== severed with the right foot: RightFootResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_foot, #7F55AAFF
+ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_foot_fade, #AA1111FF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+- ResomiRArmFade-r_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_fade, #AA1111FF
+
+== severed with the right hand: RightHandResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_hand, #7F55AAFF
+ResomiRArmFade-r_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_fade, #AA1111FF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+- ResomiRLegCoat-r_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi r_leg_coat, #AA1111FF
+~ RFoot: empty
+- ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_foot_fade, #AA1111FF
+
+== severed with the right leg: RightLegResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_leg, #7F55AAFF
+ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_foot_fade, #AA1111FF
+ResomiRLegCoat-r_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi r_leg_coat, #AA1111FF
+
+== severed with the right leg: RightFootResomi
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_foot, #7F55AAFF
+ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_foot_fade, #AA1111FF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+- ResomiLArmCoat-l_arm_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_coat, #AA1111FF
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+- ResomiLArmFade-l_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_fade, #AA1111FF
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+- ResomiLLegCoat-l_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_leg_coat, #AA1111FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+- ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+- ResomiRArmCoat-r_arm_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_coat, #AA1111FF
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+- ResomiRArmFade-r_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_fade, #AA1111FF
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+- ResomiRLegCoat-r_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi r_leg_coat, #AA1111FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+- ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_foot_fade, #AA1111FF
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.85 x 0.8 (hitbox 0.289, zoom 1), usual 1 x 0.9 (hitbox 0.332, zoom 1), largest 1 x 1 (hitbox 0.35, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+no difference
+
+== Unsexed, bare, for players who don't want to see nudity (compared with: Unsexed, bare)
+no difference
+
+== Male, bare, for players who don't want to see nudity (compared with: Male, bare)
+no difference
+
+== Female, bare, for players who don't want to see nudity (compared with: Female, bare)
+no difference

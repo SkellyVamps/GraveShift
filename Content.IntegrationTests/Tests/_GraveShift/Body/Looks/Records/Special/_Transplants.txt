@@ -1,0 +1,65 @@
+What changes when somebody gets a limb of somebody else. LooksRecord says how to renew this file.
+
+== Human with the head of a Reptilian
+- WFMeridianEarsCatBigColorableInner-cat_big_colorable_inner_primary_BEHIND: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi cat_big_colorable_inner_primary_BEHIND, #AA1111FF
+~ Head: Mobs/Species/Reptilian/parts.rsi head_m, #7F55AAFF
+- DwarfBearCheeks-bearcheeks: _Impstation/Mobs/Customization/Dwarf/head.rsi bearcheeks, #99633DFF, shader unshaded
+- HeadSeptum-septum: _Impstation/Mobs/Customization/Humanoid/snout.rsi septum, #AA1111FF
++ BonemaskFlat-FlatBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi FlatBonemask-marking-head, #AA1111FF [over Head]
++ FacepaintClownMinimalReptilian-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/reptilian.rsi facepaint_clown_minimal [over BonemaskFlat-FlatBonemask-marking-head]
+~ Eyes: Mobs/Customization/eyes.rsi eyes, #C8641EFF
+- HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
+- EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
+- WFMeridianEarsCatBigColorableInner-cat_big_colorable_inner_primary: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi cat_big_colorable_inner_primary, #AA1111FF
+- WFMeridianEarsCatBigColorableInner-cat_big_colorable_inner_secondary: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi cat_big_colorable_inner_secondary, #11AA11FF
++ BigCollarlHead-big-collar: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar, #AA1111FF [over FaceBindi-bindi]
++ BigCollarlHead-big-collar-inside1: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside1, #11AA11FF [over BigCollarlHead-big-collar]
++ BigCollarlHead-big-collar-inside2: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside2, #1111AAFF [over BigCollarlHead-big-collar-inside1]
++ BigCollarlHead-big-collar-inside3: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside3, #AAAA11FF [over BigCollarlHead-big-collar-inside2]
++ BigCollarlHead-big-collar-inside4: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside4, #AA11AAFF [over BigCollarlHead-big-collar-inside3]
++ BigCollarlHead-big-collar-inside5: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside5, #11AAAAFF [over BigCollarlHead-big-collar-inside4]
++ BigCollarlHead-big-collar-inside6: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside6, #777777FF [over BigCollarlHead-big-collar-inside5]
++ DragonHorns-dragon-horns: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi dragon-horns, #AA1111FF [over BigCollarlHead-big-collar-inside6]
+
+== Human with the left arm of a Reptilian
+~ LArm: Mobs/Species/Reptilian/parts.rsi l_arm, #7F55AAFF
+~ LHand: Mobs/Species/Reptilian/parts.rsi l_hand, #7F55AAFF
+
+== Human with the right leg of a Reptilian
+~ RLeg: _White/Mobs/Species/Reptilian/parts.rsi r_leg_digi, #7F55AAFF
+- BodyHairRightLeg-hair_right_leg: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/human_body_hair.rsi hair_right_leg, #AA1111FF
++ CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF [over RLeg]
++ CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopRLeg-r_leg-primary]
+~ RFoot: _White/Mobs/Species/Reptilian/parts.rsi r_foot_digi, #7F55AAFF
+
+== Reptilian with the head of a Human
++ WFMeridianEarsCatBigColorableInner-cat_big_colorable_inner_primary_BEHIND: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi cat_big_colorable_inner_primary_BEHIND, #AA1111FF [over nothing]
+~ Head: Mobs/Species/Human/parts.rsi head_m, #99633DFF
+- BonemaskFlat-FlatBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi FlatBonemask-marking-head, #AA1111FF
+- FacepaintClownMinimalReptilian-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/reptilian.rsi facepaint_clown_minimal
++ DwarfBearCheeks-bearcheeks: _Impstation/Mobs/Customization/Dwarf/head.rsi bearcheeks, #99633DFF, shader unshaded [over Head]
++ HeadSeptum-septum: _Impstation/Mobs/Customization/Humanoid/snout.rsi septum, #AA1111FF [over DwarfBearCheeks-bearcheeks]
+~ Eyes: Mobs/Customization/eyes.rsi eyes, #C8641EFF
+- BigCollarlHead-big-collar: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar, #AA1111FF
+- BigCollarlHead-big-collar-inside1: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside1, #11AA11FF
+- BigCollarlHead-big-collar-inside2: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside2, #1111AAFF
+- BigCollarlHead-big-collar-inside3: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside3, #AAAA11FF
+- BigCollarlHead-big-collar-inside4: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside4, #AA11AAFF
+- BigCollarlHead-big-collar-inside5: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside5, #11AAAAFF
+- BigCollarlHead-big-collar-inside6: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside6, #777777FF
+- DragonHorns-dragon-horns: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi dragon-horns, #AA1111FF
++ EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF [over CoyoteWingsDragon-m_insect_wings_dragon_alt_FRONT_B]
++ WFMeridianEarsCatBigColorableInner-cat_big_colorable_inner_primary: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi cat_big_colorable_inner_primary, #AA1111FF [over EarringsBangleLeft-bangle_l]
++ WFMeridianEarsCatBigColorableInner-cat_big_colorable_inner_secondary: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi cat_big_colorable_inner_secondary, #11AA11FF [over WFMeridianEarsCatBigColorableInner-cat_big_colorable_inner_primary]
+
+== Reptilian with the left arm of a Human
+~ LArm: Mobs/Species/Human/parts.rsi l_arm, #99633DFF
+~ LHand: Mobs/Species/Human/parts.rsi l_hand, #99633DFF
+
+== Reptilian with the right leg of a Human
+~ RLeg: Mobs/Species/Human/parts.rsi r_leg, #99633DFF
+- CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
++ BodyHairRightLeg-hair_right_leg: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/human_body_hair.rsi hair_right_leg, #AA1111FF [over RLeg]
+~ RFoot: Mobs/Species/Human/parts.rsi r_foot, #99633DFF

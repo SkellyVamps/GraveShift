@@ -279,3 +279,11 @@ Entries:
     message: "The slow healing by oneself pauses for 5 seconds after you take damage, for all species and for creatures such as xenomorphs, bingles and rat kings."
   id: 23
   time: '2026-12-26T23:50:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Skeletons can be gibbed again."
+  - type: Fix
+    message: "The left arm gauze marking is visible again."
+  id: 24
+  time: '2026-12-27T05:30:00.0000000+00:00'

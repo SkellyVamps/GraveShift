@@ -1,0 +1,62 @@
+What a character of Chitinid may look like. LooksRecord says how to renew this file.
+* takes the colour of the skin. ^ is kept, but isn't offered in the character editor. ! is offered, but isn't kept (probably a fault).
+
+== skin
+#000000 becomes #2C2C2CFF
+#FFFFFF is allowed
+#808080 is allowed
+#FF0000 is allowed
+#00FF00 is allowed
+#0000FF is allowed
+#7F55AA is allowed
+#F5C9A3 is allowed
+#3B2A1D is allowed
+
+== Male
+[Chest] 10 allowed, at most 1, limit 1
+  ChitinidChestCharred ChitinidChestPlated ChitinidChestRadiant ChitinidChestSpotted ChitinidChestStripes
+  ChitinidChestToxic WFMeridianMarkingBeeChest WFMeridianMarkingChitinChest WFMeridianMarkingScolipedeChest
+  WFMeridianMarkingScolipedeSpikesChest
+[Head] 11 allowed, at most 1, limit 1
+  BlinkingEyeBoth BlinkingEyeLeft BlinkingEyeRight ChitinidHeadCharred ChitinidHeadRadiant ChitinidHeadSpotted
+  ChitinidHeadStripes ChitinidHeadToxic SingleAntenna WFMeridianMarkingInsectAntennaeHead WFMeridianMarkingScolipedeHead
+[HeadSide] 4 allowed, at most 1, limit 1
+  WFMeridianFluffInsectFemaleTertiary WFMeridianFluffInsectMaleTertiary WFMeridianFluffSnowDualColor
+  WFMeridianFluffWhiteFly
+[HeadTop] 25 allowed, at most 1, limit 1, required, given if none is chosen: ChitinidAntennasDefault
+  ChitinidAntennasBee ChitinidAntennasCurly ChitinidAntennasDefault ChitinidAntennasFirefly ChitinidAntennasGray
+  ChitinidAntennasLong ChitinidAntennasRadar ChitinidAntennasShort ChitinidAntennasSlick ChitinidAntennasSpeed
+  EarsAntennaFuzzball EarsAntennaSimple1 EarsAntennaSimple2 EarsFourEars2 EarsPede WFMeridianAntennaeDipped
+  WFMeridianEarsBasicAntenna WFMeridianEarsEyeAntenna WFMeridianEarsFourEars1 WFMeridianEarsFourEars3
+  WFMeridianEarsGeniculateAntenna WFMeridianEarsMediumSetaceousAntenna WFMeridianEarsRoyalAntenna
+  WFMeridianEarsSetaceousAntenna WFMeridianEarsStraightAntenna
+[LeftArm] 10 allowed, at most 3, limit 3
+  ChitinidLArmCharred ChitinidLArmPlated ChitinidLArmRadiant ChitinidLArmSpotted ChitinidLArmStripes ChitinidLArmToxic
+  ChitinidRArmRadiant WFMeridianMarkingBeeLArm WFMeridianMarkingChitinLArm WFMeridianMarkingWhiteflyGrayscaleLArm
+[LeftHand] 1 allowed, all fit at once, limit none
+  WFMeridianMarkingChitinLHand
+[LeftLeg] 8 allowed, at most 3, limit 3
+  ChitinidLLegCharred ChitinidLLegRadiant ChitinidLLegSpotted ChitinidLLegStripes ChitinidLLegToxic
+  WFMeridianMarkingBeeLLeg WFMeridianMarkingChitinLLeg WFMeridianMarkingWhiteflyGrayscaleLLeg
+[Overlay] 18 allowed, all fit at once, limit none
+  GauzeHead GauzeMothBlindfold GauzeMothLeftEyePad GauzeMothLeftEyePatch GauzeMothLowerLegLeft GauzeMothLowerLegRight
+  GauzeMothRightEyePad GauzeMothRightEyePatch GauzeMothShoulder GauzeMothStomach GauzeMothUpperArmLeft
+  GauzeMothUpperArmRight GauzeMothUpperLegLeft GauzeMothUpperLegRight WFMeridianMarkingChitinLFoot
+  WFMeridianMarkingChitinRFoot WFMeridianMarkingScolipedeLFoot WFMeridianMarkingScolipedeRFoot
+[RightArm] 8 allowed, at most 3, limit 3
+  ChitinidRArmCharred ChitinidRArmPlated ChitinidRArmSpotted ChitinidRArmStripes ChitinidRArmToxic
+  WFMeridianMarkingBeeRArm WFMeridianMarkingChitinRArm WFMeridianMarkingWhiteflyGrayscaleRArm
+[RightHand] 1 allowed, all fit at once, limit none
+  WFMeridianMarkingChitinRHand
+[RightLeg] 8 allowed, at most 3, limit 3
+  ChitinidRLegCharred ChitinidRLegRadiant ChitinidRLegSpotted ChitinidRLegStripes ChitinidRLegToxic
+  WFMeridianMarkingBeeRLeg WFMeridianMarkingChitinRLeg WFMeridianMarkingWhiteflyGrayscaleRLeg
+[Snout] 5 allowed, at most 1, limit 1
+  SnoutBug SnoutPede WFMeridianSnoutBugNoAntennaeBelowHair WFMeridianSnoutDragonfly WFMeridianSnoutMandiblesTop
+[Tail] 20 allowed, at most 1, limit 1, required, given if none is chosen: ChitinidWingsDefault
+  BeeWingsBubber BeetleWingsBubber ChitinidWingsBee ChitinidWingsDefault ChitinidWingsFirefly ChitinidWingsHoneypot
+  ChitinidWingsSmooth ChitinidWingsStubby CoyoteWingsSepulchre FairyWings FairyWingsBubber InsectWingsBubber
+  LowJewelTopWingsBubber LowWingsBubber TailBee TailPede TailQueenBee WFMeridianTailInsectUnderbelly
+  WFMeridianWingsMantisAltTop WFMeridianWingsTriWings
+
+== Female: the same as Male

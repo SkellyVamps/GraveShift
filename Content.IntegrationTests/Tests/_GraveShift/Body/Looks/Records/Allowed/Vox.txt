@@ -1,0 +1,76 @@
+What a character of Vox may look like. LooksRecord says how to renew this file.
+* takes the colour of the skin. ^ is kept, but isn't offered in the character editor. ! is offered, but isn't kept (probably a fault).
+
+== skin
+#000000 becomes #5B4949FF
+#FFFFFF becomes #8C7070FF
+#808080 becomes #806666FF
+#FF0000 becomes #8C4646FF
+#00FF00 becomes #1C8C1CFF
+#0000FF becomes #444488FF
+#7F55AA becomes #644386FF
+#F5C9A3 becomes #8C735DFF
+#3B2A1D becomes #5B412DFF
+
+== Unsexed
+[Chest] 19 allowed, at most 1, limit 1
+  AurelianVoxRoboticChest ScarsVoxClawTorso SpotsChest TattooVoxChestV TattooVoxHiveChest TattooVoxNightbelt
+  TattooVoxNightlingChest TattooVoxUnderbelly VChest VoxBelly VoxChestPlumage VoxScarChest VoxScarChestBullets
+  VoxScarIncision VoxScarMangled VoxScarSpinal VoxScarStomachBullets VoxScarTopSurgeryLong VoxScarTopSurgeryShort
+[FacialHair] 9 allowed, 1 is worn, limit 1
+  BeardPadovana VoxFacialHairBeard VoxFacialHairColonel VoxFacialHairFu VoxFacialHairMane VoxFacialHairManeSmall
+  VoxFacialHairNeck VoxFacialHairRuffBeard VoxFacialHairTufts
+[Hair] 44 allowed, 1 is worn, limit 1
+  AurelianVoxHairLongQuills AurelianVoxHairMohawk AurelianVoxHairQuills AurelianVoxHairshortQuills HairPadovana
+  HijabFashionableVox HijabSimpleVox TichelFashionableVox TichelSimpleVox VoxBald VoxEmover VoxHairAfro VoxHairBraids
+  VoxHairBushy VoxHairCatfish VoxHairCrestedQuills VoxHairCropped VoxHairEmperorQuills VoxHairFlowing VoxHairHawk
+  VoxHairHedgehog VoxHairHorns VoxHairKeelQuills VoxHairKeetQuills VoxHairKingly VoxHairLongBraid VoxHairMadScientist
+  VoxHairMange VoxHairMohawk VoxHairNights VoxHairPony VoxHairRazor VoxHairRazorClipped VoxHairRuffhawk
+  VoxHairShortQuills VoxHairSlick VoxHairSortBraid VoxHairSpotty VoxHairSurf VoxHairTielQuills VoxHairWiseBraid
+  VoxHairYasu VoxPolish VoxWindswept
+[Head] 32 allowed, at most 4, limit 4, required
+  AurelianVoxBeak AurelianVoxCrest AurelianVoxNeckMarkings AurelianVoxRoboticHead BlinkingEyeBoth BlinkingEyeLeft
+  BlinkingEyeRight ScarsVoxBigslashLeftHead ScarsVoxBigslashRightHead ScarsVoxRoadrashLeftHead ScarsVoxRoadrashRightHead
+  ScarsVoxSlashLeftHead ScarsVoxSlashRightHead TattooVoxArrowHead TattooVoxNightlingHead VoxCheek VoxCheeks VoxEarhole
+  VoxHeadGradient VoxNeckband VoxScarBlasted VoxScarEyeLeft VoxScarEyeLeftSmall VoxScarEyeRight VoxScarEyeRightSmall
+  VoxScarFace1 VoxScarFace2 VoxScarNeck VoxVisage VoxVisageL VoxVisageR WFMeridianMarkingCorvidHead
+[HeadSide] 6 allowed, all fit at once, limit none
+  LargeComb LargeWattle SideQuills SmallWattle VoxStreamers WFMeridianFrillsRamatanSharp
+[LeftArm] 6 allowed, at most 2, limit 2, given if none is chosen: VoxLArmScales
+  AurelianVoxArmMarkingsLeft AurelianVoxRoboticArmLeft SpotsArmL TattooVoxHeartLeftArm VoxArmsStripesLHand VoxLArmScales
+[LeftFoot] 5 allowed, at most 2, limit 2, given if none is chosen: VoxLFootScales
+  AurelianVoxClawsFeetLeft AurelianVoxRoboticFootLeft AurelianVoxScutesLegsLeft VoxFootGradientLFoot VoxLFootScales
+[LeftHand] 5 allowed, at most 2, limit 2, given if none is chosen: VoxLHandScales
+  AurelianVoxRoboticHandLeft AurelianVoxScutesArmsLeft VoxHandGradientLHand VoxLArmProsthetic VoxLHandScales
+[LeftLeg] 6 allowed, at most 2, limit 2, given if none is chosen: VoxLLegScales
+  AurelianVoxRoboticLegLeft FeatheredLegL VoxFeatheredLegLeft VoxLLegScales VoxLegGradientLLeg VoxLegsStripesLLeg
+[Overlay] 21 allowed, all fit at once, limit none
+  FriendsOfAFeather SpotsTail TailBloom TattooEyeVoxLeft TattooEyeVoxRight TattooEyeshadowVoxLarge
+  TattooEyeshadowVoxMedium TattooEyeshadowVoxSmall TattooVoxTailRing VoxAllSeeing VoxChains VoxFootSpines VoxSunAndMoon
+  VoxTailBell VoxTailLantern VoxTailSingleStripe VoxTailSmallPlume VoxTailSpines VoxTailStripes VoxTattooEyeliner
+  VoxThirdEye
+[RightArm] 6 allowed, at most 2, limit 2, given if none is chosen: VoxRArmScales
+  AurelianVoxArmMarkingsRight AurelianVoxRoboticArmRight SpotsArmR TattooVoxHeartRightArm VoxArmsStripesRHand
+  VoxRArmScales
+[RightFoot] 5 allowed, at most 2, limit 2, given if none is chosen: VoxRFootScales
+  AurelianVoxClawsFeetRight AurelianVoxRoboticFootRight AurelianVoxScutesLegsRight VoxFootGradientRFoot VoxRFootScales
+[RightHand] 5 allowed, at most 2, limit 2, given if none is chosen: VoxRHandScales
+  AurelianVoxRoboticHandRight AurelianVoxScutesArmsRight VoxHandGradientRHand VoxRArmProsthetic VoxRHandScales
+[RightLeg] 6 allowed, at most 2, limit 2, given if none is chosen: VoxRLegScales
+  AurelianVoxRoboticLegRight FeatheredLegR VoxFeatheredLegRight VoxLegGradientRLeg VoxLegsStripesRLeg VoxRLegScales
+[Snout] 17 allowed, at most 1, limit 1, required, given if none is chosen: VoxBeak
+  BonemaskBeak SnoutBigBeak SnoutBigBeakShort SnoutBird SnoutBirdSmall SnoutHookBeak SnoutSlimBeak SnoutSlimBeakShort
+  SnoutToucan VoxBeak VoxBeakColor VoxBeakHooked VoxBeakShaved VoxBeakSplit VoxBeakSquareCere VoxBeakTipped
+  WFMeridianSnoutCorvidBeak
+[SnoutCover] 2 allowed, at most 1, limit 1
+  VoxBeakCoverStripe VoxBeakCoverTip
+[Tail] 28 allowed, all fit at once, limit none
+  AurelianVoxRoboticTail AurelianVoxTail ImpVoxTailSplit TailAvian1 TailAvian2 TailCrow VoxBushTail VoxCocktail
+  VoxPeafowlTail VoxPlumage VoxSeveredTail VoxShaggyTail VoxTail VoxTailBack VoxTailBalled VoxTailBig VoxTailDocked
+  VoxTailNub VoxTailRaptor VoxTailShort VoxTailShort1 VoxTailShort2 VoxTailSpikes VoxTailSplit VoxTailSplit2
+  WFMeridianTailVoxPrimalisAlbinoTail WFMeridianTailVoxTail WFMeridianTailVoxTailAnimated
+[UndergarmentBottom] 8 allowed, at most 1, limit 1
+  UndergarmentBottomBoxersVox UndergarmentBottomBriefsVox UndergarmentBottomSatinVox UnderwearBriefsVox
+  UnderwearHighWaisted UnderwearLowridersV UnderwearStrappy UnderwearTangaV
+[UndergarmentTop] 4 allowed, at most 1, limit 1
+  UndergarmentTopBinderVox UndergarmentTopBraVox UndergarmentTopSportsbraVox UndergarmentTopTanktopVox

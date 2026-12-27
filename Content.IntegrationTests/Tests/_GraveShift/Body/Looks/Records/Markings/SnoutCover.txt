@@ -1,0 +1,10 @@
+How the client draws the markings of the kind SnoutCover. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== on Vox Unsexed, starts with #4C3366FF: over Snout Mobs/Customization/vox_tattoos.rsi, colours 1
+VoxBeakCoverStripe: beakcover_stripe
+VoxBeakCoverTip: beakcover_tip
+
+== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi, colours 1
+VulpSnoutTop: snout-top
+VulpSnoutVulpineLines: vulpine-lines

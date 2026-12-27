@@ -1,0 +1,484 @@
+The looks of Hydrakin. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Unsexed, bare
+TailBehind: empty
+Groin: empty
+Chest: _Obelisk/Mobs/Species/Hydrakin/parts.rsi chest_m, #7F55AAFF
+Head: _Obelisk/Mobs/Species/Hydrakin/parts.rsi head_m, #7F55AAFF
+HydrakinEyesDefault-eyes_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi eyes_default, #1EC864FF
+Snout: empty
+Eyes: empty
+RArm: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_arm, #7F55AAFF
+LArm: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_arm, #7F55AAFF
+RLeg: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_leg, #7F55AAFF
+LLeg: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_leg, #7F55AAFF
+UndergarmentBottom: empty
+UndergarmentTop: empty
+jumpsuit: empty
+LFoot: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_foot, #7F55AAFF
+RFoot: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_foot, #7F55AAFF
+LHand: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_hand, #7F55AAFF
+RHand: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_hand, #7F55AAFF
+Face: empty
+gloves: empty
+shoes: empty
+ears: empty
+eyes: empty
+id: empty
+outerClothing: empty
+TailBehindBackpack: empty
+belt: empty
+back: empty
+TailOversuit: empty
+neck: empty
+SnoutCover: empty
+FacialHair: empty
+HeadSide: empty
+maskalt: empty
+Hair: empty
+mask: empty
+HeadTop: empty
+HydrakinEarsDefault-ears_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi ears_default, #7F55AAFF
+Tail: empty
+HydrakinTailDefault-tail_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi tail_default, #7F55AAFF
+Wings: empty
+head: empty
+pocket1: empty
+pocket2: empty
+Handcuffs: empty
+clownedon: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Male, bare (compared with: Unsexed, bare)
+no difference
+
+== Female, bare (compared with: Unsexed, bare)
+~ Chest: _Obelisk/Mobs/Species/Hydrakin/parts.rsi chest_f, #7F55AAFF
+~ Head: _Obelisk/Mobs/Species/Hydrakin/parts.rsi head_f, #7F55AAFF
+
+== Unsexed, jumpsuit, shoes, gloves and backpack (compared with: Unsexed, bare)
++ jumpsuit-0-displacement: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0-displacement: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi gloves, bends gloves-0 [over gloves]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND, shader DisplacedDraw [over gloves-0-displacement]
++ shoes-0-displacement: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi shoes, bends shoes-0 [over shoes]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF, shader DisplacedDraw [over shoes-0-displacement]
++ shoes-1-displacement: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi shoes, bends shoes-1 [over shoes-0]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET, shader DisplacedDraw [over shoes-1-displacement]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== Male, jumpsuit, shoes, gloves and backpack (compared with: Male, bare)
++ jumpsuit-0-displacement: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0-displacement: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi gloves, bends gloves-0 [over gloves]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND, shader DisplacedDraw [over gloves-0-displacement]
++ shoes-0-displacement: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi shoes, bends shoes-0 [over shoes]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF, shader DisplacedDraw [over shoes-0-displacement]
++ shoes-1-displacement: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi shoes, bends shoes-1 [over shoes-0]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET, shader DisplacedDraw [over shoes-1-displacement]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== Female, jumpsuit, shoes, gloves and backpack (compared with: Female, bare)
++ jumpsuit-0-displacement: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0-displacement: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi gloves, bends gloves-0 [over gloves]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND, shader DisplacedDraw [over gloves-0-displacement]
++ shoes-0-displacement: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi shoes, bends shoes-0 [over shoes]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF, shader DisplacedDraw [over shoes-0-displacement]
++ shoes-1-displacement: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi shoes, bends shoes-1 [over shoes-0]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET, shader DisplacedDraw [over shoes-1-displacement]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== marking BatWingsBubber - kind Tail, over Tail (compared with: Unsexed, bare)
+- HydrakinTailDefault-tail_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi tail_default, #7F55AAFF
++ BatWingsBubber-m_wings_bat_behind: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_bat_behind, #AA1111FF [over Tail]
+
+== marking EarsAxolotl - kind HeadTop, linked colours, over HeadTop, several pictures (compared with: Unsexed, bare)
+- HydrakinEarsDefault-ears_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi ears_default, #7F55AAFF
++ EarsAxolotl-m_ears_axolotl_FRONT: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_axolotl_FRONT, #AA1111FF [over HeadTop]
++ EarsAxolotl-m_ears_axolotl_ADJ: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_axolotl_ADJ, #AA1111FF [over EarsAxolotl-m_ears_axolotl_FRONT]
+
+== marking HydrakinEnforcerChest - kind Chest, over Chest (compared with: Unsexed, bare)
++ HydrakinEnforcerChest-hydrakin_torso_enforcer: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_torso_enforcer, #AA1111FF [over Chest]
+
+== marking HydrakinEnforcerHead - kind HeadSide, over Head (compared with: Unsexed, bare)
++ HydrakinEnforcerHead-hydrakin_head_enforcer: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_head_enforcer, #AA1111FF [over HydrakinEyesDefault-eyes_default]
+
+== marking HydrakinEnforcerLeftArm - kind Arms, over LArm (compared with: Unsexed, bare)
++ HydrakinEnforcerLeftArm-hydrakin_arm_enforcer_L: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_arm_enforcer_L, #AA1111FF [over LArm]
+
+== marking HydrakinEnforcerLeftLeg - kind Legs, over LLeg (compared with: Unsexed, bare)
++ HydrakinEnforcerLeftLeg-hydrakin_leg_enforcer_L: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_leg_enforcer_L, #AA1111FF [over LLeg]
+
+== marking HydrakinEyesDefault - kind Head, over Head (compared with: Unsexed, bare)
+~ HydrakinEyesDefault-eyes_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi eyes_default, #AA1111FF
+
+== marking TailSpikes - kind Tail, linked colours, over TailBehind, over TailOversuit, several pictures, wags (compared with: Unsexed, bare)
++ TailSpikes-m_tail_spikes_BEHIND: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_spikes_BEHIND, #AA1111FF [over TailBehind]
++ TailSpikes-m_tail_spikes_FRONT: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_spikes_FRONT, #AA1111FF [over TailOversuit]
+- HydrakinTailDefault-tail_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi tail_default, #7F55AAFF
+
+== marking UndershirtDefaultF - kind UndergarmentTop, over UndergarmentTop (compared with: Female, bare)
++ UndershirtDefaultF-undershirtf: _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Humanoid/undergarmenttop.rsi undershirtf, #AA1111FF [over UndergarmentTop]
+
+== marking WFMeridianFrillsHorns - kind HeadSide, over HeadSide (compared with: Unsexed, bare)
++ WFMeridianFrillsHorns-horns: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/frills.rsi horns, #AA1111FF [over HeadSide]
+
+== marking WFMeridianMarkingDrakeBoneLHand - kind LeftHand, over LHand (compared with: Unsexed, bare)
++ WFMeridianMarkingDrakeBoneLHand-drake_bone_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_l_hand, #AA1111FF [over LHand]
+
+== marking WFMeridianMarkingDrakeBoneRHand - kind RightHand, over RHand (compared with: Unsexed, bare)
++ WFMeridianMarkingDrakeBoneRHand-drake_bone_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_r_hand, #AA1111FF [over RHand]
+
+== marking WFMeridianMarkingGuilmonMarkLLeg - kind LeftLeg, over LLeg (compared with: Unsexed, bare)
++ WFMeridianMarkingGuilmonMarkLLeg-guilmon_mark_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_l_leg, #AA1111FF [over LLeg]
+
+== marking WFMeridianMarkingGuilmonMarkRArm - kind RightArm, over RArm (compared with: Unsexed, bare)
++ WFMeridianMarkingGuilmonMarkRArm-guilmon_mark_r_arm: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi guilmon_mark_r_arm, #AA1111FF [over RArm]
+
+== marking WFMeridianMarkingGuilmonMarkRFoot - kind Overlay, over RFoot (compared with: Unsexed, bare)
++ WFMeridianMarkingGuilmonMarkRFoot-guilmon_mark_r_foot: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_r_foot, #AA1111FF [over RFoot]
+
+== marking WFMeridianMarkingGuilmonMarkRLeg - kind RightLeg, over RLeg (compared with: Unsexed, bare)
++ WFMeridianMarkingGuilmonMarkRLeg-guilmon_mark_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_r_leg, #AA1111FF [over RLeg]
+
+== wagging TailSpikes (compared with: marking TailSpikes - kind Tail, linked colours, over TailBehind, over TailOversuit, several pictures, wags)
+- TailSpikes-m_tail_spikes_BEHIND: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_spikes_BEHIND, #AA1111FF
++ TailSpikesWag-m_waggingtail_spikes_BEHIND: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_waggingtail_spikes_BEHIND, #AA1111FF [over TailBehind]
+- TailSpikes-m_tail_spikes_FRONT: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_spikes_FRONT, #AA1111FF
++ TailSpikesWag-m_waggingtail_spikes_FRONT: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_waggingtail_spikes_FRONT, #AA1111FF [over TailOversuit]
+
+== dressed up: one marking of each category (compared with: Unsexed, bare)
++ HydrakinEnforcerChest-hydrakin_torso_enforcer: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_torso_enforcer, #AA1111FF [over Chest]
+~ HydrakinEyesDefault-eyes_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi eyes_default, #AA1111FF
++ HydrakinEnforcerHead-hydrakin_head_enforcer: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_head_enforcer, #AA1111FF [over HydrakinEyesDefault-eyes_default]
++ WFMeridianMarkingGuilmonMarkRArm-guilmon_mark_r_arm: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi guilmon_mark_r_arm, #AA1111FF [over RArm]
++ HydrakinEnforcerLeftArm-hydrakin_arm_enforcer_L: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_arm_enforcer_L, #AA1111FF [over LArm]
++ WFMeridianMarkingGuilmonMarkRLeg-guilmon_mark_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_r_leg, #AA1111FF [over RLeg]
++ WFMeridianMarkingGuilmonMarkLLeg-guilmon_mark_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_l_leg, #AA1111FF [over LLeg]
++ HydrakinEnforcerLeftLeg-hydrakin_leg_enforcer_L: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_leg_enforcer_L, #AA1111FF [over WFMeridianMarkingGuilmonMarkLLeg-guilmon_mark_l_leg]
++ WFMeridianMarkingGuilmonMarkRFoot-guilmon_mark_r_foot: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_r_foot, #AA1111FF [over RFoot]
++ WFMeridianMarkingDrakeBoneLHand-drake_bone_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_l_hand, #AA1111FF [over LHand]
++ WFMeridianMarkingDrakeBoneRHand-drake_bone_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_r_hand, #AA1111FF [over RHand]
+- HydrakinEarsDefault-ears_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi ears_default, #7F55AAFF
++ EarsAxolotl-m_ears_axolotl_FRONT: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_axolotl_FRONT, #AA1111FF [over HeadTop]
++ EarsAxolotl-m_ears_axolotl_ADJ: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_axolotl_ADJ, #AA1111FF [over EarsAxolotl-m_ears_axolotl_FRONT]
+- HydrakinTailDefault-tail_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi tail_default, #7F55AAFF
++ BatWingsBubber-m_wings_bat_behind: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_bat_behind, #AA1111FF [over Tail]
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+- WFMeridianMarkingGuilmonMarkRFoot-guilmon_mark_r_foot: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_r_foot, #AA1111FF
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET-hydrakin [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
++ head-0-displacement: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi head, bends head-0 [over head]
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET, shader DisplacedDraw [over head-0-displacement]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK-hydrakin [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING-hydrakin [over outerClothing]
+
+== without groin (compared with: Male, bare)
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+- HydrakinTailDefault-tail_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi tail_default, #7F55AAFF
+
+== severed with the groin: GroinHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+HydrakinTailDefault-tail_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi tail_default, #7F55AAFF
+
+== severed with the groin: RightLegHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_leg, #7F55AAFF
+
+== severed with the groin: RightFootHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_leg, #7F55AAFF
+
+== severed with the groin: LeftFootHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_foot, #7F55AAFF
+
+== without head (compared with: Male, bare)
+~ Head: empty
+- HydrakinEyesDefault-eyes_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi eyes_default, #1EC864FF
+- HydrakinEarsDefault-ears_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi ears_default, #7F55AAFF
+
+== severed with the head: HeadHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi head_m, #7F55AAFF
+HydrakinEarsDefault-ears_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi ears_default, #7F55AAFF
+HydrakinEyesDefault-eyes_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi eyes_default, #1EC864FF
+
+== without groin (compared with: Female, bare)
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+- HydrakinTailDefault-tail_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi tail_default, #7F55AAFF
+
+== severed with the groin: GroinHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+HydrakinTailDefault-tail_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi tail_default, #7F55AAFF
+
+== severed with the groin: RightLegHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_leg, #7F55AAFF
+
+== severed with the groin: RightFootHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_leg, #7F55AAFF
+
+== severed with the groin: LeftFootHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_foot, #7F55AAFF
+
+== without head (compared with: Female, bare)
+~ Head: empty
+- HydrakinEyesDefault-eyes_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi eyes_default, #1EC864FF
+- HydrakinEarsDefault-ears_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi ears_default, #7F55AAFF
+
+== severed with the head: HeadHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+HydrakinEarsDefault-ears_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi ears_default, #7F55AAFF
+HydrakinEyesDefault-eyes_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi eyes_default, #1EC864FF
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+- WFMeridianMarkingGuilmonMarkRLeg-guilmon_mark_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_r_leg, #AA1111FF
+~ LLeg: empty
+- WFMeridianMarkingGuilmonMarkLLeg-guilmon_mark_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_l_leg, #AA1111FF
+- HydrakinEnforcerLeftLeg-hydrakin_leg_enforcer_L: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_leg_enforcer_L, #AA1111FF
+~ LFoot: empty
+~ RFoot: empty
+- BatWingsBubber-m_wings_bat_behind: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_bat_behind, #AA1111FF
+
+== severed with the groin: GroinHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+BatWingsBubber-m_wings_bat_behind: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_bat_behind, #AA1111FF
+
+== severed with the groin: RightLegHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_leg, #7F55AAFF
+WFMeridianMarkingGuilmonMarkRLeg-guilmon_mark_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_r_leg, #AA1111FF
+
+== severed with the groin: RightFootHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_leg, #7F55AAFF
+WFMeridianMarkingGuilmonMarkLLeg-guilmon_mark_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_l_leg, #AA1111FF
+
+== severed with the groin: LeftFootHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_foot, #7F55AAFF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+- HydrakinEyesDefault-eyes_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi eyes_default, #AA1111FF
+- HydrakinEnforcerHead-hydrakin_head_enforcer: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_head_enforcer, #AA1111FF
+- EarsAxolotl-m_ears_axolotl_FRONT: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_axolotl_FRONT, #AA1111FF
+- EarsAxolotl-m_ears_axolotl_ADJ: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_axolotl_ADJ, #AA1111FF
+
+== severed with the head: HeadHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi head_m, #7F55AAFF
+EarsAxolotl-m_ears_axolotl_ADJ: colours not compared
+EarsAxolotl-m_ears_axolotl_FRONT: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_axolotl_FRONT, #AA1111FF
+HydrakinEnforcerHead-hydrakin_head_enforcer: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_head_enforcer, #AA1111FF
+HydrakinEyesDefault-eyes_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi eyes_default, #AA1111FF
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+- HydrakinEnforcerLeftArm-hydrakin_arm_enforcer_L: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_arm_enforcer_L, #AA1111FF
+~ LHand: empty
+- WFMeridianMarkingDrakeBoneLHand-drake_bone_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_l_hand, #AA1111FF
+
+== severed with the left arm: LeftArmHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_arm, #7F55AAFF
+WFMeridianMarkingDrakeBoneLHand-drake_bone_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_l_hand, #AA1111FF
+
+== severed with the left arm: LeftHandHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_hand, #7F55AAFF
+WFMeridianMarkingDrakeBoneLHand-drake_bone_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_l_hand, #AA1111FF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+
+== severed with the left foot: LeftFootHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_foot, #7F55AAFF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+- WFMeridianMarkingDrakeBoneLHand-drake_bone_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_l_hand, #AA1111FF
+
+== severed with the left hand: LeftHandHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_hand, #7F55AAFF
+WFMeridianMarkingDrakeBoneLHand-drake_bone_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_l_hand, #AA1111FF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+- WFMeridianMarkingGuilmonMarkLLeg-guilmon_mark_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_l_leg, #AA1111FF
+- HydrakinEnforcerLeftLeg-hydrakin_leg_enforcer_L: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_leg_enforcer_L, #AA1111FF
+~ LFoot: empty
+
+== severed with the left leg: LeftLegHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_leg, #7F55AAFF
+WFMeridianMarkingGuilmonMarkLLeg-guilmon_mark_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_l_leg, #AA1111FF
+
+== severed with the left leg: LeftFootHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_foot, #7F55AAFF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+- WFMeridianMarkingGuilmonMarkRArm-guilmon_mark_r_arm: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi guilmon_mark_r_arm, #AA1111FF
+~ RHand: empty
+- WFMeridianMarkingDrakeBoneRHand-drake_bone_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_r_hand, #AA1111FF
+
+== severed with the right arm: RightArmHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_arm, #7F55AAFF
+WFMeridianMarkingDrakeBoneRHand-drake_bone_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_r_hand, #AA1111FF
+WFMeridianMarkingGuilmonMarkRArm-guilmon_mark_r_arm: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi guilmon_mark_r_arm, #AA1111FF
+
+== severed with the right arm: RightHandHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_hand, #7F55AAFF
+WFMeridianMarkingDrakeBoneRHand-drake_bone_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_r_hand, #AA1111FF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+
+== severed with the right foot: RightFootHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_foot, #7F55AAFF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+- WFMeridianMarkingDrakeBoneRHand-drake_bone_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_r_hand, #AA1111FF
+
+== severed with the right hand: RightHandHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_hand, #7F55AAFF
+WFMeridianMarkingDrakeBoneRHand-drake_bone_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_r_hand, #AA1111FF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+- WFMeridianMarkingGuilmonMarkRLeg-guilmon_mark_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_r_leg, #AA1111FF
+~ RFoot: empty
+
+== severed with the right leg: RightLegHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_leg, #7F55AAFF
+WFMeridianMarkingGuilmonMarkRLeg-guilmon_mark_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_r_leg, #AA1111FF
+
+== severed with the right leg: RightFootHydrakin
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_foot, #7F55AAFF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+- WFMeridianMarkingDrakeBoneLHand-drake_bone_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_l_hand, #AA1111FF
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+- WFMeridianMarkingGuilmonMarkLLeg-guilmon_mark_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_l_leg, #AA1111FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+- WFMeridianMarkingGuilmonMarkRArm-guilmon_mark_r_arm: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi guilmon_mark_r_arm, #AA1111FF
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+- WFMeridianMarkingDrakeBoneRHand-drake_bone_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_r_hand, #AA1111FF
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+- WFMeridianMarkingGuilmonMarkRLeg-guilmon_mark_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_r_leg, #AA1111FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.85 x 0.8 (hitbox 0.289, zoom 1), usual 1 x 1 (hitbox 0.35, zoom 1), largest 1.15 x 1.2 (hitbox 0.411, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== after wagging TailSpikes (compared with: marking TailSpikes - kind Tail, linked colours, over TailBehind, over TailOversuit, several pictures, wags)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+no difference
+
+== Unsexed, bare, for players who don't want to see nudity (compared with: Unsexed, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]
+
+== Male, bare, for players who don't want to see nudity (compared with: Male, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]
+
+== Female, bare, for players who don't want to see nudity (compared with: Female, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]

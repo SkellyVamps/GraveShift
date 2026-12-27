@@ -1,0 +1,71 @@
+What changes in the looks of a dressed up Kobold. LooksRecord says how to renew this file.
+Only what is seen. The usual look is in the file of the species.
+
+== hulk with laser eyes
+~ Chest: Mobs/Animals/kobold.rsi chest_m, #4EDB53FF
+~ Eyes: Mobs/Animals/kobold.rsi eyes, #910C17FF
+~ Groin: Mobs/Animals/kobold.rsi groin_m, #4EDB53FF
+~ Head: Mobs/Animals/kobold.rsi head_m, #4EDB53FF
+- HeadTop: Mobs/Customization/reptilian_parts.rsi horns_short
+~ LArm: Mobs/Animals/kobold.rsi l_arm, #4EDB53FF
+~ LFoot: Mobs/Animals/kobold.rsi l_foot, #4EDB53FF
+~ LHand: Mobs/Animals/kobold.rsi l_hand, #4EDB53FF
+~ LLeg: Mobs/Animals/kobold.rsi l_leg, #4EDB53FF
+~ RArm: Mobs/Animals/kobold.rsi r_arm, #4EDB53FF
+~ RFoot: Mobs/Animals/kobold.rsi r_foot, #4EDB53FF
+~ RHand: Mobs/Animals/kobold.rsi r_hand, #4EDB53FF
+~ RLeg: Mobs/Animals/kobold.rsi r_leg, #4EDB53FF
+- Tail: Mobs/Animals/kobold.rsi tail, #7F55AAFF
++ whole sprite: scale 1.25 x 1.25 [over outline]
+
+== limbs with a colour and a shader of their own, as a second skin gives
+~ Chest: Mobs/Animals/kobold.rsi chest_m, #C8641EFF, shader unshaded
+~ Groin: Mobs/Animals/kobold.rsi groin_m, #C8641EFF, shader unshaded
+~ LArm: Mobs/Animals/kobold.rsi l_arm, #C8641EFF, shader unshaded
+~ LFoot: Mobs/Animals/kobold.rsi l_foot, #C8641EFF, shader unshaded
+~ LHand: Mobs/Animals/kobold.rsi l_hand, #C8641EFF, shader unshaded
+~ LLeg: Mobs/Animals/kobold.rsi l_leg, #C8641EFF, shader unshaded
+~ RArm: Mobs/Animals/kobold.rsi r_arm, #C8641EFF, shader unshaded
+~ RFoot: Mobs/Animals/kobold.rsi r_foot, #C8641EFF, shader unshaded
+~ RHand: Mobs/Animals/kobold.rsi r_hand, #C8641EFF, shader unshaded
+~ RLeg: Mobs/Animals/kobold.rsi r_leg, #C8641EFF, shader unshaded
+
+== another colour of skin and eyes
+~ Head: Mobs/Animals/kobold.rsi head_m, #1E64C8FF
+~ Chest: Mobs/Animals/kobold.rsi chest_m, #1E64C8FF
+~ Groin: Mobs/Animals/kobold.rsi groin_m, #1E64C8FF
+~ Tail: Mobs/Animals/kobold.rsi tail, #1E64C8FF
+~ Eyes: Mobs/Animals/kobold.rsi eyes, #C8641EFF
+~ LArm: Mobs/Animals/kobold.rsi l_arm, #1E64C8FF
+~ RArm: Mobs/Animals/kobold.rsi r_arm, #1E64C8FF
+~ LHand: Mobs/Animals/kobold.rsi l_hand, #1E64C8FF
+~ RHand: Mobs/Animals/kobold.rsi r_hand, #1E64C8FF
+~ LLeg: Mobs/Animals/kobold.rsi l_leg, #1E64C8FF
+~ RLeg: Mobs/Animals/kobold.rsi r_leg, #1E64C8FF
+~ LFoot: Mobs/Animals/kobold.rsi l_foot, #1E64C8FF
+~ RFoot: Mobs/Animals/kobold.rsi r_foot, #1E64C8FF
+
+== zombie, only limbs and eyes
+~ Head: Mobs/Animals/kobold.rsi head_m, #728249FF
+~ Chest: Mobs/Animals/kobold.rsi chest_m, #728249FF
+~ Groin: Mobs/Animals/kobold.rsi groin_m, #728249FF
+- Tail: Mobs/Animals/kobold.rsi tail, #7F55AAFF
+~ Eyes: Mobs/Animals/kobold.rsi eyes, #F4213DFF
+- HeadTop: Mobs/Customization/reptilian_parts.rsi horns_short
+~ LArm: Mobs/Animals/kobold.rsi l_arm, #728249FF
+~ RArm: Mobs/Animals/kobold.rsi r_arm, #728249FF
+~ LHand: Mobs/Animals/kobold.rsi l_hand, #728249FF
+~ RHand: Mobs/Animals/kobold.rsi r_hand, #728249FF
+~ LLeg: Mobs/Animals/kobold.rsi l_leg, #728249FF
+~ RLeg: Mobs/Animals/kobold.rsi r_leg, #728249FF
+~ LFoot: Mobs/Animals/kobold.rsi l_foot, #728249FF
+~ RFoot: Mobs/Animals/kobold.rsi r_foot, #728249FF
+
+== clone
+no difference
+
+== limbs without that colour and shader again
+no difference
+
+== no hulk any more, an own tail and horns were not looked at
+no difference

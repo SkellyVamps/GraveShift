@@ -1,0 +1,411 @@
+How the client draws the markings of the kind Overlay. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== on Arachnid Unsexed, starts with skin, always has skin: over Chest Mobs/Customization/Arachnid/overlay.rsi, colours 1
+ArachnidOverlayFuzzy: fuzzy
+
+== on Arachnid Unsexed, starts with skin: over Chest _Impstation/Mobs/Customization/Arachnid/chest.rsi, colours 1
+ArachnidOverlayFluffy: fluffy
+
+== on Arachnid Unsexed, starts with skin: over LFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingChitinLFoot: chitin_l_foot
+
+== on Arachnid Unsexed, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingChitinRFoot: chitin_r_foot
+
+== on Chitinid Male, starts with hair: over LFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingScolipedeLFoot: scolipede_l_foot
+
+== on Chitinid Male, starts with hair: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingScolipedeRFoot: scolipede_r_foot
+
+== on Chitinid Male, starts with white: over Chest Mobs/Customization/gauze.rsi, colours 1
+GauzeMothShoulder: gauze_moth_shoulder
+GauzeMothStomach: gauze_moth_abdomen
+
+== on Chitinid Male, starts with white: over Eyes Mobs/Customization/gauze.rsi, colours 1
+GauzeMothBlindfold: gauze_moth_blindfold
+GauzeMothLeftEyePad: gauze_moth_lefteye_1
+GauzeMothLeftEyePatch: gauze_moth_lefteye_2
+GauzeMothRightEyePad: gauze_moth_righteye_1
+GauzeMothRightEyePatch: gauze_moth_righteye_2
+
+== on Chitinid Male, starts with white: over LArm Mobs/Customization/gauze.rsi, colours 1
+GauzeMothUpperArmLeft: gauze_moth_upperarm_l
+
+== on Chitinid Male, starts with white: over LFoot Mobs/Customization/gauze.rsi, colours 1
+GauzeMothLowerLegLeft: gauze_moth_lowerleg_l
+
+== on Chitinid Male, starts with white: over LLeg Mobs/Customization/gauze.rsi, colours 1
+GauzeMothUpperLegLeft: gauze_moth_upperleg_l
+
+== on Chitinid Male, starts with white: over RArm Mobs/Customization/gauze.rsi, colours 1
+GauzeMothUpperArmRight: gauze_moth_upperarm_r
+
+== on Chitinid Male, starts with white: over RFoot Mobs/Customization/gauze.rsi, colours 1
+GauzeMothLowerLegRight: gauze_moth_lowerleg_r
+
+== on Chitinid Male, starts with white: over RLeg Mobs/Customization/gauze.rsi, colours 1
+GauzeMothUpperLegRight: gauze_moth_upperleg_r
+
+== on Diona Male, starts with #5F7039FF: over LLeg Mobs/Customization/diona.rsi, colours 1
+DionaVineOverlay: overlay
+
+== on Human Male, starts with #112222FF: over LFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingTattooTigerFootLFoot: tattoo_tiger_foot_l_foot
+
+== on Human Male, starts with #112222FF: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingTattooTigerFootRFoot: tattoo_tiger_foot_r_foot
+
+== on Human Male, starts with #E4E4E4FF: over LFoot _Goobstation/Mobs/Customization/Ported/Floofstation/_Impstation/Mobs/Customization/scars.rsi, colours 1
+FootProstheticLeft: foot_l_prosthetic
+
+== on Human Male, starts with #E4E4E4FF: over RFoot _Goobstation/Mobs/Customization/Ported/Floofstation/_Impstation/Mobs/Customization/scars.rsi, colours 1
+FootProstheticRight: foot_r_prosthetic
+
+== on Human Male, starts with hair: over LFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingBandsAndStripesAltLFoot: bands_and_stripes_alt_l_foot
+
+== on Human Male, starts with hair: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingBandsAndStripesAltRFoot: bands_and_stripes_alt_r_foot
+
+== on Human Male, starts with skin, always has #99633DFF: over Eyes Mobs/Customization/tattoos.rsi, colours 1
+TattooEyeshadowLower: eyeshadow_lower
+TattooEyeshadowUpper: eyeshadow_upper
+
+== on Human Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/piercing.rsi, colours 1
+PiercingBellybutton: piercing_bellybutton
+
+== on Human Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi, colours 1
+BonemaskSockets: SocketsBonemask-marking-head
+
+== on Human Male, starts with skin: over HeadSide _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/piercing.rsi, colours 1
+PiercingLeftEar: piercing_left_ear
+PiercingRightEar: piercing_right_ear
+
+== on Human Male, starts with skin: over LFoot _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi, colours 1
+HumanTattooSkeletfootL: tattoo_skelet_foot_l
+
+== on Human Male, starts with skin: over LFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingBandsAndStripesLFoot: bands_and_stripes_l_foot
+
+== on Human Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi, colours 1
+HumanTattooFullskelet: tattoo_fullskelet
+HumanTattooSkeletbody: tattoo_skelet_body
+
+== on Human Male, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi, colours 1
+HumanTattooSkeletfootR: tattoo_skelet_foot_r
+
+== on Human Male, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingBandsAndStripesRFoot: bands_and_stripes_r_foot
+
+== on Human Male, starts with white: over Chest Mobs/Customization/gauze.rsi, colours 1
+GauzeShoulder: gauze_shoulder
+GauzeStomach: gauze_abdomen
+
+== on Human Male, starts with white: over Chest _Impstation/Mobs/Customization/Dwarf/chest.rsi, shader unshaded, colours 1
+DwarfConstellationChest: constellation
+
+== on Human Male, starts with white: over Eyes Mobs/Customization/gauze.rsi, colours 1
+GauzeBlindfold: gauze_blindfold
+GauzeLefteyePad: gauze_lefteye_1
+GauzeLefteyePatch: gauze_lefteye_2
+GauzeRighteyePad: gauze_righteye_1
+GauzeRighteyePatch: gauze_righteye_2
+
+== on Human Male, starts with white: over Head Mobs/Customization/gauze.rsi, colours 1
+GauzeHead: gauze_head
+
+== on Human Male, starts with white: over Head _Impstation/Mobs/Customization/Dwarf/head.rsi, shader unshaded, colours 1
+DwarfConstellationHead: constellation
+
+== on Human Male, starts with white: over LArm _Impstation/Mobs/Customization/Dwarf/larm.rsi, shader unshaded, colours 1
+DwarfConstellationLArm: constellation
+
+== on Human Male, starts with white: over LFoot Mobs/Customization/gauze.rsi, colours 1
+GauzeLowerLegLeft: gauze_lowerleg_l
+
+== on Human Male, starts with white: over LFoot _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/morpheus.rsi, colours 1
+CyberlimbLFootMorpheus: l_foot
+
+== on Human Male, starts with white: over LFoot _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/zenghu.rsi, colours 1
+CyberlimbLFootZenghu: l_foot
+
+== on Human Male, starts with white: over LFoot _Impstation/Mobs/Customization/Dwarf/lfoot.rsi, shader unshaded, colours 1
+DwarfConstellationLFoot: constellation
+
+== on Human Male, starts with white: over LHand Mobs/Customization/gauze.rsi, colours 1
+GauzeBoxerWrapLeft: gauze_boxerwrap_l
+GauzeLeftArm: gauze_leftarm
+
+== on Human Male, starts with white: over LHand _Impstation/Mobs/Customization/Dwarf/lhand.rsi, shader unshaded, colours 1
+DwarfConstellationLHand: constellation
+
+== on Human Male, starts with white: over LLeg Mobs/Customization/gauze.rsi, colours 1
+GauzeUpperLegLeft: gauze_upperleg_l
+
+== on Human Male, starts with white: over LLeg _Impstation/Mobs/Customization/Dwarf/lleg.rsi, shader unshaded, colours 1
+DwarfConstellationLLeg: constellation
+
+== on Human Male, starts with white: over RArm Mobs/Customization/gauze.rsi, colours 1
+GauzeUpperArmRight: gauze_upperarm_r
+
+== on Human Male, starts with white: over RArm _Impstation/Mobs/Customization/Dwarf/rarm.rsi, shader unshaded, colours 1
+DwarfConstellationRArm: constellation
+
+== on Human Male, starts with white: over RFoot Mobs/Customization/gauze.rsi, colours 1
+GauzeLowerLegRight: gauze_lowerleg_r
+
+== on Human Male, starts with white: over RFoot _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/morpheus.rsi, colours 1
+CyberlimbRFootMorpheus: r_foot
+
+== on Human Male, starts with white: over RFoot _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/zenghu.rsi, colours 1
+CyberlimbRFootZenghu: r_foot
+
+== on Human Male, starts with white: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingBurntOffGrayscaleRFoot: burnt_off_grayscale_r_foot
+
+== on Human Male, starts with white: over RFoot _Impstation/Mobs/Customization/Dwarf/rfoot.rsi, shader unshaded, colours 1
+DwarfConstellationRFoot: constellation
+
+== on Human Male, starts with white: over RHand Mobs/Customization/gauze.rsi, colours 1
+GauzeBoxerWrapRight: gauze_boxerwrap_r
+GauzeLowerArmRight: gauze_lowerarm_r
+
+== on Human Male, starts with white: over RHand _Impstation/Mobs/Customization/Dwarf/rhand.rsi, shader unshaded, colours 1
+DwarfConstellationRHand: constellation
+
+== on Human Male, starts with white: over RLeg Mobs/Customization/gauze.rsi, colours 1
+GauzeUpperLegRight: gauze_upperleg_r
+
+== on Human Male, starts with white: over RLeg _Impstation/Mobs/Customization/Dwarf/rleg.rsi, shader unshaded, colours 1
+DwarfConstellationRLeg: constellation
+
+== on Hydrakin Unsexed, starts with hair: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingGuilmonMarkRFoot: guilmon_mark_r_foot
+
+== on Hydrakin Unsexed, starts with skin: over Head _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi, colours 1
+HydrakinHydraFaceMask: hydra_face_mask
+HydrakinHydraMantleMaw: hydra_mantle_maw
+
+== on Hydrakin Unsexed, starts with skin: over Head _Obelisk/Mobs/Customization/hydraproto_parts.rsi, colours 1
+HydrakinProtoFace1: face_1
+HydrakinProtoFace2: face_2
+HydrakinProtoFace3: face_3
+HydrakinProtoFace4: face_4
+HydrakinProtoFace5: face_5
+HydrakinProtoVisor: visor
+
+== on IPC Unsexed, starts with #4C3366FF: over LLeg _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_Impstation/Mobs/Customization/tattoos.rsi, colours 1
+LegDollJointsTattooLeftIPCONLY: l_leg_doll
+LegDollJointsTattooRightIPCONLY: r_leg_doll
+
+== on Moth Male, starts with #E1369BFF: over Eyes Mobs/Customization/tattoos.rsi, colours 1
+TattooEyeMothLeft: tattoo_eye_moth_l
+TattooEyeMothRight: tattoo_eye_moth_r
+
+== on Moth Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/SectorUmbra/_Umbra/Mobs/Customization/forehead.rsi, colours 1
+MothMarkingRing: ring
+
+== on Moth Male, starts with skin: over TailBehind _Impstation/Mobs/Customization/Moth/taillayers.rsi, colours 2; over TailBehindBackpack _Impstation/Mobs/Customization/Moth/taillayers.rsi, colours 2
+MothFireflyOverlay: firefly_secondary_behind, firefly_secondary_front
+
+== on Moth Male, starts with white: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingWitchwingGrayscaleRFoot: witchwing_grayscale_r_foot
+
+== on Oni Male, starts with #000000FF: over LLeg _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/oni_markings.rsi, colours 1
+OniOverlayImpBinds: impbinds
+
+== on Oni Male, starts with #000000FF: over LLeg _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/oni_markings.rsi, colours 1; over RHand _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/oni_markings.rsi, colours 1
+OniOverlayAshenDust: ashendust, ashendust-HANDS
+
+== on Oni Male, starts with #454545FF: over RFoot _EinsteinEngines/Mobs/Customization/oni_feet.rsi, colours 1
+OniTwoToedFeet: two_toes
+
+== on Reptilian Male, starts with hair: over LFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingGuilmonMarkLFoot: guilmon_mark_l_foot
+
+== on Reptilian Male, starts with skin eyes: over Eyes _Goobstation/Mobs/Customization/Ported/SectorUmbra/_Moffstation/Mobs/Customization/Reptilian/dragon_eye.rsi, colours 1 2
+ReptilianDragonEye: tattoo_eye_dragon_shadow, tattoo_eye_dragon_color
+
+== on Reptilian Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi, colours 1
+ReptilianDrawingKhar: drawing_khar
+
+== on Reptilian Male, starts with skin: over LFoot _Goobstation/Mobs/Customization/Ported/Floofstation/Mobs/Species/Reptilian/parts.rsi, colours 1
+SpeciesAdaptorReptilianLFoot: l_foot
+
+== on Reptilian Male, starts with skin: over LFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingColorBandsFootLFoot: color_bands_foot_l_foot
+
+== on Reptilian Male, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/Floofstation/Mobs/Species/Reptilian/parts.rsi, colours 1
+SpeciesAdaptorReptilianRFoot: r_foot
+
+== on Reptilian Male, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingColorBandsFootRFoot: color_bands_foot_r_foot
+
+== on Reptilian Male, starts with skin: over Snout _Impstation/Mobs/Customization/Reptilian/snout.rsi, colours 1
+LizardBeard: beard
+
+== on Reptilian Male, starts with white, always has white: over Snout _Impstation/Mobs/Customization/Reptilian/snout.rsi, colours 1
+LizardSnoutpiercings: piercings1
+
+== on Reptilian Male, starts with white: over Eyes Mobs/Customization/gauze.rsi, colours 1
+GauzeLizardBlindfold: gauze_lizard_blindfold
+GauzeLizardLefteyePatch: gauze_lizard_lefteye
+GauzeLizardRighteyePatch: gauze_lizard_righteye
+
+== on Reptilian Male, starts with white: over LFoot Mobs/Customization/gauze.rsi, colours 1
+GauzeLizardFootLeft: gauze_lizard_foot_l
+
+== on Reptilian Male, starts with white: over RFoot Mobs/Customization/gauze.rsi, colours 1
+GauzeLizardFootRight: gauze_lizard_foot_r
+
+== on Reptilian Male, starts with white: over Snout _Impstation/Mobs/Customization/Reptilian/snout.rsi, colours 1
+Fangs: fangs
+
+== on Resomi Unsexed, starts with white: over Chest _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi, colours 1
+ResomiGauzeShoulderLeft: gauze_shoulder_l_resomi
+ResomiGauzeShoulderRight: gauze_shoulder_r_resomi
+ResomiGauzeStomach: gauze_abdomen_resomi
+
+== on Resomi Unsexed, starts with white: over Eyes _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi, colours 1
+ResomiGauzeBlindfold: gauze_blindfold_resomi
+ResomiLeftEyePad: gauze_lefteye_1_resomi
+ResomiLeftEyePatch: gauze_lefteye_2_resomi
+ResomiRightEyePad: gauze_righteye_1_resomi
+ResomiRightEyePatch: gauze_righteye_2_resomi
+
+== on Resomi Unsexed, starts with white: over Head _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi, colours 1
+ResomiGauzeHead: gauze_head_resomi
+
+== on Resomi Unsexed, starts with white: over LArm _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi, colours 1
+ResomiGauzeLeftArm: gauze_leftarm_resomi
+
+== on Resomi Unsexed, starts with white: over LFoot _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi, colours 1
+ResomiGauzeFootLeft: gauze_lowerleg_l_resomi
+
+== on Resomi Unsexed, starts with white: over LHand _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi, colours 1
+ResomiGauzeBoxerwrapLeft: gauze_boxerwrap_l_resomi
+
+== on Resomi Unsexed, starts with white: over LLeg _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi, colours 1
+ResomiGauzeLegLeft: gauze_upperleg_l_resomi
+
+== on Resomi Unsexed, starts with white: over RArm _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi, colours 1
+ResomiGauzeRightArm: gauze_rightarm_resomi
+
+== on Resomi Unsexed, starts with white: over RFoot _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi, colours 1
+ResomiGauzeFootRight: gauze_lowerleg_r_resomi
+
+== on Resomi Unsexed, starts with white: over RHand _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi, colours 1
+ResomiGauzeBoxerwrapRight: gauze_boxerwrap_r_resomi
+
+== on Resomi Unsexed, starts with white: over RLeg _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_gauze.rsi, colours 1
+ResomiGauzeLegRight: gauze_upperleg_r_resomi
+
+== on Rodentia Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/neckfur.rsi, colours 1
+Neckfur: Neckfur
+
+== on Shadowkin Male, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingTigerStripeLLeg: tiger_stripe_l_leg
+
+== on Shadowkin Male, starts with skin: over LLeg _ADT/Mobs/Customization/Shadekin/shadekin_overlay.rsi, colours 1
+BodyShadekinArrow: body_arrow
+BodyShadekinBlackHole: body_blackhole
+BodyShadekinBrace: body_brace
+BodyShadekinBrawly: body_brawly
+BodyShadekinHeart: body_heart
+BodyShadekinInk2: body_ink2
+BodyShadekinInk3: body_ink3
+BodyShadekinInk4: body_ink4
+BodyShadekinInk5: body_ink5
+BodyShadekinInk6: body_ink6
+BodyShadekinInk: body_ink
+BodyShadekinInkAnim: body_ink_anim
+BodyShadekinLines: body_lines
+BodyShadekinShield: body_shield
+BodyShadekinVacuum: body_vacuum
+
+== on SlimePerson Male, starts with skin: over LLeg _Impstation/Mobs/Customization/SlimePerson/head.rsi, colours 1
+fizz: fizz
+
+== on SlimePerson Male, starts with skin: over LLeg _Impstation/Mobs/Customization/SlimePerson/head.rsi, shader unshaded, colours 1 2 3
+FadingStars: fadingstars1, fadingstars2, fadingstars3
+
+== on Tajaran Male, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingTigerSpotLLeg: tiger_spot_l_leg
+
+== on Tajaran Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_overlay.rsi, colours 1
+TajaranBlotsBody: blots_body
+TajaranPatch: patch
+TajaranSkeletonBody: skeleton_body
+TajaranStripesBody: stripes_body
+
+== on Tajaran Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Tajaran/overlays.rsi, colours 1
+TajaranOverlayPatch: patch
+TajaranOverlayPoints: points
+
+== on Vox Unsexed, starts with #4C3366FF: over Tail Mobs/Customization/vox_tattoos.rsi, colours 1
+TattooVoxTailRing: tail_ring
+
+== on Vox Unsexed, starts with #E1369BFF: over Eyes Mobs/Customization/vox_tattoos.rsi, colours 1
+TattooEyeVoxLeft: tattoo_eye_vox_l
+TattooEyeVoxRight: tattoo_eye_vox_r
+
+== on Vox Unsexed, starts with skin, always has #644386FF: over Eyes Mobs/Customization/vox_tattoos.rsi, colours 1
+TattooEyeshadowVoxLarge: eyeshadow_large
+TattooEyeshadowVoxMedium: eyeshadow_medium
+TattooEyeshadowVoxSmall: eyeshadow_small
+
+== on Vox Unsexed, starts with skin, always has #644386FF: over Tail _Impstation/Mobs/Customization/Vox/tail.rsi, colours 1
+SpotsTail: spots
+
+== on Vox Unsexed, starts with skin: over Chest _Impstation/Mobs/Customization/Vox/chest.rsi, colours 1
+VoxTailSingleStripe: tailsinglestripe
+VoxTailStripes: tailstripes
+
+== on Vox Unsexed, starts with skin: over Eyes Mobs/Customization/vox_tattoos.rsi, colours 1
+VoxTattooEyeliner: eyeliner
+
+== on Vox Unsexed, starts with skin: over Eyes _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vox.rsi, colours 1
+VoxThirdEye: thirdeye
+
+== on Vox Unsexed, starts with skin: over Eyes _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vox.rsi, colours 1 2
+VoxAllSeeing: allseeingeyes, allseeingface
+
+== on Vox Unsexed, starts with skin: over Tail _Impstation/Mobs/Customization/Vox/tail.rsi, colours 1
+VoxChains: chains
+VoxFootSpines: footspines
+VoxSunAndMoon: sunandmoon
+VoxTailLantern: lantern
+VoxTailSmallPlume: smallplume
+VoxTailSpines: spines
+
+== on Vox Unsexed, starts with skin: over Tail _Impstation/Mobs/Customization/Vox/tail.rsi, colours 1 2
+FriendsOfAFeather: friendsfeather1, friendsfeather2
+VoxTailBell: bell1, bell2
+
+== on Vox Unsexed, starts with skin: over Tail _Impstation/Mobs/Customization/Vox/tail.rsi, colours 1 2 3
+TailBloom: bloom1, bloom2, bloom3
+
+== on Vulpkanin Male, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi, colours 1
+PawSocksFeet: pawsocks_feet
+
+== on Vulpkanin Male, starts with white: over Chest _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi, colours 1
+GauzeVulpShoulder: gauze_vulp_shoulder
+GauzeVulpStomach: gauze_vulp_abdomen
+
+== on Vulpkanin Male, starts with white: over LArm _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi, colours 1
+GauzeVulpLeftArm: gauze_vulp_leftarm
+
+== on Vulpkanin Male, starts with white: over LFoot _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi, colours 1
+GauzeVulpLowerLegLeft: gauze_vulp_lowerleg_l
+
+== on Vulpkanin Male, starts with white: over LHand _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi, colours 1
+GauzeVulpBoxerwrapLeft: gauze_vulp_boxerwrap_l
+
+== on Vulpkanin Male, starts with white: over RFoot _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi, colours 1
+GauzeVulpLowerLegRight: gauze_vulp_lowerleg_r
+
+== on Vulpkanin Male, starts with white: over RHand _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi, colours 1
+GauzeVulpBoxerwrapRight: gauze_vulp_boxerwrap_r
+GauzeVulpLowerArmRight: gauze_vulp_lowerarm_r

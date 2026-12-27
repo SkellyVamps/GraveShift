@@ -1,0 +1,66 @@
+What changes in the looks of a dressed up Felinid. LooksRecord says how to renew this file.
+Only what is seen. The usual look is in the file of the species.
+
+== hulk with laser eyes
+~ Chest: Mobs/Species/Human/parts.rsi chest_m, #4EDB53FF
+~ Eyes: Mobs/Customization/eyes.rsi eyes, #910C17FF
+~ Groin: Mobs/Species/Human/parts.rsi groin_m, #4EDB53FF
+~ Head: Mobs/Species/Human/parts.rsi head_m, #4EDB53FF
+~ LArm: Mobs/Species/Human/parts.rsi l_arm, #4EDB53FF
+~ LFoot: Mobs/Species/Human/parts.rsi l_foot, #4EDB53FF
+~ LHand: Mobs/Species/Human/parts.rsi l_hand, #4EDB53FF
+~ LLeg: Mobs/Species/Human/parts.rsi l_leg, #4EDB53FF
+~ RArm: Mobs/Species/Human/parts.rsi r_arm, #4EDB53FF
+~ RFoot: Mobs/Species/Human/parts.rsi r_foot, #4EDB53FF
+~ RHand: Mobs/Species/Human/parts.rsi r_hand, #4EDB53FF
+~ RLeg: Mobs/Species/Human/parts.rsi r_leg, #4EDB53FF
++ whole sprite: scale 1.25 x 1.25 [over RMCUnderwearBriefs-c_briefs]
+
+== limbs with a colour and a shader of their own, as a second skin gives
+~ Chest: Mobs/Species/Human/parts.rsi chest_m, #C8641EFF, shader unshaded
+~ Groin: Mobs/Species/Human/parts.rsi groin_m, #C8641EFF, shader unshaded
+~ LArm: Mobs/Species/Human/parts.rsi l_arm, #C8641EFF, shader unshaded
+~ LFoot: Mobs/Species/Human/parts.rsi l_foot, #C8641EFF, shader unshaded
+~ LHand: Mobs/Species/Human/parts.rsi l_hand, #C8641EFF, shader unshaded
+~ LLeg: Mobs/Species/Human/parts.rsi l_leg, #C8641EFF, shader unshaded
+~ RArm: Mobs/Species/Human/parts.rsi r_arm, #C8641EFF, shader unshaded
+~ RFoot: Mobs/Species/Human/parts.rsi r_foot, #C8641EFF, shader unshaded
+~ RHand: Mobs/Species/Human/parts.rsi r_hand, #C8641EFF, shader unshaded
+~ RLeg: Mobs/Species/Human/parts.rsi r_leg, #C8641EFF, shader unshaded
+
+== another colour of skin and eyes
+~ Groin: Mobs/Species/Human/parts.rsi groin_m, #1E64C8FF
+~ Chest: Mobs/Species/Human/parts.rsi chest_m, #1E64C8FF
+~ Head: Mobs/Species/Human/parts.rsi head_m, #1E64C8FF
+~ Eyes: Mobs/Customization/eyes.rsi eyes, #C8641EFF
+~ RArm: Mobs/Species/Human/parts.rsi r_arm, #1E64C8FF
+~ LArm: Mobs/Species/Human/parts.rsi l_arm, #1E64C8FF
+~ RLeg: Mobs/Species/Human/parts.rsi r_leg, #1E64C8FF
+~ LLeg: Mobs/Species/Human/parts.rsi l_leg, #1E64C8FF
+~ LFoot: Mobs/Species/Human/parts.rsi l_foot, #1E64C8FF
+~ RFoot: Mobs/Species/Human/parts.rsi r_foot, #1E64C8FF
+~ LHand: Mobs/Species/Human/parts.rsi l_hand, #1E64C8FF
+~ RHand: Mobs/Species/Human/parts.rsi r_hand, #1E64C8FF
+
+== zombie, only limbs and eyes
+~ Groin: Mobs/Species/Human/parts.rsi groin_m, #728249FF
+~ Chest: Mobs/Species/Human/parts.rsi chest_m, #728249FF
+~ Head: Mobs/Species/Human/parts.rsi head_m, #728249FF
+~ Eyes: Mobs/Customization/eyes.rsi eyes, #F4213DFF
+~ RArm: Mobs/Species/Human/parts.rsi r_arm, #728249FF
+~ LArm: Mobs/Species/Human/parts.rsi l_arm, #728249FF
+~ RLeg: Mobs/Species/Human/parts.rsi r_leg, #728249FF
+~ LLeg: Mobs/Species/Human/parts.rsi l_leg, #728249FF
+~ LFoot: Mobs/Species/Human/parts.rsi l_foot, #728249FF
+~ RFoot: Mobs/Species/Human/parts.rsi r_foot, #728249FF
+~ LHand: Mobs/Species/Human/parts.rsi l_hand, #728249FF
+~ RHand: Mobs/Species/Human/parts.rsi r_hand, #728249FF
+
+== clone
+no difference
+
+== limbs without that colour and shader again
+no difference
+
+== no hulk any more, an own tail and horns were not looked at
+no difference

@@ -1,0 +1,86 @@
+What a character of Hydrakin may look like. LooksRecord says how to renew this file.
+* takes the colour of the skin. ^ is kept, but isn't offered in the character editor. ! is offered, but isn't kept (probably a fault).
+
+== skin
+#000000 becomes #2C2C2CFF
+#FFFFFF is allowed
+#808080 is allowed
+#FF0000 is allowed
+#00FF00 is allowed
+#0000FF is allowed
+#7F55AA is allowed
+#F5C9A3 is allowed
+#3B2A1D is allowed
+
+== Unsexed
+[Arms] 12 allowed, at most 8, limit 8
+  HydrakinEnforcerLeftArm HydrakinEnforcerRightArm HydrakinHydraLeftArm HydrakinHydraRightArm HydrakinMysticLeftArm
+  HydrakinMysticRightArm HydrakinProtoLeftArm HydrakinProtoRightArm HydrakinRebelLeftArm HydrakinRebelRightArm
+  HydrakinTribalLeftArm HydrakinTribalRightArm
+[Chest] 7 allowed, at most 4, limit 4
+  HydrakinEnforcerChest HydrakinHydraUnderbelly HydrakinMysticChest HydrakinProtoChest HydrakinRebelChest
+  HydrakinTribalChest WFMeridianMarkingDrakeBoneChest
+[FacialHair] 58 allowed, NONE IS WORN (probably a fault), limit 0
+  HumanFacialHair3oclock HumanFacialHair5oclockmoustache HumanFacialHair7oclock HumanFacialHair7oclockmoustache
+  HumanFacialHairAbe HumanFacialHairBristle HumanFacialHairBrokenman HumanFacialHairChaplin HumanFacialHairChin
+  HumanFacialHairChin2 HumanFacialHairChinlessbeard HumanFacialHairCroppedfullbeard HumanFacialHairDwarf
+  HumanFacialHairElvis HumanFacialHairFiveoclock HumanFacialHairFullMessy HumanFacialHairFullbeard
+  HumanFacialHairFumanchu HumanFacialHairGt HumanFacialHairHandlebar HumanFacialHairHip HumanFacialHairHogan
+  HumanFacialHairJensen HumanFacialHairLongbeard HumanFacialHairMartialartist HumanFacialHairMoonshiner
+  HumanFacialHairMoustache HumanFacialHairMutton HumanFacialHairMuttonmus HumanFacialHairNeckbeard
+  HumanFacialHairPencilstache HumanFacialHairSelleck HumanFacialHairSideburn HumanFacialHairSmallstache
+  HumanFacialHairSuperLong HumanFacialHairThick HumanFacialHairVandyke HumanFacialHairViking HumanFacialHairVolaju
+  HumanFacialHairWalrus HumanFacialHairWatson HumanFacialHairWise RMCHumanFacialHairSoulfulSelleck
+  WFMeridianFacialHairChinHorns WFMeridianFacialHairGoatee WFMeridianFacialHairHornadorns
+  WFMeridianFacialHairMoustacheSelleckAlt WFMeridianFacialHairNeckfluff WFMeridianFacialHairTentacleBeard
+  WFMeridianFacialHairTriBeard ZetaEMWhiskers ZetaOnTheChin ZetaSpiderWhiskers ZetaTwirlable ZetaVoluminous ZetaWalrus
+  ZetaWizardous ZetaWorkinMan
+[Hair] 731 would be worn, but none is offered
+[Head] 15 allowed, at most 1, limit 1, required, given if none is chosen: HydrakinEyesDefault
+  BlinkingEyeBoth BlinkingEyeLeft BlinkingEyeRight HydrakinEyesDefault HydrakinEyesHex HydrakinEyesOmega
+  HydrakinEyesQuad HydrakinEyesRing HydrakinEyesSaint HydrakinHydraSeerMarking WFMeridianMarkingDrakeEyesHead
+  WFMeridianMarkingGuilmonMarkHead WFMeridianMarkingLightbearerHead WFMeridianMarkingMonsterMouthHead
+  WFMeridianMarkingMonsterMouthWhiteEyeCompatibleHead
+[HeadSide] 10 allowed, at most 1, limit 1
+  HydrakinEnforcerHead HydrakinMysticHead HydrakinRebelHead HydrakinTribalHead WFMeridianFrillsHorns
+  WFMeridianFrillsNeckFrills WFMeridianFrillsRamatan WFMeridianFrillsRamatanFluffy WFMeridianFrillsRamatanSharp
+  WFMeridianFrillsSplit
+[HeadTop] 42 allowed, at most 1, limit 1, required, given if none is chosen: HydrakinEarsDefault
+  EarsAxolotl EarsDeer EarsDeer2 EarsHorn1 EarsVirtuasaurHorns HydrakinEarsDefault HydrakinEarsFin
+  HydrakinEarsFinPainted HydrakinEarsFrilled HydrakinEarsOld HydrakinHydraSeerEars WFMeridianEarsAcradorLongAlt1
+  WFMeridianEarsAcradorShortAlt1 WFMeridianEarsRamatan WFMeridianEarsRamatanDroopy WFMeridianEarsRamatanFluffy
+  WFMeridianEarsRamatanLongFlop WFMeridianEarsRamatanSharp WFMeridianEarsRamatanShort WFMeridianEarsRamatanTall
+  WFMeridianHornsAntlers WFMeridianHornsAntlersPalmated WFMeridianHornsBroadCurls WFMeridianHornsBroken
+  WFMeridianHornsBrokenLeft WFMeridianHornsBrokenRight WFMeridianHornsCrippledBull WFMeridianHornsCurly
+  WFMeridianHornsDragon WFMeridianHornsDrake WFMeridianHornsHighRiseHorns WFMeridianHornsHopefulHorns
+  WFMeridianHornsImpala WFMeridianHornsImpalaBig WFMeridianHornsKnight WFMeridianHornsLifted
+  WFMeridianHornsPaintedPoints WFMeridianHornsSideSweptBack WFMeridianHornsTicketRack WFMeridianHornsUni
+  WFMeridianHornsUpwards WFMeridianHornsWhosHorns
+[LeftHand] 2 allowed, all fit at once, limit none
+  WFMeridianMarkingDrakeBoneLHand WFMeridianMarkingGuilmonMarkLHand
+[LeftLeg] 1 allowed, all fit at once, limit none
+  WFMeridianMarkingGuilmonMarkLLeg
+[Legs] 12 allowed, at most 8, limit 8
+  HydrakinEnforcerLeftLeg HydrakinEnforcerRightLeg HydrakinHydraLeftLeg HydrakinHydraRightLeg HydrakinMysticLeftLeg
+  HydrakinMysticRightLeg HydrakinProtoLeftLeg HydrakinProtoRightLeg HydrakinRebelLeftLeg HydrakinRebelRightLeg
+  HydrakinTribalLeftLeg HydrakinTribalRightLeg
+[Overlay] 9 allowed, at most 2, limit 2
+  HydrakinHydraFaceMask HydrakinHydraMantleMaw HydrakinProtoFace1 HydrakinProtoFace2 HydrakinProtoFace3
+  HydrakinProtoFace4 HydrakinProtoFace5 HydrakinProtoVisor WFMeridianMarkingGuilmonMarkRFoot
+[RightArm] 2 allowed, all fit at once, limit none
+  WFMeridianMarkingGuilmonMarkRArm WFMeridianMarkingGuilmonRArm
+[RightHand] 3 allowed, all fit at once, limit none
+  WFMeridianMarkingDrakeBoneRHand WFMeridianMarkingGuilmonMarkRHand WFMeridianMarkingGuilmonRHand
+[RightLeg] 1 allowed, all fit at once, limit none
+  WFMeridianMarkingGuilmonMarkRLeg
+[Snout] none is kept
+  BonemaskFlat! WFMeridianSnoutAcrador1NormalAlt!
+[Tail] 22 allowed, at most 1, limit 1, required, given if none is chosen: HydrakinTailDefault
+  BatWingsBubber CoyoteWingsDragon Dragonalt1WingsBubber Dragonalt2WingsBubber DragonsynthWingsBubber
+  ExtraSuccubusWingsBubber HydrakinHydraTailFeathers HydrakinTailDefault HydrakinTailFeathers HydrakinTailFins
+  HydrakinTailNub HydrakinTailSpiny PterodactylWingsBubber RenamonWingsBubber SuccubusWingsBubber TailSpade TailSpikes
+  TailSpikesWag TailSuccubus TailZorgoia WFMeridianWingsDragon WFMeridianWingsRobotic
+
+== Male: the same as Unsexed
+
+== Female: compared with Unsexed

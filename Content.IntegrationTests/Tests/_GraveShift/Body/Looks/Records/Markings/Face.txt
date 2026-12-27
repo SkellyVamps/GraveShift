@@ -1,0 +1,107 @@
+How the client draws the markings of the kind Face. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== on Human Male, starts with #141414FF: over Face Mobs/Customization/face.rsi, colours 1
+FaceEyelashLeft: eyelash_l
+FaceEyelashRight: eyelash_r
+
+== on Human Male, starts with #242424FF: over Face Mobs/Customization/face.rsi, colours 1
+FaceCrowLeft: crow_l
+FaceCrowRight: crow_r
+FaceEyebrowLeft: eyebrow_l
+FaceEyebrowRight: eyebrow_r
+FaceEyebrows: eyebrows
+FaceEyecornerLeft: eyecorner_l
+FaceEyecornerRight: eyecorner_r
+FaceLowercheekLeft: lowercheek_l
+FaceLowercheekRight: lowercheek_r
+FaceUnibrow: unibrow
+
+== on Human Male, starts with #7E2727FF: over Face Mobs/Customization/makeup.rsi, colours 1
+MakeupLips: lips
+
+== on Human Male, starts with #A12222FF: over Face Mobs/Customization/face.rsi, colours 1
+FaceBindi: bindi
+
+== on Human Male, starts with #A1A1A1FF: over Face Mobs/Customization/face.rsi, colours 1
+FaceEyestripe: eyestripe
+
+== on Human Male, starts with #D39394FF: over Face Mobs/Customization/makeup.rsi, colours 1
+MakeupBlush: blush
+
+== on Human Male, starts with #E07E7EFF: over Face Mobs/Customization/face.rsi, colours 1
+FaceFullblush: fullblush
+
+== on Human Male, starts with #E1369BFF: over Face _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/augments/headaugs.rsi, colours 1
+IronJaw: iron_jaw
+
+== on Human Male, starts with skin: over Face Mobs/Customization/face.rsi, colours 1
+FaceNeckSlim: neck_f
+FaceNeckSlimThick: neck_thick_f
+FaceNeckWide: neck_m
+FaceNeckWideThick: neck_thick_m
+
+== on Human Male, starts with white: over Face Mobs/Customization/face.rsi, colours 1
+FaceCheekspotLeft: cheekspot_l
+FaceCheekspotRight: cheekspot_r
+FaceChesireLeft: chesire_l
+FaceChesireRight: chesire_r
+FaceEarLeft: ear_l
+FaceEarRight: ear_r
+FaceGlabella: glabella
+FaceLipcornerLeft: lipcorner_l
+FaceLipcornerRight: lipcorner_r
+FaceNosestripe: nosestripe
+FaceNosetape: nosetape
+FaceNosetip: nosetip
+
+== on IPC Unsexed, starts with skin: over Face _EinsteinEngines/Mobs/Customization/ipc_screens.rsi, colours 1
+ScreenBlank: ipc_screen_blank
+ScreenBlue: ipc_screen_blue
+ScreenBreakout: ipc_screen_breakout
+ScreenBsod: ipc_screen_bsod
+ScreenConsole: ipc_screen_console
+ScreenEcgwave: ipc_screen_ecgwave
+ScreenEight: ipc_screen_eight
+ScreenExclaim: ipc_screen_exclaim
+ScreenEyes: ipc_screen_eyes
+ScreenEyesangry: ipc_screen_eyesangry
+ScreenEyestall: ipc_screen_eyestall
+ScreenFrown: ipc_screen_frown
+ScreenGlider: ipc_screen_glider
+ScreenGoggles: ipc_screen_goggles
+ScreenHeart: ipc_screen_heart
+ScreenL: ipc_screen_l
+ScreenLoading: ipc_screen_loading
+ScreenMonoeye: ipc_screen_monoeye
+ScreenNature: ipc_screen_nature
+ScreenOrange: ipc_screen_orange
+ScreenPink: ipc_screen_pink
+ScreenQuestion: ipc_screen_question
+ScreenRainbowdiag: ipc_screen_rainbowdiag
+ScreenRainbowhoriz: ipc_screen_rainbowhoriz
+ScreenRedtext: ipc_screen_redtext
+ScreenRgb: ipc_screen_rgb
+ScreenRing: ipc_screen_ring
+ScreenScroll: ipc_screen_scroll
+ScreenShower: ipc_screen_shower
+ScreenSinewave: ipc_screen_sinewave
+ScreenSmile: ipc_screen_smile
+ScreenSquarewave: ipc_screen_squarewave
+ScreenStars: ipc_screen_stars
+ScreenStatic: ipc_screen_static
+ScreenTetris: ipc_screen_tetris
+ScreenTextdrop: ipc_screen_textdrop
+ScreenTv: ipc_screen_tv
+ScreenWindowsxp: ipc_screen_windowsxp
+ScreenYellow: ipc_screen_yellow
+
+== on Moth Male, starts with #7E2727FF: over Face Mobs/Customization/makeup.rsi, colours 1
+MakeupMothLips: moth_lips
+
+== on Moth Male, starts with #D39394FF: over Face Mobs/Customization/makeup.rsi, colours 1
+MakeupMothBlush: moth_blush
+
+== on Oni Male, starts with #D9D9D9FF: over Face _EinsteinEngines/Mobs/Customization/goblin_tusks.rsi, colours 1
+GoblinTusksBig: goblin_tusks_big
+GoblinTusksSmall: goblin_tusks_small

@@ -1,0 +1,484 @@
+The looks of Rodentia. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Male, bare
+Groin: _DV/Mobs/Species/Rodentia/parts.rsi groin_m, #7F55AAFF
+Chest: _DV/Mobs/Species/Rodentia/parts.rsi chest_m, #7F55AAFF
+Head: _DV/Mobs/Species/Rodentia/parts.rsi head_m, #7F55AAFF
+Snout: empty
+Eyes: Mobs/Customization/eyes.rsi eyes, #1EC864FF
+RArm: _DV/Mobs/Species/Rodentia/parts.rsi r_arm, #7F55AAFF
+LArm: _DV/Mobs/Species/Rodentia/parts.rsi l_arm, #7F55AAFF
+RLeg: _DV/Mobs/Species/Rodentia/parts.rsi r_leg, #7F55AAFF
+LLeg: _DV/Mobs/Species/Rodentia/parts.rsi l_leg, #7F55AAFF
+UndergarmentBottom: empty
+UndergarmentTop: empty
+jumpsuit: empty
+LHand: _DV/Mobs/Species/Rodentia/parts.rsi l_hand, #7F55AAFF
+RHand: _DV/Mobs/Species/Rodentia/parts.rsi r_hand, #7F55AAFF
+LFoot: _DV/Mobs/Species/Rodentia/parts.rsi l_foot, #7F55AAFF
+RFoot: _DV/Mobs/Species/Rodentia/parts.rsi r_foot, #7F55AAFF
+Handcuffs: empty
+id: empty
+gloves: empty
+shoes: empty
+ears: empty
+outerClothing: empty
+eyes: empty
+belt: empty
+neck: empty
+back: empty
+FacialHair: empty
+HeadSide: empty
+maskalt: empty
+Hair: empty
+mask: empty
+HeadTop: empty
+RodentiaHeadTopEarDefault-mouse: _DV/Mobs/Customization/Rodentia/ear_markings.rsi mouse, #4C3366FF
+RodentiaHeadTopEarDefault-mouse_overlay: _DV/Mobs/Customization/Rodentia/ear_markings.rsi mouse_overlay, #4C3366FF
+Tail: empty
+RodentiaTailDefault-mouse: _DV/Mobs/Customization/Rodentia/tail_markings.rsi mouse, #4C3366FF
+head: empty
+pocket1: empty
+pocket2: empty
+clownedon: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Female, bare (compared with: Male, bare)
+~ Groin: _DV/Mobs/Species/Rodentia/parts.rsi groin_f, #7F55AAFF
+~ Chest: _DV/Mobs/Species/Rodentia/parts.rsi chest_f, #7F55AAFF
+~ Head: _DV/Mobs/Species/Rodentia/parts.rsi head_f, #7F55AAFF
+
+== Male, jumpsuit, shoes, gloves and backpack (compared with: Male, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over jumpsuit]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== Female, jumpsuit, shoes, gloves and backpack (compared with: Female, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over jumpsuit]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== marking ADTAllShavedFemale - kind Hair, over Hair (compared with: Male, bare)
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over Hair]
+
+== marking ArmDollJointsTattooLeft - kind LeftArm, over LArm (compared with: Male, bare)
++ ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF [over LArm]
+
+== marking ArmDollJointsTattooRight - kind RightArm, over RArm (compared with: Male, bare)
++ ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF [over RArm]
+
+== marking ChestBackstabbed - kind Chest, over Chest (compared with: Male, bare)
++ ChestBackstabbed-backstabbed: _Impstation/Mobs/Customization/Humanoid/chest.rsi backstabbed, #AA1111FF [over Chest]
+
+== marking EarsBunny - kind HeadTop, linked colours, over HeadTop, several pictures (compared with: Male, bare)
+- RodentiaHeadTopEarDefault-mouse: _DV/Mobs/Customization/Rodentia/ear_markings.rsi mouse, #4C3366FF
+- RodentiaHeadTopEarDefault-mouse_overlay: _DV/Mobs/Customization/Rodentia/ear_markings.rsi mouse_overlay, #4C3366FF
++ EarsBunny-m_ears_bunny_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bunny_ADJ_primary, #11AA11FF [over HeadTop]
++ EarsBunny-m_ears_bunny_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bunny_FRONT_primary, #11AA11FF [over EarsBunny-m_ears_bunny_ADJ_primary]
++ EarsBunny-m_ears_bunny_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bunny_ADJ_secondary, #1111AAFF [over EarsBunny-m_ears_bunny_FRONT_primary]
+
+== marking FootDollJointsTattooLeft - kind LeftFoot, over LFoot (compared with: Male, bare)
++ FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF [over LFoot]
+
+== marking FootDollJointsTattooRight - kind RightFoot, over RFoot (compared with: Male, bare)
++ FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF [over RFoot]
+
+== marking GauzeBoxerWrapLeft - kind Overlay, over LHand (compared with: Male, bare)
++ GauzeBoxerWrapLeft-gauze_boxerwrap_l: Mobs/Customization/gauze.rsi gauze_boxerwrap_l, #AA1111FF [over LHand]
+
+== marking HandBraceletLeft - kind LeftHand, over LHand (compared with: Male, bare)
++ HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF [over LHand]
+
+== marking HandBraceletRight - kind RightHand, over RHand (compared with: Male, bare)
++ HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF [over RHand]
+
+== marking HeadEarrings - kind HeadSide, over HeadSide, several pictures (compared with: Male, bare)
++ HeadEarrings-earrings1: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings1, #AA1111FF [over HeadSide]
++ HeadEarrings-earrings2: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings2, #11AA11FF [over HeadEarrings-earrings1]
+
+== marking HeadHeavyTattoos - kind Head, over Head, several pictures (compared with: Male, bare)
++ HeadHeavyTattoos-heavy1: _Impstation/Mobs/Customization/Humanoid/head.rsi heavy1, #AA1111FF [over Head]
++ HeadHeavyTattoos-heavy2: _Impstation/Mobs/Customization/Humanoid/head.rsi heavy2, #11AA11FF [over HeadHeavyTattoos-heavy1]
+
+== marking HumanFacialHair3oclock - kind FacialHair, over FacialHair (compared with: Male, bare)
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over FacialHair]
+
+== marking LegDollJointsTattooLeft - kind LeftLeg, over LLeg (compared with: Male, bare)
++ LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF [over LLeg]
+
+== marking LegDollJointsTattooRight - kind RightLeg, over RLeg (compared with: Male, bare)
++ LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF [over RLeg]
+
+== marking RodentiaSnoutBat - kind Snout, over Snout, several pictures (compared with: Male, bare)
++ RodentiaSnoutBat-bat: _DV/Mobs/Customization/Rodentia/snout_markings.rsi bat, #AA1111FF [over Snout]
++ RodentiaSnoutBat-bat_nose: _DV/Mobs/Customization/Rodentia/snout_markings.rsi bat_nose, #11AA11FF [over RodentiaSnoutBat-bat]
+
+== marking TailRabbitAlt - kind Tail, over Tail, several pictures, wags (compared with: Male, bare)
+- RodentiaTailDefault-mouse: _DV/Mobs/Customization/Rodentia/tail_markings.rsi mouse, #4C3366FF
++ TailRabbitAlt-m_tail_rabbit_alt_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_rabbit_alt_FRONT_primary, #AA1111FF [over Tail]
++ TailRabbitAlt-m_tail_rabbit_alt_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_rabbit_alt_FRONT_secondary, #11AA11FF [over TailRabbitAlt-m_tail_rabbit_alt_FRONT_primary]
+
+== marking TattooEyeLeftGlowy - kind Head, over Eyes, shader unshaded (compared with: Male, bare)
++ TattooEyeLeftGlowy-tattoo_eye_l: Mobs/Customization/tattoos.rsi tattoo_eye_l, #AA1111FF, shader unshaded [over Eyes]
+
+== marking TattooEyeshadowLower - forced colours, kind Overlay, over Eyes (compared with: Male, bare)
++ TattooEyeshadowLower-eyeshadow_lower: Mobs/Customization/tattoos.rsi eyeshadow_lower, #7F55AAFF [over Eyes]
+
+== marking UndergarmentBottomBoxersRodentia - kind UndergarmentBottom, over UndergarmentBottom (compared with: Male, bare)
++ UndergarmentBottomBoxersRodentia-boxers_rodentia: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/undergarments.rsi boxers_rodentia, #AA1111FF [over UndergarmentBottom]
+
+== marking UndergarmentTopBinderRodentia - kind UndergarmentTop, over UndergarmentTop (compared with: Male, bare)
++ UndergarmentTopBinderRodentia-binder_rodentia: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/undergarments.rsi binder_rodentia, #AA1111FF [over UndergarmentTop]
+
+== wagging TailRabbitAlt (compared with: marking TailRabbitAlt - kind Tail, over Tail, several pictures, wags)
+- TailRabbitAlt-m_tail_rabbit_alt_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_rabbit_alt_FRONT_primary, #AA1111FF
+- TailRabbitAlt-m_tail_rabbit_alt_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_rabbit_alt_FRONT_secondary, #11AA11FF
++ TailRabbitAltWag-m_waggingtail_rabbit_alt_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_waggingtail_rabbit_alt_FRONT_primary, #AA1111FF [over Tail]
++ TailRabbitAltWag-m_waggingtail_rabbit_alt_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_waggingtail_rabbit_alt_FRONT_secondary, #11AA11FF [over TailRabbitAltWag-m_waggingtail_rabbit_alt_FRONT_primary]
+
+== dressed up: one marking of each category (compared with: Male, bare)
++ ChestBackstabbed-backstabbed: _Impstation/Mobs/Customization/Humanoid/chest.rsi backstabbed, #AA1111FF [over Chest]
++ HeadHeavyTattoos-heavy1: _Impstation/Mobs/Customization/Humanoid/head.rsi heavy1, #AA1111FF [over Head]
++ HeadHeavyTattoos-heavy2: _Impstation/Mobs/Customization/Humanoid/head.rsi heavy2, #11AA11FF [over HeadHeavyTattoos-heavy1]
++ RodentiaSnoutBat-bat: _DV/Mobs/Customization/Rodentia/snout_markings.rsi bat, #AA1111FF [over Snout]
++ RodentiaSnoutBat-bat_nose: _DV/Mobs/Customization/Rodentia/snout_markings.rsi bat_nose, #11AA11FF [over RodentiaSnoutBat-bat]
++ ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF [over RArm]
++ ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF [over LArm]
++ LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF [over RLeg]
++ LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF [over LLeg]
++ UndergarmentBottomBoxersRodentia-boxers_rodentia: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/undergarments.rsi boxers_rodentia, #AA1111FF [over UndergarmentBottom]
++ UndergarmentTopBinderRodentia-binder_rodentia: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/undergarments.rsi binder_rodentia, #AA1111FF [over UndergarmentTop]
++ HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF [over LHand]
++ GauzeBoxerWrapLeft-gauze_boxerwrap_l: Mobs/Customization/gauze.rsi gauze_boxerwrap_l, #AA1111FF [over HandBraceletLeft-bracelet]
++ HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF [over RHand]
++ FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF [over LFoot]
++ FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF [over RFoot]
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over FacialHair]
++ HeadEarrings-earrings1: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings1, #AA1111FF [over HeadSide]
++ HeadEarrings-earrings2: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings2, #11AA11FF [over HeadEarrings-earrings1]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over Hair]
+- RodentiaHeadTopEarDefault-mouse: _DV/Mobs/Customization/Rodentia/ear_markings.rsi mouse, #4C3366FF
+- RodentiaHeadTopEarDefault-mouse_overlay: _DV/Mobs/Customization/Rodentia/ear_markings.rsi mouse_overlay, #4C3366FF
++ EarsBunny-m_ears_bunny_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bunny_ADJ_primary, #11AA11FF [over HeadTop]
++ EarsBunny-m_ears_bunny_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bunny_FRONT_primary, #11AA11FF [over EarsBunny-m_ears_bunny_ADJ_primary]
++ EarsBunny-m_ears_bunny_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bunny_ADJ_secondary, #1111AAFF [over EarsBunny-m_ears_bunny_FRONT_primary]
+- RodentiaTailDefault-mouse: _DV/Mobs/Customization/Rodentia/tail_markings.rsi mouse, #4C3366FF
++ TailRabbitAlt-m_tail_rabbit_alt_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_rabbit_alt_FRONT_primary, #AA1111FF [over Tail]
++ TailRabbitAlt-m_tail_rabbit_alt_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_rabbit_alt_FRONT_secondary, #11AA11FF [over TailRabbitAlt-m_tail_rabbit_alt_FRONT_primary]
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+- GauzeBoxerWrapLeft-gauze_boxerwrap_l: Mobs/Customization/gauze.rsi gauze_boxerwrap_l, #AA1111FF
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET [over head]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING [over outerClothing]
+
+== without groin (compared with: Female, bare)
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+- RodentiaTailDefault-mouse: _DV/Mobs/Customization/Rodentia/tail_markings.rsi mouse, #4C3366FF
+
+== severed with the groin: GroinRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+RodentiaTailDefault-mouse: _DV/Mobs/Customization/Rodentia/tail_markings.rsi mouse, #4C3366FF
+
+== severed with the groin: RightLegRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi r_leg, #7F55AAFF
+
+== severed with the groin: RightFootRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi l_leg, #7F55AAFF
+
+== severed with the groin: LeftFootRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi l_foot, #7F55AAFF
+
+== without head (compared with: Female, bare)
+~ Head: empty
+~ Eyes: empty
+- RodentiaHeadTopEarDefault-mouse: _DV/Mobs/Customization/Rodentia/ear_markings.rsi mouse, #4C3366FF
+- RodentiaHeadTopEarDefault-mouse_overlay: _DV/Mobs/Customization/Rodentia/ear_markings.rsi mouse_overlay, #4C3366FF
+
+== severed with the head: HeadRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+RodentiaHeadTopEarDefault-mouse: _DV/Mobs/Customization/Rodentia/ear_markings.rsi mouse, #4C3366FF
+RodentiaHeadTopEarDefault-mouse_overlay: _DV/Mobs/Customization/Rodentia/ear_markings.rsi mouse_overlay, #4C3366FF
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+~ Groin: empty
+~ RLeg: empty
+- LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
+~ LLeg: empty
+- LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
+~ LFoot: empty
+- FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+~ RFoot: empty
+- FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+- TailRabbitAlt-m_tail_rabbit_alt_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_rabbit_alt_FRONT_primary, #AA1111FF
+- TailRabbitAlt-m_tail_rabbit_alt_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_rabbit_alt_FRONT_secondary, #11AA11FF
+
+== severed with the groin: GroinRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi groin_m, #7F55AAFF
+TailRabbitAlt-m_tail_rabbit_alt_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_rabbit_alt_FRONT_primary, #AA1111FF
+TailRabbitAlt-m_tail_rabbit_alt_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_rabbit_alt_FRONT_secondary, #11AA11FF
+
+== severed with the groin: RightLegRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi r_leg, #7F55AAFF
+FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
+
+== severed with the groin: RightFootRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi r_foot, #7F55AAFF
+FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+
+== severed with the groin: LeftLegRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi l_leg, #7F55AAFF
+FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
+
+== severed with the groin: LeftFootRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi l_foot, #7F55AAFF
+FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+- HeadHeavyTattoos-heavy1: _Impstation/Mobs/Customization/Humanoid/head.rsi heavy1, #AA1111FF
+- HeadHeavyTattoos-heavy2: _Impstation/Mobs/Customization/Humanoid/head.rsi heavy2, #11AA11FF
+- RodentiaSnoutBat-bat: _DV/Mobs/Customization/Rodentia/snout_markings.rsi bat, #AA1111FF
+- RodentiaSnoutBat-bat_nose: _DV/Mobs/Customization/Rodentia/snout_markings.rsi bat_nose, #11AA11FF
+~ Eyes: empty
+- HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
+- HeadEarrings-earrings1: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings1, #AA1111FF
+- HeadEarrings-earrings2: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings2, #11AA11FF
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
+- EarsBunny-m_ears_bunny_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bunny_ADJ_primary, #11AA11FF
+- EarsBunny-m_ears_bunny_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bunny_FRONT_primary, #11AA11FF
+- EarsBunny-m_ears_bunny_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bunny_ADJ_secondary, #1111AAFF
+
+== severed with the head: HeadRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi head_m, #7F55AAFF
+ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
+EarsBunny-m_ears_bunny_ADJ_primary: colours not compared
+EarsBunny-m_ears_bunny_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bunny_ADJ_secondary, #1111AAFF
+EarsBunny-m_ears_bunny_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bunny_FRONT_primary, #11AA11FF
+HeadEarrings-earrings1: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings1, #AA1111FF
+HeadEarrings-earrings2: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings2, #11AA11FF
+HeadHeavyTattoos-heavy1: _Impstation/Mobs/Customization/Humanoid/head.rsi heavy1, #AA1111FF
+HeadHeavyTattoos-heavy2: _Impstation/Mobs/Customization/Humanoid/head.rsi heavy2, #11AA11FF
+HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
+RodentiaSnoutBat-bat: _DV/Mobs/Customization/Rodentia/snout_markings.rsi bat, #AA1111FF
+RodentiaSnoutBat-bat_nose: _DV/Mobs/Customization/Rodentia/snout_markings.rsi bat_nose, #11AA11FF
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+- ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
+~ LHand: empty
+- HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
+
+== severed with the left arm: LeftArmRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi l_arm, #7F55AAFF
+ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
+HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
+
+== severed with the left arm: LeftHandRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi l_hand, #7F55AAFF
+HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+- FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+
+== severed with the left foot: LeftFootRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi l_foot, #7F55AAFF
+FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+- HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
+
+== severed with the left hand: LeftHandRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi l_hand, #7F55AAFF
+HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+- LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
+~ LFoot: empty
+- FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+
+== severed with the left leg: LeftLegRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi l_leg, #7F55AAFF
+FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
+
+== severed with the left leg: LeftFootRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi l_foot, #7F55AAFF
+FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+- ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
+~ RHand: empty
+- HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
+
+== severed with the right arm: RightArmRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi r_arm, #7F55AAFF
+ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
+HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
+
+== severed with the right arm: RightHandRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi r_hand, #7F55AAFF
+HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+- FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+
+== severed with the right foot: RightFootRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi r_foot, #7F55AAFF
+FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+- HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
+
+== severed with the right hand: RightHandRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi r_hand, #7F55AAFF
+HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+- LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
+~ RFoot: empty
+- FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+
+== severed with the right leg: RightLegRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi r_leg, #7F55AAFF
+FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
+
+== severed with the right leg: RightFootRodentia
+limb: _DV/Mobs/Species/Rodentia/parts.rsi r_foot, #7F55AAFF
+FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+- ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+- HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+- LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+- FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+- ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+- HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+- LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+- FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.8 x 0.8 (hitbox 0.28, zoom 1), usual 0.8 x 0.8 (hitbox 0.28, zoom 1), largest 1.1 x 1.15 (hitbox 0.394, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== after wagging TailRabbitAlt (compared with: marking TailRabbitAlt - kind Tail, over Tail, several pictures, wags)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+no difference
+
+== Male, bare, for players who don't want to see nudity (compared with: Male, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]
+
+== Female, bare, for players who don't want to see nudity (compared with: Female, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]

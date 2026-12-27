@@ -1,0 +1,248 @@
+The looks of Plasmaman. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Unsexed, bare
+Groin: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi groin_m, #7F55AAFF
+Chest: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi chest_m, #7F55AAFF
+Head: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi head_m, #7F55AAFF
+Snout: empty
+Eyes: _EinsteinEngines/Mobs/Customization/plasmaman.rsi eyes, #1EC864FF
+Face: empty
+RArm: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi r_arm, #7F55AAFF
+LArm: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi l_arm, #7F55AAFF
+RLeg: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi r_leg, #7F55AAFF
+LLeg: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi l_leg, #7F55AAFF
+unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear
+StencilMask: empty
+LFoot: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi l_foot, #7F55AAFF
+RFoot: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi r_foot, #7F55AAFF
+jumpsuit: empty
+LHand: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi l_hand, #7F55AAFF
+RHand: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi r_hand, #7F55AAFF
+gloves: empty
+shoes: empty
+ears: empty
+innerBelt: empty
+innerNeck: empty
+outerClothing: empty
+eyes: empty
+belt: empty
+id: empty
+neck: empty
+back: empty
+FacialHair: empty
+Hair: empty
+HeadSide: empty
+HeadTop: empty
+Tail: empty
+mask: empty
+head: empty
+pocket1: empty
+pocket2: empty
+Handcuffs: empty
+clownedon: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Unsexed, jumpsuit, shoes, gloves and backpack (compared with: Unsexed, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over jumpsuit]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== marking PlasmamanEyesAnalytical - kind Head, over Eyes (compared with: Unsexed, bare)
++ PlasmamanEyesAnalytical-analytical: _EinsteinEngines/Mobs/Customization/plasmaman.rsi analytical, #AA1111FF [over Eyes]
+
+== dressed up: one marking of each category (compared with: Unsexed, bare)
++ PlasmamanEyesAnalytical-analytical: _EinsteinEngines/Mobs/Customization/plasmaman.rsi analytical, #AA1111FF [over Eyes]
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+no difference
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET [over head]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING [over outerClothing]
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+
+== severed with the groin: GroinPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi groin_m, #7F55AAFF
+
+== severed with the groin: RightLegPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi r_leg, #7F55AAFF
+
+== severed with the groin: RightFootPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi l_leg, #7F55AAFF
+
+== severed with the groin: LeftFootPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi l_foot, #7F55AAFF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+~ Eyes: empty
+- PlasmamanEyesAnalytical-analytical: _EinsteinEngines/Mobs/Customization/plasmaman.rsi analytical, #AA1111FF
+
+== severed with the head: HeadPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi head_m, #7F55AAFF
+PlasmamanEyesAnalytical-analytical: _EinsteinEngines/Mobs/Customization/plasmaman.rsi analytical, #AA1111FF
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+~ LHand: empty
+
+== severed with the left arm: LeftArmPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi l_arm, #7F55AAFF
+
+== severed with the left arm: LeftHandPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi l_hand, #7F55AAFF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+
+== severed with the left foot: LeftFootPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi l_foot, #7F55AAFF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+
+== severed with the left hand: LeftHandPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi l_hand, #7F55AAFF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+~ LFoot: empty
+
+== severed with the left leg: LeftLegPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi l_leg, #7F55AAFF
+
+== severed with the left leg: LeftFootPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi l_foot, #7F55AAFF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+~ RHand: empty
+
+== severed with the right arm: RightArmPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi r_arm, #7F55AAFF
+
+== severed with the right arm: RightHandPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi r_hand, #7F55AAFF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+
+== severed with the right foot: RightFootPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi r_foot, #7F55AAFF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+
+== severed with the right hand: RightHandPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi r_hand, #7F55AAFF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+~ RFoot: empty
+
+== severed with the right leg: RightLegPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi r_leg, #7F55AAFF
+
+== severed with the right leg: RightFootPlasmaman
+limb: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi r_foot, #7F55AAFF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.85 x 0.8 (hitbox 0.289, zoom 1), usual 1 x 1 (hitbox 0.35, zoom 1), largest 1.15 x 1.2 (hitbox 0.411, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+- unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear
+
+== Unsexed, bare, for players who don't want to see nudity (compared with: Unsexed, bare)
+no difference

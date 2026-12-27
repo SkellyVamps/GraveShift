@@ -2923,3 +2923,63 @@ Judgement calls:
 - People swallowed by a dragon are released in every case, as official does. Goob lost them when the dragon was deleted for having
   no rift.
 - The recycler no longer doubles the liquid of a reagent slime, although Goob's did.
+
+## Safety tests for the body system (stage 0), 2026-12-27
+
+The tests in `Content.IntegrationTests/Tests/_GraveShift/Body/` record how limbs, wounds, organs, gibbing, antagonists, looks,
+saved characters and medicine behave today, so that the move to official's body system can be compared with it. Every group was
+written by one reader and attacked by a second one, who broke the game code on purpose and closed the gaps that went unnoticed.
+Faults are not recorded as correct: the tests leave them out or accept the repaired result too.
+
+- **Recorded files.** They are read from the source tree, so a machine that runs the tests needs the checkout. They are rewritten only
+  on purpose, with `GRAVESHIFT_UPDATE_BODY_LAYOUTS=1` (body layouts and organ effects), `GRAVESHIFT_REWRITE_LOOKS=1` (looks, run
+  `EveryMarkingTest` first) or `GRAVESHIFT_REWRITE_RECORDED_DATA=1` (medicine). Old characters are never rewritten.
+- **Databases.** Saved characters are tested on SQLite. With a connection string in `GRAVESHIFT_TEST_POSTGRES` they are tested on
+  PostgreSQL as well. Measured on PostgreSQL 16: both gave identical characters. Every marking on every species was saved and loaded
+  in 18 seconds, against 13 on SQLite.
+- **"Skipped" can mean "failed".** A check that fails on the server's thread in a test that reuses a server is reported as
+  "Skipped". The test command in `CLAUDE.md` now has `NUnit.MapWarningTo=Failed`.
+
+**Repaired at once**
+
+- Left arm gauze was invisible, a fault of our merge. Its marking named two layers, which are added up as numbers. Official's new
+  layers moved the numbers, so the sum became an unrelated layer. Both forearm gauzes now name the hand layer, which is what the sum
+  gave in Goob.
+- Gibbing a skeleton stopped with an error, also in Goob: the scream action in the skull was treated as a thing that falls out.
+
+**Found, not repaired yet** (also in Goob unless noted)
+
+Limbs and wounds:
+
+- Broken bones and hurt arms never slow work, and broken bones never cause fumbling. Only a badly hurt hand does.
+- Walking speed follows a bone one change late, and the loss of a foot only at the next change of a bone.
+- A limb that a surgeon cut off and put back can't be healed until it is hurt again, and a wounded limb no longer hurts.
+- A right arm put in the free left arm place is accepted, but does not work.
+- Gloves and shoes stay on after both hands or feet are lost. A tourniquet can't go on a stump.
+- The body picture shows a lost limb only after another limb changes.
+- Wounds under 6 damage on the chest never disappear.
+- Someone whose head was torn off gets better for a few seconds before dying.
+- The groin taken off as a whole leaves the body standing without legs.
+- The admin command `attachbodypart` does not attach to a normal body. Official has repaired it (#34577).
+
+Organs:
+
+- A brain that was never in a body does not work. After an admin rejuvenation or changeling regeneration of someone who lost their
+  brain, the player stays without a body. The most serious of these. Not known whether Goob has it.
+- Damaged eyes see better after being taken out and put back. A head put back without eyes does not make its owner blind.
+- When a limb with an augment is severed, its action stays, and so do the effects of cybernetic eyes when the head goes.
+- Some special organs (dubious ones, slaughter hearts) take the owner's own abilities along or leave an action. Not compared with Goob.
+
+Looks:
+
+- A severed limb loses linked colours and glow, and a woman's severed head and groin show the male picture.
+- The own tail of kobolds, monkeys and scurrets stays hidden after the groin is attached again or the hulk effect ends.
+- Gauze disappears from the whole body when the head or groin is lost.
+- Many markings are offered to species that can't show them. `Looks/Records/Markings/_NotSeen.txt` lists them.
+- The first wound of a limb is often drawn late.
+- A marking with a wrong number of colours turns white. The converter of stage 7 handles this.
+
+Bodies in saved maps lose damage, wound severity, wound links and blood. Living mobs are normally not saved with a map.
+
+**Odd, may be intended:** the leg from an autosurgeon comes without a foot, the devil's contract takes the leg but leaves the foot,
+and a Diona gibbed without organs still leaves two nymphs.

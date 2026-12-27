@@ -1,0 +1,84 @@
+Markings that a species may choose but that aren't drawn on it. LooksRecord says how to renew this file.
+This is what happens today and probably not what anybody wants: the species has no such layer.
+The name is the marking that was tried, the number says how many go to the same places.
+
+== Abductor
+FacialHair / FacialHair: 58, HumanFacialHair3oclock, nothing is drawn
+Hair / Hair: 731, ADTAllShavedFemale, nothing is drawn
+
+== Chitinid
+HeadTop / HeadTop TailBehind: 1, WFMeridianAntennaeDipped, only partly drawn
+Tail / Tail TailBehind: 3, WFMeridianTailInsectUnderbelly, only partly drawn
+Tail / TailBehind TailOversuit: 3, CoyoteWingsSepulchre, nothing is drawn
+
+== Diona
+Tail / Tail: 1, TailTentacle, nothing is drawn
+
+== Feroxi
+Tail / Tail TailBehind: 9, WFMeridianTailChonkyFishInfusion, only partly drawn
+Tail / TailBehind TailOversuit: 5, CoyoteTailDatashark, nothing is drawn
+
+== Gingerbread
+FacialHair / FacialHair: 58, HumanFacialHair3oclock, nothing is drawn
+Hair / Hair: 731, ADTAllShavedFemale, nothing is drawn
+
+== Harpy
+Face / Face: 33, FaceBindi, nothing is drawn
+Tail / Tail TailBehind: 4, WFMeridianTailPeacock, only partly drawn
+Tail / TailBehind TailOversuit: 3, TailAvian1, nothing is drawn
+Wings / Wings: 1, WingsHarpyBionic, nothing is drawn
+
+== Hydrakin
+Eyes / Eyes: 3, BlinkingEyeBoth, nothing is drawn
+
+== IPC
+HeadTop / HeadTop TailBehind: 2, WFMeridianHeadDoubleHalo, only partly drawn
+Snout / Snout: 1, IPCsnoutysmile, nothing is drawn
+Tail / Tail TailBehind: 2, WFMeridianWingsRobotic, only partly drawn
+Tail / TailBehind TailOversuit: 2, TailCable, nothing is drawn
+
+== Kobold
+HeadSide / HeadSide: 1, LizardHornsFloppyKoboldEars, nothing is drawn
+
+== Plasmaman
+Wings / Wings: 1, WingsSkeleton, nothing is drawn
+
+== Reptilian
+Wings / Wings: 1, WingsDragon, nothing is drawn
+
+== Resomi
+Tail / TailBehind TailOversuit: 3, TailAvian1, nothing is drawn
+
+== Rodentia
+HeadTop / HeadTop TailBehind: 2, WFMeridianEarsCurvedRabbitEarsLarge, only partly drawn
+Tail / Tail TailBehind: 14, TailRabbit, only partly drawn
+Tail / TailBehind TailOversuit: 5, TailMurid, nothing is drawn
+
+== Shadow
+FacialHair / FacialHair: 58, HumanFacialHair3oclock, nothing is drawn
+
+== Shadowkin
+HeadTop / HeadTop TailBehind: 5, WFMeridianEarsCatBigColorableInner, only partly drawn
+Tail / Tail TailBehind: 8, TailSkunk, only partly drawn
+Tail / TailBehind TailOversuit: 3, Tail9sune, nothing is drawn
+
+== Shadowling
+FacialHair / FacialHair: 58, HumanFacialHair3oclock, nothing is drawn
+Hair / Hair: 731, ADTAllShavedFemale, nothing is drawn
+
+== Skeleton
+FacialHair / FacialHair: 58, HumanFacialHair3oclock, nothing is drawn
+Hair / Hair: 731, ADTAllShavedFemale, nothing is drawn
+
+== SlimePerson
+HeadTop / HeadTop: 6, SlimeEarsBunks, nothing is drawn
+Snout / Snout: 1, SlimeSnout, nothing is drawn
+Tail / Tail: 7, SlimeTailGlassleaf, nothing is drawn
+Tail / Tail TailBehind: 2, WFMeridianTailExperiment, nothing is drawn
+
+== Vox
+HeadSide / HeadSide: 3, SideQuills, nothing is drawn
+
+== Vulpkanin
+Tail / Tail TailBehind: 22, FoxTail, only partly drawn
+Tail / TailBehind TailOversuit: 17, CoyoteTailDownhusky, nothing is drawn

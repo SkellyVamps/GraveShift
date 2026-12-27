@@ -1,0 +1,54 @@
+How the client draws the markings of the kind UndergarmentBottom. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== on Human Male, starts with skin, always has #99633DFF: over UndergarmentBottom _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/underwear.rsi, colours 1
+RMCUnderwearBriefs: c_briefs
+RMCUnderwearLowriders: c_lowriders
+RMCUnderwearSatin: c_satin
+RMCUnderwearTanga: classic_tanga
+
+== on Human Male, starts with white: over UndergarmentBottom Mobs/Customization/undergarments.rsi, colours 1
+UndergarmentBottomBoxers: boxers
+UndergarmentBottomBriefs: briefs
+UndergarmentBottomSatin: satin
+
+== on Human Male, starts with white: over UndergarmentBottom Mobs/Customization/underwear.rsi, colours 1
+UnderwearBriefs: briefs
+UnderwearDefault: boxers
+UnderwearLowriders: lowriders
+UnderwearSatin: satin
+UnderwearTanga: tanga
+
+== on Reptilian Male, starts with white: over UndergarmentBottom Mobs/Customization/undergarments.rsi, colours 1
+UndergarmentBottomBoxersReptilian: boxers_reptilian
+UndergarmentBottomBriefsReptilian: briefs_reptilian
+UndergarmentBottomSatinReptilian: satin_reptilian
+
+== on Reptilian Male, starts with white: over UndergarmentBottom _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Reptilian/undergarmentbottom.rsi, colours 1
+UnderwearTangaR: tanga
+
+== on Rodentia Male, starts with white: over UndergarmentBottom _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/undergarments.rsi, colours 1
+UndergarmentBottomBoxersRodentia: boxers_rodentia
+UndergarmentBottomBriefsRodentia: briefs_rodentia
+UndergarmentBottomSatinRodentia: satin_rodentia
+
+== on Vox Unsexed, starts with #703C14FF: over UndergarmentBottom _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Vox/undergarmentbottom.rsi, colours 1 2 3
+UnderwearStrappy: strappy1, strappy2, strappy3
+
+== on Vox Unsexed, starts with white: over UndergarmentBottom Mobs/Customization/undergarments.rsi, colours 1
+UndergarmentBottomBoxersVox: boxers_vox
+UndergarmentBottomBriefsVox: briefs_vox
+UndergarmentBottomSatinVox: satin_vox
+
+== on Vox Unsexed, starts with white: over UndergarmentBottom _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Vox/undergarmentbottom.rsi, colours 1
+UnderwearBriefsVox: briefs
+UnderwearHighWaisted: highwaisted
+UnderwearLowridersV: lowriders
+UnderwearTangaV: tanga
+
+== on Vulpkanin Male, starts with white: over UndergarmentBottom Mobs/Customization/undergarments.rsi, colours 1
+UndergarmentBottomSatinVulpkanin: satin_vulpkanin
+
+== on Vulpkanin Male, starts with white: over UndergarmentBottom _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/undergarments.rsi, colours 1
+UndergarmentBottomBoxersVulpkanin: boxers_vulpkanin
+UndergarmentBottomBriefsVulpkanin: briefs_vulpkanin

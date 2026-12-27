@@ -1,0 +1,198 @@
+What differs between somebody and a disguise as them. LooksRecord says how to renew this file.
+
+== Abductor as Abductor
+no difference
+
+== Arachnid as Abductor
+no difference
+
+== Arachnid as Arachnid
+no difference
+
+== BananaMen as Arachnid
+no difference
+
+== BananaMen as BananaMen
+no difference
+
+== Chitinid as BananaMen
+no difference
+
+== Chitinid as Chitinid
+no difference
+
+== Diona as Chitinid
+no difference
+
+== Diona as Diona
+no difference
+
+== Dwarf as Diona
+no difference
+
+== Dwarf as Dwarf
+no difference
+
+== Felinid as Dwarf
+no difference
+
+== Felinid as Felinid
+no difference
+
+== Feroxi as Felinid
++ unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear [over RMCUnderwearBriefs-c_briefs]
+
+== Feroxi as Feroxi
+no difference
+
+== Gingerbread as Feroxi
+- unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear
+
+== Gingerbread as Gingerbread
+no difference
+
+== Harpy as Gingerbread
+no difference
+
+== Harpy as Harpy
+no difference
+
+== Human as Harpy
+no difference
+
+== Human as Human
+no difference
+
+== Hydrakin as Human
+no difference
+
+== Hydrakin as Hydrakin
+no difference
+
+== IPC as Hydrakin
++ unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear [over WFMeridianMarkingGuilmonMarkRLeg-guilmon_mark_r_leg]
+
+== IPC as IPC
+no difference
+
+== Kobold as IPC
++ DamageStateVisualLayers.Base: a picture and colour by chance [over AndroidTorsoFemaleStandart-body_f]
+- unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear
++ horns: a picture and colour by chance [over WingsRoboticRGB-robotic_light_rgb]
++ outline: Mobs/Animals/Ancestors/kobold.rsi outline [over horns]
+
+== Kobold as Kobold
+no difference
+
+== Monkey as Kobold
+- DamageStateVisualLayers.Base: a picture and colour by chance
+- horns: a picture and colour by chance
+- outline: Mobs/Animals/Ancestors/kobold.rsi outline
+
+== Monkey as Monkey
+no difference
+
+== Moth as Monkey
+no difference
+
+== Moth as Moth
+no difference
+
+== Oni as Moth
+no difference
+
+== Oni as Oni
+no difference
+
+== Plasmaman as Oni
++ unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear [over WFMeridianHeadDoubleHalo-double_halo_BEHIND]
+
+== Plasmaman as Plasmaman
+no difference
+
+== Reptilian as Plasmaman
+- unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear
+
+== Reptilian as Reptilian
+no difference
+
+== Resomi as Reptilian
+no difference
+
+== Resomi as Resomi
+no difference
+
+== Rodentia as Resomi
+no difference
+
+== Rodentia as Rodentia
+no difference
+
+== Scurret as Rodentia
+no difference
+
+== Scurret as Scurret
+no difference
+
+== Shadow as Scurret
+no difference
+
+== Shadow as Shadow
+no difference
+
+== Shadowkin as Shadow
++ unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear [over RLeg]
+
+== Shadowkin as Shadowkin
+no difference
+
+== Shadowling as Shadowkin
+- unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear
+
+== Shadowling as Shadowling
+no difference
+
+== Skeleton as Shadowling
+no difference
+
+== Skeleton as Skeleton
+no difference
+
+== SlimePerson as Skeleton
+no difference
+
+== SlimePerson as SlimePerson
+no difference
+
+== Synth as SlimePerson
+no difference
+
+== Synth as Synth
+no difference
+
+== Tajaran as Synth
+no difference
+
+== Tajaran as Tajaran
+no difference
+
+== Vox as Tajaran
+no difference
+
+== Vox as Vox
+no difference
+
+== Vulpkanin as Vox
++ unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear [over VoxRLegScales-r_leg]
+
+== Vulpkanin as Vulpkanin
+no difference
+
+== Yowie as Vulpkanin
+- unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear
+
+== Yowie as Yowie
+no difference
+
+== Abductor as Yowie
+no difference

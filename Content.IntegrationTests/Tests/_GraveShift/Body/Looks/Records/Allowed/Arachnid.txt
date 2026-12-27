@@ -1,0 +1,90 @@
+What a character of Arachnid may look like. LooksRecord says how to renew this file.
+* takes the colour of the skin. ^ is kept, but isn't offered in the character editor. ! is offered, but isn't kept (probably a fault).
+
+== skin
+#000000 becomes #2C2C2CFF
+#FFFFFF is allowed
+#808080 is allowed
+#FF0000 is allowed
+#00FF00 is allowed
+#0000FF is allowed
+#7F55AA is allowed
+#F5C9A3 is allowed
+#3B2A1D is allowed
+
+== Unsexed
+[Chest] 37 allowed, at most 10, limit 10
+  ArachnidTorsoArrows ArachnidTorsoCore ArachnidTorsoCross ArachnidTorsoFiddleback ArachnidTorsoHeart
+  ArachnidTorsoHourglass ArachnidTorsoNailAndHammer ArachnidTorsoSegments ArachnidTorsoSkull ArachnidTorsoSlashes
+  ArachnidTorsoStar ArachnidTorsoStripes ArachnidTorsoTarget ArachnidTorsoX ChestBackstabbed ChestCutHere
+  ChestHeavyTattoos ChestNecklace ChestStar ChestTwistingLeft ChestTwistingRight HumanoidAbs ProstheticShoulderL
+  ProstheticShoulderR ScarChest ScarChestBullets ScarStomachBullets ScarTopSurgeryShort SpiderMirror TattooAnchor
+  TattooCode1 TattooCode2 TattooCode3 TattooDragon TattooVinesHumanoid TorsoIncision WFMeridianMarkingChitinChest
+[Hair] 3 allowed, 1 is worn, limit 1
+  SpiderHair1 SpiderHair2 SpiderHair3
+[Head] 16 allowed, all fit at once, limit none
+  ArachnidEyesJumper ArachnidEyesJumperGlowing ArachnidEyesRound ArachnidEyesRoundGlowing ArachnidHeadSegments
+  BlinkingEyeBoth BlinkingEyeLeft BlinkingEyeRight HeadHeavyTattoos HeadTwisting HeadTwistingFlipped HumanoidEyebags
+  SmileScars SpiderEyesMulti SpiderGlowEyes WFMeridianMarkingThreeEyesHead
+[HeadSide] 45 allowed, at most 3, limit 3, required, given if none is chosen: ArachnidCheliceraeDownwards
+  ArachnidCheliceraeBig ArachnidCheliceraeDownwards ArachnidCheliceraeInwards ArachnidCheliceraeLongjaw
+  ArachnidCheliceraeSmall ArachnidCheliceraeSolifugid EarringsBangleLeft EarringsBangleRight EarringsCrescentLeft
+  EarringsCrescentRight EarringsCrossBasicLeft EarringsCrossBasicRight EarringsCrossSaintPeterLeft
+  EarringsCrossSaintPeterRight EarringsCrystalBasicLeft EarringsCrystalBasicRight EarringsCrystalLongLeft
+  EarringsCrystalLongRight EarringsDangleBasicLeft EarringsDangleBasicRight EarringsDangleLongLeft
+  EarringsDangleLongRight EarringsDropBasicLeft EarringsDropBasicRight EarringsDropColoredLeft EarringsDropColoredRight
+  EarringsDropLongLeft EarringsDropLongRight EarringsEightLeft EarringsEightRight EarringsGemstoneBasicLeft
+  EarringsGemstoneBasicRight EarringsGemstoneDoubleLeft EarringsGemstoneDoubleRight EarringsGemstoneLongLeft
+  EarringsGemstoneLongRight EarringsHeavyLeft EarringsHeavyRight EarringsHoopBasicLeft EarringsHoopBasicRight
+  EarringsHoopMiniLeft EarringsHoopMiniRight EarringsStudLeft EarringsStudRight WhipSpiderMouth
+[HeadTop] 3 allowed, all fit at once, limit 6
+  EarsPede WFMeridianEarsFourEars1 WFMeridianEarsFourEars3
+[LeftArm] 12 allowed, at most 2, limit 2
+  ArachnidLArmSegments ArachnidLArmStripes ArmDollJointsTattooLeft ArmHeavyTattoosLeft ArmProstheticLeft ArmTwistingLeft
+  BodyHairLeftArm CyberLimbsMarkingBishopLArm CyberLimbsMarkingHesphiastosLArm TattooHeartL WFMeridianMarkingChitinLArm
+  WristBraceletArmLeft
+[LeftFoot] 4 allowed, at most 2, limit 2
+  CyberLimbsMarkingBishopLFoot CyberLimbsMarkingHesphiastosLFoot FootDollJointsTattooLeft FootHeavyTattoosLeft
+[LeftHand] 17 allowed, at most 3, limit 3
+  CyberLimbsMarkingBishopLHand CyberLimbsMarkingHesphiastosLHand HandBraceletLeft HandDollJointsTattooLeft
+  HandHeavyTattoosLeft HandProstheticLeft HandRingsLeft HandTwistingLeft MakeupNailPolishLeft
+  WFMeridianMarkingChitinLHand WristBraceletLeft WristWatchColorableLeft WristWatchGoldLeft WristWatchHoloLeft
+  WristWatchLeatherLeft WristWatchLeft WristWatchSilverLeft
+[LeftLeg] 9 allowed, at most 2, limit 2
+  ArachnidLLegSegments ArachnidLLegStripes BodyHairLeftLeg CyberLimbsMarkingBishopLLeg CyberLimbsMarkingHesphiastosLLeg
+  LegDollJointsTattooLeft LegHeavyTattoosLeft LegTwistingLeft WFMeridianMarkingChitinLLeg
+[Overlay] 21 allowed, all fit at once, limit none
+  ArachnidOverlayFluffy ArachnidOverlayFuzzy GauzeBlindfold GauzeBoxerWrapLeft GauzeBoxerWrapRight GauzeHead
+  GauzeLeftArm GauzeLefteyePad GauzeLefteyePatch GauzeLowerArmRight GauzeLowerLegLeft GauzeLowerLegRight
+  GauzeRighteyePad GauzeRighteyePatch GauzeShoulder GauzeStomach GauzeUpperArmRight GauzeUpperLegLeft GauzeUpperLegRight
+  WFMeridianMarkingChitinLFoot WFMeridianMarkingChitinRFoot
+[RightArm] 14 allowed, at most 2, limit 2
+  ArachnidRArmSegments ArachnidRArmStripes ArmDollJointsTattooRight ArmHeavyTattoosRight ArmProstheticRight
+  ArmTwistingRight BodyHairRightArm CyberLimbsMarkingBishopRArm CyberLimbsMarkingHesphiastosRArm TattooCode4 TattooCode5
+  TattooHeartR WFMeridianMarkingChitinRArm WristBraceletArmRight
+[RightFoot] 4 allowed, at most 2, limit 2
+  CyberLimbsMarkingBishopRFoot CyberLimbsMarkingHesphiastosRFoot FootDollJointsTattooRight FootHeavyTattoosRight
+[RightHand] 17 allowed, at most 3, limit 3
+  CyberLimbsMarkingBishopRHand CyberLimbsMarkingHesphiastosRHand HandBraceletRight HandDollJointsTattooRight
+  HandHeavyTattoosRight HandProstheticRight HandRingsRight HandTwistingRight MakeupNailPolishRight
+  WFMeridianMarkingChitinRHand WristBraceletRight WristWatchColorableRight WristWatchGoldRight WristWatchHoloRight
+  WristWatchLeatherRight WristWatchRight WristWatchSilverRight
+[RightLeg] 9 allowed, at most 2, limit 2
+  ArachnidRLegSegments ArachnidRLegStripes BodyHairRightLeg CyberLimbsMarkingBishopRLeg CyberLimbsMarkingHesphiastosRLeg
+  LegDollJointsTattooRight LegHeavyTattoosRight LegTwistingRight WFMeridianMarkingChitinRLeg
+[Snout] 2 allowed, all fit at once, limit none
+  WFMeridianSnoutBugNoAntennaeBelowHair WFMeridianSnoutMandiblesTop
+[Tail] 24 allowed, at most 1, limit 1, required, given if none is chosen: ArachnidAppendagesDefault
+  AbdomenBasic AbdomenWidow AppendagesScorpion ArachnidAppendagesChipped ArachnidAppendagesCurled
+  ArachnidAppendagesDefault ArachnidAppendagesFreaky ArachnidAppendagesHarvest ArachnidAppendagesSharp
+  ArachnidAppendagesShort ArachnidAppendagesStingers ArachnidAppendagesZigZag CreepyArms SpiderLegsWingsBubber TailPede
+  TailPlugTail TailTentacle WFMeridianTailInsectUnderbelly WFMeridianTailTentacleAnimated
+  WFMeridianWingsHalfSpiderlegsThick WFMeridianWingsSpiderlegsMechanical WFMeridianWingsSpiderlegsSegmented
+  WFMeridianWingsSpiderlegsStriped WFMeridianWingsTarantula
+[UndergarmentBottom] 8 allowed, at most 1, limit 1
+  UndergarmentBottomBoxers UndergarmentBottomBriefs UndergarmentBottomSatin UnderwearBriefs UnderwearDefault
+  UnderwearLowriders UnderwearSatin UnderwearTanga
+[UndergarmentTop] 14 allowed, at most 1, limit 1
+  UndergarmentTopBinder UndergarmentTopBra UndergarmentTopSportsbra UndergarmentTopTanktop UndershirtBinder
+  UndershirtBraClassic UndershirtBraSports UndershirtBraStrapless UndershirtDefault UndershirtGrossSleeveless
+  UndershirtNanotrasen UndershirtRolled UndershirtRolledSleeveless UndershirtSleeveless

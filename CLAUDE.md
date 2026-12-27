@@ -39,8 +39,11 @@ GraveShift is a fork of Goob Station (Space Station 14) that has been brought up
 ```
 dotnet build --configuration Release
 dotnet run --project Content.YAMLLinter --configuration Release --no-build
-dotnet test Content.IntegrationTests --configuration Release --no-build -- NUnit.ConsoleOut=0
+dotnet test Content.IntegrationTests --configuration Release --no-build -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed
 ```
+
+Keep `NUnit.MapWarningTo=Failed`: without it, a check that fails on the server's thread in a test that reuses a server is
+reported as "Skipped" instead of "Failed".
 
 The test project stops a run after 20 minutes in total and every later test then fails in set-up with "Pool manager
 has not been initialized". The full suite takes longer than that (the GraveShift tests alone take about 7 minutes), so set

@@ -1,0 +1,29 @@
+# The difference to a body that got nothing, after 5.5 seconds. That body itself is under (nothing). "?" depends on chance. Written by MedicineTest.
+(nothing) dead: Asphyxiation=39.99 Bleeding=0 BloodPercent=99 Bloodloss=39.99 Blunt=39.93 Caustic=39.93 Cellular=39.99 Cold=39.93 Degrees=310.01 Heat=39.93 Holy=39.99 Hunger=99.93 Organs=9 Parts=11 Piercing=39.93 Poison=39.99 Radiation=39.99 Shock=39.93 Slash=39.93 Speed=1.69 State=3 Thirst=99.67 TiredBy=0
+(nothing) hurt: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) without heart: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=8 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) without liver: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=8 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) without lungs: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=8 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) without stomach: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=8 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+dead Bicaridine: Used=2.5
+dead Ethanol: Used=0.25
+dead Nanites: Bleeding=1.43 Blunt=4.95 Piercing=4.95 Slash=4.95 Used=2.5
+dead Stasizium: Asphyxiation=-39.99 Bloodloss=-39.99 Blunt=-33 Caustic=-24.75 Cellular=-39.99 Cold=-24.75 Degrees=-1.17 Heat=-24.75 Piercing=-33 Poison=-39.99 Radiation=-39.99 Shock=-24.75 Slash=-33 Used=2.5
+dead Toxin: Used=2.5
+hurt, five at once: Asphyxiation=? Blunt=? Cold=? Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Effect:StatusEffectDrunk=1 Heat=? Piercing=? Poison=? Shock=? Slash=? Speed=1.35 Used=7.5
+without heart Bicaridine:
+without heart Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+without heart Nutriment: Hunger=14.98 Used=5
+without heart Toxin:
+without liver Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+without liver Ethanol:
+without liver Nutriment: Hunger=14.98 Used=5
+without liver Toxin: Poison=19.95 Speed=-0.67 Used=2.5
+without lungs Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+without lungs Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+without lungs Nutriment: Hunger=14.98 Used=5
+without lungs Toxin: Poison=19.95 Speed=-0.67 Used=2.5
+without stomach Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+without stomach Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+without stomach Nutriment:
+without stomach Toxin: Poison=19.95 Speed=-0.67 Used=2.5

@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using System.Linq; // GraveShift
 using System.Numerics;
+using Content.Shared.Actions.Components; // GraveShift
 using Content.Shared.Gibbing.Components;
 using Content.Shared.Gibbing.Events;
 using Robust.Shared.Audio.Systems;
@@ -121,6 +123,10 @@ public sealed class GibbingSystem : EntitySystem
 
         foreach (var container in _containerSystem.GetAllContainers(gibbable))
         {
+            // GraveShift - actions, such as the scream in a skeleton's skull, are not things that can fall out
+            if (container.ID == ActionsContainerComponent.ContainerId)
+                continue;
+
             var valid = true;
             if (gibContentsAttempt.AllowedContainers != null)
                 valid = gibContentsAttempt.AllowedContainers.Contains(container.ID);
@@ -138,7 +144,7 @@ public sealed class GibbingSystem : EntitySystem
             {
                 foreach (var container in validContainers)
                 {
-                    foreach (var ent in container.ContainedEntities)
+                    foreach (var ent in container.ContainedEntities.ToArray()) // GraveShift - copied, what drops leaves the list
                     {
                         DropEntity(new Entity<GibbableComponent?>(ent, null), outerEntity, randomSpreadMod,
                             ref droppedEntities, launchGibs,
@@ -152,7 +158,7 @@ public sealed class GibbingSystem : EntitySystem
             {
                 foreach (var container in validContainers)
                 {
-                    foreach (var ent in container.ContainedEntities)
+                    foreach (var ent in container.ContainedEntities.ToArray()) // GraveShift - copied, what drops leaves the list
                     {
                         GibEntity(new Entity<GibbableComponent?>(ent, null), outerEntity, randomSpreadMod,
                             ref droppedEntities, launchGibs,

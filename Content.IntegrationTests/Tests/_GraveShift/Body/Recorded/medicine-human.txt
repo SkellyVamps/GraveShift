@@ -1,0 +1,1570 @@
+# The difference to a body that got nothing, after 5.5 seconds. That body itself is under (nothing). "?" depends on chance. Written by MedicineTest.
+(nothing) dying: Asphyxiation=16.02 Bleeding=0.77 BloodPercent=100 Bloodloss=14.01 Blunt=17.93 Caustic=17.93 Cellular=18 Cold=17.93 Degrees=310.04 Heat=17.93 Holy=18 Hunger=99.93 Organs=9 Parts=11 Piercing=17.93 Poison=18 Radiation=18 Shock=17.93 Slash=17.93 Speed=1.69 State=2 Thirst=99.67 TiredBy=0
+(nothing) healthy: Bleeding=0 BloodPercent=100 Degrees=310.04 Hunger=99.93 Organs=9 Parts=11 Speed=3.38 State=1 Thirst=99.67 TiredBy=0
+(nothing) hurt: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+Absinthe dying: Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=? Used=2.55
+Absinthe healthy: Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=? Used=2.55
+Absinthe hurt: Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=? Used=2.55
+AceticAnhydride dying: Caustic=4.95 Used=2.5
+AceticAnhydride healthy: Caustic=4.95 Used=2.5
+AceticAnhydride hurt: Caustic=4.95 Used=2.5
+AcidSpit dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+AcidSpit healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+AcidSpit hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+AdvancedMutationToxin dying: Gone=1
+AdvancedMutationToxin healthy: Gone=1
+AdvancedMutationToxin hurt: Gone=1
+Ale dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Ale healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Ale hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+AlienBlood dying: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+AlienBlood healthy: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+AlienBlood hurt: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+AlienBrainHemorrhage dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+AlienBrainHemorrhage healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+AlienBrainHemorrhage hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Allicin dying: Used=1.25
+Allicin healthy: Used=1.25
+Allicin hurt: Used=1.25
+AlliesCocktail dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+AlliesCocktail healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+AlliesCocktail hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Aloe dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Aloe healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Aloe hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Aloxadone dying: Degrees=1.84 Used=2.5
+Aloxadone healthy: Degrees=1.84 Used=2.5
+Aloxadone hurt: Degrees=1.84 Used=2.5
+Aluite dying: Blunt=9.9 Used=10
+Aluite healthy: Blunt=19.47 Used=50
+Aluite hurt: Blunt=9.9 Speed=-0.67 Used=10
+Amasec dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Amasec healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Amasec hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Amatoxin dying: Poison=15 Used=1
+Amatoxin healthy: Poison=15 Used=1
+Amatoxin hurt: Poison=15 Speed=-0.67 Used=1
+Ambuzol dying: Used=2.5
+Ambuzol healthy: Used=2.5
+Ambuzol hurt: Used=2.5
+AmbuzolPlus dying: Used=2.5
+AmbuzolPlus healthy: Used=2.5
+AmbuzolPlus hurt: Used=2.5
+Ammonia dying: Caustic=4.95 Used=2.5
+Ammonia dying, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.05 Thirst=-80 Used=10
+Ammonia healthy: Caustic=4.95 Used=2.5
+Ammonia healthy, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-99.93 Poison=49.8 Speed=-2.11 Thirst=-99.67 Used=50
+Ammonia hurt: Caustic=4.95 Used=2.5
+Ammonia hurt, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+AmmoniaBlood dying: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+AmmoniaBlood healthy: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+AmmoniaBlood hurt: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+AmmoniatedMercury dying: Poison=0.99 Used=0.75
+AmmoniatedMercury healthy: Poison=4.95 Used=0.75
+AmmoniatedMercury hurt: Poison=0.99 Used=0.75
+AmmoniumNitrate dying: Caustic=4.95 Used=2.5
+AmmoniumNitrate healthy: Caustic=4.95 Used=2.5
+AmmoniumNitrate hurt: Caustic=4.95 Used=2.5
+AmmoniumNitrateFuelOil dying: Poison=4.95 Used=2.5
+AmmoniumNitrateFuelOil healthy: Poison=4.95 Used=2.5
+AmmoniumNitrateFuelOil hurt: Poison=4.95 Used=2.5
+Amnestizine dying: Effect:GraveShiftStatusEffectDementia=1 Effect:GraveShiftStatusEffectPacified=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectStaminaLow=1 Effect:StatusEffectStunned=1 Speed=-1.42 TiredBy=35 Used=0.25
+Amnestizine healthy: Asphyxiation=4.17 Cellular=4.95 Effect:GraveShiftStatusEffectDementia=1 Effect:GraveShiftStatusEffectJitter=1 Effect:GraveShiftStatusEffectPacified=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectBlindness=1 Effect:StatusEffectStaminaLow=1 Effect:StatusEffectStunned=1 Poison=1.2 Speed=-2.83 TiredBy=35 Used=0.25
+Amnestizine hurt: Effect:GraveShiftStatusEffectDementia=1 Effect:GraveShiftStatusEffectPacified=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectStaminaLow=1 Effect:StatusEffectStunned=1 Speed=-1.98 TiredBy=35 Used=0.25
+Anacea dying: Poison=0.9 Used=0.25
+Anacea healthy: Poison=0.9 Used=0.25
+Anacea hurt: Poison=0.9 Used=0.25
+Andalusia dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Andalusia healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Andalusia hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+AntiEntropy dying: Asphyxiation=15 Cold=7.15 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Speed=0.51 Used=2.5
+AntiEntropy healthy: Asphyxiation=37.92 Cold=19.25 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Speed=1.69 Used=2.5
+AntiEntropy hurt: Asphyxiation=15 Cold=7.15 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Speed=-0.17 Used=2.5
+Antifreeze dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Antifreeze healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Antifreeze hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Antihol dying: Poison=-4.95 Used=2.5
+Antihol healthy: Used=2.5
+Antihol hurt: Poison=-4.95 Used=2.5
+ApotheosoticEnzymes dying: Asphyxiation=-4.95 Bloodloss=-4.95 Blunt=-3.3 Caustic=-2.2 Cellular=2.4 Cold=-2.2 Heat=-2.2 Piercing=-3.3 Poison=-4.95 Radiation=-4.95 Shock=-2.2 Slash=-3.3 Used=2.5
+ApotheosoticEnzymes healthy: Cellular=2.4 Used=2.5
+ApotheosoticEnzymes hurt: Asphyxiation=-4.02 Bloodloss=-2.01 Blunt=-3.3 Caustic=-2.2 Cellular=2.4 Cold=-2.2 Heat=-2.2 Piercing=-3.3 Poison=-4.95 Radiation=-4.95 Shock=-2.2 Slash=-3.3 Speed=1.01 Used=2.5
+ApotheosoticExtract dying: Caustic=9.9 Poison=9.9 Used=2.5
+ApotheosoticExtract healthy: Caustic=9.9 Poison=9.9 Used=2.5
+ApotheosoticExtract hurt: Caustic=9.9 Poison=9.9 Speed=-0.67 Used=2.5
+Aranesp dying: Asphyxiation=2.4 Blunt=-1.65 Cold=-2.2 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectStaminaLow=1 Heat=-2.2 Piercing=-1.65 Poison=-2.4 Radiation=-2.4 Shock=-2.2 Slash=-1.65 Speed=0.51 Used=2.5
+Aranesp healthy: Asphyxiation=0.48 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectStaminaLow=1 Speed=1.01 Used=2.5
+Aranesp hurt: Asphyxiation=2.4 Blunt=-1.65 Cold=-2.2 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectStaminaLow=1 Heat=-2.2 Piercing=-1.65 Poison=-2.4 Radiation=-2.4 Shock=-2.2 Slash=-1.65 Speed=2.02 Used=2.5
+Arcryox dying: Degrees=1.38 Used=2.5
+Arcryox healthy: Degrees=1.38 Used=2.5
+Arcryox hurt: Degrees=1.38 Used=2.5
+Arithrazine dying: Bleeding=-0.22 Blunt=0.55 Piercing=0.55 Radiation=-15 Slash=0.55 Used=2.5
+Arithrazine healthy: Blunt=0.55 Piercing=0.55 Slash=0.55 Used=2.5
+Arithrazine hurt: Blunt=0.55 Piercing=0.55 Radiation=-6 Slash=0.55 Used=2.5
+ArnoldPalmer dying: Thirst=20 Used=2.5
+ArnoldPalmer healthy: Thirst=20 Used=2.5
+ArnoldPalmer hurt: Thirst=20 Used=2.5
+ArtifactGlue dying: Caustic=9.9 Used=2.5
+ArtifactGlue healthy: Caustic=9.9 Used=2.5
+ArtifactGlue hurt: Caustic=9.9 Speed=-0.67 Used=2.5
+Artifexium dying: Caustic=9.9 Used=2.5
+Artifexium healthy: Caustic=9.9 Used=2.5
+Artifexium hurt: Caustic=9.9 Speed=-0.67 Used=2.5
+Artiplates dying: Bleeding=-0.77 Bloodloss=-14.01 Used=2.5
+Artiplates healthy: Bleeding=0.33 Slash=17.05 Used=2.5
+Artiplates hurt: Bleeding=-0.11 Bloodloss=-2.01 Used=2.5
+AtomicBomb dying: Effect:StatusEffectDrunk=1 Radiation=? Thirst=10 Used=2.5
+AtomicBomb healthy: Effect:StatusEffectDrunk=1 Radiation=? Thirst=10 Used=2.5
+AtomicBomb hurt: Effect:StatusEffectDrunk=1 Radiation=? Thirst=10 Used=2.5
+Atropine dying: Asphyxiation=-9.9 Bleeding=-0.77 Bloodloss=-9.9 Blunt=-3.3 Caustic=-2.2 Cold=-2.2 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrunk=1 Heat=-2.2 Piercing=-3.3 Poison=-4.95 Radiation=-4.95 Shock=-2.2 Slash=-3.3 Speed=-0.42 Used=1.25
+Atropine healthy: Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrunk=1 Effect:StatusEffectStunned=1 Poison=9.9 Speed=-2.36 Used=1.25
+Atropine hurt: Bleeding=-0.11 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrunk=1 Speed=-0.59 Used=1.25
+B52 dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+B52 healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+B52 hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BZ dying: Asphyxiation=49.95 Poison=12.45 Used=2.5
+BZ dying, breathed: Asphyxiation=101.97 Bloodloss=3.99 Poison=24.99 State=1 Used=10
+BZ healthy: Asphyxiation=47.97 Poison=12.45 Speed=-1.01 Used=2.5
+BZ healthy, breathed: Asphyxiation=391.66 Poison=124.98 Speed=-1.69 State=2 Used=50
+BZ hurt: Asphyxiation=49.95 Poison=12.45 Speed=-0.67 State=1 Used=2.5
+BZ hurt, breathed: Asphyxiation=99.99 Poison=24.99 Speed=-0.67 State=1 Used=10
+BacchusBlessing dying: Effect:StatusEffectDrunk=1 Hunger=-8 Poison=? Thirst=7 Used=5.41
+BacchusBlessing healthy: Effect:StatusEffectDrunk=1 Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Poison=? Speed=-1.69 Thirst=-25 Used=16.05
+BacchusBlessing hurt: Effect:StatusEffectDrunk=1 Hunger=-8 Poison=? Thirst=7 Used=5.41
+BahamaMama dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BahamaMama healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BahamaMama hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BananaHonk dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BananaHonk healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BananaHonk hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Bananadine dying: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+Bananadine healthy: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+Bananadine hurt: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+Barefoot dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Barefoot healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Barefoot hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Barozine dying: Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectPressureImmunity=1 Heat=2.2 Used=1.25
+Barozine healthy: Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectPressureImmunity=1 Effect:VomitingSlowdownStatusEffect=1 Heat=2.2 Hunger=-40 Poison=15 Speed=-1.69 Thirst=-40 Used=14.55
+Barozine hurt: Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectPressureImmunity=1 Heat=2.2 Used=1.25
+BeastBlood dying: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrunk=1 Hunger=4.98 Speed=0.51 Thirst=5 Used=2
+BeastBlood healthy: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrunk=1 Hunger=4.98 Poison=4.95 Speed=1.01 Thirst=5 Used=2
+BeastBlood hurt: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrunk=1 Hunger=4.98 Speed=0.71 Thirst=5 Used=2
+BeepskySmash dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BeepskySmash healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BeepskySmash hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Beer dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Beer healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Beer hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BeesKnees dying: Effect:StatusEffectDrunk=1 Hunger=0.48 Thirst=2.5 Used=2.5
+BeesKnees healthy: Asphyxiation=2.97 Effect:StatusEffectDrunk=1 Hunger=0.48 Thirst=2.5 Used=2.5
+BeesKnees hurt: Effect:StatusEffectDrunk=1 Hunger=0.48 Thirst=2.5 Used=2.5
+Benzene dying: Cellular=4.95 Used=2.5
+Benzene healthy: Cellular=4.95 Used=2.5
+Benzene hurt: Cellular=4.95 Used=2.5
+Bicaridine dying: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+Bicaridine healthy: Asphyxiation=0.48 Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectDrunk=1 Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Poison=7.5 Speed=-1.69 Thirst=-40 Used=15.8
+Bicaridine hurt: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+BingleJuice dying: Used=0.25
+BingleJuice healthy: Gone=1
+BingleJuice hurt: Used=0.25
+BlackBlood dying: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+BlackBlood healthy: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+BlackBlood hurt: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+BlackPowder dying: Poison=0.45 Used=0.25
+BlackPowder healthy: Poison=0.45 Used=0.25
+BlackPowder hurt: Poison=0.45 Used=0.25
+BlackRussian dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BlackRussian healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BlackRussian hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Blackpepper dying: Used=2.5
+Blackpepper healthy: Used=2.5
+Blackpepper hurt: Used=2.5
+Bleach dying: Caustic=9.9 Poison=9.9 Used=2.5
+Bleach healthy: Caustic=9.9 Poison=9.9 Used=2.5
+Bleach hurt: Caustic=9.9 Poison=9.9 Speed=-0.67 Used=2.5
+BlindToxin dying: Effect:StatusEffectBlindness=1 Used=2.5
+BlindToxin healthy: Effect:StatusEffectBlindness=1 Used=2.5
+BlindToxin hurt: Effect:StatusEffectBlindness=1 Used=2.5
+Blood dying: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=6
+Blood healthy: BloodPercent=7 Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=6
+Blood hurt: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=6
+BloodChangeling dying: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+BloodChangeling healthy: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+BloodChangeling hurt: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+BloodyMary dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BloodyMary healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BloodyMary hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BlueCuracao dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BlueCuracao healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BlueCuracao hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BlueHawaiian dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BlueHawaiian healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BlueHawaiian hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Booger dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Booger healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Booger hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Bozaide dying: Blunt=-1.65 Piercing=-1.65 Slash=-1.65 Used=0.5
+Bozaide healthy: Radiation=24.9 Used=0.5
+Bozaide hurt: Blunt=-1.65 Piercing=-1.65 Slash=-1.65 Used=0.5
+BraveBull dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BraveBull healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+BraveBull hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Bronx dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Bronx healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Bronx hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Bruizine dying: Blunt=-17.93 Used=0.5
+Bruizine healthy: Poison=19.95 Used=0.5
+Bruizine hurt: Blunt=-5.94 Used=0.5
+BudgetInsulsDrink dying: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+BudgetInsulsDrink healthy: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+BudgetInsulsDrink hurt: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+Bungotoxin dying: Poison=9 Used=1
+Bungotoxin healthy: Poison=9 Used=1
+Bungotoxin hurt: Poison=9 Speed=-0.67 Used=1
+Butter dying: Hunger=8.99 Used=2.5
+Butter healthy: Hunger=8.99 Used=2.5
+Butter hurt: Hunger=8.99 Used=2.5
+BuzzochloricBees dying: Piercing=9.9 Poison=9.9 Used=2.5
+BuzzochloricBees healthy: Piercing=9.9 Poison=9.9 Used=2.5
+BuzzochloricBees hurt: Piercing=9.9 Poison=9.9 Speed=-0.67 Used=2.5
+CafeLatte dying: Thirst=10 Used=2.5
+CafeLatte healthy: Thirst=10 Used=2.5
+CafeLatte hurt: Thirst=10 Used=2.5
+Caffeine dying: Used=0.25
+Caffeine healthy: Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Speed=0.34 Used=0.25
+Caffeine hurt: Used=0.25
+Caipirinha dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Caipirinha healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Caipirinha hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Calomel dying: Poison=-15 Used=5
+Calomel healthy: Poison=45 Used=15
+Calomel hurt: Poison=15 Speed=-0.67 Used=5
+Caninase dying: Effect:StatusEffectBark=1 Used=1
+Caninase healthy: Effect:StatusEffectBark=1 Radiation=2.4 Used=21
+Caninase hurt: Effect:StatusEffectBark=1 Used=1
+CapsaicinOil dying: Caustic=4.95 Hunger=8.99 Used=5
+CapsaicinOil healthy: Caustic=4.95 Hunger=8.99 Used=5
+CapsaicinOil hurt: Caustic=4.95 Hunger=8.99 Used=5
+Carbon dying: Used=0.5
+Carbon healthy: Used=0.5
+Carbon hurt: Used=0.5
+CarbonDioxide dying: Asphyxiation=3.96 Poison=1.95 Used=2.5
+CarbonDioxide dying, breathed: Asphyxiation=3.96 Poison=7.98 Used=10
+CarbonDioxide healthy: Asphyxiation=1.98 Poison=1.95 Used=2.5
+CarbonDioxide healthy, breathed: Poison=39.99 Used=50
+CarbonDioxide hurt: Asphyxiation=3.96 Poison=1.95 Used=2.5
+CarbonDioxide hurt, breathed: Asphyxiation=1.98 Poison=7.98 Speed=-0.67 Used=10
+Carpetium dying: Used=2.5
+Carpetium healthy: Used=2.5
+Carpetium hurt: Used=2.5
+CarpoToxin dying: Poison=19.95 Used=2.5
+CarpoToxin healthy: Poison=19.95 Used=2.5
+CarpoToxin hurt: Poison=19.95 Speed=-0.67 Used=2.5
+Carpolin dying: Asphyxiation=-0.07 Bloodloss=-0.07 Blunt=-1.98 Caustic=-1.98 Cellular=-0.07 Cold=-1.98 Heat=-1.98 Holy=-0.07 Piercing=-1.98 Poison=-0.07 Radiation=-0.07 Shock=-1.98 Slash=-1.98 State=-1 Used=10
+Carpolin healthy: Gone=1
+Carpolin hurt: Gone=1
+CatDrugs dying: Used=0.5
+CatDrugs healthy: Used=20.5
+CatDrugs hurt: Used=0.5
+Champagne dying: Effect:StatusEffectDrunk=1 Thirst=15 Used=2.5
+Champagne healthy: Effect:StatusEffectDrunk=1 Thirst=15 Used=2.5
+Champagne hurt: Effect:StatusEffectDrunk=1 Thirst=15 Used=2.5
+ChangelingSting dying: Thirst=10 Used=2.5
+ChangelingSting healthy: Thirst=10 Used=2.5
+ChangelingSting hurt: Thirst=10 Used=2.5
+Charcoal dying: Poison=-4.95 Used=2.5
+Charcoal healthy: Used=2.5
+Charcoal hurt: Poison=-4.95 Used=2.5
+ChloralHydrate dying: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrowsiness=1 Speed=-0.59 Used=2.5
+ChloralHydrate healthy: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrowsiness=1 Poison=7.5 Speed=-1.18 Used=2.5
+ChloralHydrate hurt: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrowsiness=1 Speed=-0.83 Used=2.5
+Chlorine dying: Poison=9.9 Used=2.5
+Chlorine healthy: Poison=9.9 Used=2.5
+Chlorine hurt: Poison=9.9 Speed=-0.67 Used=2.5
+ChlorineTrifluoride dying: Caustic=4.4 Degrees=0.12 Heat=19.8 Poison=4.95 Used=2.5
+ChlorineTrifluoride healthy: Caustic=4.4 Degrees=0.12 Heat=19.8 Poison=4.95 Used=2.5
+ChlorineTrifluoride hurt: Caustic=4.4 Degrees=0.12 Heat=19.8 Poison=4.95 Speed=-0.67 Used=2.5
+CocoaPowder dying: Used=2.5
+CocoaPowder healthy: Used=2.5
+CocoaPowder hurt: Used=2.5
+CoconutRum dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+CoconutRum healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+CoconutRum hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+CoconutWater dying: Thirst=20 Used=2.5
+CoconutWater healthy: Thirst=20 Used=2.5
+CoconutWater hurt: Thirst=20 Used=2.5
+Coffee dying: Thirst=10 Used=2.5
+Coffee healthy: Thirst=10 Used=2.5
+Coffee hurt: Thirst=10 Used=2.5
+CoffeeLiqueur dying: Thirst=10 Used=2.5
+CoffeeLiqueur healthy: Thirst=10 Used=2.5
+CoffeeLiqueur hurt: Thirst=10 Used=2.5
+CogChamp dying: Effect:StatusEffectDrunk=1 Effect:StatusEffectRatvarianLanguage=1 Thirst=10 Used=2.5
+CogChamp healthy: Effect:StatusEffectDrunk=1 Effect:StatusEffectRatvarianLanguage=1 Thirst=10 Used=2.5
+CogChamp hurt: Effect:StatusEffectDrunk=1 Effect:StatusEffectRatvarianLanguage=1 Thirst=10 Used=2.5
+Cognac dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Cognac healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Cognac hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Cognizine dying: Used=2.5
+Cognizine healthy: Used=2.5
+Cognizine hurt: Used=2.5
+Cola dying: Thirst=10 Used=2.5
+Cola healthy: Thirst=10 Used=2.5
+Cola hurt: Thirst=10 Used=2.5
+Copium dying: Used=2.5
+Copium healthy: Used=2.5
+Copium hurt: Used=2.5
+Copper dying: Poison=0.45 Used=0.5
+Copper healthy: Poison=0.45 Used=0.5
+Copper hurt: Poison=0.45 Used=0.5
+CopperBlood dying: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+CopperBlood healthy: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+CopperBlood hurt: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+CorgiJuice dying: Used=1
+CorgiJuice healthy: Gone=1
+CorgiJuice hurt: Used=1
+Cornmeal dying: Hunger=1.19 Thirst=-1 Used=2.5
+Cornmeal healthy: Hunger=1.19 Thirst=-1 Used=2.5
+Cornmeal hurt: Hunger=1.19 Thirst=-1 Used=2.5
+Cosmopolitan dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Cosmopolitan healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Cosmopolitan hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+CrapoToxin dying: Used=10
+CrapoToxin healthy: Used=12.5
+CrapoToxin hurt: Used=10
+Cream dying: Thirst=5 Used=2.5
+Cream healthy: Thirst=5 Used=2.5
+Cream hurt: Thirst=5 Used=2.5
+CreamOfCoconut dying: Thirst=10 Used=2.5
+CreamOfCoconut healthy: Thirst=10 Used=2.5
+CreamOfCoconut hurt: Thirst=10 Used=2.5
+CrushDepth dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+CrushDepth healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+CrushDepth hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Cryoxadone dying: Degrees=1.38 Used=2.5
+Cryoxadone healthy: Degrees=1.38 Used=2.5
+Cryoxadone hurt: Degrees=1.38 Used=2.5
+Cryptobiolin dying: Effect:StatusEffectScrambled=1 Effect:StatusEffectWoozy=1 Used=2.5
+Cryptobiolin healthy: Effect:StatusEffectScrambled=1 Effect:StatusEffectWoozy=1 Used=2.5
+Cryptobiolin hurt: Effect:StatusEffectScrambled=1 Effect:StatusEffectWoozy=1 Used=2.5
+CubaLibre dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+CubaLibre healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+CubaLibre hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Cyanide dying: Asphyxiation=1.2 Effect:StatusEffectStunned=1 Poison=3.75 Speed=-1.01 Used=0.5
+Cyanide healthy: Asphyxiation=0.24 Effect:StatusEffectStunned=1 Poison=3.75 Speed=-2.02 Used=0.5
+Cyanide hurt: Asphyxiation=1.2 Effect:StatusEffectStunned=1 Poison=3.75 Speed=-1.42 Used=0.5
+Cyclonite dying: Poison=15 Used=2.5
+Cyclonite healthy: Poison=15 Used=2.5
+Cyclonite hurt: Poison=15 Speed=-0.67 Used=2.5
+Daiquiri dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Daiquiri healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Daiquiri hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+DarkandStormy dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+DarkandStormy healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+DarkandStormy hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+DeadRum dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+DeadRum healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+DeadRum hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+DeathInTheAfternoon dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+DeathInTheAfternoon healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+DeathInTheAfternoon hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+DemonsBlood dying: Effect:GraveShiftStatusEffectDemonsBlood=1 Used=2.5
+DemonsBlood healthy: Effect:GraveShiftStatusEffectDemonsBlood=1 Used=2.5
+DemonsBlood hurt: Effect:GraveShiftStatusEffectDemonsBlood=1 Used=2.5
+Dermaline dying: Asphyxiation=0.99 Blunt=0.44 Cold=-7.92 Heat=-9.9 Shock=-9.9 Used=2.5
+Dermaline healthy: Asphyxiation=2.97 Blunt=2.2 Cold=1.98 Effect:GraveShiftStatusEffectJitter=1 Used=2.5
+Dermaline hurt: Asphyxiation=0.99 Blunt=0.44 Cold=-5.94 Heat=-5.94 Shock=-5.94 Speed=1.01 Used=2.5
+Desoxyephedrine dying: Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Effect:StatusEffectDesoxyStamina=1 Effect:StatusEffectPainNumbness=1 Poison=9.9 Speed=2.36 Used=2.5
+Desoxyephedrine healthy: Asphyxiation=7.92 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Effect:StatusEffectDesoxyStamina=1 Effect:StatusEffectPainNumbness=1 Poison=23.55 Speed=0.68 Used=2.5
+Desoxyephedrine hurt: Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Effect:StatusEffectDesoxyStamina=1 Effect:StatusEffectPainNumbness=1 Poison=9.9 Speed=1.69 Used=2.5
+DevilsKiss dying: Effect:GraveShiftStatusEffectDemonsKiss=1 Used=2.5
+DevilsKiss healthy: Effect:GraveShiftStatusEffectDemonsKiss=1 Used=2.5
+DevilsKiss hurt: Effect:GraveShiftStatusEffectDemonsKiss=1 Used=2.5
+Devirate dying: Poison=2.4 Used=2.5
+Devirate healthy: Poison=2.4 Used=2.5
+Devirate hurt: Poison=2.4 Used=2.5
+Dexalin dying: Asphyxiation=-4.95 Bloodloss=-2.4 Used=2.5
+Dexalin healthy: Asphyxiation=9.06 Cold=4.95 Used=2.5
+Dexalin hurt: Asphyxiation=-4.02 Bloodloss=-2.01 Used=2.5
+DexalinPlus dying: Asphyxiation=-16.02 Bloodloss=-14.01 Used=2.5
+DexalinPlus healthy: Asphyxiation=9 Cold=14.85 Used=2.5
+DexalinPlus hurt: Asphyxiation=-4.02 Bloodloss=-2.01 Used=2.5
+Diethylamine dying: Caustic=4.95 Used=2.5
+Diethylamine healthy: Caustic=4.95 Used=2.5
+Diethylamine hurt: Caustic=4.95 Used=2.5
+Diphenhydramine dying: Effect:StatusEffectDrowsiness=1 Poison=-15 Used=2.5
+Diphenhydramine healthy: Effect:StatusEffectDrowsiness=1 Used=2.5
+Diphenhydramine hurt: Effect:StatusEffectDrowsiness=1 Poison=-6 Used=2.5
+Diphenylmethylamine dying: Used=2.5
+Diphenylmethylamine healthy: Used=2.5
+Diphenylmethylamine hurt: Used=2.5
+DoctorsDelight dying: Effect:StatusEffectDrunk=1 Hunger=-10 Thirst=10 Used=2.5
+DoctorsDelight healthy: Effect:StatusEffectDrunk=1 Hunger=-10 Thirst=10 Used=2.5
+DoctorsDelight hurt: Effect:StatusEffectDrunk=1 Hunger=-10 Thirst=10 Used=2.5
+Doxarubixadone dying: Used=2.5
+Doxarubixadone healthy: Used=2.5
+Doxarubixadone hurt: Used=2.5
+DrGibb dying: Thirst=10 Used=2.5
+DrGibb healthy: Thirst=10 Used=2.5
+DrGibb hurt: Thirst=10 Used=2.5
+DriestMartini dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+DriestMartini healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+DriestMartini hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+DryRamen dying: Hunger=4.98 Used=2.5
+DryRamen healthy: Hunger=4.98 Used=2.5
+DryRamen hurt: Hunger=4.98 Used=2.5
+Dylovene dying: Poison=-7.5 Used=2.5
+Dylovene healthy: Blunt=9.9 Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectDrunk=1 Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Speed=-1.69 Thirst=-40 Used=15.8
+Dylovene hurt: Poison=-6 Used=2.5
+EZNutrient dying: Used=2.5
+EZNutrient healthy: Used=2.5
+EZNutrient hurt: Used=2.5
+Ebifin dying: Bleeding=1.34 Blunt=29.92 Caustic=-17.93 Cold=-17.93 Heat=-17.93 Shock=-17.93 Used=10
+Ebifin healthy: Bleeding=1.67 Blunt=29.26 Used=50
+Ebifin hurt: Bleeding=1.56 Blunt=29.92 Caustic=-5.94 Cold=-5.94 Heat=-5.94 Shock=-5.94 Used=10
+Egg dying: Effect:VomitingSlowdownStatusEffect=1 Hunger=? Poison=? Speed=-0.84 Thirst=? Used=?
+Egg healthy: Effect:VomitingSlowdownStatusEffect=1 Hunger=? Poison=? Speed=-1.69 Thirst=? Used=?
+Egg hurt: Effect:VomitingSlowdownStatusEffect=1 Hunger=? Poison=? Speed=-1.18 Thirst=? Used=?
+EggCooked dying: Blunt=-0.88 Hunger=5.99 Piercing=-0.88 Slash=-0.88 Used=2.5
+EggCooked healthy: Hunger=5.99 Used=2.5
+EggCooked hurt: Blunt=-0.88 Hunger=5.99 Piercing=-0.88 Slash=-0.88 Used=2.5
+Eggnog dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Eggnog healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Eggnog hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+EldritchEssence dying: Effect:GraveShiftStatusEffectElectrocution=1 Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectSlurred=1 Effect:StatusEffectStunned=1 Poison=24.9 Shock=25 Speed=-1.01 Used=2.5
+EldritchEssence healthy: Effect:GraveShiftStatusEffectElectrocution=1 Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectSlurred=1 Effect:StatusEffectStunned=1 Poison=24.9 Shock=25 Speed=-2.02 Used=2.5
+EldritchEssence hurt: Effect:GraveShiftStatusEffectElectrocution=1 Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectSlurred=1 Effect:StatusEffectStunned=1 Poison=24.9 Shock=25 Speed=-1.69 Used=2.5
+ElectricShark dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ElectricShark healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ElectricShark hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Empress75 dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Empress75 healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Empress75 hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+EnergyDrink dying: Thirst=10 Used=2.5
+EnergyDrink healthy: Thirst=10 Used=2.5
+EnergyDrink hurt: Thirst=10 Used=2.5
+Entropy dying: Asphyxiation=5.25 Cold=1.1 Used=2.5
+Entropy healthy: Asphyxiation=3.27 Cold=1.1 Used=2.5
+Entropy hurt: Asphyxiation=5.25 Cold=1.1 Used=2.5
+Ephedrine dying: Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Speed=0.25 Used=2.5
+Ephedrine healthy: Asphyxiation=7.92 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Poison=9.9 Speed=0.51 Used=2.5
+Ephedrine hurt: Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Speed=0.35 Used=2.5
+Epinephrine dying: Asphyxiation=-15 Blunt=-1.65 Caustic=-1.1 Cold=-1.1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Heat=-1.1 Piercing=-1.65 Poison=-2.4 Shock=-1.1 Slash=-1.65 Speed=2.03 Used=2.5
+Epinephrine healthy: Asphyxiation=2.97 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Poison=4.95 Speed=0.34 Used=2.5
+Epinephrine hurt: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Speed=1.35 Used=2.5
+ErikaSurprise dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ErikaSurprise healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ErikaSurprise hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+EspressoMartini dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+EspressoMartini healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+EspressoMartini hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Ethanol dying: Effect:StatusEffectDrunk=1 Used=0.25
+Ethanol healthy: Effect:StatusEffectDrunk=1 Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Poison=4.95 Speed=-1.69 Thirst=-40 Used=13.55
+Ethanol hurt: Effect:StatusEffectDrunk=1 Used=0.25
+Ethenone dying: Caustic=4.95 Used=2.5
+Ethenone healthy: Caustic=4.95 Used=2.5
+Ethenone hurt: Caustic=4.95 Used=2.5
+Ethyloxyephedrine dying: Effect:GraveShiftStatusEffectJitter=1 Used=2.5
+Ethyloxyephedrine healthy: Effect:GraveShiftStatusEffectJitter=1 Used=2.5
+Ethyloxyephedrine hurt: Effect:GraveShiftStatusEffectJitter=1 Used=2.5
+Ethylredoxrazine dying: Effect:StatusEffectDrunk=1 Poison=-2.4 Used=2.5
+Ethylredoxrazine healthy: Effect:StatusEffectDrunk=1 Used=2.5
+Ethylredoxrazine hurt: Effect:StatusEffectDrunk=1 Poison=-2.4 Used=2.5
+Felinase dying: Effect:StatusEffectNightVision=1 Effect:StatusEffectOwO=1 Used=1
+Felinase healthy: Effect:StatusEffectNightVision=1 Effect:StatusEffectOwO=1 Radiation=2.4 Used=21
+Felinase hurt: Effect:StatusEffectNightVision=1 Effect:StatusEffectOwO=1 Used=1
+Fentanyl dying: Asphyxiation=3.75 Bleeding=-0.11 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrunk=1 Effect:StatusEffectStunned=1 Poison=2.4 Slash=4.95 Speed=-1.15 Used=0.25
+Fentanyl healthy: Asphyxiation=1.77 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrunk=1 Effect:StatusEffectStunned=1 Poison=2.4 Slash=4.95 Speed=-2.29 Used=0.25
+Fentanyl hurt: Asphyxiation=3.75 Bleeding=0.11 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrunk=1 Effect:StatusEffectStunned=1 Poison=2.4 Slash=4.95 Speed=-1.82 Used=0.25
+FerrochromicAcid dying: Caustic=4.95 Heat=12.1 Thirst=-7.5 Used=2.5
+FerrochromicAcid healthy: Caustic=4.95 Heat=12.1 Thirst=-7.5 Used=2.5
+FerrochromicAcid hurt: Caustic=4.95 Heat=12.1 Speed=-0.67 Thirst=-7.5 Used=2.5
+Fiber dying: Used=2.5
+Fiber healthy: Used=2.5
+Fiber hurt: Used=2.5
+Flour dying: Hunger=? Thirst=-1 Used=2.5
+Flour healthy: Hunger=? Thirst=-1 Used=2.5
+Flour hurt: Hunger=? Thirst=-1 Used=2.5
+Fluorine dying: Caustic=2.2 Poison=2.4 Used=2.5
+Fluorine healthy: Caustic=2.2 Poison=2.4 Used=2.5
+Fluorine hurt: Caustic=2.2 Poison=2.4 Used=2.5
+FluorosulfuricAcid dying: Caustic=26.4 Used=10
+FluorosulfuricAcid healthy: Caustic=39.6 Used=15
+FluorosulfuricAcid hurt: Caustic=26.4 Speed=-0.67 Used=10
+Formaldehyde dying: Used=0.15
+Formaldehyde healthy: Blunt=3.08 Poison=0.45 Used=0.15
+Formaldehyde hurt: Poison=0.45 Used=0.15
+FourteenLoko dying: Poison=4.95 Thirst=10 Used=5
+FourteenLoko healthy: Poison=4.95 Thirst=10 Used=5
+FourteenLoko hurt: Poison=4.95 Thirst=10 Used=5
+Fresium dying: Degrees=-2.32 Effect:ReagentSpeedStatusEffect=1 Heat=-14.85 Speed=-0.67 Used=2.25
+Fresium healthy: Degrees=-2.32 Effect:ReagentSpeedStatusEffect=1 Speed=-3.38 Used=2.25
+Fresium hurt: Degrees=-2.32 Effect:ReagentSpeedStatusEffect=1 Heat=-5.94 Speed=-0.94 Used=2.25
+Frezon dying: Cellular=2.4 Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=1 Used=2.5
+Frezon dying, breathed: Cellular=4.98 Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=1 Used=10
+Frezon healthy: Cellular=2.4 Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=1 Used=2.5
+Frezon healthy, breathed: Cellular=24.99 Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=1 Used=50
+Frezon hurt: Cellular=2.4 Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=1 Used=2.5
+Frezon hurt, breathed: Cellular=4.98 Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=1 Used=10
+FrostOil dying: Cold=4.95 Hunger=8.99 Used=5
+FrostOil healthy: Cold=4.95 Hunger=8.99 Used=5
+FrostOil hurt: Cold=4.95 Hunger=8.99 Used=5
+GargleBlaster dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+GargleBlaster healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+GargleBlaster hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+GastroToxin dying: Effect:VomitingSlowdownStatusEffect=1 Hunger=-24 Poison=7.98 Speed=-0.84 Thirst=-24 Used=10
+GastroToxin healthy: Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Poison=9.9 Speed=-1.69 Thirst=-40 Used=15.8
+GastroToxin hurt: Effect:VomitingSlowdownStatusEffect=1 Hunger=-24 Poison=7.98 Speed=-1.18 Thirst=-24 Used=10
+Genecide dying: Bleeding=? Blunt=4.95 Cellular=-18 Heat=4.95 Piercing=4.95 Used=5
+Genecide healthy: Bleeding=? Blunt=12.1 Heat=12.1 Piercing=4.95 Slash=7.15 Used=5
+Genecide hurt: Bleeding=? Blunt=12.1 Cellular=-6 Heat=12.1 Piercing=4.95 Slash=7.15 Speed=-0.67 Used=5
+Gildlager dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Gildlager healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Gildlager hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Gin dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Gin healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Gin hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+GinAndSonic dying: Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Effect:StatusEffectDesoxyStamina=1 Effect:StatusEffectDrunk=1 Effect:StatusEffectPainNumbness=1 Poison=? Speed=2.36 Thirst=5 Used=2.5
+GinAndSonic healthy: Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Effect:StatusEffectDesoxyStamina=1 Effect:StatusEffectDrunk=1 Effect:StatusEffectPainNumbness=1 Poison=? Speed=0.68 Thirst=5 Used=2.5
+GinAndSonic hurt: Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Effect:StatusEffectDesoxyStamina=1 Effect:StatusEffectDrunk=1 Effect:StatusEffectPainNumbness=1 Poison=? Speed=1.69 Thirst=5 Used=2.5
+GinFizz dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+GinFizz healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+GinFizz hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+GinTonic dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+GinTonic healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+GinTonic hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+GoldenCat dying: Effect:StatusEffectDrunk=1 Thirst=1 Used=2.5
+GoldenCat healthy: Effect:StatusEffectDrunk=1 Thirst=1 Used=2.5
+GoldenCat hurt: Effect:StatusEffectDrunk=1 Thirst=1 Used=2.5
+GrapeSoda dying: Thirst=10 Used=2.5
+GrapeSoda healthy: Thirst=10 Used=2.5
+GrapeSoda hurt: Thirst=10 Used=2.5
+GreenTea dying: Thirst=15 Used=2.5
+GreenTea healthy: Thirst=15 Used=2.5
+GreenTea hurt: Thirst=15 Used=2.5
+Grenadine dying: Thirst=15 Used=2.5
+Grenadine healthy: Thirst=15 Used=2.5
+Grenadine hurt: Thirst=15 Used=2.5
+GreyMatter dying: Cellular=9.9 Hunger=7.48 Used=5
+GreyMatter healthy: Cellular=9.9 Hunger=7.48 Used=5
+GreyMatter hurt: Cellular=9.9 Hunger=7.48 Speed=-0.67 Used=5
+Grog dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Grog healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Grog hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Haloperidol dying: Effect:StatusEffectDrowsiness=1 Used=2.5
+Haloperidol healthy: Effect:StatusEffectDrowsiness=1 Used=2.5
+Haloperidol hurt: Effect:StatusEffectDrowsiness=1 Used=2.5
+Happiness dying: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+Happiness healthy: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+Happiness hurt: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+HardlightToxin dying: Effect:StatusEffectKnockdown=1 Effect:StatusEffectStaminaLow=1 Effect:TaserSlowdownStatusEffect=1 Radiation=3.96 Speed=-1.35 TiredBy=40 Used=10
+HardlightToxin healthy: Effect:StatusEffectKnockdown=1 Effect:StatusEffectStaminaLow=1 Effect:TaserSlowdownStatusEffect=1 Radiation=4.95 Speed=-2.7 TiredBy=50 Used=12.5
+HardlightToxin hurt: Effect:StatusEffectKnockdown=1 Effect:StatusEffectStaminaLow=1 Effect:TaserSlowdownStatusEffect=1 Radiation=3.96 Speed=-1.89 TiredBy=40 Used=10
+Healium dying: Blunt=-3.3 Caustic=-2.2 Cold=-2.2 Effect:StatusEffectDrunk=1 Effect:StatusEffectForcedSleeping=1 Heat=-2.2 Piercing=-3.3 Poison=-12.45 Radiation=-12.45 Shock=-2.2 Slash=-3.3 Speed=-1.01 Used=2.5
+Healium dying, breathed: Blunt=-6.6 Caustic=-4.95 Cold=-4.95 Effect:StatusEffectDrunk=1 Effect:StatusEffectForcedSleeping=1 Heat=-4.95 Piercing=-6.6 Poison=-18 Radiation=-18 Shock=-4.95 Slash=-6.6 Speed=-1.01 State=-1 Used=10
+Healium healthy: Effect:StatusEffectDrunk=1 Effect:StatusEffectForcedSleeping=1 Speed=-2.02 Used=2.5
+Healium healthy, breathed: Effect:StatusEffectDrunk=1 Effect:StatusEffectForcedSleeping=1 Speed=-2.02 Used=50
+Healium hurt: Blunt=-3.3 Caustic=-2.2 Cold=-2.2 Effect:StatusEffectDrunk=1 Effect:StatusEffectForcedSleeping=1 Heat=-2.2 Piercing=-3.3 Poison=-6 Radiation=-6 Shock=-2.2 Slash=-3.3 Speed=-1.01 Used=2.5
+Healium hurt, breathed: Blunt=-5.94 Caustic=-4.95 Cold=-4.95 Effect:StatusEffectDrunk=1 Effect:StatusEffectForcedSleeping=1 Heat=-4.95 Piercing=-5.94 Poison=-6 Radiation=-6 Shock=-4.95 Slash=-5.94 Speed=-1.01 Used=10
+HeartbreakerToxin dying: Asphyxiation=24.9 Used=2.5
+HeartbreakerToxin healthy: Asphyxiation=22.92 Used=2.5
+HeartbreakerToxin hurt: Asphyxiation=24.9 Speed=-0.67 Used=2.5
+Hemorrhinol dying: Bleeding=4.34 BloodPercent=-9 Bloodloss=0.24 Effect:GraveShiftStatusEffectJitter=1 Poison=7.5 Used=2.54
+Hemorrhinol healthy: Bleeding=4.67 BloodPercent=-9 Effect:GraveShiftStatusEffectJitter=1 Poison=7.5 Used=2.75
+Hemorrhinol hurt: Bleeding=4.56 BloodPercent=-9 Bloodloss=0.24 Effect:GraveShiftStatusEffectJitter=1 Poison=7.5 Used=2.54
+Heparin dying: Effect:StatusEffectAnticoagulant=1 Used=2.5
+Heparin healthy: Bleeding=1.14 Effect:StatusEffectAnticoagulant=1 Used=2.55
+Heparin hurt: Effect:StatusEffectAnticoagulant=1 Used=2.5
+Hercuri dying: Degrees=-2.32 Heat=-14.85 Used=2.5
+Hercuri healthy: Degrees=-2.32 Used=2.5
+Hercuri hurt: Degrees=-2.32 Heat=-5.94 Used=2.5
+Herignis dying: Cold=-14.85 Degrees=2.3 Used=2.5
+Herignis healthy: Degrees=2.3 Used=2.5
+Herignis hurt: Cold=-5.94 Degrees=2.3 Used=2.5
+Heroin dying: Used=2.5
+Heroin healthy: Asphyxiation=1.77 Cold=1.1 Effect:StatusEffectDrunk=1 Poison=9.9 Used=2.5
+Heroin hurt: Used=2.5
+HippiesDelight dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+HippiesDelight healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+HippiesDelight hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Histamine dying: Blunt=9.9 Used=2.5
+Histamine healthy: Asphyxiation=7.92 Blunt=19.8 Poison=9.9 Used=2.5
+Histamine hurt: Blunt=9.9 Speed=-0.67 Used=2.5
+Holywater dying: Thirst=20 Used=5
+Holywater healthy: Thirst=20 Used=5
+Holywater hurt: Thirst=20 Used=5
+Honk dying: Used=0.25
+Honk healthy: Gone=1
+Honk hurt: Used=0.25
+Hooch dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Hooch healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Hooch hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+HotCocoa dying: Thirst=10 Used=2.5
+HotCocoa healthy: Thirst=10 Used=2.5
+HotCocoa hurt: Thirst=10 Used=2.5
+HotRamen dying: Hunger=19.98 Used=2.5
+HotRamen healthy: Hunger=19.98 Used=2.5
+HotRamen hurt: Hunger=19.98 Used=2.5
+Hydroxysomnolene dying: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrowsiness=1 Speed=-0.59 Used=2.5
+Hydroxysomnolene healthy: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrowsiness=1 Speed=-1.18 Used=2.5
+Hydroxysomnolene hurt: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrowsiness=1 Speed=-0.83 Used=2.5
+Hypersomnolene dying: Used=2.5
+Hypersomnolene healthy: Used=2.5
+Hypersomnolene hurt: Used=2.5
+Hyronalin dying: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Radiation=-3.96 Speed=-0.84 Thirst=-32 Used=10
+Hyronalin healthy: Effect:GraveShiftStatusEffectJitter=1 Effect:VomitingSlowdownStatusEffect=1 Heat=9.9 Hunger=-40 Speed=-1.69 Thirst=-40 Used=15.8
+Hyronalin hurt: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Radiation=-3.96 Speed=-1.18 Thirst=-32 Used=10
+Ibuprofen dying: Blunt=-1.65 Degrees=-0.23 Piercing=-1.65 Slash=-1.65 Used=0.75
+Ibuprofen healthy: Degrees=-0.23 Poison=0.9 Used=0.75
+Ibuprofen hurt: Blunt=-1.65 Degrees=-0.23 Piercing=-1.65 Slash=-1.65 Used=0.75
+Ice dying: Thirst=15 Used=2.5
+Ice healthy: Thirst=15 Used=2.5
+Ice hurt: Thirst=15 Used=2.5
+IceCream dying: Thirst=10 Used=2.5
+IceCream healthy: Thirst=10 Used=2.5
+IceCream hurt: Thirst=10 Used=2.5
+IcedBeer dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+IcedBeer healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+IcedBeer hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+IcedCoffee dying: Thirst=10 Used=2.5
+IcedCoffee healthy: Thirst=10 Used=2.5
+IcedCoffee hurt: Thirst=10 Used=2.5
+IcedGreenTea dying: Thirst=15 Used=2.5
+IcedGreenTea healthy: Thirst=15 Used=2.5
+IcedGreenTea hurt: Thirst=15 Used=2.5
+IcedTea dying: Thirst=10 Used=2.5
+IcedTea healthy: Thirst=10 Used=2.5
+IcedTea hurt: Thirst=10 Used=2.5
+Ichor dying: Asphyxiation=-16.02 Bleeding=-0.77 Bloodloss=-14.01 Blunt=-17.93 Caustic=-17.93 Cold=-17.93 Heat=-17.93 Piercing=-17.93 Poison=-18 Radiation=-18 Shock=-17.93 Slash=-17.93 Speed=1.69 State=-1 Thirst=7.5 Used=2.5
+Ichor healthy: Thirst=7.5 Used=2.5
+Ichor hurt: Asphyxiation=-4.02 Bleeding=-0.11 Bloodloss=-2.01 Blunt=-5.94 Caustic=-5.94 Cold=-5.94 Heat=-5.94 Piercing=-5.94 Poison=-6 Radiation=-6 Shock=-5.94 Slash=-5.94 Speed=1.01 Thirst=7.5 Used=2.5
+Ignisol dying: Cold=-17.93 Degrees=2.3 Used=2.5
+Ignisol healthy: Degrees=6.12 Heat=7.15 Used=2.5
+Ignisol hurt: Cold=-5.94 Degrees=2.3 Used=2.5
+Immurin dying: Used=2.5
+Immurin healthy: Used=2.5
+Immurin hurt: Used=2.5
+Impedrezene dying: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=1 Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=7.92 Speed=-1.14 Thirst=-32 Used=10
+Impedrezene healthy: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=1 Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Poison=9.9 Speed=-2.28 Thirst=-40 Used=15.8
+Impedrezene hurt: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=1 Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=7.92 Speed=-1.59 Thirst=-32 Used=10
+Inaprovaline dying: Asphyxiation=-9.9 Bleeding=-0.73 Used=0.5
+Inaprovaline healthy: Used=0.5
+Inaprovaline hurt: Bleeding=-0.11 Used=0.5
+InsectBlood dying: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+InsectBlood healthy: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+InsectBlood hurt: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+Insuzine dying: Degrees=-0.06 Shock=-17.93 Used=0.5
+Insuzine healthy: Cold=9.9 Degrees=-0.76 Effect:GraveShiftStatusEffectJitter=1 Used=0.5
+Insuzine hurt: Degrees=-0.06 Shock=-5.94 Used=0.5
+Ipecac dying: Hunger=-16 Thirst=-16 Used=7.82
+Ipecac healthy: Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Speed=-1.69 Thirst=-40 Used=15.8
+Ipecac hurt: Hunger=-16 Thirst=-16 Used=7.82
+IrishBool dying: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+IrishBool healthy: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+IrishBool hurt: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+IrishCarBomb dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+IrishCarBomb healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+IrishCarBomb hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+IrishCoffee dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+IrishCoffee healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+IrishCoffee hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+IrishCream dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+IrishCream healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+IrishCream hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Iron dying: Used=3
+Iron healthy: Used=3
+Iron hurt: Used=3
+JackRose dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+JackRose healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+JackRose hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+JuiceApple dying: Thirst=15 Used=2.5
+JuiceApple healthy: Thirst=15 Used=2.5
+JuiceApple hurt: Thirst=15 Used=2.5
+JuiceBanana dying: Thirst=15 Used=2.5
+JuiceBanana healthy: Thirst=15 Used=2.5
+JuiceBanana hurt: Thirst=15 Used=2.5
+JuiceBerry dying: Thirst=15 Used=2.5
+JuiceBerry healthy: Thirst=15 Used=2.5
+JuiceBerry hurt: Thirst=15 Used=2.5
+JuiceBerryPoison dying: Poison=4.95 Thirst=7.5 Used=5
+JuiceBerryPoison healthy: Poison=4.95 Thirst=7.5 Used=5
+JuiceBerryPoison hurt: Poison=4.95 Thirst=7.5 Used=5
+JuiceBluePumpkin dying: Thirst=15 Used=2.5
+JuiceBluePumpkin healthy: Thirst=15 Used=2.5
+JuiceBluePumpkin hurt: Thirst=15 Used=2.5
+JuiceBungo dying: Thirst=15 Used=2.5
+JuiceBungo healthy: Thirst=15 Used=2.5
+JuiceBungo hurt: Thirst=15 Used=2.5
+JuiceCarrot dying: Hunger=5.99 Thirst=10 Used=2.5
+JuiceCarrot healthy: Hunger=5.99 Thirst=10 Used=2.5
+JuiceCarrot hurt: Hunger=5.99 Thirst=10 Used=2.5
+JuiceCherry dying: Thirst=15 Used=2.5
+JuiceCherry healthy: Thirst=15 Used=2.5
+JuiceCherry hurt: Thirst=15 Used=2.5
+JuiceGrape dying: Thirst=15 Used=2.5
+JuiceGrape healthy: Thirst=15 Used=2.5
+JuiceGrape hurt: Thirst=15 Used=2.5
+JuiceLemon dying: Thirst=7.5 Used=2.5
+JuiceLemon healthy: Thirst=7.5 Used=2.5
+JuiceLemon hurt: Thirst=7.5 Used=2.5
+JuiceLime dying: Thirst=7.5 Used=2.5
+JuiceLime healthy: Thirst=7.5 Used=2.5
+JuiceLime hurt: Thirst=7.5 Used=2.5
+JuiceMango dying: Thirst=15 Used=2.5
+JuiceMango healthy: Thirst=15 Used=2.5
+JuiceMango hurt: Thirst=15 Used=2.5
+JuiceOrange dying: Thirst=7.5 Used=2.5
+JuiceOrange healthy: Thirst=7.5 Used=2.5
+JuiceOrange hurt: Thirst=7.5 Used=2.5
+JuicePineapple dying: Thirst=7.5 Used=2.5
+JuicePineapple healthy: Thirst=7.5 Used=2.5
+JuicePineapple hurt: Thirst=7.5 Used=2.5
+JuicePotato dying: Thirst=15 Used=2.5
+JuicePotato healthy: Thirst=15 Used=2.5
+JuicePotato hurt: Thirst=15 Used=2.5
+JuiceThatMakesYouHew dying: Used=1.25
+JuiceThatMakesYouHew healthy: Gone=1
+JuiceThatMakesYouHew hurt: Used=1.25
+JuiceThatMakesYouWeh dying: Used=1.25
+JuiceThatMakesYouWeh healthy: Gone=1
+JuiceThatMakesYouWeh hurt: Used=1.25
+JuiceTomato dying: Thirst=15 Used=2.5
+JuiceTomato healthy: Thirst=15 Used=2.5
+JuiceTomato hurt: Thirst=15 Used=2.5
+JuiceWatermelon dying: Thirst=15 Used=2.5
+JuiceWatermelon healthy: Thirst=15 Used=2.5
+JuiceWatermelon hurt: Thirst=15 Used=2.5
+JungleBird dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+JungleBird healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+JungleBird hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+JunkFood dying: Used=1
+JunkFood healthy: Effect:ReagentSpeedStatusEffect=1 Speed=-0.34 Used=1
+JunkFood hurt: Used=1
+Kalimotxo dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Kalimotxo healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Kalimotxo hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Kelotane dying: Cold=-2.2 Heat=-2.2 Shock=-2.2 Used=2.5
+Kelotane healthy: Thirst=-50 Used=2.5
+Kelotane hurt: Cold=-2.2 Heat=-2.2 Shock=-2.2 Used=2.5
+Lacerinol dying: Slash=-17.93 Used=0.5
+Lacerinol healthy: Cold=14.85 Used=0.5
+Lacerinol hurt: Slash=-5.94 Used=0.5
+Laughter dying: Used=2.5
+Laughter healthy: Used=2.5
+Laughter hurt: Used=2.5
+Lead dying: Poison=3 Used=0.15
+Lead healthy: Poison=3 Used=0.15
+Lead hurt: Poison=3 Used=0.15
+Left4Zed dying: Used=2.5
+Left4Zed healthy: Used=2.5
+Left4Zed hurt: Used=2.5
+LemonLime dying: Thirst=10 Used=2.5
+LemonLime healthy: Thirst=10 Used=2.5
+LemonLime hurt: Thirst=10 Used=2.5
+LemonLimeCranberry dying: Thirst=10 Used=2.5
+LemonLimeCranberry healthy: Thirst=10 Used=2.5
+LemonLimeCranberry hurt: Thirst=10 Used=2.5
+Lemonade dying: Thirst=10 Used=2.5
+Lemonade healthy: Thirst=10 Used=2.5
+Lemonade hurt: Thirst=10 Used=2.5
+Leporazine dying: Cold=-17.93 Degrees=-4.6 Used=2.5
+Leporazine healthy: Degrees=-4.6 Used=2.5
+Leporazine hurt: Cold=-5.94 Degrees=-4.6 Used=2.5
+Lexorin dying: Asphyxiation=24.9 Bloodloss=24.9 Used=2.5
+Lexorin healthy: Asphyxiation=22.92 Bloodloss=20.91 Used=2.5
+Lexorin hurt: Asphyxiation=24.9 Bloodloss=24.9 Speed=-0.67 Used=2.5
+Licoxide dying: Effect:GraveShiftStatusEffectElectrocution=1 Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectSlurred=1 Shock=10 Used=10
+Licoxide healthy: Effect:GraveShiftStatusEffectElectrocution=1 Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectSlurred=1 Shock=10 Used=10
+Licoxide hurt: Effect:GraveShiftStatusEffectElectrocution=1 Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectSlurred=1 Shock=10 Speed=-0.67 Used=10
+Lipolicide dying: Hunger=-30 Used=2.5
+Lipolicide healthy: Hunger=-30 Used=2.5
+Lipolicide hurt: Hunger=-30 Used=2.5
+Lipozine dying: Hunger=-5 Used=2.5
+Lipozine healthy: Hunger=-5 Used=2.5
+Lipozine hurt: Hunger=-5 Used=2.5
+Lithium dying: Poison=0.15 Used=0.5
+Lithium healthy: Poison=0.15 Used=0.5
+Lithium hurt: Poison=0.15 Used=0.5
+LongIslandIcedTea dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+LongIslandIcedTea healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+LongIslandIcedTea hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Luxurium dying: Used=2.5
+Luxurium healthy: Used=2.5
+Luxurium hurt: Used=2.5
+Lye dying: Caustic=4.95 Used=2.5
+Lye healthy: Caustic=4.95 Used=2.5
+Lye hurt: Caustic=4.95 Used=2.5
+Manhattan dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Manhattan healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Manhattan hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ManhattanProject dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ManhattanProject healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ManhattanProject hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ManlyDorf dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ManlyDorf healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ManlyDorf hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Mannitol dying: Used=2.5
+Mannitol healthy: Used=2.5
+Mannitol hurt: Used=2.5
+Margarita dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Margarita healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Margarita hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Martini dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Martini healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Martini hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Mayojito dying: Effect:StatusEffectDrunk=1 Hunger=-16 Poison=2.4 Thirst=-11 Used=7.82
+Mayojito healthy: Effect:StatusEffectDrunk=1 Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Poison=2.4 Speed=-1.69 Thirst=-35 Used=15.8
+Mayojito hurt: Effect:StatusEffectDrunk=1 Hunger=-16 Poison=2.4 Thirst=-11 Used=7.82
+Mead dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Mead healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Mead hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Mechanotoxin dying: Bleeding=-0.73 Effect:ReagentSpeedStatusEffect=1 Poison=3 Speed=-0.34 Used=1
+Mechanotoxin healthy: Effect:ReagentSpeedStatusEffect=1 Poison=3 Speed=-2.02 Used=1
+Mechanotoxin hurt: Bleeding=-0.11 Effect:ReagentSpeedStatusEffect=1 Poison=3 Speed=-0.47 Used=1
+MelonLiquor dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+MelonLiquor healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+MelonLiquor hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Mercury dying: Effect:StatusEffectScrambled=1 Poison=4.95 Used=2.5
+Mercury healthy: Effect:StatusEffectScrambled=1 Poison=4.95 Used=2.5
+Mercury hurt: Effect:StatusEffectScrambled=1 Poison=4.95 Used=2.5
+Methane dying: Asphyxiation=7.5 Used=2.5
+Methane healthy: Asphyxiation=5.52 Used=2.5
+Methane hurt: Asphyxiation=7.5 Used=2.5
+Methanol dying: Poison=15 Used=2.5
+Methanol healthy: Poison=15 Used=2.5
+Methanol hurt: Poison=15 Speed=-0.67 Used=2.5
+Microplastics dying: Hunger=-8 Poison=1.2 Thirst=-8 Used=2.71
+Microplastics healthy: Effect:ReagentSpeedStatusEffect=1 Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Poison=1.2 Speed=-1.86 Thirst=-40 Used=13.35
+Microplastics hurt: Hunger=-8 Poison=1.2 Thirst=-8 Used=2.71
+Milk dying: Thirst=20 Used=2.5
+Milk healthy: Thirst=20 Used=2.5
+Milk hurt: Thirst=20 Used=2.5
+MilkChoco dying: Thirst=20 Used=2.5
+MilkChoco healthy: Thirst=20 Used=2.5
+MilkChoco hurt: Thirst=20 Used=2.5
+MilkGoat dying: Thirst=20 Used=2.5
+MilkGoat healthy: Thirst=20 Used=2.5
+MilkGoat hurt: Thirst=20 Used=2.5
+MilkOat dying: Thirst=20 Used=2.5
+MilkOat healthy: Thirst=20 Used=2.5
+MilkOat hurt: Thirst=20 Used=2.5
+MilkSheep dying: Thirst=20 Used=2.5
+MilkSheep healthy: Thirst=20 Used=2.5
+MilkSheep hurt: Thirst=20 Used=2.5
+MilkSoy dying: Thirst=20 Used=2.5
+MilkSoy healthy: Thirst=20 Used=2.5
+MilkSoy hurt: Thirst=20 Used=2.5
+MilkSpoiled dying: Thirst=-10 Used=2.5
+MilkSpoiled healthy: Thirst=-10 Used=2.5
+MilkSpoiled hurt: Thirst=-10 Used=2.5
+Mimeosa dying: Effect:StatusEffectDrunk=1 Effect:StatusEffectMuted=1 Thirst=10 Used=2.5
+Mimeosa healthy: Effect:StatusEffectDrunk=1 Effect:StatusEffectMuted=1 Thirst=10 Used=2.5
+Mimeosa hurt: Effect:StatusEffectDrunk=1 Effect:StatusEffectMuted=1 Thirst=10 Used=2.5
+Mimosa dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Mimosa healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Mimosa hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+MindbreakerToxin dying: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+MindbreakerToxin healthy: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+MindbreakerToxin hurt: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+MinersSalve dying: Used=2.5
+MinersSalve healthy: Used=2.5
+MinersSalve hurt: Used=2.5
+Miniozine dying: Used=10
+Miniozine healthy: Used=25
+Miniozine hurt: Used=10
+Mitogen dying: Hunger=-8 Thirst=-8 Used=2.91
+Mitogen healthy: Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Speed=-1.69 Thirst=-40 Used=13.55
+Mitogen hurt: Hunger=-8 Thirst=-8 Used=2.91
+Mitotrophin dying: Bleeding=-0.77 Blunt=-6.6 Caustic=-2.2 Cold=-2.2 Heat=-2.2 Hunger=7.48 Piercing=-6.6 Shock=-2.2 Slash=-6.6 Used=2.5
+Mitotrophin healthy: Hunger=7.48 Used=2.5
+Mitotrophin hurt: Bleeding=-0.11 Blunt=-5.94 Caustic=-2.2 Cold=-2.2 Heat=-2.2 Hunger=7.48 Piercing=-5.94 Shock=-2.2 Slash=-5.94 Speed=1.01 Used=2.5
+Mojito dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Mojito healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Mojito hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Mold dying: Poison=4.95 Used=2.5
+Mold healthy: Poison=4.95 Used=2.5
+Mold hurt: Poison=4.95 Used=2.5
+MonkeyBusiness dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+MonkeyBusiness healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+MonkeyBusiness hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Monover dying: Bleeding=-0.11 Blunt=1.65 Piercing=1.65 Slash=1.65 Used=2.5
+Monover healthy: Blunt=1.65 Piercing=1.65 Slash=1.65 Used=2.5
+Monover hurt: Bleeding=0.11 Blunt=1.65 Piercing=1.65 Slash=1.65 Used=2.5
+Moonshine dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Moonshine healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Moonshine hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Mopwata dying: Thirst=3 Used=2.5
+Mopwata healthy: Thirst=3 Used=2.5
+Mopwata hurt: Thirst=3 Used=2.5
+Morphine dying: Used=0.5
+Morphine healthy: Used=0.5
+Morphine hurt: Used=0.5
+MoscowMule dying: Effect:StatusEffectDrunk=1 Poison=0.12 Thirst=10 Used=2.5
+MoscowMule healthy: Effect:StatusEffectDrunk=1 Poison=0.12 Thirst=10 Used=2.5
+MoscowMule hurt: Effect:StatusEffectDrunk=1 Poison=0.12 Thirst=10 Used=2.5
+MouseBites dying: Cellular=-0.9 Used=2.5
+MouseBites healthy: Gone=1
+MouseBites hurt: Cellular=-0.9 Used=2.5
+Mugwort dying: Used=2.5
+Mugwort healthy: Used=2.5
+Mugwort hurt: Used=2.5
+Multiver dying: Bleeding=-0.22 Blunt=0.55 Piercing=0.55 Poison=-4.95 Slash=0.55 Used=2.5
+Multiver healthy: Blunt=0.55 Piercing=0.55 Slash=0.55 Used=2.5
+Multiver hurt: Blunt=0.55 Piercing=0.55 Poison=-4.95 Slash=0.55 Used=2.5
+Musiver dying: Bleeding=-0.22 Blunt=0.55 Piercing=0.55 Poison=-15 Radiation=-15 Slash=0.55 Used=2.5
+Musiver healthy: Blunt=25.3 Piercing=0.55 Slash=0.55 Used=2.5
+Musiver hurt: Blunt=0.55 Piercing=0.55 Poison=-6 Radiation=-6 Slash=0.55 Used=2.5
+MuteToxin dying: Effect:StatusEffectMuted=1 Used=2.5
+MuteToxin healthy: Effect:StatusEffectMuted=1 Used=2.5
+MuteToxin hurt: Effect:StatusEffectMuted=1 Used=2.5
+NTCahors dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+NTCahors healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+NTCahors hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Nanites dying: Bleeding=-0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Used=2.5
+Nanites healthy: Blunt=4.95 Piercing=4.95 Slash=4.95 Used=2.5
+Nanites hurt: Bleeding=0.11 Blunt=4.95 Piercing=4.95 Slash=4.95 Speed=-0.67 Used=2.5
+Napalm dying: Caustic=2.2 Heat=9.9 Poison=4.95 Used=2.5
+Napalm healthy: Caustic=2.2 Heat=9.9 Poison=4.95 Used=2.5
+Napalm hurt: Caustic=2.2 Heat=9.9 Poison=4.95 Speed=-0.67 Used=2.5
+Necrosol dying: Used=2.5
+Necrosol healthy: Used=2.5
+Necrosol hurt: Used=2.5
+NevcottaPowder dying: Asphyxiation=1.2 Effect:StatusEffectStunned=1 Hunger=-8 Poison=9.9 Speed=-1.01 Thirst=-8 Used=2.91
+NevcottaPowder healthy: Asphyxiation=0.24 Effect:StatusEffectStunned=1 Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Poison=9.9 Speed=-2.7 Thirst=-40 Used=13.55
+NevcottaPowder hurt: Asphyxiation=1.2 Effect:StatusEffectStunned=1 Hunger=-8 Poison=9.9 Speed=-1.69 Thirst=-8 Used=2.91
+Nicotine dying: Used=2.5
+Nicotine healthy: Used=2.5
+Nicotine hurt: Used=2.5
+NitricAcid dying: Caustic=13.2 Used=10
+NitricAcid healthy: Caustic=19.8 Used=15
+NitricAcid hurt: Caustic=13.2 Speed=-0.67 Used=10
+Nitrium dying: Asphyxiation=15 Effect:GraveShiftStatusEffectJitter=1 Effect:NitriumStatusEffect=1 Poison=0.36 Speed=0.67 Used=2.5
+Nitrium dying, breathed: Asphyxiation=151.98 Bloodloss=3.99 Effect:NitriumStatusEffect=1 Poison=? Speed=0.67 State=1 Used=10
+Nitrium healthy: Asphyxiation=73.02 Effect:GraveShiftStatusEffectJitter=1 Effect:NitriumStatusEffect=1 Poison=0.36 Speed=0.4 Used=2.5
+Nitrium healthy, breathed: Asphyxiation=475 Effect:NitriumStatusEffect=1 Poison=? Speed=-0.67 State=2 Used=50
+Nitrium hurt: Asphyxiation=15 Effect:GraveShiftStatusEffectJitter=1 Effect:NitriumStatusEffect=1 Poison=0.36 Used=2.5
+Nitrium hurt, breathed: Asphyxiation=150 Effect:GraveShiftStatusEffectJitter=1 Effect:NitriumStatusEffect=1 Poison=? State=1 Used=10
+Nitrogen dying: Cold=2.2 Used=2.5
+Nitrogen dying, breathed: Used=10
+Nitrogen healthy: Cold=2.2 Used=2.5
+Nitrogen healthy, breathed: Used=50
+Nitrogen hurt: Cold=2.2 Used=2.5
+Nitrogen hurt, breathed: Used=10
+NitrosylPlasmide dying: Effect:GraveShiftStatusEffectJitter=1 Poison=0.45 Used=2.5
+NitrosylPlasmide dying, breathed: Effect:GraveShiftStatusEffectJitter=1 Used=10
+NitrosylPlasmide healthy: Effect:GraveShiftStatusEffectJitter=1 Poison=0.45 Used=2.5
+NitrosylPlasmide healthy, breathed: Effect:GraveShiftStatusEffectJitter=1 Used=50
+NitrosylPlasmide hurt: Effect:GraveShiftStatusEffectJitter=1 Poison=0.45 Used=2.5
+NitrosylPlasmide hurt, breathed: Effect:GraveShiftStatusEffectJitter=1 Used=10
+NitrousOxide dying: Poison=4.95 Used=2.5
+NitrousOxide dying, breathed: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectForcedSleeping=1 Poison=9.99 Speed=-1.25 Used=10
+NitrousOxide healthy: Poison=4.95 Used=2.5
+NitrousOxide healthy, breathed: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectForcedSleeping=1 Poison=49.8 Speed=-2.5 Used=50
+NitrousOxide hurt: Poison=4.95 Used=2.5
+NitrousOxide hurt, breathed: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectForcedSleeping=1 Poison=9.99 Speed=-1.92 Used=10
+Nocturine dying: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectForcedSleeping=1 Speed=-1.25 Used=2.5
+Nocturine healthy: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectForcedSleeping=1 Speed=-2.5 Used=2.5
+Nocturine hurt: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectForcedSleeping=1 Speed=-1.75 Used=2.5
+NocturineWonderprod dying: Effect:StatusEffectForcedSleeping=1 Speed=-1.01 Used=2.5
+NocturineWonderprod healthy: Effect:StatusEffectForcedSleeping=1 Speed=-2.02 Used=2.5
+NocturineWonderprod hurt: Effect:StatusEffectForcedSleeping=1 Speed=-1.42 Used=2.5
+NorepinephricAcid dying: Used=2.5
+NorepinephricAcid healthy: Effect:StatusEffectBlindness=1 Used=2.5
+NorepinephricAcid hurt: Used=2.5
+Nothing dying: Thirst=10 Used=2.5
+Nothing healthy: Thirst=10 Used=2.5
+Nothing hurt: Thirst=10 Used=2.5
+NuclearCola dying: Poison=4.95 Thirst=30 Used=5
+NuclearCola healthy: Poison=4.95 Thirst=30 Used=5
+NuclearCola hurt: Poison=4.95 Thirst=30 Used=5
+Nutriment dying: Hunger=14.98 Used=5
+Nutriment healthy: Hunger=14.98 Used=5
+Nutriment hurt: Hunger=14.98 Used=5
+Nyctalon dying: Effect:StatusEffectNightVision=1 Radiation=2.4 Used=1
+Nyctalon healthy: Effect:StatusEffectNightVision=1 Radiation=2.4 Used=1
+Nyctalon hurt: Effect:StatusEffectNightVision=1 Radiation=2.4 Used=1
+Oats dying: Hunger=? Used=2.5
+Oats healthy: Hunger=? Used=2.5
+Oats hurt: Hunger=? Used=2.5
+Octogen dying: Poison=9.9 Used=2.5
+Octogen healthy: Poison=9.9 Used=2.5
+Octogen hurt: Poison=9.9 Speed=-0.67 Used=2.5
+Oculine dying: Used=2.5
+Oculine healthy: Used=2.5
+Oculine hurt: Used=2.5
+OilOlive dying: Hunger=8.99 Used=2.5
+OilOlive healthy: Hunger=8.99 Used=2.5
+OilOlive hurt: Hunger=8.99 Used=2.5
+Omnizine dying: Asphyxiation=-15 Bloodloss=-14.01 Blunt=-14.85 Caustic=-14.85 Cold=-14.85 Heat=-14.85 Piercing=-14.85 Poison=-15 Radiation=-15 Shock=-14.85 Slash=-14.85 Speed=0.67 State=-1 Used=2.5
+Omnizine healthy: Used=2.5
+Omnizine hurt: Asphyxiation=-4.02 Bloodloss=-2.01 Blunt=-5.94 Caustic=-5.94 Cold=-5.94 Heat=-5.94 Piercing=-5.94 Poison=-6 Radiation=-6 Shock=-5.94 Slash=-5.94 Speed=1.01 Used=2.5
+Opporozidone dying: Degrees=1.84 Used=2.5
+Opporozidone healthy: Degrees=1.84 Used=2.5
+Opporozidone hurt: Degrees=1.84 Used=2.5
+OrangeLimeSoda dying: Thirst=15 Used=2.5
+OrangeLimeSoda healthy: Thirst=15 Used=2.5
+OrangeLimeSoda hurt: Thirst=15 Used=2.5
+Oxandrolone dying: Caustic=-13.86 Cold=-17.82 Heat=-17.82 Shock=-17.82 Used=2.5
+Oxandrolone healthy: Caustic=4.95 Cold=4.95 Heat=4.95 Shock=4.95 Used=2.5
+Oxandrolone hurt: Caustic=-4.95 Cold=-4.95 Heat=-4.95 Shock=-4.95 Speed=1.01 Used=2.5
+Oxycodone dying: Used=0.5
+Oxycodone healthy: Poison=6 Used=0.5
+Oxycodone hurt: Used=0.5
+Oxygen dying: Used=2.5
+Oxygen dying, breathed: Asphyxiation=? Speed=? Used=10
+Oxygen healthy: Used=2.5
+Oxygen healthy, breathed: Asphyxiation=? Poison=24 Speed=? Used=50
+Oxygen hurt: Used=2.5
+Oxygen hurt, breathed: Asphyxiation=? Poison=7.98 Speed=? Used=10
+Painkiller dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Painkiller healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Painkiller hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Patron dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Patron healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Patron hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Pax dying: Effect:GraveShiftStatusEffectPacified=1 Used=2.5
+Pax healthy: Effect:GraveShiftStatusEffectPacified=1 Used=2.5
+Pax hurt: Effect:GraveShiftStatusEffectPacified=1 Used=2.5
+Pendetide dying: Effect:GraveShiftStatusEffectJitter=1 Radiation=9.9 Used=2.5
+Pendetide healthy: Effect:GraveShiftStatusEffectJitter=1 Used=2.5
+Pendetide hurt: Effect:GraveShiftStatusEffectJitter=1 Radiation=9.9 Speed=-0.67 Used=2.5
+PentenicAcid dying: Poison=-9.9 Radiation=-9.9 Used=1.25
+PentenicAcid healthy: Used=1.25
+PentenicAcid hurt: Poison=-6 Radiation=-6 Speed=1.01 Used=1.25
+Peranol dying: Degrees=-1.83 Heat=-0.55 Used=0.1
+Peranol healthy: Degrees=-1.83 Used=0.1
+Peranol hurt: Degrees=-1.83 Heat=-0.55 Used=0.1
+PestKiller dying: Used=2.5
+PestKiller healthy: Used=2.5
+PestKiller hurt: Used=2.5
+Phalanximine dying: Caustic=0.55 Cellular=-1.5 Radiation=0.75 Used=0.5
+Phalanximine healthy: Caustic=0.55 Radiation=1.65 Used=0.5
+Phalanximine hurt: Caustic=0.55 Cellular=-1.5 Radiation=0.75 Used=0.5
+Phenol dying: Caustic=4.95 Poison=9.9 Used=2.5
+Phenol healthy: Caustic=4.95 Poison=9.9 Used=2.5
+Phenol hurt: Caustic=4.95 Poison=9.9 Speed=-0.67 Used=2.5
+Phlogiston dying: Degrees=0.2 Heat=31.35 Poison=4.95 Used=2.5
+Phlogiston healthy: Degrees=0.2 Heat=31.35 Poison=4.95 Used=2.5
+Phlogiston hurt: Degrees=0.2 Heat=31.35 Poison=4.95 Speed=-0.67 Used=2.5
+PhosphoricAcid dying: Caustic=1.1 Used=1
+PhosphoricAcid healthy: Caustic=1.1 Used=1
+PhosphoricAcid hurt: Caustic=1.1 Used=1
+Pilk dying: Thirst=5 Used=2.5
+Pilk healthy: Thirst=5 Used=2.5
+Pilk hurt: Thirst=5 Used=2.5
+PinaColada dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+PinaColada healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+PinaColada hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+PineappleBlast dying: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+PineappleBlast healthy: Blunt=1.65 Effect:StatusEffectDrunk=1 Heat=1.65 Slash=1.65 Thirst=5 Used=2.5
+PineappleBlast hurt: Bleeding=0.11 Blunt=1.65 Effect:StatusEffectDrunk=1 Heat=1.65 Slash=1.65 Thirst=5 Used=2.5
+PlantBGone dying: Used=2.5
+PlantBGone healthy: Used=2.5
+PlantBGone hurt: Used=2.5
+Plasma dying: Poison=7.5 Used=2.5
+Plasma dying, breathed: Poison=0.99 Used=10
+Plasma healthy: Poison=7.5 Used=2.5
+Plasma healthy, breathed: Poison=4.8 Used=50
+Plasma hurt: Poison=7.5 Used=2.5
+Plasma hurt, breathed: Poison=0.99 Used=10
+Pluoxium dying: Used=2.5
+Pluoxium dying, breathed: Asphyxiation=? Used=10
+Pluoxium healthy: Used=2.5
+Pluoxium healthy, breathed: Asphyxiation=? Poison=23.91 Used=50
+Pluoxium hurt: Used=2.5
+Pluoxium hurt, breathed: Asphyxiation=? Poison=11.97 Speed=-0.67 Used=10
+PoisonWine dying: Effect:StatusEffectDrunk=1 Poison=4.95 Thirst=10 Used=5
+PoisonWine healthy: Effect:StatusEffectDrunk=1 Poison=4.95 Thirst=10 Used=5
+PoisonWine hurt: Effect:StatusEffectDrunk=1 Poison=4.95 Thirst=10 Used=5
+PolypyryliumOligomers dying: Asphyxiation=-2.4 Bleeding=-0.73 Bloodloss=-2.4 Blunt=-2.75 Piercing=-2.75 Slash=-2.75 Used=2.5
+PolypyryliumOligomers healthy: Asphyxiation=11.46 Used=2.5
+PolypyryliumOligomers hurt: Asphyxiation=-2.82 Bleeding=-0.11 Bloodloss=-2.01 Blunt=-2.75 Piercing=-2.75 Slash=-2.75 Speed=1.01 Used=2.5
+PolytrinicAcid dying: Caustic=36.63 Used=10
+PolytrinicAcid healthy: Caustic=55 Used=15
+PolytrinicAcid hurt: Caustic=36.63 Speed=-0.67 Used=10
+Posca dying: Thirst=15 Used=2.5
+Posca healthy: Thirst=15 Used=2.5
+Posca hurt: Thirst=15 Used=2.5
+Potash dying: Used=2.5
+Potash healthy: Used=2.5
+Potash hurt: Used=2.5
+PotassiumIodide dying: Effect:StatusEffectRadiationProtection=1 Radiation=-1.2 Used=2.5
+PotassiumIodide healthy: Effect:StatusEffectRadiationProtection=1 Poison=4.95 Used=2.5
+PotassiumIodide hurt: Effect:StatusEffectRadiationProtection=1 Radiation=-1.2 Used=2.5
+PotassiumSulfate dying: Hunger=7.48 Used=2.5
+PotassiumSulfate healthy: Hunger=7.48 Used=2.5
+PotassiumSulfate hurt: Hunger=7.48 Used=2.5
+Probital dying: Blunt=-2.2 Piercing=-2.2 Slash=-2.2 Used=2.5
+Probital healthy: Effect:StatusEffectStaminaLow=1 TiredBy=25 Used=2.5
+Probital hurt: Blunt=-2.2 Piercing=-2.2 Slash=-2.2 Used=2.5
+ProcenylLazide dying: Bleeding=0.34 Blunt=? Piercing=-17.93 Slash=-17.93 Used=10
+ProcenylLazide healthy: Bleeding=1.67 Blunt=? Used=50
+ProcenylLazide hurt: Bleeding=0.56 Blunt=? Piercing=-5.94 Slash=-5.94 Used=10
+Profanol dying: Effect:GraveShiftStatusEffectVulgarity=1 Used=0.5
+Profanol healthy: Effect:GraveShiftStatusEffectVulgarity=1 Used=0.5
+Profanol hurt: Effect:GraveShiftStatusEffectVulgarity=1 Used=0.5
+Protein dying: Blunt=-1.1 Hunger=7.48 Piercing=-1.1 Slash=-1.1 Used=2.5
+Protein healthy: Hunger=7.48 Used=2.5
+Protein hurt: Blunt=-1.1 Hunger=7.48 Piercing=-1.1 Slash=-1.1 Used=2.5
+Psicodine dying: Used=2.5
+Psicodine healthy: Effect:StatusEffectSeeingRainbow=1 Poison=9.9 Used=2.5
+Psicodine hurt: Used=2.5
+PulpedBananaPeel dying: Bleeding=-0.77 Used=2.5
+PulpedBananaPeel healthy: Used=2.5
+PulpedBananaPeel hurt: Bleeding=-0.11 Used=2.5
+PumpkinFlesh dying: Hunger=14.98 Used=5
+PumpkinFlesh healthy: Hunger=14.98 Used=5
+PumpkinFlesh hurt: Hunger=14.98 Used=5
+Puncturase dying: Piercing=-17.93 Used=0.5
+Puncturase healthy: Blunt=24.75 Used=0.5
+Puncturase hurt: Piercing=-5.94 Used=0.5
+PwrGame dying: Thirst=10 Used=2.5
+PwrGame healthy: Thirst=10 Used=2.5
+PwrGame hurt: Thirst=10 Used=2.5
+Pyrazine dying: Heat=-4.95 Used=0.5
+Pyrazine healthy: Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Piercing=2.2 Slash=2.2 Speed=-1.69 Thirst=-40 Used=13.8
+Pyrazine hurt: Heat=-4.95 Used=0.5
+Radium dying: Radiation=9.9 Used=2.5
+Radium healthy: Radiation=9.9 Used=2.5
+Radium hurt: Radiation=9.9 Speed=-0.67 Used=2.5
+Radler dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Radler healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Radler hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Ragorium dying: Used=10
+Ragorium healthy: Used=25
+Ragorium hurt: Used=10
+Razorium dying: Bleeding=0.77 Slash=29.7 Used=10
+Razorium healthy: Bleeding=0.88 Slash=44.55 Used=15.03
+Razorium hurt: Bleeding=0.99 Slash=29.7 Speed=-0.67 Used=10
+RedMead dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+RedMead healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+RedMead hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Rewriter dying: Thirst=15 Used=2.5
+Rewriter healthy: Thirst=15 Used=2.5
+Rewriter hurt: Thirst=15 Used=2.5
+Rice dying: Hunger=? Used=2.5
+Rice healthy: Hunger=? Used=2.5
+Rice hurt: Hunger=? Used=2.5
+RobustHarvest dying: Used=2.5
+RobustHarvest healthy: Used=2.5
+RobustHarvest hurt: Used=2.5
+Romerodone dying: Effect:VomitingSlowdownStatusEffect=1 Hunger=-24 Poison=5.94 Speed=-0.84 Thirst=? Used=10
+Romerodone healthy: Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Poison=9.9 Speed=-1.69 Thirst=? Used=18.3
+Romerodone hurt: Effect:VomitingSlowdownStatusEffect=1 Hunger=-24 Poison=5.94 Speed=-1.18 Thirst=? Used=10
+Romerol dying: Poison=31.92 Used=2.5
+Romerol healthy: Poison=3.12 Used=2.5
+Romerol hurt: Poison=3.12 Used=2.5
+RootBeer dying: Thirst=10 Used=2.5
+RootBeer healthy: Thirst=10 Used=2.5
+RootBeer hurt: Thirst=10 Used=2.5
+RootBeerFloat dying: Thirst=10 Used=2.5
+RootBeerFloat healthy: Thirst=10 Used=2.5
+RootBeerFloat hurt: Thirst=10 Used=2.5
+Rororium dying: Blunt=-6.6 Effect:StatusEffectAdrenaline=1 Piercing=-6.6 Slash=-6.6 Speed=1.69 Used=2.5
+Rororium healthy: Effect:StatusEffectAdrenaline=1 Used=2.5
+Rororium hurt: Blunt=-5.94 Effect:StatusEffectAdrenaline=1 Piercing=-5.94 Slash=-5.94 Speed=1.01 Used=2.5
+RoyRogers dying: Thirst=20 Used=2.5
+RoyRogers healthy: Thirst=20 Used=2.5
+RoyRogers hurt: Thirst=20 Used=2.5
+Rubberneck dying: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+Rubberneck healthy: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+Rubberneck hurt: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+Rum dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Rum healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Rum hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Sake dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Sake healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Sake hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+SalicylicAcid dying: Blunt=-14.85 Piercing=-14.85 Slash=-14.85 Used=2.5
+SalicylicAcid healthy: Blunt=4.95 Piercing=4.95 Slash=4.95 Used=2.5
+SalicylicAcid hurt: Blunt=-4.95 Piercing=-4.95 Slash=-4.95 Speed=1.01 Used=2.5
+Saline dying: Thirst=30 Used=2.5
+Saline healthy: Thirst=30 Used=2.5
+Saline hurt: Thirst=30 Used=2.5
+Saltpeter dying: Used=3.5
+Saltpeter healthy: Used=3.5
+Saltpeter hurt: Used=3.5
+Sap dying: Hunger=4.98 Thirst=5 Used=2.5
+Sap healthy: Hunger=4.98 Thirst=5 Used=2.5
+Sap hurt: Hunger=4.98 Thirst=5 Used=2.5
+Sarin dying: Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectBlindness=1 Effect:StatusEffectStunned=1 Poison=9.9 Speed=-1.21 Used=1.25
+Sarin healthy: Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectBlindness=1 Effect:StatusEffectStunned=1 Poison=9.9 Speed=-2.43 Used=1.25
+Sarin hurt: Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectBlindness=1 Effect:StatusEffectStunned=1 Poison=9.9 Speed=-1.89 Used=1.25
+Sbiten dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Sbiten healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Sbiten hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ScrewdriverCocktail dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ScrewdriverCocktail healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ScrewdriverCocktail hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+SerakaExtract dying: Asphyxiation=17.4 Bleeding=-0.77 Bloodloss=12.45 Used=2.5
+SerakaExtract healthy: Asphyxiation=15.42 Bloodloss=9.45 Used=2.5
+SerakaExtract hurt: Asphyxiation=17.4 Bleeding=-0.11 Bloodloss=12.45 Speed=-0.67 Used=2.5
+ShadowlingToxin dying: Effect:StatusEffectBlindness=1 Used=2.5
+ShadowlingToxin healthy: Effect:StatusEffectBlindness=1 Used=2.5
+ShadowlingToxin hurt: Effect:StatusEffectBlindness=1 Used=2.5
+ShakeBlue dying: Thirst=5 Used=2.5
+ShakeBlue healthy: Thirst=5 Used=2.5
+ShakeBlue hurt: Thirst=5 Used=2.5
+ShakeMeat dying: Hunger=4.98 Used=2.5
+ShakeMeat healthy: Hunger=4.98 Used=2.5
+ShakeMeat hurt: Hunger=4.98 Used=2.5
+ShakeRobo dying: Hunger=4.98 Used=2.5
+ShakeRobo healthy: Hunger=4.98 Used=2.5
+ShakeRobo hurt: Hunger=4.98 Used=2.5
+ShakeWhite dying: Thirst=5 Used=2.5
+ShakeWhite healthy: Thirst=5 Used=2.5
+ShakeWhite hurt: Thirst=5 Used=2.5
+ShamblersJuice dying: Thirst=10 Used=2.5
+ShamblersJuice healthy: Thirst=10 Used=2.5
+ShamblersJuice hurt: Thirst=10 Used=2.5
+ShirleyTemple dying: Thirst=20 Used=2.5
+ShirleyTemple healthy: Thirst=20 Used=2.5
+ShirleyTemple hurt: Thirst=20 Used=2.5
+Siderlac dying: Caustic=-17.93 Used=2.5
+Siderlac healthy: Used=2.5
+Siderlac hurt: Caustic=-5.94 Used=2.5
+Sigynate dying: Caustic=-14.85 Used=0.5
+Sigynate healthy: Effect:GraveShiftStatusEffectJitter=1 Effect:VomitingSlowdownStatusEffect=1 Heat=9.9 Hunger=-40 Speed=-1.69 Thirst=-40 Used=13.8
+Sigynate hurt: Caustic=-5.94 Used=0.5
+Silencer dying: Effect:StatusEffectMuted=1 Thirst=10 Used=2.5
+Silencer healthy: Effect:StatusEffectMuted=1 Thirst=10 Used=2.5
+Silencer hurt: Effect:StatusEffectMuted=1 Thirst=10 Used=2.5
+Silicon dying: Poison=7.5 Used=2.5
+Silicon healthy: Poison=7.5 Used=2.5
+Silicon hurt: Poison=7.5 Used=2.5
+SilverSulfadiazine dying: Cold=-3.3 Heat=-3.3 Poison=6.6 Used=10
+SilverSulfadiazine healthy: Poison=9.9 Used=15
+SilverSulfadiazine hurt: Cold=-3.3 Heat=-3.3 Poison=6.6 Used=10
+Singulo dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Singulo healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Singulo hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Slime dying: Hunger=4.98 Used=2.5
+Slime healthy: Hunger=4.98 Used=2.5
+Slime hurt: Hunger=4.98 Used=2.5
+SnowWhite dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+SnowWhite healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+SnowWhite hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+SoapReagent dying: Hunger=-16 Thirst=-16 Used=7.82
+SoapReagent healthy: Effect:VomitingSlowdownStatusEffect=1 Hunger=-80 Speed=-2.11 Thirst=-80 Used=29.1
+SoapReagent hurt: Hunger=-16 Thirst=-16 Used=7.82
+SodaWater dying: Thirst=15 Used=2.5
+SodaWater healthy: Thirst=15 Used=2.5
+SodaWater hurt: Thirst=15 Used=2.5
+SodiumHydroxide dying: Heat=7.15 Hunger=-16 Thirst=-16 Used=7.82
+SodiumHydroxide healthy: Effect:VomitingSlowdownStatusEffect=1 Heat=7.15 Hunger=-40 Speed=-1.69 Thirst=-40 Used=15.8
+SodiumHydroxide hurt: Heat=7.15 Hunger=-16 Thirst=-16 Used=7.82
+SodiumPolyacrylate dying: Thirst=-25 Used=2.5
+SodiumPolyacrylate healthy: Thirst=-25 Used=2.5
+SodiumPolyacrylate hurt: Thirst=-25 Used=2.5
+SolDry dying: Thirst=10 Used=2.5
+SolDry healthy: Thirst=10 Used=2.5
+SolDry hurt: Thirst=10 Used=2.5
+SolarOil dying: Degrees=0.21 Effect:StatusEffectGlowing=1 Used=2.5
+SolarOil healthy: Degrees=0.21 Effect:StatusEffectGlowing=1 Used=2.5
+SolarOil hurt: Degrees=0.21 Effect:StatusEffectGlowing=1 Used=2.5
+SoyLatte dying: Thirst=10 Used=2.5
+SoyLatte healthy: Thirst=10 Used=2.5
+SoyLatte hurt: Thirst=10 Used=2.5
+Soysauce dying: Hunger=2.48 Thirst=-2.5 Used=2.5
+Soysauce healthy: Hunger=2.48 Thirst=-2.5 Used=2.5
+Soysauce hurt: Hunger=2.48 Thirst=-2.5 Used=2.5
+SpaceDrugs dying: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+SpaceDrugs healthy: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+SpaceDrugs hurt: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+SpaceGlue dying: Effect:StatusEffectMuted=1 Effect:StatusEffectSeeingRainbow=1 Used=5
+SpaceGlue healthy: Effect:StatusEffectMuted=1 Effect:StatusEffectSeeingRainbow=1 Used=5
+SpaceGlue hurt: Effect:StatusEffectMuted=1 Effect:StatusEffectSeeingRainbow=1 Used=5
+SpaceMountainWind dying: Thirst=10 Used=2.5
+SpaceMountainWind healthy: Thirst=10 Used=2.5
+SpaceMountainWind hurt: Thirst=10 Used=2.5
+SpaceUp dying: Thirst=10 Used=2.5
+SpaceUp healthy: Thirst=10 Used=2.5
+SpaceUp hurt: Thirst=10 Used=2.5
+Spaceacilin dying: Used=2.5
+Spaceacilin healthy: Used=2.5
+Spaceacilin hurt: Used=2.5
+Starkist dying: Thirst=10 Used=2.5
+Starkist healthy: Thirst=10 Used=2.5
+Starkist hurt: Thirst=10 Used=2.5
+Stasizium dying: Asphyxiation=-16.02 Bleeding=-0.77 Bloodloss=-14.01 Blunt=-17.93 Caustic=-17.93 Cellular=-18 Cold=-17.93 Degrees=-1.17 Heat=-17.93 Piercing=-17.93 Poison=-18 Radiation=-18 Shock=-17.93 Slash=-17.93 Speed=1.69 State=-1 Used=2.5
+Stasizium healthy: Gone=1
+Stasizium hurt: Asphyxiation=-4.02 Bleeding=-0.11 Bloodloss=-2.01 Blunt=-5.94 Caustic=-5.94 Cellular=-6 Cold=-5.94 Degrees=-1.17 Heat=-5.94 Piercing=-5.94 Poison=-6 Radiation=-6 Shock=-5.94 Slash=-5.94 Speed=1.01 Used=2.5
+Stellibinin dying: Poison=-18 Used=2.5
+Stellibinin healthy: Used=2.5
+Stellibinin hurt: Poison=-6 Used=2.5
+Stimulants dying: Asphyxiation=-9.9 Bleeding=-0.77 Blunt=-0.55 Caustic=-0.55 Cold=-0.55 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Effect:StatusEffectStaminaLow=1 Effect:StatusEffectStimulantsStamina=1 Heat=-0.55 Hunger=4.98 Piercing=-0.55 Shock=-0.55 Slash=-0.55 Speed=2.53 Thirst=5 Used=2.5
+Stimulants healthy: Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Effect:StatusEffectStaminaLow=1 Effect:StatusEffectStimulantsStamina=1 Hunger=4.98 Poison=19.95 Speed=0.84 Thirst=5 Used=2.5
+Stimulants hurt: Bleeding=-0.11 Blunt=-0.44 Caustic=-0.44 Cold=-0.44 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Effect:StatusEffectStaminaLow=1 Effect:StatusEffectStimulantsStamina=1 Heat=-0.44 Hunger=4.98 Piercing=-0.44 Shock=-0.44 Slash=-0.44 Speed=1.86 Thirst=5 Used=2.5
+StrawberryIce dying: Cellular=0.15 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Effect:StatusEffectDesoxyStamina=1 Effect:StatusEffectPainNumbness=1 Effect:StatusEffectSeeingRainbow=1 Speed=3.38 Used=5
+StrawberryIce healthy: Cellular=7.65 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Effect:StatusEffectDesoxyStamina=1 Effect:StatusEffectPainNumbness=1 Effect:StatusEffectSeeingRainbow=1 Poison=7.5 Speed=1.69 Used=5
+StrawberryIce hurt: Cellular=0.15 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Effect:StatusEffectDesoxyStamina=1 Effect:StatusEffectPainNumbness=1 Effect:StatusEffectSeeingRainbow=1 Speed=2.7 Used=5
+StypticPowder dying: Blunt=-2.2 Piercing=-2.2 Poison=6.6 Slash=-2.2 Used=10
+StypticPowder healthy: Poison=9.9 Used=15
+StypticPowder hurt: Blunt=-2.2 Piercing=-2.2 Poison=6.6 Slash=-2.2 Used=10
+Sugar dying: Used=2.5
+Sugar healthy: Used=2.5
+Sugar hurt: Used=2.5
+SuiDream dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+SuiDream healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+SuiDream hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Sulfur dying: Used=2.5
+Sulfur healthy: Used=2.5
+Sulfur hurt: Used=2.5
+SulfurBlood dying: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+SulfurBlood healthy: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+SulfurBlood hurt: Effect:VomitingSlowdownStatusEffect=? Hunger=? Poison=? Speed=? Thirst=? Used=?
+SulfuricAcid dying: Caustic=16.5 Used=10
+SulfuricAcid healthy: Caustic=24.75 Used=15
+SulfuricAcid hurt: Caustic=16.5 Speed=-0.67 Used=10
+Synaptizine dying: Poison=9.9 Used=2.5
+Synaptizine healthy: Poison=9.9 Used=2.5
+Synaptizine hurt: Poison=9.9 Speed=-0.67 Used=2.5
+SyndicateBomb dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+SyndicateBomb healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+SyndicateBomb hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+SynthBlood dying: Poison=1.2 Used=5
+SynthBlood healthy: Poison=1.2 Used=5
+SynthBlood hurt: Poison=1.2 Used=5
+Synthcells dying: Blunt=9.9 Poison=-4.95 Radiation=-4.95 Used=2.5
+Synthcells healthy: Blunt=9.9 Used=2.5
+Synthcells hurt: Blunt=9.9 Poison=-4.95 Radiation=-4.95 Used=2.5
+Syriniver dying: Bleeding=0.12 Blunt=15.4 Piercing=0.44 Poison=-18 Radiation=-12 Slash=0.44 Used=10
+Syriniver healthy: Bleeding=1.67 Blunt=30.36 Piercing=0.44 Slash=0.44 Used=50
+Syriniver hurt: Bleeding=0.56 Blunt=15.4 Piercing=0.44 Poison=-6 Radiation=-6 Slash=0.44 Used=10
+Syrup dying: Hunger=29.98 Used=2.5
+Syrup healthy: Hunger=29.98 Used=2.5
+Syrup hurt: Hunger=29.98 Used=2.5
+THC dying: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+THC healthy: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+THC hurt: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+TableSalt dying: Thirst=-2.5 Used=2.5
+TableSalt healthy: Thirst=-2.5 Used=2.5
+TableSalt hurt: Thirst=-2.5 Used=2.5
+Tazinide dying: Effect:GraveShiftStatusEffectElectrocution=1 Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectSlurred=1 Effect:StatusEffectStunned=1 Shock=25 Speed=-1.01 Used=10
+Tazinide healthy: Effect:GraveShiftStatusEffectElectrocution=1 Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectSlurred=1 Effect:StatusEffectStunned=1 Shock=25 Speed=-2.02 Used=10
+Tazinide hurt: Effect:GraveShiftStatusEffectElectrocution=1 Effect:GraveShiftStatusEffectJitter=1 Effect:StatusEffectSlurred=1 Effect:StatusEffectStunned=1 Shock=25 Speed=-1.69 Used=10
+Tea dying: Thirst=10 Used=2.5
+Tea healthy: Thirst=10 Used=2.5
+Tea hurt: Thirst=10 Used=2.5
+TeaPowder dying: Hunger=1.19 Thirst=-1 Used=2.5
+TeaPowder healthy: Hunger=1.19 Thirst=-1 Used=2.5
+TeaPowder hurt: Hunger=1.19 Thirst=-1 Used=2.5
+TearGas dying: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectBlindness=1 Speed=-0.59 Used=2.5
+TearGas healthy: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectBlindness=1 Speed=-1.18 Used=2.5
+TearGas hurt: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectBlindness=1 Speed=-0.83 Used=2.5
+Tehifin dying: Blunt=4.95 Caustic=-17.93 Cold=-17.93 Heat=-17.93 Shock=-17.93 Used=2.5
+Tehifin healthy: Blunt=24.75 Used=2.5
+Tehifin hurt: Blunt=4.95 Caustic=-5.94 Cold=-5.94 Heat=-5.94 Shock=-5.94 Speed=1.01 Used=2.5
+Tequila dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Tequila healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Tequila hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+TequilaSunrise dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+TequilaSunrise healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+TequilaSunrise hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+TheMartinez dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+TheMartinez healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+TheMartinez hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+TheSunAlsoRises dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+TheSunAlsoRises healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+TheSunAlsoRises hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Theobromine dying: Used=0.25
+Theobromine healthy: Used=0.25
+Theobromine hurt: Used=0.25
+Thermite dying: Heat=19.8 Poison=4.95 Used=2.5
+Thermite healthy: Heat=19.8 Poison=4.95 Used=2.5
+Thermite hurt: Heat=19.8 Poison=4.95 Speed=-0.67 Used=2.5
+ThickSmoke dying: Used=2.5
+ThickSmoke healthy: Used=2.5
+ThickSmoke hurt: Used=2.5
+ThreeMileIsland dying: Effect:StatusEffectDrunk=1 Radiation=? Thirst=10 Used=2.5
+ThreeMileIsland healthy: Effect:StatusEffectDrunk=1 Radiation=? Thirst=10 Used=2.5
+ThreeMileIsland hurt: Effect:StatusEffectDrunk=1 Radiation=? Thirst=10 Used=2.5
+Tilenol dying: Effect:GraveShiftStatusEffectCentered=1 Used=0.5
+Tilenol healthy: Effect:GraveShiftStatusEffectCentered=1 Used=0.5
+Tilenol hurt: Effect:GraveShiftStatusEffectCentered=1 Used=0.5
+Tirimol dying: Asphyxiation=-16.02 Bleeding=-0.73 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectStaminaLow=1 Speed=-0.42 TiredBy=15 Used=2.5
+Tirimol healthy: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectStaminaLow=1 Effect:StatusEffectStunned=1 Speed=-2.36 TiredBy=15 Used=2.5
+Tirimol hurt: Asphyxiation=-4.02 Bleeding=-0.11 Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectStaminaLow=1 Speed=-0.59 TiredBy=15 Used=2.5
+Tirizene dying: Effect:StatusEffectStaminaLow=1 TiredBy=65 Used=2.5
+Tirizene healthy: Effect:StatusEffectStaminaLow=1 TiredBy=65 Used=2.5
+Tirizene hurt: Effect:StatusEffectStaminaLow=1 TiredBy=65 Used=2.5
+TonicWater dying: Thirst=15 Used=2.5
+TonicWater healthy: Thirst=15 Used=2.5
+TonicWater hurt: Thirst=15 Used=2.5
+TorpedoJuice dying: Effect:StatusEffectDrunk=1 Thirst=4 Used=2.5
+TorpedoJuice healthy: Effect:StatusEffectDrunk=1 Thirst=4 Used=2.5
+TorpedoJuice hurt: Effect:StatusEffectDrunk=1 Thirst=4 Used=2.5
+Tortuga dying: Thirst=15 Used=2.5
+Tortuga healthy: Thirst=15 Used=2.5
+Tortuga hurt: Thirst=15 Used=2.5
+Toxin dying: Poison=19.95 Used=2.5
+Toxin healthy: Poison=19.95 Used=2.5
+Toxin hurt: Poison=19.95 Speed=-0.67 Used=2.5
+ToxinTrash dying: Used=2.5
+ToxinTrash healthy: Used=2.5
+ToxinTrash hurt: Used=2.5
+ToxinsSpecial dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ToxinsSpecial healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+ToxinsSpecial hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Tramadol dying: Used=0.5
+Tramadol healthy: Poison=3.9 Used=0.5
+Tramadol hurt: Used=0.5
+TranexamicAcid dying: Bleeding=-0.77 Used=2.5
+TranexamicAcid healthy: Bloodloss=11.01 Used=2.5
+TranexamicAcid hurt: Bleeding=-0.11 Used=2.5
+Tranquility dying: Effect:StatusEffectMuted=1 Used=1.25
+Tranquility healthy: Gone=1
+Tranquility hurt: Effect:StatusEffectMuted=1 Used=1.25
+Triclor dying: Bleeding=1.34 BloodPercent=-4 Bloodloss=0.12 Blunt=15.84 Effect:GraveShiftStatusEffectJitter=1 Effect:TriclorSlowdownEffect=1 Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=15.96 Speed=-1.01 Thirst=-32 Used=10
+Triclor healthy: Bleeding=2.17 BloodPercent=-5 Blunt=19.8 Effect:GraveShiftStatusEffectJitter=1 Effect:TriclorSlowdownEffect=1 Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Poison=19.95 Speed=-2.02 Thirst=-40 Used=15.89
+Triclor hurt: Bleeding=1.56 BloodPercent=-4 Bloodloss=0.12 Blunt=15.84 Effect:GraveShiftStatusEffectJitter=1 Effect:TriclorSlowdownEffect=1 Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=15.96 Speed=-1.69 Thirst=-32 Used=10
+Tricordrazine dying: Effect:StatusEffectFrail=1 Used=2.5
+Tricordrazine healthy: Effect:StatusEffectFrail=1 Used=2.5
+Tricordrazine hurt: Blunt=-1.65 Cold=-2.2 Effect:StatusEffectFrail=1 Heat=-2.2 Piercing=-1.65 Poison=-2.4 Shock=-2.2 Slash=-1.65 Speed=1.01 Used=2.5
+TripleCitrus dying: Poison=-4.95 Thirst=7.5 Used=2.5
+TripleCitrus healthy: Thirst=7.5 Used=2.5
+TripleCitrus hurt: Poison=-4.95 Thirst=7.5 Used=2.5
+Tritium dying: Radiation=15 Used=2.5
+Tritium dying, breathed: Radiation=9.99 Used=10
+Tritium healthy: Radiation=15 Used=2.5
+Tritium healthy, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Radiation=49.98 Speed=-1.69 Thirst=-40 Used=50
+Tritium hurt: Radiation=15 Speed=-0.67 Used=2.5
+Tritium hurt, breathed: Radiation=9.99 Speed=-0.67 Used=10
+Ultravasculine dying: Blunt=7.15 Poison=-15 Radiation=-15 Used=2.5
+Ultravasculine healthy: Blunt=29.7 Used=2.5
+Ultravasculine hurt: Blunt=7.15 Poison=-6 Radiation=-6 Used=2.5
+Umbroxol dying: Cold=14.85 Holy=-9.9 Used=2.5
+Umbroxol healthy: Cold=14.85 Used=2.5
+Umbroxol hurt: Cold=14.85 Holy=-6 Speed=-0.67 Used=2.5
+UncookedAnimalProteins dying: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=3.96 Speed=-0.84 Thirst=-32 Used=10
+UncookedAnimalProteins healthy: Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Poison=4.95 Speed=-1.69 Thirst=-40 Used=15.8
+UncookedAnimalProteins hurt: Effect:VomitingSlowdownStatusEffect=1 Hunger=-32 Poison=3.96 Speed=-1.18 Thirst=-32 Used=10
+UnholyWater dying: Cold=4.95 Used=2.5
+UnholyWater healthy: Cold=4.95 Used=2.5
+UnholyWater hurt: Cold=4.95 Used=2.5
+UnstableMutagen dying: Radiation=15 Used=2.5
+UnstableMutagen healthy: Radiation=15 Used=2.5
+UnstableMutagen hurt: Radiation=15 Speed=-0.67 Used=2.5
+Uranium dying: Radiation=9.9 Used=2.5
+Uranium healthy: Radiation=9.9 Used=2.5
+Uranium hurt: Radiation=9.9 Speed=-0.67 Used=2.5
+Vampiro dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Vampiro healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Vampiro hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+VentCrud dying: Hunger=7.48 Poison=9.9 Used=5
+VentCrud healthy: Hunger=7.48 Poison=9.9 Used=5
+VentCrud hurt: Hunger=7.48 Poison=9.9 Speed=-0.67 Used=5
+Vermouth dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Vermouth healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Vermouth hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Vestine dying: Asphyxiation=4.95 Bloodloss=4.95 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Speed=-0.34 Used=2.5
+Vestine healthy: Asphyxiation=2.97 Bloodloss=1.98 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Speed=-0.67 Used=2.5
+Vestine hurt: Asphyxiation=4.95 Bloodloss=4.95 Effect:GraveShiftStatusEffectJitter=1 Effect:ReagentSpeedStatusEffect=1 Speed=-1.01 Used=2.5
+Vinegar dying: Hunger=-15.4 Thirst=-9.6 Used=7.82
+Vinegar healthy: Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Speed=-1.69 Thirst=-40 Used=15.8
+Vinegar hurt: Hunger=-15.4 Thirst=-9.6 Used=7.82
+Vitamin dying: Bleeding=-0.73 Blunt=-1.1 Caustic=-0.55 Cold=-0.55 Heat=-0.55 Hunger=7.48 Piercing=-1.1 Shock=-0.55 Slash=-1.1 Used=2.5
+Vitamin healthy: Hunger=7.48 Used=2.5
+Vitamin hurt: Bleeding=-0.11 Blunt=-1.1 Caustic=-0.55 Cold=-0.55 Heat=-0.55 Hunger=7.48 Piercing=-1.1 Shock=-0.55 Slash=-1.1 Used=2.5
+VitriumFroth dying: Blunt=-3.3 Cold=-4.95 Heat=-4.95 Piercing=-3.3 Shock=-4.95 Slash=-3.3 Used=2.5
+VitriumFroth healthy: Used=2.5
+VitriumFroth hurt: Blunt=-3.3 Cold=-4.95 Heat=-4.95 Piercing=-3.3 Shock=-4.95 Slash=-3.3 Speed=1.01 Used=2.5
+Vodka dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Vodka healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Vodka hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+VodkaMartini dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+VodkaMartini healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+VodkaMartini hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+VodkaRedBool dying: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+VodkaRedBool healthy: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+VodkaRedBool hurt: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+VodkaTonic dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+VodkaTonic healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+VodkaTonic hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Vomit dying: Hunger=1.19 Thirst=2.5 Used=2.5
+Vomit healthy: Hunger=1.19 Thirst=2.5 Used=2.5
+Vomit hurt: Hunger=1.19 Thirst=2.5 Used=2.5
+Water dying: Thirst=20 Used=2.5
+Water dying, breathed: Used=10
+Water healthy: Thirst=20 Used=2.5
+Water healthy, breathed: Used=50
+Water hurt: Thirst=20 Used=2.5
+Water hurt, breathed: Used=10
+WatermelonWakeup dying: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+WatermelonWakeup healthy: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+WatermelonWakeup hurt: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+WeedKiller dying: Used=2.5
+WeedKiller healthy: Used=2.5
+WeedKiller hurt: Used=2.5
+WeldingFuel dying: Poison=4.95 Used=2.5
+WeldingFuel healthy: Poison=4.95 Used=2.5
+WeldingFuel hurt: Poison=4.95 Used=2.5
+Whiskey dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Whiskey healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Whiskey hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+WhiskeyCola dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+WhiskeyCola healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+WhiskeyCola hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+WhiskeySoda dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+WhiskeySoda healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+WhiskeySoda hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+WhiskeySour dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+WhiskeySour healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+WhiskeySour hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+WhiteGilgamesh dying: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+WhiteGilgamesh healthy: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+WhiteGilgamesh hurt: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+WhiteRussian dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+WhiteRussian healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+WhiteRussian hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Wine dying: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Wine healthy: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+Wine hurt: Effect:StatusEffectDrunk=1 Thirst=10 Used=2.5
+XenoBasher dying: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+XenoBasher healthy: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+XenoBasher hurt: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+XenobioFelinidToxin dying: Gone=1
+XenobioFelinidToxin healthy: Gone=1
+XenobioFelinidToxin hurt: Gone=1
+XenobioGenderFluid dying: Used=10
+XenobioGenderFluid healthy: Used=50
+XenobioGenderFluid hurt: Used=10
+XenobioHumanToxin dying: Gone=1
+XenobioHumanToxin healthy: Gone=1
+XenobioHumanToxin hurt: Gone=1
+XenobioJellyBlue dying: Used=5
+XenobioJellyBlue healthy: Used=5
+XenobioJellyBlue hurt: Used=5
+XenobioJellyCerulean dying: Used=5
+XenobioJellyCerulean healthy: Used=5
+XenobioJellyCerulean hurt: Used=5
+XenobioJellyDarkBlue dying: Effect:StatusEffectFireImmune=1 Effect:StatusEffectWeatherImmune=1 Used=5
+XenobioJellyDarkBlue healthy: Effect:StatusEffectFireImmune=1 Effect:StatusEffectWeatherImmune=1 Used=5
+XenobioJellyDarkBlue hurt: Effect:StatusEffectFireImmune=1 Effect:StatusEffectWeatherImmune=1 Used=5
+XenobioJellyGreen dying: Gone=1
+XenobioJellyGreen healthy: Gone=1
+XenobioJellyGreen hurt: Gone=1
+XenobioJellyPink dying: Used=5
+XenobioJellyPink healthy: Used=5
+XenobioJellyPink hurt: Used=5
+XenobioJellyPurple dying: Used=5
+XenobioJellyPurple healthy: Used=5
+XenobioJellyPurple hurt: Used=5
+XenobioJellyRed dying: Used=5
+XenobioJellyRed healthy: Used=5
+XenobioJellyRed hurt: Used=5
+XenobioSlimeToxin dying: Asphyxiation=-9.9 Bloodloss=-14.01 Effect:StatusEffectDrowsiness=1 Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=1 Used=0.5
+XenobioSlimeToxin healthy: Effect:StatusEffectDrowsiness=1 Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=1 Used=0.5
+XenobioSlimeToxin hurt: Bloodloss=-2.01 Effect:StatusEffectDrowsiness=1 Effect:StatusEffectDrunk=1 Effect:StatusEffectSeeingRainbow=1 Used=0.5
+XenoborgOil dying: Poison=4.95 Used=5
+XenoborgOil healthy: Poison=4.95 Used=5
+XenoborgOil hurt: Poison=4.95 Used=5
+ZombieBlood dying: Effect:VomitingSlowdownStatusEffect=1 Hunger=-24 Poison=11.97 Speed=-0.84 Thirst=? Used=10
+ZombieBlood healthy: Effect:VomitingSlowdownStatusEffect=1 Hunger=-40 Poison=19.95 Speed=-1.69 Thirst=? Used=18.3
+ZombieBlood hurt: Effect:VomitingSlowdownStatusEffect=1 Hunger=-24 Poison=11.97 Speed=-1.52 Thirst=? Used=10
+ZombieCocktail dying: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+ZombieCocktail healthy: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+ZombieCocktail hurt: Effect:StatusEffectDrunk=1 Thirst=5 Used=2.5
+slasherium dying: Asphyxiation=-7.5 Bloodloss=-7.5 Blunt=-4.95 Caustic=-3.3 Cellular=-15 Cold=-3.3 Effect:StatusEffectStaminaLow=1 Heat=-3.3 Piercing=-4.95 Poison=-7.5 Radiation=-7.5 Shock=-3.3 Slash=-4.95 State=-1 Used=1.25
+slasherium healthy: Effect:StatusEffectStaminaLow=1 Used=1.25
+slasherium hurt: Asphyxiation=-4.02 Bloodloss=-2.01 Blunt=-4.95 Caustic=-3.3 Cellular=-6 Cold=-3.3 Effect:StatusEffectStaminaLow=1 Heat=-3.3 Piercing=-4.95 Poison=-6 Radiation=-6 Shock=-3.3 Slash=-4.95 Speed=1.01 Used=1.25

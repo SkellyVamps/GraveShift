@@ -115,7 +115,7 @@
 
 - type: marking
   id: GauzeLowerArmRight
-  bodyPart: RArm, RHand
+  bodyPart: RHand # GraveShift - one layer; two are added up to a wrong one
   markingCategory: Overlay
   speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Felinid, Vulpkanin, Rodentia, Tajaran, Feroxi, Yowie] # Delta V - Felinid, Vulpkanin, Rodentia; Goob - Tajaran, Yowies
   coloring:
@@ -129,7 +129,7 @@
 
 - type: marking
   id: GauzeLeftArm
-  bodyPart: LArm, LHand
+  bodyPart: LHand # GraveShift - one layer; two are added up to a wrong one
   markingCategory: Overlay
   speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, Felinid, Vulpkanin, Rodentia, Tajaran, Feroxi, Yowie] # Delta V - Felinid, Vulpkanin, Rodentia; Goob - Tajaran, Yowies
   coloring:
