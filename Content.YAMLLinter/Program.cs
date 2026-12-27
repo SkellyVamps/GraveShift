@@ -134,7 +134,19 @@ namespace Content.YAMLLinter
 
                 // We include sometimes-relevant errors if they exist both for the client & server
                 if (clientErrors.YamlErrors.TryGetValue(key, out var clientVal))
-                    newErrors.UnionWith(val.Intersect(clientVal));
+                {
+                    // GraveShift: the engine changes the text of an error after it is in the set, so the set can't find it any more.
+                    // As a list, unknown fields of shared types are reported too.
+                    newErrors.UnionWith(val.Intersect(clientVal.ToList()));
+
+                    // GraveShift: some components have a class of the same name on each side, in different namespaces, so the
+                    // texts differ. A field that neither class has is an error too.
+                    var clientFields = clientVal.OfType<FieldNotFoundErrorNode>()
+                        .Select(n => (n.Node, n.FieldType.Name))
+                        .ToHashSet();
+                    newErrors.UnionWith(val.OfType<FieldNotFoundErrorNode>()
+                        .Where(n => clientFields.Contains((n.Node, n.FieldType.Name))));
+                }
 
                 // Include any errors that relate to server-only types
                 foreach (var errorNode in val)

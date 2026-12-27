@@ -2038,7 +2038,7 @@
       shader: unshaded
     - type: RadiationSource
       intensity: 4
-      slope: 1
+      #slope: 1 # GraveShift - official's reach of 4 tiles. Goobstation custom rad system has no slope
     - type: AmbientSound
       range: 6
       volume: -3

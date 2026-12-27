@@ -256,6 +256,8 @@
     - ActionCreateNanostraps
   - type: ItemActionGrant
     activeIfWorn: true
+    restrictedSlots: # GraveShift - Goob's check needs the slot, or the actions are missing while worn
+    - OUTERCLOTHING
   # core ninja suit stuff
   - type: NinjaSuit
   - type: EmpResistance

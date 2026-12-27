@@ -53,10 +53,7 @@
   icon:
     sprite: Objects/Devices/mousetrap.rsi
     state: mousetrap
-  product: BoxMousetrap
-  container:
-    entity: WrappedParcel
-    containerId: contents
+  product: CrateJanitorialMousetraps # GraveShift - a crate, as in Goob: our orders have no parcels
   cost: 500
   category: cargoproduct-category-name-janitorial
   group: market

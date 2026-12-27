@@ -3028,3 +3028,33 @@ Faults met and left as they are:
   comments and can be switched on.
 - Three chest markings for moths name two sexes, but the field holds one: only unsexed moths can wear them.
 - The bone rattle of skeletons and plasmamen (`gibSound` of the body) is never played, also in Goob.
+
+## Settings the game silently ignored, 2026-12-27
+
+The data checker (`Content.YAMLLinter`) dropped every unknown setting of a type that exists on both the server and the client,
+because the engine changes an error's text after it is stored. It reports them now, and also those of parts that have a class of the
+same name on each side. That brought up 22 kinds of dead settings. Most were leftovers without effect and are removed or turned into
+comments.
+
+Lost in the merge and repaired:
+
+- Doctor's Delight healed nothing. It heals by Goob's values again.
+- Joker cards, modsuit misters, the changeling claw, the lollychop and nukie carp did not refill. Mouse bites ended up in the
+  mouse's meat. The cancer mouse has no mouse bites, as in Goob.
+- Eggs hatched a homunculus from water or holy water instead of unstable mutagen.
+- The mousetrap order arrived as a loose box; it is a crate again. Space lube, space glue and the slime cube box are official orders
+  that arrive as the bare item.
+- Flippo lighters shone as weakly as cheap ones. They now have official's radius of 1.5 (Goob had 1.2 for plain and 2 for branded).
+- The ninja suit gave its throwing star and nanostrap actions only while held in the hand, not while worn.
+- Shadowling eggs held no air inside.
+
+Open questions for the owner, all left as they are:
+
+- The spray flower pin gives no water action when worn, also in Goob. The repair would be `restrictedSlots: [ NECK ]`.
+- The radioactive xenoborg module reaches much further than in official: about 1 rad at 4 tiles and 0.27 at 15 tiles, by
+  calculation, where official stops at 4 tiles. Goob's radiation has no such limit, and Goob has no such module.
+- The light of the ship plasma projectile is white, as in Goob, although its data suggests purple.
+- The Senior Officer, Engineer, Physician and Researcher icons can probably be chosen in the voice modulator and voice mask. Goob
+  forbade that. Read from the code, not tried.
+
+Two maps set a radiation slope that has no effect here: `Ruins/displaced_telescience.yml` and `Shuttles/ShuttleEvent/quark.yml`.

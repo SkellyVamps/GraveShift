@@ -174,7 +174,7 @@
     prototype: Mouse
   - type: SolutionManager # GraveShift - converted from the old format. The food solution is SolutionVermin's
     solutions:
-    - SolutionMelee5
+    - SolutionMeleeMouse
   - type: Solution # GraveShift - SolutionVermin's protein and Goob's mouse bites
     solution:
       reagents:
@@ -193,12 +193,6 @@
     color: "#808080"
     activateSound: null
     deactivateSound: null
-  - type: SolutionRegeneration
-    solution: melee
-    generated:
-      reagents:
-      - ReagentId: MouseBites
-        Quantity: 1
   - type: MeleeChemicalInjector
     transferAmount: 1
     solution: melee
@@ -376,6 +370,9 @@
   - type: RadiationSource
     intensity: 0.5
     #slope: 0.3 # Goobstation custom rad system
+  - type: SolutionManager # GraveShift - no mouse bites, as in Goob, where this mouse has only its food solution
+    solutions:
+    - SolutionMelee5
   - type: Solution
     solution:
       reagents:

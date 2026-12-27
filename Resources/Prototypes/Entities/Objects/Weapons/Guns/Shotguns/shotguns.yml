@@ -138,10 +138,6 @@
       gun_magazine: !type:ContainerSlot
       gun_chamber: !type:ContainerSlot
   - type: MagazineAmmoProvider
-    soundRack:
-      path: /Audio/Weapons/Guns/Cock/sf_rifle_cock.ogg
-      params:
-        variation: 0.075
   - type: MagazineVisuals
     magState: mag
     steps: 1

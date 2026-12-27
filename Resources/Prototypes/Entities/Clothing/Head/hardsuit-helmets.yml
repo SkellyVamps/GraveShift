@@ -1235,7 +1235,6 @@
     protectionRange: 0
   - type: PointLight # Goobstation - Light to deathsquad hardsuit
     color: "#567fc4"
-    rotation: 30
     energy: 10
     radius: 5
   # WD EDIT START

@@ -109,7 +109,6 @@
     verbText: refined-slice-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
-    startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
@@ -144,8 +143,6 @@
   - type: Rummager
   - type: MobsterAccent
   - type: RatKing
-    hungerPerArmyUse: 25
-    hungerPerDomainUse: 50
   - type: ActionGrant
     actions:
     - ActionRatKingRaiseArmy
@@ -335,7 +332,6 @@
     verbText: refined-slice-verb-name
     verbDefaultTooltip: refined-slice-verb-message-default
     toolMissingQualityTooltip: refined-slice-verb-message-tool
-    startRefinePopupType: small
     popupForUser: refined-butchered-success
     popupForOther: refined-butchered-success-others
     verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png

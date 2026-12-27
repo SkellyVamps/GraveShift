@@ -698,7 +698,6 @@
     slot: head
     components:
     - type: TRayScanner
-      enabled: true
   - type: ModTrayScannerModule
 
 - type: entity
@@ -1134,12 +1133,6 @@
   - type: SolutionManager # GraveShift - converted from the old format
     solutions:
     - SolutionModsuitMister
-  - type: SolutionRegeneration
-    solution: spray
-    generated:
-      reagents:
-      - ReagentId: Water
-        Quantity: 5
   - type: UseDelay
   - type: Spray
     solution: spray
@@ -1170,12 +1163,6 @@
   - type: SolutionManager # GraveShift - converted from the old format
     solutions:
     - SolutionModsuitJanitorMister
-  - type: SolutionRegeneration
-    solution: spray
-    generated:
-      reagents:
-      - ReagentId: SpaceCleaner
-        Quantity: 5
   - type: UseDelay
   - type: Spray
     solution: spray

@@ -2,6 +2,7 @@
 
 # What is inside creatures, structures and items that hold their solutions as entities of their own, listed under
 # SolutionManager. The id of the Solution component is the name under which everything else looks the solution up.
+# A solution that refills itself carries its SolutionRegeneration here: it only fills the entity it is on.
 
 - type: entity
   parent: Solution
@@ -32,6 +33,41 @@
     id: melee
     solution:
       maxVol: 30
+
+- type: entity
+  parent: SolutionMelee30
+  id: SolutionMeleeChangelingClaw
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: Amatoxin
+        Quantity: 5
+      - ReagentId: MuteToxin
+        Quantity: 10
+
+- type: entity
+  parent: SolutionMelee30
+  id: SolutionMeleeLollyChop
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: Amatoxin
+        Quantity: 5
+
+- type: entity
+  parent: SolutionMelee5
+  id: SolutionMeleeMouse
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: MouseBites
+        Quantity: 1
 
 - type: entity
   parent: Solution
@@ -85,6 +121,11 @@
       reagents:
       - ReagentId: CarpoToxin
         Quantity: 30
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: CarpoToxin
+        Quantity: 1
 
 - type: entity
   parent: Solution
@@ -390,6 +431,16 @@
         Quantity: 0.5
       - ReagentId: Laughter
         Quantity: 2
+  - type: SolutionRegeneration
+    duration: 0.25
+    generated:
+      reagents:
+      - ReagentId: Bananadine
+        Quantity: 1.5
+      - ReagentId: Honk
+        Quantity: 0.5
+      - ReagentId: Laughter
+        Quantity: 2
 
 - type: entity
   parent: Solution
@@ -400,6 +451,18 @@
     id: injector
     solution:
       maxVol: 7
+      reagents:
+      - ReagentId: Tirizene
+        Quantity: 3
+      - ReagentId: Bananadine
+        Quantity: 1.5
+      - ReagentId: Honk
+        Quantity: 0.5
+      - ReagentId: Laughter
+        Quantity: 2
+  - type: SolutionRegeneration
+    duration: 0.25
+    generated:
       reagents:
       - ReagentId: Tirizene
         Quantity: 3
@@ -535,6 +598,11 @@
       reagents:
       - ReagentId: Water
         Quantity: 100
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: Water
+        Quantity: 5
 
 - type: entity
   parent: Solution
@@ -548,6 +616,11 @@
       reagents:
       - ReagentId: SpaceCleaner
         Quantity: 100
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: SpaceCleaner
+        Quantity: 5
 
 - type: entity
   parent: Solution

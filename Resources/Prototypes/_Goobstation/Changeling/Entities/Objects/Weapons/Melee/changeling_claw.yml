@@ -30,15 +30,7 @@
     malus: 0
   - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-    - SolutionMelee30
-  - type: SolutionRegeneration
-    solution: melee
-    generated:
-      reagents:
-      - ReagentId: Amatoxin
-        Quantity: 5
-      - ReagentId: MuteToxin
-        Quantity: 10
+    - SolutionMeleeChangelingClaw
   - type: MeleeChemicalInjector
     transferAmount: 2
     solution: melee

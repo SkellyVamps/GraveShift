@@ -848,17 +848,6 @@
   - type: SolutionManager # GraveShift - converted from the old format
     solutions:
     - SolutionJokerCard
-  - type: SolutionRegeneration
-    solution: injector
-    duration: 0.25
-    generated:
-      reagents:
-      - ReagentId: Bananadine
-        Quantity: 1.5
-      - ReagentId: Honk
-        Quantity: 0.5
-      - ReagentId: Laughter
-        Quantity: 2
   - type: SolutionInjectWhileEmbedded
     transferAmount: 4
     updateInterval: 0.1

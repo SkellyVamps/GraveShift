@@ -196,12 +196,6 @@
   - type: SolutionManager # GraveShift - converted from the old format
     solutions:
     - SolutionMeleeNukieCarp
-  - type: SolutionRegeneration
-    solution: melee
-    generated:
-      reagents:
-      - ReagentId: CarpoToxin
-        Quantity: 1
   - type: MeleeChemicalInjector
     solution: melee
     transferAmount: 1

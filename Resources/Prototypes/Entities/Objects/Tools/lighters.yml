@@ -191,7 +191,6 @@
       damage:
         types:
           Heat: 2
-    radius: 1.2 #slightly stronger than the other lighters
   - type: Tag
     tags:
       - Lighter #Goobstation - whitelisted cig pack strorage (added tag)
@@ -258,6 +257,8 @@
   - type: Tag
     tags:
     - Lighter
+  - type: PointLight # official
+    radius: 1.5 #slightly stronger than the other lighters
 
 - type: entity
   parent: [BaseBrandedLighter, BaseSyndicateContraband]
@@ -274,7 +275,6 @@
     fuelLitCost: 0.01
     tankSafe: true
   - type: PointLight
-    radius: 1.5 #slightly stronger than the other lighters
     color: green # official
 
 - type: entity
@@ -412,7 +412,6 @@
       collection: Welder
     qualities: [ Welding ]
   - type: SolutionRegeneration
-    solution: Welder
     generated:
       reagents:
       - ReagentId: Plasma

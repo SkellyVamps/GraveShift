@@ -1102,10 +1102,11 @@
         amount: 0.05
       - !type:HealthChange
         damage:
-          Burn: -1
-          Brute: -1
-          Airloss: -1
-          Toxin: -1
+          groups: # GraveShift - as in Goob: official's shape has no groups key and healed nothing here
+            Burn: -1
+            Brute: -1
+            Airloss: -1
+            Toxin: -1
 
 - type: reagent
   id: DriestMartini

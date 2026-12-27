@@ -170,7 +170,6 @@
     radius: 1.5
     color: lightblue
   - type: SolutionRegeneration
-    solution: welder
     generated:
       reagents:
       - ReagentId: WeldingFuel

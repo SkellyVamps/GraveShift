@@ -287,3 +287,19 @@ Entries:
     message: "The left arm gauze marking is visible again."
   id: 24
   time: '2026-12-27T05:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Doctor's Delight heals again."
+  - type: Fix
+    message: "Joker cards, modsuit misters, the changeling's claw, the lollychop and nukie carp refill themselves again, and mouse bites carry their reagent again."
+  - type: Fix
+    message: "Eggs hatch a homunculus from unstable mutagen again, and no longer from water or holy water."
+  - type: Fix
+    message: "A worn ninja suit can make throwing stars and nanostraps again."
+  - type: Fix
+    message: "Shadowling eggs hold air inside again."
+  - type: Fix
+    message: "Ordered mousetraps arrive in a crate again, and flippo lighters shine further."
+  id: 25
+  time: '2026-12-27T09:30:00.0000000+00:00'

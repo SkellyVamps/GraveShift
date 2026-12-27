@@ -398,9 +398,9 @@ Diphenhydramine hurt: Effect:StatusEffectDrowsiness=1 Poison=-6 Used=2.5
 Diphenylmethylamine dying: Used=2.5
 Diphenylmethylamine healthy: Used=2.5
 Diphenylmethylamine hurt: Used=2.5
-DoctorsDelight dying: Effect:StatusEffectDrunk=1 Hunger=-10 Thirst=10 Used=2.5
+DoctorsDelight dying: Asphyxiation=-2.4 Bloodloss=-2.4 Blunt=-1.65 Caustic=-1.1 Cold=-1.1 Effect:StatusEffectDrunk=1 Heat=-1.1 Hunger=-10 Piercing=-1.65 Poison=-2.4 Radiation=-2.4 Shock=-1.1 Slash=-1.65 Thirst=10 Used=2.5
 DoctorsDelight healthy: Effect:StatusEffectDrunk=1 Hunger=-10 Thirst=10 Used=2.5
-DoctorsDelight hurt: Effect:StatusEffectDrunk=1 Hunger=-10 Thirst=10 Used=2.5
+DoctorsDelight hurt: Asphyxiation=-2.4 Bloodloss=-2.01 Blunt=-1.65 Caustic=-1.1 Cold=-1.1 Effect:StatusEffectDrunk=1 Heat=-1.1 Hunger=-10 Piercing=-1.65 Poison=-2.4 Radiation=-2.4 Shock=-1.1 Slash=-1.65 Speed=1.01 Thirst=10 Used=2.5
 Doxarubixadone dying: Used=2.5
 Doxarubixadone healthy: Used=2.5
 Doxarubixadone hurt: Used=2.5

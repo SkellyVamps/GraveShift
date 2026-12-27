@@ -26,7 +26,7 @@
       - ReagentId: Egg
         Quantity: 6 # About 50ml which is the expected size of an egg
   - type: Rehydratable #Goob start
-    catalyst: UnstableMutagen
+    catalysts: [ UnstableMutagen ]
     catalystMinimum: 5
     possibleSpawns:
     - MobHomunculus #Goob end

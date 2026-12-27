@@ -59,13 +59,7 @@
       path: /Audio/_Shitmed/Medical/Surgery/saw.ogg
   - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-    - SolutionMelee30
-  - type: SolutionRegeneration
-    solution: melee
-    generated:
-      reagents:
-      - ReagentId: Amatoxin
-        Quantity: 5
+    - SolutionMeleeLollyChop
   - type: MeleeChemicalInjector
     transferAmount: 5
     solution: melee

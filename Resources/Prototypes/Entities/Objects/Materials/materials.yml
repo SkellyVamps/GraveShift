@@ -344,7 +344,6 @@
     radius: 1.2
     energy: 2.7
     color: "#4faffb"
-    slots:
 
 - type: entity
   parent: MaterialBase

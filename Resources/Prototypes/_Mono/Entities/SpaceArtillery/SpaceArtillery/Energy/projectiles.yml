@@ -27,7 +27,7 @@
   - type: TimedDespawn
     lifetime: 3.3
   - type: PointLight
-    radarColor: "#C92BCC"
+    #radarColor: "#C92BCC" # GraveShift - only radar blips have this, so the light is white, as in Goob
   - type: ExplodeOnTrigger
   - type: Explosive
     explosionType: Default

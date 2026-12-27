@@ -13,7 +13,6 @@
       - ReagentId: Sake
         Quantity: 50
   - type: SolutionRegeneration
-    solution: drink
     generated:
       reagents:
       - ReagentId: Sake
@@ -35,7 +34,6 @@
       - ReagentId: BeastBlood
         Quantity: 50
   - type: SolutionRegeneration
-    solution: drink
     generated:
       reagents:
       - ReagentId: BeastBlood
