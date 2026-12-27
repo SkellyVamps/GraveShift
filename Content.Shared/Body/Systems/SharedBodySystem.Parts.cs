@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.Body.Components;
@@ -137,14 +138,14 @@ public partial class SharedBodySystem
         }
 #endif
 
-        if (TryComp(insertedUid, out OrganComponent? organ) && slotId.Contains(OrganSlotContainerIdPrefix + organ.SlotId)) // Shitmed Change
+        if (TryComp(insertedUid, out SurgicalOrganComponent? organ) && slotId.Contains(OrganSlotContainerIdPrefix + organ.SlotId)) // Shitmed Change
         {
             AddOrgan((insertedUid, organ), body.Value, ent);
         }
 #if DEBUG
-        else if(HasComp<OrganComponent>(insertedUid))
+        else if(HasComp<SurgicalOrganComponent>(insertedUid))
         {
-            DebugTools.Assert($"OrganComponent has not been inserted ({Prototype(args.Entity)?.ID}) into {Prototype(ent.Comp.Body!.Value)?.ID}");
+            DebugTools.Assert($"SurgicalOrganComponent has not been inserted ({Prototype(args.Entity)?.ID}) into {Prototype(ent.Comp.Body!.Value)?.ID}");
         }
 #endif
     }
@@ -177,7 +178,7 @@ public partial class SharedBodySystem
             }
         }
 
-        if (TryComp(removedUid, out OrganComponent? organ))
+        if (TryComp(removedUid, out SurgicalOrganComponent? organ))
         {
             if (!slotId.Contains(OrganSlotContainerIdPrefix + organ.SlotId))
                 return;
@@ -201,7 +202,7 @@ public partial class SharedBodySystem
 
             foreach (var organ in container.ContainedEntities)
             {
-                if (!TryComp(organ, out OrganComponent? organComp))
+                if (!TryComp(organ, out SurgicalOrganComponent? organComp))
                     continue;
 
                 Dirty(organ, organComp);
@@ -271,30 +272,30 @@ public partial class SharedBodySystem
 
     private void AddLeg(Entity<BodyPartComponent> legEnt, Entity<BodyComponent?> bodyEnt)
     {
-        if (!Resolve(bodyEnt, ref bodyEnt.Comp, logMissing: false))
+        if (!TryComp(bodyEnt, out SurgicalBodyComponent? surgicalBody)) // GraveShift
             return;
 
         if (legEnt.Comp.PartType != BodyPartType.Leg)
             return;
 
-        bodyEnt.Comp.LegEntities.Add(legEnt);
-        UpdateMovementSpeed(bodyEnt);
-        Dirty(bodyEnt, bodyEnt.Comp);
+        surgicalBody.LegEntities.Add(legEnt);
+        UpdateMovementSpeed(bodyEnt, surgicalBody);
+        Dirty(bodyEnt, surgicalBody);
     }
 
     private void RemoveLeg(Entity<BodyPartComponent> legEnt, Entity<BodyComponent?> bodyEnt)
     {
-        if (!Resolve(bodyEnt, ref bodyEnt.Comp, logMissing: false))
+        if (!TryComp(bodyEnt, out SurgicalBodyComponent? surgicalBody)) // GraveShift
             return;
 
         if (legEnt.Comp.PartType != BodyPartType.Leg)
             return;
 
-        bodyEnt.Comp.LegEntities.Remove(legEnt);
-        UpdateMovementSpeed(bodyEnt);
-        Dirty(bodyEnt, bodyEnt.Comp);
+        surgicalBody.LegEntities.Remove(legEnt);
+        UpdateMovementSpeed(bodyEnt, surgicalBody);
+        Dirty(bodyEnt, surgicalBody);
 
-        if (bodyEnt.Comp.LegEntities.Count != 0)
+        if (surgicalBody.LegEntities.Count != 0)
             return;
 
         if (!TryComp<StandingStateComponent>(bodyEnt, out var standingState)
@@ -608,7 +609,7 @@ public partial class SharedBodySystem
 
     public void UpdateMovementSpeed(
         EntityUid bodyId,
-        BodyComponent? body = null,
+        SurgicalBodyComponent? body = null, // GraveShift
         MovementSpeedModifierComponent? movement = null)
     {
         if (!Resolve(bodyId, ref body, ref movement, logMissing: false)
@@ -643,7 +644,7 @@ public partial class SharedBodySystem
     /// <summary>
     /// Get all organs for the specified body part.
     /// </summary>
-    public IEnumerable<(EntityUid Id, OrganComponent Component)> GetPartOrgans(EntityUid partId, BodyPartComponent? part = null)
+    public IEnumerable<(EntityUid Id, SurgicalOrganComponent Component)> GetPartOrgans(EntityUid partId, BodyPartComponent? part = null)
     {
         if (!Resolve(partId, ref part, logMissing: false))
             yield break;
@@ -655,7 +656,7 @@ public partial class SharedBodySystem
 
             foreach (var containedEnt in container.ContainedEntities)
             {
-                if (!TryComp(containedEnt, out OrganComponent? organ))
+                if (!TryComp(containedEnt, out SurgicalOrganComponent? organ))
                     continue;
 
                 yield return (containedEnt, organ);
@@ -822,22 +823,22 @@ public partial class SharedBodySystem
     }
 
     /// <summary>
-    ///     Returns a list of ValueTuples of <see cref="T"/> and OrganComponent on each organ
+    ///     Returns a list of ValueTuples of <see cref="T"/> and SurgicalOrganComponent on each organ
     ///     in the given part.
     /// </summary>
     /// <param name="uid">The part entity id to check on.</param>
     /// <param name="part">The part to check for organs on.</param>
     /// <typeparam name="T">The component to check for.</typeparam>
-    public List<(EntityUid Owner, T Comp, OrganComponent Organ)> GetBodyPartOrganComponents<T>(
+    public List<(EntityUid Owner, T Comp, SurgicalOrganComponent Organ)> GetBodyPartOrganComponents<T>(
         EntityUid uid,
         BodyPartComponent? part = null)
         where T : IComponent
     {
         if (!Resolve(uid, ref part))
-            return new List<(EntityUid owner, T Comp, OrganComponent Organ)>();
+            return new List<(EntityUid owner, T Comp, SurgicalOrganComponent Organ)>();
 
         var query = GetEntityQuery<T>();
-        var list = new List<(EntityUid Owner, T Comp, OrganComponent Organ)>();
+        var list = new List<(EntityUid Owner, T Comp, SurgicalOrganComponent Organ)>();
 
         foreach (var organ in GetPartOrgans(uid, part))
         {
@@ -849,7 +850,7 @@ public partial class SharedBodySystem
     }
 
     /// <summary>
-    ///     Tries to get a list of ValueTuples of <see cref="T"/> and OrganComponent on each organs
+    ///     Tries to get a list of ValueTuples of <see cref="T"/> and SurgicalOrganComponent on each organs
     ///     in the given part.
     /// </summary>
     /// <param name="uid">The part entity id to check on.</param>
@@ -859,7 +860,7 @@ public partial class SharedBodySystem
     /// <returns>Whether any were found.</returns>
     public bool TryGetBodyPartOrganComponents<T>(
         EntityUid uid,
-        [NotNullWhen(true)] out List<(EntityUid Owner, T Comp, OrganComponent Organ)>? comps,
+        [NotNullWhen(true)] out List<(EntityUid Owner, T Comp, SurgicalOrganComponent Organ)>? comps,
         BodyPartComponent? part = null)
         where T : IComponent
     {
@@ -880,7 +881,7 @@ public partial class SharedBodySystem
 
     // Shitmed Change Start
     /// <summary>
-    ///     Tries to get a list of ValueTuples of EntityUid and OrganComponent on each organ
+    ///     Tries to get a list of ValueTuples of EntityUid and SurgicalOrganComponent on each organ
     ///     in the given part.
     /// </summary>
     /// <param name="uid">The part entity id to check on.</param>
@@ -895,7 +896,7 @@ public partial class SharedBodySystem
     public bool TryGetBodyPartOrgans(
         EntityUid uid,
         Type type,
-        [NotNullWhen(true)] out List<(EntityUid Id, OrganComponent Organ)>? organs,
+        [NotNullWhen(true)] out List<(EntityUid Id, SurgicalOrganComponent Organ)>? organs,
         BodyPartComponent? part = null)
     {
         if (!Resolve(uid, ref part))
@@ -904,7 +905,7 @@ public partial class SharedBodySystem
             return false;
         }
 
-        var list = new List<(EntityUid Id, OrganComponent Organ)>();
+        var list = new List<(EntityUid Id, SurgicalOrganComponent Organ)>();
 
         foreach (var organ in GetPartOrgans(uid, part))
         {

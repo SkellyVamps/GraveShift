@@ -29,7 +29,7 @@
       reagents:
       - ReagentId: Slime
         Quantity: 15
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: LightningArcShooter
       arcDepth: 1

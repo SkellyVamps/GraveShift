@@ -1,3 +1,4 @@
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq;
 using System.Numerics;
 using Content.Shared.Stealth;
@@ -64,8 +65,8 @@ public sealed class DroneVisionOverlay : Overlay
         var eyeRot = eye.Rotation;
 
         _entries.Clear();
-        var entities = _entity.EntityQueryEnumerator<BodyComponent, SpriteComponent, TransformComponent>();
-        while (entities.MoveNext(out var uid, out var body, out var sprite, out var xform))
+        var entities = _entity.EntityQueryEnumerator<BodyComponent, SurgicalBodyComponent, SpriteComponent, TransformComponent>(); // GraveShift
+        while (entities.MoveNext(out var uid, out _, out var body, out var sprite, out var xform))
         {
             if (!CanSee(uid, sprite) || !body.ThermalVisibility || player == uid)
                 continue;

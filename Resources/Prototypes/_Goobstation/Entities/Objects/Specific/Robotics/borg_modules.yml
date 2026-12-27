@@ -86,7 +86,7 @@
         whitelist:
           components:
           - BodyPart
-          - Organ
+          - SurgicalOrgan # GraveShift
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: surgery-module }
 
@@ -112,7 +112,7 @@
         whitelist:
           components:
           - BodyPart
-          - Organ
+          - SurgicalOrgan # GraveShift
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: adv-surgery-module }
 

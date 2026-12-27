@@ -17,6 +17,7 @@
     state: full
   - type: Body
     prototype: Skeleton
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
     gibSound: /Audio/Effects/bone_rattle.ogg
   - type: Damageable

@@ -32,7 +32,7 @@ public sealed class XenomorphSystem : SharedXenomorphSystem
     [Dependency] private readonly LanguageSystem _language = default!;
     [Dependency] private readonly WoundSystem _wounds = default!; // Goobstation
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!; // Goobstation
-    [Dependency] private readonly BodySystem _body = default!; // Goobstation
+    [Dependency] private readonly ServerSurgicalBodySystem _body = default!; // Goobstation
 
     public override void Initialize()
     {

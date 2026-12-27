@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.Alert;
@@ -291,11 +292,11 @@ public sealed partial class MobThresholdSystem : EntitySystem
         Dictionary<TargetBodyPart, DamageSpecifier> entWoundablesDamage = new();
 
         // If the receiver is a simplemob, we don't care about any of this. Just grab the damage and go.
-        if (TryComp<BodyComponent>(target2, out var body)
+        if (TryComp<SurgicalBodyComponent>(target2, out var body) // GraveShift
             && body.BodyType == BodyType.Complex)
         {
             // However if they are valid for woundmed, we first check if the sender is also valid for it to build a dict.
-            if (TryComp<BodyComponent>(target1, out var oldBody)
+            if (TryComp<SurgicalBodyComponent>(target1, out var oldBody) // GraveShift
                 && oldBody.BodyType == BodyType.Complex
                 && _body.TryGetRootPart(target1, out var parentRootPart))
             {

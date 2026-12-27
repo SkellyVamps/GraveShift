@@ -25,7 +25,7 @@ public sealed partial class BlobCarrierSystem : SharedBlobCarrierSystem
     [Dependency] private BlobCoreSystem _blobCoreSystem = default!;
     [Dependency] private MindSystem _mind = default!;
     [Dependency] private GhostRoleSystem _ghost = default!;
-    [Dependency] private BodySystem _bodySystem = default!;
+    [Dependency] private ServerSurgicalBodySystem _bodySystem = default!;
     [Dependency] private ActionsSystem _action = default!;
     [Dependency] private LanguageSystem _language = default!;
 

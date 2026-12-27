@@ -33,6 +33,7 @@
       - SimpleHostile
   - type: Body
     prototype: Animal
+  - type: SurgicalBody # GraveShift
     bodyType: Simple
   - type: Damageable
     damageContainer: BiologicalMetaphysical

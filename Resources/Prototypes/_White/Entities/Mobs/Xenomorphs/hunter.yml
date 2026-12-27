@@ -52,6 +52,7 @@
   - type: Cuffable
   - type: Body
     prototype: XenomorphHunter
+  - type: SurgicalBody # GraveShift
   - type: MovementSpeedModifier
     baseWalkSpeed: 3
     baseSprintSpeed: 5.8

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Goobstation.Common.Traits;
 using Content.Shared._Shitmed.Body.Components;
-using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
 
 namespace Content.Goobstation.Shared.Traits.Assorted;
@@ -19,7 +19,7 @@ public sealed partial class LegsStartParalyzedSystem : EntitySystem
 
     private void OnMapInit(EntityUid uid, LegsStartParalyzedComponent component, MapInitEvent args)
     {
-        if (!_entMan.TryGetComponent<BodyComponent>(uid, out var body))
+        if (!_entMan.TryGetComponent<SurgicalBodyComponent>(uid, out var body)) // GraveShift
             return;
 
         foreach (var legEntity in body.LegEntities)
@@ -28,7 +28,7 @@ public sealed partial class LegsStartParalyzedSystem : EntitySystem
 
     private void OnRemoved(EntityUid uid, LegsStartParalyzedComponent component, ComponentRemove args)
     {
-        if (!TryComp<BodyComponent>(uid, out var body))
+        if (!TryComp<SurgicalBodyComponent>(uid, out var body)) // GraveShift
             return;
 
         foreach (var legEntity in body.LegEntities)

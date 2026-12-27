@@ -30,7 +30,7 @@ public sealed partial class PricingSystem : EntitySystem
 {
     [Dependency] private IConsoleHost _consoleHost = default!;
     [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private BodySystem _bodySystem = default!;
+    [Dependency] private ServerSurgicalBodySystem _bodySystem = default!;
     [Dependency] private MobStateSystem _mobStateSystem = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
 

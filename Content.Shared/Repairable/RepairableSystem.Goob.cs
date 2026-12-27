@@ -1,3 +1,4 @@
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq;
 using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Body;
@@ -21,7 +22,7 @@ public sealed partial class RepairableSystem
     private bool UsesPartRepair(Entity<RepairableComponent> ent)
     {
         return ent.Comp.Damage != null
-            && TryComp<BodyComponent>(ent, out var body)
+            && TryComp<SurgicalBodyComponent>(ent, out var body) // GraveShift
             && body.BodyType == BodyType.Complex;
     }
 

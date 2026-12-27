@@ -25,6 +25,7 @@
   - type: ProtectedFromStepTriggers
   - type: Body
     prototype: Shadowling
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Tag
     tags:

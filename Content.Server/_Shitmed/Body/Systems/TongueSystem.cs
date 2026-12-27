@@ -16,7 +16,7 @@ namespace Content.Server._Shitmed.Body.Systems;
 
 public sealed class TongueSystem : EntitySystem
 {
-    [Dependency] private readonly BodySystem _body = default!;
+    [Dependency] private readonly ServerSurgicalBodySystem _body = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
 
@@ -28,7 +28,7 @@ public sealed class TongueSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<TongueComponent, OrganEnableChangedEvent>(OnOrganChanged, after: [typeof(BodySystem)]);
+        SubscribeLocalEvent<TongueComponent, OrganEnableChangedEvent>(OnOrganChanged, after: [typeof(ServerSurgicalBodySystem)]);
         SubscribeLocalEvent<TongueComponent, OrganAddedToBodyEvent>(OnOrganChanged);
         SubscribeLocalEvent<TongueComponent, OrganRemovedFromBodyEvent>(OnRemovedFromBody);
         SubscribeLocalEvent<TonguelessComponent, AccentGetEvent>(OnAccent);
@@ -73,7 +73,7 @@ public sealed class TongueSystem : EntitySystem
 
     private void OnOrganChanged<TEvent>(Entity<TongueComponent> ent, ref TEvent args)
     {
-        if (TryComp<OrganComponent>(ent, out var organ))
+        if (TryComp<SurgicalOrganComponent>(ent, out var organ))
             UpdateTongueless(ent, organ.Body, organ.Enabled);
     }
 

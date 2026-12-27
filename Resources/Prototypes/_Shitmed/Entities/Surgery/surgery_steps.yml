@@ -618,7 +618,7 @@
   components:
   - type: SurgeryStep
     tool:
-    - type: Organ
+    - type: SurgicalOrgan # GraveShift
     duration: 6
   - type: Sprite
     sprite: _Shitmed/Objects/Specific/Medical/Surgery/manipulation.rsi
@@ -728,7 +728,7 @@
 #  components:
 #  - type: SurgeryStep
 #    tool:
-#    - type: Organ
+#    - type: SurgicalOrgan # GraveShift
 #  - type: SurgeryAddMarkingStep
 #    marking: FelinidEarsBasic
 #    markingCategory: HeadTop
@@ -748,7 +748,7 @@
 #  components:
 #  - type: SurgeryStep
 #    tool:
-#    - type: Organ
+#    - type: SurgicalOrgan # GraveShift
 #  - type: SurgeryAddMarkingStep
 #    marking: FelinidTailBasic
 #    markingCategory: Tail
@@ -766,7 +766,7 @@
 #  components:
 #  - type: SurgeryStep
 #    tool:
-#    - type: Organ
+#    - type: SurgicalOrgan # GraveShift
 #  - type: SurgeryRemoveMarkingStep
 #    markingCategory: HeadTop
 #    matchString: FelinidEars
@@ -781,7 +781,7 @@
 #  components:
 #  - type: SurgeryStep
 #    tool:
-#    - type: Organ
+#    - type: SurgicalOrgan # GraveShift
 #  - type: SurgeryRemoveMarkingStep
 #    markingCategory: Tail
 #    matchString: FelinidTail

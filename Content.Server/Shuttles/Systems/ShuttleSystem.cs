@@ -70,7 +70,7 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
     [Dependency] private EntityQuery<BuckleComponent> _buckleQuery = default!;
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
     [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
-    [Dependency] private BodySystem _bobby = default!; // Goob - Shitmed GibBody on FTL crush
+    [Dependency] private ServerSurgicalBodySystem _bobby = default!; // Goob - Shitmed GibBody on FTL crush
 
     public override void Initialize()
     {

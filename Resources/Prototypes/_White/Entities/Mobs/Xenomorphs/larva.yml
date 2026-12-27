@@ -27,6 +27,7 @@
   - type: VentCrawler
   - type: Body
     prototype: XenomorphLarva
+  - type: SurgicalBody # GraveShift
   - type: Fixtures
     fixtures:
       fix1:
@@ -60,7 +61,7 @@
         Quantity: 50
   - type: MobPrice
     price: 250
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: xenomorph_larva
   # - type: GuideHelp
   #   guides:

@@ -9,11 +9,11 @@ public readonly record struct OrganComponentsModifyEvent(EntityUid Body, bool Ad
 public readonly record struct OrganEnableChangedEvent(bool Enabled);
 
 [ByRefEvent]
-public readonly record struct OrganEnabledEvent(Entity<OrganComponent> Organ);
+public readonly record struct OrganEnabledEvent(Entity<SurgicalOrganComponent> Organ);
 
 [ByRefEvent]
-public readonly record struct OrganDisabledEvent(Entity<OrganComponent> Organ);
+public readonly record struct OrganDisabledEvent(Entity<SurgicalOrganComponent> Organ);
 
 [ByRefEvent]
-public record struct TryRemoveOrganEvent(EntityUid OrganId, OrganComponent? Organ = null, bool Cancelled = false);
+public record struct TryRemoveOrganEvent(EntityUid OrganId, SurgicalOrganComponent? Organ = null, bool Cancelled = false);
 

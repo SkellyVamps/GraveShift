@@ -110,6 +110,7 @@
         probability: 0.25
   - type: Body
     prototype: XenobioSlimes
+  - type: SurgicalBody # GraveShift
     requiredLegs: 1
   - type: MeleeWeapon
     damage:

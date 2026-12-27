@@ -47,6 +47,7 @@
     state: full
   - type: Body
     prototype: Resomi
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Speech
     speechVerb: Parrot

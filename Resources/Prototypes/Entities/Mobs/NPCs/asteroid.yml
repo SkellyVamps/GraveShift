@@ -16,6 +16,7 @@
       Acidic: [Touch, Ingestion]
   - type: Body
     prototype: Animal
+  - type: SurgicalBody # GraveShift
   - type: Climbing
   - type: NameIdentifier
     group: GenericNumber
@@ -36,6 +37,7 @@
   components:
   - type: Body # Shitmed Change
     prototype: Goliath
+  - type: SurgicalBody # GraveShift
   - type: SurgeryTarget # Shitmed
   - type: UserInterface # Shitmed
     interfaces:

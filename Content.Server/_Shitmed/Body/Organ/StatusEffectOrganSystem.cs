@@ -15,7 +15,7 @@ public sealed class StatusEffectOrganSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<StatusEffectOrganComponent, OrganComponent>();
+        var query = EntityQueryEnumerator<StatusEffectOrganComponent, SurgicalOrganComponent>();
         var now = _timing.CurTime;
         while (query.MoveNext(out var uid, out var comp, out var organ))
         {

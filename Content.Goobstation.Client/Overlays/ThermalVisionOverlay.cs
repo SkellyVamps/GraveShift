@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Shared.Overlays;
@@ -92,8 +93,8 @@ public sealed partial class ThermalVisionOverlay : Overlay
         var eyeRot = eye.Rotation;
 
         _entries.Clear();
-        var entities = _entity.EntityQueryEnumerator<BodyComponent, SpriteComponent, TransformComponent>();
-        while (entities.MoveNext(out var uid, out var body, out var sprite, out var xform))
+        var entities = _entity.EntityQueryEnumerator<BodyComponent, SurgicalBodyComponent, SpriteComponent, TransformComponent>(); // GraveShift
+        while (entities.MoveNext(out var uid, out _, out var body, out var sprite, out var xform))
         {
             if (!CanSee(uid, sprite) || !body.ThermalVisibility)
                 continue;

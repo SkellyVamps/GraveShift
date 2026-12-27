@@ -124,7 +124,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             }
             else
             {
-                if (!TryComp<OrganComponent>(newPart, out var newOrganComp)
+                if (!TryComp<SurgicalOrganComponent>(newPart, out var newOrganComp)
                 || !_body.CanInsertOrgan(parent, newOrganComp.SlotId))
                 {
                     Del(newPart);
@@ -219,7 +219,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
 
     private void HandleOrgan(EntityUid user, EntityUid organ, ComponentRegistry? comps)
     {
-        if (!TryComp<OrganComponent>(organ, out var organComp)
+        if (!TryComp<SurgicalOrganComponent>(organ, out var organComp)
         || comps == null)
             return;
 
@@ -333,7 +333,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
                 }
                 else
                 {
-                    if (!TryComp<OrganComponent>(newPart, out var newOrganComp)
+                    if (!TryComp<SurgicalOrganComponent>(newPart, out var newOrganComp)
                     || !_body.CanInsertOrgan(parent, newOrganComp.SlotId))
                     {
                         Del(newPart);

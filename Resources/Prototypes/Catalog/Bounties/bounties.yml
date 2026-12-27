@@ -462,7 +462,7 @@
     amount: 8
     whitelist:
       components:
-      - Organ
+      - SurgicalOrgan # GraveShift
 
 - type: cargoBounty
   id: BountyLabeler

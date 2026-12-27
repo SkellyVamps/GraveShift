@@ -40,7 +40,7 @@ public sealed partial class DestructibleSystem : SharedDestructibleSystem
     [Dependency] public ConstructionSystem ConstructionSystem = default!;
     [Dependency] public ExplosionSystem ExplosionSystem = default!;
     [Dependency] public GibbingSystem Gibbing = default!;
-    [Dependency] public BodySystem BodySystem = default!; // Goob - Shitmed GibBody with parts
+    [Dependency] public ServerSurgicalBodySystem BodySystem = default!; // Goob - Shitmed GibBody with parts
     [Dependency] public PuddleSystem PuddleSystem = default!;
     [Dependency] public SharedContainerSystem ContainerSystem = default!;
     [Dependency] public SharedSolutionContainerSystem SolutionContainerSystem = default!;

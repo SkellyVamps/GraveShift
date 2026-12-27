@@ -1,6 +1,6 @@
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Shared.FixedPoint;
 using Content.Server.Destructible;
-using Content.Shared.Body.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Destructible.Thresholds.Triggers;
@@ -16,7 +16,7 @@ public sealed partial class ExplosionSystem
     {
         if (!TryComp<DestructibleComponent>(uid, out var destructible)
             || !TryComp<DamageableComponent>(uid, out var damageable)
-            || !TryComp<BodyComponent>(uid, out var body)
+            || !TryComp<SurgicalBodyComponent>(uid, out var body) // GraveShift
             || body.BodyType == Shared._Shitmed.Body.BodyType.Simple)
             return false;
 

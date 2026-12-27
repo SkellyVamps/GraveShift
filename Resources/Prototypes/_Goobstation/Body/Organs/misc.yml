@@ -14,7 +14,7 @@
   - type: OrganActions
     actions:
     - ActionToggleSandevistan
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: SandevistanUser
       thresholds:
@@ -38,7 +38,7 @@
   - type: OrganActions
     actions:
     - ActionToggleSandevistan
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: SandevistanUser
       movementSpeedModifier: 1
@@ -75,7 +75,7 @@
     sprite: _Goobstation/Objects/Misc/jumpstarter_heart.rsi
     state: icon
     scale: 0.5, 0.5
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: InjectOnMobState
       reagents:

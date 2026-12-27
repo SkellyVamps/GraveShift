@@ -54,8 +54,9 @@
     angle: 0
     animation: WeaponArcBite
   - type: Body
-    bodyType: Simple
     prototype: Animal
+  - type: SurgicalBody # GraveShift
+    bodyType: Simple
   - type: Climbing
   - type: NameIdentifier
     group: GenericNumber

@@ -207,7 +207,7 @@ public sealed partial class GibbedRemainsTest : BodyFeatureTest
                         $"{name} is inside {Prototype(parent)}.");
                 }
 
-                Assert.That(OnMap<OrganComponent>(), Is.EquivalentTo(organs));
+                Assert.That(OnMap<SurgicalOrganComponent>(), Is.EquivalentTo(organs));
                 Assert.That(OnMap<BodyPartComponent>(), Is.Empty);
             }
         });

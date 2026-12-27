@@ -188,7 +188,8 @@ public sealed partial class DamageableSystem
 
         // <Woundmed>
         if (_bodyQuery.TryComp(ent, out var bodyComp)
-            && bodyComp.BodyType == BodyType.Complex)
+            && _surgicalBodyQuery.TryComp(ent, out var surgicalBody) // GraveShift
+            && surgicalBody.BodyType == BodyType.Complex)
         {
             return ApplyDamageComplex(
                 (ent, bodyComp),

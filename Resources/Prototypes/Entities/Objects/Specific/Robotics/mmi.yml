@@ -115,7 +115,7 @@
       stopSearchVerbPopup: positronic-brain-stopped-searching
       job: Borg
       canBeWiped: false # Goob - sorry shitters
-    - type: Organ
+    - type: SurgicalOrgan # GraveShift
       slotId: posbrain
     - type: Brain
     - type: BlockMovement

@@ -42,7 +42,7 @@ public sealed class MetabolizerSystem : SharedMetabolizerSystem
     [Dependency] private readonly SharedEntityEffectsSystem _entityEffects = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
 
-    private EntityQuery<OrganComponent> _organQuery;
+    private EntityQuery<SurgicalOrganComponent> _organQuery;
     private EntityQuery<SolutionManagerComponent> _solutionQuery;
     private static readonly ProtoId<MetabolismGroupPrototype> Gas = "Gas";
     private readonly List<ReagentQuantity> _metabolizeList = new(); // Goob
@@ -51,7 +51,7 @@ public sealed class MetabolizerSystem : SharedMetabolizerSystem
     {
         base.Initialize();
 
-        _organQuery = GetEntityQuery<OrganComponent>();
+        _organQuery = GetEntityQuery<SurgicalOrganComponent>();
         _solutionQuery = GetEntityQuery<SolutionManagerComponent>();
 
         SubscribeLocalEvent<MetabolizerComponent, MapInitEvent>(OnMapInit);
@@ -116,7 +116,7 @@ public sealed class MetabolizerSystem : SharedMetabolizerSystem
         return false;
     }
 
-    private void TryMetabolize(Entity<MetabolizerComponent, OrganComponent?, SolutionManagerComponent?> ent)
+    private void TryMetabolize(Entity<MetabolizerComponent, SurgicalOrganComponent?, SolutionManagerComponent?> ent)
     {
         _organQuery.Resolve(ent, ref ent.Comp2, logMissing: false);
 

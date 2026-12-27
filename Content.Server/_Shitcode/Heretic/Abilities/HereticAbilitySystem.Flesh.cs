@@ -111,7 +111,7 @@ public sealed partial class HereticAbilitySystem
             multiplier *= ent.Comp.BrainMultiplier;
         if (HasComp<BodyPartComponent>(food))
             multiplier *= ent.Comp.BodyPartMultiplier;
-        if (HasComp<OrganComponent>(food))
+        if (HasComp<SurgicalOrganComponent>(food))
             multiplier *= ent.Comp.OrganMultiplier;
         if (HasComp<HumanOrganComponent>(food))
             multiplier *= ent.Comp.HumanMultiplier;
@@ -153,10 +153,10 @@ public sealed partial class HereticAbilitySystem
         ent.Comp.FleshStomach = ResolveStomach(ent);
     }
 
-    private Entity<StomachComponent, OrganComponent> ResolveStomach(Entity<FleshPassiveComponent> ent)
+    private Entity<StomachComponent, SurgicalOrganComponent> ResolveStomach(Entity<FleshPassiveComponent> ent)
     {
         if (Exists(ent.Comp.FleshStomach) && TryComp(ent.Comp.FleshStomach.Value, out StomachComponent? stomach) &&
-            TryComp(ent.Comp.FleshStomach.Value, out OrganComponent? organ))
+            TryComp(ent.Comp.FleshStomach.Value, out SurgicalOrganComponent? organ))
             return (ent.Comp.FleshStomach.Value, stomach, organ);
 
         QueueDel(ent.Comp.FleshStomach);
@@ -169,7 +169,7 @@ public sealed partial class HereticAbilitySystem
             _solution.SetCapacity(stomachSolution.Value, 1984);
         stomach = EnsureComp<StomachComponent>(fleshStomach);
         stomach.DigestionDelay = TimeSpan.FromSeconds(5);
-        organ = EnsureComp<OrganComponent>(fleshStomach);
+        organ = EnsureComp<SurgicalOrganComponent>(fleshStomach);
         organ.IntegrityCap = 1984;
         organ.OrganIntegrity = 1984;
         organ.Body = ent;

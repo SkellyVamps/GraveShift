@@ -137,8 +137,9 @@
     - Unimplantable
     - SiliconMob
   - type: Body
-    bodyType: Simple
     prototype: Bot
+  - type: SurgicalBody # GraveShift
+    bodyType: Simple
   - type: Speech
     speechVerb: Robotic
     speechSounds: Pai #couldn't decide if this should be borg or pai sounds so I flipped a coin.

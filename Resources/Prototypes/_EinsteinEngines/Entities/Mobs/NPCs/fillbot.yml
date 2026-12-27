@@ -28,6 +28,7 @@
   - type: ComplexInteraction
   - type: Body
     prototype: SiliconHand
+  - type: SurgicalBody # GraveShift
     requiredLegs: 0
   - type: Fixtures
     fixtures:

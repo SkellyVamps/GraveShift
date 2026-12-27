@@ -96,6 +96,7 @@
     - Mouse
   - type: Body
     prototype: RatKing # Goobstation?
+  - type: SurgicalBody # GraveShift
     requiredLegs: 0 # TODO: Make more than 1 leg, set to 0 to avoid sprint speed being reset by the body system
   - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
     satiations:
@@ -321,6 +322,7 @@
     - TauCetiBasic
   - type: Body
     prototype: Rat
+  - type: SurgicalBody # GraveShift
     requiredLegs: 0 # TODO: Make more than 1 leg, set to 0 to avoid sprint speed being reset by the body system
   - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
     satiations:

@@ -93,7 +93,7 @@ namespace Content.Server.Body.Commands
                 return;
             }
 
-            var bodySystem = _entManager.System<BodySystem>();
+            var bodySystem = _entManager.System<ServerSurgicalBodySystem>();
             if (bodySystem.BodyHasChild(bodyId, partUid.Value, body, part))
             {
                 shell.WriteLine($"Body part {_entManager.GetComponent<MetaDataComponent>(partUid.Value).EntityName} with uid {partUid} is already attached to entity {_entManager.GetComponent<MetaDataComponent>(bodyId).EntityName} with uid {bodyId}");

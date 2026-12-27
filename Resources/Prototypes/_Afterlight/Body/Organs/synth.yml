@@ -215,7 +215,7 @@
   name: synth power cell
   description: A rechargeable power cell shaped to fit inside a Synth's endoskeleton. Can be topped up in any cell recharger.
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: battery
   - type: SynthPowerCell
   - type: Tag

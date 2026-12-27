@@ -24,7 +24,7 @@ using Content.Shared.Gibbing.Events;
 
 namespace Content.Server.Body.Systems;
 
-public sealed partial class BodySystem : SharedBodySystem // Shitmed change: made partial
+public sealed partial class ServerSurgicalBodySystem : SharedBodySystem // Shitmed change: made partial
 {
     [Dependency] private readonly GhostSystem _ghostSystem = default!;
     [Dependency] private readonly IGameTiming _gameTiming = default!;

@@ -9,7 +9,7 @@ using Content.Shared.Inventory;
 namespace Content.Server.Gibbing.Systems;
 public sealed partial class GibOnRoundEndSystem : EntitySystem
 {
-    [Dependency] private BodySystem _body = default!; // GraveShift
+    [Dependency] private ServerSurgicalBodySystem _body = default!; // GraveShift
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedObjectivesSystem _objectives = default!;
     [Dependency] private InventorySystem _inventory = default!;

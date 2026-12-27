@@ -37,7 +37,7 @@ internal sealed class CyberneticsSystem : EntitySystem
             ev.Disabled = true;
             cyberEnt.Comp.Disabled = true;
 
-            if (HasComp<OrganComponent>(cyberEnt))
+            if (HasComp<SurgicalOrganComponent>(cyberEnt))
             {
                 var disableEvent = new OrganEnableChangedEvent(false);
                 RaiseLocalEvent(cyberEnt, ref disableEvent);
@@ -64,7 +64,7 @@ internal sealed class CyberneticsSystem : EntitySystem
         if (cyberEnt.Comp.Disabled)
         {
             cyberEnt.Comp.Disabled = false;
-            if (HasComp<OrganComponent>(cyberEnt))
+            if (HasComp<SurgicalOrganComponent>(cyberEnt))
             {
                 var enableEvent = new OrganEnableChangedEvent(true);
                 RaiseLocalEvent(cyberEnt, ref enableEvent);

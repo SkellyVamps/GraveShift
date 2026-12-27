@@ -30,6 +30,7 @@
   #  - ActionSpawnResinWeedNode
   - type: Body
     prototype: XenomorphPraetorian
+  - type: SurgicalBody # GraveShift
   - type: TypingIndicator
     proto: alien_royal
   - type: Fixtures

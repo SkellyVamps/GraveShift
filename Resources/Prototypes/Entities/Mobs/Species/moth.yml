@@ -30,6 +30,7 @@
     state: full
   - type: Body
     prototype: Moth
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Damageable
     damageContainer: Biological

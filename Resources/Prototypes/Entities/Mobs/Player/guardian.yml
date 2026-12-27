@@ -247,6 +247,7 @@
           shader: unshaded
     - type: Body
       prototype: Primate
+    - type: SurgicalBody # GraveShift
     - type: Tag
       tags:
         - CannotSuicide

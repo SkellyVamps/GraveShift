@@ -30,7 +30,7 @@ public sealed partial class BurnBodyBehavior : IThresholdBehavior
 
         // <Woundmed> BurnBodyBehavior is likely on a BodyPart, need to handle that properly
         if (system.EntityManager.TryGetComponent(bodyId, out BodyPartComponent? partComp)
-            && system.EntityManager.System<BodySystem>().TryBurnPart((bodyId, partComp)) is { } burned)
+            && system.EntityManager.System<ServerSurgicalBodySystem>().TryBurnPart((bodyId, partComp)) is { } burned)
         {
             var identity = Identity.Entity(burned, system.EntityManager);
             sharedPopupSystem.PopupCoordinates(

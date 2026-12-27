@@ -11,7 +11,7 @@ namespace Content.Goobstation.Server.Changeling;
 public sealed partial class ChangelingEggSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private BodySystem _bodySystem = default!;
+    [Dependency] private ServerSurgicalBodySystem _bodySystem = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private ChangelingSystem _changeling = default!;
 

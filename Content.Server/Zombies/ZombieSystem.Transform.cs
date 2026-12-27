@@ -89,7 +89,7 @@ public sealed partial class ZombieSystem
     [Dependency] private NPCSystem _npc = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
-    [Dependency] private Content.Server.Body.Systems.BodySystem _body = default!; // Goob - Shitmed body system (official's shared BodySystem is not in this tree)
+    [Dependency] private Content.Server.Body.Systems.ServerSurgicalBodySystem _body = default!; // Goob - Shitmed body system (official's shared BodySystem is not in this tree)
     [Dependency] private SharedContainerSystem _containerSystem = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
     [Dependency] private SharedCuffableSystem _cuffable = default!;

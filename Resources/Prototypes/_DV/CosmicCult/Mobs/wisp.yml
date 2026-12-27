@@ -25,6 +25,7 @@
         - FlyingMobLayer
   - type: Body
     prototype: Animal
+  - type: SurgicalBody # GraveShift
   - type: Speech
     speechSounds: Alto
     speechVerb: Ghost

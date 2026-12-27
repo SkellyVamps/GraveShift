@@ -23,7 +23,7 @@
   components:
   - type: Sprite
     state: stomach
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 190
     integrity: 190
     integrityThresholds:

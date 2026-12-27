@@ -98,8 +98,9 @@
           True: { visible: true }
           False: { visible: false }
   - type: Body # Shitmed Change
-    bodyType: Complex
     prototype: Monkey
+  - type: SurgicalBody # GraveShift
+    bodyType: Complex
     requiredLegs: 2
   - type: CreamPied
     sprite:

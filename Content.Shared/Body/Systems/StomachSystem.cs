@@ -49,7 +49,7 @@ namespace Content.Shared.Body.Systems
 
         public override void Update(float frameTime)
         {
-            var query = EntityQueryEnumerator<StomachComponent, OrganComponent, SolutionManagerComponent>();
+            var query = EntityQueryEnumerator<StomachComponent, SurgicalOrganComponent, SolutionManagerComponent>();
             while (query.MoveNext(out var uid, out var stomach, out var organ, out var sol))
             {
                 if (_gameTiming.CurTime < stomach.NextUpdate)

@@ -35,6 +35,7 @@
     state: full
   - type: Body
     prototype: Reptilian
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Butcherable
     spawned:

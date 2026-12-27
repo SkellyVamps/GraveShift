@@ -5,7 +5,7 @@
   components:
   - type: Sprite
     sprite: _White/Mobs/Species/Xenomorph/organs.rsi
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 10000 # goob - insane health so xenos effectively can't take organ damage
     integrity: 10000
     integrityThresholds:
@@ -43,7 +43,7 @@
   name: xenomorph eyes
   description: It turned out they had them after all!
   components: # Goobstation - eyes give you xeno vision
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: ThermalVision
       toggleAction: ToggleThermalVisionXenomorph
@@ -87,7 +87,7 @@
   components:
   - type: Sprite
     state: acid_gland
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: acid_gland
     onAdd:
     - type: XenomorphAcid
@@ -108,7 +108,7 @@
   components:
   - type: Sprite
     state: neurotoxin_gland
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: neurotoxin_gland
     onAdd:
     - type: RechargeBasicEntityAmmo
@@ -137,7 +137,7 @@
   - type: Sprite
     sprite: _White/Mobs/Species/Xenomorph/organs.rsi
     state: egg_sack
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: egg_sack
   # <Goobstation>
   - type: EggSack
@@ -154,7 +154,7 @@
   components:
   - type: Sprite
     state: resin_spinner
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: resin_spinner
   # <Goobstation>
   - type: ResinSpinner
@@ -173,7 +173,7 @@
   components:
   - type: Sprite
     state: hive_node
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: hive_node
     onAdd: # Omu start
       - type: FacehuggerImmune
@@ -192,7 +192,7 @@
   components:
   - type: Sprite
     state: plasma_vessel
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: plasma_vessel
     onAdd:
     - type: PlasmaVessel
@@ -211,7 +211,7 @@
   components:
   - type: Sprite
     state: plasma_vessel_large
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: PlasmaVessel
       maxPlasma: 500
@@ -223,7 +223,7 @@
   parent: OrganXenomorphPlasmaVesselLarge
   id: OrganXenomorphPlasmaVesselLargeQueen
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: PlasmaVessel
       maxPlasma: 500
@@ -238,7 +238,7 @@
   components:
   - type: Sprite
     state: plasma_vessel_small
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: PlasmaVessel
       maxPlasma: 150
@@ -253,7 +253,7 @@
   components:
   - type: Sprite
     state: plasma_vessel_tiny
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: PlasmaVessel
       maxPlasma: 100

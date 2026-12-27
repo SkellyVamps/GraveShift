@@ -23,7 +23,7 @@ namespace Content.Server._White.Teleporter;
 public sealed class ExperimentalTeleporterSystem : EntitySystem
 {
     [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly BodySystem _bodySystem = default!;
+    [Dependency] private readonly ServerSurgicalBodySystem _bodySystem = default!;
     [Dependency] private readonly MapSystem _mapSystem = default!;
     [Dependency] private readonly IEntityManager _entManager = default!;
     [Dependency] private readonly AudioSystem _audio = default!;

@@ -13,7 +13,7 @@ namespace Content.Goobstation.Shared.SpecialPassives.BoostedImmunity;
 public sealed partial class BoostedImmunitySystem : SharedBoostedImmunitySystem
 {
     [Dependency] private IPrototypeManager _protoManager = default!;
-    [Dependency] private BodySystem _body = default!;
+    [Dependency] private ServerSurgicalBodySystem _body = default!;
     [Dependency] private SharedDiseaseSystem _disease = default!;
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!; // GraveShift
 

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq;
 using System.Numerics;
 using Content.Shared.Body.Components;
@@ -76,6 +77,7 @@ public partial class SharedBodySystem
         SubscribeLocalEvent<BodyComponent, EntRemovedFromContainerMessage>(OnBodyRemoved);
 
         SubscribeLocalEvent<BodyComponent, ComponentInit>(OnBodyInit);
+        SubscribeLocalEvent<BodyComponent, ComponentRemove>(OnBodyCompRemoved); // GraveShift
         SubscribeLocalEvent<BodyComponent, MapInitEvent>(OnBodyMapInit);
         SubscribeLocalEvent<BodyComponent, CanDragEvent>(OnBodyCanDrag);
         SubscribeLocalEvent<BodyComponent, StandAttemptEvent>(OnStandAttempt); // Shitmed Change
@@ -96,7 +98,8 @@ public partial class SharedBodySystem
         if (args.User.Value != ent.Owner)
             return;
 
-        if (ent.Comp.LegEntities.Count > 0 || ent.Comp.RequiredLegs == 0)
+        if (!TryComp(ent, out SurgicalBodyComponent? surgicalBody) // GraveShift
+            || surgicalBody.LegEntities.Count > 0 || surgicalBody.RequiredLegs == 0)
             return;
 
         args.Cancelled = true;
@@ -118,7 +121,7 @@ public partial class SharedBodySystem
             RecursiveBodyUpdate((insertedUid, part), ent);
         }
 
-        if (TryComp(insertedUid, out OrganComponent? organ))
+        if (TryComp(insertedUid, out SurgicalOrganComponent? organ))
         {
             AddOrgan((insertedUid, organ), ent, ent);
         }
@@ -134,7 +137,7 @@ public partial class SharedBodySystem
 
         var removedUid = args.Entity;
         DebugTools.Assert(!TryComp(removedUid, out BodyPartComponent? b) || b.Body == ent);
-        DebugTools.Assert(!TryComp(removedUid, out OrganComponent? o) || o.Body == ent);
+        DebugTools.Assert(!TryComp(removedUid, out SurgicalOrganComponent? o) || o.Body == ent);
 
         if (TryComp(removedUid, out BodyPartComponent? part))
         {
@@ -142,7 +145,7 @@ public partial class SharedBodySystem
             RecursiveBodyUpdate((removedUid, part), null);
         }
 
-        if (TryComp(removedUid, out OrganComponent? organ))
+        if (TryComp(removedUid, out SurgicalOrganComponent? organ))
             RemoveOrgan((removedUid, organ), ent);
     }
 
@@ -150,6 +153,15 @@ public partial class SharedBodySystem
     {
         // Setup the initial container.
         ent.Comp.RootContainer = Containers.EnsureContainer<ContainerSlot>(ent, BodyRootContainerId);
+        EnsureComp<SurgicalBodyComponent>(ent); // GraveShift - for bodies that don't come from a prototype
+    }
+
+    // GraveShift - a body that is taken away and given again starts afresh
+    private void OnBodyCompRemoved(Entity<BodyComponent> ent, ref ComponentRemove args)
+    {
+        // The server tells the client about both.
+        if (!_timing.ApplyingState && !TerminatingOrDeleted(ent))
+            RemComp<SurgicalBodyComponent>(ent);
     }
 
     private void OnBodyMapInit(Entity<BodyComponent> ent, ref MapInitEvent args)
@@ -335,7 +347,7 @@ public partial class SharedBodySystem
     }
     // Goobstation end
 
-    public IEnumerable<(EntityUid Id, OrganComponent Component)> GetBodyOrgans(
+    public IEnumerable<(EntityUid Id, SurgicalOrganComponent Component)> GetBodyOrgans(
         EntityUid? bodyId,
         BodyComponent? body = null)
     {
@@ -510,7 +522,8 @@ public partial class SharedBodySystem
 
     private void OnStandAttempt(Entity<BodyComponent> ent, ref StandAttemptEvent args)
     {
-        if (ent.Comp.LegEntities.Count < ent.Comp.RequiredLegs)
+        if (TryComp(ent, out SurgicalBodyComponent? surgicalBody) // GraveShift
+            && surgicalBody.LegEntities.Count < surgicalBody.RequiredLegs)
             args.Cancel();
     }
 
@@ -570,7 +583,7 @@ public partial class SharedBodySystem
             var organEnt = organContainer.ContainedEntities.FirstOrNull();
             if (organEnt != null)
             {
-                foreach (var modifier in Comp<OrganComponent>(organEnt.Value).IntegrityModifiers)
+                foreach (var modifier in Comp<SurgicalOrganComponent>(organEnt.Value).IntegrityModifiers)
                 {
                     _trauma.TryRemoveOrganDamageModifier(organEnt.Value, modifier.Key.Item2, modifier.Key.Item1);
                 }
@@ -620,7 +633,7 @@ public partial class SharedBodySystem
                                 var organEnt = organContainer.ContainedEntities.FirstOrNull();
                                 if (organEnt != null)
                                 {
-                                    foreach (var modifier in Comp<OrganComponent>(organEnt.Value).IntegrityModifiers)
+                                    foreach (var modifier in Comp<SurgicalOrganComponent>(organEnt.Value).IntegrityModifiers)
                                     {
                                         _trauma.TryRemoveOrganDamageModifier(organEnt.Value, modifier.Key.Item2, modifier.Key.Item1);
                                     }

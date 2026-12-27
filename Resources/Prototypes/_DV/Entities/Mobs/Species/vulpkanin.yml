@@ -30,6 +30,7 @@
     state: full
   - type: Body
     prototype: Vulpkanin
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Speech
     speechSounds: Vulpkanin

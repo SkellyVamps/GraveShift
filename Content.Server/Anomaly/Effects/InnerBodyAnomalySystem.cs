@@ -26,7 +26,7 @@ public sealed partial class InnerBodyAnomalySystem : SharedInnerBodyAnomalySyste
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private ServerAnomalySystem _anomaly = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private BodySystem _body = default!; // GraveShift
+    [Dependency] private ServerSurgicalBodySystem _body = default!; // GraveShift
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;

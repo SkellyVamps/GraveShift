@@ -87,7 +87,7 @@ public sealed class BodyLayoutRecordTest : GameTest
         var organs = new List<Entry>();
         await Server.WaitAssertion(() => Assert.Multiple(() =>
         {
-            foreach (var (prototype, _) in Pair.GetPrototypesWithComponent<OrganComponent>())
+            foreach (var (prototype, _) in Pair.GetPrototypesWithComponent<SurgicalOrganComponent>())
             {
                 var organ = SEntMan.SpawnAtPosition(prototype.ID, map.GridCoords);
                 if (SEntMan.HasComponent<BrainComponent>(organ))

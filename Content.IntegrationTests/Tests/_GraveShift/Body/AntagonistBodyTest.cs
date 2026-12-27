@@ -178,7 +178,7 @@ public sealed class AntagonistBodyTest : BodyFeatureTest
         await RunTicksSync(2);
         await Server.WaitAssertion(() =>
         {
-            Assert.That(OnMap<OrganComponent>(), Is.EqualTo(new[] { brain }), "The devil keeps what he takes.");
+            Assert.That(OnMap<SurgicalOrganComponent>(), Is.EqualTo(new[] { brain }), "The devil keeps what he takes.");
             var limbs = OnMap<BodyPartComponent>().Except(Body.GetBodyChildren(body).Select(p => p.Id));
             Assert.That(limbs.Select(l => SEntMan.GetComponent<BodyPartComponent>(l).PartType),
                 Is.All.EqualTo(BodyPartType.Foot),

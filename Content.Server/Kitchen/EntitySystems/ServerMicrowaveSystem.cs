@@ -22,7 +22,7 @@ namespace Content.Server.Kitchen.EntitySystems;
 public sealed partial class ServerMicrowaveSystem : MicrowaveSystem
 {
     [Dependency] private IAdminLogManager _adminLogger = default!;
-    [Dependency] private BodySystem _bodySystem = default!; // Goob
+    [Dependency] private ServerSurgicalBodySystem _bodySystem = default!; // Goob
     [Dependency] private ExplosionSystem _explosion = default!;
     [Dependency] private LightningSystem _lightning = default!;
     [Dependency] private IRobustRandom _random = default!;

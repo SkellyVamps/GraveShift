@@ -197,6 +197,7 @@
     - MindRoleGhoul
   - type: Body
     prototype: null
+  - type: SurgicalBody # GraveShift
     bodyType: Simple
   - type: IgniteOnMeleeHit
     fireStacks: 2
@@ -362,6 +363,7 @@
     fuelCost: 15
   - type: FloatingVisuals
   - type: Body
+  - type: SurgicalBody # GraveShift
     bodyType: Simple
   - type: StatusIcon
     bounds: -0.5,-0.5,0.5,0.5

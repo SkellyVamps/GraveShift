@@ -71,6 +71,7 @@
   - type: ComplexInteraction
   - type: Body
     prototype: Drone
+  - type: SurgicalBody # GraveShift
   - type: IntrinsicRadioReceiver
   - type: IntrinsicRadioTransmitter
     channels:

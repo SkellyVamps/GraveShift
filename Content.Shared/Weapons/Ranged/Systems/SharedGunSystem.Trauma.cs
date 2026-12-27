@@ -1,3 +1,4 @@
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq; // Goobstation
 using System.Numerics;
 using Content.Goobstation.Common.Projectiles;
@@ -310,9 +311,9 @@ public abstract partial class SharedGunSystem
 
         var comp = EnsureComp<ProjectileMissTargetPartChanceComponent>(projectile);
         var look = _lookup.GetEntitiesInRange<BodyComponent>(coords, 2f, LookupFlags.Dynamic);
-        foreach (var (uid, body) in look)
+        foreach (var (uid, _) in look)
         {
-            if (body.BodyType != _Shitmed.Body.BodyType.Complex)
+            if (!TryComp<SurgicalBodyComponent>(uid, out var body) || body.BodyType != _Shitmed.Body.BodyType.Complex) // GraveShift
                 continue;
 
             var part = GetTargetPart(shooter, coords, TransformSystem.GetMapCoordinates(ent), rand);

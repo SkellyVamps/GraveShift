@@ -295,7 +295,7 @@ public sealed partial class BuckleTest : GameTest
                 Assert.That(_sHands.GetHeldItem((human, hands), hand), Is.Not.Null);
             }
 
-            var bodySystem = SEntMan.System<BodySystem>();
+            var bodySystem = SEntMan.System<ServerSurgicalBodySystem>();
             var legs = bodySystem.GetBodyChildrenOfType(human, BodyPartType.Leg, body);
 
             // Break our guy's kneecaps

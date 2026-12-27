@@ -139,6 +139,7 @@
     - GraveShiftStatusEffectDementia # Goobstation - Amnestic spray!
   - type: Body
     prototype: Human
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Identity
   - type: IdExaminable
@@ -405,6 +406,7 @@
     species: Human
   - type: Body
     prototype: Human
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Absorbable # Goobstation - changelings
   - type: UserInterface

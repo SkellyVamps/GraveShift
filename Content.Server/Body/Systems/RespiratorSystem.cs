@@ -40,7 +40,7 @@ public sealed partial class RespiratorSystem : EntitySystem // Goob - made parti
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private AlertsSystem _alertsSystem = default!;
     [Dependency] private AtmosphereSystem _atmosSys = default!;
-    [Dependency] private BodySystem _bodySystem = default!;
+    [Dependency] private ServerSurgicalBodySystem _bodySystem = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private DamageableSystem _damageableSys = default!;
     [Dependency] private LungSystem _lungSystem = default!;

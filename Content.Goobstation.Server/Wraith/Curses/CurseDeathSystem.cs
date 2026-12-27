@@ -22,7 +22,7 @@ public sealed partial class CurseDeathSystem : EntitySystem
     [Dependency] private SmokeSystem _smokeSystem = default!;
     [Dependency] private TransformSystem _transformSystem = default!;
     [Dependency] private WraithPointsSystem _wraithPoints = default!;
-    [Dependency] private BodySystem _bodySystem = default!;
+    [Dependency] private ServerSurgicalBodySystem _bodySystem = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
     public override void Initialize()

@@ -39,7 +39,7 @@
     layers:
       - state: lung-l
       - state: lung-r
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: lungs
 
 - type: entity

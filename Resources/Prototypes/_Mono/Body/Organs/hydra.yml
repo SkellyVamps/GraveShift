@@ -23,7 +23,7 @@
   - type: Sprite
     state: stomach
   - type: Stomach
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: stomach
   - type: Metabolizer
     metabolizerTypes: [ Hydrakin, Animal ]
@@ -60,7 +60,7 @@
     size: Small
     heldPrefix: liver
   - type: Liver # Shitmed Change
-  - type: Organ # Shitmed Change
+  - type: SurgicalOrgan # Shitmed Change, GraveShift
     slotId: liver # Shitmed Change
   - type: Metabolizer # The liver metabolizes certain chemicals only, like alcohol.
     maxPoisonsProcessable: 1
@@ -89,7 +89,7 @@
   - type: Item
     size: Small
     heldPrefix: lungs
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: lungs
   - type: Lung
   - type: Metabolizer

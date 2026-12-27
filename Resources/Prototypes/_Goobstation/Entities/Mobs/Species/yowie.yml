@@ -42,6 +42,7 @@
     - YowKriol
   - type: Body
     prototype: Yowie
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: HumanoidAppearance
     species: Yowie

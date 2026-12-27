@@ -37,10 +37,10 @@ public record struct OrganIntegrityChangedEvent(FixedPoint2 OldIntegrity, FixedP
 public record struct OrganDamageSeverityChanged(OrganSeverity OldSeverity, OrganSeverity NewSeverity);
 
 [ByRefEvent]
-public record struct OrganIntegrityChangedEventOnWoundable(Entity<OrganComponent> Organ, FixedPoint2 OldIntegrity, FixedPoint2 NewIntegrity);
+public record struct OrganIntegrityChangedEventOnWoundable(Entity<SurgicalOrganComponent> Organ, FixedPoint2 OldIntegrity, FixedPoint2 NewIntegrity);
 
 [ByRefEvent]
-public record struct OrganDamageSeverityChangedOnWoundable(Entity<OrganComponent> Organ, OrganSeverity OldSeverity, OrganSeverity NewSeverity);
+public record struct OrganDamageSeverityChangedOnWoundable(Entity<SurgicalOrganComponent> Organ, OrganSeverity OldSeverity, OrganSeverity NewSeverity);
 [ByRefEvent]
 public record struct TraumaChanceDeductionEvent(FixedPoint2 TraumaSeverity, ProtoId<TraumaTypePrototype> TraumaType, FixedPoint2 ChanceDeduction);
 

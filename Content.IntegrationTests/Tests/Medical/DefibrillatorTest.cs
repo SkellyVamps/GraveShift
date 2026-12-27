@@ -1,4 +1,5 @@
 #nullable enable
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq;
 using Content.IntegrationTests.Tests.Helpers;
 using Content.IntegrationTests.Tests.Interaction;
@@ -187,7 +188,8 @@ public sealed class DefibrillatorTest : InteractionTest
     private void SetBodyDamage(DamageableSystem damageableSystem, EntityUid target, DamageableComponent damageable, DamageSpecifier damage)
     {
         if (SEntMan.TryGetComponent(target, out BodyComponent? body)
-            && body.BodyType == BodyType.Complex
+            && SEntMan.TryGetComponent(target, out SurgicalBodyComponent? surgicalBody)
+            && surgicalBody.BodyType == BodyType.Complex
             && SEntMan.System<SharedBodySystem>().GetRootPartOrNull((target, body)) is { } rootPart
             && SEntMan.TryGetComponent(rootPart, out DamageableComponent? rootDamageable))
         {

@@ -238,7 +238,7 @@ public partial class TraumaSystem
         if (TryComp<BoneComponent>(target, out var bone))
             return bone.HealSeverityFloor.GetValueOrDefault(bone.BoneSeverity);
 
-        if (TryComp<OrganComponent>(target, out var organ))
+        if (TryComp<SurgicalOrganComponent>(target, out var organ))
             return organ.HealSeverityFloor.GetValueOrDefault(organ.OrganSeverity);
 
         return null;

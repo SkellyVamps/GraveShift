@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #nullable enable
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Shared.FixedPoint;
 using Content.Server.Database;
 using System.Linq;
@@ -47,6 +48,7 @@ public sealed partial class MindTests : GameTest
     damageContainer: Biological
   - type: Body
     prototype: Human
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: MobState
   - type: MobThresholds
@@ -159,7 +161,8 @@ public sealed partial class MindTests : GameTest
             // Goob start
 
             if (entMan.TryGetComponent(entity, out BodyComponent? body) &&
-                body.BodyType == BodyType.Complex &&
+                entMan.TryGetComponent(entity, out SurgicalBodyComponent? surgicalBody) && // GraveShift
+                surgicalBody.BodyType == BodyType.Complex &&
                 entMan.System<SharedBodySystem>().GetRootPartOrNull((entity, body)) is { } rootPart) // GraveShift
             {
                 foreach (var (woundable, _) in woundSystem.GetAllWoundableChildren(rootPart))

@@ -234,7 +234,7 @@ public abstract partial class SharedSurgerySystem
         var activeHandEntity = _hands.EnumerateHeld(args.User).FirstOrDefault();
         if (activeHandEntity != default
             && !HasComp<BodyPartComponent>(activeHandEntity) // Omu
-            && !HasComp<OrganComponent>(activeHandEntity) // Omu
+            && !HasComp<SurgicalOrganComponent>(activeHandEntity) // Omu
             && ent.Comp.Action == "Insert"
             && TryComp(activeHandEntity, out ItemComponent? itemComp)
             && (itemComp.Size.Id == "Tiny"
@@ -355,7 +355,7 @@ public abstract partial class SharedSurgerySystem
             return;
 
         if (!HasComp(args.Tool, firstOrgan.Component.GetType())
-            || !TryComp<OrganComponent>(args.Tool, out var insertedOrgan)
+            || !TryComp<SurgicalOrganComponent>(args.Tool, out var insertedOrgan)
             || !_body.InsertOrgan(args.Part, args.Tool, insertedOrgan.SlotId, partComp, insertedOrgan))
             return;
 

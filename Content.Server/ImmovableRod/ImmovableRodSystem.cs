@@ -31,7 +31,7 @@ public sealed partial class ImmovableRodSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
 
-    [Dependency] private BodySystem _body = default!; // GraveShift
+    [Dependency] private ServerSurgicalBodySystem _body = default!; // GraveShift
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedAudioSystem _audio = default!;

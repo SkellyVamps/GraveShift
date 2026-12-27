@@ -1,3 +1,4 @@
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Goobstation.Common.Bloodstream;
 using Content.Goobstation.Common.CCVar; // Goobstation
 using Content.Shared.FixedPoint;
@@ -312,7 +313,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
         var oldBleedAmount = ent.Comp.BleedAmountNotFromWounds; // Goobstation
         var total = bloodloss.GetTotal();
         var totalFloat = total.Float();
-        if (TryComp<BodyComponent>(ent, out var body) && body.BodyType == BodyType.Simple) // Goobstation
+        if (TryComp<SurgicalBodyComponent>(ent, out var body) && body.BodyType == BodyType.Simple) // Goobstation, GraveShift
             TryModifyBleedAmount(ent.AsNullable(), totalFloat); // Goobstation - do not apply base bleed to woundmed supported bodies
 
         SplatterBloodOnWalls(ent, totalFloat); // Goob
@@ -630,7 +631,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
         // Goobstation start
         ent.Comp.BleedAmountNotFromWounds += amount;
 
-        if (amount <= 0 && TryComp<BodyComponent>(ent, out var body)
+        if (amount <= 0 && TryComp<SurgicalBodyComponent>(ent, out var body) // GraveShift
             && body.BodyType == BodyType.Complex)
         {
             _wound.TryHealMostSevereBleedingWoundables(ent, -amount, out var _);

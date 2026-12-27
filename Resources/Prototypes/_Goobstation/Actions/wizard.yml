@@ -382,7 +382,7 @@
         - VirtualItem
         - Body
         - BodyPart
-        - Organ
+        - SurgicalOrgan # GraveShift
         - TimedDespawn
         - FadingTimedDespawn
         - Godmode

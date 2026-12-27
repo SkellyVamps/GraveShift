@@ -58,7 +58,7 @@ public sealed class BodyPrototypeSlotsSerializer : ITypeReader<Dictionary<string
                     continue;
                 }
 
-                if (!organPrototype.HasComp<OrganComponent>(factory))
+                if (!organPrototype.HasComp<SurgicalOrganComponent>(factory))
                 {
                     nodes.Add(new ErrorNode(value, $"Organ {organ.Value} does not have a body component"));
                 }

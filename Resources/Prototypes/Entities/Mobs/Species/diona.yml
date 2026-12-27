@@ -32,6 +32,7 @@
     state: full
   - type: Body
     prototype: Diona
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Damageable
     damageContainer: Biological

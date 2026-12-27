@@ -6,7 +6,7 @@
   name: animal tongue
   components:
   - type: Tongue
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: tongue
   - type: Sprite
     state: tongue
@@ -24,7 +24,7 @@
   components:
   - type: Sprite
     state: brain
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: brain
     intCap: 140
     integrity: 140
@@ -70,7 +70,7 @@
   description: "I see you!"
   components:
   # start-backmen: surgery
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: eyes
     intCap: 60
     integrity: 60

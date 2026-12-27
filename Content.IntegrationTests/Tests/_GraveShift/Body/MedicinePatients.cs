@@ -275,7 +275,7 @@ public sealed class MetabolizerReader(IEntityManager entMan, IPrototypeManager p
         foreach (var prototype in prototypes.EnumeratePrototypes<EntityPrototype>().OrderBy(prototype => prototype.ID, StringComparer.Ordinal))
         {
             if (!prototype.Abstract
-                && prototype.HasComp<OrganComponent>(entMan.ComponentFactory)
+                && prototype.HasComp<SurgicalOrganComponent>(entMan.ComponentFactory)
                 && prototype.TryComp<MetabolizerComponent>(out var metabolizer, entMan.ComponentFactory))
                 yield return $"{prototype.ID} {Describe(metabolizer)}";
         }

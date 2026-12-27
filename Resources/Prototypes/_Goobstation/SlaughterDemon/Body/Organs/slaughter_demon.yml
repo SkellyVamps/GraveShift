@@ -8,7 +8,7 @@
   - type: Sprite
     sprite: _Goobstation/SlaughterDemon/heart.rsi
     state: demon_heart
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 105
     integrity: 105
     integrityThresholds:
@@ -34,7 +34,7 @@
   id: OrganMagicSlaughterHeart
   suffix: Wizard
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: BloodCrawl
       blood:

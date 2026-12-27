@@ -5,7 +5,7 @@
   parent: BaseItem
   abstract: true
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 65
     integrity: 65
     integrityThresholds:
@@ -48,7 +48,7 @@
     layers:
     - state: lung-l
     - state: lung-r
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: lungs # Shitmed
     intCap: 85 # animal lungs are less tuff than human's one
     integrity: 85
@@ -86,7 +86,7 @@
   components:
   - type: Sprite
     state: stomach
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: stomach # Shitmed
     intCap: 140
     integrity: 140
@@ -135,7 +135,7 @@
   components:
   - type: Sprite
     state: liver
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: liver # Shitmed
     intCap: 85
     integrity: 85
@@ -166,7 +166,7 @@
   components:
   - type: Sprite
     state: heart-on
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: heart # Shitmed
     intCap: 70
     integrity: 70
@@ -201,7 +201,7 @@
     layers:
     - state: kidney-l
     - state: kidney-r
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: kidneys # Shitmed
     intCap: 85
     integrity: 85

@@ -15,7 +15,7 @@ public sealed partial class RaiseSkeletonSystem : EntitySystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedRottingSystem _rotting = default!;
-    [Dependency] private BodySystem _bodySystem = default!;
+    [Dependency] private ServerSurgicalBodySystem _bodySystem = default!;
     [Dependency] private EntityStorageSystem _entityStorage = default!;
 
     public override void Initialize()

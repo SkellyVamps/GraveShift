@@ -11,7 +11,7 @@
       - state: lung-l
       - state: lung-r
   - type: Lung
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: lungs
   - type: Metabolizer
     updateInterval: 2.0

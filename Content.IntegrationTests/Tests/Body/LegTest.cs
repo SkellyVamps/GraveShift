@@ -58,7 +58,7 @@ namespace Content.IntegrationTests.Tests.Body
 
                 Assert.That(!appearanceSystem.TryGetData(human, RotationVisuals.RotationState, out RotationState _, appearance));
 
-                var bodySystem = entityManager.System<BodySystem>();
+                var bodySystem = entityManager.System<ServerSurgicalBodySystem>();
                 var legs = bodySystem.GetBodyChildrenOfType(human, BodyPartType.Leg, body);
 
                 foreach (var leg in legs)

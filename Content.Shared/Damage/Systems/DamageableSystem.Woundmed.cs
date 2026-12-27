@@ -1,3 +1,4 @@
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq;
 using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Body;
@@ -26,6 +27,7 @@ public sealed partial class DamageableSystem
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private EntityQuery<BodyComponent> _bodyQuery = default!;
+    [Dependency] private EntityQuery<SurgicalBodyComponent> _surgicalBodyQuery = default!; // GraveShift
     [Dependency] private EntityQuery<BodyPartComponent> _bodyPartQuery = default!;
     [Dependency] private EntityQuery<WoundableComponent> _woundableQuery = default!;
 
@@ -128,7 +130,9 @@ public sealed partial class DamageableSystem
         if (_woundableQuery.TryComp(ent, out var woundable))
             return !HasWoundsHealedBy(ent, woundable, damage);
 
-        if (_bodyQuery.TryComp(ent, out var body) && body.BodyType == BodyType.Complex)
+        if (_bodyQuery.TryComp(ent, out var body)
+            && _surgicalBodyQuery.TryComp(ent, out var surgicalBody) // GraveShift
+            && surgicalBody.BodyType == BodyType.Complex)
         {
             foreach (var (part, _) in _body.GetBodyChildren(ent, body))
             {
@@ -164,7 +168,8 @@ public sealed partial class DamageableSystem
             || bodyPart.Body is not { } parent
             || _complexDamageInProgress.Contains(parent)
             || !_bodyQuery.TryComp(parent, out var parentBody)
-            || parentBody.BodyType != BodyType.Complex
+            || !_surgicalBodyQuery.TryComp(parent, out var parentSurgicalBody) // GraveShift
+            || parentSurgicalBody.BodyType != BodyType.Complex
             || !_damageableQuery.TryComp(parent, out var parentDamageable))
             return false;
 

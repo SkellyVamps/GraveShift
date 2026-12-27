@@ -42,6 +42,7 @@
     species: Tajaran
   - type: Body
     prototype: Tajaran
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Damageable
     damageModifierSet: Tajaran

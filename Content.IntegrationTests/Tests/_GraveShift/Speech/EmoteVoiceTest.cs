@@ -264,7 +264,7 @@ public sealed class EmoteVoiceTest : GameTest
     {
         await Server.WaitAssertion(() =>
         {
-            Assert.That(SProtoMan.Index(DemonHeart).TryComp<OrganComponent>(out var organ, SEntMan.ComponentFactory), Is.True);
+            Assert.That(SProtoMan.Index(DemonHeart).TryComp<SurgicalOrganComponent>(out var organ, SEntMan.ComponentFactory), Is.True);
             Check(organ!.OnAdd!, "SlaughterDemon");
 
             var projector = SProtoMan.EnumeratePrototypes<EntityPrototype>()

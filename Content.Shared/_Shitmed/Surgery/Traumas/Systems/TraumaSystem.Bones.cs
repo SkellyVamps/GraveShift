@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Shared._Shitmed.DoAfter;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
@@ -282,7 +283,7 @@ public partial class TraumaSystem
     }
 
 
-    private void ProcessLegsState(EntityUid body, BodyComponent? bodyComp = null)
+    private void ProcessLegsState(EntityUid body, SurgicalBodyComponent? bodyComp = null) // GraveShift
     {
         if (!Resolve(body, ref bodyComp) || bodyComp.RequiredLegs <= 0)
             return;

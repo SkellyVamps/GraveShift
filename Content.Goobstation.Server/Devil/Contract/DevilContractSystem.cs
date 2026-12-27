@@ -43,7 +43,7 @@ public sealed partial class DevilContractSystem : EntitySystem
     [Dependency] private HandsSystem _hands = null!;
     [Dependency] private SharedAudioSystem _audio = null!;
     [Dependency] private IPrototypeManager _prototypeManager = null!;
-    [Dependency] private BodySystem _bodySystem = null!;
+    [Dependency] private ServerSurgicalBodySystem _bodySystem = null!;
     [Dependency] private WoundSystem _wounds = null!;
     [Dependency] private IRobustRandom _random = null!;
     [Dependency] private SubdermalImplantSystem _implant = null!;

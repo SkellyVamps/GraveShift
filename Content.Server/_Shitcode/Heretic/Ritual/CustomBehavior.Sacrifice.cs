@@ -53,7 +53,7 @@ namespace Content.Server.Heretic.Ritual;
     // this is awful but it works so i'm not complaining
     protected SharedMindSystem _mind = default!;
     protected HereticSystem _heretic = default!;
-    protected BodySystem _body = default!;
+    protected ServerSurgicalBodySystem _body = default!;
     protected EntityLookupSystem _lookup = default!;
     protected IPrototypeManager _proto = default!;
     protected ILogManager _log = default!;
@@ -66,7 +66,7 @@ namespace Content.Server.Heretic.Ritual;
     {
         _mind = args.EntityManager.System<SharedMindSystem>();
         _heretic = args.EntityManager.System<HereticSystem>();
-        _body = args.EntityManager.System<BodySystem>();
+        _body = args.EntityManager.System<ServerSurgicalBodySystem>();
         _lookup = args.EntityManager.System<EntityLookupSystem>();
         _proto = IoCManager.Resolve<IPrototypeManager>();
         _log = IoCManager.Resolve<ILogManager>();

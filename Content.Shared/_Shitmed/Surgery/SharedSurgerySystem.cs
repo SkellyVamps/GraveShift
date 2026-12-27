@@ -324,7 +324,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
                     && !organs.Any(organ => HasComp<OrganReattachedComponent>(organ.Id))))
                     args.Cancelled = true;
                 // Start of DeltaV Additions - Checks if any organ has the removable component set to true, hiding it from the surgery UI
-                if (!organs.Any(organ => !TryComp<OrganComponent>(organ.Id, out var organComp)
+                if (!organs.Any(organ => !TryComp<SurgicalOrganComponent>(organ.Id, out var organComp)
                     || organComp.Removable))
                     args.Cancelled = true;
                 // End of DeltaV Additions

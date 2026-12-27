@@ -20,11 +20,11 @@ public partial class SharedBodySystem
 
     private void InitializeOrgans()
     {
-        SubscribeLocalEvent<OrganComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<OrganComponent, OrganEnableChangedEvent>(OnOrganEnableChanged);
+        SubscribeLocalEvent<SurgicalOrganComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<SurgicalOrganComponent, OrganEnableChangedEvent>(OnOrganEnableChanged);
     }
 
-    private void OnMapInit(Entity<OrganComponent> ent, ref MapInitEvent args)
+    private void OnMapInit(Entity<SurgicalOrganComponent> ent, ref MapInitEvent args)
     {
         if (ent.Comp.OnAdd is not null || ent.Comp.OnRemove is not null)
             EnsureComp<OrganEffectComponent>(ent);
@@ -33,7 +33,7 @@ public partial class SharedBodySystem
     // Shitmed Change End
 
     private void AddOrgan(
-        Entity<OrganComponent> organEnt,
+        Entity<SurgicalOrganComponent> organEnt,
         EntityUid bodyUid,
         EntityUid parentPartUid)
     {
@@ -54,7 +54,7 @@ public partial class SharedBodySystem
         Dirty(organEnt, organEnt.Comp);
     }
 
-    private void RemoveOrgan(Entity<OrganComponent> organEnt, EntityUid parentPartUid)
+    private void RemoveOrgan(Entity<SurgicalOrganComponent> organEnt, EntityUid parentPartUid)
     {
         var removedEv = new OrganRemovedEvent(parentPartUid, organEnt.Comp.Body); // Shitmed - add body
         RaiseLocalEvent(organEnt, ref removedEv);
@@ -148,7 +148,7 @@ public partial class SharedBodySystem
         EntityUid organId,
         string slotId,
         BodyPartComponent? part = null,
-        OrganComponent? organ = null)
+        SurgicalOrganComponent? organ = null)
     {
         if (!Resolve(organId, ref organ, logMissing: false)
             || !Resolve(partId, ref part, logMissing: false)
@@ -166,7 +166,7 @@ public partial class SharedBodySystem
     /// <summary>
     /// Removes the organ if it is inside of a body part.
     /// </summary>
-    public bool RemoveOrgan(EntityUid organId, OrganComponent? organ = null)
+    public bool RemoveOrgan(EntityUid organId, SurgicalOrganComponent? organ = null)
     {
         if (!Containers.TryGetContainingContainer((organId, null, null), out var container))
             return false;
@@ -184,7 +184,7 @@ public partial class SharedBodySystem
         EntityUid partId,
         EntityUid organId,
         BodyPartComponent? part = null,
-        OrganComponent? organ = null)
+        SurgicalOrganComponent? organ = null)
     {
         if (!Resolve(partId, ref part, logMissing: false)
             || !Resolve(organId, ref organ, logMissing: false))
@@ -202,28 +202,28 @@ public partial class SharedBodySystem
     }
 
     /// <summary>
-    /// Returns a list of Entity<<see cref="T"/>, <see cref="OrganComponent"/>>
+    /// Returns a list of Entity<<see cref="T"/>, <see cref="SurgicalOrganComponent"/>>
     /// for each organ of the body
     /// </summary>
     /// <typeparam name="T">The component that we want to return</typeparam>
     /// <param name="entity">The body to check the organs of</param>
-    public List<Entity<T, OrganComponent>> GetBodyOrganEntityComps<T>(
+    public List<Entity<T, SurgicalOrganComponent>> GetBodyOrganEntityComps<T>(
         Entity<BodyComponent?> entity)
         where T : IComponent
     {
         if (!Resolve(entity, ref entity.Comp, false)) // Goobstation - added false
-            return new List<Entity<T, OrganComponent>>();
+            return new List<Entity<T, SurgicalOrganComponent>>();
 
         // Goobstation start
         var ev = new GetBodyOrganOverrideEvent<T>();
         RaiseLocalEvent(entity, ref ev);
         var result = ev.Organ;
         if (result != null)
-            return new List<Entity<T, OrganComponent>> {result.Value};
+            return new List<Entity<T, SurgicalOrganComponent>> {result.Value};
         // Goobstation end
 
         var query = GetEntityQuery<T>();
-        var list = new List<Entity<T, OrganComponent>>(3);
+        var list = new List<Entity<T, SurgicalOrganComponent>>(3);
         foreach (var organ in GetBodyOrgans(entity.Owner, entity.Comp))
         {
             if (query.TryGetComponent(organ.Id, out var comp))
@@ -234,7 +234,7 @@ public partial class SharedBodySystem
     }
 
     /// <summary>
-    ///     Tries to get a list of ValueTuples of <see cref="T"/> and OrganComponent on each organs
+    ///     Tries to get a list of ValueTuples of <see cref="T"/> and SurgicalOrganComponent on each organs
     ///     in the given body.
     /// </summary>
     /// <param name="uid">The body entity id to check on.</param>
@@ -244,7 +244,7 @@ public partial class SharedBodySystem
     /// <returns>Whether any were found.</returns>
     public bool TryGetBodyOrganEntityComps<T>(
         Entity<BodyComponent?> entity,
-        [NotNullWhen(true)] out List<Entity<T, OrganComponent>>? comps)
+        [NotNullWhen(true)] out List<Entity<T, SurgicalOrganComponent>>? comps)
         where T : IComponent
     {
         if (!Resolve(entity.Owner, ref entity.Comp))
@@ -264,7 +264,7 @@ public partial class SharedBodySystem
 
     // Shitmed Change Start
 
-    private void OnOrganEnableChanged(Entity<OrganComponent> organEnt, ref OrganEnableChangedEvent args)
+    private void OnOrganEnableChanged(Entity<SurgicalOrganComponent> organEnt, ref OrganEnableChangedEvent args)
     {
         if (!organEnt.Comp.CanEnable && args.Enabled)
             return;
@@ -282,7 +282,7 @@ public partial class SharedBodySystem
         Dirty(organEnt, organEnt.Comp);
     }
 
-    private void EnableOrgan(Entity<OrganComponent> organEnt)
+    private void EnableOrgan(Entity<SurgicalOrganComponent> organEnt)
     {
         if (!TryComp(organEnt.Comp.Body, out BodyComponent? body))
             return;
@@ -295,7 +295,7 @@ public partial class SharedBodySystem
         }
     }
 
-    private void DisableOrgan(Entity<OrganComponent> organEnt)
+    private void DisableOrgan(Entity<SurgicalOrganComponent> organEnt)
     {
         if (!TryComp(organEnt.Comp.Body, out BodyComponent? body))
             return;
@@ -311,7 +311,7 @@ public partial class SharedBodySystem
     /// <summary>
     /// Tries to remove the organ if it is inside of a body part.
     /// </summary>
-    public bool TryRemoveOrgan(EntityUid organId, OrganComponent? organ = null)
+    public bool TryRemoveOrgan(EntityUid organId, SurgicalOrganComponent? organ = null)
     {
         if (!Resolve(organId, ref organ))
             return false;

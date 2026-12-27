@@ -46,6 +46,7 @@
         Slash: 5
   - type: Body
     prototype: Animal
+  - type: SurgicalBody # GraveShift
     bodyType: Simple
   - type: Flammable
     fireSpread: true

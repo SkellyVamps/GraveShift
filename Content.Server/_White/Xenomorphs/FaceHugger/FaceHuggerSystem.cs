@@ -48,7 +48,7 @@ public sealed class FaceHuggerSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _transform = default!; // Goobstation
 
     [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly BodySystem _body = default!;
+    [Dependency] private readonly ServerSurgicalBodySystem _body = default!;
     [Dependency] private readonly ContainerSystem _container = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly EntityLookupSystem _entityLookup = default!;

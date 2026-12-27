@@ -26,7 +26,7 @@ namespace Content.IntegrationTests.Tests._GraveShift.VoiceChat;
 [TestOf(typeof(VoiceGhostSystem))]
 public sealed class VoiceGhostMemoryTest : VoiceGhostGameTest
 {
-    [SidedDependency(Side.Server)] private BodySystem _bodies = default!;
+    [SidedDependency(Side.Server)] private ServerSurgicalBodySystem _bodies = default!;
     [SidedDependency(Side.Server)] private SharedMindSystem _minds = default!;
     [SidedDependency(Side.Server)] private WoundSystem _wounds = default!;
 

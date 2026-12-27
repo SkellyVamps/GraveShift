@@ -15,6 +15,7 @@
     species: Scurret
   - type: Body
     prototype: Scurret
+  - type: SurgicalBody # GraveShift
     bodyType: Complex
     requiredLegs: 2
   - type: AntagImmune # Goob, no evil wawa

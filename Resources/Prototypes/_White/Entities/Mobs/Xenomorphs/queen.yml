@@ -32,6 +32,7 @@
   #  - ActionSpawnXenomorphEgg
   - type: Body
     prototype: XenomorphQueen
+  - type: SurgicalBody # GraveShift
   - type: TypingIndicator
     proto: alien_royal
   - type: Fixtures

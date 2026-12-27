@@ -44,7 +44,7 @@ namespace Content.Server.Body.Commands
                 return;
             }
 
-            var bodySystem = _entManager.System<BodySystem>();
+            var bodySystem = _entManager.System<ServerSurgicalBodySystem>();
             var hand = bodySystem.GetBodyChildrenOfType(player.AttachedEntity.Value, BodyPartType.Hand, body).FirstOrDefault();
 
             if (hand == default)

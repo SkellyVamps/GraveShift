@@ -19,7 +19,7 @@
   components:
   - type: Sprite
     state: health
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: PassiveDamage
       allowedStates:
@@ -40,7 +40,7 @@
   components:
   - type: Sprite
     state: emp
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: Access
       enabled: true
@@ -55,7 +55,7 @@
   components:
   - type: Sprite
     state: emp
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: Insulated
     - type: LightningArcShooter
@@ -72,7 +72,7 @@
   components:
   - type: Sprite
     state: species
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: Stealth # GraveShift - StealthOnMove merged into Stealth data (official stealth refactor)
       enabledOnDeath: false
@@ -87,7 +87,7 @@
   components:
   - type: Sprite
     state: species
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: GoliathTentacle
 
@@ -97,7 +97,7 @@
   components:
   - type: Sprite
     state: species
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: PressureImmunity
     - type: BreathingImmunity
@@ -108,7 +108,7 @@
   components:
   - type: Sprite
     state: mindshock
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: XenoArtifact
     - type: RandomStatusActivation
@@ -121,7 +121,7 @@
   components:
   - type: Sprite
     state: species
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
@@ -133,7 +133,7 @@
   components:
   - type: Sprite
     state: vent
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
@@ -145,7 +145,7 @@
   components:
   - type: Sprite
     state: spider
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       minActivationTime: 120
@@ -159,7 +159,7 @@
   components:
   - type: Sprite
     state: slime
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       minActivationTime: 120
@@ -173,7 +173,7 @@
   components:
   - type: Sprite
     state: emp
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
@@ -185,7 +185,7 @@
   components:
   - type: Sprite
     state: emp
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
@@ -197,7 +197,7 @@
   components:
   - type: Sprite
     state: emp
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
@@ -209,7 +209,7 @@
   components:
   - type: Sprite
     state: emp
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
@@ -221,7 +221,7 @@
   components:
   - type: Sprite
     state: viral
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
@@ -233,7 +233,7 @@
   components:
   - type: Sprite
     state: viral
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: StepTriggerImmune
       whitelist:
@@ -253,7 +253,7 @@
   components:
   - type: Sprite
     state: viral
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: VentCrawler
       allowInventory: false
@@ -264,7 +264,7 @@
   components:
   - type: Sprite
     state: species
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: Repairable
       fuelCost: 5

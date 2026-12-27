@@ -51,6 +51,7 @@
         - MobLayer
   - type: Body
     prototype: Dwarf
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Butcherable
     spawned:

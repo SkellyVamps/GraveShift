@@ -10,7 +10,7 @@ namespace Content.Server._DV.Feroxi;
 
 public sealed partial class FeroxiDehydrateSystem : EntitySystem
 {
-    [Dependency] private readonly BodySystem _body = default!;
+    [Dependency] private readonly ServerSurgicalBodySystem _body = default!;
     [Dependency] private readonly SatiationSystem _satiation = default!; // Goob - Thirst was merged into Satiation upstream (#34166)
 
     public override void Update(float frameTime) /// Goob start, reverted this section back to what it was on DV (Durks change broke things)

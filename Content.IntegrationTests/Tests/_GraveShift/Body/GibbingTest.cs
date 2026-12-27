@@ -113,7 +113,7 @@ public sealed class GibbingTest : GameTest
             SEntMan.EnsureComponent<TestListenerComponent>(_victim);
             _organs = _body.GetBodyOrgans(_victim).Select(o => o.Id).ToList();
             Assert.That(_organs, Is.Not.Empty);
-            Assert.That(OnMap<OrganComponent>().Count(), Is.EqualTo(_organs.Count));
+            Assert.That(OnMap<SurgicalOrganComponent>().Count(), Is.EqualTo(_organs.Count));
             Assert.That(OnMap<BodyPartComponent>(), Is.Not.Empty);
 
             if (prototype != Human)
@@ -157,7 +157,7 @@ public sealed class GibbingTest : GameTest
             Assert.That(SEntMan.Deleted(_victim));
             Assert.That(events, Has.Count.EqualTo(1), "The event before deletion has to come once.");
             Assert.That(_organs.Where(o => SEntMan.Deleted(o)), Is.Empty, "Organs are gone.");
-            Assert.That(OnMap<OrganComponent>().Count(), Is.EqualTo(_organs.Count), "Organs were doubled.");
+            Assert.That(OnMap<SurgicalOrganComponent>().Count(), Is.EqualTo(_organs.Count), "Organs were doubled.");
             Assert.That(OnMap<BodyPartComponent>(), Is.Empty, "Limbs are destroyed by an ordinary gibbing.");
             Assert.That(OnMap<PuddleComponent>(), Is.Not.Empty, "No blood was spilled.");
 
@@ -233,7 +233,7 @@ public sealed class GibbingTest : GameTest
         await Server.WaitAssertion(() => Assert.Multiple(() =>
         {
             Assert.That(_organs.Where(o => SEntMan.Deleted(o)), Is.Empty);
-            Assert.That(OnMap<OrganComponent>().Count(), Is.EqualTo(_organs.Count));
+            Assert.That(OnMap<SurgicalOrganComponent>().Count(), Is.EqualTo(_organs.Count));
             Assert.That(OnMap<BodyPartComponent>(), Is.Empty);
             Assert.That(OnMap<PuddleComponent>(), Is.Not.Empty);
             Assert.That(SEntMan.Deleted(_worn), Is.False);

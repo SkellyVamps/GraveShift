@@ -2,6 +2,7 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
+using Content.Shared._GraveShift.Body.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
@@ -39,7 +40,7 @@ public static class BodyLayoutAccess
     /// </summary>
     public static (int Legs, int Required) Legs(IEntityManager entMan, EntityUid body)
     {
-        var comp = entMan.GetComponent<BodyComponent>(body);
+        var comp = entMan.GetComponent<SurgicalBodyComponent>(body);
         return (comp.LegEntities.Count, comp.RequiredLegs);
     }
 
@@ -77,7 +78,7 @@ public static class BodyLayoutAccess
     /// </summary>
     public static string OwnSlot(IEntityManager entMan, EntityUid organ)
     {
-        return entMan.GetComponent<OrganComponent>(organ).SlotId;
+        return entMan.GetComponent<SurgicalOrganComponent>(organ).SlotId;
     }
 
     /// <summary>
@@ -85,7 +86,7 @@ public static class BodyLayoutAccess
     /// </summary>
     public static EntityUid? BodyOf(IEntityManager entMan, EntityUid organ)
     {
-        return entMan.GetComponent<OrganComponent>(organ).Body;
+        return entMan.GetComponent<SurgicalOrganComponent>(organ).Body;
     }
 
     /// <summary>
@@ -93,7 +94,7 @@ public static class BodyLayoutAccess
     /// </summary>
     public static (FixedPoint2 Now, FixedPoint2 Cap) Health(IEntityManager entMan, EntityUid organ)
     {
-        var comp = entMan.GetComponent<OrganComponent>(organ);
+        var comp = entMan.GetComponent<SurgicalOrganComponent>(organ);
         return (comp.OrganIntegrity, comp.IntegrityCap);
     }
 

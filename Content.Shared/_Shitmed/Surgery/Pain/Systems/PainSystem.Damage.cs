@@ -634,7 +634,7 @@ public partial class PainSystem
     {
         if (!_timing.IsFirstTimePredicted
             || TerminatingOrDeleted(nerveSysEnt)
-            || !TryComp<OrganComponent>(nerveSysEnt, out var nerveSysOrgan)
+            || !TryComp<SurgicalOrganComponent>(nerveSysEnt, out var nerveSysOrgan)
             || nerveSysOrgan.Body is not { } body
             || _mobState.IsDead(body)
             || HasComp<GodmodeComponent>(body))
@@ -721,7 +721,7 @@ public partial class PainSystem
     private void UpdateNerveSystemPain(EntityUid uid, NerveSystemComponent? nerveSys = null)
     {
         if (!Resolve(uid, ref nerveSys, false)
-            || !TryComp<OrganComponent>(uid, out var organ)
+            || !TryComp<SurgicalOrganComponent>(uid, out var organ)
             || organ.Body == null)
             return;
 
@@ -748,7 +748,7 @@ public partial class PainSystem
 
     private void UpdatePainConsciousness(EntityUid uid, NerveSystemComponent nerveSys)
     {
-        if (!TryComp<OrganComponent>(uid, out var organ)
+        if (!TryComp<SurgicalOrganComponent>(uid, out var organ)
             || organ.Body == null
             || !HasComp<ConsciousnessComponent>(organ.Body))
             return;
@@ -885,7 +885,7 @@ public partial class PainSystem
         if (nerveSys.LastThresholdType == nearestReflex && _timing.CurTime < nerveSys.UpdateTime)
             return;
 
-        if (!TryComp<OrganComponent>(uid, out var organ) || !organ.Body.HasValue)
+        if (!TryComp<SurgicalOrganComponent>(uid, out var organ) || !organ.Body.HasValue)
             return;
 
         var ev1 = new PainThresholdTriggered((uid, nerveSys), nearestReflex, painInput);

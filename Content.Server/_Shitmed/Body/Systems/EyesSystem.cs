@@ -14,7 +14,7 @@ namespace Content.Server._Shitmed.Body.Systems
     public sealed class EyesSystem : EntitySystem
     {
         [Dependency] private readonly BlindableSystem _blindableSystem = default!;
-        [Dependency] private readonly BodySystem _bodySystem = default!;
+        [Dependency] private readonly ServerSurgicalBodySystem _bodySystem = default!;
 
         public override void Initialize()
         {
@@ -48,7 +48,7 @@ namespace Content.Server._Shitmed.Body.Systems
         private void OnOrganIntegrityChanged(EntityUid uid, EyesComponent component, OrganIntegrityChangedEvent args)
         {
             if (args.NewIntegrity <= 0
-                || !TryComp(uid, out OrganComponent? organ)
+                || !TryComp(uid, out SurgicalOrganComponent? organ)
                 || !organ.Body.HasValue
                 || !TryComp(organ.Body.Value, out BlindableComponent? blindable)
                 || organ.OrganIntegrity <= 0
@@ -88,7 +88,7 @@ namespace Content.Server._Shitmed.Body.Systems
         private void OnEyesRemoved(EntityUid uid, EyesComponent component, EntGotRemovedFromContainerMessage args)
         {
             if (TerminatingOrDeleted(uid)
-                || !TryComp(args.Entity, out OrganComponent? organ)
+                || !TryComp(args.Entity, out SurgicalOrganComponent? organ)
                 || !organ.Body.HasValue
                 || !TryComp(organ.Body.Value, out BlindableComponent? blindable))
                 return;

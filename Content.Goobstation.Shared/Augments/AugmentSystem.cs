@@ -7,14 +7,14 @@ namespace Content.Goobstation.Shared.Augments;
 public sealed class AugmentSystem : EntitySystem
 {
     private EntityQuery<InstalledAugmentsComponent> _installedQuery;
-    private EntityQuery<OrganComponent> _organQuery;
+    private EntityQuery<SurgicalOrganComponent> _organQuery;
 
     public override void Initialize()
     {
         base.Initialize();
 
         _installedQuery = GetEntityQuery<InstalledAugmentsComponent>();
-        _organQuery = GetEntityQuery<OrganComponent>();
+        _organQuery = GetEntityQuery<SurgicalOrganComponent>();
 
         SubscribeLocalEvent<AugmentComponent, OrganAddedToBodyEvent>(OnOrganOrganAddedToBody);
         SubscribeLocalEvent<AugmentComponent, OrganRemovedFromBodyEvent>(OnOrganOrganRemovedFromBody);

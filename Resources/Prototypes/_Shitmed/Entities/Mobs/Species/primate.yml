@@ -15,6 +15,7 @@
     species: Monkey
   - type: Body
     prototype: Monkey
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: UserInterface
     interfaces:
@@ -36,6 +37,7 @@
     species: Kobold
   - type: Body
     prototype: Kobold
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: UserInterface
     interfaces:

@@ -7,7 +7,7 @@
   - type: Sprite
     sprite: _White/Mobs/Species/Xenomorph/organs.rsi
     state: embryon
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: xenomorph_larva
   - type: StaticPrice
     price: 2000

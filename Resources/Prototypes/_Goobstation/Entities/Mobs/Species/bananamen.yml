@@ -30,6 +30,7 @@
       amount: 5
   - type: Body
     prototype: BananaMen
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: HumanoidAppearance
     species: BananaMen

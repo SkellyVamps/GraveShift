@@ -253,6 +253,7 @@
       species: IPC
     - type: Body
       prototype: IPC
+    - type: SurgicalBody # GraveShift
       requiredLegs: 2
     - type: Ensnareable
       sprite: Objects/Misc/ensnare.rsi

@@ -6,7 +6,7 @@
   - type: Augment
   - type: SurgeryTool
     ignoreToggle: true # ItemToggle is used for augment logic not surgical tool usability
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 150
     integrity: 150
     integrityThresholds:

@@ -189,7 +189,7 @@
       - Knife
       - Meat
       components:
-      - Organ
+      - SurgicalOrgan # GraveShift
       - BodyPart
       - HereticBlade
       - CarvingKnife

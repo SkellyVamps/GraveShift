@@ -6,7 +6,7 @@
   name: stomach
   description: "Gross. This is hard to stomach."
   components:
-  - type: Organ # Shitmed Change
+  - type: SurgicalOrgan # Shitmed Change, GraveShift
     slotId: stomach # Shitmed Change
   - type: Sprite
     state: stomach
@@ -30,7 +30,7 @@
   name: liver
   categories: [ HideSpawnMenu ]
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: liver # Shitmed
   - type: Sprite
     state: liver

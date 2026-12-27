@@ -115,7 +115,7 @@ namespace Content.Server.Body.Commands
                     return;
             }
 
-            var bodySystem = _entManager.System<BodySystem>(); // GraveShift: moved up
+            var bodySystem = _entManager.System<ServerSurgicalBodySystem>(); // GraveShift: moved up
 
             if (!_entManager.TryGetComponent(entity, out BodyComponent? body) || bodySystem.GetRootPartOrNull((entity, body)) == null) // GraveShift
             {

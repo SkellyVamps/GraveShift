@@ -78,7 +78,7 @@ public sealed partial class DevilSystem : EntitySystem
     [Dependency] private CondemnedSystem _condemned = default!;
     [Dependency] private MobStateSystem _state = default!;
     [Dependency] private JitteringSystem _jittering = default!;
-    [Dependency] private BodySystem _body = default!;
+    [Dependency] private ServerSurgicalBodySystem _body = default!;
     [Dependency] private ContainerSystem _container = default!;
 
     private static readonly Regex WhitespaceAndNonWordRegex = new(@"[\s\W]+", RegexOptions.Compiled);

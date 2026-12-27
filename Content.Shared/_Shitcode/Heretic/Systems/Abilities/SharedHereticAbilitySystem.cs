@@ -1,3 +1,4 @@
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq;
 using Content.Goobstation.Common.Religion;
 using Content.Shared.FixedPoint;
@@ -304,7 +305,8 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
             _mobThreshold.SetAllowRevives(uid, false, thresholds);
         }
 
-        if (Resolve(uid, ref uid.Comp2, false) && uid.Comp2.BodyType == BodyType.Complex && (boneHeal != FixedPoint2.Zero || woundHeal != FixedPoint2.Zero))
+        if (Resolve(uid, ref uid.Comp2, false) && TryComp<SurgicalBodyComponent>(uid, out var surgicalBody) // GraveShift
+            && surgicalBody.BodyType == BodyType.Complex && (boneHeal != FixedPoint2.Zero || woundHeal != FixedPoint2.Zero))
         {
             if (_body.TryGetRootPart(uid, out var rootPart, uid.Comp2))
             {

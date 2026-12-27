@@ -265,6 +265,7 @@
           mouth: ""
     - type: Body
       prototype: Bloodsucker
+    - type: SurgicalBody # GraveShift
       requiredLegs: 1
     - type: ToolRefinable
       qualityNeeded: Slicing

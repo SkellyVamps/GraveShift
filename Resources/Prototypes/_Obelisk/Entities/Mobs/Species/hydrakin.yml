@@ -48,6 +48,7 @@
         Slash: 5
   - type: Body
     prototype: Hydrakin
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Temperature
   - type: TemperatureDamage

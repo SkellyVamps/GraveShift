@@ -27,6 +27,7 @@
   - type: Cuffable
   - type: Body
     prototype: XenomorphSentinel
+  - type: SurgicalBody # GraveShift
   - type: MobThresholds
     thresholds:
       0: Alive

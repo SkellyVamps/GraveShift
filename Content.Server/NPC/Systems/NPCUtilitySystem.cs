@@ -667,7 +667,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
         Queue<ReagentQuantity> queue = [];
         HashSet<ReagentPrototype> alreadychecked = [];
 
-        List<Entity<MetabolizerComponent, OrganComponent>>? metabolizers = null;
+        List<Entity<MetabolizerComponent, SurgicalOrganComponent>>? metabolizers = null;
         if (HasComp<BodyComponent>(consumer))
             _body.TryGetBodyOrganEntityComps(consumer, out metabolizers);
 

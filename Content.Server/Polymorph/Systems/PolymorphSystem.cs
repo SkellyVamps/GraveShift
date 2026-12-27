@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Server.Humanoid; // Goob - HumanoidAppearanceSystem
 using Content.Server.Actions;
 using Content.Server.Inventory;
@@ -298,7 +299,8 @@ public sealed partial class PolymorphSystem : EntitySystem
             // when unpolymorphing. i also think the damage sometimes just doesnt transfer such as with zombies
             // TODO: also this code can be better or have a helper function and moved
             if (TryComp<BodyComponent>(child, out var childBody)
-                && childBody.BodyType == Shared._Shitmed.Body.BodyType.Complex // Too lazy to come up with a new name lmfao
+                && TryComp<SurgicalBodyComponent>(child, out var childSurgicalBody) // GraveShift
+                && childSurgicalBody.BodyType == Shared._Shitmed.Body.BodyType.Complex // Too lazy to come up with a new name lmfao
                 && _body.TryGetRootPart(child, out var rootPart, childBody))
             {
                 var woundables = _wound.GetAllWoundableChildrenWithComp<DamageableComponent>(rootPart.Value);
@@ -490,7 +492,8 @@ public sealed partial class PolymorphSystem : EntitySystem
             // when unpolymorphing. i also think the damage sometimes just doesnt transfer such as with zombies
             // TODO: also this code can be better or have a helper function and moved
             if (TryComp<BodyComponent>(parent, out var parentBody)
-                && parentBody.BodyType == Shared._Shitmed.Body.BodyType.Complex // Too lazy to come up with a new name lmfao
+                && TryComp<SurgicalBodyComponent>(parent, out var parentSurgicalBody) // GraveShift
+                && parentSurgicalBody.BodyType == Shared._Shitmed.Body.BodyType.Complex // Too lazy to come up with a new name lmfao
                 && _body.TryGetRootPart(parent, out var rootPart, parentBody))
             {
                 var woundables = _wound.GetAllWoundableChildrenWithComp<DamageableComponent>(rootPart.Value);

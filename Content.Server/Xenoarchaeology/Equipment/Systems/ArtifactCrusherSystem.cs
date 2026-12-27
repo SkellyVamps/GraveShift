@@ -16,7 +16,7 @@ namespace Content.Server.Xenoarchaeology.Equipment.Systems;
 public sealed partial class ArtifactCrusherSystem : SharedArtifactCrusherSystem
 {
     [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private BodySystem _body = default!; // GraveShift
+    [Dependency] private ServerSurgicalBodySystem _body = default!; // GraveShift
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
 

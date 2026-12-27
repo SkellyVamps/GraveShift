@@ -31,7 +31,7 @@ namespace Content.Server._Imp.Drone
 {
     public sealed class DroneSystem : SharedDroneSystem
     {
-        [Dependency] private readonly BodySystem _bodySystem = default!;
+        [Dependency] private readonly ServerSurgicalBodySystem _bodySystem = default!;
         [Dependency] private readonly EntityLookupSystem _lookup = default!;
         [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
         [Dependency] private readonly IGameTiming _gameTiming = default!;

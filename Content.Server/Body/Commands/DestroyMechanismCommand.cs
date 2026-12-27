@@ -11,8 +11,7 @@ namespace Content.Server.Body.Commands
     [AdminCommand(AdminFlags.Fun)]
     internal sealed class DestroyMechanismCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly IComponentFactory _compFactory = default!;
-        [Dependency] private readonly BodySystem _bodySystem = default!;
+        [Dependency] private readonly ServerSurgicalBodySystem _bodySystem = default!;
 
         public override string Command => "destroymechanism";
 
@@ -47,7 +46,7 @@ namespace Content.Server.Body.Commands
 
             foreach (var organ in _bodySystem.GetBodyOrgans(attached, body))
             {
-                if (_compFactory.GetComponentName(organ.Component.GetType()).ToLowerInvariant() == mechanismName)
+                if (mechanismName == "organ") // GraveShift - every organ has this name here, as before its component was renamed
                 {
                     EntityManager.QueueDeleteEntity(organ.Id);
                     shell.WriteLine(Loc.GetString($"cmd-destroymechanism-success", ("name", mechanismName)));

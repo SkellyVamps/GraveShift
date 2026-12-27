@@ -7,7 +7,7 @@
   components:
   - type: Sprite
     state: stomach
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
   - type: SolutionManager # GraveShift - converted from the old format
     solutions:
     - SolutionStomach75

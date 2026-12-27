@@ -8,7 +8,7 @@
     sprite: _White/Mobs/Species/Xenomorph/organs.rsi
     state: egg_sack
     scale: 0.25,0.25 # :)
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: egg_sack
     onAdd:
     # EggLayer was split into SatiationProduction/EntityProducer upstream (#45019)

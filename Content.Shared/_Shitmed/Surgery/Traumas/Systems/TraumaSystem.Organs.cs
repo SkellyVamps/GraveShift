@@ -23,7 +23,7 @@ public partial class TraumaSystem
     private void InitOrgans()
     {
         SubscribeLocalEvent<WoundableComponent, OrganIntegrityChangedEventOnWoundable>(OnOrganIntegrityOnWoundableChanged);
-        SubscribeLocalEvent<OrganComponent, OrganIntegrityChangedEvent>(OnOrganIntegrityChanged);
+        SubscribeLocalEvent<SurgicalOrganComponent, OrganIntegrityChangedEvent>(OnOrganIntegrityChanged);
         SubscribeLocalEvent<WoundableComponent, OrganDamageSeverityChangedOnWoundable>(OnOrganSeverityChanged);
     }
 
@@ -63,7 +63,7 @@ public partial class TraumaSystem
         }
     }
 
-    private void OnOrganIntegrityChanged(Entity<OrganComponent> organ, ref OrganIntegrityChangedEvent args)
+    private void OnOrganIntegrityChanged(Entity<SurgicalOrganComponent> organ, ref OrganIntegrityChangedEvent args)
     {
         if (organ.Comp.Body == null)
             return;
@@ -153,7 +153,7 @@ public partial class TraumaSystem
         return false;
     }
 
-    public void RestoreOrganIntegrity(EntityUid uid, OrganComponent? organ = null)
+    public void RestoreOrganIntegrity(EntityUid uid, SurgicalOrganComponent? organ = null)
     {
         if (!Resolve(uid, ref organ))
             return;
@@ -169,7 +169,7 @@ public partial class TraumaSystem
         FixedPoint2 severity,
         EntityUid effectOwner,
         string identifier,
-        OrganComponent? organ = null)
+        SurgicalOrganComponent? organ = null)
     {
         if (severity == 0
             || !Resolve(uid, ref organ))
@@ -187,7 +187,7 @@ public partial class TraumaSystem
         FixedPoint2 severity,
         EntityUid effectOwner,
         string identifier,
-        OrganComponent? organ = null)
+        SurgicalOrganComponent? organ = null)
     {
         if (severity == 0
             || !Resolve(uid, ref organ))
@@ -203,7 +203,7 @@ public partial class TraumaSystem
         FixedPoint2 change,
         EntityUid effectOwner,
         string identifier,
-        OrganComponent? organ = null)
+        SurgicalOrganComponent? organ = null)
     {
         if (change == 0
             || !Resolve(uid, ref organ))
@@ -221,7 +221,7 @@ public partial class TraumaSystem
     public bool TryRemoveOrganDamageModifier(EntityUid uid,
         EntityUid effectOwner,
         string identifier,
-        OrganComponent? organ = null)
+        SurgicalOrganComponent? organ = null)
     {
         if (!Resolve(uid, ref organ))
             return false;
@@ -240,7 +240,7 @@ public partial class TraumaSystem
 
     #region Private API
 
-    private void UpdateOrganIntegrity(EntityUid uid, OrganComponent organ)
+    private void UpdateOrganIntegrity(EntityUid uid, SurgicalOrganComponent organ)
     {
         var oldIntegrity = organ.OrganIntegrity;
 

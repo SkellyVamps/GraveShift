@@ -1,3 +1,4 @@
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
@@ -22,7 +23,8 @@ public sealed partial class MobThresholdSystem
         var damage = damageableComponent.TotalDamage;
 
         if (!TryComp(target, out BodyComponent? body) ||
-            body.BodyType != BodyType.Complex)
+            !TryComp(target, out SurgicalBodyComponent? surgicalBody) || // GraveShift
+            surgicalBody.BodyType != BodyType.Complex)
             return damage;
 
         if (_body.GetRootPartOrNull((target, body)) is not { } rootPart) // GraveShift

@@ -13,6 +13,7 @@
     species: Scurret
   - type: Body
     prototype: Scurret
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: UserInterface
     interfaces:

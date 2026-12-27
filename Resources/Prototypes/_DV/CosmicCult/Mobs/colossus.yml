@@ -89,8 +89,9 @@
   - type: WarpPoint
     follow: true
   - type: Body
-    requiredLegs: 0
     prototype: ColossusBody # Goob
+  - type: SurgicalBody # GraveShift
+    requiredLegs: 0
   - type: Emoting
   - type: Speech
     speechSounds: ColossusSpeech

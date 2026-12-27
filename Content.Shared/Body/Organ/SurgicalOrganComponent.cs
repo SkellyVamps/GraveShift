@@ -14,7 +14,7 @@ namespace Content.Shared.Body.Organ;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 // [Access(typeof(SharedBodySystem))] // Shitmed Change - no explicit access
-public sealed partial class OrganComponent : Component, ISurgeryToolComponent // Shitmed Change
+public sealed partial class SurgicalOrganComponent : Component, ISurgeryToolComponent // Shitmed Change
 {
     /// <summary>
     /// Relevant body this organ is attached to.
