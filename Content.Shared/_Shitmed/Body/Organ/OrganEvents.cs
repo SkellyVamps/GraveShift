@@ -16,4 +16,3 @@ public readonly record struct OrganDisabledEvent(Entity<SurgicalOrganComponent> 
 
 [ByRefEvent]
 public record struct TryRemoveOrganEvent(EntityUid OrganId, SurgicalOrganComponent? Organ = null, bool Cancelled = false);
-
