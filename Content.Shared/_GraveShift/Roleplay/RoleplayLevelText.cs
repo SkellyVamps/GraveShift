@@ -51,14 +51,26 @@ public static class RoleplayLevelText
     {
         var text = WithSchedule(Loc.GetString("roleplay-level-discord-text", ("level", Key(info.Level))), "\n\n", info);
 
-        // Discord shows this to everyone in their own time zone.
         if (nextChange is { } next)
-            text += "\n" + Loc.GetString("roleplay-level-discord-next", ("time", $"<t:{next.ToUnixTimeSeconds()}:F>"));
+            text += "\n" + Loc.GetString("roleplay-level-discord-next", ("time", DiscordTime(next)));
 
         if (running is { } old)
-            text += "\n\n" + Loc.GetString("roleplay-level-discord-running", ("level", Key(old)));
+            text += "\n\n" + DiscordRunning(old);
 
         return (Loc.GetString("roleplay-level-discord-title", ("level", Key(info.Level))), text);
+    }
+
+    /// <summary>
+    /// A time that Discord shows to everyone in their own time zone.
+    /// </summary>
+    public static string DiscordTime(DateTimeOffset time)
+    {
+        return $"<t:{time.ToUnixTimeSeconds()}:F>";
+    }
+
+    public static string DiscordRunning(RoleplayLevel running)
+    {
+        return Loc.GetString("roleplay-level-discord-running", ("level", Key(running)));
     }
 
     public static string Time(RoleplayWeekTime time)

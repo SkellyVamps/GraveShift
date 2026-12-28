@@ -161,6 +161,13 @@ round_update_webhook = ""
 # Discord webhook to announce when new rounds change to light or medium roleplay. It is sent when that time comes, also while
 # the server is empty. If the server was off at that moment, it is sent after the next start.
 rp_update_webhook = ""
+# Your own messages for that webhook, up to 2000 characters. Leave them empty to use the built-in ones.
+# Discord formatting, emoji and role mentions such as <@&123456789> work, and "\n" starts a new line.
+# {next} becomes the time of the next change, which everyone sees in their own time zone.
+# {round} becomes "The current round stays light roleplay until it is over." and disappears when no such round is running.
+# Example: rp_medium_message = "**Medium roleplay starts now!**\nBack to light on {next}. {round}"
+rp_light_message = ""
+rp_medium_message = ""
 # Role ID to ping when the round ends.
 round_end_role = ""
 # More Discord webhooks. Take away the # in front of a line to use it.

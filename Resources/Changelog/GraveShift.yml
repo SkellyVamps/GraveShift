@@ -336,7 +336,7 @@ Entries:
 - author: SkellyVamps
   changes:
   - type: Add
-    message: "Discord can be told when new rounds change between light and medium roleplay."
+    message: "Discord can be told when new rounds change between light and medium roleplay, with messages that server owners can write themselves."
   - type: Tweak
     message: "Medium roleplay is now from Friday 6 PM to Monday 12 AM, US Eastern time."
   id: 29

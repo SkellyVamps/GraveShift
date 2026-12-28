@@ -2404,7 +2404,8 @@ How the roleplay level works:
   the time comes and not when the next round starts, it says so when the current round keeps its old level, it pings nobody, it shows the next change
   in the reader's own time zone, and a
   restart neither repeats nor misses it (the last announced level is in the server's data folder). A message that does not arrive
-  is tried three times, five minutes apart.
+  is tried three times, five minutes apart. Server owners can write their own messages (`discord.rp_light_message`,
+  `discord.rp_medium_message`; the owner, 2026-12-27), which may ping roles but not everyone.
 
 Pow3r: Veldrid 4.8.0 brought in SharpDX 4.0.1, and that the .NET Core 1.0 packages with known vulnerabilities. Veldrid 4.9.0
 uses Vortice in place of SharpDX. No project of the game uses Veldrid.

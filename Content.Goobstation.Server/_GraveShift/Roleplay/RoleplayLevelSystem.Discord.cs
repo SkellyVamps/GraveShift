@@ -24,6 +24,7 @@ public sealed partial class RoleplayLevelSystem
     private static readonly TimeSpan CheckInterval = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan RetryDelay = TimeSpan.FromMinutes(5);
     private const int MaxTries = 3;
+    private const int MaxMessageLength = 2000; // Discord's own limit.
 
     private static readonly Color LightColor = Color.FromHex("#5E6670");
     private static readonly Color MediumColor = Color.FromHex("#F2A33A");
@@ -129,6 +130,14 @@ public sealed partial class RoleplayLevelSystem
         // A lobby that waits for its first player still takes the new level. Any other lobby or round keeps its own.
         var waiting = _awaitingFirstPlayer && _ticker.RunLevel == GameRunLevel.PreRoundLobby;
         RoleplayLevel? running = waiting || Current.Level == info.Level ? null : Current.Level;
+        if (OwnMessage(info.Level, running, nextChange) is { } message)
+        {
+            // Only roles, so that a server owner can ping one by writing it into the message.
+            var own = new WebhookPayload { Content = message };
+            own.AllowedMentions.AllowRoleMentions();
+            return own;
+        }
+
         var (title, text) = RoleplayLevelText.Discord(info, running, nextChange);
         var color = info.Level == RoleplayLevel.Medium ? MediumColor : LightColor;
 
@@ -144,6 +153,28 @@ public sealed partial class RoleplayLevelSystem
                 },
             ],
         };
+    }
+
+    /// <summary>
+    /// The message that the server owner has written for a level, or null to use the built-in one.
+    /// </summary>
+    private string? OwnMessage(RoleplayLevel level, RoleplayLevel? running, DateTimeOffset? nextChange)
+    {
+        var setting = level == RoleplayLevel.Medium ? RoleplayLevelCVars.DiscordMediumMessage : RoleplayLevelCVars.DiscordLightMessage;
+        var message = _cfg.GetCVar(setting)
+            .Replace("\\n", "\n") // Start-up variables can't have real line breaks.
+            .Replace("{next}", nextChange is { } next ? RoleplayLevelText.DiscordTime(next) : string.Empty)
+            .Replace("{round}", running is { } old ? RoleplayLevelText.DiscordRunning(old) : string.Empty)
+            .Trim();
+
+        if (message == string.Empty)
+            return null;
+
+        if (message.Length <= MaxMessageLength)
+            return message;
+
+        Log.Error($"{setting.Name} is longer than the {MaxMessageLength} characters that Discord allows. Using the built-in message.");
+        return null;
     }
 
     private async Task<bool> PostToWebhook(string url, WebhookPayload payload)

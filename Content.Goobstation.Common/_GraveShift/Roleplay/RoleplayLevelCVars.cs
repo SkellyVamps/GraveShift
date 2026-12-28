@@ -41,4 +41,17 @@ public sealed class RoleplayLevelCVars
     /// </summary>
     public static readonly CVarDef<string> DiscordWebhook =
         CVarDef.Create("discord.rp_update_webhook", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
+
+    /// <summary>
+    /// What the webhook says when new rounds change to light roleplay. Empty for the built-in message.
+    /// {next} becomes the time of the next change, and {round} a sentence about a round that keeps its old level.
+    /// </summary>
+    public static readonly CVarDef<string> DiscordLightMessage =
+        CVarDef.Create("discord.rp_light_message", "", CVar.SERVERONLY);
+
+    /// <summary>
+    /// What the webhook says when new rounds change to medium roleplay. Works like <see cref="DiscordLightMessage"/>.
+    /// </summary>
+    public static readonly CVarDef<string> DiscordMediumMessage =
+        CVarDef.Create("discord.rp_medium_message", "", CVar.SERVERONLY);
 }

@@ -39,6 +39,7 @@ public sealed class RoleplayDiscordTest : GameTest
 
     private readonly TestClock _clock = new();
     private readonly List<WebhookEmbed> _sent = new();
+    private readonly List<string> _own = new();
     private bool _arrives = true;
     private int _tries;
 
@@ -61,7 +62,12 @@ public sealed class RoleplayDiscordTest : GameTest
                 Assert.That(url, Is.EqualTo(Url));
                 _tries++;
                 if (_arrives)
-                    _sent.AddRange(payload.Embeds!);
+                {
+                    _sent.AddRange(payload.Embeds ?? new List<WebhookEmbed>());
+                    if (payload.Content != null)
+                        _own.Add(payload.Content);
+                }
+
                 return Task.FromResult(_arrives);
             };
         });
@@ -72,6 +78,7 @@ public sealed class RoleplayDiscordTest : GameTest
         await Server.WaitPost(() =>
         {
             Server.CfgMan.SetCVar(RoleplayLevelCVars.DiscordWebhook, string.Empty);
+            Server.CfgMan.SetCVar(RoleplayLevelCVars.DiscordMediumMessage, string.Empty);
             _roleplay.Clock = TimeProvider.System;
             _resources.UserData.Delete(RoleplayLevelSystem.AnnouncedFile);
         });
@@ -133,6 +140,33 @@ public sealed class RoleplayDiscordTest : GameTest
         await CheckAt(Monday);
         Assert.That(_sent, Has.Count.EqualTo(2));
         Assert.That(_sent[1].Title, Is.EqualTo("New rounds are now light roleplay"));
+    }
+
+    [Test]
+    [Description("The server owner's own message replaces the built-in one, for its level only.")]
+    [TestCase("\n")]
+    [TestCase("\\n")]
+    public async Task OwnMessage(string lineBreak)
+    {
+        await UseWebhook();
+        await Server.WaitPost(() =>
+        {
+            _clock.Now = LightTime;
+            Server.CfgMan.SetCVar(RoleplayLevelCVars.DiscordMediumMessage, $"Medium!{lineBreak}Until {{next}}. {{round}}");
+            _ticker.RestartRound();
+            _ticker.StartRound();
+        });
+        await CheckAt(LightTime);
+        await CheckAt(MediumTime);
+        Assert.That(_own, Is.EqualTo(new[]
+        {
+            $"Medium!\nUntil <t:{Monday.ToUnixTimeSeconds()}:F>. The current round stays light roleplay until it is over.",
+        }));
+        Assert.That(_sent, Is.Empty, "The built-in message must not come as well.");
+
+        await CheckAt(Monday);
+        Assert.That(_own, Has.Count.EqualTo(1));
+        Assert.That(_sent.Select(e => e.Title), Is.EqualTo(new[] { "New rounds are now light roleplay" }));
     }
 
     [Test]
