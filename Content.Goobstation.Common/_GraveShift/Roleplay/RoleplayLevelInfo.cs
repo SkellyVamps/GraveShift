@@ -12,29 +12,43 @@ public enum RoleplayLevel : byte
 }
 
 /// <summary>
-/// Days of the week. The bit of a day is its number in <see cref="DayOfWeek"/>.
+/// A moment that comes back every week.
 /// </summary>
-[Flags]
-public enum RoleplayDays : byte
+/// <param name="Minutes">Minutes since the start of Sunday.</param>
+public readonly record struct RoleplayWeekTime(ushort Minutes)
 {
-    None = 0,
-    Sunday = 1 << 0,
-    Monday = 1 << 1,
-    Tuesday = 1 << 2,
-    Wednesday = 1 << 3,
-    Thursday = 1 << 4,
-    Friday = 1 << 5,
-    Saturday = 1 << 6,
-    Weekend = Saturday | Sunday,
-    All = Weekend | Monday | Tuesday | Wednesday | Thursday | Friday,
+    public const int MinutesPerDay = 24 * 60;
+    public const int MinutesPerWeek = 7 * MinutesPerDay;
+
+    public RoleplayWeekTime(DayOfWeek day, int hour, int minute)
+        : this((ushort) ((int) day * MinutesPerDay + hour * 60 + minute))
+    {
+    }
+
+    public DayOfWeek Day => (DayOfWeek) (Minutes / MinutesPerDay);
+    public int MinuteOfDay => Minutes % MinutesPerDay;
+}
+
+/// <summary>
+/// The part of every week that is medium roleplay.
+/// </summary>
+/// <param name="Zone">The IANA name of the time zone that both times are in.</param>
+public sealed record RoleplayPeriod(RoleplayWeekTime Start, RoleplayWeekTime End, string Zone)
+{
+    /// <summary>
+    /// The end does not belong to the period. A period can go over the end of the week.
+    /// </summary>
+    public bool Contains(RoleplayWeekTime time)
+    {
+        return Start.Minutes < End.Minutes
+            ? time.Minutes >= Start.Minutes && time.Minutes < End.Minutes
+            : time.Minutes >= Start.Minutes || time.Minutes < End.Minutes;
+    }
 }
 
 /// <summary>
 /// The roleplay level of a round.
 /// </summary>
 /// <param name="Level">The level that applies.</param>
-/// <param name="MediumDays">The medium days, or none when the level does not depend on the day.</param>
-public readonly record struct RoleplayLevelInfo(RoleplayLevel Level, RoleplayDays MediumDays)
-{
-    public bool OnSchedule => MediumDays != RoleplayDays.None;
-}
+/// <param name="MediumPeriod">When the server is medium, or null when the level does not depend on the time.</param>
+public readonly record struct RoleplayLevelInfo(RoleplayLevel Level, RoleplayPeriod? MediumPeriod);

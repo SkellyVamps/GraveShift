@@ -2381,16 +2381,16 @@ The owner's answers: light roleplay on weekdays and medium at weekends; Pow3r (a
 
 How the roleplay level works:
 
-- Settings: `graveshift.roleplay.level` (`light`, `medium` or `schedule`), `graveshift.roleplay.medium_days` and
+- Settings: `graveshift.roleplay.level` (`light`, `medium` or `schedule`), `graveshift.roleplay.medium_start`, `medium_end` and
   `graveshift.roleplay.time_zone`, documented in `Resources/ConfigPresets/server_config.toml`. By default it is on schedule, medium
-  on Saturday and Sunday, US Eastern time.
+  from Friday 6 PM to Monday 12 AM, US Eastern time (the owner's times, 2026-12-27; it was all of Saturday and Sunday before).
 - The server sets the level when the lobby of a new round opens (`RoleplayLevelSystem`). It stays until the round is over, and a
   changed setting counts from the next round. A lobby that opened on an empty server takes the date of when its first player comes
   in. After that the level stays, also when everyone leaves the lobby and comes back.
 - Players see it in the lobby (with a tooltip), at the top of the rules, next to roleplay rule 15 (MRP Only), and in one chat line when a
   round starts. Admins also have the `roleplaylevel` command.
 - A setting that cannot be read is logged as an error. An unknown time zone becomes UTC, an unknown level becomes the
-  schedule, and words that are not days are left out.
+  schedule, and a start or end that is not a day and a time becomes the usual one.
 - The level is sent along with the rules message, so it is there before the pop-up opens. A new level never asks players to
   accept the rules again.
 - Goob's round-end pop-up about rule 15 (`game.round_end_eorg_popup_enabled`, on by default since the owner's answer) stays away in light rounds, because the
@@ -2400,8 +2400,9 @@ How the roleplay level works:
 - No rule was reworded. The unused `MRPRules` pages are still not shown.
 - Discord announcement (the owner, 2026-12-27): with `discord.rp_update_webhook` set (the owner's name and
   section: new settings go into existing sections where possible), a message goes out when new rounds change
-  between light and medium, also on an empty server (`RoleplayLevelSystem.Discord.cs`). Chosen while building it: it is sent when the
-  day begins and not when the next round starts, it says so when the current round keeps its old level, it pings nobody, and a
+  between light and medium, also on an empty server (`RoleplayLevelSystem.Discord.cs`). Chosen while building it: it is sent when
+  the time comes and not when the next round starts, it says so when the current round keeps its old level, it pings nobody, it shows the next change
+  in the reader's own time zone, and a
   restart neither repeats nor misses it (the last announced level is in the server's data folder). A message that does not arrive
   is tried three times, five minutes apart.
 

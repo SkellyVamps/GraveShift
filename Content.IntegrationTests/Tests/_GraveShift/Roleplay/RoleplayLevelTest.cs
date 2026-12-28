@@ -32,11 +32,16 @@ namespace Content.IntegrationTests.Tests._GraveShift.Roleplay;
 [TestOf(typeof(RoleplayLevelSystem))]
 public sealed class RoleplayLevelTest : GameTest
 {
-    private static readonly DateTimeOffset Friday = new(2026, 7, 10, 23, 59, 0, TimeSpan.FromHours(-4));
-    private static readonly DateTimeOffset Saturday = new(2026, 7, 11, 0, 0, 0, TimeSpan.FromHours(-4));
+    private static readonly DateTimeOffset LightTime = new(2026, 7, 10, 17, 59, 0, TimeSpan.FromHours(-4));
+    private static readonly DateTimeOffset MediumTime = new(2026, 7, 10, 18, 0, 0, TimeSpan.FromHours(-4));
 
-    private static readonly RoleplayLevelInfo LightDay = new(RoleplayLevel.Light, RoleplayDays.Weekend);
-    private static readonly RoleplayLevelInfo MediumDay = new(RoleplayLevel.Medium, RoleplayDays.Weekend);
+    private static readonly RoleplayPeriod Weekend = new(
+        new RoleplayWeekTime(DayOfWeek.Friday, 18, 0),
+        new RoleplayWeekTime(DayOfWeek.Monday, 0, 0),
+        "America/New_York");
+
+    private static readonly RoleplayLevelInfo OnScheduleLight = new(RoleplayLevel.Light, Weekend);
+    private static readonly RoleplayLevelInfo OnScheduleMedium = new(RoleplayLevel.Medium, Weekend);
 
     public override PoolSettings PoolSettings => new()
     {
@@ -123,43 +128,43 @@ public sealed class RoleplayLevelTest : GameTest
     private static string Plain(string markup) => FormattedMessage.FromMarkupOrThrow(markup).ToMarkup();
 
     [Test]
-    [Description("The level is set when a lobby opens, survives midnight and a changed setting until the round is over, and reaches the client.")]
+    [Description("The level is set when a lobby opens, survives the switch time and a changed setting until the round is over, and reaches the client.")]
     public async Task StaysTheSameUntilTheRoundIsOver()
     {
-        await UseClock(Friday);
+        await UseClock(LightTime);
         await NewLobby();
-        await AssertLevel(LightDay, "Friday evening is light.");
+        await AssertLevel(OnScheduleLight, "Friday afternoon is light.");
 
-        await UseClock(Saturday);
-        await AssertLevel(LightDay, "The lobby was already open at midnight.");
+        await UseClock(MediumTime);
+        await AssertLevel(OnScheduleLight, "The lobby was already open at 6 PM.");
 
         await Server.WaitPost(() => _ticker.StartRound());
         await RunTicksSync(10);
-        await AssertLevel(LightDay, "The round started from that lobby.");
+        await AssertLevel(OnScheduleLight, "The round started from that lobby.");
 
         await Server.WaitPost(() => Server.CfgMan.SetCVar(RoleplayLevelCVars.Mode, "medium"));
-        await AssertLevel(LightDay, "A changed setting counts from the next round.");
+        await AssertLevel(OnScheduleLight, "A changed setting counts from the next round.");
 
         await Server.WaitPost(() => Server.CfgMan.SetCVar(RoleplayLevelCVars.Mode, "schedule"));
         await Server.WaitPost(() => _ticker.EndRound());
         Assert.That(_ticker.RunLevel, Is.EqualTo(GameRunLevel.PostRound));
-        await AssertLevel(LightDay, "The round is only over with the next lobby.");
+        await AssertLevel(OnScheduleLight, "The round is only over with the next lobby.");
 
         await NewLobby();
-        await AssertLevel(MediumDay, "The next lobby opened on Saturday.");
+        await AssertLevel(OnScheduleMedium, "The next lobby opened after 6 PM.");
 
         await Server.WaitPost(() => Server.CfgMan.SetCVar(RoleplayLevelCVars.Mode, "light"));
-        await AssertLevel(MediumDay, "A changed setting does not touch the open lobby either.");
+        await AssertLevel(OnScheduleMedium, "A changed setting does not touch the open lobby either.");
 
         await NewLobby();
-        await AssertLevel(new RoleplayLevelInfo(RoleplayLevel.Light, RoleplayDays.None), "Always light, also on a Saturday.");
+        await AssertLevel(new RoleplayLevelInfo(RoleplayLevel.Light, null), "Always light, also in medium time.");
     }
 
     [Test]
     [Description("The lobby and open rules name the level and follow it. Nobody is asked to accept the rules again.")]
     public async Task PlayersSeeTheLevel()
     {
-        await UseClock(Friday);
+        await UseClock(LightTime);
         await NewLobby();
 
         // The same control is in the pop-up when joining and in the rules window.
@@ -168,15 +173,15 @@ public sealed class RoleplayLevelTest : GameTest
         {
             popup = new RulesPopup();
             _ui.WindowRoot.AddChild(popup);
-            Check(LightDay, "Light roleplay");
+            Check(OnScheduleLight, "Light roleplay");
         });
 
-        await UseClock(Saturday);
+        await UseClock(MediumTime);
         await NewLobby();
 
         await Client.WaitAssertion(() =>
         {
-            Check(MediumDay, "Medium roleplay");
+            Check(OnScheduleMedium, "Medium roleplay");
             Assert.That(_ui.WindowRoot.Children.OfType<RulesPopup>().Count(), Is.EqualTo(1), "The rules came up again.");
             popup.Orphan();
         });
@@ -188,7 +193,7 @@ public sealed class RoleplayLevelTest : GameTest
             {
                 Assert.That(lobby.RoleplayPanel.Visible, Is.True);
                 Assert.That(lobby.RoleplayValue.Text, Is.EqualTo(name));
-                Assert.That(lobby.RoleplayPanel.ToolTip, Does.EndWith("The server is light on weekdays and medium at weekends."));
+                Assert.That(lobby.RoleplayPanel.ToolTip, Does.EndWith("The server is medium from Friday 6:00 PM to Monday 12:00 AM (US Eastern time), and light the rest of the week."));
                 Assert.That(Notices(popup), Is.EqualTo(new[]
                 {
                     Plain(RoleplayLevelText.RulesNotice(level)),
@@ -202,9 +207,9 @@ public sealed class RoleplayLevelTest : GameTest
     [Description("The admin command shows this round's level, the level a new round would get, and the settings.")]
     public async Task CommandShowsTheLevel()
     {
-        await UseClock(Friday);
+        await UseClock(LightTime);
         await NewLobby();
-        await UseClock(Saturday);
+        await UseClock(MediumTime);
 
         var console = Server.ResolveDependency<IConsoleHost>();
         var shell = new RecordingShell(console);
@@ -215,7 +220,7 @@ public sealed class RoleplayLevelTest : GameTest
         {
             "This round: Light roleplay",
             "A new round opened now: Medium roleplay",
-            "Setting: schedule. Medium days: Saturday and Sunday. Time there: Saturday, 00:00 (America/New_York).",
+            "Setting: schedule. Medium from Friday 6:00 PM to Monday 12:00 AM. Time there: Friday 6:00 PM (America/New_York).",
         }));
     }
 
@@ -223,21 +228,21 @@ public sealed class RoleplayLevelTest : GameTest
     [Description("The rules that an admin shows to a player name the level of this round.")]
     public async Task ShowRulesNamesTheLevel()
     {
-        await UseClock(Saturday);
+        await UseClock(MediumTime);
         await NewLobby();
-        await AssertLevel(MediumDay, "Saturday is medium.");
+        await AssertLevel(OnScheduleMedium, "Friday evening is medium.");
 
         var name = ServerSession!.Name;
         await Server.WaitPost(() => Server.ResolveDependency<IConsoleHost>().ExecuteCommand($"showrules {name} 0"));
-        await AssertLevel(MediumDay, "Showing the rules does not change the level.");
+        await AssertLevel(OnScheduleMedium, "Showing the rules does not change the level.");
 
         await Client.WaitAssertion(() =>
         {
             var popup = _ui.WindowRoot.Children.OfType<RulesPopup>().Single();
             Assert.That(Notices(popup), Is.EqualTo(new[]
             {
-                Plain(RoleplayLevelText.RulesNotice(MediumDay)),
-                Plain(RoleplayLevelText.MediumRuleNotice(MediumDay)),
+                Plain(RoleplayLevelText.RulesNotice(OnScheduleMedium)),
+                Plain(RoleplayLevelText.MediumRuleNotice(OnScheduleMedium)),
             }));
 
             // Takes it away again, as the accept button does.
@@ -263,21 +268,21 @@ public sealed class RoleplayLevelTest : GameTest
     private async Task NewLobbyOnEmptyServer()
     {
         await Disconnect();
-        await UseClock(Friday);
+        await UseClock(LightTime);
         await Server.WaitPost(() => _ticker.RestartRound());
         await RunTicksSync(10);
-        await Server.WaitAssertion(() => Assert.That(_roleplay.Current, Is.EqualTo(LightDay), "Friday evening is light."));
-        await UseClock(Saturday);
+        await Server.WaitAssertion(() => Assert.That(_roleplay.Current, Is.EqualTo(OnScheduleLight), "Friday afternoon is light."));
+        await UseClock(MediumTime);
     }
 
     [Test]
-    [Description("If a lobby opened on an empty server, the date counts from when the first player comes in.")]
-    public async Task EmptyLobbyTakesTheDayOfTheFirstPlayer()
+    [Description("If a lobby opened on an empty server, the time counts from when the first player comes in.")]
+    public async Task EmptyLobbyTakesTheTimeOfTheFirstPlayer()
     {
         var name = ServerSession!.Name;
         await NewLobbyOnEmptyServer();
         await Connect(name);
-        await AssertLevel(MediumDay, "The first player came on Saturday.");
+        await AssertLevel(OnScheduleMedium, "The first player came after 6 PM.");
     }
 
     [Test]
@@ -298,36 +303,37 @@ public sealed class RoleplayLevelTest : GameTest
 
         await Connect(name);
         await Server.WaitAssertion(() => Assert.That(Server.PlayerMan.PlayerCount, Is.EqualTo(2)));
-        await AssertLevel(MediumDay, "The first player came on Saturday.");
+        await AssertLevel(OnScheduleMedium, "The first player came after 6 PM.");
         await Server.WaitPost(() => Server.PlayerMan.RemoveSession(other));
     }
 
     [Test]
-    [Description("A lobby that already had a player keeps its level when that player leaves and comes back after midnight.")]
+    [Description("A lobby that already had a player keeps its level when that player leaves and comes back after the switch time.")]
     public async Task ReconnectingKeepsTheLevel()
     {
-        await UseClock(Friday);
+        await UseClock(LightTime);
         await NewLobby();
-        await AssertLevel(LightDay, "Friday evening is light.");
+        await AssertLevel(OnScheduleLight, "Friday afternoon is light.");
 
         var name = ServerSession!.Name;
         await Disconnect();
-        await UseClock(Saturday);
+        await UseClock(MediumTime);
         await Connect(name);
-        await AssertLevel(LightDay, "It is still the same lobby.");
+        await AssertLevel(OnScheduleLight, "It is still the same lobby.");
     }
 
     [Test]
     [Description("Settings that cannot be used are logged and replaced: UTC for the time zone, the schedule for the level.")]
     public async Task BadSettingsAreLoggedAndReplaced()
     {
-        // Friday evening in New York, but already Saturday in UTC.
-        await UseClock(Friday);
+        // Still light in New York, but already past 18:00 in UTC.
+        var mediumInUtc = new RoleplayLevelInfo(RoleplayLevel.Medium, Weekend with { Zone = "UTC" });
+        await UseClock(LightTime);
         await Server.WaitPost(() =>
         {
             Server.CfgMan.SetCVar(RoleplayLevelCVars.TimeZone, "America/Nowhere");
             Server.CfgMan.SetCVar(RoleplayLevelCVars.Mode, "heavy");
-            Server.CfgMan.SetCVar(RoleplayLevelCVars.MediumDays, "Saturday,Sunday,Caturday");
+            Server.CfgMan.SetCVar(RoleplayLevelCVars.MediumStart, "Caturday 18:00");
         });
 
         var errors = new List<string>();
@@ -345,11 +351,11 @@ public sealed class RoleplayLevelTest : GameTest
         try
         {
             await NewLobby();
-            await AssertLevel(MediumDay, "It is Saturday in UTC.");
+            await AssertLevel(mediumInUtc, "It is Friday evening in UTC.");
 
             await Server.WaitPost(() => Server.CfgMan.SetCVar(RoleplayLevelCVars.TimeZone, ""));
             await NewLobby();
-            await AssertLevel(MediumDay, "No name is UTC as well.");
+            await AssertLevel(mediumInUtc, "No name is UTC as well.");
         }
         finally
         {

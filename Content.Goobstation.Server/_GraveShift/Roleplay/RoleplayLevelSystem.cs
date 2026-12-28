@@ -108,11 +108,14 @@ public sealed partial class RoleplayLevelSystem : EntitySystem
             mode = RoleplayLevelMode.Schedule;
         }
 
-        var days = RoleplaySchedule.ParseDays(_cfg.GetCVar(RoleplayLevelCVars.MediumDays), out var unknown);
-        if (unknown.Count > 0)
+        var start = ReadWeekTime(RoleplayLevelCVars.MediumStart);
+        var end = ReadWeekTime(RoleplayLevelCVars.MediumEnd);
+        if (start == end)
         {
-            Log.Error($"{RoleplayLevelCVars.MediumDays.Name} has words that are not days: {string.Join(", ", unknown)}. " +
-                      "Write full English names, for example \"Saturday,Sunday\". Leaving them out.");
+            Log.Error($"{RoleplayLevelCVars.MediumStart.Name} and {RoleplayLevelCVars.MediumEnd.Name} are the same time. " +
+                      $"Using the usual times. For one level all the time, set {RoleplayLevelCVars.Mode.Name} to light or medium.");
+            RoleplaySchedule.TryParseWeekTime(RoleplayLevelCVars.MediumStart.DefaultValue, out start);
+            RoleplaySchedule.TryParseWeekTime(RoleplayLevelCVars.MediumEnd.DefaultValue, out end);
         }
 
         var zoneName = _cfg.GetCVar(RoleplayLevelCVars.TimeZone);
@@ -123,6 +126,17 @@ public sealed partial class RoleplayLevelSystem : EntitySystem
             zone = TimeZoneInfo.Utc;
         }
 
-        return new RoleplaySchedule(mode, days, zone);
+        return new RoleplaySchedule(mode, start, end, zone);
+    }
+
+    private RoleplayWeekTime ReadWeekTime(CVarDef<string> setting)
+    {
+        var text = _cfg.GetCVar(setting);
+        if (RoleplaySchedule.TryParseWeekTime(text, out var time))
+            return time;
+
+        Log.Error($"{setting.Name} is \"{text}\", but it has to be an English day and a time, for example \"{setting.DefaultValue}\". Using that.");
+        RoleplaySchedule.TryParseWeekTime(setting.DefaultValue, out time);
+        return time;
     }
 }

@@ -11,19 +11,25 @@ namespace Content.Goobstation.Common._GraveShift.Roleplay;
 public sealed class RoleplayLevelCVars
 {
     /// <summary>
-    /// "light", "medium", or "schedule" for medium on <see cref="MediumDays"/> and light on the other days.
+    /// "light", "medium", or "schedule" for medium from <see cref="MediumStart"/> to <see cref="MediumEnd"/> and light otherwise.
     /// </summary>
     public static readonly CVarDef<string> Mode =
         CVarDef.Create("graveshift.roleplay.level", "schedule", CVar.SERVERONLY);
 
     /// <summary>
-    /// The medium roleplay days on schedule: English names of days, separated by commas.
+    /// When medium roleplay starts every week while on schedule: the English name of a day and a time.
     /// </summary>
-    public static readonly CVarDef<string> MediumDays =
-        CVarDef.Create("graveshift.roleplay.medium_days", "Saturday,Sunday", CVar.SERVERONLY);
+    public static readonly CVarDef<string> MediumStart =
+        CVarDef.Create("graveshift.roleplay.medium_start", "Friday 18:00", CVar.SERVERONLY);
 
     /// <summary>
-    /// The time zone in which the days begin and end, as an IANA name such as "America/New_York".
+    /// When medium roleplay ends every week while on schedule. Written like <see cref="MediumStart"/>.
+    /// </summary>
+    public static readonly CVarDef<string> MediumEnd =
+        CVarDef.Create("graveshift.roleplay.medium_end", "Monday 00:00", CVar.SERVERONLY);
+
+    /// <summary>
+    /// The time zone of these two times, as an IANA name such as "America/New_York".
     /// UTC is used when the machine does not know the name.
     /// </summary>
     public static readonly CVarDef<string> TimeZone =

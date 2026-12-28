@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Globalization;
 using Content.Goobstation.Common._GraveShift.Roleplay;
-using Content.Shared.Localizations;
 
 namespace Content.Shared._GraveShift.Roleplay;
 
@@ -10,18 +10,6 @@ namespace Content.Shared._GraveShift.Roleplay;
 /// </summary>
 public static class RoleplayLevelText
 {
-    // The week as people read it, with the weekend at its end.
-    private static readonly RoleplayDays[] Week =
-    {
-        RoleplayDays.Monday,
-        RoleplayDays.Tuesday,
-        RoleplayDays.Wednesday,
-        RoleplayDays.Thursday,
-        RoleplayDays.Friday,
-        RoleplayDays.Saturday,
-        RoleplayDays.Sunday,
-    };
-
     public static string Name(RoleplayLevel level)
     {
         return Loc.GetString("roleplay-level-name", ("level", Key(level)));
@@ -42,7 +30,7 @@ public static class RoleplayLevelText
     /// </summary>
     public static string RulesNotice(RoleplayLevelInfo info)
     {
-        var text = Loc.GetString("roleplay-level-rules", ("level", Key(info.Level)), ("schedule", ScheduleKey(info)));
+        var text = Loc.GetString("roleplay-level-rules", ("level", Key(info.Level)));
         return WithSchedule(text, " ", info) + " " + Loc.GetString("roleplay-level-rules-fixed");
     }
 
@@ -51,53 +39,52 @@ public static class RoleplayLevelText
     /// </summary>
     public static string MediumRuleNotice(RoleplayLevelInfo info)
     {
-        return Loc.GetString("roleplay-level-medium-rule", ("level", Key(info.Level)), ("schedule", ScheduleKey(info)));
+        return Loc.GetString("roleplay-level-medium-rule", ("level", Key(info.Level)));
     }
 
     /// <summary>
     /// What Discord is told when new rounds get another level.
     /// </summary>
     /// <param name="running">The level of a round that is still going on with another one, or null.</param>
-    public static (string Title, string Text) Discord(RoleplayLevelInfo info, RoleplayLevel? running)
+    /// <param name="nextChange">When the level changes again, or null if it does not.</param>
+    public static (string Title, string Text) Discord(RoleplayLevelInfo info, RoleplayLevel? running, DateTimeOffset? nextChange)
     {
         var text = WithSchedule(Loc.GetString("roleplay-level-discord-text", ("level", Key(info.Level))), "\n\n", info);
+
+        // Discord shows this to everyone in their own time zone.
+        if (nextChange is { } next)
+            text += "\n" + Loc.GetString("roleplay-level-discord-next", ("time", $"<t:{next.ToUnixTimeSeconds()}:F>"));
+
         if (running is { } old)
             text += "\n\n" + Loc.GetString("roleplay-level-discord-running", ("level", Key(old)));
 
         return (Loc.GetString("roleplay-level-discord-title", ("level", Key(info.Level))), text);
     }
 
-    public static string Days(RoleplayDays days)
+    public static string Time(RoleplayWeekTime time)
     {
-        var names = new List<string>();
-        foreach (var day in Week)
-        {
-            if ((days & day) != 0)
-                names.Add(Loc.GetString("roleplay-level-day", ("day", day.ToString())));
-        }
-
-        return ContentLocalizationManager.FormatList(names);
+        var clock = DateTime.UnixEpoch.AddMinutes(time.MinuteOfDay).ToString("h:mm tt", CultureInfo.InvariantCulture);
+        return Loc.GetString("roleplay-level-time", ("day", time.Day.ToString()), ("time", clock));
     }
 
     private static string WithSchedule(string text, string separator, RoleplayLevelInfo info)
     {
-        if (!info.OnSchedule)
+        if (info.MediumPeriod is not { } period)
             return text;
 
-        var schedule = info.MediumDays == RoleplayDays.Weekend
-            ? Loc.GetString("roleplay-level-schedule-weekend")
-            : Loc.GetString("roleplay-level-schedule-days", ("days", Days(info.MediumDays)));
+        // "America/New_York": the last part is a city that people know.
+        var zone = Loc.GetString("roleplay-level-zone",
+            ("zone", period.Zone.Replace('/', '_')),
+            ("city", period.Zone.Split('/')[^1].Replace('_', ' ')));
 
-        return text + separator + schedule;
+        return text + separator + Loc.GetString("roleplay-level-schedule",
+            ("start", Time(period.Start)),
+            ("end", Time(period.End)),
+            ("zone", zone));
     }
 
     private static string Key(RoleplayLevel level)
     {
         return level == RoleplayLevel.Medium ? "medium" : "light";
-    }
-
-    private static string ScheduleKey(RoleplayLevelInfo info)
-    {
-        return info.OnSchedule ? "yes" : "no";
     }
 }

@@ -24,7 +24,13 @@ public sealed class SendRulesInformationMessage : NetMessage
         PopupTime = buffer.ReadFloat();
         CoreRules = buffer.ReadString();
         ShouldShowRules = buffer.ReadBoolean();
-        RoleplayLevel = new RoleplayLevelInfo((RoleplayLevel) buffer.ReadByte(), (RoleplayDays) buffer.ReadByte()); // GraveShift
+        // GraveShift start
+        var level = (RoleplayLevel) buffer.ReadByte();
+        var period = buffer.ReadBoolean()
+            ? new RoleplayPeriod(new RoleplayWeekTime(buffer.ReadUInt16()), new RoleplayWeekTime(buffer.ReadUInt16()), buffer.ReadString())
+            : null;
+        RoleplayLevel = new RoleplayLevelInfo(level, period);
+        // GraveShift end
     }
 
     public override void WriteToBuffer(NetOutgoingMessage buffer, IRobustSerializer serializer)
@@ -32,8 +38,16 @@ public sealed class SendRulesInformationMessage : NetMessage
         buffer.Write(PopupTime);
         buffer.Write(CoreRules);
         buffer.Write(ShouldShowRules);
-        buffer.Write((byte) RoleplayLevel.Level); // GraveShift
-        buffer.Write((byte) RoleplayLevel.MediumDays); // GraveShift
+        // GraveShift start
+        buffer.Write((byte) RoleplayLevel.Level);
+        buffer.Write(RoleplayLevel.MediumPeriod != null);
+        if (RoleplayLevel.MediumPeriod is { } period)
+        {
+            buffer.Write(period.Start.Minutes);
+            buffer.Write(period.End.Minutes);
+            buffer.Write(period.Zone);
+        }
+        // GraveShift end
     }
 }
 

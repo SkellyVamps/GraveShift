@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Globalization;
 using Content.Goobstation.Common._GraveShift.Roleplay;
 
 namespace Content.Goobstation.Server._GraveShift.Roleplay;
@@ -14,28 +15,55 @@ public enum RoleplayLevelMode : byte
 /// <summary>
 /// Works out the roleplay level of a moment from the server's settings.
 /// </summary>
-public sealed record RoleplaySchedule(RoleplayLevelMode Mode, RoleplayDays MediumDays, TimeZoneInfo Zone)
+public sealed record RoleplaySchedule(RoleplayLevelMode Mode, RoleplayWeekTime Start, RoleplayWeekTime End, TimeZoneInfo Zone)
 {
+    private static readonly string[] TimeFormats = { "H:mm", "h:mm tt", "h:mmtt", "h tt", "htt" };
+
+    public RoleplayPeriod Period => new(Start, End, Zone.Id);
+
     public RoleplayLevelInfo At(DateTimeOffset time)
     {
         switch (Mode)
         {
             case RoleplayLevelMode.Light:
-                return new RoleplayLevelInfo(RoleplayLevel.Light, RoleplayDays.None);
+                return new RoleplayLevelInfo(RoleplayLevel.Light, null);
             case RoleplayLevelMode.Medium:
-                return new RoleplayLevelInfo(RoleplayLevel.Medium, RoleplayDays.None);
+                return new RoleplayLevelInfo(RoleplayLevel.Medium, null);
         }
 
-        var today = (RoleplayDays) (1 << (int) LocalTime(time).DayOfWeek);
-        var level = (MediumDays & today) != 0 ? RoleplayLevel.Medium : RoleplayLevel.Light;
+        var period = Period;
+        return new RoleplayLevelInfo(period.Contains(WeekTime(LocalTime(time))) ? RoleplayLevel.Medium : RoleplayLevel.Light, period);
+    }
 
-        // With every day the same, there is no schedule to tell players about.
-        return new RoleplayLevelInfo(level, MediumDays == RoleplayDays.All ? RoleplayDays.None : MediumDays);
+    /// <summary>
+    /// When the level changes next after a moment, or null if it does not depend on the time.
+    /// </summary>
+    public DateTimeOffset? NextChange(DateTimeOffset time)
+    {
+        if (Mode != RoleplayLevelMode.Schedule)
+            return null;
+
+        var local = LocalTime(time).DateTime;
+        var next = Period.Contains(WeekTime(local)) ? End : Start;
+        var date = local.Date.AddDays(((int) next.Day - (int) local.DayOfWeek + 7) % 7).AddMinutes(next.MinuteOfDay);
+        if (date <= local)
+            date = date.AddDays(7);
+
+        // An hour that is left out when the clocks go forward.
+        if (Zone.IsInvalidTime(date))
+            date = date.AddHours(1);
+
+        return new DateTimeOffset(date, Zone.GetUtcOffset(date));
     }
 
     public DateTimeOffset LocalTime(DateTimeOffset time)
     {
         return TimeZoneInfo.ConvertTime(time, Zone);
+    }
+
+    public static RoleplayWeekTime WeekTime(DateTimeOffset local)
+    {
+        return new RoleplayWeekTime(local.DayOfWeek, local.Hour, local.Minute);
     }
 
     public static bool TryParseMode(string text, out RoleplayLevelMode mode)
@@ -44,22 +72,21 @@ public sealed record RoleplaySchedule(RoleplayLevelMode Mode, RoleplayDays Mediu
     }
 
     /// <summary>
-    /// Reads names of days separated by commas. Words that are no day are left out and returned in <paramref name="unknown"/>.
+    /// Reads the English name of a day and a time, such as "Friday 18:00" or "Friday 6:00 PM".
     /// </summary>
-    public static RoleplayDays ParseDays(string text, out List<string> unknown)
+    public static bool TryParseWeekTime(string text, out RoleplayWeekTime time)
     {
-        var days = RoleplayDays.None;
-        unknown = new List<string>();
-
-        foreach (var word in text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        time = default;
+        var words = text.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (words.Length != 2 ||
+            !TryParseName<DayOfWeek>(words[0], out var day) ||
+            !TimeOnly.TryParseExact(words[1], TimeFormats, CultureInfo.InvariantCulture, DateTimeStyles.None, out var clock))
         {
-            if (TryParseName<DayOfWeek>(word, out var day))
-                days |= (RoleplayDays) (1 << (int) day);
-            else
-                unknown.Add(word);
+            return false;
         }
 
-        return days;
+        time = new RoleplayWeekTime(day, clock.Hour, clock.Minute);
+        return true;
     }
 
     // Enum.TryParse also takes numbers, which nobody means here.

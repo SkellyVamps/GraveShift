@@ -337,5 +337,7 @@ Entries:
   changes:
   - type: Add
     message: "Discord can be told when new rounds change between light and medium roleplay."
+  - type: Tweak
+    message: "Medium roleplay is now from Friday 6 PM to Monday 12 AM, US Eastern time."
   id: 29
   time: '2026-12-28T02:00:00.0000000+00:00'

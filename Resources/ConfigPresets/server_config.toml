@@ -59,13 +59,14 @@ id = "GraveShift"
 
 [graveshift.roleplay]
 # Roleplay level of the server. The lobby and the top of the rules show it to players.
-# "light" or "medium" for always the same level, "schedule" for medium on the days below and light on the others.
+# "light" or "medium" for always the same level, "schedule" for medium between the two times below and light otherwise.
 # The level is set when the lobby of a new round opens, so rules never change during a round and changes here count from the next one.
-# If that lobby opened on an empty server, the day on which its first player comes in counts.
+# If that lobby opened on an empty server, the time at which its first player comes in counts.
 level = "schedule"
-# The medium roleplay days while on schedule. Full English names, separated by commas.
-medium_days = "Saturday,Sunday"
-# The time zone in which those days begin and end. The same names work on Windows and Linux, for example "Europe/London".
+# When medium roleplay starts and ends every week while on schedule: a full English day and a time, "18:00" or "6:00 PM".
+medium_start = "Friday 18:00"
+medium_end = "Monday 00:00"
+# The time zone of those two times. The same names work on Windows and Linux, for example "Europe/London".
 # UTC is used, with an error in the log, if the name is not known.
 time_zone = "America/New_York"
 
@@ -157,7 +158,7 @@ telegram = ""
 ahelp_webhook = ""
 # Discord webhook to send round restart messages to.
 round_update_webhook = ""
-# Discord webhook to announce when new rounds change to light or medium roleplay. It is sent when the day begins, also while
+# Discord webhook to announce when new rounds change to light or medium roleplay. It is sent when that time comes, also while
 # the server is empty. If the server was off at that moment, it is sent after the next start.
 rp_update_webhook = ""
 # Role ID to ping when the round ends.

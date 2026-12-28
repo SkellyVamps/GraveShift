@@ -19,8 +19,8 @@ namespace Content.IntegrationTests.Tests._GraveShift.Roleplay;
 [TestOf(typeof(RoleplayLevelSystem))]
 public sealed class RoleplayDiscordTest : GameTest
 {
-    private static readonly DateTimeOffset Friday = new(2026, 7, 10, 23, 59, 0, TimeSpan.FromHours(-4));
-    private static readonly DateTimeOffset Saturday = new(2026, 7, 11, 0, 0, 0, TimeSpan.FromHours(-4));
+    private static readonly DateTimeOffset LightTime = new(2026, 7, 10, 17, 59, 0, TimeSpan.FromHours(-4));
+    private static readonly DateTimeOffset MediumTime = new(2026, 7, 10, 18, 0, 0, TimeSpan.FromHours(-4));
     private static readonly DateTimeOffset Monday = new(2026, 7, 13, 0, 0, 0, TimeSpan.FromHours(-4));
 
     private const string Url = "https://example.invalid/webhook";
@@ -54,7 +54,7 @@ public sealed class RoleplayDiscordTest : GameTest
         await base.DoSetup();
         await Server.WaitPost(() =>
         {
-            _clock.Now = Friday;
+            _clock.Now = LightTime;
             _roleplay.Clock = _clock;
             _roleplay.SendToDiscord = (url, payload) =>
             {
@@ -96,28 +96,29 @@ public sealed class RoleplayDiscordTest : GameTest
     [Description("Each change is announced once, and says when the current round keeps its old level.")]
     public async Task AnnouncesEachChangeOnce()
     {
-        await CheckAt(Friday);
-        await CheckAt(Saturday);
+        await CheckAt(LightTime);
+        await CheckAt(MediumTime);
         Assert.That(_tries, Is.Zero, "No webhook is set.");
 
         await UseWebhook();
         await Server.WaitPost(() =>
         {
-            _clock.Now = Friday;
+            _clock.Now = LightTime;
             _ticker.RestartRound();
             _ticker.StartRound();
         });
-        await CheckAt(Friday);
+        await CheckAt(LightTime);
         Assert.That(_tries, Is.Zero, "The first start with a webhook is no change.");
 
-        await CheckAt(Saturday);
-        await CheckAt(Saturday);
+        await CheckAt(MediumTime);
+        await CheckAt(MediumTime);
         Assert.That(_sent, Has.Count.EqualTo(1));
         using (Assert.EnterMultipleScope())
         {
             Assert.That(_sent[0].Title, Is.EqualTo("New rounds are now medium roleplay"));
             Assert.That(_sent[0].Description, Does.Contain("The current round stays light roleplay until it is over."));
-            Assert.That(_sent[0].Description, Does.Contain("The server is light on weekdays and medium at weekends."));
+            Assert.That(_sent[0].Description, Does.Contain("The server is medium from Friday 6:00 PM to Monday 12:00 AM (US Eastern time), and light the rest of the week."));
+            Assert.That(_sent[0].Description, Does.Contain($"Next change: <t:{Monday.ToUnixTimeSeconds()}:F>"));
         }
 
         await Server.WaitPost(() => Assert.That(_resources.UserData.ReadAllText(RoleplayLevelSystem.AnnouncedFile),
@@ -126,7 +127,7 @@ public sealed class RoleplayDiscordTest : GameTest
 
         // The next round is medium too, so nothing is said about it.
         await Server.WaitPost(() => _ticker.RestartRound());
-        await CheckAt(Saturday);
+        await CheckAt(MediumTime);
         Assert.That(_sent, Has.Count.EqualTo(1));
 
         await CheckAt(Monday);
@@ -139,16 +140,16 @@ public sealed class RoleplayDiscordTest : GameTest
     public async Task TriesAgain()
     {
         await UseWebhook();
-        await CheckAt(Friday);
+        await CheckAt(LightTime);
         _arrives = false;
 
-        await CheckAt(Saturday);
-        await CheckAt(Saturday.AddMinutes(1));
+        await CheckAt(MediumTime);
+        await CheckAt(MediumTime.AddMinutes(1));
         Assert.That(_tries, Is.EqualTo(1), "It must not flood Discord.");
 
         _arrives = true;
-        await CheckAt(Saturday.AddMinutes(6));
-        await CheckAt(Saturday.AddMinutes(12));
+        await CheckAt(MediumTime.AddMinutes(6));
+        await CheckAt(MediumTime.AddMinutes(12));
         Assert.That(_tries, Is.EqualTo(2));
         Assert.That(_sent.Select(e => e.Title), Is.EqualTo(new[] { "New rounds are now medium roleplay" }));
     }

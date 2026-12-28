@@ -51,7 +51,8 @@ public sealed partial class RoleplayLevelSystem
 
         // The settings are read once and not at every check, because each reading logs what is wrong with them.
         Subs.CVar(_cfg, RoleplayLevelCVars.Mode, _ => _currentSettings = null);
-        Subs.CVar(_cfg, RoleplayLevelCVars.MediumDays, _ => _currentSettings = null);
+        Subs.CVar(_cfg, RoleplayLevelCVars.MediumStart, _ => _currentSettings = null);
+        Subs.CVar(_cfg, RoleplayLevelCVars.MediumEnd, _ => _currentSettings = null);
         Subs.CVar(_cfg, RoleplayLevelCVars.TimeZone, _ => _currentSettings = null);
         Subs.CVar(_cfg, RoleplayLevelCVars.DiscordWebhook, url =>
         {
@@ -60,7 +61,7 @@ public sealed partial class RoleplayLevelSystem
             _nextTry = default;
         }, true);
 
-        // An empty server is paused and doesn't update its systems, but the day changes there too.
+        // An empty server is paused and doesn't update its systems, but the level changes there too.
         _discordTimer = new Timer(_ => _tasks.RunOnMainThread(CheckDiscord), null, CheckInterval, CheckInterval);
     }
 
@@ -97,7 +98,7 @@ public sealed partial class RoleplayLevelSystem
             if (_announced == info.Level || now < _nextTry)
                 return;
 
-            if (await SendToDiscord(_webhook, CreateAnnouncement(info)))
+            if (await SendToDiscord(_webhook, CreateAnnouncement(info, _currentSettings.NextChange(now))))
             {
                 SaveAnnounced(info.Level);
                 return;
@@ -123,12 +124,12 @@ public sealed partial class RoleplayLevelSystem
         }
     }
 
-    private WebhookPayload CreateAnnouncement(RoleplayLevelInfo info)
+    private WebhookPayload CreateAnnouncement(RoleplayLevelInfo info, DateTimeOffset? nextChange)
     {
         // A lobby that waits for its first player still takes the new level. Any other lobby or round keeps its own.
         var waiting = _awaitingFirstPlayer && _ticker.RunLevel == GameRunLevel.PreRoundLobby;
         RoleplayLevel? running = waiting || Current.Level == info.Level ? null : Current.Level;
-        var (title, text) = RoleplayLevelText.Discord(info, running);
+        var (title, text) = RoleplayLevelText.Discord(info, running, nextChange);
         var color = info.Level == RoleplayLevel.Medium ? MediumColor : LightColor;
 
         return new WebhookPayload
