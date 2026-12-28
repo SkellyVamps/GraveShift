@@ -66,4 +66,4 @@ How wounds of a Human look. LooksRecord says how to renew this file.
 
 == the hurt left arm that came off
 limb: Mobs/Species/Human/parts.rsi l_arm, #99633DFF
-limb: _Shitmed/Mobs/Effects/brute_damage.rsi LArm_Brute, #990000FF
+limb: _Shitmed/Mobs/Effects/brute_damage.rsi LArm_Brute, #FF0000FF

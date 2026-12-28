@@ -4,10 +4,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Content.Shared._GraveShift.Humanoid;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Maths;
+using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Body.Looks;
 
@@ -29,16 +31,16 @@ public sealed class AllowedMarkingsTest : LooksTest
         return marking.MarkingCategory is MarkingCategories.Hair or MarkingCategories.FacialHair;
     }
 
-    private static List<Marking> Validated(IEnumerable<Marking> markings, Color skin, string species, Sex sex)
+    private List<Marking> Validated(IEnumerable<Marking> markings, Color skin, string species, Sex sex)
     {
-        var looks = new HumanoidCharacterAppearance(HairStyles.DefaultHairStyle,
-            Color.Black,
-            HairStyles.DefaultFacialHairStyle,
-            Color.Black,
-            Color.Black,
-            skin,
-            markings.ToList());
-        return HumanoidCharacterAppearance.EnsureValid(looks, species, sex).Markings;
+        var looks = new HumanoidCharacterAppearance(Color.Black, skin, MarkingMan.Looks.ConvertMarkings(markings, species, []));
+        return LooksConverter.Flatten(HumanoidCharacterAppearance.EnsureValid(looks, species, sex).Markings);
+    }
+
+    private Marking Dressed(Marking marking, Color skin, string species)
+    {
+        var looks = new HumanoidCharacterAppearance(Color.Black, skin, MarkingMan.Looks.ConvertMarkings([marking], species, []));
+        return LooksConverter.Flatten(MarkingMan.Looks.Dress(looks, species).Markings).First(m => m.MarkingId == marking.MarkingId);
     }
 
     private static void AddWrapped(List<string> page, IEnumerable<string> words)
@@ -169,8 +171,7 @@ public sealed class AllowedMarkingsTest : LooksTest
             foreach (var marking in category)
             {
                 var worn = Colored(marking.ID);
-                var kept = Validate(marking, worn);
-                if (kept == null)
+                if (Validate(marking, worn) is not { } kept)
                 {
                     if (offered.Contains(marking.ID))
                         words.Add(marking.ID + "!");
@@ -188,9 +189,11 @@ public sealed class AllowedMarkingsTest : LooksTest
                 var sign = offered.Contains(marking.ID) ? string.Empty : "^";
                 if (!IsHair(marking))
                 {
-                    if (!kept.MarkingColors.SequenceEqual(worn.MarkingColors))
+                    // The chosen colour is saved. The skin's comes when the character is dressed.
+                    var shown = marking.ForcedColoring && !MarkingMan.Looks.MustMatchSkin(species.ID, marking.BodyPart, out _) ? kept : Dressed(kept, skin, species.ID);
+                    if (!shown.MarkingColors.SequenceEqual(worn.MarkingColors))
                     {
-                        Assert.That(kept.MarkingColors.Select(c => c.WithAlpha(1f)), Is.All.EqualTo(skin.WithAlpha(1f)),
+                        Assert.That(shown.MarkingColors.Select(c => c.WithAlpha(1f)), Is.All.EqualTo(skin.WithAlpha(1f)),
                             $"{species.ID}, {marking.ID}: other colours than those chosen or the skin's");
                         sign += "*";
                     }
@@ -214,8 +217,14 @@ public sealed class AllowedMarkingsTest : LooksTest
             else
             {
                 var fits = Validated(allowed, skin, species.ID, sex);
-                Assert.That(fits.Select(m => m.MarkingId), Is.EqualTo(allowed.Take(fits.Count).Select(m => m.MarkingId)),
-                    $"{species.ID}, {category.Key}: the first ones stay when there are too many.");
+                // Every layer has its own limit.
+                foreach (var layer in allowed.GroupBy(m => MarkingMan.Markings[m.MarkingId].BodyPart))
+                {
+                    var kept = fits.Where(m => MarkingMan.Markings[m.MarkingId].BodyPart == layer.Key).Select(m => m.MarkingId).ToList();
+                    Assert.That(kept, Is.Not.Empty.And.EqualTo(layer.Take(kept.Count).Select(m => m.MarkingId)),
+                        $"{species.ID}, {category.Key}, {layer.Key}: the first ones stay when there are too many.");
+                }
+
                 limit = fits.Count < allowed.Count ? $"at most {fits.Count}" : "all fit at once";
             }
 
@@ -225,7 +234,7 @@ public sealed class AllowedMarkingsTest : LooksTest
                 details += $", {notOffered} more would be worn but aren't offered";
             if (Looks.Required(category.Key, species.ID))
                 details += ", required";
-            var added = category.Select(m => m.ID).Where(given.Contains).ToList();
+            var added = category.Select(m => m.ID).Where(id => given.Contains(id)).ToList();
             if (added.Count > 0)
                 details += $", given if none is chosen: {string.Join(", ", added)}";
             lines.Add($"{details} | {string.Join(' ', words)}");
@@ -244,7 +253,7 @@ public sealed class AllowedMarkingsTest : LooksTest
                 var profile = WithMarkings(bareProfile, [style.MarkingId]);
                 profile = profile.WithCharacterAppearance(HumanoidCharacterAppearance.EnsureValid(profile.Appearance, species.ID, sex));
                 Humanoids.LoadProfile(wearer, profile);
-                if (Looks.Markings(wearer).FirstOrDefault(m => m.MarkingId == style.MarkingId) is not { } found)
+                if (Looks.Markings(wearer).FirstOrNull(m => m.MarkingId == style.MarkingId) is not { } found)
                     continue;
 
                 worn.Add(style.MarkingId);
@@ -268,7 +277,7 @@ public sealed class AllowedMarkingsTest : LooksTest
             // Most markings belong to other species. Checking all of them would take minutes, so only some are tried.
             if (!can && checkedOnes++ % 25 != 0)
                 return null;
-            var kept = Validated([worn], skin, species.ID, sex).SingleOrDefault(m => m.MarkingId == marking.ID);
+            var kept = Validated([worn], skin, species.ID, sex).Cast<Marking?>().SingleOrDefault(m => m!.Value.MarkingId == marking.ID);
             if (!can)
                 Assert.That(kept, Is.Null, $"{species.ID} keeps {marking.ID}, which is for others.");
             return kept;

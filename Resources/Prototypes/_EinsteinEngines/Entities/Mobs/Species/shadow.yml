@@ -8,7 +8,6 @@
   components:
   - type: Absorbable # idk why
   - type: HumanoidAppearance
-    species: Shadow
   - type: Fingerprint
   - type: Blindable
   - type: FireVisuals
@@ -62,12 +61,11 @@
   - type: ZombieImmune # Goobstation
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyShadow, BaseSpeciesDummy ] # GraveShift
   id: MobShadowDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Shadow
 
 - type: entity
   parent: BaseMobShadow

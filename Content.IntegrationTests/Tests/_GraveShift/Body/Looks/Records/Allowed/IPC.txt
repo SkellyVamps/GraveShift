@@ -161,7 +161,7 @@ What a character of IPC may look like. LooksRecord says how to renew this file.
   loose_slicked mcsqueeb mediumbraid mia newyou phoenix phoenix_half_shaven poofy punktails quadcurls ring_tails
   rowbraid rowdualtail royal_curls runner sabitsuki scully short_tassles shortbob shortside sleaze slightlymessy spicy
   stacy strict toriyama tri_bun_long twintailsberly violet violet_ponytail viper volajupompless ziegler zoey
-[Head] 23 allowed, at most 1, limit 1, required, given if none is chosen: MobIPCHeadDefault
+[Head] 23 allowed, at most 2, limit 1, required, given if none is chosen: MobIPCHeadDefault
   AndroidDefaultHead AndroidHeadFemaleSynt CyberLimbsMarkingBishopHead CyberLimbsMarkingBishopHeadAlt
   CyberLimbsMarkingBishopHeadAlt1 CyberLimbsMarkingHesphiastosHead CyberLimbsMarkingHesphiastosHeadAlt
   CyberLimbsMarkingMorpheusHead CyberLimbsMarkingMorpheusHeadAlt CyberLimbsMarkingShellguardHead
@@ -189,7 +189,7 @@ What a character of IPC may look like. LooksRecord says how to renew this file.
   CyberLimbsMarkingWardtakahashiLHand CyberLimbsMarkingXionLHand CyberLimbsMarkingZenghuLHand
   CyberlimbLHandHephaestusTitan CyberlimbLHandXion IPCLHand IPSLHand MCGLHand MobIPCLHandDefault PawsitronsLHand
   SGMLHand SteampunkLHand
-[LeftLeg] 22 allowed, at most 1, limit 1, given if none is chosen: MobIPCLLegDefault
+[LeftLeg] 22 allowed, at most 3, limit 1, given if none is chosen: MobIPCLLegDefault
   AndroidDefaultLLeg AndroidScrapLegLeft AndroidSyntLegLeft BS2LLeg BSHLLeg CyberLimbsMarkingBishopLLeg
   CyberLimbsMarkingHesphiastosLLeg CyberLimbsMarkingMorpheusLLeg CyberLimbsMarkingShellguardLLeg
   CyberLimbsMarkingWardtakahashiLLeg CyberLimbsMarkingXionLLeg CyberLimbsMarkingZenghuLLeg HI2LLeg IPCLLeg IPSLLeg
@@ -218,7 +218,7 @@ What a character of IPC may look like. LooksRecord says how to renew this file.
   CyberLimbsMarkingWardtakahashiRLeg CyberLimbsMarkingXionRLeg CyberLimbsMarkingZenghuRLeg HI2RLeg IPCRLeg IPSRLeg
   MobIPCRLegDefault PawsitronsRLeg SGMRLeg SteampunkRLeg WTMRLeg XM2RLeg ZHPRLeg
 [Snout] 1 allowed, all fit at once, limit none
-  IPCsnoutysmile
+  IPCsnoutysmile^
 [Tail] 26 allowed, all fit at once, limit none
   AndroidCatTail BunnyTail BunnyTailAlt DobleFur FluffyTail FoxNineTails FoxThreeTails HorseTailCulty HorseTailLong
   IPCTailClawTail IPCTailClawTailAnim IPCTailCordOutlet IPCTailCutWire IPCTailHologram IPCTailJST IPCTailMiniJack

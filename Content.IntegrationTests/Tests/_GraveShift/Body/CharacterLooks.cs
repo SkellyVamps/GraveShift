@@ -4,11 +4,13 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using Content.Shared._GraveShift.Humanoid;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
 using Robust.Shared.GameObjects;
+using Robust.Shared.IoC;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 
@@ -20,27 +22,41 @@ namespace Content.IntegrationTests.Tests._GraveShift.Body;
 /// </summary>
 public sealed record CharacterLook(string Hair, Color HairColor, string Beard, Color BeardColor, Color Eyes, Color Skin, List<CharacterMarking> Markings)
 {
+    /// <summary>
+    /// In the terms of the version before. Somebody without hair or beard has no colour for it any more, so it is black here.
+    /// Must run on the server's thread.
+    /// </summary>
     public static CharacterLook Of(HumanoidCharacterProfile profile)
     {
-        var look = profile.Appearance;
-        return new CharacterLook(look.HairStyleId,
+        var look = Converter.ConvertBack(profile.Appearance);
+        return new CharacterLook(look.Hair,
             look.HairColor,
-            look.FacialHairStyleId,
-            look.FacialHairColor,
-            look.EyeColor,
-            look.SkinColor,
+            look.Beard,
+            look.BeardColor,
+            look.Eyes,
+            look.Skin,
             look.Markings.Select(marking => new CharacterMarking(marking.MarkingId, marking.MarkingColors.ToArray())).ToList());
     }
 
-    public HumanoidCharacterProfile ApplyTo(HumanoidCharacterProfile profile)
+    private static LooksConverter Converter => IoCManager.Resolve<MarkingManager>().Looks;
+
+    public OldLooks ToOld()
     {
-        return profile.WithCharacterAppearance(new HumanoidCharacterAppearance(Hair,
+        return new OldLooks(Hair,
             HairColor,
             Beard,
             BeardColor,
             Eyes,
             Skin,
-            Markings.Select(marking => new Marking(marking.Id, marking.Colors.ToList())).ToList()));
+            Markings.Select(marking => new Marking(marking.Id, marking.Colors.ToList())).ToList());
+    }
+
+    /// <summary>
+    /// What is unknown doesn't come along. Set the species before.
+    /// </summary>
+    public HumanoidCharacterProfile ApplyTo(HumanoidCharacterProfile profile)
+    {
+        return profile.WithCharacterAppearance(Converter.Convert(ToOld(), profile.Species, []));
     }
 
     /// <summary>
@@ -57,7 +73,7 @@ public sealed record CharacterMarking(string Id, Color[] Colors);
 /// <summary>
 /// The markings of the game and who may wear them. Must run on the server's thread.
 /// </summary>
-public sealed class MarkingCatalog(IPrototypeManager prototypes, MarkingManager manager)
+public sealed class MarkingCatalog(MarkingManager manager)
 {
     /// <summary>
     /// Markings that count towards the same limit, and the limit, in a fixed order. Without hair and beards.
@@ -85,14 +101,13 @@ public sealed class MarkingCatalog(IPrototypeManager prototypes, MarkingManager 
 
     private Group GetGroup(MarkingCategories category, SpeciesPrototype species, Sex sex)
     {
-        var limits = prototypes.Index(species.MarkingPoints).Points;
-        var markings = manager.MarkingsByCategory(category)
-            .Values
-            .Where(marking => manager.CanBeApplied(species.ID, sex, marking, prototypes))
+        var limits = manager.Looks.GetOldLimits(species.ID).Limits;
+        var markings = manager.Markings.Values
+            .Where(marking => marking.MarkingCategory == category && manager.CanBeApplied(species.MarkingsGroup, sex, marking))
             .Select(marking => marking.ID)
             .Order(StringComparer.Ordinal)
             .ToList();
-        return new Group(category.ToString(), limits.TryGetValue(category, out var limit) ? limit.Points : int.MaxValue, markings);
+        return new Group(category.ToString(), limits.TryGetValue(category, out var limit) ? limit : int.MaxValue, markings);
     }
 
     /// <summary>How many colours a marking has, or null if there is no such marking.</summary>
@@ -107,10 +122,13 @@ public sealed class MarkingCatalog(IPrototypeManager prototypes, MarkingManager 
     public string DescribeWorn(IEntityManager entMan, EntityUid uid, IReadOnlySet<string> anyColor)
     {
         var look = entMan.GetComponent<HumanoidAppearanceComponent>(uid);
-        var markings = look.MarkingSet.GetForwardEnumerator().Select(marking => new CharacterMarking(marking.MarkingId, marking.MarkingColors.ToArray())).ToList();
+        var humanoids = entMan.System<SharedHumanoidAppearanceSystem>();
+        humanoids.TryGetTraits(uid, out var traits);
+        humanoids.TryGetColors(uid, out var skin, out var eyes);
+        var markings = LooksConverter.Flatten(humanoids.CopyMarkings(uid)).Select(marking => new CharacterMarking(marking.MarkingId, marking.MarkingColors.ToArray())).ToList();
         var text = new StringBuilder();
-        text.Append(CultureInfo.InvariantCulture, $"species: {look.Species}\nsex: {look.Sex}\nsize: {look.Height:R} {look.Width:R}\nemote voice: {look.EmoteVoice}\nbark: {look.BarkVoice}\n");
-        text.Append(CultureInfo.InvariantCulture, $"eyes: {look.EyeColor.ToHex()}\nskin: {look.SkinColor.ToHex()}\n");
+        text.Append(CultureInfo.InvariantCulture, $"species: {traits.Species}\nsex: {traits.Sex}\nsize: {look.Height:R} {look.Width:R}\nemote voice: {traits.EmoteVoice}\nbark: {look.BarkVoice}\n");
+        text.Append(CultureInfo.InvariantCulture, $"eyes: {eyes.ToHex()}\nskin: {skin.ToHex()}\n");
         AppendMarkings(text, markings, anyColor);
         return text.ToString();
     }

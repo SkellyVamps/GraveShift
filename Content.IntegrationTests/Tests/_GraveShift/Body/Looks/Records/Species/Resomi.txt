@@ -2,6 +2,7 @@ The looks of Resomi. LooksRecord says how to read and renew this file.
 Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
 
 == Unsexed, bare
+TailBehind: empty
 Groin: _Floofstation/Mobs/Species/Resomi/parts.rsi groin_m, #7F55AAFF
 Chest: _Floofstation/Mobs/Species/Resomi/parts.rsi chest_m, #7F55AAFF
 Head: _Floofstation/Mobs/Species/Resomi/parts.rsi head_m, #7F55AAFF
@@ -28,6 +29,7 @@ belt: empty
 eyes: empty
 id: empty
 back: empty
+TailOversuit: empty
 neck: empty
 FacialHair: empty
 HeadSide: empty
@@ -238,7 +240,7 @@ limb: _Floofstation/Mobs/Species/Resomi/parts.rsi head_m, #7F55AAFF
 - ResomiTail-tail: _Floofstation/Mobs/Customization/resomi_parts.rsi tail, #7F55AAFF
 
 == severed with the groin: GroinResomi
-limb: _Floofstation/Mobs/Species/Resomi/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi groin_f, #7F55AAFF
 ResomiTail-tail: _Floofstation/Mobs/Customization/resomi_parts.rsi tail, #7F55AAFF
 ResomiTailFeathers-tail_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi tail_feathers, #7F55AAFF
 
@@ -259,7 +261,7 @@ limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_foot, #7F55AAFF
 ~ Eyes: empty
 
 == severed with the head: HeadResomi
-limb: _Floofstation/Mobs/Species/Resomi/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Floofstation/Mobs/Species/Resomi/parts.rsi head_f, #7F55AAFF
 
 == without groin (compared with: for the limbs: dressed up without overlays)
 ~ Groin: empty
@@ -286,7 +288,6 @@ ResomiTailFeathers-tail_feathers: _Floofstation/Mobs/Customization/resomi_parts.
 
 == severed with the groin: RightLegResomi
 limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_leg, #7F55AAFF
-ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_foot_fade, #AA1111FF
 ResomiRLegCoat-r_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi r_leg_coat, #AA1111FF
 
 == severed with the groin: RightFootResomi
@@ -296,7 +297,7 @@ ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_St
 == severed with the groin: LeftLegResomi
 limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_leg, #7F55AAFF
 ResomiLLegCoat-l_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_leg_coat, #AA1111FF
-ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF
+WFMeridianMarkingCorvidLLeg-corvid_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_l_leg, #AA1111FF
 
 == severed with the groin: LeftFootResomi
 limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_foot, #7F55AAFF
@@ -328,7 +329,6 @@ ResomiHeadFluff-head_fluff: _Goobstation/Mobs/Customization/Ported/LoneStar/_Sta
 == severed with the left arm: LeftArmResomi
 limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_arm, #7F55AAFF
 ResomiLArmCoat-l_arm_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_coat, #AA1111FF
-ResomiLArmFade-l_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi l_arm_fade, #AA1111FF
 
 == severed with the left arm: LeftHandResomi
 limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_hand, #7F55AAFF
@@ -360,7 +360,7 @@ ResomiLArmFade-l_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Star
 == severed with the left leg: LeftLegResomi
 limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_leg, #7F55AAFF
 ResomiLLegCoat-l_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_leg_coat, #AA1111FF
-ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF
+WFMeridianMarkingCorvidLLeg-corvid_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_l_leg, #AA1111FF
 
 == severed with the left leg: LeftFootResomi
 limb: _Floofstation/Mobs/Species/Resomi/parts.rsi l_foot, #7F55AAFF
@@ -375,7 +375,6 @@ ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_part
 == severed with the right arm: RightArmResomi
 limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_arm, #7F55AAFF
 ResomiRArmCoat-r_arm_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_coat, #AA1111FF
-ResomiRArmFade-r_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi r_arm_fade, #AA1111FF
 
 == severed with the right arm: RightHandResomi
 limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_hand, #7F55AAFF
@@ -405,7 +404,6 @@ ResomiRArmFade-r_arm_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Star
 
 == severed with the right leg: RightLegResomi
 limb: _Floofstation/Mobs/Species/Resomi/parts.rsi r_leg, #7F55AAFF
-ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_foot_fade, #AA1111FF
 ResomiRLegCoat-r_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi r_leg_coat, #AA1111FF
 
 == severed with the right leg: RightFootResomi
@@ -420,6 +418,7 @@ ResomiLFootFade-l_foot_fade: _Goobstation/Mobs/Customization/Ported/LoneStar/_St
 
 == cybernetic left leg (compared with: for the limbs: dressed up without overlays)
 ~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+- WFMeridianMarkingCorvidLLeg-corvid_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_l_leg, #AA1111FF
 - ResomiLLegCoat-l_leg_coat: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi l_leg_coat, #AA1111FF
 ~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
 - ResomiLLegFeathers-l_foot_feathers: _Floofstation/Mobs/Customization/resomi_parts.rsi l_foot_feathers, #AA1111FF

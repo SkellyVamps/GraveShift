@@ -29,15 +29,6 @@
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: HumanoidAppearance
-    species: Vox
-    undergarmentTop: UndergarmentTopTanktopVox
-    undergarmentBottom: UndergarmentBottomBoxersVox
-    markingsDisplacement: # Goobstation?
-      Hair:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Vox/displacement.rsi
-            state: hair
     #- type: VoxAccent # Not yet coded
   - type: Speech
     speechVerb: Vox
@@ -315,15 +306,6 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Vox
-    undergarmentTop: UndergarmentTopTanktopVox
-    undergarmentBottom: UndergarmentBottomBoxersVox
-    markingsDisplacement: # Goobstation?
-      Hair:
-        sizeMaps:
-          32:
-            sprite: Mobs/Species/Vox/displacement.rsi
-            state: hair
   - type: Body
   - type: Inventory
     speciesId: vox

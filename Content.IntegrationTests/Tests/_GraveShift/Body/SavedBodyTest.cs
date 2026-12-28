@@ -13,6 +13,7 @@ using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
+using Content.Shared.FixedPoint;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -155,6 +156,7 @@ public sealed class SavedBodyTest : GameTest
         var after = new Dictionary<string, (string Parts, string Wounds)>();
         var arms = new Dictionary<string, (string Name, string Slot)>();
         var mended = new Dictionary<string, string>();
+        var deeper = new Dictionary<string, FixedPoint2>();
         List<string> limbs = [];
         List<string> loadedLimbs = [];
         List<string> wrongLinks = [];
@@ -210,6 +212,11 @@ public sealed class SavedBodyTest : GameTest
                 wrongLinks.AddRange(WrongLinks(chest));
                 _body.AttachPart(chest, arms[prototype].Slot, GetLooseLimb(loadedMap, arms[prototype].Name));
                 mended.Add(prototype, DescribeLimbs(body));
+
+                // A wound must know its limb again, or this logs an error.
+                var slash = SlashOf(body);
+                _damageable.TryChangeDamage(body, new DamageSpecifier { DamageDict = { ["Slash"] = 5 } }, true, targetPart: TargetBodyPart.RightLeg, canMiss: false);
+                deeper.Add(prototype, SlashOf(body) - slash);
             }
         });
 
@@ -229,10 +236,17 @@ public sealed class SavedBodyTest : GameTest
                 Assert.That(wounds, Is.EqualTo(before[prototype].Wounds), prototype);
             }
 
+            Assert.That(deeper.Values, Has.Count.EqualTo(Bodies.Length).And.All.GreaterThan(FixedPoint2.Zero));
             foreach (var (prototype, (arm, _)) in arms)
             {
                 Assert.That(mended.GetValueOrDefault(prototype), Does.Contain(arm), $"{prototype} with its arm put back on");
             }
         });
+    }
+
+    private FixedPoint2 SlashOf(EntityUid body)
+    {
+        var leg = _body.GetBodyChildrenOfType(body, BodyPartType.Leg, symmetry: BodyPartSymmetry.Right).Single().Id;
+        return FixedPoint2.New(_wounds.GetWoundableWounds(leg).Where(wound => wound.Comp.DamageType == "Slash").Sum(wound => wound.Comp.WoundSeverityPoint.Double()));
     }
 }

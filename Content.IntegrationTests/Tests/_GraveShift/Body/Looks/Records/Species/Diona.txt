@@ -46,6 +46,7 @@ pocket1: empty
 pocket2: empty
 Handcuffs: empty
 clownedon: empty
+Special: empty
 EnsnaredVisualLayers.Ensnared: empty
 StunVisualLayers.StamCrit: empty
 FireVisualLayers.Fire: empty
@@ -141,8 +142,7 @@ FireVisualLayers.Fire: empty
 ~ RFoot: empty
 
 == severed with the groin: GroinDiona
-limb: Mobs/Species/Diona/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
-DionaVineOverlay-overlay: Mobs/Customization/diona.rsi overlay, #5F7039FF
+limb: Mobs/Species/Diona/parts.rsi groin_f, #7F55AAFF
 
 == severed with the groin: RightLegDiona
 limb: Mobs/Species/Diona/parts.rsi r_leg, #7F55AAFF
@@ -152,6 +152,7 @@ limb: Mobs/Species/Diona/parts.rsi r_foot, #7F55AAFF
 
 == severed with the groin: LeftLegDiona
 limb: Mobs/Species/Diona/parts.rsi l_leg, #7F55AAFF
+DionaVineOverlay-overlay: Mobs/Customization/diona.rsi overlay, #5F7039FF
 
 == severed with the groin: LeftFootDiona
 limb: Mobs/Species/Diona/parts.rsi l_foot, #7F55AAFF
@@ -159,11 +160,9 @@ limb: Mobs/Species/Diona/parts.rsi l_foot, #7F55AAFF
 == without head (compared with: Female, bare)
 ~ Head: empty
 ~ Eyes: empty
-- DionaVineOverlay-overlay: Mobs/Customization/diona.rsi overlay, #5F7039FF
 
 == severed with the head: HeadDiona
-limb: Mobs/Species/Diona/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
-DionaVineOverlay-overlay: Mobs/Customization/diona.rsi overlay, #5F7039FF
+limb: Mobs/Species/Diona/parts.rsi head_f, #7F55AAFF
 
 == without groin (compared with: for the limbs: dressed up without overlays)
 ~ Groin: empty
@@ -175,7 +174,6 @@ DionaVineOverlay-overlay: Mobs/Customization/diona.rsi overlay, #5F7039FF
 
 == severed with the groin: GroinDiona
 limb: Mobs/Species/Diona/parts.rsi groin_m, #7F55AAFF
-DionaVineOverlay-overlay: Mobs/Customization/diona.rsi overlay, #5F7039FF
 
 == severed with the groin: RightLegDiona
 limb: Mobs/Species/Diona/parts.rsi r_leg, #7F55AAFF
@@ -185,6 +183,7 @@ limb: Mobs/Species/Diona/parts.rsi r_foot, #7F55AAFF
 
 == severed with the groin: LeftLegDiona
 limb: Mobs/Species/Diona/parts.rsi l_leg, #7F55AAFF
+DionaVineOverlay-overlay: Mobs/Customization/diona.rsi overlay, #5F7039FF
 
 == severed with the groin: LeftFootDiona
 limb: Mobs/Species/Diona/parts.rsi l_foot, #7F55AAFF
@@ -193,7 +192,6 @@ limb: Mobs/Species/Diona/parts.rsi l_foot, #7F55AAFF
 ~ Head: empty
 ~ Eyes: empty
 - BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF
-- DionaVineOverlay-overlay: Mobs/Customization/diona.rsi overlay, #5F7039FF
 - DionaMoonBloom-moonbloom: _Impstation/Mobs/Customization/Diona/headtop.rsi moonbloom, #AA1111FF
 - EarsEvolox-m_ears_evolox_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_evolox_FRONT_primary, #AA1111FF
 - EarsEvolox-m_ears_evolox_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_evolox_FRONT_secondary, #11AA11FF
@@ -204,7 +202,6 @@ limb: Mobs/Species/Diona/parts.rsi l_foot, #7F55AAFF
 limb: Mobs/Species/Diona/parts.rsi head_m, #7F55AAFF
 BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF
 DionaMoonBloom-moonbloom: _Impstation/Mobs/Customization/Diona/headtop.rsi moonbloom, #AA1111FF
-DionaVineOverlay-overlay: Mobs/Customization/diona.rsi overlay, #5F7039FF
 EarsEvolox-m_ears_evolox_ADJ_primary: colours not compared
 EarsEvolox-m_ears_evolox_ADJ_secondary: colours not compared
 EarsEvolox-m_ears_evolox_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_evolox_FRONT_primary, #AA1111FF
@@ -241,6 +238,7 @@ limb: Mobs/Species/Diona/parts.rsi l_hand, #7F55AAFF
 
 == severed with the left leg: LeftLegDiona
 limb: Mobs/Species/Diona/parts.rsi l_leg, #7F55AAFF
+DionaVineOverlay-overlay: Mobs/Customization/diona.rsi overlay, #5F7039FF
 
 == severed with the left leg: LeftFootDiona
 limb: Mobs/Species/Diona/parts.rsi l_foot, #7F55AAFF
@@ -254,7 +252,6 @@ limb: Mobs/Species/Diona/parts.rsi l_foot, #7F55AAFF
 == severed with the right arm: RightArmDiona
 limb: Mobs/Species/Diona/parts.rsi r_arm, #7F55AAFF
 WristBraceletArmRight-bracelet_arm_r: Mobs/Customization/wrist.rsi bracelet_arm_r, #AA1111FF
-WristBraceletRight-bracelet_r: Mobs/Customization/wrist.rsi bracelet_r, #AA1111FF
 
 == severed with the right arm: RightHandDiona
 limb: Mobs/Species/Diona/parts.rsi r_hand, #7F55AAFF
@@ -291,6 +288,7 @@ limb: Mobs/Species/Diona/parts.rsi r_foot, #7F55AAFF
 
 == cybernetic left leg (compared with: for the limbs: dressed up without overlays)
 ~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+- DionaVineOverlay-overlay: Mobs/Customization/diona.rsi overlay, #5F7039FF
 ~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
 
 == cybernetic right arm (compared with: for the limbs: dressed up without overlays)

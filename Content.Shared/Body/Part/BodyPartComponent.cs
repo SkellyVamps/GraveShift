@@ -85,10 +85,10 @@ public sealed partial class BodyPartComponent : Component, ISurgeryToolComponent
     public string Species { get; set; } = "";
 
     /// <summary>
-    ///     Shitmed Change: The ID of the base layer for this body part.
+    ///     GraveShift: Whether it was ever a limb of somebody who had their own looks. A new one adapts to its first owner.
     /// </summary>
-    [DataField, AutoNetworkedField]
-    public string? BaseLayerId;
+    [DataField]
+    public bool HadOwner;
 
     /// <summary>
     ///     Shitmed Change: On what WoundableSeverity we should re-enable the part.

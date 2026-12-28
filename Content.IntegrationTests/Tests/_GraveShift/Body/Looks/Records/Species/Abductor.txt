@@ -45,6 +45,7 @@ pocket1: empty
 pocket2: empty
 Handcuffs: empty
 clownedon: empty
+Special: empty
 EnsnaredVisualLayers.Ensnared: empty
 StunVisualLayers.StamCrit: empty
 FireVisualLayers.Fire: empty

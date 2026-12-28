@@ -26,6 +26,7 @@ public sealed partial class WoundSystem
         SubscribeLocalEvent<WoundableComponent, ComponentInit>(OnWoundableInit);
         SubscribeLocalEvent<WoundableComponent, MapInitEvent>(OnWoundableMapInit);
         // GraveShift: the body system links and unlinks the wounds of limbs itself
+        SubscribeLocalEvent<WoundComponent, ComponentStartup>(OnWoundStartup);
         SubscribeLocalEvent<WoundComponent, EntGotInsertedIntoContainerMessage>(OnWoundInserted);
         SubscribeLocalEvent<WoundComponent, EntGotRemovedFromContainerMessage>(OnWoundRemoved);
         SubscribeLocalEvent<WoundableComponent, AttemptEntityContentsGibEvent>(OnWoundableContentsGibAttempt);
@@ -62,6 +63,20 @@ public sealed partial class WoundSystem
         _container.Insert(bone, comp.Bone);
         boneComp.BoneWoundable = uid;
         Dirty(uid, comp);
+    }
+
+    // GraveShift: the limb of a wound isn't saved with the map. Without it a loaded wound logs an error at the next damage.
+    private void OnWoundStartup(Entity<WoundComponent> wound, ref ComponentStartup args)
+    {
+        if (_net.IsClient || wound.Comp.HoldingWoundable != EntityUid.Invalid)
+            return;
+
+        var parent = Transform(wound).ParentUid;
+        if (!TryComp(parent, out WoundableComponent? woundable) || woundable.Wounds?.Contains(wound) != true)
+            return;
+
+        wound.Comp.HoldingWoundable = parent;
+        Dirty(wound);
     }
 
     private void OnWoundInserted(EntityUid uid, WoundComponent comp, EntGotInsertedIntoContainerMessage args)

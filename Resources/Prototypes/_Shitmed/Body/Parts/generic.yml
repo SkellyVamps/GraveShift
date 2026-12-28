@@ -98,7 +98,6 @@
     partType: Arm
     symmetry: Left
     toolName: "a left arm"
-    baseLayerId: MobPizzaLArm
   - type: Sprite
     sprite: _Shitmed/Mobs/Species/Misc/Pizza/parts.rsi
     state: "l_arm"
@@ -113,7 +112,6 @@
     partType: Arm
     symmetry: Right
     toolName: "a right arm"
-    baseLayerId: MobPizzaRArm
   - type: Sprite
     sprite: _Shitmed/Mobs/Species/Misc/Pizza/parts.rsi
     state: "r_arm"

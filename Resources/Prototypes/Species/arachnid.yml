@@ -5,9 +5,7 @@
   name: species-name-arachnid
   roundStart: true
   prototype: MobArachnid
-  sprites: MobArachnidSprites
   defaultSkinTone: "#385878"
-  markingLimits: MobArachnidMarkingLimits
   markingsGroup: Arachnid # GraveShift: the group that markings name
   dollPrototype: MobArachnidDummy
   skinColoration: Hues
@@ -23,88 +21,11 @@
   voices:
   - UnisexArachnid
 
-- type: speciesBaseSprites
-  id: MobArachnidSprites
-  sprites:
-    TailBehind: MobHumanoidAnyMarking # floof
-    TailOversuit: MobHumanoidAnyMarking # floof
-    Head: MobArachnidHead
-    Snout: MobHumanoidAnyMarking
-    UndergarmentTop: MobHumanoidAnyMarking
-    UndergarmentBottom: MobHumanoidAnyMarking
-    Chest: MobArachnidChest
-    Groin: MobArachnidGroin
-    Hair: MobHumanoidAnyMarking # imp, arachnid hair arachnid hair!
-    HeadTop: MobHumanoidAnyMarking
-    Eyes: MobArachnidEyes
-    HeadSide: MobHumanoidAnyMarking
-    Tail: MobHumanoidAnyMarking
-    LArm: MobArachnidLArm
-    RArm: MobArachnidRArm
-    LHand: MobArachnidLHand
-    RHand: MobArachnidRHand
-    LLeg: MobArachnidLLeg
-    RLeg: MobArachnidRLeg
-    LFoot: MobArachnidLFoot
-    RFoot: MobArachnidRFoot
-
 - type: humanoidBaseSprite
   id: MobArachnidEyes
   baseSprite:
     sprite: Mobs/Species/Arachnid/parts.rsi
     state: eyes
-
-- type: markingPoints
-  id: MobArachnidMarkingLimits
-  onlyWhitelisted: true
-  points:
-    Hair:
-      points: 1
-      required: false
-    Tail:
-      points: 1
-      required: true
-      defaultMarkings: [ ArachnidAppendagesDefault ]
-    HeadTop:
-      points: 6
-      required: false
-    HeadSide:
-      points: 3
-      required: true
-      defaultMarkings: [ ArachnidCheliceraeDownwards ]
-    Chest:
-      points: 10
-      required: false
-    UndergarmentBottom:
-      points: 1
-      required: false
-    UndergarmentTop:
-      points: 1
-      required: false
-    RightLeg:
-      points: 2
-      required: false
-    RightFoot:
-      points: 2
-      required: false
-    LeftLeg:
-      points: 2
-      required: false
-    LeftFoot:
-      points: 2
-      required: false
-    RightArm:
-      points: 2
-      required: false
-    RightHand:
-      points: 3
-      required: false
-    LeftArm:
-      points: 2
-      required: false
-    LeftHand:
-      points: 3
-      required: false
 
 - type: humanoidBaseSprite
   id: MobArachnidHead

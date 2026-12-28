@@ -4,7 +4,6 @@ using Content.Shared.Chat.Prototypes;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.Markdown;
 using Robust.Shared.Serialization.Markdown.Mapping;
 
 namespace Content.Shared.Humanoid;
@@ -23,13 +22,13 @@ public abstract partial class SharedHumanoidAppearanceSystem
         bool sync = true,
         HumanoidAppearanceComponent? humanoid = null)
     {
-        if (!Resolve(uid, ref humanoid))
+        if (!Resolve(uid, ref humanoid) || !TryGetTraits(uid, out var traits))
             return;
 
-        var oldVoice = humanoid.EmoteVoice;
-        humanoid.EmoteVoice = GetValidEmoteVoice(humanoid.Species, humanoid.Sex, voice);
+        var newVoice = GetValidEmoteVoice(traits.Species, traits.Sex, voice) ?? traits.EmoteVoice;
+        _profile.SetVoice(uid, newVoice);
 
-        var ev = new VoiceChangedEvent(oldVoice, humanoid.EmoteVoice);
+        var ev = new VoiceChangedEvent(traits.EmoteVoice, newVoice);
         RaiseLocalEvent(uid, ref ev);
 
         if (sync)
@@ -50,12 +49,9 @@ public abstract partial class SharedHumanoidAppearanceSystem
     /// <summary>
     ///     Characters that were exported before there was a voice get the usual one for their sex, not the masculine one.
     /// </summary>
-    private void EnsureImportedVoice(DataNode export, HumanoidCharacterProfile profile)
+    private void EnsureImportedVoice(MappingDataNode file, HumanoidCharacterProfile profile)
     {
-        if (export is MappingDataNode root
-            && root.TryGet<MappingDataNode>("profile", out var node)
-            && !node.Has("voice")
-            && GetValidEmoteVoice(profile.Species, profile.Sex, null) is { } voice)
+        if (!file.Has("voice") && GetValidEmoteVoice(profile.Species, profile.Sex, null) is { } voice)
             profile.Voice = voice;
     }
 }

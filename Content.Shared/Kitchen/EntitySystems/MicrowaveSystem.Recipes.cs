@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._GraveShift.Kitchen; // GraveShift
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
@@ -203,6 +204,14 @@ public abstract partial class MicrowaveSystem
     private bool TryGetSolidId(EntityUid item,
         [NotNullWhen(true)] out EntProtoId? solidId)
     {
+        // GraveShift start
+        if (TryComp(item, out CooksAsComponent? cooksAs))
+        {
+            solidId = cooksAs.Item;
+            return true;
+        }
+        // GraveShift end
+
         solidId = MetaData(item).EntityPrototype?.ID;
         return solidId != null;
     }

@@ -9,6 +9,7 @@ namespace Content.Shared.Clothing.EntitySystems;
 public sealed partial class HideLayerClothingSystem : EntitySystem // Goob
 {
     [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] private SharedHideableHumanoidLayersSystem _hideableHumanoidLayers = default!; // GraveShift
     [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
@@ -36,7 +37,7 @@ public sealed partial class HideLayerClothingSystem : EntitySystem // Goob
 
     private void SetLayerVisibility(
         Entity<HideLayerClothingComponent?, ClothingComponent?> clothing,
-        Entity<HumanoidAppearanceComponent?> user,
+        Entity<HideableHumanoidLayersComponent?> user, // GraveShift
         bool hideLayers)
     {
         if (_timing.ApplyingState)
@@ -59,18 +60,16 @@ public sealed partial class HideLayerClothingSystem : EntitySystem // Goob
         DebugTools.AssertNotNull(clothing.Comp2.InSlotFlag);
         DebugTools.AssertNotEqual(inSlot, SlotFlags.NONE);
 
-        var dirty = false;
-
         // iterate the HideLayerClothingComponent's layers map and check that
         // the clothing is (or was)equipped in a matching slot.
         foreach (var (layer, validSlots) in clothing.Comp1.Layers)
         {
-            if (!_humanoid.CanClothesHide(user, layer)) // GraveShift
+            if (hideLayers && !_humanoid.CanClothesHide(user, layer)) // GraveShift - the limb can be gone when the clothes come off
                 continue;
 
             // Only update this layer if we are currently equipped to the relevant slot.
             if (validSlots.HasFlag(inSlot))
-                _humanoid.SetLayerVisibility(user!, layer, !hideLayers, inSlot, ref dirty);
+                _hideableHumanoidLayers.SetLayerOcclusion(user, layer, hideLayers, inSlot); // GraveShift
         }
 
         // Fallback for obsolete field: assume we want to hide **all** layers, as long as we are equipped to any
@@ -81,13 +80,10 @@ public sealed partial class HideLayerClothingSystem : EntitySystem // Goob
         {
             foreach (var layer in slots)
             {
-                if (_humanoid.CanClothesHide(user, layer)) // GraveShift
-                    _humanoid.SetLayerVisibility(user!, layer, !hideLayers, inSlot, ref dirty);
+                if (!hideLayers || _humanoid.CanClothesHide(user, layer)) // GraveShift
+                    _hideableHumanoidLayers.SetLayerOcclusion(user, layer, hideLayers, inSlot); // GraveShift
             }
         }
-
-        if (dirty)
-            Dirty(user!);
     }
 
     private bool IsEnabled(Entity<HideLayerClothingComponent, ClothingComponent> clothing)

@@ -5,9 +5,7 @@
   name: species-name-skeleton
   roundStart: false
   prototype: MobSkeletonPerson
-  sprites: MobSkeletonSprites
   defaultSkinTone: "#fff9e2"
-  markingLimits: MobHumanMarkingLimits
   markingsGroup: Skeleton # GraveShift: the group that markings name
   maleFirstNames: NamesSkeletonFirst
   femaleFirstNames: NamesSkeletonFirst
@@ -19,21 +17,6 @@
   - Skeleton
   voices:
   - Skeleton
-
-- type: speciesBaseSprites
-  id: MobSkeletonSprites
-  sprites:
-    Head: MobSkeletonHead
-    Chest: MobSkeletonChest
-    Groin: MobSkeletonGroin
-    LArm: MobSkeletonLArm
-    RArm: MobSkeletonRArm
-    LHand: MobSkeletonLHand
-    RHand: MobSkeletonRHand
-    LLeg: MobSkeletonLLeg
-    RLeg: MobSkeletonRLeg
-    LFoot: MobSkeletonLFoot
-    RFoot: MobSkeletonRFoot
 
 - type: humanoidBaseSprite
   id: MobSkeletonHead

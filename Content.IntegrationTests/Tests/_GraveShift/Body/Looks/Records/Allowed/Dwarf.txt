@@ -14,7 +14,7 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
 #3B2A1D is allowed
 
 == Male
-[Chest] 58 allowed, at most 10, limit 10
+[Chest] 58 allowed, at most 14, limit 10
   BodyHairBack BodyHairChest BodyScarr BuffChest ChestBackstabbed ChestCutHere ChestHeavyTattoos ChestNecklace ChestStar
   ChestTwistingLeft ChestTwistingRight CyberlimbTorsoBishop CyberlimbTorsoHephaestus CyberlimbTorsoHephaestusTitan
   CyberlimbTorsoMorpheus CyberlimbTorsoNanotrasen CyberlimbTorsoXion CyberlimbTorsoZenghu DwarfChestHair DwarfMarkBear
@@ -189,7 +189,7 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
   ScarFace2 ScarNeck Shadow SmileScars TattooEyeLeft TattooEyeLeftGlowy TattooEyeRight TattooEyeRightGlowy
   VitiligoHeadJaw VitiligoHeadL VitiligoHeadR WFMeridianMarkingClownCrossHead WFMeridianMarkingClownLipsHead
   WFMeridianMarkingLargeEyesHead WFMeridianMarkingScleraHead
-[HeadSide] 41 allowed, at most 8, limit 8
+[HeadSide] 41 allowed, at most 10, limit 8
   EarringsBangleLeft EarringsBangleRight EarringsCrescentLeft EarringsCrescentRight EarringsCrossBasicLeft
   EarringsCrossBasicRight EarringsCrossSaintPeterLeft EarringsCrossSaintPeterRight EarringsCrystalBasicLeft
   EarringsCrystalBasicRight EarringsCrystalLongLeft EarringsCrystalLongRight EarringsDangleBasicLeft
@@ -199,7 +199,7 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
   EarringsGemstoneDoubleRight EarringsGemstoneLongLeft EarringsGemstoneLongRight EarringsHeavyLeft EarringsHeavyRight
   EarringsHoopBasicLeft EarringsHoopBasicRight EarringsHoopMiniLeft EarringsHoopMiniRight EarringsStudLeft
   EarringsStudRight HeadEarrings HeadEarringsDrop HeadEarringsWeights
-[HeadTop] 106 allowed, at most 1, limit 1
+[HeadTop] 106 allowed, at most 2, limit 1
   Drillandbunhair DrillsBigFront DrillsFront EarsElf EarsElfBroad EarsElfLonger EarsElfWide Hairafro2generic
   Hairafrogeneric Hairantennageneric Hairbangs Hairbedheadgeneric Hairbedheadv2generic Hairbedheadv3generic
   Hairbeehivegeneric Hairbeehivev2generic Hairbgeneric Hairbigafrogeneric Hairbigflattopgeneric Hairbigpompadourgeneric
@@ -219,7 +219,7 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
   Hairspikeygeneric Hairspiky2generic Hairsweptgeneric Hairtressshouldergeneric Hairupdogeneric HumanLongEars
   LongEarsSmall LongEarsThin WFMeridianHeadDoubleHalo WFMeridianHeadHalo dogEars dogEarsWag wfbangslong wfbangsshort
   wgbangsmed
-[LeftArm] 30 allowed, at most 2, limit 2
+[LeftArm] 30 allowed, at most 3, limit 2
   ArmDollJointsTattooLeft ArmHeavyTattoosLeft ArmProstheticLeft ArmTwistingLeft BodyHairLeftArm
   CyberLimbsMarkingBishopLArm CyberLimbsMarkingHesphiastosLArm CyberlimbLArmBishop CyberlimbLArmMorpheus
   CyberlimbLArmNanotrasen CyberlimbLArmXion CyberlimbLArmZenghu DwarfArmHair HumanTattooArmImheartmomL
@@ -228,15 +228,15 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
   WFMeridianMarkingBurntOffGrayscaleLArm WFMeridianMarkingGothicGrayscaleLArm WFMeridianMarkingTattooHeartLArm
   WFMeridianMarkingTattooInfinityLArm WFMeridianMarkingTattooTigerLArm WFMeridianMarkingUpperLimbLArm
   WristBraceletArmLeft
-[LeftFoot] 4 allowed, at most 2, limit 2
+[LeftFoot] 4 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopLFoot CyberLimbsMarkingHesphiastosLFoot FootDollJointsTattooLeft FootHeavyTattoosLeft
-[LeftHand] 24 allowed, at most 3, limit 3
+[LeftHand] 24 allowed, at most 6, limit 3
   CyberLimbsMarkingBishopLHand CyberLimbsMarkingHesphiastosLHand CyberlimbLHandHephaestusTitan CyberlimbLHandMorpheus
   CyberlimbLHandXion CyberlimbLHandZenghu DwarfMarkKangarooLHand HandBraceletLeft HandDollJointsTattooLeft
   HandHeavyTattoosLeft HandProstheticLeft HandRingsLeft HandTwistingLeft MakeupNailPolishLeft VitiligoHandL
   WFMeridianMarkingBandsAndStripesLHand WFMeridianMarkingTattooTigerLHand WristBraceletLeft WristWatchColorableLeft
   WristWatchGoldLeft WristWatchHoloLeft WristWatchLeatherLeft WristWatchLeft WristWatchSilverLeft
-[LeftLeg] 25 allowed, at most 2, limit 2
+[LeftLeg] 25 allowed, at most 6, limit 2
   BodyHairLeftLeg CyberLimbsMarkingBishopLLeg CyberLimbsMarkingHesphiastosLLeg CyberlimbLLegMorpheus
   CyberlimbLLegNanotrasen CyberlimbLLegXion CyberlimbLLegZenghu DwarfLegHair HumanTattooSkeletlegL
   LegDollJointsTattooLeft LegHeavyTattoosLeft LegProstheticLeft LegScarLeft LegTwistingLeft TattooCampbellLeftLeg
@@ -254,7 +254,7 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
   PiercingLeftEar PiercingRightEar TattooEyeshadowLower TattooEyeshadowUpper WFMeridianMarkingBandsAndStripesAltLFoot
   WFMeridianMarkingBandsAndStripesAltRFoot WFMeridianMarkingBandsAndStripesLFoot WFMeridianMarkingBandsAndStripesRFoot
   WFMeridianMarkingBurntOffGrayscaleRFoot WFMeridianMarkingTattooTigerFootLFoot WFMeridianMarkingTattooTigerFootRFoot
-[RightArm] 31 allowed, at most 2, limit 2
+[RightArm] 31 allowed, at most 4, limit 2
   ArmDollJointsTattooRight ArmHeavyTattoosRight ArmProstheticRight ArmTwistingRight BodyHairRightArm
   CyberLimbsMarkingBishopRArm CyberLimbsMarkingHesphiastosRArm CyberlimbRArmBishop CyberlimbRArmMorpheus
   CyberlimbRArmNanotrasen CyberlimbRArmXion CyberlimbRArmZenghu HumanTattooArmImheartmomR HumanTattooArmlazaR
@@ -263,15 +263,15 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
   WFMeridianMarkingBurntOffGrayscaleRArm WFMeridianMarkingGothicGrayscaleRArm WFMeridianMarkingTattooHeartRArm
   WFMeridianMarkingTattooInfinityRArm WFMeridianMarkingTattooTigerRArm WFMeridianMarkingUpperLimbRArm
   WristBraceletArmRight
-[RightFoot] 4 allowed, at most 2, limit 2
+[RightFoot] 4 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopRFoot CyberLimbsMarkingHesphiastosRFoot FootDollJointsTattooRight FootHeavyTattoosRight
-[RightHand] 24 allowed, at most 3, limit 3
+[RightHand] 24 allowed, at most 6, limit 3
   CyberLimbsMarkingBishopRHand CyberLimbsMarkingHesphiastosRHand CyberlimbRHandHephaestusTitan CyberlimbRHandMorpheus
   CyberlimbRHandXion CyberlimbRHandZenghu DwarfMarkKangarooRHand HandBraceletRight HandDollJointsTattooRight
   HandHeavyTattoosRight HandProstheticRight HandRingsRight HandTwistingRight MakeupNailPolishRight VitiligoHandR
   WFMeridianMarkingBandsAndStripesRHand WFMeridianMarkingTattooTigerRHand WristBraceletRight WristWatchColorableRight
   WristWatchGoldRight WristWatchHoloRight WristWatchLeatherRight WristWatchRight WristWatchSilverRight
-[RightLeg] 23 allowed, at most 2, limit 2
+[RightLeg] 23 allowed, at most 4, limit 2
   BodyHairRightLeg CyberLimbsMarkingBishopRLeg CyberLimbsMarkingHesphiastosRLeg CyberlimbRLegBishop
   CyberlimbRLegMorpheus CyberlimbRLegNanotrasen CyberlimbRLegZenghu HumanTattooSkeletlegR LegDollJointsTattooRight
   LegHeavyTattoosRight LegProstheticRight LegScarRight LegTwistingRight TattooCampbellRightLeg TattooSilverburghRightLeg
@@ -293,7 +293,7 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
   UndershirtRolled UndershirtRolledSleeveless UndershirtSleeveless
 
 == Female: compared with Male
-[Chest] 57 allowed, at most 10, limit 10
+[Chest] 57 allowed, at most 14, limit 10
 - 58
 - ScarTopSurgeryLong
 + 57

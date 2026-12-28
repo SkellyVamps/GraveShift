@@ -12,7 +12,6 @@
   components:
   - type: Carriable # Goobstation
   - type: HumanoidAppearance
-    species: Skeleton
   - type: Icon
     sprite: Mobs/Species/Skeleton/parts.rsi
     state: full
@@ -161,12 +160,11 @@
   - type: Grabbable #goob
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodySkeleton, BaseSpeciesDummy ] # GraveShift
   id: MobSkeletonPersonDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Skeleton
   - type: Inventory
     femaleDisplacements:
       jumpsuit:

@@ -194,7 +194,7 @@ What a character of Vulpkanin may look like. LooksRecord says how to renew this 
   WFMeridianMarkingPilotHead WFMeridianMarkingPilotJawHead WFMeridianMarkingShepherdSpotHead
   WFMeridianMarkingSplotchesHead WFMeridianMarkingSplotchesSwappedHead WFMeridianMarkingWolfHead
   WFMeridianMarkingWolfSpotHead
-[HeadSide] 41 allowed, at most 2, limit 2
+[HeadSide] 41 allowed, at most 4, limit 2
   EarringsBangleLeft EarringsBangleRight EarringsCrescentLeft EarringsCrescentRight EarringsCrossBasicLeft
   EarringsCrossBasicRight EarringsCrossSaintPeterLeft EarringsCrossSaintPeterRight EarringsCrystalBasicLeft
   EarringsCrystalBasicRight EarringsCrystalLongLeft EarringsCrystalLongRight EarringsDangleBasicLeft
@@ -210,7 +210,7 @@ What a character of Vulpkanin may look like. LooksRecord says how to renew this 
   VulpEarSharp VulpEarShock VulpEarSpaniel VulpEarTajaran VulpEarTerrier VulpEarWolf WFMeridianEarsBigWolf
   WFMeridianEarsBigWolfALT WFMeridianEarsFennecLarge WFMeridianEarsFennecLargeFlatSharp WFMeridianEarsFloppy
   WFMeridianEarsJackal WFMeridianEarsSandfoxLarge WFMeridianEarsTallTippedEars
-[LeftArm] 36 allowed, at most 2, limit 2
+[LeftArm] 36 allowed, at most 4, limit 2
   ArmDollJointsTattooLeft ArmHeavyTattoosLeft ArmProstheticLeft ArmTwistingLeft CyberLimbsMarkingBishopLArm
   CyberLimbsMarkingHesphiastosLArm PawSocksArms TattooHeartL VulpPointsCrestArmL VulpPointsCrestArmLeft
   VulpPointsCrestArms VulpPointsFadeArmL VulpPointsFadeArmLeft VulpPointsFadeArms VulpPointsSharpArmL
@@ -221,21 +221,21 @@ What a character of Vulpkanin may look like. LooksRecord says how to renew this 
   WFMeridianMarkingLowerLimbLArm WFMeridianMarkingRaggedGrayscaleLArm WFMeridianMarkingReddishGrayscaleLArm
   WFMeridianMarkingSabresuneLArm WFMeridianMarkingShepherdLArm WFMeridianMarkingSplotchesLArm
   WFMeridianMarkingWolfSpotLArm WristBraceletArmLeft
-[LeftFoot] 18 allowed, at most 2, limit 2
+[LeftFoot] 18 allowed, at most 4, limit 2
   CyberLimbsMarkingBishopLFoot CyberLimbsMarkingHesphiastosLFoot FootDollJointsTattooLeft FootHeavyTattoosLeft
   VulpClawsFootLeft VulpPointsCrestFootLeft VulpPointsFadeFootLeft WFMeridianMarkingBovineLFoot
   WFMeridianMarkingBovineSpotLFoot WFMeridianMarkingClawTipsLFoot WFMeridianMarkingDalmatianLFoot
   WFMeridianMarkingDogSpotLFoot WFMeridianMarkingHyenaLFoot WFMeridianMarkingLoversGrayscaleLFoot
   WFMeridianMarkingRaggedGrayscaleLFoot WFMeridianMarkingReddishGrayscaleLFoot WFMeridianMarkingSabresuneLFoot
   WFMeridianMarkingSplotchesLFoot
-[LeftHand] 24 allowed, at most 3, limit 3
+[LeftHand] 24 allowed, at most 5, limit 3
   CyberLimbsMarkingBishopLHand CyberLimbsMarkingHesphiastosLHand HandBraceletLeft HandDollJointsTattooLeft
   HandHeavyTattoosLeft HandProstheticLeft HandRingsLeft HandTwistingLeft MakeupNailPolishLeft VulpClawsHandLeft
   VulpPointsCrestHandLeft VulpPointsFadeHandLeft WFMeridianMarkingClawTipsLHand WFMeridianMarkingDalmatianLHand
   WFMeridianMarkingDogLHand WFMeridianMarkingSabresuneLHand WFMeridianMarkingSplotchesLHand WristBraceletLeft
   WristWatchColorableLeft WristWatchGoldLeft WristWatchHoloLeft WristWatchLeatherLeft WristWatchLeft
   WristWatchSilverLeft
-[LeftLeg] 29 allowed, at most 2, limit 2
+[LeftLeg] 29 allowed, at most 4, limit 2
   CyberLimbsMarkingBishopLLeg CyberLimbsMarkingHesphiastosLLeg LegDollJointsTattooLeft LegHeavyTattoosLeft
   LegTwistingLeft VulpPointsCrestLegL VulpPointsCrestLegLeft VulpPointsCrestLegs VulpPointsFadeLegL
   VulpPointsFadeLegLeft VulpPointsFadeLegs VulpPointsSharpLegL VulpPointsSharpLegLeft VulpPointsSharpLegs
@@ -244,13 +244,13 @@ What a character of Vulpkanin may look like. LooksRecord says how to renew this 
   WFMeridianMarkingLoversGrayscaleLLeg WFMeridianMarkingRaggedGrayscaleLLeg WFMeridianMarkingReddishGrayscaleLLeg
   WFMeridianMarkingSabresuneLLeg WFMeridianMarkingShepherdLLeg WFMeridianMarkingSkunkLLeg WFMeridianMarkingSplotchesLLeg
   WFMeridianMarkingWolfSpotLLeg
-[Overlay] 28 allowed, at most 2, limit 2
+[Overlay] 28 allowed, all fit at once, limit 2
   GauzeBlindfold GauzeBoxerWrapLeft GauzeBoxerWrapRight GauzeLeftArm GauzeLefteyePad GauzeLefteyePatch
   GauzeLowerArmRight GauzeLowerLegLeft GauzeLowerLegRight GauzeRighteyePad GauzeRighteyePatch GauzeShoulder GauzeStomach
   GauzeUpperArmRight GauzeUpperLegLeft GauzeUpperLegRight GauzeVulpBoxerwrapLeft GauzeVulpBoxerwrapRight
   GauzeVulpLeftArm GauzeVulpLowerArmRight GauzeVulpLowerLegLeft GauzeVulpLowerLegRight GauzeVulpShoulder
   GauzeVulpStomach Neckfur PawSocksFeet PiercingLeftEar PiercingRightEar
-[RightArm] 34 allowed, at most 2, limit 2
+[RightArm] 34 allowed, at most 4, limit 2
   ArmDollJointsTattooRight ArmHeavyTattoosRight ArmProstheticRight ArmTwistingRight CyberLimbsMarkingBishopRArm
   CyberLimbsMarkingHesphiastosRArm TattooCode4 TattooCode5 TattooHeartR VulpPointsCrestArmR VulpPointsCrestArmRight
   VulpPointsFadeArmR VulpPointsFadeArmRight VulpPointsSharpArmR VulpPointsSharpArmRight VulpPointsSharpLongArmRight
@@ -260,20 +260,20 @@ What a character of Vulpkanin may look like. LooksRecord says how to renew this 
   WFMeridianMarkingLowerLimbRArm WFMeridianMarkingRaggedGrayscaleRArm WFMeridianMarkingReddishGrayscaleRArm
   WFMeridianMarkingSabresuneRArm WFMeridianMarkingShepherdRArm WFMeridianMarkingSplotchesRArm
   WFMeridianMarkingWolfSpotRArm WristBraceletArmRight
-[RightFoot] 18 allowed, at most 2, limit 2
+[RightFoot] 18 allowed, at most 4, limit 2
   CyberLimbsMarkingBishopRFoot CyberLimbsMarkingHesphiastosRFoot FootDollJointsTattooRight FootHeavyTattoosRight
   VulpClawsFootRight VulpPointsCrestFootRight VulpPointsFadeFootRight VulpPointsFeet WFMeridianMarkingBovineRFoot
   WFMeridianMarkingBovineSpotRFoot WFMeridianMarkingClawTipsRFoot WFMeridianMarkingDalmatianRFoot
   WFMeridianMarkingDogSpotRFoot WFMeridianMarkingHyenaRFoot WFMeridianMarkingRaggedGrayscaleRFoot
   WFMeridianMarkingReddishGrayscaleRFoot WFMeridianMarkingSabresuneRFoot WFMeridianMarkingSplotchesRFoot
-[RightHand] 25 allowed, at most 3, limit 3
+[RightHand] 25 allowed, at most 5, limit 3
   CyberLimbsMarkingBishopRHand CyberLimbsMarkingHesphiastosRHand HandBraceletRight HandDollJointsTattooRight
   HandHeavyTattoosRight HandProstheticRight HandRingsRight HandTwistingRight MakeupNailPolishRight VulpClawsHandRight
   VulpPointsCrestHandRight VulpPointsFadeHandRight VulpPointsHands WFMeridianMarkingClawTipsRHand
   WFMeridianMarkingDalmatianRHand WFMeridianMarkingDogRHand WFMeridianMarkingSabresuneRHand
   WFMeridianMarkingSplotchesRHand WristBraceletRight WristWatchColorableRight WristWatchGoldRight WristWatchHoloRight
   WristWatchLeatherRight WristWatchRight WristWatchSilverRight
-[RightLeg] 25 allowed, at most 2, limit 2
+[RightLeg] 25 allowed, at most 4, limit 2
   CyberLimbsMarkingBishopRLeg CyberLimbsMarkingHesphiastosRLeg LegDollJointsTattooRight LegHeavyTattoosRight
   LegTwistingRight VulpPointsCrestLegR VulpPointsCrestLegRight VulpPointsFadeLegR VulpPointsFadeLegRight
   VulpPointsSharpLegR VulpPointsSharpLegRight WFMeridianMarkingBovineRLeg WFMeridianMarkingDalmatianRLeg
@@ -281,7 +281,7 @@ What a character of Vulpkanin may look like. LooksRecord says how to renew this 
   WFMeridianMarkingLowerLimbRLeg WFMeridianMarkingRaggedGrayscaleRLeg WFMeridianMarkingReddishGrayscaleRLeg
   WFMeridianMarkingSabresuneRLeg WFMeridianMarkingShepherdRLeg WFMeridianMarkingSkunkRLeg WFMeridianMarkingSplotchesRLeg
   WFMeridianMarkingWolfSpotRLeg
-[Snout] 25 allowed, at most 1, limit 1
+[Snout] 25 allowed, at most 14, limit 1
   SnoutBirdSkull SnoutCanidAlt2 SnoutCheesegal SnoutFLCanid SnoutFSCanid SnoutHAnubus SnoutHusky SnoutRound SnoutSharp
   VulpSnout VulpSnoutAlt VulpSnoutBlaze VulpSnoutFade VulpSnoutMask VulpSnoutNose VulpSnoutPatch VulpSnoutSharp
   VulpSnoutShortAlt1 VulpSnoutSwift VulpSnoutVulpine VulpSnouted WFMeridianSnoutCanineAlt WFMeridianSnoutSharpDualTone

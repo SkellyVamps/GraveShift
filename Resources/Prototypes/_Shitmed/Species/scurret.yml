@@ -3,11 +3,9 @@
   name: species-name-scurret
   roundStart: false
   prototype: MobScurret
-  sprites: MobScurretSprites
   dollPrototype: MobScurretDummy
   skinColoration: Hues
   defaultSkinTone: "#ffffff"
-  markingLimits: MobScurretMarkingLimits
   markingsGroup: Scurret # GraveShift: the group that markings name
   # GraveShift - voices for the emote sounds
   defaultSoundsBySex:
@@ -16,22 +14,6 @@
   - Scurret
   voices:
   - Scurret
-
-- type: speciesBaseSprites
-  id: MobScurretSprites
-  sprites:
-    Head: MobScurretHead
-    Chest: MobScurretChest
-    Groin: MobScurretGroin
-    Tail: MobScurretTail
-    LArm: MobScurretLArm
-    RArm: MobScurretRArm
-    LHand: MobScurretLHand
-    RHand: MobScurretRHand
-    LLeg: MobScurretLLeg
-    RLeg: MobScurretRLeg
-    LFoot: MobScurretLFoot
-    RFoot: MobScurretRFoot
 
 - type: humanoidBaseSprite
   id: MobScurretHead
@@ -140,7 +122,3 @@
   baseSprite:
     sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
     state: r_foot
-
-- type: markingPoints
-  id: MobScurretMarkingLimits
-  points: {}

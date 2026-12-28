@@ -5,9 +5,7 @@
   name: species-name-slime
   roundStart: true
   prototype: MobSlimePerson
-  sprites: MobSlimeSprites
   defaultSkinTone: "#b8b8b8"
-  markingLimits: MobSlimeMarkingLimits
   markingsGroup: Slime # GraveShift: the group that markings name
   dollPrototype: MobSlimePersonDummy
   skinColoration: Hues
@@ -18,76 +16,6 @@
   voices:
   - MaleSlime
   - FemaleSlime
-
-- type: speciesBaseSprites
-  id: MobSlimeSprites
-  sprites:
-    TailBehind: MobHumanoidAnyMarking # floof
-    TailOversuit: MobHumanoidAnyMarking # floof
-    Face: MobHumanoidAnyMarking
-    Head: MobSlimeHead
-    HeadSide: MobHumanoidAnyMarking
-    Hair: MobSlimeMarkingFollowSkin
-    FacialHair: MobSlimeMarkingFollowSkin
-    UndergarmentTop: MobHumanoidAnyMarking
-    UndergarmentBottom: MobHumanoidAnyMarking
-    Chest: MobSlimeChest
-    Groin: MobSlimeGroin
-    Eyes: MobHumanoidEyes
-    LArm: MobSlimeLArm
-    RArm: MobSlimeRArm
-    LHand: MobSlimeLHand
-    RHand: MobSlimeRHand
-    LLeg: MobSlimeLLeg
-    RLeg: MobSlimeRLeg
-    LFoot: MobSlimeLFoot
-    RFoot: MobSlimeRFoot
-
-- type: markingPoints
-  id: MobSlimeMarkingLimits
-  points:
-    Hair:
-      points: 1
-      required: false
-    HeadSide:
-      points: 3
-      required: false
-    FacialHair:
-      points: 1
-      required: false
-    Chest:
-      points: 8
-      required: false
-    UndergarmentBottom: # Goob
-      points: 1
-      required: false
-    UndergarmentTop: # Goob
-      points: 1
-      required: false
-    RightLeg:
-      points: 2
-      required: false
-    RightFoot:
-      points: 2
-      required: false
-    LeftLeg:
-      points: 2
-      required: false
-    LeftFoot:
-      points: 2
-      required: false
-    RightArm:
-      points: 2
-      required: false
-    RightHand:
-      points: 2
-      required: false
-    LeftArm:
-      points: 2
-      required: false
-    LeftHand:
-      points: 2
-      required: false
 
 - type: humanoidBaseSprite
   id: MobSlimeMarkingFollowSkin

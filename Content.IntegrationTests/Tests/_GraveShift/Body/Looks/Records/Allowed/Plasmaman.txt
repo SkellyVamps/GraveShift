@@ -17,4 +17,4 @@ What a character of Plasmaman may look like. LooksRecord says how to renew this 
   PlasmamanEyesAnalytical PlasmamanEyesAngry PlasmamanEyesBig PlasmamanEyesCompound PlasmamanEyesCyclop
   PlasmamanEyesCylon PlasmamanEyesExecutor PlasmamanEyesNose PlasmamanEyesSubordinate TattooEyeLeft TattooEyeRight
 [Wings] 1 allowed, all fit at once, limit none
-  WingsSkeleton
+  WingsSkeleton^

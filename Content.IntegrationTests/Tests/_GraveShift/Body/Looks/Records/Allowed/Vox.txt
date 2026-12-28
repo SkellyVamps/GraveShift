@@ -13,7 +13,7 @@ What a character of Vox may look like. LooksRecord says how to renew this file.
 #3B2A1D becomes #5B412DFF
 
 == Unsexed
-[Chest] 19 allowed, at most 1, limit 1
+[Chest] 19 allowed, at most 3, limit 1
   AurelianVoxRoboticChest ScarsVoxClawTorso SpotsChest TattooVoxChestV TattooVoxHiveChest TattooVoxNightbelt
   TattooVoxNightlingChest TattooVoxUnderbelly VChest VoxBelly VoxChestPlumage VoxScarChest VoxScarChestBullets
   VoxScarIncision VoxScarMangled VoxScarSpinal VoxScarStomachBullets VoxScarTopSurgeryLong VoxScarTopSurgeryShort
@@ -28,14 +28,14 @@ What a character of Vox may look like. LooksRecord says how to renew this file.
   VoxHairMange VoxHairMohawk VoxHairNights VoxHairPony VoxHairRazor VoxHairRazorClipped VoxHairRuffhawk
   VoxHairShortQuills VoxHairSlick VoxHairSortBraid VoxHairSpotty VoxHairSurf VoxHairTielQuills VoxHairWiseBraid
   VoxHairYasu VoxPolish VoxWindswept
-[Head] 32 allowed, at most 4, limit 4, required
+[Head] 32 allowed, at most 10, limit 4, required
   AurelianVoxBeak AurelianVoxCrest AurelianVoxNeckMarkings AurelianVoxRoboticHead BlinkingEyeBoth BlinkingEyeLeft
   BlinkingEyeRight ScarsVoxBigslashLeftHead ScarsVoxBigslashRightHead ScarsVoxRoadrashLeftHead ScarsVoxRoadrashRightHead
   ScarsVoxSlashLeftHead ScarsVoxSlashRightHead TattooVoxArrowHead TattooVoxNightlingHead VoxCheek VoxCheeks VoxEarhole
   VoxHeadGradient VoxNeckband VoxScarBlasted VoxScarEyeLeft VoxScarEyeLeftSmall VoxScarEyeRight VoxScarEyeRightSmall
   VoxScarFace1 VoxScarFace2 VoxScarNeck VoxVisage VoxVisageL VoxVisageR WFMeridianMarkingCorvidHead
 [HeadSide] 6 allowed, all fit at once, limit none
-  LargeComb LargeWattle SideQuills SmallWattle VoxStreamers WFMeridianFrillsRamatanSharp
+  LargeComb LargeWattle SideQuills^ SmallWattle VoxStreamers^ WFMeridianFrillsRamatanSharp^
 [LeftArm] 6 allowed, at most 2, limit 2, given if none is chosen: VoxLArmScales
   AurelianVoxArmMarkingsLeft AurelianVoxRoboticArmLeft SpotsArmL TattooVoxHeartLeftArm VoxArmsStripesLHand VoxLArmScales
 [LeftFoot] 5 allowed, at most 2, limit 2, given if none is chosen: VoxLFootScales
@@ -58,11 +58,11 @@ What a character of Vox may look like. LooksRecord says how to renew this file.
   AurelianVoxRoboticHandRight AurelianVoxScutesArmsRight VoxHandGradientRHand VoxRArmProsthetic VoxRHandScales
 [RightLeg] 6 allowed, at most 2, limit 2, given if none is chosen: VoxRLegScales
   AurelianVoxRoboticLegRight FeatheredLegR VoxFeatheredLegRight VoxLegGradientRLeg VoxLegsStripesRLeg VoxRLegScales
-[Snout] 17 allowed, at most 1, limit 1, required, given if none is chosen: VoxBeak
+[Snout] 17 allowed, at most 7, limit 1, required, given if none is chosen: VoxBeak
   BonemaskBeak SnoutBigBeak SnoutBigBeakShort SnoutBird SnoutBirdSmall SnoutHookBeak SnoutSlimBeak SnoutSlimBeakShort
   SnoutToucan VoxBeak VoxBeakColor VoxBeakHooked VoxBeakShaved VoxBeakSplit VoxBeakSquareCere VoxBeakTipped
   WFMeridianSnoutCorvidBeak
-[SnoutCover] 2 allowed, at most 1, limit 1
+[SnoutCover] 2 allowed, all fit at once, limit 1
   VoxBeakCoverStripe VoxBeakCoverTip
 [Tail] 28 allowed, all fit at once, limit none
   AurelianVoxRoboticTail AurelianVoxTail ImpVoxTailSplit TailAvian1 TailAvian2 TailCrow VoxBushTail VoxCocktail

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body; // GraveShift
 using Content.Shared.Humanoid;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Audio;
@@ -147,13 +148,13 @@ public sealed partial class TransformData
     public string DNA;
 
     /// <summary>
-    ///     Entity's humanoid appearance component.
+    ///     GraveShift - how the entity looked when its DNA was taken.
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly), NonSerialized]
-    public HumanoidAppearanceComponent Appearance;
+    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    public HumanoidLooks Looks = new(); // GraveShift
 
     /// <summary>
-    ///     The entity <see cref="Appearance"/> was taken from.
+    ///     The entity <see cref="Looks"/> was taken from. GraveShift - only for its voice in the voice chat.
     /// </summary>
     [ViewVariables(VVAccess.ReadOnly)]
     public EntityUid AppearanceOwner;

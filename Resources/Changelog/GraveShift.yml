@@ -341,3 +341,19 @@ Entries:
     message: "Medium roleplay is now from Friday 6 PM to Monday 12 AM, US Eastern time."
   id: 29
   time: '2026-12-28T02:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The character editor has a new window for hair, beards and markings in one tab, sorted by body part. Markings that cover each other can be dragged into another order."
+  - type: Remove
+    message: "The preview tiles for hair and markings, their starred favourites and the option to match the beard to the hair are gone."
+  - type: Tweak
+    message: "Magic mirrors and barber scissors apply all chosen changes in one go."
+  - type: Tweak
+    message: "Tails and wings of Chitinids, Feroxi, Harpies, IPCs, Resomi, Rodentia, Shadowkin and Vulpkanin that were partly invisible are now drawn completely. Some characters suddenly show more of them, so have a look at yours."
+  - type: Tweak
+    message: "Eyes vanish from the face when they are removed, and come back with new ones."
+  - type: Tweak
+    message: "Tails, ears, horns and snouts of zombies take the zombie colour."
+  id: 30
+  time: '2026-12-28T09:00:00.0000000+00:00'

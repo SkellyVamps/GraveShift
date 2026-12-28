@@ -231,7 +231,7 @@ FireVisualLayers.Fire: empty
 - FelinidTailBasic-basic_tail_stripes_odd: Nyanotrasen/Mobs/Customization/felinid_tails.rsi basic_tail_stripes_odd, #99633DFF
 
 == severed with the groin: GroinFelinid
-limb: Mobs/Species/Human/parts.rsi groin_m, #99633DFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Species/Human/parts.rsi groin_f, #99633DFF
 FelinidTailBasic-basic_tail_stripes_even: Nyanotrasen/Mobs/Customization/felinid_tails.rsi basic_tail_stripes_even, #99633DFF
 FelinidTailBasic-basic_tail_stripes_odd: Nyanotrasen/Mobs/Customization/felinid_tails.rsi basic_tail_stripes_odd, #99633DFF
 FelinidTailBasic-basic_tail_tip: Nyanotrasen/Mobs/Customization/felinid_tails.rsi basic_tail_tip, #99633DFF
@@ -255,7 +255,7 @@ limb: Mobs/Species/Human/parts.rsi l_foot, #99633DFF
 - FelinidEarsBasic-basic_inner: Nyanotrasen/Mobs/Customization/felinid_ears.rsi basic_inner, #99633DFF
 
 == severed with the head: HeadFelinid
-limb: Mobs/Species/Human/parts.rsi head_m, #99633DFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Species/Human/parts.rsi head_f, #99633DFF
 FelinidEarsBasic-basic_inner: Nyanotrasen/Mobs/Customization/felinid_ears.rsi basic_inner, #99633DFF
 FelinidEarsBasic-basic_outer: Nyanotrasen/Mobs/Customization/felinid_ears.rsi basic_outer, #99633DFF
 
@@ -279,7 +279,6 @@ FelinidAlternativeTail-m_waggingtail_cat_FRONT: _DV/Mobs/Customization/Felinid/a
 
 == severed with the groin: RightLegFelinid
 limb: Mobs/Species/Human/parts.rsi r_leg, #99633DFF
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
 
@@ -289,7 +288,6 @@ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 
 == severed with the groin: LeftLegFelinid
 limb: Mobs/Species/Human/parts.rsi l_leg, #99633DFF
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
 
@@ -303,6 +301,7 @@ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 - FelinidCatSnout-snout_cat: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Felinids/felinid_snouts.rsi snout_cat, #AA1111FF
 - FelinidCatSnout-snout_cat_nose: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Felinids/felinid_snouts.rsi snout_cat_nose, #11AA11FF
 ~ Eyes: empty
+- FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF
 - HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
 - EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF
 - ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
@@ -313,6 +312,7 @@ limb: Mobs/Species/Human/parts.rsi head_m, #99633DFF
 ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
 Drillandbunhair-hair_drillandbun: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/Hairmarkings/drillandbunhair.rsi hair_drillandbun, #AA1111FF
 EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF
+FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF
 FacepaintClown-facepaint_clown: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/human.rsi facepaint_clown
 FelinidCatSnout-snout_cat: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Felinids/felinid_snouts.rsi snout_cat, #AA1111FF
 FelinidCatSnout-snout_cat_nose: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Felinids/felinid_snouts.rsi snout_cat_nose, #11AA11FF
@@ -331,7 +331,6 @@ limb: Mobs/Species/Human/parts.rsi l_arm, #99633DFF
 CyberLimbsMarkingBishopLArm-l_arm-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-primary, #AA1111FF
 CyberLimbsMarkingBishopLArm-l_arm-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-secondary, #11AA11FF
 CyberLimbsMarkingBishopLArm-l_arm-tertiary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-tertiary, #1111AAFF
-CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
 
 == severed with the left arm: LeftHandFelinid
 limb: Mobs/Species/Human/parts.rsi l_hand, #99633DFF
@@ -362,7 +361,6 @@ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 
 == severed with the left leg: LeftLegFelinid
 limb: Mobs/Species/Human/parts.rsi l_leg, #99633DFF
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
 
@@ -383,7 +381,6 @@ limb: Mobs/Species/Human/parts.rsi r_arm, #99633DFF
 CyberLimbsMarkingBishopRArm-r_arm-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-primary, #AA1111FF
 CyberLimbsMarkingBishopRArm-r_arm-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-secondary, #11AA11FF
 CyberLimbsMarkingBishopRArm-r_arm-tertiary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-tertiary, #1111AAFF
-CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
 
 == severed with the right arm: RightHandFelinid
 limb: Mobs/Species/Human/parts.rsi r_hand, #99633DFF
@@ -414,7 +411,6 @@ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 
 == severed with the right leg: RightLegFelinid
 limb: Mobs/Species/Human/parts.rsi r_leg, #99633DFF
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
 

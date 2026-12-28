@@ -102,7 +102,7 @@ SlimeGradientLeftFoot: gradient_l_foot
 WFMeridianMarkingBovineLFoot: bovine_l_foot
 WFMeridianMarkingBovineSpotLFoot: bovine_spot_l_foot
 
-== on Vox Unsexed, starts with #937E3DFF, always has #937E3DFF: over LFoot Mobs/Customization/vox_parts.rsi, colours #937E3DFF
+== on Vox Unsexed, starts with #937E3DFF, always has #937E3DFF: over LFoot Mobs/Customization/vox_parts.rsi, colours 1
 VoxLFootScales: l_foot
 
 == on Vox Unsexed, starts with #A0A654FF: over LFoot _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 1 1

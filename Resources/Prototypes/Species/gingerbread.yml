@@ -5,34 +5,10 @@
   name: species-name-gingerbread # GraveShift - was plain text
   roundStart: false
   prototype: MobGingerbread
-  sprites: MobGingerbreadSprites
-  markingLimits: MobHumanMarkingLimits
   markingsGroup: Gingerbread # GraveShift: the group that markings name
   dollPrototype: MobGingerbreadDummy
   skinColoration: HumanToned
   defaultSkinTone: "#9a7c5a"
-
-- type: speciesBaseSprites
-  id: MobGingerbreadSprites
-  sprites:
-    TailBehind: MobHumanoidAnyMarking # floof
-    TailOversuit: MobHumanoidAnyMarking # floof
-    Head: MobGingerbreadHead
-    HeadTop: MobHumanoidAnyMarking
-    HeadSide: MobHumanoidAnyMarking
-    UndergarmentBottom: MobHumanoidAnyMarking
-    UndergarmentTop: MobHumanoidAnyMarking
-    Chest: MobGingerbreadChest
-    Groin: MobGingerbreadGroin
-    Eyes: MobGingerbreadEyes
-    LArm: MobGingerbreadLArm
-    RArm: MobGingerbreadRArm
-    LHand: MobGingerbreadLHand
-    RHand: MobGingerbreadRHand
-    LLeg: MobGingerbreadLLeg
-    RLeg: MobGingerbreadRLeg
-    LFoot: MobGingerbreadLFoot
-    RFoot: MobGingerbreadRFoot
 
 - type: humanoidBaseSprite
   id: MobGingerbreadEyes

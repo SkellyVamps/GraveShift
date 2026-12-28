@@ -1,0 +1,357 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Limbs and eyes of species that shared them with others. Each organ has the look of one species, see
+# Partial/limb_looks.yml, so every species needs its own. Except for the look they are the same as before.
+
+- type: entity
+  parent: ChestHuman
+  id: ChestBananaMen
+  suffix: BananaMen
+  components:
+  - type: BodyPart
+    species: BananaMen
+
+- type: entity
+  parent: GroinHuman
+  id: GroinBananaMen
+  suffix: BananaMen
+  components:
+  - type: BodyPart
+    species: BananaMen
+
+- type: entity
+  parent: HeadHuman
+  id: HeadBananaMen
+  suffix: BananaMen
+  components:
+  - type: BodyPart
+    species: BananaMen
+
+- type: entity
+  parent: LeftArmHuman
+  id: LeftArmBananaMen
+  suffix: BananaMen
+  components:
+  - type: BodyPart
+    species: BananaMen
+
+- type: entity
+  parent: RightArmHuman
+  id: RightArmBananaMen
+  suffix: BananaMen
+  components:
+  - type: BodyPart
+    species: BananaMen
+
+- type: entity
+  parent: LeftLegHuman
+  id: LeftLegBananaMen
+  suffix: BananaMen
+  components:
+  - type: BodyPart
+    species: BananaMen
+
+- type: entity
+  parent: RightLegHuman
+  id: RightLegBananaMen
+  suffix: BananaMen
+  components:
+  - type: BodyPart
+    species: BananaMen
+
+- type: entity
+  parent: LeftFootHuman
+  id: LeftFootBananaMen
+  suffix: BananaMen
+  components:
+  - type: BodyPart
+    species: BananaMen
+
+- type: entity
+  parent: RightFootHuman
+  id: RightFootBananaMen
+  suffix: BananaMen
+  components:
+  - type: BodyPart
+    species: BananaMen
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganChitinidEyes
+  suffix: Chitinid
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  parent: ChestHuman
+  id: ChestDwarf
+  suffix: Dwarf
+  components:
+  - type: BodyPart
+    species: Dwarf
+
+- type: entity
+  parent: GroinHuman
+  id: GroinDwarf
+  suffix: Dwarf
+  components:
+  - type: BodyPart
+    species: Dwarf
+
+- type: entity
+  parent: HeadHuman
+  id: HeadDwarf
+  suffix: Dwarf
+  components:
+  - type: BodyPart
+    species: Dwarf
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganDwarfEyes
+  suffix: Dwarf
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  parent: LeftArmHuman
+  id: LeftArmDwarf
+  suffix: Dwarf
+  components:
+  - type: BodyPart
+    species: Dwarf
+
+- type: entity
+  parent: RightArmHuman
+  id: RightArmDwarf
+  suffix: Dwarf
+  components:
+  - type: BodyPart
+    species: Dwarf
+
+- type: entity
+  parent: LeftLegHuman
+  id: LeftLegDwarf
+  suffix: Dwarf
+  components:
+  - type: BodyPart
+    species: Dwarf
+
+- type: entity
+  parent: RightLegHuman
+  id: RightLegDwarf
+  suffix: Dwarf
+  components:
+  - type: BodyPart
+    species: Dwarf
+
+- type: entity
+  parent: LeftFootHuman
+  id: LeftFootDwarf
+  suffix: Dwarf
+  components:
+  - type: BodyPart
+    species: Dwarf
+
+- type: entity
+  parent: RightFootHuman
+  id: RightFootDwarf
+  suffix: Dwarf
+  components:
+  - type: BodyPart
+    species: Dwarf
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganFelinidEyes
+  suffix: Felinid
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganFeroxiEyes
+  suffix: Feroxi
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganGingerbreadEyes
+  suffix: Gingerbread
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganHarpyEyes
+  suffix: Harpy
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  parent: OrganAnimalEyes
+  id: OrganKoboldEyes
+  suffix: Kobold
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganMothEyes
+  suffix: Moth
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganOniEyes
+  suffix: Oni
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganReptilianEyes
+  suffix: Reptilian
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganResomiEyes
+  suffix: Resomi
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganRodentiaEyes
+  suffix: Rodentia
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganShadowEyes
+  suffix: Shadow
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganTajaranEyes
+  suffix: Tajaran
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  parent: OrganHumanEyes
+  id: OrganVulpkaninEyes
+  suffix: Vulpkanin
+  components:
+  - type: CooksAs
+    item: OrganHumanEyes
+
+# These species show no eyes. A child always gets the picture of its parent, so these can't be children of the eyes above.
+
+- type: entity
+  id: OrganHydrakinEyes
+  suffix: Hydrakin
+  parent: BaseHumanOrgan
+  name: eyes
+  description: "I see you!"
+  components:
+  - type: SurgicalOrgan
+    intCap: 60
+    integrity: 60
+    integrityThresholds:
+      Normal: 60
+      Damaged: 30
+      Destroyed: 0
+    slotId: eyes
+  - type: Eyes
+  - type: Sprite
+    layers:
+      - state: eyeball-l
+      - state: eyeball-r
+  - type: Tag
+    tags:
+    - Meat
+    - Organ
+    - Eyes
+  - type: Item
+    size: Small
+    heldPrefix: eyeballs
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  id: OrganShadowlingEyes
+  suffix: Shadowling
+  parent: BaseHumanOrgan
+  name: eyes
+  description: "I see you!"
+  components:
+  - type: SurgicalOrgan
+    intCap: 60
+    integrity: 60
+    integrityThresholds:
+      Normal: 60
+      Damaged: 30
+      Destroyed: 0
+    slotId: eyes
+  - type: Eyes
+  - type: Sprite
+    layers:
+      - state: eyeball-l
+      - state: eyeball-r
+  - type: Tag
+    tags:
+    - Meat
+    - Organ
+    - Eyes
+  - type: Item
+    size: Small
+    heldPrefix: eyeballs
+  - type: CooksAs
+    item: OrganHumanEyes
+
+- type: entity
+  id: OrganScurretEyes
+  suffix: Scurret
+  parent: BaseAnimalOrgan
+  name: animal eyes
+  description: "I see you!"
+  components:
+  - type: SurgicalOrgan
+    slotId: eyes
+    intCap: 60
+    integrity: 60
+    integrityThresholds:
+      Normal: 60
+      Damaged: 30
+      Destroyed: 0
+  - type: Eyes
+  - type: Sprite
+    layers:
+      - state: eyeball-l
+      - state: eyeball-r
+  - type: Item
+    size: Small
+    heldPrefix: eyeballs
+  - type: Tag
+    tags:
+      - Meat
+      - Organ
+      - Eyes

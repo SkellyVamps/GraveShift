@@ -41,7 +41,7 @@ public sealed class EmoteVoiceChangelingTest : CharacterVoiceGameTest
 
             var disguised = session.AttachedEntity!.Value;
             Assert.That(disguised, Is.Not.EqualTo(body));
-            Assert.That(SComp<HumanoidAppearanceComponent>(disguised).Sex, Is.EqualTo(Sex.Male));
+            Assert.That(SComp<HumanoidProfileComponent>(disguised).Sex, Is.EqualTo(Sex.Male));
             Assert.That(SComp<VocalComponent>(disguised).EmoteSounds?.Id, Is.EqualTo("FemaleHuman"));
         });
     }

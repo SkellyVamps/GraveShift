@@ -48,6 +48,7 @@ pocket1: empty
 pocket2: empty
 Handcuffs: empty
 clownedon: empty
+Special: empty
 EnsnaredVisualLayers.Ensnared: empty
 StunVisualLayers.StamCrit: empty
 FireVisualLayers.Fire: empty
@@ -248,21 +249,21 @@ FireVisualLayers.Fire: empty
 - LizardTailSmooth-tail_smooth_secondary: Mobs/Customization/reptilian_parts.rsi tail_smooth_secondary, #7F55AAFF
 
 == severed with the groin: GroinReptilian
-limb: Mobs/Species/Reptilian/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Species/Reptilian/parts.rsi groin_f, #7F55AAFF
 LizardTailSmooth-tail_smooth_primary: Mobs/Customization/reptilian_parts.rsi tail_smooth_primary, #7F55AAFF
 LizardTailSmooth-tail_smooth_secondary: Mobs/Customization/reptilian_parts.rsi tail_smooth_secondary, #7F55AAFF
 
 == severed with the groin: RightLegReptilian
-limb: Mobs/Species/Reptilian/parts.rsi r_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_leg_digi, #7F55AAFF
 
 == severed with the groin: RightFootReptilian
-limb: Mobs/Species/Reptilian/parts.rsi r_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_foot_digi, #7F55AAFF
 
 == severed with the groin: LeftLegReptilian
-limb: Mobs/Species/Reptilian/parts.rsi l_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_leg_digi, #7F55AAFF
 
 == severed with the groin: LeftFootReptilian
-limb: Mobs/Species/Reptilian/parts.rsi l_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_foot_digi, #7F55AAFF
 
 == without head (compared with: Female, bare)
 ~ Head: empty
@@ -270,7 +271,7 @@ limb: Mobs/Species/Reptilian/parts.rsi l_foot, #7F55AAFF (ANOTHER PICTURE than o
 ~ Eyes: empty
 
 == severed with the head: HeadReptilian
-limb: Mobs/Species/Reptilian/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Species/Reptilian/parts.rsi head_f, #7F55AAFF
 LizardSnoutRound-snout_round: Mobs/Customization/reptilian_parts.rsi snout_round, #7F55AAFF
 
 == without groin (compared with: for the limbs: dressed up without overlays)
@@ -298,23 +299,21 @@ CoyoteWingsDragon-m_insect_wings_dragon_alt_FRONT_A: _Goobstation/Mobs/Customiza
 CoyoteWingsDragon-m_insect_wings_dragon_alt_FRONT_B: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_FRONT_B, #AAAA11FF
 
 == severed with the groin: RightLegReptilian
-limb: Mobs/Species/Reptilian/parts.rsi r_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_leg_digi, #7F55AAFF
 CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
 
 == severed with the groin: RightFootReptilian
-limb: Mobs/Species/Reptilian/parts.rsi r_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_foot_digi, #7F55AAFF
 CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 
 == severed with the groin: LeftLegReptilian
-limb: Mobs/Species/Reptilian/parts.rsi l_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_leg_digi, #7F55AAFF
 CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
 
 == severed with the groin: LeftFootReptilian
-limb: Mobs/Species/Reptilian/parts.rsi l_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_foot_digi, #7F55AAFF
 CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 
 == without head (compared with: for the limbs: dressed up without overlays)
@@ -322,6 +321,7 @@ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 - BonemaskFlat-FlatBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi FlatBonemask-marking-head, #AA1111FF
 - FacepaintClownMinimalReptilian-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/reptilian.rsi facepaint_clown_minimal
 ~ Eyes: empty
+- FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF
 - BigCollarlHead-big-collar: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar, #AA1111FF
 - BigCollarlHead-big-collar-inside1: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside1, #11AA11FF
 - BigCollarlHead-big-collar-inside2: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside2, #1111AAFF
@@ -342,6 +342,7 @@ BigCollarlHead-big-collar-inside6: _Goobstation/Mobs/Customization/Ported/Arcane
 BigCollarlHead-big-collar: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar, #AA1111FF
 BonemaskFlat-FlatBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi FlatBonemask-marking-head, #AA1111FF
 DragonHorns-dragon-horns: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi dragon-horns, #AA1111FF
+FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF
 FacepaintClownMinimalReptilian-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/reptilian.rsi facepaint_clown_minimal
 
 == without left arm (compared with: for the limbs: dressed up without overlays)
@@ -353,7 +354,6 @@ FacepaintClownMinimalReptilian-facepaint_clown_minimal: _Goobstation/Mobs/Custom
 == severed with the left arm: LeftArmReptilian
 limb: Mobs/Species/Reptilian/parts.rsi l_arm, #7F55AAFF
 ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
-CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
 
 == severed with the left arm: LeftHandReptilian
 limb: Mobs/Species/Reptilian/parts.rsi l_hand, #7F55AAFF
@@ -364,7 +364,7 @@ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 - CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 
 == severed with the left foot: LeftFootReptilian
-limb: Mobs/Species/Reptilian/parts.rsi l_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_foot_digi, #7F55AAFF
 CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 
 == without left hand (compared with: for the limbs: dressed up without overlays)
@@ -383,13 +383,12 @@ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 - CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 
 == severed with the left leg: LeftLegReptilian
-limb: Mobs/Species/Reptilian/parts.rsi l_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_leg_digi, #7F55AAFF
 CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
 
 == severed with the left leg: LeftFootReptilian
-limb: Mobs/Species/Reptilian/parts.rsi l_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_foot_digi, #7F55AAFF
 CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 
 == without right arm (compared with: for the limbs: dressed up without overlays)
@@ -401,7 +400,6 @@ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 == severed with the right arm: RightArmReptilian
 limb: Mobs/Species/Reptilian/parts.rsi r_arm, #7F55AAFF
 ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
-CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
 
 == severed with the right arm: RightHandReptilian
 limb: Mobs/Species/Reptilian/parts.rsi r_hand, #7F55AAFF
@@ -412,7 +410,7 @@ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 - CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 
 == severed with the right foot: RightFootReptilian
-limb: Mobs/Species/Reptilian/parts.rsi r_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_foot_digi, #7F55AAFF
 CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 
 == without right hand (compared with: for the limbs: dressed up without overlays)
@@ -431,13 +429,12 @@ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 - CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 
 == severed with the right leg: RightLegReptilian
-limb: Mobs/Species/Reptilian/parts.rsi r_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_leg_digi, #7F55AAFF
 CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
 
 == severed with the right leg: RightFootReptilian
-limb: Mobs/Species/Reptilian/parts.rsi r_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_foot_digi, #7F55AAFF
 CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 
 == cybernetic left arm (compared with: for the limbs: dressed up without overlays)

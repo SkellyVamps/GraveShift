@@ -199,6 +199,7 @@ public sealed class CharacterVoiceProfileTest : GameTest
             Server.ResolveDependency<IConfigurationManager>(),
             true,
             Server.ResolveDependency<ILogManager>().GetSawmill("db.ops"),
-            false);
+            false,
+            Server.ResolveDependency<Content.Shared.Humanoid.Markings.MarkingManager>());
     }
 }

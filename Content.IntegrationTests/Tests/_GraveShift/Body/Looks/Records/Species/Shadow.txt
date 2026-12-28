@@ -45,6 +45,7 @@ pocket1: empty
 pocket2: empty
 Handcuffs: empty
 clownedon: empty
+Special: empty
 EnsnaredVisualLayers.Ensnared: empty
 StunVisualLayers.StamCrit: empty
 FireVisualLayers.Fire: empty
@@ -103,7 +104,7 @@ no difference
 ~ RFoot: empty
 
 == severed with the groin: GroinShadow
-limb: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi groin_m, #99633DFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi groin_f, #99633DFF
 
 == severed with the groin: RightLegShadow
 limb: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi r_leg, #99633DFF
@@ -122,7 +123,7 @@ limb: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi l_foot, #99633DFF
 ~ Eyes: empty
 
 == severed with the head: HeadShadow
-limb: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi head_m, #99633DFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi head_f, #99633DFF
 
 == without groin (compared with: for the limbs: dressed up without overlays)
 ~ Groin: empty

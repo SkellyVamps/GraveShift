@@ -1,3 +1,5 @@
+using Content.Shared.Body; // GraveShift
+using Content.Shared.Humanoid.Markings; // GraveShift
 using Robust.Shared.GameObjects.Components.Localization;
 
 namespace Content.Shared.Humanoid;
@@ -18,29 +20,29 @@ public abstract partial class SharedHumanoidAppearanceSystem
         if (!Resolve(source, ref sourceHumanoid, false) || !Resolve(target, ref targetHumanoid, false))
             return;
 
-        targetHumanoid.EyeColor = sourceHumanoid.EyeColor;
-        targetHumanoid.Age = sourceHumanoid.Age;
+        // GraveShift start
+        if (!TryGetTraits(source, out var from) || !TryGetTraits(target, out var to) || !_proto.TryIndex(to.Species, out var species))
+            return;
+
         targetHumanoid.Height = sourceHumanoid.Height;
         targetHumanoid.Width = sourceHumanoid.Width;
-        targetHumanoid.Gender = sourceHumanoid.Gender;
-        SetSex(target, sourceHumanoid.Sex, false, targetHumanoid);
-        SetEmoteVoice(target, sourceHumanoid.EmoteVoice, false, targetHumanoid); // GraveShift
+        _profile.SetAge(target, from.Age);
+        _profile.SetGender(target, from.Gender);
+        ChangeSex(target, to.Sex, from.Sex);
+        SetEmoteVoice(target, from.EmoteVoice, false, targetHumanoid);
 
-        SetSkinColor(target, sourceHumanoid.SkinColor, false, true, targetHumanoid);
+        TryGetColors(source, out var skin, out var eyes);
+        if (_proto.Resolve(species.SkinColoration, out var coloration))
+            skin = coloration.Strategy.EnsureVerified(skin);
+        ChangeOrgans(target, _ => new OrganProfileData { Sex = from.Sex, SkinColor = skin, EyeColor = eyes });
 
-        targetHumanoid.MarkingSet.Clear();
-        foreach (var (_, list) in sourceHumanoid.MarkingSet.Markings)
-            foreach (var marking in list)
-                AddMarking(target, marking.MarkingId, marking.MarkingColors, false, humanoid: targetHumanoid);
-
-        targetHumanoid.MarkingSet.EnsureSpecies(targetHumanoid.Species, targetHumanoid.SkinColor, _markingManager, _proto);
-        targetHumanoid.MarkingSet.EnsureSexes(sourceHumanoid.Sex, _markingManager);
-        targetHumanoid.MarkingSet.EnsureDefault(targetHumanoid.SkinColor, targetHumanoid.EyeColor, _markingManager);
+        _layout.ToOrgans(target, _markingManager.Looks.FitWorn(new(eyes, skin, _layout.GetMarkings(source)), to.Species, from.Sex));
+        // GraveShift end
 
         SetBarkVoice(target, sourceHumanoid.BarkVoice, targetHumanoid);
 
         if (TryComp<GrammarComponent>(target, out var grammar))
-            _grammarSystem.SetGender((target, grammar), sourceHumanoid.Gender);
+            _grammarSystem.SetGender((target, grammar), from.Gender); // GraveShift
 
         _identity.QueueIdentityUpdate(target);
         Dirty(target, targetHumanoid);

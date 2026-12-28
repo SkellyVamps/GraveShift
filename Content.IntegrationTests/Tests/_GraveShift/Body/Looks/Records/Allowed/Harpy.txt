@@ -17,11 +17,11 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
 [Chest] 4 allowed, at most 1, limit 1, required, given if none is chosen: HarpyChestDefault
   HarpyChestDefault TattooLoops TattooTribal1 WFMeridianMarkingHawkChest
 [Face] 33 allowed, all fit at once, limit none
-  FaceBindi FaceCheekspotLeft FaceCheekspotRight FaceChesireLeft FaceChesireRight FaceCrowLeft FaceCrowRight FaceEarLeft
-  FaceEarRight FaceEyebrowLeft FaceEyebrowRight FaceEyebrows FaceEyecornerLeft FaceEyecornerRight FaceEyelashLeft
-  FaceEyelashRight FaceEyestripe FaceFullblush FaceGlabella FaceLipcornerLeft FaceLipcornerRight FaceLowercheekLeft
-  FaceLowercheekRight FaceNeckSlim FaceNeckSlimThick FaceNeckWide FaceNeckWideThick FaceNosestripe FaceNosetape
-  FaceNosetip FaceUnibrow MakeupBlush MakeupLips
+  FaceBindi^ FaceCheekspotLeft^ FaceCheekspotRight^ FaceChesireLeft^ FaceChesireRight^ FaceCrowLeft^ FaceCrowRight^
+  FaceEarLeft^ FaceEarRight^ FaceEyebrowLeft^ FaceEyebrowRight^ FaceEyebrows^ FaceEyecornerLeft^ FaceEyecornerRight^
+  FaceEyelashLeft^ FaceEyelashRight^ FaceEyestripe^ FaceFullblush^ FaceGlabella^ FaceLipcornerLeft^ FaceLipcornerRight^
+  FaceLowercheekLeft^ FaceLowercheekRight^ FaceNeckSlim^ FaceNeckSlimThick^ FaceNeckWide^ FaceNeckWideThick^
+  FaceNosestripe^ FaceNosetape^ FaceNosetip^ FaceUnibrow^ MakeupBlush^ MakeupLips^
 [FacialHair] 58 allowed, 1 is worn, limit 1
   HumanFacialHair3oclock HumanFacialHair5oclockmoustache HumanFacialHair7oclock HumanFacialHair7oclockmoustache
   HumanFacialHairAbe HumanFacialHairBristle HumanFacialHairBrokenman HumanFacialHairChaplin HumanFacialHairChin
@@ -183,7 +183,7 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
   EarringsHoopBasicLeft EarringsHoopBasicRight EarringsHoopMiniLeft EarringsHoopMiniRight EarringsStudLeft
   EarringsStudRight PointyEarsLarge PointyEarsSlanted PointyEarsSmall PointyEarsStandard PointyEarsTall PointyEarsThin
   PointyEarsUpwards PointyEarsWide WFMeridianFluffHarpyFluff
-[HeadTop] 3 allowed, at most 1, limit 1, required, given if none is chosen: HarpyEarsDefault
+[HeadTop] 3 allowed, all fit at once, limit 1, required, given if none is chosen: HarpyEarsDefault
   EarsHawk HarpyEarsDefault HarpyEarsLarge
 [LeftFoot] 2 allowed, all fit at once, limit 2
   WFMeridianMarkingHarpyClawsLFoot WFMeridianMarkingHarpyLowerLegsLFoot
@@ -196,7 +196,7 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
 [RightLeg] 4 allowed, at most 2, limit 2
   WFMeridianMarkingCorvidRLeg WFMeridianMarkingHarpyLowerLegsRLeg WFMeridianMarkingHarpyUpperLegsRLeg
   WFMeridianMarkingHawkRLeg
-[Snout] 10 allowed, at most 1, limit 1
+[Snout] 10 allowed, at most 2, limit 1
   BonemaskBeak SnoutBigBeak SnoutBigBeakShort SnoutBird SnoutBirdSmall SnoutHookBeak SnoutSlimBeak SnoutSlimBeakShort
   SnoutToucan WFMeridianSnoutCorvidBeak
 [Tail] 32 allowed, at most 1, limit 1, required, given if none is chosen: HarpyTailPhoenix
@@ -216,7 +216,7 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
   HarpyQuintetZetawing HarpySmallZetawing HarpyTricolorParrotZetawing HarpyWing2ToneClassic HarpyWing3ToneClassic
   HarpyWingBat HarpyWingBionic HarpyWingClassic HarpyWingDefaultHuescale HarpyWingDefaultWhitescale
   HarpyWingFoldedHuescale HarpyWingFoldedWhitescale HarpyWingOwlHuescale HarpyWingOwlWhitescale HarpyWingSpeckledClassic
-  HarpyWingTipsClassic HarpyWingUndertoneClassic WingsHarpyBionic
+  HarpyWingTipsClassic HarpyWingUndertoneClassic WingsHarpyBionic^
 
 == Female: compared with Male
 [Chest] 5 allowed, at most 1, limit 1, required, given if none is chosen: HarpyChestDefault

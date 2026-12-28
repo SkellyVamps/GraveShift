@@ -74,7 +74,7 @@ no difference
 ~ RFoot: empty
 
 == severed with the groin: GroinKobold
-limb: Mobs/Animals/kobold.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Animals/kobold.rsi groin_f, #7F55AAFF
 
 == severed with the groin: RightLegKobold
 limb: Mobs/Animals/kobold.rsi r_leg, #7F55AAFF
@@ -94,7 +94,7 @@ limb: Mobs/Animals/kobold.rsi l_foot, #7F55AAFF
 ~ HeadTop: empty
 
 == severed with the head: HeadKobold
-limb: Mobs/Animals/kobold.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Animals/kobold.rsi head_f, #7F55AAFF
 
 == without groin (compared with: for the limbs: dressed up without overlays)
 ~ Groin: empty
@@ -196,26 +196,19 @@ limb: Mobs/Animals/kobold.rsi r_leg, #7F55AAFF
 limb: Mobs/Animals/kobold.rsi r_foot, #7F55AAFF
 
 == cybernetic left arm (compared with: for the limbs: dressed up without overlays)
-- LArm: Mobs/Animals/kobold.rsi l_arm, #7F55AAFF
-- LHand: Mobs/Animals/kobold.rsi l_hand, #7F55AAFF
-+ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined [over RFoot]
-+ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand [over LArm]
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
 
 == cybernetic left leg (compared with: for the limbs: dressed up without overlays)
-- LLeg: Mobs/Animals/kobold.rsi l_leg, #7F55AAFF
-- LFoot: Mobs/Animals/kobold.rsi l_foot, #7F55AAFF
-+ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined [over RFoot]
-+ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot [over LLeg]
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
 
 == cybernetic right arm (compared with: for the limbs: dressed up without overlays)
-- RArm: Mobs/Animals/kobold.rsi r_arm, #7F55AAFF
-- RHand: Mobs/Animals/kobold.rsi r_hand, #7F55AAFF
-+ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined [over RFoot]
-+ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand [over RArm]
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
 
 == cybernetic right leg (compared with: for the limbs: dressed up without overlays)
-- RLeg: Mobs/Animals/kobold.rsi r_leg, #7F55AAFF
-+ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined [over LFoot]
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
 ~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
 
 == smallest size (compared with: dressed up: one marking of each category)
@@ -231,7 +224,7 @@ smallest 0.85 x 0.8 (hitbox 0.289, zoom 1), usual 1 x 1 (hitbox 0.35, zoom 1), l
 no difference
 
 == head back again (compared with: before)
-~ HeadTop: empty
+no difference
 
 == groin back again, a tail that isn't a marking was not looked at (compared with: before)
 no difference

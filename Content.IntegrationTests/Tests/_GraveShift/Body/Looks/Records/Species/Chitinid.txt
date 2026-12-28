@@ -2,6 +2,7 @@ The looks of Chitinid. LooksRecord says how to read and renew this file.
 Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
 
 == Male, bare
+TailBehind: empty
 Groin: _DV/Mobs/Species/Chitinid/parts.rsi groin_m, #7F55AAFF
 Chest: _DV/Mobs/Species/Chitinid/parts.rsi chest_m, #7F55AAFF
 Head: _DV/Mobs/Species/Chitinid/parts.rsi head_m, #7F55AAFF
@@ -27,6 +28,7 @@ eyes: empty
 belt: empty
 id: empty
 back: empty
+TailOversuit: empty
 neck: empty
 Tail: empty
 ChitinidWingsDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_wings.rsi default, #7F55AAFF
@@ -167,7 +169,7 @@ FireVisualLayers.Fire: empty
 - ChitinidWingsDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_wings.rsi default, #7F55AAFF
 
 == severed with the groin: GroinChitinid
-limb: _DV/Mobs/Species/Chitinid/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _DV/Mobs/Species/Chitinid/parts.rsi groin_f, #7F55AAFF
 ChitinidWingsDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_wings.rsi default, #7F55AAFF
 
 == severed with the groin: RightLegChitinid
@@ -188,7 +190,7 @@ limb: _DV/Mobs/Species/Chitinid/parts.rsi l_foot, #7F55AAFF
 - ChitinidAntennasDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_antennas.rsi default, #7F55AAFF
 
 == severed with the head: HeadChitinid
-limb: _DV/Mobs/Species/Chitinid/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _DV/Mobs/Species/Chitinid/parts.rsi head_f, #7F55AAFF
 ChitinidAntennasDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_antennas.rsi default, #7F55AAFF
 
 == without groin (compared with: for the limbs: dressed up without overlays)
@@ -251,7 +253,6 @@ WFMeridianFluffInsectFemaleTertiary-insect_female_tertiary: _Goobstation/Mobs/Cu
 == severed with the left arm: LeftArmChitinid
 limb: _DV/Mobs/Species/Chitinid/parts.rsi l_arm, #7F55AAFF
 ChitinidLArmCharred-charred_l_arm: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_l_arm, #AA1111FF
-WFMeridianMarkingChitinLHand-chitin_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_l_hand, #AA1111FF
 
 == severed with the left arm: LeftHandChitinid
 limb: _DV/Mobs/Species/Chitinid/parts.rsi l_hand, #7F55AAFF
@@ -292,7 +293,6 @@ limb: _DV/Mobs/Species/Chitinid/parts.rsi l_foot, #7F55AAFF
 == severed with the right arm: RightArmChitinid
 limb: _DV/Mobs/Species/Chitinid/parts.rsi r_arm, #7F55AAFF
 ChitinidRArmCharred-charred_r_arm: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_r_arm, #AA1111FF
-WFMeridianMarkingChitinRHand-chitin_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_r_hand, #AA1111FF
 
 == severed with the right arm: RightHandChitinid
 limb: _DV/Mobs/Species/Chitinid/parts.rsi r_hand, #7F55AAFF

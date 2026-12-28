@@ -22,6 +22,7 @@ using Content.Shared.Cuffs;
 using Content.Shared.Ghost.Roles.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Markings; // GraveShift
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Mobs;
@@ -85,6 +86,13 @@ public sealed partial class ZombieSystem
     [Dependency] private MindSystem _mind = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeedModifier = default!;
     [Dependency] private NameModifierSystem _nameMod = default!;
+    // GraveShift - from official
+    private static readonly HashSet<HumanoidVisualLayers> AdditionalZombieLayers =
+        [HumanoidVisualLayers.Tail, HumanoidVisualLayers.HeadSide, HumanoidVisualLayers.HeadTop, HumanoidVisualLayers.Snout];
+
+    // GraveShift - ears on the layer of face paint and scars, which keep their colours
+    private static readonly HashSet<ProtoId<MarkingPrototype>> AdditionalZombieMarkings = ["HarpyEarsDefault", "HarpyEarsLarge"];
+
     [Dependency] private ReplacementAccentSystem _replacementAccent = default!;
     [Dependency] private NPCSystem _npc = default!;
     [Dependency] private TagSystem _tag = default!;
@@ -283,7 +291,7 @@ public sealed partial class ZombieSystem
         {
             //store some values before changing them in case the humanoid get cloned later
             // GraveShift
-            _humanoidAppearance.TryGetColors(target, out zombiecomp.BeforeZombifiedSkinColor, out zombiecomp.BeforeZombifiedEyeColor);
+            (zombiecomp.BeforeZombifiedProfiles, zombiecomp.BeforeZombifiedMarkings) = _humanoidAppearance.CopyOrgans(target);
             zombiecomp.BeforeZombifiedCustomBaseLayers = _humanoidAppearance.CopyCustomBaseLayers(target);
 
             _humanoidAppearance.SetSkinColor(target, zombiecomp.SkinColor, verify: false, humanoid: huApComp);
@@ -296,6 +304,9 @@ public sealed partial class ZombieSystem
             _humanoidAppearance.SetBaseLayerId(target, HumanoidVisualLayers.HeadSide, zombiecomp.BaseLayerExternal, humanoid: huApComp);
             _humanoidAppearance.SetBaseLayerId(target, HumanoidVisualLayers.HeadTop, zombiecomp.BaseLayerExternal, humanoid: huApComp);
             _humanoidAppearance.SetBaseLayerId(target, HumanoidVisualLayers.Snout, zombiecomp.BaseLayerExternal, humanoid: huApComp);
+
+            // GraveShift - official's look: tail, ears and snout are as green as the skin
+            _humanoidAppearance.SetLayersColor(target, zombiecomp.SkinColor, AdditionalZombieLayers, AdditionalZombieMarkings);
 
             //This is done here because non-humanoids shouldn't get baller damage
             melee.Damage = zombiecomp.DamageOnBite;

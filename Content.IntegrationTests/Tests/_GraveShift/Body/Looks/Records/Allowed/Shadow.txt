@@ -14,21 +14,7 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
 #3B2A1D is allowed
 
 == Male
-[FacialHair] 58 allowed, 1 is worn, limit 1
-  HumanFacialHair3oclock HumanFacialHair5oclockmoustache HumanFacialHair7oclock HumanFacialHair7oclockmoustache
-  HumanFacialHairAbe HumanFacialHairBristle HumanFacialHairBrokenman HumanFacialHairChaplin HumanFacialHairChin
-  HumanFacialHairChin2 HumanFacialHairChinlessbeard HumanFacialHairCroppedfullbeard HumanFacialHairDwarf
-  HumanFacialHairElvis HumanFacialHairFiveoclock HumanFacialHairFullMessy HumanFacialHairFullbeard
-  HumanFacialHairFumanchu HumanFacialHairGt HumanFacialHairHandlebar HumanFacialHairHip HumanFacialHairHogan
-  HumanFacialHairJensen HumanFacialHairLongbeard HumanFacialHairMartialartist HumanFacialHairMoonshiner
-  HumanFacialHairMoustache HumanFacialHairMutton HumanFacialHairMuttonmus HumanFacialHairNeckbeard
-  HumanFacialHairPencilstache HumanFacialHairSelleck HumanFacialHairSideburn HumanFacialHairSmallstache
-  HumanFacialHairSuperLong HumanFacialHairThick HumanFacialHairVandyke HumanFacialHairViking HumanFacialHairVolaju
-  HumanFacialHairWalrus HumanFacialHairWatson HumanFacialHairWise RMCHumanFacialHairSoulfulSelleck
-  WFMeridianFacialHairChinHorns WFMeridianFacialHairGoatee WFMeridianFacialHairHornadorns
-  WFMeridianFacialHairMoustacheSelleckAlt WFMeridianFacialHairNeckfluff WFMeridianFacialHairTentacleBeard
-  WFMeridianFacialHairTriBeard ZetaEMWhiskers ZetaOnTheChin ZetaSpiderWhiskers ZetaTwirlable ZetaVoluminous ZetaWalrus
-  ZetaWizardous ZetaWorkinMan
+[FacialHair] 58 would be worn, but none is offered
 [Hair] 731 allowed, 1 is worn, limit 1
   ADTAllShavedFemale ADTAllhonor BurqaSolid HairFloralLong HairFloralMid HijabFashionable HijabSimple HumanFembun
   HumanHair80s HumanHairA HumanHairAdoringFan HumanHairAfricanPigtails HumanHairAfro HumanHairAfro2

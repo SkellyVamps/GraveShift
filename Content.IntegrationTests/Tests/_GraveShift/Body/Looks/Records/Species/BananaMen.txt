@@ -45,6 +45,7 @@ pocket1: empty
 pocket2: empty
 Handcuffs: empty
 clownedon: empty
+Special: empty
 EnsnaredVisualLayers.Ensnared: empty
 StunVisualLayers.StamCrit: empty
 FireVisualLayers.Fire: empty
@@ -102,27 +103,27 @@ no difference
 ~ LFoot: empty
 ~ RFoot: empty
 
-== severed with the groin: GroinHuman
-limb: Mobs/Species/Human/parts.rsi groin_m, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the groin: GroinBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi groin_f, #D8D4DCFF
 
-== severed with the groin: RightLegHuman
-limb: Mobs/Species/Human/parts.rsi r_leg, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the groin: RightLegBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_leg, #D8D4DCFF
 
-== severed with the groin: RightFootHuman
-limb: Mobs/Species/Human/parts.rsi r_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the groin: RightFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_foot, #D8D4DCFF
 
-== severed with the groin: LeftLegHuman
-limb: Mobs/Species/Human/parts.rsi l_leg, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the groin: LeftLegBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_leg, #D8D4DCFF
 
-== severed with the groin: LeftFootHuman
-limb: Mobs/Species/Human/parts.rsi l_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the groin: LeftFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_foot, #D8D4DCFF
 
 == without head (compared with: Female, bare)
 ~ Head: empty
 ~ Eyes: empty
 
-== severed with the head: HeadHuman
-limb: Mobs/Species/Human/parts.rsi head_m, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the head: HeadBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi head_f, #D8D4DCFF
 
 == without groin (compared with: for the limbs: dressed up without overlays)
 ~ Groin: empty
@@ -131,20 +132,20 @@ limb: Mobs/Species/Human/parts.rsi head_m, #D8D4DCFF (ANOTHER PICTURE than on th
 ~ LFoot: empty
 ~ RFoot: empty
 
-== severed with the groin: GroinHuman
-limb: Mobs/Species/Human/parts.rsi groin_m, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the groin: GroinBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi groin_m, #D8D4DCFF
 
-== severed with the groin: RightLegHuman
-limb: Mobs/Species/Human/parts.rsi r_leg, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the groin: RightLegBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_leg, #D8D4DCFF
 
-== severed with the groin: RightFootHuman
-limb: Mobs/Species/Human/parts.rsi r_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the groin: RightFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_foot, #D8D4DCFF
 
-== severed with the groin: LeftLegHuman
-limb: Mobs/Species/Human/parts.rsi l_leg, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the groin: LeftLegBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_leg, #D8D4DCFF
 
-== severed with the groin: LeftFootHuman
-limb: Mobs/Species/Human/parts.rsi l_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the groin: LeftFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_foot, #D8D4DCFF
 
 == without head (compared with: for the limbs: dressed up without overlays)
 ~ Head: empty
@@ -152,8 +153,8 @@ limb: Mobs/Species/Human/parts.rsi l_foot, #D8D4DCFF (ANOTHER PICTURE than on th
 - HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
 - ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
 
-== severed with the head: HeadHuman
-limb: Mobs/Species/Human/parts.rsi head_m, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the head: HeadBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi head_m, #D8D4DCFF
 ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
 HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
 
@@ -161,65 +162,65 @@ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock
 ~ LArm: empty
 ~ LHand: empty
 
-== severed with the left arm: LeftArmHuman
-limb: Mobs/Species/Human/parts.rsi l_arm, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the left arm: LeftArmBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_arm, #D8D4DCFF
 
 == severed with the left arm: LeftHandBananamen
-limb: Mobs/Species/Human/parts.rsi l_hand, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_hand, #D8D4DCFF
 
 == without left foot (compared with: for the limbs: dressed up without overlays)
 ~ LFoot: empty
 
-== severed with the left foot: LeftFootHuman
-limb: Mobs/Species/Human/parts.rsi l_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the left foot: LeftFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_foot, #D8D4DCFF
 
 == without left hand (compared with: for the limbs: dressed up without overlays)
 ~ LHand: empty
 
 == severed with the left hand: LeftHandBananamen
-limb: Mobs/Species/Human/parts.rsi l_hand, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_hand, #D8D4DCFF
 
 == without left leg (compared with: for the limbs: dressed up without overlays)
 ~ LLeg: empty
 ~ LFoot: empty
 
-== severed with the left leg: LeftLegHuman
-limb: Mobs/Species/Human/parts.rsi l_leg, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the left leg: LeftLegBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_leg, #D8D4DCFF
 
-== severed with the left leg: LeftFootHuman
-limb: Mobs/Species/Human/parts.rsi l_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the left leg: LeftFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_foot, #D8D4DCFF
 
 == without right arm (compared with: for the limbs: dressed up without overlays)
 ~ RArm: empty
 ~ RHand: empty
 
-== severed with the right arm: RightArmHuman
-limb: Mobs/Species/Human/parts.rsi r_arm, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the right arm: RightArmBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_arm, #D8D4DCFF
 
 == severed with the right arm: RightHandBananamen
-limb: Mobs/Species/Human/parts.rsi r_hand, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_hand, #D8D4DCFF
 
 == without right foot (compared with: for the limbs: dressed up without overlays)
 ~ RFoot: empty
 
-== severed with the right foot: RightFootHuman
-limb: Mobs/Species/Human/parts.rsi r_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the right foot: RightFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_foot, #D8D4DCFF
 
 == without right hand (compared with: for the limbs: dressed up without overlays)
 ~ RHand: empty
 
 == severed with the right hand: RightHandBananamen
-limb: Mobs/Species/Human/parts.rsi r_hand, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_hand, #D8D4DCFF
 
 == without right leg (compared with: for the limbs: dressed up without overlays)
 ~ RLeg: empty
 ~ RFoot: empty
 
-== severed with the right leg: RightLegHuman
-limb: Mobs/Species/Human/parts.rsi r_leg, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the right leg: RightLegBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_leg, #D8D4DCFF
 
-== severed with the right leg: RightFootHuman
-limb: Mobs/Species/Human/parts.rsi r_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+== severed with the right leg: RightFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_foot, #D8D4DCFF
 
 == cybernetic left arm (compared with: for the limbs: dressed up without overlays)
 ~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined

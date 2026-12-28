@@ -13,7 +13,7 @@ What a character of Reptilian may look like. LooksRecord says how to renew this 
 #3B2A1D is allowed
 
 == Male
-[Chest] 49 allowed, at most 8, limit 8
+[Chest] 49 allowed, at most 11, limit 8
   BadMoltChest ChestBackstabbed ChestCutHere ChestHeavyTattoos ChestNecklace ChestStar ChestTwistingLeft
   ChestTwistingRight HumanoidAbs LizardChestBackspikes LizardChestFin LizardChestSpinesAquatic
   LizardChestSpinesAquaticWithoutTail LizardChestSpinesLong LizardChestSpinesLongMembrane
@@ -54,7 +54,7 @@ What a character of Reptilian may look like. LooksRecord says how to renew this 
   LizardHornsFloppyKoboldEars LizardKoboldEarsMid LizardKoboldEarsTall NiqabLizard TichelFashionableLizard
   TichelSimpleLizard WFMeridianFrillsHorns WFMeridianFrillsNeckFrills WFMeridianFrillsRamatan
   WFMeridianFrillsRamatanFluffy WFMeridianFrillsRamatanSharp WFMeridianFrillsSplit
-[HeadTop] 72 allowed, at most 3, limit 3
+[HeadTop] 72 allowed, at most 4, limit 3
   DragonHorns EarsCobraHood EarsDragonLong EarsEasternD EarsHorn1 EarsLovelox EarsMagus EarsVirtuasaurHorns
   FeathersHeadTop LizardCrestLargeTop LizardFinTop LizardFrill LizardHeadAquaticFrills LizardHeadFlat LizardHornsAngler
   LizardHornsArgali LizardHornsAyrshire LizardHornsBighorn LizardHornsCurled LizardHornsDemonic LizardHornsDouble
@@ -74,15 +74,15 @@ What a character of Reptilian may look like. LooksRecord says how to renew this 
   ArmDollJointsTattooLeft ArmHeavyTattoosLeft ArmProstheticLeft ArmTwistingLeft BadMoltLArm CyberLimbsMarkingBishopLArm
   CyberLimbsMarkingHesphiastosLArm LizardLArmTiger ReptilianTattoSkeletArmL TattooHeartL WFMeridianMarkingColorBandsLArm
   WFMeridianMarkingGuilmonLArm WFMeridianMarkingGuilmonMarkLArm WristBraceletArmLeft
-[LeftFoot] 4 allowed, at most 2, limit 2
+[LeftFoot] 4 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopLFoot CyberLimbsMarkingHesphiastosLFoot FootHeavyTattoosLeft WFMeridianMarkingClawTipsLFoot
-[LeftHand] 21 allowed, at most 3, limit 3
+[LeftHand] 21 allowed, at most 5, limit 3
   CyberLimbsMarkingBishopLHand CyberLimbsMarkingHesphiastosLHand HandBraceletLeft HandDollJointsTattooLeft
   HandHeavyTattoosLeft HandProstheticLeft HandRingsLeft HandTwistingLeft MakeupNailPolishLeft
   WFMeridianMarkingClawTipsLHand WFMeridianMarkingColorBandsLHand WFMeridianMarkingDrakeBoneLHand
   WFMeridianMarkingGuilmonLHand WFMeridianMarkingGuilmonMarkLHand WristBraceletLeft WristWatchColorableLeft
   WristWatchGoldLeft WristWatchHoloLeft WristWatchLeatherLeft WristWatchLeft WristWatchSilverLeft
-[LeftLeg] 9 allowed, at most 2, limit 2
+[LeftLeg] 9 allowed, at most 3, limit 2
   CyberLimbsMarkingBishopLLeg CyberLimbsMarkingHesphiastosLLeg LegDollJointsTattooLeft LegHeavyTattoosLeft
   LegTwistingLeft LizardLLegTiger ReptilianTattoSkeletLegL WFMeridianMarkingColorBandsLLeg
   WFMeridianMarkingGuilmonMarkLLeg
@@ -93,24 +93,24 @@ What a character of Reptilian may look like. LooksRecord says how to renew this 
   LizardSnoutpiercings ReptilianDragonEye ReptilianDrawingKhar SpeciesAdaptorReptilianLFoot SpeciesAdaptorReptilianRFoot
   TattooEyeshadowLower TattooEyeshadowUpper WFMeridianMarkingColorBandsFootLFoot WFMeridianMarkingColorBandsFootRFoot
   WFMeridianMarkingGuilmonMarkLFoot WFMeridianMarkingGuilmonMarkRFoot
-[RightArm] 16 allowed, at most 2, limit 2
+[RightArm] 16 allowed, at most 3, limit 2
   ArmDollJointsTattooRight ArmHeavyTattoosRight ArmProstheticRight ArmTwistingRight BadMoltRArm
   CyberLimbsMarkingBishopRArm CyberLimbsMarkingHesphiastosRArm LizardRArmTiger ReptilianTattoSkeletArmR TattooCode4
   TattooCode5 TattooHeartR WFMeridianMarkingColorBandsRArm WFMeridianMarkingGuilmonMarkRArm WFMeridianMarkingGuilmonRArm
   WristBraceletArmRight
-[RightFoot] 4 allowed, at most 2, limit 2
+[RightFoot] 4 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopRFoot CyberLimbsMarkingHesphiastosRFoot FootHeavyTattoosRight WFMeridianMarkingClawTipsRFoot
-[RightHand] 21 allowed, at most 3, limit 3
+[RightHand] 21 allowed, at most 5, limit 3
   CyberLimbsMarkingBishopRHand CyberLimbsMarkingHesphiastosRHand HandBraceletRight HandDollJointsTattooRight
   HandHeavyTattoosRight HandProstheticRight HandRingsRight HandTwistingRight MakeupNailPolishRight
   WFMeridianMarkingClawTipsRHand WFMeridianMarkingColorBandsRHand WFMeridianMarkingDrakeBoneRHand
   WFMeridianMarkingGuilmonMarkRHand WFMeridianMarkingGuilmonRHand WristBraceletRight WristWatchColorableRight
   WristWatchGoldRight WristWatchHoloRight WristWatchLeatherRight WristWatchRight WristWatchSilverRight
-[RightLeg] 9 allowed, at most 2, limit 2
+[RightLeg] 9 allowed, at most 3, limit 2
   CyberLimbsMarkingBishopRLeg CyberLimbsMarkingHesphiastosRLeg LegDollJointsTattooRight LegHeavyTattoosRight
   LegTwistingRight LizardRLegTiger ReptilianTattoSkeletLegR WFMeridianMarkingColorBandsRLeg
   WFMeridianMarkingGuilmonMarkRLeg
-[Snout] 19 allowed, at most 1, limit 1, required, given if none is chosen: LizardSnoutRound
+[Snout] 19 allowed, at most 16, limit 1, required, given if none is chosen: LizardSnoutRound
   BonemaskFlat CrocodileSnout LizardDroopySnout LizardShoutEasternDragon LizardShoutEasternDragonUsiki LizardSnoutRound
   LizardSnoutSharp LizardSnoutSplotch LizardSnoutSynth LizardSnoutTall LizardSnoutVisageRound LizardSnoutVisageSharp
   LizardUpperSnout SnoutBirdSkull SnoutMagusSkull SnoutSharp WFMeridianSnoutAcrador1NormalAlt
@@ -136,10 +136,10 @@ What a character of Reptilian may look like. LooksRecord says how to renew this 
   UndershirtBraClassic UndershirtBraSports UndershirtBraStrapless UndershirtDefault UndershirtGrossSleeveless
   UndershirtNanotrasen UndershirtRolled UndershirtRolledSleeveless UndershirtSleeveless
 [Wings] 1 allowed, all fit at once, limit 1
-  WingsDragon
+  WingsDragon^
 
 == Female: compared with Male
-[Chest] 48 allowed, at most 8, limit 8
+[Chest] 48 allowed, at most 11, limit 8
 - 49
 - ScarTopSurgeryLong
 + 48

@@ -18,6 +18,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.MagicMirror;
 using Content.Shared.Preferences;
@@ -199,7 +200,7 @@ public sealed class SpecialLooksTest : LooksTest
             {
                 var usual = Sorted(usualLooks[item.Species]);
                 Add(pages[item.Species], "limbs without that colour and shader again", Sorted(SnapshotServerEntity(item.Skin)), usual);
-                // The own tail or horns of a kobold, monkey or scurret don't come back, which is probably a fault.
+                // The own tail and horns of a kobold, monkey or scurret are looked at in OrganDrawingTest.
                 Add(pages[item.Species], "no hulk any more, an own tail and horns were not looked at",
                     WithoutOwnTail(Sorted(SnapshotServerEntity(item.Hulk))), WithoutOwnTail(usual));
             }
@@ -452,26 +453,26 @@ public sealed class SpecialLooksTest : LooksTest
         {
             person = SpawnCharacter(DressedProfile(SProtoMan.Index(Human), ChooseMarkings(SProtoMan.Index(Human))));
             mirror = SEntMan.SpawnAtPosition(Mirror, Coords);
-            SEntMan.GetComponent<MagicMirrorComponent>(mirror).Target = person;
+            SEntMan.EventBus.RaiseLocalEvent(mirror, new AfterInteractEvent(person, mirror, person, Coords, true));
         });
         await LetClientSee();
         List<string> last = [];
         await Client.WaitPost(() => last = SnapshotServerEntity(person));
 
-        await Step("another hair style", new MagicMirrorSelectDoAfterEvent { Category = MagicMirrorCategory.Hair, Marking = "HumanHairAfro" });
-        await Step("another beard", new MagicMirrorSelectDoAfterEvent { Category = MagicMirrorCategory.FacialHair, Marking = "HumanFacialHairAbe" });
-        await Step("another hair colour", new MagicMirrorChangeColorDoAfterEvent { Category = MagicMirrorCategory.Hair, Colors = [EyeColor] });
-        await Step("no beard", new MagicMirrorRemoveSlotDoAfterEvent { Category = MagicMirrorCategory.FacialHair });
+        await Step("another hair style", HumanoidVisualLayers.Hair, hair => new Marking("HumanHairAfro", hair!.Value.MarkingColors));
+        await Step("another beard", HumanoidVisualLayers.FacialHair, beard => new Marking("HumanFacialHairAbe", beard!.Value.MarkingColors));
+        await Step("another hair colour", HumanoidVisualLayers.Hair, hair => hair!.Value.WithColor(EyeColor));
+        await Step("no beard", HumanoidVisualLayers.FacialHair, _ => null);
 
         // Which beard comes first depends on all the beards there are, so it isn't recorded.
-        await Use(new MagicMirrorAddSlotDoAfterEvent { Category = MagicMirrorCategory.FacialHair });
+        await Use(HumanoidVisualLayers.FacialHair, _ => MarkingMan.GetOffered(Human, HumanoidVisualLayers.FacialHair, Sex.Male).Values.First().AsMarking().WithColor(Color.Black));
         await Server.WaitAssertion(() =>
         {
-            var beard = Looks.Markings(person).Single(m => MarkingMan.Markings[m.MarkingId].MarkingCategory == MarkingCategories.FacialHair);
+            var beard = Looks.Markings(person).Single(m => MarkingMan.Markings[m.MarkingId].BodyPart == HumanoidVisualLayers.FacialHair);
             Assert.That(Looks.CanChoose(MarkingMan.Markings[beard.MarkingId], Human, Sex.Male), Is.True, "A mirror adds a beard that they may have.");
             Assert.That(beard.MarkingColors, Is.All.EqualTo(Color.Black), "The colour of a new beard");
         });
-        await Use(new MagicMirrorRemoveSlotDoAfterEvent { Category = MagicMirrorCategory.FacialHair });
+        await Use(HumanoidVisualLayers.FacialHair, _ => null);
 
         await Server.WaitPost(() =>
         {
@@ -494,17 +495,21 @@ public sealed class SpecialLooksTest : LooksTest
         LooksRecord.FinishRewriting();
         return;
 
-        async Task Step(string name, DoAfterEvent done)
+        async Task Step(string name, HumanoidVisualLayers layer, Func<Marking?, Marking?> change)
         {
-            await Use(done);
+            await Use(layer, change);
             await Compare(name);
         }
 
-        async Task Use(DoAfterEvent done)
+        async Task Use(HumanoidVisualLayers layer, Func<Marking?, Marking?> change)
         {
             // The same event as when the mirror's progress bar is full.
             await Server.WaitPost(() =>
             {
+                Humanoids.TryGetMarkings(person, layer, out var worn);
+                Marking? old = worn is { Count: > 0 } ? worn[0] : null;
+                List<Marking> chosen = change(old) is { } marking ? [marking] : [];
+                var done = new MagicMirrorSelectDoAfterEvent { Markings = new() { ["Head"] = new() { [layer] = chosen } } };
                 var args = new DoAfterArgs(SEntMan, person, TimeSpan.Zero, done, mirror, person, mirror);
                 done.DoAfter = new Content.Shared.DoAfter.DoAfter(0, args, TimeSpan.Zero);
                 SEntMan.EventBus.RaiseLocalEvent(mirror, (object) done);

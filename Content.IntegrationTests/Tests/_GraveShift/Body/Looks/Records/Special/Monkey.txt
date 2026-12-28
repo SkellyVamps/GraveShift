@@ -14,8 +14,8 @@ Only what is seen. The usual look is in the file of the species.
 ~ RFoot: Mobs/Animals/monkey.rsi r_foot, #4EDB53FF
 ~ RHand: Mobs/Animals/monkey.rsi r_hand, #4EDB53FF
 ~ RLeg: Mobs/Animals/monkey.rsi r_leg, #4EDB53FF
-- Tail: Mobs/Animals/monkey.rsi tail, #7F55AAFF
-+ whole sprite: scale 1.25 x 1.25 [over RLeg]
+~ Tail: Mobs/Animals/monkey.rsi tail, #4EDB53FF
++ whole sprite: scale 1.25 x 1.25 [over Tail]
 
 == limbs with a colour and a shader of their own, as a second skin gives
 ~ Chest: Mobs/Animals/monkey.rsi chest_m, #C8641EFF, shader unshaded
@@ -57,7 +57,7 @@ Only what is seen. The usual look is in the file of the species.
 ~ RFoot: Mobs/Animals/monkey.rsi r_foot, #728249FF
 ~ LHand: Mobs/Animals/monkey.rsi l_hand, #728249FF
 ~ RHand: Mobs/Animals/monkey.rsi r_hand, #728249FF
-- Tail: Mobs/Animals/monkey.rsi tail, #7F55AAFF
+~ Tail: Mobs/Animals/monkey.rsi tail, #728249FF
 
 == clone
 no difference

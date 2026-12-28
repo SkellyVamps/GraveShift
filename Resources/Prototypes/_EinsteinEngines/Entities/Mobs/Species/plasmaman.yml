@@ -123,10 +123,6 @@
   - type: Flammable
     firestackFade: -0.05
   - type: HumanoidAppearance
-    species: Plasmaman
-    hideLayersOnEquip:
-    - Hair
-    - Snout
   - type: TypingIndicator
     proto: plasmaman
   - type: LanguageKnowledge
@@ -189,11 +185,10 @@
   # Goobstation end
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyPlasmaman, BaseSpeciesDummy ] # GraveShift
   id: MobPlasmamanDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Plasmaman
   - type: Inventory
     templateId: plasmaman

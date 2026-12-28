@@ -100,10 +100,10 @@ public sealed class MarkingFilesTest : GameTest
     }
 
     /// <summary>
-    /// Official keeps this in the group, our limits still have it too. Until only one of them is left, they must agree.
+    /// Old characters get the default markings by the old limits, windows and official's code go by the group.
     /// </summary>
     [Test]
-    public async Task GroupsAgreeWithLimits()
+    public async Task GroupsAgreeWithOldLimits()
     {
         await Server.WaitAssertion(() =>
         {
@@ -111,9 +111,17 @@ public sealed class MarkingFilesTest : GameTest
             {
                 foreach (var species in SProtoMan.EnumeratePrototypes<SpeciesPrototype>())
                 {
-                    Assert.That(SProtoMan.Index(species.MarkingsGroup).OnlyGroupWhitelisted,
-                        Is.EqualTo(SProtoMan.Index(species.MarkingPoints).OnlyWhitelisted),
-                        $"{species.ID}: onlyGroupWhitelisted of its group and onlyWhitelisted of its limits");
+                    var group = SProtoMan.Index(species.MarkingsGroup);
+                    if (group.OldLimits is not { } id)
+                        continue;
+
+                    var old = SProtoMan.Index(id);
+                    Assert.That(old.Defaults.Values.SelectMany(defaults => defaults),
+                        Is.EquivalentTo(group.Limits.Values.SelectMany(limit => limit.Default)),
+                        $"{species.ID}: the default markings of the group and of the old limits");
+                    Assert.That(old.Defaults.Where(defaults => old.Limits.GetValueOrDefault(defaults.Key) < defaults.Value.Count),
+                        Is.Empty,
+                        $"{species.ID}: more default markings than fit");
                 }
             });
         });

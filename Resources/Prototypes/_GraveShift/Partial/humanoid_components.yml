@@ -1,0 +1,402 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Official's components for everything that can look like a character. Read the rules at the top of voice_radio.yml first.
+# HumanoidProfile has the same species as HumanoidAppearance on the same prototype.
+
+- type: entity
+  id: PlayerSiliconHumanoidBase
+  components:
+  - type: HumanoidProfile
+    species: IPC
+  - type: VisualBody
+  - type: HideableHumanoidLayers
+
+- type: entity
+  id: BaseMobSpecies
+  components:
+  - type: HumanoidProfile
+    species: Human
+  - type: VisualBody
+  - type: HideableHumanoidLayers
+
+- type: entity
+  id: BaseSpeciesDummy
+  components:
+  - type: HumanoidProfile
+    species: Human
+  - type: VisualBody
+  - type: HideableHumanoidLayers
+
+- type: entity
+  id: MobBaseAncestor
+  components:
+  - type: HumanoidProfile
+    species: Monkey
+  - type: VisualBody
+  - type: HideableHumanoidLayers
+
+- type: entity
+  id: AppearanceSynth
+  components:
+  - type: HumanoidProfile
+    species: Synth
+
+- type: entity
+  id: BaseMobArachnid
+  components:
+  - type: HumanoidProfile
+    species: Arachnid
+
+- type: entity
+  id: BaseMobBananaMen
+  components:
+  - type: HumanoidProfile
+    species: BananaMen
+
+- type: entity
+  id: BaseMobChitinid
+  components:
+  - type: HumanoidProfile
+    species: Chitinid
+
+- type: entity
+  id: BaseMobDiona
+  components:
+  - type: HumanoidProfile
+    species: Diona
+
+- type: entity
+  id: BaseMobDwarf
+  components:
+  - type: HumanoidProfile
+    species: Dwarf
+
+- type: entity
+  id: BaseMobFeroxi
+  components:
+  - type: HumanoidProfile
+    species: Feroxi
+
+- type: entity
+  id: BaseMobGingerbread
+  components:
+  - type: HumanoidProfile
+    species: Gingerbread
+
+- type: entity
+  id: BaseMobHuman
+  components:
+  - type: HumanoidProfile
+    species: Human
+
+- type: entity
+  id: BaseMobHydrakin
+  components:
+  - type: HumanoidProfile
+    species: Hydrakin
+
+- type: entity
+  id: BaseMobMoth
+  components:
+  - type: HumanoidProfile
+    species: Moth
+
+- type: entity
+  id: BaseMobPlasmaman
+  components:
+  - type: HumanoidProfile
+    species: Plasmaman
+
+- type: entity
+  id: BaseMobReptilian
+  components:
+  - type: HumanoidProfile
+    species: Reptilian
+
+- type: entity
+  id: BaseMobResomi
+  components:
+  - type: HumanoidProfile
+    species: Resomi
+
+- type: entity
+  id: BaseMobRodentia
+  components:
+  - type: HumanoidProfile
+    species: Rodentia
+
+- type: entity
+  id: BaseMobShadow
+  components:
+  - type: HumanoidProfile
+    species: Shadow
+
+- type: entity
+  id: BaseMobShadowling
+  components:
+  - type: HumanoidProfile
+    species: Shadowling
+
+- type: entity
+  id: BaseMobSkeletonPerson
+  components:
+  - type: HumanoidProfile
+    species: Skeleton
+
+- type: entity
+  id: BaseMobSlimePerson
+  components:
+  - type: HumanoidProfile
+    species: SlimePerson
+
+- type: entity
+  id: BaseMobSynth
+  components:
+  - type: HumanoidProfile
+    species: Synth
+
+- type: entity
+  id: BaseMobTajaran
+  components:
+  - type: HumanoidProfile
+    species: Tajaran
+
+- type: entity
+  id: BaseMobVox
+  components:
+  - type: HumanoidProfile
+    species: Vox
+
+- type: entity
+  id: BaseMobVulpkanin
+  components:
+  - type: HumanoidProfile
+    species: Vulpkanin
+
+- type: entity
+  id: BaseMobYowie
+  components:
+  - type: HumanoidProfile
+    species: Yowie
+
+- type: entity
+  id: MobAbductor
+  components:
+  - type: HumanoidProfile
+    species: Abductor
+
+- type: entity
+  id: MobAbductorDummy
+  components:
+  - type: HumanoidProfile
+    species: Abductor
+
+- type: entity
+  id: MobArachnidDummy
+  components:
+  - type: HumanoidProfile
+    species: Arachnid
+
+- type: entity
+  id: MobBananaMenDummy
+  components:
+  - type: HumanoidProfile
+    species: BananaMen
+
+- type: entity
+  id: MobBaseKobold
+  components:
+  - type: HumanoidProfile
+    species: Kobold
+
+- type: entity
+  id: MobBaseScurret
+  components:
+  - type: HumanoidProfile
+    species: Scurret
+
+- type: entity
+  id: MobChitinidDummy
+  components:
+  - type: HumanoidProfile
+    species: Chitinid
+
+- type: entity
+  id: MobDionaDummy
+  components:
+  - type: HumanoidProfile
+    species: Diona
+
+- type: entity
+  id: MobDwarfDummy
+  components:
+  - type: HumanoidProfile
+    species: Dwarf
+
+- type: entity
+  id: MobFelinidBase
+  components:
+  - type: HumanoidProfile
+    species: Felinid
+
+- type: entity
+  id: MobFelinidDummy
+  components:
+  - type: HumanoidProfile
+    species: Felinid
+
+- type: entity
+  id: MobFeroxiDummy
+  components:
+  - type: HumanoidProfile
+    species: Feroxi
+
+- type: entity
+  id: MobGingerbreadDummy
+  components:
+  - type: HumanoidProfile
+    species: Gingerbread
+
+- type: entity
+  id: MobHarpyBase
+  components:
+  - type: HumanoidProfile
+    species: Harpy
+
+- type: entity
+  id: MobHarpyDummy
+  components:
+  - type: HumanoidProfile
+    species: Harpy
+
+- type: entity
+  id: MobHydrakinDummy
+  components:
+  - type: HumanoidProfile
+    species: Hydrakin
+
+- type: entity
+  id: MobIPCDummy
+  components:
+  - type: HumanoidProfile
+    species: IPC
+
+- type: entity
+  id: MobKoboldDummy
+  components:
+  - type: HumanoidProfile
+    species: Kobold
+
+- type: entity
+  id: MobMonkeyDummy
+  components:
+  - type: HumanoidProfile
+    species: Monkey
+
+- type: entity
+  id: MobMothDummy
+  components:
+  - type: HumanoidProfile
+    species: Moth
+
+- type: entity
+  id: MobOniBase
+  components:
+  - type: HumanoidProfile
+    species: Oni
+
+- type: entity
+  id: MobOniDummy
+  components:
+  - type: HumanoidProfile
+    species: Oni
+
+- type: entity
+  id: MobPlasmamanDummy
+  components:
+  - type: HumanoidProfile
+    species: Plasmaman
+
+- type: entity
+  id: MobReptilianDummy
+  components:
+  - type: HumanoidProfile
+    species: Reptilian
+
+- type: entity
+  id: MobResomiDummy
+  components:
+  - type: HumanoidProfile
+    species: Resomi
+
+- type: entity
+  id: MobRodentiaDummy
+  components:
+  - type: HumanoidProfile
+    species: Rodentia
+
+- type: entity
+  id: MobScurretDummy
+  components:
+  - type: HumanoidProfile
+    species: Scurret
+
+- type: entity
+  id: MobShadowDummy
+  components:
+  - type: HumanoidProfile
+    species: Shadow
+
+- type: entity
+  id: MobShadowkinBase
+  components:
+  - type: HumanoidProfile
+    species: Shadowkin
+
+- type: entity
+  id: MobShadowkinDummy
+  components:
+  - type: HumanoidProfile
+    species: Shadowkin
+
+- type: entity
+  id: MobShadowlingDummy
+  components:
+  - type: HumanoidProfile
+    species: Shadowling
+
+- type: entity
+  id: MobSkeletonPersonDummy
+  components:
+  - type: HumanoidProfile
+    species: Skeleton
+
+- type: entity
+  id: MobSlimePersonDummy
+  components:
+  - type: HumanoidProfile
+    species: SlimePerson
+
+- type: entity
+  id: MobTajaranDummy
+  components:
+  - type: HumanoidProfile
+    species: Tajaran
+
+- type: entity
+  id: MobVoxDummy
+  components:
+  - type: HumanoidProfile
+    species: Vox
+
+- type: entity
+  id: MobVulpkaninDummy
+  components:
+  - type: HumanoidProfile
+    species: Vulpkanin
+
+- type: entity
+  id: MobYowieDummy
+  components:
+  - type: HumanoidProfile
+    species: Yowie

@@ -6,9 +6,7 @@
   roundStart: true
   prototype: MobOni
   dollPrototype: MobOniDummy
-  markingLimits: MobOniMarkingLimits
   markingsGroup: Oni # GraveShift: the group that markings name
-  sprites: MobHumanSprites
   skinColoration: Hues
   maleFirstNames: NamesOniFirstMale
   femaleFirstNames: NamesOniFirstFemale
@@ -22,51 +20,3 @@
   defaultWidth: 1.2
   maxWidth: 1.3
   # end Goobstation: port EE height/width sliders
-
-- type: markingPoints
-  id: MobOniMarkingLimits
-  points:
-    Hair:
-      points: 1
-      required: false
-    FacialHair:
-      points: 1
-      required: false
-    HeadTop:
-      points: 1
-      required: true
-      defaultMarkings: [ OniHornDoubleCurved ]
-    HeadSide:
-      points: 3
-      required: true
-      defaultMarkings: [ PointyEarsUpwards ]
-    Snout:
-      points: 2
-      required: false
-    Chest:
-      points: 8
-      required: false
-    RightLeg:
-      points: 2
-      required: false
-    RightFoot:
-      points: 2
-      required: false
-    LeftLeg:
-      points: 2
-      required: false
-    LeftFoot:
-      points: 2
-      required: false
-    RightArm:
-      points: 2
-      required: false
-    RightHand:
-      points: 3
-      required: false
-    LeftArm:
-      points: 2
-      required: false
-    LeftHand:
-      points: 3
-      required: false

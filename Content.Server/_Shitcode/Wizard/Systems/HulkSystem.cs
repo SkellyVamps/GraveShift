@@ -57,6 +57,14 @@ public sealed class HulkSystem : SharedHulkSystem
                 _humanoidAppearance.SetBaseLayerId(uid, layer, info.Id, false, humanoid);
             }
 
+            // GraveShift start - the ones that a hulk got go away again
+            foreach (var layer in new[] { HumanoidVisualLayers.Tail, HumanoidVisualLayers.HeadSide, HumanoidVisualLayers.HeadTop, HumanoidVisualLayers.Snout })
+            {
+                if (!comp.OldCustomBaseLayers.ContainsKey(layer))
+                    _humanoidAppearance.SetCustomBaseLayer(uid, layer, null, false, humanoid);
+            }
+            // GraveShift end
+
             _humanoidAppearance.SetEyeColor(uid, comp.OldEyeColor, false, humanoid); // GraveShift
             _humanoidAppearance.SetSkinColor(uid, comp.OldSkinColor, true, false, humanoid);
         }

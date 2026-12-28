@@ -284,7 +284,7 @@ public sealed partial class ClientEyeBlinkingSystem : EyeBlinkingSystem
 
         DisplacementDataPrototype? displacementProto = null;
 
-        // GraveShift - no Nubody visual organs here, so there is no per-organ displacement map to look up.
+        // GraveShift - eyelids belong to the mob here and not to its eyes, so there is no displacement map of an organ to look up.
 
         // Creates a new layer for each eyelid state defined in the RSI.
         var i = 0;

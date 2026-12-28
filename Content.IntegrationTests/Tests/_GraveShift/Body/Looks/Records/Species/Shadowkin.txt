@@ -2,6 +2,7 @@ The looks of Shadowkin. LooksRecord says how to read and renew this file.
 Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
 
 == Male, bare
+TailBehind: empty
 Groin: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi groin_m, #7F55AAFF
 Chest: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi chest_m, #7F55AAFF
 Head: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi head_m, #7F55AAFF
@@ -33,6 +34,7 @@ eyes: empty
 belt: empty
 neck: empty
 back: empty
+TailOversuit: empty
 Face: empty
 FacialHair: empty
 Hair: empty
@@ -162,7 +164,7 @@ no difference
 - TailShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/tails64x32.rsi shadowkin, #7F55AAFF
 
 == severed with the groin: GroinShadowkin
-limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi groin_f, #7F55AAFF
 TailShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/tails64x32.rsi shadowkin, #7F55AAFF
 
 == severed with the groin: RightLegShadowkin
@@ -183,7 +185,7 @@ limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_foot, #7F55AAFF
 - EarsShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/ears.rsi shadowkin, #7F55AAFF
 
 == severed with the head: HeadShadowkin
-limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi head_f, #7F55AAFF
 EarsShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/ears.rsi shadowkin, #7F55AAFF
 
 == without groin (compared with: for the limbs: dressed up without overlays)
@@ -204,7 +206,6 @@ TailShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/tails64x3
 
 == severed with the groin: RightLegShadowkin
 limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_leg, #7F55AAFF
-FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
 LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
 
 == severed with the groin: RightFootShadowkin
@@ -213,7 +214,6 @@ FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rs
 
 == severed with the groin: LeftLegShadowkin
 limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_leg, #7F55AAFF
-FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
 LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
 
 == severed with the groin: LeftFootShadowkin
@@ -246,7 +246,6 @@ HumanoidEyebags-eyebags: _Impstation/Mobs/Customization/Humanoid/head.rsi eyebag
 == severed with the left arm: LeftArmShadowkin
 limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_arm, #7F55AAFF
 ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
-HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
 
 == severed with the left arm: LeftHandShadowkin
 limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_hand, #7F55AAFF
@@ -276,7 +275,6 @@ HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bra
 
 == severed with the left leg: LeftLegShadowkin
 limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_leg, #7F55AAFF
-FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
 LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
 
 == severed with the left leg: LeftFootShadowkin
@@ -292,7 +290,6 @@ FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi
 == severed with the right arm: RightArmShadowkin
 limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_arm, #7F55AAFF
 ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
-HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
 
 == severed with the right arm: RightHandShadowkin
 limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_hand, #7F55AAFF
@@ -322,7 +319,6 @@ HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi br
 
 == severed with the right leg: RightLegShadowkin
 limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_leg, #7F55AAFF
-FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
 LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
 
 == severed with the right leg: RightFootShadowkin

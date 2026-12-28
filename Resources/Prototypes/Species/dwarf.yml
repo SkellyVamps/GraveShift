@@ -5,8 +5,6 @@
   name: species-name-dwarf
   roundStart: true
   prototype: MobDwarf
-  sprites: MobHumanSprites
-  markingLimits: MobHumanMarkingLimits
   markingsGroup: Dwarf # GraveShift: the group that markings name
   dollPrototype: MobDwarfDummy
   skinColoration: HumanToned

@@ -82,7 +82,7 @@ no difference
 ~ Tail: empty
 
 == severed with the groin: GroinMonkey
-limb: Mobs/Animals/monkey.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Animals/monkey.rsi groin_f, #7F55AAFF
 
 == severed with the groin: RightLegMonkey
 limb: Mobs/Animals/monkey.rsi r_leg, #7F55AAFF
@@ -101,7 +101,7 @@ limb: Mobs/Animals/monkey.rsi l_foot, #7F55AAFF
 ~ Eyes: empty
 
 == severed with the head: HeadMonkey
-limb: Mobs/Animals/monkey.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Animals/monkey.rsi head_f, #7F55AAFF
 
 == without groin (compared with: for the limbs: dressed up without overlays)
 ~ Groin: empty

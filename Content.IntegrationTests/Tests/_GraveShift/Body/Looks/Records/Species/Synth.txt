@@ -55,6 +55,7 @@ pocket1: empty
 pocket2: empty
 Handcuffs: empty
 clownedon: empty
+Special: empty
 EnsnaredVisualLayers.Ensnared: empty
 StunVisualLayers.StamCrit: empty
 FireVisualLayers.Fire: empty
@@ -91,7 +92,7 @@ no difference
 - SynthVisor-visor: _Afterlight/Mobs/Customization/Synth/head.rsi visor, #7F55AAFF
 - SynthVisor-visor_frame: _Afterlight/Mobs/Customization/Synth/head.rsi visor_frame, #7F55AAFF
 - SynthVisor-visor_plate: _Afterlight/Mobs/Customization/Synth/head.rsi visor_plate, #7F55AAFF
-+ SingleAntenna-singleantennaprimary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennaprimary, #AA1111FF [over HeadTop]
++ SingleAntenna-singleantennaprimary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennaprimary, #AA1111FF [over SynthAntenna-antenna_synth]
 + SingleAntenna-singleantennasecondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennasecondary, #11AA11FF [over SingleAntenna-singleantennaprimary]
 
 == marking SynthAntenna - kind HeadTop, over HeadTop (compared with: Male, bare)
@@ -166,9 +167,9 @@ no difference
 + SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF [over LFoot]
 + SynthCompositeHood-composite_hood: _Afterlight/Mobs/Customization/Synth/headside.rsi composite_hood, #AA1111FF [over HeadSide]
 + ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over Hair]
-+ SingleAntenna-singleantennaprimary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennaprimary, #AA1111FF [over HeadTop]
-+ SingleAntenna-singleantennasecondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennasecondary, #11AA11FF [over SingleAntenna-singleantennaprimary]
 ~ SynthAntenna-antenna_synth: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_synth, #AA1111FF
++ SingleAntenna-singleantennaprimary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennaprimary, #AA1111FF [over SynthAntenna-antenna_synth]
++ SingleAntenna-singleantennasecondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennasecondary, #11AA11FF [over SingleAntenna-singleantennaprimary]
 - SynthTail-factory: _Afterlight/Mobs/Customization/Synth/tail.rsi factory, #7F55AAFF
 - SynthTail-factory_composite: _Afterlight/Mobs/Customization/Synth/tail.rsi factory_composite, #7F55AAFF
 + SynthTailComposite-factory_composite_FRONT: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/tail.rsi factory_composite_FRONT, #AA1111FF [over Tail]
@@ -269,6 +270,7 @@ limb: _Afterlight/Species/Synth/parts.rsi l_leg, #7F55AAFF
 
 == severed with the groin: LeftFootSynth
 limb: _Afterlight/Species/Synth/parts.rsi l_foot, #7F55AAFF
+SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF
 
 == without head (compared with: for the limbs: dressed up without overlays)
 ~ Head: empty
@@ -278,10 +280,10 @@ limb: _Afterlight/Species/Synth/parts.rsi l_foot, #7F55AAFF
 ~ Eyes: empty
 - SynthCompositeHood-composite_hood: _Afterlight/Mobs/Customization/Synth/headside.rsi composite_hood, #AA1111FF
 - ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
-- SingleAntenna-singleantennaprimary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennaprimary, #AA1111FF
-- SingleAntenna-singleantennasecondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennasecondary, #11AA11FF
 - SynthAntennaLight-antenna_light: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_light, #7F55AAFF
 - SynthAntenna-antenna_synth: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_synth, #AA1111FF
+- SingleAntenna-singleantennaprimary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennaprimary, #AA1111FF
+- SingleAntenna-singleantennasecondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennasecondary, #11AA11FF
 
 == severed with the head: HeadSynth
 limb: _Afterlight/Species/Synth/parts.rsi head, #7F55AAFF
@@ -302,6 +304,7 @@ SynthSnout-nose: _Afterlight/Mobs/Customization/Synth/snout.rsi nose, #AA1111FF
 
 == severed with the left arm: LeftArmSynth
 limb: _Afterlight/Species/Synth/parts.rsi l_arm, #7F55AAFF
+SynthLArmCore-arm_core_l: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi arm_core_l, #AA1111FF
 
 == severed with the left arm: LeftHandSynth
 limb: _Afterlight/Species/Synth/parts.rsi l_hand, #7F55AAFF
@@ -312,6 +315,7 @@ limb: _Afterlight/Species/Synth/parts.rsi l_hand, #7F55AAFF
 
 == severed with the left foot: LeftFootSynth
 limb: _Afterlight/Species/Synth/parts.rsi l_foot, #7F55AAFF
+SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF
 
 == without left hand (compared with: for the limbs: dressed up without overlays)
 ~ LHand: empty
@@ -329,6 +333,7 @@ limb: _Afterlight/Species/Synth/parts.rsi l_leg, #7F55AAFF
 
 == severed with the left leg: LeftFootSynth
 limb: _Afterlight/Species/Synth/parts.rsi l_foot, #7F55AAFF
+SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF
 
 == without right arm (compared with: for the limbs: dressed up without overlays)
 ~ RArm: empty
@@ -364,11 +369,13 @@ limb: _Afterlight/Species/Synth/parts.rsi r_foot, #7F55AAFF
 
 == cybernetic left arm (compared with: for the limbs: dressed up without overlays)
 ~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+- SynthLArmCore-arm_core_l: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi arm_core_l, #AA1111FF
 ~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
 
 == cybernetic left leg (compared with: for the limbs: dressed up without overlays)
 ~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
 ~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+- SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF
 
 == cybernetic right arm (compared with: for the limbs: dressed up without overlays)
 ~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined

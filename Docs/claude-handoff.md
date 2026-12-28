@@ -125,10 +125,12 @@ Added by the owner the same day for the voice work:
 **Now (since 2026-12-26):** the full move to official's body system (follow-up 7), stage by stage as in
 `Docs/Designs/body-system-port.md`. The faults that the merge had caused on today's bodies are repaired. Stage 0, the safety
 tests, is done; "Safety tests for the body system" in `Docs/upstream-sync-review.md` lists the game faults they found that are not
-repaired yet. Stages 1 to 7 are done too: bodies are stored
-official's way, and `body_layouts.yml` is where a body is written. The owner play-tests stage 6. The database has the columns for the
-new looks and there is a converter for saved characters; the game doesn't use either yet. Stage 8, the looks switch, is next. Before
-it goes live, a host types `checksavedlooks` in the console of the real server; it lists what would look different and changes nothing.
+repaired yet. Stages 1 to 8 are done too: bodies are stored
+official's way, and `body_layouts.yml` is where a body is written. The looks of a character lie on its limbs and eyes, saved characters,
+the character editor, both mirrors, the admin window and character files use official's form (markings by organ, then layer), and the old
+types are gone. "From stage 8" in the design says how it works. The owner play-tests stages 6 and 8. **Before stage 8 goes live** on the
+real server: make a copy of the database, then a host types `checksavedlooks` in the console there; it lists what would look different and
+changes nothing. Stage 9, the agreed extras (blinking), is next.
 Vulpkanin (follow-up 6) come after stage 10.
 
 Then the other follow-ups in `Docs/upstream-sync-review.md` that are not struck out. Guardians (follow-up 10) and antagonist selection (follow-up 14) were done on 2026-12-26, see their sections there.

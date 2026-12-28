@@ -229,7 +229,6 @@
     - !type:HasComponentCondition
       components:
       - type: HumanoidAppearance
-        species: Human # only the component type is checked; species is a required field
 
 - type: achievement
   id: Dormammu

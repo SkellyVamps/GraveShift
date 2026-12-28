@@ -6,7 +6,6 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Emp;
 using Content.Shared.Humanoid;
-using Content.Shared.Humanoid.Markings;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Radio.Components;
@@ -66,7 +65,7 @@ public sealed partial class SiliconZombieSystem : EntitySystem
     {
         // GraveShift
         if (TryComp<ZombieComponent>(uid, out var zombie))
-            _humanoid.SetMarkingsColor(uid, zombie.SkinColor, MarkingCategories.Hair, MarkingCategories.FacialHair);
+            _humanoid.SetMarkingsColor(uid, zombie.SkinColor, HumanoidVisualLayers.Hair, HumanoidVisualLayers.FacialHair);
     }
 
     [SubscribeLocalEvent]

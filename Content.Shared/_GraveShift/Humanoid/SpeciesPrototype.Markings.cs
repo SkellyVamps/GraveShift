@@ -9,7 +9,7 @@ public sealed partial class SpeciesPrototype
 {
     /// <summary>
     /// The group that markings name when this species may wear them. In official's body system the organs name it.
-    /// How many markings fit is still decided by <see cref="MarkingPoints"/>.
+    /// It also says how many markings fit on a layer.
     /// </summary>
     [DataField(required: true)]
     public ProtoId<MarkingsGroupPrototype> MarkingsGroup { get; private set; }

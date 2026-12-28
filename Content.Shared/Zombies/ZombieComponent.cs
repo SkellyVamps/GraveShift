@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Markings; // GraveShift
 using Content.Shared.Roles;
 using Content.Shared.StatusIcon;
 using Content.Shared._EinsteinEngines.Language;
@@ -95,17 +97,19 @@ public sealed partial class ZombieComponent : Component
     [DataField("beforeZombifiedCustomBaseLayers")]
     public Dictionary<HumanoidVisualLayers, CustomBaseLayerInfo> BeforeZombifiedCustomBaseLayers = new ();
 
+    // GraveShift start - like official
     /// <summary>
-    /// The skin color of the humanoid to restore in case of cloning
+    /// Sex and colours of each organ to restore in case of cloning
     /// </summary>
-    [DataField("beforeZombifiedSkinColor")]
-    public Color BeforeZombifiedSkinColor;
+    [DataField]
+    public Dictionary<ProtoId<OrganCategoryPrototype>, OrganProfileData> BeforeZombifiedProfiles = new();
 
     /// <summary>
-    /// The eye color of the humanoid to restore in case of cloning
+    /// The markings of each organ to restore in case of cloning
     /// </summary>
-    [DataField("beforeZombifiedEyeColor")]
-    public Color BeforeZombifiedEyeColor;
+    [DataField]
+    public Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> BeforeZombifiedMarkings = new();
+    // GraveShift end
 
     [DataField("emoteId")]
     public ProtoId<EmoteSoundsPrototype>? EmoteSoundsId = "Zombie";

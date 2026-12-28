@@ -7,7 +7,6 @@ using Content.Shared._GraveShift.Humanoid;
 using Content.Shared.Administration;
 using Content.Shared.Humanoid.Markings;
 using Robust.Shared.Console;
-using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Server._GraveShift.Looks;
 
@@ -19,9 +18,7 @@ namespace Content.Goobstation.Server._GraveShift.Looks;
 public sealed partial class CheckSavedLooksCommand : LocalizedCommands
 {
     [Dependency] private IServerDbManager _db = default!;
-    [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private MarkingManager _markings = default!;
-    [Dependency] private IComponentFactory _components = default!;
     [Dependency] private ILogManager _log = default!;
 
     /// <summary>
@@ -43,7 +40,6 @@ public sealed partial class CheckSavedLooksCommand : LocalizedCommands
         var log = _log.GetSawmill("looks");
         try
         {
-            var converter = new LooksConverter(_prototypes, _markings, _components);
             var last = 0;
             var all = 0;
             var different = 0;
@@ -61,7 +57,7 @@ public sealed partial class CheckSavedLooksCommand : LocalizedCommands
                         continue;
                     }
 
-                    var lines = Check(character, converter);
+                    var lines = Check(character, _markings.Looks);
                     if (lines.Count == 0)
                         continue;
 

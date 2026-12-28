@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using Content.Server.Database;
+using Content.Shared.Humanoid.Markings;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -44,6 +45,7 @@ public sealed class CharacterDatabase : IAsyncDisposable
     private readonly string _name;
     private readonly IConfigurationManager _cfg;
     private readonly ILogManager _log;
+    private readonly MarkingManager _markings;
     private readonly List<ServerDbBase> _opened = [];
 
     /// <summary>
@@ -51,8 +53,9 @@ public sealed class CharacterDatabase : IAsyncDisposable
     /// </summary>
     public string ConnectionString { get; }
 
-    private CharacterDatabase(string engine, IConfigurationManager cfg, ILogManager log)
+    private CharacterDatabase(string engine, IConfigurationManager cfg, ILogManager log, MarkingManager markings)
     {
+        _markings = markings;
         _engine = engine;
         _cfg = cfg;
         _log = log;
@@ -62,9 +65,9 @@ public sealed class CharacterDatabase : IAsyncDisposable
             : new SqliteConnectionStringBuilder { DataSource = Path.Combine(Path.GetTempPath(), $"{_name}.db"), Pooling = false }.ConnectionString;
     }
 
-    public static async Task<CharacterDatabase> Create(string engine, IConfigurationManager cfg, ILogManager log)
+    public static async Task<CharacterDatabase> Create(string engine, IConfigurationManager cfg, ILogManager log, MarkingManager markings)
     {
-        var database = new CharacterDatabase(engine, cfg, log);
+        var database = new CharacterDatabase(engine, cfg, log, markings);
         if (engine == Postgres)
             await PostgresCommand($"CREATE DATABASE {database._name}");
         return database;
@@ -80,7 +83,7 @@ public sealed class CharacterDatabase : IAsyncDisposable
         if (_engine == Postgres)
         {
             var options = new DbContextOptionsBuilder<PostgresServerDbContext>().UseNpgsql(ConnectionString).Options;
-            db = new ServerDbPostgres(options, ConnectionString, _cfg, log, _log.GetSawmill("db.notify"));
+            db = new ServerDbPostgres(options, ConnectionString, _cfg, log, _log.GetSawmill("db.notify"), _markings);
         }
         else
         {
@@ -90,7 +93,8 @@ public sealed class CharacterDatabase : IAsyncDisposable
                 _cfg,
                 true,
                 log,
-                false);
+                false,
+                _markings);
         }
 
         _opened.Add(db);

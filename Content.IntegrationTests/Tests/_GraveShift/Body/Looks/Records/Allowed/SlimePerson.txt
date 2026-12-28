@@ -193,37 +193,37 @@ What a character of SlimePerson may look like. LooksRecord says how to renew thi
   EarringsHoopBasicLeft EarringsHoopBasicRight EarringsHoopMiniLeft EarringsHoopMiniRight EarringsStudLeft
   EarringsStudRight HeadEarrings HeadEarringsDrop HeadEarringsWeights
 [HeadTop] 6 allowed, all fit at once, limit none
-  SlimeEarsBunks SlimeEarsCarblunkle SlimeEarsHoppers SlimeEarsStalks SlimeEarsStalksSmall SlimeEarsThorns
+  SlimeEarsBunks^ SlimeEarsCarblunkle^ SlimeEarsHoppers^ SlimeEarsStalks^ SlimeEarsStalksSmall^ SlimeEarsThorns^
 [LeftArm] 8 allowed, at most 2, limit 2
   ArmDollJointsTattooLeft ArmHeavyTattoosLeft ArmProstheticLeft ArmTwistingLeft SlimeBonearmleft SlimeGradientLeftArm
   TattooHeartL WristBraceletArmLeft
 [LeftFoot] 4 allowed, at most 2, limit 2
   FootDollJointsTattooLeft FootHeavyTattoosLeft SlimeBonefootleft SlimeGradientLeftFoot
-[LeftHand] 16 allowed, at most 2, limit 2
+[LeftHand] 16 allowed, at most 3, limit 2
   HandBraceletLeft HandDollJointsTattooLeft HandHeavyTattoosLeft HandProstheticLeft HandRingsLeft HandTwistingLeft
   MakeupNailPolishLeft SlimeBonehandleft SlimeGradientLeftHand WristBraceletLeft WristWatchColorableLeft
   WristWatchGoldLeft WristWatchHoloLeft WristWatchLeatherLeft WristWatchLeft WristWatchSilverLeft
-[LeftLeg] 5 allowed, at most 2, limit 2
+[LeftLeg] 5 allowed, at most 4, limit 2
   LegDollJointsTattooLeft LegHeavyTattoosLeft LegTwistingLeft SlimeBonelegleft SlimeGradientLeftLeg
 [Overlay] 8 allowed, all fit at once, limit none
   FadingStars GauzeBoxerWrapLeft GauzeBoxerWrapRight GauzeLowerArmRight GauzeUpperArmRight TattooEyeshadowLower
   TattooEyeshadowUpper fizz
-[RightArm] 10 allowed, at most 2, limit 2
+[RightArm] 10 allowed, at most 3, limit 2
   ArmDollJointsTattooRight ArmHeavyTattoosRight ArmProstheticRight ArmTwistingRight SlimeBonearmright
   SlimeGradientRightArm TattooCode4 TattooCode5 TattooHeartR WristBraceletArmRight
 [RightFoot] 4 allowed, at most 2, limit 2
   FootDollJointsTattooRight FootHeavyTattoosRight SlimeBonefootright SlimeGradientRightFoot
-[RightHand] 16 allowed, at most 2, limit 2
+[RightHand] 16 allowed, at most 4, limit 2
   HandBraceletRight HandDollJointsTattooRight HandHeavyTattoosRight HandProstheticRight HandRingsRight HandTwistingRight
   MakeupNailPolishRight SlimeBonehandright SlimeGradientRightHand WristBraceletRight WristWatchColorableRight
   WristWatchGoldRight WristWatchHoloRight WristWatchLeatherRight WristWatchRight WristWatchSilverRight
 [RightLeg] 5 allowed, at most 2, limit 2
   LegDollJointsTattooRight LegHeavyTattoosRight LegTwistingRight SlimeBonelegright SlimeGradientRightLeg
 [Snout] 1 allowed, all fit at once, limit none
-  SlimeSnout
+  SlimeSnout^
 [Tail] 9 allowed, all fit at once, limit none
-  SlimeTailGlassleaf SlimeTailGummyCat SlimeTailHoppingSlime SlimeTailNudibranchi SlimeTailVulpish
-  SlimeTailWaggableMassWag TailTentacle WFMeridianTailExperiment WFMeridianTailTentacleAnimated
+  SlimeTailGlassleaf^ SlimeTailGummyCat^ SlimeTailHoppingSlime^ SlimeTailNudibranchi^ SlimeTailVulpish^
+  SlimeTailWaggableMassWag^ TailTentacle^ WFMeridianTailExperiment^ WFMeridianTailTentacleAnimated^
 [UndergarmentBottom] 8 allowed, at most 1, limit 1
   UndergarmentBottomBoxers UndergarmentBottomBriefs UndergarmentBottomSatin UnderwearBriefs UnderwearDefault
   UnderwearLowriders UnderwearSatin UnderwearTanga

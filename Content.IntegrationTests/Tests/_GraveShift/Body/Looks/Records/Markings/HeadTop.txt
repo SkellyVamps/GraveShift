@@ -1,15 +1,13 @@
 How the client draws the markings of the kind HeadTop. LooksRecord says how to renew this file.
 The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
 
-== not drawn, or not completely, on anybody who may choose it. Probably a fault, see _NotSeen.txt
+== nobody may choose it, shown on Human, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Starlight/_Afterlight/Mobs/Customization/SlimePerson/ears.rsi, colours 1
 SlimeEarsBunks: bunks
 SlimeEarsCarblunkle: carblunkle
 SlimeEarsHoppers: hoppers
 SlimeEarsStalks: stalks
 SlimeEarsStalksSmall: stalks_small
 SlimeEarsThorns: thorns
-WFMeridianEarsCurvedRabbitEarsLarge: curved_rabbit_ears_large_primary, curved_rabbit_ears_large_secondary, curved_rabbit_ears_large_tertiary, curved_rabbit_ears_large_primary_BEHIND, curved_rabbit_ears_large_secondary_BEHIND
-WFMeridianEarsFloppedRabbitEarsLarge: flopped_rabbit_ears_large_primary, flopped_rabbit_ears_large_primary_BEHIND
 
 == on Arachnid Unsexed, starts with skin hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi, colours 1 2
 WFMeridianEarsFourEars3: four_ears_3_primary, four_ears_3_tertiary
@@ -54,6 +52,9 @@ WFMeridianEarsStraightAntenna: straight_antenna
 
 == on Chitinid Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears_32x48.rsi, colours 1
 WFMeridianEarsEyeAntenna: eye_antenna
+
+== on Chitinid Male, starts with white: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/antennae.rsi, colours 1; over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/antennae.rsi, colours 1
+WFMeridianAntennaeDipped: dipped_BEHIND, dipped
 
 == on Diona Male, starts with #7D562CFF: over HeadTop Mobs/Customization/diona.rsi, colours 1
 DionaShrubHeadTop: shrub
@@ -450,9 +451,6 @@ AntennaHeart: heart1, heart2
 == on Moth Male, starts with skin: over HeadTop _Impstation/Mobs/Customization/Moth/headtop.rsi, shader unshaded, colours 1
 MothGlowAntenna: glowantenna
 
-== on Moth Male, starts with white: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/antennae.rsi, colours 1; over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/antennae.rsi, colours 1
-WFMeridianAntennaeDipped: dipped_BEHIND, dipped
-
 == on Oni Male, starts with #555555FF: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/horns.rsi, colours 1; over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/horns.rsi, colours 1
 WFMeridianHornsOni: oni_BEHIND, oni
 WFMeridianHornsOniLarge: oni_large_BEHIND, oni_large
@@ -594,6 +592,9 @@ ResomiHeadJewelleryTwoLeft: resomi_earring_2_2
 == on Resomi Unsexed, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Resomi/Resomi_headtop.rsi, colours 1
 ResomiEars: resomi_ears
 
+== on Rodentia Male, starts with skin hair hair skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi, colours 1 2; over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi, colours 1 2 3
+WFMeridianEarsCurvedRabbitEarsLarge: curved_rabbit_ears_large_primary_BEHIND, curved_rabbit_ears_large_secondary_BEHIND, curved_rabbit_ears_large_primary, curved_rabbit_ears_large_secondary, curved_rabbit_ears_large_tertiary
+
 == on Rodentia Male, starts with skin hair hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi, colours 1 2 3
 WFMeridianEarsFloppy: floppy_primary, floppy_secondary, floppy_tertiary
 
@@ -638,6 +639,9 @@ EarsBunny: m_ears_bunny_ADJ_primary, m_ears_bunny_FRONT_primary, m_ears_bunny_AD
 
 == on Rodentia Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 2 2 3 3
 EarsBunnyAlt: m_ears_bunnyalt_ADJ_primary, m_ears_bunnyalt_FRONT_primary, m_ears_bunnyalt_FRONT_secondary, m_ears_bunnyalt_ADJ_secondary
+
+== on Rodentia Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears_32x48.rsi, colours 1; over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears_32x48.rsi, colours 1
+WFMeridianEarsFloppedRabbitEarsLarge: flopped_rabbit_ears_large_primary_BEHIND, flopped_rabbit_ears_large_primary
 
 == on Shadowkin Male, starts with skin white: over HeadTop _EinsteinEngines/Mobs/Customization/Shadowkin/ears.rsi, colours 1 2
 EarsShadowkinStriped: shadowkin, shadowkin_stripes

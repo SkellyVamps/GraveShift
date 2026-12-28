@@ -3,32 +3,9 @@
   name: species-name-shadow
   roundStart: false
   prototype: MobShadow
-  sprites: MobShadowSprites
-  markingLimits: MobHumanMarkingLimits
   markingsGroup: Shadow # GraveShift: the group that markings name
   dollPrototype: MobShadowDummy
   skinColoration: HumanToned
-
-- type: speciesBaseSprites
-  id: MobShadowSprites
-  sprites:
-    Head: MobShadowHead
-    HeadTop: MobHumanoidAnyMarking
-    HeadSide: MobHumanoidAnyMarking
-    Hair: MobHumanoidAnyMarking
-    Snout: MobHumanoidAnyMarking
-    Chest: MobShadowChest
-    Groin: MobShadowGroin
-    Eyes: MobShadowEyes
-    LArm: MobShadowLArm
-    RArm: MobShadowRArm
-    LHand: MobShadowLHand
-    RHand: MobShadowRHand
-    LLeg: MobShadowLLeg
-    RLeg: MobShadowRLeg
-    Tail: MobHumanoidAnyMarking
-    LFoot: MobShadowLFoot
-    RFoot: MobShadowRFoot
 
 - type: humanoidBaseSprite
   id: MobShadowEyes

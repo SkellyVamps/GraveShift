@@ -14,7 +14,7 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
 #3B2A1D is allowed
 
 == Male
-[Chest] 11 allowed, at most 1, limit 1
+[Chest] 11 allowed, at most 4, limit 1
   CyberlimbTorsoBishop CyberlimbTorsoHephaestus CyberlimbTorsoHephaestusTitan CyberlimbTorsoMorpheus
   CyberlimbTorsoNanotrasen CyberlimbTorsoXion CyberlimbTorsoZenghu TattooHiveChest TattooLoops TattooNightlingChest
   TattooTribal1
@@ -187,7 +187,7 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
   EarringsGemstoneDoubleRight EarringsGemstoneLongLeft EarringsGemstoneLongRight EarringsHeavyLeft EarringsHeavyRight
   EarringsHoopBasicLeft EarringsHoopBasicRight EarringsHoopMiniLeft EarringsHoopMiniRight EarringsStudLeft
   EarringsStudRight
-[HeadTop] 114 allowed, at most 1, limit 1, required, given if none is chosen: FelinidEarsBasic
+[HeadTop] 114 allowed, at most 2, limit 1, required, given if none is chosen: FelinidEarsBasic
   Drillandbunhair DrillsBigFront DrillsFront EarsCatNormal EarsMiqote EarsPerky FelinidEarsBasic FelinidEarsCurled
   FelinidEarsDroopy FelinidEarsFlat FelinidEarsFuzzy FelinidEarsStubby FelinidEarsTall FelinidEarsTorn FelinidEarsWide
   Hairafro2generic Hairafrogeneric Hairantennageneric Hairbangs Hairbedheadgeneric Hairbedheadv2generic
@@ -216,14 +216,14 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
   WFMeridianMarkingBandsAndStripesLArm WFMeridianMarkingPantherLArm WFMeridianMarkingTattooHeartLArm
   WFMeridianMarkingTattooInfinityLArm WFMeridianMarkingTattooTigerLArm WFMeridianMarkingUpperLimbLArm
   WristBraceletArmLeft
-[LeftFoot] 3 allowed, at most 2, limit 2
+[LeftFoot] 3 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopLFoot CyberLimbsMarkingHesphiastosLFoot WFMeridianMarkingPantherLFoot
-[LeftHand] 17 allowed, at most 3, limit 3
+[LeftHand] 17 allowed, at most 5, limit 3
   CyberLimbsMarkingBishopLHand CyberLimbsMarkingHesphiastosLHand CyberlimbLHandHephaestusTitan CyberlimbLHandMorpheus
   CyberlimbLHandXion CyberlimbLHandZenghu MakeupNailPolishLeft WFMeridianMarkingBandsAndStripesLHand
   WFMeridianMarkingPantherLHand WFMeridianMarkingTattooTigerLHand WristBraceletLeft WristWatchColorableLeft
   WristWatchGoldLeft WristWatchHoloLeft WristWatchLeatherLeft WristWatchLeft WristWatchSilverLeft
-[LeftLeg] 18 allowed, at most 2, limit 2
+[LeftLeg] 18 allowed, at most 5, limit 2
   CyberLimbsMarkingBishopLLeg CyberLimbsMarkingHesphiastosLLeg CyberlimbLLegMorpheus CyberlimbLLegNanotrasen
   CyberlimbLLegXion CyberlimbLLegZenghu HumanTattooSkeletlegL LegProstheticLeft LegScarLeft TattooCampbellLeftLeg
   TattooSilverburghLeftLeg WFMeridianMarkingAnkletLLeg WFMeridianMarkingBandsAndStripesAltLLeg
@@ -238,21 +238,21 @@ tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
   PiercingLeftEar PiercingRightEar TattooEyeshadowLower TattooEyeshadowUpper WFMeridianMarkingBandsAndStripesAltLFoot
   WFMeridianMarkingBandsAndStripesAltRFoot WFMeridianMarkingBandsAndStripesLFoot WFMeridianMarkingBandsAndStripesRFoot
   WFMeridianMarkingTattooTigerFootLFoot WFMeridianMarkingTattooTigerFootRFoot
-[RightArm] 21 allowed, at most 2, limit 2
+[RightArm] 21 allowed, at most 3, limit 2
   CyberLimbsMarkingBishopRArm CyberLimbsMarkingHesphiastosRArm CyberlimbRArmBishop CyberlimbRArmMorpheus
   CyberlimbRArmNanotrasen CyberlimbRArmXion CyberlimbRArmZenghu HumanTattooArmImheartmomR HumanTattooArmlazaR
   HumanTattooLineArmR HumanTattooSkeletarmR ScarRightArm TattooCampbellRightArm WFMeridianMarkingBandsAndStripesAltRArm
   WFMeridianMarkingBandsAndStripesRArm WFMeridianMarkingPantherRArm WFMeridianMarkingTattooHeartRArm
   WFMeridianMarkingTattooInfinityRArm WFMeridianMarkingTattooTigerRArm WFMeridianMarkingUpperLimbRArm
   WristBraceletArmRight
-[RightFoot] 3 allowed, at most 2, limit 2
+[RightFoot] 3 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopRFoot CyberLimbsMarkingHesphiastosRFoot WFMeridianMarkingPantherRFoot
-[RightHand] 17 allowed, at most 3, limit 3
+[RightHand] 17 allowed, at most 5, limit 3
   CyberLimbsMarkingBishopRHand CyberLimbsMarkingHesphiastosRHand CyberlimbRHandHephaestusTitan CyberlimbRHandMorpheus
   CyberlimbRHandXion CyberlimbRHandZenghu MakeupNailPolishRight WFMeridianMarkingBandsAndStripesRHand
   WFMeridianMarkingPantherRHand WFMeridianMarkingTattooTigerRHand WristBraceletRight WristWatchColorableRight
   WristWatchGoldRight WristWatchHoloRight WristWatchLeatherRight WristWatchRight WristWatchSilverRight
-[RightLeg] 18 allowed, at most 2, limit 2
+[RightLeg] 18 allowed, at most 3, limit 2
   CyberLimbsMarkingBishopRLeg CyberLimbsMarkingHesphiastosRLeg CyberlimbRLegBishop CyberlimbRLegMorpheus
   CyberlimbRLegNanotrasen CyberlimbRLegZenghu HumanTattooSkeletlegR LegProstheticRight LegScarRight
   TattooCampbellRightLeg TattooSilverburghRightLeg WFMeridianMarkingAnkletRLeg WFMeridianMarkingBandsAndStripesAltRLeg

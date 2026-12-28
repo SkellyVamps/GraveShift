@@ -11,6 +11,7 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Database;
+using Content.Shared.Humanoid.Markings; // GraveShift
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Microsoft.Data.Sqlite;
@@ -469,6 +470,7 @@ namespace Content.Server.Database
         [Dependency] private IConfigurationManager _cfg = default!;
         [Dependency] private IResourceManager _res = default!;
         [Dependency] private ILogManager _logMgr = default!;
+        [Dependency] private MarkingManager _markings = default!; // GraveShift
 
         private ServerDbBase _db = default!;
         private LoggingProvider _msLogProvider = default!;
@@ -502,11 +504,11 @@ namespace Content.Server.Database
             {
                 case "sqlite":
                     SetupSqlite(out var contextFunc, out var inMemory);
-                    _db = new ServerDbSqlite(contextFunc, inMemory, _cfg, _synchronous, opsLog, _snapshot);
+                    _db = new ServerDbSqlite(contextFunc, inMemory, _cfg, _synchronous, opsLog, _snapshot, _markings); // GraveShift
                     break;
                 case "postgres":
                     var (pgOptions, conString) = CreatePostgresOptions();
-                    _db = new ServerDbPostgres(pgOptions, conString, _cfg, opsLog, notifyLog);
+                    _db = new ServerDbPostgres(pgOptions, conString, _cfg, opsLog, notifyLog, _markings); // GraveShift
                     break;
                 default:
                     throw new InvalidDataException($"Unknown database engine {engine}.");

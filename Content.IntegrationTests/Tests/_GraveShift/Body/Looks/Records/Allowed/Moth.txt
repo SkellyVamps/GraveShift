@@ -22,29 +22,27 @@ What a character of Moth may look like. LooksRecord says how to renew this file.
   ProstheticArmLeftMoth ProstheticArmRightMoth TwistingArmLeftMoth TwistingArmRightMoth
   WFMeridianMarkingOakwormGrayscaleLArm WFMeridianMarkingOakwormGrayscaleRArm WFMeridianMarkingWitchwingGrayscaleLArm
   WFMeridianMarkingWitchwingGrayscaleRArm
-[Chest] 25 allowed, at most 8, limit 8
+[Chest] 25 allowed, at most 10, limit 8
   ChestBelly ChestStarMoth MothBodyClaw MothChestCharred MothChestDeathhead MothChestFan MothChestFirewatch
   MothChestGlow MothChestGothic MothChestJungle MothChestMoonfly MothChestOakworm MothChestPointy MothChestRagged
   MothChestRoyal MothChestWhitefly MothChestWitchwing MothChitinidBodyMarkings ScarChest ScarChestBullets
   ScarStomachBullets ScarTopSurgeryLong ScarTopSurgeryShort TorsoIncisionMoth WFMeridianMarkingWhiteflyGrayscaleChest
 [Face] 2 allowed, all fit at once, limit none
   MakeupMothBlush MakeupMothLips
-[Hair] 12 allowed, NONE IS WORN (probably a fault), limit 0
-  MothBraid MothCurly MothHairHighPonytail MothHairShortCut MothHairShortMessy MothHairSidePonytail MothHairSideSwept
-  MothHairTuft MothNeat MothWild MothWildLong MothWings
-[Head] 37 allowed, at most 1, limit 1
+[Hair] 12 would be worn, but none is offered
+[Head] 37 allowed, at most 13, limit 1
   BadmoltMoth BlinkingEyeBoth BlinkingEyeLeft BlinkingEyeRight EyebagsMoth HeadChimeraMoth HeadTwistingMoth
   HeterochromiaMoth MothBiggerEyes MothBurnLeft MothBurnRight MothEmoTuft MothFaceClaw MothHeadCharred MothHeadDeathhead
   MothHeadFan MothHeadFirewatch MothHeadGlow MothHeadGothic MothHeadJungle MothHeadMoonfly MothHeadOakworm
   MothHeadPointy MothHeadRagged MothHeadRoyal MothHeadTuft MothHeadWhitefly MothHeadWitchwing MothSlashLeft
   MothSlashRight MothTinyTuft MothTuftBangs MothVerticalTuft ScarFace1 ScarFace2 SingleAntenna
   WFMeridianMarkingInsectAntennaeHead
-[HeadSide] 17 allowed, at most 8, limit 8
+[HeadSide] 17 allowed, at most 9, limit 8
   FluffyCheeks PlateBlunt PlateDaisy PlateHeart PlateHorn PlateSmallSpike WFMeridianFluffDeathshead
   WFMeridianFluffFirewatch WFMeridianFluffInsectFemaleTertiary WFMeridianFluffInsectMaleTertiary WFMeridianFluffJungle
   WFMeridianFluffMoonFly WFMeridianFluffOakWorm WFMeridianFluffSnowDualColor WFMeridianFluffThick
   WFMeridianFluffWhiteFly WFMeridianFluffWitchWing
-[HeadTop] 41 allowed, at most 6, limit 6, required, given if none is chosen: MothAntennasDefault
+[HeadTop] 41 allowed, at most 8, limit 6, required, given if none is chosen: MothAntennasDefault
   AntennaCockroach AntennaDownFluff AntennaFly AntennaHeart AntennaSadFluff AntennaShort AntennaUp EarsAntennaFuzzball
   EarsAntennaSimple1 EarsAntennaSimple2 EarsLunasune MothAntennaeBushyAlt MothAntennaeEnlarged MothAntennasCharred
   MothAntennasDbushy MothAntennasDcurvy MothAntennasDefault MothAntennasDfan MothAntennasDpointy MothAntennasFeathery
@@ -53,13 +51,13 @@ What a character of Moth may look like. LooksRecord says how to renew this file.
   MothAntennasWitchwing MothBeetleHorn1 MothBeetleHorn2 MothGlowAntenna WFMeridianAntennaeDipped
   WFMeridianEarsBasicAntenna WFMeridianEarsMediumSetaceousAntenna WFMeridianEarsRoyalAntenna
   WFMeridianEarsSetaceousAntenna WFMeridianEarsStraightAntenna
-[LeftArm] 3 allowed, at most 2, limit 2
+[LeftArm] 3 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopLArm CyberLimbsMarkingHesphiastosLArm WFMeridianMarkingWhiteflyGrayscaleLArm
 [LeftFoot] 2 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopLFoot CyberLimbsMarkingHesphiastosLFoot
 [LeftHand] 2 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopLHand CyberLimbsMarkingHesphiastosLHand
-[LeftLeg] 3 allowed, at most 2, limit 2
+[LeftLeg] 3 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopLLeg CyberLimbsMarkingHesphiastosLLeg WFMeridianMarkingWhiteflyGrayscaleLLeg
 [Legs] 37 allowed, all fit at once, limit none
   FootChimeraLeftMoth FootProstheticLeftMoth FootProstheticRightMoth LegChimeraLeftMoth LegProstheticLeftMoth
@@ -74,18 +72,18 @@ What a character of Moth may look like. LooksRecord says how to renew this file.
   GauzeMothRightEyePad GauzeMothRightEyePatch GauzeMothShoulder GauzeMothStomach GauzeMothUpperArmLeft
   GauzeMothUpperArmRight GauzeMothUpperLegLeft GauzeMothUpperLegRight MothFireflyOverlay MothMarkingRing
   TattooEyeMothLeft TattooEyeMothRight WFMeridianMarkingWitchwingGrayscaleRFoot
-[RightArm] 3 allowed, at most 2, limit 2
+[RightArm] 3 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopRArm CyberLimbsMarkingHesphiastosRArm WFMeridianMarkingWhiteflyGrayscaleRArm
 [RightFoot] 2 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopRFoot CyberLimbsMarkingHesphiastosRFoot
 [RightHand] 2 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopRHand CyberLimbsMarkingHesphiastosRHand
-[RightLeg] 3 allowed, at most 2, limit 2
+[RightLeg] 3 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopRLeg CyberLimbsMarkingHesphiastosRLeg WFMeridianMarkingWhiteflyGrayscaleRLeg
 [Snout] 7 allowed, at most 1, limit 1
   MouthpartsFulgoridae MouthpartsFulgoridaeUpturned MouthpartsHymenoptera MouthpartsHymenopteraLarge
   MouthpartsProboscisDownturned MouthpartsProboscisUpturned MouthpartsSchistocerca
-[Tail] 71 allowed, at most 1, limit 1, required, given if none is chosen: MothWingsDefault
+[Tail] 71 allowed, at most 2, limit 1, required, given if none is chosen: MothWingsDefault
   CoyoteWingsSepulchre DeadheadWings FairyWings FairyWingsBubber InsectWingsBubber LeopardWings LowJewelTopWingsBubber
   LowWingsBubber LunaWings MelancholicWings MoonWings MothBee MothBeetleTail MothDSwirlWings MothFirefly MothGlasswing
   MothRhinoBeetle MothSnoth MothTrueButterfly MothWingsAspen MothWingsAtlas MothWingsBrown MothWingsCharred
@@ -106,7 +104,7 @@ What a character of Moth may look like. LooksRecord says how to renew this file.
   UndershirtNanotrasen UndershirtRolled UndershirtRolledSleeveless UndershirtSleeveless
 
 == Female: compared with Male
-[Chest] 27 allowed, at most 8, limit 8
+[Chest] 27 allowed, at most 10, limit 8
 - 25
 - ScarTopSurgeryLong
 + 27

@@ -8,9 +8,6 @@
   abstract: true
   components:
   - type: HumanoidAppearance
-    species: Moth
-    hideLayersOnEquip:
-    - HeadTop
   - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
     satiations:
       Hunger:
@@ -236,12 +233,11 @@
     subtleState: moth
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyMoth, BaseSpeciesDummy ] # GraveShift
   id: MobMothDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Moth
   - type: Inventory
     speciesId: moth
     femaleDisplacements:

@@ -8,7 +8,6 @@
   abstract: true
   components:
   - type: HumanoidAppearance
-    species: Rodentia
   - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
     satiations:
       Hunger:
@@ -59,6 +58,7 @@
   - type: Sprite
     # scale: 0.8, 0.8 # Goobstation: port EE height/width sliders
     layers:
+      - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # GraveShift - both parts of tails that have several pictures
       - map: [ "enum.HumanoidVisualLayers.Groin" ]
       - map: [ "enum.HumanoidVisualLayers.Chest" ]
       - map: [ "enum.HumanoidVisualLayers.Head" ]
@@ -89,6 +89,7 @@
       - map: [ "belt" ]
       - map: [ "neck" ]
       - map: [ "back" ]
+      - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # GraveShift
       - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
       - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
       - map: [ "maskalt" ]
@@ -161,12 +162,11 @@
 - type: entity
   save: false
   name: Rodentia Dummy
-  parent: MobHumanDummy
+  parent: [ InitialBodyRodentia, MobHumanDummy ] # GraveShift
   id: MobRodentiaDummy
   categories: [ HideSpawnMenu ]
   description: A dummy rodentia meant to be used in character setup.
   components:
   - type: HumanoidAppearance
-    species: Rodentia
   - type: Inventory
     speciesId: rodentia

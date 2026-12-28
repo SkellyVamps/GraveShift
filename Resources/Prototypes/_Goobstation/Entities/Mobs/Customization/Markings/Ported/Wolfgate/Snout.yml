@@ -13,7 +13,7 @@
   id: BonemaskFlat
   bodyPart: Head
   markingCategory: Snout
-  groupWhitelist: [Hydrakin, Reptilian]
+  groupWhitelist: [Reptilian] # GraveShift: without Hydrakin, on whom it never showed
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi
     state: FlatBonemask-marking-head

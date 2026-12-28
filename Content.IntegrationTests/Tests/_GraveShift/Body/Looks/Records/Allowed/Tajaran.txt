@@ -13,7 +13,7 @@ What a character of Tajaran may look like. LooksRecord says how to renew this fi
 #3B2A1D is allowed
 
 == Male
-[Chest] 40 allowed, at most 10, limit 10
+[Chest] 40 allowed, at most 16, limit 10
   ChestBackstabbed ChestCutHere ChestHeavyTattoos ChestNecklace ChestStar ChestTwistingLeft ChestTwistingRight
   HumanoidAbs ProstheticShoulderL ProstheticShoulderR TajaranBelly1 TajaranBelly3 TajaranChest TajaranLeopardAltChest
   TajaranLeopardChest TajaranTorsoBelly TajaranTorsoCrest TajaranTorsoFullBelly TattooAnchor TattooCode1 TattooCode2
@@ -194,17 +194,17 @@ What a character of Tajaran may look like. LooksRecord says how to renew this fi
   WFMeridianMarkingColorBandsLArm WFMeridianMarkingLoversGrayscaleLArm WFMeridianMarkingLowerLimbLArm
   WFMeridianMarkingPantherLArm WFMeridianMarkingReddishGrayscaleLArm WFMeridianMarkingSplotchesLArm
   WFMeridianMarkingTigerStripeLArm
-[LeftFoot] 12 allowed, at most 2, limit 2
+[LeftFoot] 12 allowed, at most 4, limit 2
   CyberLimbsMarkingBishopLFoot CyberLimbsMarkingHesphiastosLFoot FootDollJointsTattooLeft FootHeavyTattoosLeft
   WFMeridianMarkingBovineLFoot WFMeridianMarkingBovineSpotLFoot WFMeridianMarkingClawTipsLFoot
   WFMeridianMarkingLoversGrayscaleLFoot WFMeridianMarkingPantherLFoot WFMeridianMarkingReddishGrayscaleLFoot
   WFMeridianMarkingSplotchesLFoot WFMeridianMarkingTigerStripeLFoot
-[LeftHand] 14 allowed, at most 3, limit 3
+[LeftHand] 14 allowed, at most 5, limit 3
   CyberLimbsMarkingBishopLHand CyberLimbsMarkingHesphiastosLHand HandBraceletLeft HandDollJointsTattooLeft
   HandHeavyTattoosLeft HandProstheticLeft HandRingsLeft HandTwistingLeft TajaranLeopardLHand
   WFMeridianMarkingClawTipsLHand WFMeridianMarkingColorBandsLHand WFMeridianMarkingPantherLHand
   WFMeridianMarkingSplotchesLHand WFMeridianMarkingTigerStripeLHand
-[LeftLeg] 12 allowed, at most 2, limit 2
+[LeftLeg] 12 allowed, at most 7, limit 2
   CyberLimbsMarkingBishopLLeg CyberLimbsMarkingHesphiastosLLeg LegDollJointsTattooLeft LegHeavyTattoosLeft
   LegTwistingLeft WFMeridianMarkingBovineLLeg WFMeridianMarkingColorBandsLLeg WFMeridianMarkingLegBandLLeg
   WFMeridianMarkingLoversGrayscaleLLeg WFMeridianMarkingPantherLLeg WFMeridianMarkingReddishGrayscaleLLeg
@@ -216,23 +216,23 @@ What a character of Tajaran may look like. LooksRecord says how to renew this fi
   TajaranOverlayPatch TajaranOverlayPoints TajaranPatch TajaranSkeletonBody TajaranStripesBody TattooEyeshadowLower
   TattooEyeshadowUpper WFMeridianMarkingColorBandsFootLFoot WFMeridianMarkingColorBandsFootRFoot
   WFMeridianMarkingTigerSpotLLeg WFMeridianMarkingTigerStripeLLeg
-[RightArm] 18 allowed, at most 2, limit 2
+[RightArm] 18 allowed, at most 3, limit 2
   ArmDollJointsTattooRight ArmHeavyTattoosRight ArmProstheticRight ArmTwistingRight CyberLimbsMarkingBishopRArm
   CyberLimbsMarkingHesphiastosRArm TajaranLeopardRArm TattooCode4 TattooCode5 TattooHeartR WFMeridianMarkingBovineRArm
   WFMeridianMarkingColorBandsRArm WFMeridianMarkingLoversGrayscaleRArm WFMeridianMarkingLowerLimbRArm
   WFMeridianMarkingPantherRArm WFMeridianMarkingReddishGrayscaleRArm WFMeridianMarkingSplotchesRArm
   WFMeridianMarkingTigerStripeRArm
-[RightFoot] 11 allowed, at most 2, limit 2
+[RightFoot] 11 allowed, at most 4, limit 2
   CyberLimbsMarkingBishopRFoot CyberLimbsMarkingHesphiastosRFoot FootDollJointsTattooRight FootHeavyTattoosRight
   WFMeridianMarkingBovineRFoot WFMeridianMarkingBovineSpotRFoot WFMeridianMarkingClawTipsRFoot
   WFMeridianMarkingPantherRFoot WFMeridianMarkingReddishGrayscaleRFoot WFMeridianMarkingSplotchesRFoot
   WFMeridianMarkingTigerStripeRFoot
-[RightHand] 14 allowed, at most 3, limit 3
+[RightHand] 14 allowed, at most 5, limit 3
   CyberLimbsMarkingBishopRHand CyberLimbsMarkingHesphiastosRHand HandBraceletRight HandDollJointsTattooRight
   HandHeavyTattoosRight HandProstheticRight HandRingsRight HandTwistingRight TajaranLeopardRHand
   WFMeridianMarkingClawTipsRHand WFMeridianMarkingColorBandsRHand WFMeridianMarkingPantherRHand
   WFMeridianMarkingSplotchesRHand WFMeridianMarkingTigerStripeRHand
-[RightLeg] 14 allowed, at most 2, limit 2
+[RightLeg] 14 allowed, at most 3, limit 2
   CyberLimbsMarkingBishopRLeg CyberLimbsMarkingHesphiastosRLeg LegDollJointsTattooRight LegHeavyTattoosRight
   LegTwistingRight WFMeridianMarkingBovineRLeg WFMeridianMarkingColorBandsRLeg WFMeridianMarkingLegBandRLeg
   WFMeridianMarkingLowerLimbRLeg WFMeridianMarkingPantherRLeg WFMeridianMarkingReddishGrayscaleRLeg
@@ -250,7 +250,7 @@ What a character of Tajaran may look like. LooksRecord says how to renew this fi
   TajaranTailRetro TajaranTailRetroRings WFMeridianTailStripedTail
 
 == Female: compared with Male
-[Chest] 43 allowed, at most 10, limit 10
+[Chest] 43 allowed, at most 16, limit 10
 - 40
 + 43
 + WFMeridianMarkingBodyWeightChestFeminine

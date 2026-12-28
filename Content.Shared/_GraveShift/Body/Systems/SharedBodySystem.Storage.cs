@@ -167,6 +167,24 @@ public abstract partial class SharedBodySystem
     }
 
     /// <summary>
+    /// The severed limb that holds this limb or organ. Null if it lies around by itself or is in a body.
+    /// </summary>
+    public EntityUid? GetSeveredHolder(EntityUid uid)
+    {
+        return Containers.TryGetContainingContainer((uid, null, null), out var container) && container.ID == SeveredContainerId
+            ? container.Owner
+            : null;
+    }
+
+    /// <summary>
+    /// The limbs and organs that a severed limb holds. Empty while it is part of a body.
+    /// </summary>
+    public IReadOnlyList<EntityUid> GetHeldBySevered(EntityUid limb)
+    {
+        return Containers.TryGetContainer(limb, SeveredContainerId, out var held) ? held.ContainedEntities : Array.Empty<EntityUid>();
+    }
+
+    /// <summary>
     /// All limbs and organs that go along with a limb, each behind the one that it hangs on.
     /// </summary>
     private List<EntityUid> Carried(EntityUid limb)

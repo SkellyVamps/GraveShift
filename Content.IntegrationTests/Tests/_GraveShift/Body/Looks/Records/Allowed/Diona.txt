@@ -16,12 +16,12 @@ What a character of Diona may look like. LooksRecord says how to renew this file
 [Chest] 12 allowed, at most 4, limit 4
   DionaFirefly DionaFlowersBody DionaLeafCover DionaLivingNymph DionaMossChest DionaThornsBody MycenaChest
   MycenaChestGlow ScarChest ScarTopSurgeryLong ScarTopSurgeryShort ShelfChest
-[Head] 24 allowed, at most 4, limit 4
+[Head] 24 allowed, at most 15, limit 4
   BlinkingEyeBoth BlinkingEyeLeft BlinkingEyeRight DionaBigFirefly DionaBloomHead DionaBracketHead DionaBrushHead
   DionaCornflowerHead DionaFicusHead DionaFlowersHead DionaGarlandHead DionaKingHead DionaLaurelHead DionaLotusHead
   DionaOakHead DionaPalmHead DionaPollenDust DionaRootHead DionaRoseHead DionaRoseyHead DionaThornsHead DionaVinelHead
   DionaVinesHead DionaWildflowerHead
-[HeadSide] 45 allowed, at most 4, limit 4
+[HeadSide] 45 allowed, at most 8, limit 4
   DionaMoonBloom DionaSpinnerHeadSide DionaSproutHeadSide EarringsBangleLeft EarringsBangleRight EarringsCrescentLeft
   EarringsCrescentRight EarringsCrossBasicLeft EarringsCrossBasicRight EarringsCrossSaintPeterLeft
   EarringsCrossSaintPeterRight EarringsCrystalBasicLeft EarringsCrystalBasicRight EarringsCrystalLongLeft
@@ -32,7 +32,7 @@ What a character of Diona may look like. LooksRecord says how to renew this file
   EarringsGemstoneLongRight EarringsHeavyLeft EarringsHeavyRight EarringsHoopBasicLeft EarringsHoopBasicRight
   EarringsHoopMiniLeft EarringsHoopMiniRight EarringsStudLeft EarringsStudRight JackHead MycenaHead MycenaHeadGlow
   ShelfHead
-[HeadTop] 19 allowed, at most 4, limit 4
+[HeadTop] 19 allowed, at most 5, limit 4
   Amanita DionaLeafyHeadTop DionaMeadowHeadTop DionaShrubHeadTop DionaSunflower DionaSunflowerEyesUnshaded
   DionaVineHeadTop EarsEvolox EarsEvoloxAlt WFMeridianPodHairCabbage WFMeridianPodHairFig WFMeridianPodHairHibiscus
   WFMeridianPodHairIvy WFMeridianPodHairOrchid WFMeridianPodHairPrayer WFMeridianPodHairRose WFMeridianPodHairShrub
@@ -47,7 +47,7 @@ What a character of Diona may look like. LooksRecord says how to renew this file
   WristBraceletRight WristWatchColorableRight WristWatchGoldRight WristWatchHoloRight WristWatchLeatherRight
   WristWatchRight WristWatchSilverRight
 [Tail] 1 allowed, all fit at once, limit none
-  TailTentacle
+  TailTentacle^
 [UndergarmentBottom] 8 allowed, at most 3, limit 3
   UndergarmentBottomBoxers UndergarmentBottomBriefs UndergarmentBottomSatin UnderwearBriefs UnderwearDefault
   UnderwearLowriders UnderwearSatin UnderwearTanga

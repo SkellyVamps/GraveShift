@@ -175,7 +175,7 @@ public sealed class EmoteVoiceTest : GameTest
         EntityUid Find(ProtoId<SpeciesPrototype> species)
         {
             var found = new List<EntityUid>();
-            var query = SEntMan.EntityQueryEnumerator<HumanoidAppearanceComponent>();
+            var query = SEntMan.EntityQueryEnumerator<HumanoidProfileComponent>();
             while (query.MoveNext(out var uid, out var humanoid))
             {
                 if (humanoid.Species == species)
@@ -313,7 +313,7 @@ public sealed class EmoteVoiceTest : GameTest
 
     private void AssertVoice(EntityUid uid, ProtoId<EmoteSoundsPrototype> voice)
     {
-        Assert.That(SComp<HumanoidAppearanceComponent>(uid).EmoteVoice, Is.EqualTo(voice), SToPrettyString(uid));
+        Assert.That(SComp<HumanoidProfileComponent>(uid).Voice, Is.EqualTo(voice), SToPrettyString(uid));
         AssertSounds(uid, voice);
     }
 

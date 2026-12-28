@@ -14,8 +14,8 @@ namespace Content.Server._GraveShift.Database;
 /// The looks of a character in the database, in the old columns and in official's.
 /// </summary>
 /// <remarks>
-/// The game doesn't call this yet. In stage 8 of the body system, loading a character calls <see cref="Read"/> and saving one
-/// calls <see cref="Write"/>.
+/// Loading a character calls <see cref="Read"/> and saving one calls <see cref="Write"/>. Neither checks what is allowed, that is
+/// for HumanoidCharacterProfile.EnsureValid.
 /// </remarks>
 public static class SavedLooks
 {
@@ -84,7 +84,7 @@ public static class SavedLooks
     /// <summary>
     /// The looks of a character: from official's column if it is filled, otherwise converted. Changes nothing in the profile.
     /// </summary>
-    public static OrganLooks Read(Profile profile, LooksConverter converter, List<LooksFault> faults)
+    public static HumanoidCharacterAppearance Read(Profile profile, LooksConverter converter, List<LooksFault> faults)
     {
         if (profile.OrganMarkings is not { } organs)
             return converter.Convert(ReadOld(OldColumns.Of(profile), faults), profile.Species, faults);
@@ -95,9 +95,9 @@ public static class SavedLooks
             return converter.Convert(ReadOld(OldColumns.Of(profile), faults), profile.Species, faults);
         }
 
-        return new OrganLooks(
-            HumanoidCharacterAppearance.ClampColor(LooksConverter.ReadHex(profile.EyeColor, Color.Black, faults)),
-            HumanoidCharacterAppearance.ClampColor(LooksConverter.ReadHex(profile.SkinColor, Color.White, faults)),
+        return new HumanoidCharacterAppearance(
+            LooksConverter.ReadHex(profile.EyeColor, Color.Black, faults),
+            LooksConverter.ReadHex(profile.SkinColor, Color.White, faults),
             converter.ReadMarkings(node, profile.Species, faults));
     }
 
@@ -110,7 +110,7 @@ public static class SavedLooks
     /// Normally that makes one copy, with the first save. After a way back to the old form and forward again it makes a second one,
     /// with the first inside: the looks that were chosen in between are in the one, the untouched ones in the other.
     /// </remarks>
-    public static void Write(Profile profile, OrganLooks looks, LooksConverter converter)
+    public static void Write(Profile profile, HumanoidCharacterAppearance looks, LooksConverter converter)
     {
         // A new character has no hair name yet, so there is nothing to keep.
         var before = profile.HairName is null ? null : ReadOld(OldColumns.Of(profile), []);
@@ -147,7 +147,7 @@ public static class SavedLooks
         var looks = converter.Convert(old, profile.Species, faults);
 
         using var stored = JsonSerializer.SerializeToDocument(LooksConverter.WriteMarkings(looks.Markings).ToJsonNode());
-        var read = looks with { Markings = converter.ReadMarkings((MappingDataNode) stored.RootElement.ToDataNode(), profile.Species, faults) };
+        var read = looks.WithMarkings(converter.ReadMarkings((MappingDataNode) stored.RootElement.ToDataNode(), profile.Species, faults));
         var differences = converter.CompareBack(old, converter.ConvertBack(read, old));
 
         var (species, sex) = converter.GetPlayed(profile.Species, ReadSex(profile.Sex));

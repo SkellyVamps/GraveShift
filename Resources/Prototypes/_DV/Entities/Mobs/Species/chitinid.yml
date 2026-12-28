@@ -6,9 +6,6 @@
   abstract: true
   components:
   - type: HumanoidAppearance
-    species: Chitinid
-    hideLayersOnEquip:
-    - HeadTop
     #undergarmentTop:
     #undergarmentBottom: todo marty bottom needs adjusting
   - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
@@ -88,6 +85,7 @@
     noRot: true
     drawdepth: Mobs
     layers:
+      - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # GraveShift - both parts of tails that have several pictures
       - map: [ "enum.HumanoidVisualLayers.Groin" ]
       - map: [ "enum.HumanoidVisualLayers.Chest" ]
       - map: [ "enum.HumanoidVisualLayers.Head" ]
@@ -117,6 +115,7 @@
       - map: [ "belt" ]
       - map: [ "id" ]
       - map: [ "back" ]
+      - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # GraveShift
       - map: [ "neck" ]
       - map: [ "enum.HumanoidVisualLayers.Tail" ] #in the utopian future we should probably have a wings enum inserted here so everyhting doesn't break
       - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
@@ -166,9 +165,8 @@
     subtleState: moth
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyChitinid, BaseSpeciesDummy ] # GraveShift
   id: MobChitinidDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Chitinid

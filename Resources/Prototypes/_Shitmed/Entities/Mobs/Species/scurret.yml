@@ -10,7 +10,6 @@
     state: scurret
   - type: Appearance
   - type: HumanoidAppearance
-    species: Scurret
   - type: Body
   - type: SurgicalBody # GraveShift
     requiredLegs: 2

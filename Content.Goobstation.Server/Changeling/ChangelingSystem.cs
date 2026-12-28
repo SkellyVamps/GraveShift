@@ -55,6 +55,7 @@ using Content.Shared.Flash.Components;
 using Content.Shared.Fluids;
 using Content.Shared.Forensics.Components;
 using Content.Shared.Guardian.Components; // GraveShift
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
@@ -109,6 +110,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
     [Dependency] private ISerializationManager _serialization = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private HumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] private VoiceCharacterBodySystem _characterVoice = default!; // GraveShift
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private EmpSystem _emp = default!;
@@ -536,7 +538,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
 
     public bool TryStealDNA(EntityUid uid, EntityUid target, ChangelingIdentityComponent comp, bool countObjective = false)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(target, out var appearance)
+        if (_humanoid.TakeLooks(target) is not { } looks // GraveShift
         || !TryComp(target, out MetaDataComponent? metadata)
         || !TryComp<DnaComponent>(target, out var dna)
         || !TryComp<FingerprintComponent>(target, out var fingerprint))
@@ -558,7 +560,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
         {
             Name = metadata.EntityName,
             DNA = dna.DNA ?? Loc.GetString("forensics-dna-unknown"),
-            Appearance = appearance,
+            Looks = looks, // GraveShift
             AppearanceOwner = target
         };
 
@@ -598,7 +600,7 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
 
         if (data != null)
         {
-            if (!_proto.TryIndex(_humanoid.GetStoredSpecies(data.Appearance), out var species)) // GraveShift
+            if (!_proto.TryIndex(data.Looks.Species, out var species)) // GraveShift
                 return null;
             pid = species.Prototype;
         }
@@ -631,7 +633,8 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
         {
             Comp<FingerprintComponent>(newEnt).Fingerprint = data.Fingerprint;
             Comp<DnaComponent>(newEnt).DNA = data.DNA;
-            _humanoid.CloneAppearance(data.AppearanceOwner, newEnt);
+            _humanoid.LoadLooks(newEnt, data.Looks); // GraveShift
+            _characterVoice.Copy(data.AppearanceOwner, newEnt); // GraveShift
             _metaData.SetEntityName(newEnt, data.Name);
             var message = Loc.GetString("changeling-transform-finish", ("target", data.Name));
             _popup.PopupEntity(message, newEnt, newEnt);

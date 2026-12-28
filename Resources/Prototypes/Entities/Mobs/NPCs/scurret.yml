@@ -12,7 +12,6 @@
     accent: scurret
   # Shitmed Start
   - type: HumanoidAppearance
-    species: Scurret
   - type: Body
   - type: SurgicalBody # GraveShift
     bodyType: Complex
@@ -37,6 +36,7 @@
       state: body-overlay-2
       visible: false
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
+    - map: [ "enum.HumanoidVisualLayers.Eyes" ] # GraveShift
   # Custom visuals for dead scurrets; be aware these do not work well with equipment.
   # - type: DamageStateVisuals
   #   states:

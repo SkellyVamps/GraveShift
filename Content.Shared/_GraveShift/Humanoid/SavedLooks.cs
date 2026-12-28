@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared.Body;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Robust.Shared.Prototypes;
@@ -11,8 +10,7 @@ namespace Content.Shared._GraveShift.Humanoid;
 /// The looks of a character in the old form: hair and beard on their own, every other marking in one list.
 /// </summary>
 /// <remarks>
-/// The same as today's <see cref="HumanoidCharacterAppearance"/>. It has a type of its own because that class gets official's
-/// form in stage 8 of the body system, and old characters and files must still be readable then.
+/// Official's form is in <see cref="HumanoidCharacterAppearance"/>. Old characters and files must stay readable.
 /// </remarks>
 public sealed record OldLooks(
     string Hair,
@@ -24,15 +22,10 @@ public sealed record OldLooks(
     List<Marking> Markings);
 
 /// <summary>
-/// The looks of a character in official's form: organ, layer, markings.
+/// How many markings of each kind there could be, and the ones that are added if there are fewer. See
+/// <see cref="OldMarkingLimitsPrototype"/>.
 /// </summary>
-/// <remarks>
-/// Has what official's HumanoidCharacterAppearance has. In stage 8 of the body system that class takes its place.
-/// </remarks>
-public sealed record OrganLooks(
-    Color EyeColor,
-    Color SkinColor,
-    Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> Markings);
+public sealed record OldLimits(Dictionary<MarkingCategories, int> Limits, Dictionary<MarkingCategories, List<ProtoId<MarkingPrototype>>> Defaults);
 
 /// <summary>
 /// Something in saved looks that could not be taken over as it is.
@@ -57,9 +50,6 @@ public enum LooksFaultKind : byte
 
     /// <summary>There is no such marking.</summary>
     UnknownMarking,
-
-    /// <summary>No organ of the species has the layer of the marking.</summary>
-    NoOrgan,
 
     /// <summary>The hair is no hair, or the beard no beard.</summary>
     WrongStyle,

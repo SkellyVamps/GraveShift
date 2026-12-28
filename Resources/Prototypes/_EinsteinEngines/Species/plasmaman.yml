@@ -3,9 +3,7 @@
   name: species-name-plasmaman
   roundStart: true
   prototype: MobPlasmaman
-  sprites: MobPlasmamanSprites
   defaultSkinTone: "#a349a4"
-  markingLimits: MobPlasmamanMarkingLimits
   markingsGroup: Plasmaman # GraveShift: the group that markings name
   dollPrototype: MobPlasmamanDummy
   skinColoration: Hues
@@ -24,52 +22,6 @@
   - UnisexPlasmaman
   voices:
   - UnisexPlasmaman
-
-- type: speciesBaseSprites
-  id: MobPlasmamanSprites
-  sprites:
-    Head: MobPlasmamanHead
-    Face: MobHumanoidAnyMarking
-    Chest: MobPlasmamanChest
-    Groin: MobPlasmamanGroin
-    Eyes: MobPlasmamanEyes
-    LArm: MobPlasmamanLArm
-    RArm: MobPlasmamanRArm
-    LHand: MobPlasmamanLHand
-    RHand: MobPlasmamanRHand
-    LLeg: MobPlasmamanLLeg
-    RLeg: MobPlasmamanRLeg
-    LFoot: MobPlasmamanLFoot
-    RFoot: MobPlasmamanRFoot
-
-- type: markingPoints
-  id: MobPlasmamanMarkingLimits
-  onlyWhitelisted: true # Hides the hair and facial hair options
-  points:
-    Hair:
-      points: 0
-      required: false
-    FacialHair:
-      points: 0
-      required: false
-    Snout:
-      points: 0
-      required: false
-    Tail:
-      points: 1
-      required: false
-    HeadTop:
-      points: 1
-      required: false
-    Chest:
-      points: 1
-      required: false
-    Legs:
-      points: 2
-      required: false
-    Arms:
-      points: 2
-      required: false
 
 - type: humanoidBaseSprite
   id: MobPlasmamanHead

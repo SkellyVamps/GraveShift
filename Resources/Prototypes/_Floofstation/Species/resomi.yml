@@ -5,9 +5,7 @@
   name: species-name-resomi
   roundStart: true
   prototype: MobResomi
-  sprites: MobResomiSprites
   defaultSkinTone: "#faf7f7"
-  markingLimits: MobResomiMarkingLimits
   markingsGroup: Resomi # GraveShift: the group that markings name
   dollPrototype: MobResomiDummy
   skinColoration: Hues
@@ -35,83 +33,6 @@
   voices:
   - MaleAvaliEmote
   - FemaleAvaliEmote
-
-- type: speciesBaseSprites
-  id: MobResomiSprites
-  sprites:
-    Head: MobResomiHead
-    Hair: MobHumanoidAnyMarking
-    FacialHair: MobHumanoidAnyMarking
-    Snout: MobHumanoidAnyMarking
-    UndergarmentBottom: MobHumanoidAnyMarking
-    UndergarmentTop: MobHumanoidAnyMarking
-    Chest: MobResomiChest
-    Groin: MobResomiGroin
-    Eyes: MobResomiEyes
-    LArm: MobResomiLArm
-    RArm: MobResomiRArm
-    LHand: MobResomiLHand
-    RHand: MobResomiRHand
-    LLeg: MobResomiLLeg
-    RLeg: MobResomiRLeg
-    LFoot: MobResomiLFoot
-    RFoot: MobResomiRFoot
-    Tail: MobHumanoidAnyMarking
-    HeadTop: MobHumanoidAnyMarking
-    HeadSide: MobHumanoidAnyMarking
-
-- type: markingPoints
-  id: MobResomiMarkingLimits
-  points:
-    Hair:
-      points: 1
-      required: false
-    Snout:
-      points: 1
-      required: false
-    Tail:
-      points: 2
-      required: true
-      defaultMarkings: [ ResomiTail, ResomiTailFeathers ]
-    HeadTop:
-      points: 8
-      required: false
-    HeadSide:
-      points: 8
-      required: false
-    Chest:
-      points: 10
-      required: false
-    UndergarmentBottom:
-      points: 1
-      required: false
-    UndergarmentTop:
-      points: 1
-      required: false
-    RightLeg:
-      points: 2
-      required: false
-    RightFoot:
-      points: 2
-      required: false
-    LeftLeg:
-      points: 2
-      required: false
-    LeftFoot:
-      points: 2
-      required: false
-    RightArm:
-      points: 2
-      required: false
-    RightHand:
-      points: 3
-      required: false
-    LeftArm:
-      points: 2
-      required: false
-    LeftHand:
-      points: 3
-      required: false
 
 - type: humanoidBaseSprite
   id: MobResomiEyes

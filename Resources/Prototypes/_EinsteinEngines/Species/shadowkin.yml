@@ -5,9 +5,7 @@
   name: species-name-shadowkin
   roundStart: true
   prototype: MobShadowkin
-  sprites: MobShadowkinSprites
   defaultSkinTone: "#FFFFFF"
-  markingLimits: MobShadowkinMarkingLimits
   markingsGroup: Shadowkin # GraveShift: the group that markings name
   dollPrototype: MobShadowkinDummy
   skinColoration: Hues
@@ -37,49 +35,6 @@
   voices:
   - MaleShadowkin
   - FemaleShadowkin
-
-- type: speciesBaseSprites
-  id: MobShadowkinSprites
-  sprites:
-    Head: MobShadowkinHead
-    Snout: MobShadowkinAnyMarkingFollowSkin
-    HeadTop: MobShadowkinAnyMarking
-    HeadSide: MobShadowkinAnyMarkingFollowSkin
-    UndergarmentTop: MobHumanoidAnyMarking
-    UndergarmentBottom: MobHumanoidAnyMarking
-    Tail: MobShadowkinAnyMarkingFollowSkin
-    Chest: MobShadowkinChest
-    Groin: MobShadowkinGroin
-    Eyes: MobShadowkinEyes
-    LArm: MobShadowkinLArm
-    RArm: MobShadowkinRArm
-    LHand: MobShadowkinLHand
-    RHand: MobShadowkinRHand
-    LLeg: MobShadowkinLLeg
-    RLeg: MobShadowkinRLeg
-    LFoot: MobShadowkinLFoot
-    RFoot: MobShadowkinRFoot
-
-- type: markingPoints
-  id: MobShadowkinMarkingLimits
-  points:
-    Tail:
-      points: 1
-      required: true
-      defaultMarkings: [TailShadowkin]
-    HeadTop:
-      points: 1
-      required: true
-      defaultMarkings: [EarsShadowkin]
-    Chest:
-      points: 8
-      required: false
-    Legs:
-      points: 8
-      required: false
-    Arms:
-      points: 8
-      required: false
 
 - type: humanoidBaseSprite
   id: MobShadowkinAnyMarkingFollowSkin

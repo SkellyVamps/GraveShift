@@ -321,7 +321,7 @@ public sealed class SpeciesLooksTest : LooksTest
         {
             foreach (var loss in losses)
             {
-                // The own tail of a kobold, monkey or scurret stays hidden after that, which is probably a fault.
+                // The own tail of a kobold, monkey or scurret is looked at in OrganDrawingTest.
                 var hasTail = loss.Name == "groin";
                 _known["before"] = _known[loss.Compared].Where(l => !hasTail || !IsTail(l)).ToList();
                 Write($"{loss.Name} back again{(hasTail ? ", a tail that isn't a marking was not looked at" : "")}",

@@ -10,6 +10,7 @@ using Content.Server.Humanoid;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
+using Content.Shared._GraveShift.Humanoid;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
@@ -102,13 +103,7 @@ public abstract class LooksTest : GameTest
 
     protected HumanoidCharacterProfile BareProfile(SpeciesPrototype species, Sex sex)
     {
-        var looks = new HumanoidCharacterAppearance(HairStyles.DefaultHairStyle,
-            HairColor,
-            HairStyles.DefaultFacialHairStyle,
-            BeardColor,
-            EyeColor,
-            SkinFor(species),
-            []);
+        var looks = new HumanoidCharacterAppearance(EyeColor, SkinFor(species), []);
         return HumanoidCharacterProfile.DefaultWithSpecies(species.ID).WithSex(sex).WithCharacterAppearance(looks);
     }
 
@@ -176,18 +171,19 @@ public abstract class LooksTest : GameTest
 
     protected HumanoidCharacterProfile WithMarkings(HumanoidCharacterProfile profile, IEnumerable<string> ids)
     {
-        var looks = profile.Appearance;
+        // In the old form, so that everything comes in the order of a saved character.
+        var looks = MarkingMan.Looks.ConvertBack(profile.Appearance);
         foreach (var id in ids)
         {
             looks = MarkingMan.Markings[id].MarkingCategory switch
             {
-                MarkingCategories.Hair => looks.WithHairStyleName(id),
-                MarkingCategories.FacialHair => looks.WithFacialHairStyleName(id),
-                _ => looks.WithMarkings([.. looks.Markings, Colored(id)]),
+                MarkingCategories.Hair => looks with { Hair = id, HairColor = HairColor },
+                MarkingCategories.FacialHair => looks with { Beard = id, BeardColor = BeardColor },
+                _ => looks with { Markings = [.. looks.Markings, Colored(id)] },
             };
         }
 
-        return profile.WithCharacterAppearance(looks);
+        return profile.WithCharacterAppearance(MarkingMan.Looks.Convert(looks, profile.Species, []));
     }
 
     /// <summary>
@@ -252,6 +248,17 @@ public abstract class LooksTest : GameTest
     {
         await RunTicksSync(3);
         await RunUntilSynced();
+    }
+
+    /// <summary>
+    /// What the client draws for something on the server, after everything has arrived.
+    /// </summary>
+    protected async Task<List<string>> Look(EntityUid uid)
+    {
+        await LetClientSee();
+        List<string> look = [];
+        await Client.WaitPost(() => look = SnapshotServerEntity(uid));
+        return look;
     }
 
     protected List<string> SnapshotServerEntity(EntityUid uid)

@@ -16,9 +16,6 @@
     sprite: _Afterlight/Species/Synth/parts.rsi
     state: full
   - type: HumanoidAppearance
-    species: Synth
-    hideLayersOnEquip:
-    - Hair
   - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
     satiations:
       Hunger:

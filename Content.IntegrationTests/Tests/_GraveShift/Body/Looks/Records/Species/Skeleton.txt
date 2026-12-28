@@ -45,6 +45,7 @@ pocket1: empty
 pocket2: empty
 Handcuffs: empty
 clownedon: empty
+Special: empty
 EnsnaredVisualLayers.Ensnared: empty
 StunVisualLayers.StamCrit: empty
 FireVisualLayers.Fire: empty
@@ -95,7 +96,7 @@ no difference
 ~ RFoot: empty
 
 == severed with the groin: GroinSkeleton
-limb: Mobs/Species/Skeleton/parts.rsi groin_m, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Species/Skeleton/parts.rsi groin_f, #D8D4DCFF
 
 == severed with the groin: RightLegSkeleton
 limb: Mobs/Species/Skeleton/parts.rsi r_leg, #D8D4DCFF
@@ -113,7 +114,7 @@ limb: Mobs/Species/Skeleton/parts.rsi l_foot, #D8D4DCFF
 ~ Head: empty
 
 == severed with the head: HeadSkeleton
-limb: Mobs/Species/Skeleton/parts.rsi skull_icon, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Species/Skeleton/parts.rsi head_f, #D8D4DCFF
 
 == without groin (compared with: for the limbs: dressed up without overlays)
 ~ Groin: empty
@@ -141,7 +142,7 @@ limb: Mobs/Species/Skeleton/parts.rsi l_foot, #D8D4DCFF
 ~ Head: empty
 
 == severed with the head: HeadSkeleton
-limb: Mobs/Species/Skeleton/parts.rsi skull_icon, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Species/Skeleton/parts.rsi head_m, #D8D4DCFF
 
 == without left arm (compared with: for the limbs: dressed up without overlays)
 ~ LArm: empty

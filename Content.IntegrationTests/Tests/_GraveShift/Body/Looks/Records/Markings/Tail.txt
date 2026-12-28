@@ -4,6 +4,9 @@ The pictures of a marking are listed from the back to the front. "Colours 2 1" m
 == nobody may choose it, shown on Human, starts with hair: over Tail Mobs/Customization/cat_parts.rsi, colours 1
 CatTail: tail_cat
 
+== nobody may choose it, shown on Human, starts with skin hair skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi, colours 1 2
+WFMeridianTailExperiment: experiment_primary_BEHIND, experiment_secondary_BEHIND, experiment_primary, experiment_secondary
+
 == nobody may choose it, shown on Human, starts with skin, forced colours: over Tail Mobs/Customization/vox_parts.rsi, colours 1
 VoxTailAnimated: tail_animated
 VoxTailBigAnimated: tail_big_animated
@@ -22,95 +25,19 @@ LizardTailSpikesAnimated: tail_spikes_wagging
 == nobody may choose it, shown on Human, starts with skin: over Tail Mobs/Customization/reptilian_parts.rsi, colours 1 2
 LizardTailSmoothAnimated: tail_smooth_wagging_primary, tail_smooth_wagging_secondary
 
-== nobody may choose it, shown on Human, starts with skin: over Tail _Impstation/Mobs/Customization/Reptilian/tail.rsi, colours 1
-TailDroppedAnimated: droppedwagging
-
-== nobody may choose it, shown on Human, starts with skin: over Tail _White/Mobs/Customization/reptilian_64x32.rsi, colours 1 2
-SnakeLargeTailAnimated: snake_large_wagging, snake_large_wagging_overlay
-
-== not drawn, or not completely, on anybody who may choose it. Probably a fault, see _NotSeen.txt
-CoyoteTailDatashark: m_tail_datashark_BEHIND_A, m_tail_datashark_BEHIND_C, m_tail_datashark_FRONT_A, m_tail_datashark_FRONT_C
-CoyoteTailDownhusky: m_tail_downhusky_BEHIND_B, m_tail_downhusky_BEHIND_C, m_tail_downhusky_FRONT_B, m_tail_downhusky_FRONT_C
-CoyoteTailEasternd: m_tail_easternd_BEHIND_B, m_tail_easternd_BEHIND_C, m_tail_easternd_FRONT_B, m_tail_easternd_FRONT_C
-CoyoteTailPorkupine: m_tail_porkupine_BEHIND_A, m_tail_porkupine_BEHIND_B, m_tail_porkupine_BEHIND_C, m_tail_porkupine_FRONT_A, m_tail_porkupine_FRONT_B, m_tail_porkupine_FRONT_C
-CoyoteTailSam: m_tail_sam_BEHIND_B, m_tail_sam_BEHIND_C, m_tail_sam_FRONT_B, m_tail_sam_FRONT_C
-CoyoteTailwagDatashark: m_tailwag_datashark_BEHIND_A, m_tailwag_datashark_BEHIND_C, m_tailwag_datashark_FRONT_A, m_tailwag_datashark_FRONT_C
-CoyoteTailwagDownhusky: m_tailwag_downhusky_BEHIND_B, m_tailwag_downhusky_BEHIND_C, m_tailwag_downhusky_FRONT_B, m_tailwag_downhusky_FRONT_C
-CoyoteTailwagEasternd: m_tailwag_easternd_BEHIND_B, m_tailwag_easternd_BEHIND_C, m_tailwag_easternd_FRONT_B, m_tailwag_easternd_FRONT_C
-CoyoteTailwagSam: m_tailwag_sam_BEHIND_B, m_tailwag_sam_BEHIND_C, m_tailwag_sam_FRONT_B, m_tailwag_sam_FRONT_C
-CoyoteTailwagWah: m_tailwag_wah_BEHIND_B, m_tailwag_wah_BEHIND_C, m_tailwag_wah_FRONT_B, m_tailwag_wah_FRONT_C
-FoxTail: vulp_tail_FRONT, vulp_tail_inner_FRONT, vulp_tail_BEHIND, vulp_tail_inner_BEHIND (wags as FoxTailAnimated)
-FoxTailAnimated: tail_fox_waggin_FRONT, tail_fox_inner_waggin_FRONT, tail_fox_waggin_BEHIND, tail_fox_inner_waggin_BEHIND
+== nobody may choose it, shown on Human, starts with skin: over Tail _Goobstation/Mobs/Customization/Ported/Starlight/_Afterlight/Mobs/Customization/SlimePerson/tail.rsi, colours 1
 SlimeTailGlassleaf: glassleaf
 SlimeTailGummyCat: gummy_cat
 SlimeTailHoppingSlime: hopping_slime
 SlimeTailNudibranchi: nudibranchi
 SlimeTailVulpish: vulpish
 SlimeTailWaggableMassWag: waggable_mass_wagging
-Tail9sune: m_tail_9sune_FRONT_primary, m_tail_9sune_FRONT_secondary, m_tail_9sune_BEHIND_primary, m_tail_9sune_BEHIND_secondary
-TailAussieShep: m_tail_australianshepherd_BEHIND_primary, m_tail_australianshepherd_BEHIND_secondary, m_tail_australianshepherd_FRONT_primary, m_tail_australianshepherd_FRONT_secondary (wags as TailAussieShepWag)
-TailAussieShepWag: m_waggingtail_australianshepherd_BEHIND_primary, m_waggingtail_australianshepherd_BEHIND_secondary, m_waggingtail_australianshepherd_FRONT_primary, m_waggingtail_australianshepherd_FRONT_secondary
-TailBee: m_tail_bee_FRONT_primary, m_tail_bee_FRONT_secondary, m_tail_bee_BEHIND_primary, m_tail_bee_BEHIND_secondary
-TailEvolox: m_tail_evolox_FRONT_primary, m_tail_evolox_FRONT_secondary, m_tail_evolox_BEHIND_primary, m_tail_evolox_BEHIND_secondary (wags as TailEvoloxWag)
-TailEvoloxWag: m_waggingtail_evolox_FRONT_primary, m_waggingtail_evolox_FRONT_secondary, m_waggingtail_evolox_BEHIND_primary, m_waggingtail_evolox_BEHIND_secondary
-TailFennec: m_tail_fennec_FRONT_primary, m_tail_fennec_FRONT_secondary, m_tail_fennec_BEHIND_primary, m_tail_fennec_BEHIND_secondary (wags as TailFennecWag)
-TailFennecWag: m_waggingtail_fennec_FRONT_primary, m_waggingtail_fennec_FRONT_secondary, m_waggingtail_fennec_BEHIND_primary, m_waggingtail_fennec_BEHIND_secondary
-TailFox2: m_tail_fox2_FRONT_primary, m_tail_fox2_BEHIND_primary
-TailFox3: m_tail_fox3_FRONT_primary, m_tail_fox3_BEHIND_primary
-TailHusky: m_tail_husky_FRONT_primary, m_tail_husky_FRONT_secondary, m_tail_husky_BEHIND_primary, m_tail_husky_BEHIND_secondary (wags as TailHuskyWag)
-TailHuskyWag: m_waggingtail_husky_FRONT_primary, m_waggingtail_husky_FRONT_secondary, m_waggingtail_husky_BEHIND_primary, m_waggingtail_husky_BEHIND_secondary
-TailLab: m_tail_lab_FRONT_primary, m_tail_lab_BEHIND_primary
-TailLunasune: m_tail_lunasune_FRONT, m_tail_lunasune_BEHIND (wags as TailLunasuneWag)
-TailLunasuneWag: m_waggingtail_lunasune_FRONT, m_waggingtail_lunasune_BEHIND
-TailMurid: m_tail_murid_FRONT_primary, m_tail_murid_BEHIND_primary
-TailMuridTwo: m_tail_murid_two_FRONT_primary, m_tail_murid_two_BEHIND_primary (wags as TailMuridTwoWag)
-TailMuridTwoWag: m_waggingtail_murid_two_FRONT_primary, m_waggingtail_murid_two_BEHIND_primary
-TailOrca: m_tail_orca_FRONT_primary, m_tail_orca_BEHIND_primary
-TailQueenBee: m_tail_queenbee_FRONT_primary, m_tail_queenbee_FRONT_secondary, m_tail_queenbee_BEHIND_primary, m_tail_queenbee_BEHIND_secondary
-TailRabbit: m_tail_rabbit_FRONT_primary, m_tail_rabbit_BEHIND_primary (wags as TailRabbitWag)
-TailRabbitWag: m_waggingtail_rabbit_FRONT_primary, m_waggingtail_rabbit_BEHIND_primary
-TailRaccoon: m_tail_raccoon_FRONT_primary, m_tail_raccoon_FRONT_secondary, m_tail_raccoon_BEHIND_primary, m_tail_raccoon_BEHIND_secondary (wags as TailRaccoonWag)
-TailRaccoonWag: m_waggingtail_raccoon_FRONT_primary, m_waggingtail_raccoon_FRONT_secondary, m_waggingtail_raccoon_BEHIND_primary, m_waggingtail_raccoon_BEHIND_secondary
-TailSabresune: m_tail_sabresune_FRONT_primary, m_tail_sabresune_FRONT_secondary, m_tail_sabresune_BEHIND_primary, m_tail_sabresune_BEHIND_secondary
-TailSharkNoFin: m_tail_sharknofin_FRONT_primary, m_tail_sharknofin_BEHIND_primary (wags as TailSharkNoFinWag)
-TailSharkNoFinWag: m_waggingtail_sharknofin_FRONT_primary, m_waggingtail_sharknofin_BEHIND_primary
-TailShepherd: m_tail_shepherd_FRONT_secondary, m_tail_shepherd_FRONT_tertiary, m_tail_shepherd_BEHIND_secondary, m_tail_shepherd_BEHIND_tertiary (wags as TailShepherdWag)
-TailShepherdWag: m_waggingtail_shepherd_FRONT_secondary, m_waggingtail_shepherd_FRONT_tertiary, m_waggingtail_shepherd_BEHIND_secondary, m_waggingtail_shepherd_BEHIND_tertiary
-TailSkunk: m_tail_skunk_FRONT_primary, m_tail_skunk_FRONT_secondary, m_tail_skunk_FRONT_tertiary, m_tail_skunk_BEHIND_primary, m_tail_skunk_BEHIND_secondary, m_tail_skunk_BEHIND_tertiary
-TailSquirrel: m_tail_squirrel_FRONT, m_tail_squirrel_BEHIND (wags as TailSquirrelWag)
-TailSquirrelWag: m_waggingtail_squirrel_FRONT, m_waggingtail_squirrel_BEHIND
-TailStripe: m_tail_stripe_FRONT_primary, m_tail_stripe_FRONT_secondary, m_tail_stripe_BEHIND_primary, m_tail_stripe_BEHIND_secondary
-TailWah: m_tail_wah_FRONT_primary, m_tail_wah_FRONT_secondary, m_tail_wah_BEHIND_primary, m_tail_wah_BEHIND_secondary (wags as TailWahWag)
-TailWahWag: m_waggingtail_wah_FRONT_primary, m_waggingtail_wah_FRONT_secondary, m_waggingtail_wah_BEHIND_primary, m_waggingtail_wah_BEHIND_secondary
-TailWolf: m_tail_wolf_FRONT, m_tail_wolf_BEHIND (wags as TailWolfWag)
-TailWolfWag: m_waggingtail_wolf_FRONT, m_waggingtail_wolf_BEHIND
-VulpTailVulp: vulp_FRONT, vulp-tip_FRONT, vulp_BEHIND, vulp-tip_BEHIND (wags as VulpTailVulpAnimated)
-WFMeridianTailChonkyFishInfusion: chonky_fish_infusion, chonky_fish_infusion_BEHIND
-WFMeridianTailCrescentFishInfusion: crescent_fish_infusion, crescent_fish_infusion_BEHIND
-WFMeridianTailDataSharkAnimated: data_shark_wag_primary, data_shark_wag_secondary, data_shark_wag_tertiary, data_shark_wag_primary_BEHIND, data_shark_wag_secondary_BEHIND, data_shark_wag_tertiary_BEHIND
-WFMeridianTailExperiment: experiment_primary_BEHIND, experiment_secondary_BEHIND, experiment_primary, experiment_secondary
-WFMeridianTailFish: fish_primary, fish_primary_BEHIND (wags as WFMeridianTailFishAnimated)
-WFMeridianTailFishAnimated: fish_wag_primary, fish_wag_primary_BEHIND
-WFMeridianTailFoxAlt3: fox_alt_3_primary, fox_alt_3_secondary, fox_alt_3_primary_BEHIND, fox_alt_3_secondary_BEHIND (wags as WFMeridianTailFoxAlt3Animated)
-WFMeridianTailFoxAlt3Animated: fox_alt_3_wag_primary, fox_alt_3_wag_secondary, fox_alt_3_wag_primary_BEHIND, fox_alt_3_wag_secondary_BEHIND
-WFMeridianTailLongFishInfusion: long_fish_infusion, long_fish_infusion_BEHIND
-WFMeridianTailMonkeyColorable: monkey_colorable, monkey_colorable_BEHIND (wags as WFMeridianTailMonkeyColorableAnimated)
-WFMeridianTailMonkeyColorableAnimated: monkey_colorable_wag, monkey_colorable_wag_BEHIND
-WFMeridianTailOtter: otter_primary, otter_primary_BEHIND (wags as WFMeridianTailOtterAnimated)
-WFMeridianTailOtterAnimated: otter_wag_primary, otter_wag_primary_BEHIND
-WFMeridianTailPeacock: peacock_primary, peacock_secondary, peacock_tertiary, peacock_primary_BEHIND, peacock_secondary_BEHIND, peacock_tertiary_BEHIND (wags as WFMeridianTailPeacockAnimated)
-WFMeridianTailPeacockAnimated: peacock_wag_primary, peacock_wag_secondary, peacock_wag_tertiary, peacock_wag_primary_BEHIND, peacock_wag_secondary_BEHIND, peacock_wag_tertiary_BEHIND
-WFMeridianTailRingTailLong: ring_tail_long_primary, ring_tail_long_secondary, ring_tail_long_primary_BEHIND, ring_tail_long_secondary_BEHIND
-WFMeridianTailShadekinFluffy: shadekin_fluffy_primary, shadekin_fluffy_secondary, shadekin_fluffy_primary_BEHIND, shadekin_fluffy_secondary_BEHIND
-WFMeridianTailShadekinStriped: shadekin_striped_primary, shadekin_striped_secondary, shadekin_striped_primary_BEHIND, shadekin_striped_secondary_BEHIND
-WFMeridianTailSharkFishInfusion: shark_fish_infusion, shark_fish_infusion_BEHIND
-WFMeridianTailSimpleFishInfusion: simple_fish_infusion, simple_fish_infusion_BEHIND
-WFMeridianWingsAngel: angel, angel_BEHIND
-WFMeridianWingsHarpyFluffyDualTone: harpy_fluffy_dual_tone_primary, harpy_fluffy_dual_tone_secondary, harpy_fluffy_dual_tone_primary_BEHIND, harpy_fluffy_dual_tone_secondary_BEHIND
-WFMeridianWingsMantaRay: manta_ray_primary, manta_ray_secondary, manta_ray_primary_BEHIND, manta_ray_secondary_BEHIND
-WFMeridianWingsMantisAltTop: mantis_alt_top_primary, mantis_alt_top_secondary, mantis_alt_top_primary_BEHIND, mantis_alt_top_secondary_BEHIND
-WolfTail: wolf_tail_FRONT, wolf_tail_inner_FRONT, wolf_tail_BEHIND, wolf_tail_inner_BEHIND (wags as WolfTailAnimated)
-WolfTailAnimated: tail_wolf_waggin_FRONT, tail_wolf_inner_waggin_FRONT, tail_wolf_waggin_BEHIND, tail_wolf_inner_waggin_BEHIND
+
+== nobody may choose it, shown on Human, starts with skin: over Tail _Impstation/Mobs/Customization/Reptilian/tail.rsi, colours 1
+TailDroppedAnimated: droppedwagging
+
+== nobody may choose it, shown on Human, starts with skin: over Tail _White/Mobs/Customization/reptilian_64x32.rsi, colours 1 2
+SnakeLargeTailAnimated: snake_large_wagging, snake_large_wagging_overlay
 
 == on Arachnid Unsexed, starts with skin: over Tail Mobs/Customization/Arachnid/appendages.rsi, colours 1 2
 ArachnidAppendagesChipped: chipped_primary, chipped_secondary
@@ -160,6 +87,12 @@ WFMeridianWingsHalfSpiderlegsThick: half_spiderlegs_thick_primary_BEHIND, half_s
 WFMeridianWingsSpiderlegsStriped: spiderlegs_striped_primary_BEHIND, spiderlegs_striped_secondary_BEHIND, spiderlegs_striped_primary, spiderlegs_striped_secondary
 WFMeridianWingsTarantula: tarantula_primary_BEHIND, tarantula_secondary_BEHIND, tarantula_primary, tarantula_secondary
 
+== on Chitinid Male, starts with skin hair hair skin skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/wings_48x32.rsi, colours 1 2 3; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/wings_48x32.rsi, colours 1 2 3
+WFMeridianWingsTriWings: tri_wings_primary_BEHIND, tri_wings_secondary_BEHIND, tri_wings_tertiary_BEHIND, tri_wings_primary, tri_wings_secondary, tri_wings_tertiary
+
+== on Chitinid Male, starts with skin hair skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/wings.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/wings.rsi, colours 1 2
+WFMeridianWingsMantisAltTop: mantis_alt_top_primary_BEHIND, mantis_alt_top_secondary_BEHIND, mantis_alt_top_primary, mantis_alt_top_secondary
+
 == on Chitinid Male, starts with skin: over Tail _DV/Mobs/Customization/Chitinid/chitinid_wings.rsi, colours 1
 ChitinidWingsDefault: default
 ChitinidWingsSmooth: smooth
@@ -182,6 +115,13 @@ LowJewelTopWingsBubber: m_wings_low_jewel_top_front_primary, m_wings_low_jewel_t
 
 == on Chitinid Male, starts with skin: over Tail _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/Mobs/Customization/wings.rsi, colours 1
 FairyWings: fairy
+
+== on Chitinid Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2
+TailBee: m_tail_bee_BEHIND_primary, m_tail_bee_BEHIND_secondary, m_tail_bee_FRONT_primary, m_tail_bee_FRONT_secondary
+TailQueenBee: m_tail_queenbee_BEHIND_primary, m_tail_queenbee_BEHIND_secondary, m_tail_queenbee_FRONT_primary, m_tail_queenbee_FRONT_secondary
+
+== on Chitinid Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi, colours 2; over TailOversuit _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi, colours 2
+CoyoteWingsSepulchre: m_insect_wings_sepulchre_BEHIND_B, m_insect_wings_sepulchre_FRONT_B
 
 == on Felinid Male, starts with skin: over Tail Nyanotrasen/Mobs/Customization/felinid_tails.rsi, colours 1 2 3 4
 FelinidTailBasicWithBell: basic_tail_tip, basic_tail_stripes_even, basic_tail_stripes_odd, basic_bell
@@ -214,6 +154,12 @@ TailTwoCatWag: m_waggingtail_twocat_BEHIND_primary, m_waggingtail_twocat_FRONT_p
 == on Felinid Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1
 TailCatBig: m_tail_catbig_BEHIND, m_tail_catbig_FRONT (wags as TailCatBigWag)
 TailCatBigWag: m_waggingtail_catbig_BEHIND, m_waggingtail_catbig_FRONT
+
+== on Feroxi Male, starts with skin hair hair skin skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi, colours 1 2 3; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi, colours 1 2 3
+WFMeridianTailDataSharkAnimated: data_shark_wag_primary_BEHIND, data_shark_wag_secondary_BEHIND, data_shark_wag_tertiary_BEHIND, data_shark_wag_primary, data_shark_wag_secondary, data_shark_wag_tertiary
+
+== on Feroxi Male, starts with skin hair skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/wings.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/wings.rsi, colours 1 2
+WFMeridianWingsMantaRay: manta_ray_primary_BEHIND, manta_ray_secondary_BEHIND, manta_ray_primary, manta_ray_secondary
 
 == on Feroxi Male, starts with skin: over Tail _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi, colours 1
 FeroxiTail: feroxi-tail
@@ -252,6 +198,26 @@ FeroxiTipTwoToneTailAndDorsal: feroxi-tail, feroxi-tail-top-tip, feroxi-tail-bot
 == on Feroxi Male, starts with skin: over Tail _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/tails32x32.rsi, colours 1
 TailAxolotl: axolotl
 
+== on Feroxi Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1
+TailOrca: m_tail_orca_BEHIND_primary, m_tail_orca_FRONT_primary
+TailSharkNoFin: m_tail_sharknofin_BEHIND_primary, m_tail_sharknofin_FRONT_primary (wags as TailSharkNoFinWag)
+TailSharkNoFinWag: m_waggingtail_sharknofin_BEHIND_primary, m_waggingtail_sharknofin_FRONT_primary
+
+== on Feroxi Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/cb_tails_batch_a.rsi, colours 3 4; over TailOversuit _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/cb_tails_batch_a.rsi, colours 3 4
+CoyoteTailDatashark: m_tail_datashark_BEHIND_A, m_tail_datashark_BEHIND_C, m_tail_datashark_FRONT_A, m_tail_datashark_FRONT_C
+CoyoteTailwagDatashark: m_tailwag_datashark_BEHIND_A, m_tailwag_datashark_BEHIND_C, m_tailwag_datashark_FRONT_A, m_tailwag_datashark_FRONT_C
+
+== on Feroxi Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi, colours 1; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi, colours 1
+WFMeridianTailCrescentFishInfusion: crescent_fish_infusion_BEHIND, crescent_fish_infusion
+WFMeridianTailFish: fish_primary_BEHIND, fish_primary (wags as WFMeridianTailFishAnimated)
+WFMeridianTailFishAnimated: fish_wag_primary_BEHIND, fish_wag_primary
+WFMeridianTailSharkFishInfusion: shark_fish_infusion_BEHIND, shark_fish_infusion
+WFMeridianTailSimpleFishInfusion: simple_fish_infusion_BEHIND, simple_fish_infusion
+
+== on Feroxi Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails_48x32.rsi, colours 1; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails_48x32.rsi, colours 1
+WFMeridianTailChonkyFishInfusion: chonky_fish_infusion_BEHIND, chonky_fish_infusion
+WFMeridianTailLongFishInfusion: long_fish_infusion_BEHIND, long_fish_infusion
+
 == on Harpy Male, starts with hair: over Tail _DV/Mobs/Customization/Harpy/harpy_tails.rsi, colours 1
 HarpyTailPhoenix: phoenix_tail
 HarpyTailRooster: rooster_tail
@@ -270,6 +236,13 @@ HarpyTailHaven: haven_tone_1, haven_tone_2
 
 == on Harpy Male, starts with hair: over Tail _EinsteinEngines/Mobs/Customization/Harpy/harpy_tails48x48.rsi, colours 1 2
 HarpyTailPeacock: peacock_tail_feathers, peacock_tail_eyes
+
+== on Harpy Male, starts with skin hair hair skin skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi, colours 1 2 3; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi, colours 1 2 3
+WFMeridianTailPeacock: peacock_primary_BEHIND, peacock_secondary_BEHIND, peacock_tertiary_BEHIND, peacock_primary, peacock_secondary, peacock_tertiary (wags as WFMeridianTailPeacockAnimated)
+WFMeridianTailPeacockAnimated: peacock_wag_primary_BEHIND, peacock_wag_secondary_BEHIND, peacock_wag_tertiary_BEHIND, peacock_wag_primary, peacock_wag_secondary, peacock_wag_tertiary
+
+== on Harpy Male, starts with skin hair skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/wings_48x32.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/wings_48x32.rsi, colours 1 2
+WFMeridianWingsHarpyFluffyDualTone: harpy_fluffy_dual_tone_primary_BEHIND, harpy_fluffy_dual_tone_secondary_BEHIND, harpy_fluffy_dual_tone_primary, harpy_fluffy_dual_tone_secondary
 
 == on Harpy Male, starts with skin: over Tail _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi, colours 1
 ArfelharpyTopWingsBubber: m_wings_arfelharpy_top_front
@@ -296,6 +269,16 @@ HarpybatTopWingsBubber: m_wings_harpybat_top_front, m_wings_harpybat_top_front_p
 == on Harpy Male, starts with skin: over Tail _Goobstation/Mobs/Customization/Ported/LoneStar/_LoneStar/Entities/Mobs/Markings/Wings/elysian.rsi, colours 1 2
 ElysianLarge: large_bottom, large_top
 ElysianSmall: small_bottom, small_top
+
+== on Harpy Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2
+TailAvian1: m_tail_avian1_BEHIND_primary, m_tail_avian1_BEHIND_secondary, m_tail_avian1_FRONT_primary, m_tail_avian1_FRONT_secondary
+TailAvian2: m_tail_avian2_BEHIND_primary, m_tail_avian2_BEHIND_secondary, m_tail_avian2_FRONT_primary, m_tail_avian2_FRONT_secondary
+
+== on Harpy Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1
+TailCrow: m_tail_crow_BEHIND_primary, m_tail_crow_FRONT_primary
+
+== on Harpy Male, starts with white: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/wings_48x32.rsi, colours 1; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/wings_48x32.rsi, colours 1
+WFMeridianWingsAngel: angel_BEHIND, angel
 
 == on Human Male, starts with #664228FF: over Tail _DV/Mobs/Customization/Rodentia/tail_markings.rsi, colours 1
 RodentiaTailDefault: mouse
@@ -408,6 +391,9 @@ IPCTailJST: jst_tail, jst_plug, jst_wire1, jst_wire2, jst_wire3
 == on IPC Unsexed, starts with skin: over Tail _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi, colours 1 2
 RobowingWingsBubber: m_wings_robowing_behind_primary, m_wings_robowing_behind_secondary
 
+== on IPC Unsexed, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1
+TailCable: m_tail_cable_BEHIND_primary, m_tail_cable_FRONT_primary
+
 == on Moth Male, starts with #7FA954FF: over Tail _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/wings.rsi, colours 1 2 3; over Tail _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/body.rsi, colours 4
 DeadheadWings: deadhead-wings1, deadhead-wings2, deadhead-skull, deadhead-collar
 LeopardWings: leopard-wings, leopard-spots, leopard-ass, leopard-collar
@@ -419,9 +405,6 @@ PentadactylaWings: pentadactyla-wings, pentadactyla-fluff, pentadactyla-collar
 
 == on Moth Male, starts with #7FA954FF: over Tail _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/wings.rsi, colours 1; over Tail _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/body.rsi, colours 2
 WhiteWings: white-moth-wings, white-moth-collar
-
-== on Moth Male, starts with skin hair hair skin skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/wings_48x32.rsi, colours 1 2 3; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/wings_48x32.rsi, colours 1 2 3
-WFMeridianWingsTriWings: tri_wings_primary_BEHIND, tri_wings_secondary_BEHIND, tri_wings_tertiary_BEHIND, tri_wings_primary, tri_wings_secondary, tri_wings_tertiary
 
 == on Moth Male, starts with skin, always has skin: over Tail _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi, colours 1
 MothWingsAspen: aspen
@@ -444,9 +427,6 @@ MothWingsMembral: membral_primary, membral_secondary
 
 == on Moth Male, starts with skin: over Tail _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/Moth/moth_wings.rsi, colours 1 2
 MothDSwirlWings: dswirl_wings_fluff, dswirl_wings
-
-== on Moth Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi, colours 2; over TailOversuit _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi, colours 2
-CoyoteWingsSepulchre: m_insect_wings_sepulchre_BEHIND_B, m_insect_wings_sepulchre_FRONT_B
 
 == on Moth Male, starts with skin: over TailBehind _Impstation/Mobs/Customization/Moth/taillayers.rsi, colours 3 5 7; over TailBehindBackpack _Impstation/Mobs/Customization/Moth/taillayers.rsi, colours 1 3 5 7
 MothGlasswing: glasswing_primary_behind, glasswing_secondary_behind, glasswing_tertiary_behind, glasswing_neck, glasswing_primary_front, glasswing_secondary_front, glasswing_tertiary_front
@@ -672,6 +652,39 @@ RodentiaTailMouse2: mouse_tail
 TailRabbitAlt: m_tail_rabbit_alt_FRONT_primary, m_tail_rabbit_alt_FRONT_secondary (wags as TailRabbitAltWag)
 TailRabbitAltWag: m_waggingtail_rabbit_alt_FRONT_primary, m_waggingtail_rabbit_alt_FRONT_secondary
 
+== on Rodentia Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2 3; over Tail _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2 3
+TailSkunk: m_tail_skunk_BEHIND_primary, m_tail_skunk_BEHIND_secondary, m_tail_skunk_BEHIND_tertiary, m_tail_skunk_FRONT_primary, m_tail_skunk_FRONT_secondary, m_tail_skunk_FRONT_tertiary
+
+== on Rodentia Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2
+TailStripe: m_tail_stripe_BEHIND_primary, m_tail_stripe_BEHIND_secondary, m_tail_stripe_FRONT_primary, m_tail_stripe_FRONT_secondary
+
+== on Rodentia Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2
+TailRaccoon: m_tail_raccoon_BEHIND_primary, m_tail_raccoon_BEHIND_secondary, m_tail_raccoon_FRONT_primary, m_tail_raccoon_FRONT_secondary (wags as TailRaccoonWag)
+TailRaccoonWag: m_waggingtail_raccoon_BEHIND_primary, m_waggingtail_raccoon_BEHIND_secondary, m_waggingtail_raccoon_FRONT_primary, m_waggingtail_raccoon_FRONT_secondary
+
+== on Rodentia Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1; over Tail _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1
+TailRabbit: m_tail_rabbit_BEHIND_primary, m_tail_rabbit_FRONT_primary (wags as TailRabbitWag)
+TailRabbitWag: m_waggingtail_rabbit_BEHIND_primary, m_waggingtail_rabbit_FRONT_primary
+TailSquirrel: m_tail_squirrel_BEHIND, m_tail_squirrel_FRONT (wags as TailSquirrelWag)
+TailSquirrelWag: m_waggingtail_squirrel_BEHIND, m_waggingtail_squirrel_FRONT
+
+== on Rodentia Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1
+TailMurid: m_tail_murid_BEHIND_primary, m_tail_murid_FRONT_primary
+TailMuridTwo: m_tail_murid_two_BEHIND_primary, m_tail_murid_two_FRONT_primary (wags as TailMuridTwoWag)
+TailMuridTwoWag: m_waggingtail_murid_two_BEHIND_primary, m_waggingtail_murid_two_FRONT_primary
+
+== on Rodentia Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi, colours 1; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi, colours 1
+WFMeridianTailMonkeyColorable: monkey_colorable_BEHIND, monkey_colorable (wags as WFMeridianTailMonkeyColorableAnimated)
+WFMeridianTailMonkeyColorableAnimated: monkey_colorable_wag_BEHIND, monkey_colorable_wag
+WFMeridianTailOtter: otter_primary_BEHIND, otter_primary (wags as WFMeridianTailOtterAnimated)
+WFMeridianTailOtterAnimated: otter_wag_primary_BEHIND, otter_wag_primary
+
+== on Shadowkin Male, starts with skin hair skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails_48x32.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails_48x32.rsi, colours 1 2
+WFMeridianTailShadekinStriped: shadekin_striped_primary_BEHIND, shadekin_striped_secondary_BEHIND, shadekin_striped_primary, shadekin_striped_secondary
+
+== on Shadowkin Male, starts with skin hair skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails_64x32.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails_64x32.rsi, colours 1 2
+WFMeridianTailShadekinFluffy: shadekin_fluffy_primary_BEHIND, shadekin_fluffy_secondary_BEHIND, shadekin_fluffy_primary, shadekin_fluffy_secondary
+
 == on Shadowkin Male, starts with skin, always has skin: over Tail _EinsteinEngines/Mobs/Customization/Shadowkin/tails32x32.rsi, colours 1
 TailShadowkinMedium: shadowkin_medium
 TailShadowkinShorter: shadowkin_shorter
@@ -689,6 +702,9 @@ TailShadekinShorter: shadekin_shorter
 TailShadekinMediumTwoColored: shadekin_medium, medium_twocolored
 TailShadekinShorterBrush: shadekin_shorter, shorter_brush
 
+== on Shadowkin Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2
+Tail9sune: m_tail_9sune_BEHIND_primary, m_tail_9sune_BEHIND_secondary, m_tail_9sune_FRONT_primary, m_tail_9sune_FRONT_secondary
+
 == on Synth Male, starts with skin: over Tail _Afterlight/Mobs/Customization/Synth/tail.rsi, colours 1
 SynthTailXenoCurl: xeno_curl
 SynthTailXenoSpike: xeno_spike
@@ -700,9 +716,6 @@ SynthTailLarge: large, large_composite
 == on Synth Male, starts with skin: over Tail _Goobstation/Mobs/Customization/Synth/synthliz_tails.rsi, colours 1
 SynthTailSynthliz: tail_synthliz (wags as SynthTailSynthlizWag)
 SynthTailSynthlizWag: tail_synthliz_wagging
-
-== on Synth Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1
-TailCable: m_tail_cable_BEHIND_primary, m_tail_cable_FRONT_primary
 
 == on Synth Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/Orchids/tail.rsi, colours 1; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/Orchids/tail.rsi, colours 1
 SynthTailCore: core_BEHIND, core_FRONT
@@ -775,13 +788,6 @@ VoxTailNub: nub1, nub2
 == on Vox Unsexed, starts with skin: over Tail _Impstation/Mobs/Customization/Vox/tail.rsi, colours 1 2 3 4
 VoxCocktail: cocktail1, cocktail2, cocktail3, cocktail4
 
-== on Vox Unsexed, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2
-TailAvian1: m_tail_avian1_BEHIND_primary, m_tail_avian1_BEHIND_secondary, m_tail_avian1_FRONT_primary, m_tail_avian1_FRONT_secondary
-TailAvian2: m_tail_avian2_BEHIND_primary, m_tail_avian2_BEHIND_secondary, m_tail_avian2_FRONT_primary, m_tail_avian2_FRONT_secondary
-
-== on Vox Unsexed, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1
-TailCrow: m_tail_crow_BEHIND_primary, m_tail_crow_FRONT_primary
-
 == on Vox Unsexed, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 1
 AurelianVoxRoboticTail: robotic_tail
 
@@ -797,6 +803,13 @@ WFMeridianTailVoxPrimalisAlbinoTail: vox_primalis_albino_tail_BEHIND, vox_primal
 
 == on Vulpkanin Male, starts with hair: over Tail _Goobstation/Mobs/Customization/Ported/Arcane/_ADT/Mobs/Customization/fox_parts.rsi, colours 1 2 3
 ADTFoxTail: tail_fox_wag_stripes_prime, tail_fox_wag_stripes_second, tail_fox_wag_stripes_third
+
+== on Vulpkanin Male, starts with skin hair skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi, colours 1 2
+WFMeridianTailFoxAlt3: fox_alt_3_primary_BEHIND, fox_alt_3_secondary_BEHIND, fox_alt_3_primary, fox_alt_3_secondary (wags as WFMeridianTailFoxAlt3Animated)
+WFMeridianTailFoxAlt3Animated: fox_alt_3_wag_primary_BEHIND, fox_alt_3_wag_secondary_BEHIND, fox_alt_3_wag_primary, fox_alt_3_wag_secondary
+
+== on Vulpkanin Male, starts with skin hair skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails_48x32.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails_48x32.rsi, colours 1 2
+WFMeridianTailRingTailLong: ring_tail_long_primary_BEHIND, ring_tail_long_secondary_BEHIND, ring_tail_long_primary, ring_tail_long_secondary
 
 == on Vulpkanin Male, starts with skin: over Tail _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi, colours 1
 VulpTailBushy: bushfluff (wags as VulpTailBushyWag)
@@ -869,3 +882,54 @@ VulpTailPossum: possum
 FoxlikeTailLong: long, long-tip
 VulpTailRaccoon: raccoon, raccoon-stripes
 VulpTailSkunk: skunk, skunk-top
+
+== on Vulpkanin Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2
+TailHusky: m_tail_husky_BEHIND_primary, m_tail_husky_BEHIND_secondary, m_tail_husky_FRONT_primary, m_tail_husky_FRONT_secondary (wags as TailHuskyWag)
+TailHuskyWag: m_waggingtail_husky_BEHIND_primary, m_waggingtail_husky_BEHIND_secondary, m_waggingtail_husky_FRONT_primary, m_waggingtail_husky_FRONT_secondary
+TailSabresune: m_tail_sabresune_BEHIND_primary, m_tail_sabresune_BEHIND_secondary, m_tail_sabresune_FRONT_primary, m_tail_sabresune_FRONT_secondary
+TailShepherd: m_tail_shepherd_BEHIND_secondary, m_tail_shepherd_BEHIND_tertiary, m_tail_shepherd_FRONT_secondary, m_tail_shepherd_FRONT_tertiary (wags as TailShepherdWag)
+TailShepherdWag: m_waggingtail_shepherd_BEHIND_secondary, m_waggingtail_shepherd_BEHIND_tertiary, m_waggingtail_shepherd_FRONT_secondary, m_waggingtail_shepherd_FRONT_tertiary
+TailWah: m_tail_wah_BEHIND_primary, m_tail_wah_BEHIND_secondary, m_tail_wah_FRONT_primary, m_tail_wah_FRONT_secondary (wags as TailWahWag)
+TailWahWag: m_waggingtail_wah_BEHIND_primary, m_waggingtail_wah_BEHIND_secondary, m_waggingtail_wah_FRONT_primary, m_waggingtail_wah_FRONT_secondary
+
+== on Vulpkanin Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1 2
+TailEvolox: m_tail_evolox_BEHIND_primary, m_tail_evolox_BEHIND_secondary, m_tail_evolox_FRONT_primary, m_tail_evolox_FRONT_secondary (wags as TailEvoloxWag)
+TailEvoloxWag: m_waggingtail_evolox_BEHIND_primary, m_waggingtail_evolox_BEHIND_secondary, m_waggingtail_evolox_FRONT_primary, m_waggingtail_evolox_FRONT_secondary
+TailFennec: m_tail_fennec_BEHIND_primary, m_tail_fennec_BEHIND_secondary, m_tail_fennec_FRONT_primary, m_tail_fennec_FRONT_secondary (wags as TailFennecWag)
+TailFennecWag: m_waggingtail_fennec_BEHIND_primary, m_waggingtail_fennec_BEHIND_secondary, m_waggingtail_fennec_FRONT_primary, m_waggingtail_fennec_FRONT_secondary
+
+== on Vulpkanin Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1; over Tail _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1
+TailLab: m_tail_lab_BEHIND_primary, m_tail_lab_FRONT_primary
+TailLunasune: m_tail_lunasune_BEHIND, m_tail_lunasune_FRONT (wags as TailLunasuneWag)
+TailLunasuneWag: m_waggingtail_lunasune_BEHIND, m_waggingtail_lunasune_FRONT
+TailWolf: m_tail_wolf_BEHIND, m_tail_wolf_FRONT (wags as TailWolfWag)
+TailWolfWag: m_waggingtail_wolf_BEHIND, m_waggingtail_wolf_FRONT
+
+== on Vulpkanin Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1; over TailOversuit _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi, colours 1
+TailFox2: m_tail_fox2_BEHIND_primary, m_tail_fox2_FRONT_primary
+TailFox3: m_tail_fox3_BEHIND_primary, m_tail_fox3_FRONT_primary
+
+== on Vulpkanin Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/tail_australianshepherd.rsi, colours 3 4; over TailOversuit _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/tail_australianshepherd.rsi, colours 3 4
+TailAussieShep: m_tail_australianshepherd_BEHIND_primary, m_tail_australianshepherd_BEHIND_secondary, m_tail_australianshepherd_FRONT_primary, m_tail_australianshepherd_FRONT_secondary (wags as TailAussieShepWag)
+TailAussieShepWag: m_waggingtail_australianshepherd_BEHIND_primary, m_waggingtail_australianshepherd_BEHIND_secondary, m_waggingtail_australianshepherd_FRONT_primary, m_waggingtail_australianshepherd_FRONT_secondary
+
+== on Vulpkanin Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/cb_tails_batch_a.rsi, colours 3 4; over TailOversuit _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/cb_tails_batch_a.rsi, colours 3 4
+CoyoteTailDownhusky: m_tail_downhusky_BEHIND_B, m_tail_downhusky_BEHIND_C, m_tail_downhusky_FRONT_B, m_tail_downhusky_FRONT_C
+CoyoteTailEasternd: m_tail_easternd_BEHIND_B, m_tail_easternd_BEHIND_C, m_tail_easternd_FRONT_B, m_tail_easternd_FRONT_C
+CoyoteTailSam: m_tail_sam_BEHIND_B, m_tail_sam_BEHIND_C, m_tail_sam_FRONT_B, m_tail_sam_FRONT_C
+CoyoteTailwagDownhusky: m_tailwag_downhusky_BEHIND_B, m_tailwag_downhusky_BEHIND_C, m_tailwag_downhusky_FRONT_B, m_tailwag_downhusky_FRONT_C
+CoyoteTailwagEasternd: m_tailwag_easternd_BEHIND_B, m_tailwag_easternd_BEHIND_C, m_tailwag_easternd_FRONT_B, m_tailwag_easternd_FRONT_C
+CoyoteTailwagSam: m_tailwag_sam_BEHIND_B, m_tailwag_sam_BEHIND_C, m_tailwag_sam_FRONT_B, m_tailwag_sam_FRONT_C
+CoyoteTailwagWah: m_tailwag_wah_BEHIND_B, m_tailwag_wah_BEHIND_C, m_tailwag_wah_FRONT_B, m_tailwag_wah_FRONT_C
+
+== on Vulpkanin Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/cb_tails_batch_a.rsi, colours 4 5 6; over TailOversuit _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/cb_tails_batch_a.rsi, colours 4 5 6
+CoyoteTailPorkupine: m_tail_porkupine_BEHIND_A, m_tail_porkupine_BEHIND_B, m_tail_porkupine_BEHIND_C, m_tail_porkupine_FRONT_A, m_tail_porkupine_FRONT_B, m_tail_porkupine_FRONT_C
+
+== on Vulpkanin Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi, colours 1 2
+VulpTailVulp: vulp_BEHIND, vulp-tip_BEHIND, vulp_FRONT, vulp-tip_FRONT (wags as VulpTailVulpAnimated)
+
+== on Vulpkanin Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi, colours 1 2
+FoxTail: vulp_tail_BEHIND, vulp_tail_inner_BEHIND, vulp_tail_FRONT, vulp_tail_inner_FRONT (wags as FoxTailAnimated)
+FoxTailAnimated: tail_fox_waggin_BEHIND, tail_fox_inner_waggin_BEHIND, tail_fox_waggin_FRONT, tail_fox_inner_waggin_FRONT
+WolfTail: wolf_tail_BEHIND, wolf_tail_inner_BEHIND, wolf_tail_FRONT, wolf_tail_inner_FRONT (wags as WolfTailAnimated)
+WolfTailAnimated: tail_wolf_waggin_BEHIND, tail_wolf_inner_waggin_BEHIND, tail_wolf_waggin_FRONT, tail_wolf_inner_waggin_FRONT

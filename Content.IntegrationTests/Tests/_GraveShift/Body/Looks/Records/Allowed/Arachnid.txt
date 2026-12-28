@@ -13,7 +13,7 @@ What a character of Arachnid may look like. LooksRecord says how to renew this f
 #3B2A1D is allowed
 
 == Unsexed
-[Chest] 37 allowed, at most 10, limit 10
+[Chest] 37 allowed, at most 14, limit 10
   ArachnidTorsoArrows ArachnidTorsoCore ArachnidTorsoCross ArachnidTorsoFiddleback ArachnidTorsoHeart
   ArachnidTorsoHourglass ArachnidTorsoNailAndHammer ArachnidTorsoSegments ArachnidTorsoSkull ArachnidTorsoSlashes
   ArachnidTorsoStar ArachnidTorsoStripes ArachnidTorsoTarget ArachnidTorsoX ChestBackstabbed ChestCutHere
@@ -26,7 +26,7 @@ What a character of Arachnid may look like. LooksRecord says how to renew this f
   ArachnidEyesJumper ArachnidEyesJumperGlowing ArachnidEyesRound ArachnidEyesRoundGlowing ArachnidHeadSegments
   BlinkingEyeBoth BlinkingEyeLeft BlinkingEyeRight HeadHeavyTattoos HeadTwisting HeadTwistingFlipped HumanoidEyebags
   SmileScars SpiderEyesMulti SpiderGlowEyes WFMeridianMarkingThreeEyesHead
-[HeadSide] 45 allowed, at most 3, limit 3, required, given if none is chosen: ArachnidCheliceraeDownwards
+[HeadSide] 45 allowed, at most 4, limit 3, required, given if none is chosen: ArachnidCheliceraeDownwards
   ArachnidCheliceraeBig ArachnidCheliceraeDownwards ArachnidCheliceraeInwards ArachnidCheliceraeLongjaw
   ArachnidCheliceraeSmall ArachnidCheliceraeSolifugid EarringsBangleLeft EarringsBangleRight EarringsCrescentLeft
   EarringsCrescentRight EarringsCrossBasicLeft EarringsCrossBasicRight EarringsCrossSaintPeterLeft
@@ -43,14 +43,14 @@ What a character of Arachnid may look like. LooksRecord says how to renew this f
   ArachnidLArmSegments ArachnidLArmStripes ArmDollJointsTattooLeft ArmHeavyTattoosLeft ArmProstheticLeft ArmTwistingLeft
   BodyHairLeftArm CyberLimbsMarkingBishopLArm CyberLimbsMarkingHesphiastosLArm TattooHeartL WFMeridianMarkingChitinLArm
   WristBraceletArmLeft
-[LeftFoot] 4 allowed, at most 2, limit 2
+[LeftFoot] 4 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopLFoot CyberLimbsMarkingHesphiastosLFoot FootDollJointsTattooLeft FootHeavyTattoosLeft
-[LeftHand] 17 allowed, at most 3, limit 3
+[LeftHand] 17 allowed, at most 5, limit 3
   CyberLimbsMarkingBishopLHand CyberLimbsMarkingHesphiastosLHand HandBraceletLeft HandDollJointsTattooLeft
   HandHeavyTattoosLeft HandProstheticLeft HandRingsLeft HandTwistingLeft MakeupNailPolishLeft
   WFMeridianMarkingChitinLHand WristBraceletLeft WristWatchColorableLeft WristWatchGoldLeft WristWatchHoloLeft
   WristWatchLeatherLeft WristWatchLeft WristWatchSilverLeft
-[LeftLeg] 9 allowed, at most 2, limit 2
+[LeftLeg] 9 allowed, at most 3, limit 2
   ArachnidLLegSegments ArachnidLLegStripes BodyHairLeftLeg CyberLimbsMarkingBishopLLeg CyberLimbsMarkingHesphiastosLLeg
   LegDollJointsTattooLeft LegHeavyTattoosLeft LegTwistingLeft WFMeridianMarkingChitinLLeg
 [Overlay] 21 allowed, all fit at once, limit none
@@ -58,18 +58,18 @@ What a character of Arachnid may look like. LooksRecord says how to renew this f
   GauzeLeftArm GauzeLefteyePad GauzeLefteyePatch GauzeLowerArmRight GauzeLowerLegLeft GauzeLowerLegRight
   GauzeRighteyePad GauzeRighteyePatch GauzeShoulder GauzeStomach GauzeUpperArmRight GauzeUpperLegLeft GauzeUpperLegRight
   WFMeridianMarkingChitinLFoot WFMeridianMarkingChitinRFoot
-[RightArm] 14 allowed, at most 2, limit 2
+[RightArm] 14 allowed, at most 3, limit 2
   ArachnidRArmSegments ArachnidRArmStripes ArmDollJointsTattooRight ArmHeavyTattoosRight ArmProstheticRight
   ArmTwistingRight BodyHairRightArm CyberLimbsMarkingBishopRArm CyberLimbsMarkingHesphiastosRArm TattooCode4 TattooCode5
   TattooHeartR WFMeridianMarkingChitinRArm WristBraceletArmRight
-[RightFoot] 4 allowed, at most 2, limit 2
+[RightFoot] 4 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopRFoot CyberLimbsMarkingHesphiastosRFoot FootDollJointsTattooRight FootHeavyTattoosRight
-[RightHand] 17 allowed, at most 3, limit 3
+[RightHand] 17 allowed, at most 5, limit 3
   CyberLimbsMarkingBishopRHand CyberLimbsMarkingHesphiastosRHand HandBraceletRight HandDollJointsTattooRight
   HandHeavyTattoosRight HandProstheticRight HandRingsRight HandTwistingRight MakeupNailPolishRight
   WFMeridianMarkingChitinRHand WristBraceletRight WristWatchColorableRight WristWatchGoldRight WristWatchHoloRight
   WristWatchLeatherRight WristWatchRight WristWatchSilverRight
-[RightLeg] 9 allowed, at most 2, limit 2
+[RightLeg] 9 allowed, at most 3, limit 2
   ArachnidRLegSegments ArachnidRLegStripes BodyHairRightLeg CyberLimbsMarkingBishopRLeg CyberLimbsMarkingHesphiastosRLeg
   LegDollJointsTattooRight LegHeavyTattoosRight LegTwistingRight WFMeridianMarkingChitinRLeg
 [Snout] 2 allowed, all fit at once, limit none

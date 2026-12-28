@@ -3,38 +3,10 @@
   name: species-name-shadowling
   roundStart: false
   prototype: MobShadowling
-  sprites: MobShadowlingSprites
-  markingLimits: MobHumanMarkingLimits
   markingsGroup: Shadowling # GraveShift: the group that markings name
   dollPrototype: MobShadowlingDummy
   skinColoration: HumanToned
   defaultSkinTone: "#000000"
-
-- type: speciesBaseSprites
-  id: MobShadowlingSprites
-  sprites:
-    Head: MobShadowlingHead
-    HeadTop: MobHumanoidAnyMarking
-    HeadSide: MobHumanoidAnyMarking
-    Snout: MobHumanoidAnyMarking
-    Chest: MobShadowlingChest
-    Groin: MobShadowlingGroin
-#    Eyes: MobShadowlingEyes
-    LArm: MobShadowlingLArm
-    RArm: MobShadowlingRArm
-    LHand: MobShadowlingLHand
-    RHand: MobShadowlingRHand
-    LLeg: MobShadowlingLLeg
-    RLeg: MobShadowlingRLeg
-    Tail: MobHumanoidAnyMarking
-    LFoot: MobShadowlingLFoot
-    RFoot: MobShadowlingRFoot
-
-#- type: humanoidBaseSprite
-#  id: MobShadowlingEyes
-#  baseSprite:
-#    sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
-#    state: eyes
 
 - type: humanoidBaseSprite
   id: MobShadowlingHead

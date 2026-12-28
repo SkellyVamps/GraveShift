@@ -38,7 +38,7 @@ public enum LooksDifferenceKind : byte
     SkinColor,
 }
 
-// The comparison before the new form goes live. It can go when no old characters are left.
+// The comparison before the new form goes live: the rules as they were with the old form. It can go when no old characters are left.
 public sealed partial class LooksConverter
 {
     /// <summary>
@@ -71,7 +71,7 @@ public sealed partial class LooksConverter
     /// <param name="species">The species that is played.</param>
     /// <param name="sex">The sex that is played.</param>
     /// <param name="lobby">Compare with the picture in the lobby and not with the body in a round.</param>
-    public List<LooksDifference> CompareWorn(OldLooks old, OrganLooks converted, string species, Sex sex, bool lobby = false)
+    public List<LooksDifference> CompareWorn(OldLooks old, HumanoidCharacterAppearance converted, string species, Sex sex, bool lobby = false)
     {
         var result = new List<LooksDifference>();
         var (eyes, skin, before) = GetWornNow(old, species, sex, lobby);
@@ -82,12 +82,18 @@ public sealed partial class LooksConverter
         if (skin.ToHex() != looks.SkinColor.ToHex())
             result.Add(new LooksDifference(LooksDifferenceKind.SkinColor, null, skin.ToHex(), looks.SkinColor.ToHex()));
 
-        CompareLayers(ByLayer(before), ByLayer(Flatten(looks.Markings)), LooksDifferenceKind.ShownOtherwise, result);
+        // Something on a layer that the species doesn't have stays saved, but nobody sees it.
+        var (worn, now) = (ByLayer(before), ByLayer(Flatten(looks.Markings)));
+        var owners = GetOwners(species);
+        foreach (var layer in now.Keys.Where(layer => !owners.ContainsKey(layer) && !worn.ContainsKey(layer)).ToList())
+            now.Remove(layer);
+
+        CompareLayers(worn, now, LooksDifferenceKind.ShownOtherwise, result);
         return result;
     }
 
     /// <summary>
-    /// What a character shows today, without a body: the markings in the order in which they are drawn.
+    /// What a character showed with the old form, without a body: the markings in the order in which they were drawn.
     /// </summary>
     /// <param name="old">The looks in the old form.</param>
     /// <param name="species">The species that is played.</param>
@@ -98,32 +104,45 @@ public sealed partial class LooksConverter
     /// </param>
     public (Color Eyes, Color Skin, List<Marking> Markings) GetWornNow(OldLooks old, string species, Sex sex, bool lobby = false)
     {
-        var looks = HumanoidCharacterAppearance.EnsureValid(
-            new HumanoidCharacterAppearance(old.Hair,
-                old.HairColor,
-                old.Beard,
-                old.BeardColor,
-                old.Eyes,
-                old.Skin,
-                old.Markings.Select(marking => new Marking(marking)).ToList()),
-            species,
-            sex);
-        var set = new MarkingSet();
+        var looks = EnsureValidOld(old, species, sex);
+        var before = new List<Marking>();
         if (!lobby)
         {
             var first = HumanoidCharacterProfile.DefaultWithSpecies(species);
-            set = LoadNow(set, first.Appearance, species, first.Sex);
+            before = LoadNow(before, ConvertBack(first.Appearance), species, first.Sex);
         }
 
-        return (looks.EyeColor, looks.SkinColor, LoadNow(set, looks, species, sex).GetForwardEnumerator().ToList());
+        return (looks.Eyes, looks.Skin, LoadNow(before, looks, species, sex));
     }
 
     /// <summary>
-    /// The steps of SharedHumanoidAppearanceSystem.LoadProfile that change the markings.
+    /// What HumanoidCharacterAppearance.EnsureValid did with the old form. The version before saved the result.
     /// </summary>
-    private MarkingSet LoadNow(MarkingSet before, HumanoidCharacterAppearance looks, string species, Sex sex)
+    public OldLooks EnsureValidOld(OldLooks old, string species, Sex sex)
     {
-        var set = new MarkingSet(before.GetForwardEnumerator().ToList(), prototypes.Index<SpeciesPrototype>(species).MarkingPoints, markings, prototypes);
+        var speciesPrototype = prototypes.Index<SpeciesPrototype>(species);
+        var skin = prototypes.Index(speciesPrototype.SkinColoration).Strategy.EnsureVerified(old.Skin);
+        var set = new OldMarkings(this, species, old.Markings);
+        set.WhitenWrongColors();
+        set.EnsureSpecies(skin);
+        set.Remove(prototype => prototype.SexRestriction is { } only && only != sex);
+        return new OldLooks(IsStyle(old.Hair, MarkingCategories.Hair) ? old.Hair : HairStyles.DefaultHairStyle,
+            HumanoidCharacterAppearance.ClampColor(old.HairColor),
+            IsStyle(old.Beard, MarkingCategories.FacialHair) ? old.Beard : HairStyles.DefaultFacialHairStyle,
+            HumanoidCharacterAppearance.ClampColor(old.BeardColor),
+            HumanoidCharacterAppearance.ClampColor(old.Eyes),
+            HumanoidCharacterAppearance.ClampColor(skin),
+            set.ToList());
+
+        bool IsStyle(string style, MarkingCategories category) => markings.Markings.TryGetValue(style, out var prototype) && prototype.MarkingCategory == category;
+    }
+
+    /// <summary>
+    /// The steps of the old SharedHumanoidAppearanceSystem.LoadProfile that changed the markings.
+    /// </summary>
+    private List<Marking> LoadNow(List<Marking> before, OldLooks looks, string species, Sex sex)
+    {
+        var set = new OldMarkings(this, species, before);
         set.Clear();
         var forced = new List<Marking>();
         foreach (var marking in looks.Markings)
@@ -134,32 +153,129 @@ public sealed partial class LooksConverter
             if (prototype.ForcedColoring)
                 forced.Add(marking);
             else
-                set.AddBack(prototype.MarkingCategory, new Marking(marking));
+                set.Add(prototype.MarkingCategory, marking);
         }
 
-        AddStyle(looks.HairStyleId, looks.HairColor);
-        AddStyle(looks.FacialHairStyleId, looks.FacialHairColor);
-        set.EnsureSpecies(species, looks.SkinColor, markings, prototypes);
+        AddStyle(looks.Hair, looks.HairColor);
+        AddStyle(looks.Beard, looks.BeardColor);
+        set.EnsureSpecies(looks.Skin);
         foreach (var marking in forced)
         {
             var prototype = markings.Markings[marking.MarkingId];
-            set.AddBack(prototype.MarkingCategory,
-                new Marking(marking.MarkingId, MarkingColoring.GetMarkingLayerColors(prototype, looks.SkinColor, looks.EyeColor, set)));
+            set.Add(prototype.MarkingCategory,
+                new Marking(marking.MarkingId, MarkingColoring.GetMarkingLayerColors(prototype, looks.Skin, looks.Eyes, set.ToList())));
         }
 
-        set.EnsureDefault(looks.SkinColor, looks.EyeColor, markings);
-        return set;
+        set.EnsureDefault(looks.Skin, looks.Eyes);
+        return set.ToList();
 
         void AddStyle(string style, Color color)
         {
-            if (!markings.Markings.TryGetValue(style, out var prototype) || !markings.CanBeApplied(species, sex, prototype, prototypes))
+            if (!markings.Markings.TryGetValue(style, out var prototype) || !markings.CanBeApplied(GetGroup(species), sex, prototype))
                 return;
 
-            var marking = prototype.AsMarking();
-            marking.SetColor(color);
-            set.AddBack(prototype.MarkingCategory, marking);
+            set.Add(prototype.MarkingCategory, prototype.AsMarking().WithColor(color));
         }
     }
+
+    /// <summary>
+    /// What is left of the old MarkingSet: markings by kind, with the limits of a species.
+    /// </summary>
+    private sealed class OldMarkings
+    {
+        private readonly LooksConverter _converter;
+        private readonly string _species;
+        private readonly OldLimits _limits;
+        private readonly Dictionary<MarkingCategories, int> _left;
+
+        // The order of the kinds is the order in which they were drawn. It must stay a Dictionary that is emptied by Clear: how that
+        // one fills its gaps afterwards is a part of the old order.
+        private readonly Dictionary<MarkingCategories, List<Marking>> _markings = new();
+
+        public OldMarkings(LooksConverter converter, string species, List<Marking> list)
+        {
+            _converter = converter;
+            _species = species;
+            _limits = converter.GetOldLimits(species);
+            _left = new Dictionary<MarkingCategories, int>(_limits.Limits);
+            foreach (var marking in list)
+            {
+                if (converter.Find(marking.MarkingId) is { } prototype)
+                    Add(prototype.MarkingCategory, marking);
+            }
+        }
+
+        public List<Marking> ToList() => _markings.Values.SelectMany(list => list).ToList();
+
+        public void Add(MarkingCategories category, Marking marking)
+        {
+            if (_left.TryGetValue(category, out var left))
+            {
+                if (left <= 0)
+                    return;
+
+                _left[category] = left - 1;
+            }
+
+            if (!_markings.TryGetValue(category, out var list))
+                _markings[category] = list = new();
+            list.Add(marking);
+        }
+
+        public void Clear()
+        {
+            foreach (var category in Enum.GetValues<MarkingCategories>())
+            {
+                if (_markings.Remove(category, out var list) && _left.TryGetValue(category, out var left))
+                    _left[category] = left + list.Count;
+            }
+        }
+
+        public void Remove(Func<MarkingPrototype, bool> wrong)
+        {
+            foreach (var (category, list) in _markings)
+            {
+                var count = list.RemoveAll(marking => _converter.Find(marking.MarkingId) is not { } prototype || wrong(prototype));
+                if (_left.TryGetValue(category, out var left))
+                    _left[category] = left + count;
+            }
+        }
+
+        public void WhitenWrongColors()
+        {
+            Change(marking => _converter.Find(marking.MarkingId) is { } prototype && prototype.Sprites.Count != marking.MarkingColors.Count ? prototype.AsMarking() : marking);
+        }
+
+        public void EnsureSpecies(Color skin)
+        {
+            var group = _converter.GetGroup(_species);
+            Remove(prototype => prototype.GroupWhitelist == null ? group.OnlyGroupWhitelisted : !prototype.GroupWhitelist.Contains(group));
+            Change(marking => _converter.ShowSkin(marking, _species, skin));
+        }
+
+        public void EnsureDefault(Color skin, Color eyes)
+        {
+            foreach (var (category, defaults) in _limits.Defaults)
+            {
+                for (var i = _markings.GetValueOrDefault(category)?.Count ?? 0; _left.GetValueOrDefault(category) > 0 && i < defaults.Count; i++)
+                {
+                    if (_converter.Find(defaults[i]) is { } prototype)
+                        Add(category, new Marking(defaults[i], MarkingColoring.GetMarkingLayerColors(prototype, skin, eyes, ToList())));
+                }
+            }
+        }
+
+        private void Change(Func<Marking, Marking> change)
+        {
+            foreach (var list in _markings.Values)
+            {
+                for (var i = 0; i < list.Count; i++)
+                    list[i] = change(list[i]);
+            }
+        }
+    }
+
+    private MarkingPrototype? Find(string id) => markings.Markings.GetValueOrDefault(id);
 
     private Dictionary<HumanoidVisualLayers, List<string>> ByLayer(IEnumerable<Marking> list)
     {

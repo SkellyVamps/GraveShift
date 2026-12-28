@@ -121,13 +121,11 @@ public sealed class CharacterCreationTest : GameTest
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(a.HairStyleId, Is.EqualTo(b.HairStyleId));
-            Assert.That(a.HairColor, Is.EqualTo(b.HairColor));
-            Assert.That(a.FacialHairStyleId, Is.EqualTo(b.FacialHairStyleId));
-            Assert.That(a.FacialHairColor, Is.EqualTo(b.FacialHairColor));
             Assert.That(a.EyeColor, Is.EqualTo(b.EyeColor));
             Assert.That(a.SkinColor, Is.EqualTo(b.SkinColor));
-            Assert.That(a.Markings, Is.EquivalentTo(b.Markings));
+            // GraveShift
+            Assert.That(Content.Shared._GraveShift.Humanoid.LooksConverter.Flatten(a.Markings),
+                Is.EqualTo(Content.Shared._GraveShift.Humanoid.LooksConverter.Flatten(b.Markings)));
             Assert.Fail("Appearance not equal");
         }
     }

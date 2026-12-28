@@ -13,8 +13,8 @@ Only what is seen. The usual look is in the file of the species.
 ~ RFoot: _Shitmed/Mobs/Species/Scurret/parts.rsi r_foot, #4EDB53FF
 ~ RHand: _Shitmed/Mobs/Species/Scurret/parts.rsi r_hand, #4EDB53FF
 ~ RLeg: _Shitmed/Mobs/Species/Scurret/parts.rsi r_leg, #4EDB53FF
-- Tail: _Shitmed/Mobs/Species/Scurret/parts.rsi tail, #7F55AAFF
-+ whole sprite: scale 1.25 x 1.25 [over RLeg]
+~ Tail: _Shitmed/Mobs/Species/Scurret/parts.rsi tail, #4EDB53FF
++ whole sprite: scale 1.25 x 1.25 [over Tail]
 
 == limbs with a colour and a shader of their own, as a second skin gives
 ~ Chest: _Shitmed/Mobs/Species/Scurret/parts.rsi chest, #C8641EFF, shader unshaded
@@ -54,7 +54,7 @@ Only what is seen. The usual look is in the file of the species.
 ~ RFoot: _Shitmed/Mobs/Species/Scurret/parts.rsi r_foot, #728249FF
 ~ LHand: _Shitmed/Mobs/Species/Scurret/parts.rsi l_hand, #728249FF
 ~ RHand: _Shitmed/Mobs/Species/Scurret/parts.rsi r_hand, #728249FF
-- Tail: _Shitmed/Mobs/Species/Scurret/parts.rsi tail, #7F55AAFF
+~ Tail: _Shitmed/Mobs/Species/Scurret/parts.rsi tail, #728249FF
 
 == clone
 no difference

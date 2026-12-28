@@ -14,7 +14,6 @@
   # Shitmed Change Start
   - type: Targeting
   - type: HumanoidAppearance
-    species: Monkey
   # Shitmed Change End
   - type: CosmicCenserTarget # DeltaV - Cosmic Cult
   - type: Inventory
@@ -84,6 +83,7 @@
     - map: [ "head" ]
     - map: [ "pocket1" ]
     - map: [ "pocket2" ]
+    - map: [ "enum.HumanoidVisualLayers.Special" ] # GraveShift
   # Shitmed Change End
   - type: Hands
   - type: ComplexInteraction

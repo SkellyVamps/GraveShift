@@ -48,6 +48,7 @@ pocket1: empty
 pocket2: empty
 Handcuffs: empty
 clownedon: empty
+Special: empty
 EnsnaredVisualLayers.Ensnared: empty
 StunVisualLayers.StamCrit: empty
 FireVisualLayers.Fire: empty
@@ -204,7 +205,7 @@ FireVisualLayers.Fire: empty
 - TajaranTailRetro-tail: _Goobstation/Mobs/Customization/Tajaran/tails.rsi tail, #AA9455FF
 
 == severed with the groin: GroinTajaran
-limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi groin_m, #AA9455FF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi groin_f, #AA9455FF
 TajaranTailRetro-tail: _Goobstation/Mobs/Customization/Tajaran/tails.rsi tail, #AA9455FF
 
 == severed with the groin: RightLegTajaran
@@ -226,7 +227,7 @@ limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_foot, #AA9455FF
 - TajaranEarsBasic-basic_inner: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi basic_inner, #AA9455FF
 
 == severed with the head: HeadTajaran
-limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi head_m, #AA9455FF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi head_f, #AA9455FF
 TajaranEarsBasic-basic_inner: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi basic_inner, #AA9455FF
 TajaranEarsBasic-basic_outer: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi basic_outer, #AA9455FF
 
@@ -250,7 +251,6 @@ FelinidAlternativeTail-m_waggingtail_cat_FRONT: _DV/Mobs/Customization/Felinid/a
 
 == severed with the groin: RightLegTajaran
 limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_leg, #AA9455FF
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
 
@@ -260,7 +260,6 @@ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 
 == severed with the groin: LeftLegTajaran
 limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_leg, #AA9455FF
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
 
@@ -306,7 +305,6 @@ TattooEyeLeftGlowy-tattoo_eye_l: colours not compared
 == severed with the left arm: LeftArmTajaran
 limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_arm, #AA9455FF
 ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
-CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
 
 == severed with the left arm: LeftHandTajaran
 limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_hand, #AA9455FF
@@ -337,7 +335,6 @@ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 
 == severed with the left leg: LeftLegTajaran
 limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_leg, #AA9455FF
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
 
@@ -354,7 +351,6 @@ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 == severed with the right arm: RightArmTajaran
 limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_arm, #AA9455FF
 ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
-CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
 
 == severed with the right arm: RightHandTajaran
 limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_hand, #AA9455FF
@@ -385,7 +381,6 @@ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 
 == severed with the right leg: RightLegTajaran
 limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_leg, #AA9455FF
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
 

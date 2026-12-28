@@ -8,7 +8,6 @@
   components:
   - type: Absorbable # idk why
   - type: HumanoidAppearance
-    species: Shadowling
   - type: Fingerprint
   - type: Blindable
   - type: TypingIndicator
@@ -75,12 +74,11 @@
   - type: ZombieImmune  # Goobstation
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyShadowling, BaseSpeciesDummy ] # GraveShift
   id: MobShadowlingDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Shadowling
 
 # for yaml linter
 - type: entity

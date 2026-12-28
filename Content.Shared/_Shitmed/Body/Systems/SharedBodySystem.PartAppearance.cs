@@ -1,216 +1,45 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
-using Content.Shared.Body.Components;
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Shared.Body.Part;
-using Content.Shared._Shitmed.Body.Part;
 using Content.Shared.Humanoid;
-using Content.Shared.Humanoid.Markings;
-using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Network;
-using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Body.Systems;
 public partial class SharedBodySystem
 {
     [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!;
-    [Dependency] private readonly MarkingManager _markingManager = default!;
     [Dependency] private readonly INetManager _net = default!;
+
+    // GraveShift start - a limb keeps its looks in official's VisualOrgan and VisualOrganMarkings, on and off the body
+    [Dependency] private readonly SharedVisualBodySystem _visualBody = default!;
 
     private void InitializePartAppearances()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<BodyPartAppearanceComponent, ComponentStartup>(OnPartAppearanceStartup);
-        SubscribeLocalEvent<BodyPartAppearanceComponent, AfterAutoHandleStateEvent>(HandleState);
-        SubscribeLocalEvent<BodyComponent, BodyPartAddedEvent>(OnPartAttachedToBody);
-        SubscribeLocalEvent<BodyComponent, BodyPartRemovedEvent>(OnPartDroppedFromBody);
+        SubscribeLocalEvent<SurgicalBodyComponent, BodyPartAddedEvent>(OnPartAttachedToBody);
+        SubscribeLocalEvent<SurgicalBodyComponent, BodyPartRemovedEvent>(OnPartDroppedFromBody);
     }
 
-    private void OnPartAppearanceStartup(EntityUid uid, BodyPartAppearanceComponent component, ComponentStartup args)
+    private void OnPartAttachedToBody(Entity<SurgicalBodyComponent> ent, ref BodyPartAddedEvent args)
     {
-        if (!TryComp(uid, out BodyPartComponent? part)
-            || part.ToHumanoidLayers() is not { } relevantLayer)
+        if (_net.IsClient)
             return;
 
-        if (part.BaseLayerId != null)
-        {
-            component.ID = part.BaseLayerId;
-            component.Type = relevantLayer;
-            return;
-        }
+        LeaveTailWithTorso(args.Part);
 
-        if (part.Body is not { Valid: true } body
-            || !TryComp(body, out HumanoidAppearanceComponent? bodyAppearance))
-            return;
-
-        var customLayers = bodyAppearance.CustomBaseLayers;
-        var spriteLayers = bodyAppearance.BaseLayers;
-        component.Type = relevantLayer;
-
-        part.Species = bodyAppearance.Species;
-
-        if (customLayers.ContainsKey(component.Type))
-        {
-            component.ID = customLayers[component.Type].Id;
-            component.Color = customLayers[component.Type].Color;
-        }
-        else if (spriteLayers.ContainsKey(component.Type))
-        {
-            component.ID = spriteLayers[component.Type].ID;
-            component.Color = bodyAppearance.SkinColor;
-        }
-        else
-        {
-            component.ID = CreateIdFromPart(bodyAppearance, relevantLayer);
-            component.Color = bodyAppearance.SkinColor;
-        }
-
-        // I HATE HARDCODED CHECKS I HATE HARDCODED CHECKS I HATE HARDCODED CHECKS
-        if (part.PartType == BodyPartType.Head)
-            component.EyeColor = bodyAppearance.EyeColor;
-
-        var markingsByLayer = new Dictionary<HumanoidVisualLayers, List<Marking>>();
-
-        foreach (var layer in HumanoidVisualLayersExtension.Sublayers(relevantLayer))
-        {
-            var category = MarkingCategoriesConversion.FromHumanoidVisualLayers(layer);
-            if (bodyAppearance.MarkingSet.Markings.TryGetValue(category, out var markingList))
-                markingsByLayer[layer] = markingList.Select(m => new Marking(m.MarkingId, m.MarkingColors.ToList())).ToList();
-        }
-
-        component.Markings = markingsByLayer;
-        Dirty(uid, component);
+        // A new limb, for example a bio-synthetic one, becomes one of the species. One of somebody else stays as it is.
+        if (TryComp(ent, out HumanoidAppearanceComponent? looks) && looks.ProfileLoaded && TryNoteOwner(ent, args.Part))
+            _visualBody.AdaptLimb(args.Part.Owner, args.Part.Comp.Species);
     }
 
-    private string? CreateIdFromPart(HumanoidAppearanceComponent bodyAppearance, HumanoidVisualLayers part)
+    private void OnPartDroppedFromBody(Entity<SurgicalBodyComponent> ent, ref BodyPartRemovedEvent args)
     {
-        var speciesProto = Prototypes.Index(bodyAppearance.Species);
-        var baseSprites = Prototypes.Index<HumanoidSpeciesBaseSpritesPrototype>(speciesProto.SpriteSet);
-
-        return baseSprites.Sprites.TryGetValue(part, out var value)
-            ? HumanoidVisualLayersExtension.GetSexMorph(part, bodyAppearance.Sex, value)
-            : null;
-    }
-
-    public void ModifyMarkings(EntityUid uid,
-        Entity<BodyPartAppearanceComponent?> partAppearance,
-        HumanoidAppearanceComponent bodyAppearance,
-        HumanoidVisualLayers targetLayer,
-        string markingId,
-        bool remove = false)
-    {
-
-        if (!Resolve(partAppearance, ref partAppearance.Comp))
+        if (_net.IsClient || TerminatingOrDeleted(ent) || TerminatingOrDeleted(args.Part))
             return;
 
-        if (!remove)
-        {
-
-            if (!_markingManager.Markings.TryGetValue(markingId, out var prototype))
-                return;
-
-            var markingColors = MarkingColoring.GetMarkingLayerColors(
-                    prototype,
-                    bodyAppearance.SkinColor,
-                    bodyAppearance.EyeColor,
-                    bodyAppearance.MarkingSet
-                );
-
-            var marking = new Marking(markingId, markingColors);
-
-            _humanoid.SetLayerVisibility((uid, bodyAppearance), targetLayer, true);
-            _humanoid.AddMarking(uid, markingId, markingColors, true, true, bodyAppearance);
-            if (!partAppearance.Comp.Markings.ContainsKey(targetLayer))
-                partAppearance.Comp.Markings[targetLayer] = new List<Marking>();
-
-            partAppearance.Comp.Markings[targetLayer].Add(marking);
-        }
-        //else
-            //RemovePartMarkings(uid, component, bodyAppearance);
+        ShowTailOnGroin(ent, args.Part);
     }
-
-    private void HandleState(EntityUid uid, BodyPartAppearanceComponent component, ref AfterAutoHandleStateEvent args) =>
-        ApplyPartMarkings(uid, component);
-
-    private void OnPartAttachedToBody(EntityUid uid, BodyComponent component, ref BodyPartAddedEvent args)
-    {
-        if (!TryComp(uid, out HumanoidAppearanceComponent? bodyAppearance)
-            || _net.IsClient
-            || !bodyAppearance.ProfileLoaded)
-            return;
-
-        BodyPartAppearanceComponent? partAppearance = null;
-
-        if (!TryComp(args.Part, out partAppearance))
-            partAppearance = EnsureComp<BodyPartAppearanceComponent>(args.Part);
-
-        if (partAppearance.ID != null)
-            _humanoid.SetBaseLayerId(uid, partAppearance.Type, partAppearance.ID, sync: true, bodyAppearance);
-
-        UpdateAppearance(uid, partAppearance);
-    }
-
-    private void OnPartDroppedFromBody(EntityUid uid, BodyComponent component, ref BodyPartRemovedEvent args)
-    {
-        if (TerminatingOrDeleted(uid)
-            || TerminatingOrDeleted(args.Part)
-            || !TryComp(uid, out HumanoidAppearanceComponent? bodyAppearance)
-            || _timing.ApplyingState)
-            return;
-
-        BodyPartAppearanceComponent? partAppearance = null;
-        // We check for this conditional here since some entities may not have a profile... If they dont
-        // have one, and their part is gibbed, the markings will not be removed or applied properly.
-        if (!TryComp<BodyPartAppearanceComponent>(args.Part, out partAppearance))
-            partAppearance = EnsureComp<BodyPartAppearanceComponent>(args.Part);
-
-        RemoveAppearance(uid, partAppearance, args.Part);
-    }
-
-    protected void UpdateAppearance(EntityUid target,
-        BodyPartAppearanceComponent component)
-    {
-        if (!TryComp(target, out HumanoidAppearanceComponent? bodyAppearance))
-            return;
-
-        if (component.EyeColor != null)
-        {
-            bodyAppearance.EyeColor = component.EyeColor.Value;
-            _humanoid.SetLayerVisibility((target, bodyAppearance), HumanoidVisualLayers.Eyes, true);
-        }
-
-        if (component.Color != null)
-            _humanoid.SetBaseLayerColor(target, component.Type, component.Color, true, bodyAppearance);
-
-        _humanoid.SetLayerVisibility((target, bodyAppearance), component.Type, true);
-
-        foreach (var (visualLayer, markingList) in component.Markings)
-        {
-            _humanoid.SetLayerVisibility((target, bodyAppearance), visualLayer, true);
-            foreach (var marking in markingList)
-            {
-                _humanoid.AddMarking(target, marking.MarkingId, marking.MarkingColors, true, true, bodyAppearance);
-            }
-        }
-
-        Dirty(target, bodyAppearance);
-    }
-
-    protected void RemoveAppearance(EntityUid entity, BodyPartAppearanceComponent component, EntityUid partEntity)
-    {
-        if (!TryComp(entity, out HumanoidAppearanceComponent? bodyAppearance))
-            return;
-
-        _humanoid.SetLayerVisibility(entity, component.Type, false);
-        foreach (var (visualLayer, markingList) in component.Markings)
-        {
-            _humanoid.SetLayerVisibility((entity, bodyAppearance), visualLayer, false);
-        }
-        RemoveBodyMarkings(entity, component, bodyAppearance);
-    }
-
-    protected abstract void ApplyPartMarkings(EntityUid target, BodyPartAppearanceComponent component);
-
-    protected abstract void RemoveBodyMarkings(EntityUid target, BodyPartAppearanceComponent partAppearance, HumanoidAppearanceComponent bodyAppearance);
+    // GraveShift end
 }

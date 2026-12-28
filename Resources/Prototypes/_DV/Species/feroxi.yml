@@ -3,9 +3,7 @@
   name: species-name-feroxi
   roundStart: true
   prototype: MobFeroxi
-  sprites: MobFeroxiSprites
   defaultSkinTone: "#8DB9D6"
-  markingLimits: MobFeroxiMarkingLimits
   markingsGroup: Feroxi # GraveShift: the group that markings name
   dollPrototype: MobFeroxiDummy
   skinColoration: Hues
@@ -20,75 +18,6 @@
   voices:
   - MaleFeroxi
   - FemaleFeroxi
-
-- type: speciesBaseSprites
-  id: MobFeroxiSprites
-  sprites:
-    Head: MobFeroxiHead
-    Hair: MobHumanoidAnyMarking
-    FacialHair: MobHumanoidAnyMarking
-    Snout: MobHumanoidAnyMarking
-    Chest: MobFeroxiChest
-    Groin: MobFeroxiGroin
-    HeadTop: MobHumanoidAnyMarking
-    UndergarmentTop: MobHumanoidAnyMarking
-    UndergarmentBottom: MobHumanoidAnyMarking
-    Tail: MobHumanoidAnyMarking
-    Eyes: MobHumanoidEyes
-    LArm: MobFeroxiLArm
-    RArm: MobFeroxiRArm
-    LHand: MobFeroxiLHand
-    RHand: MobFeroxiRHand
-    LLeg: MobFeroxiLLeg
-    RLeg: MobFeroxiRLeg
-    LFoot: MobFeroxiLFoot
-    RFoot: MobFeroxiRFoot
-
-- type: markingPoints
-  id: MobFeroxiMarkingLimits
-  points:
-    Hair:
-      points: 1
-      required: false
-    FacialHair:
-      points: 1
-      required: false
-    Head:
-      points: 3
-      required: false
-    HeadTop:
-      points: 1
-      required: true
-      defaultMarkings: [ FeroxiEars ]
-    Snout:
-      points: 1
-      required: true
-      defaultMarkings: [ FeroxiSnout ]
-    Chest:
-      points: 3
-      required: false
-    Arms:
-      points: 4
-      required: false
-    Legs:
-      points: 4
-      required: false
-    RightHand:
-      points: 2
-      required: false
-    LeftHand:
-      points: 2
-      required: false
-    RightFoot:
-      points: 2
-      required: false
-    LeftFoot:
-      points: 2
-      required: false
-    Tail:
-      points: 1
-      required: true
-      defaultMarkings: [ FeroxiTailAndDorsal ]
 
 - type: humanoidBaseSprite
   id: MobFeroxiHead

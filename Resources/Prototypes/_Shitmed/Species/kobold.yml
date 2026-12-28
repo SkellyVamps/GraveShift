@@ -5,11 +5,9 @@
   name: species-name-kobold
   roundStart: false # sad...
   prototype: MobKobold
-  sprites: MobKoboldSprites
   dollPrototype: MobKoboldDummy
   skinColoration: Hues
   defaultSkinTone: "#9a7c5a"
-  markingLimits: MobKoboldMarkingLimits
   markingsGroup: Kobold # GraveShift: the group that markings name
   # GraveShift - voices for the emote sounds
   defaultSoundsBySex:
@@ -19,25 +17,6 @@
   voices:
   - MaleReptilian
   - FemaleReptilian
-
-- type: speciesBaseSprites
-  id: MobKoboldSprites
-  sprites:
-    Special: MobKoboldAnyMarking
-    Head: MobKoboldHead
-    Chest: MobKoboldChest
-    Groin: MobKoboldGroin
-    Tail: MobKoboldTail
-    Eyes: MobKoboldEyes
-    HeadTop: MobKoboldHorns
-    LArm: MobKoboldLArm
-    RArm: MobKoboldRArm
-    LHand: MobKoboldLHand
-    RHand: MobKoboldRHand
-    LLeg: MobKoboldLLeg
-    RLeg: MobKoboldRLeg
-    LFoot: MobKoboldLFoot
-    RFoot: MobKoboldRFoot
 
 - type: humanoidBaseSprite
   id: MobKoboldAnyMarking
@@ -166,13 +145,3 @@
   baseSprite:
     sprite: Mobs/Animals/kobold.rsi
     state: eyes
-
-- type: markingPoints
-  id: MobKoboldMarkingLimits
-  points:
-    Special: # the cat ear joke
-      points: 1
-      required: false
-    Chest:
-      points: 1
-      required: false

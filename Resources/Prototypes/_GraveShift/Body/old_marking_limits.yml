@@ -1,0 +1,509 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# How many markings of each kind a species could have before the limits counted by layer. Only the code that reads old characters
+# uses it, see OldMarkingLimitsPrototype. Don't change it: a lower number takes markings from saved characters. A new species needs none.
+# The order of the kinds counts too: the defaults are put on in this order.
+
+- type: oldMarkingLimits
+  id: Arachnid
+  limits:
+    Hair: 1
+    Tail: 1
+    HeadTop: 6
+    HeadSide: 3
+    Chest: 10
+    UndergarmentBottom: 1
+    UndergarmentTop: 1
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 3
+    LeftArm: 2
+    LeftHand: 3
+  defaults:
+    Tail: [ ArachnidAppendagesDefault ]
+    HeadSide: [ ArachnidCheliceraeDownwards ]
+  required: [ Tail, HeadSide ]
+
+- type: oldMarkingLimits
+  id: Chitinid
+  limits:
+    Hair: 0
+    FacialHair: 0
+    Tail: 1
+    Snout: 1
+    HeadTop: 1
+    HeadSide: 1
+    Head: 1
+    Chest: 1
+    RightLeg: 3
+    LeftLeg: 3
+    RightArm: 3
+    LeftArm: 3
+  defaults:
+    Tail: [ ChitinidWingsDefault ]
+    HeadTop: [ ChitinidAntennasDefault ]
+  required: [ Tail, HeadTop ]
+
+- type: oldMarkingLimits
+  id: Diona
+  limits:
+    Head: 4
+    HeadTop: 4
+    HeadSide: 4
+    UndergarmentTop: 1
+    UndergarmentBottom: 3
+    Chest: 4
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 2
+    LeftArm: 2
+    LeftHand: 2
+    Overlay: 1
+  defaults:
+    Overlay: [ DionaVineOverlay ]
+  required: [ Overlay ]
+
+- type: oldMarkingLimits
+  id: Felinid
+  limits:
+    Hair: 1
+    FacialHair: 1
+    Tail: 1
+    HeadTop: 1
+    Chest: 1
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 3
+    LeftArm: 2
+    LeftHand: 3
+  defaults:
+    Tail: [ FelinidTailBasic ]
+    HeadTop: [ FelinidEarsBasic ]
+  required: [ Tail, HeadTop ]
+
+- type: oldMarkingLimits
+  id: Feroxi
+  limits:
+    Hair: 1
+    FacialHair: 1
+    Head: 3
+    HeadTop: 1
+    Snout: 1
+    Chest: 3
+    Arms: 4
+    Legs: 4
+    RightHand: 2
+    LeftHand: 2
+    RightFoot: 2
+    LeftFoot: 2
+    Tail: 1
+  defaults:
+    HeadTop: [ FeroxiEars ]
+    Snout: [ FeroxiSnout ]
+    Tail: [ FeroxiTailAndDorsal ]
+  required: [ HeadTop, Snout, Tail ]
+
+- type: oldMarkingLimits
+  id: Harpy
+  limits:
+    Hair: 1
+    FacialHair: 1
+    Snout: 1
+    Tail: 1
+    HeadTop: 1
+    HeadSide: 8
+    Chest: 1
+    UndergarmentBottom: 1
+    UndergarmentTop: 1
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 1
+    RightHand: 3
+    LeftArm: 2
+    LeftHand: 3
+  defaults:
+    Tail: [ HarpyTailPhoenix ]
+    HeadTop: [ HarpyEarsDefault ]
+    Chest: [ HarpyChestDefault ]
+    RightArm: [ HarpyWingDefaultHuescale ]
+  required: [ Tail, HeadTop, Chest ]
+
+- type: oldMarkingLimits
+  id: Human
+  limits:
+    Hair: 1
+    FacialHair: 1
+    Snout: 1
+    Tail: 2
+    HeadTop: 1
+    UndergarmentTop: 1
+    UndergarmentBottom: 8
+    HeadSide: 8
+    Chest: 10
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 3
+    LeftArm: 2
+    LeftHand: 3
+
+- type: oldMarkingLimits
+  id: Hydrakin
+  limits:
+    Snout: 0
+    FacialHair: 0
+    HeadSide: 1
+    Head: 1
+    Tail: 1
+    HeadTop: 1
+    Chest: 4
+    Legs: 8
+    Arms: 8
+    Overlay: 2
+  defaults:
+    Head: [ HydrakinEyesDefault ]
+    Tail: [ HydrakinTailDefault ]
+    HeadTop: [ HydrakinEarsDefault ]
+  required: [ Head, Tail, HeadTop ]
+
+- type: oldMarkingLimits
+  id: IPC
+  limits:
+    Head: 1
+    Hair: 1
+    Face: 1
+    Chest: 1
+    HeadSide: 1
+    Groin: 1
+    RightLeg: 1
+    RightFoot: 1
+    LeftLeg: 1
+    LeftFoot: 1
+    RightArm: 1
+    RightHand: 1
+    LeftArm: 1
+    LeftHand: 1
+  defaults:
+    Head: [ MobIPCHeadDefault ]
+    Chest: [ MobIPCChestDefault ]
+    Groin: [ MobIPCGroinDefault ]
+    RightLeg: [ MobIPCRLegDefault ]
+    RightFoot: [ MobIPCRFootDefault ]
+    LeftLeg: [ MobIPCLLegDefault ]
+    LeftFoot: [ MobIPCLFootDefault ]
+    RightArm: [ MobIPCRArmDefault ]
+    RightHand: [ MobIPCRHandDefault ]
+    LeftArm: [ MobIPCLArmDefault ]
+    LeftHand: [ MobIPCLHandDefault ]
+  required: [ Head, Chest, Groin ]
+
+- type: oldMarkingLimits
+  id: Kobold
+  limits:
+    Special: 1
+    Chest: 1
+
+- type: oldMarkingLimits
+  id: Monkey
+  limits:
+    Special: 1
+    HeadTop: 1
+    Chest: 1
+
+- type: oldMarkingLimits
+  id: Moth
+  limits:
+    Hair: 0
+    FacialHair: 0
+    Tail: 1
+    Snout: 1
+    HeadTop: 6
+    HeadSide: 8
+    Head: 1
+    UndergarmentTop: 1
+    UndergarmentBottom: 8
+    Chest: 8
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 2
+    LeftArm: 2
+    LeftHand: 2
+  defaults:
+    Tail: [ MothWingsDefault ]
+    HeadTop: [ MothAntennasDefault ]
+  required: [ Tail, HeadTop ]
+
+- type: oldMarkingLimits
+  id: Oni
+  limits:
+    Hair: 1
+    FacialHair: 1
+    HeadTop: 1
+    HeadSide: 3
+    Snout: 2
+    Chest: 8
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 3
+    LeftArm: 2
+    LeftHand: 3
+  defaults:
+    HeadTop: [ OniHornDoubleCurved ]
+    HeadSide: [ PointyEarsUpwards ]
+  required: [ HeadTop, HeadSide ]
+
+- type: oldMarkingLimits
+  id: Plasmaman
+  limits:
+    Hair: 0
+    FacialHair: 0
+    Snout: 0
+    Tail: 1
+    HeadTop: 1
+    Chest: 1
+    Legs: 2
+    Arms: 2
+
+- type: oldMarkingLimits
+  id: Reptilian
+  limits:
+    Hair: 0
+    FacialHair: 0
+    Tail: 1
+    Snout: 1
+    HeadTop: 3
+    HeadSide: 6
+    UndergarmentTop: 1
+    UndergarmentBottom: 1
+    Chest: 8
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 3
+    LeftArm: 2
+    LeftHand: 3
+    Wings: 1
+  defaults:
+    Tail: [ LizardTailSmooth ]
+    Snout: [ LizardSnoutRound ]
+  required: [ Tail, Snout ]
+
+- type: oldMarkingLimits
+  id: Resomi
+  limits:
+    Hair: 1
+    Snout: 1
+    Tail: 2
+    HeadTop: 8
+    HeadSide: 8
+    Chest: 10
+    UndergarmentBottom: 1
+    UndergarmentTop: 1
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 3
+    LeftArm: 2
+    LeftHand: 3
+  defaults:
+    Tail: [ ResomiTail, ResomiTailFeathers ]
+  required: [ Tail ]
+
+- type: oldMarkingLimits
+  id: Rodentia
+  limits:
+    Hair: 1
+    FacialHair: 1
+    Snout: 1
+    Tail: 2
+    HeadTop: 8
+    HeadSide: 8
+    Chest: 10
+    UndergarmentBottom: 1
+    UndergarmentTop: 1
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 3
+    LeftArm: 2
+    LeftHand: 3
+  defaults:
+    Tail: [ RodentiaTailDefault ]
+    HeadTop: [ RodentiaHeadTopEarDefault ]
+  required: [ HeadTop ]
+
+- type: oldMarkingLimits
+  id: Scurret
+  limits: { }
+
+- type: oldMarkingLimits
+  id: Shadowkin
+  limits:
+    Tail: 1
+    HeadTop: 1
+    Chest: 8
+    Legs: 8
+    Arms: 8
+  defaults:
+    Tail: [ TailShadowkin ]
+    HeadTop: [ EarsShadowkin ]
+  required: [ Tail, HeadTop ]
+
+- type: oldMarkingLimits
+  id: Slime
+  limits:
+    Hair: 1
+    HeadSide: 3
+    FacialHair: 1
+    Chest: 8
+    UndergarmentBottom: 1
+    UndergarmentTop: 1
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 2
+    LeftArm: 2
+    LeftHand: 2
+
+- type: oldMarkingLimits
+  id: Synth
+  limits:
+    Hair: 1
+    FacialHair: 0
+    HeadTop: 2
+    HeadSide: 2
+    Head: 2
+    Snout: 1
+    Chest: 3
+    Arms: 4
+    Legs: 4
+    Tail: 1
+  defaults:
+    HeadTop: [ SynthAntenna, SynthAntennaLight ]
+    Head: [ SynthVisor, SynthJawComposite ]
+    Snout: [ SynthSnout ]
+    Tail: [ SynthTail ]
+  required: [ Head, Snout, Tail ]
+
+- type: oldMarkingLimits
+  id: Tajaran
+  limits:
+    Hair: 1
+    FacialHair: 1
+    Snout: 1
+    Tail: 1
+    HeadTop: 1
+    HeadSide: 8
+    Chest: 10
+    UndergarmentTop: 1
+    UndergarmentBottom: 1
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 3
+    LeftArm: 2
+    LeftHand: 3
+  defaults:
+    Tail: [ TajaranTailRetro ]
+    HeadTop: [ TajaranEarsBasic ]
+  required: [ Tail, HeadTop ]
+
+- type: oldMarkingLimits
+  id: Vox
+  limits:
+    Hair: 1
+    FacialHair: 1
+    Head: 4
+    Snout: 1
+    SnoutCover: 1
+    Arms: 4
+    Legs: 4
+    UndergarmentTop: 1
+    UndergarmentBottom: 1
+    Chest: 1
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 2
+    LeftArm: 2
+    LeftHand: 2
+  defaults:
+    Snout: [ VoxBeak ]
+    Arms: [ VoxLArmScales, VoxRArmScales, VoxRHandScales, VoxLHandScales ]
+    Legs: [ VoxLLegScales, VoxRLegScales, VoxRFootScales, VoxLFootScales ]
+  required: [ Head, Snout, Arms, Legs ]
+
+- type: oldMarkingLimits
+  id: Vulpkanin
+  limits:
+    Hair: 1
+    FacialHair: 1
+    Tail: 1
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 3
+    LeftArm: 2
+    LeftHand: 3
+    Snout: 1
+    HeadTop: 3
+    HeadSide: 2
+    Overlay: 2
+  defaults:
+    Tail: [ VulpTail ]
+    HeadTop: [ VulpEar ]
+  required: [ Tail, HeadTop ]
+
+- type: oldMarkingLimits
+  id: Yowie
+  limits:
+    Hair: 1
+    FacialHair: 1
+    Snout: 1
+    Tail: 1
+    HeadTop: 8
+    HeadSide: 8
+    Chest: 10
+    UndergarmentBottom: 1
+    UndergarmentTop: 1
+    RightLeg: 2
+    RightFoot: 2
+    LeftLeg: 2
+    LeftFoot: 2
+    RightArm: 2
+    RightHand: 3
+    LeftArm: 2
+    LeftHand: 3

@@ -41,6 +41,7 @@ public sealed class BodyStorageNamesTest
     private static readonly Dictionary<string, string> Exceptions = new()
     {
         ["Content.IntegrationTests/Tests/Body/InitialBodySpawnTest.cs"] = "Official's test of the container itself.",
+        ["Content.Shared/Body/SharedVisualBodySystem.Modifiers.cs"] = "Official's file, unchanged. It copies looks from one body to another.",
         [Self] = "Has the names to look for.",
     };
 

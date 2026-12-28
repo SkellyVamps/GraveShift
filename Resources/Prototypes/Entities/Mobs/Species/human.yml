@@ -35,10 +35,6 @@
     - TauCetiBasic
     - SolCommon
   - type: HumanoidAppearance
-    species: Human
-    hideLayersOnEquip:
-    - Hair
-    - Snout
   - type: Inventory
     femaleDisplacements:
       jumpsuit:

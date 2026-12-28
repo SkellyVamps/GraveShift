@@ -75,10 +75,6 @@
     - TauCetiBasic
     - SolCommon
   - type: HumanoidAppearance
-    species: Dwarf
-    hideLayersOnEquip:
-    - Hair
-    - Snout
   - type: Inventory
     femaleDisplacements:
       jumpsuit:
@@ -91,10 +87,11 @@
     viewRange: 3 # Goob value
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyDwarf, BaseSpeciesDummy ] # GraveShift
   id: MobDwarfDummy
   categories: [ HideSpawnMenu ]
   components:
+  - type: HumanoidAppearance # GraveShift
   - type: Sprite #goob edit
 #  - type: ScaleVisuals #goob sliders
 #    scale: 1, 0.8

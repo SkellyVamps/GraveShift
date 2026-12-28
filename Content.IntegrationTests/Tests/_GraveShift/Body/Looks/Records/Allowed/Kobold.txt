@@ -16,7 +16,7 @@ What a character of Kobold may look like. LooksRecord says how to renew this fil
 [FacialHair] 58 would be worn, but none is offered
 [Hair] 731 would be worn, but none is offered
 [HeadSide] 1 allowed, all fit at once, limit none
-  LizardHornsFloppyKoboldEars
+  LizardHornsFloppyKoboldEars^
 [HeadTop] 6 allowed, all fit at once, limit none
   LizardHornsArgali LizardHornsAyrshire LizardHornsBighorn LizardHornsDemonic LizardHornsKoboldEars LizardHornsMyrsore
 

@@ -176,7 +176,7 @@ SlimeGradientLeftLeg: gradient_l_leg
 == on Tajaran Male, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
 WFMeridianMarkingBovineLLeg: bovine_l_leg
 
-== on Vox Unsexed, starts with #937E3DFF, always has #937E3DFF: over LLeg Mobs/Customization/vox_parts.rsi, colours #937E3DFF
+== on Vox Unsexed, starts with #937E3DFF, always has #937E3DFF: over LLeg Mobs/Customization/vox_parts.rsi, colours 1
 VoxLLegScales: l_leg
 
 == on Vox Unsexed, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 1

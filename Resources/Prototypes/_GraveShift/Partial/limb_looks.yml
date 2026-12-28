@@ -1,0 +1,5894 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# What every limb and every pair of eyes of a species looks like, and which markings it carries. Read the rules at the top of
+# voice_radio.yml first. "layer" is where the picture is drawn, "sexStateOverrides" the pictures for a sex. "layers" are the
+# layers whose markings this limb carries: a layer that no limb of the species has is not offered and not drawn.
+# "hideableLayers" can be hidden by clothing. IPCs have no pictures of their own, they consist of markings.
+# "data", "layers" and "hideableLayers" are added to what the parent has, so a child can't have less than its parent.
+
+# Abductor
+
+- type: entity
+  id: ChestAbductor
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
+      state: chest
+  - type: VisualOrganMarkings
+    markingData:
+      group: Abductor
+      layers: [ Chest ]
+
+- type: entity
+  id: GroinAbductor
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
+      state: groin
+  - type: VisualOrganMarkings
+    markingData:
+      group: Abductor
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadAbductor
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
+      state: head
+  - type: VisualOrganMarkings
+    markingData:
+      group: Abductor
+      layers: [ Head, HeadSide, HeadTop ]
+
+- type: entity
+  id: OrganAbductorEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: no_eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Abductor
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmAbductor
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Abductor
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmAbductor
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Abductor
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandAbductor
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Abductor
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandAbductor
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Abductor
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegAbductor
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Abductor
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegAbductor
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Abductor
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootAbductor
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Abductor
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootAbductor
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Abductor
+      layers: [ RFoot ]
+
+# Arachnid
+
+- type: entity
+  id: ChestArachnid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Species/Arachnid/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Arachnid
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail, TailBehind, TailOversuit ]
+
+- type: entity
+  id: GroinArachnid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Species/Arachnid/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Arachnid
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadArachnid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Species/Arachnid/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Arachnid
+      layers: [ Head, Hair, Snout, HeadSide, HeadTop ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+
+- type: entity
+  id: OrganArachnidEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Species/Arachnid/parts.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Arachnid
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmArachnid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Species/Arachnid/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Arachnid
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmArachnid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Species/Arachnid/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Arachnid
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandArachnid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Species/Arachnid/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Arachnid
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandArachnid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Species/Arachnid/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Arachnid
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegArachnid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: Mobs/Species/Arachnid/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Arachnid
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegArachnid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: Mobs/Species/Arachnid/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Arachnid
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootArachnid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: Mobs/Species/Arachnid/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Arachnid
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootArachnid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: Mobs/Species/Arachnid/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Arachnid
+      layers: [ RFoot ]
+
+# BananaMen
+
+- type: entity
+  id: ChestBananaMen
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: BananaMen
+      layers: [ Chest, Tail ]
+
+- type: entity
+  id: GroinBananaMen
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: BananaMen
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadBananaMen
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: BananaMen
+      layers: [ Head, Hair, FacialHair, Snout, HeadTop, Eyes ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+  - type: ExtraVisualLayers
+    layers:
+      Eyes:
+        useEyeColor: true
+        data:
+          sprite: Mobs/Customization/eyes.rsi
+          state: eyes
+
+- type: entity
+  id: LeftArmBananaMen
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: BananaMen
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmBananaMen
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: BananaMen
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandBananamen
+  components:
+  - type: BodyPart
+    species: BananaMen
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: BananaMen
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandBananamen
+  components:
+  - type: BodyPart
+    species: BananaMen
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: BananaMen
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegBananaMen
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: BananaMen
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegBananaMen
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: BananaMen
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootBananaMen
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: BananaMen
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootBananaMen
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: BananaMen
+      layers: [ RFoot ]
+
+# Chitinid
+
+- type: entity
+  id: ChestChitinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Chitinid
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail ]
+
+- type: entity
+  id: GroinChitinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Chitinid
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadChitinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Chitinid
+      layers: [ Head, Snout, HeadSide, HeadTop ]
+    hideableLayers: [ enum.HumanoidVisualLayers.HeadTop ]
+
+- type: entity
+  id: OrganChitinidEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Chitinid
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmChitinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Chitinid
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmChitinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Chitinid
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandChitinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Chitinid
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandChitinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Chitinid
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegChitinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Chitinid
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegChitinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Chitinid
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootChitinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Chitinid
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootChitinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Chitinid
+      layers: [ RFoot ]
+
+# Diona
+
+- type: entity
+  id: ChestDiona
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Species/Diona/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Diona
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, TailBehind, TailOversuit ]
+
+- type: entity
+  id: GroinDiona
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Species/Diona/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Diona
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadDiona
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Species/Diona/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Diona
+      layers: [ Head, HeadSide, HeadTop, Eyes ]
+  - type: ExtraVisualLayers
+    layers:
+      Eyes:
+        useEyeColor: true
+        data:
+          sprite: Mobs/Customization/eyes.rsi
+          state: diona
+
+- type: entity
+  id: LeftArmDiona
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Species/Diona/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Diona
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmDiona
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Species/Diona/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Diona
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandDiona
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Species/Diona/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Diona
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandDiona
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Species/Diona/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Diona
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegDiona
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: Mobs/Species/Diona/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Diona
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegDiona
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: Mobs/Species/Diona/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Diona
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootDiona
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: Mobs/Species/Diona/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Diona
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootDiona
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: Mobs/Species/Diona/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Diona
+      layers: [ RFoot ]
+
+# Dwarf
+
+- type: entity
+  id: ChestDwarf
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dwarf
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Special, Tail, TailBehind, TailOversuit ]
+
+- type: entity
+  id: GroinDwarf
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dwarf
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadDwarf
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dwarf
+      layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+
+- type: entity
+  id: OrganDwarfEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dwarf
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmDwarf
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dwarf
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmDwarf
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dwarf
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandDwarf
+  components:
+  - type: BodyPart
+    species: Dwarf
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dwarf
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandDwarf
+  components:
+  - type: BodyPart
+    species: Dwarf
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dwarf
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegDwarf
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dwarf
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegDwarf
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dwarf
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootDwarf
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dwarf
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootDwarf
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dwarf
+      layers: [ RFoot ]
+
+# Felinid
+
+- type: entity
+  id: ChestFelinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Felinid
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Special, Tail, TailBehind, TailOversuit ]
+
+- type: entity
+  id: GroinFelinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Felinid
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadFelinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Felinid
+      layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+
+- type: entity
+  id: OrganFelinidEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Felinid
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmFelinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Felinid
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmFelinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Felinid
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandFelinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Felinid
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandFelinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Felinid
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegFelinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Felinid
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegFelinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Felinid
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootFelinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Felinid
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootFelinid
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Felinid
+      layers: [ RFoot ]
+
+# Feroxi
+
+- type: entity
+  id: ChestFeroxi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _Goobstation/Mobs/Species/Feroxi/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Feroxi
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail ]
+
+- type: entity
+  id: GroinFeroxi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _Goobstation/Mobs/Species/Feroxi/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Feroxi
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadFeroxi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _Goobstation/Mobs/Species/Feroxi/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Feroxi
+      layers: [ Head, Hair, FacialHair, Snout, HeadTop ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Snout ]
+
+- type: entity
+  id: OrganFeroxiEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Feroxi
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmFeroxi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _Goobstation/Mobs/Species/Feroxi/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Feroxi
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmFeroxi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _Goobstation/Mobs/Species/Feroxi/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Feroxi
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandFeroxi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _Goobstation/Mobs/Species/Feroxi/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Feroxi
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandFeroxi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _Goobstation/Mobs/Species/Feroxi/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Feroxi
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegFeroxi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _Goobstation/Mobs/Species/Feroxi/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Feroxi
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegFeroxi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _Goobstation/Mobs/Species/Feroxi/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Feroxi
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootFeroxi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _Goobstation/Mobs/Species/Feroxi/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Feroxi
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootFeroxi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _Goobstation/Mobs/Species/Feroxi/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Feroxi
+      layers: [ RFoot ]
+
+# Gingerbread
+
+- type: entity
+  id: ChestGingerbread
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Gingerbread
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, TailBehind, TailOversuit ]
+
+- type: entity
+  id: GroinGingerbread
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Gingerbread
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadGingerbread
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Gingerbread
+      layers: [ Head, HeadSide, HeadTop ]
+
+- type: entity
+  id: OrganGingerbreadEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: no_eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Gingerbread
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmGingerbread
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Gingerbread
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmGingerbread
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Gingerbread
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandGingerbread
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Gingerbread
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandGingerbread
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Gingerbread
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegGingerbread
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Gingerbread
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegGingerbread
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Gingerbread
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootGingerbread
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Gingerbread
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootGingerbread
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Gingerbread
+      layers: [ RFoot ]
+
+# Harpy
+
+- type: entity
+  id: ChestHarpy
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _DV/Mobs/Species/Harpy/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Harpy
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail ]
+
+- type: entity
+  id: GroinHarpy
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _DV/Mobs/Species/Harpy/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Harpy
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadHarpy
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _DV/Mobs/Species/Harpy/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Harpy
+      layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+
+- type: entity
+  id: OrganHarpyEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Harpy
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmHarpy
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _DV/Mobs/Species/Harpy/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Harpy
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmHarpy
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _DV/Mobs/Species/Harpy/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Harpy
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandHarpy
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _DV/Mobs/Species/Harpy/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Harpy
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandHarpy
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _DV/Mobs/Species/Harpy/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Harpy
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegHarpy
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _DV/Mobs/Species/Harpy/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Harpy
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegHarpy
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _DV/Mobs/Species/Harpy/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Harpy
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootHarpy
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _DV/Mobs/Species/Harpy/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Harpy
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootHarpy
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _DV/Mobs/Species/Harpy/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Harpy
+      layers: [ RFoot ]
+
+# Human
+
+- type: entity
+  id: ChestHuman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Special, Tail, TailBehind, TailOversuit ]
+
+- type: entity
+  id: GroinHuman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadHuman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+
+- type: entity
+  id: OrganHumanEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmHuman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmHuman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandHuman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandHuman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegHuman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegHuman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootHuman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootHuman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RFoot ]
+
+# Hydrakin
+
+- type: entity
+  id: TorsoHydrakin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _Obelisk/Mobs/Species/Hydrakin/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Hydrakin
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail ]
+
+- type: entity
+  id: GroinHydrakin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: Hydrakin
+      layers: []
+
+- type: entity
+  id: HeadHydrakin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _Obelisk/Mobs/Species/Hydrakin/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Hydrakin
+      layers: [ Head, Hair, Snout, HeadSide, HeadTop ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+
+- type: entity
+  id: OrganHydrakinEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: Hydrakin
+      layers: []
+
+- type: entity
+  id: LeftArmHydrakin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _Obelisk/Mobs/Species/Hydrakin/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Hydrakin
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmHydrakin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _Obelisk/Mobs/Species/Hydrakin/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Hydrakin
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandHydrakin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _Obelisk/Mobs/Species/Hydrakin/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Hydrakin
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandHydrakin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _Obelisk/Mobs/Species/Hydrakin/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Hydrakin
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegHydrakin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _Obelisk/Mobs/Species/Hydrakin/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Hydrakin
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegHydrakin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _Obelisk/Mobs/Species/Hydrakin/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Hydrakin
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootHydrakin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _Obelisk/Mobs/Species/Hydrakin/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Hydrakin
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootHydrakin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _Obelisk/Mobs/Species/Hydrakin/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Hydrakin
+      layers: [ RFoot ]
+
+# IPC
+
+- type: entity
+  id: ChestIPC
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+      layers: [ Chest, Wings, Tail ]
+
+- type: entity
+  id: GroinIPC
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadIPC
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+      layers: [ Head, Hair, HeadSide, HeadTop, Face ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+
+- type: entity
+  id: OrganIPCEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+      layers: []
+
+- type: entity
+  id: LeftArmIPC
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmIPC
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandIPC
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandIPC
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegIPC
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegIPC
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootIPC
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootIPC
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: IPC
+      layers: [ RFoot ]
+
+# Kobold
+
+- type: entity
+  id: ChestKobold
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Animals/kobold.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Kobold
+      layers: [ Chest, Special, Tail ]
+  - type: ExtraVisualLayers
+    layers:
+      Tail:
+        data:
+          sprite: Mobs/Animals/kobold.rsi
+          state: tail
+
+- type: entity
+  id: GroinKobold
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Animals/kobold.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Kobold
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadKobold
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Animals/kobold.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Kobold
+      layers: [ Head, HeadTop ]
+  - type: ExtraVisualLayers
+    layers:
+      HeadTop:
+        matchSkin: false
+        data:
+          sprite: Mobs/Customization/reptilian_parts.rsi
+          state: horns_short
+
+- type: entity
+  id: OrganKoboldEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Animals/kobold.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Kobold
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmKobold
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Animals/kobold.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Kobold
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmKobold
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Animals/kobold.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Kobold
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandKobold
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Animals/kobold.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Kobold
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandKobold
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Animals/kobold.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Kobold
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegKobold
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: Mobs/Animals/kobold.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Kobold
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegKobold
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: Mobs/Animals/kobold.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Kobold
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootKobold
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: Mobs/Animals/kobold.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Kobold
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootKobold
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: Mobs/Animals/kobold.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Kobold
+      layers: [ RFoot ]
+
+# Monkey
+
+- type: entity
+  id: ChestMonkey
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Animals/monkey.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Monkey
+      layers: [ Chest, Special, Tail ]
+  - type: ExtraVisualLayers
+    layers:
+      Tail:
+        data:
+          sprite: Mobs/Animals/monkey.rsi
+          state: tail
+
+- type: entity
+  id: GroinMonkey
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Animals/monkey.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Monkey
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadMonkey
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Animals/monkey.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Monkey
+      layers: [ Head, HeadTop ]
+
+- type: entity
+  id: OrganAnimalEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Animals/monkey.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Monkey
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmMonkey
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Animals/monkey.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Monkey
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmMonkey
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Animals/monkey.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Monkey
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandMonkey
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Animals/monkey.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Monkey
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandMonkey
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Animals/monkey.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Monkey
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegMonkey
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: Mobs/Animals/monkey.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Monkey
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegMonkey
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: Mobs/Animals/monkey.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Monkey
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootMonkey
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: Mobs/Animals/monkey.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Monkey
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootMonkey
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: Mobs/Animals/monkey.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Monkey
+      layers: [ RFoot ]
+
+# Moth
+
+- type: entity
+  id: ChestMoth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Species/Moth/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Moth
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail, TailBehind, TailBehindBackpack, TailOversuit ]
+
+- type: entity
+  id: GroinMoth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Species/Moth/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Moth
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadMoth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Species/Moth/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Moth
+      layers: [ Head, Snout, HeadSide, HeadTop, Face ]
+    hideableLayers: [ enum.HumanoidVisualLayers.HeadTop ]
+
+- type: entity
+  id: OrganMothEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Species/Moth/parts.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Moth
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmMoth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Species/Moth/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Moth
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmMoth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Species/Moth/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Moth
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandMoth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Species/Moth/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Moth
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandMoth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Species/Moth/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Moth
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegMoth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: Mobs/Species/Moth/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Moth
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegMoth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: Mobs/Species/Moth/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Moth
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootMoth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: Mobs/Species/Moth/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Moth
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootMoth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: Mobs/Species/Moth/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Moth
+      layers: [ RFoot ]
+
+# Oni
+
+- type: entity
+  id: ChestOni
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Oni
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Special, Tail, TailBehind, TailOversuit ]
+
+- type: entity
+  id: GroinOni
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Oni
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadOni
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Oni
+      layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+
+- type: entity
+  id: OrganOniEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Oni
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmOni
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Oni
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmOni
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Oni
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandOni
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Oni
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandOni
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Oni
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegOni
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Oni
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegOni
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Oni
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootOni
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Oni
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootOni
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Oni
+      layers: [ RFoot ]
+
+# Plasmaman
+
+- type: entity
+  id: ChestPlasmaman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+      layers: [ Chest ]
+
+- type: entity
+  id: GroinPlasmaman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadPlasmaman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+      layers: [ Head, Face ]
+
+- type: entity
+  id: OrganPlasmamanEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: _EinsteinEngines/Mobs/Customization/plasmaman.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmPlasmaman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmPlasmaman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandPlasmaman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandPlasmaman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegPlasmaman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegPlasmaman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootPlasmaman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootPlasmaman
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+      layers: [ RFoot ]
+
+# Reptilian
+
+- type: entity
+  id: ChestReptilian
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Species/Reptilian/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Reptilian
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail, TailBehind, TailBehindBackpack, TailOversuit ]
+
+- type: entity
+  id: GroinReptilian
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Species/Reptilian/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Reptilian
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadReptilian
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Species/Reptilian/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Reptilian
+      layers: [ Head, Snout, HeadSide, HeadTop, Face ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Snout, enum.HumanoidVisualLayers.HeadSide ]
+
+- type: entity
+  id: OrganReptilianEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Reptilian
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmReptilian
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Species/Reptilian/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Reptilian
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmReptilian
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Species/Reptilian/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Reptilian
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandReptilian
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Species/Reptilian/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Reptilian
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandReptilian
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Species/Reptilian/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Reptilian
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegReptilian
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _White/Mobs/Species/Reptilian/parts.rsi
+      state: l_leg_digi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Reptilian
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegReptilian
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _White/Mobs/Species/Reptilian/parts.rsi
+      state: r_leg_digi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Reptilian
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootReptilian
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _White/Mobs/Species/Reptilian/parts.rsi
+      state: l_foot_digi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Reptilian
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootReptilian
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _White/Mobs/Species/Reptilian/parts.rsi
+      state: r_foot_digi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Reptilian
+      layers: [ RFoot ]
+
+# Resomi
+
+- type: entity
+  id: ChestResomi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _Floofstation/Mobs/Species/Resomi/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Resomi
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail ]
+
+- type: entity
+  id: GroinResomi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _Floofstation/Mobs/Species/Resomi/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Resomi
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadResomi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _Floofstation/Mobs/Species/Resomi/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Resomi
+      layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+
+- type: entity
+  id: OrganResomiEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: _Floofstation/Mobs/Customization/eyes.rsi
+      state: resomi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Resomi
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmResomi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _Floofstation/Mobs/Species/Resomi/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Resomi
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmResomi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _Floofstation/Mobs/Species/Resomi/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Resomi
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandResomi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _Floofstation/Mobs/Species/Resomi/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Resomi
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandResomi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _Floofstation/Mobs/Species/Resomi/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Resomi
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegResomi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _Floofstation/Mobs/Species/Resomi/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Resomi
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegResomi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _Floofstation/Mobs/Species/Resomi/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Resomi
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootResomi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _Floofstation/Mobs/Species/Resomi/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Resomi
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootResomi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _Floofstation/Mobs/Species/Resomi/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Resomi
+      layers: [ RFoot ]
+
+# Rodentia
+
+- type: entity
+  id: ChestRodentia
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _DV/Mobs/Species/Rodentia/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Rodentia
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail ]
+
+- type: entity
+  id: GroinRodentia
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _DV/Mobs/Species/Rodentia/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Rodentia
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadRodentia
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _DV/Mobs/Species/Rodentia/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Rodentia
+      layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+
+- type: entity
+  id: OrganRodentiaEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Rodentia
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmRodentia
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _DV/Mobs/Species/Rodentia/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Rodentia
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmRodentia
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _DV/Mobs/Species/Rodentia/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Rodentia
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandRodentia
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _DV/Mobs/Species/Rodentia/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Rodentia
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandRodentia
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _DV/Mobs/Species/Rodentia/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Rodentia
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegRodentia
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _DV/Mobs/Species/Rodentia/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Rodentia
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegRodentia
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _DV/Mobs/Species/Rodentia/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Rodentia
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootRodentia
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _DV/Mobs/Species/Rodentia/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Rodentia
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootRodentia
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _DV/Mobs/Species/Rodentia/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Rodentia
+      layers: [ RFoot ]
+
+# Scurret
+
+- type: entity
+  id: ChestScurret
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
+      state: chest
+  - type: VisualOrganMarkings
+    markingData:
+      group: Scurret
+      layers: [ Chest, Tail ]
+  - type: ExtraVisualLayers
+    layers:
+      Tail:
+        data:
+          sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
+          state: tail
+
+- type: entity
+  id: GroinScurret
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
+      state: groin
+  - type: VisualOrganMarkings
+    markingData:
+      group: Scurret
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadScurret
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
+      state: head
+  - type: VisualOrganMarkings
+    markingData:
+      group: Scurret
+      layers: [ Head ]
+
+- type: entity
+  id: OrganScurretEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: Scurret
+      layers: []
+
+- type: entity
+  id: LeftArmScurret
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Scurret
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmScurret
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Scurret
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandScurret
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Scurret
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandScurret
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Scurret
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegScurret
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Scurret
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegScurret
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Scurret
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootScurret
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Scurret
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootScurret
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Scurret
+      layers: [ RFoot ]
+
+# Shadow
+
+- type: entity
+  id: ChestShadow
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadow
+      layers: [ Chest, Tail ]
+
+- type: entity
+  id: GroinShadow
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadow
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadShadow
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadow
+      layers: [ Head, Hair, Snout, HeadSide, HeadTop ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+
+- type: entity
+  id: OrganShadowEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadow
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmShadow
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadow
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmShadow
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadow
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandShadow
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadow
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandShadow
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadow
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegShadow
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadow
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegShadow
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadow
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootShadow
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadow
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootShadow
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadow
+      layers: [ RFoot ]
+
+# Shadowkin
+
+- type: entity
+  id: ChestShadowkin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowkin
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail ]
+
+- type: entity
+  id: GroinShadowkin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowkin
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadShadowkin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowkin
+      layers: [ Head, Snout, HeadSide, HeadTop ]
+
+- type: entity
+  id: OrganShadowkinEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowkin
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmShadowkin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowkin
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmShadowkin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowkin
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandShadowkin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowkin
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandShadowkin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowkin
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegShadowkin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowkin
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegShadowkin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowkin
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootShadowkin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowkin
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootShadowkin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowkin
+      layers: [ RFoot ]
+
+# Shadowling
+
+- type: entity
+  id: ChestShadowling
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowling
+      layers: [ Chest, Tail ]
+
+- type: entity
+  id: GroinShadowling
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowling
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadShadowling
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowling
+      layers: [ Head, Snout, HeadSide, HeadTop ]
+
+- type: entity
+  id: OrganShadowlingEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data: {}
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowling
+      layers: []
+
+- type: entity
+  id: LeftArmShadowling
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowling
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmShadowling
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowling
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandShadowling
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowling
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandShadowling
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowling
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegShadowling
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowling
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegShadowling
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowling
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootShadowling
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowling
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootShadowling
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadowling
+      layers: [ RFoot ]
+
+# Skeleton
+
+- type: entity
+  id: ChestSkeleton
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Species/Skeleton/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Skeleton
+      layers: [ Chest ]
+
+- type: entity
+  id: GroinSkeleton
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Species/Skeleton/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Skeleton
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadSkeleton
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Species/Skeleton/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Skeleton
+      layers: [ Head ]
+
+- type: entity
+  id: LeftArmSkeleton
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Species/Skeleton/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Skeleton
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmSkeleton
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Species/Skeleton/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Skeleton
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandSkeleton
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Species/Skeleton/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Skeleton
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandSkeleton
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Species/Skeleton/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Skeleton
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegSkeleton
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: Mobs/Species/Skeleton/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Skeleton
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegSkeleton
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: Mobs/Species/Skeleton/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Skeleton
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootSkeleton
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: Mobs/Species/Skeleton/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Skeleton
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootSkeleton
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: Mobs/Species/Skeleton/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Skeleton
+      layers: [ RFoot ]
+
+# SlimePerson
+
+- type: entity
+  id: ChestSlime
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Species/Slime/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Slime
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, TailBehind, TailOversuit ]
+
+- type: entity
+  id: GroinSlime
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Species/Slime/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Slime
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadSlime
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Species/Slime/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Slime
+      layers: [ Head, Hair, FacialHair, HeadSide, Face, Eyes ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+  - type: ExtraVisualLayers
+    layers:
+      Eyes:
+        useEyeColor: true
+        data:
+          sprite: Mobs/Customization/eyes.rsi
+          state: eyes
+
+- type: entity
+  id: LeftArmSlime
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Species/Slime/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Slime
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmSlime
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Species/Slime/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Slime
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandSlime
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Species/Slime/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Slime
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandSlime
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Species/Slime/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Slime
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegSlime
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: Mobs/Species/Slime/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Slime
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegSlime
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: Mobs/Species/Slime/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Slime
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootSlime
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: Mobs/Species/Slime/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Slime
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootSlime
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: Mobs/Species/Slime/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Slime
+      layers: [ RFoot ]
+
+# Synth
+
+- type: entity
+  id: ChestSynth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _Afterlight/Species/Synth/parts.rsi
+      state: chest
+  - type: VisualOrganMarkings
+    markingData:
+      group: Synth
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail ]
+
+- type: entity
+  id: GroinSynth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _Afterlight/Species/Synth/parts.rsi
+      state: groin
+  - type: VisualOrganMarkings
+    markingData:
+      group: Synth
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadSynth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _Afterlight/Species/Synth/parts.rsi
+      state: head
+  - type: VisualOrganMarkings
+    markingData:
+      group: Synth
+      layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+
+- type: entity
+  id: OrganSynthEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: _Afterlight/Species/Synth/parts.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Synth
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmSynth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _Afterlight/Species/Synth/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Synth
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmSynth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _Afterlight/Species/Synth/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Synth
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandSynth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _Afterlight/Species/Synth/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Synth
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandSynth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _Afterlight/Species/Synth/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Synth
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegSynth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _Afterlight/Species/Synth/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Synth
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegSynth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _Afterlight/Species/Synth/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Synth
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootSynth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _Afterlight/Species/Synth/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Synth
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootSynth
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _Afterlight/Species/Synth/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Synth
+      layers: [ RFoot ]
+
+# Tajaran
+
+- type: entity
+  id: ChestTajaran
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _Goobstation/Mobs/Species/Tajaran/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Tajaran
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail ]
+
+- type: entity
+  id: GroinTajaran
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _Goobstation/Mobs/Species/Tajaran/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Tajaran
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadTajaran
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _Goobstation/Mobs/Species/Tajaran/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Tajaran
+      layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+
+- type: entity
+  id: OrganTajaranEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Tajaran
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmTajaran
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _Goobstation/Mobs/Species/Tajaran/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Tajaran
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmTajaran
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _Goobstation/Mobs/Species/Tajaran/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Tajaran
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandTajaran
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _Goobstation/Mobs/Species/Tajaran/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Tajaran
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandTajaran
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _Goobstation/Mobs/Species/Tajaran/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Tajaran
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegTajaran
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _Goobstation/Mobs/Species/Tajaran/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Tajaran
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegTajaran
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _Goobstation/Mobs/Species/Tajaran/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Tajaran
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootTajaran
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _Goobstation/Mobs/Species/Tajaran/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Tajaran
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootTajaran
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _Goobstation/Mobs/Species/Tajaran/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Tajaran
+      layers: [ RFoot ]
+
+# Vox
+
+- type: entity
+  id: ChestVox
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: Mobs/Species/Vox/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vox
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail, TailBehind, TailOversuit ]
+
+- type: entity
+  id: GroinVox
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: Mobs/Species/Vox/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vox
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadVox
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: Mobs/Species/Vox/parts.rsi
+      state: head
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vox
+      layers: [ Head, Hair, FacialHair, Snout ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+
+- type: entity
+  id: OrganVoxEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Species/Vox/parts.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vox
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmVox
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: Mobs/Species/Vox/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vox
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmVox
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: Mobs/Species/Vox/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vox
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandVox
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Species/Vox/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vox
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandVox
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Species/Vox/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vox
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegVox
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: Mobs/Species/Vox/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vox
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegVox
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: Mobs/Species/Vox/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vox
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootVox
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: Mobs/Species/Vox/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vox
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootVox
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: Mobs/Species/Vox/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vox
+      layers: [ RFoot ]
+
+# Vulpkanin
+
+- type: entity
+  id: ChestVulpkanin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vulpkanin
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail ]
+
+- type: entity
+  id: GroinVulpkanin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vulpkanin
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadVulpkanin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vulpkanin
+      layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+
+- type: entity
+  id: OrganVulpkaninEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vulpkanin
+      layers: [ Eyes ]
+
+- type: entity
+  id: LeftArmVulpkanin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vulpkanin
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmVulpkanin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vulpkanin
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandVulpkanin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vulpkanin
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandVulpkanin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vulpkanin
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegVulpkanin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vulpkanin
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegVulpkanin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vulpkanin
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootVulpkanin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vulpkanin
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootVulpkanin
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Vulpkanin
+      layers: [ RFoot ]
+
+# Yowie
+
+- type: entity
+  id: ChestYowie
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _Goobstation/Mobs/Species/Yowie/parts.rsi
+      state: chest_m
+    sexStateOverrides:
+      Male: chest_m
+      Female: chest_f
+      Unsexed: chest_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Yowie
+      layers: [ Chest, UndergarmentTop, UndergarmentBottom, Tail ]
+
+- type: entity
+  id: GroinYowie
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      sprite: _Goobstation/Mobs/Species/Yowie/parts.rsi
+      state: groin_m
+    sexStateOverrides:
+      Male: groin_m
+      Female: groin_f
+      Unsexed: groin_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Yowie
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadYowie
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _Goobstation/Mobs/Species/Yowie/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+      Unsexed: head_m
+  - type: VisualOrganMarkings
+    markingData:
+      group: Yowie
+      layers: [ Head, Hair, FacialHair, Snout, HeadTop, Face, Eyes ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+  - type: ExtraVisualLayers
+    layers:
+      Eyes:
+        useEyeColor: true
+        data:
+          sprite: Mobs/Customization/eyes.rsi
+          state: eyes
+
+- type: entity
+  id: LeftArmYowie
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _Goobstation/Mobs/Species/Yowie/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Yowie
+      layers: [ LArm ]
+
+- type: entity
+  id: RightArmYowie
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _Goobstation/Mobs/Species/Yowie/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Yowie
+      layers: [ RArm ]
+
+- type: entity
+  id: LeftHandYowie
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _Goobstation/Mobs/Species/Yowie/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Yowie
+      layers: [ LHand ]
+
+- type: entity
+  id: RightHandYowie
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _Goobstation/Mobs/Species/Yowie/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Yowie
+      layers: [ RHand ]
+
+- type: entity
+  id: LeftLegYowie
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _Goobstation/Mobs/Species/Yowie/parts.rsi
+      state: l_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Yowie
+      layers: [ LLeg ]
+
+- type: entity
+  id: RightLegYowie
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _Goobstation/Mobs/Species/Yowie/parts.rsi
+      state: r_leg
+  - type: VisualOrganMarkings
+    markingData:
+      group: Yowie
+      layers: [ RLeg ]
+
+- type: entity
+  id: LeftFootYowie
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _Goobstation/Mobs/Species/Yowie/parts.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Yowie
+      layers: [ LFoot ]
+
+- type: entity
+  id: RightFootYowie
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _Goobstation/Mobs/Species/Yowie/parts.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Yowie
+      layers: [ RFoot ]
+
+# Prosthetics keep their own colour. Special ones, such as those with a smartlink, are children of these and look the same.
+# The group only says which markings can be drawn on them.
+
+- type: entity
+  id: LeftArmCybernetic
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi
+      state: l_arm-combined
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LArm ]
+  - type: OwnColor
+
+- type: entity
+  id: RightArmCybernetic
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi
+      state: r_arm-combined
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RArm ]
+  - type: OwnColor
+
+- type: entity
+  id: LeftHandCybernetic
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LHand ]
+  - type: OwnColor
+
+- type: entity
+  id: RightHandCybernetic
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RHand ]
+  - type: OwnColor
+
+- type: entity
+  id: LeftLegCybernetic
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi
+      state: l_leg-combined
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LLeg ]
+  - type: OwnColor
+
+- type: entity
+  id: RightLegCybernetic
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi
+      state: r_leg-combined
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RLeg ]
+  - type: OwnColor
+
+- type: entity
+  id: LeftFootCybernetic
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi
+      state: l_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LFoot ]
+  - type: OwnColor
+
+- type: entity
+  id: RightFootCybernetic
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi
+      state: r_foot
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RFoot ]
+  - type: OwnColor
+
+- type: entity
+  id: PizzaLeftArm
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _Shitmed/Mobs/Species/Misc/Pizza/parts.rsi
+      state: l_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LArm ]
+  - type: OwnColor
+
+- type: entity
+  id: PizzaRightArm
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _Shitmed/Mobs/Species/Misc/Pizza/parts.rsi
+      state: r_arm
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RArm ]
+  - type: OwnColor
+
+# These adapt to whoever gets them first. Until then they look human. The other bio-synthetic limbs are children of human ones.
+
+- type: entity
+  id: BioSynthLeftHand
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: l_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LHand ]
+
+- type: entity
+  id: BioSynthRightHand
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+      state: r_hand
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RHand ]
+
+- type: entity
+  id: BasicCyberneticEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ Eyes ]
+
+# In no body. Dionas have their eyes on the head.
+
+- type: entity
+  id: OrganDionaEyes
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+      state: diona
+  - type: VisualOrganMarkings
+    markingData:
+      group: Diona
+      layers: [ Eyes ]
+
+# Limbs of cyborgs, animals and xenomorphs, as far as a surgeon can attach them to a character. They have no picture of their own
+# here: the first character that gets one gets a limb of the own species. Until then the limb looks like the item.
+
+- type: entity
+  id: GroinAnimal
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ Groin ]
+
+- type: entity
+  id: GroinCarp
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ Groin ]
+
+- type: entity
+  id: GroinXenomorph
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Groin
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ Groin ]
+
+- type: entity
+  id: HeadAnimal
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+
+- type: entity
+  id: HeadXenomorph
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+
+- type: entity
+  id: LeftArmBorg
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LArm ]
+
+- type: entity
+  id: LeftArmSlaughter
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LArm ]
+
+- type: entity
+  id: LeftArmXenomorph
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LArm ]
+
+- type: entity
+  id: LeftFootXenomorph
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LFoot ]
+
+- type: entity
+  id: LeftHandSlaughter
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LHand ]
+
+- type: entity
+  id: LeftHandSmartCorgi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LHand ]
+
+- type: entity
+  id: LeftHandXenomorph
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LHand ]
+
+- type: entity
+  id: LeftLegBorg
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LLeg ]
+
+- type: entity
+  id: LeftLegXenomorph
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ LLeg ]
+
+- type: entity
+  id: LightHeadBorg
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
+    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+
+- type: entity
+  id: RightArmBorg
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RArm ]
+
+- type: entity
+  id: RightArmSiliconIndestructible
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RArm ]
+
+- type: entity
+  id: RightArmSlaughter
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RArm ]
+
+- type: entity
+  id: RightArmXenomorph
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RArm ]
+
+- type: entity
+  id: RightFootXenomorph
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RFoot ]
+
+- type: entity
+  id: RightHandSiliconIndestructible
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RHand ]
+
+- type: entity
+  id: RightHandSlaughter
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RHand ]
+
+- type: entity
+  id: RightHandSmartCorgi
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RHand ]
+
+- type: entity
+  id: RightHandXenomorph
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RHand ]
+
+- type: entity
+  id: RightLegBorg
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RLeg ]
+
+- type: entity
+  id: RightLegXenomorph
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      color: "#FFFFFF"
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human
+      layers: [ RLeg ]

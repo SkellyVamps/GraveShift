@@ -84,6 +84,7 @@ namespace Content.Shared.Preferences
     public sealed partial class HumanoidCharacterProfile : ICharacterProfile
     {
         public static readonly ProtoId<EmoteSoundsPrototype> DefaultVoice = "MaleHuman";
+        public static readonly ProtoId<SpeciesPrototype> DefaultSpecies = "Human"; // GraveShift - from official, the same as SharedHumanoidAppearanceSystem.DefaultSpecies
         private static readonly Regex RestrictedNameRegex = new(@"[^A-Za-z0-9 '\-]");
         private static readonly Regex ICNameCaseRegex = new(@"^(?<word>\w)|\b(?<word>\w)(?=\w*$)");
 
@@ -859,11 +860,11 @@ namespace Content.Shared.Preferences
             // begin Goobstation: port EE height/width sliders
             var height = Height;
             if (speciesPrototype != null)
-                height = Math.Clamp(Height, speciesPrototype.MinHeight, speciesPrototype.MaxHeight);
+                height = float.IsNaN(Height) ? speciesPrototype.DefaultHeight : Math.Clamp(Height, speciesPrototype.MinHeight, speciesPrototype.MaxHeight); // GraveShift: a changed client can send "not a number"
 
             var width = Width;
             if (speciesPrototype != null)
-                width = Math.Clamp(Width, speciesPrototype.MinWidth, speciesPrototype.MaxWidth);
+                width = float.IsNaN(Width) ? speciesPrototype.DefaultWidth : Math.Clamp(Width, speciesPrototype.MinWidth, speciesPrototype.MaxWidth); // GraveShift: a changed client can send "not a number"
             // end Goobstation: port EE height/width sliders
 
             var appearance = HumanoidCharacterAppearance.EnsureValid(Appearance, Species, Sex);

@@ -13,10 +13,10 @@ What a character of Feroxi may look like. LooksRecord says how to renew this fil
 #3B2A1D is allowed
 
 == Male
-[Arms] 6 allowed, at most 4, limit 4
+[Arms] 6 allowed, all fit at once, limit 4
   FeroxiLArmStripesBlitz FeroxiLArmStripesTiger FeroxiRArmStripesBlitz FeroxiRArmStripesTiger
   WFMeridianMarkingDatasharkLArm WFMeridianMarkingDatasharkRArm
-[Chest] 11 allowed, at most 3, limit 3
+[Chest] 11 allowed, at most 5, limit 3
   FeroxiTorsoCountershadingF FeroxiTorsoCountershadingM FeroxiTorsoStripesBlitz FeroxiTorsoStripesTiger
   FeroxiTorsoStripesTigerAlt ScarChest ScarTopSurgeryLong ScarTopSurgeryShort SpeciesAdaptorFeroxiTorsoFemale
   WFMeridianMarkingDatasharkChest WFMeridianMarkingSharkChest
@@ -167,24 +167,24 @@ What a character of Feroxi may look like. LooksRecord says how to renew this fil
   loose_slicked mcsqueeb mediumbraid mia newyou phoenix phoenix_half_shaven poofy punktails quadcurls ring_tails
   rowbraid rowdualtail royal_curls runner sabitsuki scully short_tassles shortbob shortside sleaze slightlymessy spicy
   stacy strict toriyama tri_bun_long twintailsberly violet violet_ponytail viper volajupompless ziegler zoey
-[Head] 11 allowed, at most 3, limit 3
+[Head] 11 allowed, at most 9, limit 3
   BlinkingEyeBoth BlinkingEyeLeft BlinkingEyeRight FeroxiHeadStripesTiger FeroxiHeadStripesTigerAlt ScarEyeLeft
   ScarEyeRight TattooEyeLeft TattooEyeRight WFMeridianMarkingOrcaHead WFMeridianMarkingSharkHead
 [HeadTop] 11 allowed, at most 1, limit 1, required, given if none is chosen: FeroxiEars
   EarsFish EarsHammerhead EarsJellyfish FeroxiEars FeroxiEarsAlt FeroxiEarsAltTiger FeroxiEarsAltTips FeroxiEarsPierced
   FeroxiEarsPiercedTiger FeroxiEarsTiger FeroxiEarsTips
-[LeftFoot] 3 allowed, at most 2, limit 2
+[LeftFoot] 3 allowed, all fit at once, limit 2
   FeroxiLFootStripesTiger FeroxiLFootTip WFMeridianMarkingDatasharkLFoot
 [LeftHand] 2 allowed, all fit at once, limit 2
   FeroxiLHandStripesTiger FeroxiLHandTip
-[Legs] 6 allowed, at most 4, limit 4
+[Legs] 6 allowed, all fit at once, limit 4
   FeroxiLLegStripesBlitz FeroxiLLegStripesTiger FeroxiRLegStripesBlitz FeroxiRLegStripesTiger
   WFMeridianMarkingDatasharkLLeg WFMeridianMarkingDatasharkRLeg
 [Overlay] 17 allowed, all fit at once, limit none
   GauzeBlindfold GauzeBoxerWrapLeft GauzeBoxerWrapRight GauzeHead GauzeLeftArm GauzeLefteyePad GauzeLefteyePatch
   GauzeLowerArmRight GauzeLowerLegLeft GauzeLowerLegRight GauzeRighteyePad GauzeRighteyePatch GauzeShoulder GauzeStomach
   GauzeUpperArmRight GauzeUpperLegLeft GauzeUpperLegRight
-[RightFoot] 3 allowed, at most 2, limit 2
+[RightFoot] 3 allowed, all fit at once, limit 2
   FeroxiRFootStripesTiger FeroxiRFootTip WFMeridianMarkingDatasharkRFoot
 [RightHand] 2 allowed, all fit at once, limit 2
   FeroxiRHandStripesTiger FeroxiRHandTip
@@ -202,7 +202,7 @@ What a character of Feroxi may look like. LooksRecord says how to renew this fil
   WFMeridianTailSimpleFishInfusion WFMeridianWingsMantaRay
 
 == Female: compared with Male
-[Chest] 10 allowed, at most 3, limit 3
+[Chest] 10 allowed, at most 5, limit 3
 - 11
 - ScarTopSurgeryLong
 + 10

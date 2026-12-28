@@ -422,10 +422,8 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
     private void OnMarkingPresentValid(Entity<SurgeryMarkingConditionComponent> ent, ref SurgeryValidEvent args)
     {
-        var markingCategory = MarkingCategoriesConversion.FromHumanoidVisualLayers(ent.Comp.MarkingCategory);
-
-        var hasMarking = _humanoid.TryGetMarkings(args.Body, markingCategory, out var markingList) // GraveShift
-            && markingList.Any(marking => marking.MarkingId.Contains(ent.Comp.MatchString));
+        var hasMarking = _humanoid.TryGetMarkings(args.Body, ent.Comp.MarkingCategory, out var markingList) // GraveShift
+            && markingList.Any(marking => marking.MarkingId.Id.Contains(ent.Comp.MatchString));
 
         if ((!ent.Comp.Inverse && hasMarking) || (ent.Comp.Inverse && !hasMarking))
             args.Cancelled = true;

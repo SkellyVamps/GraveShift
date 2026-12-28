@@ -32,12 +32,15 @@ public sealed partial class StyleRequirement : JobRequirement
 
         _mark ??= IoCManager.Resolve<MarkingManager>();
 
-        if (!_mark.HasHair(profile.Species))
+        if (!_mark.HasHair(profile.Species, protoManager))
             return true;
 
         var sb = new StringBuilder();
 
-        var haircolor = profile.Appearance.HairColor.ToHex();
+        // GraveShift start
+        var hair = profile.Appearance.GetStyle(HumanoidVisualLayers.Hair);
+        var haircolor = (hair?.MarkingColors.FirstOrNull() ?? Color.Black).ToHex();
+        // GraveShift end
 
         sb.Append($"[color={haircolor}]");
 
@@ -46,7 +49,7 @@ public sealed partial class StyleRequirement : JobRequirement
             sb.Append("\n" + Loc.GetString($"marking-{s.Id}"));
         }
 
-        var style = profile.Appearance.HairStyleId;
+        var style = (hair?.MarkingId ?? HairStyles.DefaultHairStyle).Id; // GraveShift
 
         if (!Inverted)
         {

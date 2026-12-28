@@ -10,8 +10,10 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
+using Content.Server._GraveShift.Database; // GraveShift
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
+using Content.Shared._GraveShift.Humanoid; // GraveShift
 using Content.Shared._RMC14.LinkAccount;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Construction.Prototypes;
@@ -34,13 +36,15 @@ namespace Content.Server.Database
     public abstract partial class ServerDbBase // Goob
     {
         private readonly ISawmill _opsLog;
+        private readonly MarkingManager _markings; // GraveShift
         public event Action<DatabaseNotification>? OnNotificationReceived;
 
         private static readonly int AllLogTypesCount = Enum.GetValues<LogType>().Length;
 
         /// <param name="opsLog">Sawmill to trace log database operations to.</param>
-        public ServerDbBase(ISawmill opsLog)
+        public ServerDbBase(ISawmill opsLog, MarkingManager markings) // GraveShift
         {
+            _markings = markings; // GraveShift
             _opsLog = opsLog;
         }
 
@@ -210,7 +214,7 @@ namespace Content.Server.Database
             prefs.SelectedCharacterSlot = newSlot;
         }
 
-        private static HumanoidCharacterProfile ConvertProfiles(Profile profile)
+        private HumanoidCharacterProfile ConvertProfiles(Profile profile)
         {
             var jobs = profile.Jobs.ToDictionary(j => new ProtoId<JobPrototype>(j.JobName), j => (JobPriority) j.Priority);
             var antags = profile.Antags.Select(a => new ProtoId<AntagPrototype>(a.AntagName));
@@ -226,21 +230,11 @@ namespace Content.Server.Database
             if (Enum.TryParse<Gender>(profile.Gender, true, out var genderVal))
                 gender = genderVal;
 
-            // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
-            var markingsRaw = profile.Markings?.Deserialize<List<string>>();
-
-            List<Marking> markings = new();
-            if (markingsRaw != null)
-            {
-                foreach (var marking in markingsRaw)
-                {
-                    var parsed = Marking.ParseFromDbString(marking);
-
-                    if (parsed is null) continue;
-
-                    markings.Add(parsed);
-                }
-            }
+            // GraveShift start - the new column, or the old ones until the character is saved the first time
+            var faults = new List<LooksFault>();
+            var looks = SavedLooks.Read(profile, _markings.Looks, faults);
+            LooksConverter.Log(_opsLog, $"character {profile.Id}", faults);
+            // GraveShift end
 
             var loadouts = new Dictionary<string, RoleLoadout>();
 
@@ -283,16 +277,7 @@ namespace Content.Server.Database
                 sex,
                 voice,
                 gender,
-                new HumanoidCharacterAppearance
-                (
-                    profile.HairName,
-                    Color.FromHex(profile.HairColor),
-                    profile.FacialHairName,
-                    Color.FromHex(profile.FacialHairColor),
-                    Color.FromHex(profile.EyeColor),
-                    Color.FromHex(profile.SkinColor),
-                    markings
-                ),
+                looks, // GraveShift
                 spawnPriority,
                 jobs,
                 (PreferenceUnavailableMode) profile.PreferenceUnavailable,
@@ -314,16 +299,10 @@ namespace Content.Server.Database
             // GraveShift end
         }
 
-        private static Profile ConvertProfiles(HumanoidCharacterProfile humanoid, int slot, Profile? profile = null)
+        private Profile ConvertProfiles(HumanoidCharacterProfile humanoid, int slot, Profile? profile = null)
         {
             profile ??= new Profile();
-            var appearance = (HumanoidCharacterAppearance) humanoid.CharacterAppearance;
-            List<string> markingStrings = new();
-            foreach (var marking in appearance.Markings)
-            {
-                markingStrings.Add(marking.ToString());
-            }
-            var markings = JsonSerializer.SerializeToDocument(markingStrings);
+            SavedLooks.Write(profile, humanoid.Appearance, _markings.Looks); // GraveShift - before the species and sex change
 
             profile.CharacterName = humanoid.Name;
             profile.FlavorText = humanoid.FlavorText;
@@ -334,15 +313,7 @@ namespace Content.Server.Database
             profile.Sex = humanoid.Sex.ToString();
             profile.Voice = humanoid.Voice.ToString();
             profile.Gender = humanoid.Gender.ToString();
-            profile.HairName = appearance.HairStyleId;
-            profile.HairColor = appearance.HairColor.ToHex();
-            profile.FacialHairName = appearance.FacialHairStyleId;
-            profile.FacialHairColor = appearance.FacialHairColor.ToHex();
-            profile.EyeColor = appearance.EyeColor.ToHex();
-            profile.SkinColor = appearance.SkinColor.ToHex();
             profile.SpawnPriority = (int) humanoid.SpawnPriority;
-            profile.Markings = markings;
-            profile.OrganMarkings = null; // GraveShift: a newer version filled it before it was taken back. It would hide what is saved here.
             profile.Slot = slot;
             profile.PreferenceUnavailable = (DbPreferenceUnavailableMode) humanoid.PreferenceUnavailable;
 

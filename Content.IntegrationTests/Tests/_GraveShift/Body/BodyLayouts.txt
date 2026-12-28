@@ -4,6 +4,7 @@
 BODY Abductor
 MOB MobAbductor
 MOB MobAbductorAgent
+MOB MobAbductorDummy
 MOB MobAbductorScientist
 MOB MobLoneAbductor
   hands: right hand (Right), left hand (Left)
@@ -385,6 +386,7 @@ MOB MobSheepRainbow
 
 BODY Arachnid
 MOB MobArachnid
+MOB MobArachnidDummy
 MOB MobArachnidRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -426,34 +428,35 @@ MOB MobArachnidRandom
 
 BODY BananaMen
 MOB MobBananaMen
+MOB MobBananaMenDummy
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
-  ChestHuman: Chest
+  ChestBananaMen: Chest
     limb slot "groin": Groin
     limb slot "right arm": Right Arm
     limb slot "left arm": Left Arm
     limb slot "head": Head
     organ slot "heart": OrganBananaMenHeart
     organ slot "lungs": OrganBananaMenLungs
-  GroinHuman: Groin, on ChestHuman in "groin"
+  GroinBananaMen: Groin, on ChestBananaMen in "groin"
     limb slot "right leg": Right Leg
     limb slot "left leg": Left Leg
     organ slot "stomach": OrganBananaMenStomach
     organ slot "liver": OrganBananaMenLiver
     organ slot "kidneys": OrganBananaMenKidneys
-  RightLegHuman: Right Leg, on GroinHuman in "right leg"
+  RightLegBananaMen: Right Leg, on GroinBananaMen in "right leg"
     limb slot "right foot": Right Foot
-  RightFootHuman: Right Foot, on RightLegHuman in "right foot"
-  LeftLegHuman: Left Leg, on GroinHuman in "left leg"
+  RightFootBananaMen: Right Foot, on RightLegBananaMen in "right foot"
+  LeftLegBananaMen: Left Leg, on GroinBananaMen in "left leg"
     limb slot "left foot": Left Foot
-  LeftFootHuman: Left Foot, on LeftLegHuman in "left foot"
-  RightArmHuman: Right Arm, on ChestHuman in "right arm"
+  LeftFootBananaMen: Left Foot, on LeftLegBananaMen in "left foot"
+  RightArmBananaMen: Right Arm, on ChestBananaMen in "right arm"
     limb slot "right hand": Right Hand
-  RightHandBananamen: Right Hand, on RightArmHuman in "right hand"
-  LeftArmHuman: Left Arm, on ChestHuman in "left arm"
+  RightHandBananamen: Right Hand, on RightArmBananaMen in "right hand"
+  LeftArmBananaMen: Left Arm, on ChestBananaMen in "left arm"
     limb slot "left hand": Left Hand
-  LeftHandBananamen: Left Hand, on LeftArmHuman in "left hand"
-  HeadHuman: Head, on ChestHuman in "head"
+  LeftHandBananamen: Left Hand, on LeftArmBananaMen in "left hand"
+  HeadBananaMen: Head, on ChestBananaMen in "head"
     organ slot "brain": OrganHumanBrain
     organ slot "eyes": empty
     organ slot "tongue": OrganHumanTongue
@@ -556,6 +559,7 @@ MOB MobNukieCarp
 
 BODY Chitinid
 MOB MobChitinid
+MOB MobChitinidDummy
 MOB MobChitinidRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -587,7 +591,7 @@ MOB MobChitinidRandom
   LeftHandChitinid: Left Hand, on LeftArmChitinid in "left hand"
   HeadChitinid: Head, on ChestChitinid in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganChitinidEyes
     organ slot "tongue": OrganHumanTongue
 
 BODY ColossusBody
@@ -599,6 +603,7 @@ MOB MobCosmicColossusLone
 
 BODY Diona
 MOB MobDiona
+MOB MobDionaDummy
 MOB MobDionaRandom
 MOB MobDionaReformed
   hands: right hand (Right), left hand (Left)
@@ -674,17 +679,18 @@ MOB Drone
 
 BODY Dwarf
 MOB MobDwarf
+MOB MobDwarfDummy
 MOB MobDwarfRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
-  ChestHuman: Chest
+  ChestDwarf: Chest
     limb slot "groin": Groin
     limb slot "right arm": Right Arm
     limb slot "left arm": Left Arm
     limb slot "head": Head
     organ slot "heart": OrganDwarfHeart
     organ slot "lungs": OrganHumanLungs
-  GroinHuman: Groin, on ChestHuman in "groin"
+  GroinDwarf: Groin, on ChestDwarf in "groin"
     limb slot "right leg": Right Leg
     limb slot "left leg": Left Leg
     organ slot "stomach": OrganDwarfStomach
@@ -692,26 +698,27 @@ MOB MobDwarfRandom
     organ slot "kidneys": OrganHumanKidneys
     organ slot "butt": Butt
     organ slot "appendix": OrganHumanAppendix
-  RightLegHuman: Right Leg, on GroinHuman in "right leg"
+  RightLegDwarf: Right Leg, on GroinDwarf in "right leg"
     limb slot "right foot": Right Foot
-  RightFootHuman: Right Foot, on RightLegHuman in "right foot"
-  LeftLegHuman: Left Leg, on GroinHuman in "left leg"
+  RightFootDwarf: Right Foot, on RightLegDwarf in "right foot"
+  LeftLegDwarf: Left Leg, on GroinDwarf in "left leg"
     limb slot "left foot": Left Foot
-  LeftFootHuman: Left Foot, on LeftLegHuman in "left foot"
-  RightArmHuman: Right Arm, on ChestHuman in "right arm"
+  LeftFootDwarf: Left Foot, on LeftLegDwarf in "left foot"
+  RightArmDwarf: Right Arm, on ChestDwarf in "right arm"
     limb slot "right hand": Right Hand
-  RightHandDwarf: Right Hand, on RightArmHuman in "right hand"
-  LeftArmHuman: Left Arm, on ChestHuman in "left arm"
+  RightHandDwarf: Right Hand, on RightArmDwarf in "right hand"
+  LeftArmDwarf: Left Arm, on ChestDwarf in "left arm"
     limb slot "left hand": Left Hand
-  LeftHandDwarf: Left Hand, on LeftArmHuman in "left hand"
-  HeadHuman: Head, on ChestHuman in "head"
+  LeftHandDwarf: Left Hand, on LeftArmDwarf in "left hand"
+  HeadDwarf: Head, on ChestDwarf in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganDwarfEyes
     organ slot "tongue": OrganHumanTongue
     organ slot "ears": OrganHumanEars
 
 BODY Felinid
 MOB MobFelinid
+MOB MobFelinidDummy
 MOB MobFelinidRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -743,12 +750,13 @@ MOB MobFelinidRandom
   LeftHandFelinid: Left Hand, on LeftArmFelinid in "left hand"
   HeadFelinid: Head, on ChestFelinid in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganFelinidEyes
     organ slot "tongue": OrganHumanTongue
     organ slot "ears": OrganFelinidEars
 
 BODY Feroxi
 MOB MobFeroxi
+MOB MobFeroxiDummy
 MOB MobFeroxiRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -780,12 +788,13 @@ MOB MobFeroxiRandom
   LeftHandFeroxi: Left Hand, on LeftArmFeroxi in "left hand"
   HeadFeroxi: Head, on ChestFeroxi in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganFeroxiEyes
     organ slot "tongue": OrganHumanTongue
 
 BODY Gingerbread
 MOB MobGingerbread
 MOB MobGingerbreadAI
+MOB MobGingerbreadDummy
 MOB MobGingerbreadRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -817,7 +826,7 @@ MOB MobGingerbreadRandom
   LeftHandGingerbread: Left Hand, on LeftArmGingerbread in "left hand"
   HeadGingerbread: Head, on ChestGingerbread in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganGingerbreadEyes
     organ slot "tongue": OrganHumanTongue
     organ slot "ears": OrganHumanEars
 
@@ -842,6 +851,7 @@ MOB MobLavalandGoliathAncient
 
 BODY Harpy
 MOB MobHarpy
+MOB MobHarpyDummy
 MOB MobHarpyRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -873,7 +883,7 @@ MOB MobHarpyRandom
   LeftHandHarpy: Left Hand, on LeftArmHarpy in "left hand"
   HeadHarpy: Head, on ChestHarpy in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganHarpyEyes
     organ slot "tongue": OrganHumanTongue
 
 BODY HugBot
@@ -896,13 +906,8 @@ MOB MobHugBot
   LeftHandHuman: Left Hand, on LeftArmBorg in "left hand"
 
 BODY Human
-MOB AppearanceSynth
 MOB BlueShieldDeputy
 MOB LeadIntern
-MOB MobAbductorDummy
-MOB MobArachnidDummy
-MOB MobBananaMenDummy
-MOB MobChitinidDummy
 MOB MobCivilian
 MOB MobCluwne
 MOB MobCluwneRandom
@@ -910,12 +915,6 @@ MOB MobContractor
 MOB MobDebugCounter
 MOB MobDebugRandomCounter
 MOB MobDebugRandomLess
-MOB MobDionaDummy
-MOB MobDwarfDummy
-MOB MobFelinidDummy
-MOB MobFeroxiDummy
-MOB MobGingerbreadDummy
-MOB MobHarpyDummy
 MOB MobHuman
 MOB MobHumanApprenticeArcane
 MOB MobHumanApprenticeBase
@@ -979,11 +978,6 @@ MOB MobHumanWarden
 MOB MobHumanWardenSuit
 MOB MobHumanWizardDebug
 MOB MobHumanWizardDebugSuit
-MOB MobHydrakinDummy
-MOB MobIPCDummy
-MOB MobMothDummy
-MOB MobOniDummy
-MOB MobPlasmamanDummy
 MOB MobRandomCargoCorpse
 MOB MobRandomCommandCorpse
 MOB MobRandomEngineerCorpse
@@ -991,22 +985,11 @@ MOB MobRandomMedicCorpse
 MOB MobRandomScienceCorpse
 MOB MobRandomSecurityCorpse
 MOB MobRandomServiceCorpse
-MOB MobReptilianDummy
-MOB MobResomiDummy
-MOB MobRodentiaDummy
 MOB MobSalvager
-MOB MobShadowDummy
-MOB MobShadowkinDummy
-MOB MobShadowlingDummy
-MOB MobSkeletonPersonDummy
 MOB MobSlasher
-MOB MobSlimePersonDummy
 MOB MobSpirate
 MOB MobSyndicateFootsoldier
 MOB MobSyndicateFootsoldierPilot
-MOB MobTajaranDummy
-MOB MobVulpkaninDummy
-MOB MobYowieDummy
 MOB NTIntern
 MOB NTNerdIntern
 MOB SalvageHumanCorpse
@@ -1048,6 +1031,7 @@ MOB SantaClaus
 
 BODY Hydrakin
 MOB MobHydrakin
+MOB MobHydrakinDummy
 MOB MobHydrakinRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -1079,11 +1063,12 @@ MOB MobHydrakinRandom
   LeftHandHydrakin: Left Hand, on LeftArmHydrakin in "left hand"
   HeadHydrakin: Head, on TorsoHydrakin in "head"
     organ slot "brain": OrganHydrakinBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganHydrakinEyes
     organ slot "tongue": OrganHumanTongue
 
 BODY IPC
 MOB MobIPC
+MOB MobIPCDummy
 MOB MobIPCRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -1153,7 +1138,7 @@ MOB MobKoboldSyndicateAgentNukeops
   LeftHandKobold: Left Hand, on LeftArmKobold in "left hand"
   HeadKobold: Head, on ChestKobold in "head"
     organ slot "brain": OrganAnimalBrain
-    organ slot "eyes": OrganAnimalEyes
+    organ slot "eyes": OrganKoboldEyes
     organ slot "tongue": OrganAnimalTongue
 
 BODY LaserRaptor
@@ -1222,6 +1207,7 @@ MOB MobMonkeySyndicateAgentNukeops
 
 BODY Moth
 MOB MobMoth
+MOB MobMothDummy
 MOB MobMothRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -1254,7 +1240,7 @@ MOB MobMothRandom
   LeftHandMoth: Left Hand, on LeftArmMoth in "left hand"
   HeadMoth: Head, on ChestMoth in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganMothEyes
     organ slot "tongue": OrganHumanTongue
     organ slot "ears": OrganMothEars
 
@@ -1312,6 +1298,7 @@ MOB MouseMenace
 
 BODY Oni
 MOB MobOni
+MOB MobOniDummy
 MOB MobOniRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -1343,11 +1330,12 @@ MOB MobOniRandom
   LeftHandOni: Left Hand, on LeftArmOni in "left hand"
   HeadOni: Head, on ChestOni in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganOniEyes
     organ slot "tongue": OrganHumanTongue
 
 BODY Plasmaman
 MOB MobPlasmaman
+MOB MobPlasmamanDummy
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
   ChestPlasmaman: Chest
@@ -1441,6 +1429,7 @@ MOB MobRatKingBuff
 
 BODY Reptilian
 MOB MobReptilian
+MOB MobReptilianDummy
 MOB MobReptilianRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -1473,12 +1462,13 @@ MOB MobReptilianRandom
   LeftHandReptilian: Left Hand, on LeftArmReptilian in "left hand"
   HeadReptilian: Head, on ChestReptilian in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganReptilianEyes
     organ slot "tongue": OrganHumanTongue
     organ slot "ears": OrganReptilianEars
 
 BODY Resomi
 MOB MobResomi
+MOB MobResomiDummy
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
   ChestResomi: Chest
@@ -1509,11 +1499,12 @@ MOB MobResomi
   LeftHandResomi: Left Hand, on LeftArmResomi in "left hand"
   HeadResomi: Head, on ChestResomi in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganResomiEyes
     organ slot "tongue": OrganHumanTongue
 
 BODY Rodentia
 MOB MobRodentia
+MOB MobRodentiaDummy
 MOB MobRodentiaRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -1545,7 +1536,7 @@ MOB MobRodentiaRandom
   LeftHandRodentia: Left Hand, on LeftArmRodentia in "left hand"
   HeadRodentia: Head, on ChestRodentia in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganRodentiaEyes
     organ slot "tongue": OrganHumanTongue
 
 BODY Scurret
@@ -1581,11 +1572,12 @@ MOB MobScurretDummy
   LeftHandScurret: Left Hand, on LeftArmScurret in "left hand"
   HeadScurret: Head, on ChestScurret in "head"
     organ slot "brain": OrganAnimalBrain
-    organ slot "eyes": OrganAnimalEyes
+    organ slot "eyes": OrganScurretEyes
     organ slot "tongue": OrganAnimalTongue
 
 BODY Shadow
 MOB MobShadow
+MOB MobShadowDummy
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
   ChestShadow: Chest
@@ -1615,11 +1607,12 @@ MOB MobShadow
   LeftHandShadow: Left Hand, on LeftArmShadow in "left hand"
   HeadShadow: Head, on ChestShadow in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganShadowEyes
     organ slot "tongue": OrganHumanTongue
 
 BODY Shadowkin
 MOB MobShadowkin
+MOB MobShadowkinDummy
 MOB MobShadowkinRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -1658,6 +1651,7 @@ MOB MobShadowkinRandom
 
 BODY Shadowling
 MOB MobShadowling
+MOB MobShadowlingDummy
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
   ChestShadowling: Chest
@@ -1687,7 +1681,7 @@ MOB MobShadowling
   LeftHandShadowling: Left Hand, on LeftArmShadowling in "left hand"
   HeadShadowling: Head, on ChestShadowling in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganShadowlingEyes
     organ slot "tongue": OrganHumanTongue
 
 BODY SiliconHand
@@ -1702,6 +1696,7 @@ BODY Skeleton
 MOB MobSkeletonBiker
 MOB MobSkeletonCloset
 MOB MobSkeletonPerson
+MOB MobSkeletonPersonDummy
 MOB MobSkeletonPirate
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -1761,6 +1756,7 @@ MOB MobLesserSlaughterDemon
 
 BODY Slime
 MOB MobSlimePerson
+MOB MobSlimePersonDummy
 MOB MobSlimePersonRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -2006,6 +2002,7 @@ MOB MobSquackroach
     organ slot "kidneys": OrganAnimalKidneys
 
 BODY Synth
+MOB AppearanceSynth
 MOB MobSynth
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -2044,6 +2041,7 @@ MOB MobSynth
 
 BODY Tajaran
 MOB MobTajaran
+MOB MobTajaranDummy
 MOB MobTajaranRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -2075,7 +2073,7 @@ MOB MobTajaranRandom
   LeftHandTajaran: Left Hand, on LeftArmTajaran in "left hand"
   HeadTajaran: Head, on ChestTajaran in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganTajaranEyes
     organ slot "tongue": OrganHumanTongue
 
 BODY Vox
@@ -2120,6 +2118,7 @@ MOB MobVoxRandom
 
 BODY Vulpkanin
 MOB MobVulpkanin
+MOB MobVulpkaninDummy
 MOB MobVulpkaninRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2
@@ -2152,7 +2151,7 @@ MOB MobVulpkaninRandom
   LeftHandVulpkanin: Left Hand, on LeftArmVulpkanin in "left hand"
   HeadVulpkanin: Head, on ChestVulpkanin in "head"
     organ slot "brain": OrganHumanBrain
-    organ slot "eyes": OrganHumanEyes
+    organ slot "eyes": OrganVulpkaninEyes
     organ slot "tongue": OrganHumanTongue
     organ slot "ears": OrganVulpkaninEars
 
@@ -2399,6 +2398,7 @@ MOB MobXenomorphSentinelDungeon
 
 BODY Yowie
 MOB MobYowie
+MOB MobYowieDummy
 MOB MobYowieRandom
   hands: right hand (Right), left hand (Left)
   legs: 2, needed: 2

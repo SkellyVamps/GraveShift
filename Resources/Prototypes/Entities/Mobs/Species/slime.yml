@@ -57,7 +57,6 @@
   - type: UseDelay
     delay: 0.5
   - type: HumanoidAppearance
-    species: SlimePerson
   - type: Speech
     speechVerb: Slime
     speechSounds: Slime
@@ -164,12 +163,11 @@
             state: jumpsuit-female
 
 - type: entity
-  parent: MobHumanDummy
+  parent: [ InitialBodySlime, MobHumanDummy ] # GraveShift
   id: MobSlimePersonDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: SlimePerson
   - type: Inventory
     femaleDisplacements:
       jumpsuit:

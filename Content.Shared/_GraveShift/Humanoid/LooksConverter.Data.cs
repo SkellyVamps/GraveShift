@@ -12,21 +12,15 @@ using Robust.Shared.Serialization.Markdown.Value;
 
 namespace Content.Shared._GraveShift.Humanoid;
 
-// How looks are written down: the old texts of the database, official's column and the files with characters.
+// How looks are written down: the old texts of the database and official's column. For files see SharedHumanoidAppearanceSystem.Files.cs.
 public sealed partial class LooksConverter
 {
-    /// <summary>
-    /// The looks out of a file with a character.
-    /// </summary>
-    /// <param name="Version">The number in the file. Our own files and official's first kind both say 1.</param>
-    public sealed record CharacterFile(int Version, string Species, Sex Sex, OrganLooks Looks);
-
     /// <summary>
     /// A marking as the old column has it: "name@colour,colour".
     /// </summary>
     public static string ToText(Marking marking)
     {
-        return marking.ToString();
+        return marking.ToLegacyDbString();
     }
 
     /// <summary>
@@ -62,7 +56,7 @@ public sealed partial class LooksConverter
     }
 
     /// <summary>
-    /// Reads a colour from a file or from official's column, where it can also be a name.
+    /// Reads a colour from official's column, where it can also be a name.
     /// </summary>
     public static Color ReadColor(string? text, Color otherwise, List<LooksFault> faults)
     {
@@ -74,12 +68,12 @@ public sealed partial class LooksConverter
     }
 
     /// <summary>
-    /// The markings as official writes them into the column "organ_markings" and into its files of version 2.
+    /// The markings as official writes them into the column "organ_markings".
     /// </summary>
     public static MappingDataNode WriteMarkings(
         Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> all)
     {
-        // By hand, because today's Marking has a field more than official's.
+        // By hand, because it must not depend on how the game reads its own data.
         var result = new MappingDataNode();
         foreach (var (organ, layers) in all)
         {
@@ -162,46 +156,5 @@ public sealed partial class LooksConverter
         }
 
         return result;
-    }
-
-    /// <summary>
-    /// Reads the looks from a file with a character: our own files up to now, and official's of version 1 and 2.
-    /// </summary>
-    /// <remarks>
-    /// The form of the markings tells which kind it is, not the number: that is 1 for ours and for official's first kind.
-    /// Everything else in the file is not for this class. Null if it's no file with a character.
-    /// </remarks>
-    public CharacterFile? ReadFile(MappingDataNode file, List<LooksFault> faults)
-    {
-        if (!file.TryGet<MappingDataNode>("profile", out var profile) || !profile.TryGet<MappingDataNode>("appearance", out var looks))
-            return null;
-
-        var version = file.TryGet<ValueDataNode>("version", out var number) && int.TryParse(number.Value, out var parsed) ? parsed : 1;
-        var species = Text(profile, "species") ?? SharedHumanoidAppearanceSystem.DefaultSpecies;
-        var sex = Enum.TryParse<Sex>(Text(profile, "sex"), true, out var sexValue) ? sexValue : Sex.Male;
-        var eyes = GetColor("eyeColor");
-        var skin = GetColor("skinColor");
-        looks.TryGet("markings", out var list);
-        if (list is MappingDataNode organs)
-        {
-            return new CharacterFile(version,
-                species,
-                sex,
-                new OrganLooks(HumanoidCharacterAppearance.ClampColor(eyes), HumanoidCharacterAppearance.ClampColor(skin), ReadMarkings(organs, species, faults)));
-        }
-
-        var old = new OldLooks(Text(looks, "hair") ?? HairStyles.DefaultHairStyle,
-            GetColor("hairColor"),
-            Text(looks, "facialHair") ?? HairStyles.DefaultFacialHairStyle,
-            GetColor("facialHairColor"),
-            eyes,
-            skin,
-            ReadList(list, faults));
-        return new CharacterFile(version, species, sex, Convert(old, species, faults));
-
-        // A file may leave out what is as usual.
-        Color GetColor(string name) => looks.Has(name) ? ReadColor(Text(looks, name), Color.Black, faults) : name == "skinColor" ? new HumanoidCharacterAppearance().SkinColor : Color.Black;
-
-        string? Text(MappingDataNode node, string name) => node.TryGet<ValueDataNode>(name, out var value) && !value.IsNull ? value.Value : null;
     }
 }

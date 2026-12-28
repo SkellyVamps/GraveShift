@@ -2,6 +2,7 @@ The looks of Feroxi. LooksRecord says how to read and renew this file.
 Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
 
 == Male, bare
+TailBehind: empty
 Chest: _Goobstation/Mobs/Species/Feroxi/parts.rsi chest_m, #7F55AAFF
 Groin: _Goobstation/Mobs/Species/Feroxi/parts.rsi groin_m, #7F55AAFF
 Head: _Goobstation/Mobs/Species/Feroxi/parts.rsi head_m, #7F55AAFF
@@ -31,6 +32,7 @@ belt: empty
 eyes: empty
 neck: empty
 back: empty
+TailOversuit: empty
 FacialHair: empty
 maskalt: empty
 Hair: empty
@@ -184,7 +186,7 @@ FireVisualLayers.Fire: empty
 - FeroxiTailAndDorsal-feroxi-dorsal: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi feroxi-dorsal, #7F55AAFF
 
 == severed with the groin: GroinFeroxi
-limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi groin_f, #7F55AAFF
 FeroxiTailAndDorsal-feroxi-dorsal: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi feroxi-dorsal, #7F55AAFF
 FeroxiTailAndDorsal-feroxi-tail: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi feroxi-tail, #7F55AAFF
 
@@ -208,7 +210,7 @@ limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi l_foot, #7F55AAFF
 - FeroxiEars-feroxi-ears-inner: _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi feroxi-ears-inner, #7F55AAFF
 
 == severed with the head: HeadFeroxi
-limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi head_f, #7F55AAFF
 FeroxiEars-feroxi-ears-inner: _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi feroxi-ears-inner, #7F55AAFF
 FeroxiEars-feroxi-ears: _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi feroxi-ears, #7F55AAFF
 FeroxiSnout-feroxi-snout: _Goobstation/Mobs/Customization/Feroxi/snout_markings.rsi feroxi-snout, #7F55AAFF
@@ -234,7 +236,6 @@ FeroxiFullTipTail-feroxi-tail: _Goobstation/Mobs/Customization/Feroxi/tail_marki
 
 == severed with the groin: RightLegFeroxi
 limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi r_leg, #7F55AAFF
-FeroxiRFootStripesTiger-feroxi-Rfoot-stripes-tiger: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi feroxi-Rfoot-stripes-tiger, #AA1111FF
 
 == severed with the groin: RightFootFeroxi
 limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi r_foot, #7F55AAFF
@@ -242,7 +243,7 @@ FeroxiRFootStripesTiger-feroxi-Rfoot-stripes-tiger: _Goobstation/Mobs/Customizat
 
 == severed with the groin: LeftLegFeroxi
 limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi l_leg, #7F55AAFF
-FeroxiLFootStripesTiger-feroxi-Lfoot-stripes-tiger: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi feroxi-Lfoot-stripes-tiger, #AA1111FF
+FeroxiLLegStripesBlitz-feroxi-Lleg-stripes-blitz: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi feroxi-Lleg-stripes-blitz, #AA1111FF
 
 == severed with the groin: LeftFootFeroxi
 limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi l_foot, #7F55AAFF
@@ -275,7 +276,7 @@ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock
 
 == severed with the left arm: LeftArmFeroxi
 limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi l_arm, #7F55AAFF
-FeroxiLHandStripesTiger-feroxi-Lhand-stripes-tiger: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi feroxi-Lhand-stripes-tiger, #AA1111FF
+FeroxiLArmStripesBlitz-feroxi-Larm-stripes-blitz: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi feroxi-Larm-stripes-blitz, #AA1111FF
 
 == severed with the left arm: LeftHandFeroxi
 limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi l_hand, #7F55AAFF
@@ -305,7 +306,7 @@ FeroxiLHandStripesTiger-feroxi-Lhand-stripes-tiger: _Goobstation/Mobs/Customizat
 
 == severed with the left leg: LeftLegFeroxi
 limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi l_leg, #7F55AAFF
-FeroxiLFootStripesTiger-feroxi-Lfoot-stripes-tiger: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi feroxi-Lfoot-stripes-tiger, #AA1111FF
+FeroxiLLegStripesBlitz-feroxi-Lleg-stripes-blitz: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi feroxi-Lleg-stripes-blitz, #AA1111FF
 
 == severed with the left leg: LeftFootFeroxi
 limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi l_foot, #7F55AAFF
@@ -318,7 +319,6 @@ FeroxiLFootStripesTiger-feroxi-Lfoot-stripes-tiger: _Goobstation/Mobs/Customizat
 
 == severed with the right arm: RightArmFeroxi
 limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi r_arm, #7F55AAFF
-FeroxiRHandStripesTiger-feroxi-Rhand-stripes-tiger: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi feroxi-Rhand-stripes-tiger, #AA1111FF
 
 == severed with the right arm: RightHandFeroxi
 limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi r_hand, #7F55AAFF
@@ -347,7 +347,6 @@ FeroxiRHandStripesTiger-feroxi-Rhand-stripes-tiger: _Goobstation/Mobs/Customizat
 
 == severed with the right leg: RightLegFeroxi
 limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi r_leg, #7F55AAFF
-FeroxiRFootStripesTiger-feroxi-Rfoot-stripes-tiger: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi feroxi-Rfoot-stripes-tiger, #AA1111FF
 
 == severed with the right leg: RightFootFeroxi
 limb: _Goobstation/Mobs/Species/Feroxi/parts.rsi r_foot, #7F55AAFF
@@ -355,11 +354,13 @@ FeroxiRFootStripesTiger-feroxi-Rfoot-stripes-tiger: _Goobstation/Mobs/Customizat
 
 == cybernetic left arm (compared with: for the limbs: dressed up without overlays)
 ~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+- FeroxiLArmStripesBlitz-feroxi-Larm-stripes-blitz: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi feroxi-Larm-stripes-blitz, #AA1111FF
 ~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
 - FeroxiLHandStripesTiger-feroxi-Lhand-stripes-tiger: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi feroxi-Lhand-stripes-tiger, #AA1111FF
 
 == cybernetic left leg (compared with: for the limbs: dressed up without overlays)
 ~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+- FeroxiLLegStripesBlitz-feroxi-Lleg-stripes-blitz: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi feroxi-Lleg-stripes-blitz, #AA1111FF
 ~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
 - FeroxiLFootStripesTiger-feroxi-Lfoot-stripes-tiger: _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi feroxi-Lfoot-stripes-tiger, #AA1111FF
 

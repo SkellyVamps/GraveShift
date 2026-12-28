@@ -323,7 +323,7 @@ public partial class SharedBodySystem
             return;
 
         foreach (var part in GetBodyChildren(uid, component))
-            EnsureComp<BodyPartAppearanceComponent>(part.Id);
+            TryNoteOwner(uid, (part.Id, part.Component)); // GraveShift - the limb has its looks already
 
         _humanoid.MarkProfileLoaded(uid); // GraveShift
     }

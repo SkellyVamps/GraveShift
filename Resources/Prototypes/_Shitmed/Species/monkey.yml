@@ -5,11 +5,9 @@
   name: species-name-monkey
   roundStart: false # sad...
   prototype: MobMonkey
-  sprites: MobMonkeySprites
   dollPrototype: MobMonkeyDummy
   skinColoration: Hues
   defaultSkinTone: "#ffffff"
-  markingLimits: MobMonkeyMarkingLimits
   markingsGroup: Monkey # GraveShift: the group that markings name
   # GraveShift - voices for the emote sounds
   defaultSoundsBySex:
@@ -18,25 +16,6 @@
   - MonkeyMode
   voices:
   - MonkeyMode
-
-- type: speciesBaseSprites
-  id: MobMonkeySprites
-  sprites:
-    Special: MobMonkeyAnyMarking
-    Head: MobMonkeyHead
-    HeadTop: MobMonkeyAnyMarking
-    Chest: MobMonkeyChest
-    Groin: MobMonkeyGroin
-    Tail: MobMonkeyTail
-    Eyes: MobMonkeyEyes
-    LArm: MobMonkeyLArm
-    RArm: MobMonkeyRArm
-    LHand: MobMonkeyLHand
-    RHand: MobMonkeyRHand
-    LLeg: MobMonkeyLLeg
-    RLeg: MobMonkeyRLeg
-    LFoot: MobMonkeyLFoot
-    RFoot: MobMonkeyRFoot
 
 - type: humanoidBaseSprite
   id: MobMonkeyAnyMarking
@@ -158,16 +137,3 @@
   baseSprite:
     sprite: Mobs/Animals/monkey.rsi
     state: eyes
-
-- type: markingPoints
-  id: MobMonkeyMarkingLimits
-  points:
-    Special: # the cat ear joke
-      points: 1 # Corvax-Sponsors
-      required: false
-    HeadTop:
-      points: 1
-      required: false
-    Chest:
-      points: 1
-      required: false

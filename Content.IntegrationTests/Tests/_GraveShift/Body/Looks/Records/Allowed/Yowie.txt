@@ -13,7 +13,7 @@ What a character of Yowie may look like. LooksRecord says how to renew this file
 #3B2A1D becomes #DCD8D4FF
 
 == Male
-[Chest] 22 allowed, at most 10, limit 10
+[Chest] 22 allowed, at most 12, limit 10
   BodyScarr ChestBackstabbed ChestCutHere ChestHeavyTattoos ChestNecklace ChestStar ChestTwistingLeft ChestTwistingRight
   HumanoidAbs ProstheticShoulderL ProstheticShoulderR ScarChest ScarTopSurgeryLong ScarTopSurgeryShort TattooAnchor
   TattooCode1 TattooCode2 TattooCode3 TattooDragon TattooVinesHumanoid TorsoIncision YowieFurChest
@@ -179,28 +179,28 @@ What a character of Yowie may look like. LooksRecord says how to renew this file
 [LeftArm] 8 allowed, at most 2, limit 2
   ArmDollJointsTattooLeft ArmHeavyTattoosLeft ArmProstheticLeft ArmTwistingLeft TattooHeartL
   WFMeridianMarkingRaggedGrayscaleLArm WristBraceletArmLeft YowieFurArmLeft
-[LeftFoot] 4 allowed, at most 2, limit 2
+[LeftFoot] 4 allowed, at most 3, limit 2
   FootDollJointsTattooLeft FootHeavyTattoosLeft WFMeridianMarkingRaggedGrayscaleLFoot YowieFurFeetLeft
-[LeftHand] 14 allowed, at most 3, limit 3
+[LeftHand] 14 allowed, at most 5, limit 3
   HandBraceletLeft HandDollJointsTattooLeft HandHeavyTattoosLeft HandProstheticLeft HandRingsLeft HandTwistingLeft
   MakeupNailPolishLeft WristBraceletLeft WristWatchColorableLeft WristWatchGoldLeft WristWatchHoloLeft
   WristWatchLeatherLeft WristWatchLeft WristWatchSilverLeft
-[LeftLeg] 5 allowed, at most 2, limit 2
+[LeftLeg] 5 allowed, at most 3, limit 2
   LegDollJointsTattooLeft LegHeavyTattoosLeft LegTwistingLeft WFMeridianMarkingRaggedGrayscaleLLeg YowieFurLegLeft
 [Overlay] 17 allowed, all fit at once, limit none
   GauzeBlindfold GauzeBoxerWrapLeft GauzeBoxerWrapRight GauzeHead GauzeLeftArm GauzeLefteyePad GauzeLefteyePatch
   GauzeLowerArmRight GauzeLowerLegLeft GauzeLowerLegRight GauzeRighteyePad GauzeRighteyePatch GauzeShoulder GauzeStomach
   GauzeUpperArmRight GauzeUpperLegLeft GauzeUpperLegRight
-[RightArm] 10 allowed, at most 2, limit 2
+[RightArm] 10 allowed, at most 3, limit 2
   ArmDollJointsTattooRight ArmHeavyTattoosRight ArmProstheticRight ArmTwistingRight TattooCode4 TattooCode5 TattooHeartR
   WFMeridianMarkingRaggedGrayscaleRArm WristBraceletArmRight YowieFurArmRight
-[RightFoot] 4 allowed, at most 2, limit 2
+[RightFoot] 4 allowed, at most 3, limit 2
   FootDollJointsTattooRight FootHeavyTattoosRight WFMeridianMarkingRaggedGrayscaleRFoot YowieFurFeetRight
-[RightHand] 14 allowed, at most 3, limit 3
+[RightHand] 14 allowed, at most 5, limit 3
   HandBraceletRight HandDollJointsTattooRight HandHeavyTattoosRight HandProstheticRight HandRingsRight HandTwistingRight
   MakeupNailPolishRight WristBraceletRight WristWatchColorableRight WristWatchGoldRight WristWatchHoloRight
   WristWatchLeatherRight WristWatchRight WristWatchSilverRight
-[RightLeg] 5 allowed, at most 2, limit 2
+[RightLeg] 5 allowed, at most 3, limit 2
   LegDollJointsTattooRight LegHeavyTattoosRight LegTwistingRight WFMeridianMarkingRaggedGrayscaleRLeg YowieFurLegRight
 [UndergarmentBottom] 5 allowed, at most 1, limit 1
   UnderwearBriefs UnderwearDefault UnderwearLowriders UnderwearSatin UnderwearTanga
@@ -209,7 +209,7 @@ What a character of Yowie may look like. LooksRecord says how to renew this file
   UndershirtGrossSleeveless UndershirtNanotrasen UndershirtRolled UndershirtRolledSleeveless UndershirtSleeveless
 
 == Female: compared with Male
-[Chest] 21 allowed, at most 10, limit 10
+[Chest] 21 allowed, at most 12, limit 10
 - 22
 - ScarTopSurgeryLong
 + 21

@@ -5,9 +5,7 @@
   name: species-name-rodentia
   roundStart: true
   prototype: MobRodentia
-  sprites: MobRodentiaSprites
   defaultSkinTone: "#747474"
-  markingLimits: MobRodentiaMarkingLimits
   markingsGroup: Rodentia # GraveShift: the group that markings name
   dollPrototype: MobRodentiaDummy
   skinColoration: Hues
@@ -32,87 +30,6 @@
   voices:
   - MaleRodentia
   - FemaleRodentia
-
-- type: speciesBaseSprites
-  id: MobRodentiaSprites
-  sprites:
-    Head: MobRodentiaHead
-    Hair: MobHumanoidAnyMarking
-    FacialHair: MobHumanoidAnyMarking
-    Snout: MobHumanoidAnyMarking
-    UndergarmentBottom: MobHumanoidAnyMarking
-    UndergarmentTop: MobHumanoidAnyMarking
-    Chest: MobRodentiaChest
-    Groin: MobRodentiaGroin
-    HeadTop: MobHumanoidAnyMarking
-    HeadSide: MobHumanoidAnyMarking
-    Tail: MobHumanoidAnyMarking
-    Eyes: MobHumanoidEyes
-    LArm: MobRodentiaLArm
-    RArm: MobRodentiaRArm
-    LHand: MobRodentiaLHand
-    RHand: MobRodentiaRHand
-    LLeg: MobRodentiaLLeg
-    RLeg: MobRodentiaRLeg
-    LFoot: MobRodentiaLFoot
-    RFoot: MobRodentiaRFoot
-
-- type: markingPoints
-  id: MobRodentiaMarkingLimits
-  points:
-    Hair:
-      points: 1
-      required: false
-    FacialHair:
-      points: 1
-      required: false
-    Snout:
-      points: 1
-      required: false
-    Tail: # the cat tail joke, its real *godo*
-      points: 2
-      required: false
-      defaultMarkings: [ RodentiaTailDefault ]
-    HeadTop:
-      points: 8
-      required: true
-      defaultMarkings: [ RodentiaHeadTopEarDefault ]
-    HeadSide:
-      points: 8
-      required: false
-    Chest:
-      points: 10
-      required: false
-    UndergarmentBottom:
-      points: 1
-      required: false
-    UndergarmentTop:
-      points: 1
-      required: false
-    RightLeg:
-      points: 2
-      required: false
-    RightFoot:
-      points: 2
-      required: false
-    LeftLeg:
-      points: 2
-      required: false
-    LeftFoot:
-      points: 2
-      required: false
-    RightArm:
-      points: 2
-      required: false
-    RightHand:
-      points: 3
-      required: false
-    LeftArm:
-      points: 2
-      required: false
-    LeftHand:
-      points: 3
-      required: false
 
 - type: humanoidBaseSprite
   id: MobRodentiaHead

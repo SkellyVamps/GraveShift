@@ -216,7 +216,6 @@ AbdomenBasic-abdomenbasic2: _Impstation/Mobs/Customization/Arachnid/tail.rsi abd
 limb: Mobs/Species/Arachnid/parts.rsi r_leg, #7F55AAFF
 ArachnidRLegSegments-segments1: _Impstation/Mobs/Customization/Arachnid/rleg.rsi segments1, #AA1111FF
 ArachnidRLegSegments-segments2: _Impstation/Mobs/Customization/Arachnid/rleg.rsi segments2, #11AA11FF
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 
 == severed with the groin: RightFootArachnid
 limb: Mobs/Species/Arachnid/parts.rsi r_foot, #7F55AAFF
@@ -226,7 +225,6 @@ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 limb: Mobs/Species/Arachnid/parts.rsi l_leg, #7F55AAFF
 ArachnidLLegSegments-segments1: _Impstation/Mobs/Customization/Arachnid/lleg.rsi segments1, #AA1111FF
 ArachnidLLegSegments-segments2: _Impstation/Mobs/Customization/Arachnid/lleg.rsi segments2, #11AA11FF
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 
 == severed with the groin: LeftFootArachnid
 limb: Mobs/Species/Arachnid/parts.rsi l_foot, #7F55AAFF
@@ -274,7 +272,6 @@ WFMeridianSnoutBugNoAntennaeBelowHair-bug_no_antennae_below_hair_secondary: _Goo
 limb: Mobs/Species/Arachnid/parts.rsi l_arm, #7F55AAFF
 ArachnidLArmSegments-segments1: _Impstation/Mobs/Customization/Arachnid/larm.rsi segments1, #AA1111FF
 ArachnidLArmSegments-segments2: _Impstation/Mobs/Customization/Arachnid/larm.rsi segments2, #11AA11FF
-CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
 
 == severed with the left arm: LeftHandArachnid
 limb: Mobs/Species/Arachnid/parts.rsi l_hand, #7F55AAFF
@@ -307,7 +304,6 @@ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 limb: Mobs/Species/Arachnid/parts.rsi l_leg, #7F55AAFF
 ArachnidLLegSegments-segments1: _Impstation/Mobs/Customization/Arachnid/lleg.rsi segments1, #AA1111FF
 ArachnidLLegSegments-segments2: _Impstation/Mobs/Customization/Arachnid/lleg.rsi segments2, #11AA11FF
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 
 == severed with the left leg: LeftFootArachnid
 limb: Mobs/Species/Arachnid/parts.rsi l_foot, #7F55AAFF
@@ -324,7 +320,6 @@ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 limb: Mobs/Species/Arachnid/parts.rsi r_arm, #7F55AAFF
 ArachnidRArmSegments-segments1: _Impstation/Mobs/Customization/Arachnid/rarm.rsi segments1, #AA1111FF
 ArachnidRArmSegments-segments2: _Impstation/Mobs/Customization/Arachnid/rarm.rsi segments2, #11AA11FF
-CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
 
 == severed with the right arm: RightHandArachnid
 limb: Mobs/Species/Arachnid/parts.rsi r_hand, #7F55AAFF
@@ -357,7 +352,6 @@ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 limb: Mobs/Species/Arachnid/parts.rsi r_leg, #7F55AAFF
 ArachnidRLegSegments-segments1: _Impstation/Mobs/Customization/Arachnid/rleg.rsi segments1, #AA1111FF
 ArachnidRLegSegments-segments2: _Impstation/Mobs/Customization/Arachnid/rleg.rsi segments2, #11AA11FF
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 
 == severed with the right leg: RightFootArachnid
 limb: Mobs/Species/Arachnid/parts.rsi r_foot, #7F55AAFF

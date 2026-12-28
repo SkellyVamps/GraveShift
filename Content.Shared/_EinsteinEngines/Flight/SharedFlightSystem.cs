@@ -108,7 +108,8 @@ public abstract class SharedFlightSystem : EntitySystem
         RaiseLocalEvent(uid, new FlightEvent(uid, component.On, component.IsAnimated));
         _staminaSystem.ToggleStaminaDrain(uid, component.StaminaDrainRate, active, false, component.StaminaDrainKey, uid);
 
-        _gravity.RefreshWeightless(uid); // Force the gravity system to refresh
+        if (HasComp<Content.Shared.Gravity.GravityAffectedComponent>(uid)) // GraveShift - a harpy in a window has wings but no weight
+            _gravity.RefreshWeightless(uid); // Force the gravity system to refresh
 
         _movementSpeed.RefreshWeightlessModifiers(uid);
         ToggleCollisionMasks(uid, component);

@@ -12,7 +12,6 @@
     state: full
   - type: Appearance
   - type: HumanoidAppearance
-    species: Monkey
   - type: Body
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
@@ -33,7 +32,6 @@
     state: full
   - type: Appearance
   - type: HumanoidAppearance
-    species: Kobold
   - type: Body
   - type: SurgicalBody # GraveShift
     requiredLegs: 2

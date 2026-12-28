@@ -183,7 +183,7 @@ FireVisualLayers.Fire: empty
 ~ RFoot: empty
 
 == severed with the groin: GroinOni
-limb: Mobs/Species/Human/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Species/Human/parts.rsi groin_f, #7F55AAFF
 
 == severed with the groin: RightLegOni
 limb: Mobs/Species/Human/parts.rsi r_leg, #7F55AAFF
@@ -204,7 +204,7 @@ limb: Mobs/Species/Human/parts.rsi l_foot, #7F55AAFF
 - OniHornDoubleCurved-double_curved: Nyanotrasen/Mobs/Customization/oni_horns.rsi double_curved, #7F55AAFF
 
 == severed with the head: HeadOni
-limb: Mobs/Species/Human/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Species/Human/parts.rsi head_f, #7F55AAFF
 OniHornDoubleCurved-double_curved: Nyanotrasen/Mobs/Customization/oni_horns.rsi double_curved, #7F55AAFF
 PointyEarsUpwards-pointy_ears_upwards: _EinsteinEngines/Mobs/Customization/pointy_ears.rsi pointy_ears_upwards, #7F55AAFF
 
@@ -225,7 +225,6 @@ limb: Mobs/Species/Human/parts.rsi groin_m, #7F55AAFF
 == severed with the groin: RightLegOni
 limb: Mobs/Species/Human/parts.rsi r_leg, #7F55AAFF
 BodyHairRightLeg-hair_right_leg: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/human_body_hair.rsi hair_right_leg, #AA1111FF
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 
 == severed with the groin: RightFootOni
 limb: Mobs/Species/Human/parts.rsi r_foot, #7F55AAFF
@@ -234,7 +233,6 @@ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 == severed with the groin: LeftLegOni
 limb: Mobs/Species/Human/parts.rsi l_leg, #7F55AAFF
 BodyHairLeftLeg-hair_left_leg: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/human_body_hair.rsi hair_left_leg, #AA1111FF
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 
 == severed with the groin: LeftFootOni
 limb: Mobs/Species/Human/parts.rsi l_foot, #7F55AAFF
@@ -245,6 +243,7 @@ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 ~ Head: empty
 ~ Eyes: empty
 - Beholder-beholder: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/augments/headaugs.rsi beholder, #AA1111FF
+- FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF
 - HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
 - EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF
 - ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
@@ -255,6 +254,7 @@ limb: Mobs/Species/Human/parts.rsi head_m, #7F55AAFF
 ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
 Beholder-beholder: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/augments/headaugs.rsi beholder, #AA1111FF
 EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF
+FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF
 HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
 WFMeridianHeadDoubleHalo-double_halo: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/accessories_32x48.rsi double_halo, #AA1111FF
 WFMeridianHeadDoubleHalo-double_halo_BEHIND: colours not compared
@@ -268,7 +268,6 @@ WFMeridianHeadDoubleHalo-double_halo_BEHIND: colours not compared
 == severed with the left arm: LeftArmOni
 limb: Mobs/Species/Human/parts.rsi l_arm, #7F55AAFF
 ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
-CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
 
 == severed with the left arm: LeftHandOni
 limb: Mobs/Species/Human/parts.rsi l_hand, #7F55AAFF
@@ -299,7 +298,6 @@ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 == severed with the left leg: LeftLegOni
 limb: Mobs/Species/Human/parts.rsi l_leg, #7F55AAFF
 BodyHairLeftLeg-hair_left_leg: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/human_body_hair.rsi hair_left_leg, #AA1111FF
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 
 == severed with the left leg: LeftFootOni
 limb: Mobs/Species/Human/parts.rsi l_foot, #7F55AAFF
@@ -314,7 +312,6 @@ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 == severed with the right arm: RightArmOni
 limb: Mobs/Species/Human/parts.rsi r_arm, #7F55AAFF
 ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
-CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
 
 == severed with the right arm: RightHandOni
 limb: Mobs/Species/Human/parts.rsi r_hand, #7F55AAFF
@@ -345,7 +342,6 @@ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 == severed with the right leg: RightLegOni
 limb: Mobs/Species/Human/parts.rsi r_leg, #7F55AAFF
 BodyHairRightLeg-hair_right_leg: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/human_body_hair.rsi hair_right_leg, #AA1111FF
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 
 == severed with the right leg: RightFootOni
 limb: Mobs/Species/Human/parts.rsi r_foot, #7F55AAFF

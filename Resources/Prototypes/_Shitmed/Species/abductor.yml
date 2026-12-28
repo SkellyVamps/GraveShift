@@ -5,30 +5,10 @@
   name: species-name-abductor
   roundStart: false
   prototype: MobAbductor
-  sprites: MobAbductorSprites
-  markingLimits: MobHumanMarkingLimits
   markingsGroup: Abductor # GraveShift: the group that markings name
   dollPrototype: MobAbductorDummy
   skinColoration: HumanToned
   defaultSkinTone: "#BFC2C7"
-
-- type: speciesBaseSprites
-  id: MobAbductorSprites
-  sprites:
-    Head: MobAbductorHead
-    HeadTop: MobHumanoidAnyMarking
-    HeadSide: MobHumanoidAnyMarking
-    Chest: MobAbductorChest
-    Groin: MobAbductorGroin
-    Eyes: MobAbductorEyes
-    LArm: MobAbductorLArm
-    RArm: MobAbductorRArm
-    LHand: MobAbductorLHand
-    RHand: MobAbductorRHand
-    LLeg: MobAbductorLLeg
-    RLeg: MobAbductorRLeg
-    LFoot: MobAbductorLFoot
-    RFoot: MobAbductorRFoot
 
 - type: humanoidBaseSprite
   id: MobAbductorEyes

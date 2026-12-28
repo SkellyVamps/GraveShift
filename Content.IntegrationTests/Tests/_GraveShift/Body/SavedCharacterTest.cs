@@ -6,6 +6,8 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
+using Content.IntegrationTests.Tests._GraveShift.Body.Looks;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.Database;
@@ -33,8 +35,14 @@ namespace Content.IntegrationTests.Tests._GraveShift.Body;
 [TestOf(typeof(ServerDbBase))]
 [Parallelizable(ParallelScope.Self)] // One after the other, so that they share a server.
 [Description("Runs on SQLite, and also on PostgreSQL if " + CharacterDatabase.PostgresVariable + " holds a connection string. Without it nothing here covers PostgreSQL.")]
-public sealed class SavedCharacterTest : GameTest
+public sealed partial class SavedCharacterTest : GameTest
 {
+    [GeneratedRegex("^(hair: HairBald|beard: FacialHairShaved) #[0-9A-F]{8}", RegexOptions.Multiline)]
+    private static partial Regex NoHairColor();
+
+    [GeneratedRegex("^  unknown: .*\n", RegexOptions.Multiline)]
+    private static partial Regex UnknownMarkings();
+
     private const string OldRowsFile = "old-character-rows.json";
     private const string OldLooksFile = "old-character-looks.txt";
     private const string OldExportFile = "old-character-export.yml";
@@ -71,9 +79,9 @@ public sealed class SavedCharacterTest : GameTest
     [SidedDependency(Side.Server)] private readonly ILogManager _log = default!;
     [SidedDependency(Side.Server)] private readonly IDependencyCollection _dependencies = default!;
 
-    private MarkingCatalog Catalog => new(SProtoMan, _markings);
+    private MarkingCatalog Catalog => new(_markings);
 
-    private Task<CharacterDatabase> CreateDatabase(string engine) => CharacterDatabase.Create(engine, _cfg, _log);
+    private Task<CharacterDatabase> CreateDatabase(string engine) => CharacterDatabase.Create(engine, _cfg, _log, _markings);
 
     internal static async Task<Dictionary<string, HumanoidCharacterProfile>> Load(ServerDbBase db)
     {
@@ -232,7 +240,10 @@ public sealed class SavedCharacterTest : GameTest
 
     private static string Head(CharacterLook look)
     {
-        return $"{look.Hair} {look.HairColor.ToHex()} {look.Beard} {look.BeardColor.ToHex()} {look.Eyes.ToHex()}";
+        // Without hair or beard there is no colour for it.
+        var hair = look.Hair == HairStyles.DefaultHairStyle.Id ? look.Hair : $"{look.Hair} {look.HairColor.ToHex()}";
+        var beard = look.Beard == HairStyles.DefaultFacialHairStyle.Id ? look.Beard : $"{look.Beard} {look.BeardColor.ToHex()}";
+        return $"{hair} {beard} {look.Eyes.ToHex()}";
     }
 
     private static void AssertNone(List<string> faults)
@@ -286,7 +297,14 @@ public sealed class SavedCharacterTest : GameTest
     {
         var rows = JsonSerializer.Deserialize<Dictionary<string, List<Dictionary<string, string?>>>>(RecordedData.Read(OldRowsFile))!;
         var looks = new Dictionary<string, (string, string)>();
-        foreach (var part in RecordedData.Read(OldLooksFile).Split(StoredTitle).Skip(1))
+        // The new form has no place for the colour of hair or a beard that isn't there. It stays in the old columns.
+        // What doesn't exist any more isn't loaded either. All that is still in the database, see SavedLooksDatabaseTest.
+        var text = RecordedData.Read(OldLooksFile)
+            .Replace("hair: HairFromAnotherServer", $"hair: {HairStyles.DefaultHairStyle}")
+            .Replace("beard: BeardFromAnotherServer", $"beard: {HairStyles.DefaultFacialHairStyle}");
+        text = NoHairColor().Replace(text, "$1 #000000FF");
+        text = UnknownMarkings().Replace(text, string.Empty);
+        foreach (var part in text.Split(StoredTitle).Skip(1))
         {
             var texts = part.Split(PlayedTitle);
             looks.Add(texts[0][..texts[0].IndexOf('\n')], (texts[0][(texts[0].IndexOf('\n') + 1)..], texts[1][(texts[1].IndexOf('\n') + 1)..]));
@@ -305,8 +323,58 @@ public sealed class SavedCharacterTest : GameTest
         await database.Insert(rows);
         var loaded = await Load(database.Open());
         AssertSame(await Read(() => loaded.ToDictionary(entry => entry.Key, entry => Catalog.Describe(entry.Value, true))), looks.ToDictionary(look => look.Key, look => look.Value.Stored));
-        AssertSame(await Read(() => loaded.ToDictionary(entry => $"{entry.Key}, when played", entry => DescribePlayed(entry.Value))), looks.ToDictionary(look => $"{look.Key}, when played", look => look.Value.Played));
+        var played = await Read(() => loaded.ToDictionary(entry => entry.Key, entry => DescribePlayed(entry.Value)));
+        AssertNoFewer(played, AboveLimits, looks[AboveLimits].Played);
+        AssertSame(played.ToDictionary(entry => $"{entry.Key}, when played", entry => entry.Value),
+            looks.Where(look => look.Key != AboveLimits).ToDictionary(look => $"{look.Key}, when played", look => PlayedNow(look.Key, look.Value.Played)));
     }
+
+    /// <summary>
+    /// Has more markings than were allowed. A layer now holds what all its kinds could have together, so more of them stay.
+    /// </summary>
+    private const string AboveLimits = "above the limits";
+
+    /// <summary>
+    /// Every line and every marking that was there is still there, in the same order. Takes the character out of the others.
+    /// </summary>
+    private static void AssertNoFewer(Dictionary<string, string> all, string name, string before)
+    {
+        all.Remove(name, out var text);
+        var now = text!.Split('\n').ToDictionary(line => line.Split(": ")[0], line => line);
+        Assert.Multiple(() =>
+        {
+            foreach (var line in RecordedData.TrimLineEnds(before).Split('\n'))
+            {
+                var parts = line.Split(": ", 2);
+                if (!line.StartsWith("  ") || parts.Length == 1)
+                {
+                    Assert.That(now.GetValueOrDefault(parts[0]), Is.EqualTo(line), name);
+                    continue;
+                }
+
+                var markings = parts[1].Split("; ");
+                Assert.That(now.GetValueOrDefault(parts[0])?.Split(": ", 2)[1].Split("; ").Where(markings.Contains), Is.EqualTo(markings), $"{name}, {line}");
+            }
+        });
+    }
+
+    /// <summary>
+    /// Where the check of a character leaves something else than it did, though nobody sees a difference: <see cref="OldCharactersAreWornAsBefore"/>.
+    /// </summary>
+    private static string PlayedNow(string name, string before)
+    {
+        return name switch
+        {
+            // A colour that follows the skin is put on when the character is drawn. The chosen one stays.
+            "species Shadowkin" => before.Replace("TailShadowkinBigFluff #FFFFFFFF", "TailShadowkinBigFluff #AA8A28FF"),
+            // Nobody saw the hair on this species. It goes when the character is saved, but the copy of the old columns has it.
+            "hair of another species" => NoHairColor().Replace(ForeignHair().Replace(before, $"hair: {HairStyles.DefaultHairStyle} #000000FF"), "$1 #000000FF"),
+            _ => before,
+        };
+    }
+
+    [GeneratedRegex("^hair: AurelianVox.*$", RegexOptions.Multiline)]
+    private static partial Regex ForeignHair();
 
     /// <summary>
     /// The looks of characters as they walk around, after the same steps that bring a player's character into a round.
@@ -335,7 +403,34 @@ public sealed class SavedCharacterTest : GameTest
         await using var database = await CreateDatabase(CharacterDatabase.Sqlite);
         await database.Open().GetPlayerPreferencesAsync(User);
         await database.Insert(rows);
-        AssertSame(await DescribeWorn(await Load(database.Open())), looks);
+        var unseen = new HashSet<string>();
+        var worn = await DescribeWorn(await Load(database.Open()));
+        AssertNoFewer(worn, AboveLimits, looks[AboveLimits]);
+        AssertSame(worn, looks.Where(look => look.Key != AboveLimits).ToDictionary(look => look.Key, look => WithoutUnseen(look.Value, unseen)));
+        Assert.That(unseen, Is.EquivalentTo(UnseenLayers.Pairs), "The characters don't have these any more.");
+    }
+
+    /// <summary>
+    /// Two markings of different kinds on the same layer. In a round they lay the other way round than in the lobby, and the lobby
+    /// was right by the owner's decision.
+    /// </summary>
+    private const string WrongOrder = "  Snout: VoxBeakCoverTip #92B230FF; SnoutToucan #84748AFF #8B93DD80";
+    private const string LobbyOrder = "  Snout: SnoutToucan #84748AFF #8B93DD80; VoxBeakCoverTip #92B230FF";
+
+    private static string WithoutUnseen(string worn, HashSet<string> found)
+    {
+        worn = worn.Replace(WrongOrder, LobbyOrder);
+        var lines = worn.Split('\n');
+        var species = lines.First(line => line.StartsWith("species: ")).Split(' ')[1].TrimEnd();
+        return string.Join('\n', lines.Where(line =>
+        {
+            var name = $"{species} {line.Split(':')[0].Trim()}";
+            if (!UnseenLayers.Pairs.Contains(name))
+                return true;
+
+            found.Add(name);
+            return false;
+        }));
     }
 
     [Test]
@@ -452,6 +547,8 @@ public sealed class SavedCharacterTest : GameTest
     [Description("The file was written on 2026-12-27, before the new body system. Never record it again.")]
     public async Task AnOldCharacterFileLoadsAsBefore()
     {
-        Assert.That(await Read(() => Catalog.Describe(Import(RecordedData.Read(OldExportFile)), false)), Is.EqualTo(RecordedData.Read(OldExportLookFile)));
+        // The new form has no place for the hair colour of somebody bald, and a file no old columns to keep it in.
+        var before = NoHairColor().Replace(RecordedData.Read(OldExportLookFile), "$1 #000000FF");
+        Assert.That(await Read(() => Catalog.Describe(Import(RecordedData.Read(OldExportFile)), false)), Is.EqualTo(before));
     }
 }

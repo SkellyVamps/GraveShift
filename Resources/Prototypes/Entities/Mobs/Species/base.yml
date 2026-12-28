@@ -64,6 +64,7 @@
       sprite: "Effects/creampie.rsi"
       state: "creampie_human"
       visible: false
+    - map: [ "enum.HumanoidVisualLayers.Special" ] # GraveShift
 #  - type: DamageVisuals
 #    thresholds: [ 10, 20, 30, 50, 70, 100 ]
 #    targetLayers:
@@ -93,7 +94,6 @@
     defaultRotation: 90
     horizontalRotation: 90
   - type: HumanoidAppearance
-    species: Human
   - type: Wagging # Goob
   - type: TypingIndicator
   - type: SlowOnDamage
@@ -386,6 +386,7 @@
     - map: [ "eyes" ]
     - map: [ "id" ]
     - map: [ "outerClothing" ]
+    - map: [ "enum.HumanoidVisualLayers.TailBehindBackpack" ] # GraveShift
     - map: [ "belt" ] #Goobedit - Belts over outerwear
     - map: [ "back" ]
     - map: [ "enum.HumanoidVisualLayers.TailOversuit" ]
@@ -401,9 +402,10 @@
     - map: [ "head" ]
     - map: [ "pocket1" ]
     - map: [ "pocket2" ]
+    - map: [ "enum.HumanoidVisualLayers.Special" ] # GraveShift
+    - map: [ "enum.HumanoidVisualLayers.Wings" ] # GraveShift
   - type: Appearance
   - type: HumanoidAppearance
-    species: Human
   - type: Body
   - type: SurgicalBody # GraveShift
     requiredLegs: 2

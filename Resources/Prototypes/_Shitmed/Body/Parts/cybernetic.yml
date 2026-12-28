@@ -26,8 +26,6 @@
     state: "l_arm-combined"
   - type: Icon
     state: "l_arm-combined"
-  - type: BodyPart
-    baseLayerId: MobCyberneticBishopLArm
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: LArm
@@ -48,8 +46,6 @@
     state: "r_arm-combined"
   - type: Icon
     state: "r_arm-combined"
-  - type: BodyPart
-    baseLayerId: MobCyberneticBishopRArm
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: RArm
@@ -70,8 +66,6 @@
     state: "l_leg-combined"
   - type: Icon
     state: "l_leg-combined"
-  - type: BodyPart
-    baseLayerId: MobCyberneticBishopLLeg
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: LLeg
@@ -92,8 +86,6 @@
     state: "r_leg-combined"
   - type: Icon
     state: "r_leg-combined"
-  - type: BodyPart
-    baseLayerId: MobCyberneticBishopRLeg
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: RLeg
@@ -110,8 +102,6 @@
   id: LeftHandCybernetic
   name: cybernetic left hand
   components:
-  - type: BodyPart
-    baseLayerId: MobCyberneticBishopLHand
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: LHand
@@ -128,8 +118,6 @@
   id: RightHandCybernetic
   name: cybernetic right hand
   components:
-  - type: BodyPart
-    baseLayerId: MobCyberneticBishopRHand
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: RHand
@@ -146,8 +134,6 @@
   id: LeftFootCybernetic
   name: cybernetic left foot
   components:
-  - type: BodyPart
-    baseLayerId: MobCyberneticBishopLFoot
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: LFoot
@@ -164,8 +150,6 @@
   id: RightFootCybernetic
   name: cybernetic right foot
   components:
-  - type: BodyPart
-    baseLayerId: MobCyberneticBishopRFoot
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: RFoot

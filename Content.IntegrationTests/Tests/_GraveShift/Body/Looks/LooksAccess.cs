@@ -2,6 +2,7 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
+using Content.Shared._GraveShift.Humanoid;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
@@ -24,6 +25,8 @@ public sealed class LooksAccess(IEntityManager entMan, IPrototypeManager protoMa
 
     private readonly Dictionary<(MarkingCategories, string, Sex), HashSet<string>> _offered = [];
 
+    private SharedHumanoidAppearanceSystem Humanoids => entMan.System<SharedHumanoidAppearanceSystem>();
+
     public bool HasLooks(EntityUid uid)
     {
         return entMan.HasComponent<HumanoidAppearanceComponent>(uid);
@@ -31,9 +34,7 @@ public sealed class LooksAccess(IEntityManager entMan, IPrototypeManager protoMa
 
     public void SetEyeColor(EntityUid uid, Color color)
     {
-        var looks = entMan.GetComponent<HumanoidAppearanceComponent>(uid);
-        looks.EyeColor = color;
-        entMan.Dirty(uid, looks);
+        Humanoids.SetEyeColor(uid, color);
     }
 
     public (float Width, float Height) Size(EntityUid uid)
@@ -53,23 +54,18 @@ public sealed class LooksAccess(IEntityManager entMan, IPrototypeManager protoMa
 
     public IEnumerable<Marking> Markings(EntityUid uid)
     {
-        return entMan.GetComponent<HumanoidAppearanceComponent>(uid).MarkingSet.GetForwardEnumerator();
+        return LooksConverter.Flatten(Humanoids.CopyMarkings(uid));
     }
 
     public void SetCustomLayer(EntityUid uid, HumanoidVisualLayers layer, Color? color, string? shader)
     {
-        var looks = entMan.GetComponent<HumanoidAppearanceComponent>(uid);
-        // Without the usual picture of the species the limb would vanish.
-        var pictures = protoMan.Index(protoMan.Index(looks.Species).SpriteSet).Sprites;
-        looks.CustomBaseLayers[layer] = new CustomBaseLayerInfo(pictures.GetValueOrDefault(layer), color, shader);
-        entMan.Dirty(uid, looks);
+        // Without a picture the limb keeps its own.
+        Humanoids.SetCustomBaseLayer(uid, layer, new CustomBaseLayerInfo(null, color, shader));
     }
 
     public void RemoveCustomLayer(EntityUid uid, HumanoidVisualLayers layer)
     {
-        var looks = entMan.GetComponent<HumanoidAppearanceComponent>(uid);
-        looks.CustomBaseLayers.Remove(layer);
-        entMan.Dirty(uid, looks);
+        Humanoids.SetCustomBaseLayer(uid, layer, null);
     }
 
     /// <summary>
@@ -80,9 +76,12 @@ public sealed class LooksAccess(IEntityManager entMan, IPrototypeManager protoMa
         if (_offered.TryGetValue((category, species, sex), out var offered))
             return offered;
 
-        return _offered[(category, species, sex)] = category is MarkingCategories.Hair or MarkingCategories.FacialHair
-            ? markings.MarkingsByCategoryAndSpecies(category, species).Keys.ToHashSet()
-            : markings.MarkingsByCategoryAndSpeciesAndSex(category, species, sex).Keys.ToHashSet();
+        return _offered[(category, species, sex)] = Enum.GetValues<HumanoidVisualLayers>()
+            .SelectMany(layer => markings.GetOffered(species, layer, sex).Values)
+            .Where(marking => marking.MarkingCategory == category)
+            // The wagging picture comes with the tail.
+            .SelectMany(marking => marking.Wagging is { } wagging && CanWear(protoMan.Index(wagging), species, sex) ? new[] { marking.ID, wagging.Id } : [marking.ID])
+            .ToHashSet();
     }
 
     /// <summary>
@@ -90,7 +89,7 @@ public sealed class LooksAccess(IEntityManager entMan, IPrototypeManager protoMa
     /// </summary>
     public bool CanWear(MarkingPrototype marking, string species, Sex sex)
     {
-        return markings.CanBeApplied(species, sex, marking, protoMan);
+        return markings.CanBeApplied(protoMan.Index<SpeciesPrototype>(species).MarkingsGroup, sex, marking);
     }
 
     /// <summary>
@@ -108,17 +107,12 @@ public sealed class LooksAccess(IEntityManager entMan, IPrototypeManager protoMa
     /// </summary>
     public int? Limit(MarkingCategories category, string species)
     {
-        return Points(species).TryGetValue(category, out var points) ? points.Points : null;
+        return markings.Looks.GetOldLimits(species).Limits.TryGetValue(category, out var limit) ? limit : null;
     }
 
     public bool Required(MarkingCategories category, string species)
     {
-        return Points(species).TryGetValue(category, out var points) && points.Required;
-    }
-
-    private Dictionary<MarkingCategories, MarkingPoints> Points(string species)
-    {
-        return protoMan.Index(protoMan.Index<SpeciesPrototype>(species).MarkingPoints).Points;
+        return protoMan.Index(protoMan.Index<SpeciesPrototype>(species).MarkingsGroup).OldLimits is { } old && protoMan.Index(old).Required.Contains(category);
     }
 
     public ISkinColorationStrategy Skin(SpeciesPrototype species)
@@ -159,7 +153,7 @@ public sealed class LooksAccess(IEntityManager entMan, IPrototypeManager protoMa
     /// </summary>
     public List<Color> FirstColors(MarkingPrototype marking, Color skin, Color eyes, IEnumerable<Marking> others)
     {
-        return MarkingColoring.GetMarkingLayerColors(marking, skin, eyes, new MarkingSet(others.ToList(), markings));
+        return MarkingColoring.GetMarkingLayerColors(marking, skin, eyes, others.ToList());
     }
 
     public string? WaggingVariant(string marking)

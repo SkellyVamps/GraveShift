@@ -12,6 +12,7 @@ using Content.Server.IP;
 using Content.Server.Preferences.Managers;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
+using Content.Shared.Humanoid.Markings; // GraveShift
 using Microsoft.EntityFrameworkCore;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
@@ -39,8 +40,9 @@ namespace Content.Server.Database
             IConfigurationManager cfg,
             bool synchronous,
             ISawmill opsLog,
-            bool snapshot)
-            : base(opsLog)
+            bool snapshot,
+            MarkingManager markings) // GraveShift
+            : base(opsLog, markings) // GraveShift
         {
             _options = options;
 

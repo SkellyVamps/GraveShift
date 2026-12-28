@@ -54,6 +54,7 @@ public static class StyleClass
     public const string PanelDark = "PanelDark";
     public const string PanelDeep = "PanelDeep";
     public const string PanelLight = "PanelLight";
+    public const string PanelDropTarget = "PanelDropTarget";
     public const string PanelInsetDark = "PanelInsetDark";
     public const string PanelInsetDeep = "PanelInsetDeep";
 

@@ -234,7 +234,7 @@ FireVisualLayers.Fire: empty
 - MothWingsDefault-default_secondary_front: _Impstation/Mobs/Customization/Moth/taillayers.rsi default_secondary_front, #7F55AAFF
 
 == severed with the groin: GroinMoth
-limb: Mobs/Species/Moth/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Species/Moth/parts.rsi groin_f, #7F55AAFF
 MothWingsDefault-default_neck: _Impstation/Mobs/Customization/Moth/taillayers.rsi default_neck, #7F55AAFF
 MothWingsDefault-default_primary_behind: colours not compared
 MothWingsDefault-default_primary_front: _Impstation/Mobs/Customization/Moth/taillayers.rsi default_primary_front, #7F55AAFF
@@ -259,7 +259,7 @@ limb: Mobs/Species/Moth/parts.rsi l_foot, #7F55AAFF
 - MothAntennasDefault-default: Mobs/Customization/Moth/moth_antennas.rsi default, #7F55AAFF
 
 == severed with the head: HeadMoth
-limb: Mobs/Species/Moth/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Species/Moth/parts.rsi head_f, #7F55AAFF
 MothAntennasDefault-default: Mobs/Customization/Moth/moth_antennas.rsi default, #7F55AAFF
 
 == without groin (compared with: for the limbs: dressed up without overlays)
@@ -285,7 +285,6 @@ CoyoteWingsSepulchre-m_insect_wings_sepulchre_FRONT_B: _Goobstation/Mobs/Customi
 
 == severed with the groin: RightLegMoth
 limb: Mobs/Species/Moth/parts.rsi r_leg, #7F55AAFF
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
 
@@ -295,19 +294,20 @@ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 
 == severed with the groin: LeftLegMoth
 limb: Mobs/Species/Moth/parts.rsi l_leg, #7F55AAFF
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
 
 == severed with the groin: LeftFootMoth
 limb: Mobs/Species/Moth/parts.rsi l_foot, #7F55AAFF
 CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+FootChimeraLeftMoth-chimera: _Impstation/Mobs/Customization/Moth/lfoot.rsi chimera, #AA1111FF
 
 == without head (compared with: for the limbs: dressed up without overlays)
 ~ Head: empty
 - BadmoltMoth-badmolt: _Impstation/Mobs/Customization/Moth/head.rsi badmolt, #AA1111FF
 - MouthpartsFulgoridae-fulgoridae: _Impstation/Mobs/Customization/Moth/snout.rsi fulgoridae, #7F55AAFF
 ~ Eyes: empty
+- MakeupMothBlush-moth_blush: Mobs/Customization/makeup.rsi moth_blush, #AA1111FF
 - FluffyCheeks-fluffy-cheeks: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/face.rsi fluffy-cheeks, #AA1111FF
 - MothBeetleHorn1-beetlehorn1: _Impstation/Mobs/Customization/Moth/headtop.rsi beetlehorn1, #7F55AAFF
 
@@ -315,6 +315,7 @@ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 limb: Mobs/Species/Moth/parts.rsi head_m, #7F55AAFF
 BadmoltMoth-badmolt: _Impstation/Mobs/Customization/Moth/head.rsi badmolt, #AA1111FF
 FluffyCheeks-fluffy-cheeks: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/face.rsi fluffy-cheeks, #AA1111FF
+MakeupMothBlush-moth_blush: Mobs/Customization/makeup.rsi moth_blush, #AA1111FF
 MothBeetleHorn1-beetlehorn1: _Impstation/Mobs/Customization/Moth/headtop.rsi beetlehorn1, #7F55AAFF
 MouthpartsFulgoridae-fulgoridae: _Impstation/Mobs/Customization/Moth/snout.rsi fulgoridae, #7F55AAFF
 
@@ -329,10 +330,10 @@ MouthpartsFulgoridae-fulgoridae: _Impstation/Mobs/Customization/Moth/snout.rsi f
 
 == severed with the left arm: LeftArmMoth
 limb: Mobs/Species/Moth/parts.rsi l_arm, #7F55AAFF
+ChimeraArmLeftMoth-chimera: _Impstation/Mobs/Customization/Moth/larm.rsi chimera, #AA1111FF
 CyberLimbsMarkingBishopLArm-l_arm-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-primary, #AA1111FF
 CyberLimbsMarkingBishopLArm-l_arm-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-secondary, #11AA11FF
 CyberLimbsMarkingBishopLArm-l_arm-tertiary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-tertiary, #1111AAFF
-CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
 
 == severed with the left arm: LeftHandMoth
 limb: Mobs/Species/Moth/parts.rsi l_hand, #7F55AAFF
@@ -346,6 +347,7 @@ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 == severed with the left foot: LeftFootMoth
 limb: Mobs/Species/Moth/parts.rsi l_foot, #7F55AAFF
 CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+FootChimeraLeftMoth-chimera: _Impstation/Mobs/Customization/Moth/lfoot.rsi chimera, #AA1111FF
 
 == without left hand (compared with: for the limbs: dressed up without overlays)
 ~ LHand: empty
@@ -365,13 +367,13 @@ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 
 == severed with the left leg: LeftLegMoth
 limb: Mobs/Species/Moth/parts.rsi l_leg, #7F55AAFF
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
 
 == severed with the left leg: LeftFootMoth
 limb: Mobs/Species/Moth/parts.rsi l_foot, #7F55AAFF
 CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+FootChimeraLeftMoth-chimera: _Impstation/Mobs/Customization/Moth/lfoot.rsi chimera, #AA1111FF
 
 == without right arm (compared with: for the limbs: dressed up without overlays)
 ~ RArm: empty
@@ -386,7 +388,6 @@ limb: Mobs/Species/Moth/parts.rsi r_arm, #7F55AAFF
 CyberLimbsMarkingBishopRArm-r_arm-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-primary, #AA1111FF
 CyberLimbsMarkingBishopRArm-r_arm-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-secondary, #11AA11FF
 CyberLimbsMarkingBishopRArm-r_arm-tertiary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-tertiary, #1111AAFF
-CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
 
 == severed with the right arm: RightHandMoth
 limb: Mobs/Species/Moth/parts.rsi r_hand, #7F55AAFF
@@ -417,7 +418,6 @@ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 
 == severed with the right leg: RightLegMoth
 limb: Mobs/Species/Moth/parts.rsi r_leg, #7F55AAFF
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
 
@@ -430,6 +430,7 @@ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 - CyberLimbsMarkingBishopLArm-l_arm-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-primary, #AA1111FF
 - CyberLimbsMarkingBishopLArm-l_arm-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-secondary, #11AA11FF
 - CyberLimbsMarkingBishopLArm-l_arm-tertiary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-tertiary, #1111AAFF
+- ChimeraArmLeftMoth-chimera: _Impstation/Mobs/Customization/Moth/larm.rsi chimera, #AA1111FF
 ~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
 - CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
 
@@ -438,6 +439,7 @@ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 - CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
 - CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
 ~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+- FootChimeraLeftMoth-chimera: _Impstation/Mobs/Customization/Moth/lfoot.rsi chimera, #AA1111FF
 - CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 
 == cybernetic right arm (compared with: for the limbs: dressed up without overlays)

@@ -6,7 +6,6 @@ Only what is seen. The usual look is in the file of the species.
 ~ Eyes: Mobs/Animals/kobold.rsi eyes, #910C17FF
 ~ Groin: Mobs/Animals/kobold.rsi groin_m, #4EDB53FF
 ~ Head: Mobs/Animals/kobold.rsi head_m, #4EDB53FF
-- HeadTop: Mobs/Customization/reptilian_parts.rsi horns_short
 ~ LArm: Mobs/Animals/kobold.rsi l_arm, #4EDB53FF
 ~ LFoot: Mobs/Animals/kobold.rsi l_foot, #4EDB53FF
 ~ LHand: Mobs/Animals/kobold.rsi l_hand, #4EDB53FF
@@ -15,7 +14,7 @@ Only what is seen. The usual look is in the file of the species.
 ~ RFoot: Mobs/Animals/kobold.rsi r_foot, #4EDB53FF
 ~ RHand: Mobs/Animals/kobold.rsi r_hand, #4EDB53FF
 ~ RLeg: Mobs/Animals/kobold.rsi r_leg, #4EDB53FF
-- Tail: Mobs/Animals/kobold.rsi tail, #7F55AAFF
+~ Tail: Mobs/Animals/kobold.rsi tail, #4EDB53FF
 + whole sprite: scale 1.25 x 1.25 [over outline]
 
 == limbs with a colour and a shader of their own, as a second skin gives
@@ -49,9 +48,8 @@ Only what is seen. The usual look is in the file of the species.
 ~ Head: Mobs/Animals/kobold.rsi head_m, #728249FF
 ~ Chest: Mobs/Animals/kobold.rsi chest_m, #728249FF
 ~ Groin: Mobs/Animals/kobold.rsi groin_m, #728249FF
-- Tail: Mobs/Animals/kobold.rsi tail, #7F55AAFF
+~ Tail: Mobs/Animals/kobold.rsi tail, #728249FF
 ~ Eyes: Mobs/Animals/kobold.rsi eyes, #F4213DFF
-- HeadTop: Mobs/Customization/reptilian_parts.rsi horns_short
 ~ LArm: Mobs/Animals/kobold.rsi l_arm, #728249FF
 ~ RArm: Mobs/Animals/kobold.rsi r_arm, #728249FF
 ~ LHand: Mobs/Animals/kobold.rsi l_hand, #728249FF

@@ -461,28 +461,28 @@
     layout: Dwarf
   - type: InitialBody
     organs:
-      Torso: ChestHuman
+      Torso: ChestDwarf
       Heart: OrganDwarfHeart
       Lungs: OrganHumanLungs
-      ArmRight: RightArmHuman
-      ArmLeft: LeftArmHuman
-      Groin: GroinHuman
+      ArmRight: RightArmDwarf
+      ArmLeft: LeftArmDwarf
+      Groin: GroinDwarf
       Stomach: OrganDwarfStomach
       Liver: OrganDwarfLiver
       Kidneys: OrganHumanKidneys
       Butt: Butt
       Appendix: OrganHumanAppendix
-      Head: HeadHuman
+      Head: HeadDwarf
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganDwarfEyes
       Tongue: OrganHumanTongue
       Ears: OrganHumanEars
       HandRight: RightHandDwarf
       HandLeft: LeftHandDwarf
-      LegRight: RightLegHuman
-      LegLeft: LeftLegHuman
-      FootRight: RightFootHuman
-      FootLeft: LeftFootHuman
+      LegRight: RightLegDwarf
+      LegLeft: LeftLegDwarf
+      FootRight: RightFootDwarf
+      FootLeft: LeftFootDwarf
     relationships:
       Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
       ArmRight: [ HandRight ]
@@ -513,7 +513,7 @@
       Appendix: OrganHumanAppendix
       Head: HeadGingerbread
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganGingerbreadEyes
       Tongue: OrganHumanTongue
       Ears: OrganHumanEars
       HandRight: RightHandGingerbread
@@ -593,7 +593,7 @@
       Appendix: OrganMothAppendix
       Head: HeadMoth
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganMothEyes
       Tongue: OrganHumanTongue
       Ears: OrganMothEars
       HandRight: RightHandMoth
@@ -682,7 +682,7 @@
       Appendix: OrganReptilianAppendix
       Head: HeadReptilian
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganReptilianEyes
       Tongue: OrganHumanTongue
       Ears: OrganReptilianEars
       HandRight: RightHandReptilian
@@ -819,7 +819,7 @@
       Butt: Butt
       Head: HeadFelinid
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganFelinidEyes
       Tongue: OrganHumanTongue
       Ears: OrganFelinidEars
       HandRight: RightHandFelinid
@@ -898,7 +898,7 @@
       ArmLeft: LeftArmChitinid
       Head: HeadChitinid
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganChitinidEyes
       Tongue: OrganHumanTongue
       LegRight: RightLegChitinid
       LegLeft: LeftLegChitinid
@@ -936,7 +936,7 @@
       ArmLeft: LeftArmFeroxi
       Head: HeadFeroxi
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganFeroxiEyes
       Tongue: OrganHumanTongue
       LegRight: RightLegFeroxi
       LegLeft: LeftLegFeroxi
@@ -974,7 +974,7 @@
       ArmLeft: LeftArmHarpy
       Head: HeadHarpy
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganHarpyEyes
       Tongue: OrganHumanTongue
       LegRight: RightLegHarpy
       LegLeft: LeftLegHarpy
@@ -1012,7 +1012,7 @@
       ArmLeft: LeftArmOni
       Head: HeadOni
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganOniEyes
       Tongue: OrganHumanTongue
       LegRight: RightLegOni
       LegLeft: LeftLegOni
@@ -1050,7 +1050,7 @@
       ArmLeft: LeftArmRodentia
       Head: HeadRodentia
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganRodentiaEyes
       Tongue: OrganHumanTongue
       LegRight: RightLegRodentia
       LegLeft: LeftLegRodentia
@@ -1089,7 +1089,7 @@
       ArmLeft: LeftArmVulpkanin
       Head: HeadVulpkanin
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganVulpkaninEyes
       Tongue: OrganHumanTongue
       Ears: OrganVulpkaninEars
       LegRight: RightLegVulpkanin
@@ -1217,7 +1217,7 @@
       ArmLeft: LeftArmShadow
       Head: HeadShadow
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganShadowEyes
       Tongue: OrganHumanTongue
       LegRight: RightLegShadow
       LegLeft: LeftLegShadow
@@ -1294,7 +1294,7 @@
       ArmLeft: LeftArmShadowling
       Head: HeadShadowling
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganShadowlingEyes
       Tongue: OrganHumanTongue
       LegRight: RightLegShadowling
       LegLeft: LeftLegShadowling
@@ -1332,7 +1332,7 @@
       ArmLeft: LeftArmResomi
       Head: HeadResomi
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganResomiEyes
       Tongue: OrganHumanTongue
       LegRight: RightLegResomi
       LegLeft: LeftLegResomi
@@ -1370,24 +1370,24 @@
     layout: BananaMen
   - type: InitialBody
     organs:
-      Torso: ChestHuman
+      Torso: ChestBananaMen
       Heart: OrganBananaMenHeart
       Lungs: OrganBananaMenLungs
-      Groin: GroinHuman
+      Groin: GroinBananaMen
       Stomach: OrganBananaMenStomach
       Liver: OrganBananaMenLiver
       Kidneys: OrganBananaMenKidneys
-      ArmRight: RightArmHuman
-      ArmLeft: LeftArmHuman
-      Head: HeadHuman
+      ArmRight: RightArmBananaMen
+      ArmLeft: LeftArmBananaMen
+      Head: HeadBananaMen
       Brain: OrganHumanBrain
       Tongue: OrganHumanTongue
-      LegRight: RightLegHuman
-      LegLeft: LeftLegHuman
+      LegRight: RightLegBananaMen
+      LegLeft: LeftLegBananaMen
       HandRight: RightHandBananamen
       HandLeft: LeftHandBananamen
-      FootRight: RightFootHuman
-      FootLeft: LeftFootHuman
+      FootRight: RightFootBananaMen
+      FootLeft: LeftFootBananaMen
     relationships:
       Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
       Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
@@ -1462,7 +1462,7 @@
       ArmLeft: LeftArmTajaran
       Head: HeadTajaran
       Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganTajaranEyes
       Tongue: OrganHumanTongue
       LegRight: RightLegTajaran
       LegLeft: LeftLegTajaran
@@ -1594,7 +1594,7 @@
       ArmLeft: LeftArmHydrakin
       Head: HeadHydrakin
       Brain: OrganHydrakinBrain
-      Eyes: OrganHumanEyes
+      Eyes: OrganHydrakinEyes
       Tongue: OrganHumanTongue
       LegRight: RightLegHydrakin
       LegLeft: LeftLegHydrakin
@@ -1698,7 +1698,7 @@
       ArmLeft: LeftArmKobold
       Head: HeadKobold
       Brain: OrganAnimalBrain
-      Eyes: OrganAnimalEyes
+      Eyes: OrganKoboldEyes
       Tongue: OrganAnimalTongue
       LegRight: RightLegKobold
       LegLeft: LeftLegKobold
@@ -1798,7 +1798,7 @@
       ArmLeft: LeftArmScurret
       Head: HeadScurret
       Brain: OrganAnimalBrain
-      Eyes: OrganAnimalEyes
+      Eyes: OrganScurretEyes
       Tongue: OrganAnimalTongue
       LegRight: RightLegScurret
       LegLeft: LeftLegScurret

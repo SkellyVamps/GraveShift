@@ -12,7 +12,6 @@
     layers:
     - kudzu
   - type: HumanoidAppearance
-    species: Diona
   - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
     satiations:
       Hunger:
@@ -143,12 +142,11 @@
   - type: Rootable
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyDiona, BaseSpeciesDummy ] # GraveShift
   id: MobDionaDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Diona
   - type: Inventory
     templateId: diona
     femaleDisplacements:

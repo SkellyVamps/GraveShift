@@ -2,6 +2,7 @@ The looks of IPC. LooksRecord says how to read and renew this file.
 Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
 
 == Unsexed, bare
+TailBehind: empty
 Chest: empty
 MobIPCChestDefault-chest_m: _EinsteinEngines/Mobs/Species/IPC/parts.rsi chest_m, #7F55AAFF
 Groin: empty
@@ -42,6 +43,7 @@ eyes: empty
 belt: empty
 neck: empty
 back: empty
+TailOversuit: empty
 Face: empty
 FacialHair: empty
 HeadSide: empty
@@ -192,7 +194,6 @@ MobIPCGroinDefault-groin_m: _EinsteinEngines/Mobs/Species/IPC/parts.rsi groin_m,
 
 == severed with the groin: RightLegIPC
 limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
-AndroidDefaultRFoot-r_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_foot, #AA1111FF
 AndroidDefaultRLeg-r_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_leg, #AA1111FF
 
 == severed with the groin: RightFootIPC
@@ -201,7 +202,6 @@ AndroidDefaultRFoot-r_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcan
 
 == severed with the groin: LeftLegIPC
 limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
-AndroidDefaultLFoot-l_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_foot, #AA1111FF
 AndroidDefaultLLeg-l_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_leg, #AA1111FF
 
 == severed with the groin: LeftFootIPC
@@ -210,6 +210,7 @@ AndroidDefaultLFoot-l_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcan
 
 == without head (compared with: for the limbs: dressed up without overlays)
 - AndroidDefaultHead-head_f: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi head_f, #AA1111FF
+- ScreenBlank-ipc_screen_blank: _EinsteinEngines/Mobs/Customization/ipc_screens.rsi ipc_screen_blank, #AA1111FF
 - ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #7F55AAFF
 - AndroidAntennaLeft-head_antenna_l: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi head_antenna_l, #AA1111FF
 
@@ -218,6 +219,7 @@ limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi head_m, #7F55AAFF (ANOTHER PIC
 ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #7F55AAFF
 AndroidAntennaLeft-head_antenna_l: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi head_antenna_l, #AA1111FF
 AndroidDefaultHead-head_f: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi head_f, #AA1111FF
+ScreenBlank-ipc_screen_blank: _EinsteinEngines/Mobs/Customization/ipc_screens.rsi ipc_screen_blank, #AA1111FF
 
 == without left arm (compared with: for the limbs: dressed up without overlays)
 - AndroidDefaultLArm-l_arm: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_arm, #AA1111FF
@@ -226,7 +228,6 @@ AndroidDefaultHead-head_f: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane
 == severed with the left arm: LeftArmIPC
 limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_arm, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
 AndroidDefaultLArm-l_arm: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_arm, #AA1111FF
-AndroidScrapHandLeft-l_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi l_hand_scrap, #AA1111FF
 
 == severed with the left arm: LeftHandIPC
 limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_hand, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
@@ -252,7 +253,6 @@ AndroidScrapHandLeft-l_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane
 
 == severed with the left leg: LeftLegIPC
 limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
-AndroidDefaultLFoot-l_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_foot, #AA1111FF
 AndroidDefaultLLeg-l_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_leg, #AA1111FF
 
 == severed with the left leg: LeftFootIPC
@@ -266,7 +266,6 @@ AndroidDefaultLFoot-l_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcan
 == severed with the right arm: RightArmIPC
 limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_arm, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
 AndroidDefaultRArm-r_arm: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_arm, #AA1111FF
-AndroidScrapHandRight-r_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi r_hand_scrap, #AA1111FF
 
 == severed with the right arm: RightHandIPC
 limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_hand, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
@@ -292,7 +291,6 @@ AndroidScrapHandRight-r_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcan
 
 == severed with the right leg: RightLegIPC
 limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
-AndroidDefaultRFoot-r_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_foot, #AA1111FF
 AndroidDefaultRLeg-r_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_leg, #AA1111FF
 
 == severed with the right leg: RightFootIPC

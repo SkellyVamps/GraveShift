@@ -45,6 +45,7 @@ pocket1: empty
 pocket2: empty
 Handcuffs: empty
 clownedon: empty
+Special: empty
 EnsnaredVisualLayers.Ensnared: empty
 StunVisualLayers.StamCrit: empty
 FireVisualLayers.Fire: empty
@@ -116,7 +117,7 @@ no difference
 ~ RFoot: empty
 
 == severed with the groin: GroinGingerbread
-limb: Mobs/Species/Gingerbread/parts.rsi groin_m, #99633DFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Species/Gingerbread/parts.rsi groin_f, #99633DFF
 
 == severed with the groin: RightLegGingerbread
 limb: Mobs/Species/Gingerbread/parts.rsi r_leg, #99633DFF
@@ -135,7 +136,7 @@ limb: Mobs/Species/Gingerbread/parts.rsi l_foot, #99633DFF
 ~ Eyes: empty
 
 == severed with the head: HeadGingerbread
-limb: Mobs/Species/Gingerbread/parts.rsi head_m, #99633DFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: Mobs/Species/Gingerbread/parts.rsi head_f, #99633DFF
 
 == without groin (compared with: for the limbs: dressed up without overlays)
 ~ Groin: empty
@@ -179,7 +180,6 @@ EarringsCrystalBasicLeft-crystal_tone_2_l: Mobs/Customization/earrings.rsi cryst
 == severed with the left arm: LeftArmGingerbread
 limb: Mobs/Species/Gingerbread/parts.rsi l_arm, #99633DFF
 WristBraceletArmLeft-bracelet_arm_l: Mobs/Customization/wrist.rsi bracelet_arm_l, #AA1111FF
-WristBraceletLeft-bracelet_l: Mobs/Customization/wrist.rsi bracelet_l, #AA1111FF
 
 == severed with the left arm: LeftHandGingerbread
 limb: Mobs/Species/Gingerbread/parts.rsi l_hand, #99633DFF
@@ -218,7 +218,6 @@ limb: Mobs/Species/Gingerbread/parts.rsi l_foot, #99633DFF
 == severed with the right arm: RightArmGingerbread
 limb: Mobs/Species/Gingerbread/parts.rsi r_arm, #99633DFF
 WristBraceletArmRight-bracelet_arm_r: Mobs/Customization/wrist.rsi bracelet_arm_r, #AA1111FF
-WristBraceletRight-bracelet_r: Mobs/Customization/wrist.rsi bracelet_r, #AA1111FF
 
 == severed with the right arm: RightHandGingerbread
 limb: Mobs/Species/Gingerbread/parts.rsi r_hand, #99633DFF

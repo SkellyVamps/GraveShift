@@ -5,32 +5,9 @@
   name: species-name-bananamen
   roundStart: false
   prototype: MobBananaMen
-  sprites: MobBananaMenSprites
-  markingLimits: MobHumanMarkingLimits
   markingsGroup: BananaMen # GraveShift: the group that markings name
   dollPrototype: MobBananaMenDummy
   skinColoration: TintedHues
-
-- type: speciesBaseSprites
-  id: MobBananaMenSprites
-  sprites:
-    Head: MobBananaMenHead
-    Hair: MobHumanoidAnyMarking
-    FacialHair: MobHumanoidAnyMarking
-    Snout: MobHumanoidAnyMarking
-    Chest: MobBananaMenChest
-    Groin: MobBananaMenGroin
-    Eyes: MobHumanoidEyes
-    LArm: MobBananaMenLArm
-    RArm: MobBananaMenRArm
-    LHand: MobBananaMenLHand
-    RHand: MobBananaMenRHand
-    LLeg: MobBananaMenLLeg
-    RLeg: MobBananaMenRLeg
-    LFoot: MobBananaMenLFoot
-    RFoot: MobBananaMenRFoot
-    Tail: MobHumanoidAnyMarking
-    HeadTop: MobHumanoidAnyMarking
 
 - type: humanoidBaseSprite
   id: MobBananaMenEyes

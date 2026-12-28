@@ -39,7 +39,6 @@
     - id: FoodMeat
       amount: 5
   - type: HumanoidAppearance
-    species: Tajaran
   - type: Body
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
@@ -134,10 +133,9 @@
 - type: entity
   save: false
   name: Urist McHands
-  parent: MobHumanDummy
+  parent: [ InitialBodyTajaran, MobHumanDummy ] # GraveShift
   id: MobTajaranDummy
   categories: [ HideSpawnMenu ]
   description: A dummy tajaran meant to be used in character setup.
   components:
   - type: HumanoidAppearance
-    species: Tajaran

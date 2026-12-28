@@ -50,11 +50,7 @@ namespace Content.IntegrationTests.Tests.Preferences
                 FlavorText = "The biggest boy around.",
                 Species = "Human",
                 Age = 21,
-                Appearance = new(
-                    "Afro",
-                    Color.Aqua,
-                    "Shaved",
-                    Color.Aquamarine,
+                Appearance = new( // GraveShift: as official
                     Color.Azure,
                     Color.Beige,
                     new ())
@@ -69,7 +65,7 @@ namespace Content.IntegrationTests.Tests.Preferences
             var conn = new SqliteConnection("Data Source=:memory:");
             conn.Open();
             builder.UseSqlite(conn);
-            return new ServerDbSqlite(() => builder.Options, true, cfg, true, opsLog, false);
+            return new ServerDbSqlite(() => builder.Options, true, cfg, true, opsLog, false, server.ResolveDependency<Content.Shared.Humanoid.Markings.MarkingManager>()); // GraveShift
         }
 
         [Test]

@@ -13,7 +13,7 @@ What a character of Oni may look like. LooksRecord says how to renew this file.
 #3B2A1D is allowed
 
 == Male
-[Chest] 43 allowed, at most 8, limit 8
+[Chest] 43 allowed, at most 10, limit 8
   BodyScarr BuffChest ChestBackstabbed ChestCutHere ChestHeavyTattoos ChestNecklace ChestStar ChestTwistingLeft
   ChestTwistingRight DwarfMarkBear DwarfMarkCobra DwarfMarkSpider DwarfTattooShootingStar HumanTattooChurchdomes
   HumanTattooElysiumPatriotism HumanTattooKarabel HumanTattooKrenelMercenary HumanTattooNarsi HumanTattooRose
@@ -183,7 +183,7 @@ What a character of Oni may look like. LooksRecord says how to renew this file.
   OniWarpaintDome OniWarpaintJaw OniWarpaintSkull ScarEyeLeft ScarEyeLeftSmall ScarEyeRight ScarEyeRightSmall SmileScars
   TattooEyeLeft TattooEyeLeftGlowy TattooEyeRight TattooEyeRightGlowy WFMeridianMarkingClownCrossHead
   WFMeridianMarkingClownLipsHead WFMeridianMarkingLargeEyesHead WFMeridianMarkingScleraHead
-[HeadSide] 50 allowed, at most 3, limit 3, required, given if none is chosen: PointyEarsUpwards
+[HeadSide] 50 allowed, at most 5, limit 3, required, given if none is chosen: PointyEarsUpwards
   EarringsBangleLeft EarringsBangleRight EarringsCrescentLeft EarringsCrescentRight EarringsCrossBasicLeft
   EarringsCrossBasicRight EarringsCrossSaintPeterLeft EarringsCrossSaintPeterRight EarringsCrystalBasicLeft
   EarringsCrystalBasicRight EarringsCrystalLongLeft EarringsCrystalLongRight EarringsDangleBasicLeft
@@ -194,7 +194,7 @@ What a character of Oni may look like. LooksRecord says how to renew this file.
   EarringsHoopBasicLeft EarringsHoopBasicRight EarringsHoopMiniLeft EarringsHoopMiniRight EarringsStudLeft
   EarringsStudRight HeadEarrings HeadEarringsDrop HeadEarringsWeights PointyEarsLarge PointyEarsNone PointyEarsSlanted
   PointyEarsSmall PointyEarsStandard PointyEarsTall PointyEarsThin PointyEarsUpwards PointyEarsWide
-[HeadTop] 177 allowed, at most 1, limit 1, required, given if none is chosen: OniHornDoubleCurved
+[HeadTop] 177 allowed, at most 2, limit 1, required, given if none is chosen: OniHornDoubleCurved
   BullishHorns Drillandbunhair DrillsBigFront DrillsFront EarsDeer EarsDeer2 EarsHorn1 Hairafro2generic Hairafrogeneric
   Hairantennageneric Hairbangs Hairbedheadgeneric Hairbedheadv2generic Hairbedheadv3generic Hairbeehivegeneric
   Hairbeehivev2generic Hairbgeneric Hairbigafrogeneric Hairbigflattopgeneric Hairbigpompadourgeneric Hairbobcurlgeneric
@@ -228,21 +228,21 @@ What a character of Oni may look like. LooksRecord says how to renew this file.
   WFMeridianHornsHighRiseHorns WFMeridianHornsHopefulHorns WFMeridianHornsKnight WFMeridianHornsLifted
   WFMeridianHornsOni WFMeridianHornsOniLarge WFMeridianHornsPaintedPoints WFMeridianHornsSideSweptBack
   WFMeridianHornsUni WFMeridianHornsUpwards WFMeridianHornsWhosHorns wfbangslong wfbangsshort wgbangsmed
-[LeftArm] 23 allowed, at most 2, limit 2
+[LeftArm] 23 allowed, at most 3, limit 2
   ArmDollJointsTattooLeft ArmHeavyTattoosLeft ArmProstheticLeft ArmTwistingLeft BodyHairLeftArm
   CyberLimbsMarkingBishopLArm CyberLimbsMarkingHesphiastosLArm HumanTattooArmImheartmomL HumanTattooArmlazaL
   HumanTattooLineArmL HumanTattooSkeletarmL ScarLeftArm TattooCampbellLeftArm TattooHeartL
   WFMeridianMarkingBandsAndStripesAltLArm WFMeridianMarkingBandsAndStripesLArm WFMeridianMarkingBurntOffGrayscaleLArm
   WFMeridianMarkingGothicGrayscaleLArm WFMeridianMarkingTattooHeartLArm WFMeridianMarkingTattooInfinityLArm
   WFMeridianMarkingTattooTigerLArm WFMeridianMarkingUpperLimbLArm WristBraceletArmLeft
-[LeftFoot] 4 allowed, at most 2, limit 2
+[LeftFoot] 4 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopLFoot CyberLimbsMarkingHesphiastosLFoot FootDollJointsTattooLeft FootHeavyTattoosLeft
-[LeftHand] 19 allowed, at most 3, limit 3
+[LeftHand] 19 allowed, at most 4, limit 3
   CyberLimbsMarkingBishopLHand CyberLimbsMarkingHesphiastosLHand DwarfMarkKangarooLHand HandBraceletLeft
   HandDollJointsTattooLeft HandHeavyTattoosLeft HandProstheticLeft HandRingsLeft HandTwistingLeft MakeupNailPolishLeft
   WFMeridianMarkingBandsAndStripesLHand WFMeridianMarkingTattooTigerLHand WristBraceletLeft WristWatchColorableLeft
   WristWatchGoldLeft WristWatchHoloLeft WristWatchLeatherLeft WristWatchLeft WristWatchSilverLeft
-[LeftLeg] 19 allowed, at most 2, limit 2
+[LeftLeg] 19 allowed, at most 7, limit 2
   BodyHairLeftLeg CyberLimbsMarkingBishopLLeg CyberLimbsMarkingHesphiastosLLeg HumanTattooSkeletlegL
   LegDollJointsTattooLeft LegHeavyTattoosLeft LegProstheticLeft LegScarLeft LegTwistingLeft TattooCampbellLeftLeg
   TattooSilverburghLeftLeg WFMeridianMarkingAnkletLLeg WFMeridianMarkingBandsAndStripesAltLLeg
@@ -257,22 +257,22 @@ What a character of Oni may look like. LooksRecord says how to renew this file.
   WFMeridianMarkingBandsAndStripesAltLFoot WFMeridianMarkingBandsAndStripesAltRFoot
   WFMeridianMarkingBandsAndStripesLFoot WFMeridianMarkingBandsAndStripesRFoot WFMeridianMarkingBurntOffGrayscaleRFoot
   WFMeridianMarkingTattooTigerFootLFoot WFMeridianMarkingTattooTigerFootRFoot
-[RightArm] 25 allowed, at most 2, limit 2
+[RightArm] 25 allowed, at most 3, limit 2
   ArmDollJointsTattooRight ArmHeavyTattoosRight ArmProstheticRight ArmTwistingRight BodyHairRightArm
   CyberLimbsMarkingBishopRArm CyberLimbsMarkingHesphiastosRArm HumanTattooArmImheartmomR HumanTattooArmlazaR
   HumanTattooLineArmR HumanTattooSkeletarmR ScarRightArm TattooCampbellRightArm TattooCode4 TattooCode5 TattooHeartR
   WFMeridianMarkingBandsAndStripesAltRArm WFMeridianMarkingBandsAndStripesRArm WFMeridianMarkingBurntOffGrayscaleRArm
   WFMeridianMarkingGothicGrayscaleRArm WFMeridianMarkingTattooHeartRArm WFMeridianMarkingTattooInfinityRArm
   WFMeridianMarkingTattooTigerRArm WFMeridianMarkingUpperLimbRArm WristBraceletArmRight
-[RightFoot] 4 allowed, at most 2, limit 2
+[RightFoot] 4 allowed, all fit at once, limit 2
   CyberLimbsMarkingBishopRFoot CyberLimbsMarkingHesphiastosRFoot FootDollJointsTattooRight FootHeavyTattoosRight
-[RightHand] 19 allowed, at most 3, limit 3
+[RightHand] 19 allowed, at most 4, limit 3
   CyberLimbsMarkingBishopRHand CyberLimbsMarkingHesphiastosRHand DwarfMarkKangarooRHand HandBraceletRight
   HandDollJointsTattooRight HandHeavyTattoosRight HandProstheticRight HandRingsRight HandTwistingRight
   MakeupNailPolishRight WFMeridianMarkingBandsAndStripesRHand WFMeridianMarkingTattooTigerRHand WristBraceletRight
   WristWatchColorableRight WristWatchGoldRight WristWatchHoloRight WristWatchLeatherRight WristWatchRight
   WristWatchSilverRight
-[RightLeg] 18 allowed, at most 2, limit 2
+[RightLeg] 18 allowed, at most 3, limit 2
   BodyHairRightLeg CyberLimbsMarkingBishopRLeg CyberLimbsMarkingHesphiastosRLeg HumanTattooSkeletlegR
   LegDollJointsTattooRight LegHeavyTattoosRight LegProstheticRight LegScarRight LegTwistingRight TattooCampbellRightLeg
   TattooSilverburghRightLeg WFMeridianMarkingAnkletRLeg WFMeridianMarkingBandsAndStripesAltRLeg
@@ -284,7 +284,7 @@ What a character of Oni may look like. LooksRecord says how to renew this file.
   RMCUndershirtClassic RMCUndershirtRolled RMCUndershirtRolledSleeveless RMCUndershirtSleeveless
 
 == Female: compared with Male
-[Chest] 42 allowed, at most 8, limit 8
+[Chest] 42 allowed, at most 10, limit 8
 - 43
 - ScarTopSurgeryLong
 + 42

@@ -32,10 +32,6 @@
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: HumanoidAppearance
-    species: BananaMen
-    hideLayersOnEquip:
-    - Hair
-    - Snout
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -45,11 +41,10 @@
     templateId: human
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyBananaMen, BaseSpeciesDummy ] # GraveShift
   id: MobBananaMenDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: BananaMen
   - type: Inventory
     templateId: human

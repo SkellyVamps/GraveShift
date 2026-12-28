@@ -13,29 +13,29 @@ What a character of Chitinid may look like. LooksRecord says how to renew this f
 #3B2A1D is allowed
 
 == Male
-[Chest] 10 allowed, at most 1, limit 1
+[Chest] 10 allowed, at most 3, limit 1
   ChitinidChestCharred ChitinidChestPlated ChitinidChestRadiant ChitinidChestSpotted ChitinidChestStripes
   ChitinidChestToxic WFMeridianMarkingBeeChest WFMeridianMarkingChitinChest WFMeridianMarkingScolipedeChest
   WFMeridianMarkingScolipedeSpikesChest
-[Head] 11 allowed, at most 1, limit 1
+[Head] 11 allowed, at most 6, limit 1
   BlinkingEyeBoth BlinkingEyeLeft BlinkingEyeRight ChitinidHeadCharred ChitinidHeadRadiant ChitinidHeadSpotted
   ChitinidHeadStripes ChitinidHeadToxic SingleAntenna WFMeridianMarkingInsectAntennaeHead WFMeridianMarkingScolipedeHead
 [HeadSide] 4 allowed, at most 1, limit 1
   WFMeridianFluffInsectFemaleTertiary WFMeridianFluffInsectMaleTertiary WFMeridianFluffSnowDualColor
   WFMeridianFluffWhiteFly
-[HeadTop] 25 allowed, at most 1, limit 1, required, given if none is chosen: ChitinidAntennasDefault
+[HeadTop] 25 allowed, at most 2, limit 1, required, given if none is chosen: ChitinidAntennasDefault
   ChitinidAntennasBee ChitinidAntennasCurly ChitinidAntennasDefault ChitinidAntennasFirefly ChitinidAntennasGray
   ChitinidAntennasLong ChitinidAntennasRadar ChitinidAntennasShort ChitinidAntennasSlick ChitinidAntennasSpeed
   EarsAntennaFuzzball EarsAntennaSimple1 EarsAntennaSimple2 EarsFourEars2 EarsPede WFMeridianAntennaeDipped
   WFMeridianEarsBasicAntenna WFMeridianEarsEyeAntenna WFMeridianEarsFourEars1 WFMeridianEarsFourEars3
   WFMeridianEarsGeniculateAntenna WFMeridianEarsMediumSetaceousAntenna WFMeridianEarsRoyalAntenna
   WFMeridianEarsSetaceousAntenna WFMeridianEarsStraightAntenna
-[LeftArm] 10 allowed, at most 3, limit 3
+[LeftArm] 10 allowed, at most 5, limit 3
   ChitinidLArmCharred ChitinidLArmPlated ChitinidLArmRadiant ChitinidLArmSpotted ChitinidLArmStripes ChitinidLArmToxic
   ChitinidRArmRadiant WFMeridianMarkingBeeLArm WFMeridianMarkingChitinLArm WFMeridianMarkingWhiteflyGrayscaleLArm
 [LeftHand] 1 allowed, all fit at once, limit none
   WFMeridianMarkingChitinLHand
-[LeftLeg] 8 allowed, at most 3, limit 3
+[LeftLeg] 8 allowed, at most 4, limit 3
   ChitinidLLegCharred ChitinidLLegRadiant ChitinidLLegSpotted ChitinidLLegStripes ChitinidLLegToxic
   WFMeridianMarkingBeeLLeg WFMeridianMarkingChitinLLeg WFMeridianMarkingWhiteflyGrayscaleLLeg
 [Overlay] 18 allowed, all fit at once, limit none
@@ -43,12 +43,12 @@ What a character of Chitinid may look like. LooksRecord says how to renew this f
   GauzeMothRightEyePad GauzeMothRightEyePatch GauzeMothShoulder GauzeMothStomach GauzeMothUpperArmLeft
   GauzeMothUpperArmRight GauzeMothUpperLegLeft GauzeMothUpperLegRight WFMeridianMarkingChitinLFoot
   WFMeridianMarkingChitinRFoot WFMeridianMarkingScolipedeLFoot WFMeridianMarkingScolipedeRFoot
-[RightArm] 8 allowed, at most 3, limit 3
+[RightArm] 8 allowed, at most 7, limit 3
   ChitinidRArmCharred ChitinidRArmPlated ChitinidRArmSpotted ChitinidRArmStripes ChitinidRArmToxic
   WFMeridianMarkingBeeRArm WFMeridianMarkingChitinRArm WFMeridianMarkingWhiteflyGrayscaleRArm
 [RightHand] 1 allowed, all fit at once, limit none
   WFMeridianMarkingChitinRHand
-[RightLeg] 8 allowed, at most 3, limit 3
+[RightLeg] 8 allowed, at most 4, limit 3
   ChitinidRLegCharred ChitinidRLegRadiant ChitinidRLegSpotted ChitinidRLegStripes ChitinidRLegToxic
   WFMeridianMarkingBeeRLeg WFMeridianMarkingChitinRLeg WFMeridianMarkingWhiteflyGrayscaleRLeg
 [Snout] 5 allowed, at most 1, limit 1

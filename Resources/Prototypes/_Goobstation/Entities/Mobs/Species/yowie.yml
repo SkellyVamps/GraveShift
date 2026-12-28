@@ -44,10 +44,6 @@
   - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: HumanoidAppearance
-    species: Yowie
-    hideLayersOnEquip:
-    - Hair
-    - Snout
   - type: MeleeWeapon
     altDisarm: false
     heavyStaminaCost: 1.5
@@ -85,12 +81,11 @@
         - MobLayer
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyYowie, BaseSpeciesDummy ] # GraveShift
   id: MobYowieDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Yowie
   - type: Inventory
     templateId: yowie
     femaleDisplacements:

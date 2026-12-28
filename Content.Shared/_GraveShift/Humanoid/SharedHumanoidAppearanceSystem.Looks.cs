@@ -2,13 +2,15 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._GraveShift.Humanoid;
+using Content.Shared.Body;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
 using Robust.Shared.Enums;
+using Robust.Shared.GameObjects.Components.Localization;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 
 namespace Content.Shared.Humanoid;
 
@@ -20,10 +22,11 @@ public readonly record struct HumanoidTraits(
     Sex Sex,
     Gender Gender,
     int Age,
-    ProtoId<EmoteSoundsPrototype>? EmoteVoice);
+    ProtoId<EmoteSoundsPrototype> EmoteVoice);
 
-// The only way for other code to read and change the looks of somebody. Code outside the humanoid folders doesn't touch the
-// fields of HumanoidAppearanceComponent, so that the looks can move to the organs later by changing only these functions.
+// The only way for other code to read and change the looks of somebody. Species, sex, gender, age and voice are in
+// HumanoidProfileComponent, colours and markings on the organs, and size and special pictures in HumanoidAppearanceComponent.
+// Whatever is on the organs is sent at once. The parameter "sync" only counts for HumanoidAppearanceComponent.
 public abstract partial class SharedHumanoidAppearanceSystem
 {
     #region Reading
@@ -33,22 +36,14 @@ public abstract partial class SharedHumanoidAppearanceSystem
     /// </summary>
     public bool TryGetSpecies([NotNullWhen(true)] EntityUid? uid, out ProtoId<SpeciesPrototype> species)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
+        if (!TryComp<HumanoidProfileComponent>(uid, out var profile))
         {
             species = default;
             return false;
         }
 
-        species = humanoid.Species;
+        species = profile.Species;
         return true;
-    }
-
-    /// <summary>
-    ///     The species of looks that somebody stored as a component. Works after their owner is gone.
-    /// </summary>
-    public ProtoId<SpeciesPrototype> GetStoredSpecies(HumanoidAppearanceComponent stored)
-    {
-        return stored.Species;
     }
 
     /// <summary>
@@ -56,7 +51,7 @@ public abstract partial class SharedHumanoidAppearanceSystem
     /// </summary>
     public Sex GetSex(EntityUid uid)
     {
-        return TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) ? humanoid.Sex : Sex.Unsexed;
+        return TryComp<HumanoidProfileComponent>(uid, out var profile) ? profile.Sex : Sex.Unsexed;
     }
 
     /// <summary>
@@ -64,98 +59,61 @@ public abstract partial class SharedHumanoidAppearanceSystem
     /// </summary>
     public bool TryGetTraits(EntityUid uid, out HumanoidTraits traits)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
+        if (!TryComp<HumanoidProfileComponent>(uid, out var profile))
         {
             traits = default;
             return false;
         }
 
-        traits = new HumanoidTraits(humanoid.Species, humanoid.Sex, humanoid.Gender, humanoid.Age, humanoid.EmoteVoice);
+        traits = new HumanoidTraits(profile.Species, profile.Sex, profile.Gender, profile.Age, profile.Voice);
         return true;
     }
 
     /// <summary>
-    ///     Gets the colours of skin and eyes. False if this isn't a humanoid.
+    ///     Gets the colours of skin and eyes. The skin is that of the torso. False if this isn't a humanoid or has no limb left
+    ///     that shows a colour.
     /// </summary>
     public bool TryGetColors(EntityUid uid, out Color skin, out Color eyes)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
+        if (!HasComp<HumanoidAppearanceComponent>(uid) || _visual.GetMainProfile(uid) is not { } profile)
         {
             skin = default;
             eyes = default;
             return false;
         }
 
-        skin = humanoid.SkinColor;
-        eyes = humanoid.EyeColor;
+        skin = profile.SkinColor;
+        eyes = profile.EyeColor;
         return true;
     }
 
     /// <summary>
-    ///     Makes a character profile of how somebody looks now: their name, traits, colours, hair and all markings, with hair
-    ///     among them. False if this isn't a humanoid.
+    ///     Makes a character profile of how somebody looks now: their name, traits, colours and all markings, also
+    ///     the default ones that are never saved. False if this isn't a humanoid.
     /// </summary>
     public bool TryGetCurrentProfile(EntityUid uid, [NotNullWhen(true)] out HumanoidCharacterProfile? profile)
     {
         profile = null;
-        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
+        if (!HasComp<HumanoidAppearanceComponent>(uid) || !TryGetTraits(uid, out var traits))
             return false;
 
-        var (hairStyle, hairColor) = FirstMarking(humanoid, MarkingCategories.Hair)
-            ?? (HairStyles.DefaultHairStyle, humanoid.CachedHairColor ?? Color.Black);
-        var (facialHairStyle, facialHairColor) = FirstMarking(humanoid, MarkingCategories.FacialHair)
-            ?? (HairStyles.DefaultFacialHairStyle, humanoid.CachedFacialHairColor ?? Color.Black);
-
-        var appearance = new HumanoidCharacterAppearance(hairStyle,
-            hairColor,
-            facialHairStyle,
-            facialHairColor,
-            humanoid.EyeColor,
-            humanoid.SkinColor,
-            humanoid.MarkingSet.GetForwardEnumerator().ToList());
-
-        profile = new HumanoidCharacterProfile().WithGender(humanoid.Gender)
-            .WithSex(humanoid.Sex)
-            .WithSpecies(humanoid.Species)
+        TryGetColors(uid, out var skin, out var eyes);
+        var appearance = new HumanoidCharacterAppearance(eyes, skin, _layout.GetMarkings(uid));
+        profile = new HumanoidCharacterProfile().WithGender(traits.Gender)
+            .WithSex(traits.Sex)
+            .WithSpecies(traits.Species)
             .WithName(MetaData(uid).EntityName)
-            .WithAge(humanoid.Age)
+            .WithAge(traits.Age)
             .WithCharacterAppearance(appearance);
         return true;
-    }
-
-    private static (string Style, Color Color)? FirstMarking(HumanoidAppearanceComponent humanoid, MarkingCategories category)
-    {
-        if (!humanoid.MarkingSet.TryGetCategory(category, out var markings) || markings.Count == 0)
-            return null;
-
-        return (markings[0].MarkingId, markings[0].MarkingColors.FirstOrNull() ?? Color.Black);
-    }
-
-    /// <summary>
-    ///     Gets the markings of one category, in order. The list may be empty. False if there never were any, or if this isn't
-    ///     a humanoid. Only for reading: change markings with the functions of this system.
-    /// </summary>
-    public bool TryGetMarkings(EntityUid uid, MarkingCategories category, [NotNullWhen(true)] out IReadOnlyList<Marking>? markings)
-    {
-        markings = null;
-        return TryComp<HumanoidAppearanceComponent>(uid, out var humanoid)
-            && humanoid.MarkingSet.TryGetCategory(category, out markings);
-    }
-
-    /// <summary>
-    ///     How many more markings fit into a category, or -1 if it has no limit or if this isn't a humanoid.
-    /// </summary>
-    public int GetMarkingPointsLeft(EntityUid uid, MarkingCategories category)
-    {
-        return TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) ? humanoid.MarkingSet.PointsLeft(category) : -1;
     }
 
     /// <summary>
     ///     A copy of all markings, to be given back later with <see cref="SetMarkings"/>. Empty if this isn't a humanoid.
     /// </summary>
-    public MarkingSet CopyMarkings(EntityUid uid)
+    public Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> CopyMarkings(EntityUid uid)
     {
-        return TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) ? new MarkingSet(humanoid.MarkingSet) : new MarkingSet();
+        return HasComp<HumanoidAppearanceComponent>(uid) ? _layout.GetMarkings(uid) : new();
     }
 
     /// <summary>
@@ -167,11 +125,11 @@ public abstract partial class SharedHumanoidAppearanceSystem
     }
 
     /// <summary>
-    ///     Whether clothes may hide this layer. False if this isn't a humanoid.
+    ///     Whether clothes may hide this layer: whether an organ says so. False if this isn't a humanoid.
     /// </summary>
     public bool CanClothesHide(EntityUid uid, HumanoidVisualLayers layer)
     {
-        return TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) && humanoid.HideLayersOnEquip.Contains(layer);
+        return _visual.CanClothesHide(uid, layer);
     }
 
     #endregion
@@ -190,7 +148,7 @@ public abstract partial class SharedHumanoidAppearanceSystem
         if (!Resolve(uid, ref humanoid, false))
             return;
 
-        humanoid.EyeColor = color;
+        ChangeOrgans(uid, profile => profile with { EyeColor = color });
 
         if (sync)
             Dirty(uid, humanoid);
@@ -203,13 +161,21 @@ public abstract partial class SharedHumanoidAppearanceSystem
     /// <returns>False if this isn't a humanoid.</returns>
     public bool SetAgeGenderSex(EntityUid uid, int? age = null, Gender? gender = null, Sex? sex = null)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
+        if (!HasComp<HumanoidAppearanceComponent>(uid))
             return false;
 
-        humanoid.Age = age ?? humanoid.Age;
-        humanoid.Gender = gender ?? humanoid.Gender;
-        humanoid.Sex = sex ?? humanoid.Sex;
-        Dirty(uid, humanoid);
+        if (age is { } newAge)
+            _profile.SetAge(uid, newAge);
+
+        if (gender is { } newGender)
+            _profile.SetGender(uid, newGender);
+
+        if (sex is { } newSex)
+        {
+            _profile.SetSex(uid, newSex);
+            ChangeOrgans(uid, profile => profile with { Sex = newSex });
+        }
+
         return true;
     }
 
@@ -240,111 +206,42 @@ public abstract partial class SharedHumanoidAppearanceSystem
     }
 
     /// <summary>
-    ///     Replaces all markings with a copy of these. Doesn't check them, doesn't synchronize them and raises no event, so it's
-    ///     only for a body that was just made.
+    ///     Replaces all markings with these. Doesn't check them. Markings for a limb that is missing are lost.
     /// </summary>
-    public void SetMarkings(EntityUid uid, MarkingSet markings)
+    public void SetMarkings(EntityUid uid, Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> markings)
     {
-        if (TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
-            humanoid.MarkingSet = new MarkingSet(markings);
-    }
-
-    /// <summary>
-    ///     Gives all markings one colour, except those of some categories.
-    /// </summary>
-    public void SetMarkingsColor(EntityUid uid, Color color, params MarkingCategories[] except)
-    {
-        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
+        if (!HasComp<HumanoidAppearanceComponent>(uid))
             return;
 
-        foreach (var (category, markings) in humanoid.MarkingSet.Markings)
-        {
-            if (except.Contains(category))
-                continue;
-
-            foreach (var marking in markings)
-                marking.SetColor(color);
-        }
-
-        Dirty(uid, humanoid);
-    }
-
-    /// <summary>
-    ///     Sets the marking ID of the humanoid in a category at an index in the category's list. It keeps its colours.
-    /// </summary>
-    /// <param name="uid">Humanoid mob's UID</param>
-    /// <param name="category">Category of the marking</param>
-    /// <param name="index">Index of the marking</param>
-    /// <param name="markingId">The marking ID to use</param>
-    /// <param name="humanoid">Humanoid component of the entity</param>
-    public void SetMarkingId(EntityUid uid, MarkingCategories category, int index, string markingId, HumanoidAppearanceComponent? humanoid = null)
-    {
-        if (index < 0
-            || !_markingManager.MarkingsByCategory(category).TryGetValue(markingId, out var markingPrototype)
-            || !Resolve(uid, ref humanoid)
-            || !humanoid.MarkingSet.TryGetCategory(category, out var markings)
-            || index >= markings.Count)
-        {
-            return;
-        }
-
-        var marking = markingPrototype.AsMarking();
-        for (var i = 0; i < marking.MarkingColors.Count && i < markings[index].MarkingColors.Count; i++)
-        {
-            marking.SetColor(i, markings[index].MarkingColors[i]);
-        }
-
-        humanoid.MarkingSet.Replace(category, index, marking);
-        Dirty(uid, humanoid);
+        _layout.ToOrgans(uid, markings);
         RaiseMarkingsChanged(uid);
     }
 
     /// <summary>
+    ///     Puts a marking on a limb that somebody gets, for example ears or a tail in a surgery. Its colours fit the body. It
+    ///     doesn't count towards the limits, and its layer is shown again if something other than clothes hid it.
+    /// </summary>
+    public void AddMarkingToPart(EntityUid uid, HumanoidVisualLayers layer, string markingId)
+    {
+        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) || !_markingManager.Markings.TryGetValue(markingId, out var prototype))
+            return;
+
+        TryGetColors(uid, out var skin, out var eyes);
+        var colors = MarkingColoring.GetMarkingLayerColors(prototype, skin, eyes, LooksConverter.Flatten(CopyMarkings(uid)));
+        SetLayerVisibility((uid, humanoid), layer, true);
+        AddMarking(uid, markingId, colors, true, true, humanoid);
+    }
+
+    /// <summary>
     ///     Gives somebody the eyes, skin, hair and markings of a profile. Unlike <see cref="LoadProfile"/> it allows every colour
-    ///     of skin and hair, and doesn't touch the traits and the size. The caller synchronizes it.
+    ///     of skin and hair, and doesn't touch the traits and the size.
     /// </summary>
     public void LoadLooksInAnyColor(EntityUid uid, HumanoidCharacterProfile profile, HumanoidAppearanceComponent? humanoid = null)
     {
         if (!Resolve(uid, ref humanoid))
             return;
 
-        var looks = profile.Appearance;
-        humanoid.EyeColor = looks.EyeColor;
-        SetSkinColor(uid, looks.SkinColor, false, false);
-        humanoid.MarkingSet.Clear();
-
-        // Markings with a forced colour can depend on the others, so they come last.
-        var forced = new Dictionary<Marking, MarkingPrototype>();
-        foreach (var marking in looks.Markings)
-        {
-            if (!_markingManager.TryGetMarking(marking, out var prototype))
-                continue;
-
-            if (!prototype.ForcedColoring)
-                AddMarking(uid, marking.MarkingId, marking.MarkingColors, false);
-            else
-                forced.Add(marking, prototype);
-        }
-
-        AddHair(looks.HairStyleId, looks.HairColor);
-        AddHair(looks.FacialHairStyleId, looks.FacialHairColor);
-
-        foreach (var (marking, prototype) in forced)
-        {
-            var colors = MarkingColoring.GetMarkingLayerColors(prototype, looks.SkinColor, looks.EyeColor, humanoid.MarkingSet);
-            AddMarking(uid, marking.MarkingId, colors, false);
-        }
-
-        humanoid.MarkingSet.EnsureSpecies(profile.Species, looks.SkinColor, _markingManager, _proto);
-        humanoid.MarkingSet.EnsureDefault(humanoid.SkinColor, humanoid.EyeColor, _markingManager);
-        return;
-
-        void AddHair(string style, Color color)
-        {
-            if (_markingManager.Markings.TryGetValue(style, out var prototype)
-                && _markingManager.CanBeApplied(profile.Species, profile.Sex, prototype, _proto))
-                AddMarking(uid, style, color, false);
-        }
+        LoadOrganLooks(uid, profile, profile.Appearance.SkinColor, false);
     }
 
     /// <summary>
@@ -357,6 +254,97 @@ public abstract partial class SharedHumanoidAppearanceSystem
 
         humanoid.ProfileLoaded = true;
         Dirty(uid, humanoid);
+    }
+
+    #endregion
+
+    #region Parts of the functions above
+
+    /// <summary>
+    ///     Changes sex and colours of every organ. Sends only what changed.
+    /// </summary>
+    private void ChangeOrgans(EntityUid uid, Func<OrganProfileData, OrganProfileData> change)
+    {
+        foreach (var (_, organ) in _visual.GetOrgans<VisualOrganComponent>(uid))
+            _visual.SetOrganProfile(organ, change(organ.Comp.Profile));
+    }
+
+    /// <summary>
+    ///     Changes the colour of the skin. A limb with a colour of its own, such as one of somebody else, keeps it.
+    /// </summary>
+    private void ChangeSkin(EntityUid uid, Color skin)
+    {
+        if (_visual.GetMainProfile(uid) is { } old)
+            ChangeOrgans(uid, profile => profile.SkinColor == old.SkinColor ? profile with { SkinColor = skin } : profile);
+    }
+
+    /// <summary>
+    ///     Everything about a new sex apart from the markings. The voice becomes the usual one.
+    /// </summary>
+    private void ChangeSex(EntityUid uid, Sex oldSex, Sex sex)
+    {
+        ChangeOrgans(uid, profile => profile with { Sex = sex });
+        if (oldSex == sex || !TryGetSpecies(uid, out var species))
+            return;
+
+        _profile.SetSex(uid, sex);
+        if (GetValidEmoteVoice(species, sex, null) is { } voice)
+            _profile.SetVoice(uid, voice);
+
+        var ev = new SexChangedEvent(oldSex, sex);
+        RaiseLocalEvent(uid, ref ev);
+    }
+
+    /// <summary>
+    ///     Species, sex, voice, gender and age of a profile.
+    /// </summary>
+    private void LoadTraits(EntityUid uid, HumanoidCharacterProfile profile)
+    {
+        _profile.SetSpecies(uid, profile.Species);
+        ChangeSex(uid, GetSex(uid), profile.Sex);
+        SetEmoteVoice(uid, profile.Voice, false);
+        _profile.SetAge(uid, profile.Age);
+        _profile.SetGender(uid, profile.Gender);
+        if (TryComp<GrammarComponent>(uid, out var grammar))
+            _grammarSystem.SetGender((uid, grammar), profile.Gender);
+    }
+
+    /// <summary>
+    ///     Colours, hair and markings of a profile. The order is the one that the windows with pictures of characters always had.
+    /// </summary>
+    /// <param name="uid">The body.</param>
+    /// <param name="profile">The profile.</param>
+    /// <param name="skin">The colour of the skin, which can be another than that of the profile if that isn't allowed.</param>
+    /// <param name="checkSex">Whether markings that the sex can't have are left out.</param>
+    private void LoadOrganLooks(EntityUid uid, HumanoidCharacterProfile profile, Color skin, bool checkSex)
+    {
+        var looks = profile.Appearance;
+        ChangeOrgans(uid, organ => organ with { Sex = GetSex(uid), EyeColor = looks.EyeColor });
+        ChangeSkin(uid, skin);
+
+        looks = new HumanoidCharacterAppearance(looks.EyeColor,
+            skin,
+            _markingManager.Looks.EnsureValidMarkings(looks.Markings, profile.Species, checkSex ? profile.Sex : null, new()));
+        _layout.ToOrgans(uid, _markingManager.Looks.Dress(looks, profile.Species).Markings);
+        RaiseMarkingsChanged(uid);
+    }
+
+    /// <summary>
+    ///     Puts a marking under the others of its kind on the same layer. A full layer only takes a forced one.
+    /// </summary>
+    private void AddMarking(EntityUid uid, MarkingPrototype prototype, Marking marking)
+    {
+        var layer = prototype.BodyPart;
+        var markings = _layout.GetLayer(uid, layer) ?? new();
+        if (!marking.Forced
+            && TryGetSpecies(uid, out var species)
+            && _markingManager.Looks.GetLimit(species, layer) is { } limit
+            && markings.Count(other => !other.Forced) >= limit)
+            return;
+
+        var last = markings.FindLastIndex(other => _markingManager.TryGetMarking(other, out var worn) && worn.MarkingCategory == prototype.MarkingCategory);
+        markings.Insert(last < 0 ? markings.Count : last + 1, marking);
+        _layout.SetLayer(uid, layer, markings);
     }
 
     #endregion

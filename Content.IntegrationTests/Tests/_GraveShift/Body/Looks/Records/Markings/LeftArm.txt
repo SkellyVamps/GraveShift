@@ -207,7 +207,7 @@ TajaranLeopardLArm: leopard_l_arm
 == on Vox Unsexed, starts with #4C3366FF: over LArm Mobs/Customization/vox_tattoos.rsi, colours 1
 TattooVoxHeartLeftArm: heart_l_arm
 
-== on Vox Unsexed, starts with #937E3DFF, always has #937E3DFF: over LArm Mobs/Customization/vox_parts.rsi, colours #937E3DFF
+== on Vox Unsexed, starts with #937E3DFF, always has #937E3DFF: over LArm Mobs/Customization/vox_parts.rsi, colours 1
 VoxLArmScales: l_arm
 
 == on Vox Unsexed, starts with skin: over LArm _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 1

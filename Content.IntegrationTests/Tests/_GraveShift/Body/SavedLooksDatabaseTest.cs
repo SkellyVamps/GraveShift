@@ -12,7 +12,9 @@ using Content.Server.Administration;
 using Content.Server.Database;
 using Content.Shared._GraveShift.Humanoid;
 using Content.Shared.Administration;
+using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
+using Content.Shared.Preferences;
 using Microsoft.EntityFrameworkCore;
 using Robust.Shared.Configuration;
 using Robust.Shared.Console;
@@ -26,7 +28,7 @@ using Robust.Shared.Utility;
 namespace Content.IntegrationTests.Tests._GraveShift.Body;
 
 /// <summary>
-/// The columns for official's form of looks: old databases get them and lose nothing, and the game leaves them empty until stage 8.
+/// The columns for official's form of looks: old databases get them and lose nothing, and the game writes them when it saves.
 /// </summary>
 [TestOf(typeof(SavedLooks))]
 [Parallelizable(ParallelScope.Self)] // One after the other, so that they share a server.
@@ -41,13 +43,11 @@ public sealed class SavedLooksDatabaseTest : GameTest
     private static IEnumerable<string> Engines => CharacterDatabase.Engines;
 
     [SidedDependency(Side.Server)] private readonly MarkingManager _markings = default!;
-    [SidedDependency(Side.Server)] private readonly IComponentFactory _components = default!;
     [SidedDependency(Side.Server)] private readonly IConfigurationManager _cfg = default!;
     [SidedDependency(Side.Server)] private readonly ILogManager _log = default!;
     [SidedDependency(Side.Server)] private readonly IConsoleHost _console = default!;
-    [SidedDependency(Side.Server)] private readonly IServerDbManager _db = default!;
 
-    private MarkingCatalog Catalog => new(SProtoMan, _markings);
+    private MarkingCatalog Catalog => new(_markings);
 
     // The server's thread does the work, the asserts are on the thread of the test. See SavedCharacterTest.
     private async Task<T> Read<T>(Func<T> get)
@@ -57,7 +57,7 @@ public sealed class SavedLooksDatabaseTest : GameTest
         return result;
     }
 
-    private LooksConverter MakeConverter() => new(SProtoMan, _markings, _components);
+    private LooksConverter MakeConverter() => new(SProtoMan, _markings);
 
     private static async Task<List<string>> ReadColumns(CharacterDatabase database)
     {
@@ -88,7 +88,7 @@ public sealed class SavedLooksDatabaseTest : GameTest
     public async Task ADatabaseOfTheVersionBeforeIsUpdated([ValueSource(nameof(Engines))] string engine)
     {
         var (rows, looks) = SavedCharacterTest.ReadOldCharacters();
-        await using var database = await CharacterDatabase.Create(engine, _cfg, _log);
+        await using var database = await CharacterDatabase.Create(engine, _cfg, _log, _markings);
         await database.Migrate(MigrationBefore);
         Assert.That(await ReadColumns(database), Does.Not.Contain(OrganColumn).And.Not.Contain(CopyColumn));
         await database.Insert(rows);
@@ -116,7 +116,7 @@ public sealed class SavedLooksDatabaseTest : GameTest
     [Test]
     public async Task AnEmptyDatabaseOfTheVersionBeforeIsUpdated([ValueSource(nameof(Engines))] string engine)
     {
-        await using var database = await CharacterDatabase.Create(engine, _cfg, _log);
+        await using var database = await CharacterDatabase.Create(engine, _cfg, _log, _markings);
         await database.Migrate(MigrationBefore);
         var db = database.Open();
         Assert.That(await db.GetPlayerPreferencesAsync(SavedCharacterTest.User), Is.Null);
@@ -128,36 +128,51 @@ public sealed class SavedLooksDatabaseTest : GameTest
     }
 
     [Test]
-    [Description("The game saves the old form only. If a newer version filled the new column before, it must not hide what is saved now.")]
-    public async Task SavingACharacterLeavesTheNewColumnEmpty([ValueSource(nameof(Engines))] string engine)
+    [Description("The game saves the new form. A new character has nothing to keep. If the version before saved over it, its columns are copied, once.")]
+    public async Task SavingACharacterFillsTheNewColumn([ValueSource(nameof(Engines))] string engine)
     {
         var character = await Read(() => SampleCharacters.Make(SProtoMan, Catalog)[0]);
-        await using var database = await CharacterDatabase.Create(engine, _cfg, _log);
+        await using var database = await CharacterDatabase.Create(engine, _cfg, _log, _markings);
         var db = database.Open();
         await db.InitPrefsAsync(SavedCharacterTest.User, character);
         await db.SaveCharacterSlotAsync(SavedCharacterTest.User, character, 0);
         var row = (await database.ReadCharacterRows())[character.Name];
-        Assert.That((row[OrganColumn], row[CopyColumn]), Is.EqualTo(((string?) null, (string?) null)));
+        var first = LooksConverter.Flatten(character.Appearance.Markings)[0].MarkingId.Id;
+        Assert.That(row[OrganColumn], Does.Contain(first));
+        Assert.That(row[CopyColumn], Is.Null);
 
-        await using (var context = database.OpenContext())
-        {
-            var profile = await context.Profile.SingleAsync();
-            profile.OrganMarkings = JsonDocument.Parse("{}");
-            profile.OldLooks = JsonDocument.Parse("{}");
-            await context.SaveChangesAsync();
-        }
-
+        await ForgetTheNewForm(database);
         await database.Open().SaveCharacterSlotAsync(SavedCharacterTest.User, character, 0);
         row = (await database.ReadCharacterRows())[character.Name];
-        Assert.That((row[OrganColumn], row[CopyColumn]), Is.EqualTo(((string?) null, "{}")), "The copy of the old looks must stay.");
+        Assert.That(row[OrganColumn], Does.Contain(first));
+        Assert.That(row[CopyColumn], Does.Contain(first));
+
+        await database.Open().SaveCharacterSlotAsync(SavedCharacterTest.User, character.WithCharacterAppearance(character.Appearance.WithMarkings([])), 0);
+        var after = (await database.ReadCharacterRows())[character.Name];
+        Assert.That((after[OrganColumn], after[CopyColumn]), Is.EqualTo(("{}", row[CopyColumn])), "The copy of the old looks must stay.");
+    }
+
+    /// <summary>
+    /// What the version before does when it saves: it empties the new column and writes the old ones.
+    /// </summary>
+    private static async Task ForgetTheNewForm(CharacterDatabase database, Action<Profile>? change = null)
+    {
+        await using var context = database.OpenContext();
+        foreach (var profile in await context.Profile.ToListAsync())
+        {
+            profile.OrganMarkings = null;
+            change?.Invoke(profile);
+        }
+
+        await context.SaveChangesAsync();
     }
 
     [Test]
-    [Description("What stage 8 will do: save in the new form. The old values are copied once, and the version before still finds its characters.")]
+    [Description("All old characters saved in the new form. The old values are copied once, and the version before still finds its characters.")]
     public async Task OldCharactersAreSavedInTheNewForm([ValueSource(nameof(Engines))] string engine)
     {
         var (rows, _) = SavedCharacterTest.ReadOldCharacters();
-        await using var database = await CharacterDatabase.Create(engine, _cfg, _log);
+        await using var database = await CharacterDatabase.Create(engine, _cfg, _log, _markings);
         await database.Open().GetPlayerPreferencesAsync(SavedCharacterTest.User);
         await database.Insert(rows);
         var before = await database.ReadCharacterRows();
@@ -206,19 +221,12 @@ public sealed class SavedLooksDatabaseTest : GameTest
             }
         });
 
-        // The game of today, which only knows the old columns.
+        // Read from the old columns alone, as the version before does.
+        await ForgetTheNewForm(database);
         var loaded = await SavedCharacterTest.Load(database.Open());
         var shown = await Read(() =>
         {
-            var converter = MakeConverter();
-            return loaded.ToDictionary(entry => entry.Key,
-                entry =>
-                {
-                    var look = entry.Value.Appearance;
-                    return Describe(converter.Convert(new OldLooks(look.HairStyleId, look.HairColor, look.FacialHairStyleId, look.FacialHairColor, look.EyeColor, look.SkinColor, look.Markings),
-                        entry.Value.Species,
-                        []));
-                });
+            return loaded.ToDictionary(entry => entry.Key, entry => Describe(entry.Value.Appearance));
         });
         Assert.That(shown.OrderBy(entry => entry.Key), Is.EqualTo(looks.OrderBy(entry => entry.Key)));
 
@@ -234,27 +242,28 @@ public sealed class SavedLooksDatabaseTest : GameTest
                 });
         }
 
-        static List<string> Describe(OrganLooks looks)
+        static List<string> Describe(HumanoidCharacterAppearance looks)
         {
             return [looks.EyeColor.ToHex(), looks.SkinColor.ToHex(), ..LooksConverter.Flatten(looks.Markings).Select(LooksConverter.ToText)];
         }
     }
 
     [Test]
-    [Description("Stage 8, back to stage 7, and stage 8 again: what was chosen in between is copied too, and the untouched values stay.")]
+    [Description("This version, back to the one before, and this one again: what was chosen in between is copied too, and the untouched values stay.")]
     public async Task ASecondWayForwardMakesASecondCopy([ValueSource(nameof(Engines))] string engine)
     {
-        await using var database = await CharacterDatabase.Create(engine, _cfg, _log);
+        await using var database = await CharacterDatabase.Create(engine, _cfg, _log, _markings);
         var character = await Read(() => SampleCharacters.Make(SProtoMan, Catalog).Single(sample => sample.Name == "beard in another colour"));
+        var look = await Read(() => CharacterLook.Of(character));
         await database.Open().InitPrefsAsync(SavedCharacterTest.User, character);
+        await ForgetTheNewForm(database);
         var first = await SaveInTheNewForm();
-        Assert.That((first.HairName, first.HairColor, first.Earlier), Is.EqualTo((character.Appearance.HairStyleId, character.Appearance.HairColor.ToHex(), (JsonElement?) null)));
+        Assert.That((first.HairName, first.HairColor, first.Earlier), Is.EqualTo((look.Hair, look.HairColor.ToHex(), (JsonElement?) null)));
 
         // Without a save in between nothing is copied again.
         Assert.That((await SaveInTheNewForm()).Earlier, Is.Null);
 
-        var changed = character.WithCharacterAppearance(character.Appearance.WithHairStyleName("HumanHairLongovereye").WithHairColor(Color.Blue));
-        await database.Open().SaveCharacterSlotAsync(SavedCharacterTest.User, changed, 0);
+        await ForgetTheNewForm(database, profile => (profile.HairName, profile.HairColor) = ("HumanHairLongovereye", Color.Blue.ToHex()));
         var second = await SaveInTheNewForm();
         Assert.That((second.HairName, second.HairColor), Is.EqualTo(("HumanHairLongovereye", Color.Blue.ToHex())));
         var earlier = second.Earlier!.Value.Deserialize<SavedLooks.OldColumns>()!;
@@ -283,7 +292,7 @@ public sealed class SavedLooksDatabaseTest : GameTest
     public async Task AllCharactersAreReadInParts([ValueSource(nameof(Engines))] string engine)
     {
         var (rows, looks) = SavedCharacterTest.ReadOldCharacters();
-        await using var database = await CharacterDatabase.Create(engine, _cfg, _log);
+        await using var database = await CharacterDatabase.Create(engine, _cfg, _log, _markings);
         var db = database.Open();
         await db.GetPlayerPreferencesAsync(SavedCharacterTest.User);
         await database.Insert(rows);
@@ -303,17 +312,34 @@ public sealed class SavedLooksDatabaseTest : GameTest
     }
 
     [Test]
+    [Description("Only for characters that are still in the old form. The ones that were saved since are counted.")]
     public async Task TheCommandListsDifferencesAndChangesNothing()
     {
-        var name = $"Looks {Guid.NewGuid():N}";
-        var user = new NetUserId(Guid.NewGuid());
-        await _db.InitPrefsAsync(user,
-            await Read(() => SampleCharacters.Make(SProtoMan, Catalog).Single(character => character.Name == "unknown marking").WithName(name)),
-            default);
-        var before = await ReadCharacters();
+        var (rows, looks) = SavedCharacterTest.ReadOldCharacters();
+        await using var database = await CharacterDatabase.Create(CharacterDatabase.Sqlite, _cfg, _log, _markings);
+        var db = database.Open();
+        await db.GetPlayerPreferencesAsync(SavedCharacterTest.User);
+        await database.Insert(rows);
+        const string name = "unknown marking";
+        const string saved = "broken markings";
+        var characters = (await db.GetPlayerPreferencesAsync(SavedCharacterTest.User))!.Characters;
+        var (slot, character) = characters.Single(entry => ((HumanoidCharacterProfile) entry.Value).Name == saved);
+        await db.SaveCharacterSlotAsync(SavedCharacterTest.User, character, slot);
+        var before = await database.ReadCharacterRows();
 
+        // The command of the server, but with this database.
+        var manager = DispatchProxy.Create<IServerDbManager, OneDatabase>();
+        ((OneDatabase) manager).Database = db;
         var shell = new RecordingShell(_console);
-        await Server.WaitPost(() => _console.AvailableCommands["checksavedlooks"].Execute(shell, "checksavedlooks", []));
+        await Server.WaitPost(() =>
+        {
+            Assert.That(_console.AvailableCommands, Does.ContainKey("checksavedlooks"));
+            var command = new CheckSavedLooksCommand();
+            Server.InstanceDependencyCollection.InjectDependencies(command);
+            var field = typeof(CheckSavedLooksCommand).GetFields(BindingFlags.Instance | BindingFlags.NonPublic).Single(field => field.FieldType == typeof(IServerDbManager));
+            field.SetValue(command, manager);
+            command.Execute(shell, "checksavedlooks", []);
+        });
         for (var i = 0; i < 100 && shell.Lines.Count(line => line.Contains("Nothing was changed")) == 0 && shell.Errors.Count == 0; i++)
         {
             await RunTicksSync(5);
@@ -325,17 +351,29 @@ public sealed class SavedLooksDatabaseTest : GameTest
         {
             Assert.That(shell.Errors, Is.Empty);
             Assert.That(title, Is.GreaterThanOrEqualTo(0));
-            Assert.That(lines[title], Does.Contain(user.UserId.ToString()));
+            Assert.That(lines[title], Does.Contain(SavedCharacterTest.User.UserId.ToString()));
             Assert.That(lines[title + 1], Does.Contain("There is no such marking").And.Contain("MarkingFromAnotherServer"));
-            Assert.That(lines[^1], Does.StartWith($"{before.Count} characters checked"));
-            Assert.That(await ReadCharacters(), Is.EqualTo(before));
+            Assert.That(lines.Any(line => line.Contains(saved)), Is.False);
+            Assert.That(lines[^1], Does.StartWith($"{looks.Count} characters checked"));
         }
 
-        async Task<List<string>> ReadCharacters()
+        AssertSameRows(await database.ReadCharacterRows(), before);
+    }
+
+    /// <summary>
+    /// A manager that can do nothing but read the characters of one database.
+    /// </summary>
+    [Robust.Shared.Analyzers.Virtual]
+    public class OneDatabase : DispatchProxy
+    {
+        public ServerDbBase Database = default!;
+
+        protected override object? Invoke(MethodInfo? method, object?[]? args)
         {
-            return (await _db.GetCharactersAsync(0, int.MaxValue))
-                .Select(character => $"{character.Id} {JsonSerializer.Serialize(SavedLooks.OldColumns.Of(character))} {character.OrganMarkings?.RootElement} {character.OldLooks?.RootElement}")
-                .ToList();
+            if (method?.Name != nameof(IServerDbManager.GetCharactersAsync))
+                throw new NotSupportedException(method?.Name);
+
+            return Database.GetCharactersAsync((int) args![0]!, (int) args[1]!);
         }
     }
 

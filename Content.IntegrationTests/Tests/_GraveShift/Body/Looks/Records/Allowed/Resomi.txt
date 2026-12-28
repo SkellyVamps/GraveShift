@@ -13,7 +13,7 @@ What a character of Resomi may look like. LooksRecord says how to renew this fil
 #3B2A1D is allowed
 
 == Unsexed
-[Chest] 11 allowed, at most 10, limit 10
+[Chest] 11 allowed, all fit at once, limit 10
   ResomiBackPatch ResomiBackPatchFull ResomiBelly ResomiBodyCoat ResomiBodyLines ResomiBodyRings ResomiBodyStripes
   ResomiFluff ResomiFluffGroin ResomiFluffyChest ResomiGroinStripes
 [FacialHair] 58 would be worn, but none is offered
@@ -168,7 +168,7 @@ What a character of Resomi may look like. LooksRecord says how to renew this fil
   ResomiLLegFeathers ResomiLLegFeathersComplex
 [LeftHand] 3 allowed, all fit at once, limit 3
   ResomiLArmFade ResomiLArmFeathers ResomiLArmFeathersComplex
-[LeftLeg] 3 allowed, at most 2, limit 2
+[LeftLeg] 3 allowed, all fit at once, limit 2
   ResomiLLegCoat ResomiLLegFade ResomiLLegStripes
 [Legs] 1 allowed, all fit at once, limit none
   WFMeridianMarkingCorvidLLeg
@@ -178,16 +178,16 @@ What a character of Resomi may look like. LooksRecord says how to renew this fil
   ResomiGauzeShoulderRight ResomiGauzeStomach ResomiLeftEyePad ResomiLeftEyePatch ResomiRightEyePad ResomiRightEyePatch
 [RightArm] 2 allowed, all fit at once, limit 2
   ResomiRArmCoat ResomiRShoulderFade
-[RightFoot] 4 allowed, at most 2, limit 2
+[RightFoot] 4 allowed, at most 3, limit 2
   ResomiLFootFade ResomiRFootFade ResomiRLegFeathers ResomiRLegFeathersComplex
 [RightHand] 3 allowed, all fit at once, limit 3
   ResomiRArmFade ResomiRArmFeathers ResomiRArmFeathersComplex
-[RightLeg] 4 allowed, at most 2, limit 2
+[RightLeg] 4 allowed, at most 3, limit 2
   ResomiRLegCoat ResomiRLegFade ResomiRLegStripes WFMeridianMarkingCorvidRLeg
-[Snout] 9 allowed, at most 1, limit 1
+[Snout] 9 allowed, at most 2, limit 1
   BonemaskBeak SnoutBigBeak SnoutBigBeakShort SnoutBird SnoutBirdSmall SnoutHookBeak SnoutSlimBeak SnoutSlimBeakShort
   WFMeridianSnoutCorvidBeak
-[Tail] 18 allowed, at most 2, limit 2, required, given if none is chosen: ResomiTail, ResomiTailFeathers
+[Tail] 18 allowed, at most 12, limit 2, required, given if none is chosen: ResomiTail, ResomiTailFeathers
   FeatheryWingsBubber Featheryalt1WingsBubber Featheryalt2WingsBubber MinifeatherWingsBubber ResomiFeathersBig
   ResomiTail ResomiTailBird ResomiTailComplex ResomiTailDamaged ResomiTailDamagedFeathered ResomiTailFeathered
   ResomiTailFeathers ResomiTailStubby ResomiTailStubbyFeathered TailAvian1 TailAvian2 TailCrow TinyfeatherWingsBubber
@@ -195,7 +195,7 @@ What a character of Resomi may look like. LooksRecord says how to renew this fil
 == Male: the same as Unsexed
 
 == Female: compared with Unsexed
-[Chest] 12 allowed, at most 10, limit 10
+[Chest] 12 allowed, all fit at once, limit 10
 - 11
 + 12
 + WFMeridianMarkingCorvidChestFeminine

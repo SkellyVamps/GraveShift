@@ -627,7 +627,9 @@ public sealed class CharacterVoiceEditorTest : VoiceSoundGameTest
             var marked = Part.Choices.Where(choice => choice.Button.Pressed).Select(choice => choice.Preset?.ID).ToList();
             Assert.That(Part.Custom.Visible, Is.True, when);
             Assert.That(Part.Custom.Pressed, Is.EqualTo(preset == "Custom"), when);
-            Assert.That(Part.Custom.Disabled, Is.EqualTo(preset != "Custom"), when);
+            // Nobody can change the voice of an IPC. The random button may pick one.
+            var builtIn = CProtoMan.Index(CProtoMan.Index(_editor.Profile!.Species).Prototype).HasComp<VoiceChatEffectComponent>(Client.EntMan.ComponentFactory);
+            Assert.That(Part.Custom.Disabled, Is.EqualTo(preset != "Custom" || builtIn), when);
             Assert.That(marked, Is.EqualTo(preset == "Custom" ? [] : new[] { preset }), when);
         });
     }

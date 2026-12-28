@@ -72,7 +72,8 @@ public sealed class EveryMarkingTest : LooksTest
             return $"{text}, forced colours";
 
         var uid = SpawnCharacter(WithMarkings(BareProfile(worn.Species, worn.Sex), [worn.Marking.ID]));
-        var forced = Looks.Markings(uid).First(m => m.MarkingId == worn.Marking.ID).MarkingColors;
+        // Nobody may have a limb for it. Then it is listed as not drawn, without colours.
+        var forced = Looks.Markings(uid).Where(m => m.MarkingId == worn.Marking.ID).SelectMany(m => m.MarkingColors).ToList();
         SEntMan.DeleteEntity(uid);
         return $"{text}, always has {string.Join(" ", Shorten(forced.Select(c => ColorName(c, skin))))}";
     }

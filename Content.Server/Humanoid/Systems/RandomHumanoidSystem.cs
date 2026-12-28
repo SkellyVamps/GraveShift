@@ -19,8 +19,6 @@ public sealed partial class RandomHumanoidSystem : EntitySystem
     [Dependency] private ISerializationManager _serialization = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
 
-    [Dependency] private HumanoidAppearanceSystem _humanoid = default!;
-
     /// <inheritdoc/>
     public override void Initialize()
     {
@@ -48,8 +46,6 @@ public sealed partial class RandomHumanoidSystem : EntitySystem
 
         _metaData.SetEntityName(humanoid, prototype.RandomizeName ? profile.Name : name);
 
-        _humanoid.LoadProfile(humanoid, profile);
-
         if (prototype.Components != null)
         {
             foreach (var entry in prototype.Components.Values)
@@ -61,6 +57,9 @@ public sealed partial class RandomHumanoidSystem : EntitySystem
         }
 
         EntityManager.InitializeAndStartEntity(humanoid);
+
+        // GraveShift - the profile was loaded before the start, which then gave the usual looks of the species. So only
+        // RandomHumanoidAppearance makes random looks, as always.
 
         return humanoid;
     }

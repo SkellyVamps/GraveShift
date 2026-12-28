@@ -22,7 +22,6 @@ namespace Content.Goobstation.Shared.SecondSkin;
 
 public abstract partial class SharedSecondSkinSystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _proto = default!;
 
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private ActionContainerSystem _actionContainer = default!;
@@ -168,20 +167,13 @@ public abstract partial class SharedSecondSkinSystem : EntitySystem
 
     private void InitializeUser(Entity<SecondSkinUserComponent> user, Entity<SecondSkinComponent> secondSkin)
     {
-        if (!TryComp(user, out HumanoidAppearanceComponent? appearance)
-            || !_humanoid.TryGetSpecies(user, out var speciesId)) // GraveShift
+        if (!TryComp(user, out HumanoidAppearanceComponent? appearance))
             return;
-
-        var species = _proto.Index(speciesId);
-        var spriteSet = _proto.Index(species.SpriteSet);
 
         foreach (var layer in user.Comp.Layers)
         {
-            string? id = null;
-            if (spriteSet.Sprites.TryGetValue(layer, out var spriteLayer))
-                id = spriteLayer;
-            // GraveShift
-            _humanoid.SetCustomBaseLayer(user, layer, new CustomBaseLayerInfo(id, secondSkin.Comp.Color, user.Comp.Shader), false, appearance);
+            // GraveShift - without a picture, the limb keeps its own
+            _humanoid.SetCustomBaseLayer(user, layer, new CustomBaseLayerInfo(null, secondSkin.Comp.Color, user.Comp.Shader), false, appearance);
         }
 
         Dirty(user.Owner, appearance);

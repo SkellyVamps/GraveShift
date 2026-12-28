@@ -1,5 +1,5 @@
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Shared.Humanoid;
-using Content.Shared.Humanoid.Markings;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs.Systems;
@@ -20,6 +20,7 @@ public sealed partial class ObraDinnClockSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private SharedHumanoidAppearanceSystem _humanoidAppearance = default!;
+    [Dependency] private VoiceCharacterBodySystem _characterVoice = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -106,12 +107,16 @@ public sealed partial class ObraDinnClockSystem : EntitySystem
 
             var hologram = PredictedSpawnAtPosition (proto.ID, witness.Loc);
 
-            _humanoidAppearance.CloneAppearance(witness.Uid, hologram);
+            // GraveShift start - as they looked when the death happened
+            if (witness.Looks is { } looks)
+            {
+                _humanoidAppearance.LoadLooks(hologram, looks);
+                _characterVoice.Copy(witness.Uid, hologram);
+            }
+            // GraveShift end
 
             _metaData.SetEntityName(hologram, Loc.GetString("obradinn-hologram-name"));
             _mobstate.ChangeMobState(hologram, witness.MobState);
-
-            _humanoidAppearance.SetMarkings(hologram, witness.Markings); // GraveShift - makes sure Hair stays the same as when the death happened
 
             //add despawn
             var despawn = EnsureComp<TimedDespawnComponent>(hologram);

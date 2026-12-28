@@ -184,7 +184,7 @@ SlimeGradientRightLeg: gradient_r_leg
 WFMeridianMarkingBovineRLeg: bovine_r_leg
 WFMeridianMarkingTigerSpotRLeg: tiger_spot_r_leg
 
-== on Vox Unsexed, starts with #937E3DFF, always has #937E3DFF: over RLeg Mobs/Customization/vox_parts.rsi, colours #937E3DFF
+== on Vox Unsexed, starts with #937E3DFF, always has #937E3DFF: over RLeg Mobs/Customization/vox_parts.rsi, colours 1
 VoxRLegScales: r_leg
 
 == on Vox Unsexed, starts with skin: over RLeg _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 1

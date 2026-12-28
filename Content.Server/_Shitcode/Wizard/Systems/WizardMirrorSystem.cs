@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
+using Content.Shared.Chat.Prototypes; // GraveShift
 using Content.Goobstation.Shared.SlaughterDemon;
 using Content.Server.Humanoid;
 using Content.Server.Mind;
@@ -121,7 +122,7 @@ public sealed class WizardMirrorSystem : SharedWizardMirrorSystem
 
         _meta.SetEntityName(target, profile.Name);
         _humanoid.SetSex(target, profile.Sex, false, humanoid);
-        _humanoid.SetEmoteVoice(target, profile.Sex == oldSex ? oldVoice : null, false, humanoid); // GraveShift - a new sex has its usual voice
+        _humanoid.SetEmoteVoice(target, profile.Sex == oldSex ? oldVoice : (ProtoId<EmoteSoundsPrototype>?) null, false, humanoid); // GraveShift - a new sex has its usual voice
 
         // GraveShift - eyes, skin, hair and markings
         _humanoid.LoadLooksInAnyColor(target, profile, humanoid);

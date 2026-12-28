@@ -2,6 +2,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared.Humanoid; // GraveShift
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
@@ -39,10 +40,12 @@ public sealed partial class SaturationRequirement : JobRequirement
         var mark = IoCManager.Resolve<MarkingManager>();
 
         // Check if person is bald or has a hairstyle to begin with
-        if (profile.Appearance.HairStyleId == Bald || !mark.HasHair(profile.Species))
+        // GraveShift start
+        if (profile.Appearance.GetStyle(HumanoidVisualLayers.Hair) is not { } hair || hair.MarkingId == Bald || !mark.HasHair(profile.Species, protoManager))
             return true;
 
-        var saturation = Color.ToHsv(profile.Appearance.HairColor).Y;
+        var saturation = Color.ToHsv(hair.MarkingColors.FirstOrNull() ?? Color.Black).Y;
+        // GraveShift end
         var failed = Inverted
             ? HairColorSaturation > saturation
             : HairColorSaturation < saturation;

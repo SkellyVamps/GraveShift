@@ -13,7 +13,7 @@ What a character of Rodentia may look like. LooksRecord says how to renew this f
 #3B2A1D is allowed
 
 == Male
-[Chest] 40 allowed, at most 10, limit 10
+[Chest] 40 allowed, at most 12, limit 10
   ChestBackstabbed ChestCutHere ChestHeavyTattoos ChestNecklace ChestStar ChestTwistingLeft ChestTwistingRight
   HumanoidAbs ProstheticShoulderL ProstheticShoulderR RodentiaChestCountershade RodentiaChestFawn RodentiaChestHooded
   SpeciesAdaptorRodentiaTorsoFemale TattooAnchor TattooCode1 TattooCode2 TattooCode3 TattooDragon TattooLoops
@@ -178,10 +178,10 @@ What a character of Rodentia may look like. LooksRecord says how to renew this f
   WFMeridianMarkingOtterHeadHead WFMeridianMarkingPossumHead WFMeridianMarkingRaccoonHead
   WFMeridianMarkingRaccoonSpotHead WFMeridianMarkingRatSpotHead WFMeridianMarkingRedPandaHead
   WFMeridianMarkingRedPandaHeadHead WFMeridianMarkingSkunkHead
-[HeadSide] 9 allowed, at most 8, limit 8
+[HeadSide] 9 allowed, all fit at once, limit 8
   HeadEarrings HeadEarringsDrop HeadEarringsWeights RodentiaCheeksFluff RodentiaCheeksFluffAlt
   RodentiaCheeksFluffAltCounter RodentiaCheeksFluffCounter RodentiaCheeksRound RodentiaCheeksRoundCounter
-[HeadTop] 30 allowed, at most 8, limit 8, required, given if none is chosen: RodentiaHeadTopEarDefault
+[HeadTop] 30 allowed, at most 9, limit 8, required, given if none is chosen: RodentiaHeadTopEarDefault
   EarsBunny EarsBunnyAlt EarsKangaroo EarsMouse EarsMouse2 EarsMurid EarsPossum EarsRabbit EarsRabbitAlt EarsRabbitLop
   EarsRaccoon EarsSkunk EarsSquirrel RodentiaHeadTopEarBat RodentiaHeadTopEarBatLarge RodentiaHeadTopEarDefault
   RodentiaHeadTopEarHamster RodentiaHeadTopEarLong RodentiaHeadTopEarMouse RodentiaHeadTopEarMouseLarge
@@ -193,15 +193,15 @@ What a character of Rodentia may look like. LooksRecord says how to renew this f
   WFMeridianMarkingLoversGrayscaleLArm WFMeridianMarkingLowerLimbLArm WFMeridianMarkingRaggedGrayscaleLArm
   WFMeridianMarkingRatSpotLArm WFMeridianMarkingRedPandaLArm WFMeridianMarkingReddishGrayscaleLArm
   WFMeridianMarkingSplotchesLArm
-[LeftFoot] 10 allowed, at most 2, limit 2
+[LeftFoot] 10 allowed, at most 3, limit 2
   FootDollJointsTattooLeft FootHeavyTattoosLeft RodentiaFootLeftBasic WFMeridianMarkingClawTipsLFoot
   WFMeridianMarkingLoversGrayscaleLFoot WFMeridianMarkingOtieLFoot WFMeridianMarkingPossumSockLFoot
   WFMeridianMarkingRaggedGrayscaleLFoot WFMeridianMarkingReddishGrayscaleLFoot WFMeridianMarkingSplotchesLFoot
-[LeftHand] 11 allowed, at most 3, limit 3
+[LeftHand] 11 allowed, at most 5, limit 3
   HandBraceletLeft HandDollJointsTattooLeft HandHeavyTattoosLeft HandProstheticLeft HandRingsLeft HandTwistingLeft
   RodentiaHandLeftBasic WFMeridianMarkingClawTipsLHand WFMeridianMarkingPossumSockLHand WFMeridianMarkingRaccoonLHand
   WFMeridianMarkingSplotchesLHand
-[LeftLeg] 14 allowed, at most 2, limit 2
+[LeftLeg] 14 allowed, at most 3, limit 2
   LegDollJointsTattooLeft LegHeavyTattoosLeft LegTwistingLeft RodentiaLegLeftBasic RodentiaLegLeftCountershade
   WFMeridianMarkingLegBandLLeg WFMeridianMarkingLoversGrayscaleLLeg WFMeridianMarkingRaccoonLLeg
   WFMeridianMarkingRaggedGrayscaleLLeg WFMeridianMarkingRatSpotLLeg WFMeridianMarkingRedPandaLLeg
@@ -211,20 +211,20 @@ What a character of Rodentia may look like. LooksRecord says how to renew this f
   GauzeLowerArmRight GauzeLowerLegLeft GauzeLowerLegRight GauzeRighteyePad GauzeRighteyePatch GauzeShoulder GauzeStomach
   GauzeUpperArmRight GauzeUpperLegLeft GauzeUpperLegRight Neckfur PiercingLeftEar PiercingRightEar TattooEyeshadowLower
   TattooEyeshadowUpper
-[RightArm] 15 allowed, at most 2, limit 2
+[RightArm] 15 allowed, at most 3, limit 2
   ArmDollJointsTattooRight ArmHeavyTattoosRight ArmProstheticRight ArmTwistingRight RodentiaArmRightBasic TattooCode4
   TattooCode5 TattooHeartR WFMeridianMarkingLoversGrayscaleRArm WFMeridianMarkingLowerLimbRArm
   WFMeridianMarkingRaggedGrayscaleRArm WFMeridianMarkingRatSpotRArm WFMeridianMarkingRedPandaRArm
   WFMeridianMarkingReddishGrayscaleRArm WFMeridianMarkingSplotchesRArm
-[RightFoot] 8 allowed, at most 2, limit 2
+[RightFoot] 8 allowed, at most 3, limit 2
   FootDollJointsTattooRight FootHeavyTattoosRight RodentiaFootRightBasic WFMeridianMarkingClawTipsRFoot
   WFMeridianMarkingPossumSockRFoot WFMeridianMarkingRaggedGrayscaleRFoot WFMeridianMarkingReddishGrayscaleRFoot
   WFMeridianMarkingSplotchesRFoot
-[RightHand] 11 allowed, at most 3, limit 3
+[RightHand] 11 allowed, at most 5, limit 3
   HandBraceletRight HandDollJointsTattooRight HandHeavyTattoosRight HandProstheticRight HandRingsRight HandTwistingRight
   RodentiaHandRightBasic WFMeridianMarkingClawTipsRHand WFMeridianMarkingPossumSockRHand WFMeridianMarkingRaccoonRHand
   WFMeridianMarkingSplotchesRHand
-[RightLeg] 14 allowed, at most 2, limit 2
+[RightLeg] 14 allowed, at most 3, limit 2
   LegDollJointsTattooRight LegHeavyTattoosRight LegTwistingRight RodentiaLegRightBasic RodentiaLegRightCountershade
   WFMeridianMarkingLegBandRLeg WFMeridianMarkingLowerLimbRLeg WFMeridianMarkingRaccoonRLeg
   WFMeridianMarkingRaggedGrayscaleRLeg WFMeridianMarkingRatSpotRLeg WFMeridianMarkingRedPandaRLeg
@@ -247,7 +247,7 @@ What a character of Rodentia may look like. LooksRecord says how to renew this f
   UndergarmentTopTanktopRodentia
 
 == Female: compared with Male
-[Chest] 45 allowed, at most 10, limit 10
+[Chest] 45 allowed, at most 12, limit 10
 - 40
 - RodentiaChestCountershade
 - RodentiaChestHooded

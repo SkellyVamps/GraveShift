@@ -5,9 +5,7 @@
   name: species-name-vulpkanin
   roundStart: true
   prototype: MobVulpkanin
-  sprites: MobVulpkaninSprites
   defaultSkinTone: "#985629"
-  markingLimits: MobVulpkaninMarkingLimits
   markingsGroup: Vulpkanin # GraveShift: the group that markings name
   dollPrototype: MobVulpkaninDummy
   skinColoration: Hues
@@ -22,82 +20,6 @@
   voices:
   - MaleVulpkanin
   - FemaleVulpkanin
-
-- type: speciesBaseSprites
-  id: MobVulpkaninSprites
-  sprites:
-    Head: MobVulpkaninHead
-    Face: MobHumanoidAnyMarking
-    Hair: MobHumanoidAnyMarking
-    FacialHair: MobHumanoidAnyMarking
-    Snout: MobHumanoidAnyMarking
-    Chest: MobVulpkaninChest
-    Groin: MobVulpkaninGroin
-    HeadTop: MobHumanoidAnyMarking
-    HeadSide: MobHumanoidAnyMarking
-    UndergarmentTop: MobHumanoidAnyMarking
-    UndergarmentBottom: MobHumanoidAnyMarking
-    Tail: MobHumanoidAnyMarking
-    Eyes: MobHumanoidEyes
-    LArm: MobVulpkaninLArm
-    RArm: MobVulpkaninRArm
-    LHand: MobVulpkaninLHand
-    RHand: MobVulpkaninRHand
-    LLeg: MobVulpkaninLLeg
-    RLeg: MobVulpkaninRLeg
-    LFoot: MobVulpkaninLFoot
-    RFoot: MobVulpkaninRFoot
-
-- type: markingPoints
-  id: MobVulpkaninMarkingLimits
-  points:
-    Hair:
-      points: 1
-      required: false
-    FacialHair:
-      points: 1
-      required: false
-    Tail:
-      points: 1
-      required: true
-      defaultMarkings: [ VulpTail ]
-    RightLeg:
-      points: 2
-      required: false
-    RightFoot:
-      points: 2
-      required: false
-    LeftLeg:
-      points: 2
-      required: false
-    LeftFoot:
-      points: 2
-      required: false
-    RightArm:
-      points: 2
-      required: false
-    RightHand:
-      points: 3
-      required: false
-    LeftArm:
-      points: 2
-      required: false
-    LeftHand:
-      points: 3
-      required: false
-    Snout:
-      points: 1
-      required: false
-    HeadTop:
-      points: 3
-      required: true
-      defaultMarkings: [ VulpEar ]
-    HeadSide:
-      points: 2
-      required: false
-    Overlay:
-      points: 2
-      required: false
 
 - type: humanoidBaseSprite
   id: MobVulpkaninHead

@@ -48,8 +48,8 @@ What a character of Shadowkin may look like. LooksRecord says how to renew this 
 [Overlay] 21 allowed, all fit at once, limit none
   BodyShadekinArrow BodyShadekinBlackHole BodyShadekinBrace BodyShadekinBrawly BodyShadekinHeart BodyShadekinInk
   BodyShadekinInk2 BodyShadekinInk3 BodyShadekinInk4 BodyShadekinInk5 BodyShadekinInk6 BodyShadekinInkAnim
-  BodyShadekinLines BodyShadekinShield BodyShadekinVacuum Neckfur PiercingLeftEar PiercingRightEar TattooEyeshadowLower
-  TattooEyeshadowUpper WFMeridianMarkingTigerStripeLLeg
+  BodyShadekinLines BodyShadekinShield BodyShadekinVacuum Neckfur PiercingLeftEar* PiercingRightEar*
+  TattooEyeshadowLower TattooEyeshadowUpper WFMeridianMarkingTigerStripeLLeg
 [RightArm] 9 allowed, all fit at once, limit none
   ArmDollJointsTattooRight ArmHeavyTattoosRight ArmProstheticRight ArmTwistingRight TattooCode4 TattooCode5 TattooHeartR
   WFMeridianMarkingFlooferSockRArm WFMeridianMarkingTigerStripeRArm
@@ -62,9 +62,9 @@ What a character of Shadowkin may look like. LooksRecord says how to renew this 
   LegDollJointsTattooRight LegHeavyTattoosRight LegTwistingRight WFMeridianMarkingSkunkRLeg
   WFMeridianMarkingTigerStripeRLeg
 [Tail] 21 allowed, at most 1, limit 1, required, given if none is chosen: TailShadowkin
-  FelinidTiger Tail9sune TailCatBig TailCatBigWag TailShadekinMedium TailShadekinMediumTwoColored TailShadekinShorter
-  TailShadekinShorterBrush TailShadowkin TailShadowkinBig TailShadowkinBigFluff TailShadowkinMedium TailShadowkinShorter
-  TailSkunk TailStripe TailThreeCat TailThreeCatWag TailTwoCat TailTwoCatWag WFMeridianTailShadekinFluffy
-  WFMeridianTailShadekinStriped
+  FelinidTiger* Tail9sune* TailCatBig* TailCatBigWag* TailShadekinMedium* TailShadekinMediumTwoColored*
+  TailShadekinShorter* TailShadekinShorterBrush* TailShadowkin* TailShadowkinBig* TailShadowkinBigFluff*
+  TailShadowkinMedium* TailShadowkinShorter* TailSkunk* TailStripe* TailThreeCat* TailThreeCatWag* TailTwoCat*
+  TailTwoCatWag* WFMeridianTailShadekinFluffy* WFMeridianTailShadekinStriped*
 
 == Female: compared with Male

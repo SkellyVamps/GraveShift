@@ -17,8 +17,18 @@ drafts that were judged against each other; "First" and "Second" are those draft
 - Ears and an appendix are added as organs, as in official's bodies. They exist and drop when somebody is gibbed, but do nothing else
   for now. This goes against the design's recommendation; add them in stage 5 with the new body lists, and let the recorded body lists
   of stage 0 change by exactly these two organs in stage 6.
-- Random markings only come with the random button in the character editor, with official's chance of 60 percent for each free place.
+- Random markings only come with the random button in the character editor: at most one for each body area, with a chance of 30 percent
+  (2026-12-27; official's 60 percent for each free place would give a human about 97 with our limits).
   Random crew, ghost roles and scrambled DNA stay without.
+- For stage 8 (2026-12-27):
+  - Someone who loses the eyes organ loses the eyes in the picture too, as in official.
+  - Slime people, Diona, Yowies and banana people keep eyes that are only a picture on the head.
+  - Zombies get official's look: markings on the tail, the sides and top of the head and the snout take the zombie colour too.
+  - The magic mirror applies everything in one go as in official: 7 seconds on somebody else, a third of it on oneself.
+  - Hair and beard are chosen in official's marking window. The hair section with its tiles, its preview and "beard matches hair" goes.
+  - Markings on layers that never show on a species (21 pairs of species and layer) are no longer offered. Saved characters look as before.
+  - Markings of which only a part is missing (the 16 pairs below) are drawn completely, also on saved characters: the parts on `TailBehind`
+    and `TailOversuit` of Chitinid, Feroxi, Harpy, IPC, Resomi, Rodentia, Shadowkin and Vulpkanin. They stay offered.
 
 ## 1. Verdict on the two designs
 
@@ -87,7 +97,7 @@ Client: the facade does nothing while the engine applies server state.
 ## 6. Looks
 
 - Each limb gets `VisualOrgan` and `VisualOrganMarkings`. The look stays on the limb, so it leaves and returns with it.
-- `HumanoidAppearanceSystem` stays as a facade. A reduced Goob component keeps size, bark, custom base layers and shader. The height and width code scales the whole mob and stays.
+- `HumanoidAppearanceSystem` stays as a facade. A reduced Goob component keeps size, bark, custom base layers and shader. The height and width code stays. It changes only the hitbox, here and in Goob, not how big somebody looks.
 - Exactly one organ owns each layer. Official throws an error on two owners and silently drops markings with none. Wings, Special and all tail layers belong to the Torso, Face to the Head, Groin to the Groin.
 - Why tails belong to the torso: official's torso entry already lists Tail in a set that only adds on inheritance, and official's saved and exported format files tails there. Today losing the groin hides the tail, so a small Goob rule hides tail layers while the groin is missing.
 - `MarkingLayerData` gets two optional fields, `Layer` and `ColorLink`. `MarkingPrototype` keeps `Wagging`. One marked line in the client's `VisualBodySystem` sends markings that use them to Goob's drawing. Layer names stay `{marking}-{state}`, as in both systems.
@@ -142,7 +152,8 @@ Stages 0 to 5 are small to medium and go out one by one. Stages 6 and 8 are very
 
 ## 11. Stages
 
-**Done:** 0 to 7 (2026-12-27). What they taught:
+**Done:** 0 to 8 (2026-12-28). Stage 8 was built in two halves, looks on the organs (8a) and saved characters with all windows (8b), which
+go out as one change. What they taught:
 
 - Attaching checks the kind of limb but not the side today. The new attach code must check the side too.
 - A loaded body has no wound links, damage or blood today, so the rewritten `SaveLoadReparentTest` can't compare them with today.
@@ -155,8 +166,8 @@ Stages 0 to 5 are small to medium and go out one by one. Stages 6 and 8 are very
   act. `XenomorphLarvaSystem` takes the larva out of whatever holds it. The slot in the limb added and removed events is the hand
   name and must keep its value. A limb put into the chest is linked to it as a wound child.
 - For stage 8: the second skin, hulk, zombie and wizard mirror change looks without sending them and send the component themselves,
-  so the functions must then send the organs. The changeling stores a component and the Obra Dinn clock a `MarkingSet`; both change
-  again. `MarkingGridPicker` is the one named exception and is replaced there.
+  so the functions must then send the organs. The changeling and the Obra Dinn clock keep a copy of
+  the organs' looks.
 
 From stage 2 (names):
 
@@ -267,7 +278,7 @@ From stage 7 (database column and converter, nothing uses them in play yet):
   earliest and doesn't know the categories, so ours stays.
 - **Default markings are never saved.** `EnsureValid` doesn't add them, `Dress` does, for a body or the picture in the lobby only.
   Otherwise the tail, ears or IPC limbs that nobody chose would keep their old colour when the player changes the skin colour. `Dress`
-  adds them as `MarkingSet.EnsureDefault` does it today, also for categories that aren't called required, but never one that is there
+  adds them as `MarkingSet.EnsureDefault` did it, also for categories that aren't called required, but never one that is there
   already. Official's `EnsureValidLimits` puts them into the saved looks, so stage 8 must not take that part.
 - `Dress` also sets the colours that the game sets itself (skin colour on some layers, markings with a forced colour). In stage 8
   official's `ResolveMarkings` does that.
@@ -292,6 +303,85 @@ From stage 7 (database column and converter, nothing uses them in play yet):
   it, as today.
 - Before stage 8 goes live, a host runs `checksavedlooks` on the server. It changes nothing and lists each difference in the console and
   the log, also another order than in a round today.
+
+From stage 8 (looks are stored on the organs and drawn from them; profile, database, editor, mirrors, admin window and character files
+have official's form):
+
+- Where things are: `VisualOrgan` (picture, sex, colours) and `VisualOrganMarkings` on limbs and eyes, `HumanoidProfile` (species, sex,
+  gender, age, voice), `VisualBody` and `HideableHumanoidLayers` on the body. `HumanoidAppearanceComponent` only keeps what no organ can
+  hold: own pictures of single layers, layers that are always hidden, height and width, and the bark voice.
+- `SharedHumanoidAppearanceSystem` stays the door for all game code. `MarkingLayoutSystem` is the only place that reads and writes the
+  markings on the organs of a body as a whole. `LooksDoorsTest` guards both.
+- **An organ is only found by `Organ.category`.** Without it nothing is drawn or loaded. `Partial/limb_categories.yml` has the categories of
+  the basic limbs and eyes, `LayerOwnerTest` checks all.
+- Data: `Partial/limb_looks.yml` (pictures of limbs and eyes), `Partial/humanoid_components.yml`, `Body/species_limbs.yml` (own limbs of
+  Dwarf and Banana Men, own eyes of 18 species), `markings_groups.yml` (limits, defaults, rules for each species). `Partial` entries only
+  work in the folder `Partial`.
+- A layer is closed for a species if no limb lists it in `markingData.layers`. The 16 pairs are drawn because the mobs and dolls of the
+  eight species have the sprite layers `TailBehind` and `TailOversuit`; nothing else decides that.
+- Only bodies with `VisualBody` are drawn from their organs. Slimes, xenomorphs, drones and others have organs with a picture that must not
+  show, and some bodies have no sprite at all.
+- Markings are always drawn for the whole body: torso, groin, head, eyes, then the other limbs by name. The first one drawn lies on top.
+  If a foot and a leg both have a marking on the leg, the one of the foot lies on top. The order between two limbs isn't saved.
+- `OwnColor` keeps the colour of a prosthetic. New limbs and eyes without it take the picture of the body's species and its colours
+  (`AdaptLimb`), a limb that had an owner (`BodyPart.HadOwner`) stays as it was.
+- Every limb that can get onto a character needs `VisualOrgan`, also one without a picture of its own (cyborg, xenomorph, animal). Without
+  it `AdaptLimb` does nothing and the limb is invisible.
+- Copied looks bring the picture of each organ and its `SexStateOverrides`. These aren't sent to the client, so a new colour never picks
+  the picture anew. Markings on layers that no organ of the new body owns stay on the organ they were copied to.
+- The tail belongs to the torso and is hidden while the groin is gone; the severed groin shows it.
+- The dolls in windows have the body of their species, so they also get what its limbs give, like the flight of a harpy, but not everything
+  a mob has. Code that a limb switches on must not count on components like `GravityAffected`.
+- Size is loaded before the limbs exist, the looks afterwards. Together at map start the hitbox for fire would be scaled twice.
+  Don't call `LoadProfile` before map start, it logs an error.
+- Shared and client code: write `new() { x }` instead of `[x]` for a `List`, the client refuses the short form.
+- `CooksAs` lets the microwave treat an organ as another one. The eyeball soup takes the 16 new eyes that way.
+- A mob that inherits from official's picture data can't clear it (`!Clear` and `data: {}` keep the value of the parent).
+- `HumanoidCharacterAppearance` has official's form: markings by organ, then layer. `MarkingManager.GetOffered` alone says what a window
+  offers (`GetOfferedStyles` for hair and beards), `NotOffered` of a marking group closes a layer for new choices only. So Hydrakin keep
+  hair and Resomi keep beards that they have.
+- All windows (character editor, magic mirror, wizard mirror, admin window) use `MarkingsViewModel` and official's `MarkingPicker`. In
+  each, set `OrganProfileData` before `OrganData`, or the window stays empty the first time. A window that turns to another character
+  calls `ForgetStyleColors`, or new hair gets the colour of the character before.
+- Setting `OrganProfileData` or `OrganData` builds all tabs anew and leads back to the first layer. Do it only if they changed. To put
+  what is worn first in the lists again, call `PutWornFirst`. It keeps the tabs.
+- The controls of the marking window only listen to the model while they are on the screen, so each brings itself up to date in
+  `EnteredTree`. The character editor in a round is filled before it is shown.
+- `LoadProfile` corrects the skin to what the species allows, also for pictures. The wizard mirror allows any colour, so its picture needs
+  `LoadLooksInAnyColor` afterwards.
+- `HumanoidCharacterAppearance.GetMarking` gives what lies on top of a layer, `GetStyle` gives the hair or beard. The comb of a Vox lies on
+  the layer `Hair`, too.
+- A layer without a limit keeps at most 10 of the same marking (`LooksConverter.MaxCopies`), against changed clients.
+- Official's window sends each click of the magic mirror. Ours sends everything with the button "Apply", and the server checks it when it
+  arrives and when the time is over. Markings above a limit that somebody wears already are never cut.
+- **Old limits:** `Body/old_marking_limits.yml` (`OldMarkingLimitsPrototype`) is what is left of `markingPoints`: how many markings of each
+  kind a species could have, and its default markings. `LooksConverter` needs it for characters with more markings than a layer holds
+  now, for the order of default markings and for the comparison in `checksavedlooks`. A new species has none and goes by its marking
+  group. `MarkingFilesTest` checks that the default markings in both files agree, so a new default goes into both.
+- `markingCategory` of 406 markings and the enum `MarkingCategories` stay: they say which kind lies on top on a layer with several
+  kinds, that hair replaces hair but not the comb of a Vox, and from where a marking takes its colour (`CategoryColoring`).
+- `MarkingManager.cs` is official's file again with a few marked changes. Ours is in `MarkingManager.Offer.cs`. `EnsureValidLimits` and
+  `EnsureValidGroupAndSex` are official's and not for saved characters, because the first adds default markings: use
+  `MarkingManager.Looks`.
+- Colouring rules take a flat list of markings as in official. Rules that ask for a kind, such as hair, need the markings of the whole body
+  in it (`LooksConverter.Flatten`), not only those of one layer.
+- `SharedVisualBodySystem.ApplyProfileTo` of official stays switched off: `LoadProfile` of the facade does it with default markings, forced
+  colours and size.
+- Character files: `HumanoidProfileExportV1` is the old form with all our fields, `HumanoidProfileExportV2` today's. Version 1 goes through
+  the same conversion as the database. We write version 2. No version counts as 1, an unknown one is refused, and so is a file with more
+  than 50000 YAML nodes. A file without height and width gets the usual size of the species.
+- `VersionChangeTest` compares with a copy of the old rules (`LooksConverter.Compare`), not with the old program. It lists the differences
+  that are allowed.
+- Single `humanoidBaseSprite` entries stay: zombie and hulk name one, and the admin window accepts any of them as text. Whether the
+  other 548 may go is a question for the owner.
+- Known and older than stage 8: `HumanoidCharacterProfile.EnsureValid` checks markings before it corrects a sex that the species doesn't have.
+- **A marking on a layer that the species doesn't show stays in the saved character**, unseen, as before. The converter puts it on the
+  organ that has the layer on a human, else on the torso. Only `WithNewSpecies`, for windows in which somebody changes the species,
+  takes it off. So `ValidateMarkings` of the marking window doesn't call official's `EnsureValidLayers`.
+- The skin colour that a layer forces on its markings is put on by `Dress`. The profile keeps the colour that the player chose.
+- Unknown markings and unknown hair aren't loaded into a profile. After the next save only the copy `OldLooks` has them.
+- `checksavedlooks` compares only characters that are still in the old form, and counts the others.
+
 
 ### 0a. Safety net: body behaviour
 

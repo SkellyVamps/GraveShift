@@ -39,9 +39,6 @@
     normalState: Resomi_minor_burning
     alternateState: Resomi_burning
   - type: HumanoidAppearance
-    species: Resomi
-    undergarmentTop: null # none made, but they might not even need these too diff bodytype
-    undergarmentBottom: null
   - type: Icon
     sprite: _Floofstation/Mobs/Species/Resomi/parts.rsi
     state: full
@@ -235,6 +232,7 @@
     - 7,0,7,1
   - type: Sprite # goob - in game visuals
     layers:
+    - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # GraveShift - both parts of tails that have several pictures
     - map: [ "enum.HumanoidVisualLayers.Groin" ]
     - map: [ "enum.HumanoidVisualLayers.Chest" ]
     - map: [ "enum.HumanoidVisualLayers.Head" ]
@@ -263,6 +261,7 @@
     - map: [ "eyes" ]
     - map: [ "id" ]
     - map: [ "back" ]
+    - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # GraveShift
     - map: [ "neck" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
@@ -278,18 +277,17 @@
       sprite: "Effects/creampie.rsi"
       state: "creampie_resomi"
       visible: false
+    - map: [ "enum.HumanoidVisualLayers.UndergarmentBottom" ] # GraveShift
+    - map: [ "enum.HumanoidVisualLayers.UndergarmentTop" ] # GraveShift
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyResomi, BaseSpeciesDummy ] # GraveShift
   id: MobResomiDummy
   categories: [ HideSpawnMenu ] #Goobstation - clean up spawn menu
   save: false
   description: A dummy resomi meant to be used in character setup.
   components:
   - type: HumanoidAppearance
-    species: Resomi
-    undergarmentTop: null # none made, but they might not even need these too diff bodytype
-    undergarmentBottom: null
   - type: Hands
     handDisplacement:
       sizeMaps:
@@ -361,6 +359,7 @@
             state: belt
   - type: Sprite # goob - makes character setup look consistent with in-game visuals
     layers:
+    - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # GraveShift - both parts of tails that have several pictures
     - map: [ "enum.HumanoidVisualLayers.Chest" ]
     - map: [ "enum.HumanoidVisualLayers.Groin" ]
     - map: [ "enum.HumanoidVisualLayers.Head" ]
@@ -389,6 +388,7 @@
     - map: [ "eyes" ]
     - map: [ "id" ]
     - map: [ "back" ]
+    - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # GraveShift
     - map: [ "neck" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
@@ -404,3 +404,5 @@
       sprite: "Effects/creampie.rsi"
       state: "creampie_resomi"
       visible: false
+    - map: [ "enum.HumanoidVisualLayers.UndergarmentBottom" ] # GraveShift
+    - map: [ "enum.HumanoidVisualLayers.UndergarmentTop" ] # GraveShift

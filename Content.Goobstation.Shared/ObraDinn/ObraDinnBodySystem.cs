@@ -1,5 +1,4 @@
 using Content.Shared.Humanoid;
-using Content.Shared.Humanoid.Markings;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -48,14 +47,14 @@ public sealed partial class ObraDinnBodySystem : EntitySystem
             if(!TryComp<MobStateComponent>(possibleWitness, out var mobStateComponent) )
                 continue;
 
-            // copy the markings to make sure the markings e.g. hair and beard at the time of death is stored
-            var markings = _humanoid.CopyMarkings(possibleWitness); // GraveShift
+            // copy the looks to make sure e.g. hair and beard at the time of death is stored
+            var looks = _humanoid.TakeLooks(possibleWitness); // GraveShift
 
             ent.Comp.Witnesses.Add( new ObraDinnWitness( possibleWitness,
                 Transform(possibleWitness).Coordinates,
                 Identity.Name(possibleWitness,EntityManager,ent.Owner),
                 mobStateComponent.CurrentState,
-                markings
+                looks // GraveShift
                 ));
         }
         Dirty(ent);

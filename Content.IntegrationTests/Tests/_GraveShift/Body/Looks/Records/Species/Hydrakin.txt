@@ -48,6 +48,7 @@ pocket1: empty
 pocket2: empty
 Handcuffs: empty
 clownedon: empty
+Special: empty
 EnsnaredVisualLayers.Ensnared: empty
 StunVisualLayers.StamCrit: empty
 FireVisualLayers.Fire: empty
@@ -247,7 +248,7 @@ limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_foot, #7F55AAFF
 - HydrakinEarsDefault-ears_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi ears_default, #7F55AAFF
 
 == severed with the head: HeadHydrakin
-limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi head_f, #7F55AAFF
 HydrakinEarsDefault-ears_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi ears_default, #7F55AAFF
 HydrakinEyesDefault-eyes_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi eyes_default, #1EC864FF
 
@@ -274,6 +275,7 @@ limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_foot, #7F55AAFF
 
 == severed with the groin: LeftLegHydrakin
 limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_leg, #7F55AAFF
+HydrakinEnforcerLeftLeg-hydrakin_leg_enforcer_L: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_leg_enforcer_L, #AA1111FF
 WFMeridianMarkingGuilmonMarkLLeg-guilmon_mark_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_l_leg, #AA1111FF
 
 == severed with the groin: LeftFootHydrakin
@@ -301,7 +303,7 @@ HydrakinEyesDefault-eyes_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
 
 == severed with the left arm: LeftArmHydrakin
 limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_arm, #7F55AAFF
-WFMeridianMarkingDrakeBoneLHand-drake_bone_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_l_hand, #AA1111FF
+HydrakinEnforcerLeftArm-hydrakin_arm_enforcer_L: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_arm_enforcer_L, #AA1111FF
 
 == severed with the left arm: LeftHandHydrakin
 limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_hand, #7F55AAFF
@@ -329,6 +331,7 @@ WFMeridianMarkingDrakeBoneLHand-drake_bone_l_hand: _Goobstation/Mobs/Customizati
 
 == severed with the left leg: LeftLegHydrakin
 limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_leg, #7F55AAFF
+HydrakinEnforcerLeftLeg-hydrakin_leg_enforcer_L: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_leg_enforcer_L, #AA1111FF
 WFMeridianMarkingGuilmonMarkLLeg-guilmon_mark_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_l_leg, #AA1111FF
 
 == severed with the left leg: LeftFootHydrakin
@@ -342,7 +345,6 @@ limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_foot, #7F55AAFF
 
 == severed with the right arm: RightArmHydrakin
 limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_arm, #7F55AAFF
-WFMeridianMarkingDrakeBoneRHand-drake_bone_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_r_hand, #AA1111FF
 WFMeridianMarkingGuilmonMarkRArm-guilmon_mark_r_arm: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi guilmon_mark_r_arm, #AA1111FF
 
 == severed with the right arm: RightHandHydrakin
@@ -377,12 +379,14 @@ limb: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_foot, #7F55AAFF
 
 == cybernetic left arm (compared with: for the limbs: dressed up without overlays)
 ~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+- HydrakinEnforcerLeftArm-hydrakin_arm_enforcer_L: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_arm_enforcer_L, #AA1111FF
 ~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
 - WFMeridianMarkingDrakeBoneLHand-drake_bone_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi drake_bone_l_hand, #AA1111FF
 
 == cybernetic left leg (compared with: for the limbs: dressed up without overlays)
 ~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
 - WFMeridianMarkingGuilmonMarkLLeg-guilmon_mark_l_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi guilmon_mark_l_leg, #AA1111FF
+- HydrakinEnforcerLeftLeg-hydrakin_leg_enforcer_L: _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi hydrakin_leg_enforcer_L, #AA1111FF
 ~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
 
 == cybernetic right arm (compared with: for the limbs: dressed up without overlays)

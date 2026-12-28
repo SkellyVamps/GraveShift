@@ -466,7 +466,7 @@ public abstract partial class SharedSurgerySystem
     // TODO: Refactor bodies to include ears as a prototype instead of doing whatever the hell this is.
     private void OnAddMarkingStep(Entity<SurgeryAddMarkingStepComponent> ent, ref SurgeryStepEvent args)
     {
-        if (!TryComp(args.Body, out HumanoidAppearanceComponent? bodyAppearance)
+        if (!HasComp<HumanoidAppearanceComponent>(args.Body) // GraveShift
             || ent.Comp.Organ == null)
             return;
 
@@ -474,19 +474,16 @@ public abstract partial class SharedSurgerySystem
         if (organType.Component == null)
             return;
 
-        var markingCategory = MarkingCategoriesConversion.FromHumanoidVisualLayers(ent.Comp.MarkingCategory);
-
         if (!TryComp(args.Tool, out MarkingContainerComponent? markingComp)
             || !HasComp(args.Tool, organType.Component.GetType())
-            || _humanoid.TryGetMarkings(args.Body, markingCategory, out var markingList)) // GraveShift
+            || _humanoid.TryGetMarkings(args.Body, ent.Comp.MarkingCategory, out var markingList)) // GraveShift
             return;
 
         markingList ??= new List<Marking>();
-        if (markingList.Any(marking => marking.MarkingId.Contains(ent.Comp.MatchString)))
+        if (markingList.Any(marking => marking.MarkingId.Id.Contains(ent.Comp.MatchString)))
             return;
 
-        EnsureComp<BodyPartAppearanceComponent>(args.Part);
-        _body.ModifyMarkings(args.Body, args.Part, bodyAppearance, ent.Comp.MarkingCategory, markingComp.Marking);
+        _humanoid.AddMarkingToPart(args.Body, ent.Comp.MarkingCategory, markingComp.Marking); // GraveShift
 
         if (ent.Comp.Accent != null
             && ent.Comp.Accent.Values.FirstOrDefault() is { } accent)
@@ -502,10 +499,8 @@ public abstract partial class SharedSurgerySystem
 
     private void OnAddMarkingCheck(Entity<SurgeryAddMarkingStepComponent> ent, ref SurgeryStepCompleteCheckEvent args)
     {
-        var markingCategory = MarkingCategoriesConversion.FromHumanoidVisualLayers(ent.Comp.MarkingCategory);
-
-        if (!_humanoid.TryGetMarkings(args.Body, markingCategory, out var markingList) // GraveShift
-            || !markingList.Any(marking => marking.MarkingId.Contains(ent.Comp.MatchString)))
+        if (!_humanoid.TryGetMarkings(args.Body, ent.Comp.MarkingCategory, out var markingList) // GraveShift
+            || !markingList.Any(marking => marking.MarkingId.Id.Contains(ent.Comp.MatchString)))
             args.Cancelled = true;
     }
 

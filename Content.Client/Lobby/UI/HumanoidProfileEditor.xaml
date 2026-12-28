@@ -15,8 +15,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
          SeparationOverride="10">
     <BoxContainer Orientation="Vertical" MinWidth="300" SeparationOverride="6">
         <PanelContainer StyleClasses="HullInset" VerticalExpand="True">
-            <SpriteView Name="SpriteView" Scale="8 8" Margin="4"
-                        HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <!-- GraveShift: a size of its own, so that a wide tail doesn't move the buttons. It is shown smaller instead, and so is everybody in a low window. -->
+            <graveshift:RemainingRoom Margin="4" SetWidth="320" MinHeight="56" MaxHeight="256" HorizontalAlignment="Center">
+                <SpriteView Name="SpriteView" Scale="8 8" />
+            </graveshift:RemainingRoom>
         </PanelContainer>
         <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" SeparationOverride="4">
             <Button Name="SpriteRotateLeft" Text="◀" StyleClasses="HullPlate" />
@@ -115,8 +117,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         </ScrollContainer>
 
             <BoxContainer Name="AppearanceBox" Orientation="Vertical" Margin="12 10" SeparationOverride="6" VerticalExpand="True">
-                <PanelContainer StyleClasses="HullCard">
-                <ScrollContainer Name="BodyScroll" HScrollEnabled="False" ReturnMeasure="True" MaxHeight="360" Margin="8 6 4 6">
+                <!-- GraveShift: the whole tab, since the hair moved to the markings -->
+                <PanelContainer StyleClasses="HullCard" VerticalExpand="True">
+                <ScrollContainer Name="BodyScroll" HScrollEnabled="False" Margin="8 6 4 6">
                     <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="0 0 8 0">
                     <Label Text="{Loc 'humanoid-profile-editor-section-body'}" StyleClasses="HullSection" />
                     <BoxContainer Orientation="Horizontal" SeparationOverride="6">
@@ -146,15 +149,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 </ScrollContainer>
                 </PanelContainer>
 
-                <BoxContainer Name="HairSection" Orientation="Vertical" SeparationOverride="6" Margin="0 8 0 0" VerticalExpand="True">
-                    <Label Text="{Loc 'humanoid-profile-editor-section-hair'}" StyleClasses="HullSection" />
-                    <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-                        <Button Name="HairTabButton" ToggleMode="True" Pressed="True" StyleClasses="HullTab" />
-                        <Button Name="FacialHairTabButton" ToggleMode="True" StyleClasses="HullTab" />
-                    </BoxContainer>
-                    <goob:MarkingTilePicker Name="HairStylePicker" Category="Hair" />
-                    <goob:MarkingTilePicker Name="FacialHairPicker" Category="FacialHair" Visible="False" />
-                </BoxContainer>
             </BoxContainer>
 
         <!-- Jobs -->
@@ -188,7 +182,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
         <!-- Markings -->
         <BoxContainer Name="MarkingsTab" Orientation="Vertical" Margin="10">
-            <goob:MarkingGridPicker Name="Markings" IgnoreCategories="Hair,FacialHair" />
+            <!-- GraveShift: official's window, with hair and beard -->
+            <humanoid:MarkingPicker Name="Markings" HorizontalExpand="True" VerticalExpand="True" />
         </BoxContainer>
     </TabContainer>
     </ScrollContainer>

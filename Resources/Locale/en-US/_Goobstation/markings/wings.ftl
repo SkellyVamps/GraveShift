@@ -5,8 +5,6 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-markings-category-Wings = Wings
-
 marking-WingsRobotic = Robotic Wings
 marking-WingsRoboticMerciful = Merciful Robotic Wings
 marking-WingsMinimalistic = Minimalistic Wings

@@ -13,8 +13,8 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.Wagging;
 
 // Goobstation - official moved this system to shared and rewrote it on top of the "Nubody" visual body/organ markings
-// (SharedVisualBodySystem, WaggingComponent.Layer/Organ/Suffix). Goob keeps HumanoidAppearanceComponent markings with
-// MarkingPrototype.Wagging variants, so this is Goob's (formerly Content.Server) wagging logic, ported to shared,
+// (SharedVisualBodySystem, WaggingComponent.Layer/Organ/Suffix). GraveShift: our markings are on the organs now, too, but wagging
+// still swaps a marking for its variant (MarkingPrototype.Wagging) and not by a suffix, so this is Goob's (formerly Content.Server) wagging logic, ported to shared,
 // with official's prediction-friendly bits (DirtyField, desired state, handled actions) applied on top.
 // The contents of the former Content.Server/Wagging/WaggingSystem.Goob.cs partial live here too.
 
@@ -94,7 +94,7 @@ public sealed partial class WaggingSystem : EntitySystem
         if (desired == ent.Comp.Wagging)
             return false;
 
-        if (!_humanoid.TryGetMarkings(ent, MarkingCategories.Tail, out var markings)) // GraveShift
+        if (!_humanoid.TryGetMarkings(ent, HumanoidVisualLayers.Tail, out var markings)) // GraveShift
             return false;
 
         if (markings.Count == 0)
@@ -103,27 +103,23 @@ public sealed partial class WaggingSystem : EntitySystem
         ent.Comp.Wagging = !ent.Comp.Wagging;
         var wag = ent.Comp.Wagging; // Goob
 
-        for (var idx = 0; idx < markings.Count; idx++) // Animate all possible tails
-        {
-            var currentMarkingId = markings[idx].MarkingId;
-            // Goob start
-            string? newMarkingId;
-            if (!(wag
-                    ? TryGetWaggingMarking(currentMarkingId, out newMarkingId)
-                    : TryGetStillMarking(currentMarkingId, out newMarkingId)))
-                continue;
-            // Goob end
-
-            if (!_prototype.HasIndex<MarkingPrototype>(newMarkingId))
+        // GraveShift start - animate all possible tails
+        _humanoid.SwapMarkings(ent,
+            HumanoidVisualLayers.Tail,
+            current =>
             {
-                Log.Warning($"{ToPrettyString(ent)} tried toggling wagging but {newMarkingId} marking doesn't exist");
-                continue;
-            }
+                if (!(wag ? TryGetWaggingMarking(current, out var other) : TryGetStillMarking(current, out other)))
+                    return null;
 
-            _humanoid.SetMarkingId(ent, MarkingCategories.Tail, idx, newMarkingId, humanoid); // GraveShift
-        }
+                if (_prototype.HasIndex<MarkingPrototype>(other))
+                    return other;
 
-        ent.Comp.Wagging = wag; // Goob - SetMarkingId raises HumanoidMarkingsChangedEvent which refreshes Wagging
+                Log.Warning($"{ToPrettyString(ent)} tried toggling wagging but {other} marking doesn't exist");
+                return null;
+            });
+        // GraveShift end
+
+        ent.Comp.Wagging = wag; // Goob - SwapMarkings raises HumanoidMarkingsChangedEvent which refreshes Wagging
         DirtyField(ent, nameof(WaggingComponent.Wagging));
         return true;
     }
@@ -176,7 +172,7 @@ public sealed partial class WaggingSystem : EntitySystem
     public bool HasWaggableTail(Entity<WaggingComponent> ent, out bool wagging)
     {
         wagging = false;
-        if (!_humanoid.TryGetMarkings(ent, MarkingCategories.Tail, out var markings)) // GraveShift
+        if (!_humanoid.TryGetMarkings(ent, HumanoidVisualLayers.Tail, out var markings)) // GraveShift
             return false;
 
         var waggable = false;

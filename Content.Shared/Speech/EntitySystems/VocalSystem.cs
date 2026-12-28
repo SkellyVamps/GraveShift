@@ -178,7 +178,7 @@ public sealed partial class VocalSystem : EntitySystem
     private void LoadSounds(Entity<VocalComponent> ent, Sex? sex = null)
     {
         // GraveShift start
-        var humanoidVoice = _humanoid.TryGetTraits(ent, out var traits) ? traits.EmoteVoice : null;
+        var humanoidVoice = _humanoid.TryGetTraits(ent, out var traits) ? traits.EmoteVoice : (ProtoId<EmoteSoundsPrototype>?) null;
         sex ??= _humanoid.GetSex(ent);
 
         ProtoId<EmoteSoundsPrototype> protoId;

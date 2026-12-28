@@ -5,24 +5,12 @@
   name: species-name-human
   roundStart: false
   prototype: BorgChassisSelectable
-  sprites: CyborgSprites
   defaultSkinTone: "#fff9e2"
-  markingLimits: MobHumanMarkingLimits
   markingsGroup: Cyborg # GraveShift: the group that markings name
   maleFirstNames: NamesBorg
   femaleFirstNames: NamesBorg
   dollPrototype: BorgChassisSelectable
   skinColoration: TintedHues
-
-- type: speciesBaseSprites
-  id: CyborgSprites
-  sprites:
-    Head: CyborgHead
-    Chest: CyborgTorso
-    LArm: CyborgLArm
-    RArm: CyborgRArm
-    LLeg: CyborgLLeg
-    RLeg: CyborgRLeg
 
 - type: humanoidBaseSprite
   id: CyborgHead

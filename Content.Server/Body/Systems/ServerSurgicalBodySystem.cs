@@ -5,14 +5,11 @@ using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Numerics;
 using Content.Server.Body.Components;
 using Content.Server.Ghost;
-using Content.Server.Humanoid;
-using Content.Shared._Shitmed.Body.Part;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Events;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Damage.Components;
-using Content.Shared.Humanoid;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Events;
@@ -30,8 +27,6 @@ public sealed partial class ServerSurgicalBodySystem : SharedBodySystem // Shitm
 {
     [Dependency] private readonly GhostSystem _ghostSystem = default!;
     [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoidSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!; // Shitmed Change
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedMindSystem _mindSystem = default!;
 
@@ -68,44 +63,6 @@ public sealed partial class ServerSurgicalBodySystem : SharedBodySystem // Shitm
         {
             RaiseLocalEvent(organ.Id, ref args);
         }
-    }
-
-    protected override void AddPart(
-        Entity<BodyComponent?> bodyEnt,
-        Entity<BodyPartComponent> partEnt,
-        string slotId)
-    {
-        // TODO: Predict this probably.
-        base.AddPart(bodyEnt, partEnt, slotId);
-
-        var layer = partEnt.Comp.ToHumanoidLayers();
-        if (layer != null)
-        {
-            var layers = HumanoidVisualLayersExtension.Sublayers(layer.Value);
-            // We dont use the layers object here because we are manually handling hands and feet ents. In the future I'll
-            // revert back to effectively upstream code by making them just cosmetic.
-            _humanoidSystem.SetLayersVisibility(bodyEnt.Owner, new[] { layer.Value }, visible: true); // Shitmed Change
-        }
-    }
-
-    protected override void RemovePart(
-        Entity<BodyComponent?> bodyEnt,
-        Entity<BodyPartComponent> partEnt,
-        string slotId)
-    {
-        base.RemovePart(bodyEnt, partEnt, slotId);
-
-        if (!TryComp<HumanoidAppearanceComponent>(bodyEnt, out var humanoid))
-            return;
-
-        var layer = partEnt.Comp.ToHumanoidLayers();
-
-        if (layer is null)
-            return;
-
-        var layers = HumanoidVisualLayersExtension.Sublayers(layer.Value);
-        _humanoidSystem.SetLayersVisibility((bodyEnt, humanoid), layers, visible: false);
-        _appearance.SetData(bodyEnt, layer, true); // Shitmed Change
     }
 
     public override HashSet<EntityUid> GibBody(
@@ -192,20 +149,6 @@ public sealed partial class ServerSurgicalBodySystem : SharedBodySystem // Shitm
             return null;
 
         return base.TryBurnPart(part, destroyWholeIfRoot);
-    }
-
-    protected override void ApplyPartMarkings(EntityUid target, BodyPartAppearanceComponent component)
-    {
-        return;
-    }
-
-    protected override void RemoveBodyMarkings(EntityUid target, BodyPartAppearanceComponent partAppearance, HumanoidAppearanceComponent bodyAppearance)
-    {
-        foreach (var (visualLayer, markingList) in partAppearance.Markings)
-            foreach (var marking in markingList)
-                _humanoidSystem.RemoveMarking(target, marking.MarkingId, sync: false, humanoid: bodyAppearance);
-
-        Dirty(target, bodyAppearance);
     }
 
     private void OnGibTorsoAttempt(Entity<BodyPartComponent> ent, ref AttemptEntityGibEvent args)

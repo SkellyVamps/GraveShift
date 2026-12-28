@@ -289,12 +289,6 @@ public sealed partial class GoobCVars
     public static readonly CVarDef<string> NewsPopupState =
         CVarDef.Create("news.popup_state", "", CVar.CLIENTONLY | CVar.ARCHIVE, "When each news popup was last shown, as id=timestamp pairs separated by semicolons. A value of never means don't show again.");
 
-    public static readonly CVarDef<string> MarkingFavourites =
-        CVarDef.Create("humanoid.marking_favourites", "", CVar.CLIENTONLY | CVar.ARCHIVE, "Comma-separated marking IDs starred in the character editor.");
-
-    public static readonly CVarDef<bool> FacialHairMatchesHair =
-        CVarDef.Create("humanoid.facial_hair_matches_hair", true, CVar.CLIENTONLY | CVar.ARCHIVE, "Changing hair color in the character editor also recolors facial hair.");
-
     public static readonly CVarDef<string> WindowTitle =
         CVarDef.Create("goob.window_title", "The Grave Yard Shift", CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE, "Shown in the client's window title instead of the hostname when set.");
 

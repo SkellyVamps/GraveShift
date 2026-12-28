@@ -12,6 +12,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.IP;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
+using Content.Shared.Humanoid.Markings; // GraveShift
 using Microsoft.EntityFrameworkCore;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
@@ -32,8 +33,9 @@ namespace Content.Server.Database
             string connectionString,
             IConfigurationManager cfg,
             ISawmill opsLog,
-            ISawmill notifyLog)
-            : base(opsLog)
+            ISawmill notifyLog,
+            MarkingManager markings) // GraveShift
+            : base(opsLog, markings) // GraveShift
         {
             var concurrency = cfg.GetCVar(CCVars.DatabasePgConcurrency);
 

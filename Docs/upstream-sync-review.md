@@ -3201,3 +3201,225 @@ Found, left as it is: `borg_name` is a column that no code uses any more. Going 
 
 `DataNodeJsonExtensions.cs` is official's file, unchanged. `LooksConverterTest` and `SavedLooksDatabaseTest` are the tests; the second
 also starts with a database of the version before, with characters and empty.
+
+## Body system, stage 8a, looks on the organs, 2026-12-28
+
+The looks of a character are stored on its limbs and eyes and drawn from them, as in official. Saved characters, the database, the
+character editor, the mirrors and the admin window still use today's formats. That changes in half 8b, and only both together are pushed.
+How it works is in `Docs/Designs/body-system-port.md`, "From stage 8".
+
+What players notice:
+
+- Whoever loses the eyes loses them in the face, too. New ones bring them back.
+- Tails and wings of Chitinid, Feroxi, Harpy, IPC, Resomi, Rodentia, Shadowkin and Vulpkanin are drawn completely.
+- Hair and beard that a species never showed don't reach the body any more (Abductor, Gingerbread, Shadow, Shadowling, Skeleton and others).
+  The saved character keeps them.
+- Tail, ears, horns and snout of a zombie are as green as the rest. Kobold, monkey and scurret keep their tail as a hulk or zombie, the
+  kobold also its horns.
+- Severed limbs look like the ones on the body: the female shape, the lower legs of a Reptilian, limbs of Yowie and Banana Men, the scales
+  of Vox. A hand lying by itself shows its own markings, the arm it came from doesn't show them again.
+- A marking leaves with the limb it lies on and doesn't come back with a prosthetic.
+- The tail of kobold, monkey and scurret comes back with the groin.
+- The colour chosen for a harpy's standard wing shows.
+
+**Owner's answers, 2026-12-27:**
+
+- Lost eyes disappear from the face. Slime people, Diona, Yowies and banana people keep eyes as a picture on the head.
+- Zombies get official's look.
+- The 21 pairs of species and layer that never show ("whole") are no longer offered. Saved characters look as today.
+- The 16 pairs of which a part is missing ("part": `TailBehind` and `TailOversuit` of the eight species above) are drawn completely, also
+  on saved characters, and stay offered.
+
+Settled so that today's behaviour stays: the eyeball soup takes the eyes of all species that worked before (`CooksAs`, tested), Hydrakin
+keep hair and Resomi keep beards that they have. Hydrakin are no longer offered `BonemaskFlat` (half 8b), which never showed.
+
+### Renewed records
+
+All 46 changed files of `Looks/Records` were compared line by line with the old ones, and the pictures of the species with
+`Tools/_GraveShift/draw_looks.py`. No difference is left over that isn't in this table.
+
+| Files | What changed | Why |
+| --- | --- | --- |
+| `Species`: Chitinid, Feroxi, Harpy, IPC, Resomi, Rodentia, Shadowkin, Vulpkanin | Two new places, `TailBehind` and `TailOversuit`, empty on a bare body | Answer: draw the 16 pairs |
+| `Markings/Tail.txt` | 75 tails and wings move from "not drawn, or not completely" to the species that shows them. Six more are listed under Chitinid, Feroxi, Harpy or IPC instead of Moth, Synth or Vox, because a page names the first species that shows a marking. `WFMeridianTailExperiment` (slimes only) stays undrawn, with its pictures in another order. | The same |
+| `Markings/HeadTop.txt` | Two rabbit ears are drawn completely on Rodentia. `WFMeridianAntennaeDipped` is listed under Chitinid instead of Moth. | The same |
+| `Markings/_NotSeen.txt` | The entries with `TailBehind` of the eight species are gone (31 lines with headings) | The same |
+| `Allowed`: Abductor, Gingerbread, Shadow, Shadowling, Skeleton | "1 is worn" becomes "NONE IS WORN" for beards, and except for Shadow for hair | Answer: the 21 pairs. They never showed. |
+| `Special`: Kobold, Monkey, Scurret | Tail stays and takes the colour as hulk and zombie, the kobold keeps its horns | Answer: zombies; for hulks the same code, see the judgement calls |
+| `Special/_Wounds.txt` | A wound on a severed arm is `#FF0000` as on the body, no longer tinted by the skin | Severed limbs look right |
+| `Species`, "severed with": nearly all | Female head and groin, the species' own picture, a skeleton's head instead of its icon. The marking of a hand or foot is only on the hand or foot. Markings that were missing are there. | Severed limbs look right |
+| `Species`, "without head" and "cybernetic ...": Diona, Dwarf, Felinid, Feroxi, Harpy, Human, Hydrakin, IPC, Moth, Oni, Reptilian, Resomi, SlimePerson, Synth, Vox, Vulpkanin, Yowie | Markings that stayed behind leave with the limb: bindi, blush and the screen of the IPC with the head, stripes, scales, wings and feet with arm or leg. The vines of a Diona leave with the left leg and no longer with the head. | Looks belong to the limb, see the judgement calls |
+| `Species/Synth.txt`, `Species/Vox.txt` | A chosen antenna, beak stripe or scale marking lies over the default one. On the right leg of Vox the marking of the foot lies over the one of the leg, as on the left. | The order of the lobby counts |
+| `Markings`: LeftArm, LeftLeg, RightLeg, LeftFoot | Vox scales added by hand in another colour have that colour. Characters keep the forced one. | Vox scales are no longer doubled |
+| `Species/Kobold.txt` | Prosthetics lie in the place of the limb and not on top, horns come back with the head | Follows from the drawing by organs |
+| `Species`: BananaMen, Dwarf | The severed limbs are called after the species | They have limbs of their own now |
+| `Species`, all with "Special" | A new empty place `Special`, shows nothing | Official's order of places |
+| `Body/BodyLayouts.txt` | 36 limbs and eyes replaced by the species' own, and the dolls of the species have the body of their species instead of a human one | Each species needs its own pictures |
+| `Body/OrganEffects.txt` | 18 new eyes, each with the same effects as the ones it comes from | The same |
+
+### Judgement calls
+
+- The colour that a harpy player picked for the standard wing shows, and the second wing on top goes. The same for doubled Vox scales.
+- Where a round and the lobby disagree about which marking lies on top, the lobby counts. Between two limbs there is no saved order: the
+  marking of a foot lies over the one of its leg.
+- Severed limbs look right, and the tail of kobold, monkey and scurret comes back with the groin.
+- A marking belongs to the limb whose layer it lies on, leaves with it and comes back with it, but not with another limb. Before, hair and
+  others went this way, while wings, bindis or stripes came back with any new limb. **Seen most:** a harpy with a prosthetic right arm has
+  no wings.
+- As a hulk, kobold, monkey and scurret keep tail and horns, because hulks and zombies use the same code. Before, both vanished for good.
+- Height and width still only change the hitbox.
+- Characters above today's limits keep all markings they wear.
+- Changeling forms and the Obra Dinn clock show people as they looked at the theft or death. Before, later changes showed as well.
+  Changeling forms also keep the looks when the body is gone. The clock still leaves out a witness whose body no longer exists.
+- A limb that grows on a zombie would keep the zombie colour after a cure. Nothing cures the looks of a zombie today.
+- A limb of a cyborg, xenomorph or animal that a surgeon gives to a character is drawn as a limb of the character's species in its skin
+  colour, as before. Taken off again, it now looks as it did on the body. Before, it was the picture of the item in the skin colour.
+- The displacement of Vox hair in `vox.yml` is gone. Nothing ever read it there. It wasn't moved to the head, because it would then move
+  the hair of all Vox.
+
+Left as today: a human head on a Reptilian body hides hair and beard, a severed head shows no eyes and one of a kobold no horns, and an own
+picture for the eyes (ghoul) takes the eye colour of the character.
+
+### Repaired after the review of 8a
+
+All of these were new with the looks on the organs. Each has a test, most of them
+in `CopiedLooksTest`. No record changed.
+
+- Looks that were copied onto a body of another species, for example by the cluwne curse, lost their picture at the next change of colour
+  or sex: a Vox cluwne that became a hulk had a head that doesn't exist. The copy now also has the pictures for each sex.
+- Scrambled DNA and the wizard's mirror also coloured a limb that came from somebody else. It keeps its colour, as before.
+- The alien tourist (`VisitorAlien`) and the lost cargo technician (`ChallengeCargoTechnician`) had random looks. They have the usual looks
+  of their species again, as before.
+- Markings on a layer that no limb of the new body owns, for example the wings of an IPC with the cluwne curse, vanished when another
+  marking was added.
+- A skeleton with the cluwne curse had human eyes in its skull.
+- Limbs of cyborgs, xenomorphs and animals were invisible on a character. `LayerOwnerTest` checks that every limb has a look.
+- A loose head didn't change on clients that see it when eyes with a marking are taken out or put in.
+
+Seen and left alone: a harpy zombie has brown ears and wings, because its ears lie on the layer `Head` and only tail, head side, head top
+and snout take the zombie colour. A kobold without its groin shows the whole-body picture of the prototype under its limbs, as before. The
+second skin names a shader `SecondSkin` that doesn't exist, but no prototype uses it. The preview of a Shadowkin in the character editor is
+so wide that buttons under it are cut off (half 8b).
+
+### Speed
+
+40 characters with one marking of each kind, on this machine, in milliseconds. Median of eight rounds, two runs each, only good for a rough
+comparison. Stage 6 left no numbers, so the version before was built and measured in the same way.
+
+| | Human before | Human now | Vulpkanin before | Vulpkanin now | Vox before | Vox now |
+| --- | --- | --- | --- | --- | --- | --- |
+| Server makes 40 bodies | 108 to 153 | 164 to 177 | 76 to 80 | 86 to 91 | 75 to 80 | 87 to 102 |
+| Server gives them their looks | 4 to 5 | 15 to 16 | 3 | 4 to 10 | 2 | 4 |
+| Server changes the skin of all | 0.1 | 0.6 to 1.1 | 0.1 | 0.6 | 0.1 | 0.6 to 0.7 |
+| Client draws them again after that | 11 to 13 | 10 to 11 | 8 | 8 | 8 | 7 |
+
+A new character costs the server about half a millisecond more, once. Running costs of server and client are the same.
+
+## Body system, stage 8b, saved characters and windows, 2026-12-28
+
+The second half of the looks switch. Saved characters, the character editor, the magic mirror, the wizard mirror, the marking window for
+admins and character files use official's form, markings by organ and then layer, and the old types are gone. It goes out together with 8a.
+How it works is in `Docs/Designs/body-system-port.md`, "From stage 8".
+
+What players notice, on top of the list for 8a:
+
+- The character editor has official's marking window in a tab "Hair and markings". It is sorted by body part, hair and beard are under the
+  head. Worn markings stand first, there is a search field, and markings on one layer can be dragged into another order.
+- The tiles, the preview on pointing, the starred favourites and "beard matches hair" are gone.
+- New hair or a new beard replaces the old one and keeps its colour.
+- 21 pairs of species and layer that never showed anything aren't offered any more. Characters keep what they have.
+- The random button gives each layer at most one marking, with a chance of 30 percent.
+- Magic mirror and barber scissors: everything is chosen first and applied in one go. 7 seconds on somebody else and a third of that on
+  oneself. As with every action the hands count, so a human really needs about 5.7 seconds. The wall mirror stays instant, the tool of the
+  abductors stays at 2 seconds.
+- Hair and beards with several pictures have one colour in the lobby and the editor, too, as they already had in a round. Example: the
+  flowers of `FloralBeard` had their own colours in the lobby only.
+- The tiles in the species list show the body of the species. The Oni looked like a human there.
+- The ears of a harpy zombie are zombie-coloured, too. Face paint, scars and make-up on the same layer keep their colour.
+- The ghost roles alien tourist and lost cargo technician have random looks, without markings.
+
+**Owner's answers used:** those of 2026-12-27 for stage 8 (in the design, "Owner's answers so far"), and on 2026-12-28: the ears of harpy
+zombies take the colour; the two ghost roles get random looks; a marking leaves with its limb and only comes back with that limb;
+changeling forms and the Obra Dinn clock show people as they looked at that moment; hulks of kobold, monkey and scurret keep tail and
+horns; cyborg limbs on people look like limbs of the species.
+
+### Judgement calls
+
+- Character editor: the tab is called "Hair and markings", its tabs go from head to foot, and the preview is 320 wide and at most 256
+  high, so no tail pushes the buttons away. In a low window the picture gets smaller and not the buttons. Hair without an earlier colour takes that of the beard, else black.
+- Magic mirror: buttons "Reset" and "Apply" and a line that says that something isn't applied yet. Official sends every click at once.
+  It works by layer, so it can change the combs and wattles of a Vox, too.
+- Window for admins: the title "Modify markings". The boxes for limits and for group and sex are on at first, as in official. Before, the
+  window ignored both. Our part for picture and colour of single body layers stays.
+- Wizard mirror: changing the sex takes off markings that the new sex can't have.
+- Characters above the limits keep every marking worn today. The new limits count for each layer. If a layer is too full, only markings
+  above the old limit of their kind go, and they never showed.
+- Character files are written as version 2. A file without a version counts as version 1, an unknown version is refused. A file without
+  height and width, as from official servers, gets the usual size of the species and no longer the smallest.
+- Somebody bald whose old character file named a hair colour gets black as hair colour. The new form has no place for a colour without hair.
+  In the database the copy of the old looks keeps it.
+- A species that comes later has no old limits. A character of it above a limit loses the last markings.
+
+### Removed
+
+- `MarkingSet`, `MarkingPoints` with 25 `markingPoints`, `MarkingsComponent`, `speciesBaseSprites` (30), and `sprites` and `markingLimits` of
+  all species. All species have the skin colour on markings from their marking group. A comparison by script showed that it said the same.
+- `MarkingGridPicker`, `MarkingTilePicker`, `MarkingTile`, `SingleMarkingPicker`, `LayeredTextureControl`, `TileBaseDoll`, `HumanoidTileArt`,
+  their texts, and the names of the old categories. The settings `FacialHairMatchesHair` and `MarkingFavourites`.
+- Three files of the old magic mirror. Official's shared `MagicMirrorSystem` takes their place.
+- With the classes went what tested only them: `MarkingTilePickerTest`, the check in `LooksDoorsTest` for a new `MarkingSet`, and the
+  comparison of `onlyWhitelisted` in both places (`GroupsAgreeWithLimits`). `GroupsAgreeWithOldLimits` is new.
+
+Kept on purpose:
+
+- `old_marking_limits.yml`, generated from the 25 old lists. Without it, saved characters with many markings would lose some, and default
+  markings would come in another order. The list `required` in it is used by the recorded lists of the tests only.
+- `markingCategory` and `MarkingCategories`: they decide what lies on top on a layer with several kinds.
+- The old columns, `OldLooks`, `HumanoidProfileExportV1` and `checksavedlooks`, until the owner agrees to remove them.
+- 549 `humanoidBaseSprite` entries. Zombies and hulks need one, admins can type any of them. **Question for the owner:** may the others go later?
+
+### Repaired on the way
+
+- `checksavedlooks` gave a false alarm for every Hydrakin with a saved beard.
+- Opening a character in the editor could change its skin colour (rounding of the slider) or its width (ratio of the sliders).
+- In official's window two tabs could be drawn on top of each other after another species was chosen, and a click after dragging could move
+  another marking.
+
+Found in the review of this half and repaired, each with a test (comments and names of tabs without):
+
+- The character editor in a round showed an empty list for reordering and a wrong counter, because it gets its character before it is shown.
+- The picture in the wizard mirror corrected the skin to what the species allows, though the mirror gives any colour.
+- The magic mirror jumped back to the tab for hair after "Apply" and "Reset", and forgot the search text.
+- The counter went below zero for somebody above a limit, and named a limit although the box "Respect limits" was off.
+- Worn markings didn't stand first after the random button or after opening the window again. Nothing moves after a click or after saving.
+- The buttons for import and export were cut off in the character editor in a round. That was older.
+- Nine eyes of Plasmamen and one tail of Vox had no name. That was older. Names chosen by us.
+- Above the colour sliders some markings showed the name of a file. If a marking has one picture, its own name stands there now.
+- The rules for jobs about hair could take the comb of a Vox for its hair. No job uses them at the moment.
+- Older: a changed client could save any number of the same marking on a layer without a limit. Now at most 10 of each stay
+  (`LooksConverter.MaxCopies`). Judgement call: no window ever put the same one there twice, so no real character comes near it.
+
+Two older faults, repaired afterwards, each with a test:
+
+- The server accepted a height or width that is not a number from a changed client. The usual size of the species takes its place.
+- A wound of a body that was loaded from a map file didn't know its limb, so the next damage logged an error. The limb isn't saved, so it is
+  set again when the wound starts. That was why `SavedBodyTest.HurtBodiesComeBack` failed now and then.
+
+Checked by hand with the real programs of both versions: 436 characters (all species, 17 players) written by the version before, opened by
+this one, saved, opened by the version before again and by this one again, on SQLite and PostgreSQL. No character and nothing visible was lost.
+
+Older faults seen in the running game, not changed:
+
+- Whoever turns into a zombie loses hair, beard and own colours: `ZombifyEntity` makes a new body without `TransferHumanoidAppearance`, in
+  Goob as well. **Question for the owner.**
+- The message says "The identity turned into a zombie!" instead of a name.
+- The admin command `attachbodypart` reports success although nothing was attached if the body already has its root part.
+
+Known and older, not changed: the server checks the markings before it corrects a sex that the species doesn't have.
+
+### Checks
+
+No recorded look, allowed list or saved character was renewed: this half changes no picture that the records of 8a hold.
+`VersionChangeTest` puts more than 1000 random characters into a database as the version before wrote them, on SQLite and PostgreSQL, saves
+all three times, goes back to the rules of the version before and forward again. Nobody loses a character, a marking that showed, or
+its colour, except for the second scales of Vox and the second wing of harpies.

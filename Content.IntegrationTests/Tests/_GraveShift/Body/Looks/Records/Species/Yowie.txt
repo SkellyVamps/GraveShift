@@ -45,6 +45,7 @@ pocket1: empty
 pocket2: empty
 Handcuffs: empty
 clownedon: empty
+Special: empty
 EnsnaredVisualLayers.Ensnared: empty
 StunVisualLayers.StamCrit: empty
 FireVisualLayers.Fire: empty
@@ -168,26 +169,26 @@ FireVisualLayers.Fire: empty
 ~ RFoot: empty
 
 == severed with the groin: GroinYowie
-limb: Mobs/Species/Human/parts.rsi groin_m, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi groin_f, #D8D4DCFF
 
 == severed with the groin: RightLegYowie
-limb: Mobs/Species/Human/parts.rsi r_leg, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi r_leg, #D8D4DCFF
 
 == severed with the groin: RightFootYowie
-limb: Mobs/Species/Human/parts.rsi r_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi r_foot, #D8D4DCFF
 
 == severed with the groin: LeftLegYowie
-limb: Mobs/Species/Human/parts.rsi l_leg, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi l_leg, #D8D4DCFF
 
 == severed with the groin: LeftFootYowie
-limb: Mobs/Species/Human/parts.rsi l_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi l_foot, #D8D4DCFF
 
 == without head (compared with: Female, bare)
 ~ Head: empty
 ~ Eyes: empty
 
 == severed with the head: HeadYowie
-limb: Mobs/Species/Human/parts.rsi head_m, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi head_f, #D8D4DCFF
 
 == without groin (compared with: for the limbs: dressed up without overlays)
 ~ Groin: empty
@@ -202,42 +203,42 @@ limb: Mobs/Species/Human/parts.rsi head_m, #D8D4DCFF (ANOTHER PICTURE than on th
 - FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
 
 == severed with the groin: GroinYowie
-limb: Mobs/Species/Human/parts.rsi groin_m, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi groin_m, #D8D4DCFF
 YowieFurGroin-yowie_fur_groin: _Goobstation/Mobs/Customization/yowie_fur.rsi yowie_fur_groin, #AA1111FF
 
 == severed with the groin: RightLegYowie
-limb: Mobs/Species/Human/parts.rsi r_leg, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
-FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi r_leg, #D8D4DCFF
 LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
 
 == severed with the groin: RightFootYowie
-limb: Mobs/Species/Human/parts.rsi r_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi r_foot, #D8D4DCFF
 FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
 
 == severed with the groin: LeftLegYowie
-limb: Mobs/Species/Human/parts.rsi l_leg, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
-FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi l_leg, #D8D4DCFF
 LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
 
 == severed with the groin: LeftFootYowie
-limb: Mobs/Species/Human/parts.rsi l_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi l_foot, #D8D4DCFF
 FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
 
 == without head (compared with: for the limbs: dressed up without overlays)
 ~ Head: empty
 ~ Eyes: empty
 - BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF
+- FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF
 - HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
 - ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
 - EarsBear-m_ears_bear_FRONT: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bear_FRONT, #AA1111FF
 - EarsBear-m_ears_bear_ADJ: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bear_ADJ, #AA1111FF
 
 == severed with the head: HeadYowie
-limb: Mobs/Species/Human/parts.rsi head_m, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi head_m, #D8D4DCFF
 ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
 BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF
 EarsBear-m_ears_bear_ADJ: colours not compared
 EarsBear-m_ears_bear_FRONT: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_bear_FRONT, #AA1111FF
+FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF
 HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
 
 == without left arm (compared with: for the limbs: dressed up without overlays)
@@ -247,12 +248,11 @@ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock
 - HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
 
 == severed with the left arm: LeftArmYowie
-limb: Mobs/Species/Human/parts.rsi l_arm, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi l_arm, #D8D4DCFF
 ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
-HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
 
 == severed with the left arm: LeftHandYowie
-limb: Mobs/Species/Human/parts.rsi l_hand, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi l_hand, #D8D4DCFF
 HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
 
 == without left foot (compared with: for the limbs: dressed up without overlays)
@@ -260,7 +260,7 @@ HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bra
 - FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
 
 == severed with the left foot: LeftFootYowie
-limb: Mobs/Species/Human/parts.rsi l_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi l_foot, #D8D4DCFF
 FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
 
 == without left hand (compared with: for the limbs: dressed up without overlays)
@@ -268,7 +268,7 @@ FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi
 - HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
 
 == severed with the left hand: LeftHandYowie
-limb: Mobs/Species/Human/parts.rsi l_hand, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi l_hand, #D8D4DCFF
 HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
 
 == without left leg (compared with: for the limbs: dressed up without overlays)
@@ -278,12 +278,11 @@ HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bra
 - FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
 
 == severed with the left leg: LeftLegYowie
-limb: Mobs/Species/Human/parts.rsi l_leg, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
-FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi l_leg, #D8D4DCFF
 LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
 
 == severed with the left leg: LeftFootYowie
-limb: Mobs/Species/Human/parts.rsi l_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi l_foot, #D8D4DCFF
 FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
 
 == without right arm (compared with: for the limbs: dressed up without overlays)
@@ -293,12 +292,11 @@ FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi
 - HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
 
 == severed with the right arm: RightArmYowie
-limb: Mobs/Species/Human/parts.rsi r_arm, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi r_arm, #D8D4DCFF
 ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
-HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
 
 == severed with the right arm: RightHandYowie
-limb: Mobs/Species/Human/parts.rsi r_hand, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi r_hand, #D8D4DCFF
 HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
 
 == without right foot (compared with: for the limbs: dressed up without overlays)
@@ -306,7 +304,7 @@ HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi br
 - FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
 
 == severed with the right foot: RightFootYowie
-limb: Mobs/Species/Human/parts.rsi r_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi r_foot, #D8D4DCFF
 FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
 
 == without right hand (compared with: for the limbs: dressed up without overlays)
@@ -314,7 +312,7 @@ FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rs
 - HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
 
 == severed with the right hand: RightHandYowie
-limb: Mobs/Species/Human/parts.rsi r_hand, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi r_hand, #D8D4DCFF
 HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
 
 == without right leg (compared with: for the limbs: dressed up without overlays)
@@ -324,12 +322,11 @@ HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi br
 - FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
 
 == severed with the right leg: RightLegYowie
-limb: Mobs/Species/Human/parts.rsi r_leg, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
-FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi r_leg, #D8D4DCFF
 LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
 
 == severed with the right leg: RightFootYowie
-limb: Mobs/Species/Human/parts.rsi r_foot, #D8D4DCFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _Goobstation/Mobs/Species/Yowie/parts.rsi r_foot, #D8D4DCFF
 FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
 
 == cybernetic left arm (compared with: for the limbs: dressed up without overlays)

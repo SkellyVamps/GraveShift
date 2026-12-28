@@ -20,17 +20,27 @@ namespace Content.IntegrationTests.Tests._GraveShift.Body.Looks;
 /// <item>a field of the component, used on a name that the same file gets from TryComp, Resolve, Comp, a parameter, a query or an
 /// Entity of this component, or directly behind Comp and the like;</item>
 /// <item>the same behind a loop over a list of such entities, behind var (uid, comp), and in a pattern like "is { Sex: ... }";</item>
-/// <item>the fields in <see cref="TellingFields"/>, whatever they are used on;</item>
-/// <item>a new MarkingSet, and changes to a name that the same file declares as MarkingSet.</item>
+/// <item>the fields in <see cref="TellingFields"/>, whatever they are used on.</item>
 /// </list>
-/// It misses a component that came in another way, for example from a field or function in another file. Of those it only knows the forms
-/// that a changeling stores. It can wrongly report a file that uses one name for the component in one
+/// It misses a component that came in another way, for example from a field or function in another file. It can wrongly report a file that uses one name for the component in one
 /// place and for something else in another. Then choose another name.
 /// </remarks>
 [TestFixture]
 public sealed class LooksDoorsTest
 {
-    private const string Looks = nameof(HumanoidAppearanceComponent);
+    /// <summary>
+    /// The components that hold looks, and their fields. The traits in <see cref="HumanoidProfileComponent"/> aren't guarded, official
+    /// code reads them too, and nobody else can write them.
+    /// </summary>
+    private static readonly Guard[] Guards =
+    [
+        new(nameof(HumanoidAppearanceComponent), typeof(HumanoidAppearanceComponent)
+            .GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
+            .Where(member => member is FieldInfo or PropertyInfo)
+            .Select(member => member.Name)),
+        new(nameof(VisualOrganComponent), [nameof(VisualOrganComponent.Data), nameof(VisualOrganComponent.Profile)]),
+        new(nameof(VisualOrganMarkingsComponent), [nameof(VisualOrganMarkingsComponent.Markings)]),
+    ];
 
     /// <summary>
     /// The files that own the looks.
@@ -41,7 +51,10 @@ public sealed class LooksDoorsTest
         "Content.Server/Humanoid/",
         "Content.Client/Humanoid/",
         "Content.Shared/_GraveShift/Humanoid/",
-        "Content.Shared/_Shitmed/Body/Part/BodyPartAppearanceComponent.cs",
+        "Content.Shared/Body/SharedVisualBodySystem",
+        "Content.Client/Body/VisualBodySystem.cs",
+        "Content.Shared/_GraveShift/Body/",
+        "Content.Client/_GraveShift/Body/",
         "Content.Shared/_Shitmed/Body/Systems/SharedBodySystem.PartAppearance.cs",
     ];
 
@@ -50,13 +63,12 @@ public sealed class LooksDoorsTest
     /// </summary>
     private static readonly Dictionary<string, string> Exceptions = new()
     {
-        ["Content.Goobstation.UIKit/UserInterface/Humanoid/MarkingGridPicker.xaml.cs"] =
-            "The marking window of the character editor. It edits a set of its own that belongs to nobody yet.",
         ["Content.IntegrationTests/Tests/_GraveShift/Body/CharacterLooks.cs"] = "Reads the looks for the tests of saved characters.",
+        ["Content.IntegrationTests/Tests/_GraveShift/Body/Looks/LayerOwnerTest.cs"] = "Checks the pictures in the prototypes of the organs.",
         ["Content.IntegrationTests/Tests/_GraveShift/Body/Looks/LooksAccess.cs"] = "Reads the looks for the tests of looks.",
         ["Content.IntegrationTests/Tests/_GraveShift/Body/Looks/LooksDoorsTest.cs"] = "Holds the examples below.",
-        ["Content.IntegrationTests/Tests/_GraveShift/Speech/EmoteVoiceTest.cs"] = "Checks what is stored.",
-        ["Content.IntegrationTests/Tests/_GraveShift/Speech/EmoteVoiceChangelingTest.cs"] = "Checks what is stored.",
+        ["Content.IntegrationTests/Tests/_GraveShift/Body/Looks/LooksFacadeTest.cs"] = "Checks what the functions store on the organs.",
+        ["Content.IntegrationTests/Tests/_GraveShift/Body/Looks/OrganLooksTest.cs"] = "Checks what is stored on the organs.",
     };
 
     /// <summary>
@@ -64,14 +76,8 @@ public sealed class LooksDoorsTest
     /// </summary>
     private static readonly string[] TellingFields =
     [
-        nameof(HumanoidAppearanceComponent.MarkingSet),
-        nameof(HumanoidAppearanceComponent.ClientOldMarkings),
         nameof(HumanoidAppearanceComponent.CustomBaseLayers),
         nameof(HumanoidAppearanceComponent.PermanentlyHidden),
-        nameof(HumanoidAppearanceComponent.HideLayersOnEquip),
-        nameof(HumanoidAppearanceComponent.MarkingsDisplacement),
-        nameof(HumanoidAppearanceComponent.CachedHairColor),
-        nameof(HumanoidAppearanceComponent.CachedFacialHairColor),
         nameof(HumanoidAppearanceComponent.ProfileLoaded),
     ];
 
@@ -80,48 +86,10 @@ public sealed class LooksDoorsTest
     /// </summary>
     private const string Inside = @"(?:[^()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))*?";
 
-    private static readonly string Field = "(?:" + string.Join('|', typeof(HumanoidAppearanceComponent)
-        .GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
-        .Where(member => member is FieldInfo or PropertyInfo)
-        .Select(member => member.Name)) + @")\b(?!\s*\()";
-
     private static readonly Regex Comment = new(@"//[^\n]*|/\*.*?\*/", RegexOptions.Compiled | RegexOptions.Singleline);
 
-    /// <summary>
-    /// Ways to give the component a name.
-    /// </summary>
-    private static readonly Regex[] Names =
-    [
-        new($@"\b{Looks}>\s*\({Inside}\bout\s+(?:var|{Looks}\??)\s+(?<name>\w+)", RegexOptions.Compiled),
-        new($@"\b{Looks}\??\s+(?<name>\w+)", RegexOptions.Compiled),
-        new($@"\b(?<name>\w+)\s*=\s*[\w.]*<{Looks}>\s*\(", RegexOptions.Compiled),
-    ];
-
-    private static readonly Regex Direct = new($@"<{Looks}>\s*\({Inside}\)\s*[?!]?\.\s*{Field}", RegexOptions.Compiled);
-    private static readonly Regex EntityName = new($@"\bEntity<(?<types>[^<>]*\b{Looks}\b[^<>]*)>\??\s+(?<name>\w+)", RegexOptions.Compiled);
-    private static readonly Regex QueryName = new($@"\bEntityQuery<{Looks}>\??\s+(?<name>\w+)|(?<name>\w+)\s*=\s*[\w.]*GetEntityQuery<{Looks}>", RegexOptions.Compiled);
-    private static readonly Regex LoopName = new($@"\b(?<name>\w+)\s*=\s*[\w.]*EntityQueryEnumerator<(?<types>[^<>]*\b{Looks}\b[^<>]*)>", RegexOptions.Compiled);
     private static readonly Regex Pair = new(@"\bvar\s*\(\s*\w+\s*,\s*(?<name>\w+)\s*\)\s*=\s*(?<entity>\w+)\s*;", RegexOptions.Compiled);
-    private static readonly Regex ListName = new($@"<Entity<{Looks}>>\??\s+(?<name>\w+)", RegexOptions.Compiled);
-    private static readonly Regex Loop = new(
-        $@"\bforeach\s*\(\s*(?:var|Entity<\w+>)\s*(?:\(\s*\w+\s*,\s*(?<comp>\w+)\s*\)|(?<entity>\w+))\s+in\s+(?<list>{Inside})\s*\)", RegexOptions.Compiled);
-
-    /// <summary>
-    /// The inside of a pattern or of a new component: { Sex: Sex.Male } or { Sex = Sex.Male }.
-    /// </summary>
-    private static readonly string Braces = $@"\{{(?:[^{{}};]*[\s,])?{Field}\s*(?::|=(?!=))";
-
-    private static readonly Regex Pattern = new(
-        $@"<{Looks}>\s*\({Inside}\)\s*is\s+(?:not\s+)?{Braces}|\b{Looks}\s*(?:\(\s*\))?\s*{Braces}", RegexOptions.Compiled);
-
-    /// <summary>
-    /// The looks that a changeling stored. The Appearance of a character profile has none of these fields.
-    /// </summary>
-    private static readonly Regex Stored = new(@"\.Appearance\s*[?!]?\.\s*(?:Species|Sex|Gender|Age|Height|Width|EmoteVoice|BarkVoice)\b", RegexOptions.Compiled);
-
     private static readonly Regex Telling = new($@"[\w)\]?!]\.\s*(?:{string.Join('|', TellingFields)})\b(?!\s*\()", RegexOptions.Compiled);
-    private static readonly Regex NewSet = new(@"\bnew\s+MarkingSet\b|\bMarkingSet\??\s+\w+\s*=\s*new\b", RegexOptions.Compiled);
-    private static readonly Regex SetName = new(@"\bMarkingSet\??\s+(?<name>\w+)", RegexOptions.Compiled);
 
     [Test]
     public void NobodyTouchesTheLooksDirectlyTest()
@@ -157,40 +125,38 @@ public sealed class LooksDoorsTest
         }
     }
 
-    [TestCase("if (TryComp<HumanoidAppearanceComponent>(Get(uid), out var looks))\n    age = looks.Age;", 2)]
-    [TestCase("if (!Resolve(uid, ref looks)) return; }\nvoid A(HumanoidAppearanceComponent? looks = null) => looks!.Sex = sex;", 2)]
-    [TestCase("if (TryComp(uid, out HumanoidAppearanceComponent? looks) && looks.Species == id)", 1)]
-    [TestCase("var sex = CompOrNull<HumanoidAppearanceComponent>(uid)?.Sex;", 1)]
-    [TestCase("var looks = EnsureComp<HumanoidAppearanceComponent>(uid);\nlooks.EyeColor = color;", 2)]
-    [TestCase("void A(Entity<HumanoidAppearanceComponent> ent)\n{\n    ent.Comp.Gender = gender;", 3)]
-    [TestCase("void A(Entity<BodyComponent?, HumanoidAppearanceComponent?> ent)\n{ Use(ent.Comp1.Age); Use(ent.Comp2.Age); }", 2)]
+    [TestCase("if (TryComp<HumanoidAppearanceComponent>(Get(uid), out var looks))\n    size = looks.Height;", 2)]
+    [TestCase("if (!Resolve(uid, ref looks)) return; }\nvoid A(HumanoidAppearanceComponent? looks = null) => looks!.Width = width;", 2)]
+    [TestCase("if (TryComp(uid, out HumanoidAppearanceComponent? looks) && looks.BarkVoice == id)", 1)]
+    [TestCase("var size = CompOrNull<HumanoidAppearanceComponent>(uid)?.Height;", 1)]
+    [TestCase("var looks = EnsureComp<HumanoidAppearanceComponent>(uid);\nlooks.Height = 1f;", 2)]
+    [TestCase("void A(Entity<HumanoidAppearanceComponent> ent)\n{\n    ent.Comp.BarkVoice = bark;", 3)]
+    [TestCase("void A(Entity<BodyComponent?, HumanoidAppearanceComponent?> ent)\n{ Use(ent.Comp1.Height); Use(ent.Comp2.Height); }", 2)]
     [TestCase("private EntityQuery<HumanoidAppearanceComponent> _looks;\nvoid A() { if (_looks.TryComp(uid, out var it)) Use(it.Height); }", 2)]
-    [TestCase("private EntityQuery<HumanoidAppearanceComponent> _looks;\nint A() => _looks.Comp(uid).Age;", 2)]
-    [TestCase("var query = EntityQueryEnumerator<ActorComponent, HumanoidAppearanceComponent>();\nwhile (query.MoveNext(out _, out _, out var it))\n    Use(it.SkinColor);", 3)]
-    [TestCase("void A(Entity<HumanoidAppearanceComponent> ent)\n{\n    var (uid, looks) = ent;\n    looks.Age = 5;", 4)]
-    [TestCase("private HashSet<Entity<HumanoidAppearanceComponent>> _people;\nvoid A() { foreach (var person in _people)\n    Use(person.Comp.Sex); }", 3)]
-    [TestCase("foreach (var (uid, looks) in _lookup.GetEntitiesInRange<HumanoidAppearanceComponent>(place, 5f))\n    Use(looks.Sex);", 2)]
-    [TestCase("if (TryComp<HumanoidAppearanceComponent>(uid, out var looks) && looks is { Sex: Sex.Male })", 1)]
-    [TestCase("if (CompOrNull<HumanoidAppearanceComponent>(uid) is { Running: true, Sex: Sex.Male })", 1)]
-    [TestCase("AddComp(uid, new HumanoidAppearanceComponent { Species = id });", 1)]
-    [TestCase("var species = data.Appearance.Species;", 1)]
-    [TestCase("GetLooks(uid).MarkingSet.Clear();", 1)]
-    [TestCase("var set = new MarkingSet();", 1)]
-    [TestCase("var set = new Content.Shared.Humanoid.Markings.MarkingSet();", 1)]
-    [TestCase("void A(MarkingSet set)\n{\n    set.AddBack(category, marking);", 3)]
+    [TestCase("private EntityQuery<HumanoidAppearanceComponent> _looks;\nint A() => _looks.Comp(uid).Height;", 2)]
+    [TestCase("var query = EntityQueryEnumerator<ActorComponent, HumanoidAppearanceComponent>();\nwhile (query.MoveNext(out _, out _, out var it))\n    Use(it.Width);", 3)]
+    [TestCase("void A(Entity<HumanoidAppearanceComponent> ent)\n{\n    var (uid, looks) = ent;\n    looks.Height = 5;", 4)]
+    [TestCase("private HashSet<Entity<HumanoidAppearanceComponent>> _people;\nvoid A() { foreach (var person in _people)\n    Use(person.Comp.Height); }", 3)]
+    [TestCase("foreach (var (uid, looks) in _lookup.GetEntitiesInRange<HumanoidAppearanceComponent>(place, 5f))\n    Use(looks.Height);", 2)]
+    [TestCase("if (TryComp<HumanoidAppearanceComponent>(uid, out var looks) && looks is { Height: 1f })", 1)]
+    [TestCase("if (CompOrNull<HumanoidAppearanceComponent>(uid) is { Running: true, Height: 1f })", 1)]
+    [TestCase("AddComp(uid, new HumanoidAppearanceComponent { Height = 1f });", 1)]
+    [TestCase("if (TryComp<VisualOrganComponent>(limb, out var look))\n    Use(look.Profile.SkinColor);", 2)]
+    [TestCase("void A(Entity<VisualOrganComponent> ent) => Use(ent.Comp.Data);", 1)]
+    [TestCase("if (TryComp(limb, out VisualOrganMarkingsComponent? worn))\n    Use(worn.Markings);", 2)]
+    [TestCase("GetLooks(uid).CustomBaseLayers.Clear();", 1)]
     public void FindsDirectUseTest(string source, int line)
     {
         Assert.That(FindUses(source).Select(use => use.Line), Is.EqualTo(new[] { line }));
     }
 
-    [TestCase("if (HasComp<HumanoidAppearanceComponent>(uid) && TryComp<PersonComponent>(uid, out var person)) Use(person.Age);")]
+    [TestCase("if (HasComp<HumanoidAppearanceComponent>(uid) && TryComp<PersonComponent>(uid, out var person)) Use(person.Height);")]
     [TestCase("if (TryComp<HumanoidAppearanceComponent>(uid, out var looks)) _humanoid.SetSkinColor(uid, profile.SkinColor, humanoid: looks);")]
-    [TestCase("void A(Entity<PersonComponent?, HumanoidAppearanceComponent?> ent) => Use(ent.Comp1.Age);")]
-    [TestCase("void A(HumanoidAppearanceComponent looks) { } // looks.Age")]
-    [TestCase("/* not used\nvoid A(HumanoidAppearanceComponent looks) => Use(looks.Age);\n*/")]
-    [TestCase("foreach (var person in _lookup.GetEntitiesInRange<HumanoidAppearanceComponent>(place, 5f)) Use(person.Owner, profile.Age);")]
-    [TestCase("if (TryComp<HumanoidAppearanceComponent>(uid, out var looks)) Use(looks, profile.Appearance.SkinColor);")]
-    [TestCase("void A(MarkingSet set) => Use(set.GetForwardEnumerator().ToList());")]
+    [TestCase("void A(Entity<PersonComponent?, HumanoidAppearanceComponent?> ent) => Use(ent.Comp1.Height);")]
+    [TestCase("void A(HumanoidAppearanceComponent looks) { } // looks.Height")]
+    [TestCase("/* not used\nvoid A(HumanoidAppearanceComponent looks) => Use(looks.Height);\n*/")]
+    [TestCase("foreach (var person in _lookup.GetEntitiesInRange<HumanoidAppearanceComponent>(place, 5f)) Use(person.Owner, profile.Height);")]
+    [TestCase("if (TryComp<HumanoidAppearanceComponent>(uid, out var looks)) Use(looks, profile.Height);")]
     [TestCase("if (_humanoid.TryGetTraits(uid, out var traits)) Use(traits.Age);")]
     public void AllowsHarmlessUseTest(string source)
     {
@@ -200,7 +166,7 @@ public sealed class LooksDoorsTest
     private static List<(int Line, string Text)> FindUses(string source)
     {
         var uses = new SortedDictionary<int, string>();
-        if (!source.Contains(Looks) && !source.Contains(".Appearance") && !TellingFields.Any(source.Contains))
+        if (!Guards.Any(guard => source.Contains(guard.Component)) && !TellingFields.Any(source.Contains))
             return [];
 
         // Without comments, and with the same number of lines.
@@ -209,27 +175,24 @@ public sealed class LooksDoorsTest
         source = source.Replace("Content.Shared.Humanoid.Markings.", "").Replace("Content.Shared.Humanoid.", "");
 
         Add(Telling);
-        Add(Stored);
-        Add(NewSet);
-        AddNamed(NamesOf(SetName), @"\s*[?!]?\.\s*(?:Add|Remove|Replace|Clear|Ensure|Shift)\w*\s*\(");
 
-        if (source.Contains(Looks))
+        foreach (var guard in Guards.Where(guard => source.Contains(guard.Component)))
         {
-            Add(Direct);
-            Add(Pattern);
+            Add(guard.Direct);
+            Add(guard.Pattern);
 
-            var names = Names.SelectMany(NamesOf).ToHashSet();
-            foreach (var query in NamesOf(QueryName))
+            var names = guard.Names.SelectMany(NamesOf).ToHashSet();
+            foreach (var query in NamesOf(guard.QueryName))
             {
                 var get = Regex.Escape(query);
-                Add(new Regex($@"\b{get}\.(?:Comp|CompOrNull|GetComponent|Get)\({Inside}\)\s*[?!]?\.\s*(?:Comp\.)?{Field}"));
+                Add(new Regex($@"\b{get}\.(?:Comp|CompOrNull|GetComponent|Get)\({Inside}\)\s*[?!]?\.\s*(?:Comp\.)?{guard.FieldPattern}"));
                 names.UnionWith(NamesOf(new Regex($@"\b{get}\.\w+\({Inside}\bout\s+(?:var|\w+\??)\s+(?<name>\w+)")));
             }
 
-            foreach (Match loop in LoopName.Matches(source))
+            foreach (Match loop in guard.LoopName.Matches(source))
             {
                 // MoveNext may give the entity first.
-                var position = PlaceOf(loop.Groups["types"].Value);
+                var position = guard.PlaceOf(loop.Groups["types"].Value);
                 var types = loop.Groups["types"].Value.Split(',').Length;
                 var moves = new Regex($@"\b{loop.Groups["name"].Value}\.MoveNext\((?<args>[^()]*)\)");
                 foreach (Match move in moves.Matches(source))
@@ -240,19 +203,19 @@ public sealed class LooksDoorsTest
                 }
             }
 
-            var entities = EntityName.Matches(source).Where(match => !match.Groups["types"].Value.Contains(','))
+            var entities = guard.EntityName.Matches(source).Where(match => !match.Groups["types"].Value.Contains(','))
                 .Select(match => match.Groups["name"].Value).ToHashSet();
-            var lists = NamesOf(ListName).ToHashSet();
-            foreach (Match loop in Loop.Matches(source))
+            var lists = NamesOf(guard.ListName).ToHashSet();
+            foreach (Match loop in guard.Loop.Matches(source))
             {
                 var list = loop.Groups["list"].Value;
-                if (!list.Contains($"<{Looks}>") && !lists.Contains(list))
+                if (!list.Contains($"<{guard.Component}>") && !lists.Contains(list))
                     continue;
 
                 if (loop.Groups["comp"].Success)
                     names.Add(loop.Groups["comp"].Value);
                 else
-                    AddNamed([loop.Groups["entity"].Value], $@"\.Comp\.\s*{Field}");
+                    AddNamed([loop.Groups["entity"].Value], $@"\.Comp\.\s*{guard.FieldPattern}");
             }
 
             foreach (Match pair in Pair.Matches(source))
@@ -262,13 +225,13 @@ public sealed class LooksDoorsTest
             }
 
             names.Remove("_");
-            AddNamed(names, $@"\s*(?:[?!]?\.\s*{Field}|is\s+(?:not\s+)?{Braces})");
+            AddNamed(names, $@"\s*(?:[?!]?\.\s*{guard.FieldPattern}|is\s+(?:not\s+)?{guard.BracesPattern})");
 
-            foreach (Match entity in EntityName.Matches(source))
+            foreach (Match entity in guard.EntityName.Matches(source))
             {
                 var types = entity.Groups["types"].Value;
-                var comp = types.Contains(',') ? $"Comp{PlaceOf(types) + 1}" : "Comp";
-                AddNamed([entity.Groups["name"].Value], $@"\??\.(?:Value\.)?{comp}\s*[?!]?\.\s*{Field}");
+                var comp = types.Contains(',') ? $"Comp{guard.PlaceOf(types) + 1}" : "Comp";
+                AddNamed([entity.Groups["name"].Value], $@"\??\.(?:Value\.)?{comp}\s*[?!]?\.\s*{guard.FieldPattern}");
             }
         }
 
@@ -293,8 +256,46 @@ public sealed class LooksDoorsTest
         }
     }
 
-    private static int PlaceOf(string types)
+    /// <summary>
+    /// The searches for one component.
+    /// </summary>
+    private sealed class Guard(string component, IEnumerable<string> fields)
     {
-        return Array.FindIndex(types.Split(','), type => type.Trim().TrimEnd('?').EndsWith(Looks));
+        public readonly string Component = component;
+        public readonly string FieldPattern = Field(fields);
+        public readonly string BracesPattern = Braces(fields);
+
+        /// <summary>
+        /// Ways to give the component a name.
+        /// </summary>
+        public readonly Regex[] Names =
+        [
+            new($@"\b{component}>\s*\({Inside}\bout\s+(?:var|{component}\??)\s+(?<name>\w+)", RegexOptions.Compiled),
+            new($@"\b{component}\??\s+(?<name>\w+)", RegexOptions.Compiled),
+            new($@"\b(?<name>\w+)\s*=\s*[\w.]*<{component}>\s*\(", RegexOptions.Compiled),
+        ];
+
+        public readonly Regex Direct = new($@"<{component}>\s*\({Inside}\)\s*[?!]?\.\s*{Field(fields)}", RegexOptions.Compiled);
+        public readonly Regex EntityName = new($@"\bEntity<(?<types>[^<>]*\b{component}\b[^<>]*)>\??\s+(?<name>\w+)", RegexOptions.Compiled);
+        public readonly Regex QueryName = new($@"\bEntityQuery<{component}>\??\s+(?<name>\w+)|(?<name>\w+)\s*=\s*[\w.]*GetEntityQuery<{component}>", RegexOptions.Compiled);
+        public readonly Regex LoopName = new($@"\b(?<name>\w+)\s*=\s*[\w.]*EntityQueryEnumerator<(?<types>[^<>]*\b{component}\b[^<>]*)>", RegexOptions.Compiled);
+        public readonly Regex ListName = new($@"<Entity<{component}>>\??\s+(?<name>\w+)", RegexOptions.Compiled);
+        public readonly Regex Loop = new(
+            $@"\bforeach\s*\(\s*(?:var|Entity<\w+>)\s*(?:\(\s*\w+\s*,\s*(?<comp>\w+)\s*\)|(?<entity>\w+))\s+in\s+(?<list>{Inside})\s*\)", RegexOptions.Compiled);
+
+        /// <summary>
+        /// The inside of a pattern or of a new component: { Sex: Sex.Male } or { Sex = Sex.Male }.
+        /// </summary>
+        private static string Braces(IEnumerable<string> fields) => $@"\{{(?:[^{{}};]*[\s,])?{Field(fields)}\s*(?::|=(?!=))";
+
+        public readonly Regex Pattern = new(
+            $@"<{component}>\s*\({Inside}\)\s*is\s+(?:not\s+)?{Braces(fields)}|\b{component}\s*(?:\(\s*\))?\s*{Braces(fields)}", RegexOptions.Compiled);
+
+        public int PlaceOf(string types)
+        {
+            return Array.FindIndex(types.Split(','), type => type.Trim().TrimEnd('?').EndsWith(Component));
+        }
+
+        private static string Field(IEnumerable<string> fields) => $@"(?:{string.Join('|', fields)})\b(?!\s*\()";
     }
 }

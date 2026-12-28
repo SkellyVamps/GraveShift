@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #nullable enable
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Text.Json;
+using Content.Goobstation.Shared.MisandryBox.Hair;
+using Content.IntegrationTests.Tests._GraveShift.Body.Looks;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._GraveShift.Database;
@@ -14,8 +15,10 @@ using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
+using Content.Shared.Roles;
 using Content.Shared.Station.Systems;
 using Robust.Shared.GameObjects;
+using Robust.Shared.IoC;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
@@ -23,8 +26,6 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Serialization.Markdown;
 using Robust.Shared.Serialization.Markdown.Mapping;
-using Robust.Shared.Serialization.Markdown.Sequence;
-using YamlDotNet.RepresentationModel;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Body;
 
@@ -68,7 +69,13 @@ public sealed class LooksConverterTest : GameTest
     /// They have more markings than allowed. A layer holds what all its categories allowed together, so some more stay than today.
     /// <see cref="NothingWornTodayGoesAboveTheLimits"/> has the hard cases.
     /// </summary>
-    private static readonly string[] AboveLimits = ["above the limits", "above the limits of an IPC"];
+    private static readonly string[] AboveLimits = ["above the limits"];
+
+    /// <summary>
+    /// More layers that never showed on a species, but which none of the recorded characters has: blinking eyes on a Hydrakin, and hair
+    /// and beards that the species isn't offered.
+    /// </summary>
+    private static readonly string[] AlsoUnseen = ["Hydrakin Eyes", "Hydrakin FacialHair", "Moth Hair"];
 
     private static readonly Color Red = Color.FromHex("#C01020FF");
     private static readonly Color Green = Color.FromHex("#10C020FF");
@@ -80,15 +87,14 @@ public sealed class LooksConverterTest : GameTest
     [SidedDependency(Side.Server)] private readonly ISerializationManager _serialization = default!;
     [SidedDependency(Side.Server)] private readonly StationSpawningSystem _spawning = default!;
     [SidedDependency(Side.Client)] private readonly MarkingManager _clientMarkings = default!;
-    [SidedDependency(Side.Client)] private readonly IComponentFactory _clientComponents = default!;
 
-    private MarkingCatalog Catalog => new(SProtoMan, _markings);
+    private MarkingCatalog Catalog => new(_markings);
 
     // The server's thread does the work, the asserts are on the thread of the test. See SavedCharacterTest.
     private async Task<T> Read<T>(Func<LooksConverter, T> get)
     {
         var result = default(T)!;
-        await Server.WaitPost(() => result = get(new LooksConverter(SProtoMan, _markings, _components)));
+        await Server.WaitPost(() => result = get(new LooksConverter(SProtoMan, _markings)));
         return result;
     }
 
@@ -99,12 +105,12 @@ public sealed class LooksConverterTest : GameTest
 
     private Marking Make(string id, params Color[] colors) => new(id, [..colors]);
 
-    private static List<string> Texts(OrganLooks looks, string organ, HumanoidVisualLayers layer)
+    private static List<string> Texts(HumanoidCharacterAppearance looks, string organ, HumanoidVisualLayers layer)
     {
         return looks.Markings.GetValueOrDefault(organ)?.GetValueOrDefault(layer)?.Select(LooksConverter.ToText).ToList() ?? [];
     }
 
-    private static List<string> AllTexts(OrganLooks looks)
+    private static List<string> AllTexts(HumanoidCharacterAppearance looks)
     {
         return LooksConverter.Flatten(looks.Markings).Select(LooksConverter.ToText).ToList();
     }
@@ -112,11 +118,11 @@ public sealed class LooksConverterTest : GameTest
     /// <summary>
     /// There and back, through the text that the database holds.
     /// </summary>
-    private static (OrganLooks Looks, OldLooks Back) ThereAndBack(LooksConverter converter, OldLooks old, string species, List<LooksFault> faults)
+    private static (HumanoidCharacterAppearance Looks, OldLooks Back) ThereAndBack(LooksConverter converter, OldLooks old, string species, List<LooksFault> faults)
     {
         var looks = converter.Convert(old, species, faults);
         using var stored = JsonSerializer.SerializeToDocument(LooksConverter.WriteMarkings(looks.Markings).ToJsonNode());
-        var read = looks with { Markings = converter.ReadMarkings((MappingDataNode) stored.RootElement.ToDataNode(), species, faults) };
+        var read = looks.WithMarkings(converter.ReadMarkings((MappingDataNode) stored.RootElement.ToDataNode(), species, faults));
         return (read, converter.ConvertBack(read, old));
     }
 
@@ -124,6 +130,8 @@ public sealed class LooksConverterTest : GameTest
     {
         Assert.That(faults, Is.Empty, $"{faults.Count} faults, the first ones:\n{string.Join('\n', faults.Take(20))}");
     }
+
+    private ProtoId<MarkingsGroupPrototype> GroupOf(string species) => SProtoMan.Index<SpeciesPrototype>(species).MarkingsGroup;
 
     [Test]
     [Description("Also species that nobody can play, and hair and beards.")]
@@ -140,7 +148,7 @@ public sealed class LooksConverterTest : GameTest
                     var color = species.ID.Length;
                     var name = $"{species.ID}, {sex}";
                     // Whatever is allowed, at once and without a look at the limits. Hair and beard are on their own.
-                    var allowed = _markings.Markings.Values.Where(marking => _markings.CanBeApplied(species.ID, sex, marking, SProtoMan)).ToList();
+                    var allowed = _markings.Markings.Values.Where(marking => _markings.CanBeApplied(species.MarkingsGroup, sex, marking)).ToList();
                     var styles = allowed.Where(marking => marking.MarkingCategory is MarkingCategories.Hair or MarkingCategories.FacialHair).ToLookup(marking => marking.MarkingCategory, marking => marking.ID);
                     var list = allowed
                         .Where(marking => marking.MarkingCategory is not (MarkingCategories.Hair or MarkingCategories.FacialHair))
@@ -183,7 +191,7 @@ public sealed class LooksConverterTest : GameTest
                             foreach (var (layer, markings) in layers)
                             {
                                 result.AddRange(markings
-                                    .Where(marking => _markings.Markings[marking.MarkingId].BodyPart != layer || owners[layer] != organ)
+                                    .Where(marking => _markings.Markings[marking.MarkingId].BodyPart != layer || owners.GetValueOrDefault(layer, organ) != organ)
                                     .Select(marking => $"{name}: {marking.MarkingId} is in {organ}, {layer}"));
                             }
                         }
@@ -243,7 +251,7 @@ public sealed class LooksConverterTest : GameTest
                         // As in the lobby. In a round something else can lie on top today, see GetWornNow.
                         result.AddRange(converter.CompareWorn(old, looks, species.ID, sex, true)
                             .Concat(converter.CompareWorn(old, looks, species.ID, sex).Where(difference => difference.Kind != LooksDifferenceKind.OrderOtherwise))
-                            .Where(difference => !IsDoubledDefault(difference))
+                            .Where(difference => !IsDoubledDefault(difference) && !(difference.Layer is { } layer && UnseenLayers.Contains(species.ID, layer)))
                             .Select(difference => $"{species.ID}, {sex}: {difference}"));
                     }
                 }
@@ -307,7 +315,7 @@ public sealed class LooksConverterTest : GameTest
     private static HumanoidCharacterProfile MakeCharacter(SpeciesPrototype species, Sex sex, OldLooks old)
     {
         // The check comes before a character is played or shown.
-        var look = new HumanoidCharacterAppearance(old.Hair, old.HairColor, old.Beard, old.BeardColor, old.Eyes, old.Skin, old.Markings.Select(marking => new Marking(marking)).ToList());
+        var look = IoCManager.Resolve<MarkingManager>().Looks.Convert(old, species.ID, []);
         return new HumanoidCharacterProfile().WithSpecies(species.ID).WithSex(sex).WithCharacterAppearance(HumanoidCharacterAppearance.EnsureValid(look, species.ID, sex));
     }
 
@@ -322,8 +330,9 @@ public sealed class LooksConverterTest : GameTest
             foreach (var (species, sex, old) in MakeCrowdedLooks())
             {
                 var uid = _spawning.SpawnPlayerMob(new EntityCoordinates(map, 0, 0), null, MakeCharacter(species, sex, old), null);
-                var worn = string.Join("; ", SEntMan.System<SharedHumanoidAppearanceSystem>().CopyMarkings(uid).GetForwardEnumerator().Select(LooksConverter.ToText));
-                var said = string.Join("; ", converter.GetWornNow(old, species.ID, sex).Markings.Select(LooksConverter.ToText));
+                // A round now has the order of the lobby, and only layers that a limb has.
+                var worn = Describe(LooksConverter.Flatten(SEntMan.System<SharedHumanoidAppearanceSystem>().CopyMarkings(uid)));
+                var said = Describe(converter.GetWornNow(old, species.ID, sex, true).Markings.Where(marking => IsSeen(species.ID, marking)).DistinctBy(marking => marking.MarkingId));
                 if (worn != said)
                     result.Add($"{species.ID}, {sex}: a body wears {worn}, but the comparison says {said}");
             }
@@ -331,6 +340,17 @@ public sealed class LooksConverterTest : GameTest
             SEntMan.DeleteEntity(map);
             return result;
         }));
+
+        string Describe(IEnumerable<Marking> list) => string.Join(" | ", list
+            .GroupBy(marking => _markings.Markings[marking.MarkingId].BodyPart)
+            .OrderBy(layer => layer.Key)
+            .Select(layer => $"{layer.Key}: {string.Join("; ", layer.Select(LooksConverter.ToText))}"));
+    }
+
+    // The comparison says what the version before the change did. That put chosen Vox scales and harpy wings on twice, see IsDoubledDefault.
+    private bool IsSeen(string species, Marking marking)
+    {
+        return !UnseenLayers.Contains(species, _markings.Markings[marking.MarkingId].BodyPart);
     }
 
     [Test]
@@ -341,17 +361,17 @@ public sealed class LooksConverterTest : GameTest
         var faults = new List<string>();
         await Client.WaitPost(() =>
         {
-            var converter = new LooksConverter(CProtoMan, _clientMarkings, _clientComponents);
+            var converter = new LooksConverter(CProtoMan, _clientMarkings);
             foreach (var (species, sex, old) in characters)
             {
                 var uid = CEntMan.Spawn(CProtoMan.Index<SpeciesPrototype>(species.ID).DollPrototype);
                 CEntMan.System<SharedHumanoidAppearanceSystem>().LoadProfile(uid, MakeCharacter(species, sex, old));
-                var shown = Describe(CEntMan.System<SharedHumanoidAppearanceSystem>().CopyMarkings(uid).GetForwardEnumerator());
-                var said = Describe(converter.GetWornNow(old, species.ID, sex, true).Markings);
+                var shown = Describe(LooksConverter.Flatten(CEntMan.System<SharedHumanoidAppearanceSystem>().CopyMarkings(uid)));
+                var said = Describe(converter.GetWornNow(old, species.ID, sex, true).Markings.Where(marking => IsSeen(species.ID, marking)).DistinctBy(marking => marking.MarkingId));
                 if (!shown.SequenceEqual(said))
                     faults.Add($"{species.ID}, {sex}: the lobby shows {string.Join('\n', shown.Except(said))}, but the comparison says {string.Join('\n', said.Except(shown))}");
                 faults.AddRange(converter.CompareWorn(old, converter.Convert(old, species.ID, []), species.ID, sex, true)
-                    .Where(difference => !IsDoubledDefault(difference))
+                    .Where(difference => !IsDoubledDefault(difference) && !(difference.Layer is { } layer && UnseenLayers.Contains(species.ID, layer)))
                     .Select(difference => $"{species.ID}, {sex}: {difference}"));
                 CEntMan.DeleteEntity(uid);
             }
@@ -377,14 +397,14 @@ public sealed class LooksConverterTest : GameTest
             foreach (var species in SProtoMan.EnumeratePrototypes<SpeciesPrototype>().Where(species => species.RoundStart))
             {
                 var sex = species.Sexes[0];
-                var points = SProtoMan.Index(species.MarkingPoints).Points;
-                foreach (var layer in _markings.Markings.Values.Where(marking => _markings.CanBeApplied(species.ID, sex, marking, SProtoMan)).GroupBy(marking => marking.BodyPart))
+                var limits = converter.GetOldLimits(species.ID).Limits;
+                foreach (var layer in _markings.Markings.Values.Where(marking => _markings.CanBeApplied(species.MarkingsGroup, sex, marking)).GroupBy(marking => marking.BodyPart))
                 {
-                    if (converter.GetLimit(species.ID, layer.Key) is not { } limit)
+                    if (UnseenLayers.Contains(species.ID, layer.Key) || converter.GetLimit(species.ID, layer.Key) is not { } limit)
                         continue;
 
                     var categories = layer
-                        .Where(marking => marking.MarkingCategory is not (MarkingCategories.Hair or MarkingCategories.FacialHair) && points[marking.MarkingCategory].Points > 0)
+                        .Where(marking => marking.MarkingCategory is not (MarkingCategories.Hair or MarkingCategories.FacialHair) && (!limits.TryGetValue(marking.MarkingCategory, out var kind) || kind > 0))
                         .GroupBy(marking => marking.MarkingCategory, marking => marking.ID)
                         .Select(category => category.Order(StringComparer.Ordinal).ToList())
                         .ToList();
@@ -429,12 +449,17 @@ public sealed class LooksConverterTest : GameTest
     {
         var faults = await Read(converter =>
         {
-            var layers = _markings.Markings.Values.Select(marking => marking.BodyPart).ToHashSet();
             var result = new List<string>();
-            foreach (var species in SProtoMan.EnumeratePrototypes<SpeciesPrototype>())
+            foreach (var species in SProtoMan.EnumeratePrototypes<SpeciesPrototype>().Where(species => species.RoundStart))
             {
                 var owners = converter.GetOwners(species.ID);
-                result.AddRange(layers.Where(layer => !owners.ContainsKey(layer)).Select(layer => $"{species.ID}: nobody owns {layer}"));
+                result.AddRange(_markings.Markings.Values
+                    .Where(marking => !owners.ContainsKey(marking.BodyPart) && Enum.GetValues<Sex>().Any(sex => _markings.CanBeApplied(species.MarkingsGroup, sex, marking)))
+                    .Select(marking => $"{species.ID} {marking.BodyPart}")
+                    .Distinct()
+                    .Where(pair => !UnseenLayers.Pairs.Contains(pair) && !AlsoUnseen.Contains(pair))
+                    .Select(pair => $"{pair}: may be worn, but nobody owns the layer"));
+                result.AddRange(owners.Keys.Where(layer => UnseenLayers.Contains(species.ID, layer)).Select(layer => $"{species.ID} {layer}: isn't unseen any more"));
                 if (!SProtoMan.Index(species.Prototype).TryComp<InitialBodyComponent>(out var body, _components))
                     continue;
 
@@ -547,12 +572,12 @@ public sealed class LooksConverterTest : GameTest
         var (written, expected) = await Read(converter =>
         {
             var ids = _markings.Markings.Values
-                .Where(marking => marking.BodyPart == HumanoidVisualLayers.Chest && _markings.CanBeApplied(Human, Sex.Male, marking, SProtoMan))
+                .Where(marking => marking.BodyPart == HumanoidVisualLayers.Chest && _markings.CanBeApplied(GroupOf(Human), Sex.Male, marking))
                 .Select(marking => marking.ID)
                 .Order(StringComparer.Ordinal)
                 .Take(3)
                 .ToList();
-            var arm = _markings.Markings.Values.First(marking => marking.BodyPart == HumanoidVisualLayers.LArm && _markings.CanBeApplied(Human, Sex.Male, marking, SProtoMan)).ID;
+            var arm = _markings.Markings.Values.First(marking => marking.BodyPart == HumanoidVisualLayers.LArm && _markings.CanBeApplied(GroupOf(Human), Sex.Male, marking)).ID;
             var old = MakeLooks(Make(ids[0], Red), Make(arm, Red), Make(ids[1], Red));
             var turned = converter.Convert(MakeLooks(Make(ids[1], Blue), Make(arm, Red), Make(ids[2], Blue), Make(ids[0], Red)), Human, []);
             return (converter.ConvertBack(turned, old).Markings.Where(marking => marking.MarkingId != arm).Select(marking => marking.MarkingId).ToList(), new List<string> { ids[1], ids[2], ids[0] });
@@ -674,7 +699,7 @@ public sealed class LooksConverterTest : GameTest
         {
             var human = SProtoMan.Index<SpeciesPrototype>(Human);
             var layer = _markings.Markings.Values
-                .Where(marking => marking.MarkingCategory is not (MarkingCategories.Hair or MarkingCategories.FacialHair) && _markings.CanBeApplied(Human, Sex.Male, marking, SProtoMan))
+                .Where(marking => marking.MarkingCategory is not (MarkingCategories.Hair or MarkingCategories.FacialHair) && _markings.CanBeApplied(GroupOf(Human), Sex.Male, marking))
                 .GroupBy(marking => marking.BodyPart)
                 .First(group => converter.GetLimit(Human, group.Key) is { } count && group.Count() > count);
             var count = converter.GetLimit(human.ID, layer.Key)!.Value;
@@ -715,12 +740,12 @@ public sealed class LooksConverterTest : GameTest
                     result.Add($"{species.ID}: {profile.Markings.RootElement} was saved, but nobody chose it");
 
                 var skin = SProtoMan.Index(species.SkinColoration).Strategy.ClosestSkinColor(Color.FromHex("#2050A0FF"));
-                SavedLooks.Write(profile, Load() with { SkinColor = skin }, converter);
+                SavedLooks.Write(profile, Load().WithSkinColor(skin), converter);
                 var old = new OldLooks(HairStyles.DefaultHairStyle, Red, HairStyles.DefaultFacialHairStyle, Green, Blue, skin, []);
                 found += LooksConverter.Flatten(converter.Dress(Load(), species.ID).Markings).Count;
                 result.AddRange(converter.CompareWorn(old, Load(), species.ID, species.Sexes[0]).Select(difference => $"{species.ID}: {difference}"));
 
-                OrganLooks Load() => converter.EnsureValid(SavedLooks.Read(profile, converter, []), species.ID, species.Sexes[0], []);
+                HumanoidCharacterAppearance Load() => converter.EnsureValid(SavedLooks.Read(profile, converter, []), species.ID, species.Sexes[0], []);
             }
 
             return result;
@@ -739,8 +764,8 @@ public sealed class LooksConverterTest : GameTest
             var valid = converter.Dress(converter.EnsureValid(converter.Convert(bare, Ipc, []), Ipc, Sex.Unsexed, []), Ipc);
             return (AllTexts(valid),
                 AllTexts(converter.Dress(converter.EnsureValid(valid, Ipc, Sex.Unsexed, []), Ipc)),
-                SProtoMan.Index(SProtoMan.Index<SpeciesPrototype>(Ipc).MarkingPoints).Points.Values
-                    .SelectMany(points => points.DefaultMarkings.Take(points.Points))
+                converter.GetOldLimits(Ipc).Defaults
+                    .SelectMany(defaults => defaults.Value.Take(converter.GetOldLimits(Ipc).Limits[defaults.Key]))
                     .Select(marking => marking.ToString())
                     .ToList());
         });
@@ -758,12 +783,74 @@ public sealed class LooksConverterTest : GameTest
     {
         var (good, looks) = await Read(converter =>
         {
-            var foreign = _markings.Markings.Values.First(marking => _markings.CanBeApplied(Ipc, Sex.Unsexed, marking, SProtoMan) && !_markings.CanBeApplied(Human, Sex.Male, marking, SProtoMan));
+            var foreign = _markings.Markings.Values.First(marking => _markings.CanBeApplied(GroupOf(Ipc), Sex.Unsexed, marking) && !_markings.CanBeApplied(GroupOf(Human), Sex.Male, marking));
             var id = FindMarking(marking => marking.Sprites.Count == 1);
             var old = MakeLooks(Make(foreign.ID, Red), Make(id, Blue));
             return (id, converter.EnsureValid(converter.Convert(old, Human, []), Human, Sex.Male, []));
         });
         Assert.That(AllTexts(looks), Is.EquivalentTo(new[] { $"{good}@{Blue.ToHex()}", $"{Hair}@{Red.ToHex()}", $"{Beard}@{Green.ToHex()}" }));
+    }
+
+    [Test]
+    [Description("A changed client can't have any number of the same marking saved on a layer without a limit. A few copies of old characters stay, and so does every other marking.")]
+    public async Task SenselessNumbersOfAMarkingGo()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            const HumanoidVisualLayers layer = HumanoidVisualLayers.Head;
+            const string dwarf = "Dwarf";
+            Assert.That(_markings.Looks.GetLimit(dwarf, layer), Is.Null);
+            var ids = _markings.GetOffered(dwarf, layer, Sex.Male).Keys.Order(StringComparer.Ordinal).ToList();
+            Assert.That(ids, Has.Count.GreaterThan(LooksConverter.MaxCopies));
+            Assert.That(Check(Enumerable.Repeat(ids[0], 5000).Concat(ids)), Is.EqualTo(Enumerable.Repeat(ids[0], LooksConverter.MaxCopies).Concat(ids.Skip(1))));
+            var few = ids.SelectMany(id => new[] { id, id }).ToList();
+            Assert.That(Check(few), Is.EqualTo(few));
+
+            IEnumerable<string> Check(IEnumerable<string> list)
+            {
+                var looks = _markings.Looks.ConvertMarkings(list.Select(id => _markings.Markings[id].AsMarking()), dwarf, []);
+                return LooksConverter.Flatten(_markings.Looks.EnsureValidMarkings(looks, dwarf, Sex.Male, [])).Select(marking => marking.MarkingId.Id);
+            }
+        });
+    }
+
+    [Test]
+    [Description("A changed client can't save a size that is not a number.")]
+    public async Task ASizeThatIsNoNumberIsReplaced()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var species = SProtoMan.Index(HumanoidCharacterProfile.DefaultSpecies);
+            var profile = new HumanoidCharacterProfile().WithSpecies(species.ID).WithHeight(float.NaN).WithWidth(float.PositiveInfinity);
+            profile.EnsureValid(ServerSession!, Server.InstanceDependencyCollection);
+            Assert.That((profile.Height, profile.Width), Is.EqualTo((species.DefaultHeight, species.MaxWidth)));
+        });
+    }
+
+    [Test]
+    [Description("The rules for jobs about hair look at the hair of a Vox and not at the comb on top of it.")]
+    public async Task ACombIsNoHair()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            const string vox = "Vox";
+            const string comb = "LargeComb";
+            var hair = _markings.GetOffered(vox, HumanoidVisualLayers.Hair, Sex.Male).Values
+                .Where(marking => marking.MarkingCategory == MarkingCategories.Hair && marking.ID != HairStyles.DefaultHairStyle).Select(marking => marking.ID).Order(StringComparer.Ordinal).First();
+            var bald = HumanoidCharacterProfile.DefaultWithSpecies(vox).WithSex(Sex.Male);
+            var list = new[] { _markings.Markings[comb].AsMarking().WithColor(Color.Red), _markings.Markings[hair].AsMarking().WithColor(Color.Gray) };
+            var both = bald.WithCharacterAppearance(bald.Appearance.WithMarkings(_markings.Looks.ConvertMarkings(list, vox, [])));
+            Assert.That(both.Appearance.GetMarking(HumanoidVisualLayers.Hair)?.MarkingId.Id, Is.EqualTo(comb));
+            Assert.That(both.Appearance.GetStyle(HumanoidVisualLayers.Hair)?.MarkingId.Id, Is.EqualTo(hair));
+
+            using var scope = Assert.EnterMultipleScope();
+            Assert.That(Allowed(new StyleRequirement { Styles = [hair] }, both), Is.False);
+            Assert.That(Allowed(new StyleRequirement { Styles = [comb] }, both));
+            Assert.That(Allowed(new SaturationRequirement { HairColorSaturation = 0.5 }, both), "The hair is grey, only the comb is red.");
+            Assert.That(Allowed(new SaturationRequirement { HairColorSaturation = 0.5 }, bald));
+
+            bool Allowed(JobRequirement rule, HumanoidCharacterProfile profile) => rule.Check(SEntMan, SProtoMan, profile, new Dictionary<string, TimeSpan>(), out _);
+        });
     }
 
     [Test]
@@ -784,70 +871,6 @@ public sealed class LooksConverterTest : GameTest
         Assert.That(read, Is.EqualTo(written));
     }
 
-    private static MappingDataNode Parse(string text)
-    {
-        var stream = new YamlStream();
-        stream.Load(new StringReader(text));
-        return (MappingDataNode) stream.Documents[0].RootNode.ToDataNode();
-    }
-
-    [Test]
-    [Description("Our own file from before the new body system gives the looks that it gives today.")]
-    public async Task OurOldFileIsRead()
-    {
-        var (faults, differences, text) = await Read(converter =>
-        {
-            var problems = new List<LooksFault>();
-            var file = converter.ReadFile(Parse(RecordedData.Read("old-character-export.yml")), problems)!;
-            var old = converter.ConvertBack(file.Looks);
-            // Nobody sees the hair colour of a bald character, and a file has no older values to take it from.
-            return (problems, converter.CompareWorn(old, file.Looks, file.Species, file.Sex), $"{file.Version} {file.Species} {file.Sex} {old.Hair} {old.HairColor.ToHex()} {old.Beard} {old.BeardColor.ToHex()} {old.Eyes.ToHex()} {old.Skin.ToHex()} {old.Markings.Count}");
-        });
-        var node = Parse(RecordedData.Read("old-character-export.yml")).Get<MappingDataNode>("profile").Get<MappingDataNode>("appearance");
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(faults, Is.Empty);
-            Assert.That(differences, Is.Empty);
-            Assert.That(text, Is.EqualTo($"1 Reptilian Female {HairStyles.DefaultHairStyle} #000000FF {HairStyles.DefaultFacialHairStyle} #000000FF {node["eyeColor"]} {node["skinColor"]} {((SequenceDataNode) node["markings"]).Count}"));
-        }
-    }
-
-    [Test]
-    [Description("Official's files of version 1 and 2. The beard keeps its own colour, which official's reading of old characters loses.")]
-    public async Task FilesOfOfficialAreRead()
-    {
-        var id = await Read(_ => FindMarking(marking => marking.Sprites.Count == 1));
-        const string head = "forkId: wizards\nprofile:\n  species: Human\n  sex: Male\n  appearance:\n    eyeColor: '#1020C0FF'\n    skinColor: '#C09070FF'\n";
-        var first = $"version: 1\n{head}    hair: {Hair}\n    hairColor: '{Red.ToHex()}'\n    facialHair: {Beard}\n    facialHairColor: '{Green.ToHex()}'\n"
-                    + $"    markings:\n    - markingId: {id}\n      markingColor: ['{Blue.ToHex()}']\n";
-        // The organ and the layer of the marking are wrong on purpose, and one layer we don't have.
-        var second = $"version: 2\n{head}    markings:\n      Head:\n        Hair:\n        - markingId: {Hair}\n          markingColor: ['{Red.ToHex()}']\n"
-                     + $"        FacialHair:\n        - markingId: {Beard}\n          markingColor: ['{Green.ToHex()}']\n"
-                     + $"      Torso:\n        TailOverlay:\n        - markingId: {id}\n          markingColor: ['{Blue.ToHex()}']\n";
-        var files = await Read(converter =>
-        {
-            var problems = new List<LooksFault>();
-            var result = new[] { first, second }.Select(text => converter.ReadFile(Parse(text), problems)!).ToList();
-            Assert.That(problems, Is.Empty);
-            return result;
-        });
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(files.Select(file => file.Version), Is.EqualTo(new[] { 1, 2 }));
-            foreach (var file in files)
-            {
-                Assert.That((file.Species, file.Sex, file.Looks.EyeColor, file.Looks.SkinColor), Is.EqualTo((Human, Sex.Male, Blue, Skin)));
-                Assert.That(AllTexts(file.Looks), Is.EquivalentTo(new[] { $"{id}@{Blue.ToHex()}", $"{Hair}@{Red.ToHex()}", $"{Beard}@{Green.ToHex()}" }));
-            }
-        }
-    }
-
-    [Test]
-    public async Task AFileWithoutACharacterIsRefused()
-    {
-        Assert.That(await Read(converter => converter.ReadFile(Parse("version: 2\nmap: {}"), [])), Is.Null);
-    }
-
     /// <summary>
     /// The first marking of a kind that a human man may wear, but no hair.
     /// </summary>
@@ -856,8 +879,8 @@ public sealed class LooksConverterTest : GameTest
         return _markings.Markings.Values
             .OrderBy(marking => marking.ID, StringComparer.Ordinal)
             .First(marking => marking.MarkingCategory is not (MarkingCategories.Hair or MarkingCategories.FacialHair)
-                              && _markings.CanBeApplied(Human, Sex.Male, marking, SProtoMan)
-                              && !_markings.MustMatchSkin(Human, marking.BodyPart, out _, SProtoMan)
+                              && _markings.CanBeApplied(GroupOf(Human), Sex.Male, marking)
+                              && !_markings.Looks.MustMatchSkin(Human, marking.BodyPart, out _)
                               && wanted(marking))
             .ID;
     }

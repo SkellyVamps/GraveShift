@@ -2,6 +2,7 @@ The looks of Vulpkanin. LooksRecord says how to read and renew this file.
 Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
 
 == Male, bare
+TailBehind: empty
 Groin: _DV/Mobs/Species/Vulpkanin/parts.rsi groin_m, #7F55AAFF
 Chest: _DV/Mobs/Species/Vulpkanin/parts.rsi chest_m, #7F55AAFF
 Head: _DV/Mobs/Species/Vulpkanin/parts.rsi head_m, #7F55AAFF
@@ -30,6 +31,7 @@ eyes: empty
 belt: empty
 neck: empty
 back: empty
+TailOversuit: empty
 Face: empty
 FacialHair: empty
 HeadSide: empty
@@ -207,7 +209,7 @@ FireVisualLayers.Fire: empty
 - VulpTail-vulp-fade: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp-fade, #7F55AAFF
 
 == severed with the groin: GroinVulpkanin
-limb: _DV/Mobs/Species/Vulpkanin/parts.rsi groin_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _DV/Mobs/Species/Vulpkanin/parts.rsi groin_f, #7F55AAFF
 VulpTail-vulp-fade: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp-fade, #7F55AAFF
 VulpTail-vulp: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp, #7F55AAFF
 
@@ -230,7 +232,7 @@ limb: _DV/Mobs/Species/Vulpkanin/parts.rsi l_foot, #7F55AAFF
 - VulpEar-vulp-inner: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi vulp-inner, #7F55AAFF
 
 == severed with the head: HeadVulpkanin
-limb: _DV/Mobs/Species/Vulpkanin/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+limb: _DV/Mobs/Species/Vulpkanin/parts.rsi head_f, #7F55AAFF
 VulpEar-vulp-inner: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi vulp-inner, #7F55AAFF
 VulpEar-vulp: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi vulp, #7F55AAFF
 
@@ -256,7 +258,6 @@ VulpTail-vulp: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp, #AA1111F
 
 == severed with the groin: RightLegVulpkanin
 limb: _DV/Mobs/Species/Vulpkanin/parts.rsi r_leg, #7F55AAFF
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
 
@@ -266,7 +267,6 @@ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 
 == severed with the groin: LeftLegVulpkanin
 limb: _DV/Mobs/Species/Vulpkanin/parts.rsi l_leg, #7F55AAFF
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
 
@@ -280,6 +280,7 @@ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 - VulpSnoutTop-snout-top: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi snout-top, #AA1111FF
 - SnoutBirdSkull-skullbird: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/snouts.rsi skullbird, #AA1111FF
 ~ Eyes: empty
+- FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF
 - HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
 - EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF
 - ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
@@ -296,9 +297,11 @@ EarsFennec-m_ears_fennec_ADJ_primary: colours not compared
 EarsFennec-m_ears_fennec_ADJ_tertiary: colours not compared
 EarsFennec-m_ears_fennec_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_primary, #AA1111FF
 EarsFennec-m_ears_fennec_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_tertiary, #11AA11FF
+FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF
 FacepaintClownMinimalVulpkanin-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/vulpkanin.rsi facepaint_clown_minimal
 HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
 SnoutBirdSkull-skullbird: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/snouts.rsi skullbird, #AA1111FF
+VulpSnoutTop-snout-top: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi snout-top, #AA1111FF
 
 == without left arm (compared with: for the limbs: dressed up without overlays)
 ~ LArm: empty
@@ -309,7 +312,6 @@ SnoutBirdSkull-skullbird: _Goobstation/Mobs/Customization/Ported/Floofstation/Si
 == severed with the left arm: LeftArmVulpkanin
 limb: _DV/Mobs/Species/Vulpkanin/parts.rsi l_arm, #7F55AAFF
 ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
-CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
 
 == severed with the left arm: LeftHandVulpkanin
 limb: _DV/Mobs/Species/Vulpkanin/parts.rsi l_hand, #7F55AAFF
@@ -340,7 +342,6 @@ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 
 == severed with the left leg: LeftLegVulpkanin
 limb: _DV/Mobs/Species/Vulpkanin/parts.rsi l_leg, #7F55AAFF
-CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
 
@@ -357,7 +358,6 @@ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/b
 == severed with the right arm: RightArmVulpkanin
 limb: _DV/Mobs/Species/Vulpkanin/parts.rsi r_arm, #7F55AAFF
 ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
-CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
 
 == severed with the right arm: RightHandVulpkanin
 limb: _DV/Mobs/Species/Vulpkanin/parts.rsi r_hand, #7F55AAFF
@@ -388,7 +388,6 @@ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/b
 
 == severed with the right leg: RightLegVulpkanin
 limb: _DV/Mobs/Species/Vulpkanin/parts.rsi r_leg, #7F55AAFF
-CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
 CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
 
