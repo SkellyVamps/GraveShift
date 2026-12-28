@@ -61,6 +61,12 @@ public sealed partial class LayerMarkingItem : BoxContainer, ISearchableControl
         {
             SelectButton.MouseFilter = Control.MouseFilterMode.Ignore;
         }
+        // GraveShift start
+        else
+        {
+            StarContainer.AddChild(new MarkingStar(prototype.ID));
+        }
+        // GraveShift end
     }
 
     protected override void EnteredTree()

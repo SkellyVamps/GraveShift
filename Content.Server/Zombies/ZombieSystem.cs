@@ -390,12 +390,9 @@ namespace Content.Server.Zombies
             if (!Resolve(source, ref zombiecomp))
                 return false;
 
-            foreach (var (layer, info) in zombiecomp.BeforeZombifiedCustomBaseLayers)
-            {
-                _humanoidAppearance.SetBaseLayerColor(target, layer, info.Color);
-                _humanoidAppearance.SetBaseLayerId(target, layer, info.Id);
-            }
-            _humanoidAppearance.RestoreOrgans(target, zombiecomp.BeforeZombifiedProfiles, zombiecomp.BeforeZombifiedMarkings); // GraveShift
+            // GraveShift
+            if (zombiecomp.BeforeZombifiedLooks is { } looks)
+                _humanoidAppearance.LoadLooks(target, looks);
             _bloodstream.ChangeBloodReagents(target, zombiecomp.BeforeZombifiedBloodReagents);
 
             // Restore the blood refresh amount to what it was before zombification. They can't regain blood otherwise.

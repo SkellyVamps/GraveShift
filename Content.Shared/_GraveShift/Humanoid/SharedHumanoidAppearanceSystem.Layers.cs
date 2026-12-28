@@ -190,4 +190,22 @@ public abstract partial class SharedHumanoidAppearanceSystem
         _layout.ChangeEach(uid,
             (layer, marking) => layers.Contains(layer) || others?.Contains(marking.MarkingId) == true ? marking.WithColor(color) : marking);
     }
+
+    /// <summary>
+    ///     After the skin or the eyes got another colour: markings that always take theirs from the body, such as noses, follow. What the
+    ///     player coloured stays, and so do hair and beard.
+    /// </summary>
+    public void FitForcedColors(EntityUid uid)
+    {
+        if (!TryGetColors(uid, out var skin, out var eyes))
+            return;
+
+        var worn = LooksConverter.Flatten(CopyMarkings(uid));
+        _layout.ChangeEach(uid,
+            (layer, marking) => layer is HumanoidVisualLayers.Hair or HumanoidVisualLayers.FacialHair
+                || !_markingManager.TryGetMarking(marking, out var prototype)
+                || !prototype.ForcedColoring
+                    ? marking
+                    : new Marking(marking.MarkingId, MarkingColoring.GetMarkingLayerColors(prototype, skin, eyes, worn)) { Forced = marking.Forced });
+    }
 }

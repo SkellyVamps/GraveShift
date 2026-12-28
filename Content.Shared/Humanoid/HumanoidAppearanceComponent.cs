@@ -57,6 +57,12 @@ public sealed partial class HumanoidAppearanceComponent : Component
     [DataField, AutoNetworkedField]
     public float Width = 1f;
 
+    /// <summary>
+    ///     GraveShift - How much each part of the hitbox was multiplied for height and width so far, on the server only.
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<string, float> HitboxFactors = new();
+
     // end Goobstation: port EE height/width sliders
 }
 

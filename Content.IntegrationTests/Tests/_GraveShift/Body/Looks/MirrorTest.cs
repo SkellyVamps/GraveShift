@@ -390,6 +390,11 @@ public sealed class MirrorTest : InteractionTest
             Assert.That(_humanoids.CopyCustomBaseLayers(Body)[HumanoidVisualLayers.Chest].Color, Is.EqualTo(Color.Lime));
         }
 
+        // The window never sends a picture that doesn't exist, but a changed client could.
+        await Client.WaitPost(() => window.OnLayerInfoModified!(HumanoidVisualLayers.Chest, new CustomBaseLayerInfo(null, Color.Red) with { Id = "NoSuchPicture" }));
+        await RunTicks(10);
+        Assert.That(_humanoids.CopyCustomBaseLayers(Body)[HumanoidVisualLayers.Chest].Color, Is.EqualTo(Color.Lime));
+
         await Server.WaitPost(() => _admins.DeAdmin(ServerSession!));
         await Client.WaitPost(() =>
         {

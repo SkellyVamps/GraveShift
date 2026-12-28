@@ -25,6 +25,10 @@ marking-PlasmamanEyesNose = Nose
 marking-PlasmamanEyesSubordinate = Subordinate Eyes
 marking-VoxTailSplit2 = Split Tail (Skin Colour)
 
+# The star beside a marking. Favourites stand right after what the character wears.
+markings-favourite-add = Add to your favourites
+markings-favourite-remove = Remove from your favourites
+
 # The tab of the character editor and of the wizard mirror. It holds hair and beard, too.
 humanoid-profile-editor-hair-markings-tab = Hair and markings
 

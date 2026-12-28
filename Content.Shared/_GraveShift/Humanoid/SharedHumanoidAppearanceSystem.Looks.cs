@@ -155,6 +155,25 @@ public abstract partial class SharedHumanoidAppearanceSystem
     }
 
     /// <summary>
+    ///     Gives every limb the colour of the main skin, also one of somebody else that has another, and layers with a colour of their
+    ///     own. Prosthetics keep their colour.
+    /// </summary>
+    public void EvenOutSkin(EntityUid uid)
+    {
+        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) || !TryGetColors(uid, out var skin, out _))
+            return;
+
+        ChangeOrgans(uid, profile => profile with { SkinColor = skin });
+        foreach (var (layer, info) in new Dictionary<HumanoidVisualLayers, CustomBaseLayerInfo>(humanoid.CustomBaseLayers))
+        {
+            if (info.Color != null)
+                SetCustomBaseLayer(uid, layer, info with { Color = null }, false, humanoid);
+        }
+
+        Dirty(uid, humanoid);
+    }
+
+    /// <summary>
     ///     Writes age, gender and sex as they are, and leaves out what is null. Unlike <see cref="SetSex"/> this doesn't adapt
     ///     the markings and the voice to the sex and raises no event. Grammar and identity are left to the caller.
     /// </summary>

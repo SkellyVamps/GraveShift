@@ -229,7 +229,7 @@ public sealed class LooksFacadeTest : LooksTest
             var query = SEntMan.EntityQueryEnumerator<ZombieComponent>();
             Assert.That(query.MoveNext(out var body, out var zombie), Is.True);
             var markings = OuterMarkings(body);
-            var skin = zombie!.BeforeZombifiedProfiles["ArmLeft"].SkinColor;
+            var skin = zombie!.BeforeZombifiedLooks!.Profiles["ArmLeft"].SkinColor;
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(markings, Is.Not.Empty);

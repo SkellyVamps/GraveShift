@@ -19,6 +19,12 @@ public sealed partial class HumanoidAppearanceSystem
             return;
         }
 
-        SetCustomBaseLayer(uid, message.Layer, message.Info, humanoid: component); // GraveShift
+        // GraveShift start
+        // The window only sends pictures that exist, but a message can hold anything.
+        if (message.Info?.Id is { } id && !ProtoMan.HasIndex(id))
+            return;
+
+        SetCustomBaseLayer(uid, message.Layer, message.Info, humanoid: component);
+        // GraveShift end
     }
 }

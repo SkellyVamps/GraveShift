@@ -3272,6 +3272,7 @@ All 46 changed files of `Looks/Records` were compared line by line with the old 
 - Changeling forms and the Obra Dinn clock show people as they looked at the theft or death. Before, later changes showed as well.
   Changeling forms also keep the looks when the body is gone. The clock still leaves out a witness whose body no longer exists.
 - A limb that grows on a zombie would keep the zombie colour after a cure. Nothing cures the looks of a zombie today.
+  (Since stage 10 a cure and a clone have the person's own looks, see there.)
 - A limb of a cyborg, xenomorph or animal that a surgeon gives to a character is drawn as a limb of the character's species in its skin
   colour, as before. Taken off again, it now looks as it did on the body. Before, it was the picture of the item in the skin colour.
 - The displacement of Vox hair in `vox.yml` is gone. Nothing ever read it there. It wasn't moved to the head, because it would then move
@@ -3325,7 +3326,7 @@ What players notice, on top of the list for 8a:
 
 - The character editor has official's marking window in a tab "Hair and markings". It is sorted by body part, hair and beard are under the
   head. Worn markings stand first, there is a search field, and markings on one layer can be dragged into another order.
-- The tiles, the preview on pointing, the starred favourites and "beard matches hair" are gone.
+- The tiles, the preview on pointing, the starred favourites and "beard matches hair" are gone. (The favourites came back in stage 10.)
 - New hair or a new beard replaces the old one and keeps its colour.
 - 21 pairs of species and layer that never showed anything aren't offered any more. Characters keep what they have.
 - The random button gives each layer at most one marking, with a chance of 30 percent.
@@ -3376,7 +3377,7 @@ Kept on purpose:
   markings would come in another order. The list `required` in it is used by the recorded lists of the tests only.
 - `markingCategory` and `MarkingCategories`: they decide what lies on top on a layer with several kinds.
 - The old columns, `OldLooks`, `HumanoidProfileExportV1` and `checksavedlooks`, until the owner agrees to remove them.
-- 549 `humanoidBaseSprite` entries. Zombies and hulks need one, admins can type any of them. **Question for the owner:** may the others go later?
+- 549 `humanoidBaseSprite` entries. Zombies and hulks need one, admins can type any of them. **Question for the owner:** may the others go later? (Answered and done in stage 10.)
 
 ### Repaired on the way
 
@@ -3489,13 +3490,29 @@ These keep their eyes open until somebody draws eyelids for them:
 
 ## Body system, stage 10 (2026-12-28)
 
-The clean-up. Nothing looks or plays otherwise except for the three repairs. The merge of newer official commits is separate work.
+The clean-up. Nothing looks or plays otherwise except for the three repairs and the two wishes of the owner. The merge of newer official
+commits is separate work.
+
+### The owner's answers of 2026-12-28
+
+| Question | Answer |
+|---|---|
+| Zombies: a plain member of the species, or the person they were? | They keep the look of the person: hair, beard, markings, sex, age, size. Skin, tail, ears, horns and snout take the zombie colour as decided before. A cure brings the own look back |
+| Is the new marking window enough without starred favourites? | No, the stars come back |
+| May the 548 `humanoidBaseSprite` entries go that nothing names? | Yes |
+| Should the dead have open eyes, now that characters blink? | Yes, as built. They are closed only with the button or if blind |
+| Vulpkanin: official's body? | Yes. The 33 markings that have the same name in official take its picture, but `VulpSnout` keeps ours |
+| Our own Vulpkanin markings that stick out beside the new body? | What sticks out is cut off |
+| Vulpkanin: sulfur blood, although blood given by syringe between them and humans no longer helps? | Yes. The blood antagonists are made to work with it |
+
+The three answers about Vulpkanin are built with the species, not here.
 
 ### Removed, because nothing used it any more
 
 | What | Why it was dead |
 |---|---|
 | `layerAlpha`, `allowsMarkings`, `markingsMatchSkin` of `humanoidBaseSprite`, with 10 lines of data | `appearances` of the `markingsGroup` says it since stage 8 |
+| 548 entries of `humanoidBaseSprite`, and three files that held nothing else | Nothing named them since limbs bring their own pictures. `MobHumanoidMarkingMatchSkin` stays, zombies and hulks use it |
 | `followSkinColor` of markings, with 75 lines of data | Only Goob's old marking window read it. `convert_markings.py` now drops it from markings that a merge brings |
 | `CreateOrganSlot` and `CreatePartSlot` in `SharedBodySystem` | Private and never called since stage 6 |
 | `BodyPartEnabledEvent`, `BodyPartDisabledEvent`, `BodyPartComponentsModifyEvent` | Never raised by anybody, also not before the stages |
@@ -3505,9 +3522,42 @@ Comments that spoke of a coming stage, or of the old way as "today", say now how
 ### Looked at and kept
 
 - The old database columns, the copy of the old looks, `old_marking_limits.yml` and `checksavedlooks`, as agreed.
-- The 548 `humanoidBaseSprite` entries that nothing names. **Question for the owner.**
 - The texts for the old marking window were gone already. Texts of the magic mirror that nothing names are in official's own files.
 - 51 names of markings that don't exist, and the bodies `InitialBodyAghost` and `InitialBodyXenomorphMaid`, were unused before the stages too.
+
+### Zombies keep the look of the person
+
+- A zombie is a new body. It gets the looks of the person right after it was made, and its colours after that. Before, it looked like a default
+  member of the species, and that default was also what it remembered as its look from before.
+- Kept: species, sex, gender, age, height and width with the hitbox, hair, beard and all markings in their order. Bark, voice chat, regrown
+  limbs and everything else are as before. The sounds of the zombie still win over the voice of the person.
+- Green: every limb, also one that came from somebody else. Colours of a hulk or of single layers don't show through. Markings that always
+  take the colour of the skin or the eyes, such as noses, follow the zombie. What a player coloured stays, except for tail, ears, horns and snout.
+  On synths and IPCs every marking but the hair turns green, as decided for them before.
+- A zombie always had all limbs. Where the person had none or a prosthetic, it has the usual one of the species, without the markings of the lost
+  one: a marking leaves with its limb.
+- What depends on the size is copied from the person: the hitbox, for harpies also speed and stamina use in flight, and the view distance if
+  `heightadjust.modifies_zoom` is switched on (it is off by default). Running speed and the amount of blood don't depend on the size, because no
+  species has the components for it. Multiplying again would be wrong: a body without a character profile is scaled once, one of a player twice.
+  A hulk is bigger for a while, its zombie isn't.
+- **Cure:** brings the old body back as before, with its prosthetics. **Clone:** looks like the person. A clone made of a zombie was
+  green before. Illusions and flesh mimics still show the zombie, as they show somebody at that moment (`asSeen` of the `cloningSettings`).
+  So do the forms of a changeling. The admin command that copies only components doesn't touch the looks of the target.
+- Animals have no looks to keep. Zombies that a blob makes aren't new bodies and always looked like the person.
+
+### Stars for markings
+
+- Every marking has a star beside its picture, in all windows with the list: character editor, magic mirror, scissors, the wizard's mirror and the window
+  for admins. Favourites stand right after what the character wears. The order changes only when the list is filled again, that is when the window is
+  opened again or shows another character.
+- The setting has its old name `humanoid.marking_favourites` on the computer of the player, so stars from before stage 8 are still there. The game keeps
+  settings in the file that it doesn't know. A star of a marking that this server doesn't have stays in the setting, too.
+- Chosen by us: a click on a star button instead of a right click, golden or grey, and no separate tab for favourites.
+
+### Pictures of body layers
+
+The window for admins still takes the name of a `humanoidBaseSprite` as text, but there is only one left. It treats every other text as "no picture".
+The server now ignores a message that names an unknown one, which only a changed client can send.
 
 ### Repairs
 
@@ -3521,4 +3571,4 @@ Comments that spoke of a coming stage, or of the old way as "today", say now how
 - **"Your microphone is silent" while listening to a voice:** the hint could come although somebody spoke. The window looked once per frame whether there
   was sound right now, so a word during a slow frame was missed. It now asks when something was last heard. The 3 and 10 seconds are unchanged.
 
-New tests: `ZombieMessageTest`, `AttachBodyPartCommandTest`, `CharacterVoiceEditorTest.AWordInASlowFrameIsNoticed`.
+New tests: `ZombieLooksTest`, `MarkingFavouritesTest`, `ZombieMessageTest`, `AttachBodyPartCommandTest`, `CharacterVoiceEditorTest.AWordInASlowFrameIsNoticed`.

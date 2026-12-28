@@ -172,7 +172,7 @@ public sealed class SpecialLooksTest : LooksTest
                 Add(page, "hulk with laser eyes", Sorted(SnapshotServerEntity(item.Hulk)), Sorted(usual));
                 Add(page, "limbs with a colour and a shader of their own, as a second skin gives", Sorted(SnapshotServerEntity(item.Skin)), Sorted(usual));
                 Add(page, "another colour of skin and eyes", SnapshotServerEntity(item.Painted), usual);
-                // A zombie is a new body with markings and hair by chance. Only its limbs and eyes are always the same.
+                // What a zombie keeps of the person is in ZombieLooksTest. Here only its limbs and eyes.
                 if (item.Zombie is { } zombie)
                     Add(page, "zombie, only limbs and eyes", OnlyLimbs(SnapshotServerEntity(zombie)), OnlyLimbs(usual));
                 else

@@ -371,3 +371,11 @@ Entries:
     message: "While you listen to your character's voice, the hint about a silent microphone no longer appears although you spoke."
   id: 32
   time: '2026-12-28T14:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Zombies keep the look of the person they were: hair, beard, markings, sex, age and size. Skin, tail, ears, horns and snout still take the zombie colour. A clone of a zombie looks like the person again."
+  - type: Add
+    message: "You can star your favourite markings, hairstyles and beards again, in the character editor and at every mirror. They stand right after what your character wears. Stars from before the new marking window are still there."
+  id: 33
+  time: '2026-12-28T18:00:00.0000000+00:00'

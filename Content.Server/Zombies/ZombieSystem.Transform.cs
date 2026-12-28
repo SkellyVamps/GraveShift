@@ -182,6 +182,7 @@ public sealed partial class ZombieSystem
         }
 
         _meta.SetEntityName(zombie, _nameMod.GetBaseName(target));
+        var ownLooks = KeepLooks(target, zombie); // GraveShift
 
         // reassign target to polymorphed zombie !!
         target = zombie;
@@ -293,9 +294,7 @@ public sealed partial class ZombieSystem
         if (TryComp<HumanoidAppearanceComponent>(target, out var huApComp)) //huapcomp
         {
             //store some values before changing them in case the humanoid get cloned later
-            // GraveShift
-            (zombiecomp.BeforeZombifiedProfiles, zombiecomp.BeforeZombifiedMarkings) = _humanoidAppearance.CopyOrgans(target);
-            zombiecomp.BeforeZombifiedCustomBaseLayers = _humanoidAppearance.CopyCustomBaseLayers(target);
+            zombiecomp.BeforeZombifiedLooks = ownLooks; // GraveShift
 
             _humanoidAppearance.SetSkinColor(target, zombiecomp.SkinColor, verify: false, humanoid: huApComp);
 
@@ -309,6 +308,7 @@ public sealed partial class ZombieSystem
             _humanoidAppearance.SetBaseLayerId(target, HumanoidVisualLayers.Snout, zombiecomp.BaseLayerExternal, humanoid: huApComp);
 
             // GraveShift - official's look: tail, ears and snout are as green as the skin
+            _humanoidAppearance.FitForcedColors(target);
             _humanoidAppearance.SetLayersColor(target, zombiecomp.SkinColor, AdditionalZombieLayers, AdditionalZombieMarkings);
 
             //This is done here because non-humanoids shouldn't get baller damage

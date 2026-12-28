@@ -15,6 +15,7 @@ using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Whitelist;
+using Content.Shared.Zombies; // GraveShift
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -90,6 +91,9 @@ public sealed partial class CloningSystem : SharedCloningSystem
 
         clone = coords == null ? Spawn(proto) : Spawn(proto, coords.Value); // Goob edit
         _humanoidSystem.CloneAppearance(original, clone.Value);
+        // GraveShift - the clone of a zombie is no zombie, so it looks like the person. What shows how it was seen, such as an illusion, stays.
+        if (!settings.AsSeen && TryComp<ZombieComponent>(original, out var zombie) && zombie.BeforeZombifiedLooks is { } looks)
+            _humanoidSystem.LoadLooks(clone.Value, looks);
 
         CloneComponents(original, clone.Value, settings);
 

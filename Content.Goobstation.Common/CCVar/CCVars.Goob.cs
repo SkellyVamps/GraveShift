@@ -289,6 +289,10 @@ public sealed partial class GoobCVars
     public static readonly CVarDef<string> NewsPopupState =
         CVarDef.Create("news.popup_state", "", CVar.CLIENTONLY | CVar.ARCHIVE, "When each news popup was last shown, as id=timestamp pairs separated by semicolons. A value of never means don't show again.");
 
+    // GraveShift - the old name, so that everybody still has the stars from before the new marking window
+    public static readonly CVarDef<string> MarkingFavourites =
+        CVarDef.Create("humanoid.marking_favourites", "", CVar.CLIENTONLY | CVar.ARCHIVE, "Comma-separated marking IDs starred in the marking windows.");
+
     public static readonly CVarDef<string> WindowTitle =
         CVarDef.Create("goob.window_title", "The Grave Yard Shift", CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE, "Shown in the client's window title instead of the hostname when set.");
 

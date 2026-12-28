@@ -372,8 +372,8 @@ have official's form):
   than 50000 YAML nodes. A file without height and width gets the usual size of the species.
 - `VersionChangeTest` compares with a copy of the old rules (`LooksConverter.Compare`), not with the old program. It lists the differences
   that are allowed.
-- Single `humanoidBaseSprite` entries stay: zombie and hulk name one, and the admin window accepts any of them as text. Whether the
-  other 548 may go is a question for the owner.
+- Of the `humanoidBaseSprite` entries only `MobHumanoidMarkingMatchSkin` is left, which zombie and hulk name. The other 548 went in stage 10
+  (owner, 2026-12-28).
 - Known and older than stage 8: `HumanoidCharacterProfile.EnsureValid` checks markings before it corrects a sex that the species doesn't have.
 - **A marking on a layer that the species doesn't show stays in the saved character**, unseen, as before. The converter puts it on the
   organ that has the layer on a human, else on the torso. Only `WithNewSpecies`, for windows in which somebody changes the species,
@@ -482,8 +482,8 @@ Blinking where official's eyelids fit, hidden when the head or eyes are gone. Ra
 
 ### 10. Clean-up, then Vulpkanin
 
-The clean-up is done, see Docs/upstream-sync-review.md, "Body system, stage 10". Left of it: whether the 548 `humanoidBaseSprite` entries
-that nothing uses go too.
+The clean-up is done, see Docs/upstream-sync-review.md, "Body system, stage 10". The 548 `humanoidBaseSprite` entries
+that nothing used are gone too.
 
 Remove old appearance types and temporary readers. Record the lasting differences in Docs/upstream-sync-review.md and update Docs/claude-handoff.md. Try a merge of newer official commits. Vulpkanin start after that, with their torso cut into chest and groin.
 

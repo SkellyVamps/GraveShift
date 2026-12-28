@@ -48,7 +48,13 @@ public sealed class HeightAdjustSystem : EntitySystem
 
         if (_config.GetCVar(CCVars.HeightAdjustModifiesHitbox) && TryComp<FixturesComponent>(uid, out var fixtures))
             foreach (var fixture in fixtures.Fixtures)
+            {
+                var radius = fixture.Value.Shape.Radius; // GraveShift
                 _physics.SetRadius(uid, fixture.Key, fixture.Value, fixture.Value.Shape, MathF.MinMagnitude(fixture.Value.Shape.Radius * avg, 0.49f));
+                // GraveShift - for a new body of the same person, see BodySizeSystem
+                if (radius > 0f)
+                    _appearance.SetHitboxFactor(uid, fixture.Key, _appearance.GetHitboxFactor(uid, fixture.Key) * fixture.Value.Shape.Radius / radius);
+            }
         else
             succeeded = false;
 

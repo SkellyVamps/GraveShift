@@ -141,7 +141,7 @@ public sealed class ChangedMarkingsTest : LooksTest
     {
         await Server.WaitAssertion(() =>
         {
-            // The zombie is a new body, with the usual ears of the species.
+            // The zombie is a new body with the ears of the person.
             _zombies.ZombifyEntity(Dressed(Harpy));
             var query = SEntMan.EntityQueryEnumerator<ZombieComponent>();
             Assert.That(query.MoveNext(out var body, out var zombie));

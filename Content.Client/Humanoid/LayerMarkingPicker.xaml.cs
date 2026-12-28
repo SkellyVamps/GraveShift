@@ -117,8 +117,11 @@ public sealed partial class LayerMarkingPicker : BoxContainer
 
     private void UpdateMarkings()
     {
-        // GraveShift - what the character wears comes first, or its hair is hard to find among hundreds
-        foreach (var marking in _allMarkings.Values.OrderBy(marking => !_markingsModel.IsMarkingSelected(_organ, _layer, marking.ID)).ThenBy(MarkingTexts.GetName))
+        // GraveShift - what the character wears comes first, or its hair is hard to find among hundreds. Favourites are next.
+        var favourites = MarkingFavourites.Get();
+        foreach (var marking in _allMarkings.Values.OrderBy(marking => !_markingsModel.IsMarkingSelected(_organ, _layer, marking.ID))
+                     .ThenBy(marking => !favourites.Contains(marking.ID))
+                     .ThenBy(MarkingTexts.GetName))
         {
             var item = new LayerMarkingItem(_markingsModel, _organ, _layer, marking, true);
             Items.AddChild(item);

@@ -90,6 +90,62 @@ public sealed partial class HumanoidLooks
             ? main with { EyeColor = eyes.EyeColor }
             : main;
     }
+
+    /// <summary>
+    /// Takes back what a change like that into a hulk did: the colour of the skin, of the eyes and the special layers. Limbs with
+    /// another colour keep it.
+    /// </summary>
+    public void UndoPaint(Color painted, Color skin, Color eyes, Dictionary<HumanoidVisualLayers, CustomBaseLayerInfo> customBaseLayers)
+    {
+        CustomBaseLayers = new(customBaseLayers);
+        foreach (var category in new List<ProtoId<OrganCategoryPrototype>>(Profiles.Keys))
+        {
+            var profile = Profiles[category];
+            var isPainted = profile.SkinColor == painted;
+            Profiles[category] = profile with { SkinColor = isPainted ? skin : profile.SkinColor, EyeColor = eyes };
+            if (!Pictures.TryGetValue(category, out var picture) || picture.OwnColor != null)
+                continue;
+
+            if (category == "Eyes")
+                picture.Data.Color = eyes;
+            else if (isPainted)
+                picture.Data.Color = skin.WithAlpha(1f);
+        }
+    }
+
+    /// <summary>
+    /// The same looks for a body with natural limbs only: nothing about prosthetics. Shares everything else with this record.
+    /// </summary>
+    public HumanoidLooks WithoutProsthetics()
+    {
+        var natural = new HumanoidLooks
+        {
+            Species = Species,
+            Sex = Sex,
+            Gender = Gender,
+            Age = Age,
+            Voice = Voice,
+            BarkVoice = BarkVoice,
+            Height = Height,
+            Width = Width,
+            CustomBaseLayers = new(CustomBaseLayers),
+            Profiles = new(Profiles),
+            Markings = new(Markings),
+            Pictures = new(Pictures),
+        };
+
+        foreach (var (category, picture) in Pictures)
+        {
+            if (picture.OwnColor == null)
+                continue;
+
+            natural.Profiles.Remove(category);
+            natural.Markings.Remove(category);
+            natural.Pictures.Remove(category);
+        }
+
+        return natural;
+    }
 }
 
 /// <summary>

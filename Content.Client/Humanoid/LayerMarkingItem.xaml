@@ -8,6 +8,9 @@
             <LayeredTextureRect TextureScale="2 2" Name="MarkingTexture" />
         </PanelContainer>
 
+        <!-- GraveShift: the star of a favourite -->
+        <Control Name="StarContainer" />
+
         <Button Name="SelectButton" ToggleMode="True" HorizontalExpand="True" />
 
         <Button Name="ColorsButton" ToggleMode="True" Visible="False">

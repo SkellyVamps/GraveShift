@@ -11,39 +11,3 @@
   femaleFirstNames: NamesBorg
   dollPrototype: BorgChassisSelectable
   skinColoration: TintedHues
-
-- type: humanoidBaseSprite
-  id: CyborgHead
-  baseSprite:
-    sprite: Objects/Specific/Robotics/cyborg_parts.rsi
-    state: borg_head
-
-- type: humanoidBaseSprite
-  id: CyborgTorso
-  baseSprite:
-    sprite: Objects/Specific/Robotics/cyborg_parts.rsi
-    state: borg_chest
-
-- type: humanoidBaseSprite
-  id: CyborgLLeg
-  baseSprite:
-    sprite: Objects/Specific/Robotics/cyborg_parts.rsi
-    state: borg_l_leg
-
-- type: humanoidBaseSprite
-  id: CyborgLArm
-  baseSprite:
-    sprite: Objects/Specific/Robotics/cyborg_parts.rsi
-    state: borg_l_arm
-
-- type: humanoidBaseSprite
-  id: CyborgRLeg
-  baseSprite:
-    sprite: Objects/Specific/Robotics/cyborg_parts.rsi
-    state: borg_r_leg
-
-- type: humanoidBaseSprite
-  id: CyborgRArm
-  baseSprite:
-    sprite: Objects/Specific/Robotics/cyborg_parts.rsi
-    state: borg_r_arm

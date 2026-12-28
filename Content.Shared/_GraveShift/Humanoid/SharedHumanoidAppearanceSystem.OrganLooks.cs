@@ -67,6 +67,36 @@ public abstract partial class SharedHumanoidAppearanceSystem
         RaiseMarkingsChanged(uid);
     }
 
+    /// <summary>
+    ///     Gives somebody's looks to a body that was just made for them. The limbs of the new body are natural: where the
+    ///     person had a prosthetic or no limb, it has the usual one of the species.
+    /// </summary>
+    /// <remarks>
+    ///     Colours are up to the caller, so all limbs are free for them. So is what depends on the size, such as the hitbox.
+    /// </remarks>
+    public void LoadLooksOnNewBody(EntityUid uid, HumanoidLooks person)
+    {
+        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) || !TryGetSpecies(uid, out var species))
+            return;
+
+        var looks = person.WithoutProsthetics();
+        var usual = CopyOrgans(uid).Markings;
+        LoadLooks(uid, looks, humanoid);
+
+        foreach (var (category, organ) in _visual.GetOrgans<VisualOrganComponent>(uid))
+        {
+            if (looks.Pictures.ContainsKey(category))
+                continue;
+
+            if (species != looks.Species)
+                _visual.AdaptLimb(organ.AsNullable(), looks.Species);
+            else if (usual.TryGetValue(category, out var markings))
+                _visual.SetFinishedMarkings(organ.Owner, markings);
+        }
+
+        RaiseMarkingsChanged(uid);
+    }
+
     private bool _sizeIsLoaded;
 
     // The size comes before the limbs, as always: what other systems add at map start, like the hitbox for fire, isn't scaled by it.
@@ -128,34 +158,14 @@ public abstract partial class SharedHumanoidAppearanceSystem
     }
 
     /// <summary>
-    ///     Sex and colours of each organ, and their markings, to be given back later with <see cref="RestoreOrgans"/>.
+    ///     Sex and colours of each organ, and their markings.
     /// </summary>
-    public (Dictionary<ProtoId<OrganCategoryPrototype>, OrganProfileData> Profiles,
+    private (Dictionary<ProtoId<OrganCategoryPrototype>, OrganProfileData> Profiles,
         Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> Markings) CopyOrgans(EntityUid uid)
     {
         var looks = new HumanoidLooks();
         _visual.TakeOrgans(uid, looks);
         return (looks.Profiles, looks.Markings);
-    }
-
-    /// <summary>
-    ///     Gives the organs back their colours and markings. The sex stays, and so do organs that weren't there when the looks were
-    ///     copied.
-    /// </summary>
-    public void RestoreOrgans(EntityUid uid,
-        Dictionary<ProtoId<OrganCategoryPrototype>, OrganProfileData> profiles,
-        Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> markings)
-    {
-        foreach (var (category, organ) in _visual.GetOrgans<VisualOrganComponent>(uid))
-        {
-            if (profiles.TryGetValue(category, out var profile))
-                _visual.SetOrganProfile(organ, profile with { Sex = organ.Comp.Profile.Sex });
-
-            if (markings.TryGetValue(category, out var worn))
-                _visual.SetFinishedMarkings(organ.Owner, worn);
-        }
-
-        RaiseMarkingsChanged(uid);
     }
 
     /// <summary>

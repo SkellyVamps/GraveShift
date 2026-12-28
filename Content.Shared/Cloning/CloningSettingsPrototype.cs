@@ -122,4 +122,11 @@ public sealed partial class CloningSettingsPrototype : IPrototype, IInheritingPr
     [DataField]
     [AlwaysPushInheritance]
     public HashSet<string> EventComponents = new();
+
+    /// <summary>
+    /// GraveShift - Whether the copy looks like the original at this moment also if that isn't their own look, for example that of a
+    /// zombie. For illusions and the like, not for a new body.
+    /// </summary>
+    [DataField]
+    public bool AsSeen;
 }
