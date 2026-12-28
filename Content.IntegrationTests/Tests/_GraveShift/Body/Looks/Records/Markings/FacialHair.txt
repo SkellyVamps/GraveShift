@@ -98,11 +98,13 @@ VoxFacialHairRuffBeard: vox_ruff_beard_s
 == on Vox Unsexed, starts with skin: over FacialHair _Impstation/Mobs/Customization/Vox/facialhair.rsi, colours 1
 BeardPadovana: padovana
 
-== on Vulpkanin Male, starts with skin: over FacialHair _DV/Mobs/Customization/Vulpkanin/facial_hair.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over FacialHair Mobs/Customization/Vulpkanin/facial_hair.rsi, colours 1
 VulpFacialHairElder: elder
 VulpFacialHairElderChin: elder_chin
-VulpFacialHairKita: kita
 VulpFacialHairRuff: ruff
+
+== on Vulpkanin Male, starts with skin: over FacialHair _DV/Mobs/Customization/Vulpkanin/facial_hair.rsi, colours 1
+VulpFacialHairKita: kita
 
 == on Vulpkanin Male, starts with skin: over FacialHair _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/facial_hair.rsi, colours 1
 VulpFacialHairGoatee: goatee

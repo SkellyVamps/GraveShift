@@ -28,6 +28,7 @@
   id: VulpHeadBlaze
   bodyPart: Head
   groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: blaze
@@ -36,6 +37,7 @@
   id: VulpHeadMask
   bodyPart: Head
   groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: mask
@@ -44,6 +46,7 @@
   id: VulpPatch
   bodyPart: Head
   groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: patch
@@ -52,6 +55,7 @@
   id: VulpSlash
   bodyPart: Head
   groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: slash
@@ -60,6 +64,7 @@
   id: VulpStripes1
   bodyPart: Head
   groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: stripes_1
@@ -68,6 +73,7 @@
   id: VulpStripes2
   bodyPart: Head
   groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: stripes_2
@@ -76,6 +82,7 @@
   id: VulpVulpine
   bodyPart: Head
   groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: vulpine

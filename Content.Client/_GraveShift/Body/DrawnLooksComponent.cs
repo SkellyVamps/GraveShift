@@ -17,8 +17,8 @@ public sealed partial class DrawnLooksComponent : Component
     public HashSet<HumanoidVisualLayers> ExtraLayers = new();
 
     /// <summary>
-    /// The pictures of markings on a loose limb.
+    /// The pictures over that of a loose limb: its markings and their displacement maps.
     /// </summary>
     [ViewVariables]
-    public List<string> MarkingPictures = new();
+    public List<string> Pictures = new();
 }

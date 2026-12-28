@@ -152,7 +152,7 @@ Stages 0 to 5 are small to medium and go out one by one. Stages 6 and 8 are very
 
 ## 11. Stages
 
-**Done:** 0 to 9, and the clean-up of stage 10 (2026-12-28). The merge of newer official commits and Vulpkanin are left. Stage 8 was built in two halves, looks on the organs (8a) and saved characters with all windows (8b), which
+**Done:** 0 to 9, and the clean-up of stage 10 (2026-12-28). The merge of newer official commits is left. Vulpkanin have official's body since the same day, see below. Stage 8 was built in two halves, looks on the organs (8a) and saved characters with all windows (8b), which
 go out as one change. What they taught:
 
 - Attaching checks the kind of limb but not the side today. The new attach code must check the side too.
@@ -244,7 +244,7 @@ From stage 4 (markings):
 - 406 markings have a category that differs from their body part (`markingCategory`, our own field) and would move in official's
   editor. 487 pictures have their own layer and 377 a linked colour; only those need Goob's drawing.
 - Official's species files bring groups with the names we use in `_GraveShift/markings_groups.yml`. Remove ours then. The groups hold
-  no limits yet. Vulpkanin markings use `parent`, `abstract` and `strategy`, which our class doesn't read yet.
+  no limits yet. Official's Vulpkanin markings use `parent`, `abstract` and `strategy`, which our class doesn't read. Ours are written out without them.
 
 From stage 7 (database column and converter, nothing uses them in play yet):
 
@@ -458,7 +458,7 @@ From stage 9 (characters blink):
 - `EyeBlinking` is on `BaseMobSpecies` (`Partial/humanoid_components.yml`) and not on the eyes as in official: some species have no eyes to
   take out, and the button for closing damaged eyes sits on the mob too. Dolls, cyborgs, IPCs, monkeys and kobolds don't have it.
 - `_GraveShift/Body/eyelids.yml` says which eyelids fit which eyes. To let a species blink, draw eyelids that cover its eyes from all four
-  sides, add them there and add the species to the list in `BlinkingTest`. Vulpkanin with new heads need a look too.
+  sides, add them there and add the species to the list in `BlinkingTest`. Vulpkanin have official's own eyelids since they have official's head.
 - The client decides by what it draws (`ClientEyeBlinkingSystem.Characters.cs`): the picture on the layer `Eyes` gives the eyelids, the colour
   on the layer `Head` gives theirs, or that of a marking in `colorFrom`. `EyelidsSprite` and `EyelidsColor` stay empty on the server, except for creatures with their own, like mice.
 - The sprite of every mob that can blink or can be made to look like one that can needs the layer `Eyelids` right after `Eyes`.
@@ -486,6 +486,20 @@ The clean-up is done, see Docs/upstream-sync-review.md, "Body system, stage 10".
 that nothing used are gone too.
 
 Remove old appearance types and temporary readers. Record the lasting differences in Docs/upstream-sync-review.md and update Docs/claude-handoff.md. Try a merge of newer official commits. Vulpkanin start after that, with their torso cut into chest and groin.
+
+**Vulpkanin (2026-12-28):** built, see "Vulpkanin with official's body" in Docs/upstream-sync-review.md. What later work needs to know:
+
+- The limbs, `Partial/limb_looks.yml`, name official's pictures. `_GraveShift/Mobs/Species/Vulpkanin/torso.rsi` holds official's torso in two
+  halves. If official changes `torso_m` or `torso_f`, cut it again (same rows as now); `VulpkaninTest` fails until then.
+- The muzzle is in the picture of the head (`_GraveShift/Mobs/Species/Vulpkanin/head.rsi`: official's `head` with `snout` of its `snout_markings.rsi`), so
+  that patterns on the layer `Head` lie on it. If official changes one of the two, put them together again; `VulpkaninTest` fails until then. In
+  official it is a marking that everybody must wear, so its `VulpBaseMarking...` parents and the required snout of its group stay out.
+- `markingsDisplacement` of an organ is now used: `VulpkaninHair` moves hair, `VulpkaninFit` cuts what lies beside the body. Loose limbs do both.
+- A new marking that is drawn for official's body, or sticks out on purpose, needs `canBeDisplaced: false`, or it may lose pixels.
+  So does every marking whose picture isn't 32x32: the game stretches the map over it. `VulpkaninTest` finds those.
+
+Vulpkanin have official's sulfur blood (2026-12-28). `PartVulpkaninBase` gives it to all limbs, together with the colour of wounds. See Docs/upstream-sync-review.md,
+"Vulpkanin: sulfur blood".
 
 - **Pushed on its own:** yes
 - **Checks:** Normal checks. The old database columns and the copy of the old looks stay until the owner agrees to remove them.

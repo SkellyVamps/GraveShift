@@ -4,6 +4,7 @@
   id: PawSocksArms
   bodyPart: LArm
   groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - it sticks out
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi
     state: pawsocks_arms
@@ -17,6 +18,7 @@
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: crest-arm-l
@@ -30,6 +32,7 @@
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_fade-arm-l
@@ -43,6 +46,7 @@
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_sharp-arm-l
@@ -56,6 +60,7 @@
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_sharp-arm-long-l

@@ -224,7 +224,7 @@ VulpPointsFadeArmLeft: points_fade-arm-l
 VulpPointsSharpArmLeft: points_sharp-arm-l
 VulpPointsSharpLongArmLeft: points_sharp-arm-long-l
 
-== on Vulpkanin Male, starts with hair: over LArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+== on Vulpkanin Male, starts with hair: over LArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingDalmatianLArm: dalmatian_l_arm
 WFMeridianMarkingDogSpotLArm: dog_spot_l_arm
 WFMeridianMarkingFennecLArm: fennec_l_arm
@@ -234,12 +234,12 @@ WFMeridianMarkingSabresuneLArm: sabresune_l_arm
 WFMeridianMarkingShepherdLArm: shepherd_l_arm
 WFMeridianMarkingWolfSpotLArm: wolf_spot_l_arm
 
-== on Vulpkanin Male, starts with skin: over LArm _DV/Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over LArm _DV/Mobs/Customization/Vulpkanin/body_markings.rsi, shader DisplacedDraw, colours 1
 VulpPointsCrestArms: points_crest-arms
 VulpPointsFadeArms: points_fade-arms
 VulpPointsSharpArms: points_sharp-arms
 
-== on Vulpkanin Male, starts with skin: over LArm _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over LArm _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Vulpkanin/body_markings.rsi, shader DisplacedDraw, colours 1
 VulpPointsCrestArmL: points_crest-armsL
 VulpPointsFadeArmL: points_fade-armsL
 VulpPointsSharpArmL: points_sharp-armsL
@@ -247,7 +247,7 @@ VulpPointsSharpArmL: points_sharp-armsL
 == on Vulpkanin Male, starts with skin: over LArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi, colours 1
 PawSocksArms: pawsocks_arms
 
-== on Vulpkanin Male, starts with skin: over LArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over LArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingJackalBackFurAccentsLArm: jackal_back_fur_accents_l_arm
 WFMeridianMarkingJackalBackFurLArm: jackal_back_fur_l_arm
 

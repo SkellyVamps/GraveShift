@@ -5,6 +5,7 @@ using Content.Client._GraveShift.Body;
 using Content.Shared._GraveShift.Body;
 using Content.Shared.Body;
 using Content.Shared.Body.Part;
+using Content.Shared.DisplacementMap;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Robust.Client.GameObjects;
@@ -96,33 +97,53 @@ public sealed partial class VisualBodySystem
         }
 
         var drawn = CompOrNull<DrawnLooksComponent>(limb);
-        foreach (var key in drawn?.MarkingPictures ?? [])
+        foreach (var key in drawn?.Pictures ?? [])
             _sprite.RemoveLayer(sprite.AsNullable(), key, false);
 
         var pictures = MarkingsOn(limb)
-            .SelectMany(marking => _marking.TryGetMarking(marking, out var proto) ? PicturesOf(marking, proto) : [])
-            .DistinctBy(picture => picture.Key)
-            .OrderBy(picture => Array.IndexOf(BackToFront, picture.Layer) is var place and >= 0 ? place : BackToFront.Length)
+            .SelectMany(found => _marking.TryGetMarking(found.Marking, out var proto)
+                ? PicturesOf(found.Marking, proto).Select(picture => (Picture: picture, Displacement: FindDisplacement(found.Organ, proto)))
+                : [])
+            .DistinctBy(found => found.Picture.Key)
+            .OrderBy(found => Array.IndexOf(BackToFront, found.Picture.Layer) is var place and >= 0 ? place : BackToFront.Length)
             .ToList();
         if (drawn == null && pictures.Count == 0)
             return;
 
         // Right over the limb, so that wounds stay on top.
-        for (var i = 0; i < pictures.Count; i++)
-            DrawPicture(sprite, pictures[i].Key, pictures[i].Data, pictures[i].Color, i + 1);
+        var keys = new List<string>();
+        foreach (var (picture, displacement) in pictures)
+        {
+            DrawPicture(sprite, picture.Key, picture.Data, picture.Color, keys.Count + 1);
+            keys.Add(picture.Key);
+
+            // It goes under the picture and takes one place more.
+            if (displacement != null
+                && _displacement.TryAddDisplacement(displacement, sprite, _sprite.LayerMapGet(sprite.AsNullable(), picture.Key), picture.Key, out var map))
+                keys.Add(map);
+        }
 
         drawn ??= AddComp<DrawnLooksComponent>(limb);
-        drawn.MarkingPictures = pictures.Select(picture => picture.Key).ToList();
+        drawn.Pictures = keys;
+    }
+
+    private DisplacementData? FindDisplacement(VisualOrganMarkingsComponent organ, MarkingPrototype marking)
+    {
+        return marking.CanBeDisplaced
+            && organ.MarkingsDisplacement.TryGetValue(marking.BodyPart, out var id)
+            && ProtoMan.Resolve(marking.OtherDisplacements.GetValueOrDefault(id, id), out var displacement)
+            ? displacement.Displacement
+            : null;
     }
 
     /// <summary>
     /// The markings on a loose limb, also those of the eyes in a head and of the hand on an arm. The last ones lie on top.
     /// </summary>
-    private List<Marking> MarkingsOn(Entity<VisualOrganComponent, BodyPartComponent, SpriteComponent> limb)
+    private List<(Marking Marking, VisualOrganMarkingsComponent Organ)> MarkingsOn(Entity<VisualOrganComponent, BodyPartComponent, SpriteComponent> limb)
     {
-        var markings = new List<Marking>();
+        var markings = new List<(Marking, VisualOrganMarkingsComponent)>();
         if (TryComp(limb, out VisualOrganMarkingsComponent? own))
-            markings.AddRange(own.Markings.OrderBy(layer => layer.Key).SelectMany(layer => layer.Value));
+            markings.AddRange(own.Markings.OrderBy(layer => layer.Key).SelectMany(layer => layer.Value).Select(marking => (marking, own)));
 
         if (limb.Comp2.ToHumanoidLayers() is { } place)
         {
@@ -131,7 +152,7 @@ public sealed partial class VisualBodySystem
             foreach (var uid in _body.GetHeldBySevered(limb))
             {
                 if (TryComp(uid, out VisualOrganMarkingsComponent? others))
-                    markings.AddRange(others.Markings.Where(layer => shown.Contains(layer.Key)).OrderBy(layer => layer.Key).SelectMany(layer => layer.Value));
+                    markings.AddRange(others.Markings.Where(layer => shown.Contains(layer.Key)).OrderBy(layer => layer.Key).SelectMany(layer => layer.Value).Select(marking => (marking, others)));
             }
         }
 

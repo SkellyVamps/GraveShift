@@ -6,51 +6,55 @@
   id: VulpEar
   bodyPart: HeadTop
   groupWhitelist: [Vulpkanin, Human]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: vulp
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: vulp-inner
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: vulp
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: vulp-inner
 
 - type: marking
   id: VulpEarFade
   bodyPart: HeadTop
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: vulp
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: vulp-fade
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: vulp
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: vulp-fade
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: vulp-inner
 
 - type: marking
   id: VulpEarSharp
   bodyPart: HeadTop
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: vulp
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: vulp-sharp
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: vulp
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: vulp-sharp
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: vulp-inner
 
 - type: marking
   id: VulpEarJackal
   bodyPart: HeadTop
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: jackal
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: jackal-inner
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: jackal
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: jackal-inner
 
 - type: marking
   id: VulpEarTerrier
   bodyPart: HeadTop
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: terrier
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: terrier-inner
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: terrier
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: terrier-inner
 
 - type: marking
   id: VulpEarWolf
@@ -66,29 +70,31 @@
   id: VulpEarFennec
   bodyPart: HeadTop
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: fennec
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: fennec-inner
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: fennec
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: fennec-inner
 
 - type: marking
   id: VulpEarFox
   bodyPart: HeadTop
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: fox
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: fox
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: fox-inner
 
 - type: marking
   id: VulpEarOtie
   bodyPart: HeadTop
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: otie
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: otie-inner
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: otie
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: otie-inner
 
 - type: marking
   id: VulpEarTajaran
@@ -104,17 +110,21 @@
   id: VulpEarShock
   bodyPart: HeadTop
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: shock
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: shock
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: shock-inner
 
 - type: marking
   id: VulpEarCoyote
   bodyPart: HeadTop
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi
-      state: coyote
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: coyote
+  - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    state: coyote-inner
 
 - type: marking
   id: VulpEarDalmatian
@@ -169,29 +179,28 @@
   id: VulpSnoutNose
   bodyPart: Snout
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/head_markings.rsi
-      state: nose
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: snout-nose
 
 - type: marking
   id: VulpSnoutMask
   bodyPart: Snout
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/head_markings.rsi
-      state: mask
-    - sprite: _DV/Mobs/Customization/Vulpkanin/head_markings.rsi
-      state: nose
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: mask
 
 - type: marking
   id: VulpSnoutVulpine
   bodyPart: Snout
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/head_markings.rsi
-      state: vulpine
-    - sprite: _DV/Mobs/Customization/Vulpkanin/head_markings.rsi
-      state: vulpine-lines
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: vulpine
 
 - type: marking
   id: VulpSnoutSwift
@@ -205,17 +214,19 @@
   id: VulpSnoutBlaze
   bodyPart: Snout
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/head_markings.rsi
-      state: blaze
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: blaze
 
 - type: marking
   id: VulpSnoutPatch
   bodyPart: Snout
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/head_markings.rsi
-      state: patch
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/snout_markings.rsi
+    state: patch
 
 # Head Markings (Head)
 - type: marking
@@ -551,25 +562,28 @@
   id: VulpBellyCrest
   bodyPart: Chest
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/body_markings.rsi
-      state: belly_crest
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/body_markings.rsi
+    state: belly_crest
 
 - type: marking
   id: VulpBellyFull
   bodyPart: Chest
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/body_markings.rsi
-      state: belly_full
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/body_markings.rsi
+    state: belly_full
 
 - type: marking
   id: VulpBellyFox
   bodyPart: Chest
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/body_markings.rsi
-      state: belly_fox
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/body_markings.rsi
+    state: belly_fox
 
 # # Body Markings (Overlay)
 # Eventually layering will allow to have markings on the body not layering above jumpsuits
@@ -671,194 +685,215 @@
   id: VulpHairAdhara
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: adhara
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: adhara
 
 - type: marking
   id: VulpHairAnita
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: anita
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: anita
 
 - type: marking
   id: VulpHairApollo
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: apollo
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: apollo
 
 - type: marking
   id: VulpHairBelle
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: belle
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: belle
 
 - type: marking
   id: VulpHairBraided
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: braided
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: braided
 
 - type: marking
   id: VulpHairBun
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: bun
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: bun
 
 - type: marking
   id: VulpHairCleanCut
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: clean_cut
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: clean_cut
 
 - type: marking
   id: VulpHairCurl
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: curl
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: curl
 
 - type: marking
   id: VulpHairHawk
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: hawk
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: hawk
 
 - type: marking
   id: VulpHairJagged
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: jagged
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: jagged
 
 - type: marking
   id: VulpHairJeremy
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: jeremy
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: jeremy
 
 - type: marking
   id: VulpHairKajam
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: kajam
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: kajam
 
 - type: marking
   id: VulpHairKeid
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: keid
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: keid
 
 - type: marking
   id: VulpHairKleeia
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: kleeia
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: kleeia
 
 - type: marking
   id: VulpHairMizar
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: mizar
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: mizar
 
 - type: marking
   id: VulpHairPunkBraided
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: punkbraided
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: punkbraided
 
 - type: marking
   id: VulpHairRaine
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: raine
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: raine
 
 - type: marking
   id: VulpHairRough
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: rough
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: rough
 
 - type: marking
   id: VulpHairShort
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: short
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: short
 
 - type: marking
   id: VulpHairShort2
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: short2
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: short2
 
 - type: marking
   id: VulpHairSpike
   bodyPart: Hair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/hair.rsi
-      state: spike
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/hair.rsi
+    state: spike
 
 # Facial Hairs
 - type: marking
   id: VulpFacialHairRuff
   bodyPart: FacialHair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/facial_hair.rsi
-      state: ruff
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/facial_hair.rsi
+    state: ruff
 
 - type: marking
   id: VulpFacialHairElder
   bodyPart: FacialHair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/facial_hair.rsi
-      state: elder
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/facial_hair.rsi
+    state: elder
 
 - type: marking
   id: VulpFacialHairElderChin
   bodyPart: FacialHair
   groupWhitelist: [Vulpkanin]
-  sprites:
-    - sprite: _DV/Mobs/Customization/Vulpkanin/facial_hair.rsi
-      state: elder_chin
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/facial_hair.rsi
+    state: elder_chin
 
 - type: marking
   id: VulpFacialHairKita

@@ -758,6 +758,7 @@
       type:
         !type:SimpleColoring
         color: "#E4E4E4"
+  canBeDisplaced: false # GraveShift - it sticks out
   sprites:
   - sprite: _Impstation/Mobs/Customization/Humanoid/lhand.rsi
     state: prosthetic
@@ -851,6 +852,7 @@
       type:
         !type:SimpleColoring
         color: "#E4E4E4"
+  canBeDisplaced: false # GraveShift - it sticks out
   sprites:
   - sprite: _Impstation/Mobs/Customization/Humanoid/rhand.rsi
     state: prosthetic

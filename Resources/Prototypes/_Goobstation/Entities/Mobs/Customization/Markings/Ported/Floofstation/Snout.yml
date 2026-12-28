@@ -32,6 +32,7 @@
   id: SnoutBirdSkull
   bodyPart: Snout
   groupWhitelist: [Reptilian, Vulpkanin]
+  canBeDisplaced: false # GraveShift - it sticks out
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/snouts.rsi
     state: skullbird
@@ -70,6 +71,7 @@
   id: SnoutCheesegal
   bodyPart: Snout
   groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - it sticks out
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_DEN/Mobs/Customization/Vulpkanin/cheesegal.rsi
     state: sergsnoutredux-1

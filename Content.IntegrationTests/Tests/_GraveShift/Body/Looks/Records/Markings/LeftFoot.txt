@@ -122,11 +122,14 @@ VulpClawsFootLeft: claws_l_foot
 VulpPointsCrestFootLeft: crest-foot-l
 VulpPointsFadeFootLeft: points_fade-foot-l
 
-== on Vulpkanin Male, starts with hair: over LFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+== on Vulpkanin Male, starts with hair: over LFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingDalmatianLFoot: dalmatian_l_foot
 WFMeridianMarkingDogSpotLFoot: dog_spot_l_foot
 WFMeridianMarkingHyenaLFoot: hyena_l_foot
 WFMeridianMarkingSabresuneLFoot: sabresune_l_foot
+
+== on Vulpkanin Male, starts with skin: over LFoot Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+VulpPointsSharpFootLeft: points_sharp-foot-l
 
 == on Yowie Male, starts with white: over LFoot _Goobstation/Mobs/Customization/yowie_fur.rsi, colours 1
 YowieFurFeetLeft: yowie_fur_feet_left

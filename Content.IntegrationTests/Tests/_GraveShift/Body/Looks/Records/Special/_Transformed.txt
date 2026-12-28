@@ -298,19 +298,19 @@ no difference
 ~ RHand: Mobs/Species/Vox/parts.rsi r_hand, #8C7A46FF
 
 == a Vulpkanin with the looks of a Vox
-~ Groin: _DV/Mobs/Species/Vulpkanin/parts.rsi groin_m, #644386FF
-~ Chest: _DV/Mobs/Species/Vulpkanin/parts.rsi chest_m, #644386FF
-~ Head: _DV/Mobs/Species/Vulpkanin/parts.rsi head_m, #644386FF
-~ RArm: _DV/Mobs/Species/Vulpkanin/parts.rsi r_arm, #644386FF
-~ LArm: _DV/Mobs/Species/Vulpkanin/parts.rsi l_arm, #644386FF
-~ RLeg: _DV/Mobs/Species/Vulpkanin/parts.rsi r_leg, #644386FF
-~ LLeg: _DV/Mobs/Species/Vulpkanin/parts.rsi l_leg, #644386FF
-~ LHand: _DV/Mobs/Species/Vulpkanin/parts.rsi l_hand, #644386FF
-~ RHand: _DV/Mobs/Species/Vulpkanin/parts.rsi r_hand, #644386FF
-~ LFoot: _DV/Mobs/Species/Vulpkanin/parts.rsi l_foot, #644386FF
-~ RFoot: _DV/Mobs/Species/Vulpkanin/parts.rsi r_foot, #644386FF
-~ VulpEar-vulp: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi vulp, #644386FF
-~ VulpEar-vulp-inner: _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi vulp-inner, #644386FF
+~ Groin: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi groin_m, #644386FF
+~ Chest: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi chest_m, #644386FF
+~ Head: _GraveShift/Mobs/Species/Vulpkanin/head.rsi head, #644386FF
+~ RArm: Mobs/Species/Vulpkanin/parts.rsi r_arm, #644386FF
+~ LArm: Mobs/Species/Vulpkanin/parts.rsi l_arm, #644386FF
+~ RLeg: Mobs/Species/Vulpkanin/parts.rsi r_leg, #644386FF
+~ LLeg: Mobs/Species/Vulpkanin/parts.rsi l_leg, #644386FF
+~ LHand: Mobs/Species/Vulpkanin/parts.rsi l_hand, #644386FF
+~ RHand: Mobs/Species/Vulpkanin/parts.rsi r_hand, #644386FF
+~ LFoot: Mobs/Species/Vulpkanin/parts.rsi l_foot, #644386FF
+~ RFoot: Mobs/Species/Vulpkanin/parts.rsi r_foot, #644386FF
+~ VulpEar-vulp: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp, #644386FF
+~ VulpEar-vulp-inner: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp-inner, #644386FF
 ~ VulpTail-vulp: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp, #644386FF
 ~ VulpTail-vulp-fade: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp-fade, #644386FF
 

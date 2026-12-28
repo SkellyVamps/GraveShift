@@ -90,19 +90,11 @@
   wagging: VulpTailVulpAnimated
   bodyPart: Tail
   groupWhitelist: [Vulpkanin]
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi
-    state: vulp_FRONT
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi
-    state: vulp-tip_FRONT
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi
-    state: vulp_BEHIND
-    layer: TailBehind
-    colorLink: vulp_FRONT
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi
-    state: vulp-tip_BEHIND
-    layer: TailBehind
-    colorLink: vulp-tip_FRONT
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
+    state: vulp
+  - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
+    state: vulp-tip
 
 - type: marking
   id: WFMeridianTailAcradorBig

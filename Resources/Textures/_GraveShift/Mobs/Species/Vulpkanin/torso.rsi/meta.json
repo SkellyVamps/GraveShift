@@ -1,0 +1,27 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Made by FairlySadPanda (Github/Discord); with help from ScarKy0 (Github/Discord). eyelid* by qrwas (GitHub). The torso of Mobs/Species/Vulpkanin/parts.rsi, cut into chest and groin for GraveShift.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "chest_m",
+            "directions": 4
+        },
+        {
+            "name": "chest_f",
+            "directions": 4
+        },
+        {
+            "name": "groin_m",
+            "directions": 4
+        },
+        {
+            "name": "groin_f",
+            "directions": 4
+        }
+    ]
+}

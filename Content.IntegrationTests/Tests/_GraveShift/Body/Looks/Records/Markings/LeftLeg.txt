@@ -195,7 +195,7 @@ VulpPointsCrestLegLeft: crest-leg-l
 VulpPointsFadeLegLeft: points_fade-leg-l
 VulpPointsSharpLegLeft: points_sharp-leg-l
 
-== on Vulpkanin Male, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+== on Vulpkanin Male, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingDalmatianLLeg: dalmatian_l_leg
 WFMeridianMarkingFennecLLeg: fennec_l_leg
 WFMeridianMarkingFoxLLeg: fox_l_leg
@@ -205,15 +205,18 @@ WFMeridianMarkingSabresuneLLeg: sabresune_l_leg
 WFMeridianMarkingShepherdLLeg: shepherd_l_leg
 WFMeridianMarkingWolfSpotLLeg: wolf_spot_l_leg
 
-== on Vulpkanin Male, starts with skin: over LLeg _DV/Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over LLeg _DV/Mobs/Customization/Vulpkanin/body_markings.rsi, shader DisplacedDraw, colours 1
 VulpPointsCrestLegs: points_crest-legs
 VulpPointsFadeLegs: points_fade-legs
 VulpPointsSharpLegs: points_sharp-legs
 
-== on Vulpkanin Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Vulpkanin/body_markings.rsi, shader DisplacedDraw, colours 1
 VulpPointsCrestLegL: points_crest-legsL
 VulpPointsFadeLegL: points_fade-legsL
 VulpPointsSharpLegL: points_sharp-legsL
+
+== on Vulpkanin Male, starts with white: over LLeg Mobs/Customization/gauze.rsi, colours 1
+GauzeVulpUpperLegLeft: gauze_vulp_upperleg_l
 
 == on Yowie Male, starts with white: over LLeg _Goobstation/Mobs/Customization/yowie_fur.rsi, colours 1
 YowieFurLegLeft: yowie_fur_leg_left

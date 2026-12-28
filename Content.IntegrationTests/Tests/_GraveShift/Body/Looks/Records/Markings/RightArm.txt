@@ -215,7 +215,7 @@ VulpPointsFadeArmRight: points_fade-arm-r
 VulpPointsSharpArmRight: points_sharp-arm-r
 VulpPointsSharpLongArmRight: points_sharp-arm-long-r
 
-== on Vulpkanin Male, starts with hair: over RArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+== on Vulpkanin Male, starts with hair: over RArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingDalmatianRArm: dalmatian_r_arm
 WFMeridianMarkingDogSpotRArm: dog_spot_r_arm
 WFMeridianMarkingFennecRArm: fennec_r_arm
@@ -225,12 +225,12 @@ WFMeridianMarkingSabresuneRArm: sabresune_r_arm
 WFMeridianMarkingShepherdRArm: shepherd_r_arm
 WFMeridianMarkingWolfSpotRArm: wolf_spot_r_arm
 
-== on Vulpkanin Male, starts with skin: over RArm _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over RArm _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Vulpkanin/body_markings.rsi, shader DisplacedDraw, colours 1
 VulpPointsCrestArmR: points_crest-armsR
 VulpPointsFadeArmR: points_fade-armsR
 VulpPointsSharpArmR: points_sharp-armsR
 
-== on Vulpkanin Male, starts with skin: over RArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over RArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingJackalBackFurAccentsRArm: jackal_back_fur_accents_r_arm
 WFMeridianMarkingJackalBackFurRArm: jackal_back_fur_r_arm
 

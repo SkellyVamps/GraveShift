@@ -78,7 +78,7 @@ public sealed class BlinkingTest : LooksTest
         ["SlimePerson"] = (HumanLids, 0.9f),
         ["Tajaran"] = (HumanLids, 0.9f),
         ["Vox"] = (VoxLids, 0.9f),
-        ["Vulpkanin"] = (HumanLids, 0.9f),
+        ["Vulpkanin"] = ("Mobs/Species/Vulpkanin/parts.rsi", 0.9f),
         ["Yowie"] = (HumanLids, 0.45f),
     };
 

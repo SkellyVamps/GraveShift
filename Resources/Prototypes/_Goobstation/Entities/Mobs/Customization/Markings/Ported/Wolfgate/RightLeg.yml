@@ -9,6 +9,7 @@
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: crest-leg-r
@@ -22,6 +23,7 @@
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_fade-leg-r
@@ -35,6 +37,7 @@
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_sharp-leg-r

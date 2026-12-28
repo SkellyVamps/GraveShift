@@ -64,7 +64,7 @@ Everything in official that does not replace a system Goob owns. The main groups
 | Official's Changeling antagonist and store | Goob has its own Changeling; you chose Goob's only |
 | Official's body system ("Nubody") | Goob's Shitmed body is kept; official content that needs the new body was converted or left out. Moving Shitmed onto it is follow-up 7 |
 | Official's TEG rework | You chose Goob's TEG |
-| Official's Vulpkanin species | Goob's Vulpkanin kept; follow-up 6 |
+| Official's Vulpkanin species | Skipped then. Its body and rules came on 2026-12-28 (follow-up 6), with all of Goob's markings |
 | Official's vehicle system and mech changes | Goob's vehicles and mechs kept; follow-up 12 |
 | Official's rewritten antag selection | Goob's selection and its fairness rules kept; follow-up 14 |
 | Official's entity-based weather | Goob's weather (Lavaland) kept; follow-up 15 |

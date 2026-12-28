@@ -68,7 +68,7 @@ In this order unless you say otherwise:
 3. ~~**Predicted batteries.**~~ Done 2026-12-26: they came with the final merge, and Goob's battery features were repaired to match.
 4. ~~**Research "Rediscover" button** (#32931).~~ Dropped (owner, 2026-12-26): official took it out again after two weeks, and our console shows the whole technology tree, so there is nothing to reroll.
 5. ~~**Defibrillator test:** write a Shitmed-aware version of official's revive test and un-skip it.~~ Done 2026-12-26, see "Body repairs, 2026-12-26".
-6. **Vulpkanin:** move to official's Vulpkanin species, porting Goob's extras onto it.
+6. ~~**Vulpkanin:** move to official's Vulpkanin species, porting Goob's extras onto it.~~ Done 2026-12-28, see "Vulpkanin with official's body".
 7. **Body system:** move Shitmed (surgery, wounds, limbs) onto official's new body system ("Nubody"). This is the largest of these and unblocks the official content that is currently skipped or converted.
 8. **Rebrand** to "The Grave Yard Shift" (see `Docs/Branding/graveyard-shift-concepts.md`), keeping Goob's patron features for your own Patreon or admin hand-outs.
 9. ~~**Admin help name links and AFK ping.**~~ Done: the name links on 2026-12-25, and on 2026-12-26 writing in admin help counts as activity, as in official.
@@ -2840,7 +2840,7 @@ Chosen while building it:
 - **Void Adaption** (changeling) only counted as active, with its popup, alert and chemical price, when one step of cooling was at least a degree. Heavy bodies cool in smaller steps, so its protection from cold air would have been free. It now starts when it begins to hold the body at its safe temperature (294 K for a human) and ends a quarter of a degree above that.
 - The basilisk's ray and Goob's energy gun temperature bolts count as such weapons too.
 - IPCs have their insulation back (`thermalConductivity: 75`): they exchange heat at half a human's rate. The drone, the xenomorphs and Goob's xenos spawn at 310 K again instead of 293 K.
-- Field names that the game silently ignored are gone, Vulpkanin's included. That line did nothing since the merge, so nothing changes for them, but their guidebook page still says that their fur insulates them. To correct when they move to official's species.
+- Field names that the game silently ignored are gone, Vulpkanin's included. That line did nothing since the merge, so nothing changes for them, but their guidebook page still said that their fur insulates them. Corrected with "Vulpkanin with official's body".
 - Lava's extra heat (10000 per step) is unchanged and now hardly matters. Lava still sets people on fire.
 - A test fails if a prototype uses the old scale or the old field names again; the linter doesn't notice either.
 
@@ -3707,3 +3707,117 @@ their own. Their value was the 10 units of nutriment that a grinder gets out of 
   changed no map. Whether it was like this before wasn't checked.
 - `Content.Tests`, which isn't among our usual checks: 420 passed, 1 failed. `ListContainerTest` expects a button that is scrolled away to be disposed. Since the
   warnings clean-up (2026-12-25) our list only takes it out of the window. So that is older than this merge.
+
+## Vulpkanin with official's body (2026-12-28)
+
+Follow-up 6. Vulpkanin have official's body, eyes, clothing maps and rules. Everything of Goob's stays: the markings, the scent tracker, the claws.
+The blood is a change of its own.
+
+### Decided by the owner
+
+| Question | Answer |
+|---|---|
+| Official's body? | Yes |
+| Markings that have the same name in official | Official's picture, but `VulpSnout` keeps ours |
+| Our own markings | All stay. What sticks out beside the new body is cut off |
+| Colours | Any, as before |
+| Leap and spilled drinks | With official's numbers: 3 tiles, 12 seconds; one sip in three |
+| Hot and cold air | Official's rules, and 15 % less cold damage. The 15 % more heat damage was there already |
+| Heat damage: official's 2.5 per second, although its humans take 1.5 and ours 1.0? | 1.7, the same difference to humans as in official |
+| Helmets and hoods | Hide ears, snout and beard as well as hair, as in official. The muzzle itself stays |
+| Claw tips on the feet, which the narrower feet would have cut away | Moved onto the feet |
+| Claws | 2 blunt and 3 slash, as before |
+
+### What changed
+
+- **Body:** official's pictures for all limbs. Its torso is one picture, ours are chest and groin, so it is cut into two that together are exactly
+  official's. There is only one head now, the old one had one for each sex. The old pictures (`_DV/Mobs/Species/Vulpkanin/parts.rsi`) are gone.
+- **Muzzle:** official's head has none. There the muzzle is a marking that everybody must wear, and its other snouts are patterns on it. Ours
+  is in the picture of the head (`_GraveShift/Mobs/Species/Vulpkanin/head.rsi`, official's head and snout together) and has the colour of the skin,
+  because saved characters have none or one of our snouts, which are patterns too. Our patterns for the head are drawn over it, like on the old
+  head: the corgi's muzzle is white, for example.
+- **Eyes and eyelids:** official's, two pixels wide instead of one. The tattoo of the left eye used to keep the eyes open, now eyelids fit over it.
+- **Clothes** use official's nine maps, in the game and in the character editor. Hair uses official's map as well.
+- **Cream pies** use official's picture for the muzzle.
+- **Rules:** heat hurts from 320 K (before 325 K), cold from 230 K (before 260 K), 1.7 heat and 0.05 cold per second before the scaling.
+- **Loose limbs** show moved hair and cut patterns too. Before, they ignored the maps of markings, but nobody had any. Loose limbs of all species are
+  drawn from the back, so the muzzle of a loose head isn't seen, as before.
+
+### Markings
+
+- 49 markings have official's picture: 33 looked different, 16 differed in a few pixels. Name, place, colours and tail wagging stay. Some have other parts now:
+  ears got an inner picture (Coyote, Fox, Shock, Fade, Sharp), `VulpSnoutMask` and `VulpSnoutVulpine` have one colour instead of two, and
+  `VulpTailVulp` two instead of four. A saved character keeps the first colours. A new part gets the last saved colour.
+- Humans may wear the ears `VulpEar`, so they get official's picture of them too.
+- 12 are new, from official: gauze for the head, the eyes (blindfold, two patches) and the thighs, sharp points for hands and feet, the tattoo of the right
+  eye, and the tail `VulpTailVulpFade`. The gauze for the eyes sits on `Eyes` like our other gauze, not on official's `OverEyes`.
+- **Cutting:** one map for the whole body (`fit.rsi`) makes pixels transparent that lay on the old body and lie beside the new one: 25 from the front and the back
+  and 46 from the sides. It moves nothing.
+
+Choices made while building, all easy to change:
+
+- The map also cuts patterns on head, snout and face, not only on chest and limbs. In pictures of both versions they looked cleaner.
+- Not cut: tails, ears, hair, beards, underwear, and things that stick out on purpose: paw socks, cyber limbs, hand prosthetics, neck fluff
+  (`Neckfur`, `NeckChestfluff`), the bird skull, the cheese gal snout, claw tips on hands and nail polish.
+- Not moved by the hair map: four hairstyles of 32x48 pixels (`WFMeridianHair` AfroHuge, MohawkTall, PonytailScythe, ChunkyQuadBuns). The map has 32x32,
+  and the game would stretch it and make holes in the hair.
+- The claw tips on the feet (`WFMeridianMarkingClawTipsLFoot` and `RFoot`) have maps of their own (`claw_tips.rsi`), which move them by one or two pixels. Other species
+  wear these markings too and see no change: the new field `otherDisplacements` of a marking names a map that replaces another one, here `VulpkaninFit`.
+- `FaceBindi` isn't seen from the sides any more. Official's `VulpClawsFoot` claws fit.
+- `WoundableVisuals` of all Vulpkanin limbs is in `PartVulpkaninBase` in the colour of their sulfur blood.
+- Official's `DamageVisuals` and its husk have nothing to replace here: our species draw wounds per limb, and there is no husk.
+- Official's `VulpBaseMarking...` prototypes and its required snout were left out, see the muzzle.
+- The guidebook page no longer says that fur insulates. It names the temperatures, the leap, the spilling, and what they can and can't digest.
+
+### Recorded looks
+
+| File | What changed |
+|---|---|
+| `Species/Vulpkanin`, `Special/Vulpkanin`, `Special/_Transformed` | Pictures of the new body, one head with its muzzle for both sexes, maps under clothes, hair and our own markings |
+| `Allowed/Vulpkanin` | The 12 new markings. None is gone |
+| `Markings/*` | The 49 pictures of official, the new markings, and the shader of the maps on Vulpkanin |
+
+Bodies, organ effects and the characters recorded in old forms are unchanged. `VulpkaninTest` is new.
+
+## Vulpkanin: sulfur blood, 2026-12-28
+
+By the owner's decision Vulpkanin have official's sulfur blood (600 units, as before), and everybody who lives on blood was adapted. The body, the markings and the
+other rules of the Vulpkanin are described in their own section.
+
+### What changed
+
+| Subject | Change |
+|---|---|
+| Slaughter demon, its heart in somebody else, and the form it dives in | Take sulfur blood |
+| Plague rat of the wraith | Sulfur blood is on its list. It could eat such a puddle before, see below |
+| Heretic, path of flesh (blade, Raw Prophet, Stalker) | The puddle may be sulfur blood. The ritual has a new field `otherReagents`; the message when there is no puddle still says "Blood" |
+| Mess that the game director counts | Sulfur blood counts like other blood (0.2 for each unit), not with the default (0.1) |
+| Drink "Beast Blood" | Has a recipe with sulfur blood, as it has one for each of the other bloods |
+| Limbs of Vulpkanin | A juicer gets sulfur blood out of them, and wounds are drawn in its colour (#ccac1f, as official) |
+
+### What works without a change
+
+Blood packs, saline, iron and the blood that comes back by itself make the blood of the patient. Changelings and zombies replace the blood and
+a cured zombie gets its own back. Sanguine strike, devices and the blood that spills go by the amount. DNA is in the blood, whatever it is made of.
+
+### Found while checking
+
+- The plague rat eats every puddle, also water: when no reagent is on its list, the system goes on to the list of things it eats, and "puddle" is on that one (read in the code). This is older
+  than this change and was left alone.
+- Limbs whose species doesn't say otherwise give 10 units of blood in a juicer, also the chest, which `BaseChest` means to give 20. The chest of a Vulpkanin gives 10 as before.
+
+### What stops working, as with Vox and Arachnids
+
+- Blood drawn with a syringe helps only patients with the same blood, so not between Vulpkanin and humans, in both directions. That is how official's blood works. The guidebook says it.
+- Recipes that ask for "Blood" don't take blood from a Vulpkanin: Oculine, Necrosol, Meatification, home-made soap, Styptic Crystal, synthetic meat, Unholy
+  Water, Demon's Blood, Devil's Kiss, red mead, wine from blood and tomato blood soup.
+- Things that react to "Blood" don't react to blood from a Vulpkanin: the 21 slime extracts that have a reaction to blood (a grey one gives no monkey cubes), the abomination cube, and the
+  tomato killer, which human blood heals. The owner decided that they stay for human blood only (2026-12-28), as with Vox and Arachnids.
+- Blood from a Vulpkanin doesn't water plants. Human blood gives 0.5 water for each unit; official's sulfur blood has its own list of effects on plants, without the water, like that
+  of ammonia, copper and insect blood. This is official's data and stays.
+
+### Checks
+
+`VulpkaninBloodTest`: whole body, blood pack, saline and iron next to a human, syringe in all four directions, dive and return of the slaughter demon and the heart of the wizard, plague rat,
+the three rituals, sanguine strike both ways, regeneration and stasis of a changeling, zombie and cure, DNA and mess of a puddle, the drink, and
+which things react to human blood only (a new one makes the test fail, so that somebody decides about it).

@@ -176,11 +176,11 @@ LongEarsDrow: drow
 == on Human Male, starts with skin: over Eyes _Goobstation/Mobs/Customization/Ported/LoneStar/_LoneStar/Entities/Mobs/Markings/hairextensions.rsi, colours 1
 Hairbangs: hairbangs
 
+== on Human Male, starts with skin: over HeadTop Mobs/Customization/Vulpkanin/ear_markings.rsi, colours 1 2
+VulpEar: vulp, vulp-inner
+
 == on Human Male, starts with skin: over HeadTop Nyanotrasen/Mobs/Customization/felinid_ears.rsi, colours 1 2
 FelinidEarsBasic: basic_outer, basic_inner
-
-== on Human Male, starts with skin: over HeadTop _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi, colours 1 2
-VulpEar: vulp, vulp-inner
 
 == on Human Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi, colours 1 1
 EarsElf: m_ears_elf_FRONT, m_ears_elf_ADJ
@@ -756,20 +756,24 @@ WFMeridianEarsFennecLarge: fennec_large_primary, fennec_large_secondary
 == on Vulpkanin Male, starts with skin white hair: over HeadTop _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears_32x48.rsi, colours 1 2 3
 WFMeridianEarsSandfoxLarge: sandfox_large_primary, sandfox_large_secondary, sandfox_large_tertiary
 
-== on Vulpkanin Male, starts with skin: over HeadTop _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi, colours 1
-VulpEarCoyote: coyote
-VulpEarDalmatian: dalmatian
-VulpEarFox: fox
-VulpEarShock: shock
-
-== on Vulpkanin Male, starts with skin: over HeadTop _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi, colours 1 2
-VulpEarFade: vulp, vulp-fade
+== on Vulpkanin Male, starts with skin: over HeadTop Mobs/Customization/Vulpkanin/ear_markings.rsi, colours 1 2
+VulpEarCoyote: coyote, coyote-inner
 VulpEarFennec: fennec, fennec-inner
+VulpEarFox: fox, fox-inner
 VulpEarJackal: jackal, jackal-inner
 VulpEarOtie: otie, otie-inner
-VulpEarSharp: vulp, vulp-sharp
-VulpEarTajaran: msai, msai-inner
+VulpEarShock: shock, shock-inner
 VulpEarTerrier: terrier, terrier-inner
+
+== on Vulpkanin Male, starts with skin: over HeadTop Mobs/Customization/Vulpkanin/ear_markings.rsi, colours 1 2 3
+VulpEarFade: vulp, vulp-fade, vulp-inner
+VulpEarSharp: vulp, vulp-sharp, vulp-inner
+
+== on Vulpkanin Male, starts with skin: over HeadTop _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi, colours 1
+VulpEarDalmatian: dalmatian
+
+== on Vulpkanin Male, starts with skin: over HeadTop _DV/Mobs/Customization/Vulpkanin/ear_markings.rsi, colours 1 2
+VulpEarTajaran: msai, msai-inner
 VulpEarWolf: wolf, wolf-inner
 
 == on Vulpkanin Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_DEN/Mobs/Customization/Vulpkanin/cheesegal.rsi, colours 1 2

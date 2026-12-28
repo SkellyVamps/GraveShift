@@ -38,7 +38,6 @@
     RodentiaHeadBlaze: blaze
     RodentiaHeadRound: round
     TRexHead: t-rex-head
-    WFMeridianMarkingPilotHead: pilot_head
   # Bigger or moved eyes, and masks with colours in the picture that show the eyes.
   notWith:
   - LizardHeadGuilmon
@@ -51,7 +50,6 @@
   - SlimeEyesDroopy
   - SlimeEyesDroopyGlowing
   - SyntheticScreen
-  - TattooEyeVulpkaninLeft
   - WFMeridianMarkingDrakeEyesHead
   - WFMeridianMarkingLargeEyesHead
 
@@ -135,3 +133,22 @@
   notWith:
   - AurelianVoxRoboticHead
   - VoxAllSeeing
+
+- type: eyelids
+  id: Vulpkanin
+  eyes:
+    sprite: Mobs/Species/Vulpkanin/parts.rsi
+    state: eyes
+  eyelids: /Textures/Mobs/Species/Vulpkanin/parts.rsi
+  coveredBy:
+  - GauzeBlindfold
+  - GauzeLefteyePad
+  - GauzeLefteyePatch
+  - GauzeRighteyePad
+  - GauzeRighteyePatch
+  - GauzeVulpBlindfold
+  - GauzeVulpLefteyePatch
+  - GauzeVulpRighteyePatch
+  # It paints the face in another colour. The eyelids take that of the picture around the eyes.
+  colorFrom:
+    WFMeridianMarkingPilotHead: pilot_head

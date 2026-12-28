@@ -230,7 +230,7 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
             // Get displacement data for this marking, if there is any
             DisplacementDataPrototype? displacement = null;
             if (ent.Comp.MarkingsDisplacement.TryGetValue(proto.BodyPart, out var displacementId))
-                ProtoMan.Resolve(displacementId, out displacement);
+                ProtoMan.Resolve(proto.OtherDisplacements.GetValueOrDefault(displacementId, displacementId), out displacement); // GraveShift - a marking's own map
 
             // Add the marking's layers to the target's sprite
             DrawMarking((target, target.Comp), marking, proto, IsMarkingShown(ent, target, proto), displacement?.Displacement); // GraveShift

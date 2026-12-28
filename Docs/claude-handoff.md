@@ -132,8 +132,9 @@ the character editor, both mirrors, the admin window and character files use off
 types are gone. "From stage 8" in the design says how it works. The owner play-tests stages 6 and 8. **Before stage 8 goes live** on the
 real server: make a copy of the database, then a host types `checksavedlooks` in the console there; it lists what would look different and
 changes nothing. Stage 9 is done too: 18 species blink, see "Body system, stage 9" in `Docs/upstream-sync-review.md`. Stage 10, the clean-up,
-is next.
-Vulpkanin (follow-up 6) come after stage 10.
+is done as well.
+Vulpkanin (follow-up 6) have official's body and rules since 2026-12-28, see "Vulpkanin with official's body" in `Docs/upstream-sync-review.md`.
+They also have official's sulfur blood, see "Vulpkanin: sulfur blood" there. With that, the ordered big features are done.
 
 Then the other follow-ups in `Docs/upstream-sync-review.md` that are not struck out. Guardians (follow-up 10) and antagonist selection (follow-up 14) were done on 2026-12-26, see their sections there.
 The rebrand (follow-up 8) is done, see "Rebrand" in `Docs/upstream-sync-review.md`.

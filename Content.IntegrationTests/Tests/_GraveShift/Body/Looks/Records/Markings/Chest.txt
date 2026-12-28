@@ -519,13 +519,13 @@ VChest: v1, v2, v3
 == on Vox Unsexed, starts with white: over Chest _Impstation/Mobs/Customization/Vox/chest.rsi, colours 1
 ScarsVoxClawTorso: claw
 
-== on Vulpkanin Female, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+== on Vulpkanin Female, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingFennecChestFeminine: fennec_chest_f
 WFMeridianMarkingFoxChestFeminine: fox_chest_f
 WFMeridianMarkingHarlequinChestFeminine: harlequin_chest_f
 WFMeridianMarkingHarlequinReversedChestFeminine: harlequin_reversed_chest_f
 
-== on Vulpkanin Male, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+== on Vulpkanin Male, starts with hair: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingCorgiChest: corgi_chest
 WFMeridianMarkingDalmatianChest: dalmatian_chest
 WFMeridianMarkingDogChest: dog_chest
@@ -543,24 +543,24 @@ WFMeridianMarkingShepherdSpotChest: shepherd_spot_chest
 WFMeridianMarkingWolfChest: wolf_chest
 WFMeridianMarkingWolfSpotChest: wolf_spot_chest
 
-== on Vulpkanin Male, starts with skin: over Chest _DV/Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over Chest Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
 VulpBellyCrest: belly_crest
 VulpBellyFox: belly_fox
 VulpBellyFull: belly_full
 
-== on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Floofstation/DeltaV/Mobs/Species/Vulpkanin/parts.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Floofstation/DeltaV/Mobs/Species/Vulpkanin/parts.rsi, shader DisplacedDraw, colours 1
 SpeciesAdaptorVulpkaninTorsoMale: torso_m
 
 == on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Floofstation/_DEN/Mobs/Customization/Vulpkanin/vulpkanin.rsi, colours 1
 NeckChestfluff: chestfloof
 
-== on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vulpkanin/body_markings.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vulpkanin/body_markings.rsi, shader DisplacedDraw, colours 1
 VulpBellySkunk: skunk
 
-== on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi, shader DisplacedDraw, colours 1
 FoxBelly: vulp_belly-torso
 
-== on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over Chest _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_chest.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingJackalBackFurAccentsChest: jackal_back_fur_accents_chest
 WFMeridianMarkingJackalBackFurChest: jackal_back_fur_chest
 WFMeridianMarkingSplotchesChest: splotches_chest

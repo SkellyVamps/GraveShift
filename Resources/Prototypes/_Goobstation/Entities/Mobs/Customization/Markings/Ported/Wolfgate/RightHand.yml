@@ -9,8 +9,9 @@
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/body_markings.rsi
     state: claws_r_hand
 
 - type: marking
@@ -22,8 +23,9 @@
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/body_markings.rsi
     state: crest-hand-r
 
 - type: marking
@@ -35,8 +37,9 @@
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
-  sprites:
-  - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
+  canBeDisplaced: false # GraveShift - made for this body
+  sprites: # GraveShift - official's picture
+  - sprite: Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_fade-hand-r
 
 - type: marking
@@ -58,6 +61,7 @@
 - type: marking
   id: WFMeridianMarkingClawTipsRHand
   bodyPart: RHand
+  canBeDisplaced: false # GraveShift - sticks out on purpose
   groupWhitelist: [Reptilian, Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi

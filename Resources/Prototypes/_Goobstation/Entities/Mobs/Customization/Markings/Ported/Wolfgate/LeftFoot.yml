@@ -9,6 +9,7 @@
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: claws_l_foot
@@ -22,6 +23,7 @@
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: crest-foot-l
@@ -35,6 +37,7 @@
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_fade-foot-l
@@ -72,6 +75,8 @@
 - type: marking
   id: WFMeridianMarkingClawTipsLFoot
   bodyPart: LFoot
+  otherDisplacements: # GraveShift
+    VulpkaninFit: VulpkaninClawTipsLFoot
   groupWhitelist: [Reptilian, Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi

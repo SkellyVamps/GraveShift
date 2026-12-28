@@ -4,6 +4,7 @@
   id: Vulpkanin
   coefficients:
     Heat: 1.15
+    Cold: 0.85 # GraveShift - as official
   ignoreArmorPierceFlags: All # Goobstation
 
 - type: damageModifierSet

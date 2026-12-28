@@ -166,12 +166,15 @@ AurelianVoxRoboticHandLeft: robotic_hand_left
 == on Vox Unsexed, starts with skin: over LHand _Impstation/Mobs/Customization/Vox/lhand.rsi, colours 1 2 3
 VoxHandGradientLHand: gradient1, gradient2, gradient3
 
-== on Vulpkanin Male, starts with #E5E3D1FF: over LHand _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+== on Vulpkanin Male, starts with #E5E3D1FF: over LHand Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
 VulpClawsHandLeft: claws_l_hand
 VulpPointsCrestHandLeft: crest-hand-l
 VulpPointsFadeHandLeft: points_fade-hand-l
 
-== on Vulpkanin Male, starts with hair: over LHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+== on Vulpkanin Male, starts with hair: over LHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingDalmatianLHand: dalmatian_l_hand
 WFMeridianMarkingDogLHand: dog_l_hand
 WFMeridianMarkingSabresuneLHand: sabresune_l_hand
+
+== on Vulpkanin Male, starts with skin: over LHand Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+VulpPointsSharpHandLeft: points_sharp-hand-l

@@ -1,0 +1,146 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Official's markings for Vulpkanin that we didn't have. The gauze for the eyes is on the same place as our other gauze, and as
+# with all our markings every colour can be chosen.
+
+- type: marking
+  id: GauzeVulpBlindfold
+  bodyPart: Eyes
+  groupWhitelist: [Vulpkanin]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+          color: "#FFFFFF"
+  sprites:
+  - sprite: Mobs/Customization/gauze.rsi
+    state: gauze_vulp_blindfold
+
+- type: marking
+  id: GauzeVulpLefteyePatch
+  bodyPart: Eyes
+  groupWhitelist: [Vulpkanin]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+          color: "#FFFFFF"
+  sprites:
+  - sprite: Mobs/Customization/gauze.rsi
+    state: gauze_vulp_lefteye_2
+
+- type: marking
+  id: GauzeVulpRighteyePatch
+  bodyPart: Eyes
+  groupWhitelist: [Vulpkanin]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+          color: "#FFFFFF"
+  sprites:
+  - sprite: Mobs/Customization/gauze.rsi
+    state: gauze_vulp_righteye_2
+
+- type: marking
+  id: GauzeVulpHead
+  bodyPart: Head
+  groupWhitelist: [Vulpkanin]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+          color: "#FFFFFF"
+  canBeDisplaced: false
+  sprites:
+  - sprite: Mobs/Customization/gauze.rsi
+    state: gauze_vulp_head
+
+- type: marking
+  id: GauzeVulpUpperLegLeft
+  bodyPart: LLeg
+  groupWhitelist: [Vulpkanin]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+          color: "#FFFFFF"
+  canBeDisplaced: false
+  sprites:
+  - sprite: Mobs/Customization/gauze.rsi
+    state: gauze_vulp_upperleg_l
+
+- type: marking
+  id: GauzeVulpUpperLegRight
+  bodyPart: RLeg
+  groupWhitelist: [Vulpkanin]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+          color: "#FFFFFF"
+  canBeDisplaced: false
+  sprites:
+  - sprite: Mobs/Customization/gauze.rsi
+    state: gauze_vulp_upperleg_r
+
+- type: marking
+  id: TattooEyeVulpkaninRight
+  bodyPart: Eyes
+  markingCategory: Head
+  groupWhitelist: [Vulpkanin]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+          negative: true
+  sprites:
+  - sprite: Mobs/Customization/tattoos.rsi
+    state: tattoo_eye_vulpkanin_r
+
+- type: marking
+  id: VulpPointsSharpHandLeft
+  bodyPart: LHand
+  groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Mobs/Customization/Vulpkanin/body_markings.rsi
+    state: points_sharp-hand-l
+
+- type: marking
+  id: VulpPointsSharpHandRight
+  bodyPart: RHand
+  groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Mobs/Customization/Vulpkanin/body_markings.rsi
+    state: points_sharp-hand-r
+
+- type: marking
+  id: VulpPointsSharpFootLeft
+  bodyPart: LFoot
+  groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Mobs/Customization/Vulpkanin/body_markings.rsi
+    state: points_sharp-foot-l
+
+- type: marking
+  id: VulpPointsSharpFootRight
+  bodyPart: RFoot
+  groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Mobs/Customization/Vulpkanin/body_markings.rsi
+    state: points_sharp-foot-r
+
+- type: marking
+  id: VulpTailVulpFade
+  wagging: VulpTailVulpFadeAnimated
+  bodyPart: Tail
+  groupWhitelist: [Vulpkanin]
+  sprites:
+  - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
+    state: vulp
+  - sprite: Mobs/Customization/Vulpkanin/tail_markings.rsi
+    state: vulp-fade

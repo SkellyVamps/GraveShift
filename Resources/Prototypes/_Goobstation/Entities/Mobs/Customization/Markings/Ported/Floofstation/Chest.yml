@@ -76,6 +76,7 @@
   id: NeckChestfluff
   bodyPart: Chest
   groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - it sticks out
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_DEN/Mobs/Customization/Vulpkanin/vulpkanin.rsi
     state: chestfloof

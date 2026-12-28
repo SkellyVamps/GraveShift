@@ -39,3 +39,30 @@ magic-mirror-not-applied = Your changes aren't applied yet.
 
 # The window for admins had no title.
 humanoid-marking-modifier-title = Modify markings
+
+# Official's markings for Vulpkanin
+marking-GauzeVulpBlindfold = Vulpkanin Blindfold
+marking-GauzeVulpBlindfold-gauze_vulp_blindfold = Vulpkanin Blindfold
+marking-GauzeVulpLefteyePatch = Vulpkanin Gauze Eyepatch (Left)
+marking-GauzeVulpLefteyePatch-gauze_vulp_lefteye_2 = Vulpkanin Gauze Eyepatch (Left)
+marking-GauzeVulpRighteyePatch = Vulpkanin Gauze Eyepatch (Right)
+marking-GauzeVulpRighteyePatch-gauze_vulp_righteye_2 = Vulpkanin Gauze Eyepatch (Right)
+marking-GauzeVulpHead = Vulpkanin Gauze Head Wrap
+marking-GauzeVulpHead-gauze_vulp_head = Vulpkanin Gauze Head Wrap
+marking-GauzeVulpUpperLegLeft = Vulpkanin Gauze Thigh Wrap (Left)
+marking-GauzeVulpUpperLegLeft-gauze_vulp_upperleg_l = Vulpkanin Gauze Thigh Wrap (Left)
+marking-GauzeVulpUpperLegRight = Vulpkanin Gauze Thigh Wrap (Right)
+marking-GauzeVulpUpperLegRight-gauze_vulp_upperleg_r = Vulpkanin Gauze Thigh Wrap (Right)
+marking-TattooEyeVulpkaninRight = Right Eye
+marking-TattooEyeVulpkaninRight-tattoo_eye_vulpkanin_r = Right Eye
+marking-VulpPointsSharpHandLeft = Sharp (Left Hand)
+marking-VulpPointsSharpHandLeft-points_sharp-hand-l = Sharp
+marking-VulpPointsSharpHandRight = Sharp (Right Hand)
+marking-VulpPointsSharpHandRight-points_sharp-hand-r = Sharp
+marking-VulpPointsSharpFootLeft = Sharp (Left Foot)
+marking-VulpPointsSharpFootLeft-points_sharp-foot-l = Sharp
+marking-VulpPointsSharpFootRight = Sharp (Right Foot)
+marking-VulpPointsSharpFootRight-points_sharp-foot-r = Sharp
+marking-VulpTailVulpFade = Vulpkanin (fade 2)
+marking-VulpTailVulpFade-vulp = Vulpkanin tail (base)
+marking-VulpTailVulpFade-vulp-fade = Vulpkanin tail (fade)

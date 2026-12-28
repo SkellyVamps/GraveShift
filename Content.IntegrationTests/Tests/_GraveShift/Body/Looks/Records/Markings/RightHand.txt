@@ -164,15 +164,18 @@ AurelianVoxRoboticHandRight: robotic_hand_right
 == on Vox Unsexed, starts with skin: over RHand _Impstation/Mobs/Customization/Vox/rhand.rsi, colours 1 2 3
 VoxHandGradientRHand: gradient1, gradient2, gradient3
 
-== on Vulpkanin Male, starts with #E5E3D1FF: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+== on Vulpkanin Male, starts with #E5E3D1FF: over RHand Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
 VulpClawsHandRight: claws_r_hand
 VulpPointsCrestHandRight: crest-hand-r
 VulpPointsFadeHandRight: points_fade-hand-r
 
-== on Vulpkanin Male, starts with hair: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+== on Vulpkanin Male, starts with hair: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingDalmatianRHand: dalmatian_r_hand
 WFMeridianMarkingDogRHand: dog_r_hand
 WFMeridianMarkingSabresuneRHand: sabresune_r_hand
 
-== on Vulpkanin Male, starts with skin: over RHand _DV/Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over RHand Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+VulpPointsSharpHandRight: points_sharp-hand-r
+
+== on Vulpkanin Male, starts with skin: over RHand _DV/Mobs/Customization/Vulpkanin/body_markings.rsi, shader DisplacedDraw, colours 1
 VulpPointsHands: points_hands

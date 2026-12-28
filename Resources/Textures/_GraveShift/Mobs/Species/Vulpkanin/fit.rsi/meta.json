@@ -1,0 +1,18 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Made for GraveShift from the outlines of Mobs/Species/Vulpkanin/parts.rsi by FairlySadPanda (Github/Discord) and of the Vulpkanin body that Delta-V and Goob Station used before it (_DV/Mobs/Species/Vulpkanin/parts.rsi), which was taken from https://github.com/ParadiseSS13/Paradise and edited by Floofers.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "load": {
+        "srgb": false
+    },
+    "states": [
+        {
+            "name": "fit",
+            "directions": 4
+        }
+    ]
+}

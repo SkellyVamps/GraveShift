@@ -811,6 +811,10 @@ WFMeridianTailFoxAlt3Animated: fox_alt_3_wag_primary_BEHIND, fox_alt_3_wag_secon
 == on Vulpkanin Male, starts with skin hair skin skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails_48x32.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails_48x32.rsi, colours 1 2
 WFMeridianTailRingTailLong: ring_tail_long_primary_BEHIND, ring_tail_long_secondary_BEHIND, ring_tail_long_primary, ring_tail_long_secondary
 
+== on Vulpkanin Male, starts with skin: over Tail Mobs/Customization/Vulpkanin/tail_markings.rsi, colours 1 2
+VulpTailVulp: vulp, vulp-tip (wags as VulpTailVulpAnimated)
+VulpTailVulpFade: vulp, vulp-fade (wags as VulpTailVulpFadeAnimated)
+
 == on Vulpkanin Male, starts with skin: over Tail _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi, colours 1
 VulpTailBushy: bushfluff (wags as VulpTailBushyWag)
 VulpTailBushyWag: bushfluff_wag
@@ -924,9 +928,6 @@ CoyoteTailwagWah: m_tailwag_wah_BEHIND_B, m_tailwag_wah_BEHIND_C, m_tailwag_wah_
 
 == on Vulpkanin Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/cb_tails_batch_a.rsi, colours 4 5 6; over TailOversuit _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/cb_tails_batch_a.rsi, colours 4 5 6
 CoyoteTailPorkupine: m_tail_porkupine_BEHIND_A, m_tail_porkupine_BEHIND_B, m_tail_porkupine_BEHIND_C, m_tail_porkupine_FRONT_A, m_tail_porkupine_FRONT_B, m_tail_porkupine_FRONT_C
-
-== on Vulpkanin Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi, colours 1 2
-VulpTailVulp: vulp_BEHIND, vulp-tip_BEHIND, vulp_FRONT, vulp-tip_FRONT (wags as VulpTailVulpAnimated)
 
 == on Vulpkanin Male, starts with skin: over TailBehind _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi, colours 1 2; over Tail _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi, colours 1 2
 FoxTail: vulp_tail_BEHIND, vulp_tail_inner_BEHIND, vulp_tail_FRONT, vulp_tail_inner_FRONT (wags as FoxTailAnimated)

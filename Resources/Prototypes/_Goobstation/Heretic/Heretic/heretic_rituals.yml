@@ -163,6 +163,7 @@
   customBehaviors:
   - !type:RitualReagentPuddleBehavior
     reagent: Blood
+    otherReagents: [ SulfurBlood ] # GraveShift
   requiredTags:
     Knife: 1
   output:
@@ -193,6 +194,7 @@
   customBehaviors:
   - !type:RitualReagentPuddleBehavior
     reagent: Blood
+    otherReagents: [ SulfurBlood ] # GraveShift
   requiredTags:
     Eyes: 1
     Stomach: 1
@@ -210,6 +212,7 @@
   customBehaviors:
   - !type:RitualReagentPuddleBehavior
     reagent: Blood
+    otherReagents: [ SulfurBlood ] # GraveShift
   requiredTags:
     Pen: 1
     Heart: 1

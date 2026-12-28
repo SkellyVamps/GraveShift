@@ -14,6 +14,7 @@
   bodyPart: Head
   markingCategory: Overlay
   groupWhitelist: [Rodentia, Shadowkin, Tajaran, Vulpkanin]
+  canBeDisplaced: false # GraveShift - it sticks out
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/neckfur.rsi
     state: Neckfur
@@ -23,6 +24,7 @@
   bodyPart: RFoot
   markingCategory: Overlay
   groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - it sticks out
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi
     state: pawsocks_feet

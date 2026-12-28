@@ -193,40 +193,42 @@ VoxBeakTipped: tipped
 == on Vox Unsexed, starts with skin: over Snout _Impstation/Mobs/Customization/Vox/snout.rsi, colours 1 2
 VoxBeakSplit: split1, split2
 
-== on Vulpkanin Male, starts with skin hair hair: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, colours 1 2 3
+== on Vulpkanin Male, starts with skin hair hair: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, shader DisplacedDraw, colours 1 2 3
 WFMeridianSnoutCanineAlt: canine_alt_primary, canine_alt_secondary, canine_alt_tertiary
 
-== on Vulpkanin Male, starts with skin hair: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, colours 1 2
+== on Vulpkanin Male, starts with skin hair: over Snout _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/snouts.rsi, shader DisplacedDraw, colours 1 2
 WFMeridianSnoutVulpTwoshade: vulp_twoshade_primary, vulp_twoshade_secondary
 
-== on Vulpkanin Male, starts with skin: over Snout _DV/Mobs/Customization/Vulpkanin/head_markings.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over Snout Mobs/Customization/Vulpkanin/snout_markings.rsi, colours 1
 VulpSnoutBlaze: blaze
-VulpSnoutNose: nose
+VulpSnoutMask: mask
+VulpSnoutNose: snout-nose
 VulpSnoutPatch: patch
+VulpSnoutVulpine: vulpine
+
+== on Vulpkanin Male, starts with skin: over Snout _DV/Mobs/Customization/Vulpkanin/head_markings.rsi, shader DisplacedDraw, colours 1
 VulpSnoutSwift: vulpine-lines
 
-== on Vulpkanin Male, starts with skin: over Snout _DV/Mobs/Customization/Vulpkanin/head_markings.rsi, colours 1 2
+== on Vulpkanin Male, starts with skin: over Snout _DV/Mobs/Customization/Vulpkanin/head_markings.rsi, shader DisplacedDraw, colours 1 2
 VulpSnout: muzzle, nose
 VulpSnoutAlt: muzzle_alt, nose
 VulpSnoutFade: muzzle_fade, nose
-VulpSnoutMask: mask, nose
 VulpSnoutSharp: muzzle_sharp, nose
-VulpSnoutVulpine: vulpine, vulpine-lines
 
 == on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_DEN/Mobs/Customization/Vulpkanin/cheesegal.rsi, colours 1 2
 SnoutCheesegal: sergsnoutredux-1, sergsnoutredux-2
 
-== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, shader DisplacedDraw, colours 1
 SnoutCanidAlt2: snout_canid_alt2
 
-== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, colours 1 2
+== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi, shader DisplacedDraw, colours 1 2
 SnoutFLCanid: snout_flcanid_primary, snout_flcanid_secondary
 SnoutFSCanid: snout_fscanid_primary, snout_fscanid_secondary
 SnoutHAnubus: snout_hanubus_primary, snout_hanubus_secondary
 SnoutHusky: snout_husky_primary, snout_husky_secondary
 
-== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Vulpkanin/parts.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Vulpkanin/parts.rsi, shader DisplacedDraw, colours 1
 VulpSnouted: snout
 
-== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Vulpkanin/short_snout.rsi, colours 1 2 3
+== on Vulpkanin Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Vulpkanin/short_snout.rsi, shader DisplacedDraw, colours 1 2 3
 VulpSnoutShortAlt1: m_snout_fscanidalt_FRONT_primary, m_snout_fscanidalt_FRONT_secondary, m_snout_fscanidalt_FRONT_tertiary

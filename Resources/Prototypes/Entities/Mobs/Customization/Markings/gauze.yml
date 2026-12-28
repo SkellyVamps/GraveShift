@@ -76,6 +76,7 @@
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - drawn around the limb
   sprites:
   - sprite: Mobs/Customization/gauze.rsi
     state: gauze_shoulder
@@ -90,6 +91,7 @@
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - drawn around the limb
   sprites:
   - sprite: Mobs/Customization/gauze.rsi
     state: gauze_abdomen
@@ -104,6 +106,7 @@
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - drawn around the limb
   sprites:
   - sprite: Mobs/Customization/gauze.rsi
     state: gauze_upperarm_r
@@ -118,6 +121,7 @@
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - drawn around the limb
   sprites:
   - sprite: Mobs/Customization/gauze.rsi
     state: gauze_lowerarm_r
@@ -132,6 +136,7 @@
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - drawn around the limb
   sprites:
   - sprite: Mobs/Customization/gauze.rsi
     state: gauze_leftarm
@@ -146,6 +151,7 @@
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - drawn around the limb
   sprites:
   - sprite: Mobs/Customization/gauze.rsi
     state: gauze_lowerleg_l
@@ -160,6 +166,7 @@
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - drawn around the limb
   sprites:
   - sprite: Mobs/Customization/gauze.rsi
     state: gauze_upperleg_l
@@ -174,6 +181,7 @@
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - drawn around the limb
   sprites:
   - sprite: Mobs/Customization/gauze.rsi
     state: gauze_upperleg_r
@@ -188,6 +196,7 @@
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - drawn around the limb
   sprites:
   - sprite: Mobs/Customization/gauze.rsi
     state: gauze_lowerleg_r
@@ -202,6 +211,7 @@
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - drawn around the limb
   sprites:
   - sprite: Mobs/Customization/gauze.rsi
     state: gauze_boxerwrap_r
@@ -216,6 +226,7 @@
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - drawn around the limb
   sprites:
   - sprite: Mobs/Customization/gauze.rsi
     state: gauze_boxerwrap_l

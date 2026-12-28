@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Shared.DisplacementMap; // GraveShift
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Humanoid.Markings
@@ -42,6 +43,12 @@ namespace Content.Shared.Humanoid.Markings
         /// </summary>
         [DataField]
         public bool CanBeDisplaced { get; private set; } = true;
+
+        /// <summary>
+        /// GraveShift: maps that this marking needs instead of the usual ones of a body, for example to be moved where others are cut.
+        /// </summary>
+        [DataField]
+        public Dictionary<ProtoId<DisplacementDataPrototype>, ProtoId<DisplacementDataPrototype>> OtherDisplacements { get; private set; } = new();
 
         /// <summary>
         ///     A list of layers associated with this marking. Layer, linked colour and shader are fields of each layer.

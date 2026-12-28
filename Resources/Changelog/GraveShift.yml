@@ -397,3 +397,23 @@ Entries:
     message: "Runechat colours the words of somebody with a voice mask by the name they use, no longer by their own."
   id: 34
   time: '2026-12-28T20:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Vulpkanin have the body of the official game, with its muzzle, eyes and torso, and clothes, masks and helmets fit it. Your characters keep all their markings. 49 markings that the official game has too got its picture, and loose pixels of our own patterns are gone. Humans with Vulpkanin ears get the new picture of them too."
+  - type: Add
+    message: "Vulpkanin can leap up to 3 tiles. Don't crash into anything."
+  - type: Add
+    message: "12 new markings for Vulpkanin: gauze for the head, eyes and thighs, sharp points for hands and feet, a tattoo of the right eye and another tail with a fade."
+  - type: Tweak
+    message: "Vulpkanin take 15% less cold damage and stand more cold, but hot air hurts them earlier, and they spill about every third sip."
+  - type: Tweak
+    message: "Helmets and hoods hide the ears, snout markings and beards of Vulpkanin, not only their hair."
+  id: 35
+  time: '2026-12-28T22:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Vulpkanin have yellow sulfur blood, as in the official game. Blood packs, saline and iron work as before, but blood drawn from other species with a syringe no longer helps them, and theirs no longer helps others. Slaughter demons, plague rats and flesh heretics take it like any other blood, but slime extracts, abomination cubes, tomato killers, plants and most recipes don't."
+  id: 36
+  time: '2026-12-28T22:00:00.0000000+00:00'

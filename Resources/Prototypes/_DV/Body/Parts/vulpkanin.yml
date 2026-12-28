@@ -6,13 +6,29 @@
   id: PartVulpkaninBase
   components:
   - type: Sprite
-    sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+    sprite: Mobs/Species/Vulpkanin/parts.rsi # GraveShift - official's body
   - type: Icon
-    sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+    sprite: Mobs/Species/Vulpkanin/parts.rsi # GraveShift
+  - type: WoundableVisuals # GraveShift - the colour of open wounds of all Vulpkanin limbs, that of their blood
+    damageOverlayGroups:
+      Brute:
+        sprite: _Shitmed/Mobs/Effects/brute_damage.rsi
+        color: "#ccac1f"
+      Burn:
+        sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
   - type: BodyPart
     species: Vulpkanin
   - type: Damageable # Shitmed
     damageModifierSet: Vulpkanin
+  # GraveShift start - sulfur blood, as official
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 3
+      - ReagentId: SulfurBlood
+        Quantity: 10
+  # GraveShift end
 
 - type: entity
   parent: [ PartVulpkaninBase, BaseChest ]
@@ -20,10 +36,10 @@
   name: "vulpkanin chest"
   components:
   - type: Sprite
-    sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+    sprite: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi # GraveShift
     state: "chest_m"
   - type: Icon
-    sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+    sprite: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi # GraveShift
     state: "chest_m"
 
 - type: entity
@@ -32,16 +48,23 @@
   name: "vulpkanin groin"
   components:
   - type: Sprite
-    sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+    sprite: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi # GraveShift
     state: "groin_m"
   - type: Icon
-    sprite: _DV/Mobs/Species/Vulpkanin/parts.rsi
+    sprite: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi # GraveShift
     state: "groin_m"
 
 - type: entity
   parent: [ PartVulpkaninBase, BaseHead ]
   id: HeadVulpkanin
   name: "vulpkanin head"
+  components: # GraveShift - one picture for both sexes
+  - type: Sprite
+    sprite: _GraveShift/Mobs/Species/Vulpkanin/head.rsi
+    state: head
+  - type: Icon
+    sprite: _GraveShift/Mobs/Species/Vulpkanin/head.rsi
+    state: head
 
 - type: entity
   parent: [ PartVulpkaninBase, BaseLeftArm ]

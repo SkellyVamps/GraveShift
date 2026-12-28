@@ -394,6 +394,11 @@ PawSocksFeet: pawsocks_feet
 GauzeVulpShoulder: gauze_vulp_shoulder
 GauzeVulpStomach: gauze_vulp_abdomen
 
+== on Vulpkanin Male, starts with white: over Eyes Mobs/Customization/gauze.rsi, colours 1
+GauzeVulpBlindfold: gauze_vulp_blindfold
+GauzeVulpLefteyePatch: gauze_vulp_lefteye_2
+GauzeVulpRighteyePatch: gauze_vulp_righteye_2
+
 == on Vulpkanin Male, starts with white: over LArm _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi, colours 1
 GauzeVulpLeftArm: gauze_vulp_leftarm
 

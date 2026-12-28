@@ -537,14 +537,17 @@ ScarsVoxRoadrashRightHead: roadrashright
 ScarsVoxSlashLeftHead: slashleft
 ScarsVoxSlashRightHead: slashright
 
-== on Vulpkanin Male, starts with #CCCCCCFF: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+== on Vulpkanin Male, starts with #CCCCCCFF: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingPilotHead: pilot_head
 WFMeridianMarkingPilotJawHead: pilot_jaw_head
+
+== on Vulpkanin Male, starts with #E1369BFF: over Eyes Mobs/Customization/tattoos.rsi, colours 1
+TattooEyeVulpkaninRight: tattoo_eye_vulpkanin_r
 
 == on Vulpkanin Male, starts with #E1369BFF: over Eyes _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/tattoos.rsi, colours 1
 TattooEyeVulpkaninLeft: tattoo_eye_vulpkanin_l
 
-== on Vulpkanin Male, starts with hair: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+== on Vulpkanin Male, starts with hair: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingCorgiHead: corgi_head
 WFMeridianMarkingDalmatianHead: dalmatian_head
 WFMeridianMarkingDogSpotHead: dog_spot_head
@@ -558,12 +561,12 @@ WFMeridianMarkingShepherdSpotHead: shepherd_spot_head
 WFMeridianMarkingWolfHead: wolf_head
 WFMeridianMarkingWolfSpotHead: wolf_spot_head
 
-== on Vulpkanin Male, starts with skin: over Head _DV/Mobs/Customization/Vulpkanin/head_markings.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over Head _DV/Mobs/Customization/Vulpkanin/head_markings.rsi, shader DisplacedDraw, colours 1
 VulpHeadSlash: slash
 VulpHeadTiger: tiger_head
 VulpHeadTigerFace: tiger_face
 
-== on Vulpkanin Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vulpkanin/head_markings.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vulpkanin/head_markings.rsi, shader DisplacedDraw, colours 1
 VulpHeadSkunk: skunk
 
 == on Vulpkanin Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi, colours 1
@@ -575,11 +578,11 @@ VulpStripes1: stripes_1
 VulpStripes2: stripes_2
 VulpVulpine: vulpine
 
-== on Vulpkanin Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, shader DisplacedDraw, colours 1
 WFMeridianMarkingSplotchesHead: splotches_head
 WFMeridianMarkingSplotchesSwappedHead: splotches_swapped_head
 
-== on Vulpkanin Male, starts with white, always has white: over Snout _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/vulpkanin.rsi, colours 1
+== on Vulpkanin Male, starts with white, always has white: over Snout _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/vulpkanin.rsi, shader DisplacedDraw, colours 1
 FacepaintClownMinimalVulpkanin: facepaint_clown_minimal
 FacepaintClownSadVulpkanin: facepaint_clown_sad
 FacepaintClownSmugVulpkanin: facepaint_clown_smug
@@ -589,6 +592,9 @@ FacepaintMimeSadVulpkanin: facepaint_mime_sad
 FacepaintMimeSeriousVulpkanin: facepaint_mime_serious
 FacepaintMimeVulpkanin: facepaint_mime
 FacepaintWhiteVulpkanin: facepaint_white
+
+== on Vulpkanin Male, starts with white: over Head Mobs/Customization/gauze.rsi, colours 1
+GauzeVulpHead: gauze_vulp_head
 
 == on Yowie Male, starts with hair: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
 WFMeridianMarkingSlothHeadHead: sloth_head_head

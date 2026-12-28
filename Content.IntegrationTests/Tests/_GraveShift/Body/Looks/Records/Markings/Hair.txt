@@ -935,7 +935,7 @@ VoxEmover: emover
 VoxPolish: polish
 VoxWindswept: windswept
 
-== on Vulpkanin Male, starts with skin: over Hair _DV/Mobs/Customization/Vulpkanin/hair.rsi, colours 1
+== on Vulpkanin Male, starts with skin: over Hair Mobs/Customization/Vulpkanin/hair.rsi, colours 1
 VulpHairAdhara: adhara
 VulpHairAnita: anita
 VulpHairApollo: apollo

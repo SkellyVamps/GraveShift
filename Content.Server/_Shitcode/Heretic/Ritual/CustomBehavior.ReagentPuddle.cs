@@ -13,6 +13,11 @@ public sealed partial class RitualReagentPuddleBehavior : RitualCustomBehavior
 
     [DataField] public ProtoId<ReagentPrototype>? Reagent;
 
+    /// <summary>
+    /// GraveShift: reagents that do as well as <see cref="Reagent"/>.
+    /// </summary>
+    [DataField] public List<ProtoId<ReagentPrototype>> OtherReagents = new();
+
     private List<EntityUid> uids = new();
 
     public override bool Execute(RitualData args, out string? outstr)
@@ -37,7 +42,7 @@ public sealed partial class RitualReagentPuddleBehavior : RitualCustomBehavior
             var soln = puddle.Solution.Value;
 
             var puddleSolution = soln.Comp.Solution; // GraveShift - SolutionComponent is access-restricted upstream
-            if (!puddleSolution.ContainsPrototype(Reagent))
+            if (!puddleSolution.ContainsPrototype(Reagent) && !OtherReagents.Exists(other => puddleSolution.ContainsPrototype(other))) // GraveShift
                 continue;
 
             uids.Add(ent);
