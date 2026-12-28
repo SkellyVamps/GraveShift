@@ -68,6 +68,9 @@ medium_days = "Saturday,Sunday"
 # The time zone in which those days begin and end. The same names work on Windows and Linux, for example "Europe/London".
 # UTC is used, with an error in the log, if the name is not known.
 time_zone = "America/New_York"
+# Discord webhook that announces when new rounds change to light or medium roleplay. It is sent when the day begins, also while
+# the server is empty. If the server was off at that moment, it is sent after the next start. Leave empty for no announcements.
+discord_webhook = ""
 
 [voice]
 # These are only some of the settings of voice chat. The others start with "voice." too.
@@ -159,6 +162,20 @@ ahelp_webhook = ""
 round_update_webhook = ""
 # Role ID to ping when the round ends.
 round_end_role = ""
+# More Discord webhooks. Take away the # in front of a line to use it.
+# Ahelp messages that no admin has answered.
+#on_call_webhook = ""
+# Custom votes that admins start, and votes to kick a player.
+#vote_webhook = ""
+#votekick_webhook = ""
+# The event log of the admins.
+#event_webhook = ""
+# Players on the watchlist who connect.
+#watchlist_connection_webhook = ""
+# News articles of the station, sent at the end of the round.
+#news_webhook = ""
+# Two more have sections of their own: "discord_webhook" under [ragequit] and under [stationreport].
+# The one for roleplay levels is "discord_webhook" under [graveshift.roleplay] above.
 
 [adminlogs]
 # Name of the server within the admin logs.

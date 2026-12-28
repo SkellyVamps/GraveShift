@@ -50,6 +50,20 @@ roleplay-level-round-start = { $level ->
    *[light] This round is light roleplay.
 }
 
+# Posted on Discord when new rounds change to another level
+roleplay-level-discord-title = { $level ->
+    [medium] New rounds are now medium roleplay
+   *[light] New rounds are now light roleplay
+}
+roleplay-level-discord-text = { $level ->
+    [medium] Stay in character, and act like your character really would. All rules apply now, including the one marked "MRP Only".
+   *[light] You still play a character, but rounds are more relaxed. All rules apply, except the one marked "MRP Only".
+}
+roleplay-level-discord-running = { $level ->
+    [medium] The current round stays medium roleplay until it is over.
+   *[light] The current round stays light roleplay until it is over.
+}
+
 # Admin command
 cmd-roleplaylevel-desc = Shows the roleplay level of this round and what a new round would get.
 cmd-roleplaylevel-help = Usage: roleplaylevel

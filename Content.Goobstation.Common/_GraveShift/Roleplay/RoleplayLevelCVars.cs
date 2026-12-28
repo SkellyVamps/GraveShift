@@ -28,4 +28,10 @@ public sealed class RoleplayLevelCVars
     /// </summary>
     public static readonly CVarDef<string> TimeZone =
         CVarDef.Create("graveshift.roleplay.time_zone", "America/New_York", CVar.SERVERONLY);
+
+    /// <summary>
+    /// URL of a Discord webhook that announces when new rounds change to light or medium roleplay. Empty for no announcements.
+    /// </summary>
+    public static readonly CVarDef<string> DiscordWebhook =
+        CVarDef.Create("graveshift.roleplay.discord_webhook", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
 }

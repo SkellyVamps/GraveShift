@@ -54,6 +54,19 @@ public static class RoleplayLevelText
         return Loc.GetString("roleplay-level-medium-rule", ("level", Key(info.Level)), ("schedule", ScheduleKey(info)));
     }
 
+    /// <summary>
+    /// What Discord is told when new rounds get another level.
+    /// </summary>
+    /// <param name="running">The level of a round that is still going on with another one, or null.</param>
+    public static (string Title, string Text) Discord(RoleplayLevelInfo info, RoleplayLevel? running)
+    {
+        var text = WithSchedule(Loc.GetString("roleplay-level-discord-text", ("level", Key(info.Level))), "\n\n", info);
+        if (running is { } old)
+            text += "\n\n" + Loc.GetString("roleplay-level-discord-running", ("level", Key(old)));
+
+        return (Loc.GetString("roleplay-level-discord-title", ("level", Key(info.Level))), text);
+    }
+
     public static string Days(RoleplayDays days)
     {
         var names = new List<string>();

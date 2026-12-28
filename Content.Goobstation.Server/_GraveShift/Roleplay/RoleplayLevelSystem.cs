@@ -49,6 +49,7 @@ public sealed partial class RoleplayLevelSystem : EntitySystem
         SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
         _players.PlayerStatusChanged += OnPlayerStatusChanged;
         InitializeServerList();
+        InitializeDiscord();
     }
 
     public override void Shutdown()
@@ -56,6 +57,7 @@ public sealed partial class RoleplayLevelSystem : EntitySystem
         base.Shutdown();
         _players.PlayerStatusChanged -= OnPlayerStatusChanged;
         ShutdownServerList();
+        ShutdownDiscord();
     }
 
     private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
