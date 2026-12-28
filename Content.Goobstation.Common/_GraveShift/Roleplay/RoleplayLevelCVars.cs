@@ -31,7 +31,8 @@ public sealed class RoleplayLevelCVars
 
     /// <summary>
     /// URL of a Discord webhook that announces when new rounds change to light or medium roleplay. Empty for no announcements.
+    /// It is named after the other webhooks, so that server owners find them all in one section.
     /// </summary>
     public static readonly CVarDef<string> DiscordWebhook =
-        CVarDef.Create("graveshift.roleplay.discord_webhook", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
+        CVarDef.Create("discord.rp_update_webhook", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
 }

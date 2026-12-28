@@ -2398,7 +2398,8 @@ How the roleplay level works:
 - The status page that the public server list reads gets the tag `rp:low` or `rp:med` with the level (`RoleplayLevelSystem.ServerList.cs`).
   Roleplay tags in `hub.tags` are replaced, other tags stay.
 - No rule was reworded. The unused `MRPRules` pages are still not shown.
-- Discord announcement (the owner, 2026-12-27): with `graveshift.roleplay.discord_webhook` set, a message goes out when new rounds change
+- Discord announcement (the owner, 2026-12-27): with `discord.rp_update_webhook` set (the owner's name and
+  section: new settings go into existing sections where possible), a message goes out when new rounds change
   between light and medium, also on an empty server (`RoleplayLevelSystem.Discord.cs`). Chosen while building it: it is sent when the
   day begins and not when the next round starts, it says so when the current round keeps its old level, it pings nobody, and a
   restart neither repeats nor misses it (the last announced level is in the server's data folder). A message that does not arrive
