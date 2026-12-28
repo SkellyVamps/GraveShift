@@ -152,7 +152,7 @@ Stages 0 to 5 are small to medium and go out one by one. Stages 6 and 8 are very
 
 ## 11. Stages
 
-**Done:** 0 to 8 (2026-12-28). Stage 8 was built in two halves, looks on the organs (8a) and saved characters with all windows (8b), which
+**Done:** 0 to 9 (2026-12-28). Stage 10 is next. Stage 8 was built in two halves, looks on the organs (8a) and saved characters with all windows (8b), which
 go out as one change. What they taught:
 
 - Attaching checks the kind of limb but not the side today. The new attach code must check the side too.
@@ -452,6 +452,19 @@ New migrations for SQLite and Postgres add two nullable columns: official's orga
 
 - **Pushed on its own:** yes
 - **Checks:** Migrations on an empty database and on a copy of a real one. The converter runs on all test data from 0c, and a command lists every difference on a copy of the real database.
+
+From stage 9 (characters blink):
+
+- `EyeBlinking` is on `BaseMobSpecies` (`Partial/humanoid_components.yml`) and not on the eyes as in official: some species have no eyes to
+  take out, and the button for closing damaged eyes sits on the mob too. Dolls, cyborgs, IPCs, monkeys and kobolds don't have it.
+- `_GraveShift/Body/eyelids.yml` says which eyelids fit which eyes. To let a species blink, draw eyelids that cover its eyes from all four
+  sides, add them there and add the species to the list in `BlinkingTest`. Vulpkanin with new heads need a look too.
+- The client decides by what it draws (`ClientEyeBlinkingSystem.Characters.cs`): the picture on the layer `Eyes` gives the eyelids, the colour
+  on the layer `Head` gives theirs, or that of a marking in `colorFrom`. `EyelidsSprite` and `EyelidsColor` stay empty on the server, except for creatures with their own, like mice.
+- The sprite of every mob that can blink or can be made to look like one that can needs the layer `Eyelids` right after `Eyes`.
+- A new marking over the eyes must be sorted into `coveredBy` or `notWith` if it lies partly over the eyelids. One that paints the face around
+  the eyes must go into `colorFrom` or `notWith`. A test names both kinds.
+- `VisualBodySystem.Redraw` and `UpdateVisibility` call `UpdateEyelids`. Whoever draws eyes in another way has to do that too.
 
 ### 8. Looks switch
 

@@ -11,6 +11,7 @@ using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared._GraveShift.Humanoid;
+using Content.Shared.Eye.Blinking;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
@@ -303,6 +304,11 @@ public abstract class LooksTest : GameTest
             }
         }
 
+        // Whoever blinks right now does so by chance.
+        var eyelids = CEntMan.TryGetComponent<EyeBlinkingComponent>(clientUid, out var eyes) && eyes.Status == BlinkStatus.Normal && eyes.BlinkInProgress
+            ? eyes.Eyelids.Select(e => e.LayerKey).ToHashSet()
+            : [];
+
         var lines = new List<string>();
         var whole = new List<string>();
         if (sprite.Scale != System.Numerics.Vector2.One)
@@ -318,6 +324,8 @@ public abstract class LooksTest : GameTest
         {
             var name = names.TryGetValue(i, out var keys) ? string.Join(" = ", keys) : NoName;
             var layer = sprite.LayerData[i];
+            if (eyelids.Contains(name))
+                continue;
             if (random.Contains(i))
                 lines.Add($"{name}: a picture and colour by chance");
             else if (!layer.Blank && layer.Visible)

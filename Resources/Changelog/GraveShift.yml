@@ -357,3 +357,9 @@ Entries:
     message: "Tails, ears, horns and snouts of zombies take the zombie colour."
   id: 30
   time: '2026-12-28T09:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Most characters blink now and then, and you see whose eyes are closed. It is only for looks. Abductors, Banana Men, Gingerbread, Hydrakin, Kobolds, Monkeys, Plasmamen, Resomi, Scurrets, Shadowkin, Shadowlings and Synths keep their eyes open until they get eyelids."
+  id: 31
+  time: '2026-12-28T12:00:00.0000000+00:00'

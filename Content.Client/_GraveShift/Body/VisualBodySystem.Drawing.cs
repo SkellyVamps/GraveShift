@@ -2,6 +2,7 @@
 
 using System.Linq;
 using Content.Client._GraveShift.Body;
+using Content.Client.Eye.Blinking;
 using Content.Shared._GraveShift.Body;
 using Content.Shared.Body;
 using Content.Shared.Body.Part;
@@ -18,6 +19,7 @@ namespace Content.Client.Body;
 
 public sealed partial class VisualBodySystem
 {
+    [Dependency] private ClientEyeBlinkingSystem _blinking = default!;
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private SharedHideableHumanoidLayersSystem _hideable = default!;
     [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!;
@@ -94,6 +96,20 @@ public sealed partial class VisualBodySystem
 
         foreach (var organ in organs)
             ApplyMarkings(organ, (body, sprite));
+
+        _blinking.UpdateEyelids(body);
+    }
+
+    /// <summary>
+    /// The markings that are drawn on a body now, also those that are hidden.
+    /// </summary>
+    public IEnumerable<Marking> GetDrawnMarkings(EntityUid body)
+    {
+        foreach (var organ in OrgansOf<VisualOrganMarkingsComponent>(body))
+        {
+            foreach (var marking in organ.Comp.AppliedMarkings)
+                yield return marking;
+        }
     }
 
     /// <summary>
@@ -124,6 +140,8 @@ public sealed partial class VisualBodySystem
                     UpdateMarkingLayerVisibility(proto, body, IsMarkingShown(organ, body, proto));
             }
         }
+
+        _blinking.UpdateEyelids(body);
     }
 
     private void ShowLayer(EntityUid body, HumanoidVisualLayers layer)

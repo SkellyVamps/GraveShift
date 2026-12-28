@@ -45,6 +45,8 @@ public sealed partial class ClientEyeBlinkingSystem : EyeBlinkingSystem
     [SubscribeLocalEvent]
     private void OnAfterAutoHandleState(Entity<EyeBlinkingComponent> ent, ref AfterAutoHandleStateEvent args)
     {
+        TakeEyelidsFromEyes(ent); // GraveShift - the server doesn't know the eyelids of characters
+
         if (ent.Comp.LastEyelidsSprite != ent.Comp.EyelidsSprite)
         {
             ent.Comp.LastEyelidsSprite = ent.Comp.EyelidsSprite;
@@ -224,13 +226,14 @@ public sealed partial class ClientEyeBlinkingSystem : EyeBlinkingSystem
             return;
 
         ent.Comp.Body = body;
+        targetLayer = FindPlace(ent, body, targetLayer); // GraveShift - under eye patches
 
         InitEyelidsLayers(ent, body, targetLayer);
 
         // Initialize and randomize the blink timer.
         ResetBlink(ent);
 
-        ChangeEyesState(ent, ent.Comp.Status != BlinkStatus.Normal);
+        ChangeEyesState(ent, IsClosed(ent.Comp.Status)); // GraveShift - official closes the eyes of the dead here, but not below
 
         ent.Comp.LastStatus = ent.Comp.Status;
     }
@@ -284,7 +287,7 @@ public sealed partial class ClientEyeBlinkingSystem : EyeBlinkingSystem
 
         DisplacementDataPrototype? displacementProto = null;
 
-        // GraveShift - eyelids belong to the mob here and not to its eyes, so there is no displacement map of an organ to look up.
+        // GraveShift - this component is on the mob here and not on its eyes, so there is no displacement map of an organ to look up.
 
         // Creates a new layer for each eyelid state defined in the RSI.
         var i = 0;
@@ -382,10 +385,10 @@ public sealed partial class ClientEyeBlinkingSystem : EyeBlinkingSystem
             ChangeEyesState(ent, false);
             ResetBlink(ent);
         }
-        else if (oldValue == BlinkStatus.Normal && !ent.Comp.Status.HasFlag(BlinkStatus.Dead))
+        else
         {
-            // Eyes need to close (unless we're dead!)
-            ChangeEyesState(ent, true);
+            // GraveShift - eyes need to close (unless we're only dead!). The same for everybody, whenever they came into sight.
+            ChangeEyesState(ent, IsClosed(ent.Comp.Status));
         }
     }
 }

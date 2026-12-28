@@ -3423,3 +3423,65 @@ No recorded look, allowed list or saved character was renewed: this half changes
 `VersionChangeTest` puts more than 1000 random characters into a database as the version before wrote them, on SQLite and PostgreSQL, saves
 all three times, goes back to the rules of the version before and forward again. Nobody loses a character, a marking that showed, or
 its colour, except for the second scales of Vox and the second wing of harpies.
+
+## Body system, stage 9 (2026-12-28)
+
+Characters blink, as in official. It is only for looks and doesn't change what anybody sees.
+
+### What kept them from blinking
+
+Official's code was here, but three things were missing: no species had `EyeBlinking` (only mice, and people with bad eye damage), no species
+had the sprite layer `Eyelids`, and what gave the eyelids their picture and colour hung on official's eyes, which we didn't have when that code came.
+
+### Who blinks
+
+Compared pixel by pixel from all four sides, then looked at in a real client.
+
+| Eyelids | Species |
+|---|---|
+| official's for humans | Human, Dwarf, Felinid, Oni, Harpy, Reptilian, Rodentia, Tajaran, Vulpkanin, Feroxi, Slime, Yowie, Shadow |
+| official's for moths | Moth, Chitinid (their eyes have exactly the same shape) |
+| official's own | Arachnid, Diona, Vox |
+
+These keep their eyes open until somebody draws eyelids for them:
+
+| Species | Why |
+|---|---|
+| Banana Men | The place fits, but the yellow is in the picture of the head and the skin is white, so the eyelids would be white |
+| Shadowkin, Plasmaman, Resomi, Synth | Eyes of another size or place |
+| Monkey, Kobold | One pixel off from the side, and their heads have colours of their own |
+| Abductor, Gingerbread, Scurret, Shadowling, Hydrakin | The eyes are in the picture of the head, or there are none |
+| Skeleton, IPC, cyborgs | No eyes, or a screen |
+
+### How it works
+
+- Official has the eyelids on the eyes. Ours follow what the client draws: the eyes decide the picture, the head the colour. So a new skin
+  colour, zombies, hulks, ghouls and copied looks come along by themselves, and nobody without eyes or head has eyelids.
+- Each client blinks by itself, as in official. The server only sends when eyes are closed or opened for longer, and the emote for blinking.
+- Measured in a test with 100 people, without graphics: about 0.02 ms per frame for all, and about 0.03 ms when one character is drawn anew, which
+  takes about 0.13 ms in all.
+- Glasses, masks, hats and hair lie over the eyelids. Eye patches, blindfolds and fringes do too.
+- Where a marking paints the whole face around the eyes, such as the heads of Rodentia, two dinosaur heads, bone masks and the snouts of
+  bugs, the eyelids take the colour of the marking. Otherwise two spots of bare skin would flash on a coloured face.
+
+### Judgement calls
+
+- **Dead people have their eyes open.** They stay closed only if they were closed with the button, or if the person is blind. Whoever dies
+  asleep opens them, because death ends the sleep. In official, those who watch see open eyes if the person was awake and closed eyes if they
+  slept, and those who come later always see closed eyes. Here everybody sees the same. To keep sleepers closed, the server would have to
+  remember that they slept.
+- The eyelids of Yowies and Shadows are darker than official's rule (0.45 and 0.25 instead of 0.9 of the skin colour), because their heads are much
+  darker than their skin colour.
+- People with markings that change the eyes themselves don't blink, because official's eyelids don't fit there: bigger moth eyes, the
+  all-seeing eyes of Vox, the droopy, glowing and single eyes of slimes, the jumper and round eyes of arachnids, two heads and
+  the visor snout of lizards, the screen of synths, one eye tattoo of Vulpkanin, and the large eyes and drake eyes. Eyes that a marking adds elsewhere stay open.
+- Three more markings keep the eyes open, because they cover the face with colours of their own: the robotic head of Vox, the shadow over the
+  face and the vines over a Diona's head.
+- Masks and face paint that leave the eyes out show eyelids in the skin colour, as in official. The same goes for markings that paint only one
+  half of the face.
+- Characters in windows keep still, as in official.
+- Slimes are see-through and their eyelids aren't, so over a dark ground the eyelids are lighter than the face. The same in official.
+
+### Checks
+
+`BlinkingTest` is new. It names new markings that paint the face around the eyes and aren't sorted yet. `LooksTest` leaves out the eyelids of somebody who blinks by chance at that moment. No recorded look was renewed.

@@ -14,6 +14,7 @@
 - type: entity
   id: BaseMobSpecies
   components:
+  - type: EyeBlinking # who has eyelids is in _GraveShift/Body/eyelids.yml
   - type: HumanoidProfile
     species: Human
   - type: VisualBody

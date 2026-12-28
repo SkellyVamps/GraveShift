@@ -17,8 +17,9 @@ public abstract partial class EyeBlinkingSystem : EntitySystem
     [Dependency] private SharedActionsSystem _actions = default!;
 
     [Dependency] protected EntityQuery<EyeBlinkingComponent> EyeBlinkingQuery;
-    // GraveShift - official relays these events from the body to its eye organ (Nubody). This fork keeps Shitmed bodies,
-    // so EyeBlinking only lives on the mob itself and the organ relay handlers are not ported.
+    // GraveShift - official has this component on the eyes and relays the events of the body to them. Ours is on the mob, because
+    // some species have no eyes to take out and any mob can get the button to close damaged eyes. The client finds the eyelids
+    // that fit the eyes it draws, see ClientEyeBlinkingSystem.Characters.
 
     #region Event Handlers
     [SubscribeLocalEvent]
