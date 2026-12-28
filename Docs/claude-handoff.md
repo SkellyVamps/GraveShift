@@ -136,6 +136,8 @@ is done as well.
 Vulpkanin (follow-up 6) have official's body and rules since 2026-12-28, see "Vulpkanin with official's body" in `Docs/upstream-sync-review.md`.
 They also have official's sulfur blood, see "Vulpkanin: sulfur blood" there. With that, the ordered big features are done.
 
+**Next (since 2026-12-28):** the Discord bot, `Docs/Designs/discord-bot.md`, with all decisions of the owner.
+
 Then the other follow-ups in `Docs/upstream-sync-review.md` that are not struck out. Guardians (follow-up 10) and antagonist selection (follow-up 14) were done on 2026-12-26, see their sections there.
 The rebrand (follow-up 8) is done, see "Rebrand" in `Docs/upstream-sync-review.md`.
 
