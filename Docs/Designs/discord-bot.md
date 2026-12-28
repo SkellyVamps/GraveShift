@@ -92,7 +92,7 @@ This page starts with the owner's decisions. They are final unless the owner cha
 | Form | What happened, why it should be lifted, what they will do differently, other accounts |
 | Decision | Buttons that act at once: Accept lifts the ban, Shorten sets a new end, Deny closes it. Each needs a reason, which the player gets |
 | Who decides | Staff with the ban right. Whoever gave the ban may lift it, but not deny the appeal |
-| Again after a denial | After 30 days, or another time that staff set |
+| Again after a denial | Follows the server rules, see the answers below |
 
 ## Patron perks
 
@@ -104,6 +104,36 @@ This page starts with the owner's decisions. They are final unless the owner cha
 
 Only for linked players who switch them on; the bot offers it once after linking. Two kinds: points that changed in a round, and a
 ban that has ended.
+
+## Answers to the questions of the detailed plan (2026-12-28)
+
+Where one of these differs from a table above, this one counts.
+
+| Subject | Decision |
+|---|---|
+| Grave Coins for linking | Linking works at any time. The 500 coins come once the main account has 5 hours of playtime on the server |
+| Unlinking with extra accounts | All links end together. The player can link the main account again alone; staff add the others again |
+| Staff who stepped down in the game to play | Keep all their rights on Discord |
+| Rule on several accounts | Gets the exception "unless staff have agreed beforehand and recorded it" |
+| Titles in admin help | Only on answers from Discord. Answers from inside the game show the name, as before |
+| Webhooks for admin help and unanswered admin help | Silent while the bot is connected; they step in when it is away |
+| Looking up any player | Needs the right Admin |
+| Changing the roleplay level | Needs the right Server; the same command comes to the game |
+| Warning | A message that the player must confirm when joining. It is kept in the notes, and staff see whether it was read |
+| Staff against staff | From Discord nobody can kick or ban staff with equal or higher rights. Nothing changes in the game |
+| More limits per person and hour | 5 lifted bans, accepted appeals included, and 3 times ending or restarting the round |
+| Ban screen in the game | No longer names the admin who banned |
+| Appeal denied | A server ban without an end date gets one appeal only. For temporary bans and role bans the next one is possible after 30 days. For voucher bans staff can allow another appeal by hand |
+| Reason of a ban in the public post | Staff release it, or write a public version. Until then the post shows date and length only |
+| Appeal about the running round | Staff see it at once and can decide. The public post comes when the round is over |
+| Somebody refused only because of a shared connection or computer | The appeal goes to the staff channel only |
+| Whoever gave the ban | May lift and shorten, not deny |
+| Removing a player's data | The public appeal post is deleted, the staff thread stays |
+| Picture | The simple flat skull with visor and bell |
+| Trial | On a new, empty Discord server that the owner makes. The owner puts the token into the config themselves |
+
+Added for safety while planning: staff confirm their link once in the game before it gives them rights on Discord; links of a staff account can
+only be changed by somebody with at least the same rights; a stop switch turns off all staff actions from Discord at once.
 
 ## Order of the work
 
