@@ -1,26 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  id: JetpackEffect
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: FadingTimedDespawn # Goobstation
-    lifetime: 2
-    fadeOutTime: 1
-  - type: Sprite
-    drawdepth: SmallMobs
-    noRot: true
-    layers:
-    - shader: unshaded
-      map: ["enum.EffectLayers.Unshaded"]
-      sprite: Effects/atmospherics.rsi
-      state: frezon_old
-  - type: Tag
-    tags:
-      - HideContextMenu
-  - type: AnimationPlayer
-
-- type: entity
   parent: GasTankBase
   abstract: true
   id: BaseJetpack
@@ -56,7 +36,7 @@
   - type: Jetpack
     moleUsage: 0.00085
   - type: ParticleEmitter
-    effectPrototype: JetpackEffect
+    effectPrototype: SparklesEffectBlue
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -98,7 +78,7 @@
   - type: Clothing
     sprite: Objects/Tanks/Jetpacks/blue.rsi
     slots:
-      - Back
+    - Back
 
 # Filled blue
 - type: entity
@@ -131,7 +111,7 @@
   - type: Clothing
     sprite: Objects/Tanks/Jetpacks/black.rsi
     slots:
-      - Back
+    - Back
   - type: StaticPrice
     price: 1000
 
@@ -164,8 +144,8 @@
   - type: Clothing
     sprite: Objects/Tanks/Jetpacks/captain.rsi
     slots:
-      - Back
-      - SuitStorage
+    - Back
+    - SuitStorage
   - type: Item
     sprite: Objects/Tanks/Jetpacks/captain.rsi
     size: Normal
@@ -201,22 +181,22 @@
   description: It's a jetpack. It can hold 1.5 L of gas.
   suffix: Empty
   components:
-    - type: Item
-      size: Normal # goobstation - MINI jetpack
-      sprite: Objects/Tanks/Jetpacks/mini.rsi
-    - type: Sprite
-      sprite: Objects/Tanks/Jetpacks/mini.rsi
-    - type: Clothing
-      sprite: Objects/Tanks/Jetpacks/mini.rsi
-      slots:
-        - Back
-        - suitStorage
-        - Belt
-    - type: GasTank
-      overpressure: 1519.875 # Poorly manufactured, they also lose pressure quickly so this makes exploding them easier, at the cost of the explosion being tiny.
-      releasePressure: 42.6
-      air:
-        volume: 1.5
+  - type: Item
+    size: Normal # goobstation - MINI jetpack
+    sprite: Objects/Tanks/Jetpacks/mini.rsi
+  - type: Sprite
+    sprite: Objects/Tanks/Jetpacks/mini.rsi
+  - type: Clothing
+    sprite: Objects/Tanks/Jetpacks/mini.rsi
+    slots:
+    - Back
+    - suitStorage
+    - Belt
+  - type: GasTank
+    overpressure: 1519.875 # Poorly manufactured, they also lose pressure quickly so this makes exploding them easier, at the cost of the explosion being tiny.
+    releasePressure: 42.6
+    air:
+      volume: 1.5
 
 # Filled mini
 - type: entity
@@ -281,9 +261,9 @@
   - type: Clothing
     sprite: Objects/Tanks/Jetpacks/void.rsi
     slots:
-      - Back
-      - suitStorage
-      - Belt
+    - Back
+    - suitStorage
+    - Belt
 
 # Filled void
 - type: entity

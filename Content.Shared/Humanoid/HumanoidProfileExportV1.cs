@@ -108,6 +108,9 @@ public sealed partial class HumanoidCharacterProfileV1
 
     public HumanoidCharacterProfile ToV2()
     {
+        if (!IoCManager.Resolve<IPrototypeManager>().HasIndex(Species))
+            Species = HumanoidCharacterProfile.DefaultSpecies;
+
         // GraveShift start - with our fields. The voice of a file without one is set in EnsureImportedVoice.
         return new HumanoidCharacterProfile(Name,
                 FlavorText,

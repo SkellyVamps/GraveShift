@@ -30,24 +30,26 @@ public sealed partial class VisualOrganMarkingsComponent : Component
     /// Layers that are eligible for hiding based on e.g. clothing
     /// </summary>
     [DataField, AutoNetworkedField, AlwaysPushInheritance]
-    public HashSet<Enum> HideableLayers = new();
+    public HashSet<HumanoidVisualLayers> HideableLayers = new();
 
     /// <summary>
     /// A dictionary of layers to other layers that visually depend on them for hiding, e.g. SnoutCover depends on Snout
     /// </summary>
+    // GraveShift - official always takes the sublayers instead, which would hide more on our characters than today
     [DataField, AutoNetworkedField]
-    public Dictionary<Enum, HashSet<Enum>> DependentHidingLayers = new();
+    public Dictionary<HumanoidVisualLayers, HashSet<HumanoidVisualLayers>> DependentHidingLayers = new();
 
     /// <summary>
     /// Optional displacement data for this organ to apply to markings.
     /// Only applies to markings which support displacement data.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public Dictionary<HumanoidVisualLayers, DisplacementData> MarkingsDisplacement = new();
+    public Dictionary<HumanoidVisualLayers, ProtoId<DisplacementDataPrototype>> MarkingsDisplacement = new();
 
     /// <summary>
     /// Client only - the last markings applied by this component
     /// </summary>
+    // GraveShift - official keeps this in a component of its own, because it draws from appearance data. We don't.
     [ViewVariables]
     public List<Marking> AppliedMarkings = new();
 }

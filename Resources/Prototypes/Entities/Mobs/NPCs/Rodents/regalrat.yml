@@ -309,7 +309,7 @@
       Male: Mouse
       Female: Mouse
       Unsexed: Mouse
-    wilhelmProbability: 0.001
+    specialScreamProbability: 0.001
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Mouse

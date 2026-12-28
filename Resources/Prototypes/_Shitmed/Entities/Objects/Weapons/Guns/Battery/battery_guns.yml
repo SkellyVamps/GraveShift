@@ -20,9 +20,24 @@
   - type: BatteryWeaponFireModes
     fireModes:
     - proto: BulletDisabler
+      modeIcon: # GraveShift - icons for official's fire mode menu
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+        state: omnilaser
       fireCost: 50
     - proto: BulletDeclone
+      modeIcon:
+        sprite: _Shitmed/Objects/Weapons/Guns/Projectiles/projectiles.rsi
+        state: declone
       fireCost: 125
+  # GraveShift start - official changes the fire mode in a menu
+  - type: ActivatableUI
+    inHandsOnly: true
+    key: enum.BatteryWeaponFireModesUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.BatteryWeaponFireModesUiKey.Key:
+        type: BatteryWeaponFireModesBoundUserInterface
+  # GraveShift end
   - type: Appearance
   - type: MagazineVisuals
     magState: mag

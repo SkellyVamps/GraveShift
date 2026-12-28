@@ -709,6 +709,8 @@
     - type: Tag # Goobstation
       tags:
       - Rifle
+    - type: StaticPrice
+      price: 290
 
 - type: entity
   name: x-ray cannon
@@ -1071,18 +1073,31 @@
       path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
       params:
         variation: 0.075
+  # GraveShift: official fires normal particles here since December 2026, ours stays strong
   - type: BatteryAmmoProvider
     proto: AnomalousParticleDeltaStrong
     fireCost: 100
   - type: BatteryWeaponFireModes
     fireModes:
     - proto: AnomalousParticleDeltaStrong
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: delta-particle
       fireCost: 100
     - proto: AnomalousParticleEpsilonStrong
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: epsilon-particle
       fireCost: 100
     - proto: AnomalousParticleZetaStrong
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: zeta-particle
       fireCost: 100
     - proto: AnomalousParticleSigmaStrong
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: sigma-particle
       fireCost: 100
   - type: Construction
     graph: UpgradeWeaponPistolCHIMP
@@ -1094,24 +1109,47 @@
       Steel: 125
       Glass: 100
   - type: PacifismAllowedGun
-
+  - type: ActivatableUI
+    inHandsOnly: true
+    key: enum.BatteryWeaponFireModesUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.BatteryWeaponFireModesUiKey.Key:
+        type: BatteryWeaponFireModesBoundUserInterface
 
 - type: entity
   parent: [WeaponPistolCHIMP, BaseSyndicateContraband]
   id: WeaponPistolCHIMPUpgraded
   suffix: Syndicate
   components:
+  - type: BatteryAmmoProvider
+    proto: AnomalousParticleDeltaStrong
   - type: BatteryWeaponFireModes
     fireModes:
     - proto: AnomalousParticleDeltaStrong
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: delta-particle
       fireCost: 100
     - proto: AnomalousParticleEpsilonStrong
-      fireCost: 100
-    - proto: AnomalousParticleOmegaStrong
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: epsilon-particle
       fireCost: 100
     - proto: AnomalousParticleZetaStrong
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: zeta-particle
       fireCost: 100
     - proto: AnomalousParticleSigmaStrong
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: sigma-particle
+      fireCost: 100
+    - proto: AnomalousParticleOmegaStrong
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: omega-particle
       fireCost: 100
 
 - type: entity
@@ -1143,12 +1181,24 @@
   - type: BatteryWeaponFireModes
     fireModes:
     - proto: AnomalousParticleDelta
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: delta-particle
       fireCost: 180
     - proto: AnomalousParticleEpsilon
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: epsilon-particle
       fireCost: 180
     - proto: AnomalousParticleZeta
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: zeta-particle
       fireCost: 180
     - proto: AnomalousParticleSigma
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: sigma-particle
       fireCost: 180
   - type: BatterySelfRecharger
     autoRechargeRate: 15
@@ -1161,17 +1211,34 @@
   id: WeaponPistolCHIMPSyndicateUpgraded
   suffix: Syndicate
   components:
+  - type: BatteryAmmoProvider
+    proto: AnomalousParticleDeltaStrong
   - type: BatteryWeaponFireModes
     fireModes:
     - proto: AnomalousParticleDeltaStrong
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: delta-particle
       fireCost: 180
     - proto: AnomalousParticleEpsilonStrong
-      fireCost: 190
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: epsilon-particle
+      fireCost: 180
     - proto: AnomalousParticleOmegaStrong
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: omega-particle
       fireCost: 180
     - proto: AnomalousParticleZetaStrong
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: zeta-particle
       fireCost: 180
     - proto: AnomalousParticleSigmaStrong
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Battery/battery_weapon_fire_mode.rsi
+        state: sigma-particle
       fireCost: 180
 
 - type: entity
@@ -1308,15 +1375,31 @@
   - type: BatteryWeaponFireModes
     fireModes:
     - proto: BulletLaserMagnum
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles_magnum.rsi
+        state: magnum
       fireCost: 150
     - proto: BulletLaserWindowPiercingMagnum
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles_magnum.rsi
+        state: magnum_piercing
       fireCost: 150
     - proto: BulletDisabler
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+        state: omnilaser
       fireCost: 62.5
       pacifismAllowedMode: true
   - type: BatterySelfRecharger
     autoRechargeRate: 48
     autoRechargePauseTime: 10
+  - type: ActivatableUI
+    singleUser: true
+    key: enum.BatteryWeaponFireModesUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.BatteryWeaponFireModesUiKey.Key:
+        type: BatteryWeaponFireModesBoundUserInterface
 
 - type: entity
   name: temperature gun # Goobstation
@@ -1360,7 +1443,13 @@
     fireModes:
     - proto: BulletTemperatureCold # Goobstation
       fireCost: 100
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+        state: omnilaser
     - proto: BulletTemperatureHot # Goobstation - im lazy to port shit from wizden so i just use goob prototypes that are already balanced
+      modeIcon:
+        sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+        state: heavylaser
       fireCost: 100
   - type: Battery
     maxCharge: 2500 # Goobstation - 1000 -> 2500
@@ -1373,6 +1462,13 @@
         Firemode:
           Cooling: { state: mode-cooling }
           Heating: { state: mode-heating }
+  - type: ActivatableUI
+    singleUser: true
+    key: enum.BatteryWeaponFireModesUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.BatteryWeaponFireModesUiKey.Key:
+        type: BatteryWeaponFireModesBoundUserInterface
 
 - type: entity
   parent: [BaseXenoborgContraband, WeaponAdvancedLaser]

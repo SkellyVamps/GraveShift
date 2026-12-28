@@ -13,3 +13,5 @@
     tags:
       - FreezerElectronics
   - type: DoorElectronics
+  - type: StaticPrice
+    price: 18 # GraveShift: about what printing one costs

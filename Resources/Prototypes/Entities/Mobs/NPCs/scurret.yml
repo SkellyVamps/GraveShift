@@ -77,7 +77,7 @@
       Male: Scurret
       Female: Scurret
       Unsexed: Scurret
-    wilhelmProbability: 0.01 # the scug, it screams like a man
+    specialScreamProbability: 0.01 # the scug, it screams like a man
   - type: Speech
     speechVerb: Wawa
     speechSounds: Wawa

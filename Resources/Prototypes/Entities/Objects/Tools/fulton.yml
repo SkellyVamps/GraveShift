@@ -53,6 +53,8 @@
       materialComposition:
         Steel: 250
         Glass: 125
+    - type: NameIdentifier
+      group: FultonBeacons
 
 - type: entity
   parent: [ BaseItem, BaseItemDestructible ]

@@ -139,7 +139,7 @@
     allowedEmotes: [ 'Chitter', 'Squeak', 'Flap' ]
   - type: Vocal
     emoteSounds: UnisexMoth
-    wilhelmProbability: 0.001
+    specialScreamProbability: 0.001
   - type: MothAccent
   - type: ZombieAccentOverride
     accent: zombieMoth

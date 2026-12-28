@@ -40,6 +40,8 @@
   components:
   - type: Battery
     startingCharge: 0
+  - type: StaticPrice
+    price: 225 # GraveShift: about what printing one costs
 
 - type: entity
   name: super plasma cutter

@@ -166,7 +166,7 @@ public sealed partial class VisualBodySystem
         // Some layers are hidden together with another one, such as what lies over a snout.
         foreach (var (layer, dependent) in organ.Comp.DependentHidingLayers)
         {
-            if (dependent.Contains(marking.BodyPart) && layer is HumanoidVisualLayers hiding && _hideable.IsHiddenByClothes(body, hiding))
+            if (dependent.Contains(marking.BodyPart) && _hideable.IsHiddenByClothes(body, layer))
                 return false;
         }
 

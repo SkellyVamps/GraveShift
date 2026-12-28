@@ -24,3 +24,5 @@
       interfaces:
         enum.DoorElectronicsConfigurationUiKey.Key:
           type: DoorElectronicsBoundUserInterface
+    - type: StaticPrice
+      price: 18 # GraveShift: about what printing one costs

@@ -182,8 +182,8 @@ public sealed partial class OrganPicture
     /// Null if the organ takes no markings.
     /// </summary>
     [DataField]
-    public HashSet<Enum>? HideableLayers;
+    public HashSet<HumanoidVisualLayers>? HideableLayers;
 
     [DataField]
-    public Dictionary<HumanoidVisualLayers, DisplacementData>? MarkingsDisplacement;
+    public Dictionary<HumanoidVisualLayers, ProtoId<DisplacementDataPrototype>>? MarkingsDisplacement;
 }

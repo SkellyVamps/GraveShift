@@ -4,6 +4,8 @@ Branch `claude/practical-ritchie-wt9twk` now carries official Space Station 14 u
 `cb2b29f75c2` (2026-12-21) on top of GraveShift's Goob Station base, on engine v299.2.1.
 `master` was never touched.
 
+Since 2026-12-28 it carries official up to `eafebf9b7d4` on engine v300.0.0. What came with that is only in the review document.
+
 The full log of every judgement call, by month, is in `Docs/upstream-sync-review.md`.
 This file is the short version.
 

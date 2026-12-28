@@ -2,14 +2,14 @@ using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
 using Content.Shared._DV.Construction;
 using Content.Shared.Singularity.Components;
-using Content.Shared.Singularity.EntitySystems;
+using Content.Shared.Weapons.Ranged.Systems;
 
 namespace Content.Shared._Omu.DiodeDisc;
 
 public sealed class DiodeDiscSystem : EntitySystem
 {
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedEmitterSystem _emitter = default!;
+    [Dependency] private readonly NetworkPoweredAmmoProviderSystem _emitter = default!;
 
     public override void Initialize()
     {

@@ -59,3 +59,5 @@
     slots:
       cell_slot:
         name: power-cell-slot-component-slot-name-default
+  - type: StaticPrice
+    price: 220 # GraveShift: about what printing one costs

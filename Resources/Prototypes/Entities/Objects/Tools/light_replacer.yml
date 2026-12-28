@@ -21,7 +21,7 @@
     containers:
       entity-provider: !type:Container
   - type: StaticPrice
-    price: 100
+    price: 60 # GraveShift: about what printing one costs, was 100
   - type: UserInterface
     interfaces:
       enum.LightReplacerUiKey.Key:

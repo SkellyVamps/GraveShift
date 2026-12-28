@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared.Body;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
@@ -11,6 +12,7 @@ using Content.Shared.Destructible;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
 using Content.Shared.Interaction;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Storage;
@@ -186,8 +188,11 @@ public sealed partial class ToolRefinableSystem : EntitySystem
         if (component.Sound != null)
             _audio.PlayPredicted(component.Sound, Transform(uid).Coordinates, args.User, AudioParams.Default.WithVolume(-2));
 
-        // GraveShift start - bodies leave their organs, and nothing is destroyed twice
-        _body.GibAny(uid);
+        // GraveShift start - bodies leave their organs, and nothing is destroyed twice. Creatures are always gibbed:
+        // many of Goob's name their own data instead of using official's parent, which has the gib field.
+        if (component.Gib || HasComp<BodyComponent>(uid) || HasComp<MobStateComponent>(uid))
+            _body.GibAny(uid);
+
         if (!EntityManager.IsQueuedForDeletion(uid))
             _destructible.DestroyEntity(uid);
         // GraveShift end

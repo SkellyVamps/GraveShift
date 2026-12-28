@@ -644,7 +644,7 @@
       componentRequirements:
         PowerCell:
           amount: 4
-          defaultPrototype: PowerCellSmall
+          defaultPrototype: PowerCellSmallPrinted
 
 - type: entity
   id: SMESAdvancedMachineCircuitboard
@@ -663,7 +663,7 @@
     componentRequirements:
       PowerCell:
         amount: 4
-        defaultPrototype: PowerCellMedium
+        defaultPrototype: PowerCellMediumPrinted
 
 - type: entity
   id: CellRechargerCircuitboard
@@ -793,7 +793,7 @@
       componentRequirements:
         PowerCell:
           amount: 1
-          defaultPrototype: PowerCellSmall
+          defaultPrototype: PowerCellSmallPrinted
     - type: PhysicalComposition #Goobstation - Recycle update
       materialComposition:
         Glass: 125

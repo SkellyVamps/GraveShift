@@ -179,7 +179,7 @@
       Male: MonkeyMode
       Female: MonkeyMode
       Unsexed: MonkeyMode
-    wilhelmProbability: 0.001
+    specialScreamProbability: 0.001
   - type: Consciousness
     hasPainScreams: false
     threshold: 70

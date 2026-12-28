@@ -152,7 +152,7 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
     }
 
     // GraveShift - the function with all four parameters, which the other one calls and copying uses
-    protected override void SetOrganMarkings(Entity<VisualOrganMarkingsComponent> ent, Dictionary<HumanoidVisualLayers, List<Marking>> markings, Dictionary<HumanoidVisualLayers, DisplacementData> displacement, HashSet<Enum> hideability)
+    protected override void SetOrganMarkings(Entity<VisualOrganMarkingsComponent> ent, Dictionary<HumanoidVisualLayers, List<Marking>> markings, Dictionary<HumanoidVisualLayers, ProtoId<DisplacementDataPrototype>> displacement, HashSet<HumanoidVisualLayers> hideability)
     {
         base.SetOrganMarkings(ent, markings, displacement, hideability);
 
@@ -228,10 +228,12 @@ public sealed partial class VisualBodySystem : SharedVisualBodySystem
             // GraveShift end
 
             // Get displacement data for this marking, if there is any
-            ent.Comp.MarkingsDisplacement.TryGetValue(proto.BodyPart, out var displacement);
+            DisplacementDataPrototype? displacement = null;
+            if (ent.Comp.MarkingsDisplacement.TryGetValue(proto.BodyPart, out var displacementId))
+                ProtoMan.Resolve(displacementId, out displacement);
 
             // Add the marking's layers to the target's sprite
-            DrawMarking((target, target.Comp), marking, proto, IsMarkingShown(ent, target, proto), displacement); // GraveShift
+            DrawMarking((target, target.Comp), marking, proto, IsMarkingShown(ent, target, proto), displacement?.Displacement); // GraveShift
             applied.Add(marking);
         }
 

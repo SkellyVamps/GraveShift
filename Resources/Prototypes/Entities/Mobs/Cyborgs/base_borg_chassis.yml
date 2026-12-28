@@ -165,7 +165,7 @@
     - Whistle
   - type: Vocal
     emoteSounds: UnisexSilicon
-    wilhelmProbability: 0
+    specialScreamProbability: 0
   - type: DamagedSiliconAccent
     damageAtMaxCorruption: 300
   - type: UnblockableSpeech
@@ -595,7 +595,7 @@
     # end Goobstation - Cyborg emote sounds
   - type: Vocal
     emoteSounds: UnisexSiliconXenoborg
-    wilhelmProbability: 0
+    specialScreamProbability: 0
   - type: DamagedSiliconAccent
   - type: UnblockableSpeech
   - type: FootstepModifier

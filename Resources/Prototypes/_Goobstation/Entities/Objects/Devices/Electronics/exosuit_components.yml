@@ -70,6 +70,8 @@
     - type: GuideHelp
       guides:
       - Robotics
+    - type: StaticPrice
+      price: 75 # GraveShift: about what printing one costs
 
 - type: entity
   id: MechAirTank

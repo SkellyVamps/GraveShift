@@ -379,3 +379,21 @@ Entries:
     message: "You can star your favourite markings, hairstyles and beards again, in the character editor and at every mirror. They stand right after what your character wears. Stars from before the new marking window are still there."
   id: 33
   time: '2026-12-28T18:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The newest changes from the official game are in: signal timers show a countdown, jetpacks leave coloured sparkles, plants can be harvested with slicing tools, and broken generators on wrecks can be fultoned."
+  - type: Tweak
+    message: "Guns with several fire modes let you pick the mode from a round menu."
+  - type: Tweak
+    message: "The A.P.E. can no longer be locked. It asks for Research access, and Alt+Click opens a round menu for its particle type."
+  - type: Tweak
+    message: "Space is darker, some shapes in the interface are a little brighter, and with Runechat-style speech switched off, speech bubbles show the name of the speaker again."
+  - type: Tweak
+    message: "Switching a singularity emitter needs Engineering access now, even when it is unlocked."
+  - type: Tweak
+    message: "39 things from lathes, such as synthetic limbs, door electronics, surgery tools and plasma rifles, sell for about what their materials cost."
+  - type: Fix
+    message: "Runechat colours the words of somebody with a voice mask by the name they use, no longer by their own."
+  id: 34
+  time: '2026-12-28T20:00:00.0000000+00:00'

@@ -30,7 +30,7 @@ public sealed class ESNamePeekOverlay : Overlay
     private const string RegularSmallFontPath = "/Fonts/NotoSans/NotoSans-Italic.ttf";
     private const int RegularFontSize = 12;
     private const int RegularSmallFontSize = 10;
-    private const float MinLightLevel = 0.1f;
+    private const float MinLightLevel = 0.01f; // GraveShift - 0.1 before engine 300, which calculates in linear light
     private const float MinStealthVisibility = 0.5f;
 
     [Dependency] private IEntityManager _entityManager = default!;

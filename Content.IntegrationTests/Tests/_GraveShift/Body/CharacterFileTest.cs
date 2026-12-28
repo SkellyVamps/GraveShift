@@ -278,6 +278,17 @@ public sealed class CharacterFileTest : GameTest
     }
 
     [Test]
+    [Description("A species this server doesn't have becomes a human, in files of both versions, and the rest of the character stays.")]
+    public async Task AnUnknownSpeciesBecomesHuman([Values(1, 2)] int version)
+    {
+        var text = string.Format(OfficialFile, version, version == 1 ? OldLooksOfOfficial : NewLooksOfOfficial)
+            .Replace("species: Dwarf", "species: SpeciesFromAnotherServer");
+        Assert.That(text, Does.Contain("SpeciesFromAnotherServer"));
+        var profile = await Read(() => Import(text));
+        Assert.That((profile.Name, profile.Species, profile.Age), Is.EqualTo(("Urist McFile", HumanoidCharacterProfile.DefaultSpecies, 42)));
+    }
+
+    [Test]
     [Description("The client does the reading in the game.")]
     public async Task TheClientReadsFiles()
     {

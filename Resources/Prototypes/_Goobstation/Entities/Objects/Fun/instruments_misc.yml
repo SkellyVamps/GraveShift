@@ -50,6 +50,8 @@
     - type: Clothing
       quickEquip: false
       sprite: _Goobstation/Objects/Fun/crew_cassette_player.rsi
+    - type: StaticPrice
+      price: 60 # GraveShift: about what printing one costs
 
 - type: entity
   parent: BaseCassette

@@ -118,17 +118,8 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
 
     private void SetAHelpPressed(bool pressed)
     {
-        if (GameAHelpButton != null)
-        {
-            GameAHelpButton.Pressed = pressed;
-        }
-
-        if (LobbyAHelpButton != null)
-        {
-            LobbyAHelpButton.Pressed = pressed;
-        }
-
-        UIManager.ClickSound();
+        GameAHelpButton?.SetClickPressed(pressed);
+        LobbyAHelpButton?.SetClickPressed(pressed);
         UnreadAHelpRead();
     }
 
@@ -175,6 +166,7 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
         if (UIHelper != null && UIHelper.IsAdmin == isAdmin)
             return;
 
+        var wasOpen = UIHelper is { IsOpen: true };
         UIHelper?.Dispose();
         var ownerUserId = _playerManager.LocalUser!.Value;
         UIHelper = isAdmin ? new AdminAHelpUIHandler(ownerUserId) : new UserAHelpUIHandler(ownerUserId);
@@ -184,7 +176,11 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
         UIHelper.InputTextChanged += (channel, text) => _bwoinkSystem?.SendInputTextUpdated(channel, text.Length > 0);
         UIHelper.OnClose += () => { SetAHelpPressed(false); };
         UIHelper.OnOpen +=  () => { SetAHelpPressed(true); };
-        SetAHelpPressed(UIHelper.IsOpen);
+
+        if (wasOpen)
+            SetAHelpPressed(false);
+        else
+            UnreadAHelpRead();
     }
 
     public void Open()

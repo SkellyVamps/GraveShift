@@ -97,8 +97,8 @@
   - type: Speech
     speechVerb: Skeleton
   - type: Vocal
-    wilhelm: "/Audio/_Goobstation/Voice/badtothebone.ogg" # Goobstation
-    wilhelmProbability: 0.1 # Goobstation
+    specialScream: "/Audio/_Goobstation/Voice/badtothebone.ogg" # Goobstation
+    specialScreamProbability: 0.1 # Goobstation
     sounds:
       Male: UnisexPlasmaman
       Female: UnisexPlasmaman

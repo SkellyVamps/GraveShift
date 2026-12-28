@@ -216,7 +216,7 @@
     markingData:
       group: Arachnid
       layers: [ Head, Hair, Snout, HeadSide, HeadTop ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+    hideableLayers: [ Hair ]
 
 - type: entity
   id: OrganArachnidEyes
@@ -387,7 +387,7 @@
     markingData:
       group: BananaMen
       layers: [ Head, Hair, FacialHair, Snout, HeadTop, Eyes ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+    hideableLayers: [ Hair, Snout ]
   - type: ExtraVisualLayers
     layers:
       Eyes:
@@ -556,7 +556,7 @@
     markingData:
       group: Chitinid
       layers: [ Head, Snout, HeadSide, HeadTop ]
-    hideableLayers: [ enum.HumanoidVisualLayers.HeadTop ]
+    hideableLayers: [ HeadTop ]
 
 - type: entity
   id: OrganChitinidEyes
@@ -891,7 +891,7 @@
     markingData:
       group: Dwarf
       layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+    hideableLayers: [ Hair, Snout ]
 
 - type: entity
   id: OrganDwarfEyes
@@ -1066,7 +1066,7 @@
     markingData:
       group: Felinid
       layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+    hideableLayers: [ Hair, Snout ]
 
 - type: entity
   id: OrganFelinidEyes
@@ -1237,7 +1237,7 @@
     markingData:
       group: Feroxi
       layers: [ Head, Hair, FacialHair, Snout, HeadTop ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Snout ]
+    hideableLayers: [ Snout ]
 
 - type: entity
   id: OrganFeroxiEyes
@@ -1578,7 +1578,7 @@
     markingData:
       group: Harpy
       layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+    hideableLayers: [ Hair, Snout ]
 
 - type: entity
   id: OrganHarpyEyes
@@ -1749,7 +1749,7 @@
     markingData:
       group: Human
       layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+    hideableLayers: [ Hair, Snout ]
 
 - type: entity
   id: OrganHumanEyes
@@ -1914,7 +1914,7 @@
     markingData:
       group: Hydrakin
       layers: [ Head, Hair, Snout, HeadSide, HeadTop ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+    hideableLayers: [ Hair ]
 
 - type: entity
   id: OrganHydrakinEyes
@@ -2065,7 +2065,7 @@
     markingData:
       group: IPC
       layers: [ Head, Hair, HeadSide, HeadTop, Face ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+    hideableLayers: [ Hair ]
 
 - type: entity
   id: OrganIPCEyes
@@ -2577,7 +2577,7 @@
     markingData:
       group: Moth
       layers: [ Head, Snout, HeadSide, HeadTop, Face ]
-    hideableLayers: [ enum.HumanoidVisualLayers.HeadTop ]
+    hideableLayers: [ HeadTop ]
 
 - type: entity
   id: OrganMothEyes
@@ -2748,7 +2748,7 @@
     markingData:
       group: Oni
       layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+    hideableLayers: [ Hair, Snout ]
 
 - type: entity
   id: OrganOniEyes
@@ -3089,7 +3089,7 @@
     markingData:
       group: Reptilian
       layers: [ Head, Snout, HeadSide, HeadTop, Face ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Snout, enum.HumanoidVisualLayers.HeadSide ]
+    hideableLayers: [ Snout, HeadSide ]
 
 - type: entity
   id: OrganReptilianEyes
@@ -3260,7 +3260,7 @@
     markingData:
       group: Resomi
       layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+    hideableLayers: [ Hair, Snout ]
 
 - type: entity
   id: OrganResomiEyes
@@ -3431,7 +3431,7 @@
     markingData:
       group: Rodentia
       layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+    hideableLayers: [ Hair ]
 
 - type: entity
   id: OrganRodentiaEyes
@@ -3764,7 +3764,7 @@
     markingData:
       group: Shadow
       layers: [ Head, Hair, Snout, HeadSide, HeadTop ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+    hideableLayers: [ Hair ]
 
 - type: entity
   id: OrganShadowEyes
@@ -4430,7 +4430,7 @@
     markingData:
       group: Slime
       layers: [ Head, Hair, FacialHair, HeadSide, Face, Eyes ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+    hideableLayers: [ Hair ]
   - type: ExtraVisualLayers
     layers:
       Eyes:
@@ -4583,7 +4583,7 @@
     markingData:
       group: Synth
       layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+    hideableLayers: [ Hair ]
 
 - type: entity
   id: OrganSynthEyes
@@ -4754,7 +4754,7 @@
     markingData:
       group: Tajaran
       layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+    hideableLayers: [ Hair ]
 
 - type: entity
   id: OrganTajaranEyes
@@ -4921,7 +4921,7 @@
     markingData:
       group: Vox
       layers: [ Head, Hair, FacialHair, Snout ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+    hideableLayers: [ Hair ]
 
 - type: entity
   id: OrganVoxEyes
@@ -5092,7 +5092,7 @@
     markingData:
       group: Vulpkanin
       layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair ]
+    hideableLayers: [ Hair ]
 
 - type: entity
   id: OrganVulpkaninEyes
@@ -5263,7 +5263,7 @@
     markingData:
       group: Yowie
       layers: [ Head, Hair, FacialHair, Snout, HeadTop, Face, Eyes ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+    hideableLayers: [ Hair, Snout ]
   - type: ExtraVisualLayers
     layers:
       Eyes:
@@ -5625,7 +5625,7 @@
     markingData:
       group: Human
       layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+    hideableLayers: [ Hair, Snout ]
 
 - type: entity
   id: HeadXenomorph
@@ -5638,7 +5638,7 @@
     markingData:
       group: Human
       layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+    hideableLayers: [ Hair, Snout ]
 
 - type: entity
   id: LeftArmBorg
@@ -5759,7 +5759,7 @@
     markingData:
       group: Human
       layers: [ Head, Hair, FacialHair, Snout, HeadSide, HeadTop, Face ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Hair, enum.HumanoidVisualLayers.Snout ]
+    hideableLayers: [ Hair, Snout ]
 
 - type: entity
   id: RightArmBorg

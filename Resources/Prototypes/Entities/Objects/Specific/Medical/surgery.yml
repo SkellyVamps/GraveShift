@@ -42,6 +42,8 @@
       path: /Audio/_Shitmed/Medical/Surgery/cautery2.ogg
   - type: Cautery
   - type: AlwaysHot # Goob
+  - type: StaticPrice
+    price: 20 # GraveShift: official's price, was 60
 
 # Drill
 
@@ -114,6 +116,8 @@
     tags:
     - SurgeryTool
     - Knife
+  - type: StaticPrice
+    price: 20 # GraveShift: official's price, was 60
 
 - type: entity
   name: shiv
@@ -198,6 +202,8 @@
     endSound:
       path: /Audio/_Shitmed/Medical/Surgery/retractor2.ogg
   - type: Retractor
+  - type: StaticPrice
+    price: 20 # GraveShift: official's price, was 60
 
 # Hemostat
 
@@ -223,6 +229,8 @@
   - type: Hemostat
   - type: Tweezers # Shitmed
   - type: Tending # Shitmed
+  - type: StaticPrice
+    price: 20 # GraveShift: official's price, was 60
 
 # Saws
 
@@ -251,6 +259,8 @@
   - type: SurgeryTool
     startSound:
       path: /Audio/_Shitmed/Medical/Surgery/bone_saw.ogg
+  - type: StaticPrice
+    price: 20 # GraveShift: official's price, was 60
 # No melee for regular saw because have you ever seen someone use a band saw as a weapon? It's dumb.
 
 - type: entity

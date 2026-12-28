@@ -151,6 +151,9 @@
   #  slots:
   #    cell_slot:
   #      name: power-cell-slot-component-slot-name-default
+  components:
+  - type: StaticPrice
+    price: 62 # GraveShift: about what printing one costs
 
 - type: entity
   parent: [ BaseXenoborgContraband, Holoprojector ] # GraveShift - Goob's holofan uses DeltaV charges, so this uses the cell-powered base official's holofan has

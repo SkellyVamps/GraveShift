@@ -44,6 +44,8 @@
   - type: ContainerContainer
     containers:
       item-container: !type:Container
+  - type: StaticPrice
+    price: 115 # GraveShift: about what printing one costs
 
 - type: entity
   id: MechEquipmentGrabberSmall

@@ -574,3 +574,16 @@
     id: stomach
     solution:
       maxVol: 800
+
+- type: entity
+  parent: Solution
+  id: SolutionOrganPrinted
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: organ
+    solution:
+      maxVol: 10
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5

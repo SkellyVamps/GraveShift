@@ -74,8 +74,8 @@
     sound:
       path: /Audio/_Goobstation/Ambience/SpaceWhale/leviathan-ambient.ogg
   - type: Vocal
-    wilhelm: "/Audio/_Goobstation/Ambience/SpaceWhale/imafuckingworm.ogg"
-    wilhelmProbability: 1 # funy
+    specialScream: "/Audio/_Goobstation/Ambience/SpaceWhale/imafuckingworm.ogg"
+    specialScreamProbability: 1 # funy
   - type: MobThresholds
     thresholds:
       0: Alive

@@ -54,7 +54,7 @@ public partial class NavMapControl : MapGridControl
 
     // Default colors
     public Color WallColor = new(102, 217, 102);
-    public Color TileColor = new(30, 67, 30);
+    public Color TileColor = new(3, 14, 3);
 
     // Constants
     protected float UpdateTime = 1.0f;
@@ -70,7 +70,6 @@ public partial class NavMapControl : MapGridControl
 
     // Local variables
     private float _updateTimer = 1.0f;
-    private Dictionary<Color, Color> _sRGBLookUp = new();
     protected Color BackgroundColor;
     protected float BackgroundOpacity = 0.9f;
     private int _targetFontsize = 8;
@@ -122,7 +121,7 @@ public partial class NavMapControl : MapGridControl
         _transformSystem = EntManager.System<SharedTransformSystem>();
         _navMapSystem = EntManager.System<NavMapSystem>();
 
-        BackgroundColor = Color.FromSrgb(TileColor.WithAlpha(BackgroundOpacity));
+        BackgroundColor = TileColor.WithAlpha(BackgroundOpacity);
 
         RectClipContent = true;
         HorizontalExpand = true;
@@ -300,13 +299,6 @@ public partial class NavMapControl : MapGridControl
 
         var offsetVec = new Vector2(offset.X, -offset.Y);
 
-        // Wall sRGB
-        if (!_sRGBLookUp.TryGetValue(WallColor, out var wallsRGB))
-        {
-            wallsRGB = Color.ToSrgb(WallColor);
-            _sRGBLookUp[WallColor] = wallsRGB;
-        }
-
         // Draw floor tiles
         if (TilePolygons.Any())
         {
@@ -355,7 +347,7 @@ public partial class NavMapControl : MapGridControl
             }
 
             if (lines.Count > 0)
-                handle.DrawPrimitives(DrawPrimitiveTopology.LineList, lines.Span, wallsRGB);
+                handle.DrawPrimitives(DrawPrimitiveTopology.LineList, lines.Span, WallColor);
         }
 
         // Draw map rects
@@ -382,7 +374,7 @@ public partial class NavMapControl : MapGridControl
             }
 
             if (rects.Count > 0)
-                handle.DrawPrimitives(DrawPrimitiveTopology.LineList, rects.Span, wallsRGB);
+                handle.DrawPrimitives(DrawPrimitiveTopology.LineList, rects.Span, WallColor);
         }
 
         // Invoke post wall drawing action

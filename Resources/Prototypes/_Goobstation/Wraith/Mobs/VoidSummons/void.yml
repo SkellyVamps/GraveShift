@@ -31,8 +31,8 @@
     baseWalkSpeed: 4
     baseSprintSpeed: 4
   - type: Vocal
-    wilhelm: "/Audio/_Goobstation/Voice/badtothebone.ogg"
-    wilhelmProbability: 0.1
+    specialScream: "/Audio/_Goobstation/Voice/badtothebone.ogg"
+    specialScreamProbability: 0.1
     sounds:
       Male: Skeleton
       Female: Skeleton

@@ -9,7 +9,6 @@ using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Content.Shared.Whitelist;
 using JetBrains.Annotations;
-using Robust.Shared.Utility; // Goob
 
 namespace Content.Shared.UserInterface;
 
@@ -21,24 +20,6 @@ public sealed partial class ActivatableUISystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
-
-    // Goobstation - alt verb variant, the other verb handlers live in ActivatableUISystem.Events.cs
-    [SubscribeLocalEvent]
-    private void GetAltVerb(Entity<ActivatableUIComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
-    {
-        if (!ent.Comp.AltVerb || !ShouldAddVerb(ent, args))
-            return;
-
-        var user = args.User;
-
-        args.Verbs.Add(new AlternativeVerb
-        {
-            Act = () => InteractUI(user, ent), // Goob
-            Text = Loc.GetString(ent.Comp.VerbText),
-            // TODO VERB ICON find a better icon
-            Icon = new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/VerbIcons/settings.svg.192dpi.png")),
-        });
-    }
 
     private bool ShouldAddVerb<T>(Entity<ActivatableUIComponent> ent, GetVerbsEvent<T> args) where T : Verb
     {

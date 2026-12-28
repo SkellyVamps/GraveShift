@@ -1,3 +1,5 @@
+using Content.Shared.Access.Components;
+using Content.Shared.Access.Systems;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.DeviceLinking.Payloads;
 using Content.Shared.Examine;
@@ -10,6 +12,7 @@ using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Weapons.Ranged.Systems;
 
@@ -24,6 +27,7 @@ public abstract partial class NetworkPoweredAmmoProviderSystem : EntitySystem
     [Dependency] protected SharedGunSystem Gun = default!;
     [Dependency] protected PowerStateSystem PowerState = default!;
     [Dependency] private LockSystem _lock = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
 
     /// <summary>
     /// Toggles active for device.
@@ -35,6 +39,12 @@ public abstract partial class NetworkPoweredAmmoProviderSystem : EntitySystem
             return;
 
         if (_lock.IsLocked(ent.Owner))
+        {
+            Popup.PopupEntity(Loc.GetString("gun-access-locked", ("target", ent)), ent, args.User);
+            return;
+        }
+
+        if (!_accessReader.IsAllowed(args.User, ent))
         {
             Popup.PopupEntity(Loc.GetString("gun-access-locked", ("target", ent)), ent, args.User);
             return;
@@ -118,6 +128,16 @@ public abstract partial class NetworkPoweredAmmoProviderSystem : EntitySystem
             var ammo = SpawnAtPosition(ent.Comp.Prototype, entityCoordinates);
             args.Ammo.Add((ammo, Gun.EnsureShootable(ammo)));
         }
+    }
+
+    // GraveShift: lets Goob's diode disc upgrade change what an emitter fires.
+    public void SetBoltType(Entity<NetworkPoweredAmmoProviderComponent?> ent, EntProtoId bolt)
+    {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return;
+
+        ent.Comp.Prototype = bolt;
+        Dirty(ent);
     }
 
     /// <summary>

@@ -131,7 +131,7 @@
       Male: SoundsHarpyMale
       Female: SoundsHarpyFemale
       Unsexed: SoundsHarpyFemale
-    wilhelmProbability: 0.001
+    specialScreamProbability: 0.001
   - type: GenericVisualizer
     visuals:
       enum.HarpyVisualLayers.Singing:

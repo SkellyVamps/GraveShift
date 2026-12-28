@@ -70,7 +70,7 @@ public sealed class OrganDrawingTest : LooksTest
     markingData:
       group: {TestGroup}
       layers: [ Head, HeadTop ]
-    hideableLayers: [ enum.HumanoidVisualLayers.Head ]
+    hideableLayers: [ Head ]
   - type: ExtraVisualLayers
     layers:
       Eyes:

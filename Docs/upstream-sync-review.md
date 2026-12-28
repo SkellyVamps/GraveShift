@@ -3572,3 +3572,138 @@ The server now ignores a message that names an unknown one, which only a changed
   was sound right now, so a word during a slow frame was missed. It now asks when something was last heard. The 3 and 10 seconds are unchanged.
 
 New tests: `ZombieLooksTest`, `MarkingFavouritesTest`, `ZombieMessageTest`, `AttachBodyPartCommandTest`, `CharacterVoiceEditorTest.AWordInASlowFrameIsNoticed`.
+
+## Merge of official through eafebf9b7d4 (2026-12-28)
+
+60 commits after `cb2b29f75c2`, and engine 300.0.0 instead of 299.3.1. Only partly tried in a running game, see Checks.
+
+### What came
+
+- **Guns and machines with several modes:** a round menu picks the mode, instead of going through them one by one (#36432): the CHIMP,
+  the energy magnum, the temperature gun (with Goob's shots) and the alien pistol. The energy shotgun keeps Goob's own menu.
+- **A.P.E.:** built like a gun now. Alt+Click opens the round menu for the particle. It can't be locked any more, asks for Research access
+  instead, and no longer reports on the science channel. The emitter code is gone, as in official.
+- **Cargo:** consoles show how much money is missing, how much of a bulk order is left and the balance of the account that gives money away.
+- **Flatpacker** packs machines that need a power cell. Printed boards ask for printed cells.
+- **Botany:** plants can be harvested with slicing tools, and most plants stand 40 °C instead of 30 °C.
+- **Signal timers** count down on a seven-segment display. Goob's window size and part seconds stay.
+- **Jetpacks** leave coloured sparkles. They fade in Goob's way.
+- **Fulton:** beacons have names, broken generators on wrecks can be sent, and two error messages are right.
+- **For mappers and admins:** a command for the behaviour of an anomaly, thresholds of hunger and thirst per creature, status effects that
+  blur the sight or trigger something.
+- **Smaller:** the hijack objective takes 6 minutes, new portal sound, quieter teleporters, own sounds for loading boxes and magazines, cutting food
+  no longer gibs, the chef's guidebook has the microwave, the order of the action bar no longer depends on the network, singularity distortion,
+  only the AI can send orders of the AI's round menu, the puppet leaves the list of ghost roles, the industrial grinder respects stacks, "Kill the station AI" works.
+
+### What stayed Goob's or ours
+
+| Topic | Ours | Official |
+|---|---|---|
+| Damage | Goob's damage and wounds | `DamageModelSystem` (#47156), with its data and tests |
+| How bodies are drawn | Our `VisualBodySystem`, see below | #47227 |
+| Shuttle can be called | from the start | after 30 minutes |
+| Shuttle comes by itself | after 90 minutes | after 120 minutes |
+| Shuttle comes when 70 % of the crew is dead | off, can be switched on | on, after 10 minutes, arrives in 5, can't be called back |
+| Particles of the normal CHIMP | strong | normal |
+| Message when a pinpointer gets a new target | Goob's `pinpointer-link-success` | `pinpointer-target-updated` (#47458) |
+| Pictures of beakers in grinders | Goob's | #38371. Its code is here, unused |
+| Hike | our map | "Hike station patch 6" (#47345) |
+
+Official's Hike got Christmas decoration, more for salvage and its shuttle, boxes with circuit boards for the heads, more pets, a fireplace, a
+void jetpack, a water tank, and fixes of walls and pipes. Nothing of it is in our Hike.
+
+### Looks (#47227)
+
+- Official now sends the looks of organs as appearance data and lets the client put the layers together. Ours has drawn the whole body in a fixed order
+  since stage 8, and saved characters and the recorded looks depend on that. So the way of drawing stays ours, and no recorded look changed.
+- Taken over: organs name the layers they hide, and the displacement of markings, with `HumanoidVisualLayers` directly.
+- Official dropped `dependentHidingLayers` and always hides the parts that belong to a hidden layer. Ours keeps the field, so nobody's snout looks different.
+- For the next step: official's Vulpkanin got the displacement `VulpkaninHair` (`Mobs/Species/Vulpkanin/displacement.rsi`, state `hair`) for hair. Its
+  `SnoutCover` goes with `Snout`, which ours needs `dependentHidingLayers` for. The Vox have the same kind of displacement, `VoxHair`
+  (`Mobs/Species/Vox/displacement.rsi`, state `hair`), which ours doesn't have either.
+
+### Engine 300.0.0
+
+- **Colours:** shapes drawn by code were a bit too dark before and are right now. Lobby stripes and the microphone icon are therefore a little brighter, as
+  meant. The colours of the cameras' navigation map were converted, so that they look as before.
+- **Ambient light looks the same for the same number.** The engine only changed the first clearing of the light map, and that was never seen: our client
+  clears it transparent and paints the ambient light itself (`BeforeLightTargetOverlay`), which has always read the number as sRGB. So Lavaland (with
+  its nights), the end of the Cosmic Cult and maps with their own light, such as Hike, keep their colours and brightness.
+- **Only space without its own light got darker,** to about 40 % of the brightness (calculated). Official's colour changed from `#8487db` to `#223344`, and
+  `SpaceLightSystem` no longer converts it a second time. Taken over from official.
+- **Names shown over people (name peek):** `LightLevelSystem` now calculates in linear light, so a dim or coloured place counts as darker than before. Names
+  are hidden below a level of 0.1. The limit is 0.01 now, which is the same brightness in linear light. So names in space show as before.
+- **Starting the client from a local build:** with the sandbox on, the engine now loads our assemblies from memory. A client started from `bin` or with
+  `runclient` then had every type twice and stopped at the start. `Content.Client`, `Content.Goobstation.Client` and `Content.Replay` therefore start
+  without the sandbox, except in full releases. Players who join with the launcher still have it, and `SandboxTest` still checks our code against it.
+  `Content.Replay` doesn't start even so: Goob's module check misses `Content.Goobstation.Client`, which that project never referenced. That is older than
+  this merge and not repaired here.
+- **Voice chat:** the engine split volume and muffling inside. Voice chat sets both in the same order as before and needs no change.
+
+### Judgement calls
+
+- `GetAltVerb` existed twice, Goob's `altVerb` and official's `onAltVerb`. One handler serves both.
+- Prices that official lowered so that nobody earns money by printing came in where Goob hadn't changed them (vials, timers, one computer board).
+- Old character files with a species that isn't known here (#47456): ours didn't crash, because the converter made them human. Official's
+  guard is in as well, and `CharacterFileTest` checks it.
+- Emitters: official asks for access each time one is switched, even when it is unlocked. Taken over, `EmitterAccessTest` checks it.
+- Speech bubbles (#47434): official's links in bubbles can't be clicked any more. With "Runechat-style speech" switched off, ours didn't show the name
+  above a bubble since names are sent as links, because Goob's list of allowed tags has no links. (Runechat, the default, never shows names.) The header allows them now, and they can't be clicked. The spoken text keeps Goob's list.
+  `SpeechBubbleNameTest` checks it.
+- Runechat colours words by the name of the speaker. Since names are links, it didn't find the name and took the visible identity instead, so
+  somebody with a voice mask was given away by the colour. It reads the link now. Same test.
+- No database migration came, and nothing of Changeling or TEG.
+
+### The owner's answers (2026-12-28)
+
+| Question | Answer |
+|---|---|
+| 39 things from lathes sell for more than they cost to print | Lower the prices, see below |
+| Access for switching the A.P.E. and emitters | Official's way |
+| Round menu for fire modes | Yes |
+| CHIMP | Keeps strong particles. The Epsilon shot of the syndicate CHIMP costs 180 like the others, before 190 |
+| Shuttle: callable from the start, comes after 90 minutes | Keep |
+| Shuttle that comes when 70 % of the crew is dead | Off for now |
+| Darker space | Yes |
+
+### Lathe prices
+
+`LatheRecipeCostTest` (#47413) fails if something from a lathe sells for over 10 more than its materials cost. It failed for 39 recipes, all
+because of prices and recipes that Goob and its forks set before this merge. By the owner's decision these things now sell for about what the materials cost, and for official's
+price where the table names one. The advanced surgery tools and those of the abductors keep their price of 60, because their materials are worth more than 20. Synthetic organs have no price of
+their own. Their value was the 10 units of nutriment that a grinder gets out of them, so printed ones hold 5 now and sell for 10.
+
+| Recipes | Material | Sold for before |
+|---|---|---|
+| Synthetic arms, legs, hands, feet and head | 0 to 1 | 100 |
+| Synthetic eyes, heart, liver, lungs | 1 | 20 |
+| Arms of the pizza cube | 0 | 100 |
+| Electronics of doors, freezers and station maps | 18 | 100 |
+| Firelock electronics | 18 | 61 (official: 14) |
+| Scalpel, saw, retractor, hemostat, cautery | 30 | 60 (official: 20) |
+| Medical stitches | 47 | 60 |
+| Legs of IPCs | 52 | 100 |
+| Holofan projector | 62 | 80 |
+| Light replacer | 60 | 100 |
+| Ripley upgrade kit | 75 | 100 |
+| Crew cassette | 60 | 200 |
+| Mech grabber | 115 | 250 |
+| Handheld crew monitor | 220 | 500 |
+| Plasma rifle | 102 | 500 |
+| Plasma cutter | 225 | 500 |
+| Laser revolver | 295 | 500 |
+| Bags of holding (backpack, duffel, messenger) | 1638 | 1850 |
+
+### Checks
+
+- Build without errors and with the usual 32 warnings, YAML linter clean, and the whole suite in small parts. Only
+  `LatheRecipeCostTest` was red, before the prices were lowered. No recorded look or body was renewed, and the client passes `SandboxTest`.
+- Tried in a running game: the client starts through the project that `runclient` uses, and from `bin`. Chat, the name above
+  a speech bubble, the Dev map and Lavaland are shown. The brightness wasn't compared with the old engine side by side.
+- 26 voice tests failed at first because the test program ran out of memory. In smaller groups all 80 of that part passed. The tests of the voice editor
+  need up to 10 GB, because several games run at once.
+- `StationPowerTests`, which Goob switched off as not ready, was run by hand. It fails for five maps whose power lasts less than 10
+  minutes at the start (Atlas 563 seconds, Packed 538, Marathon 525, Bagel 484, Shoukou 452), and for maps this fork doesn't have. This merge
+  changed no map. Whether it was like this before wasn't checked.
+- `Content.Tests`, which isn't among our usual checks: 420 passed, 1 failed. `ListContainerTest` expects a button that is scrolled away to be disposed. Since the
+  warnings clean-up (2026-12-25) our list only takes it out of the window. So that is older than this merge.

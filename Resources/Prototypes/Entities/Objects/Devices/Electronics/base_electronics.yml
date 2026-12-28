@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# The base electronics item for boards,
+# not made out of any material in particular.
 - type: entity
-  id: BaseElectronics
-  parent: BaseItem
-  name: base electronics
   abstract: true
+  parent: BaseItem
+  id: BaseElectronicsBoard
+  name: base electronics
   suffix: Electronics
   components:
   - type: Item
@@ -14,13 +16,30 @@
     state: generic
   - type: Tag
     tags:
-      - DroneUsable # Goobstation
+    - DroneUsable # Goobstation
   - type: StaticPrice
     price: 100
+  - type: Circuitboard
+  - type: Electronics # Goobstation
+
+# Boards made out of steel and glass.
+- type: entity
+  parent: BaseElectronicsBoard
+  id: BaseElectronics
+  components:
   - type: PhysicalComposition #Goobstation - Recycle update
     materialComposition:
       Glass: 12
     chemicalComposition:
       Silicon: 20
-  - type: Circuitboard
-  - type: Electronics # Goobstation
+
+# Boards made out of a small amount of steel and plastic.
+- type: entity
+  parent: BaseElectronicsBoard
+  id: BaseCheapElectronics
+  components:
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 25
+    chemicalComposition:
+      Silicon: 10
