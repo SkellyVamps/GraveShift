@@ -66,8 +66,8 @@ public sealed class LooksConverterTest : GameTest
     };
 
     /// <summary>
-    /// They have more markings than allowed. A layer holds what all its categories allowed together, so some more stay than today.
-    /// <see cref="NothingWornTodayGoesAboveTheLimits"/> has the hard cases.
+    /// They have more markings than allowed. A layer holds what all its categories allowed together, so some more stay than before.
+    /// <see cref="NothingWornBeforeGoesAboveTheLimits"/> has the hard cases.
     /// </summary>
     private static readonly string[] AboveLimits = ["above the limits"];
 
@@ -206,8 +206,8 @@ public sealed class LooksConverterTest : GameTest
     }
 
     [Test]
-    [Description("Characters with as many markings as they may have today, until every marking had its turn. All are worn as today.")]
-    public async Task EveryMarkingWithinTodaysLimitsIsWornAsToday()
+    [Description("Characters with as many markings as they could have before, until every marking had its turn. All are worn as before.")]
+    public async Task EveryMarkingWithinTheOldLimitsIsWornAsBefore()
     {
         var covered = 0;
         var faults = await Read(converter =>
@@ -242,13 +242,13 @@ public sealed class LooksConverterTest : GameTest
                             list);
                         var looks = converter.Convert(old, species.ID, []);
                         var valid = converter.EnsureValid(looks, species.ID, sex, []);
-                        // Nothing that is allowed today is trimmed.
+                        // Nothing that was allowed before is trimmed.
                         var kept = AllTexts(valid).ToHashSet();
                         result.AddRange(AllTexts(looks).Where(text => !kept.Contains(text)).Select(text => $"{species.ID}, {sex}: {text} is gone"));
                         // Saving again and again changes nothing.
                         if (!AllTexts(converter.EnsureValid(valid, species.ID, sex, [])).SequenceEqual(AllTexts(valid)))
                             result.Add($"{species.ID}, {sex}, {i}: a second check changes the looks again");
-                        // As in the lobby. In a round something else can lie on top today, see GetWornNow.
+                        // As in the lobby. In a round something else could lie on top, see GetWornNow.
                         result.AddRange(converter.CompareWorn(old, looks, species.ID, sex, true)
                             .Concat(converter.CompareWorn(old, looks, species.ID, sex).Where(difference => difference.Kind != LooksDifferenceKind.OrderOtherwise))
                             .Where(difference => !IsDoubledDefault(difference) && !(difference.Layer is { } layer && UnseenLayers.Contains(species.ID, layer)))
@@ -264,7 +264,7 @@ public sealed class LooksConverterTest : GameTest
     }
 
     /// <summary>
-    /// Vox scales and harpy wings that somebody chose are put on a second time today, in the standard colour. The new form has them once.
+    /// Vox scales and harpy wings that somebody chose were put on a second time, in the standard colour. The new form has them once.
     /// </summary>
     private static bool IsDoubledDefault(LooksDifference difference)
     {
@@ -320,7 +320,7 @@ public sealed class LooksConverterTest : GameTest
     }
 
     [Test]
-    [Description("The comparison says what is worn today without a body. Here it is held against bodies in a round.")]
+    [Description("The comparison says what the old form wore, without a body. Here it is held against bodies in a round.")]
     public async Task TheComparisonKnowsWhatABodyWears()
     {
         AssertNone(await Read(converter =>
@@ -387,8 +387,8 @@ public sealed class LooksConverterTest : GameTest
     }
 
     [Test]
-    [Description("One category fills a whole layer and more, and a marking of another category comes last. Today each has its own limit.")]
-    public async Task NothingWornTodayGoesAboveTheLimits()
+    [Description("One category fills a whole layer and more, and a marking of another category comes last. Before, each had its own limit.")]
+    public async Task NothingWornBeforeGoesAboveTheLimits()
     {
         var covered = 0;
         var faults = await Read(converter =>
@@ -433,7 +433,7 @@ public sealed class LooksConverterTest : GameTest
                         var after = LooksConverter.Flatten(converter.Dress(looks, species.ID).Markings).Select(marking => marking.MarkingId).ToHashSet();
                         result.AddRange(converter.GetWornNow(old, species.ID, sex).Markings
                             .Where(marking => !after.Contains(marking.MarkingId))
-                            .Select(marking => $"{name}: {marking.MarkingId} is worn today and gone afterwards"));
+                            .Select(marking => $"{name}: {marking.MarkingId} was worn before and is gone"));
                     }
                 }
             }
@@ -506,7 +506,7 @@ public sealed class LooksConverterTest : GameTest
                 Assert.That(found.GetValueOrDefault(name)?.Split('\n'), Is.EqualTo(expected), name);
             }
 
-            // Above the limits nothing goes that is worn today, and nothing changes its colour or place.
+            // Above the limits nothing goes that was worn before, and nothing changes its colour or place.
             foreach (var (name, layers) in aboveLimits)
             {
                 Assert.That(layers, Is.Not.Empty, name);
@@ -637,8 +637,8 @@ public sealed class LooksConverterTest : GameTest
     }
 
     [Test]
-    [Description("Today such a character can't be loaded at all, so a host has to hear of it. What was meant is kept.")]
-    public async Task ColorsThatTodaysGameCannotReadAreReported()
+    [Description("Before, such a character couldn't be loaded at all, so a host has to hear of it. What was meant is kept.")]
+    public async Task ColorsThatCouldNotBeReadAreReported()
     {
         var good = await Read(_ => FindMarking(marking => marking.Sprites.Count == 1));
         var profile = MakeProfile($"[\"{good}@red\", \"{good}@\", \"{good}@#0F0\"]");
@@ -669,7 +669,7 @@ public sealed class LooksConverterTest : GameTest
     }
 
     [Test]
-    [Description("The conversion keeps the colours as they are. The check keeps those that are there, instead of making all white as today.")]
+    [Description("The conversion keeps the colours as they are. The check keeps those that are there, instead of making all white as before.")]
     public async Task AWrongNumberOfColorsIsPutRight()
     {
         var id = await Read(_ => FindMarking(marking => marking.Sprites.Count == 3));

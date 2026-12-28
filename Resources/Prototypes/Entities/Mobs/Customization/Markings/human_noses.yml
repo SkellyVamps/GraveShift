@@ -3,7 +3,6 @@
 - type: marking
   id: HumanNoseSchnozz
   bodyPart: Snout
-  followSkinColor: true
   forcedColoring: true
   groupWhitelist: [Human, Dwarf]
   sprites:
@@ -13,7 +12,6 @@
 - type: marking
   id: HumanNoseNubby
   bodyPart: Snout
-  followSkinColor: true
   forcedColoring: true
   groupWhitelist: [Human, Dwarf]
   sprites:
@@ -23,7 +21,6 @@
 - type: marking
   id: HumanNoseDroop
   bodyPart: Snout
-  followSkinColor: true
   forcedColoring: true
   groupWhitelist: [Human, Dwarf]
   sprites:
@@ -33,7 +30,6 @@
 - type: marking
   id: HumanNoseBlob
   bodyPart: Snout
-  followSkinColor: true
   forcedColoring: true
   groupWhitelist: [Human, Dwarf]
   sprites:
@@ -43,7 +39,6 @@
 - type: marking
   id: HumanNoseUppie
   bodyPart: Snout
-  followSkinColor: true
   forcedColoring: true
   groupWhitelist: [Human, Dwarf]
   sprites:

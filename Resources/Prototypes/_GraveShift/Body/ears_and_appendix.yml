@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Ears and appendix of the species that have their own in official's Body/Species files, with the same IDs and pictures.
-# Those files replace these. The human ones are in Body/Organs/human.yml.
+# We don't have those files. If they ever come, they replace these. The human ones are in Body/Organs/human.yml.
 
 - type: entity
   parent: OrganHumanAppendix

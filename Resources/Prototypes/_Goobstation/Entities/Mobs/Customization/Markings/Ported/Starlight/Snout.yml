@@ -5,7 +5,6 @@
   bodyPart: Snout
   groupWhitelist: [Slime]
   forcedColoring: true
-  followSkinColor: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/SlimePerson/snout.rsi
     state: snout

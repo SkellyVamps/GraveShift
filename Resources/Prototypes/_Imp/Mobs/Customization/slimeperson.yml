@@ -37,7 +37,6 @@
   id: SlimeCore
   bodyPart: Chest
   groupWhitelist: [ Slime ]
-  followSkinColor: false
   coloring:
     default:
       type:
@@ -50,7 +49,6 @@
   id: SlimeCoreGlowing
   bodyPart: Chest
   groupWhitelist: [ Slime ]
-  followSkinColor: false
   coloring:
     default:
       type:
@@ -65,7 +63,6 @@
   id: SlimeLungs
   bodyPart: Chest
   groupWhitelist: [ Slime ]
-  followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/chest.rsi
     state: lungs
@@ -116,7 +113,6 @@
   bodyPart: Head
   groupWhitelist: [ Slime ]
   forcedColoring: true
-  followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/head.rsi
     state: nose
@@ -125,7 +121,6 @@
   id: SlimeMouth
   bodyPart: Head
   groupWhitelist: [ Slime ]
-  followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/head.rsi
     state: mouth
@@ -134,7 +129,6 @@
   id: SlimeBrain
   bodyPart: Head
   groupWhitelist: [ Slime ]
-  followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/SlimePerson/head.rsi
     state: brain

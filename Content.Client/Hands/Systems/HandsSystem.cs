@@ -57,7 +57,6 @@ namespace Content.Client.Hands.Systems
             SubscribeLocalEvent<HandsComponent, VisualsChangedEvent>(OnVisualsChanged);
             SubscribeLocalEvent<HandsComponent, BodyPartRemovedEvent>(HandleBodyPartRemoved); // Shitmed Change
             SubscribeLocalEvent<HandsComponent, LimbHiddenEvent>((uid, comp, args) => HideLayers(uid, comp, args.Limb)); // GraveShift
-            SubscribeLocalEvent<HandsComponent, BodyPartDisabledEvent>(HandleBodyPartDisabled); // Shitmed Change
 
             OnHandSetActive += OnHandActivated;
         }
@@ -255,8 +254,6 @@ namespace Content.Client.Hands.Systems
         }
 
         private void HandleBodyPartRemoved(EntityUid uid, HandsComponent component, ref BodyPartRemovedEvent args) => HideLayers(uid, component, args.Part);
-
-        private void HandleBodyPartDisabled(EntityUid uid, HandsComponent component, ref BodyPartDisabledEvent args) => HideLayers(uid, component, args.Part);
 
         // Shitmed Change End
 

@@ -20,7 +20,6 @@
 
 - type: humanoidBaseSprite
   id: MobBananaMenMarkingMatchSkin
-  markingsMatchSkin: true
 
 - type: humanoidBaseSprite
   id: MobBananaMenHead

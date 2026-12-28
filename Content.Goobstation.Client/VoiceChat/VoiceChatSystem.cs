@@ -35,6 +35,12 @@ public sealed partial class VoiceSelfState
     public VoiceLevels Target;
     public float Activity;
     public TimeSpan LastReceived;
+
+    /// <summary>
+    /// GraveShift: when there was last something other than silence, null if never. <see cref="Target"/> can come and go
+    /// between two frames.
+    /// </summary>
+    public TimeSpan? LastHeard;
 }
 
 public sealed partial class VoiceChatSystem : EntitySystem
@@ -447,6 +453,9 @@ public sealed partial class VoiceChatSystem : EntitySystem
         Self.Flags = message.Flags;
         Self.Target = message.Levels;
         Self.LastReceived = _timing.RealTime;
+        // GraveShift
+        if (message.Levels.Overall > 0f)
+            Self.LastHeard = Self.LastReceived;
     }
 
     private void UpdateSelf(TimeSpan now, float frameTime)

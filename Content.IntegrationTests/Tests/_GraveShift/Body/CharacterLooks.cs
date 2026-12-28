@@ -18,7 +18,7 @@ namespace Content.IntegrationTests.Tests._GraveShift.Body;
 
 /// <summary>
 /// What a character looks like, without saying how the game keeps it. The tests of saved characters go through this file alone, so
-/// only it has to change when official's looks replace today's.
+/// only it had to change when official's looks replaced the old ones.
 /// </summary>
 public sealed record CharacterLook(string Hair, Color HairColor, string Beard, Color BeardColor, Color Eyes, Color Skin, List<CharacterMarking> Markings)
 {

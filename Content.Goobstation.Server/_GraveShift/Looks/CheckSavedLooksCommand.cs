@@ -11,8 +11,8 @@ using Robust.Shared.Console;
 namespace Content.Goobstation.Server._GraveShift.Looks;
 
 /// <summary>
-/// Converts the looks of every saved character to official's form without saving anything, and lists what would be different.
-/// Also writes the list into the server's log. For the time before stage 8 of the body system goes live.
+/// Converts the looks that every character was saved with in the old form to official's without saving anything, and lists what is
+/// different. Also writes the list into the server's log. For a host to see what the update means for the characters.
 /// </summary>
 [AdminCommand(AdminFlags.Host)]
 public sealed partial class CheckSavedLooksCommand : LocalizedCommands

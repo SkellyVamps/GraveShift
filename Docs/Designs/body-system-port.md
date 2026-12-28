@@ -152,7 +152,7 @@ Stages 0 to 5 are small to medium and go out one by one. Stages 6 and 8 are very
 
 ## 11. Stages
 
-**Done:** 0 to 9 (2026-12-28). Stage 10 is next. Stage 8 was built in two halves, looks on the organs (8a) and saved characters with all windows (8b), which
+**Done:** 0 to 9, and the clean-up of stage 10 (2026-12-28). The merge of newer official commits and Vulpkanin are left. Stage 8 was built in two halves, looks on the organs (8a) and saved characters with all windows (8b), which
 go out as one change. What they taught:
 
 - Attaching checks the kind of limb but not the side today. The new attach code must check the side too.
@@ -226,7 +226,7 @@ From stage 6 (the storage switch, with ears and appendix):
 - Being in the same body doesn't mean being in reach: `SharedInteractionSystem.CanAccess` asks `CanReachInBody` first.
 - Ears and appendix carry `InertOrgan`: wounds don't damage them, the devil takes them last and slimes leave them in the limb. Take it
   off an organ as soon as it gets a use. The ones of Arachnid, Moth, Reptilian, Vox and Vulpkanin are in
-  `_GraveShift/Body/ears_and_appendix.yml` with official's IDs and go when official's species files come (stage 8).
+  `_GraveShift/Body/ears_and_appendix.yml` with official's IDs and go if official's species files ever come. Stage 8 did without them.
 - Wounds of a body on a saved map are linked again when it is loaded (`WoundSystem.RestoreWoundLink`).
 - Something that a system works out from limb or organ events and that the client needs too must be sent by the server, as the list of
   installed augments is now.
@@ -481,6 +481,9 @@ Blinking where official's eyelids fit, hidden when the head or eyes are gone. Ra
 - **Checks:** Normal checks and a blink test per species.
 
 ### 10. Clean-up, then Vulpkanin
+
+The clean-up is done, see Docs/upstream-sync-review.md, "Body system, stage 10". Left of it: whether the 548 `humanoidBaseSprite` entries
+that nothing uses go too.
 
 Remove old appearance types and temporary readers. Record the lasting differences in Docs/upstream-sync-review.md and update Docs/claude-handoff.md. Try a merge of newer official commits. Vulpkanin start after that, with their torso cut into chest and groin.
 

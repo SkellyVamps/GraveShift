@@ -28,7 +28,6 @@
 
 - type: humanoidBaseSprite
   id: MobHumanoidMarkingMatchSkin
-  markingsMatchSkin: true
 
 - type: humanoidBaseSprite
   id: MobHumanHead

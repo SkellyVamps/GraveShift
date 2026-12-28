@@ -270,7 +270,7 @@ public sealed class SpecialLooksTest : LooksTest
             {
                 foreach (var limb in new[] { "head", "left arm", "right leg" })
                 {
-                    // Gauze and other overlays belong to no limb today, see SpeciesLooksTest.
+                    // Without gauze and other overlays, see SpeciesLooksTest.
                     var after = SpawnCharacter(Whole(to));
                     var profile = Whole(from);
                     var donor = SpawnCharacter(profile.WithCharacterAppearance(profile.Appearance.WithEyeColor(HairColor)));

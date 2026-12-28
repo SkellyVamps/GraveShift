@@ -12,10 +12,11 @@ What changes in a marking:
 
     speciesRestriction: [Human, SlimePerson]   groupWhitelist: [Human, Slime]
     markingCategory: Hair                      goes, if it is what the body part gives anyway
+    followSkinColor: true                      goes, nothing reads it
     layering, colorLinks, shader               "layer", "colorLink" and "shader" of each picture
     coloring: layers:                          "coloring" of each picture
 
-"layer", "colorLink", "markingCategory", "followSkinColor" and "wagging" are not in official's format.
+"layer", "colorLink", "markingCategory" and "wagging" are not in official's format.
 Everything that is dropped, or can't be converted, is listed at the end.
 """
 
@@ -168,7 +169,7 @@ class Converter:
         category = keys.get("markingCategory")
         spare_category = category is not None and category.value == category_of(body_part)
         old = bool(OLD_KEYS & keys.keys()) or old_colors is not None
-        if not old and not spare_category:
+        if not old and not spare_category and "followSkinColor" not in keys:
             return lines
         if "shaders" in keys:
             raise CannotConvert("shaders")
@@ -187,7 +188,7 @@ class Converter:
                 new = []
                 if entry.comment:
                     self.notes.append(f"comment dropped: {where}: markingCategory{entry.comment}")
-            elif entry.key in ("layering", "colorLinks", "shader"):
+            elif entry.key in ("layering", "colorLinks", "shader", "followSkinColor"):
                 new = []
             elif entry.key == "sprites":
                 # A comment behind "layering:" and the like speaks about all of it, for example "imp edit start".

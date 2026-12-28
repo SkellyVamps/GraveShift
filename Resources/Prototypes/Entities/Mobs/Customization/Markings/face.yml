@@ -358,7 +358,6 @@
   id: FaceNeckSlim
   bodyPart: Face
   groupWhitelist: [Dwarf, Human, Slime, Felinid, Oni, Harpy, Reptilian, Vulpkanin, Arachne]
-  followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/face.rsi
     state: neck_f
@@ -367,7 +366,6 @@
   id: FaceNeckWide
   bodyPart: Face
   groupWhitelist: [Dwarf, Human, Slime, Felinid, Oni, Harpy, Reptilian, Vulpkanin, Arachne]
-  followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/face.rsi
     state: neck_m
@@ -376,7 +374,6 @@
   id: FaceNeckSlimThick
   bodyPart: Face
   groupWhitelist: [Dwarf, Human, Slime, Felinid, Oni, Harpy, Reptilian, Vulpkanin, Arachne]
-  followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/face.rsi
     state: neck_thick_f
@@ -385,7 +382,6 @@
   id: FaceNeckWideThick
   bodyPart: Face
   groupWhitelist: [Dwarf, Human, Slime, Felinid, Oni, Harpy, Reptilian, Vulpkanin, Arachne]
-  followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/face.rsi
     state: neck_thick_m

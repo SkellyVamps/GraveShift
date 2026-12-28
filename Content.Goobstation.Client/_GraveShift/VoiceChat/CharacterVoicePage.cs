@@ -20,7 +20,7 @@ public sealed partial class CharacterVoicePage : ICharacterVoicePage
     public bool HearsNothing => _voice.Deafened || _cfg.GetCVar(GoobCVars.VoiceChatVolume) <= 0f;
 
     // The level, because an open microphone sends silence as well.
-    public bool Speaking => _systems.GetEntitySystemOrNull<VoiceChatSystem>() is { Self.Target.Overall: > 0f };
+    public TimeSpan? LastHeard => _systems.GetEntitySystemOrNull<VoiceChatSystem>()?.Self.LastHeard;
 
     public bool CanOpen => _voice.LinkUrl != null;
 

@@ -25,6 +25,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
+using Robust.Shared.Network;
 
 namespace Content.IntegrationTests.Tests._GraveShift.VoiceChat;
 
@@ -449,6 +450,37 @@ public sealed class CharacterVoiceEditorTest : VoiceSoundGameTest
         async Task AssertStatus(string text, string when)
         {
             await Client.WaitAssertion(() => Assert.That(Part.Status.Text, Is.EqualTo(_loc.GetString(text)), $"{when}, after {time.Elapsed}"));
+        }
+    }
+
+    [Test]
+    [Description("What is said during a slow frame is over again when the next one comes. It counts all the same.")]
+    public async Task AWordInASlowFrameIsNoticed()
+    {
+        using var limit = new CancellationTokenSource(TimeSpan.FromMinutes(3));
+        using var page = await ConnectPage(limit.Token);
+        await StartListening();
+        await RunFor(3500);
+        await AssertStatus("character-voice-status-silent");
+
+        // Silence comes in the same tick, right behind the word.
+        await Server.WaitPost(() =>
+        {
+            var net = Server.ResolveDependency<IServerNetManager>();
+            foreach (var level in new[] { 0.5f, 0f })
+            {
+                net.ServerSendMessage(new MsgVoiceSelf { Speaker = 1, Levels = new VoiceLevels { Overall = level } }, ServerSession!.Channel);
+            }
+        });
+        await RunTicksSync(5);
+        await AssertStatus("character-voice-status-listening");
+
+        await page.CloseAsync(WebSocketCloseStatus.NormalClosure, null, limit.Token);
+        await RunTicksSync(5);
+
+        async Task AssertStatus(string text)
+        {
+            await Client.WaitAssertion(() => Assert.That(Part.Status.Text, Is.EqualTo(_loc.GetString(text))));
         }
     }
 

@@ -24,9 +24,10 @@ public interface ICharacterVoicePage
     bool HearsNothing { get; }
 
     /// <summary>
-    /// The player's microphone can be heard at the server right now. One that only sends silence does not count.
+    /// When the player's microphone was last heard at the server, in real time. One that only sends silence does not count.
+    /// It is a time because what is said during a slow frame is over again when the next one comes. Null if never.
     /// </summary>
-    bool Speaking { get; }
+    TimeSpan? LastHeard { get; }
 
     /// <summary>
     /// The address of the page is known, so that <see cref="Open"/> works.

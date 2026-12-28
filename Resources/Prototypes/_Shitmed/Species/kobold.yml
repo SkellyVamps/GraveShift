@@ -23,7 +23,6 @@
 
 - type: humanoidBaseSprite
   id: MobKoboldMarkingMatchSkin
-  markingsMatchSkin: true
 
 - type: humanoidBaseSprite
   id: MobKoboldHorns

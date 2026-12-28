@@ -172,6 +172,9 @@ public sealed partial class ZombieSystem
             IgnoreAllowRepeatedMorphs = true, // Goob - zombify already-polymorphed mobs like upgraded bingles
         };
 
+        // GraveShift - the message at the end needs a name. The new body only has one for others from the next tick on.
+        var identity = Identity.Entity(target, EntityManager);
+
         if (_polymorph.PolymorphEntity(target, polyConfig) is not { } zombie)
         {
             Log.Error($"Failed to polymorph {target} into a zombie!");
@@ -341,7 +344,7 @@ public sealed partial class ZombieSystem
 
         //popup
         _popup.PopupEntity(
-            Loc.GetString("zombie-transform", ("target", Identity.Entity(target, EntityManager))),
+            Loc.GetString("zombie-transform", ("target", identity)), // GraveShift
             target,
             PopupType.LargeCaution);
 

@@ -254,29 +254,6 @@ public partial class SharedBodySystem
     #region Slots
 
     /// <summary>
-    /// Creates a BodyPartSlot on the specified partUid.
-    /// </summary>
-    private BodyPartSlot? CreatePartSlot(
-        EntityUid partUid,
-        string slotId,
-        BodyPartType partType,
-        BodyPartSymmetry symmetry, // Shitmed Change - Adds Symmetry to BodyPartSlot
-        BodyPartComponent? part = null)
-    {
-        if (!Resolve(partUid, ref part, logMissing: false))
-            return null;
-
-        // Shitmed Change: Don't throw if the slot already exists
-        if (part.Children.TryGetValue(slotId, out var existing))
-            return existing;
-
-        var partSlot = new BodyPartSlot(slotId, partType, symmetry); // Shitmed Change
-        part.Children.Add(slotId, partSlot);
-        Dirty(partUid, part);
-        return partSlot;
-    }
-
-    /// <summary>
     /// Tries to create a BodyPartSlot on the specified partUid.
     /// </summary>
     /// <returns>false if not relevant or can't add it.</returns>

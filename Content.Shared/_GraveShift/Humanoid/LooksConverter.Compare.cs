@@ -10,11 +10,11 @@ using Content.Shared.Preferences;
 namespace Content.Shared._GraveShift.Humanoid;
 
 /// <summary>
-/// One difference between a character as the game has it now and after the conversion.
+/// One difference between a character as the game had it in the old form and after the conversion.
 /// </summary>
 /// <param name="Kind">What is different.</param>
 /// <param name="Layer">The layer of the marking, or null for everything else.</param>
-/// <param name="Before">Now.</param>
+/// <param name="Before">In the old form.</param>
 /// <param name="After">After the conversion.</param>
 public readonly record struct LooksDifference(LooksDifferenceKind Kind, HumanoidVisualLayers? Layer, string Before, string After)
 {
@@ -26,11 +26,11 @@ public enum LooksDifferenceKind : byte
     /// <summary>The conversion there and back doesn't give the same.</summary>
     NotTheSameBack,
 
-    /// <summary>A layer that is shown now and shown otherwise after the conversion.</summary>
+    /// <summary>A layer that was shown, and is shown otherwise after the conversion.</summary>
     ShownOtherwise,
 
     /// <summary>
-    /// A layer with the same markings, but another one lies on top. Only counts for the round: the lobby has an order of its own today.
+    /// A layer with the same markings, but another one lies on top. Only counts for the round: the lobby had an order of its own.
     /// </summary>
     OrderOtherwise,
 
@@ -64,7 +64,7 @@ public sealed partial class LooksConverter
     }
 
     /// <summary>
-    /// Compares what is worn now with what is worn after the conversion, each after its own checks and as it is drawn.
+    /// Compares what was worn in the old form with what is worn after the conversion, each after its own checks and as it is drawn.
     /// </summary>
     /// <param name="old">The looks in the old form.</param>
     /// <param name="converted">The same looks in official's form.</param>

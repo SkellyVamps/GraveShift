@@ -45,7 +45,7 @@ public enum LooksFaultKind : byte
     /// <summary>The text of a marking can't be read.</summary>
     BrokenMarking,
 
-    /// <summary>A colour that today's game can't read. If it's no name of a colour either, something else stands in its place.</summary>
+    /// <summary>A colour that the game couldn't read before. If it's no name of a colour either, something else stands in its place.</summary>
     BrokenColor,
 
     /// <summary>There is no such marking.</summary>

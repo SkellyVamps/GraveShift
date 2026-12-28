@@ -206,8 +206,8 @@ public sealed class SpeciesLooksTest : LooksTest
                 Wear(wearer, HidingClothes[2], refused);
             }
 
-            // Overlays, such as gauze on an eye or an arm, all vanish with the head or the groin today. That is
-            // probably a fault, so nobody who loses a limb here has any.
+            // Overlays, such as gauze on an eye or an arm, all vanished with the head or the groin when the
+            // pages were first recorded. That was a fault, so nobody who loses a limb here has any.
             var limbProfile = DressedProfile(species, chosen
                 .Where(c => MarkingMan.Markings[c.Id].MarkingCategory != MarkingCategories.Overlay).ToList());
             whole = Character(limbProfile);

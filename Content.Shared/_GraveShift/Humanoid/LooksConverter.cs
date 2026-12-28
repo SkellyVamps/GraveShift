@@ -478,9 +478,9 @@ public sealed partial class LooksConverter(IPrototypeManager prototypes, Marking
     /// changes the skin colour afterwards.
     /// </summary>
     /// <remarks>
-    /// Within a layer the first marking lies on top. The order is the saved one, but as in the lobby today a forced colour puts a marking
+    /// Within a layer the first marking lies on top. The order is the saved one, but as it always was in the lobby a forced colour puts a marking
     /// behind the others of its category, and a category without any other colours behind the other categories. The default ones come
-    /// last. Official puts a forced colour behind everything, which would hide more face paint under snouts than today.
+    /// last. Official puts a forced colour behind everything, which would hide more face paint under snouts.
     /// </remarks>
     /// <param name="looks">The checked looks.</param>
     /// <param name="species">The species that wears them.</param>

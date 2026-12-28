@@ -28,8 +28,6 @@
 
 - type: humanoidBaseSprite
   id: MobIPCMarkingFollowSkin
-  markingsMatchSkin: true
-  layerAlpha: 0.5
 
 - type: humanoidBaseSprite
   id: MobIPCScreen

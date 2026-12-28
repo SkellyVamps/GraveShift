@@ -15,7 +15,6 @@
   bodyPart: HeadTop
   groupWhitelist: [Human]
   forcedColoring: true
-  followSkinColor: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/ears.rsi
     state: drow

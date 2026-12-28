@@ -175,7 +175,6 @@
   id: BuffChest
   bodyPart: Chest
   groupWhitelist: [ Human, Dwarf, Oni ] # ; EE- Oni
-  followSkinColor: true
   sprites:
   - sprite: Mobs/Customization/scars.rsi
     state: buff

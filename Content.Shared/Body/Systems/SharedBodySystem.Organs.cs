@@ -75,23 +75,6 @@ public partial class SharedBodySystem
     }
 
     /// <summary>
-    /// Creates the specified organ slot on the parent entity.
-    /// </summary>
-    private OrganSlot? CreateOrganSlot(Entity<BodyPartComponent?> parentEnt, string slotId)
-    {
-        if (!Resolve(parentEnt, ref parentEnt.Comp, logMissing: false))
-            return null;
-
-        // Shitmed Change: Don't throw when a slot already exists
-        if (parentEnt.Comp.Organs.TryGetValue(slotId, out var existing))
-            return existing;
-
-        var slot = new OrganSlot(slotId);
-        parentEnt.Comp.Organs.Add(slotId, slot);
-        return slot;
-    }
-
-    /// <summary>
     /// Attempts to create the specified organ slot on the specified parent if it exists.
     /// </summary>
     public bool TryCreateOrganSlot(

@@ -83,7 +83,6 @@
   id: HumanoidAbs
   bodyPart: Chest
   groupWhitelist: [Human, Dwarf, Oni, Reptilian, Slime, Arachnid, Tajaran, Shadowkin, Vulpkanin, Rodentia, Yowie] # goob edit - yowies
-  followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/Humanoid/chest.rsi
     state: muscular
@@ -412,7 +411,6 @@
   id: TattooCode4
   bodyPart: RArm
   groupWhitelist: [Human, Dwarf, Oni, Reptilian, Slime, Arachnid, Tajaran, Shadowkin, Vulpkanin, Rodentia, Yowie] # goob edit - yowies
-  followSkinColor: false
   forcedColoring: false
   coloring:
     default:
@@ -427,7 +425,6 @@
   id: TattooCode5
   bodyPart: RArm
   groupWhitelist: [Human, Dwarf, Oni, Reptilian, Slime, Arachnid, Tajaran, Shadowkin, Vulpkanin, Rodentia, Yowie] # goob edit - yowies
-  followSkinColor: false
   forcedColoring: false
   coloring:
     default:
@@ -442,7 +439,6 @@
   id: TattooHeartR
   bodyPart: RArm
   groupWhitelist: [Human, Dwarf, Oni, Reptilian, Slime, Arachnid, Tajaran, Shadowkin, Vulpkanin, Rodentia, Yowie] # goob edit - yowies
-  followSkinColor: false
   forcedColoring: false
   coloring:
     default:
@@ -522,7 +518,6 @@
   id: TattooHeartL
   bodyPart: LArm
   groupWhitelist: [Human, Dwarf, Oni, Reptilian, Slime, Arachnid, Tajaran, Shadowkin, Vulpkanin, Rodentia, Yowie] # goob edit - yowies
-  followSkinColor: false
   forcedColoring: false
   coloring:
     default:

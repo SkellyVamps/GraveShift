@@ -43,7 +43,7 @@ public sealed partial class LooksConverter
     }
 
     /// <summary>
-    /// Reads a colour from an old column. Names of colours are taken too but reported: today a character with one can't be loaded.
+    /// Reads a colour from an old column. Names of colours are taken too but reported: a character with one could not be loaded before.
     /// </summary>
     public static Color ReadHex(string? text, Color otherwise, List<LooksFault> faults)
     {
@@ -102,7 +102,7 @@ public sealed partial class LooksConverter
     /// Reads what <see cref="WriteMarkings"/> or official wrote.
     /// </summary>
     /// <remarks>
-    /// Every marking goes where it belongs today. So it doesn't matter if official or an older version of the game had it in another
+    /// Every marking goes where it belongs now. So it doesn't matter if official or an older version of the game had it in another
     /// organ or layer, or if it names a layer that we don't have.
     /// </remarks>
     public Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> ReadMarkings(

@@ -106,7 +106,7 @@ public sealed partial class SavedCharacterTest : GameTest
     }
 
     /// <summary>
-    /// Markings with a wrong number of colours turn white today, which is to become better. Only the marking itself counts.
+    /// Markings with a wrong number of colours turned white before and keep the right ones now. Only the marking itself counts.
     /// </summary>
     private HashSet<string> GetWrongColors(HumanoidCharacterProfile stored)
     {

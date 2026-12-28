@@ -586,7 +586,6 @@
   id: ScarEyeLeftSmall
   bodyPart: Head
   groupWhitelist: [Dwarf, Felinid, Human, Oni, Reptilian, Slime] # GraveShift - official species added
-  followSkinColor: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/Mobs/Customization/scars.rsi
     state: scar_eye_left_small
@@ -595,7 +594,6 @@
   id: ScarEyeRightSmall
   bodyPart: Head
   groupWhitelist: [Dwarf, Felinid, Human, Oni, Reptilian, Slime] # GraveShift - official species added
-  followSkinColor: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/Mobs/Customization/scars.rsi
     state: scar_eye_right_small

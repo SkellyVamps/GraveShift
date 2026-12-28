@@ -578,7 +578,6 @@
   markingCategory: Overlay
   groupWhitelist: [ Vox ]
   forcedColoring: true
-  followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/Vox/tail.rsi
     state: spots
@@ -633,7 +632,6 @@
   bodyPart: Tail
   groupWhitelist: [ Vox ]
   forcedColoring: true
-  followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/Vox/tail.rsi
     state: colorable
@@ -643,7 +641,6 @@
   bodyPart: Tail
   groupWhitelist: [ Vox ]
   forcedColoring: true
-  followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/Vox/tail.rsi
     state: balled
@@ -683,7 +680,6 @@
   bodyPart: Tail
   groupWhitelist: [ Vox ]
   forcedColoring: true
-  followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/Vox/tail.rsi
     state: raptor
@@ -693,7 +689,6 @@
   bodyPart: Tail
   groupWhitelist: [ Vox ]
   forcedColoring: true
-  followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/Vox/tail.rsi
     state: short
@@ -703,7 +698,6 @@
   bodyPart: Tail
   groupWhitelist: [ Vox ]
   forcedColoring: true
-  followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/Vox/tail.rsi
     state: short2
@@ -731,7 +725,6 @@
   bodyPart: Tail
   groupWhitelist: [ Vox ]
   forcedColoring: true
-  followSkinColor: true
   sprites:
   - sprite: _Impstation/Mobs/Customization/Vox/tail.rsi
     state: split

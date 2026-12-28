@@ -145,9 +145,8 @@ namespace Content.Server.Body.Commands
                 attachAt = bodySystem.GetBodyChildren(entity, body).First();
 
             // Shitmed Change Start
-            var slotId = $"{part.Symmetry.ToString().ToLower()} {part.GetHashCode().ToString()}";
-            part.SlotId = part.GetHashCode().ToString();
-
+            // GraveShift - the hand keeps its own slot name, otherwise the next body it is attached to doesn't notice it
+            var slotId = $"{bodySystem.GetSlotFromBodyPart(part)} {part.GetHashCode()}";
 
             if (!bodySystem.TryCreatePartSlotAndAttach(attachAt.Id, slotId, hand, BodyPartType.Hand, part.Symmetry, attachAt.Component, part)) // GraveShift - its own side, was always right
             {

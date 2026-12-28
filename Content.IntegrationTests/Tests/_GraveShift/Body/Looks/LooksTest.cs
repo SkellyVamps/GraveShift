@@ -351,8 +351,9 @@ public abstract class LooksTest : GameTest
     /// Writes down what a severed limb looks like: the limb with its colour, and its markings.
     /// </summary>
     /// <remarks>
-    /// Some things about the markings are wrong today and therefore left out: they are tinted with the skin colour, lie
-    /// over each other in another order than on the body, and lose linked colours and shaders.
+    /// Some things about the markings are left out, because they were wrong when the pages were first recorded: they were tinted
+    /// with the skin colour, lay over each other in another order than on the body, and lost linked colours and shaders.
+    /// <see cref="OrganDrawingTest"/> checks that they are right now.
     /// </remarks>
     /// <param name="uid">The limb</param>
     /// <param name="body">What the whole body looked like</param>

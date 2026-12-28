@@ -68,6 +68,7 @@ public sealed partial class CharacterVoiceControl : BoxContainer
     private int? _slot;
     private float _maxPitch;
     private float _maxFormant;
+    private TimeSpan _listeningSince;
     private TimeSpan _hintAt;
     private TimeSpan _nextAddress;
 
@@ -409,9 +410,14 @@ public sealed partial class CharacterVoiceControl : BoxContainer
 
         var listening = preview.State == CharacterVoicePreviewState.Listening;
         if (!listening)
-            _hintAt = _timing.RealTime + SilenceHint;
-        else if (_page.Speaking)
-            _hintAt = _timing.RealTime + PauseHint;
+        {
+            _listeningSince = _timing.RealTime;
+            _hintAt = _listeningSince + SilenceHint;
+        }
+        else if (_page.LastHeard is { } heard && heard >= _listeningSince)
+        {
+            _hintAt = heard + PauseHint;
+        }
 
         SetText(Listen, listening
             ? Loc.GetString("character-voice-stop", ("seconds", (int) Math.Ceiling(preview.TimeLeft.TotalSeconds)))

@@ -22,7 +22,6 @@
 
 - type: humanoidBaseSprite
   id: MobMonkeyMarkingMatchSkin
-  markingsMatchSkin: true
 
 - type: humanoidBaseSprite
   id: MobMonkeyHead

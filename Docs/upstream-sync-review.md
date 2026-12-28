@@ -2968,7 +2968,7 @@ Limbs and wounds:
 - Wounds under 6 damage on the chest never disappear.
 - Someone whose head was torn off gets better for a few seconds before dying.
 - The groin taken off as a whole leaves the body standing without legs.
-- The admin command `attachbodypart` does not attach to a normal body. Official has repaired it (#34577).
+- The admin command `attachbodypart` does not attach to a normal body. Official has repaired it (#34577). Repaired in stage 10.
 
 Organs:
 
@@ -3412,8 +3412,9 @@ Older faults seen in the running game, not changed:
 
 - Whoever turns into a zombie loses hair, beard and own colours: `ZombifyEntity` makes a new body without `TransferHumanoidAppearance`, in
   Goob as well. **Question for the owner.**
-- The message says "The identity turned into a zombie!" instead of a name.
+- The message says "The identity turned into a zombie!" instead of a name. Repaired in stage 10.
 - The admin command `attachbodypart` reports success although nothing was attached if the body already has its root part.
+  Repaired in stage 10.
 
 Known and older, not changed: the server checks the markings before it corrects a sex that the species doesn't have.
 
@@ -3485,3 +3486,39 @@ These keep their eyes open until somebody draws eyelids for them:
 ### Checks
 
 `BlinkingTest` is new. It names new markings that paint the face around the eyes and aren't sorted yet. `LooksTest` leaves out the eyelids of somebody who blinks by chance at that moment. No recorded look was renewed.
+
+## Body system, stage 10 (2026-12-28)
+
+The clean-up. Nothing looks or plays otherwise except for the three repairs. The merge of newer official commits is separate work.
+
+### Removed, because nothing used it any more
+
+| What | Why it was dead |
+|---|---|
+| `layerAlpha`, `allowsMarkings`, `markingsMatchSkin` of `humanoidBaseSprite`, with 10 lines of data | `appearances` of the `markingsGroup` says it since stage 8 |
+| `followSkinColor` of markings, with 75 lines of data | Only Goob's old marking window read it. `convert_markings.py` now drops it from markings that a merge brings |
+| `CreateOrganSlot` and `CreatePartSlot` in `SharedBodySystem` | Private and never called since stage 6 |
+| `BodyPartEnabledEvent`, `BodyPartDisabledEvent`, `BodyPartComponentsModifyEvent` | Never raised by anybody, also not before the stages |
+
+Comments that spoke of a coming stage, or of the old way as "today", say now how it is.
+
+### Looked at and kept
+
+- The old database columns, the copy of the old looks, `old_marking_limits.yml` and `checksavedlooks`, as agreed.
+- The 548 `humanoidBaseSprite` entries that nothing names. **Question for the owner.**
+- The texts for the old marking window were gone already. Texts of the magic mirror that nothing names are in official's own files.
+- 51 names of markings that don't exist, and the bodies `InitialBodyAghost` and `InitialBodyXenomorphMaid`, were unused before the stages too.
+
+### Repairs
+
+- **Zombies:** the message for everybody around says who turned into a zombie, or "a young man" and the like if the face is hidden. It asked the
+  new body, which has no name for others until the next tick. Now it asks the old one.
+- **`attachbodypart`:** puts the part where one of its kind and side is missing, and otherwise adds one, as official does (#34577). If it can't, it
+  says why. The first of these is ours: official always adds a new place, so an arm that was put back would leave the old place empty.
+  An additional part gets a slot such as "left arm 2" and keeps its own slot name. With the old number as its name, the next body it was attached to
+  did not notice it. `addhand` had the same fault and is repaired in the same way. A hand never goes to a wrist whose name another hand of the body has:
+  the two would share one hand, and taking one off would take both.
+- **"Your microphone is silent" while listening to a voice:** the hint could come although somebody spoke. The window looked once per frame whether there
+  was sound right now, so a word during a slow frame was missed. It now asks when something was last heard. The 3 and 10 seconds are unchanged.
+
+New tests: `ZombieMessageTest`, `AttachBodyPartCommandTest`, `CharacterVoiceEditorTest.AWordInASlowFrameIsNoticed`.

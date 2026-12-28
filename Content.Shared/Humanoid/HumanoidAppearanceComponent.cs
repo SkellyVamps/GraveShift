@@ -38,7 +38,7 @@ public sealed partial class HumanoidAppearanceComponent : Component
     public ProtoId<HumanoidProfilePrototype>? Initial { get; private set; }
 
     /// <summary>
-    ///     Shitmed Change: Used to prevent early additions of BodyPartAppearanceComp with incorrect data from Urists.
+    ///     Shitmed Change: Whether the character's own looks were loaded. Limbs don't copy the looks before that.
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool ProfileLoaded;

@@ -465,7 +465,6 @@
   bodyPart: Tail
   groupWhitelist: [Vox]
   forcedColoring: true
-  followSkinColor: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Impstation/Mobs/Customization/markingsbundle1.rsi
     state: voxtailsplit
