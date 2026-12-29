@@ -3932,3 +3932,24 @@ Rounds:
 - Not tried: the real Discord, above all posting in a thread that was put away, locking, deleting messages of staff, and rate limits. All tests use a stand-in for it.
 - No test covers: a missing right to delete messages in admin help, the notice about a ban, the clean-up after 3 days in the running bot, the sentences about who won,
   the goodbye when the server stops, and a change of the round channel during a round.
+
+## Automatic updates, part 1: the scripts (2026-12-29)
+
+`Tools/_GraveShift/pelican/`: `start.sh` (the new start command), `fetch-update.sh` (download) and `egg-install.sh` (Reinstall). **Nothing uses them yet.** The live server changes only when the
+owner changes the start command and the install script in the panel, and that waits for the later parts and a trial on a second server. Plan: `Docs/Designs/auto-update-technical.md`.
+
+### Choices made, to be told to the owner
+
+- An empty file `update/try-again` gives a version that failed twice two more tries, so going back is not the only way out.
+- Reinstall refuses if it can't check the signature. The empty file `data/updates/allow-unsigned` allows it once.
+- Going back with the database works once for each update. The server then writes a list of what is lost (staff, bans, linked accounts) beside the copies. It holds players' data and is deleted after 90 days as well.
+- Staff get one message if a new version is cut off five times in a row. It suggests that there is too little memory.
+- Own files in `Resources/ConfigPresets` come along, but need names of their own. One with the name of ours is replaced.
+- If the server is cut off exactly between copy and switch, there is one copy more until the normal rule clears it.
+
+### Checks
+
+- 104 tests with 6607 checks, none skipped, with a real PostgreSQL 16 (password and encryption too). 34 faults put in on purpose were all noticed. shellcheck is clean. Two independent attacks on
+  the scripts came before the last repairs.
+- **Not tried:** real Docker, Pelican, the panel's images, the real game, other versions of PostgreSQL, a large database, a real power cut. Whether the image for installing has `openssl` is not known.
+- Stop while going back with a real database was tried at about 100 of 680 steps only.

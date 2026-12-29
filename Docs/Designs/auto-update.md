@@ -1,7 +1,7 @@
 # Automatic updates of the live server
 
-The server watches the releases of our GitHub repository, asks staff on Discord, and installs an approved release after a round. State: decisions made,
-not built yet.
+The server watches the releases of our GitHub repository, asks staff on Discord, and installs an approved release after a round. State: the scripts are
+built and tested here ([auto-update-technical.md](auto-update-technical.md), part 1), the rest is planned.
 
 ## Decided by the owner (2026-12-28)
 
@@ -39,4 +39,4 @@ These beat anything else that the technical plan says or recommends.
 - The game can't replace its own files while it runs. A small start script has to do it, so the start command in Pelican changes once.
 - While the server is off, the bot is off too. The start script has to report a failed start through a webhook.
 
-The technical plan follows with the first part. The feature stays off on the live server until an update and the way back have worked once on a second one.
+The feature stays off on the live server until an update and the way back have worked once on a second one.

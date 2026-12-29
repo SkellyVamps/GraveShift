@@ -1,0 +1,8 @@
+#!/bin/bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The real curl, but every address leads to serve.py, also one without encryption. Nothing leaves this computer.
+unset HTTPS_PROXY https_proxy HTTP_PROXY http_proxy ALL_PROXY all_proxy
+for word; do case $word in *webhooks*) echo "the address is on the command line" >>"$TEST/leaks" ;; esac; done
+echo "$*" >>"$TEST/curl-arguments"
+exec /usr/bin/curl "$@" --noproxy '*' --connect-to ":80:127.0.0.1:$(<"$TEST_ROOT/port-plain")" \
+    --connect-to "::127.0.0.1:$(<"$TEST_ROOT/port")" --cacert "$TEST_ROOT/certificate.pem"

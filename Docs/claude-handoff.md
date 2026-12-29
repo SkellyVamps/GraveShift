@@ -42,6 +42,12 @@ Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the
 - All Discord tests in one process can run out of memory. Run them in four parts: `ClerkCoreTest`, `ClerkDispatchTest`, then `ClerkRound`, `ClerkOoc`, `ClerkAhelp`,
   `ClerkAdminChat` and `ClerkBridge` together, then the rest. The relay of admin help to a webhook only works in Release builds, so its tests do too.
 
+## In progress: automatic updates of the live server (since 2026-12-29)
+
+Decisions: `Docs/Designs/auto-update.md`. Plan and parts: `Docs/Designs/auto-update-technical.md`. Part 1 of 6 is done: the scripts in `Tools/_GraveShift/pelican/`, with their tests
+(`TEST_ALL=1 bash Tools/_GraveShift/pelican/tests/run.sh`, about 35 minutes; needs a PostgreSQL). Raise `SCRIPT_VERSION` in `start.sh` with every change to it. Next: the release workflow with a
+signature, the checks before the database, the game part, the card on Discord, a trial on a second server.
+
 ## Built and play-tested once: three GraveShift-original features
 
 Built and committed. Tried on 2026-12-24 with one server and four clients (log in `Docs/upstream-sync-review.md`, "Live
