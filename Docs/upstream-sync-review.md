@@ -3853,11 +3853,10 @@ buttons, forms, rights, staff log, stop switch, set-up) and the linking of accou
 - A message with buttons that belongs to another bot is replaced by one of our own. One that somebody deletes comes back at the next login, not at once.
 - `ServerDbBase.ModifyServerCurrency` (Goob) adds coins inside the database now. Before, two changes at the same moment could lose one of them, also without the bot.
 
-### Open for the owner
+### Decided by the owner afterwards (2026-12-28)
 
-- **Removing somebody's data (`/links erase`) also forgets that this Discord number had the coins.** With another game account and 5 hours of playtime the same person
-  gets them again, as the card of the command says now. The same goes for the 30 days. The way out would be to keep a scrambled form of the number for good,
-  which is less than a full removal.
+- **Removing somebody's data (`/links erase`) deletes everything,** also that this Discord number had the coins and when it was last unlinked. With another game account
+  and 5 hours of playtime the same person can get the 500 coins again. The owner accepts this; no scrambled form of the number is kept. The card of the command says so.
 
 ### Checks
 
