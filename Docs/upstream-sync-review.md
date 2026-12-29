@@ -3974,4 +3974,7 @@ scripts, PostgreSQL's programs and the signed information, and waits for the own
 
 - `tests/release.sh`: 223 checks, with and without a key. 22 faults put in on purpose were all noticed. Complete script tests: 104 tests with 6642 checks, none skipped. The files of graveshift-8 went
   through the new steps as a normal and as a signed release. Two independent reviews found 16 faults: 15 are repaired, the last one is the point about `master`.
-- **Not tried:** the workflow on GitHub itself (click, secret, hand-over between jobs, the real publishing), Docker, the PowerShell commands in the guide.
+- On GitHub (`29b67f10d3e`): all script tests passed, also with a real PostgreSQL. A made-up release was installed in the real images for installing and for the server, and PostgreSQL's programs 14 to 19 ran there.
+- **Known, rare:** if Stop reaches a part of `start.sh` that is just starting a program, bash 5.2 can go round in circles, and the script hangs until it is killed. Seen twice in the tests, where Stop goes to
+  all processes at once. The files were right after it, and the next start went on as it should. The trial on a second server has to show whether Stop in the panel can cause it at all.
+- **Not tried:** the release workflow itself on GitHub (click, secret, hand-over between jobs, the real publishing), the PowerShell commands in the guide.
