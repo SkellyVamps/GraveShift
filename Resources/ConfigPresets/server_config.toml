@@ -200,7 +200,8 @@ guild_id = ""
 staff_log_channel_id = ""
 # Channels in which staff commands work, with commas between them. If this is empty, they work nowhere.
 staff_command_channel_ids = ""
-# Whether staff can act on the game and look up players from Discord. The commands "clerkstop" and "clerkstart" change it until the next restart.
+# Whether staff can act on the game and look up players from Discord. The command "clerkstop" stops it too, also over a restart: it makes
+# the file "clerk-stopped" in the data folder of the server, and as long as that is there, "true" here changes nothing. "clerkstart" ends it.
 staff_actions = true
 # Channel with the message through which players link their accounts. If this is empty, the bot posts no such message.
 link_channel_id = ""
@@ -222,6 +223,9 @@ ahelp_close_minutes = 30
 round_channel_id = ""
 # How many minutes must lie between two pings for a new lobby.
 lobby_ping_minutes = 30
+# Channel in which the bot says who has earned the highest role of a department or qualified for a command job. If this is empty,
+# there are no such messages, but the bot still hands out the roles.
+standing_channel_id = ""
 # Admin chat has its setting under [admin].
 
 [rmc]

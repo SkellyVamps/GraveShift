@@ -1092,6 +1092,55 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("gs_discord_role", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.DiscordRolePost", b =>
+                {
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("player_id");
+
+                    b.Property<string>("RoleKey")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("role_key");
+
+                    b.Property<DateTime>("PostedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("posted_at");
+
+                    b.HasKey("PlayerId", "RoleKey")
+                        .HasName("PK_gs_discord_role_post");
+
+                    b.ToTable("gs_discord_role_post", (string)null);
+                });
+
+            modelBuilder.Entity("Content.Server.Database.DiscordSettings", b =>
+                {
+                    b.Property<ulong>("DiscordId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("discord_id");
+
+                    b.Property<DateTime?>("BanEndCheckedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("ban_end_checked_at");
+
+                    b.Property<bool>("NotifyBanEnd")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("notify_ban_end");
+
+                    b.Property<bool>("NotifyStanding")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("notify_standing");
+
+                    b.Property<DateTime?>("OfferedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("offered_at");
+
+                    b.HasKey("DiscordId")
+                        .HasName("PK_gs_discord_settings");
+
+                    b.ToTable("gs_discord_settings", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.IPIntelCache", b =>
                 {
                     b.Property<int>("Id")
@@ -2867,6 +2916,31 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasConstraintName("FK_custom_vote_log_option_custom_vote_log_vote_id");
 
                     b.Navigation("Vote");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.DiscordRolePost", b =>
+                {
+                    b.HasOne("Content.Server.Database.Player", "Player")
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .HasPrincipalKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_gs_discord_role_post_player_player_id1");
+
+                    b.Navigation("Player");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.DiscordSettings", b =>
+                {
+                    b.HasOne("Content.Server.Database.RMCDiscordAccount", "Discord")
+                        .WithOne()
+                        .HasForeignKey("Content.Server.Database.DiscordSettings", "DiscordId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_gs_discord_settings_rmc_discord_accounts_discord_id");
+
+                    b.Navigation("Discord");
                 });
 
             modelBuilder.Entity("Content.Server.Database.Job", b =>

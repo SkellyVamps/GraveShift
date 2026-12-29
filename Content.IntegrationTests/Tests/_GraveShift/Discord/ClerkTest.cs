@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Threading;
 using Content.Goobstation.Common._GraveShift.Discord;
 using Content.Goobstation.Server._GraveShift.Discord.Core;
+using Content.Goobstation.Server._GraveShift.Discord.Standing;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._GraveShift.Discord;
@@ -73,6 +74,8 @@ public abstract class ClerkTest : GameTest
         "gs_ahelp_pending",
         "gs_discord_message",
         "gs_discord_role",
+        "gs_discord_role_post",
+        "gs_discord_settings",
         "gs_link_reward",
         "rmc_linking_codes",
         "rmc_linked_accounts",
@@ -184,6 +187,7 @@ public abstract class ClerkTest : GameTest
         await Set(ClerkCVars.LinkChannel, LinkChannel.ToString());
         await Server.WaitPost(() =>
         {
+            ForgetRounds();
             Clerk.Clock = Clock;
             _realDiscord = Clerk.UseDiscord(Discord);
         });
@@ -196,6 +200,9 @@ public abstract class ClerkTest : GameTest
         {
             await Server.WaitPost(() =>
             {
+                // Takes the file of the stop switch away too.
+                if (!Clerk.StaffActionsAllowed)
+                    Clerk.SetStaffActions(true, "test");
                 Clerk.UseDiscord(_realDiscord);
                 Clerk.Clock = TimeProvider.System;
                 foreach (var (name, value) in _oldSettings)
@@ -217,6 +224,20 @@ public abstract class ClerkTest : GameTest
         }
 
         await base.DoTeardown();
+    }
+
+    /// <summary>
+    /// An earlier test on this server may have ended a round whose points were never settled. The bot would wait for that.
+    /// </summary>
+    private void ForgetRounds()
+    {
+        var standing = SEntMan.System<ClerkStandingSystem>();
+        foreach (var name in new[] { "_played", "_settled" })
+        {
+            var field = typeof(ClerkStandingSystem).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(field, Is.Not.Null);
+            field!.SetValue(standing, 0);
+        }
     }
 
     private void ClearDatabase()

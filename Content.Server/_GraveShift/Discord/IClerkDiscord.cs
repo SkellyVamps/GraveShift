@@ -129,7 +129,8 @@ public interface IClerkDiscord
     /// <summary>
     /// Sends a private message. False if the person does not accept messages.
     /// </summary>
-    Task<bool> SendPrivate(ulong user, ClerkPost post);
+    /// <param name="nonce">As in <see cref="Send"/>.</param>
+    Task<bool> SendPrivate(ulong user, ClerkPost post, string? nonce = null);
 
     /// <summary>
     /// What kind of channel it is and what may be done there. A channel that is gone or out of sight is an answer, not an error.

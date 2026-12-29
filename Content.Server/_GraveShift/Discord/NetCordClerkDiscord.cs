@@ -114,14 +114,14 @@ public sealed partial class NetCordClerkDiscord : IClerkDiscord, IPostInjectInit
         return Do(rest => rest.DeleteMessageAsync(channel, message));
     }
 
-    public async Task<bool> SendPrivate(ulong user, ClerkPost post)
+    public async Task<bool> SendPrivate(ulong user, ClerkPost post, string? nonce = null)
     {
         return await Do(async rest =>
         {
             try
             {
                 var channel = await rest.GetDMChannelAsync(user);
-                await rest.SendMessageAsync(channel.Id, NetCordMapping.ToMessage(post));
+                await rest.SendMessageAsync(channel.Id, NetCordMapping.ToMessage(post, nonce));
                 return true;
             }
             catch (RestException e) when (NetCordMapping.IsNoPrivateMessages(e))

@@ -130,6 +130,24 @@ public abstract partial class ServerDbBase
         return list;
     }
 
+    /// <summary>
+    /// What the changes of one round that still count have moved, for each account and department. Sums of 0 are left out.
+    /// </summary>
+    public async Task<List<(Guid User, string Department, int Sum)>> GetStandingRoundSumsAsync(int roundId)
+    {
+        await using var db = await GetDb();
+
+        var sums = await db.DbContext.StandingChange
+            .AsNoTracking()
+            .Where(e => e.RoundId == roundId && e.Status == StandingApplied && e.Applied != 0)
+            .GroupBy(e => new { e.ReceiverUserId, e.Department })
+            .Select(g => new { g.Key.ReceiverUserId, g.Key.Department, Sum = g.Sum(e => e.Applied) })
+            .Where(e => e.Sum != 0)
+            .ToListAsync();
+
+        return sums.Select(e => (e.ReceiverUserId, e.Department, e.Sum)).ToList();
+    }
+
     #endregion
 
     #region Writing

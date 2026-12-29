@@ -49,7 +49,7 @@ public sealed partial class MeritSystem
         var due = _antagOverturns.ToLookup(pair => RestoresAtRoundEnd(pair.Overturn, pair.Decision));
 
         // The calls run up to their first wait here, so every status is set in memory on return.
-        var work = due[true].Select(pair => Restore(pair.Overturn, pair.Decision)).ToList();
+        var work = due[true].Select(Task (pair) => Restore(pair.Overturn, pair.Decision)).ToList();
 
         // An overturn that stands has been judged: its mark goes, so no later round start judges it again.
         // One whose restore is under way or has failed no longer reads as applied; its mark stays for a retry.
@@ -67,7 +67,8 @@ public sealed partial class MeritSystem
     /// Takes one overturn back. The decision counts again, unless it is to be undone on its own account
     /// (its receiver is an antagonist, say). Statuses are set in memory before the first wait.
     /// </summary>
-    private async Task Restore(StandingChange overturn, StandingChange decision)
+    /// <returns>False if the database failed.</returns>
+    private async Task<bool> Restore(StandingChange overturn, StandingChange decision)
     {
         var status = ShouldUndo(decision) ? StandingChangeStatus.Undone : StandingChangeStatus.Applied;
         decision.Status = (int) status;
@@ -80,33 +81,42 @@ public sealed partial class MeritSystem
 
             // The mark on the overturn stays when this failed, so a later round start tries again.
             if (restored == null)
-                return;
+            {
+                _failedUndos.Add(overturn.RoundId);
+                return false;
+            }
 
             // A decision that counts again owes no undo: its marks go.
             if (status == StandingChangeStatus.Applied && (decision.Antag || decision.AuthorAntag))
                 await _manager.ClearMarks(new[] { decision.Id });
 
-            await _manager.SetStatus(receiver, new[] { overturn.Id }, StandingChangeStatus.Undone, StandingChangeStatus.Applied);
+            var closed = await _manager.SetStatus(receiver, new[] { overturn.Id }, StandingChangeStatus.Undone, StandingChangeStatus.Applied);
 
             AdminLog(LogImpact.Low,
                 $"Antagonist undo: the overturn (entry {overturn.Id}) of the decision for {PlayerName(receiver)} (entry {decision.Id}) is taken back");
 
             if (_player.TryGetSessionById(receiver, out var session))
                 SendState(session);
+
+            // The points are right by now, only the line of the overturn may still be open.
+            return closed != null;
         }
         catch (Exception e)
         {
             Log.Error($"Could not take back the overturn of an antagonist: {e}");
+            _failedUndos.Add(overturn.RoundId);
+            return false;
         }
     }
 
     /// <summary>
     /// Takes back what a crashed round left overturned by an antagonist.
     /// </summary>
-    /// <returns>The ids of the overturn lines that were due, whose marks the caller leaves alone.</returns>
-    private async Task<HashSet<int>> RestoreStaleOverturns(IReadOnlyList<StandingChange> stale)
+    /// <returns>The ids of the overturn lines that were due, whose marks the caller leaves alone, and whether all of them worked.</returns>
+    private async Task<(HashSet<int> Due, bool Worked)> RestoreStaleOverturns(IReadOnlyList<StandingChange> stale)
     {
         var due = new HashSet<int>();
+        var worked = true;
         foreach (var overturn in stale.Where(row => row.Kind == (int) StandingChangeKind.Overturn))
         {
             if (overturn.RelatedId is not { } related
@@ -115,9 +125,9 @@ public sealed partial class MeritSystem
                 continue;
 
             due.Add(overturn.Id);
-            await Restore(overturn, decision);
+            worked &= await Restore(overturn, decision);
         }
 
-        return due;
+        return (due, worked);
     }
 }

@@ -64,6 +64,11 @@ public sealed partial class MeritManager : IPostInjectInit
     /// </summary>
     public event Action<NetUserId, IReadOnlyList<StandingChange>>? RowsReplayed;
 
+    /// <summary>
+    /// Raised after the points or an exam of an account were changed in the database, connected or not.
+    /// </summary>
+    public event Action<NetUserId>? RecordChanged;
+
     void IPostInjectInit.PostInject()
     {
         _sawmill = _log.GetSawmill("merits");
@@ -121,6 +126,40 @@ public sealed partial class MeritManager : IPostInjectInit
     }
 
     #endregion
+
+    /// <summary>
+    /// Waits until nothing is under way for any account, also not what the work under way asks for in turn.
+    /// </summary>
+    public async Task WaitForWrites()
+    {
+        // Work that follows from finished work is there on the next look. The limit is for a server that never rests.
+        for (var i = 0; i < 20 && _tails.Count > 0; i++)
+        {
+            try
+            {
+                await Task.WhenAll(_tails.Values.ToList());
+            }
+            catch
+            {
+                // Whoever asked for the work has its failure.
+            }
+        }
+    }
+
+    /// <summary>
+    /// A listener's fault must not make a stored change look like a failed one.
+    /// </summary>
+    private void OnRecordChanged(NetUserId user)
+    {
+        try
+        {
+            RecordChanged?.Invoke(user);
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Could not pass on that the service record of {user} changed: {e}");
+        }
+    }
 
     #region Loading
 
@@ -386,6 +425,7 @@ public sealed partial class MeritManager : IPostInjectInit
                     authorData.Given.Insert(0, change);
             }
 
+            OnRecordChanged(receiver);
             return result;
         });
     }
@@ -461,6 +501,7 @@ public sealed partial class MeritManager : IPostInjectInit
             }
 
             RowsReplayed?.Invoke(receiver, rows);
+            OnRecordChanged(receiver);
             return result;
         });
     }
@@ -554,6 +595,7 @@ public sealed partial class MeritManager : IPostInjectInit
                 }
 
                 RowsReplayed?.Invoke(user, rows);
+                OnRecordChanged(user);
             }
 
             return differences;
@@ -610,6 +652,9 @@ public sealed partial class MeritManager : IPostInjectInit
             if (record != null && _players.TryGetValue(user, out var data))
                 data.Exams[exam] = record;
 
+            if (record != null)
+                OnRecordChanged(user);
+
             return record;
         });
     }
@@ -625,6 +670,9 @@ public sealed partial class MeritManager : IPostInjectInit
 
             if (_players.TryGetValue(user, out var data))
                 data.Exams.Remove(exam);
+
+            if (removed)
+                OnRecordChanged(user);
 
             return removed;
         });
@@ -704,20 +752,27 @@ public sealed partial class MeritManager : IPostInjectInit
 
     /// <summary>
     /// Rows of older rounds of this server that still count although they carry an antagonist mark: what a
-    /// crashed round left to undo. Empty when the database cannot be read.
+    /// crashed round left to undo.
     /// </summary>
     public async Task<List<StandingChange>> GetStaleMarked(int currentRoundId)
     {
-        try
+        var server = await _entry.ServerEntity;
+        return await _db.GetStaleMarkedStandingChangesAsync(server.Id, currentRoundId);
+    }
+
+    /// <summary>
+    /// What a round moved, for each account and department, straight from the database. Changes that were undone
+    /// or overturned are not in it, and neither is what came to nothing.
+    /// </summary>
+    public async Task<Dictionary<NetUserId, Dictionary<string, int>>> GetRoundSums(int roundId)
+    {
+        var sums = new Dictionary<NetUserId, Dictionary<string, int>>();
+        foreach (var (user, department, sum) in await _db.GetStandingRoundSumsAsync(roundId))
         {
-            var server = await _entry.ServerEntity;
-            return await _db.GetStaleMarkedStandingChangesAsync(server.Id, currentRoundId);
+            sums.GetOrNew(new NetUserId(user))[department] = sum;
         }
-        catch (Exception e)
-        {
-            _sawmill.Error($"Could not read leftover standing changes: {e}");
-            return new List<StandingChange>();
-        }
+
+        return sums;
     }
 
     /// <summary>

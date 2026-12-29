@@ -131,8 +131,16 @@ public sealed partial class MeritGateSystem : EntitySystem
     /// </summary>
     public bool Qualifies(NetUserId user, MeritJobGate gate)
     {
-        return StandingMath.MeetsGate(gate.Points, _manager.GetStanding(user))
-               && (!NeedsExam(gate) || _manager.HasPassedExam(user, gate.Exam!.Value));
+        return Qualifies(_manager.GetStanding(user), _manager.GetPassedExams(user), gate);
+    }
+
+    /// <summary>
+    /// The same for a record that was read from the database, so also for somebody who is not connected.
+    /// </summary>
+    public bool Qualifies(IReadOnlyDictionary<string, int> points, IReadOnlyCollection<string> passedExams, MeritJobGate gate)
+    {
+        return StandingMath.MeetsGate(gate.Points, points)
+               && (!NeedsExam(gate) || passedExams.Contains(gate.Exam!.Value.Id));
     }
 
     /// <summary>

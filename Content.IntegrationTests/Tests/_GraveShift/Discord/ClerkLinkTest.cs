@@ -687,6 +687,69 @@ public sealed class ClerkLinkTest : ClerkTest
     }
 
     [Test]
+    [Description("Other features hear of each change of a link when the database has it, can add to the answer, and can't break anything.")]
+    public async Task OthersHearOfChanges()
+    {
+        var heard = new List<(ulong Discord, ClerkLinkChangeKind Kind, NetUserId Player, bool Stored)>();
+        var handled = new List<string>();
+        async Task OnChange(ClerkLinkChange change)
+        {
+            var player = change.Players.Single();
+            var link = await Db.GetDiscordLinkAsync(player);
+            heard.Add((change.Discord, change.Kind, player, link?.IsMain == (change.Kind != ClerkLinkChangeKind.Unlinked)));
+            change.Notes.Add("A note.");
+        }
+
+        Task OnHandled(ClerkCall call)
+        {
+            handled.Add(call.Name);
+            return call.Interaction.FollowUp(new ClerkPost("An offer."), true);
+        }
+
+        var links = Server.System<ClerkLinkSystem>();
+        await Server.WaitPost(() =>
+        {
+            links.LinksChanged += OnChange;
+            Clerk.Handled += OnHandled;
+        });
+        try
+        {
+            var linked = await Link(PlayerDiscord, await GetCode());
+            Assert.That(linked.Text, Does.EndWith("\nA note."));
+            Assert.That(linked.FollowUps.Single(f => f.Post.Text == "An offer.").Private);
+            await ClickIn(await Command(PlayerDiscord, "unlink"), "Confirm");
+            Assert.That(heard, Is.EqualTo(new[]
+            {
+                (PlayerDiscord, ClerkLinkChangeKind.Linked, Player, true),
+                (PlayerDiscord, ClerkLinkChangeKind.Unlinked, Player, false),
+            }));
+            Assert.That(handled.Take(2), Is.EqualTo(new[] { "link", "unlink" }));
+
+            var before = handled.Count;
+            Assert.That((await Command(Stranger, "links show")).Text, Does.StartWith("I don't know who you are"));
+            Assert.That(handled, Has.Count.EqualTo(before), "It was refused.");
+
+            heard.Clear();
+            Clock.Now += TimeSpan.FromMinutes(5);
+            await BecomeStaff();
+            var first = await AddAccount("First");
+            var extra = await AddAccount("Extra");
+            await OnServer(() => Db.AddDiscordLinkAsync(Stranger, first, Player, "test", Clock.Now));
+            await OnServer(() => Db.AddDiscordLinkAsync(Stranger, extra, Player, "test", Clock.Now));
+            await ClickIn(await Command(PlayerDiscord, "links main", ("user", Stranger.ToString()), ("player", "Extra")), "Confirm");
+            Assert.That(heard, Is.EqualTo(new[] { (Stranger, ClerkLinkChangeKind.MainChanged, extra, true) }));
+        }
+        finally
+        {
+            await Server.WaitPost(() =>
+            {
+                links.LinksChanged -= OnChange;
+                Clerk.Handled -= OnHandled;
+            });
+        }
+    }
+
+    [Test]
     [Description("Nobody can type a reason that looks like several entries of the staff log, or that shows somebody who has nothing to do with it.")]
     public async Task ForgedReason()
     {

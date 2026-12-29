@@ -22,6 +22,27 @@ using Robust.Shared.Player;
 
 namespace Content.Goobstation.Server._GraveShift.Discord.Linking;
 
+public enum ClerkLinkChangeKind : byte
+{
+    Linked,
+    Unlinked,
+
+    /// <summary>Another of the linked accounts counts for this person now.</summary>
+    MainChanged,
+}
+
+/// <summary>
+/// Something changed about the links of a person on Discord.
+/// </summary>
+/// <param name="Players">The accounts that were linked or unlinked, or the new main account.</param>
+public sealed record ClerkLinkChange(ulong Discord, ClerkLinkChangeKind Kind, IReadOnlyList<NetUserId> Players)
+{
+    /// <summary>
+    /// Sentences for somebody who has just linked themselves, finished for Discord. They stand at the end of the answer.
+    /// </summary>
+    public List<string> Notes { get; } = new();
+}
+
 /// <summary>
 /// Links people on Discord with their game accounts: by a code from the lobby, or by staff.
 /// </summary>
@@ -50,6 +71,12 @@ public sealed partial class ClerkLinkSystem : EntitySystem
     [Dependency] private LinkAccountManager _patrons = default!;
     [Dependency] private PlayTimeTrackingManager _playTime = default!;
     [Dependency] private UserDbDataManager _userData = default!;
+
+    /// <summary>
+    /// After a link was made or ended, or another account became the main one. The database has it already. The answer to whoever did
+    /// it waits for this, so only start longer work here and do not wait for it.
+    /// </summary>
+    public event Func<ClerkLinkChange, Task>? LinksChanged;
 
     private DateTimeOffset _nextCoins;
     private DateTimeOffset _nextErase;
@@ -162,10 +189,12 @@ public sealed partial class ClerkLinkSystem : EntitySystem
     /// <summary>
     /// What has to happen after a new link, whoever made it. A fault in one step does not stop the others, since the link stands.
     /// </summary>
-    private async Task AfterLink(ulong discord, NetUserId player, string name)
+    /// <returns>What other features want the person to know.</returns>
+    private async Task<IReadOnlyList<string>> AfterLink(ulong discord, NetUserId player, string name)
     {
         _asked.Remove(player);
         await Try(() => UpdateRole(discord));
+        var notes = await RaiseLinksChanged(new ClerkLinkChange(discord, ClerkLinkChangeKind.Linked, [player]));
         await Try(() => ReloadWindow(player));
         await Try(async () =>
         {
@@ -175,20 +204,33 @@ public sealed partial class ClerkLinkSystem : EntitySystem
         await Try(() => TellOwner(player));
         await Try(() => AskToConfirm(player));
         await Try(() => WarnOfBans(discord, player, name));
+        return notes;
     }
 
     /// <summary>
     /// What has to happen after links have ended.
     /// </summary>
-    private async Task AfterUnlink(ulong discord, IEnumerable<NetUserId> players)
+    private async Task AfterUnlink(ulong discord, IEnumerable<NetUserId> ended)
     {
+        var players = ended.ToList();
         await Try(() => UpdateRole(discord));
+        await RaiseLinksChanged(new ClerkLinkChange(discord, ClerkLinkChangeKind.Unlinked, players));
         foreach (var player in players)
         {
             _waiting.Remove(player);
             _asked.Remove(player);
             await Try(() => ReloadWindow(player));
         }
+    }
+
+    private async Task<IReadOnlyList<string>> RaiseLinksChanged(ClerkLinkChange change)
+    {
+        foreach (var handler in LinksChanged?.GetInvocationList().Cast<Func<ClerkLinkChange, Task>>() ?? [])
+        {
+            await Try(() => handler(change));
+        }
+
+        return change.Notes;
     }
 
     private async Task Try(Func<Task> step)
@@ -242,13 +284,14 @@ public sealed partial class ClerkLinkSystem : EntitySystem
 
     private Task OnMemberChanged(ClerkMemberChange change)
     {
-        return change.Kind == ClerkMemberChangeKind.Joined ? UpdateRole(change.User) : Task.CompletedTask;
+        return change.Kind == ClerkMemberChangeKind.Joined ? UpdateRole(change.User, joined: true) : Task.CompletedTask;
     }
 
     /// <summary>
     /// Gives or takes the role "Linked", as the database says now.
     /// </summary>
-    private async Task UpdateRole(ulong discord)
+    /// <param name="joined">They have just joined, so they have no role that could be taken.</param>
+    private async Task UpdateRole(ulong discord, bool joined = false)
     {
         // Without a connection, all roles are compared when it is back.
         if (_clerk.State != ClerkState.Ready)
@@ -256,6 +299,10 @@ public sealed partial class ClerkLinkSystem : EntitySystem
 
         try
         {
+            // A crowd of strangers must not fill the queue for roles.
+            if (joined && await _db.GetMainDiscordLinkAsync(discord) == null)
+                return;
+
             if (await _clerk.GetRole(LinkedRole) is not { } role || await _clerk.Discord.GetMember(discord) == null)
                 return;
 

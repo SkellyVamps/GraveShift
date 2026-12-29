@@ -34,11 +34,13 @@ Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the
 (core and features) and `Content.Server/_GraveShift/Discord/` (network side), tests in `Tests/_GraveShift/Discord/`.
 
 - **Built, not tried on a real Discord:** stage 1 (connection, commands, buttons, forms, rights, staff log, stop switch, account linking), stage 2 (`Ahelp/`,
-  `AdminChat/`; the game's side is in `Content.Server/_GraveShift/Administration/BwoinkSystem.Discord.cs`) and stage 3 (`Rounds/`: round messages, round thread
-  with OOC, ping for a new lobby).
-- Stage 2 brings the database migration `GraveShiftDiscordAhelp`. The owner should back up the database before the first start with it.
-- **Still to build, in this order:** 4 lookup, standing roles and private messages, 5 staff commands, 6 ban appeals, 7 patron perks, 8 end of the guide and the
-  trial. Also open: the stop switch (`clerkstop`) has to survive a restart of the server until somebody types `clerkstart` (owner, 2026-12-29).
+  `AdminChat/`; the game's side is in `Content.Server/_GraveShift/Administration/BwoinkSystem.Discord.cs`), stage 3 (`Rounds/`: round messages, round thread
+  with OOC, ping for a new lobby) and stage 4 (`Lookup/`: `/record` and `/lookup`; `Standing/`: roles and posts for standing; `Notices/`: private messages).
+- **The stop switch survives a restart** (owner, 2026-12-29): `clerkstop` makes the file `clerk-stopped` in the server's data folder, only `clerkstart` deletes it.
+- Stage 2 brings the database migration `GraveShiftDiscordAhelp`, stage 4 `GraveShiftDiscordStanding`. The owner should back up the database before the first start.
+- **Nothing about standing may show on Discord before a round is settled.** New features ask `ClerkStandingSystem.PointsAreFinal`, or wait for its event `RoundDone`.
+  `MeritSystem.RoundSettled` only comes when the points of antagonists were really taken back in the database.
+- **Still to build, in this order:** 5 staff commands, 6 ban appeals, 7 patron perks, 8 end of the guide and the trial.
 - All Discord tests in one process can run out of memory. Run them in four parts: `ClerkCoreTest`, `ClerkDispatchTest`, then `ClerkRound`, `ClerkOoc`, `ClerkAhelp`,
   `ClerkAdminChat` and `ClerkBridge` together, then the rest. The relay of admin help to a webhook only works in Release builds, so its tests do too.
 

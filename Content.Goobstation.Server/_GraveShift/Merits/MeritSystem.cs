@@ -1434,7 +1434,7 @@ public sealed partial class MeritSystem : EntitySystem
     /// Undoes, for the round that is ending, every change an antagonist received or took away. Works per
     /// row, so it may be called any number of times.
     /// </summary>
-    /// <returns>The database work, for whoever wants to wait for it. Never faults.</returns>
+    /// <returns>The database work, for whoever wants to wait for it. Never faults: a failure is noted in _failedUndos.</returns>
     public Task UndoForAntagonists()
     {
         var roundId = _ticker.RoundId;
@@ -1487,6 +1487,9 @@ public sealed partial class MeritSystem : EntitySystem
         try
         {
             var result = await _manager.SetStatus(receiver, ids, StandingChangeStatus.Undone, StandingChangeStatus.Applied);
+            if (result == null)
+                _failedUndos.Add(roundId);
+
             if (result == null || result.Changed.Count == 0)
                 return;
 
@@ -1499,6 +1502,7 @@ public sealed partial class MeritSystem : EntitySystem
         catch (Exception e)
         {
             Log.Error($"Could not undo the standing changes of an antagonist: {e}");
+            _failedUndos.Add(roundId);
         }
     }
 
@@ -1510,7 +1514,7 @@ public sealed partial class MeritSystem : EntitySystem
 
         // Audit verdicts still waiting are settled first, so that the undo below covers them too.
         RoundClosing?.Invoke(false);
-        _ = UndoForAntagonists();
+        SettleRound();
 
         // The round is over, so nobody holds a rank any more: every client is told.
         SendStateToAll();
@@ -1558,7 +1562,7 @@ public sealed partial class MeritSystem : EntitySystem
     {
         // Does nothing when the round end already undid everything.
         RoundClosing?.Invoke(true);
-        _ = UndoForAntagonists();
+        SettleRound();
 
         // From here on a change of the old round that is still on its way counts for no round.
         _generation++;
@@ -1610,15 +1614,15 @@ public sealed partial class MeritSystem : EntitySystem
     /// Undoes what a crashed earlier round of this server left to undo: rows that still count although they
     /// carry an antagonist mark.
     /// </summary>
-    /// <returns>How many rows were undone.</returns>
-    public async Task<int> RoundStartHousekeeping(int roundId)
+    /// <returns>How many rows were undone, or null if the database failed and some may be left.</returns>
+    public async Task<int?> RoundStartHousekeeping(int roundId)
     {
         try
         {
             var stale = await _manager.GetStaleMarked(roundId);
             var undone = 0;
 
-            var owed = await RestoreStaleOverturns(stale);
+            var (owed, worked) = await RestoreStaleOverturns(stale);
             stale.RemoveAll(row => row.Kind == (int) StandingChangeKind.Overturn && owed.Contains(row.Id));
 
             foreach (var group in stale.Where(ShouldUndo).GroupBy(row => row.ReceiverUserId))
@@ -1629,6 +1633,9 @@ public sealed partial class MeritSystem : EntitySystem
                     group.Select(row => row.Id).ToList(),
                     StandingChangeStatus.Undone,
                     StandingChangeStatus.Applied);
+
+                if (result == null)
+                    worked = false;
 
                 if (result == null || result.Changed.Count == 0)
                     continue;
@@ -1646,12 +1653,12 @@ public sealed partial class MeritSystem : EntitySystem
             // not read again at every round start; those that could not be undone keep theirs.
             await _manager.ClearMarks(stale.Where(row => !ShouldUndo(row)).Select(row => row.Id).ToList());
 
-            return undone;
+            return worked ? undone : null;
         }
         catch (Exception e)
         {
             Log.Error($"Could not undo leftover standing changes: {e}");
-            return 0;
+            return null;
         }
     }
 

@@ -293,7 +293,7 @@ public partial interface IServerDbManager
     Task SetDiscordLinkToldAsync(NetUserId player, ulong discord);
 
     /// <summary>
-    /// Removes a Discord account with its links and their history. With an active server ban on any account that is or was linked,
+    /// Removes a Discord account with its links, their history and its settings. With an active server ban on any account that is or was linked,
     /// it only writes down the request.
     /// </summary>
     Task<EraseDiscordStatus> EraseDiscordDataAsync(ulong discord, DateTimeOffset now);

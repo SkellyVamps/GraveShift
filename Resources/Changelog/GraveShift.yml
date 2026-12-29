@@ -437,3 +437,13 @@ Entries:
     message: "The admin help window for staff works again after a reconnect."
   id: 38
   time: '2026-12-29T06:20:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "On Discord, linked players can see their own record with /record: playtime, standing, exams and the next jobs."
+  - type: Add
+    message: "Linked players get roles on Discord for their standing in each department, and for the command jobs they have qualified for. The roles only change between rounds."
+  - type: Add
+    message: "With /messages, the Night Clerk writes to you when a round has moved your standing or when a ban of yours has ended. This is off until you switch it on."
+  id: 39
+  time: '2026-12-29T10:35:00.0000000+00:00'

@@ -33,16 +33,20 @@ clerk-stop-notice = { $name } has stopped all staff actions from Discord. Only "
 clerk-start-notice = { $name } has allowed staff actions from Discord again.
 clerk-stop-done = The desk is closed. No staff action from Discord works until somebody types "clerkstart" in the game.
 clerk-stop-already = It was closed already. Only "clerkstart" in the game opens it again.
+clerk-stop-remembered = Staff actions from Discord are still stopped, since before this start of the server. Only "clerkstart" in the game allows them again.
+clerk-stop-unreadable = The file "{ $file }" in the server's data folder can't be read. To be safe, staff actions from Discord are stopped. "clerkstart" in the game allows them again.
+clerk-stop-not-kept = The file "{ $file }" can't be written into the server's data folder, so the next restart will end this stop. Type "clerkstop" again once that is repaired.
 cmd-clerkstop-desc = Stops everything that staff do and look up from Discord, at once and for everybody.
 cmd-clerkstop-help = Usage: clerkstop
     If somebody's Discord account was stolen, they should also type "clerkconfirm off" before you use "clerkstart".
-    Admin help, admin chat and everything for players go on. "clerkstart" takes it back.
+    Admin help, admin chat and everything for players go on. A restart of the server changes nothing. "clerkstart" takes it back.
 cmd-clerkstop-done = Staff actions from Discord are stopped.
 cmd-clerkstop-already = Staff actions from Discord were stopped already.
 cmd-clerkstart-desc = Allows staff actions from Discord again after "clerkstop".
 cmd-clerkstart-help = Usage: clerkstart
 cmd-clerkstart-done = Staff actions from Discord are allowed again.
 cmd-clerkstart-already = Staff actions from Discord were allowed already.
+cmd-clerkstart-stuck = Staff actions from Discord stay stopped: the file "{ $file }" in the server's data folder can't be deleted. Repair that, then type "clerkstart" again.
 
 # "/clerk". Discord allows 100 characters for a description.
 clerk-command-clerk-check = Shows what works and what is missing: channels, roles and the bot's rights

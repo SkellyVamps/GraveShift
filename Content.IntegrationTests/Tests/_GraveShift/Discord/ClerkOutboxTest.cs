@@ -115,6 +115,30 @@ public sealed class ClerkOutboxTest : ClerkTest
     }
 
     [Test]
+    [Description("If a post arrived and only the answer got lost, it is tried again but appears only once. Private messages too.")]
+    public async Task LostAnswer()
+    {
+        Discord.FailAfter = method => method is nameof(IClerkDiscord.Send) or nameof(IClerkDiscord.SendPrivate)
+            ? new ClerkException(ClerkErrorKind.Unreachable, "The answer is lost.")
+            : null;
+        var post = await Post(outbox => outbox.Send(Channel, new ClerkPost("x")));
+        var message = await Post(outbox => outbox.SendPrivate(PlayerDiscord, new ClerkPost("x")));
+        await Settle();
+        Assert.That(post.IsCompleted || message.IsCompleted, Is.False);
+
+        Discord.FailAfter = null;
+        await Pass(TimeSpan.FromSeconds(2));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(post.IsCompletedSuccessfully && message.IsCompletedSuccessfully);
+            Assert.That(Calls(nameof(IClerkDiscord.Send)), Is.EqualTo(2));
+            Assert.That(Calls(nameof(IClerkDiscord.SendPrivate)), Is.EqualTo(2));
+            Assert.That(Sent(Channel), Has.Count.EqualTo(1));
+            Assert.That(SentPrivately(PlayerDiscord), Has.Count.EqualTo(1));
+        }
+    }
+
+    [Test]
     [Description("What Discord refuses is not tried again.")]
     public async Task GivesUp()
     {

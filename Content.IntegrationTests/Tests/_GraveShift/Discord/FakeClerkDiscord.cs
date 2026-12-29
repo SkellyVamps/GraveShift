@@ -137,6 +137,11 @@ public sealed class FakeClerkDiscord : IClerkDiscord
     public Func<string, ClerkException?>? Fail { get; set; }
 
     /// <summary>
+    /// The same, but called afterwards: it has worked, and only the answer gets lost.
+    /// </summary>
+    public Func<string, ClerkException?>? FailAfter { get; set; }
+
+    /// <summary>
     /// Called before everything the bot does, with the name of the method. The bot has to wait for the task.
     /// </summary>
     public Func<string, Task>? Wait { get; set; }
@@ -232,10 +237,13 @@ public sealed class FakeClerkDiscord : IClerkDiscord
         if (Fail?.Invoke(method) is { } error)
             throw error;
 
+        T result;
         lock (_lock)
         {
-            return work();
+            result = work();
         }
+
+        return FailAfter?.Invoke(method) is { } lost ? throw lost : result;
     }
 
     private static ClerkException Gone(string what) => new(ClerkErrorKind.Gone, $"There is no such {what}.");
@@ -445,14 +453,15 @@ public sealed class FakeClerkDiscord : IClerkDiscord
         });
     }
 
-    public Task<bool> SendPrivate(ulong user, ClerkPost post)
+    public Task<bool> SendPrivate(ulong user, ClerkPost post, string? nonce = null)
     {
         return Do(nameof(SendPrivate), () =>
         {
             if (NoPrivate.Contains(user))
                 return false;
 
-            Add(NextId(), user, post, isPrivate: true);
+            if (nonce == null || !Messages.Exists(m => m.Private && m.Nonce == nonce && m.Channel == user))
+                Add(NextId(), user, post, nonce, isPrivate: true);
             return true;
         });
     }

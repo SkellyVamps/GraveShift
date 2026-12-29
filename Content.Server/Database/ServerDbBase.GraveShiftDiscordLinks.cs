@@ -206,11 +206,12 @@ public abstract partial class ServerDbBase
     }
 
     /// <summary>
-    /// Ends links and writes it into their history.
+    /// Ends links and writes it into their history. Without a link left, the person also gets no private messages any more.
     /// </summary>
     /// <param name="player">Only the link of this account, or null for all links of the Discord account.</param>
     private static async Task EndLinks(ServerDbContext context, ulong discord, Guid? player, Guid? staff, string? reason, DateTime now)
     {
+        await ForgetFirstRoles(context, discord, player);
         await context.RMCLinkedAccounts
             .Where(l => l.DiscordId == discord && (player == null || l.PlayerId == player))
             .ExecuteDeleteAsync();
@@ -220,6 +221,7 @@ public abstract partial class ServerDbBase
                 .SetProperty(l => l.UnlinkedAt, now)
                 .SetProperty(l => l.UnlinkedBy, staff)
                 .SetProperty(l => l.UnlinkReason, reason));
+        await StopNoticesWithoutLink(context, discord);
     }
 
     #endregion
@@ -365,6 +367,7 @@ public abstract partial class ServerDbBase
         await context.RMCLinkedAccountLogs
             .Where(l => l.DiscordId == discord && l.UnlinkedAt == null)
             .ExecuteUpdateAsync(set => set.SetProperty(l => l.WasMain, l => l.PlayerId == player.UserId));
+        await ForgetFirstRoles(context, discord, null);
         await transaction.CommitAsync();
         return ChangeDiscordLinkStatus.Done;
     }
@@ -448,10 +451,13 @@ public abstract partial class ServerDbBase
             return EraseDiscordStatus.AfterBan;
         }
 
-        // The reward stays noted for the game account. Links and history go together with the Discord account.
+        // The reward stays noted for the game account. Links, history and settings go together with the Discord account.
         await context.LinkReward
             .Where(r => r.DiscordId == discord)
             .ExecuteUpdateAsync(set => set.SetProperty(r => r.DiscordId, (ulong?) null));
+        await context.DiscordRolePost
+            .Where(p => accounts.Contains(p.PlayerId))
+            .ExecuteDeleteAsync();
         await context.RMCDiscordAccounts
             .Where(d => d.Id == discord)
             .ExecuteDeleteAsync();

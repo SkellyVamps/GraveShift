@@ -26,7 +26,8 @@ public sealed partial class ClerkCVars
 
     /// <summary>
     /// Whether staff can act on the game from Discord. If false, the bot refuses every staff action, and lookups too.
-    /// "clerkstop" and "clerkstart" change it until the next restart of the server.
+    /// "clerkstop" also makes the file "clerk-stopped" in the data folder. As long as that is there, nothing is allowed, whatever is
+    /// set here, also after a restart. Only "clerkstart" deletes it.
     /// </summary>
     public static readonly CVarDef<bool> StaffActions =
         CVarDef.Create("discord.staff_actions", true, CVar.SERVERONLY);

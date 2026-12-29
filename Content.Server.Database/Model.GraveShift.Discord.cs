@@ -15,6 +15,8 @@ public abstract partial class ServerDbContext
     public DbSet<DiscordBotMessage> DiscordBotMessage { get; set; } = default!;
     public DbSet<AhelpPending> AhelpPending { get; set; } = default!;
     public DbSet<AhelpOutbox> AhelpOutbox { get; set; } = default!;
+    public DbSet<DiscordSettings> DiscordSettings { get; set; } = default!;
+    public DbSet<DiscordRolePost> DiscordRolePost { get; set; } = default!;
 
     private static void GraveShiftDiscordOnModelCreating(ModelBuilder modelBuilder)
     {
@@ -38,6 +40,19 @@ public abstract partial class ServerDbContext
             .HasOne(e => e.Player)
             .WithMany()
             .HasForeignKey(e => e.PlayerUserId)
+            .HasPrincipalKey(p => p.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<DiscordSettings>()
+            .HasOne(e => e.Discord)
+            .WithOne()
+            .HasForeignKey<DiscordSettings>(e => e.DiscordId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<DiscordRolePost>()
+            .HasOne(e => e.Player)
+            .WithMany()
+            .HasForeignKey(e => e.PlayerId)
             .HasPrincipalKey(p => p.UserId)
             .OnDelete(DeleteBehavior.Cascade);
     }
@@ -233,4 +248,59 @@ public sealed class AhelpOutbox
     /// Always UTC.
     /// </summary>
     public DateTime CreatedAt { get; set; }
+}
+
+/// <summary>
+/// Which private messages somebody wants from the bot. Without a row they get none.
+/// </summary>
+[Table("gs_discord_settings")]
+public sealed class DiscordSettings
+{
+    [Key, DatabaseGenerated(DatabaseGeneratedOption.None)]
+    public ulong DiscordId { get; set; }
+
+    public RMCDiscordAccount Discord { get; set; } = default!;
+
+    /// <summary>
+    /// After a round, what it did to their standing points.
+    /// </summary>
+    public bool NotifyStanding { get; set; }
+
+    /// <summary>
+    /// When a ban of theirs has ended.
+    /// </summary>
+    public bool NotifyBanEnd { get; set; }
+
+    /// <summary>
+    /// When the bot offered these messages, which it does once. Always UTC.
+    /// </summary>
+    public DateTime? OfferedAt { get; set; }
+
+    /// <summary>
+    /// Bans that ended before this are old news. Always UTC. Null while <see cref="NotifyBanEnd"/> is off.
+    /// </summary>
+    public DateTime? BanEndCheckedAt { get; set; }
+}
+
+/// <summary>
+/// A role for standing that is no news any more for this account, so that it is announced only once.
+/// </summary>
+[Table("gs_discord_role_post")]
+[PrimaryKey(nameof(PlayerId), nameof(RoleKey))]
+public sealed class DiscordRolePost
+{
+    public Guid PlayerId { get; set; }
+
+    public Player Player { get; set; } = default!;
+
+    /// <summary>
+    /// As in <see cref="DiscordRole.Key"/>, or "first": since the last link, all roles the account had before are noted here.
+    /// </summary>
+    [StringLength(128)]
+    public string RoleKey { get; set; } = default!;
+
+    /// <summary>
+    /// Always UTC.
+    /// </summary>
+    public DateTime PostedAt { get; set; }
 }

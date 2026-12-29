@@ -285,6 +285,7 @@ public sealed partial class ClerkLinkSystem
                     return;
                 }
             });
+            await RaiseLinksChanged(new ClerkLinkChange(user, ClerkLinkChangeKind.MainChanged, [player.Account]));
             await Try(() => PayCoins(player.Account));
             await Try(() => AskToConfirm(player.Account));
         }

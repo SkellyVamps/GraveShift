@@ -3978,3 +3978,72 @@ scripts, PostgreSQL's programs and the signed information, and waits for the own
 - **Known, rare:** if Stop reaches a part of `start.sh` that is just starting a program, bash 5.2 can go round in circles, and the script hangs until it is killed. Seen twice in the tests, where Stop goes to
   all processes at once. The files were right after it, and the next start went on as it should. The trial on a second server has to show whether Stop in the panel can cause it at all.
 - **Not tried:** the release workflow itself on GitHub (click, secret, hand-over between jobs, the real publishing), the PowerShell commands in the guide.
+
+## Discord bot "Night Clerk", stage 4: lookup, roles for standing, private messages, 2026-12-29
+
+Players see their own record with `/record`, staff see anybody's with `/lookup`. The bot hands out roles for standing points and command jobs, and writes private messages
+to linked players who ask for them. There is a new database migration (`GraveShiftDiscordStanding`): **back up the database before the first start.** After the update,
+`/clerk roles` has to be used once more, because it makes the new roles.
+
+### Decided by the owner
+
+| Question | Answer |
+|---|---|
+| Roles | For each department the highest of Newcomer (30 points), Night Hand (100) and Old Guard (200), and one for each command job with points and exam |
+| Posts | Only for a role of 200 points or a new command qualification |
+| `/lookup` of any player | Needs the right Admin. Notes only with the right to read them in the game |
+| Private messages | Only for linked players who switch them on. The bot offers it once |
+| `clerkstop` | Survives a restart, until somebody types `clerkstart` |
+
+### Choices made while building, all easy to change
+
+Standing:
+
+- **During a round nothing about standing changes on Discord**, no role, no post, no message and no "Show my standing here". Otherwise anybody could see who got points,
+  and that antagonists lose theirs. Only the end of a link takes the roles at once.
+- **If the points of an antagonist can't be taken back in the database, the round does not count as settled.** Roles, posts and sharing then wait for the next lobby: two minutes,
+  and then until the clean-up has worked. The private messages about that one round are left out, because nobody knows the right numbers in time.
+- What somebody has when the bot sees them for the first time, or after a new link, is not posted. Each role is posted once per game account, also if it is lost and earned again.
+- The post names the person on Discord, not the game account. The mention pings nobody.
+- Only the main account counts for the roles.
+- Without a channel for standing nothing is posted, and it does not come later either. The roles are still handed out.
+- While the service record is switched off, or if the database does not answer, all roles stay as they are.
+- Everybody is compared once a day and after each new connection. If the bot may not hand out a role, staff hear about it once.
+- Somebody who joins the Discord server without a link costs no request to Discord and takes no place in the queue for roles. So a crowd does not hold up the players.
+  This also holds for the role "Linked" of stage 1.
+
+Lookup:
+
+- A player's own record never says who gave a ban, and never mentions notes or bans that staff have hidden.
+- **"Show my standing here" works once in 10 minutes per person** (`ClerkLookupSystem.SharePause`), in all channels together, because the bot is not held back by the slow mode of a
+  channel. It shows only the points, never a ban.
+- The staff log says who looked up whom, not what the answer was. `/lookup` stops with the stop switch.
+
+Private messages:
+
+- They have no buttons, because the bot does not hear clicks there. `/messages` changes them. If Discord says that somebody accepts none, both kinds are switched off.
+- After the last link has ended, both are off. The offer still comes only once.
+- The end of a ban is told within 5 minutes, but not for role bans, for bans that staff have hidden, or while another server ban is still active.
+- The search for ended bans no longer locks the database for everybody at once. It reads first and then writes for each person concerned alone.
+
+The stop switch:
+
+- The stop is a file (`clerk-stopped` in the data folder of the server), not a line in the database, so that it also lasts when the database or the config is replaced. If the file
+  is there but can't be read, staff actions stay stopped.
+- `staff_actions = true` in the config does not end such a stop.
+
+### Known limits
+
+- Messages that wait are only in memory. A restart of the server loses them, and so does a fault of Discord that lasts longer than four tries.
+- Roles change once a second. The first comparison of 500 players with a role takes over 8 minutes and goes on between rounds.
+- In a new lobby, "Show my standing here" can be refused for the first few seconds, until the bot has looked for points that an earlier round left to antagonists.
+- With the setting `whole_round` for antagonists: if the database fails both when a row is marked and at the end of the round, the points stay, as they did before the bot.
+
+### Checks
+
+- The Release build (32 warnings, all known NU1903) and the YAML linter pass. So do all 347 tests under `_GraveShift.Discord`, those of
+  the database on SQLite and on PostgreSQL 16, and all 307 under `_GraveShift.Merits`. Of 271 other tests on database, administration, playtime, lobby and game modes, 269
+  passed in one run. The two others (`TryStopNukeOpsFromConstantlyFailing`, `TestAllConcurrent`) ran out of memory there and passed when run alone.
+- The complete integration tests were not run on this state.
+- Not tried: the real Discord, above all the offer after a click, the public post from a private card, private messages, and how fast it lets roles change. All tests use a
+  stand-in for it. Hundreds of linked players were not tried either.

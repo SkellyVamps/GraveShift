@@ -165,8 +165,7 @@ public sealed class ClerkOutbox(ClerkSystem clerk)
     /// </summary>
     public Task<ulong> Send(ulong channel, ClerkPost post, ClerkPatience patience = ClerkPatience.Normal)
     {
-        // It stays the same for every try, so that Discord recognises a post which arrived although the answer got lost.
-        var nonce = Guid.NewGuid().ToString("N")[..25];
+        var nonce = MakeNonce();
         return Add(channel, new Job<ulong>(patience, discord => discord.Send(channel, post, nonce)) { Posts = true });
     }
 
@@ -229,8 +228,14 @@ public sealed class ClerkOutbox(ClerkSystem clerk)
     /// </summary>
     public Task<bool> SendPrivate(ulong user, ClerkPost post)
     {
-        return Add(_private, new Job<bool>(ClerkPatience.Normal, discord => discord.SendPrivate(user, post)));
+        var nonce = MakeNonce();
+        return Add(_private, new Job<bool>(ClerkPatience.Normal, discord => discord.SendPrivate(user, post, nonce)));
     }
+
+    /// <summary>
+    /// It stays the same for every try, so that Discord recognises a post which arrived although the answer got lost.
+    /// </summary>
+    private static string MakeNonce() => Guid.NewGuid().ToString("N")[..25];
 
     /// <summary>
     /// Drops everything that waits for a channel or thread. What is under way may still arrive.

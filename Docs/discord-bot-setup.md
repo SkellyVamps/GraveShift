@@ -100,6 +100,7 @@ and the names are up to you.
 | `admin-help` | Every player who asks for help in the game gets a thread here. What staff write in the thread goes to the player | cannot see it | can read, and write **only in threads** |
 | `admin-chat` | The admin chat of the game, both ways | cannot see it | can read and write |
 | `rounds` | One message for each round, with a thread. Before and after the round people chat there with the lobby | can read, cannot write | same as the role "Linked", see below |
+| `standing` | A short message when somebody has earned the highest role of a department, or qualified for a command job | can read, cannot write | same |
 
 For each channel:
 
@@ -127,7 +128,6 @@ Two channels need a little more:
 
 | Channel | Kind | For | Who |
 |---|---|---|---|
-| Standing | text | Who earned a high role | everyone reads |
 | Appeals start | text | The button for ban appeals. It can be the same channel as `account-linking` | everyone reads |
 | Appeals | forum | One public post for each appeal. The bot also needs *Manage Channels* in this channel, for the tags | everyone reads; the roles "Linked", "Appellant" and staff may *Send Messages in Threads* |
 | Appeals, staff | text | What only staff may know about an appeal, and the buttons | only staff |
@@ -145,6 +145,7 @@ Open the same file as in step 2. All lines belong into the section `[discord]`, 
 | `ahelp_channel_id = ""` | The number of `admin-help` |
 | `on_call_ping = ""` | The staff role that is pinged when a player asks for help and no admin is active in the game: **Copy Role ID** in **Server Settings**, **Roles**. Leave it empty for no ping |
 | `round_channel_id = ""` | The number of `rounds` |
+| `standing_channel_id = ""` | The number of `standing`. If it is empty, there are no such messages, but the bot still hands out the roles |
 
 Then look for the section `[admin]`:
 
@@ -170,6 +171,7 @@ link_channel_id = "123456789012345678"
 ahelp_channel_id = "123456789012345678"
 on_call_ping = "123456789012345678"
 round_channel_id = "123456789012345678"
+standing_channel_id = "123456789012345678"
 
 [admin]
 chat_discord_channel_id = "123456789012345678"
@@ -189,7 +191,7 @@ You can leave these as they are, or change them:
 | `ahelp_close_minutes = 30` | How long after the end of the round the conversations of admin help stay open. The next lobby closes them in any case |
 | `lobby_ping_minutes = 30` | The shortest time between two pings for a new lobby |
 | `round_end_role = ""` | The role that is pinged for a new lobby. If it is empty, the bot uses its own role "New Lobby", which players give themselves with a button |
-| `staff_actions = true` | `false` stops everything that staff can do in the game or look up from Discord |
+| `staff_actions = true` | `false` stops everything that staff can do in the game or look up from Discord. `true` does not end a stop by `clerkstop`, see the end of this page |
 
 You can keep the addresses in `ahelp_webhook`, `on_call_webhook` and `round_update_webhook`. These webhooks are silent while the bot is online, and step in when it has
 been away for a minute.
@@ -214,9 +216,12 @@ on the same computer as the server, or because your name is in the config file, 
 3. Go to `bot-commands`, type `/clerk check` and send it. You can do this without a linked account, because you are an administrator on your Discord server.
 4. The bot answers with a list that only you can see. Everything with a tick is fine. Everything else says what is missing: usually a wrong channel
    number, or a right that the bot does not have in a channel. Correct it. After a change in the config file, restart the server.
-5. Send `/clerk roles` and confirm. The bot makes the roles "Linked" and "New Lobby". **Later** it makes all others with the same command.
+5. Send `/clerk roles` and confirm. The bot makes all its roles: "Linked", "New Lobby", three for each of the eight departments, and seven for the command
+   jobs. They give no rights on Discord. You can change their colours, names and order as you like, the bot knows them by their numbers.
    Now give "Linked" its right in the channel `rounds`, see step 6.
 6. Look at step 4 again: the role `Night Clerk` must still stand above the roles that the bot has made.
+
+After an update that brings new roles, `/clerk check` says which ones are missing. Send `/clerk roles` again then.
 
 ## 10. Link yourself
 
@@ -234,11 +239,23 @@ They need to be linked and to have typed `clerkconfirm` (step 10), and their acc
 | A thread in `admin-help` | `ADMINHELP` | The player reads it in the game, with the name of your game account, your title and the word "[Discord]" |
 | `admin-chat` | `ADMINCHAT` | All staff in the game read it, with the name of your game account |
 | `bot-commands` | depends on the command | |
+| `/lookup` in `bot-commands` | `ADMIN`, and `VIEWNOTES` for notes | Shows the record of a player: playtime, standing, bans, linked accounts, notes. Only you see the answer. `bot-log` says who looked up whom |
 
 - **Notes that the player must not see** start with `//` at the beginning of a line. Staff in the game see them, the player does not. If `//` stands in the middle of
   a line, the bot passes on nothing and tells you so.
 - If the player has left, they get your answer when they come back.
 - Pictures stay on Discord. Only the text goes into the game.
+
+## 12. What players can do
+
+| Command | What happens |
+|---|---|
+| `/link`, `/unlink` | Links their game account, or ends the link |
+| `/record` | Shows them their own record: playtime, standing, exams, the next jobs and their active bans. Only they see it. A button shows their standing in the channel, never their bans. It does not work during a round, because the numbers would tell too much, and only once in 10 minutes |
+| `/messages` | Private messages from the bot: what a round did to their standing, and when a ban has ended. Nobody gets any before they switch them on. The bot offers it once |
+
+The roles for standing come by themselves, but never during a round: whoever saw them change then would know too much. Somebody who links during a round gets the role
+"Linked" at once and the others after the round.
 
 ## If something is wrong
 
@@ -261,7 +278,12 @@ They need to be linked and to have typed `clerkconfirm` (step 10), and their acc
    also in the game. After step 4, somebody with the same rights can end the link with `/links remove`.
 4. Only now type `clerkstart` in the game, which switches everything on again. Before steps 2 or 3 it would give the thief the rights back at once.
 
-A restart of the server also brings back what the config file says, so set `staff_actions = false` there if it has to stay off for longer.
+A restart of the server does not end the stop. `clerkstop` and `/clerk stop` make a file called `clerk-stopped` in the data folder of the server, and as long as it is there,
+staff can do nothing from Discord, whatever the config file says. After each start the bot says in `bot-log` that the stop is still in force. `clerkstart` deletes the file.
+If the bot tells you that it could not write or delete the file, look at the rights of the data folder, then type the command again. If you can't get into the game, you can
+delete the file by hand and restart the server.
+
+With `staff_actions = false` in the config file, staff actions are off after every start. `clerkstart` then only switches them on until the next restart.
 
 ## Moving from the test Discord to the real one
 

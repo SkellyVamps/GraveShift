@@ -389,6 +389,9 @@ public sealed class ClerkCoreTest : ClerkTest
         Assert.That(role.Color, Is.EqualTo(0x123456));
         Assert.That(await OnServer(() => Clerk.GetRole("core-test")), Is.EqualTo(role.Id));
         Assert.That(Discord.Roles.Single(r => r.Name == "New Lobby").Mentionable, Is.False, "Every member could ring for all others.");
+        Assert.That(Discord.Roles.Select(r => r.Name), Is.SupersetOf(new[] { "Engineering Newcomer", "Silicon Night Hand", "Service Old Guard", "Captain", "Quartermaster" }));
+        Assert.That(Discord.Roles, Has.Count.EqualTo(8 * 3 + 7 + 3), "Three for each department, the command jobs, \"Linked\", \"New Lobby\" and the test role.");
+        Assert.That(Discord.Roles.Select(r => r.Name), Is.Unique);
         Assert.That((await AsAdministrator("clerk roles")).Text, Does.StartWith("All my roles exist"));
 
         role.Position = 100;

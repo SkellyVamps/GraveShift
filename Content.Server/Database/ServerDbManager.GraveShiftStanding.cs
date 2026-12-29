@@ -22,6 +22,11 @@ public partial interface IServerDbManager
 
     Task<List<StandingChange>> GetStaleMarkedStandingChangesAsync(int serverId, int currentRoundId);
 
+    /// <summary>
+    /// What the changes of one round that still count have moved, for each account and department.
+    /// </summary>
+    Task<List<(Guid User, string Department, int Sum)>> GetStandingRoundSumsAsync(int roundId);
+
     Task<StandingApplyResult?> ApplyStandingChangeAsync(StandingChange change, int max, bool refuseNoEffect = false);
 
     Task<StandingReplayResult> SetStandingChangeStatusAsync(
@@ -96,6 +101,12 @@ public sealed partial class ServerDbManager
     {
         DbReadOpsMetric.Inc();
         return RunDbCommand(() => _db.GetStaleMarkedStandingChangesAsync(serverId, currentRoundId));
+    }
+
+    public Task<List<(Guid User, string Department, int Sum)>> GetStandingRoundSumsAsync(int roundId)
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.GetStandingRoundSumsAsync(roundId));
     }
 
     public Task<StandingApplyResult?> ApplyStandingChangeAsync(StandingChange change, int max, bool refuseNoEffect = false)

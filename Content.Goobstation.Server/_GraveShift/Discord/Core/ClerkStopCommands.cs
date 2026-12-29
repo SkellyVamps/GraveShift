@@ -7,7 +7,8 @@ using Robust.Shared.Console;
 namespace Content.Goobstation.Server._GraveShift.Discord.Core;
 
 /// <summary>
-/// Stops everything that staff do in the game from Discord, for example after somebody's Discord account was stolen.
+/// Stops everything that staff do in the game from Discord, for example after somebody's Discord account was stolen. It lasts until
+/// <see cref="ClerkStartCommand"/>, also over a restart.
 /// </summary>
 [AdminCommand(AdminFlags.Admin)]
 public sealed partial class ClerkStopCommand : LocalizedEntityCommands
@@ -18,8 +19,10 @@ public sealed partial class ClerkStopCommand : LocalizedEntityCommands
 
     public override void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        var done = _clerk.SetStaffActions(false, shell.Player?.Name ?? Loc.GetString("clerk-console"));
-        shell.WriteLine(Loc.GetString(done ? "cmd-clerkstop-done" : "cmd-clerkstop-already"));
+        var result = _clerk.SetStaffActions(false, shell.Player?.Name ?? Loc.GetString("clerk-console"));
+        shell.WriteLine(Loc.GetString(result.Changed ? "cmd-clerkstop-done" : "cmd-clerkstop-already"));
+        if (result.FileFailed)
+            shell.WriteError(Loc.GetString("clerk-stop-not-kept", ("file", ClerkSystem.StopFile.Filename)));
     }
 }
 
@@ -35,7 +38,10 @@ public sealed partial class ClerkStartCommand : LocalizedEntityCommands
 
     public override void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        var done = _clerk.SetStaffActions(true, shell.Player?.Name ?? Loc.GetString("clerk-console"));
-        shell.WriteLine(Loc.GetString(done ? "cmd-clerkstart-done" : "cmd-clerkstart-already"));
+        var result = _clerk.SetStaffActions(true, shell.Player?.Name ?? Loc.GetString("clerk-console"));
+        if (result.FileFailed)
+            shell.WriteError(Loc.GetString("cmd-clerkstart-stuck", ("file", ClerkSystem.StopFile.Filename)));
+        else
+            shell.WriteLine(Loc.GetString(result.Changed ? "cmd-clerkstart-done" : "cmd-clerkstart-already"));
     }
 }

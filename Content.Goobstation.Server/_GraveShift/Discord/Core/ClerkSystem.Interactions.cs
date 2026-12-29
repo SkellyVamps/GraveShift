@@ -221,6 +221,7 @@ public sealed partial class ClerkSystem
             if (call.Interaction.Kind == ClerkInteractionKind.Command && IsForStaff(call.Route))
                 StaffLog.Used(call);
             await handler(call);
+            await Raise(Handled, call);
         }
         catch (Exception e)
         {
@@ -270,7 +271,7 @@ public sealed partial class ClerkSystem
             await CheckChannels();
 
         // This comes last, so that it counts at the very moment of the action.
-        if (!_cfg.GetCVar(ClerkCVars.StaffActions))
+        if (!StaffActionsAllowed)
             return Loc.GetString("clerk-stopped");
 
         return !route.StaffAction || StaffLog.Works ? null : Loc.GetString("clerk-no-log");
@@ -311,7 +312,7 @@ public sealed partial class ClerkSystem
         IReadOnlyList<ClerkChoice> choices = [];
         if (interaction.Focused is { } option
             && _commands.TryGetValue(interaction.Route, out var command)
-            && (_cfg.GetCVar(ClerkCVars.StaffActions) || !StopsWithSwitch(command.Route))
+            && (StaffActionsAllowed || !StopsWithSwitch(command.Route))
             && _suggesters.TryGetValue((interaction.Route, option), out var suggester))
         {
             var call = new ClerkCall(interaction, interaction.Route, string.Empty, command.Route);

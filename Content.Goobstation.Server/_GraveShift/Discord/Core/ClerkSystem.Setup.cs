@@ -29,7 +29,7 @@ public sealed record ClerkPanel(string Name, CVarDef<string> Channel, Func<Clerk
 /// <param name="Color">0xRRGGBB, or 0 for no colour.</param>
 public sealed record ClerkRoleUse(string Key, string Name, uint Color, bool Mentionable);
 
-// Setting up the bot: the check of channels and roles, the messages with buttons, "/clerk" and the stop switch.
+// Setting up the bot: the check of channels and roles, the messages with buttons, and "/clerk".
 public sealed partial class ClerkSystem
 {
     private static readonly TimeSpan CheckRetry = TimeSpan.FromMinutes(1);
@@ -157,33 +157,6 @@ public sealed partial class ClerkSystem
 
     #endregion
 
-    #region Stop switch
-
-    /// <summary>
-    /// Stops all staff actions from Discord, or lets them go on, and tells staff about it. False if it was like that already.
-    /// </summary>
-    /// <param name="who">Name of whoever did it.</param>
-    public bool SetStaffActions(bool allowed, string who)
-    {
-        if (_cfg.GetCVar(ClerkCVars.StaffActions) == allowed)
-            return false;
-
-        _cfg.SetCVar(ClerkCVars.StaffActions, allowed);
-        var text = Loc.GetString(allowed ? "clerk-start-notice" : "clerk-stop-notice", ("name", who));
-        StaffLog.Notice(text);
-        _chat.SendAdminAnnouncement(text);
-        return true;
-    }
-
-    private Task StopActions(ClerkCall call)
-    {
-        // A Discord administrator does not need to be linked.
-        var who = call.Actor?.Name ?? $"Discord {call.User}";
-        return call.Answer(Loc.GetString(SetStaffActions(false, who) ? "clerk-stop-done" : "clerk-stop-already"));
-    }
-
-    #endregion
-
     private void InitializeSetup()
     {
         AddChannel(ClerkCVars.StaffLogChannel,
@@ -195,11 +168,14 @@ public sealed partial class ClerkSystem
         var anywhere = new ClerkRoute { Need = AdminFlags.Host, OrDiscordAdministrator = true, WhileStopped = true };
         var inStaffChannel = anywhere with { StaffChannelOnly = true };
         AddCommand(MakeCommand("clerk check"), ShowCheck, anywhere);
-        AddCommand(MakeCommand("clerk stop"), StopActions, anywhere);
+        AddCommand(MakeCommand("clerk stop"), StopFromDiscord, anywhere);
         AddCommand(MakeCommand("clerk panels"), PostPanels, inStaffChannel);
         AddCommand(MakeCommand("clerk roles"), AskForRoles, inStaffChannel);
 
         Heartbeat += CheckAgain;
+        BecameReady += TellOldStop;
+        Heartbeat += TellOldStop;
+        ReadStopFile();
 
         if (_cfg.GetCVar(CCVars.DiscordToken) != string.Empty && _cfg.GetCVar(CCVars.OocDiscordChannelId) != string.Empty)
             Log.Warning($"{CCVars.OocDiscordChannelId.Name} is set. It passes on chat without looking at who writes, so it should be empty.");
@@ -625,8 +601,9 @@ public sealed partial class ClerkSystem
                 Add(true, "clerk-roles-complete");
         }
 
-        var allowed = _cfg.GetCVar(ClerkCVars.StaffActions);
-        Add(allowed, allowed ? "clerk-check-actions-on" : "clerk-stopped");
+        Add(StaffActionsAllowed, StaffActionsAllowed ? "clerk-check-actions-on" : "clerk-stopped");
+        if (_stopNotKept)
+            Add(false, "clerk-stop-not-kept", ("file", StopFile.Filename));
 
         if (_cfg.GetCVar(CCVars.OocDiscordChannelId) != string.Empty)
             Add(false, "clerk-check-ooc", ("setting", CCVars.OocDiscordChannelId.Name));

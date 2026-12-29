@@ -139,8 +139,12 @@ public sealed partial class ClerkLinkSystem
 
         var text = Loc.GetString("clerk-link-done", ("name", shown));
         await Try(async () => text += await DescribeCoins(player));
-        await AfterLink(call.User, player, name);
-        await call.Answer(text);
+        foreach (var note in await AfterLink(call.User, player, name))
+        {
+            text += "\n" + note;
+        }
+
+        await call.Answer(ClerkText.Cut(text));
     }
 
     /// <summary>

@@ -129,6 +129,12 @@ public sealed partial class ClerkSystem : EntitySystem
     public event Func<ClerkMemberChange, Task>? MemberChanged;
 
     /// <summary>
+    /// After a command, click or form was dealt with. Not for one that was refused or went wrong. What is added to the answer here
+    /// has to be a further answer (<see cref="IClerkInteraction.FollowUp"/>).
+    /// </summary>
+    public event Func<ClerkCall, Task>? Handled;
+
+    /// <summary>
     /// The channels in use, for the check.
     /// </summary>
     public IReadOnlyList<ClerkChannelUse> Channels => _channels;
