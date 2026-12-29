@@ -4412,6 +4412,7 @@ Players can appeal server bans and role bans on Discord. Set-up: `Docs/discord-b
 - The public post shows date and length. The reason follows only when staff release it or write a public version. Other accounts, the banning admin and the talk of staff are never public.
 - Accept, Shorten and Deny act at once, each with a reason. Whoever gave the ban may lift and shorten it, but not deny. Nobody decides about a ban of one of their own accounts.
 - After a denial a server ban without an end can't be appealed again; other bans after 30 days. Staff can allow another appeal.
+- If whoever gave the ban shortens it, the player can appeal again at once (2026-12-29).
 - One open appeal and one waiting time for each ban. Three appeals per person on Discord and day. The public post of a ban from the running round waits for the end of the round.
 - Somebody who is only matched by their connection or computer has no public post, learns nothing about the other person's ban, and never blocks the person whom the ban names.
 
@@ -4436,6 +4437,14 @@ Players can appeal server bans and role bans on Discord. Set-up: `Docs/discord-b
 - If the bot moves to another Discord server, appeals without a finished decision come along and get new posts there. Otherwise nobody could decide them, and they would block the ban for good.
 - **Also changed for `/unban`:** lifting a role ban now takes effect at once also for players in the game who were only matched by it. Before, they had to connect again.
 
+### The owner has no limits (2026-12-29)
+
+- Asked for by the owner. Setting `discord.owner_ids`, empty by default. The real number is not in the project, because everybody can read it.
+- For an owner these don't hold: the three limits per hour, the rule against kicking and banning staff of the same or a higher rank, the rules about their own bans (lifting, deciding, denying), and that a server ban takes the
+  rights on Discord away. So an owner whom somebody bans can lift that themselves.
+- Still in force: the rights in the game and `clerkconfirm`, the second click, both logs, the staff channels and `clerkstop`. An owner can't kick or ban themselves.
+- An owner who shortens a ban that they gave themselves starts the usual 30 days, because they could deny as well.
+
 ### Known limits
 
 - With the log level "debug" the engine also logs what refused players read, with the code. The normal level is "info", and then it doesn't.
@@ -4449,7 +4458,6 @@ Players can appeal server bans and role bans on Discord. Set-up: `Docs/discord-b
 ### Open for the owner
 
 - Shortening counts for the limit of lifted bans, and the player waits 30 days after it. Right?
-- Whoever gave the ban can shorten it by very little. Then the player may appeal again at once. Is that enough, or should there be a smallest cut, or should somebody else have to shorten?
 - Is the denial of somebody who is only matched by a ban without an end final too?
 - May whoever gave the ban release its reason, and press "Allow another appeal"? Now they may.
 - Should the public post name the roles of a role ban? Should staff be able to hide a released reason again? Now neither.
@@ -4463,4 +4471,6 @@ Players can appeal server bans and role bans on Discord. Set-up: `Docs/discord-b
 - 170 tests of administration, notes, bans, commands and connection pass. `PardonTest` expects that its ban and its unban have the number 1, so the tests of the bot now set both counters back when they are done.
 - Of 424 tests of the database, merits and standing, 417 passed and 6 were left out, because this PostgreSQL asks for no password. One merit test (`ChangeInFlightAtCleanupDoesNotReachTheNextRound`) failed because the client
   got a sound without a file name. That has nothing to do with appeals, and it passed in two more runs.
-- Not run: the complete integration tests, pre-commit, and PostgreSQL 17, which the live server has. **Nothing was tried on a real Discord,** and a code from the real ban screen needs a real account, because test players count as guests.
+- Joined with stage 7, and with the setting for the owner: the Release build (32 warnings) and the YAML linter pass, and so do 178 tests of administration, notes, bans, commands and migrations and all Discord tests.
+  The answer to `/clerk check` is longer than one message now, so its tests read all parts.
+- Not run: the complete integration tests, and PostgreSQL 17, which the live server has. **Nothing was tried on a real Discord,** and a code from the real ban screen needs a real account, because test players count as guests.

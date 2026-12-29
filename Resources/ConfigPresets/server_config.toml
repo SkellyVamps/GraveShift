@@ -227,6 +227,9 @@ staff_actions_per_hour = 5
 staff_unbans_per_hour = 5
 # Ending or restarting the round:
 staff_restarts_per_hour = 3
+# Discord numbers of the owners of the server, with commas between them. These limits don't hold for them, and neither do the rules about
+# staff of the same rank and about their own bans. They still need their rights in the game. "clerkstop" stops them too.
+owner_ids = ""
 # Channel with the message through which players link their accounts. If this is empty, the bot posts no such message.
 link_channel_id = ""
 # How many minutes a code from the lobby can be used.

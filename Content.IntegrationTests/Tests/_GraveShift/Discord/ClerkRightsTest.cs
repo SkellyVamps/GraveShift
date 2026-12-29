@@ -4,6 +4,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using Content.Goobstation.Common._GraveShift.Discord;
 using Content.Goobstation.Server._GraveShift.Discord.Core;
 using Content.Server.Administration.Managers;
 using Content.Server.Database;
@@ -156,6 +157,10 @@ public sealed class ClerkRightsTest : ClerkTest
         await Ban(other);
         actor = await Get();
         Assert.That((actor?.Account, actor?.Banned, actor?.Admin), Is.EqualTo(((NetUserId?) Player, (bool?) true, (AdminData?) null)));
+
+        await Set(ClerkCVars.OwnerIds, PlayerDiscord.ToString());
+        actor = await Get();
+        Assert.That((actor?.IsOwner, actor?.Banned, actor?.Has(AdminFlags.Ban)), Is.EqualTo(((bool?) true, (bool?) false, (bool?) true)), "An owner can lift it.");
     }
 
     [TestCase(HwidType.Modern, true, true)]

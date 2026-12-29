@@ -89,6 +89,7 @@ clerk-check-host = { $count ->
    *[other] These hosts have no entry in the permissions panel: { $names }.
 } They should get one: while they are away, their rights do not count here, and after a restart I may not know that they are hosts.
 clerk-check-actions-on = Staff actions from Discord are allowed.
+clerk-check-owners = owners of the server, for whom these limits don't hold: { $owners }
 clerk-check-limit = { $limit ->
     [0] { $kind ->
         [Ban] There is no limit for bans, role bans and kicks

@@ -24,4 +24,11 @@ public sealed partial class ClerkCVars
     /// </summary>
     public static readonly CVarDef<int> StaffRestartsPerHour =
         CVarDef.Create("discord.staff_restarts_per_hour", 3, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Discord numbers of the owners of the server, with commas between them. The limits above don't hold for them, and neither do the
+    /// rules about staff of the same rank and about their own bans. They still need their rights in the game.
+    /// </summary>
+    public static readonly CVarDef<string> OwnerIds =
+        CVarDef.Create("discord.owner_ids", "", CVar.SERVERONLY);
 }

@@ -654,6 +654,10 @@ public sealed partial class ClerkSystem
             Add(limit > 0, "clerk-check-limit", ("kind", kinds[0].ToString()), ("limit", limit), ("setting", setting.Name));
         }
 
+        var owners = ClerkText.ReadNumbers(_cfg.GetCVar(ClerkCVars.OwnerIds));
+        if (owners.Count > 0)
+            Add(true, "clerk-check-owners", ("owners", string.Join(", ", owners.Select(owner => $"<@{owner}>"))));
+
         if (_cfg.GetCVar(CCVars.OocDiscordChannelId) != string.Empty)
             Add(false, "clerk-check-ooc", ("setting", CCVars.OocDiscordChannelId.Name));
 

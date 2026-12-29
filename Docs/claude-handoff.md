@@ -49,8 +49,8 @@ Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the
 - The ban screen no longer names the admin (done with stage 5, it was planned for stage 6).
 - **Still to build:** the staff menu (`Docs/Designs/discord-bot.md`) and stage 8, the end of the guide and the trial. Stage 7, patron perks, is silent until a role
   number is filled in. The rule for the 7 days is `Patrons/PatronGrace.cs`.
-- All Discord tests in one process can run out of memory. Run them in four parts: `ClerkCoreTest`, `ClerkDispatchTest`, then `ClerkRound`, `ClerkOoc`, `ClerkAhelp`,
-  `ClerkAdminChat` and `ClerkBridge` together, then the rest. The relay of admin help to a webhook only works in Release builds, so its tests do too.
+- All Discord tests in one process can run out of memory. Run them in five parts: `ClerkCoreTest`, `ClerkDispatchTest`, then `ClerkRound`, `ClerkOoc`, `ClerkAhelp`,
+  `ClerkAdminChat` and `ClerkBridge` together, then `Appeal` and `DatabaseTest`, then the rest. The relay of admin help to a webhook only works in Release builds, so its tests do too.
 - **Stage 6, ban appeals, is built and not tried on a real Discord:** `Appeals/` (`ClerkAppealSystem` in several files: `Forms` for the player, `Posts`, `PostTexts` and `Appellants` for what stands on Discord, `Decisions` for staff),
   the codes of the ban screen in `Content.Server/_GraveShift/Connection/AppealCodeManager.cs`, migration `GraveShiftBanAppeals`. The row in `gs_ban_appeal` is the truth: whoever changes it calls `WorkSoon`, which
   brings the ban and the posts to that state and is safe to repeat. The heartbeat does the same once a minute. Off until all three channels are set.

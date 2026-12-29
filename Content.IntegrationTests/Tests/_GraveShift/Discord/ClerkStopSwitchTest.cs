@@ -59,6 +59,8 @@ public sealed class ClerkStopSwitchTest : ClerkTest
         Assert.That(FileThere, Is.False, "The file would stop the next test.");
     }
 
+    private async Task<string> ReadCheck() => WholeText(await AsAdministrator("clerk check"));
+
     private Task<FakeInteraction> AsAdministrator(string route)
     {
         Clock.Now += TimeSpan.FromSeconds(2);
@@ -166,7 +168,7 @@ public sealed class ClerkStopSwitchTest : ClerkTest
             Assert.That(Log, Has.Count.EqualTo(1));
         }
 
-        Assert.That((await AsAdministrator("clerk check")).Text, Does.Contain("Staff actions from Discord are switched off."));
+        Assert.That(await ReadCheck(), Does.Contain("Staff actions from Discord are switched off."));
         await Set(ClerkCVars.StaffActions, false);
         await Set(ClerkCVars.StaffActions, true);
         Assert.That(Clerk.StaffActionsAllowed, Is.False, "The setting is not enough.");
@@ -228,12 +230,12 @@ public sealed class ClerkStopSwitchTest : ClerkTest
             Assert.That(await Type("clerkstop"), Does.Contain("stopped already").And.Contain("Error: The file"));
         });
         Assert.That(faults, Is.EqualTo(2), "Each stop tries again.");
-        Assert.That((await AsAdministrator("clerk check")).Text, Does.Contain("can't be written"));
+        Assert.That(await ReadCheck(), Does.Contain("can't be written"));
 
         await Server.WaitPost(() => Clerk.DataFolder = _folder);
         await Type("clerkstop");
         Assert.That(FileThere, "The second try has worked.");
-        Assert.That((await AsAdministrator("clerk check")).Text, Does.Not.Contain("can't be written"));
+        Assert.That(await ReadCheck(), Does.Not.Contain("can't be written"));
     }
 
     [Test]

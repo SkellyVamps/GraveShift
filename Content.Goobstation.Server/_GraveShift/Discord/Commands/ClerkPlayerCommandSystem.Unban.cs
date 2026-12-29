@@ -92,6 +92,9 @@ public sealed partial class ClerkPlayerCommandSystem
         if (ban.ExpirationTime <= DateTimeOffset.UtcNow)
             return Describe(ChangeBanStatus.Over, number);
 
+        if (staff.IsOwner)
+            return null;
+
         // The ban can name an account of their own beside the one that they typed.
         foreach (var account in ban.UserIds)
         {

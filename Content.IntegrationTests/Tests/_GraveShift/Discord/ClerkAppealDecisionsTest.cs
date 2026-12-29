@@ -256,6 +256,25 @@ public sealed class ClerkAppealDecisionsTest : ClerkAppealTest
         }
     }
 
+    [Test]
+    [Description("An owner may deny the appeal against their own ban, and decide about one that hits their own account.")]
+    public async Task OwnerDecidesEverything()
+    {
+        await Set(ClerkCVars.OwnerIds, StaffDiscord.ToString());
+        await Set(ClerkCVars.StaffUnbansPerHour, 1);
+        var appeal = await PutAll(await PutBan([Player], DateTimeOffset.UtcNow.AddDays(100), _staff));
+        Assert.That(await Do(Deny, appeal), Does.Contain("is denied. The player can appeal again after the waiting time."));
+        appeal = await Read(appeal);
+        Assert.That(appeal.RetryAt, Is.EqualTo(Clock.Now.AddDays(30)).Within(TimeSpan.FromMinutes(1)));
+
+        for (var i = 0; i < 2; i++)
+        {
+            var ban = await PutBan([Player, _staff], roles: [Job]);
+            Assert.That(await Do(Accept, await PutAll(ban)), Does.StartWith("The appeal is accepted."));
+            Assert.That((await Read(ban)).Unban, Is.Not.Null);
+        }
+    }
+
     [TestCase(false, "9999 months")]
     [TestCase(true, null)]
     [Description("Whoever gave the ban can't put the player off by making it hardly shorter: there is no waiting time, so somebody else can decide.")]

@@ -191,6 +191,7 @@ You can leave these as they are, or change them:
 | `staff_actions = true` | `false` stops everything that staff can do in the game or look up from Discord. `true` does not end a stop by `clerkstop`, see the end of this page |
 | `staff_actions_per_hour = 5` | How many bans, role bans and kicks together one staff member can make from Discord in an hour. 0 for no limit |
 | `staff_unbans_per_hour = 5` | How many bans one staff member can lift from Discord in an hour. 0 for no limit |
+| `owner_ids = ""` | Discord numbers of the owners of the server, with commas between them. For them the three limits per hour don't hold, and neither do the rules about staff of the same or a higher rank and about their own bans. They still need their rights in the game, and can't kick or ban themselves. Whoever steals such a Discord account has no limit either, so protect it with two-factor sign-in; `clerkstop` works on it too |
 | `booster_perks = true` | People who boost your Discord server get the lowest patron level. Only works when at least one patron role is filled in, see step 13 |
 | `patron_grace_days = 7` | How many days patron perks go on after the role is gone. 0 ends them at once |
 | `staff_restarts_per_hour = 3` | How many times one staff member can end or restart the round from Discord in an hour. 0 for no limit |

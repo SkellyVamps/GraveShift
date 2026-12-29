@@ -212,6 +212,39 @@ public sealed class ClerkActionsTest : ClerkTest
     }
 
     [Test]
+    [Description("The limits and the rules about rank and own bans don't hold for owners, but they need their rights and can't punish themselves.")]
+    public async Task Owner()
+    {
+        await Prepare();
+        await Set(ClerkCVars.OwnerIds, $"{Stranger}, {PlayerDiscord}");
+        await Set(ClerkCVars.StaffActionsPerHour, 1);
+        await GiveRights(_bob, Rights | AdminFlags.Host);
+        _action = _action with { Counts = DiscordActionKind.Kick, Target = _bob, Rule = ClerkTargetRule.LowerRights };
+        for (var i = 0; i < 3; i++)
+        {
+            Assert.That(await AskAndConfirm(), Is.EqualTo("Bob is gone."));
+        }
+
+        Assert.That(await Next(), Is.Not.Null, "It is written down all the same.");
+
+        _action = _action with { Target = Player };
+        Assert.That((await Ask()).Text, Does.StartWith("This person has the same rights as you"));
+        _action = _action with { Counts = null, Rule = ClerkTargetRule.NotOneself };
+        Assert.That((await Ask()).Text, Is.EqualTo("Kick Bob?"));
+
+        // Somebody else is the owner now, and what was done before counts.
+        await Set(ClerkCVars.OwnerIds, Stranger.ToString());
+        Assert.That((await Ask()).Text, Does.StartWith("That is about an account of your own."));
+        _action = _action with { Counts = DiscordActionKind.Kick, Target = _bob, Rule = ClerkTargetRule.Anybody };
+        Assert.That((await Ask()).Text, Does.StartWith("That was your last ban, role ban or kick"));
+
+        await Set(ClerkCVars.OwnerIds, PlayerDiscord.ToString());
+        await SetRights(AdminFlags.Admin);
+        Assert.That((await Ask()).Text, Is.Not.EqualTo("Kick Bob?"), "Being the owner gives no rights.");
+        Assert.That(_done, Is.EqualTo(3));
+    }
+
+    [Test]
     [Description("What did not happen does not count. After an error nobody knows, so it does.")]
     public async Task Counting()
     {

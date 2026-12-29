@@ -4,6 +4,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Goobstation.Common._GraveShift.Discord;
 using Content.Server.Administration.Managers;
 using Content.Server.Database;
 using Content.Shared.Administration;
@@ -29,6 +30,12 @@ namespace Content.Goobstation.Server._GraveShift.Discord.Core;
 /// <param name="Banned">Whether the account has rights that don't count, because of a server ban. See <see cref="ClerkRights.IsBanned"/>.</param>
 public sealed record ClerkActor(ulong Discord, NetUserId Account, string Name, AdminData? Admin, bool Unconfirmed, bool Banned = false)
 {
+    /// <summary>
+    /// Whether the person is an owner of the server, see <see cref="ClerkCVars.OwnerIds"/>. It gives no rights. It only lifts the limits
+    /// per hour, and the rules about staff of the same rank and about one's own bans.
+    /// </summary>
+    public bool IsOwner { get; init; }
+
     /// <summary>
     /// Whether the person has all of these rights.
     /// </summary>
@@ -76,9 +83,11 @@ public sealed partial class ClerkRights(ClerkSystem clerk)
         // Staff who stepped down keep their rights on Discord.
         var admin = Connected(link.Player) ?? (await _admins.GetAdminDataOffline(link.Player))?.Data;
         var unconfirmed = admin != null && link.RightsConfirmedAt == null;
+        var owner = ClerkText.ReadNumbers(_cfg.GetCVar(ClerkCVars.OwnerIds)).Contains(discord);
         // Whoever may not enter the game does not act there through Discord either. Players are not looked at, they have no rights to lose.
-        var banned = admin != null && !unconfirmed && await IsBanned(discord);
-        return new ClerkActor(discord, link.Player, link.PlayerName, unconfirmed || banned ? null : admin, unconfirmed, banned);
+        // Owners can lift a ban that somebody gave them.
+        var banned = admin != null && !unconfirmed && !owner && await IsBanned(discord);
+        return new ClerkActor(discord, link.Player, link.PlayerName, unconfirmed || banned ? null : admin, unconfirmed, banned) { IsOwner = owner };
     }
 
     /// <summary>
@@ -202,12 +211,16 @@ public sealed partial class ClerkRights(ClerkSystem clerk)
     /// <summary>
     /// Whether somebody may kick or ban an account from Discord: only if they have all rights that its owner has, and at least one more.
     /// Accounts without rights are free for all. Nobody is above themselves, so this also protects from a ban of one's own account.
+    /// Owners may punish everybody but themselves.
     /// </summary>
     /// <remarks>
     /// All accounts count that are or were linked to the same person, because a ban on any of them takes the rights on Discord away.
     /// </remarks>
     public async Task<bool> MayPunish(ClerkActor actor, NetUserId account)
     {
+        if (actor.IsOwner)
+            return !await IsOwn(actor, account);
+
         var needed = await RightsOf(await AccountsOfOwner(account));
         return needed == AdminFlags.None || actor.Has(needed) && actor.Admin!.Flags != needed;
     }

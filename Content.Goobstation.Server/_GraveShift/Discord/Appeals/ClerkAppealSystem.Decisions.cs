@@ -146,11 +146,12 @@ public sealed partial class ClerkAppealSystem
                     if (refusal != null)
                         return refusal;
 
-                    gaveBan = ban!.BanningAdmin is { } admin && await _clerk.Rights.IsOwn(asked.Actor!, admin);
+                    // Owners may deny too, so for them it is a ban like any other.
+                    gaveBan = !asked.Actor!.IsOwner && ban!.BanningAdmin is { } admin && await _clerk.Rights.IsOwn(asked.Actor!, admin);
                     if (gaveBan && status == BanAppealStatus.Denied)
                         return Loc.GetString("clerk-appeal-deny-own-ban");
 
-                    return end != null && (end <= DateTimeOffset.UtcNow || ban.ExpirationTime <= end)
+                    return end != null && (end <= DateTimeOffset.UtcNow || ban!.ExpirationTime <= end)
                         ? Loc.GetString("clerk-appeal-decision-end-bad")
                         : null;
                 },
@@ -259,6 +260,9 @@ public sealed partial class ClerkAppealSystem
             WorkSoon(appeal.Id);
             return (null, Loc.GetString("clerk-appeal-ban-over"));
         }
+
+        if (staff.IsOwner)
+            return (ban, null);
 
         // Whoever was only matched is not named by the ban, but it keeps them out all the same.
         var own = appeal.Discord == staff.Discord || await _clerk.Rights.IsOwn(staff, appeal.Player);

@@ -396,6 +396,11 @@ public abstract class ClerkTest : GameTest
     #region What people do on Discord. Each waits until the bot is done.
 
     /// <summary>
+    /// An answer that can be longer than one message, with all of its parts.
+    /// </summary>
+    protected static string WholeText(FakeInteraction answer) => string.Join('\n', answer.FollowUps.Select(f => f.Post.Text).Prepend(answer.Text));
+
+    /// <summary>
     /// Uses a slash command.
     /// </summary>
     /// <param name="name">"link" or "links show".</param>

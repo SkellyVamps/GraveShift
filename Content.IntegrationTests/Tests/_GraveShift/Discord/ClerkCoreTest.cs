@@ -284,6 +284,8 @@ public sealed class ClerkCoreTest : ClerkTest
         Assert.That(tooFast.Text, Does.StartWith("One thing at a time."));
     }
 
+    private async Task<string> ReadCheck() => WholeText(await AsAdministrator("clerk check"));
+
     private Task<FakeInteraction> AsAdministrator(string route, ClerkInteractionKind kind = ClerkInteractionKind.Command)
     {
         Clock.Now += TimeSpan.FromSeconds(2);
@@ -314,7 +316,7 @@ public sealed class ClerkCoreTest : ClerkTest
         Assert.That(Clerk.ChannelWorks(ClerkCVars.StaffLogChannel));
 
         Assert.That((await Command(Stranger, "clerk check")).Text, Does.StartWith("I don't know who you are"));
-        var check = (await AsAdministrator("clerk check")).Text;
+        var check = await ReadCheck();
         Assert.That(check, Does.Contain("\u2713 the staff log: <#2001>").And.Contain("\u2717 the test: I am missing these rights: "));
 
         // Something fails because the channel is gone, so the bot looks again by itself.
@@ -349,15 +351,15 @@ public sealed class ClerkCoreTest : ClerkTest
         Assert.That(Clerk.ChannelWorks(ClerkCVars.LinkChannel), "It works without that right.");
 
         await Set(CCVars.DiscordAhelpMention, "77");
-        var check = (await AsAdministrator("clerk check")).Text;
+        var check = await ReadCheck();
         Assert.That(check, Does.Contain("This host has no entry in the permissions panel: "), "The test player is one until they get other rights.");
         Assert.That(check, Does.Contain("the test: it runs, but I could do more with these rights: Manage Messages.")
             .And.Contain($"the test role: there is no role with the number in {CCVars.DiscordAhelpMention.Name}."));
 
         Discord.Roles.Add(new FakeRole { Id = 77, Name = "Staff" });
-        Assert.That((await AsAdministrator("clerk check")).Text, Does.Contain("\u2713 the test role: <@&77>"));
+        Assert.That(await ReadCheck(), Does.Contain("\u2713 the test role: <@&77>"));
         await Set(CCVars.DiscordAhelpMention, "");
-        Assert.That((await AsAdministrator("clerk check")).Text, Does.Contain("\u2713 the test role: no role is set"));
+        Assert.That(await ReadCheck(), Does.Contain("\u2713 the test role: no role is set"));
     }
 
     [Test]
@@ -398,7 +400,11 @@ public sealed class ClerkCoreTest : ClerkTest
     public async Task CheckWithMoreLines()
     {
         await Server.WaitPost(() => Clerk.AddCheck(() => Task.FromResult<IReadOnlyList<ClerkCheckLine>>([new(true, "All is well."), new(false, "All is lost.")])));
-        Assert.That((await AsAdministrator("clerk check")).Text, Does.Contain("\u2713 All is well.").And.Contain("\u2717 All is lost."));
+        await Set(ClerkCVars.OwnerIds, $"{Stranger}, {PlayerDiscord}");
+
+        var text = await ReadCheck();
+        Assert.That(text, Does.Contain("\u2713 All is well.").And.Contain("\u2717 All is lost."));
+        Assert.That(text, Does.Contain($"\u2713 owners of the server, for whom these limits don't hold: <@{Stranger}>, <@{PlayerDiscord}>"));
     }
 
     [Test]
@@ -438,11 +444,11 @@ public sealed class ClerkCoreTest : ClerkTest
         Assert.That((await AsAdministrator("clerk roles")).Text, Does.StartWith("All my roles exist"));
 
         role.Position = 100;
-        Assert.That((await AsAdministrator("clerk check")).Text, Does.Contain("My own role has to stand above these"));
+        Assert.That(await ReadCheck(), Does.Contain("My own role has to stand above these"));
 
         Assert.That((await AsAdministrator("clerk stop")).Text, Does.StartWith("The desk is closed."));
         Assert.That(Server.CfgMan.GetCVar(ClerkCVars.StaffActions), Is.False);
-        Assert.That((await AsAdministrator("clerk check")).Text, Does.Contain("Staff actions from Discord are switched off."));
+        Assert.That(await ReadCheck(), Does.Contain("Staff actions from Discord are switched off."));
     }
 
     private const string PanelText = "A test panel.";

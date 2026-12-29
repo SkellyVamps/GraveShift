@@ -24,7 +24,7 @@ public enum ClerkTargetRule : byte
     LowerRights,
 
     /// <summary>
-    /// None of the staff member's own accounts. For lifting bans.
+    /// None of the staff member's own accounts, except for owners. For lifting bans.
     /// </summary>
     NotOneself,
 }
@@ -245,7 +245,7 @@ public sealed partial class ClerkActions(ClerkSystem clerk)
                 kind,
                 action.Target,
                 kinds,
-                _cfg.GetCVar(setting),
+                LimitFor(call.Actor, setting),
                 Window,
                 _clerk.Clock.GetUtcNow());
             if (ticket.NextAt is { } next)
@@ -301,7 +301,7 @@ public sealed partial class ClerkActions(ClerkSystem clerk)
         {
             var (kinds, setting) = LimitOf(kind);
             var now = _clerk.Clock.GetUtcNow();
-            if (await _db.GetNextDiscordActionAsync(call.Actor!.Account, kinds, _cfg.GetCVar(setting), Window, now) is { } next)
+            if (await _db.GetNextDiscordActionAsync(call.Actor!.Account, kinds, LimitFor(call.Actor, setting), Window, now) is { } next)
                 return DescribeLimit(kind, next);
         }
 
@@ -314,7 +314,7 @@ public sealed partial class ClerkActions(ClerkSystem clerk)
         {
             case ClerkTargetRule.LowerRights when !await _clerk.Rights.MayPunish(call.Actor!, action.Target!.Value):
                 return Loc.GetString("clerk-action-equal-rights");
-            case ClerkTargetRule.NotOneself when await _clerk.Rights.IsOwn(call.Actor!, action.Target!.Value):
+            case ClerkTargetRule.NotOneself when !call.Actor!.IsOwner && await _clerk.Rights.IsOwn(call.Actor!, action.Target!.Value):
                 return Loc.GetString("clerk-action-oneself");
             default:
                 return null;
@@ -342,6 +342,9 @@ public sealed partial class ClerkActions(ClerkSystem clerk)
     {
         return Limits.Single(limit => limit.Kinds.Contains(kind));
     }
+
+    // 0 is no limit. What owners do is written down all the same.
+    private int LimitFor(ClerkActor actor, CVarDef<int> setting) => actor.IsOwner ? 0 : _cfg.GetCVar(setting);
 
     private string DescribeLimit(DiscordActionKind kind, DateTimeOffset next)
     {

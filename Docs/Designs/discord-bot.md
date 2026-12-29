@@ -80,6 +80,8 @@ This page starts with the owner's decisions. They are final unless the owner cha
 - Each needs the same right as in the game, on the linked account.
 - Safety: a second click to confirm, a log of every command in a staff channel and in the game's admin log, only in chosen staff channels, and at
   most 5 bans or kicks per person in an hour.
+- The owner (setting `discord.owner_ids`, 2026-12-29) has none of the limits per hour, and the rules about staff of the same rank and about own bans
+  don't hold for them, in appeals too. Rights in the game, the second click, the logs, the staff channels and the stop switch still count.
 
 ## Ban appeals
 
