@@ -562,6 +562,7 @@ test_refused() {
 newer-database update/trial/refused
 other-database update/trial/refused
 no-copy update/trial/refused
+wrong-config update/trial/refused
 wrong-login update/trial/refused
 no-database update/trial/refused
 no-rights update/trial/refused
@@ -613,6 +614,7 @@ test_wrong_settings() { # the server stays off until somebody has changed them
             [[ $trial == yes ]] && no "$reason: and the trial ends well" test -e "$S/update/trial/not-proven"
         done
     done <<'LINES'
+wrong-config|a mistake in its settings file server_config.toml|The console names the mistake and its line. Correct it.
 wrong-login|does not accept the user or the password|Check pg_username and pg_password under [database] in server_config.toml
 no-database|no database with the name|Check pg_database, pg_host and pg_port under [database] in server_config.toml|no
 no-database|no database with the name|the database was renamed or deleted in PostgreSQL. Bring it back there under the same name|yes

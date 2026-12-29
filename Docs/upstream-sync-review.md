@@ -4277,3 +4277,18 @@ PostgreSQL 17 was the official image (17.12, the one in `images.txt`), unpacked 
   The test had a normal limit of 1 second, so that a short block was enough. Now it is 5 seconds, and the test waits 9 instead of 4. On the live server the normal limit is 30 seconds: the whole game would have to be blocked that long while a
   step is made. Then the step is taken back, and on trial one of the two tries is used. This was not changed.
 - **Not tried:** the live database, Docker and Pelican, the message on the real Discord, the changed workflow on GitHub, 17 with the packaged server and a whole update. The complete integration tests were not run.
+
+## A mistake in the config file keeps the server off (2026-12-29)
+
+**The owner's decision:** "Refuse to start". The live server had `round_end_role` twice in `server_config.toml`. The engine then only logs an error and goes on without the whole file: another server name, no bot, and the old
+local SQLite database instead of PostgreSQL. It crashed there, but it could also have run like that.
+
+- `ConfigFileCheck` in `Content.Server/_GraveShift/Configuration` runs before the database is opened. It ends the game with code 1 and names each mistake on the console, with its line where that is known, and never with a value.
+- Mistakes are: a file that can't be read, a setting or section that is there twice, a value of the wrong kind (the engine leaves out that setting) and a list or date (the engine doesn't know them).
+- **Not a mistake:** a setting that nobody knows, because an update may have removed it. The engine already warns about it. A missing file is none either, as before.
+- With `start.sh` it counts as a wrong setting: no try is used, one message to staff, and the server stays off until somebody presses Start. The new reason is `wrong-config`.
+- The engine itself is unchanged, so its own long error still stands above our message.
+
+**Checks:** full Release build with 32 warnings (all the known NU1903). All tests of the config check, the updates and the bans from Discord: 477 passed with PostgreSQL 16, 6 left out because that one asks for no password.
+The script tests `refused` and `wrong_settings`: 380 checks. The real server with the owner's mistake ended with code 1, named both lines and made no database; with the mistake corrected it started.
+Not run: the complete integration tests, and the live server.

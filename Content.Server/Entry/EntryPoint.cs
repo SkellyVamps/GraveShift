@@ -105,6 +105,7 @@ namespace Content.Server.Entry
             Dependencies.BuildGraph();
             Dependencies.InjectDependencies(this);
 
+            Content.Server._GraveShift.Configuration.ConfigFileCheck.Run(_cfg, _res, _log); // GraveShift: before the database is opened
             LoadConfigPresets(_cfg, _res, _log.GetSawmill("configpreset"));
 
             var aczProvider = new ContentMagicAczProvider(Dependencies);

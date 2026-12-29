@@ -285,6 +285,7 @@ At one marked place before `MigrateAsync` (`ServerDbPostgres.cs:46-57`), Postgre
 | Check | If not |
 |---|---|
 | Can the database be reached? It waits up to 10 minutes, asking every 5 seconds. A wrong password, user or name doesn't wait, see below | reason `unreachable`: **no try is used**, one message "the database can't be reached", and the script starts the same version again, so it goes on waiting until the database is back or Stop is pressed |
+| Has `server_config.toml` a mistake? (since 2026-12-29, `ConfigFileCheck`, before the database is opened) | reason `wrong-config`: **no try is used, the server stays off**, and the console names the mistake. Also without `start.sh` the game ends with code 1 |
 | Does PostgreSQL say that a setting is wrong? (since 2026-12-29) | reasons `wrong-login`, `no-database`, `no-rights`, and `cannot-change` while it makes its steps: **no try is used, the server stays off**, and the message says what to check |
 | Does the database have steps that this version doesn't know? | reason `newer-database`. Covers an old release through Reinstall, a restored backup, and a name changed by hand in `current.txt` |
 | On trial: is it the same database (checksum of host, port, name) as in `trial/info`? | reason `other-database`. Also covers settings from `ROBUST_CVARS` or `--cvar`, which win over the file [S `BaseServer.cs:200-207`], and a lost config that would mean SQLite |

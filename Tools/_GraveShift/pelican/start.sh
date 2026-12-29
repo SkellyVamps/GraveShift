@@ -24,7 +24,7 @@
 #   update/trial/      deletes not-started and not-proven; makes migrating before it changes the database, and leaves it there, because the
 #                      time counts from the start of the game (deletes it only if a step fails); where = "lobby" or "round";
 #                      refused (without a trial: update/refused) = unreachable, newer-database, other-database, no-copy,
-#                      or because of wrong settings: wrong-login, no-database, no-rights,
+#                      or because of wrong settings: wrong-config (a mistake in the file itself), wrong-login, no-database, no-rights,
 #                      or cannot-change: the user may read the database, but not make its steps
 # Files for the game: update/result (RESULT VERSION WHY; WHY: see not_installed), update/trial/info, data/updates/last, data/updates/blocked,
 #                     data/clerk-stopped
@@ -677,6 +677,10 @@ refused() {
             text="this is not the database from before the update"
             check="Check engine, pg_host, pg_port and pg_database $place: they must be as before the update."
             more="If $CONFIG was lost or replaced, put back the one from before the update." ;;
+        wrong-config)
+            text="there is a mistake in its settings file $CONFIG"
+            check="The console names the mistake and its line. Correct it."
+            more="A setting may be there only once, under one section, and texts need quotes." ;;
         wrong-login)
             text="the database does not accept the user or the password from the settings"
             check="Check pg_username and pg_password $place."
