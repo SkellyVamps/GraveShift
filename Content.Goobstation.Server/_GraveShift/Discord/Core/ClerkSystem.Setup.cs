@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Goobstation.Common._GraveShift.Discord;
 using Content.Server._GraveShift.Discord;
+using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
@@ -34,6 +35,7 @@ public sealed partial class ClerkSystem
 {
     private static readonly TimeSpan CheckRetry = TimeSpan.FromMinutes(1);
 
+    [Dependency] private IAdminManager _admins = default!;
     [Dependency] private IServerDbManager _db = default!;
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private ServerGameTicker _ticker = default!;
@@ -601,9 +603,24 @@ public sealed partial class ClerkSystem
                 Add(true, "clerk-roles-complete");
         }
 
+        var hosts = new List<string>();
+        foreach (var host in _admins.AllAdmins.ToList())
+        {
+            if (await _admins.GetAdminDataOffline(host.UserId) == null)
+                hosts.Add(ClerkText.ToDiscord(host.Name));
+        }
+
+        if (hosts.Count > 0)
+            Add(false, "clerk-check-host", ("count", hosts.Count), ("names", string.Join(", ", hosts)));
+
         Add(StaffActionsAllowed, StaffActionsAllowed ? "clerk-check-actions-on" : "clerk-stopped");
         if (_stopNotKept)
             Add(false, "clerk-stop-not-kept", ("file", StopFile.Filename));
+        foreach (var (kinds, setting) in ClerkActions.Limits)
+        {
+            var limit = Math.Max(_cfg.GetCVar(setting), 0);
+            Add(limit > 0, "clerk-check-limit", ("kind", kinds[0].ToString()), ("limit", limit), ("setting", setting.Name));
+        }
 
         if (_cfg.GetCVar(CCVars.OocDiscordChannelId) != string.Empty)
             Add(false, "clerk-check-ooc", ("setting", CCVars.OocDiscordChannelId.Name));

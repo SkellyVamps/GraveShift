@@ -21,6 +21,8 @@ namespace Content.Goobstation.Server._GraveShift.Discord.Core;
 /// </remarks>
 public sealed partial class ClerkLog(ClerkSystem clerk)
 {
+    private const int MaxAsked = 600;
+
     [Dependency] private IAdminLogManager _adminLog = default!;
 
     private readonly ClerkSystem _clerk = clerk;
@@ -55,9 +57,11 @@ public sealed partial class ClerkLog(ClerkSystem clerk)
     /// <summary>
     /// Something was refused.
     /// </summary>
-    public void Refused(ClerkCall call, string why)
+    /// <param name="asked">What was asked for, as in <see cref="Before"/>. Null if that is not known.</param>
+    public void Refused(ClerkCall call, string why, string? asked = null)
     {
-        Write(call, "clerk-log-refused", why);
+        // The reason comes last and must not be cut off.
+        Write(call, "clerk-log-refused", why, asked == null ? string.Empty : ClerkText.Cut(asked, MaxAsked));
     }
 
     /// <summary>
@@ -69,17 +73,23 @@ public sealed partial class ClerkLog(ClerkSystem clerk)
         Post(Clean(text, people), ClerkText.OneLine(text));
     }
 
-    private void Write(ClerkCall call, string line, string what, params ulong[] people)
+    private void Write(ClerkCall call, string line, string what, params ulong[] people) => Write(call, line, what, string.Empty, people);
+
+    private void Write(ClerkCall call, string line, string what, string asked, params ulong[] people)
     {
         // Once for Discord, where names must not become formatting, and once as it is for the game.
         Post(
             Loc.GetString(line,
                 ("who", Who(call, ClerkText.Person(call.User), text => Clean(text))),
                 ("command", Clean(call.Name)),
+                ("known", asked != string.Empty),
+                ("asked", Clean(asked)),
                 ("what", Clean(what, people))),
             Loc.GetString(line,
                 ("who", Who(call, $"Discord {call.User}", ClerkText.OneLine)),
                 ("command", call.Name),
+                ("known", asked != string.Empty),
+                ("asked", ClerkText.OneLine(asked)),
                 ("what", ClerkText.OneLine(what))));
     }
 

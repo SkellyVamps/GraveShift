@@ -349,6 +349,7 @@ public sealed class ClerkCoreTest : ClerkTest
 
         await Set(CCVars.DiscordAhelpMention, "77");
         var check = (await AsAdministrator("clerk check")).Text;
+        Assert.That(check, Does.Contain("This host has no entry in the permissions panel: "), "The test player is one until they get other rights.");
         Assert.That(check, Does.Contain("the test: it runs, but I could do more with these rights: Manage Messages.")
             .And.Contain($"the test role: there is no role with the number in {CCVars.DiscordAhelpMention.Name}."));
 

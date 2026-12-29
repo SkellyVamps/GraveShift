@@ -679,6 +679,13 @@ public sealed class ClerkAhelpTest : ClerkAhelpTestBase
             Assert.That(text.Split($" line {i} b"), Has.Length.EqualTo(2), $"Line {i} must be there once.");
         }
 
+        // The relay deletes them after the webhook has answered, on a thread that Settle does not know.
+        for (var i = 0; i < 100 && (await Outbox()).Count > 0; i++)
+        {
+            await RunTicksSync(1);
+            await Task.Delay(10);
+        }
+
         Assert.That(await Outbox(), Is.Empty);
         Assert.That(Discord.Threads, Is.Empty);
     }

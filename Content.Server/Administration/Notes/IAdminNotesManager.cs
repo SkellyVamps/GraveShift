@@ -22,6 +22,10 @@ public interface IAdminNotesManager
     Task OpenEui(ICommonSession admin, NetUserId notedPlayer);
     Task OpenUserNotesEui(ICommonSession player);
     Task AddAdminRemark(ICommonSession createdBy, Guid player, NoteType type, string message, NoteSeverity? severity, bool secret, DateTime? expiryTime);
+    /// <summary>
+    /// GraveShift: the same for an author without a session. Returns the number of the note, or null if the player was never on this server.
+    /// </summary>
+    Task<int?> AddAdminRemark(NetUserId createdBy, string createdByName, Guid player, NoteType type, string message, NoteSeverity? severity, bool secret, DateTime? expiryTime);
     Task DeleteAdminRemark(int noteId, NoteType type, ICommonSession deletedBy);
     Task ModifyAdminRemark(int noteId, NoteType type, ICommonSession editedBy, string message, NoteSeverity? severity, bool secret, DateTime? expiryTime);
     /// <summary>

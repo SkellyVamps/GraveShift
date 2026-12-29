@@ -226,6 +226,31 @@ public sealed class ClerkOutboxTest : ClerkTest
         Assert.That(Sent(Channel), Is.Empty);
     }
 
+    [TestCase(true)]
+    [TestCase(false)]
+    [Description("The pause after a failed post ends when the post is dropped. What is handed in right after that does not wait.")]
+    public async Task NoPauseAfterDropping(bool onlyPosts)
+    {
+        var id = await await Post(outbox => outbox.Send(Channel, new ClerkPost("1")));
+        Break(ClerkErrorKind.Unreachable);
+        await Post(outbox => outbox.Send(Channel, new ClerkPost("tried")));
+        await Settle();
+        Discord.Fail = null;
+        var deleted = await Post(outbox =>
+        {
+            if (onlyPosts)
+                outbox.DropPosts(Channel);
+            else
+                outbox.Drop(Channel);
+            return outbox.Delete(Channel, id);
+        });
+
+        // The clock stands still.
+        await Settle();
+        Assert.That(deleted.IsCompletedSuccessfully);
+        Assert.That(Sent(Channel), Is.Empty);
+    }
+
     [Test]
     [Description("Roles change once a second, and private messages go out every two seconds.")]
     public async Task Pace()

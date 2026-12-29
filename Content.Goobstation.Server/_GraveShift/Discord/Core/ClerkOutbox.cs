@@ -245,8 +245,11 @@ public sealed class ClerkOutbox(ClerkSystem clerk)
     {
         lock (_lock)
         {
-            if (_channels.TryGetValue(channel, out var line))
-                Empty(line);
+            if (!_channels.TryGetValue(channel, out var line))
+                return;
+
+            Empty(line);
+            line.NotBefore = default;
         }
     }
 
@@ -261,6 +264,11 @@ public sealed class ClerkOutbox(ClerkSystem clerk)
                 return;
 
             line.Dropped |= line.UnderWay is { Posts: true };
+
+            // The pause belongs to the post that failed, so what comes next does not wait for it.
+            if (line.Jobs.First?.Value.Posts == true)
+                line.NotBefore = default;
+
             foreach (var job in line.Jobs.Where(j => j.Posts).ToList())
             {
                 line.Jobs.Remove(job);
@@ -385,10 +393,9 @@ public sealed class ClerkOutbox(ClerkSystem clerk)
         {
             Job? job = null;
             Task? bell = null;
-            TimeSpan? pause = null;
+            DateTimeOffset? until = null;
             lock (_lock)
             {
-                var left = line.NotBefore - _clerk.Clock.GetUtcNow();
                 if (line.Jobs.First == null)
                 {
                     line.HasWorker = false;
@@ -397,12 +404,12 @@ public sealed class ClerkOutbox(ClerkSystem clerk)
                     return;
                 }
 
-                if (_state != ClerkState.Ready || left > TimeSpan.Zero)
+                if (_state != ClerkState.Ready || line.NotBefore > _clerk.Clock.GetUtcNow())
                 {
                     line.Bell = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
                     bell = line.Bell.Task;
                     if (_state == ClerkState.Ready)
-                        pause = left;
+                        until = line.NotBefore;
                 }
                 else
                 {
@@ -414,24 +421,28 @@ public sealed class ClerkOutbox(ClerkSystem clerk)
             }
 
             if (job == null)
-                await Rest(bell!, pause);
+                await Rest(bell!, until);
             else
                 await Try(line, job);
         }
     }
 
-    private async Task Rest(Task bell, TimeSpan? pause)
+    private async Task Rest(Task bell, DateTimeOffset? until)
     {
-        if (pause is not { } time)
+        if (until is not { } end)
         {
             await bell;
             return;
         }
 
         // A timer counts whole milliseconds, and one that ends too early would only start the next.
-        time = TimeSpan.FromMilliseconds(Math.Ceiling(time.TotalMilliseconds));
+        var time = TimeSpan.FromMilliseconds(Math.Max(Math.Ceiling((end - _clerk.Clock.GetUtcNow()).TotalMilliseconds), 0));
         using var stop = new CancellationTokenSource();
-        await Task.WhenAny(bell, Task.Delay(time, _clerk.Clock, stop.Token));
+        var timer = Task.Delay(time, _clerk.Clock, stop.Token);
+
+        // If the clock was moved while the timer was made, it would ring too late.
+        if (_clerk.Clock.GetUtcNow() < end)
+            await Task.WhenAny(bell, timer);
         stop.Cancel();
     }
 

@@ -4122,3 +4122,112 @@ The stop switch:
 - The complete integration tests were not run on this state.
 - Not tried: the real Discord, above all the offer after a click, the public post from a private card, private messages, and how fast it lets roles change. All tests use a
   stand-in for it. Hundreds of linked players were not tried either.
+
+## Discord bot "Night Clerk", stage 5: staff commands, 2026-12-29
+
+Staff act on the game from their channel on Discord: `/online`, `/round`, `/server`, `/kick`, `/ban`, `/roleban`, `/unban`, `/note` and `/warn`. There is a new database
+migration (`GraveShiftDiscordActions`): **back up the database before the first start.**
+
+### Decided by the owner
+
+| Question | Answer |
+|---|---|
+| Staff against staff | From Discord nobody can kick, ban or role-ban staff with equal or higher rights. Nothing changes in the game |
+| Limits per person and hour | 5 bans, role bans and kicks together, 5 lifted bans, 3 ends or restarts of the round. Settings |
+| `/warn` | A message that pops up on joining and must be confirmed, kept in the notes. Staff see whether it was read |
+| `/server roleplay` | Needs the right Server, and there is the same command in the game: `setroleplaylevel` |
+
+### Choices made while building, all easy to change
+
+All actions go one way (`Core/ClerkActions.cs`): checks, card, click, all checks again, limit, staff log, action, staff log.
+
+- **"Equal or higher" looks at the whole person:** all rights of all accounts that are or were linked to the same Discord account count together, suspended entries too. A ban
+  on any of these accounts would take the rights on Discord away. Only somebody with all these rights and at least one more may act.
+- **Nobody can lift a ban on one of their own accounts from Discord.** In the game it works as before.
+- An action counts before it happens, and is taken back if it did not happen. **After an error it stays counted**, because nobody knows then whether it was done.
+- What staff do in the game does not count for the limits. 0 means no limit, and `/clerk check` points it out.
+- The counted actions (`gs_discord_action`) hold only game accounts and nothing from Discord, so they stay when somebody's Discord data is removed. They are deleted after 30 days.
+- `roleplaylevel` still only shows the level and needs the right Admin. Setting it is a command of its own, because it needs the right Server.
+- A warning uses the messages that the game already has. Whoever is in the game at that moment sees it at their next join. "Dismiss for now" shows it again at the join after that.
+- The test `MuchForTheWebhook` of stage 2 failed now and then, because it looked before the relay had deleted its last lines. It waits for that now.
+
+Round and server:
+
+- `/round mode` counts for one round, then the usual mode comes back. The card says for which round. A click after the round has started is refused, because it would mean another round.
+  Modes that the settings have switched off are refused and not suggested.
+- **On Discord only the person who asks sees the mode.** The staff log says that one was set, and only the admin log of the game names it. The lobby and the queue window in the game
+  show it to players as before.
+- `/round restart` works at any time, also in the lobby. Its card says that there are no closing scores. `/round start` counts for no limit.
+- `/online` shows account names, staff first. Hidden staff stand among the players, except for staff with the right Stealth. If they were missing, the number of players would give them
+  away. Staff who have stepped down to play stand among the players too.
+- `/server bunker` and `/server roleplay` last until the server restarts, then the config file counts again.
+
+Players:
+
+- **A ban also names the computer that the player used last**, like the ban command in the game. If somebody with the same or higher rights last came in from it, only the account is
+  banned. The card says so, but not who it is.
+- Names are looked up exactly. The card shows account number, first and last visit. Everything but `/kick` also works for players who are away.
+- A ban needs a length with its unit, or "Permanent" without a length. A role ban without a severity is High, in the game it is Medium.
+- A kicked player reads the reason, but not who it was.
+- The reason for lifting a ban is only in the staff log, because the game has no place for it.
+- The staff log gets the number of a note or warning, never its text or whether it is secret.
+
+### Answered by the owner on 2026-12-29, after it was built
+
+| Question | Answer | State |
+|---|---|---|
+| Lifting a ban on one's own account from Discord | Refused | As built |
+| A ban when staff with equal or higher rights last used the same computer | Only the account is banned | As built |
+| A mode that staff set from Discord | Hidden from players in the lobby and the queue window, where it shows as secret | **Not built yet** |
+| Modes that the settings have switched off | `/round mode` offers all modes, these too | **Not built yet** |
+| `/warn` for somebody who is in the game | The message appears at once, otherwise at the next join | **Not built yet** |
+| "Show my standing here" (stage 4) | At any time, also during a round, but only points of settled rounds | **Not built yet** |
+
+### Known limits
+
+- The game only knows the last computer of each account. Staff who last came in from another one are not noticed, and a ban of a shared computer hits them as well.
+- If somebody uses the stop switch at the moment when a ban is already being written, that ban still happens.
+- A host who only plays on the computer of the server and has no entry in the permissions panel is known to the bot from their first login after a start of the server. Between the start and that
+  login they are not protected. `/clerk check` names hosts without an entry.
+- Suggestions for `/unban` show number, end and reason of active bans to staff with the right Ban in the staff channel. The staff log says nothing about suggestions.
+- People mentioned in a reason or note become "@?", because Discord sends no names with commands. The card shows it before the click.
+
+### Checks
+
+- The Release build (32 warnings, all known NU1903) and the YAML linter pass. So do all 398 tests under `_GraveShift.Discord`, those of the database on SQLite and on PostgreSQL 16,
+  and 749 others: administration, `pardon`, notes, database, saved characters, lobby, rounds, roleplay level, game modes and `_GraveShift.Merits`.
+- The complete integration tests were not run on this state.
+- Not tried: the real Discord. All tests use a stand-in for it. Without a test: a restart while a server update waits, and a round that fails to start.
+
+## Discord bot "Night Clerk", stage 5: repairs after two reviews, 2026-12-29
+
+Two reviews of the finished stage found eight problems. All were real and are repaired.
+
+### Choices made while repairing, all easy to change
+
+- **The ban screen no longer names the admin** (owner's decision, planned for stage 6). It was brought forward: for the name the game asked the account service and waited for it, so the whole
+  server stood still, and if the service did not answer, the banned player stayed in the game. Reason, date and length stay. This holds for bans made in the game too.
+- **Hosts without an entry in the permissions panel are protected while they are away,** by the name in `console.login_host_user`, by `promotehost`, or by an earlier login from the computer of the
+  server. This also counts for changing their links. Their own rights on Discord still need an entry when they are away.
+- **A ban on the computer that a staff member's main account was used on last takes their rights on Discord away too,** as the game would not let them in either. A shared address does not count, because many
+  people can have the same one. The same check keeps such players from writing into the round's OOC from Discord.
+- **Nobody can lift a ban that names a computer of their own from Discord,** also one that names somebody else's account. All accounts count here that are or were linked to them.
+- A refused action is in the staff log with what was asked and about whom. Before, only the reason was there.
+- What a ban does with the computer is worked out before the last checks. So the stop switch works until the ban is really being written.
+- Suggestions for staff commands only come in the staff channels, where the commands work too.
+- `/round end` on an empty server says that the next lobby opens when somebody arrives, or with `/round restart`.
+- If the database gives a new lobby no number, `/round` works again right afterwards. Before, it stayed blocked until a later restart.
+
+### Open for the owner
+
+- Should a ban on the internet address of a staff member take their rights on Discord away too? The game refuses such a connection, but housemates, schools and some providers share an address.
+
+### Checks
+
+- The Release build (32 warnings, all known NU1903) and the YAML linter pass. So do all 409 tests under `_GraveShift.Discord`, those of the database on SQLite and on PostgreSQL 16.
+- 146 other tests pass (bans, administration, connection, commands, roleplay level, database, game ticking, lobby, round end, texts, join queue). They ran before the last repair, which only
+  concerns the outbox of the bot.
+- Two tests failed once each, `ClerkLinkTest.Erasing` and `ClerkOocTest.NotLater`. Both showed small faults in the outbox from stage 1, not in the tests: a pause could start too late if the clock
+  moved on meanwhile, and the pause after a failed post could hold up what came after it, for example locking the round thread. Both are repaired.
+- The complete integration tests and pre-commit were not run. Nothing was tried on the real Discord.
+- Seen in a test on SQLite, not looked into: saving a player without a hardware number fails with "The data is NULL at ordinal 0" if one was saved before. That is official code.

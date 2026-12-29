@@ -35,12 +35,18 @@ Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the
 
 - **Built, not tried on a real Discord:** stage 1 (connection, commands, buttons, forms, rights, staff log, stop switch, account linking), stage 2 (`Ahelp/`,
   `AdminChat/`; the game's side is in `Content.Server/_GraveShift/Administration/BwoinkSystem.Discord.cs`), stage 3 (`Rounds/`: round messages, round thread
-  with OOC, ping for a new lobby) and stage 4 (`Lookup/`: `/record` and `/lookup`; `Standing/`: roles and posts for standing; `Notices/`: private messages).
+  with OOC, ping for a new lobby), stage 4 (`Lookup/`: `/record` and `/lookup`; `Standing/`: roles and posts for standing; `Notices/`: private messages) and
+  stage 5 (`Commands/`: staff commands).
+- **Staff actions:** every action goes through `Core/ClerkActions.cs`: right, staff channel, stop switch, confirm click, staff against staff,
+  limits per hour, staff log. New actions, those of ban appeals too, use the same way.
 - **The stop switch survives a restart** (owner, 2026-12-29): `clerkstop` makes the file `clerk-stopped` in the server's data folder, only `clerkstart` deletes it.
-- Stage 2 brings the database migration `GraveShiftDiscordAhelp`, stage 4 `GraveShiftDiscordStanding`. The owner should back up the database before the first start.
+- Stage 2 brings the database migration `GraveShiftDiscordAhelp`, stage 4 `GraveShiftDiscordStanding`, stage 5 `GraveShiftDiscordActions`. The owner should back up the database before the first start.
 - **Nothing about standing may show on Discord before a round is settled.** New features ask `ClerkStandingSystem.PointsAreFinal`, or wait for its event `RoundDone`.
   `MeritSystem.RoundSettled` only comes when the points of antagonists were really taken back in the database.
-- **Still to build, in this order:** 5 staff commands, 6 ban appeals, 7 patron perks, 8 end of the guide and the trial.
+- **Decided by the owner on 2026-12-29 and not built yet:** a mode set from Discord is hidden from players (lobby and queue window show it as secret); `/round mode` offers all modes, also those
+  that are switched off; `/warn` appears at once for somebody in the game; "Show my standing here" works during a round too, with the points of settled rounds only.
+- The ban screen no longer names the admin (done with stage 5, it was planned for stage 6).
+- **Still to build, in this order:** 6 ban appeals, 7 patron perks, 8 end of the guide and the trial.
 - All Discord tests in one process can run out of memory. Run them in four parts: `ClerkCoreTest`, `ClerkDispatchTest`, then `ClerkRound`, `ClerkOoc`, `ClerkAhelp`,
   `ClerkAdminChat` and `ClerkBridge` together, then the rest. The relay of admin help to a webhook only works in Release builds, so its tests do too.
 

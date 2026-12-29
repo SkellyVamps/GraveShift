@@ -97,6 +97,16 @@ public sealed partial class RoleplayLevelSystem : EntitySystem
     }
 
     /// <summary>
+    /// Changes the setting until the server restarts. This round keeps its level, the next lobby takes the new one.
+    /// </summary>
+    /// <returns>The level that a new round would get now.</returns>
+    public RoleplayLevel SetMode(RoleplayLevelMode mode)
+    {
+        _cfg.SetCVar(RoleplayLevelCVars.Mode, mode.ToString().ToLowerInvariant());
+        return ReadSettings().At(Clock.GetUtcNow()).Level;
+    }
+
+    /// <summary>
     /// Reads the settings as they are now. What cannot be used is logged and replaced.
     /// </summary>
     public RoleplaySchedule ReadSettings()

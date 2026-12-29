@@ -439,6 +439,7 @@ namespace Content.Server.Administration.Managers
 
             if (promoteHost)
             {
+                RememberHost(session); // GraveShift
                 var data = new AdminData
                 {
                     Title = Loc.GetString("admin-manager-admin-data-host-title"),

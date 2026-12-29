@@ -9,6 +9,7 @@ using Content.Server.Administration.Managers;
 using Content.Server.Database;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
+using Content.Shared.Database;
 using Robust.Shared.Network;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Discord;
@@ -155,6 +156,83 @@ public sealed class ClerkRightsTest : ClerkTest
         await Ban(other);
         actor = await Get();
         Assert.That((actor?.Account, actor?.Banned, actor?.Admin), Is.EqualTo(((NetUserId?) Player, (bool?) true, (AdminData?) null)));
+    }
+
+    [TestCase(HwidType.Modern, true, true)]
+    [TestCase(HwidType.Modern, false, true)]
+    [TestCase(HwidType.Legacy, true, true)]
+    [TestCase(HwidType.Legacy, false, false)]
+    [Description("A ban on the computer that the main account was used on last counts too, as at the door of the game.")]
+    public async Task BannedComputer(HwidType type, bool setting, bool banned)
+    {
+        await SetRights(AdminFlags.Ban);
+        await LinkPlayer();
+        await Set(CCVars.BanHardwareIds, setting);
+        var main = new NetUserId(Guid.NewGuid());
+        MadeAccounts.Add(main);
+        var computer = new ImmutableTypedHwid([1, 2, 3, 4], type);
+        await OnServer(async () =>
+        {
+            // The rights of the player go over to an account that came in from this computer.
+            await Db.RemoveDiscordLinkAsync(Player, Player, "test", Clock.Now);
+            await Db.UpdatePlayerRecordAsync(main, "Main", IPAddress.Loopback, computer);
+            await Db.AddDiscordLinkAsync(PlayerDiscord, main, Player, "test", Clock.Now);
+            await Db.ConfirmDiscordRightsAsync(main, PlayerDiscord, Clock.Now);
+            await Db.AddAdminAsync(new Admin { UserId = main.UserId, Flags = [Flag(AdminFlags.Ban)] });
+            return true;
+        });
+        var actor = await Get();
+        Assert.That((actor?.Account, actor?.Banned, actor?.Has(AdminFlags.Ban)), Is.EqualTo(((NetUserId?) main, (bool?) false, (bool?) true)));
+
+        await OnServer(() => Db.AddBanAsync(new BanDef(null,
+            BanType.Server,
+            [new(Guid.NewGuid())],
+            [],
+            [computer],
+            DateTimeOffset.UtcNow,
+            null,
+            [],
+            TimeSpan.Zero,
+            "test",
+            NoteSeverity.High,
+            null,
+            null)));
+        actor = await Get();
+        Assert.That((actor?.Banned, actor?.Has(AdminFlags.Ban)), Is.EqualTo(((bool?) banned, (bool?) !banned)));
+    }
+
+    [Test]
+    [Description("Somebody who is a host because they play on the computer of the server is still known as one after they have left.")]
+    [TestOf(typeof(AdminManager))]
+    public async Task HostWithoutEntry()
+    {
+        await Set(CCVars.ConsoleLoginLocal, true);
+        await Server.WaitPost(() => Admins.ReloadAdmin(ServerSession!));
+        await Settle();
+        var player = Player;
+        var name = ServerSession!.Name;
+        Task<bool> IsHost() => OnServer(() => Admins.IsHostWithoutEntry(player));
+        var staff = new ClerkActor(1, new(Guid.NewGuid()), "x", new AdminData { Flags = AdminFlags.Ban, Active = true }, false);
+        Task<bool> MayPunish() => OnServer(() => Clerk.Rights.MayPunish(staff, player));
+
+        var net = Client.ResolveDependency<IClientNetManager>();
+        await Client.WaitPost(() => net.ClientDisconnect("For testing"));
+        await RunTicksSync(10);
+        Assert.That(Server.PlayerMan.PlayerCount, Is.Zero);
+        Assert.That(await IsHost());
+        Assert.That(await MayPunish(), Is.False);
+        Assert.That(await OnServer(() => Clerk.Rights.IsStaff(player)));
+
+        await Set(CCVars.ConsoleLoginLocal, false);
+        Assert.That(await IsHost(), Is.False, "It is not in the settings any more.");
+        Assert.That(await MayPunish());
+        await Set(CCVars.ConsoleLoginLocal, true);
+
+        // The pool needs the client back.
+        Client.SetConnectTarget(Server);
+        await Client.WaitPost(() => net.ClientConnect(null!, 0, name));
+        await RunTicksSync(30);
+        Assert.That(Server.PlayerMan.PlayerCount, Is.EqualTo(1));
     }
 
     [Test]

@@ -13,7 +13,7 @@ Parts marked **later** belong to features that are not finished yet. Skip them u
 1. Open <https://discord.com/developers/applications> in your browser and log in with your Discord account.
 2. Click **New Application**. Type `Night Clerk` as the name, tick the box for the terms, and click **Create**.
 3. On the page **General Information**, click the picture and upload `Docs/Branding/night-clerk.png` from this project.
-4. Click **Bot** in the list on the left. Upload the same picture there too, and check that the name is `Night Clerk`. Click **Save Changes**.
+4. Click **Bot** in the list on the left. Upload the same picture there too, upload `Docs/Branding/night-clerk-banner.png` as the banner, and check that the name is `Night Clerk`. Click **Save Changes**.
 5. Stay on this page and scroll down to **Privileged Gateway Intents**. Switch on these two:
    - **Server Members Intent**
    - **Message Content Intent**
@@ -192,6 +192,9 @@ You can leave these as they are, or change them:
 | `lobby_ping_minutes = 30` | The shortest time between two pings for a new lobby |
 | `round_end_role = ""` | The role that is pinged for a new lobby. If it is empty, the bot uses its own role "New Lobby", which players give themselves with a button |
 | `staff_actions = true` | `false` stops everything that staff can do in the game or look up from Discord. `true` does not end a stop by `clerkstop`, see the end of this page |
+| `staff_actions_per_hour = 5` | How many bans, role bans and kicks together one staff member can make from Discord in an hour. 0 for no limit |
+| `staff_unbans_per_hour = 5` | How many bans one staff member can lift from Discord in an hour. 0 for no limit |
+| `staff_restarts_per_hour = 3` | How many times one staff member can end or restart the round from Discord in an hour. 0 for no limit |
 
 You can keep the addresses in `ahelp_webhook`, `on_call_webhook` and `round_update_webhook`. These webhooks are silent while the bot is online, and step in when it has
 been away for a minute.
@@ -208,6 +211,8 @@ on the same computer as the server, or because your name is in the config file, 
 
 1. Join the game as an admin, press **F7** and open the **permissions panel**. The command `permissions` in the console opens it too.
 2. If your account is not in the list, add it, with all the rights you need. For everything, that includes `HOST`.
+
+Do this for every host. Without an entry, other staff may be able to ban a host from Discord. `/clerk check` names hosts who are in the game and have none.
 
 ## 9. The first start
 
@@ -241,10 +246,35 @@ They need to be linked and to have typed `clerkconfirm` (step 10), and their acc
 | `bot-commands` | depends on the command | |
 | `/lookup` in `bot-commands` | `ADMIN`, and `VIEWNOTES` for notes | Shows the record of a player: playtime, standing, bans, linked accounts, notes. Only you see the answer. `bot-log` says who looked up whom |
 
+For admin help:
+
 - **Notes that the player must not see** start with `//` at the beginning of a line. Staff in the game see them, the player does not. If `//` stands in the middle of
   a line, the bot passes on nothing and tells you so.
 - If the player has left, they get your answer when they come back.
 - Pictures stay on Discord. Only the text goes into the game.
+
+Staff commands only work in `bot-commands`. Only you see the answers. Every command except `/lookup` and `/online` shows a card first and waits for a click on **Confirm**,
+for 60 seconds.
+
+| Command | Right in the game | What it does |
+|---|---|---|
+| `/online` | `ADMIN` | Shows who is on the server. Hidden staff stand among the players, except for staff with `STEALTH` |
+| `/round start`, `/round end` | `ROUND` | Starts the round out of the lobby, or ends it with its closing scores |
+| `/round restart` | `ROUND` | Opens a new lobby at once, without closing scores |
+| `/round mode` | `ROUND` | Sets the game mode for one round. Modes in `disabled_presets` are refused |
+| `/server announce` | `ADMIN` | Says something to everybody on the server |
+| `/server bunker` | `SERVER` | Closes the server for new players, or opens it again |
+| `/server roleplay` | `SERVER` | Sets the roleplay level for the next rounds, until the server restarts. `setroleplaylevel` in the game does the same |
+| `/kick` | `MODERATOR` | Disconnects a player |
+| `/ban`, `/roleban` | `BAN` | Bans from the server, or from a job, an antagonist or a department. Without a length you have to choose "Permanent" yourself. The computer they used last is banned too, unless staff with the same or higher rights use it |
+| `/unban` | `BAN` | Lifts a ban or role ban |
+| `/note` | `EDITNOTES` | Writes a note about a player |
+| `/warn` | `EDITNOTES` | Writes a message that pops up when the player joins, until they confirm it. It stays in the notes, and `/lookup` shows whether it was read |
+
+- **Nobody can kick or ban staff with the same or higher rights from Discord,** and nobody can lift a ban on an account or a computer of their own. In the game both work as before.
+- **A server ban on one of your accounts, or on the computer that you used last, takes your rights on Discord away** until it is gone.
+- There are limits per person and hour, see step 7. `/clerk check` shows them.
+- `bot-log` gets an entry before each action and one with what came of it. For notes and warnings it only gets the number, not the text.
 
 ## 12. What players can do
 
@@ -268,6 +298,7 @@ The roles for standing come by themselves, but never during a round: whoever saw
 | The bot says that your account does not have a right | Steps 8 and 10: the entry in the permissions panel, the link, and `clerkconfirm` |
 | The bot cannot give a role | Step 4: its own role stands too low |
 | "Link Discord Account" does not appear in the game | The line in the section `[rmc]` is empty (step 7) |
+| The bot says that this was your last ban or restart for this hour | The limits from step 7. In the game there are none |
 
 **If you think that somebody has stolen the Discord account of a staff member,** do this in this order:
 

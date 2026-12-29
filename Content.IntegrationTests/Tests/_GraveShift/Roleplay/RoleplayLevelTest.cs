@@ -12,8 +12,10 @@ using Content.Goobstation.Common._GraveShift.Roleplay;
 using Content.Goobstation.Server._GraveShift.Roleplay;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
+using Content.Server.Administration;
 using Content.Server.GameTicking;
 using Content.Shared._GraveShift.Roleplay;
+using Content.Shared.Administration;
 using Content.Shared.GameTicking;
 using Robust.Client.State;
 using Robust.Client.UserInterface;
@@ -222,6 +224,48 @@ public sealed class RoleplayLevelTest : GameTest
             "A new round opened now: Medium roleplay",
             "Setting: schedule. Medium from Friday 6:00 PM to Monday 12:00 AM. Time there: Friday 6:00 PM (America/New_York).",
         }));
+    }
+
+    [Test]
+    [Description("The command changes the next rounds and not this one, and refuses what it does not know. It needs the right Server.")]
+    public async Task CommandSetsTheLevel()
+    {
+        await UseClock(LightTime);
+        await NewLobby();
+
+        var console = Server.ResolveDependency<IConsoleHost>();
+        var shell = new RecordingShell(console);
+        Task Set(params string[] args)
+        {
+            shell.Lines.Clear();
+            return Server.WaitPost(() => console.AvailableCommands["setroleplaylevel"].Execute(shell, "setroleplaylevel", args));
+        }
+
+        try
+        {
+            await Set("heavy");
+            Assert.That(shell.Lines.Single(), Does.StartWith("\"heavy\" is none of"));
+            await Set();
+            Assert.That(Server.CfgMan.GetCVar(RoleplayLevelCVars.Mode), Is.EqualTo("schedule"));
+
+            await Set("Medium");
+            Assert.That(Server.CfgMan.GetCVar(RoleplayLevelCVars.Mode), Is.EqualTo("medium"));
+            Assert.That(shell.Lines.Single(), Does.StartWith("The setting is now medium. A new round opened now: Medium roleplay. This round stays as it is: Light roleplay."));
+            await AssertLevel(OnScheduleLight, "This round keeps its level.");
+            await NewLobby();
+            await AssertLevel(new RoleplayLevelInfo(RoleplayLevel.Medium, null), "The next one has the new level.");
+
+            await Set("schedule");
+            await NewLobby();
+            await AssertLevel(OnScheduleLight, "The schedule counts again.");
+        }
+        finally
+        {
+            await Server.WaitPost(() => Server.CfgMan.SetCVar(RoleplayLevelCVars.Mode, "schedule"));
+        }
+
+        var rights = typeof(SetRoleplayLevelCommand).GetCustomAttribute<AdminCommandAttribute>();
+        Assert.That(rights?.Flags, Is.EqualTo(AdminFlags.Server));
     }
 
     [Test]

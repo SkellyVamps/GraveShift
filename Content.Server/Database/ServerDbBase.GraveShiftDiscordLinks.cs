@@ -452,6 +452,7 @@ public abstract partial class ServerDbBase
         }
 
         // The reward stays noted for the game account. Links, history and settings go together with the Discord account.
+        // What staff did from Discord (gs_discord_action) stays too: it holds only game accounts, and is deleted after 30 days.
         await context.LinkReward
             .Where(r => r.DiscordId == discord)
             .ExecuteUpdateAsync(set => set.SetProperty(r => r.DiscordId, (ulong?) null));

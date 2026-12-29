@@ -6,6 +6,7 @@ using Content.Server.Database;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
 using Robust.Shared.Network;
+using Robust.Shared.Player;
 
 namespace Content.Server.Administration.Managers;
 
@@ -34,10 +35,38 @@ public partial interface IAdminManager
     /// <see cref="Content.Shared.Administration.Managers.ISharedAdminManager.GetAdminData(Robust.Shared.Player.ICommonSession, bool)"/> first.
     /// </remarks>
     Task<OfflineAdminData?> GetAdminDataOffline(NetUserId user);
+
+    /// <summary>
+    /// Whether the game makes somebody a host at their login without looking at their admin entry, also while they are away.
+    /// </summary>
+    /// <remarks>
+    /// A host by "console.loginlocal" is only known from their first login after a start of the server until it stops.
+    /// </remarks>
+    Task<bool> IsHostWithoutEntry(NetUserId user);
 }
 
 public sealed partial class AdminManager
 {
+    /// <summary>
+    /// Who came in from the computer of the server.
+    /// </summary>
+    private readonly HashSet<NetUserId> _localPlayers = new();
+
+    public async Task<bool> IsHostWithoutEntry(NetUserId user)
+    {
+        if (_promotedPlayers.Contains(user) || _localPlayers.Contains(user) && _cfg.GetCVar(CCVars.ConsoleLoginLocal))
+            return true;
+
+        var name = _cfg.GetCVar(CCVars.ConsoleLoginHostUser);
+        return name != string.Empty && (await _dbManager.GetPlayerRecordByUserId(user))?.LastSeenUserName == name;
+    }
+
+    private void RememberHost(ICommonSession session)
+    {
+        if (IsLocal(session))
+            _localPlayers.Add(session.UserId);
+    }
+
     public async Task<OfflineAdminData?> GetAdminDataOffline(NetUserId user)
     {
         if (await _dbManager.GetAdminDataForAsync(user) is not { } entry)

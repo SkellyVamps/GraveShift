@@ -284,7 +284,7 @@ public sealed partial class ClerkSystem
         if (route.Need != AdminFlags.None || route.NeedsLink)
             call.Actor = await Rights.Get(call.User);
 
-        if (route.StaffChannelOnly && !ClerkText.ReadNumbers(_cfg.GetCVar(ClerkCVars.StaffCommandChannels)).Contains(call.Interaction.Channel))
+        if (IsWrongChannel(route, call.Interaction))
             return Loc.GetString("clerk-wrong-channel");
 
         if (route.Need == AdminFlags.None && !route.NeedsLink)
@@ -307,11 +307,17 @@ public sealed partial class ClerkSystem
             : Loc.GetString("clerk-denied", ("right", route.Need.ToString()));
     }
 
+    private bool IsWrongChannel(ClerkRoute route, IClerkInteraction interaction)
+    {
+        return route.StaffChannelOnly && !ClerkText.ReadNumbers(_cfg.GetCVar(ClerkCVars.StaffCommandChannels)).Contains(interaction.Channel);
+    }
+
     private Task Suggest(IClerkInteraction interaction)
     {
         IReadOnlyList<ClerkChoice> choices = [];
         if (interaction.Focused is { } option
             && _commands.TryGetValue(interaction.Route, out var command)
+            && !IsWrongChannel(command.Route, interaction)
             && (StaffActionsAllowed || !StopsWithSwitch(command.Route))
             && _suggesters.TryGetValue((interaction.Route, option), out var suggester))
         {

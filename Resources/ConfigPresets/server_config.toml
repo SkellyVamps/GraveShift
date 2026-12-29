@@ -219,6 +219,14 @@ staff_command_channel_ids = ""
 # Whether staff can act on the game and look up players from Discord. The command "clerkstop" stops it too, also over a restart: it makes
 # the file "clerk-stopped" in the data folder of the server, and as long as that is there, "true" here changes nothing. "clerkstart" ends it.
 staff_actions = true
+# How much one staff member can do from Discord in an hour. It limits the damage if somebody's Discord account is stolen. A restart of the
+# server does not start the hour anew. Nothing of this counts in the game. 0 for no limit.
+# Bans, role bans and kicks together:
+staff_actions_per_hour = 5
+# Lifted bans:
+staff_unbans_per_hour = 5
+# Ending or restarting the round:
+staff_restarts_per_hour = 3
 # Channel with the message through which players link their accounts. If this is empty, the bot posts no such message.
 link_channel_id = ""
 # How many minutes a code from the lobby can be used.

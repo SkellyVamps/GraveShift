@@ -64,9 +64,16 @@ roleplay-level-discord-running = { $level ->
    *[light] The current round stays light roleplay until it is over.
 }
 
-# Admin command
+# Admin commands
 cmd-roleplaylevel-desc = Shows the roleplay level of this round and what a new round would get.
 cmd-roleplaylevel-help = Usage: roleplaylevel
 cmd-roleplaylevel-current = This round: { $level }
 cmd-roleplaylevel-next = A new round opened now: { $level }
 cmd-roleplaylevel-setting = Setting: { $mode }. Medium from { $start } to { $end }. Time there: { $time } ({ $zone }).
+
+cmd-setroleplaylevel-desc = Sets the roleplay level for the next rounds, or gives it back to the schedule.
+cmd-setroleplaylevel-help = Usage: setroleplaylevel <light|medium|schedule>
+    This round keeps its level. The change counts from the next lobby on, until the server restarts. Then the config file counts again.
+cmd-setroleplaylevel-hint = <light|medium|schedule>
+cmd-setroleplaylevel-bad = "{ $mode }" is none of light, medium and schedule.
+cmd-setroleplaylevel-done = The setting is now { $mode }. A new round opened now: { $level }. This round stays as it is: { $current }. After a restart of the server, the config file counts again.

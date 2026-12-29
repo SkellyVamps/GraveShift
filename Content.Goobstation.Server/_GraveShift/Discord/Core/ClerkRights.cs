@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Collections.Immutable;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Managers;
 using Content.Server.Database;
 using Content.Shared.Administration;
+using Content.Shared.CCVar;
+using Content.Shared.Database;
 using Robust.Server.Player;
+using Robust.Shared.Configuration;
 using Robust.Shared.Network;
 
 namespace Content.Goobstation.Server._GraveShift.Discord.Core;
@@ -45,6 +49,7 @@ public sealed partial class ClerkRights(ClerkSystem clerk)
 
     [Dependency] private IServerDbManager _db = default!;
     [Dependency] private IAdminManager _admins = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IPlayerManager _players = default!;
 
     private readonly ClerkSystem _clerk = clerk;
@@ -77,19 +82,38 @@ public sealed partial class ClerkRights(ClerkSystem clerk)
     }
 
     /// <summary>
-    /// Whether any account that is or was linked to this person has an active server ban. Unlinking does not help.
+    /// Whether any account that is or was linked to this person has an active server ban, or the computer that their main account was used
+    /// on last. Unlinking does not help.
     /// </summary>
+    /// <remarks>
+    /// The game would not let them in either. It also looks at the address, but many people can share one, so it does not count here.
+    /// </remarks>
     public async Task<bool> IsBanned(ulong discord)
     {
-        var links = await _db.GetDiscordLinksAsync(discord);
-        var history = await _db.GetDiscordLinkHistoryAsync(discord);
-        foreach (var account in links.Select(link => link.Player).Concat(history.Select(link => link.Player)).Distinct())
+        foreach (var account in await AccountsOf(discord))
         {
             if ((await _db.GetBansAsync(null, account, null, null, includeUnbanned: false)).Count > 0)
                 return true;
         }
 
-        return false;
+        if (await _db.GetMainDiscordLinkAsync(discord) is not { } main || await GetComputer(main.Player) is not { } computer)
+            return false;
+
+        // As at the door of the game, which has this setting only for the old kind of numbers.
+        if (computer.Type == HwidType.Legacy && !_cfg.GetCVar(CCVars.BanHardwareIds))
+            return false;
+
+        ImmutableArray<byte>? old = computer.Type == HwidType.Legacy ? computer.Hwid : null;
+        ImmutableArray<ImmutableArray<byte>>? modern = computer.Type == HwidType.Modern ? [computer.Hwid] : null;
+        return (await _db.GetBansAsync(null, main.Player, old, modern, includeUnbanned: false)).Count > 0;
+    }
+
+    /// <summary>
+    /// The hardware number of the computer that an account was used on last, or null. Never show it to anybody.
+    /// </summary>
+    public async Task<ImmutableTypedHwid?> GetComputer(NetUserId account)
+    {
+        return (await _db.GetPlayerRecordByUserId(account))?.HWId is { Hwid.IsDefaultOrEmpty: false } computer ? computer : null;
     }
 
     private AdminData? Connected(NetUserId account)
@@ -136,11 +160,14 @@ public sealed partial class ClerkRights(ClerkSystem clerk)
     }
 
     /// <summary>
-    /// Whether an account belongs to staff: it has an admin entry, also a suspended one, or has rights in the game now.
+    /// Whether an account belongs to staff: it has an admin entry, also a suspended one, has rights in the game now, or is a host without
+    /// an entry.
     /// </summary>
     public async Task<bool> IsStaff(NetUserId account)
     {
-        return Connected(account) != null || await _admins.GetAdminDataOffline(account) != null;
+        return Connected(account) != null
+               || await _admins.GetAdminDataOffline(account) != null
+               || await _admins.IsHostWithoutEntry(account);
     }
 
     /// <summary>
@@ -149,18 +176,87 @@ public sealed partial class ClerkRights(ClerkSystem clerk)
     /// </summary>
     public async Task<bool> MayTouch(ClerkActor actor, IReadOnlyCollection<NetUserId> accounts)
     {
+        return actor.Has(await RightsOf(accounts));
+    }
+
+    /// <summary>
+    /// All rights in the admin entries of these accounts together, suspended ones too. Hosts without an entry have every right.
+    /// </summary>
+    private async Task<AdminFlags> RightsOf(IReadOnlyCollection<NetUserId> accounts)
+    {
         var needed = AdminFlags.None;
         foreach (var account in accounts)
         {
             if (await _admins.GetAdminDataOffline(account) is { } entry)
                 needed |= entry.EntryFlags;
 
-            // A host who is in the game now without an entry counts too.
             if (Connected(account) is { } admin)
                 needed |= admin.Flags;
+            if (await _admins.IsHostWithoutEntry(account))
+                needed |= AdminFlagsHelper.Everything;
         }
 
-        return actor.Has(needed);
+        return needed;
+    }
+
+    /// <summary>
+    /// Whether somebody may kick or ban an account from Discord: only if they have all rights that its owner has, and at least one more.
+    /// Accounts without rights are free for all. Nobody is above themselves, so this also protects from a ban of one's own account.
+    /// </summary>
+    /// <remarks>
+    /// All accounts count that are or were linked to the same person, because a ban on any of them takes the rights on Discord away.
+    /// </remarks>
+    public async Task<bool> MayPunish(ClerkActor actor, NetUserId account)
+    {
+        var needed = await RightsOf(await AccountsOfOwner(account));
+        return needed == AdminFlags.None || actor.Has(needed) && actor.Admin!.Flags != needed;
+    }
+
+    /// <summary>
+    /// Whether an account is or was linked to this person.
+    /// </summary>
+    public async Task<bool> IsOwn(ClerkActor actor, NetUserId account)
+    {
+        return account == actor.Account || (await AccountsOf(actor.Discord)).Contains(account);
+    }
+
+    /// <summary>
+    /// Whether a ban names a computer that an account of this person was used on last.
+    /// </summary>
+    public async Task<bool> HitsOwnComputer(ClerkActor actor, BanDef ban)
+    {
+        foreach (var account in (await AccountsOf(actor.Discord)).Append(actor.Account))
+        {
+            if (await GetComputer(account) is { } own && ban.HWIds.Any(b => b.Type == own.Type && b.Hwid.SequenceEqual(own.Hwid)))
+                return true;
+        }
+
+        return false;
+    }
+
+    private async Task<HashSet<NetUserId>> AccountsOfOwner(NetUserId account)
+    {
+        var people = (await _db.GetDiscordLinkHistoryAsync(account)).Select(link => link.Discord).ToHashSet();
+        if (await _db.GetDiscordLinkAsync(account) is { } link)
+            people.Add(link.Discord);
+
+        var accounts = new HashSet<NetUserId> { account };
+        foreach (var person in people)
+        {
+            accounts.UnionWith(await AccountsOf(person));
+        }
+
+        return accounts;
+    }
+
+    /// <summary>
+    /// Every account that is or was linked to a person.
+    /// </summary>
+    private async Task<HashSet<NetUserId>> AccountsOf(ulong discord)
+    {
+        var links = await _db.GetDiscordLinksAsync(discord);
+        var history = await _db.GetDiscordLinkHistoryAsync(discord);
+        return links.Select(link => link.Player).Concat(history.Select(link => link.Player)).ToHashSet();
     }
 
     /// <summary>

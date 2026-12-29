@@ -5,7 +5,7 @@ clerk-error = That did not work, number { $number }. Staff can find it in the lo
 clerk-need-link = I don't know who you are in the game. Link your account first, then ask me again.
 clerk-need-confirm = Your link is not confirmed yet. Type "clerkconfirm" in the game's console, then I will take your orders.
 clerk-denied = That needs the right "{ $right }", and your account does not have it. I only keep the door.
-clerk-banned = There is a server ban on an account of yours. Until it is gone, your rights as staff do not count here.
+clerk-banned = There is a server ban on an account of yours, or on your computer. Until it is gone, your rights as staff do not count here.
 clerk-wrong-channel = Not in here. Staff business goes into the staff channel.
 clerk-too-fast = One thing at a time. Come back in a moment.
 clerk-stopped = Staff actions from Discord are switched off. Only "clerkstart" in the game opens the desk again.
@@ -25,7 +25,10 @@ clerk-log-stranger = { $discord } (not linked)
 clerk-log-used = { $who } used "{ $command }".
 clerk-log-before = { $who }, "{ $command }": { $what }
 clerk-log-after = { $who }, "{ $command }", result: { $what }
-clerk-log-refused = { $who }, "{ $command }", refused: { $what }
+clerk-log-refused = { $who }, "{ $command }"{ $known ->
+    [true] : { $asked }
+   *[false] {""}
+}, refused: { $what }
 
 # The stop switch
 clerk-console = The server console
@@ -81,7 +84,23 @@ clerk-check-roles-missing = { $count ->
     [one] One role is missing: { $roles }. The command "/clerk roles" makes it.
    *[other] { $count } roles are missing: { $roles }. The command "/clerk roles" makes them.
 }
+clerk-check-host = { $count ->
+    [one] This host has no entry in the permissions panel: { $names }.
+   *[other] These hosts have no entry in the permissions panel: { $names }.
+} They should get one: while they are away, their rights do not count here, and after a restart I may not know that they are hosts.
 clerk-check-actions-on = Staff actions from Discord are allowed.
+clerk-check-limit = { $limit ->
+    [0] { $kind ->
+        [Ban] There is no limit for bans, role bans and kicks
+        [Unban] There is no limit for lifted bans
+       *[Restart] There is no limit for ending and restarting the round
+    } from Discord. The setting is { $setting }.
+   *[other] { $kind ->
+        [Ban] Bans, role bans and kicks from Discord together
+        [Unban] Lifted bans from Discord
+       *[Restart] Ending and restarting the round from Discord
+    }: up to { $limit } per person and hour.
+}
 clerk-check-ooc = The setting { $setting } passes on chat without looking at who writes. Leave it empty.
 
 clerk-panels-none = There is no message with buttons to hang up.

@@ -122,11 +122,17 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     }
 
     #region Server Bans
+    // GraveShift: the work is done in CreateServerBanAsync, which also returns the ban.
     public async void CreateServerBan(CreateServerBanInfo banInfo)
+    {
+        await CreateServerBanAsync(banInfo);
+    }
+
+    public async Task<BanDef> CreateServerBanAsync(CreateServerBanInfo banInfo) // GraveShift
     {
         var (banDef, expires) = await CreateBanDef(banInfo, BanType.Server, null);
 
-        await _db.AddBanAsync(banDef);
+        var savedBan = await _db.AddBanAsync(banDef); // GraveShift
 
         if (_cfg.GetCVar(CCVars.ServerBanResetLastReadRules))
         {
@@ -171,6 +177,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         _chat.SendAdminAlert(logMessage);
 
         KickMatchingConnectedPlayers(banDef, "newly placed ban");
+        return savedBan; // GraveShift
     }
 
     private NoteSeverity GetSeverityForServerBan(CreateBanInfo banInfo, CVarDef<string> defaultCVar)
@@ -224,7 +231,13 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
     #region Role Bans
 
+    // GraveShift: the work is done in CreateRoleBanAsync, which also returns the ban.
     public async void CreateRoleBan(CreateRoleBanInfo banInfo)
+    {
+        await CreateRoleBanAsync(banInfo);
+    }
+
+    public async Task<BanDef> CreateRoleBanAsync(CreateRoleBanInfo banInfo) // GraveShift
     {
         ImmutableArray<BanRoleDef> roleDefs =
         [
@@ -237,7 +250,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
         var (banDef, expires) = await CreateBanDef(banInfo, BanType.Role, roleDefs);
 
-        await AddRoleBan(banDef);
+        var savedBan = await AddRoleBan(banDef); // GraveShift
 
         var length = expires == null
             ? Loc.GetString("cmd-roleban-inf")
@@ -259,6 +272,8 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
             if (_playerManager.TryGetSessionById(userId, out var session))
                 SendRoleBans(session);
         }
+
+        return savedBan; // GraveShift
     }
 
     private async Task<(BanDef Ban, DateTimeOffset? Expires)> CreateBanDef(
@@ -346,7 +361,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         throw new ArgumentException($"Unknown prototype kind for role bans: {typeof(T)}");
     }
 
-    private async Task AddRoleBan(BanDef banDef)
+    private async Task<BanDef> AddRoleBan(BanDef banDef) // GraveShift: returns the ban with its number
     {
         banDef = await _db.AddBanAsync(banDef);
 
@@ -358,6 +373,8 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
                 cachedBans.Add(banDef);
             }
         }
+
+        return banDef; // GraveShift
     }
 
     public async Task<string> PardonRoleBan(int banId, NetUserId? unbanningAdmin, DateTimeOffset unbanTime)

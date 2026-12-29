@@ -80,6 +80,12 @@ public sealed partial class AdminNotesManager : IAdminNotesManager, IPostInjectI
 
     public async Task AddAdminRemark(ICommonSession createdBy, Guid player, NoteType type, string message, NoteSeverity? severity, bool secret, DateTime? expiryTime)
     {
+        await AddAdminRemark(createdBy.UserId, createdBy.Name, player, type, message, severity, secret, expiryTime); // GraveShift
+    }
+
+    // GraveShift: the author needs no session, and the number of the note is returned.
+    public async Task<int?> AddAdminRemark(NetUserId createdBy, string createdByName, Guid player, NoteType type, string message, NoteSeverity? severity, bool secret, DateTime? expiryTime)
+    {
         var netUserId = (NetUserId)player;
         message = message.Trim();
 
@@ -87,9 +93,9 @@ public sealed partial class AdminNotesManager : IAdminNotesManager, IPostInjectI
         // Not like there's much use in adding notes on accounts that have never connected.
         // You can still ban them just fine, which is why we should allow admins to view their bans with the notes panel
         if (await _db.GetPlayerRecordByUserId(netUserId) is null)
-            return;
+            return null; // GraveShift
 
-        var sb = new StringBuilder($"{createdBy.Name} added a");
+        var sb = new StringBuilder($"{createdByName} added a");
 
         if (secret && type == NoteType.Note)
         {
@@ -137,14 +143,14 @@ public sealed partial class AdminNotesManager : IAdminNotesManager, IPostInjectI
             case NoteType.Note:
                 if (severity is null)
                     throw new ArgumentException("Severity cannot be null for a note", nameof(severity));
-                noteId = await _db.AddAdminNote(roundId, player, playtime, message, severity.Value, secret, createdBy.UserId, createdAt, expiryTime);
+                noteId = await _db.AddAdminNote(roundId, player, playtime, message, severity.Value, secret, createdBy, createdAt, expiryTime);
                 break;
             case NoteType.Watchlist:
                 secret = true;
-                noteId = await _db.AddAdminWatchlist(roundId, player, playtime, message, createdBy.UserId, createdAt, expiryTime);
+                noteId = await _db.AddAdminWatchlist(roundId, player, playtime, message, createdBy, createdAt, expiryTime);
                 break;
             case NoteType.Message:
-                noteId = await _db.AddAdminMessage(roundId, player, playtime, message, createdBy.UserId, createdAt, expiryTime);
+                noteId = await _db.AddAdminMessage(roundId, player, playtime, message, createdBy, createdAt, expiryTime);
                 seen = false;
                 break;
             case NoteType.ServerBan: // Add bans using the ban panel, not note edit
@@ -163,8 +169,8 @@ public sealed partial class AdminNotesManager : IAdminNotesManager, IPostInjectI
             message,
             severity,
             secret,
-            createdBy.Name,
-            createdBy.Name,
+            createdByName,
+            createdByName,
             createdAt,
             createdAt,
             expiryTime,
@@ -186,6 +192,8 @@ public sealed partial class AdminNotesManager : IAdminNotesManager, IPostInjectI
             _chat.DispatchServerMessage(session, notifMessage);
             audio?.PlayGlobal(notifSound, session, AudioParams.Default.AddVolume(-7f));
         }
+
+        return noteId; // GraveShift
     }
 
     private async Task<SharedAdminNote?> GetAdminRemark(int id, NoteType type)

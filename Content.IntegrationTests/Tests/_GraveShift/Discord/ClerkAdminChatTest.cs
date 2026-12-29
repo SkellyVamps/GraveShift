@@ -160,7 +160,7 @@ public sealed class ClerkAdminChatTest : ClerkTest
         await Say(PlayerDiscord, Channel, "one");
         await Ban(Player);
         await Say(PlayerDiscord, Channel, "two");
-        Assert.That(Lines.Single(), Does.StartWith("<@1001> There is a server ban on an account of yours."));
+        Assert.That(Lines.Single(), Does.StartWith("<@1001> There is a server ban on an account of yours, or on your computer."));
         Assert.That(await Read(), Has.Count.EqualTo(1));
     }
 

@@ -447,3 +447,13 @@ Entries:
     message: "With /messages, the Night Clerk writes to you when a round has moved your standing or when a ban of yours has ended. This is off until you switch it on."
   id: 39
   time: '2026-12-29T10:35:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Staff can act from Discord: control the round, make announcements, kick, ban, lift bans, and write notes and warnings. Each action needs the same right as in the game and a second click."
+  - type: Add
+    message: "Staff can set the roleplay level of the next rounds with the command setroleplaylevel."
+  - type: Tweak
+    message: "The screen that a banned player sees no longer names the admin. Reason and length are still there."
+  id: 40
+  time: '2026-12-29T12:45:00.0000000+00:00'

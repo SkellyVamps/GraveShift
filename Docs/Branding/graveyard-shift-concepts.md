@@ -207,3 +207,5 @@ It's the easiest to write for, has the lowest risk of feeling grim, and works we
 - `night-clerk.png` and `night-clerk.svg`: the profile picture of the Night Clerk, the Discord bot of the server. It was drawn from scratch
   for this project, in the colours of "Last Light", and contains nothing from elsewhere. The owner chose this version on 2026-12-28.
   `Docs/discord-bot-setup.md` says where to upload it. The PNG is made from the SVG.
+- `night-clerk-banner.png` and `night-clerk-banner.svg`: the banner for the bot's Discord profile (1360 x 480), the Night Clerk's desk at three in the
+  morning. Also drawn from scratch for this project, on 2026-12-29. The lower left stays empty, because Discord puts the profile picture there.

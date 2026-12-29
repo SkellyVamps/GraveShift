@@ -70,6 +70,7 @@ public sealed partial class ClerkSystem : EntitySystem
     public ClerkLog StaffLog { get; private set; } = default!;
     public ClerkFlood Flood { get; private set; } = default!;
     public ClerkPlayers Players { get; private set; } = default!;
+    public ClerkActions Actions { get; private set; } = default!;
 
     /// <summary>
     /// The clock of the whole bot. Tests replace it.
@@ -232,6 +233,7 @@ public sealed partial class ClerkSystem : EntitySystem
         StaffLog = IoCManager.InjectDependencies(new ClerkLog(this));
         Flood = IoCManager.InjectDependencies(new ClerkFlood(this));
         Players = IoCManager.InjectDependencies(new ClerkPlayers());
+        Actions = IoCManager.InjectDependencies(new ClerkActions(this));
     }
 
     public override void Initialize()
@@ -241,6 +243,7 @@ public sealed partial class ClerkSystem : EntitySystem
         _unknown = new ClerkPost(Loc.GetString("clerk-unknown"));
         Confirm.Initialize();
         Players.Initialize();
+        Actions.Initialize();
         InitializeSetup();
         Connect(_realDiscord);
         if (State != ClerkState.Off)

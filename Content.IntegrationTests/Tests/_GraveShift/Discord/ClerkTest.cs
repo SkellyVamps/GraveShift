@@ -67,11 +67,12 @@ public abstract class ClerkTest : GameTest
     /// </summary>
     protected readonly List<NetUserId> MadeAccounts = new();
 
-    // What the bot stores, and bans, which these tests also make. What depends on a row has to come before it.
+    // What the bot stores, and bans and notes, which these tests also make. What depends on a row has to come before it.
     private static readonly string[] Tables =
     [
         "gs_ahelp_outbox",
         "gs_ahelp_pending",
+        "gs_discord_action",
         "gs_discord_message",
         "gs_discord_role",
         "gs_discord_role_post",
@@ -82,6 +83,8 @@ public abstract class ClerkTest : GameTest
         "rmc_linked_accounts_logs",
         "rmc_discord_accounts",
         "ban",
+        "admin_messages",
+        "admin_notes",
     ];
 
     private readonly Dictionary<string, object> _oldSettings = new();

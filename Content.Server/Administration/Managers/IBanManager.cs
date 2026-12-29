@@ -11,7 +11,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Administration.Managers;
 
-public interface IBanManager
+public partial interface IBanManager // GraveShift: partial
 {
     public void Initialize();
     public void Restart();

@@ -17,6 +17,7 @@ public abstract partial class ServerDbContext
     public DbSet<AhelpOutbox> AhelpOutbox { get; set; } = default!;
     public DbSet<DiscordSettings> DiscordSettings { get; set; } = default!;
     public DbSet<DiscordRolePost> DiscordRolePost { get; set; } = default!;
+    public DbSet<DiscordAction> DiscordAction { get; set; } = default!;
 
     private static void GraveShiftDiscordOnModelCreating(ModelBuilder modelBuilder)
     {
@@ -303,4 +304,49 @@ public sealed class DiscordRolePost
     /// Always UTC.
     /// </summary>
     public DateTime PostedAt { get; set; }
+}
+
+/// <summary>
+/// What a <see cref="DiscordAction"/> did. The numbers are stored, so never change one.
+/// </summary>
+public enum DiscordActionKind
+{
+    Ban = 0,
+    RoleBan = 1,
+    Kick = 2,
+    Unban = 3,
+
+    /// <summary>
+    /// Ending the round counts like restarting it.
+    /// </summary>
+    Restart = 4,
+}
+
+/// <summary>
+/// Something that a staff member did from Discord and may do only a few times an hour. It is deleted after 30 days.
+/// </summary>
+/// <remarks>
+/// It holds only numbers of game accounts and nothing from Discord, so it stays when the data of a Discord account is removed.
+/// The accounts are plain columns without foreign keys.
+/// </remarks>
+[Table("gs_discord_action")]
+[Index(nameof(StaffUserId), nameof(At))]
+public sealed class DiscordAction
+{
+    [Key]
+    public int Id { get; set; }
+
+    public Guid StaffUserId { get; set; }
+
+    public DiscordActionKind Kind { get; set; }
+
+    /// <summary>
+    /// The player it was done to, if there is one.
+    /// </summary>
+    public Guid? TargetUserId { get; set; }
+
+    /// <summary>
+    /// Always UTC.
+    /// </summary>
+    public DateTime At { get; set; }
 }
