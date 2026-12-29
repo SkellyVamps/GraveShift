@@ -72,6 +72,22 @@ medium_end = "Monday 00:00"
 # UTC is used, with an error in the log, if the name is not known.
 time_zone = "America/New_York"
 
+# New versions of the server. When this is switched on, the server looks for new releases on GitHub, and installs one after a round
+# once somebody with the right "Server" has approved it. It only works if the server is started with "bash start.sh" and comes from one
+# of our releases.
+[graveshift.update]
+watch = false
+# Address of a Discord webhook in a staff channel that is used for nothing else. The server says there what became of an update, and
+# whether it stays off. Without a working one, no update can be approved. It is like a password: never share it.
+webhook = ""
+# How many MB the panel allows for the server folder. Pelican can write the number here before each start.
+# -1 = unknown, then no update can be approved. 0 = no limit.
+disk_limit_mb = -1
+# How many minutes the server must be empty before it restarts for an approved update.
+empty_minutes = 5
+# How fast a new version is downloaded, so that players don't notice it. 0 = no limit.
+download_kb_per_second = 8192
+
 [voice]
 # These are only some of the settings of voice chat. The others start with "voice." too.
 # Which radio channels of the living ghosts hear in voice chat. A change counts at once.
@@ -226,6 +242,9 @@ lobby_ping_minutes = 30
 # Channel in which the bot says who has earned the highest role of a department or qualified for a command job. If this is empty,
 # there are no such messages, but the bot still hands out the roles.
 standing_channel_id = ""
+# Channel in which the bot shows new versions of the server to staff, with a button to install them, see [graveshift.update]. Only staff may
+# see this channel! If this is empty, there are no such messages, and the command "serverupdate" still works.
+update_channel_id = ""
 # Admin chat has its setting under [admin].
 
 [rmc]
@@ -249,6 +268,13 @@ pg_port = 5432
 pg_username = "postgres"
 pg_password = ""
 pg_database = "ss14"
+# GraveShift: how the connection to PostgreSQL is encrypted, also for the copies before updates.
+#   "prefer": if the database offers it. Otherwise everything is sent openly.
+#   "require": always. It does not check who answers.
+#   "verify-full": always, and the certificate of the database has to be right for "pg_host".
+graveshift_ssl_mode = "prefer"
+# For "verify-full": the file with the certificate that has signed the one of the database. Empty = those that the system trusts.
+graveshift_ssl_root_certificate = ""
 # GraveShift: the server refuses to start on a PostgreSQL database that a newer version has already changed. true switches this check
 # off. Only if you know that both versions fit together.
 graveshift_allow_newer = false

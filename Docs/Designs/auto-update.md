@@ -1,7 +1,8 @@
 # Automatic updates of the live server
 
-The server watches the releases of our GitHub repository, asks staff on Discord, and installs an approved release after a round. State: the scripts are
-built and tested here ([auto-update-technical.md](auto-update-technical.md), part 1), the rest is planned.
+The server watches the releases of our GitHub repository, asks staff on Discord, and installs an approved release after a round. State: the scripts, the signed
+releases, the checks before the database and the game's own part are built and tested here ([auto-update-technical.md](auto-update-technical.md), parts 1 to 4). The card on Discord is planned.
+Until then staff approve with the command `serverupdate`. Everything is off by default.
 
 ## Decided by the owner (2026-12-28)
 

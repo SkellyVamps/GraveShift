@@ -4010,6 +4010,50 @@ Before the game changes a PostgreSQL database it checks what section 5.2 of `Doc
 - The review found three faults: healthy databases from summer 2025 were refused, a version with long changes could be ended while loading, and no automatic run used PostgreSQL. All are repaired.
 - **Not tried:** the PostgreSQL in the integration tests on GitHub, the live database, a change that really takes long, Windows, a real panel. The complete integration tests were not run.
 
+## Automatic updates, part 4: the game's own part (2026-12-29)
+
+The game looks for signed releases on GitHub, staff approve one with the command `serverupdate`, and the game downloads it, leaves the order for `start.sh` and ends after the round. Off by default
+(`graveshift.update.watch`), and without `start.sh` nothing changes. The card on Discord is part 5. What was built differently from the plan: `Docs/Designs/auto-update-technical.md`, 3.11.
+
+### Choices made, to be told to the owner
+
+- Only a version that GitHub lists as published can be approved. A prerelease can't, even if somebody types its name and its signature is right.
+- An approval ends if the download is wrong or the trial copy fails. A download that breaks off is repeated 5 times, after 1, 2, 4, 8 and 16 minutes.
+- A version lower than one that is already approved is refused. The newer one has to be cancelled first.
+- Only an approval that waits because of the person who gave it, the stop switch, the staff log or a trial can be given again by somebody else.
+- If the right of the person who approved it or the database can't be read, the update waits.
+- A short loss of the bot's connection takes nothing back once the order is there. A broken staff log or a longer loss does.
+- If the config of the database is changed while the server runs, the update waits until the next restart.
+- Beside the size of the copy 1024 MB stay free on the disk while an update is prepared.
+- An admin can't approve or cancel with `sudo` in front, because then nobody could ask again whether they still have the right.
+- Releases that are not accepted are told to staff once, then in one line at most once a day, however many there are.
+- After going back to an older version nothing goes in by itself that was approved before. It has to be approved again.
+- `clerkstop` holds an update that was approved on Discord back at once.
+- Players are told when an update is ready, put off, and at the end of the round, but not again if a newer version takes the place of the first one.
+
+### Open for the owner
+
+- A version from another branch than the running one needs a second confirmation (`again`). GitHub's mark for a trial release is not signed, the branch is. This also asks once when the live server changes from today's branch to `master`. Is that wanted?
+- Should the release workflow write into the signed file that a release is only for a trial, so that the live server refuses it?
+- Switching the updates off in the config cancels an approval. Should it wait instead, and go on when they are switched on again?
+- Admins in the game with the right "Server" see the messages about updates in the admin chat as well. Is that wanted, or only the staff log?
+- An update that was approved by an admin whose right only comes from the server's config waits while that person is offline. Is that right?
+
+### Checks
+
+- Full Release build without new warnings, YAML linter, 404 tests of the updates with a real PostgreSQL 16, and 655 in the groups round end and restart, database and Discord bot (some are in both numbers), all passed.
+  `LongStepIsNotCutOff` (part 3) failed once on a busy computer, because it gave a step only 4 seconds to be cut off. It waits longer now and still checks the same.
+- **Two reviews** found seven faults, all repaired, most with a test: `sudo` hid who approved; any number of releases without our key gave as many messages; a trial release could look like a normal one; an approval outlived going back;
+  Stop could be taken for a failed copy or a lack of space; `clerkstop` needed up to a minute; no test used the timer. After that: full Release build and YAML linter as before, 420 tests of the updates with PostgreSQL 16 and
+  72 of stop switch, rounds and similar, all passed. The trial below was made before these repairs and not repeated.
+- **One trial of the whole chain on this computer:** the packaged server, started by the real `start.sh`, installed by the real `egg-install.sh`, with a real PostgreSQL 16. Releases were made and checked by
+  `make_release_info.py` and signed with a key made only for this. graveshift-40 found 41, tried the copy, downloaded it and ended on its own when it was empty; `start.sh` saved the copy and switched; 41 changed the database, and
+  proved itself after 10 minutes and a round. 42 was approved, cancelled, approved again and installed after a round. A release with a foreign signature and one with the files of another version were refused.
+  Neither password nor webhook address was in the console. GitHub and Discord were played by a program of our own, with real encryption.
+- That trial found one fault, now repaired: after a cancelled and repeated approval staff were told twice that the new version runs.
+- **Not tried:** the real GitHub and Discord, Pelican, players online while an update goes in, a round that ends by the shuttle in the packaged server, a large database, an encrypted connection to the database in the
+  whole chain. The complete integration tests and the script tests were not run; the scripts are unchanged.
+
 ## Discord bot "Night Clerk", stage 4: lookup, roles for standing, private messages, 2026-12-29
 
 Players see their own record with `/record`, staff see anybody's with `/lookup`. The bot hands out roles for standing points and command jobs, and writes private messages

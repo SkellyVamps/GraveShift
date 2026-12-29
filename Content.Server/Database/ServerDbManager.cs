@@ -503,7 +503,7 @@ namespace Content.Server.Database
             var notifyLog = _logMgr.GetSawmill("db.notify");
             // GraveShift: before the choice, because a lost config would mean SQLite
             var gate = DatabaseGate.ForThisServer(_cfg, _logMgr);
-            gate.CheckIdentity(DatabaseGate.Identity(_cfg));
+            gate.CheckIdentity(DatabaseIdentity = DatabaseGate.Identity(_cfg));
             switch (engine)
             {
                 case "sqlite":
@@ -1406,6 +1406,7 @@ namespace Content.Server.Database
                 Username = user,
                 Password = pass
             }.ConnectionString;
+            connectionString = UsePostgresSettings(connectionString); // GraveShift: encryption
 
             _sawmill.Debug($"Using Postgres \"{host}:{port}/{db}\"");
 

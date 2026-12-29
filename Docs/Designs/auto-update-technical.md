@@ -1,7 +1,7 @@
 # Automatic updates: technical plan
 
 How the decisions in [auto-update.md](auto-update.md) are built. If the two differ, that page wins. Part 1 (the scripts in `Tools/_GraveShift/pelican/`) is built and tested here, but not yet
-on a real Pelican panel. Part 2 (the release workflow, section 7) is written, but has not run on GitHub yet. Part 3 (the checks before the database, section 5.2) is built. Everything else is still a plan. What the scripts expect from the game is written at the top of `start.sh`; where it differs from this page, the script counts.
+on a real Pelican panel. Part 2 (the release workflow, section 7) is written, but has not run on GitHub yet. Part 3 (the checks before the database, section 5.2) and part 4 (the game itself, without the card on Discord) are built. Everything else is still a plan. What the scripts expect from the game is written at the top of `start.sh`; where it differs from this page, the script counts.
 
 **Marks.** [S] read in source, [D] read in documentation, [T] tried in a small stand-in, [I] follows from source but not run, [A] assumed. Everything without a mark is a decision of this plan.
 `RT` = `RobustToolbox`, `CS` = `Content.Server`, `CG` = `Content.Goobstation.Server`, `W` = the source of Pelican's Wings.
@@ -62,7 +62,7 @@ The guide says: give rights for files, startup and Reinstall only to people you 
 
 ### 3.1 Watching
 
-- `ReleaseWatchSystem` asks `GET /repos/{owner}/{name}/releases?per_page=20` every 10 minutes: 6 of 60 allowed requests per hour and address [D]. With 403 or 429 it waits until `x-ratelimit-reset`, otherwise one minute, doubling up to one hour. Neutral `User-Agent`. No key.
+- `ServerUpdateSystem` asks `GET /repos/{owner}/{name}/releases?per_page=20` every 10 minutes: 6 of 60 allowed requests per hour and address [D]. With 403 or 429 it waits until `x-ratelimit-reset`, otherwise one minute, doubling up to one hour. Neutral `User-Agent`. No key.
 - Own `System.Threading.Timer` that calls `ITaskManager.RunOnMainThread`, because entity systems stand still on an empty, paused server [S].
 - A release counts as ours only if: no draft, no prerelease, tag `graveshift-<number>`, higher than the running one, and these files in state `uploaded`: `SS14.Server_linux-x64.zip`, `graveshift-update.json`, `graveshift-update.json.sig`.
 - **The signature decides who made it.** The checksum alone proves nothing, because it lies in the same release as the zip. `graveshift-update.json` is signed (ECDSA P-256, section 7); repository, tag, commit, size, SHA-256 and the list of database steps are inside the signed text.
@@ -183,6 +183,22 @@ A copy longer than 3 minutes is named in the first line. If it is cancelled or h
 - **Trap:** `RestartRound` also runs at server start [S]. The flag is raised only after the first `Update()`, and only if the version differs from the running one.
 
 **Crash, Restart in the panel, Stop: the update goes in at the next start** (owner's answer). The script can't check who approved, so **the game must delete `ready` when an update is cancelled or put on hold**, and write it again when the reason is gone.
+
+### 3.11 As built (part 4)
+
+- **Approving:** only a version that GitHub lists as published can be approved, also by typing its name. The signed files alone would also be there for a prerelease.
+- **Database settings:** they count as they were when the server started, also if the updates are switched on later. If somebody has changed them since, the update waits until the next restart.
+- **Over a trial:** `approvals.json` notes in `over_trial` that somebody has confirmed an update over a version on trial, so that this is not lost in a restart.
+- **Order and restart flag** always change together: Cancel and hold delete `ready` first and then take the flag back; the other way round `ready` is written first. An order that is still there when the game starts is deleted and made anew after all checks.
+- **Holds:** while an order waits, a short loss of the bot's connection or one unanswered question about the webhook takes nothing back. An answer that says no does.
+- **Switching `watch` off** cancels what is approved.
+- **`sudo`:** `install`, `cancel` and `webhook` are refused if an admin types them with `sudo`. The engine then shows no person, and the approval would count as one of the console, whose right is never asked again.
+- **Rejected releases:** without our key anybody who controls the page on GitHub could make any number of them. So staff hear of the first, then of new ones in one line at most once a day, and `Found` never comes for them. The command lists them.
+- **Branch and commit** from the signed file are shown. If the branch is another than that of the running version, a second confirmation is needed, because "prerelease" on GitHub is not signed.
+- **Going back** ends every other approval that was given before (`went-back`), also one of a newer version that was still being prepared. The start at which an approval becomes "taken back" is the first one after going back, so nothing given later is touched.
+- **Stop** in the panel is a SIGINT for the programs beside the game too. `UpdateHost` believes a failure only after 3 seconds without Stop, and after Stop nothing: approval and order stay as they are for the next start.
+- **`clerkstop`** takes an order that was approved on Discord away at once, not only at the next check.
+- **For part 5:** `ServerUpdateSystem` has `Found` and `Changed` (events), `GetReport`, `GetOverview`, `Ask`, `Install`, `Cancel`, `CheckNow` and `TestWebhook`. The card only shows a report and calls these.
 
 ## 4. The start script
 
@@ -404,6 +420,7 @@ Content.Goobstation.Common/_GraveShift/Updates/UpdateCVars.cs
 CS/_GraveShift/ServerUpdates/ServerUpdateManager.GraveShift.cs       partial: SetUpdate, first Update, leaving
 CS/ServerUpdates/ServerUpdateManager.cs                              three marked lines (delay, first call, leaving)
 CS/_GraveShift/Database/DatabaseGate.cs, DatabaseGateHost.cs, UpdateMarks.cs      the checks of 5.2, the end of the game, the files shared with start.sh
+CS/_GraveShift/Database/PostgresSettings.cs                          address and encryption of the database, for the game and the copy
 CS/Database/ServerDbPostgres.cs, ServerDbManager.cs                  marked lines: gate, time limit, encryption
 CS/Database/ServerDbManager.GraveShiftUpdates.cs, ServerDbBase.GraveShiftUpdates.cs      applied migrations, PostgreSQL version
 CG/_GraveShift/Updates/
@@ -411,7 +428,9 @@ CG/_GraveShift/Updates/
     ApprovalState.cs                                                 the states of 3.4, pure
     IReleaseSource.cs, GitHubReleases.cs                             the only place that talks to GitHub
     IUpdateHost.cs, UpdateHost.cs                                    the only place with files and processes
-    ServerUpdateSystem.cs, .Players.cs, ServerUpdateCommand.cs
+    IUpdateWebhook.cs, DiscordUpdateWebhook.cs                       the only place that talks to the webhook
+    UpdateVersion.cs, UpdateReport.cs, DatabaseChange.cs             a version, what staff see, the table in 3.2
+    ServerUpdateSystem.cs (timer, approving, files, notices), .Watch.cs, .Prepare.cs, .Trial.cs, .Players.cs, .Texts.cs, ServerUpdateCommand.cs
 CG/_GraveShift/Discord/Updates/ClerkUpdateSystem.cs, .Texts.cs       card and buttons
 CG/_GraveShift/Discord/Core/ClerkSystem.Setup.cs                     stop switch kept in a file
 CG/_GraveShift/Discord/Rounds/ClerkRoundSystem.cs                    AddLine
@@ -543,7 +562,7 @@ Each can be merged alone, and nothing happens on the live server until `watch` i
 1. **Scripts and their tests.** Done. No game code.
 2. **Release workflow**: signature, information files, PostgreSQL programs. Written; one release for trial is still to be made.
 3. **Checks before the database** (5.2). Done and tested here, not yet in a release, without the setting for encryption (section 8). Useful by itself, and must be in a release before the first automatic update.
-4. **Game part**: watching, states, `ServerUpdateManager`, marks, command, messages. Complete without the bot.
+4. **Game part**: watching, states, `ServerUpdateManager`, marks, command, messages. Complete without the bot. Built, reviewed and tested here, see 3.11.
 5. **Bot part**: card, buttons, line in the thread, stop switch.
 6. **Trial of the finished zip in the workflow**, then guide and trial on a second server, then the live one.
 
@@ -557,6 +576,8 @@ Each can be merged alone, and nothing happens on the live server until `watch` i
 - Part 3: a step that really takes longer than 30 minutes (tried with a stand-in for the game and faster time), a real wrong password against PostgreSQL (tried with a stand-in that sends the real error codes), a full disk while the reason is written, Windows, a real panel.
 - **Which steps the live database has.** No state of our branch had a step that is gone today, so a database made by our own releases passes. If it came from elsewhere, the owner first runs `SELECT "MigrationId" FROM "__EFMigrationsHistory" ORDER BY 1;` there. If a step is in it that is neither in `Content.Server.Database/Migrations/Postgres` nor withdrawn, the server would not start.
 - The PostgreSQL in `build-test-debug.yml` has not run on GitHub yet.
+- Part 4: the real GitHub and Discord, Pelican, players online while an update goes in, a large database, an encrypted connection in the whole chain. That the real game hears Stop as `UpdateHost` expects follows from source [I]; tests use a stand-in for the signal.
+- Part 4: a release that is marked as a prerelease after its approval still goes in. Only a deleted or exchanged one is noticed. The signed file does not say whether a release is meant for a trial; the workflow could write it there, and the game could refuse it.
 
 ## 16. What later parts must keep
 
@@ -566,5 +587,9 @@ Each can be merged alone, and nothing happens on the live server until `watch` i
   `ready` without `STAMP`, deleted on Cancel and on hold, `where`, `settings`. For the signature `Rfc3279DerSequence`, and both keys of `release-key.pub` count. Check it over the bytes of `graveshift-update.json` as they were downloaded, before reading them; then compare `version` with the tag and `repository` with ours.
   Only releases with both files count; one without them is a normal release and gets no card. Take the commit from the signed file, never from the tag. Ignore names that are not known. Expect no `SS14.Client.zip`.
 - **5:** changes and database steps on the card come from the signed file, not from the release text.
+  Make a card only for `Found`, never for `Changed`: that also comes for releases that are not accepted, and somebody without our key could fill the channel with cards. A report with `Problem` has no Install button.
+  Hand `UpdateApprover` over with kind `Discord`, account **and** Discord number, or the right can't be asked again. Before the confirmation call `Ask`, show its `Warning` in red (now also for another branch) and give `question.Sha256` to `Install`.
+  Show branch and commit with `BuiltFromText`. `Cancel` must work while staff actions are stopped. `Changed` comes often during a download, so edit the card at most every 20 seconds. All of it on the main thread.
+- **4, for all later changes:** nothing that a program says after Stop may be believed. New calls of programs go through `UpdateHost.Run`, and the caller lets the `OperationCanceledException` pass. Tests drive the updates through their timer (`UpdateClock.Fire`), not by calling `Beat`.
 - **6:** the trial with a real PostgreSQL belongs into the job `build`, before the checksums are noted. A new job or step has to be entered in the check of `tests/release.sh`. A new file that is made by the build job and matters needs its own line in `check`.
 - **All:** a changed `start.sh` needs a higher `SCRIPT_VERSION`; the key is only changed with `set-key`.

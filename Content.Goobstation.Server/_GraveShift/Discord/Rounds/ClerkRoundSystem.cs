@@ -116,6 +116,20 @@ public sealed partial class ClerkRoundSystem : EntitySystem
     /// </summary>
     private bool IsOldLobby => _ticker.RunLevel == GameRunLevel.PreRoundLobby && _started.Contains(_ticker.RoundId);
 
+    /// <summary>
+    /// Writes a line of the server into the thread of the round, also while it is locked because the round is running. Pings nobody.
+    /// Without a bot or a thread nothing happens. If the line does not get through, it stands in the log and nothing else fails.
+    /// </summary>
+    /// <param name="line">Our own text from the locale files. What others have written must have gone through <see cref="ClerkText.ToDiscord"/>.</param>
+    public void AddLine(string line)
+    {
+        if (_discord != _clerk.Discord || _clerk.State != ClerkState.Ready || _row?.Thread is not { } thread)
+            return;
+
+        // Posts that still wait when the round starts are dropped, because they are chat of the lobby. This is not.
+        _ = _clerk.Outbox.Send(thread, new ClerkPost(ClerkText.Cut(line)), keep: true);
+    }
+
     public override void Initialize()
     {
         base.Initialize();

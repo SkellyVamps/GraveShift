@@ -215,6 +215,30 @@ public sealed class ClerkRoundTest : ClerkTest
     }
 
     [Test]
+    [Description("A line of the server, such as the one about an update, also gets into the locked thread of a running round.")]
+    public async Task LineInTheThread()
+    {
+        await Do(() => _rounds.AddLine("before there is a thread"));
+        await Open();
+        var thread = Thread(Rounds().Single());
+        await Do(() =>
+        {
+            // The chat of the lobby that has not arrived yet is dropped at this moment, the line is not.
+            _rounds.AddLine("one");
+            _ticker.StartRound();
+        });
+        Assert.That(thread.Locked);
+        await Do(() => _rounds.AddLine("two"));
+        Assert.That(Sent(thread.Id).Select(m => m.Post.Text), Is.EqualTo(new[] { "one", "two" }));
+        Assert.That(Sent(thread.Id).Select(m => m.Post.PingRole), Is.All.Null);
+
+        await ChangeState(ClerkState.Connecting);
+        await Do(() => _rounds.AddLine("three"));
+        await ChangeState(ClerkState.Ready);
+        Assert.That(Sent(thread.Id), Has.Count.EqualTo(2), "It would come too late.");
+    }
+
+    [Test]
     [Description("The summary has the mode that was drawn, and the antagonists as numbers. No name of a player or character is anywhere.")]
     public async Task SummaryHasNoNames()
     {

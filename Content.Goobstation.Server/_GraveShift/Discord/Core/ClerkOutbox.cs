@@ -63,7 +63,7 @@ public sealed class ClerkOutbox(ClerkSystem clerk)
         public ulong? Edits;
 
         /// <summary>
-        /// Whether it posts something new.
+        /// Whether it posts something new that <see cref="ClerkOutbox.DropPosts"/> may drop.
         /// </summary>
         public bool Posts;
 
@@ -163,10 +163,11 @@ public sealed class ClerkOutbox(ClerkSystem clerk)
     /// <summary>
     /// Posts in a channel or thread. The result is the number of the message.
     /// </summary>
-    public Task<ulong> Send(ulong channel, ClerkPost post, ClerkPatience patience = ClerkPatience.Normal)
+    /// <param name="keep">Whether <see cref="DropPosts"/> leaves it alone.</param>
+    public Task<ulong> Send(ulong channel, ClerkPost post, ClerkPatience patience = ClerkPatience.Normal, bool keep = false)
     {
         var nonce = MakeNonce();
-        return Add(channel, new Job<ulong>(patience, discord => discord.Send(channel, post, nonce)) { Posts = true });
+        return Add(channel, new Job<ulong>(patience, discord => discord.Send(channel, post, nonce)) { Posts = !keep });
     }
 
     /// <summary>

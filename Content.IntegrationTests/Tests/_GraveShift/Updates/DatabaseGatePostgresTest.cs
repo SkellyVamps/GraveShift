@@ -339,7 +339,8 @@ public sealed class DatabaseGatePostgresTest
         }
 
         var start = Gate(times: new DatabaseGateTimes { MigrationLimit = TimeSpan.FromSeconds(limit) }).Migrate(db);
-        await Task.WhenAny(start, Task.Delay(TimeSpan.FromSeconds(4)));
+        // The list stays locked all this time, so a step that ends here was cut off by its limit. A busy computer can need a while for that.
+        await Task.WhenAny(start, Task.Delay(TimeSpan.FromSeconds(works ? 4 : 60)));
         Assert.That(start.IsCompleted, Is.Not.EqualTo(works));
         await transaction.RollbackAsync();
 

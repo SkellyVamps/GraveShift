@@ -26,7 +26,7 @@ public sealed class UpdateMarksScriptTest
         CUR=graveshift-40 NEW=graveshift-41 COPY=
         """;
 
-    private static string ScriptPath()
+    internal static string ScriptPath()
     {
         for (var dir = new DirectoryInfo(TestContext.CurrentContext.TestDirectory); dir != null; dir = dir.Parent)
         {
@@ -41,7 +41,7 @@ public sealed class UpdateMarksScriptTest
     /// <summary>
     /// Runs commands with all functions of start.sh, but without its main part, in the folder of the server.
     /// </summary>
-    private static async Task<string> Run(UpdateFolder folder, string commands)
+    internal static async Task<string> Run(UpdateFolder folder, string commands)
     {
         var script = await File.ReadAllTextAsync(ScriptPath());
         Assert.That(script.TrimEnd(), Does.EndWith($"\n{LastLine}"), "The script starts in another way now, change this test.");

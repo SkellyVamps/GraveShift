@@ -23,6 +23,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   <ItemGroup>
     <EmbeddedResource Include="VoiceChat\Web\**" LogicalName="VoiceChat.Web.%(Filename)%(Extension)" />
+    <!-- The public key of our releases. It is part of the program, so that nobody can exchange it without exchanging the program. -->
+    <EmbeddedResource Include="..\Tools\_GraveShift\pelican\release-key.pub" LogicalName="GraveShift.release-key.pub" />
   </ItemGroup>
 
   <ItemGroup>

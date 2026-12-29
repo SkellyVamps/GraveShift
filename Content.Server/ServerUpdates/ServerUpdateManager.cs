@@ -52,6 +52,7 @@ public sealed partial class ServerUpdateManager : IPostInjectInit
 
     public void Update()
     {
+        ReportUpdate(); // GraveShift: tells the start script that the server is up
         if (_restartTime != null)
         {
             if (_restartTime < _gameTiming.RealTime)
@@ -76,8 +77,7 @@ public sealed partial class ServerUpdateManager : IPostInjectInit
     {
         if (_updateOnRoundEnd || ShouldShutdownDueToUptime())
         {
-            DoShutdown();
-            return true;
+            return DoShutdown(); // GraveShift: false if our update has to wait
         }
 
         return false;
@@ -103,6 +103,7 @@ public sealed partial class ServerUpdateManager : IPostInjectInit
     {
         _chatManager.DispatchServerAnnouncement(Loc.GetString("server-updates-received"));
         _updateOnRoundEnd = true;
+        _watchdogUpdate = true; // GraveShift: it stays when our own update is taken back
         ServerEmptyUpdateRestartCheck("update notification");
     }
 
@@ -128,17 +129,22 @@ public sealed partial class ServerUpdateManager : IPostInjectInit
             return;
         }
 
-        var restartDelay = TimeSpan.FromSeconds(_cfg.GetCVar(CCVars.UpdateRestartDelay));
+        var restartDelay = ReleaseDelay ?? TimeSpan.FromSeconds(_cfg.GetCVar(CCVars.UpdateRestartDelay)); // GraveShift: ReleaseDelay
         _restartTime = restartDelay + _gameTiming.RealTime;
 
         _sawmill.Debug("Started server-empty restart timer due to {Reason}", reason);
     }
 
-    private void DoShutdown()
+    private bool DoShutdown() // GraveShift: says whether the server really ends
     {
+        // GraveShift: the start script has to know that this is on purpose
+        if (!MarkLeaving())
+            return false;
+
         _sawmill.Debug($"Shutting down via {nameof(ServerUpdateManager)}!");
         var reason = _updateOnRoundEnd ? "server-updates-shutdown" : "server-updates-shutdown-uptime";
         _server.Shutdown(Loc.GetString(reason));
+        return true; // GraveShift
     }
 
     private bool ShouldShutdownDueToUptime()
