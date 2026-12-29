@@ -20,7 +20,10 @@ not built yet.
   watchdog program can tell it. We don't run that program.
 - Releases are made by `.github/workflows/graveshift-release.yml` (started by hand). Each has the server and the client as a zip of about 1 GB. The repository is
   public, so no GitHub key is needed.
-- Pelican starts a server again that ended by itself, unless that is switched off in the settings of its node (`detect_clean_exit_as_crash`, on by default) or it
-  ran for less than a minute. So the game needs no key for the panel. To be confirmed on the owner's panel.
+- Pelican starts a server again that ended by itself, unless that is switched off in the settings of its node (`detect_clean_exit_as_crash`, on by default) or the
+  crash **before** it was less than 60 seconds ago; an ordinary end counts as a crash there. So the game needs no key for the panel. To be confirmed on the
+  owner's panel.
 - The game can't replace its own files while it runs. A small start script has to do it, so the start command in Pelican changes once.
 - While the server is off, the bot is off too. The start script has to report a failed start through a webhook.
+
+The technical plan follows with the first part. The feature stays off on the live server until an update and the way back have worked once on a second one.
