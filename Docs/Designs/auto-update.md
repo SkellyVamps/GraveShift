@@ -14,6 +14,19 @@ not built yet.
 | A newer release comes out after an approval | The approved one is installed. The newer one gets its own message and button, and replaces the first one if it is approved in time |
 | What players hear | One line in the game's chat once the update is ready, a reminder at round end, and a line in the round's thread on Discord. No ping |
 
+## Answers to the questions of the detailed plan (2026-12-29)
+
+These beat anything else that the technical plan says or recommends.
+
+| Question | Answer |
+|---|---|
+| Does "the server is off" ping staff? | Yes, the staff role for admin help |
+| An approved update is ready, and the server crashes or somebody presses Restart in the panel. Install it then? | **Yes, at that start.** An update goes in at the next start of the server after it is approved and completely downloaded and checked, however the game ended: end of a round, empty server, crash, Restart, or Stop and Start. All checks, the copy of the database before it and Cancel stay as they are |
+| How long are database copies kept? | The last three, deleted after 90 days, except the newest |
+| Where is the signing key? | On GitHub, with one click of approval for each release |
+| Does `clerkstop` survive a restart? | Yes, until somebody types `clerkstart` |
+| Something outside that notices when the server is off? | The owner already has Uptime Kuma at home for that. Nothing to build. The guide names how long an update takes, so that it doesn't raise an alarm each time |
+
 ## Facts
 
 - `ServerUpdateManager` (official) already shuts the server down after a round, or when it is empty, once it hears of an update. Today only the official
