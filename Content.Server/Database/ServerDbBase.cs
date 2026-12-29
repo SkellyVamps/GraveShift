@@ -1820,7 +1820,7 @@ namespace Content.Server.Database
                 .Include(p => p.Tier)
                 .Include(p => p.LobbyMessage)
                 .Include(p => p.RoundEndNTShoutout)
-                .FirstOrDefaultAsync(p => p.PlayerId == player, cancellationToken: cancel);
+                .FirstOrDefaultAsync(p => p.PlayerId == player && p.EndedAt == null, cancellationToken: cancel); // GraveShift - perks can end
             return patron;
         }
 
@@ -1828,6 +1828,7 @@ namespace Content.Server.Database
         {
             await using var db = await GetDb();
             return await db.DbContext.RMCPatrons
+                .Where(p => p.EndedAt == null) // GraveShift - perks can end
                 .Include(p => p.Player)
                 .Include(p => p.Tier)
                 .ToListAsync();
@@ -1919,6 +1920,18 @@ namespace Content.Server.Database
             else
             {
                 patron.TierId = tierId.Value;
+                // GraveShift start - from now on it is given by hand, and the Discord bot leaves it alone
+                patron.FromDiscord = false;
+                patron.RoleLostAt = null;
+                patron.EndedAt = null;
+
+                // All four are written even if they were like that when they were read. The bot may have changed them since.
+                var row = db.DbContext.Entry(patron);
+                row.Property(p => p.TierId).IsModified = true;
+                row.Property(p => p.FromDiscord).IsModified = true;
+                row.Property(p => p.RoleLostAt).IsModified = true;
+                row.Property(p => p.EndedAt).IsModified = true;
+                // GraveShift end
             }
 
             await db.DbContext.SaveChangesAsync();
@@ -1970,6 +1983,7 @@ namespace Content.Server.Database
                 .Include(p => p.Patron)
                 .ThenInclude(p => p.Player)
                 .Where(p => !string.IsNullOrWhiteSpace(p.Message))
+                .Where(p => p.Patron.EndedAt == null) // GraveShift - perks can end
                 .Select(p => new { p.Message, p.Patron.Player.LastSeenUserName, p.Patron.TierId })
                 .ToListAsync();
 
@@ -1982,6 +1996,7 @@ namespace Content.Server.Database
             var ntNames = await db.DbContext.RMCPatronRoundEndNTShoutouts
                 .Include(p => p.Patron)
                 .Where(p => !string.IsNullOrWhiteSpace(p.Name))
+                .Where(p => p.Patron.EndedAt == null) // GraveShift - perks can end
                 .Select(p => new { p.Name, p.Patron.TierId })
                 .ToListAsync();
 

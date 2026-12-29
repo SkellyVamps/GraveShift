@@ -40,19 +40,21 @@ Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the
 - **Staff actions:** every action goes through `Core/ClerkActions.cs`: right, staff channel, stop switch, confirm click, staff against staff,
   limits per hour, staff log. New actions, those of ban appeals too, use the same way.
 - **The stop switch survives a restart** (owner, 2026-12-29): `clerkstop` makes the file `clerk-stopped` in the server's data folder, only `clerkstart` deletes it.
-- Stage 2 brings the database migration `GraveShiftDiscordAhelp`, stage 4 `GraveShiftDiscordStanding`, stage 5 `GraveShiftDiscordActions`. The owner should back up the database before the first start.
+- Stage 2 brings the database migration `GraveShiftDiscordAhelp`, stage 4 `GraveShiftDiscordStanding`, stage 5 `GraveShiftDiscordActions`, stage 7 `GraveShiftPatronGrace`. The owner should back up the database before the first start.
 - **Nothing about standing may show on Discord before a round is settled.** New features ask `ClerkStandingSystem.PointsAreFinal`, or wait for its event `RoundDone`.
+  What has to work during a round too, such as "Show my standing here", takes `ClerkStandingSystem.GetCountedStanding`, which leaves out rounds that are not settled.
   `MeritSystem.RoundSettled` only comes when the points of antagonists were really taken back in the database.
-- **Decided by the owner on 2026-12-29 and not built yet:** a mode set from Discord is hidden from players (lobby and queue window show it as secret); `/round mode` offers all modes, also those
-  that are switched off; `/warn` appears at once for somebody in the game; "Show my standing here" works during a round too, with the points of settled rounds only.
+- **Built after stage 5 by the owner's decision of 2026-12-29:** a mode set from Discord is hidden from players until the round is over. Every text for players that names the mode before that uses
+  `ServerGameTicker.ShownPreset`. `/round mode` offers all modes, `/warn` appears at once for somebody in the game.
 - The ban screen no longer names the admin (done with stage 5, it was planned for stage 6).
-- **Still to build, in this order:** 6 ban appeals, 7 patron perks, 8 end of the guide and the trial.
+- **Still to build, in this order:** 6 ban appeals, 8 end of the guide and the trial. Stage 7, patron perks, was built before 6: it is silent until a role
+  number is filled in. The rule for the 7 days is `Patrons/PatronGrace.cs`.
 - All Discord tests in one process can run out of memory. Run them in four parts: `ClerkCoreTest`, `ClerkDispatchTest`, then `ClerkRound`, `ClerkOoc`, `ClerkAhelp`,
   `ClerkAdminChat` and `ClerkBridge` together, then the rest. The relay of admin help to a webhook only works in Release builds, so its tests do too.
 
 ## In progress: automatic updates of the live server (since 2026-12-29)
 
-Decisions: `Docs/Designs/auto-update.md`. Plan and parts: `Docs/Designs/auto-update-technical.md`. Parts 1 to 4 of 6 are done. Part 1: the scripts in `Tools/_GraveShift/pelican/`, with their tests
+Decisions: `Docs/Designs/auto-update.md`. Plan and parts: `Docs/Designs/auto-update-technical.md`. Parts 1 to 5 of 6 are done. Part 1: the scripts in `Tools/_GraveShift/pelican/`, with their tests
 (`TEST_ALL=1 bash Tools/_GraveShift/pelican/tests/run.sh`, about 35 minutes; needs a PostgreSQL). Raise `SCRIPT_VERSION` in `start.sh` with every change to it. Part 2: the release workflow
 `.github/workflows/graveshift-release.yml` signs releases as soon as `release-key.pub` holds a key. Until then it makes normal releases as before. Its tests: `tests/release.sh` and the workflow
 `graveshift-update-scripts.yml`. Guide for the owner: `Docs/release-signing-setup.md`. Part 3: the checks before the
@@ -60,7 +62,8 @@ database is changed, `Content.Server/_GraveShift/Database/`. Their tests need `G
 `DatabaseGate.WithdrawnSteps`. With wrong database settings the server stays off (reasons `wrong-login`, `no-database`, `no-rights`, `cannot-change`). The live PostgreSQL is version 17, so try database changes with 17 and with a password too. A live database that did not come from our own releases has to be compared before the first release with part 3 (`Docs/Designs/auto-update-technical.md`, 15). Part 4: the game itself,
 `Content.Goobstation.Server/_GraveShift/Updates/` (watching GitHub, approvals, download, order, trial, command `serverupdate`) and `Content.Server/_GraveShift/ServerUpdates/` (the end of the game after a round).
 Off by default. The tests (`/_GraveShift\.Updates/`) replace GitHub, Discord and the scripts by stand-ins; `ReleaseMaker` signs with a key of its own.
-What part 5 must keep: section 16 of the plan. Next: the card on Discord, a trial on a second server.
+Part 5: the card on Discord, `Content.Goobstation.Server/_GraveShift/Discord/Updates/`, tests in `ClerkUpdateTest`. It only shows what `ServerUpdateSystem` says and calls its methods; how it was built stands in 3.12 of the plan.
+Next: part 6, the trial of the finished zip in the workflow, the guide, and a trial on a second server.
 
 ## Built and play-tested once: three GraveShift-original features
 

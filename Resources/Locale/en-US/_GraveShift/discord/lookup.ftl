@@ -6,9 +6,8 @@ clerk-command-lookup = Shows the record of anybody. Name a player or a person on
 
 # A player's own record
 clerk-record-text = Your file. It is thinner than mine.
-clerk-record-shared = { $discord } asked me to hang this up.
+clerk-record-shared = { $discord } asked me to hang this up. Points as of the last round that is counted.
 clerk-record-share = Show my standing here
-clerk-record-share-later = Not while a round is running or being counted, because numbers talk. Ask me again after it.
 clerk-record-share-again = I hung yours up not long ago, and the wall is only so big. Ask me again in a few minutes.
 clerk-record-no-standing = Nobody keeps standing at the moment. There is nothing to hang up.
 clerk-record-bans = My bans

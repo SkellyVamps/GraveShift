@@ -397,4 +397,60 @@ public sealed class DiscordStandingDatabaseTest : GameTest
         }));
         Assert.That(await db.GetStandingRoundSumsAsync(8), Is.Empty);
     }
+
+    [Test]
+    [Description("The history for the standing that is shown to others: no later rounds, nothing that was taken back, and no round in which something still has to be.")]
+    public async Task SettledChanges([ValueSource(nameof(Engines))] string engine)
+    {
+        await using var database = await Create(engine);
+        var db = database.Open();
+        await db.GetDiscordLinksAsync(Person, default);
+        var player = await AddPlayer(database, "Player");
+        var other = await AddPlayer(database, "Other");
+        await using (var context = database.OpenContext())
+        {
+            void Add(NetUserId user, int amount, int round, int status = 0, bool antag = false, bool author = false, int? set = null)
+            {
+                context.StandingChange.Add(new StandingChange
+                {
+                    ReceiverUserId = user.UserId,
+                    Department = "Engineering",
+                    Amount = amount,
+                    SetValue = set,
+                    Status = status,
+                    Antag = antag,
+                    AuthorAntag = author,
+                    RoundId = round,
+                    Reason = "test",
+                    IssuedAt = Now.UtcDateTime,
+                });
+                context.SaveChanges();
+            }
+
+            Add(player, 1, 0);
+            Add(player, 0, 4, set: 50);
+            Add(player, 2, 4, status: 1);
+
+            // The mark of a change that was taken back stays, and means nothing any more.
+            Add(player, 3, 4, status: 2, antag: true);
+
+            // In these rounds something of somebody else is still owed.
+            Add(player, 4, 5);
+            Add(other, 5, 5, antag: true);
+            Add(player, 6, 6);
+            Add(other, -6, 6, author: true);
+
+            Add(player, 7, 7);
+            Add(player, 8, 8);
+        }
+
+        Assert.That(await db.GetSettledStandingChangesAsync(player, 7, default), Is.EqualTo(new (string, int, int?)[]
+        {
+            ("Engineering", 1, null),
+            ("Engineering", 0, 50),
+            ("Engineering", 7, null),
+        }));
+        Assert.That(await db.GetSettledStandingChangesAsync(player, 3, default), Has.Count.EqualTo(1));
+        Assert.That(await db.GetSettledStandingChangesAsync(other, 8, default), Is.Empty);
+    }
 }

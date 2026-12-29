@@ -23,6 +23,7 @@ namespace Content.Goobstation.Server._GraveShift.Updates;
 public sealed partial class UpdateHost(UpdateMarks marks, ISawmill log, string? program = null, CancellationToken stop = default) : IUpdateHost
 {
     private const string Config = "server_config.toml";
+    private static readonly string[] CardsFile = ["data", "updates", "cards.json"];
 
     // What start.sh takes, see db_run, setting and check_order there.
     [GeneratedRegex(@"\A[A-Za-z0-9._:/%-]+\z")]
@@ -125,6 +126,8 @@ public sealed partial class UpdateHost(UpdateMarks marks, ISawmill log, string? 
 
     public string? ReadApprovals() => ReadBytes(At("update", "approvals.json")) is { } text ? Encoding.UTF8.GetString(text) : null;
 
+    public string? ReadCards() => ReadBytes(At(CardsFile)) is { } text ? Encoding.UTF8.GetString(text) : null;
+
     public FetchProgress GetProgress(UpdateVersion version)
     {
         long? bytes = null;
@@ -189,6 +192,13 @@ public sealed partial class UpdateHost(UpdateMarks marks, ISawmill log, string? 
     #region Writing
 
     public void WriteApprovals(string text) => UpdateMarks.Put(At("update", "approvals.json"), text, true);
+
+    public void WriteCards(string text)
+    {
+        // The script only makes the folder with the first update.
+        Directory.CreateDirectory(At("data", "updates"));
+        UpdateMarks.Put(At(CardsFile), text);
+    }
 
     public void WriteOrder(UpdateOrder order)
     {

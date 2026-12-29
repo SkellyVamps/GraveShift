@@ -141,7 +141,8 @@ public sealed class LinkAccountSystem : EntitySystem
             HasComp<GhostComponent>(ent))
         {
             var color = EnsureComp<GhostColorComponent>(ent);
-            color.Color = tuple.Patron.GhostColor;
+            // GraveShift - a level can drop to one without this perk. The colour that was chosen is kept.
+            color.Color = _linkAccount.GetPatron(tuple.Id)?.Tier is { GhostColor: true } ? tuple.Patron.GhostColor : null;
             Dirty(ent, color);
         }
     }

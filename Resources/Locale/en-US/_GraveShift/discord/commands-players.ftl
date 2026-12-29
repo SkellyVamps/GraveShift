@@ -6,7 +6,7 @@ clerk-command-ban = Bans a player from the server
 clerk-command-roleban = Bans a player from a job, an antagonist or a whole department
 clerk-command-unban = Lifts a ban or role ban
 clerk-command-note = Writes a note about a player
-clerk-command-warn = Writes a message that the player has to confirm when they join
+clerk-command-warn = Writes a message that pops up for the player, who has to confirm it
 
 clerk-option-why = Why. The player can read it
 clerk-option-unban-why = Why. It goes into the staff log
@@ -136,11 +136,11 @@ clerk-note-log = writes a note about { $player }
 clerk-note-done = Note { $number } about { $name } is written.
 clerk-note-done-log = number { $number }
 clerk-note-nobody = This account has never been on the server, so nothing can be written about it.
-clerk-warn-card = **Write a message to a player.** It pops up when they join, until they confirm it.
+clerk-warn-card = **Write a message to a player.** It pops up at once if they are in the game, and otherwise when they join, until they confirm it.
     { $player }
     The message: { $text }
 clerk-warn-log = writes a message to { $player }
-clerk-warn-done = Message { $number } to { $name } is written. { $here ->
-    [true] They are in the game now, so they will see it the next time they join.
+clerk-warn-done = Message { $number } to { $name } is written. { $shown ->
+    [true] They are in the game, so they have it on their screen now.
    *[false] They will see it when they join.
 } The command "/lookup" shows whether it was read.

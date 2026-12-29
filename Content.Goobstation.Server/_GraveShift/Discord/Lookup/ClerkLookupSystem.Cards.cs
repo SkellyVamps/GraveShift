@@ -160,11 +160,11 @@ public sealed partial class ClerkLookupSystem
             ("minutes", time.Minutes));
     }
 
-    private void AddPoints(List<ClerkField> fields, StandingSheet sheet)
+    private void AddPoints(List<ClerkField> fields, MeritRulesPrototype rules, IReadOnlyDictionary<string, int> standing)
     {
-        AddField(fields, "standing", Fit(sheet.Rules.Departments.Select(department =>
+        AddField(fields, "standing", Fit(rules.Departments.Select(department =>
             {
-                var points = sheet.Points.GetValueOrDefault(department.Id);
+                var points = standing.GetValueOrDefault(department.Id);
                 var rank = StandingRoles.RankFor(points);
                 return Loc.GetString("clerk-record-points",
                     ("department", DepartmentName(department.Id)),

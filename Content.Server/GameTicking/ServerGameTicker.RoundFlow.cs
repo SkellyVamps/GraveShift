@@ -106,7 +106,7 @@ public sealed partial class ServerGameTicker
         {
             var msg = Loc.GetString("game-ticker-start-round-invalid-map",
                 ("map", mainStationMap.MapName),
-                ("mode", Loc.GetString(CurrentPreset.ModeTitle)));
+                ("mode", Loc.GetString((ShownPreset ?? CurrentPreset).ModeTitle))); // GraveShift: everybody reads this, so not a hidden mode
             Log.Debug(msg);
             SendServerMessage(msg);
         }
@@ -745,6 +745,7 @@ public sealed partial class ServerGameTicker
 
         // Clear up any game rules.
         CurrentPreset = null;
+        UpdateShownPreset(); // GraveShift
 
         AllRoundGameRules.Clear();
 

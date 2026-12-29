@@ -30,14 +30,15 @@ public sealed partial class ClerkPlayerCommandSystem
                     ("secret", secret),
                     ("text", ClerkText.ToDiscord(text))),
                 Loc.GetString("clerk-note-log", ("player", ClerkActions.LogName(player))),
-                click => Write(click, player, "clerk-note-done", NoteType.Note, text, severity, secret))
+                click => Write(click, player, NoteType.Note, text, severity, secret))
             {
                 Target = player.Account,
             });
     }
 
     /// <summary>
-    /// A note of the kind <see cref="NoteType.Message"/>, which the game shows when the player joins, until they confirm it.
+    /// A note of the kind <see cref="NoteType.Message"/>. The game shows it at once if the player is there, and otherwise when they join,
+    /// until they confirm it.
     /// </summary>
     public async Task AskToWarn(ClerkCall call)
     {
@@ -51,7 +52,7 @@ public sealed partial class ClerkPlayerCommandSystem
             new ClerkAction(
                 Loc.GetString("clerk-warn-card", ("player", ClerkActions.About(player)), ("text", ClerkText.ToDiscord(text))),
                 Loc.GetString("clerk-warn-log", ("player", ClerkActions.LogName(player))),
-                click => Write(click, player, "clerk-warn-done", NoteType.Message, text, null, false))
+                click => Write(click, player, NoteType.Message, text, null, false))
             {
                 Target = player.Account,
             });
@@ -60,7 +61,6 @@ public sealed partial class ClerkPlayerCommandSystem
     private async Task<ClerkOutcome> Write(
         ClerkCall call,
         ClerkPlayer player,
-        string done,
         NoteType type,
         string text,
         NoteSeverity? severity,
@@ -70,8 +70,26 @@ public sealed partial class ClerkPlayerCommandSystem
         if (await _notes.AddAdminRemark(staff.Account, staff.Name, player.Account, type, text, severity, secret, null) is not { } number)
             return new ClerkOutcome(Loc.GetString("clerk-note-nobody"), false);
 
+        var name = ClerkText.ToDiscord(player.Name);
         return new ClerkOutcome(
-            Loc.GetString(done, ("number", Number(number)), ("name", ClerkText.ToDiscord(player.Name)), ("here", IsHere(player.Account, out _))),
+            type == NoteType.Message
+                ? Loc.GetString("clerk-warn-done", ("number", Number(number)), ("name", name), ("shown", await Show(player, number)))
+                : Loc.GetString("clerk-note-done", ("number", Number(number)), ("name", name)),
             Log: Loc.GetString("clerk-note-done-log", ("number", Number(number))));
+    }
+
+    /// <returns>Whether the player has the message on the screen now.</returns>
+    private async Task<bool> Show(ClerkPlayer player, int message)
+    {
+        try
+        {
+            return await _shownNotes.ShowMessage(player.Account, message);
+        }
+        catch (Exception e)
+        {
+            // It is written, so it comes at the next join. The staff member must not think that it failed.
+            Log.Error($"Could not show message {message} to a player at once:\n{e}");
+            return false;
+        }
     }
 }

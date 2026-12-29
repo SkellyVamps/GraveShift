@@ -139,6 +139,14 @@ public interface IUpdateHost
 
     void WriteApprovals(string text);
 
+    /// <summary>
+    /// The text of data/updates/cards.json: where the cards on Discord are. Null if there is none. Not in the database, because going back
+    /// can bring an older one, and not in the folder "update", because a Reinstall deletes that.
+    /// </summary>
+    string? ReadCards();
+
+    void WriteCards(string text);
+
     #region The order
 
     /// <summary>

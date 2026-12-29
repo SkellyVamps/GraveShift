@@ -253,6 +253,20 @@ standing_channel_id = ""
 # Channel in which the bot shows new versions of the server to staff, with a button to install them, see [graveshift.update]. Only staff may
 # see this channel! If this is empty, there are no such messages, and the command "serverupdate" still works.
 update_channel_id = ""
+# Patron perks through Discord. As long as all five role numbers are empty, the bot gives no perks to anybody, boosters neither.
+# Numbers of the Discord roles that bring a patron level in the game, from the lowest level to the highest. Whoever has several gets the
+# best one. The linked main account gets the perks.
+patron_role_ember = ""
+patron_role_lantern = ""
+patron_role_floodlight = ""
+patron_role_beacon = ""
+patron_role_lighthouse = ""
+# Whether people who boost your Discord server get the lowest level, Ember. This needs at least one of the numbers above. If you have no
+# patron roles, put the number of the role that Discord gives to boosters into patron_role_ember.
+booster_perks = true
+# How many days the perks go on after somebody has lost the role, unlinked or left the Discord server. What they chose is kept after that.
+# Levels that were given in the game with "patron:set" never end by themselves.
+patron_grace_days = 7
 # Admin chat has its setting under [admin].
 
 [rmc]

@@ -101,6 +101,7 @@ and the names are up to you.
 | `admin-chat` | The admin chat of the game, both ways | cannot see it | can read and write |
 | `rounds` | One message for each round, with a thread. Before and after the round people chat there with the lobby | can read, cannot write | same as the role "Linked", see below |
 | `standing` | A short message when somebody has earned the highest role of a department, or qualified for a command job | can read, cannot write | same |
+| `server-updates` | One message for each new version of the server, with a button to install it. Only needed if the server updates itself (`[graveshift.update]` in the config) | cannot see it | can read, cannot write |
 
 For each channel:
 
@@ -146,6 +147,8 @@ Open the same file as in step 2. All lines belong into the section `[discord]`, 
 | `on_call_ping = ""` | The staff role that is pinged when a player asks for help and no admin is active in the game: **Copy Role ID** in **Server Settings**, **Roles**. Leave it empty for no ping |
 | `round_channel_id = ""` | The number of `rounds` |
 | `standing_channel_id = ""` | The number of `standing`. If it is empty, there are no such messages, but the bot still hands out the roles |
+| `update_channel_id = ""` | The number of `server-updates`. If it is empty, there are no such messages, and the command `serverupdate` in the game still works |
+| `patron_role_ember = ""`, `patron_role_lantern = ""`, `patron_role_floodlight = ""`, `patron_role_beacon = ""`, `patron_role_lighthouse = ""` | Roles that bring patron perks in the game. You can leave all five empty, see step 13 |
 
 Then look for the section `[admin]`:
 
@@ -194,6 +197,8 @@ You can leave these as they are, or change them:
 | `staff_actions = true` | `false` stops everything that staff can do in the game or look up from Discord. `true` does not end a stop by `clerkstop`, see the end of this page |
 | `staff_actions_per_hour = 5` | How many bans, role bans and kicks together one staff member can make from Discord in an hour. 0 for no limit |
 | `staff_unbans_per_hour = 5` | How many bans one staff member can lift from Discord in an hour. 0 for no limit |
+| `booster_perks = true` | People who boost your Discord server get the lowest patron level. Only works when at least one patron role is filled in, see step 13 |
+| `patron_grace_days = 7` | How many days patron perks go on after the role is gone. 0 ends them at once |
 | `staff_restarts_per_hour = 3` | How many times one staff member can end or restart the round from Discord in an hour. 0 for no limit |
 
 You can keep the addresses in `ahelp_webhook`, `on_call_webhook` and `round_update_webhook`. These webhooks are silent while the bot is online, and step in when it has
@@ -216,7 +221,8 @@ Do this for every host. Without an entry, other staff may be able to ban a host 
 
 ## 9. The first start
 
-1. **Make a backup of the database** before you start a new version of the server for the first time.
+1. **Make a backup of the database** before you start a new version of the server for the first time. The version that brings patron perks changes the table of patrons, too.
+   Patron levels that are there already stay, and count as given by hand.
 2. Start the game server. After a few seconds the Night Clerk is online in the member list.
 3. Go to `bot-commands`, type `/clerk check` and send it. You can do this without a linked account, because you are an administrator on your Discord server.
 4. The bot answers with a list that only you can see. Everything with a tick is fine. Everything else says what is missing: usually a wrong channel
@@ -245,6 +251,15 @@ They need to be linked and to have typed `clerkconfirm` (step 10), and their acc
 | `admin-chat` | `ADMINCHAT` | All staff in the game read it, with the name of your game account |
 | `bot-commands` | depends on the command | |
 | `/lookup` in `bot-commands` | `ADMIN`, and `VIEWNOTES` for notes | Shows the record of a player: playtime, standing, bans, linked accounts, notes. Only you see the answer. `bot-log` says who looked up whom |
+| The buttons in `server-updates` | `SERVER` | Installs a new version of the server, or cancels that. See below |
+
+For new versions of the server:
+
+- The message says what changes, whether the database changes, and where the version comes from. **Install** shows everything once more and asks for a second click. That
+  click is red if there is something to think about: the version was built from another branch, it has failed or was taken back before, or the version that runs is still on trial.
+- The same message then shows how far it is: approved, downloading, ready, on hold and why, installed, or what went wrong. It changes at most every 20 seconds.
+- **Cancel the update** works until the server ends for the update, also after `clerkstop`. **Install** does not work after `clerkstop`, and an update that was approved on Discord waits then.
+- If you change the channel, the messages move to the new one. A message that you delete does not come back; use the command `serverupdate` for that version.
 
 For admin help:
 
@@ -261,7 +276,7 @@ for 60 seconds.
 | `/online` | `ADMIN` | Shows who is on the server. Hidden staff stand among the players, except for staff with `STEALTH` |
 | `/round start`, `/round end` | `ROUND` | Starts the round out of the lobby, or ends it with its closing scores |
 | `/round restart` | `ROUND` | Opens a new lobby at once, without closing scores |
-| `/round mode` | `ROUND` | Sets the game mode for one round. Modes in `disabled_presets` are refused |
+| `/round mode` | `ROUND` | Sets the game mode for one round. Players see it as secret until the round is over. All modes can be set. The card warns if the mode is in `disabled_presets` or the number of players does not fit |
 | `/server announce` | `ADMIN` | Says something to everybody on the server |
 | `/server bunker` | `SERVER` | Closes the server for new players, or opens it again |
 | `/server roleplay` | `SERVER` | Sets the roleplay level for the next rounds, until the server restarts. `setroleplaylevel` in the game does the same |
@@ -269,7 +284,7 @@ for 60 seconds.
 | `/ban`, `/roleban` | `BAN` | Bans from the server, or from a job, an antagonist or a department. Without a length you have to choose "Permanent" yourself. The computer they used last is banned too, unless staff with the same or higher rights use it |
 | `/unban` | `BAN` | Lifts a ban or role ban |
 | `/note` | `EDITNOTES` | Writes a note about a player |
-| `/warn` | `EDITNOTES` | Writes a message that pops up when the player joins, until they confirm it. It stays in the notes, and `/lookup` shows whether it was read |
+| `/warn` | `EDITNOTES` | Writes a message that pops up at once if the player is in the game, and otherwise when they join, until they confirm it. It stays in the notes, and `/lookup` shows whether it was read |
 
 - **Nobody can kick or ban staff with the same or higher rights from Discord,** and nobody can lift a ban on an account or a computer of their own. In the game both work as before.
 - **A server ban on one of your accounts, or on the computer that you used last, takes your rights on Discord away** until it is gone.
@@ -281,11 +296,39 @@ for 60 seconds.
 | Command | What happens |
 |---|---|
 | `/link`, `/unlink` | Links their game account, or ends the link |
-| `/record` | Shows them their own record: playtime, standing, exams, the next jobs and their active bans. Only they see it. A button shows their standing in the channel, never their bans. It does not work during a round, because the numbers would tell too much, and only once in 10 minutes |
+| `/record` | Shows them their own record: playtime, standing, exams, the next jobs and their active bans. Only they see it. A button shows their standing in the channel, never their bans. It shows the points as of the last round that is counted, so it says nothing about a round that is running. It works once in 10 minutes |
 | `/messages` | Private messages from the bot: what a round did to their standing, and when a ban has ended. Nobody gets any before they switch them on. The bot offers it once |
 
 The roles for standing come by themselves, but never during a round: whoever saw them change then would know too much. Somebody who links during a round gets the role
 "Linked" at once and the others after the round.
+
+## 13. Patron perks
+
+You can skip this. As long as none of the five numbers is filled in, the bot gives no perks to anybody, and nothing else misses them.
+
+The game has five levels: Ember, Lantern, Floodlight, Beacon and Lighthouse, from the lowest to the highest. A role on your Discord can bring one of them.
+
+1. Make a role for each level that you want to use, or take the ones that a service like Patreon hands out. The bot never gives or takes these roles itself.
+2. Copy their numbers (**Copy Role ID**) into the `patron_role_` lines from step 7. Levels without a role stay empty.
+3. Restart the server and send `/clerk check`. It shows each role, whether boosters get something, and how many accounts have a level.
+
+If you have no patron roles and only want to thank boosters, put the number of the role that Discord gives to boosters into `patron_role_ember`.
+
+| What happens | What the bot does |
+|---|---|
+| Somebody gets a role | Their **main** game account has the level at once, also in a running game. They must have linked it. Of several roles the best one counts |
+| They lose the role, leave your Discord or end their link | The perks go on for 7 days, then they end. Whatever they chose, such as a hat or a colour, is kept and comes back with the role |
+| They change to a role for a lower level, or only boost now | They keep the higher level for 7 days, then they get the lower one |
+| The bot can't read the list of members, or is offline | Nothing ends. It looks again by itself |
+| You empty all five numbers | Levels from the bot end after 7 days. Those given by hand stay |
+| Staff remove the person's data with `/links erase` | Levels from the bot are deleted at once, with everything that was chosen for them. Those given by hand stay |
+
+- **By hand:** `patron:set <name> <level>` in the console of the game gives a level that the bot never touches. `patron:set <name> none` deletes the level with everything that the
+  player chose for it. If they still have a patron role on Discord, the bot gives them the level again within the hour. Take the role away first.
+- The console uses other names for the levels: `PatronTierAssistant` is Ember, `PatronTierJanitor` Lantern, `PatronTierStationAi` Floodlight, `PatronTierCaptain` Beacon and
+  `PatronTierCentralCommand` Lighthouse.
+- **Every level, Ember too, doubles the Grave Coins that a player gets at the end of a round.** So boosters get them as well.
+- A level also puts players into the faster queue, but only if you have switched the queue on (`queue.enabled`).
 
 ## If something is wrong
 
@@ -298,6 +341,7 @@ The roles for standing come by themselves, but never during a round: whoever saw
 | The bot says that your account does not have a right | Steps 8 and 10: the entry in the permissions panel, the link, and `clerkconfirm` |
 | The bot cannot give a role | Step 4: its own role stands too low |
 | "Link Discord Account" does not appear in the game | The line in the section `[rmc]` is empty (step 7) |
+| Somebody has a patron role, but no perks in the game | They have not linked their account, or play on one that is not their main account. `/clerk check` shows whether the bot knows the role |
 | The bot says that this was your last ban or restart for this hour | The limits from step 7. In the game there are none |
 
 **If you think that somebody has stolen the Discord account of a staff member,** do this in this order:
@@ -320,7 +364,7 @@ With `staff_actions = false` in the config file, staff actions are off after eve
 
 1. Invite the bot to the real server (step 3) and put its role high enough (step 4).
 2. Make the channels there (step 6).
-3. Put the numbers of the new server and its channels into the config file (step 7), also the address in `[rmc]`. The token stays the same.
+3. Put the numbers of the new server and its channels into the config file (step 7), also the address in `[rmc]` and the patron roles. The token stays the same.
 4. Restart the server, then do step 9 again from `/clerk check` on.
 
 Accounts that are linked stay linked. Roles and messages are made new on the real server.

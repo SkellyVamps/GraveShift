@@ -444,6 +444,19 @@ public sealed class UpdateHostTest
     }
 
     [Test]
+    [Description("The places of the cards on Discord. The folder may not be there yet, and the file is not in the one that a Reinstall deletes.")]
+    public void Cards()
+    {
+        using var world = new World();
+        Directory.Delete(world.At("data/updates"));
+        Assert.That(world.Host.ReadCards(), Is.Null);
+        world.Host.WriteCards("[1]");
+        world.Host.WriteCards("[2]");
+        Assert.That(world.Host.ReadCards(), Is.EqualTo("[2]"));
+        Assert.That(File.ReadAllText(world.At("data/updates/cards.json")), Is.EqualTo("[2]"));
+    }
+
+    [Test]
     public void NewSettings()
     {
         using var world = new World();

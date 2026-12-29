@@ -1928,6 +1928,14 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("player_id");
 
+                    b.Property<DateTime?>("EndedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("ended_at");
+
+                    b.Property<bool>("FromDiscord")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("from_discord");
+
                     b.Property<int?>("GhostColor")
                         .HasColumnType("INTEGER")
                         .HasColumnName("ghost_color");
@@ -1947,6 +1955,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Property<string>("OocIcon")
                         .HasColumnType("TEXT")
                         .HasColumnName("ooc_icon");
+
+                    b.Property<DateTime?>("RoleLostAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("role_lost_at");
 
                     b.Property<int>("TierId")
                         .HasColumnType("INTEGER")

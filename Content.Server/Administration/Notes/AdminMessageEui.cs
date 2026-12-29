@@ -21,9 +21,11 @@ public sealed partial class AdminMessageEui : BaseEui
     private readonly TimeSpan _closeWait;
     private readonly TimeSpan _endTime;
     private readonly AdminMessageRecord[] _messages;
+    private readonly bool _justWritten; // GraveShift
 
-    public AdminMessageEui(AdminMessageRecord[] messages)
+    public AdminMessageEui(AdminMessageRecord[] messages, bool justWritten = false) // GraveShift: justWritten
     {
+        _justWritten = justWritten; // GraveShift
         IoCManager.InjectDependencies(this);
         _closeWait = TimeSpan.FromSeconds(_cfg.GetCVar(CCVars.MessageWaitTime));
         _endTime = _gameTiming.RealTime + _closeWait;
@@ -42,7 +44,8 @@ public sealed partial class AdminMessageEui : BaseEui
             _messages.Select(x => new AdminMessageEuiState.Message(
                 x.Message,
                 x.CreatedBy?.LastSeenUserName ?? Loc.GetString("admin-notes-fallback-admin-name"),
-                x.CreatedAt.UtcDateTime)).ToArray()
+                x.CreatedAt.UtcDateTime)).ToArray(),
+            _justWritten // GraveShift
         );
     }
 

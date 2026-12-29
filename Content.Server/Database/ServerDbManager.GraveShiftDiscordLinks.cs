@@ -160,7 +160,7 @@ public enum DiscordMessageState : byte
 /// </summary>
 /// <param name="Guild">The Discord server. Numbers of one server mean nothing on another.</param>
 /// <param name="Kind">"panel", "round" or "ahelp".</param>
-/// <param name="Key">Unique for each kind, for example the name of a panel or the number of a round.</param>
+/// <param name="Key">Unique for each kind, for example the name of a panel, or the number of a round.</param>
 public sealed record DiscordMessageInfo(ulong Guild, string Kind, string Key)
 {
     public ulong Channel { get; init; }
@@ -293,7 +293,7 @@ public partial interface IServerDbManager
     Task SetDiscordLinkToldAsync(NetUserId player, ulong discord);
 
     /// <summary>
-    /// Removes a Discord account with its links, their history and its settings. With an active server ban on any account that is or was linked,
+    /// Removes a Discord account with its links, their history, its settings and the patron levels that its roles brought. With an active server ban on any account that is or was linked,
     /// it only writes down the request.
     /// </summary>
     Task<EraseDiscordStatus> EraseDiscordDataAsync(ulong discord, DateTimeOffset now);

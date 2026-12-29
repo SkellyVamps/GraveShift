@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using Content.Goobstation.Common._GraveShift.Discord;
+using Content.Goobstation.Common._GraveShift.Updates;
 using Content.Goobstation.Server._GraveShift.Discord.Core;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._GraveShift.Discord;
@@ -357,6 +358,47 @@ public sealed class ClerkCoreTest : ClerkTest
         Assert.That((await AsAdministrator("clerk check")).Text, Does.Contain("\u2713 the test role: <@&77>"));
         await Set(CCVars.DiscordAhelpMention, "");
         Assert.That((await AsAdministrator("clerk check")).Text, Does.Contain("\u2713 the test role: no role is set"));
+    }
+
+    [Test]
+    [Description("A button for staff can belong to a channel of its own. It counts nowhere else, and nowhere if the setting is empty.")]
+    public async Task ButtonInItsOwnChannel()
+    {
+        await SetRights(AdminFlags.Server);
+        await LinkPlayer();
+        await Server.WaitPost(() => Clerk.AddButton("core-test",
+            call => Clerk.Actions.Ask(call, new ClerkAction("Really?", "does it", _ =>
+            {
+                _done++;
+                return Task.FromResult(new ClerkOutcome("Done."));
+            })),
+            new ClerkRoute { Need = AdminFlags.Server, StaffAction = true, OnlyIn = UpdateCVars.Channel }));
+        var id = ClerkId.Make("core-test");
+
+        async Task Refused(ulong channel)
+        {
+            var click = await Click(PlayerDiscord, id, channel);
+            Assert.That(click.Answers.SelectMany(a => a.Buttons), Is.Empty);
+            Assert.That(click.FollowUps.SelectMany(f => f.Post.Buttons), Is.Empty);
+        }
+
+        await Refused(UpdateChannel);
+        await Set(UpdateCVars.Channel, UpdateChannel.ToString());
+        await Refused(StaffChannel);
+
+        var card = await Click(PlayerDiscord, id, UpdateChannel);
+        Assert.That(card.Text, Does.Contain("Really?"));
+        Assert.That((await ClickIn(card, "Confirm")).Text, Does.Contain("Done."));
+        Assert.That(_done, Is.EqualTo(1));
+        Assert.That(Log, Has.Some.Contains("does it"));
+    }
+
+    [Test]
+    [Description("A feature can add lines of its own to the check.")]
+    public async Task CheckWithMoreLines()
+    {
+        await Server.WaitPost(() => Clerk.AddCheck(() => Task.FromResult<IReadOnlyList<ClerkCheckLine>>([new(true, "All is well."), new(false, "All is lost.")])));
+        Assert.That((await AsAdministrator("clerk check")).Text, Does.Contain("\u2713 All is well.").And.Contain("\u2717 All is lost."));
     }
 
     [Test]

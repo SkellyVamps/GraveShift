@@ -188,10 +188,15 @@ public sealed partial class ClerkActions(ClerkSystem clerk)
     /// <summary>
     /// Checks whether an action is possible, and shows its card with the two buttons. All the rest happens at the click.
     /// </summary>
+    /// <param name="call">
+    /// A command from <see cref="AddCommand"/>, or a button of which the route has <see cref="ClerkRoute.Need"/>,
+    /// <see cref="ClerkRoute.StaffAction"/>, and <see cref="ClerkRoute.StaffChannelOnly"/> or <see cref="ClerkRoute.OnlyIn"/>.
+    /// </param>
     public async Task Ask(ClerkCall call, ClerkAction action)
     {
-        if (call.Route is not { StaffAction: true, StaffChannelOnly: true } || call.Route.Need == AdminFlags.None)
-            throw new InvalidOperationException($"The command {call.Name} has no route for staff actions.");
+        var route = call.Route;
+        if (!route.StaffAction || !route.StaffChannelOnly && route.OnlyIn == null || route.Need == AdminFlags.None)
+            throw new InvalidOperationException($"{call.Name} has no route for staff actions.");
         if (action.Rule != ClerkTargetRule.Anybody && action.Target == null)
             throw new ArgumentException("Whom is it about?", nameof(action));
 

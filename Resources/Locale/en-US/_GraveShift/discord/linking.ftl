@@ -125,7 +125,7 @@ clerk-links-erase-card = I will remove everything I have on { $discord }: { $cou
     [0] there are no accounts, but I will look again.
     [one] the link to { $names } and its history.
    *[other] the links to { $names } and their history.
-} Nobody can bring that back. With an active ban on one of the accounts it happens when the ban is over. I also forget that this person had the coins for linking, so they can get them again with another game account.
+} Nobody can bring that back. With an active ban on one of the accounts it happens when the ban is over. I also forget that this person had the coins for linking, so they can get them again with another game account. Patron perks that came from a role here end at once, with everything that was chosen for them.
 clerk-links-erased = I have removed what I had on { $discord }.
 clerk-links-erase-later = One of the accounts of { $discord } is banned. I have made a note, and it all goes when the ban is over.
 clerk-links-erase-nothing = I have nothing on { $discord }.

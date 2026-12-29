@@ -4074,9 +4074,9 @@ to linked players who ask for them. There is a new database migration (`GraveShi
 
 Standing:
 
-- **During a round nothing about standing changes on Discord**, no role, no post, no message and no "Show my standing here". Otherwise anybody could see who got points,
+- **During a round nothing about standing changes on Discord**, no role, no post and no message. "Show my standing here" leaves the round out. Otherwise anybody could see who got points,
   and that antagonists lose theirs. Only the end of a link takes the roles at once.
-- **If the points of an antagonist can't be taken back in the database, the round does not count as settled.** Roles, posts and sharing then wait for the next lobby: two minutes,
+- **If the points of an antagonist can't be taken back in the database, the round does not count as settled.** Roles and posts then wait for the next lobby: two minutes,
   and then until the clean-up has worked. The private messages about that one round are left out, because nobody knows the right numbers in time.
 - What somebody has when the bot sees them for the first time, or after a new link, is not posted. Each role is posted once per game account, also if it is lost and earned again.
 - The post names the person on Discord, not the game account. The mention pings nobody.
@@ -4111,7 +4111,6 @@ The stop switch:
 
 - Messages that wait are only in memory. A restart of the server loses them, and so does a fault of Discord that lasts longer than four tries.
 - Roles change once a second. The first comparison of 500 players with a role takes over 8 minutes and goes on between rounds.
-- In a new lobby, "Show my standing here" can be refused for the first few seconds, until the bot has looked for points that an earlier round left to antagonists.
 - With the setting `whole_round` for antagonists: if the database fails both when a row is marked and at the end of the round, the points stay, as they did before the bot.
 
 ### Checks
@@ -4134,7 +4133,7 @@ migration (`GraveShiftDiscordActions`): **back up the database before the first 
 |---|---|
 | Staff against staff | From Discord nobody can kick, ban or role-ban staff with equal or higher rights. Nothing changes in the game |
 | Limits per person and hour | 5 bans, role bans and kicks together, 5 lifted bans, 3 ends or restarts of the round. Settings |
-| `/warn` | A message that pops up on joining and must be confirmed, kept in the notes. Staff see whether it was read |
+| `/warn` | A message that pops up on joining and must be confirmed, kept in the notes. Staff see whether it was read. Later the same day: at once if the player is in the game |
 | `/server roleplay` | Needs the right Server, and there is the same command in the game: `setroleplaylevel` |
 
 ### Choices made while building, all easy to change
@@ -4148,15 +4147,14 @@ All actions go one way (`Core/ClerkActions.cs`): checks, card, click, all checks
 - What staff do in the game does not count for the limits. 0 means no limit, and `/clerk check` points it out.
 - The counted actions (`gs_discord_action`) hold only game accounts and nothing from Discord, so they stay when somebody's Discord data is removed. They are deleted after 30 days.
 - `roleplaylevel` still only shows the level and needs the right Admin. Setting it is a command of its own, because it needs the right Server.
-- A warning uses the messages that the game already has. Whoever is in the game at that moment sees it at their next join. "Dismiss for now" shows it again at the join after that.
+- A warning uses the messages that the game already has. Whoever is in the game at that moment sees it at once. "Dismiss for now" shows it again at the join after that.
 - The test `MuchForTheWebhook` of stage 2 failed now and then, because it looked before the relay had deleted its last lines. It waits for that now.
 
 Round and server:
 
 - `/round mode` counts for one round, then the usual mode comes back. The card says for which round. A click after the round has started is refused, because it would mean another round.
-  Modes that the settings have switched off are refused and not suggested.
-- **On Discord only the person who asks sees the mode.** The staff log says that one was set, and only the admin log of the game names it. The lobby and the queue window in the game
-  show it to players as before.
+  All modes can be set, see "four changes by the owner" below.
+- **On Discord only the person who asks sees the mode.** The staff log says that one was set, and only the admin log of the game names it. Players see it as secret.
 - `/round restart` works at any time, also in the lobby. Its card says that there are no closing scores. `/round start` counts for no limit.
 - `/online` shows account names, staff first. Hidden staff stand among the players, except for staff with the right Stealth. If they were missing, the number of players would give them
   away. Staff who have stepped down to play stand among the players too.
@@ -4178,10 +4176,10 @@ Players:
 |---|---|---|
 | Lifting a ban on one's own account from Discord | Refused | As built |
 | A ban when staff with equal or higher rights last used the same computer | Only the account is banned | As built |
-| A mode that staff set from Discord | Hidden from players in the lobby and the queue window, where it shows as secret | **Not built yet** |
-| Modes that the settings have switched off | `/round mode` offers all modes, these too | **Not built yet** |
-| `/warn` for somebody who is in the game | The message appears at once, otherwise at the next join | **Not built yet** |
-| "Show my standing here" (stage 4) | At any time, also during a round, but only points of settled rounds | **Not built yet** |
+| A mode that staff set from Discord | Hidden from players in the lobby and the queue window, where it shows as secret | Built, see "four changes by the owner" below |
+| Modes that the settings have switched off | `/round mode` offers all modes, these too | Built, see "four changes by the owner" below |
+| `/warn` for somebody who is in the game | The message appears at once, otherwise at the next join | Built, see "four changes by the owner" below |
+| "Show my standing here" (stage 4) | At any time, also during a round, but only points of settled rounds | Built, see "four changes by the owner" below |
 
 ### Known limits
 
@@ -4292,3 +4290,113 @@ local SQLite database instead of PostgreSQL. It crashed there, but it could also
 **Checks:** full Release build with 32 warnings (all the known NU1903). All tests of the config check, the updates and the bans from Discord: 477 passed with PostgreSQL 16, 6 left out because that one asks for no password.
 The script tests `refused` and `wrong_settings`: 380 checks. The real server with the owner's mistake ended with code 1, named both lines and made no database; with the mistake corrected it started.
 Not run: the complete integration tests, and the live server.
+
+## Discord bot "Night Clerk", stage 5: four changes by the owner, 2026-12-29
+
+The owner's answers after stage 5 was built. No new settings and no change of the database.
+
+### `/warn` appears at once
+
+- Whoever is in the game gets the window of the game at once, the same that comes up at joining. Everybody else sees it at the next join. The answer to staff says which of the two it was.
+- "Dismiss permanently" ends it. "Dismiss for now" shows it again at the next join, as with every message of the game. A message that is written while somebody is joining shows once.
+- At once, the heading leaves out "since the last time you played on this server".
+- A message that staff write inside the game still waits for the next join.
+
+### A mode from Discord is hidden
+
+- Players see the title and description of the mode Secret, "Secret Classic". The game already had such a stand-in (the third argument of `setgamepreset`), but Goob's lobby header and
+  the queue window did not know it. All of them now ask `ServerGameTicker.ShownPreset`: lobby text, lobby header, queue window and the status page for the server list.
+- **So a stand-in that is set inside the game now also counts in the lobby header and the queue window.** Before, these two gave the real mode away.
+- The stand-in belongs to its round. Setting a mode for the next round no longer changes or reveals what the running round shows.
+- Two messages to everybody named the mode when a start failed: the one that no map fits, and the one that the round restarts. They name the stand-in now. The messages to staff name the real mode.
+- The vote for a mode is missing from the vote window if only one mode can be voted for and it is set already. A hidden mode does not count for that.
+- A mode with a cooldown, such as The Tempest, is missing from that vote for some rounds after it was played, and that counts from the start of its round. While a hidden one is running, the
+  vote looks as if the stand-in were played. So players could vote it in again for the next round; refusing that would give it away.
+- **If a hidden mode can't start and the game plays another one, that one is hidden too,** and the usual mode comes back after this round. Before, players read its name, and it stayed for a
+  second round. A mode set in the game without a stand-in falls back as in the official game: shown, and for two rounds.
+- After the round, the closing scores and the summary on Discord name the real mode, and the usual mode comes back.
+- Staff in the game see the real mode in the admin log, as for every secret mode. The lobby shows them the same as the players.
+- What can still give a mode away: "Deathmatch" is only played on its own maps, so the map in the lobby can change with it.
+
+### `/round mode` takes all modes
+
+- The game hides no mode from the list for `setgamepreset`, so the bot offers them all, also those for tests. Modes that are switched off stand at the end of the list and say so.
+- The card warns if the mode is switched off, and if there are too few or too many players at that moment. The number needed comes from the rules of the mode, because these decide at the
+  start whether it can be played. It counts everybody in the game, while the start counts only who is ready.
+
+### "Show my standing here" at any time
+
+- **It adds up the history of points and leaves out all rounds that are not settled.** The totals in the database move during the round, so they can't be used. Nobody is refused because of
+  the round.
+- The points of a round count as soon as antagonists have lost theirs, which is a moment after the end of the round.
+- If something in a round is still to be taken back (after a crash or a fault of the database), that whole round is missing for everybody until it is done. Then the missing points tell
+  nobody who the antagonist was.
+- A correction by staff during a round or in the lobby before it shows after that round.
+- The card says that the points are as of the last round that is counted. `/record` itself is private and still shows the present points, as the game does.
+- If two servers share one database, the bot does not know about a round that is running on the other server.
+
+### Checks
+
+- Tests for all four: the window on a real client with a reconnect, the lobby text, lobby header and status page before, during and after a hidden round, the message after a failed start,
+  the warnings on the card, sharing during a round, after a broken-off round and with points of an antagonist that are not taken back yet, and the database query on SQLite and PostgreSQL.
+- Not tested: the text in the queue window itself (it reads `ShownPreset`, which is tested), the message that no map fits, the preset vote, and anything on the real Discord.
+
+## Automatic updates, part 5: the card on Discord (2026-12-29)
+
+New releases of the server get a card in `discord.update_channel_id`, with buttons to install and to cancel. Everything is off by default. How it was built: `Docs/Designs/auto-update-technical.md`, 3.12.
+
+### Judgement calls
+
+- **Cancel works with one click, also after `clerkstop` and without a staff log.** It only takes something back. It still needs the right Server, a confirmed link and the right channel.
+- **An older release keeps its Install button while a newer one is out,** as long as it is newer than the running version. It goes when a newer one is approved.
+- **A deleted card does not come back.** Somebody has deleted it on purpose, and the command `serverupdate` still works.
+- **Releases that came out before the channel was set** get their cards as soon as it is set, one for each that is newer than the running version.
+- The card shows the name of whoever approved it last to everybody who can see the channel.
+- Where the cards are stands in the file `data/updates/cards.json` and not in the database, because going back by hand can load a copy of the database from before a card.
+- Eight changes are shown at most, then "and N more". The button "All changes on GitHub" compares the two commits.
+- If a warning is new since the first click, nothing is approved, and the person has to look again.
+
+## Discord bot "Night Clerk", stage 7: patron perks, 2026-12-29
+
+Built before stage 6. A role on Discord brings its patron level to the linked main account, and boosters get Ember. The code is in `Discord/Patrons/`, the rule for the 7 days in
+`PatronGrace.cs`.
+
+### As decided by the owner
+
+- Boosters get the lowest level, Ember. Perks end 7 days after the role is gone, and what the player chose is kept. Nothing happens until role numbers are filled in, and nothing needs them.
+
+### Choices made, all easy to change
+
+- **Boosters get nothing as long as all five role numbers are empty.** "Silent until the numbers are filled in" and "boosters get Ember from the start" can both be read otherwise, so the
+  careful way was built. To reward boosters without any patron roles, the number of the booster role goes into `patron_role_ember`. **Question to the owner:** should it work without that?
+- Leaving the Discord server, ending the link, and another main account count like losing the role.
+- With a role for a lower level the high one stays for the same 7 days and then drops. A better role counts at once. A second loss does not start the days anew.
+- Levels from before the update count as given by hand. The bot never touches those, whatever roles there are. `patron:set` makes any level one of these.
+- If all numbers are taken out again, levels from the bot run out after 7 days.
+- **`/links erase` deletes levels from the bot at once, with everything that was chosen for them, without the 7 days.** The owner has decided that erase deletes everything (2026-12-28), and the
+  levels say that somebody had a role on Discord and until when. The card of the command says so. Levels by hand stay, and so do those of an account that belongs to somebody else on Discord by
+  now. **Question to the owner:** is that right, or should the perks run out over the 7 days?
+- Discord makes the role for boosters with the first boost. The bot looks for it as soon as a linked member has a role that is new to it, so the first booster does not wait for the next hour.
+- The bot looks at everybody after each login, every hour and after a change of a setting, and at single people when their roles or links change. If the list of members can't be read, nothing ends.
+- Players get no message when perks begin or end. Staff see the numbers with `/clerk check`, the log of the server names each change by the number of the account.
+- `patron:set` now also says that its level stays, and that a deleted one comes back while the role is there. A level by hand wins even if the bot changes the same row at that moment.
+
+### Changes outside the bot
+
+- Migration `GraveShiftPatronGrace` adds three columns to `rmc_patrons`: `from_discord`, `role_lost_at` and `ended_at`. The third one is not in the plan: without it, a level that waits for a
+  drop looks like one that has ended. The owner should back up the database before the first start.
+- `GetPatron`, `GetAllPatrons`, `GetLobbyMessages` and `GetShoutouts` leave out levels that have ended.
+- `LinkAccountSystem`: a ghost loses its colour at once when the level drops to one without that perk. Before, it kept it until the player left the ghost.
+- `LinkAccountManager`: if the levels could not be written into the database at the start, it tries again at the next lobby. Before, no level could be given until a restart.
+
+### Checks
+
+- 29 tests for this stage pass: the rule for the days, the bot with a stand-in for Discord, and the database on SQLite and PostgreSQL. The tests for linking, the core, standing and
+  private messages pass too, and the YAML linter.
+- Not tried: the real Discord, and so the real role for boosters and a list of more than 1000 members. No test covers a level that begins while its player is still loading.
+- With the three pieces of work of this day together (four changes, update card, patron perks): the Release build has no errors, the YAML linter finds none, and all 474 Discord tests and 420 tests
+  of the automatic updates pass, on SQLite and PostgreSQL 16. The tests for game modes, lobby, notes, merits, migrations and the sandbox pass too. The complete integration tests were not run.
+- After a review, five faults were repaired, each with a test: the mode vote and the fallback mode gave a hidden mode away, update cards were kept in the database, `/links erase` left the
+  patron level, and the first booster had to wait. The Release build and the YAML linter are clean again. 488 Discord tests and 421 tests of the updates pass, and so do those for game modes, lobby,
+  notes, database, migrations and the sandbox. Two of them failed first on the busy computer and passed when run again: `ClerkCoreTest.Shutdown(True)`, which measures time, and
+  `NukeOpsTest`, which ran out of memory. The complete integration tests were not run.

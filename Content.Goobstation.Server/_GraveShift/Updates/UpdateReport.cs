@@ -146,6 +146,11 @@ public sealed record UpdateReport
     /// </summary>
     public required string Text { get; init; }
 
+    /// <summary>
+    /// What <see cref="UpdateQuestion.Warning"/> would say now. Null: nothing, or it can't be installed.
+    /// </summary>
+    public string? Warning { get; init; }
+
     public bool CanInstall { get; init; }
 
     public bool CanCancel { get; init; }
@@ -165,6 +170,11 @@ public sealed record UpdateOverview
     /// Null if the server does not come from one of our releases.
     /// </summary>
     public UpdateVersion? Running { get; init; }
+
+    /// <summary>
+    /// What the running version says about itself.
+    /// </summary>
+    public ReleaseInfo? RunningInfo { get; init; }
 
     /// <summary>
     /// Whether the running version has not proved itself yet.

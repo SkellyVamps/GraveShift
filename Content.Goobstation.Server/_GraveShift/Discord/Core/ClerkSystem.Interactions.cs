@@ -309,6 +309,9 @@ public sealed partial class ClerkSystem
 
     private bool IsWrongChannel(ClerkRoute route, IClerkInteraction interaction)
     {
+        if (route.OnlyIn is { } setting && Number(setting) != interaction.Channel)
+            return true;
+
         return route.StaffChannelOnly && !ClerkText.ReadNumbers(_cfg.GetCVar(ClerkCVars.StaffCommandChannels)).Contains(interaction.Channel);
     }
 

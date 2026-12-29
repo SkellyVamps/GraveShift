@@ -34,6 +34,8 @@ public sealed class FakeUpdateHost : IUpdateHost, IDisposable
 
     public string? Approvals { get; set; }
 
+    public string? Cards { get; set; }
+
     public UpdateOrder? Order { get; private set; }
 
     /// <summary>
@@ -50,7 +52,7 @@ public sealed class FakeUpdateHost : IUpdateHost, IDisposable
     public List<BlockedVersion> Blocked { get; } = new();
 
     /// <summary>
-    /// Everything that was changed or started, in order: "approvals", "order graveshift-42", "delete order", "fetch graveshift-42", "try-copy",
+    /// Everything that was changed or started, in order: "approvals", "cards", "order graveshift-42", "delete order", "fetch graveshift-42", "try-copy",
     /// "cancel graveshift-42", "db", "delete db", "webhook", "settings".
     /// </summary>
     public List<string> Done { get; } = new();
@@ -128,6 +130,14 @@ public sealed class FakeUpdateHost : IUpdateHost, IDisposable
     {
         Do("approvals");
         Approvals = text;
+    }
+
+    public string? ReadCards() => Cards;
+
+    public void WriteCards(string text)
+    {
+        Do("cards");
+        Cards = text;
     }
 
     public void WriteOrder(UpdateOrder order)

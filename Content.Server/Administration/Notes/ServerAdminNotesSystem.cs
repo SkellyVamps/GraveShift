@@ -25,6 +25,7 @@ public sealed partial class ServerAdminNotesSystem : AdminNotesSystem
     {
         base.Initialize();
         _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
+        _playerManager.PlayerStatusChanged += ForgetShown; // GraveShift
     }
 
     protected override void OpenNotes(EntityUid user, EntityUid target)
@@ -57,7 +58,7 @@ public sealed partial class ServerAdminNotesSystem : AdminNotesSystem
             _chat.SendAdminAlert(Loc.GetString("admin-notes-watchlist", ("player", username), ("message", watchlist.Message)));
         }
 
-        var messagesToShow = messages.OrderBy(x => x.CreatedAt).Where(x => !x.Dismissed).ToArray();
+        var messagesToShow = messages.OrderBy(x => x.CreatedAt).Where(x => !x.Dismissed && NoteShown(e.Session, x.Id)).ToArray(); // GraveShift: not again what ShowMessage has shown
         if (messagesToShow.Length == 0)
             return;
 

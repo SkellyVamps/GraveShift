@@ -2019,6 +2019,14 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("uuid")
                         .HasColumnName("player_id");
 
+                    b.Property<DateTime?>("EndedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ended_at");
+
+                    b.Property<bool>("FromDiscord")
+                        .HasColumnType("boolean")
+                        .HasColumnName("from_discord");
+
                     b.Property<int?>("GhostColor")
                         .HasColumnType("integer")
                         .HasColumnName("ghost_color");
@@ -2038,6 +2046,10 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.Property<string>("OocIcon")
                         .HasColumnType("text")
                         .HasColumnName("ooc_icon");
+
+                    b.Property<DateTime?>("RoleLostAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("role_lost_at");
 
                     b.Property<int>("TierId")
                         .HasColumnType("integer")

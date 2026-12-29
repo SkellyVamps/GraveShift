@@ -6,10 +6,15 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.Administration.Notes;
 
 [Serializable, NetSerializable]
-public sealed class AdminMessageEuiState(TimeSpan time, AdminMessageEuiState.Message[] messages) : EuiStateBase
+public sealed class AdminMessageEuiState(TimeSpan time, AdminMessageEuiState.Message[] messages, bool justWritten = false) : EuiStateBase // GraveShift: justWritten
 {
     public TimeSpan Time { get; } = time;
     public Message[] Messages { get; } = messages;
+
+    /// <summary>
+    /// GraveShift: the message was written this moment, not while the player was away.
+    /// </summary>
+    public bool JustWritten { get; } = justWritten;
 
     [Serializable]
     public sealed class Message(string text, string adminName, DateTime addedOn)

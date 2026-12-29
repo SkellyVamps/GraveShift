@@ -471,9 +471,10 @@ public sealed partial class ClerkLinkSystem
     private async Task<EraseDiscordStatus> EraseNow(ulong user)
     {
         var links = await _db.GetDiscordLinksAsync(user);
+        var accounts = (await GetAccountsOf(user)).Keys;
         var status = await _db.EraseDiscordDataAsync(user, _clerk.Clock.GetUtcNow());
         if (status == EraseDiscordStatus.Erased)
-            await AfterUnlink(user, links.Select(l => l.Player));
+            await AfterUnlink(user, links.Select(l => l.Player), accounts);
         return status;
     }
 

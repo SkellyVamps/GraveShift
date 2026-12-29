@@ -49,7 +49,7 @@ public sealed partial class ServerGameTicker
     // TODO: If you are reading this, move this to shared!
     private string GetInfoText(bool isInGameInfo = false)
     {
-        var preset = CurrentPreset ?? Preset;
+        var preset = ShownPreset; // GraveShift
         if (preset == null)
         {
             return string.Empty;
@@ -79,8 +79,8 @@ public sealed partial class ServerGameTicker
                                 Loc.GetString("game-ticker-no-map-selected"));
         }
 
-        var gmTitle = (Decoy == null) ? Loc.GetString(preset.ModeTitle) : Loc.GetString(Decoy.ModeTitle);
-        var desc = (Decoy == null) ? Loc.GetString(preset.Description) : Loc.GetString(Decoy.Description);
+        var gmTitle = Loc.GetString(preset.ModeTitle); // GraveShift
+        var desc = Loc.GetString(preset.Description); // GraveShift
         var infoText = RunLevel == GameRunLevel.PreRoundLobby
                 ? "game-ticker-get-info-preround-text"
                 : "game-ticker-get-info-text";

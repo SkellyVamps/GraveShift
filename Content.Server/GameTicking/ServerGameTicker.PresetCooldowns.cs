@@ -39,7 +39,7 @@ public sealed partial class ServerGameTicker
         var start = Math.Max(0, _presetHistory.Count - (cooldown - 1));
         for (var i = start; i < _presetHistory.Count; i++)
         {
-            if (_presetHistory[i] == preset.ID)
+            if (GetShownHistory(i) == preset.ID) // GraveShift
                 return true;
         }
 

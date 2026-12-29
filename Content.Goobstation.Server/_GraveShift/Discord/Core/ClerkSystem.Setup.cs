@@ -30,6 +30,13 @@ public sealed record ClerkPanel(string Name, CVarDef<string> Channel, Func<Clerk
 /// <param name="Color">0xRRGGBB, or 0 for no colour.</param>
 public sealed record ClerkRoleUse(string Key, string Name, uint Color, bool Mentionable);
 
+/// <summary>
+/// A line in the answer to "/clerk check".
+/// </summary>
+/// <param name="Fine">Whether all is right. A feature that is switched off on purpose is no fault.</param>
+/// <param name="Text">Finished for Discord.</param>
+public sealed record ClerkCheckLine(bool Fine, string Text);
+
 // Setting up the bot: the check of channels and roles, the messages with buttons, and "/clerk".
 public sealed partial class ClerkSystem
 {
@@ -43,6 +50,7 @@ public sealed partial class ClerkSystem
     private readonly List<ClerkPanel> _panels = new();
     private readonly List<ClerkRoleUse> _roles = new();
     private readonly List<(CVarDef<string> Setting, string Feature)> _roleSettings = new();
+    private readonly List<Func<Task<IReadOnlyList<ClerkCheckLine>>>> _checkLines = new();
 
     /// <summary>
     /// What Discord said about each channel last. Channels that were not checked yet are missing.
@@ -110,6 +118,15 @@ public sealed partial class ClerkSystem
     public void AddRoleSetting(CVarDef<string> setting, string feature)
     {
         _roleSettings.Add((setting, feature));
+    }
+
+    /// <summary>
+    /// Adds lines to the answer to "/clerk check", for what the channels and roles do not say. Call it in Initialize.
+    /// </summary>
+    /// <param name="lines">Called on the main thread at each check.</param>
+    public void AddCheck(Func<Task<IReadOnlyList<ClerkCheckLine>>> lines)
+    {
+        _checkLines.Add(lines);
     }
 
     /// <summary>
@@ -625,6 +642,14 @@ public sealed partial class ClerkSystem
         if (_cfg.GetCVar(CCVars.OocDiscordChannelId) != string.Empty)
             Add(false, "clerk-check-ooc", ("setting", CCVars.OocDiscordChannelId.Name));
 
+        foreach (var more in _checkLines.ToList())
+        {
+            foreach (var line in await more())
+            {
+                AddLine(line.Fine, line.Text);
+            }
+        }
+
         var pieces = ClerkText.Split(string.Join('\n', lines));
         await call.Answer(pieces[0]);
         foreach (var piece in pieces.Skip(1))
@@ -636,7 +661,12 @@ public sealed partial class ClerkSystem
 
         void Add(bool fine, string text, params (string, object)[] args)
         {
-            lines.Add($"{(fine ? '\u2713' : '\u2717')} {Loc.GetString(text, args)}");
+            AddLine(fine, Loc.GetString(text, args));
+        }
+
+        void AddLine(bool fine, string text)
+        {
+            lines.Add($"{(fine ? '\u2713' : '\u2717')} {text}");
         }
     }
 }

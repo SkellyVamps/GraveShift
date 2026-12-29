@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Content.Goobstation.Common.Patrons; // Goob
 using Content.Server.Database;
 using Content.Shared._RMC14.LinkAccount;
+using Robust.Shared.Enums; // GraveShift
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes; // Goob
@@ -295,6 +296,7 @@ public sealed class LinkAccountManager : IPostInjectInit
         }
         catch (Exception e)
         {
+            _tiersSynced = false; // GraveShift - try again next time, no level can be given without them
             _log.GetSawmill("link_account").Error($"Failed to sync patron tier prototypes to the database:\n{e}");
         }
     }
@@ -308,6 +310,10 @@ public sealed class LinkAccountManager : IPostInjectInit
     public async Task ReloadPatron(ICommonSession player)
     {
         await LoadData(player, CancellationToken.None);
+        // GraveShift start - they may have left while it was read
+        if (player.Status == SessionStatus.Disconnected)
+            return;
+        // GraveShift end
         SendPatronStatus(player);
 
         if (_connected.TryGetValue(player.UserId, out var connected))

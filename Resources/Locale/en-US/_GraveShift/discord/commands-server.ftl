@@ -80,22 +80,29 @@ clerk-roundrestart-log = restarts at round { $round }
 
 # "/round mode". Other staff can be playing, so what goes into the staff log must not name the mode.
 clerk-mode-unknown = There is no game mode called { $mode }. Take one from my list.
-clerk-mode-disabled = That game mode is switched off in the settings of the server.
+clerk-mode-choice-disabled = { $mode }, switched off
 clerk-mode-late = The round has started or is about to. Ask me again, so that we both mean the same one.
 clerk-mode-card = Play { $mode } in { $which ->
     [this] the round of this lobby
    *[next] the next round
 }? After that round the usual mode comes back.
-    On Discord only you see this, but the lobby of that round shows its mode to the players.
+    On Discord only you see this. Players see it as secret until the round is over.
+clerk-mode-disabled = **It is switched off in the settings of the server.** You can play it all the same.
+clerk-mode-few = **It needs at least { $needed } players, and { $players ->
+    [0] nobody is
+    [one] one is
+   *[other] { $players } are
+} here now.** If too few are ready at the start, the game may play another mode instead.
+clerk-mode-many = **It is meant for at most { $most } players, and { $players } are here now.**
 clerk-mode-done = { $mode } it is, for { $which ->
     [this] the round of this lobby
    *[next] the next round
-}. I did not tell anybody on Discord.
+}. I did not tell anybody.
 clerk-mode-log = sets the game mode of { $which ->
     [this] the round of this lobby
    *[next] the next round
 }
-clerk-mode-done-log = It is set. Only the admin log of the game names the mode.
+clerk-mode-done-log = It is set, and players see it as secret. Only the admin log of the game names the mode.
 
 # "/server announce"
 clerk-announce-empty = There is nothing to read in that.

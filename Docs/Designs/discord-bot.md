@@ -71,11 +71,11 @@ This page starts with the owner's decisions. They are final unless the owner cha
 - Players see their own record: playtime, standing and exams, jobs and what is missing for the next, their active bans.
 - Staff can look up anyone and also see all bans and role bans, admin notes (only with the in-game right to read them), linked accounts, and when the
   player was first and last seen. Never IP addresses.
-- The answer is only visible to the one who asked. A button shares one's own standing in the channel; bans are never shared.
+- The answer is only visible to the one who asked. A button shares one's own standing in the channel, at any time, but only with points of rounds that are settled; bans are never shared.
 
 ## Admin commands
 
-- Round and server: start, end and restart the round, set the next game mode, announce to the server, panic bunker, roleplay level.
+- Round and server: start, end and restart the round, set the next game mode (hidden from players until the round is over), announce to the server, panic bunker, roleplay level.
 - Players: who is online, kick, ban, role ban, unban, note and warning.
 - Each needs the same right as in the game, on the linked account.
 - Safety: a second click to confirm, a log of every command in a staff channel and in the game's admin log, only in chosen staff channels, and at
@@ -99,6 +99,8 @@ This page starts with the owner's decisions. They are final unless the owner cha
 - Ready, but silent until the owner fills in the role numbers. There is no Patreon yet.
 - Boosters of the Discord server get the lowest level, Ember, from the start.
 - When somebody loses the role, the perks end after 7 days. What they chose is kept.
+- Built on 2026-12-29. As long as no role number is filled in, boosters get nothing either; after that they get Ember. A lower role keeps the higher level for 7 days. Only the
+  main account counts. Levels given with `patron:set` are never touched.
 
 ## Private messages to players
 
@@ -119,7 +121,7 @@ Where one of these differs from a table above, this one counts.
 | Webhooks for admin help and unanswered admin help | Silent while the bot is connected; they step in when it is away |
 | Looking up any player | Needs the right Admin |
 | Changing the roleplay level | Needs the right Server; the same command comes to the game |
-| Warning | A message that the player must confirm when joining. It is kept in the notes, and staff see whether it was read |
+| Warning | A message that the player must confirm, at once if they are in the game, otherwise when joining. It is kept in the notes, and staff see whether it was read |
 | Staff against staff | From Discord nobody can kick or ban staff with equal or higher rights. Nothing changes in the game |
 | More limits per person and hour | 5 lifted bans, accepted appeals included, and 3 times ending or restarting the round |
 | Ban screen in the game | No longer names the admin who banned |

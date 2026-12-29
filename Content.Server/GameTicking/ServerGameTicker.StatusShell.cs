@@ -31,7 +31,7 @@ public sealed partial class ServerGameTicker
 
     private void GetStatusResponse(JsonNode jObject)
     {
-        var preset = CurrentPreset ?? Preset;
+        var preset = ShownPreset; // GraveShift
 
         // This method is raised from another thread, so this better be thread safe!
         lock (_statusShellLock)
@@ -45,7 +45,7 @@ public sealed partial class ServerGameTicker
             jObject["panic_bunker"] = Cfg.GetCVar(CCVars.PanicBunkerEnabled);
             jObject["run_level"] = (int) RunLevel;
             if (preset != null)
-                jObject["preset"] = (Decoy == null) ? Loc.GetString(preset.ModeTitle) : Loc.GetString(Decoy.ModeTitle);
+                jObject["preset"] = Loc.GetString(preset.ModeTitle); // GraveShift
             if (RunLevel >= GameRunLevel.InRound)
             {
                 jObject["round_start_time"] = _roundStartDateTime.ToString("o");

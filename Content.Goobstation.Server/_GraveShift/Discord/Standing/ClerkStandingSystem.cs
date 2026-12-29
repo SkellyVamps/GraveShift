@@ -141,7 +141,8 @@ public sealed partial class ClerkStandingSystem : EntitySystem
     private bool IsBetweenRounds => _ticker.RunLevel != GameRunLevel.InRound && _settled == _played && !_merits.IsSettling;
 
     /// <summary>
-    /// Whether standing points may be shown to others at this moment: no round is running, and antagonists have lost what they got.
+    /// Whether the present standing points may be shown to others: no round is running, and antagonists have lost what they got. At all
+    /// other times use <see cref="GetCountedStanding"/>.
     /// </summary>
     public bool PointsAreFinal => IsBetweenRounds && _cleaned == _ticker.RoundId;
 
@@ -153,13 +154,17 @@ public sealed partial class ClerkStandingSystem : EntitySystem
     private void OnRunLevelChanged(GameRunLevelChangedEvent args)
     {
         if (args.New == GameRunLevel.InRound)
+        {
             _played = _ticker.RoundId;
+            _uncounted.Add(_ticker.RoundId);
+        }
         else if (args.New == GameRunLevel.PreRoundLobby)
             _lobbySince = _clerk.Clock.GetUtcNow();
     }
 
     private void OnRoundSettled(int round, IReadOnlyDictionary<NetUserId, Dictionary<string, int>> sums)
     {
+        _uncounted.Remove(round);
         if (round == _played)
             _settled = round;
 

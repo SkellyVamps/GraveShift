@@ -250,7 +250,8 @@ public sealed partial class ServerUpdateSystem : EntitySystem
     /// <param name="sha256">See <see cref="UpdateQuestion.Sha256"/>.</param>
     /// <param name="by">The caller has checked that they have the right "Server" now.</param>
     /// <param name="sure">Whether they have also confirmed <see cref="UpdateQuestion.Warning"/>.</param>
-    public Task<UpdateAnswer> Install(UpdateVersion version, string sha256, UpdateApprover by, bool sure) => Answer(async () =>
+    /// <param name="shown">The warning that they have seen and confirmed. If there is another one by now, it is refused. Null: not looked at.</param>
+    public Task<UpdateAnswer> Install(UpdateVersion version, string sha256, UpdateApprover by, bool sure, string? shown = null) => Answer(async () =>
     {
         var question = await AskInside(version);
         if (question.Refused is { } refused)
@@ -272,7 +273,7 @@ public sealed partial class ServerUpdateSystem : EntitySystem
         // From here to the written approval nothing waits. Whatever has changed since the question counts.
         if (FindRefusal(version) is { } late)
             return No(late);
-        if (FindWarning(version) is { } warning && !sure)
+        if (FindWarning(version) is { } warning && (!sure || shown != null && shown != warning))
             return No(warning);
 
         var book = ApprovalRules.Approve(_book, version, sha256, by, Now, _onTrial ? _info!.Version : null);

@@ -5,18 +5,25 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Net;
+using System.Reflection;
+using Content.Client.Administration.UI.AdminRemarks;
 using Content.Goobstation.Common._GraveShift.Discord;
 using Content.Goobstation.Server._GraveShift.Discord.Commands;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._GraveShift.Discord;
 using Content.Server.Administration;
 using Content.Server.Administration.Managers;
+using Content.Server.Administration.Notes;
 using Content.Server.Database;
 using Content.Shared.Administration;
+using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Roles;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Discord;
 
@@ -33,6 +40,7 @@ public sealed class ClerkPlayerCommandsTest : ClerkTest
     private static readonly ProtoId<JobPrototype> Doctor = "MedicalDoctor";
     private static readonly ProtoId<AntagPrototype> Traitor = "Traitor";
 
+    [SidedDependency(Side.Server)] private readonly IAdminNotesManager _notes = default!;
     [SidedDependency(Side.Server)] private readonly IBanManager _bans = default!;
     [SidedDependency(Side.Server)] private readonly IPrototypeManager _prototypes = default!;
 
@@ -657,10 +665,118 @@ public sealed class ClerkPlayerCommandsTest : ClerkTest
         const string text = "Please read rule 4";
         await Prepare();
         Assert.That(await Confirm(await Use("warn", ("player", "Bob"), ("text", text))), Does.Contain("They will see it when they join."));
-        Assert.That(await Confirm(await Use("warn", ("player", Player.ToString()), ("text", text))), Does.Contain("They are in the game now"));
         var message = (await OnServer(() => Db.GetAllAdminRemarks(_bob))).OfType<AdminMessageRecord>().Single();
         Assert.That((message.Message, message.Dismissed), Is.EqualTo((text, false)));
         Assert.That(Log, Has.None.Contains(text));
         Assert.That(Log, Has.Some.EndsWith($"result: number {message.Id}"));
+        Assert.That(await Windows(), Is.Empty);
+    }
+
+    [Test]
+    [Description("Somebody in the game has a warning on the screen at once. Confirmed for good, it does not come again at the next join.")]
+    public async Task WarnInTheGame()
+    {
+        await Set(CCVars.MessageWaitTime, 0f);
+        await Prepare();
+        var name = ServerSession!.Name;
+        var player = Player;
+
+        // One that staff in the game write still waits for the next join.
+        await OnServer(() => _notes.AddAdminRemark(_staff, "Boss", player, NoteType.Message, "From the game", null, false, null));
+        await RunTicksSync(5);
+        Assert.That(await Windows(), Is.Empty);
+
+        var done = await Confirm(await Use("warn", ("player", player.ToString()), ("text", "First warning")));
+        Assert.That(done, Does.Contain("they have it on their screen now"));
+        await RunTicksSync(5);
+        Assert.That(await Windows(), Is.EqualTo(new[] { "You have received an administrative message.|First warning" }));
+        await Dismiss(true);
+        Assert.That(await Windows(), Is.Empty);
+        Assert.That((await Messages(player)).Single(m => m.Message == "First warning").Dismissed);
+
+        await Confirm(await Use("warn", ("player", player.ToString()), ("text", "Second warning")));
+        await RunTicksSync(5);
+        Assert.That(await Windows(), Has.Count.EqualTo(1));
+        await Rejoin(name);
+        Assert.That(await Windows(),
+            Is.EqualTo(new[] { "You have received administrative messages since the last time you played on this server.|From the game|Second warning" }),
+            "The first one was confirmed, the others were not.");
+
+        await Dismiss(true);
+        await Rejoin(name);
+        Assert.That(await Windows(), Is.Empty);
+    }
+
+    [Test]
+    [Description("A warning that is written while its player is joining shows once, whichever way finds it first.")]
+    public async Task WarnWhileJoining()
+    {
+        await Prepare();
+        var player = Player;
+        var number = await OnServer(() => _notes.AddAdminRemark(_staff, "Boss", player, NoteType.Message, "Read this", null, false, null));
+        await Rejoin(ServerSession!.Name);
+        Assert.That(await Windows(), Has.Count.EqualTo(1));
+
+        var system = Server.System<ServerAdminNotesSystem>();
+        Assert.That(await OnServer(() => system.ShowMessage(player, number!.Value)), "They do have it on the screen.");
+        await RunTicksSync(5);
+        Assert.That(await Windows(), Has.Count.EqualTo(1));
+        Assert.That(await OnServer(() => system.ShowMessage(_bob, number!.Value)), Is.False);
+    }
+
+    private async Task<List<AdminMessageRecord>> Messages(NetUserId account)
+    {
+        return (await OnServer(() => Db.GetAllAdminRemarks(account))).OfType<AdminMessageRecord>().ToList();
+    }
+
+    private IEnumerable<AdminMessagePopupWindow> OpenWindows()
+    {
+        return Client.ResolveDependency<IUserInterfaceManager>().WindowRoot.Children.OfType<AdminMessagePopupWindow>();
+    }
+
+    /// <summary>
+    /// The windows with messages from staff on the screen of the test player: for each the heading and the messages.
+    /// </summary>
+    private async Task<List<string>> Windows()
+    {
+        var windows = new List<string>();
+        await Client.WaitPost(() =>
+        {
+            foreach (var window in OpenWindows())
+            {
+                var heading = window.FindControl<RichTextLabel>("Description").GetMessage();
+                var messages = window.FindControl<BoxContainer>("MessageContainer").Children
+                    .Select(message => message.FindControl<RichTextLabel>("Message").GetMessage());
+                windows.Add(string.Join('|', messages.Prepend(heading).Select(line => FormattedMessage.RemoveMarkupPermissive(line!).ReplaceLineEndings(" "))));
+            }
+        });
+        return windows;
+    }
+
+    private async Task Dismiss(bool forGood)
+    {
+        await Client.WaitPost(() =>
+        {
+            var pressed = typeof(AdminMessagePopupWindow).GetField(forGood ? "OnAcceptPressed" : "OnDismissPressed", BindingFlags.Instance | BindingFlags.NonPublic);
+            ((Action) pressed!.GetValue(OpenWindows().Single())!)();
+        });
+
+        // The database is asked for each message.
+        for (var i = 0; i < 20; i++)
+        {
+            await RunTicksSync(1);
+            await Task.Delay(5);
+        }
+    }
+
+    private async Task Rejoin(string name)
+    {
+        await Client.WaitPost(() => Client.ResolveDependency<IClientNetManager>().ClientDisconnect("test"));
+        await RunTicksSync(10);
+        Assert.That(Server.PlayerMan.PlayerCount, Is.Zero);
+        Client.SetConnectTarget(Server);
+        await Client.WaitPost(() => Client.ResolveDependency<IClientNetManager>().ClientConnect(null!, 0, name));
+        await RunTicksSync(40);
+        Assert.That(Server.PlayerMan.PlayerCount, Is.EqualTo(1));
     }
 }

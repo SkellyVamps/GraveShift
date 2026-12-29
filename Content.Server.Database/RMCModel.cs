@@ -120,6 +120,22 @@ public sealed class RMCPatron
     public string? GhostMask { get; set; }
     public string? OocIcon { get; set; }
     // Goob end
+    // GraveShift start - perks that the Discord bot gave because of a role. Dates are always UTC.
+    /// <summary>
+    /// Whether the bot gave the level. False: somebody gave it by hand, and the bot never touches it.
+    /// </summary>
+    public bool FromDiscord { get; set; }
+
+    /// <summary>
+    /// Since when the person has no role for this level any more, or only one for a lower level. Null while all is right.
+    /// </summary>
+    public DateTime? RoleLostAt { get; set; }
+
+    /// <summary>
+    /// When the bot ended the perks. The row stays with everything they chose, but counts nowhere in the game. Null while they last.
+    /// </summary>
+    public DateTime? EndedAt { get; set; }
+    // GraveShift end
     public RMCPatronLobbyMessage? LobbyMessage { get; set; } = default!;
     public RMCPatronRoundEndNTShoutout? RoundEndNTShoutout { get; set; } = default!;
 }

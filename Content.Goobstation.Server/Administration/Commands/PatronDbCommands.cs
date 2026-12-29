@@ -94,6 +94,8 @@ internal sealed partial class PatronSetCommand : BasePatronDbCommand
 
                 await RefreshPatrons([player.UserId.UserId]);
                 shell.WriteLine($"Removed patron status from '{player.LastSeenUserName}'.");
+                // GraveShift - perks through Discord
+                shell.WriteLine("If they are linked and have a patron role on Discord, the bot gives them its level again within the hour.");
                 return;
             }
 
@@ -102,7 +104,8 @@ internal sealed partial class PatronSetCommand : BasePatronDbCommand
 
             await Db.SetPatron(player.UserId, tier.DatabaseId);
             await RefreshPatrons([player.UserId.UserId]);
-            shell.WriteLine($"Set '{player.LastSeenUserName}' to patron tier '{tier.ID}'.");
+            // GraveShift - perks through Discord
+            shell.WriteLine($"Set '{player.LastSeenUserName}' to patron tier '{tier.ID}'. It stays until this command changes it, whatever roles they have on Discord.");
         }
         catch (Exception e)
         {

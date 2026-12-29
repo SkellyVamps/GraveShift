@@ -9,7 +9,7 @@ public sealed partial class ServerGameTicker
 {
     private LobbyRoundInfoEvent GetLobbyRoundInfoMsg()
     {
-        var preset = CurrentPreset ?? Preset;
+        var preset = ShownPreset; // GraveShift
         var modeTitle = preset == null ? string.Empty : Loc.GetString(preset.ModeTitle);
 
         var stations = new List<string>();

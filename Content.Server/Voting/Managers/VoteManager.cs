@@ -377,7 +377,8 @@ namespace Content.Server.Voting.Managers
             if (voteType == StandardVoteType.Preset)
             {
                 var presets = GetGamePresets();
-                if (presets.Count == 1 && presets.Select(x => x.Key).Single() == _entityManager.System<ServerGameTicker>().Preset?.ID)
+                var ticker = _entityManager.System<ServerGameTicker>(); // GraveShift
+                if (presets.Count == 1 && presets.Select(x => x.Key).Single() == (ticker.Decoy ?? ticker.Preset)?.ID) // GraveShift: a hidden mode must not show here
                     return false;
             }
 

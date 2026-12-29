@@ -43,6 +43,7 @@ public sealed partial class ClerkPlayerCommandSystem : EntitySystem
     [Dependency] private IBanManager _bans = default!;
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private ServerAdminNotesSystem _shownNotes = default!;
 
     public override void Initialize()
     {

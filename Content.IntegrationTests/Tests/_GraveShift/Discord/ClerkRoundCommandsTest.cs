@@ -3,8 +3,11 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json.Nodes;
 using System.Threading;
+using Content.Client.GameTicking;
 using Content.Client.UserInterface.Systems.Chat;
+using Content.Goobstation.Client.Lobby;
 using Content.Goobstation.Common._GraveShift.Roleplay;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Server._GraveShift.Discord.Commands;
@@ -18,10 +21,13 @@ using Content.Shared.Administration;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.GameTicking;
+using Moq;
 using Robust.Client.UserInterface;
+using Robust.Server.ServerStatus;
 using Robust.Shared;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
 using Robust.Shared.Network;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -48,6 +54,7 @@ public sealed class ClerkRoundCommandsTest : ClerkTest
     [SidedDependency(Side.Server)] private readonly RoundEndSystem _roundEnd = default!;
     [SidedDependency(Side.Server)] private readonly ServerGameTicker _ticker = default!;
     [SidedDependency(Side.Server)] private readonly IGameTiming _timing = default!;
+    [SidedDependency(Side.Server)] private readonly ILocalizationManager _loc = default!;
     [SidedDependency(Side.Server)] private readonly ITaskManager _tasks = default!;
 
     private List<string> Log => Sent(StaffLogChannel).Select(m => m.Post.Text).ToList();
@@ -273,16 +280,16 @@ public sealed class ClerkRoundCommandsTest : ClerkTest
         var before = _ticker.Preset?.ID;
 
         Assert.That((await Ask("round mode", ("mode", "nothing_like_it"))).Text, Does.StartWith("There is no game mode called"));
-        Assert.That((await Ask("round mode", ("mode", "survival"))).Text, Does.StartWith("That game mode is switched off"));
 
         // By its other name, as in the game.
         var card = await Ask("round mode", ("mode", "greenshift"));
-        Assert.That(card.Text, Does.Contain("Greenshift").And.Contain("the round of this lobby"));
+        Assert.That(card.Text, Does.Contain("Greenshift").And.Contain("the round of this lobby").And.Not.Contain("**"), "There is nothing to warn about.");
         Assert.That(_ticker.Preset?.ID, Is.EqualTo(before));
         var done = await Confirm(card);
         using (Assert.EnterMultipleScope())
         {
             Assert.That(done.Text, Does.Contain("Greenshift"));
+            Assert.That(Log[^1], Does.Contain("players see it as secret"));
             Assert.That(card.Acknowledged, Is.EqualTo(ClerkAck.Private));
             Assert.That(_ticker.Preset?.ID, Is.EqualTo("Greenshift"));
             Assert.That(_ticker.RunLevel, Is.EqualTo(GameRunLevel.PreRoundLobby), "It must not start the round.");
@@ -313,7 +320,191 @@ public sealed class ClerkRoundCommandsTest : ClerkTest
     }
 
     [Test]
-    [Description("The suggested modes are those that can be played, by title or other name, and only for staff.")]
+    [Description("Modes that are switched off or don't fit the number of players can be set too, but the card warns.")]
+    public async Task UnusualModes()
+    {
+        await Prepare(AdminFlags.Round);
+        await Set(GoobCVars.DisabledGamePresets, "Survival");
+        const string off = "It is switched off in the settings of the server.";
+
+        var card = await Ask("round mode", ("mode", "survival"));
+        Assert.That(card.Text, Does.Contain(off).And.Not.Contain("It needs at least"));
+        Assert.That((await Confirm(card)).Text, Does.StartWith(@"Survival \(Survival\) it is"));
+        Assert.That(_ticker.Preset?.ID, Is.EqualTo("Survival"));
+
+        // The number comes from the rule of the mode.
+        card = await Ask("round mode", ("mode", "Nukeops"));
+        Assert.That(card.Text, Does.Match("It needs at least [0-9]+ players, and one is here now.").And.Not.Contain(off));
+        await Confirm(card);
+        Assert.That(_ticker.Preset?.ID, Is.EqualTo("Nukeops"));
+
+        await InGame(() => _ticker.StartRound(true));
+        Assert.That(_ticker.CurrentPreset?.ID, Is.EqualTo("Nukeops"));
+    }
+
+    [Test]
+    [Description("Players read that a mode from Discord is secret, wherever the game names the mode, until the round is over. A mode set in the game shows as before.")]
+    public async Task HiddenMode()
+    {
+        await Prepare(AdminFlags.Round);
+        const string secret = "Secret Classic";
+        const string about = "It's a secret to everyone.";
+        await Set(CCVars.GameLobbyDefaultPreset, "Extended");
+        await Set(GoobCVars.DisabledGamePresets, string.Empty);
+
+        await InGame(() => _ticker.SetGamePreset("Sandbox"));
+        await Shows("Sandbox", null);
+
+        await Confirm(await Ask("round mode", ("mode", "Greenshift")));
+        await Shows(secret, about);
+        await InGame(() => _ticker.StartRound());
+        Assert.That(_ticker.CurrentPreset?.ID, Is.EqualTo("Greenshift"));
+        await Shows(secret, about);
+
+        // The game sets one for the next round. This one keeps its secret.
+        await InGame(() => _ticker.SetGamePreset("Sandbox", resetDelay: 1));
+        await Shows(secret, about);
+        await InGame(() => _ticker.RestartRound());
+        await Shows("Sandbox", null);
+        await InGame(() => _ticker.StartRound());
+
+        // And the other way round: a hidden one for the next round changes nothing about what this one shows.
+        await Confirm(await Ask("round mode", ("mode", "Greenshift")));
+        await Shows("Sandbox", null);
+        await InGame(() => _ticker.RestartRound());
+        Assert.That(_ticker.Preset?.ID, Is.EqualTo("Greenshift"));
+        await Shows(secret, about);
+
+        // Afterwards the usual mode comes back and shows as ever.
+        await InGame(() => _ticker.StartRound());
+        await InGame(() => _ticker.EndRound());
+        await InGame(() => _ticker.RestartRound());
+        Assert.That(_ticker.Preset?.ID, Is.EqualTo("Extended"));
+        await Shows("Extended", null);
+        return;
+
+        async Task Shows(string title, string? description)
+        {
+            await RunTicksSync(5);
+            var client = Client.System<ClientGameTicker>();
+            var lobby = client.ServerInfoBlob;
+            var header = Client.System<LobbyRoundInfoSystem>().Info!.ModeTitle;
+            var status = new JsonObject();
+            await Server.WaitPost(() => Mock.Get(Server.ResolveDependency<IStatusHost>()).Raise(host => host.OnStatusRequest += null, status));
+            using (Assert.EnterMultipleScope())
+            {
+                // The queue window takes it from here too.
+                Assert.That(_loc.GetString(_ticker.ShownPreset!.ModeTitle), Is.EqualTo(title));
+                Assert.That(header, Is.EqualTo(title));
+                Assert.That(status["preset"]!.GetValue<string>(), Is.EqualTo(title));
+                Assert.That(lobby, Does.Contain(title));
+                if (title == secret)
+                    Assert.That(lobby, Does.Not.Contain("Greenshift").IgnoreCase);
+                if (description != null)
+                    Assert.That(lobby, Does.Contain(description));
+            }
+        }
+    }
+
+    [Test]
+    [Description("If a hidden mode can't start, the message to everybody does not name it either.")]
+    public async Task HiddenModeCannotStart()
+    {
+        await Prepare(AdminFlags.Round);
+        await Set(CCVars.GameLobbyFallbackEnabled, false);
+        await Confirm(await Ask("round mode", ("mode", "Nukeops")));
+        await InGame(() => _ticker.StartRound());
+        await RunTicksSync(5);
+        Assert.That(_ticker.RunLevel, Is.EqualTo(GameRunLevel.PreRoundLobby));
+
+        List<string> lines = [];
+        await Client.WaitPost(() => lines = Client.ResolveDependency<IUserInterfaceManager>()
+            .GetUIController<ChatUIController>()
+            .History
+            .Select(h => FormattedMessage.RemoveMarkupPermissive(h.Msg.WrappedMessage))
+            .ToList());
+        Assert.That(lines, Has.Some.Contains("Failed to start Secret Classic mode!"));
+        Assert.That(lines, Has.None.Contains(_loc.GetString(_ticker.FindGamePreset("Nukeops")!.ModeTitle)));
+    }
+
+    [Test]
+    [Description("If the game plays another mode because the hidden one can't start, that one is hidden too, and the usual mode comes back after this round.")]
+    public async Task HiddenModeFallsBack([Values] bool setInRoundBefore)
+    {
+        await Prepare(AdminFlags.Round);
+        await Set(CCVars.GameLobbyDefaultPreset, "Sandbox");
+        await Set(CCVars.GameLobbyFallbackEnabled, true);
+        await Set(CCVars.GameLobbyFallbackPreset, "Greenshift");
+        await Set(GoobCVars.DisabledGamePresets, string.Empty);
+        await InGame(() => _ticker.SetGamePreset("Sandbox"));
+        if (setInRoundBefore)
+            await InGame(() => _ticker.StartRound());
+        Assert.That(await Do("round mode", ("mode", "Nukeops")), Does.Contain(setInRoundBefore ? "next round" : "this lobby"));
+        if (setInRoundBefore)
+            await InGame(() => _ticker.RestartRound());
+        Assert.That(_ticker.Preset?.ID, Is.EqualTo("Nukeops"));
+
+        await InGame(() => _ticker.StartRound());
+        await RunTicksSync(5);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(_ticker.RunLevel, Is.EqualTo(GameRunLevel.InRound));
+            Assert.That(_ticker.CurrentPreset?.ID, Is.EqualTo("Greenshift"));
+            Assert.That(_ticker.ShownPreset?.ID, Is.EqualTo("Secret"));
+            Assert.That(Client.System<ClientGameTicker>().ServerInfoBlob, Does.Contain("Secret Classic").And.Not.Contain("Greenshift").IgnoreCase);
+        }
+
+        await InGame(() => _ticker.RestartRound());
+        Assert.That(_ticker.Preset?.ID, Is.EqualTo("Sandbox"));
+        Assert.That(_ticker.ShownPreset?.ID, Is.EqualTo("Sandbox"));
+    }
+
+    [Test]
+    [Description("A mode that is set in the game falls back as before: the other mode is shown, and stays for one more round.")]
+    public async Task OpenModeFallsBack()
+    {
+        await Set(CCVars.GameLobbyDefaultPreset, "Sandbox");
+        await Set(CCVars.GameLobbyFallbackEnabled, true);
+        await Set(CCVars.GameLobbyFallbackPreset, "Greenshift");
+        await Set(GoobCVars.DisabledGamePresets, string.Empty);
+        await InGame(() => _ticker.SetGamePreset("Nukeops", resetDelay: 1));
+        await InGame(() => _ticker.StartRound());
+        Assert.That(_ticker.ShownPreset?.ID, Is.EqualTo("Greenshift"));
+        await InGame(() => _ticker.RestartRound());
+        Assert.That(_ticker.Preset?.ID, Is.EqualTo("Greenshift"));
+        await InGame(() => _ticker.StartRound());
+        await InGame(() => _ticker.RestartRound());
+        Assert.That(_ticker.Preset?.ID, Is.EqualTo("Sandbox"));
+    }
+
+    [Test]
+    [Description("A mode that was played can be missing from the vote for some rounds. A hidden one must not be missing before its round is over.")]
+    public async Task HiddenModeAndTheVote([Values] bool hidden)
+    {
+        await Prepare(AdminFlags.Round);
+        await Set(GoobCVars.DisabledGamePresets, string.Empty);
+        await Set(GoobCVars.PresetRoundCooldowns, "Greenshift:3,Secret:3");
+        var greenshift = _ticker.FindGamePreset("Greenshift")!;
+        var secret = _ticker.FindGamePreset("Secret")!;
+        if (hidden)
+            await Confirm(await Ask("round mode", ("mode", "Greenshift")));
+        else
+            await InGame(() => _ticker.SetGamePreset("Greenshift", resetDelay: 1));
+
+        await InGame(() => _ticker.StartRound());
+        Assert.That(_ticker.CurrentPreset, Is.EqualTo(greenshift));
+        Assert.That(_ticker.IsPresetOnRoundCooldown(greenshift), Is.EqualTo(!hidden));
+        Assert.That(_ticker.IsPresetOnRoundCooldown(secret), Is.EqualTo(hidden), "As if the secret mode were played.");
+
+        await InGame(() => _ticker.EndRound());
+        Assert.That(_ticker.IsPresetOnRoundCooldown(greenshift), "Now everybody knows.");
+        Assert.That(_ticker.IsPresetOnRoundCooldown(secret), Is.False);
+        await InGame(() => _ticker.RestartRound());
+        Assert.That(_ticker.IsPresetOnRoundCooldown(greenshift));
+    }
+
+    [Test]
+    [Description("The suggested modes are all there are, by title or other name, and only for staff. Those that are switched off say so.")]
     public async Task SuggestedModes()
     {
         await Prepare(AdminFlags.Round);
@@ -331,12 +522,12 @@ public sealed class ClerkRoundCommandsTest : ClerkTest
                 Focused = "mode",
                 Values = new Dictionary<string, string> { ["mode"] = text },
             });
-            return typed.Suggestions!.Select(choice => choice.Value).ToList();
+            return typed.Suggestions!.Select(choice => choice.Name.EndsWith(", switched off") ? choice.Value + " off" : choice.Value).ToList();
         }
 
         Assert.That(await Suggest(PlayerDiscord, "GREENSH"), Is.EqualTo(new[] { "Greenshift" }));
         Assert.That(await Suggest(PlayerDiscord, "shittersafarideluxe"), Is.EqualTo(new[] { "Greenshift" }));
-        Assert.That(await Suggest(PlayerDiscord, "extended"), Has.None.EqualTo("Extended"), "It is switched off.");
+        Assert.That(await Suggest(PlayerDiscord, "extended"), Has.Member("Extended off").And.No.Member("Extended"));
         Assert.That(await Suggest(PlayerDiscord, string.Empty), Has.Count.InRange(1, 25));
         Assert.That(await Suggest(Stranger, string.Empty), Is.Empty);
     }

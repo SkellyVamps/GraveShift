@@ -457,3 +457,17 @@ Entries:
     message: "The screen that a banned player sees no longer names the admin. Reason and length are still there."
   id: 40
   time: '2026-12-29T12:45:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "On Discord you can show your standing at any time, also during a round. It has the points of finished rounds only."
+  - type: Tweak
+    message: "A warning that staff write from Discord appears at once if you are in the game."
+  - type: Tweak
+    message: "A game mode that staff set from Discord stays secret until the round is over."
+  - type: Fix
+    message: "The lobby header and the join queue no longer give away a mode that staff have hidden."
+  - type: Add
+    message: "Patron perks can come from a role on Discord, for the main account that you have linked. If you lose the role, they go on for 7 days, and what you chose is kept for when you come back."
+  id: 41
+  time: '2026-12-29T17:41:00.0000000+00:00'

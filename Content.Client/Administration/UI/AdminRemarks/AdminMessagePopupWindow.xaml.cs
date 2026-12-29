@@ -54,7 +54,7 @@ public sealed partial class AdminMessagePopupWindow : Control
         }
 
         Description.SetMessage(
-            FormattedMessage.FromMarkupOrThrow(Loc.GetString("admin-notes-message-desc", ("count", state.Messages.Length))));
+            FormattedMessage.FromMarkupOrThrow(Loc.GetString(state.JustWritten ? "admin-notes-message-desc-now" : "admin-notes-message-desc", ("count", state.Messages.Length)))); // GraveShift: JustWritten
     }
 
     private void OnDismissButtonPressed(BaseButton.ButtonEventArgs obj)

@@ -19,6 +19,7 @@ public sealed partial class ServerUpdateSystem
         {
             Off = _off,
             Running = _info?.Version,
+            RunningInfo = _info,
             OnTrial = _onTrial,
             LastCheck = _lastCheck,
             LastError = _lastError,
@@ -43,6 +44,7 @@ public sealed partial class ServerUpdateSystem
 
         var step = FindStep(version, known, approval, work);
         var active = approval?.IsActive == true;
+        var canInstall = known?.Release != null && known.Database?.CanInstall != false && FindRefusal(version) == null;
         return new UpdateReport
         {
             Version = version,
@@ -57,7 +59,8 @@ public sealed partial class ServerUpdateSystem
             Holds = active ? work?.Holds ?? [] : [],
             Blocked = BlockedBefore(version),
             Text = StepText(version, step, known, approval, work),
-            CanInstall = known?.Release != null && known.Database?.CanInstall != false && FindRefusal(version) == null,
+            Warning = canInstall ? FindWarning(version) : null,
+            CanInstall = canInstall,
             CanCancel = active && !_manager.Leaving,
         };
     }

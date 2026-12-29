@@ -4,6 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Content.Server._GraveShift.Discord;
 using Content.Shared.Administration;
+using Robust.Shared.Configuration;
 
 namespace Content.Goobstation.Server._GraveShift.Discord.Core;
 
@@ -43,6 +44,11 @@ public sealed record ClerkRoute
     /// It only works in the channels for staff commands.
     /// </summary>
     public bool StaffChannelOnly { get; init; }
+
+    /// <summary>
+    /// It only works in the channel of this setting. For buttons on messages for staff that hang in a channel of their own.
+    /// </summary>
+    public CVarDef<string>? OnlyIn { get; init; }
 
     /// <summary>
     /// It changes something in the game or for a player in the name of staff. It is refused without a working staff log and while

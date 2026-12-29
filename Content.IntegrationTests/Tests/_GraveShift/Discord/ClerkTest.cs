@@ -44,6 +44,11 @@ public abstract class ClerkTest : GameTest
     protected const ulong LinkChannel = 2003;
 
     /// <summary>
+    /// For cards about updates. A test that wants them sets "discord.update_channel_id".
+    /// </summary>
+    protected const ulong UpdateChannel = 2004;
+
+    /// <summary>
     /// A channel that no setting names.
     /// </summary>
     protected const ulong OtherChannel = 2099;
@@ -67,7 +72,7 @@ public abstract class ClerkTest : GameTest
     /// </summary>
     protected readonly List<NetUserId> MadeAccounts = new();
 
-    // What the bot stores, and bans and notes, which these tests also make. What depends on a row has to come before it.
+    // What the bot stores, patrons, and bans and notes, which these tests also make. What depends on a row has to come before it.
     private static readonly string[] Tables =
     [
         "gs_ahelp_outbox",
@@ -78,6 +83,9 @@ public abstract class ClerkTest : GameTest
         "gs_discord_role_post",
         "gs_discord_settings",
         "gs_link_reward",
+        "rmc_patron_lobby_messages",
+        "rmc_patron_round_end_nt_shoutouts",
+        "rmc_patrons",
         "rmc_linking_codes",
         "rmc_linked_accounts",
         "rmc_linked_accounts_logs",

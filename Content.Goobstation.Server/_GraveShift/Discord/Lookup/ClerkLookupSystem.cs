@@ -93,8 +93,8 @@ public sealed partial class ClerkLookupSystem : EntitySystem
         var buttons = new List<ClerkButton>();
         if (shared)
         {
-            if (await ReadStanding(link.Player) is { } standing)
-                AddPoints(fields, standing);
+            if (HasStanding(out var rules))
+                AddPoints(fields, rules, await _standing.GetCountedStanding(link.Player));
 
             return Card(Loc.GetString("clerk-record-shared", ("discord", ClerkText.Person(link.Discord))), link.PlayerName, fields, buttons);
         }
@@ -102,7 +102,7 @@ public sealed partial class ClerkLookupSystem : EntitySystem
         await AddPlaytime(fields, link.Player);
         if (await ReadStanding(link.Player) is { } own)
         {
-            AddPoints(fields, own);
+            AddPoints(fields, own.Rules, own.Points);
             AddJobs(fields, own);
             buttons.Add(new ClerkButton(ClerkId.Make(ShareRoute), Loc.GetString("clerk-record-share"), ClerkButtonStyle.Blue));
         }
@@ -170,13 +170,14 @@ public sealed partial class ClerkLookupSystem : EntitySystem
     #region Sharing
 
     /// <summary>
-    /// Shows the standing of whoever clicked to everybody in the channel.
+    /// Shows the standing of whoever clicked to everybody in the channel, at any time. Only points of rounds that are over and counted are
+    /// in it, see <see cref="ClerkStandingSystem.GetCountedStanding"/>, so it says nothing about a round that is running.
     /// </summary>
     private async Task Share(ClerkCall call)
     {
-        if (WhyNotShare() is { } refusal)
+        if (!HasStanding(out _))
         {
-            await Tell(call, refusal);
+            await Tell(call, "clerk-record-no-standing");
             return;
         }
 
@@ -184,14 +185,6 @@ public sealed partial class ClerkLookupSystem : EntitySystem
             return;
 
         var post = await OwnRecord(link, true);
-
-        // A round may have started while the database was busy, and points of it may be in there.
-        if (WhyNotShare() is { } late)
-        {
-            await Tell(call, late);
-            return;
-        }
-
         if (!_clerk.Flood.FirstIn(SharePause, call.User, "share"))
         {
             await Tell(call, "clerk-record-share-again");
@@ -199,18 +192,6 @@ public sealed partial class ClerkLookupSystem : EntitySystem
         }
 
         await call.Interaction.FollowUp(post, false);
-    }
-
-    /// <summary>
-    /// Points of a running round tell what happens in it, and those that antagonists got are only taken back after it. So nobody shows
-    /// theirs before that, just as roles and posts wait.
-    /// </summary>
-    private string? WhyNotShare()
-    {
-        if (!HasStanding(out _))
-            return "clerk-record-no-standing";
-
-        return _standing.PointsAreFinal ? null : "clerk-record-share-later";
     }
 
     #endregion

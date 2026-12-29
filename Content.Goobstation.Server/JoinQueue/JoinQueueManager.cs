@@ -255,7 +255,7 @@ public sealed partial class JoinQueueManager : IJoinQueueManager
 
         if (_entityManager.System<ServerGameTicker>() is { } ticker)
         {
-            var preset = ticker.CurrentPreset ?? ticker.Preset;
+            var preset = ticker.ShownPreset; // GraveShift
             if (preset != null)
                 gameMode = Loc.GetString(preset.ModeTitle);
 

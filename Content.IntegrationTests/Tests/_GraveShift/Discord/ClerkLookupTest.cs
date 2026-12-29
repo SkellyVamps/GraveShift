@@ -37,7 +37,7 @@ public sealed class ClerkLookupTest : ClerkTest
 
     private static readonly DateTimeOffset Past = DateTimeOffset.UtcNow - TimeSpan.FromDays(3);
 
-    // Sharing waits for the end of a round, so there has to be a lobby.
+    // What is shared depends on the round, so there has to be a lobby.
     public override PoolSettings PoolSettings => new()
     {
         InLobby = true,
@@ -113,14 +113,18 @@ public sealed class ClerkLookupTest : ClerkTest
         return Do(() => Db.AddAdminNote(null, account, TimeSpan.Zero, text, NoteSeverity.Medium, true, Player, Past, null));
     }
 
-    private async Task SetPoints(NetUserId account, string department, int points)
+    private async Task SetPoints(NetUserId account, string department, int points, int round = 0, bool antagonist = false)
     {
         var result = await OnServer(() => _merits.Apply(new StandingChange
         {
             ReceiverUserId = account,
             Department = department,
             SetValue = points,
-            Kind = (int) StandingChangeKind.Admin,
+
+            // Only awards and the like are taken back.
+            Kind = (int) (antagonist ? StandingChangeKind.Award : StandingChangeKind.Admin),
+            Antag = antagonist,
+            RoundId = round,
             Status = (int) StandingChangeStatus.Applied,
             Reason = "test",
             IssuedAt = DateTime.UtcNow,
@@ -336,28 +340,94 @@ public sealed class ClerkLookupTest : ClerkTest
         Assert.That(Shared(await ClickIn(answer, "Show my standing here")), Has.Count.EqualTo(1));
     }
 
-    [Test]
-    [Description("Nobody shows their standing during a round, since it would tell what happens there. Reading it alone is fine.")]
-    public async Task NoSharingDuringARound()
+    /// <summary>
+    /// Clicks the button after its pause, and reads the points of these two departments from what everybody sees.
+    /// </summary>
+    private async Task<(string Engineering, string Medical)> ReadShared(FakeInteraction answer, ulong? user = null)
     {
-        await AddLinked();
-        await Server.WaitPost(() => _ticker.StartRound());
-        Assert.That(_ticker.RunLevel, Is.EqualTo(GameRunLevel.InRound));
+        Clock.Now += ClerkLookupSystem.SharePause;
+        var click = await ClickIn(answer, "Show my standing here", user);
+        Assert.That(PrivateHints(click), Is.Empty, "Nobody is refused.");
+        var lines = Field(Shared(click).Single(), "standing")!.Split('\n');
+        return (lines.Single(line => line.StartsWith("Engineering: ")), lines.Single(line => line.StartsWith("Medical: ")));
+    }
 
+    [Test]
+    [Description("The button works at any time, but what a round moves only shows when it is over and settled. Until then everybody shows the same as before.")]
+    public async Task SharingDuringARound()
+    {
+        var away = await AddLinked();
+        await LinkPlayer();
+        await SetPoints(away, Engineering, 120);
         var answer = await Command(Stranger, "record");
-        Assert.That(Field(answer.Answers.Single(), "standing"), Is.Not.Null);
-        var click = await ClickIn(answer, "Show my standing here");
-        Assert.That(PrivateHints(click), Has.Some.StartsWith("Not while a round is running"));
-        Assert.That(Shared(click), Is.Empty);
+        var before = ("Engineering: 120, Night Hand", "Medical: 0");
+        Assert.That(await ReadShared(answer), Is.EqualTo(before));
+
+        await Server.WaitPost(() => _ticker.StartRound());
+        var round = _ticker.RoundId;
+        Assert.That(_ticker.RunLevel, Is.EqualTo(GameRunLevel.InRound));
+        await SetPoints(away, Engineering, 30, round);
+        await SetPoints(away, "Medical", 40, round);
+
+        var own = (await Command(Stranger, "record")).Answers.Single();
+        Assert.That(Field(own, "standing"), Does.Contain("Engineering: 30, Newcomer").And.Contain("Medical: 40"), "They themselves see it, as in the game.");
+        Assert.That(await ReadShared(answer), Is.EqualTo(before));
+        Assert.That(await ReadShared(answer, PlayerDiscord), Is.EqualTo(("Engineering: 0", "Medical: 0")), "It works for others just the same.");
 
         await Server.WaitPost(() => _ticker.EndRound());
         await WaitUntilFinal();
-        Assert.That(Shared(await ClickIn(answer, "Show my standing here")), Has.Count.EqualTo(1));
+        var after = ("Engineering: 30, Newcomer", "Medical: 40, Newcomer");
+        Assert.That(await ReadShared(answer), Is.EqualTo(after));
 
-        // A new lobby is open again at the next heartbeat, although nobody has made any roles.
         await Server.WaitPost(() => _ticker.RestartRound());
-        await Pass(TimeSpan.FromSeconds(5));
+        await Settle();
+        Assert.That(await ReadShared(answer), Is.EqualTo(after), "In the next lobby at once.");
+        await Server.WaitPost(() => _ticker.StartRound());
+        await SetPoints(away, Engineering, 0, _ticker.RoundId);
+        Assert.That(await ReadShared(answer), Is.EqualTo(after), "And during the next round.");
+    }
+
+    [Test]
+    [Description("After 'restart now' the points of the broken off round count in the new lobby.")]
+    public async Task SharingAfterRestartNow()
+    {
+        var away = await AddLinked();
+        var answer = await Command(Stranger, "record");
+        await Server.WaitPost(() => _ticker.StartRound());
+        await SetPoints(away, Engineering, 30, _ticker.RoundId);
+        Assert.That((await ReadShared(answer)).Engineering, Is.EqualTo("Engineering: 0"));
+
+        await Server.WaitPost(() => _ticker.RestartRound());
+        await Settle();
+        await RunTicksSync(10);
+        Assert.That((await ReadShared(answer)).Engineering, Is.EqualTo("Engineering: 30, Newcomer"));
+    }
+
+    [Test]
+    [Description("While points of an antagonist are not taken back, their whole round is missing for everybody, so nothing tells whose they are.")]
+    public async Task SharingWithPointsOfAnAntagonist()
+    {
+        var antagonist = await AddLinked();
+        var other = await AddAccount("Other");
+        await Do(() => Db.AddDiscordLinkAsync(PlayerDiscord, other, Player, "test", Clock.Now));
+        await SetPoints(antagonist, Engineering, 120);
+        var answer = await Command(Stranger, "record");
+
+        // The service record does not know this change, as after a crash.
+        await Server.WaitPost(() => _ticker.StartRound());
+        var round = _ticker.RoundId;
+        await SetPoints(antagonist, Engineering, 200, round, true);
+        await SetPoints(other, Engineering, 30, round);
+        await Server.WaitPost(() => _ticker.EndRound());
         await WaitUntilFinal();
+        Assert.That((await ReadShared(answer)).Engineering, Is.EqualTo("Engineering: 120, Night Hand"));
+        Assert.That((await ReadShared(answer, PlayerDiscord)).Engineering, Is.EqualTo("Engineering: 0"));
+
+        await Server.WaitPost(() => _ticker.RestartRound());
+        await Settle();
+        await Do(() => _meritSystem.RoundStartHousekeeping(_ticker.RoundId));
+        Assert.That((await ReadShared(answer)).Engineering, Is.EqualTo("Engineering: 120, Night Hand"));
+        Assert.That((await ReadShared(answer, PlayerDiscord)).Engineering, Is.EqualTo("Engineering: 30, Newcomer"));
     }
 
     private async Task WaitUntilFinal()
@@ -372,11 +442,12 @@ public sealed class ClerkLookupTest : ClerkTest
     }
 
     [Test]
-    [Description("If the points of a round could not be settled, nobody shows theirs, just as roles wait.")]
-    public async Task NoSharingWithoutSettlement()
+    [Description("If the word that a round is settled never comes, its points are missing until the next lobby. Sharing itself still works.")]
+    public async Task SharingWithoutSettlement()
     {
-        await AddLinked();
+        var away = await AddLinked();
         await Server.WaitPost(() => _ticker.StartRound());
+        await SetPoints(away, Engineering, 30, _ticker.RoundId);
         var answer = await Command(Stranger, "record");
 
         // The service record believes that it has given the word for this round.
@@ -389,16 +460,12 @@ public sealed class ClerkLookupTest : ClerkTest
         });
         await Settle();
         Assert.That(_meritSystem.IsSettling, Is.False);
-        var click = await ClickIn(answer, "Show my standing here");
-        Assert.That(PrivateHints(click), Has.Some.StartsWith("Not while a round is running"));
-        Assert.That(Shared(click), Is.Empty);
+        Assert.That((await ReadShared(answer)).Engineering, Is.EqualTo("Engineering: 0"));
 
         await Server.WaitPost(() => _ticker.RestartRound());
         await Settle();
-        await Pass(ClerkStandingSystem.SettleTime - TimeSpan.FromSeconds(10));
-        Assert.That(_standing.PointsAreFinal, Is.False);
-        await Pass(TimeSpan.FromSeconds(10));
-        await WaitUntilFinal();
+        Assert.That(_standing.PointsAreFinal, Is.False, "Roles wait longer.");
+        Assert.That((await ReadShared(answer)).Engineering, Is.EqualTo("Engineering: 30, Newcomer"));
     }
 
     #endregion

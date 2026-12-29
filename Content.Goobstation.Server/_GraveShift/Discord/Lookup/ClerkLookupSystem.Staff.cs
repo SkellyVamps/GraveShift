@@ -116,7 +116,7 @@ public sealed partial class ClerkLookupSystem
         await AddPlaytime(fields, player.Account);
         if (await ReadStanding(player.Account) is { } standing)
         {
-            AddPoints(fields, standing);
+            AddPoints(fields, standing.Rules, standing.Points);
             AddJobs(fields, standing);
         }
 

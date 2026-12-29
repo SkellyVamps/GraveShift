@@ -38,6 +38,11 @@ public enum ClerkLinkChangeKind : byte
 public sealed record ClerkLinkChange(ulong Discord, ClerkLinkChangeKind Kind, IReadOnlyList<NetUserId> Players)
 {
     /// <summary>
+    /// Every account that was ever linked to the person, if all their data was removed. Otherwise null.
+    /// </summary>
+    public IReadOnlyCollection<NetUserId>? Erased { get; init; }
+
+    /// <summary>
     /// Sentences for somebody who has just linked themselves, finished for Discord. They stand at the end of the answer.
     /// </summary>
     public List<string> Notes { get; } = new();
@@ -210,11 +215,12 @@ public sealed partial class ClerkLinkSystem : EntitySystem
     /// <summary>
     /// What has to happen after links have ended.
     /// </summary>
-    private async Task AfterUnlink(ulong discord, IEnumerable<NetUserId> ended)
+    /// <param name="erased">See <see cref="ClerkLinkChange.Erased"/>.</param>
+    private async Task AfterUnlink(ulong discord, IEnumerable<NetUserId> ended, IReadOnlyCollection<NetUserId>? erased = null)
     {
         var players = ended.ToList();
         await Try(() => UpdateRole(discord));
-        await RaiseLinksChanged(new ClerkLinkChange(discord, ClerkLinkChangeKind.Unlinked, players));
+        await RaiseLinksChanged(new ClerkLinkChange(discord, ClerkLinkChangeKind.Unlinked, players) { Erased = erased });
         foreach (var player in players)
         {
             _waiting.Remove(player);

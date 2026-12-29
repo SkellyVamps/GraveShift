@@ -1,7 +1,7 @@
 # Automatic updates: technical plan
 
 How the decisions in [auto-update.md](auto-update.md) are built. If the two differ, that page wins. Part 1 (the scripts in `Tools/_GraveShift/pelican/`) is built and tested here, but not yet
-on a real Pelican panel. Part 2 (the release workflow, section 7) is written, but has not run on GitHub yet. Part 3 (the checks before the database, section 5.2) and part 4 (the game itself, without the card on Discord) are built. Everything else is still a plan. What the scripts expect from the game is written at the top of `start.sh`; where it differs from this page, the script counts.
+on a real Pelican panel. Part 2 (the release workflow, section 7) is written, but has not run on GitHub yet. Part 3 (the checks before the database, section 5.2), part 4 (the game itself) and part 5 (the card on Discord) are built. Everything else is still a plan. What the scripts expect from the game is written at the top of `start.sh`; where it differs from this page, the script counts.
 
 **Marks.** [S] read in source, [D] read in documentation, [T] tried in a small stand-in, [I] follows from source but not run, [A] assumed. Everything without a mark is a decision of this plan.
 `RT` = `RobustToolbox`, `CS` = `Content.Server`, `CG` = `Content.Goobstation.Server`, `W` = the source of Pelican's Wings.
@@ -34,6 +34,7 @@ The guide says: give rights for files, startup and Reinstall only to people you 
         database-copies/         20270103-201500_before_graveshift-41.sql.gz, 20270103-201500_going-back.txt
         updates/last             the last update in plain text: version, previous, copy, DATABASE_FROM (who changed the database last), proven
         updates/blocked          versions that failed or were taken back
+        updates/cards.json       where the cards on Discord are (only the game, 3.12)
         clerk-stopped            the stop switch of the bot (3.5)
     logs/
     versions/
@@ -88,7 +89,7 @@ Asked again when the order is written. SQLite: updates with database steps are r
 
 ### 3.3 The card
 
-In a staff channel `discord.update_channel_id`, one message per release, no ping. The message number is kept in `gs_discord_message` (kind `update`, key = tag).
+In a staff channel `discord.update_channel_id`, one message per release, no ping. The message number is kept in the file `data/updates/cards.json`, see 3.12.
 
 ```
 New version: graveshift-41                                   (running: graveshift-40)
@@ -199,6 +200,19 @@ A copy longer than 3 minutes is named in the first line. If it is cancelled or h
 - **Stop** in the panel is a SIGINT for the programs beside the game too. `UpdateHost` believes a failure only after 3 seconds without Stop, and after Stop nothing: approval and order stay as they are for the next start.
 - **`clerkstop`** takes an order that was approved on Discord away at once, not only at the next check.
 - **For part 5:** `ServerUpdateSystem` has `Found` and `Changed` (events), `GetReport`, `GetOverview`, `Ask`, `Install`, `Cancel`, `CheckNow` and `TestWebhook`. The card only shows a report and calls these.
+
+### 3.12 As built (part 5)
+
+- **Where:** `Discord/Updates/ClerkUpdateSystem`. Every 5 seconds, and early after `Found` and `Changed`, it compares what each card should say with what it says, and changes those that differ, at most every 20 seconds each.
+- **Where each card is** stands in `data/updates/cards.json`: Discord server, tag, channel, message, closed or not. Not in the database: going back can load a copy from before a card, and then the bot would post it again and leave the first one with its button. Not in `update/` either, because a Reinstall deletes that. A card is closed once the version runs and has proved itself, or a newer one runs. A closed card comes back to life if the server goes back.
+- **After a start** a card keeps its text until GitHub has answered, because its details can't be read from Discord. Once the version runs, the card is short: state, last approval, branch and commit.
+- **Posted once:** the outbox repeats the same post with the same mark until it works. Not covered: the program is killed between the post and the file, or somebody deletes the file. Then there are two cards, and both work. If the file can't be written, the bot takes the new card away again and tries later.
+- **At the end of the server** the card of a version that is ready says that it goes in at the next start, whatever the server ends for. It is prepared at each change, so Cancel and hold take it back at once.
+- **Install:** `Ask` at the first click. At the second one the core checks everything, and `Install` gets the warning that was shown (`shown`). If another one counts by now, nothing is approved, and the person has to press Install again.
+- **Cancel** is one click, no staff action, and works while the stop switch is on and without a staff log. It writes both of its lines into the staff log if that works, and into the admin log of the game in any case.
+- **The buttons** only work in the channel of the setting. If it is changed, the old card loses its buttons and a new one is posted. A deleted card does not come back.
+- **`/clerk check`** names the channel and missing rights, and below that the webhook, the disk limit and errors of GitHub.
+- **New in `ServerUpdateSystem`:** `UpdateReport.Warning`, `UpdateOverview.RunningInfo`, and the last argument of `Install`. The logic is the same.
 
 ## 4. The start script
 
@@ -582,7 +596,7 @@ Each can be merged alone, and nothing happens on the live server until `watch` i
 2. **Release workflow**: signature, information files, PostgreSQL programs. Written; one release for trial is still to be made.
 3. **Checks before the database** (5.2). Done and tested here, not yet in a release, without the setting for encryption (section 8). Useful by itself, and must be in a release before the first automatic update.
 4. **Game part**: watching, states, `ServerUpdateManager`, marks, command, messages. Complete without the bot. Built, reviewed and tested here, see 3.11.
-5. **Bot part**: card, buttons, line in the thread, stop switch.
+5. **Bot part**: card, buttons, line in the thread, stop switch. Built and tested here with a fake Discord, see 3.12.
 6. **Trial of the finished zip in the workflow**, then guide and trial on a second server, then the live one.
 
 ## 15. Not checked
@@ -597,6 +611,7 @@ Each can be merged alone, and nothing happens on the live server until `watch` i
 - The PostgreSQL in `build-test-debug.yml` (17, with a password, like the live one) has not run on GitHub yet. The script tests on GitHub use the PostgreSQL 16 of the runner; with 17 they only ran here.
 - Part 4: the real GitHub and Discord, Pelican, players online while an update goes in, a large database, an encrypted connection in the whole chain. That the real game hears Stop as `UpdateHost` expects follows from source [I]; tests use a stand-in for the signal.
 - Part 4: a release that is marked as a prerelease after its approval still goes in. Only a deleted or exchanged one is noticed. The signed file does not say whether a release is meant for a trial; the workflow could write it there, and the game could refuse it.
+- Part 5: the card on the real Discord: how it looks, whether an edit during the end of the server arrives in time, whether Discord accepts the button with the link.
 
 ## 16. What later parts must keep
 

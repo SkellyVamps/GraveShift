@@ -44,11 +44,12 @@ public sealed partial class ServerGameTicker
             return true;
 
         var presetTitle = CurrentPreset != null ? Loc.GetString(CurrentPreset.ModeTitle) : string.Empty;
+        var shownTitle = ShownPreset != null ? Loc.GetString(ShownPreset.ModeTitle) : string.Empty; // GraveShift
 
         void FailedPresetRestart()
         {
             SendServerMessage(Loc.GetString("game-ticker-start-round-cannot-start-game-mode-restart",
-                ("failedGameMode", presetTitle)));
+                ("failedGameMode", shownTitle))); // GraveShift: everybody reads this, so not a hidden mode
             RestartRound();
             DelayStart(TimeSpan.FromSeconds(PresetFailedCooldownIncrease));
         }
@@ -57,6 +58,11 @@ public sealed partial class ServerGameTicker
         {
             var fallbackPresets = Cfg.GetCVar(CCVars.GameLobbyFallbackPreset).Split(",");
             var startFailed = true;
+
+            // GraveShift start - a hidden mode stays hidden if it can't start, and one that was set for this round only stays for this round
+            var hiddenBehind = _currentDecoy;
+            var fallbackRounds = hiddenBehind != null && ResetCountdown == 0 ? 0 : 1;
+            // GraveShift end
 
             Log.Info($"Fallback - Failed to start round, attempting to start fallback presets.");
             foreach (var preset in fallbackPresets)
@@ -67,7 +73,7 @@ public sealed partial class ServerGameTicker
                 Log.Info($"Fallback - Clearing up gamerules");
                 ClearGameRules();
                 Log.Info($"Fallback - Attempting to start '{preset}'");
-                SetGamePreset(preset, resetDelay: 1);
+                SetGamePreset(preset, resetDelay: fallbackRounds, decoy: hiddenBehind); // GraveShift
                 AddGamePresetRules();
                 StartGamePresetRules();
 
@@ -142,6 +148,7 @@ public sealed partial class ServerGameTicker
 
         Preset = preset;
         Decoy = decoy;
+        UpdateShownPreset(); // GraveShift
         ValidateMap();
         UpdateInfoText();
 
@@ -151,11 +158,11 @@ public sealed partial class ServerGameTicker
         }
     }
 
-    public void SetGamePreset(string preset, bool force = false, int? resetDelay = null)
+    public void SetGamePreset(string preset, bool force = false, int? resetDelay = null, GamePresetPrototype? decoy = null) // GraveShift: decoy
     {
         var proto = FindGamePreset(preset);
         if (proto != null)
-            SetGamePreset(proto, force, null, resetDelay);
+            SetGamePreset(proto, force, decoy, resetDelay); // GraveShift: decoy
     }
 
     public GamePresetPrototype? FindGamePreset(string preset)
@@ -214,6 +221,8 @@ public sealed partial class ServerGameTicker
             return false;
 
         CurrentPreset = Preset;
+        _currentDecoy = Decoy; // GraveShift
+        UpdateShownPreset(); // GraveShift
         foreach (var rule in Preset.Rules)
         {
             AddGameRule(rule);

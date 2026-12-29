@@ -459,6 +459,13 @@ public abstract partial class ServerDbBase
         await context.DiscordRolePost
             .Where(p => accounts.Contains(p.PlayerId))
             .ExecuteDeleteAsync();
+
+        // Patron levels that the bot gave, with all that was chosen for them. An account can belong to somebody else on Discord by now.
+        await context.RMCPatrons
+            .Where(p => p.FromDiscord
+                        && accounts.Contains(p.PlayerId)
+                        && !context.RMCLinkedAccounts.Any(l => l.PlayerId == p.PlayerId && l.DiscordId != discord))
+            .ExecuteDeleteAsync();
         await context.RMCDiscordAccounts
             .Where(d => d.Id == discord)
             .ExecuteDeleteAsync();

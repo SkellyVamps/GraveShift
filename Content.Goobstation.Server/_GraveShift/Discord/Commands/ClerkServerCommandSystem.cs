@@ -18,10 +18,12 @@ using Content.Shared.Administration;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
+using Content.Shared.GameTicking.Components;
 using Content.Shared.GameTicking.Prototypes;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Server._GraveShift.Discord.Commands;
@@ -43,6 +45,11 @@ public sealed partial class ClerkServerCommandSystem : EntitySystem
     private const int MaxChoiceLength = 100;
     private const int MaxNames = 3000;
     private const int MaxCard = 4096;
+
+    /// <summary>
+    /// What players see in the place of a mode that was set from Discord.
+    /// </summary>
+    private static readonly ProtoId<GamePresetPrototype> Secret = "Secret";
 
     [Dependency] private ClerkSystem _clerk = default!;
     [Dependency] private IAdminLogManager _adminLog = default!;
@@ -323,11 +330,12 @@ public sealed partial class ClerkServerCommandSystem : EntitySystem
     #region The game mode
 
     /// <summary>
-    /// For one round, after which the usual mode comes back. Disabled modes are refused.
+    /// For one round, after which the usual mode comes back. Every mode can be set, as with "setgamepreset" in the game, and the card warns
+    /// about those that are switched off or don't fit.
     /// </summary>
     /// <remarks>
-    /// Only who asks may see the mode on Discord, since other staff can be playing. So the staff log only says that one was set, and the
-    /// name goes into the admin log of the game.
+    /// Nobody is told which mode it is before the round is over, since other staff can be playing: only who asks sees it on Discord, and
+    /// for the players the secret mode stands in for it. The staff log says that one was set, and the admin log of the game names it.
     /// </remarks>
     public Task AskForMode(ClerkCall call)
     {
@@ -335,54 +343,72 @@ public sealed partial class ClerkServerCommandSystem : EntitySystem
         if (_ticker.FindGamePreset(typed) is not { } mode)
             return call.Answer(Loc.GetString("clerk-mode-unknown", ("mode", ClerkText.ToDiscord(typed))));
 
-        var id = mode.ID;
-        var name = ModeName(mode);
+        var name = ClerkText.ToDiscord(ModeName(mode));
         var here = CountsForThisLobby();
         var which = here ? "this" : "next";
+        var card = string.Join('\n',
+            DescribeProblems(mode).Prepend(Loc.GetString("clerk-mode-card", ("which", which), ("mode", name))));
         return _clerk.Actions.Ask(call,
-            ForThisRound(Loc.GetString("clerk-mode-card", ("which", which), ("mode", ClerkText.ToDiscord(name))),
+            ForThisRound(card,
                 Loc.GetString("clerk-mode-log", ("which", which)),
-                () =>
-                {
-                    if (FindUsableMode(id) == null)
-                        return Loc.GetString("clerk-mode-disabled");
-
-                    return CountsForThisLobby() == here ? null : Loc.GetString("clerk-mode-late");
-                },
+                () => CountsForThisLobby() == here ? null : Loc.GetString("clerk-mode-late"),
                 staff =>
                 {
-                    _ticker.SetGamePreset(FindUsableMode(id), false, null, 1);
+                    _ticker.SetGamePreset(mode, false, ProtoMan.Index(Secret), 1);
 
                     var who = staff.Actor!.Name;
                     var account = staff.Actor.Account.ToString();
                     _adminLog.Add(LogType.AdminCommands,
                         LogImpact.Medium,
-                        $"Discord bot: {who} (account {account}) set the game mode of {which} round to {id}");
-                    return new ClerkOutcome(Loc.GetString("clerk-mode-done", ("which", which), ("mode", ClerkText.ToDiscord(name))),
+                        $"Discord bot: {who} (account {account}) set the game mode of {which} round to {mode.ID}, hidden from players");
+                    return new ClerkOutcome(Loc.GetString("clerk-mode-done", ("which", which), ("mode", name)),
                         Log: Loc.GetString("clerk-mode-done-log"));
                 }));
     }
 
     /// <summary>
-    /// The modes that <see cref="AskForMode"/> takes.
+    /// What speaks against a mode at this moment. None of it stops the staff member.
+    /// </summary>
+    private IEnumerable<string> DescribeProblems(GamePresetPrototype mode)
+    {
+        if (_ticker.IsPresetDisabled(mode))
+            yield return Loc.GetString("clerk-mode-disabled");
+
+        // The rules decide at the start whether enough players are ready. The numbers of the mode itself only count for votes.
+        var needed = mode.MinPlayers ?? 0;
+        foreach (var id in mode.Rules)
+        {
+            if (ProtoMan.TryIndex(id, out var rule)
+                && rule.TryComp<GameRuleComponent>(out var comp, Factory)
+                && comp.CancelPresetOnTooFewPlayers)
+                needed = Math.Max(needed, comp.MinPlayers);
+        }
+
+        var players = _queue.ActualPlayersCount;
+        if (players < needed)
+            yield return Loc.GetString("clerk-mode-few", ("needed", needed), ("players", players));
+        if (players > mode.MaxPlayers)
+            yield return Loc.GetString("clerk-mode-many", ("most", mode.MaxPlayers.Value), ("players", players));
+    }
+
+    /// <summary>
+    /// The modes that <see cref="AskForMode"/> takes, which are all of them. Those that are switched off stand at the end.
     /// </summary>
     public IReadOnlyList<ClerkChoice> SuggestModes(string typed)
     {
         // Titles that begin like that come first.
         return ProtoMan.EnumeratePrototypes<GamePresetPrototype>()
-            .Where(mode => !_ticker.IsPresetDisabled(mode))
-            .Select(mode => (mode.ID, mode.Alias, Name: ModeName(mode)))
+            .Select(mode => (mode.ID, mode.Alias, Name: ModeName(mode), Disabled: _ticker.IsPresetDisabled(mode)))
             .Where(mode => mode.Alias.Append(mode.Name).Any(text => text.Contains(typed, StringComparison.OrdinalIgnoreCase)))
-            .OrderByDescending(mode => mode.Name.StartsWith(typed, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(mode => mode.Disabled)
+            .ThenByDescending(mode => mode.Name.StartsWith(typed, StringComparison.OrdinalIgnoreCase))
             .ThenBy(mode => mode.Name, StringComparer.OrdinalIgnoreCase)
             .Take(MaxChoices)
-            .Select(mode => new ClerkChoice(ClerkText.Cut(mode.Name, MaxChoiceLength), mode.ID))
+            .Select(mode => new ClerkChoice(ClerkText.Cut(
+                    mode.Disabled ? Loc.GetString("clerk-mode-choice-disabled", ("mode", mode.Name)) : mode.Name,
+                    MaxChoiceLength),
+                mode.ID))
             .ToList();
-    }
-
-    private GamePresetPrototype? FindUsableMode(string id)
-    {
-        return _ticker.FindGamePreset(id) is { } mode && !_ticker.IsPresetDisabled(mode) ? mode : null;
     }
 
     /// <summary>
