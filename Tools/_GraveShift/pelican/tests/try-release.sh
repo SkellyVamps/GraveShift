@@ -38,6 +38,7 @@ if [[ ! -e $FILES/graveshift-update.json.sig ]] && ! grep -q "^PUBLIC_KEY=''" "$
 fi
 echo "--- Reinstall in the panel"
 "${INSTALL[@]}" SERVER_FOLDER="$WORK/egg" GITHUB_REPO="$REPOSITORY" RELEASE_TAG="$TAG" "${run[@]}" bash "$WORK/egg-install.sh" 2>/dev/null || bad "egg-install.sh refuses it"
+"${INSTALL[@]}" chmod -R a+rwX "$WORK/egg" # in an image everything belongs to root, and what follows here may not be root
 [[ $(cat "$WORK/egg/versions/current.txt") == "$TAG" ]] || bad "egg-install.sh did not install it"
 "${PANEL[@]}" "${run[@]}" bash "$WORK/egg/start.sh" self-test || bad "start.sh does not work"
 
@@ -51,6 +52,7 @@ rm -rf "${WORK:?}/egg" 2>/dev/null || true # a real release has 1 GB or more, an
 "${PANEL[@]}" GRAVESHIFT_HOME="$WORK/live" "${run[@]}" bash "$SCRIPTS/fetch-update.sh" "$TAG" \
     "https://github.com/$REPOSITORY/releases/download/$TAG/SS14.Server_linux-x64.zip" \
     "$(value size)" "$(value sha256)" "$(value unpacked_size)" 0 0 0 graveshift-0 2>/dev/null || bad "fetch-update.sh refuses it"
+"${PANEL[@]}" chmod -R a+rwX "$WORK/live"
 [[ $(cat "$WORK/live/versions/$TAG/.verified") == "$(value sha256)" ]] || bad "fetch-update.sh did not install it"
 
 if [[ ${IN_PANEL_IMAGE:-} ]]; then
