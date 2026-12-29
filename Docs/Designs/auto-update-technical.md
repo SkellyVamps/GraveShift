@@ -1,7 +1,7 @@
 # Automatic updates: technical plan
 
 How the decisions in [auto-update.md](auto-update.md) are built. If the two differ, that page wins. Part 1 (the scripts in `Tools/_GraveShift/pelican/`) is built and tested here, but not yet
-on a real Pelican panel. Everything else is still a plan. What the scripts expect from the game is written at the top of `start.sh`; where it differs from this page, the script counts.
+on a real Pelican panel. Part 2 (the release workflow, section 7) is written, but has not run on GitHub yet. Everything else is still a plan. What the scripts expect from the game is written at the top of `start.sh`; where it differs from this page, the script counts.
 
 **Marks.** [S] read in source, [D] read in documentation, [T] tried in a small stand-in, [I] follows from source but not run, [A] assumed. Everything without a mark is a decision of this plan.
 `RT` = `RobustToolbox`, `CS` = `Content.Server`, `CG` = `Content.Goobstation.Server`, `W` = the source of Pelican's Wings.
@@ -329,25 +329,46 @@ Without a copy only `current.txt` changes. With one:
 
 ## 7. The release workflow
 
-`.github/workflows/graveshift-release.yml`. Today the whole job may write to the repository, and every package and action in it could publish a release [S]. New: two jobs.
+`.github/workflows/graveshift-release.yml`. What it makes is written at its top and in `Tools/_GraveShift/make_release_info.py`; the owner's part is in [release-signing-setup.md](../release-signing-setup.md).
 
-**Build** (`contents: read`, `persist-credentials: false`):
+**The public key decides which kind of release it is.** It lies in `Tools/_GraveShift/pelican/release-key.pub`; part 4 compiles this file into the game. `egg-install.sh` has a copy, because it is pasted into the panel.
+`make_release_info.py set-key` writes both, and every release and every test of the scripts stops if they differ. A second key may follow in the file, for changing it; the first one is the one that signs.
 
-1. Tests of the scripts (11.1). Fails also if `start.sh` changed without a higher `SCRIPT_VERSION`.
-2. `release-info.json` into the server zip, by `Tools/_GraveShift/make_release_info.py`: version, number, commit, branch, .NET version, names of all PostgreSQL migrations each with a short checksum, the last 60 changelog entries.
-3. `start.sh`, `fetch-update.sh` into the zip; `*.sh text eol=lf` in `.gitattributes`.
-4. `Tools/postgres/<major>/` with `pg_dump`, `psql`, `libpq.so.5` and licence from `postgres:<major>-trixie`, both from the same recent minor version. Then `--version` of each in the panel's image.
-5. Leave out `Content.Client.zip` if `client_download = github`: it is never handed out then [S]. Perhaps 200-300 MB instead of 1 GB [A].
-6. `graveshift-update.json`: the contents of 2 plus repository, size, SHA-256 and unpacked size.
-7. Later: trial of the finished zip with a real PostgreSQL, the panel's image, a real copy and going back.
+- **Empty:** a normal release as before, in every detail except two: the job that publishes can't build, and the actions are fixed by commit number. Nothing for automatic updates is in it, and the release text says so.
+  Once a signed release is published or a key is on the default branch, such a release needs the tick `without_signature`: otherwise choosing the wrong branch would be enough to get around the signature.
+- **A key:** all or nothing. `prepare` looks at the key and notes what has to be in the release, `scripts` tests the scripts, `build` makes and tries the files, `publish` signs after the owner's click.
 
-**Publish** (`contents: write`, environment `release`): gets only the finished files, runs nothing from the build, checks the sizes, signs with `openssl dgst -sha256 -sign`, uploads, `target_commitish: ${{ github.sha }}`.
+**Prepare** (`contents: read`, `actions: read`) runs no code from outside except PyYAML, fixed by checksum. It stops if
 
-- The private key is a secret of the environment `release`, with the owner as required reviewer and only allowed branches. A job gets it only after his click; this exists for public repositories [D GitHub]. "Prevent self-review" must stay off, since he also starts the workflow.
-- .NET must read the format that `openssl` writes (`DSASignatureFormat.Rfc3279DerSequence`) [A]; a test covers it.
-- All actions by commit number, all images by `@sha256:`. Script tests in pull requests run on `pull_request`, without secrets.
-- **Immutable releases** switched on in the repository: published files and tags can then not be changed [D GitHub]. It needs draft, upload, publish, which the present action does [S]. It also holds for the other releases in this repository.
-- **What remains:** somebody who takes over the owner's own GitHub account can approve that too.
+- this release, a newer one or its tag is already there. Releases with a signature that isn't ours don't count, so a made-up high number blocks nothing. Looked at again right before publishing, because a run can wait for days or be started again;
+- the environment `release` is missing or asks nobody for approval, or the private key can be read outside it;
+- `start.sh` differs from the one in the signed release before, but `SCRIPT_VERSION` is not higher.
+
+Then it notes the **facts**: checksums of everything in `release-info.json` and of the PostgreSQL programs, and the version of the engine, all from the project and the fixed images. It writes into the summary what the owner approves.
+
+**Build** (`contents: read`, `persist-credentials: false`), with a key:
+
+1. Takes `pg_dump`, `psql`, `libpq.so.5` and the licences out of the images `postgres:<major>-trixie`. **The one list of versions is `pelican/images.txt`** (14 to 19, together 11 MB). Nothing in these images is run.
+2. Leaves `Content.Client.zip` out of the server zip if `client_download = github`: it is never handed out then [S]. With `server` it stays in, and the release has no `SS14.Client.zip`, since nothing signed would say which one is right.
+3. Adds `build.json`, `release-info.json`, `start.sh`, `fetch-update.sh`, `Tools/postgres/<major>/`, and writes `graveshift-update.json`.
+4. Checks them like `publish` does, and installs them once with the real `egg-install.sh` and `fetch-update.sh`.
+
+**Publish** (`contents: write`, environment `release`): gets the files by the number of the upload and compares their checksums with those of the build job, then calculates everything again and compares it with the facts:
+`build.json` and `graveshift-update.json` letter by letter, `release-info.json`, the scripts and the PostgreSQL programs. It signs with `openssl dgst -sha256 -sign`, checks the signature against the key **in the project**, publishes with GitHub's own program `gh`
+(draft, upload, publish, so it goes together with immutable releases [S]). It runs nothing that was built, and no action that isn't GitHub's own.
+
+- The private key is the secret `RELEASE_SIGNING_KEY` of the environment `release`, with the owner as required reviewer and only allowed branches. A job gets it only after his click; this exists for public repositories [D GitHub]. "Prevent self-review" must stay off, since he also starts the workflow.
+- .NET reads the format that `openssl` writes **only with `DSASignatureFormat.Rfc3279DerSequence`**; without it a good signature counts as wrong [T]. Part 4 needs a test for it.
+- **The tag** can only be on the commit that was built if the workflow files there are the same as on the default branch; otherwise GitHub refuses it with 403 [D `gh`, action-gh-release]. That is the case as long as the branch isn't merged, so until then the tag points to `master`, as it always did. Only this refusal moves the tag, not a failed upload.
+  The right commit is in the release text, in `build.json` and in the signed file. **The game must never go by the tag's commit.**
+- All actions by commit number, all images by `@sha256:`.
+- **The tests of the scripts** have a workflow of their own, `graveshift-update-scripts.yml`: with each push that changes one of these files, in four parts. The release calls it too. What has passed once is not tested again, as long as the checksum of the files is the same.
+  In it a whole release with a made-up game is also made, signed and installed in the images of the panel and of the install script (`tests/release.sh`).
+- **How the jobs hang together** (needs, conditions, permissions, secrets, what is handed on) is checked by `tests/release.sh` too, because running the steps alone doesn't show a mistake there.
+- **What remains:** somebody who takes over the owner's own GitHub account can approve that too. Somebody with write access can change the workflow itself; the owner sees changed files in the summary before his click.
+  And **the game's own DLLs are only as honest as the build job**: a bad NuGet package could change them, and nothing notices. `packages.lock.json` with `dotnet restore --locked-mode` would make this harder; the project doesn't have it.
+
+Later: trial of the finished zip with a real PostgreSQL, a real copy and going back.
 
 ## 8. Settings
 
@@ -384,9 +405,9 @@ CG/_GraveShift/Updates/
 CG/_GraveShift/Discord/Updates/ClerkUpdateSystem.cs, .Texts.cs       card and buttons
 CG/_GraveShift/Discord/Core/ClerkSystem.Setup.cs                     stop switch kept in a file
 CG/_GraveShift/Discord/Rounds/ClerkRoundSystem.cs                    AddLine
-Tools/_GraveShift/pelican/start.sh, fetch-update.sh, egg-install.sh, tests/run.sh;  Tools/_GraveShift/make_release_info.py
+Tools/_GraveShift/pelican/start.sh, fetch-update.sh, egg-install.sh, release-key.pub, images.txt, postgres-programs.sh, publish-release.sh, tests/;  Tools/_GraveShift/make_release_info.py
 Resources/Locale/en-US/_GraveShift/updates/updates.ftl, .../discord/updates.ftl
-Resources/ConfigPresets/server_config.toml, .gitattributes, .github/workflows/graveshift-release.yml
+Resources/ConfigPresets/server_config.toml, .gitattributes, .github/workflows/graveshift-release.yml, graveshift-update-scripts.yml
 Content.IntegrationTests/Tests/_GraveShift/Updates/
 Docs/server-updates-setup.md, Docs/discord-bot-setup.md (stop switch)
 ```
@@ -399,7 +420,7 @@ No new table and no migration. The egg's YAML doesn't go into the repository: it
 
 - **Release** is empty, `latest` or not `graveshift-<number>`. `latest` would fetch the same broken release again.
 - size, checksum or unpacked size differ from `graveshift-update.json`, or the signature is wrong or **can't be checked because `openssl` is missing**. An empty file `data/updates/allow-unsigned` allows that once. Only while the key in the script is empty is the signature left out,
-  so **the release workflow must fail if it is empty**;
+  so **as long as it is empty, the workflow makes no release that this script would take**;
 - `data` or `data/updates` is a link, since the install script runs as root;
 - the release lacks files, `start.sh` or the PostgreSQL programs;
 - `data/updates/last` says that the last update changed the database and another, lower version is asked for. The text explains going back. An empty file `data/updates/allow-reinstall` allows it once.
@@ -509,7 +530,7 @@ Smaller choices made here: approvals need a working webhook, a known disk limit 
 Each can be merged alone, and nothing happens on the live server until `watch` is on.
 
 1. **Scripts and their tests.** Done. No game code.
-2. **Release workflow**: two jobs, signature, information files, PostgreSQL programs. One release for trial.
+2. **Release workflow**: signature, information files, PostgreSQL programs. Written; one release for trial is still to be made.
 3. **Checks before the database** (5.2). Useful by itself, and must be in a release before the first automatic update.
 4. **Game part**: watching, states, `ServerUpdateManager`, marks, command, messages. Complete without the bot.
 5. **Bot part**: card, buttons, line in the thread, stop switch.
@@ -520,8 +541,13 @@ Each can be merged alone, and nothing happens on the live server until `watch` i
 - Whatever is marked [A] or [I], above all: real tini, Docker and Pelican with this script; signals to the real game; paths with a folder per version in a real run.
 - That the panel really fills in `{{server.build.disk_space}}`. If not, the owner enters the number by hand; the rest stays the same.
 - Whether one of the 51 systems that use `RoundRestartCleanupEvent` saves something there. It doesn't run before an update [S].
-- Size of a zip without the client; libraries of PostgreSQL's programs in the panel's image; `openssl` in the install image.
+- Size of a zip without the client. PostgreSQL's programs (14 to 19) and `openssl` were tried in the unpacked images of the panel and of the install script, without Docker [T].
 
 ## 16. What later parts must keep
 
-`TEST_ALL=1` and a filled `PUBLIC_KEY` in the workflow (2); `ready` without `STAMP`, deleted on Cancel and on hold, `where`, `settings` (4); the tests once in the panel's image and once in the image for installing, there above all `openssl` (2, 6).
+- **3:** nothing from the workflow. The checksum of a database step is that of `<id>.cs`, first 16 digits of the SHA-256, line feeds only.
+- **4:** `ready` without `STAMP`, deleted on Cancel and on hold, `where`, `settings`. For the signature `Rfc3279DerSequence`, and both keys of `release-key.pub` count. Check it over the bytes of `graveshift-update.json` as they were downloaded, before reading them; then compare `version` with the tag and `repository` with ours.
+  Only releases with both files count; one without them is a normal release and gets no card. Take the commit from the signed file, never from the tag. Ignore names that are not known. Expect no `SS14.Client.zip`.
+- **5:** changes and database steps on the card come from the signed file, not from the release text.
+- **6:** the trial with a real PostgreSQL belongs into the job `build`, before the checksums are noted. A new job or step has to be entered in the check of `tests/release.sh`. A new file that is made by the build job and matters needs its own line in `check`.
+- **All:** a changed `start.sh` needs a higher `SCRIPT_VERSION`; the key is only changed with `set-key`.

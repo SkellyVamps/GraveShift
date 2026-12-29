@@ -5,6 +5,7 @@
 #
 #   run.sh                all tests
 #   run.sh 'fetch_*'      only those
+#   run.sh list           their names, for running them side by side
 #
 # Needs bash, python3, curl, zip, unzip, openssl. The tests real_* also need PostgreSQL and its programs; its address is in TEST_POSTGRES
 # as host:port:user:password (127.0.0.1:5599:postgres:postgres). They make their own databases and one role and remove them again.
@@ -1795,10 +1796,11 @@ print(json.dumps({"version": "graveshift-" + sys.argv[1], "repository": sys.argv
 sign() { openssl dgst -sha256 -sign "$TEST_ROOT/sign.pem" -out "$TEST/github/graveshift-update.json.sig" "$TEST/github/graveshift-update.json"; }
 
 egg() { # TAG
-    awk -v key="$(openssl ec -in "$TEST_ROOT/sign.pem" -pubout 2>/dev/null)" '/^PUBLIC_KEY=/ { print "PUBLIC_KEY=\x27" key "\x27"; next } { print }' \
+    # Once our real key is in the script, it has several lines.
+    awk -v key="$([[ $NO_KEY ]] || openssl ec -in "$TEST_ROOT/sign.pem" -pubout 2>/dev/null)" '
+        /^PUBLIC_KEY=/ { print "PUBLIC_KEY=\x27" key "\x27"; old = !/\x27.*\x27$/; next } old { old = !/\x27$/; next } { print }' \
         "$SCRIPTS/egg-install.sh" >"$TEST/egg.sh"
     rm -f "$TEST/step" "$TEST/killed"
-    [[ $NO_KEY ]] && cp "$SCRIPTS/egg-install.sh" "$TEST/egg.sh"
     {
         (cd / && LC_ALL=C.UTF-8 HOME=$S SERVER_FOLDER=$S GITHUB_REPO=$NAME/r RELEASE_TAG=$1 PATH=$HERE/stand-ins:${PROGRAMS:-$PATH} exec setsid --wait bash "$TEST/egg.sh") >"$TEST/answer" 2>&1
         RESULT=$?
@@ -1930,6 +1932,7 @@ test_style() {
 
 # --- Start -------------------------------------------------------------------------------------------------------------------------
 
+if [[ $1 == list ]]; then compgen -A function | sed -n 's/^test_//p'; exit; fi
 start_server
 for NAME in $(compgen -A function | sed -n 's/^test_//p'); do
     # shellcheck disable=SC2053

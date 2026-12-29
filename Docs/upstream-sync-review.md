@@ -3953,3 +3953,25 @@ owner changes the start command and the install script in the panel, and that wa
   the scripts came before the last repairs.
 - **Not tried:** real Docker, Pelican, the panel's images, the real game, other versions of PostgreSQL, a large database, a real power cut. Whether the image for installing has `openssl` is not known.
 - Stop while going back with a real database was tried at about 100 of 680 steps only.
+
+## Automatic updates, part 2: signed releases (2026-12-29)
+
+`.github/workflows/graveshift-release.yml` now has two ways. Without a public key in `Tools/_GraveShift/pelican/release-key.pub` (as today) it makes a normal release. With a key it adds the update
+scripts, PostgreSQL's programs and the signed information, and waits for the owner's click. Guide: `Docs/release-signing-setup.md`.
+
+### Choices made, to be told to the owner
+
+- Once a signed release exists, a branch without the key can't release any more, unless `without_signature` is ticked on purpose.
+- The signed release holds PostgreSQL's programs for versions 14 to 19 (`images.txt`). The list can be shortened once the owner's version is known.
+- `client_download = server` makes no separate client file in a signed release, because nothing signed would cover it.
+
+### Open for the owner
+
+- `master` still has the old workflow. Started there, it publishes old code as the latest release, without a signature even once there is a key. It is only fixed when `master` is brought up to date.
+- Lock files for the NuGet packages? They would make sure that a build always gets the same packages. Not urgent.
+
+### Checks
+
+- `tests/release.sh`: 223 checks, with and without a key. 22 faults put in on purpose were all noticed. Complete script tests: 104 tests with 6642 checks, none skipped. The files of graveshift-8 went
+  through the new steps as a normal and as a signed release. Two independent reviews found 16 faults: 15 are repaired, the last one is the point about `master`.
+- **Not tried:** the workflow on GitHub itself (click, secret, hand-over between jobs, the real publishing), Docker, the PowerShell commands in the guide.

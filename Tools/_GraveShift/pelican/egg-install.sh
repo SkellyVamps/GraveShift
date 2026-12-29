@@ -9,7 +9,8 @@
 set -o pipefail
 
 # The key with which our releases are signed, as text (-----BEGIN PUBLIC KEY----- ...). Empty: only size and checksum are checked.
-# The release workflow must not publish anything while this is empty.
+# A copy of release-key.pub, put here by: make_release_info.py set-key FILE. As long as it is empty, the release workflow only makes
+# releases without graveshift-update.json, which this script refuses.
 PUBLIC_KEY=''
 
 ZIP=SS14.Server_linux-x64.zip

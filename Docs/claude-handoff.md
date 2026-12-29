@@ -44,9 +44,10 @@ Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the
 
 ## In progress: automatic updates of the live server (since 2026-12-29)
 
-Decisions: `Docs/Designs/auto-update.md`. Plan and parts: `Docs/Designs/auto-update-technical.md`. Part 1 of 6 is done: the scripts in `Tools/_GraveShift/pelican/`, with their tests
-(`TEST_ALL=1 bash Tools/_GraveShift/pelican/tests/run.sh`, about 35 minutes; needs a PostgreSQL). Raise `SCRIPT_VERSION` in `start.sh` with every change to it. Next: the release workflow with a
-signature, the checks before the database, the game part, the card on Discord, a trial on a second server.
+Decisions: `Docs/Designs/auto-update.md`. Plan and parts: `Docs/Designs/auto-update-technical.md`. Parts 1 and 2 of 6 are done. Part 1: the scripts in `Tools/_GraveShift/pelican/`, with their tests
+(`TEST_ALL=1 bash Tools/_GraveShift/pelican/tests/run.sh`, about 35 minutes; needs a PostgreSQL). Raise `SCRIPT_VERSION` in `start.sh` with every change to it. Part 2: the release workflow
+`.github/workflows/graveshift-release.yml` signs releases as soon as `release-key.pub` holds a key. Until then it makes normal releases as before. Its tests: `tests/release.sh` and the workflow
+`graveshift-update-scripts.yml`. Guide for the owner: `Docs/release-signing-setup.md`. Next: the checks before the database, the game part, the card on Discord, a trial on a second server.
 
 ## Built and play-tested once: three GraveShift-original features
 
