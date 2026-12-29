@@ -587,6 +587,16 @@ test_hang_with_database_steps() {
     is "2 hours" "$(grep -c 'after 120 minutes' "$TEST/discord") $(grep -c 'after 30' "$TEST/discord")" "1 0"
 }
 
+test_long_database_steps() { # the steps take longer than 30 minutes, and then the game still has to load
+    on_trial
+    : >"$TEST/sleeps"
+    plan ': >update/trial/migrating; until (($(grep -cx 5 "$TEST/sleeps") > 400)); do /bin/sleep 0.05; done; proven; stop'
+    SPEED=1000 run
+    yes "it took longer than 30 minutes" test "$(grep -cx 5 "$TEST/sleeps")" -gt 400
+    is "it is left alone" "$(runs) $(grep -c 'The server ends this try' "$TEST/discord")" "41 0"
+    no "and has proved itself" test -e "$S/update/trial/not-proven"
+}
+
 test_hang_at_end() {
     on_trial
     order 41 no

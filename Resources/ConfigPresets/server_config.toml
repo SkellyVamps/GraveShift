@@ -249,6 +249,9 @@ pg_port = 5432
 pg_username = "postgres"
 pg_password = ""
 pg_database = "ss14"
+# GraveShift: the server refuses to start on a PostgreSQL database that a newer version has already changed. true switches this check
+# off. Only if you know that both versions fit together.
+graveshift_allow_newer = false
 
 [log]
 # Level of logging to display. 0 = verbose, 1 = debug, 2 = info, 3 = warnings, 4 = errors, 5 = fatal

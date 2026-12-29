@@ -3979,6 +3979,37 @@ scripts, PostgreSQL's programs and the signed information, and waits for the own
   all processes at once. The files were right after it, and the next start went on as it should. The trial on a second server has to show whether Stop in the panel can cause it at all.
 - **Not tried:** the release workflow itself on GitHub (click, secret, hand-over between jobs, the real publishing), the PowerShell commands in the guide.
 
+## Automatic updates, part 3: checks before the database is changed (2026-12-29)
+
+Before the game changes a PostgreSQL database it checks what section 5.2 of `Docs/Designs/auto-update-technical.md` lists. If something is wrong it ends without having changed anything, and `start.sh` says why.
+
+### Choices made, to be told to the owner
+
+- **Applies to every server, also without `start.sh`:** a database with steps that this version doesn't know is refused. `database.graveshift_allow_newer = true` switches that off.
+- With `start.sh` a database that doesn't exist is no longer made by the game, because an empty new one would hide a wrong name. It has to be made by hand first. Without `start.sh` nothing changes.
+- A wrong password or name: no waiting, but `start.sh` starts the game again and again until the settings are right or Stop is pressed, as the plan says. The message on Discord only says that the database can't be reached; the console says why.
+- A host name that isn't known is waited for, because it looks the same as a network that isn't up yet.
+- On trial, a database that is set in another way (`localhost` instead of `127.0.0.1`) counts as another database.
+- Steps that were once in Goob's code and were taken out again are no reason to refuse. There is one, from summer 2025 (`20250705002611_SpiderFriend`); the list is in `DatabaseGate.cs`.
+- A new version that had to change the database has 2 hours for its whole start, also if the change itself was quick. Otherwise the script would end it after long changes, while it is still loading.
+- `start.sh` only has a better description of one mark. Its number is 2 now, because every change raises it.
+- The integration tests on GitHub now start a PostgreSQL, so that the checks and the saved characters are tested there on every pull request.
+
+### Open for the owner
+
+- **Checked in the history (2026-12-29):** no state of our branch since `9c052f5dc47` had a database step that is gone today. A database that was only ever used with our own releases passes the check. Only one that came from
+  another server or build has to be compared first: `SELECT "MigrationId" FROM "__EFMigrationsHistory" ORDER BY 1;`. A step that this version doesn't know would keep the server off.
+- Is it fine that somebody has to make a missing PostgreSQL database by hand when `start.sh` is used?
+- With a wrong password or name, should the server stay off with a message that names the cause, instead of trying again and again? That needs a new reason in `start.sh`.
+
+### Checks
+
+- Full Release build without new warnings. 154 database tests with a real PostgreSQL 16, all passed: the new ones and the existing ones for saved characters, Discord, standing and merits. All 105 script tests
+  and `tests/release.sh` (223 checks) passed.
+- The built server was also started by hand on a PostgreSQL: new database, unknown step, database away and back, no copy, lost config. That was before the last two repairs (withdrawn steps, the mark that stays).
+- The review found three faults: healthy databases from summer 2025 were refused, a version with long changes could be ended while loading, and no automatic run used PostgreSQL. All are repaired.
+- **Not tried:** the PostgreSQL in the integration tests on GitHub, the live database, a change that really takes long, Windows, a real panel. The complete integration tests were not run.
+
 ## Discord bot "Night Clerk", stage 4: lookup, roles for standing, private messages, 2026-12-29
 
 Players see their own record with `/record`, staff see anybody's with `/lookup`. The bot hands out roles for standing points and command jobs, and writes private messages

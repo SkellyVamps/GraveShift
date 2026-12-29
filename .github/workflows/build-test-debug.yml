@@ -117,9 +117,21 @@ jobs:
           - name: maps-gamerules
             filter: cat == MapTests || cat == GameRuleTests
 
+    # GraveShift: the live server uses PostgreSQL. Without it the tests of the checks before the database is changed are left out.
+    # The image is postgres-16 in Tools/_GraveShift/pelican/images.txt.
+    services:
+      postgres:
+        image: postgres:16-trixie@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+
     env:
       DOTNET_gcServer: 1
       DOTNET_TieredPGO: 0
+      GRAVESHIFT_TEST_POSTGRES: Host=127.0.0.1;Port=5432;Username=postgres # GraveShift
 
     steps:
     - *swap

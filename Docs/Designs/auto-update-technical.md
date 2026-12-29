@@ -1,7 +1,7 @@
 # Automatic updates: technical plan
 
 How the decisions in [auto-update.md](auto-update.md) are built. If the two differ, that page wins. Part 1 (the scripts in `Tools/_GraveShift/pelican/`) is built and tested here, but not yet
-on a real Pelican panel. Part 2 (the release workflow, section 7) is written, but has not run on GitHub yet. Everything else is still a plan. What the scripts expect from the game is written at the top of `start.sh`; where it differs from this page, the script counts.
+on a real Pelican panel. Part 2 (the release workflow, section 7) is written, but has not run on GitHub yet. Part 3 (the checks before the database, section 5.2) is built. Everything else is still a plan. What the scripts expect from the game is written at the top of `start.sh`; where it differs from this page, the script counts.
 
 **Marks.** [S] read in source, [D] read in documentation, [T] tried in a small stand-in, [I] follows from source but not run, [A] assumed. Everything without a mark is a decision of this plan.
 `RT` = `RobustToolbox`, `CS` = `Content.Server`, `CG` = `Content.Goobstation.Server`, `W` = the source of Pelican's Wings.
@@ -80,7 +80,7 @@ New method on `IServerDbManager`: applied migrations and, on PostgreSQL, the maj
 |---|---|
 | Same set | "Changes the database: no" |
 | The release has more | "yes, N steps", a copy is made |
-| The database has steps that the release doesn't know | An older or different line of code. **Install is refused**, the card says why |
+| The database has steps that the release doesn't know (except `DatabaseGate.WithdrawnSteps`, see 5.2) | An older or different line of code. **Install is refused**, the card says why |
 | Same names, other contents than in the running version | A warning on the card, and a copy (`20260120200503_BanRefactor` is such a case [S]) |
 
 Asked again when the order is written. SQLite: updates with database steps are refused.
@@ -276,6 +276,16 @@ At one marked place before `MigrateAsync` (`ServerDbPostgres.cs:46-57`), Postgre
 The reason goes into `trial/refused` or `update/refused`. The game ends without having touched the database, the script says it on Discord and, except for `unreachable`, stays off. A setting `database.graveshift_allow_newer = true` switches the second check off, for somebody who knows what he does.
 The check for `other-database` runs before the choice between PostgreSQL and SQLite.
 
+As built (`CS/_GraveShift/Database/`):
+
+- `DATABASE` in the order and in `trial/info` comes from `DatabaseGate.Identity`: the SHA-256 of `postgres`, host in small letters, port and name, each on its own line. For SQLite it is `sqlite` and the path. **Part 4 must use this method.**
+- Only the check for `newer-database` also runs without `start.sh`. Then nothing waits and no file is written, and a missing database is made by the game as before. Under `start.sh` a missing database counts as a wrong name: `unreachable`, without waiting.
+- A wrong password also gets the reason `unreachable`, so the script starts the version again every time. The console of the game says what is wrong.
+- The game ends with code 1, after Stop with 0.
+- **Withdrawn steps** don't count as unknown: `DatabaseGate.WithdrawnSteps`. Until now it is one, `20250705002611_SpiderFriend`, which Goob had from 2025-07-13 to 2025-09-10. It has only made a table that nothing uses.
+  It is the only step since 2022 that was on Goob's `master` or ours and is gone today [S]. Two steps that only official builds have (`20250314222016_ConstructionFavorites`, `20260118084629_OrganMarkings`) stay unknown on purpose: such a database doesn't fit ours.
+- `trial/migrating` is made before the first step and **stays there after success**, until the next start. The script counts from the start of the game, so if the mark went away, it would end a healthy version right after long steps.
+
 **Time limits.** A single command normally ends after 30 seconds [D Npgsql], and each step has its own transaction [D], so a long step would fail at every try with earlier ones already applied. For migrations the limit becomes 60 minutes.
 
 ### 5.3 Hangs
@@ -285,7 +295,7 @@ A small watcher runs in the background beside the game, with its streams closed,
 | Case | After | What happens |
 |---|---|---|
 | `not-started` still there | 11 minutes, since the game itself waits 10 for its database and reports that | message: it has been starting for more than 10 minutes, the server waits up to 30, or 2 hours |
-| the same | 30 minutes, or 2 hours while the game reports database steps (`trial/migrating`) | message, then the game is ended; counts as a failed try |
+| the same | 30 minutes, or 2 hours if the game had to change the database (`trial/migrating`, from the first step until the next start). Both count from the start of the game | message, then the game is ended; counts as a failed try |
 | `leaving` there, but the game hasn't ended | 3 minutes | SIGINT once more (a second one ends it at once [S]), after 10 seconds SIGKILL; the update goes on |
 
 Ending it during a step loses only that step [D, I]. Staff have heard of it before.
@@ -393,7 +403,7 @@ Fixed in code: 10 minutes between checks, two tries, trial of 10 minutes and one
 Content.Goobstation.Common/_GraveShift/Updates/UpdateCVars.cs
 CS/_GraveShift/ServerUpdates/ServerUpdateManager.GraveShift.cs       partial: SetUpdate, first Update, leaving
 CS/ServerUpdates/ServerUpdateManager.cs                              three marked lines (delay, first call, leaving)
-CS/_GraveShift/Database/DatabaseGate.cs                              the checks of 5.2
+CS/_GraveShift/Database/DatabaseGate.cs, DatabaseGateHost.cs, UpdateMarks.cs      the checks of 5.2, the end of the game, the files shared with start.sh
 CS/Database/ServerDbPostgres.cs, ServerDbManager.cs                  marked lines: gate, time limit, encryption
 CS/Database/ServerDbManager.GraveShiftUpdates.cs, ServerDbBase.GraveShiftUpdates.cs      applied migrations, PostgreSQL version
 CG/_GraveShift/Updates/
@@ -491,7 +501,8 @@ A fake `Robust.Server` that does what a file tells it, fake `pg_dump`, `psql`, `
 - **`clerkstop` at each stage; Cancel while stopped and without a staff log; the stop outlasts an update; the approver loses the right Server before round end; webhook gone before round end; order older than 7 days.**
 - `RoundEnded()` false without an order, after Cancel, on hold and when `leaving` can't be written; true with an order. Start with a stored approval must not shut the server down. Empty server: 5 minutes, a joining player stops that.
 - `not-proven` stays without a round. Install over a version on trial needs the second confirmation.
-- PostgreSQL: the gate of 5.2, applied migrations, time limit. A test compares the Python rule for names with `GetMigrations()`.
+- PostgreSQL: the gate of 5.2, applied migrations, time limit. A test compares the Python rule for names with `GetMigrations()`. `DatabaseGatePostgresTest` leaves itself out without `GRAVESHIFT_TEST_POSTGRES`. The workflow
+  `build-test-debug.yml` starts a PostgreSQL and sets it, but only runs for pull requests and on `master`. **For a release from another branch without a pull request, run these tests by hand first.**
 
 ### 11.3 By hand, before it goes live
 
@@ -531,7 +542,7 @@ Each can be merged alone, and nothing happens on the live server until `watch` i
 
 1. **Scripts and their tests.** Done. No game code.
 2. **Release workflow**: signature, information files, PostgreSQL programs. Written; one release for trial is still to be made.
-3. **Checks before the database** (5.2). Useful by itself, and must be in a release before the first automatic update.
+3. **Checks before the database** (5.2). Done and tested here, not yet in a release, without the setting for encryption (section 8). Useful by itself, and must be in a release before the first automatic update.
 4. **Game part**: watching, states, `ServerUpdateManager`, marks, command, messages. Complete without the bot.
 5. **Bot part**: card, buttons, line in the thread, stop switch.
 6. **Trial of the finished zip in the workflow**, then guide and trial on a second server, then the live one.
@@ -543,10 +554,16 @@ Each can be merged alone, and nothing happens on the live server until `watch` i
 - Whether one of the 51 systems that use `RoundRestartCleanupEvent` saves something there. It doesn't run before an update [S].
 - Size of a zip without the client. PostgreSQL's programs (14 to 19) and `openssl` were tried in the unpacked images of the panel and of the install script, without Docker [T].
 
+- Part 3: a step that really takes longer than 30 minutes (tried with a stand-in for the game and faster time), a real wrong password against PostgreSQL (tried with a stand-in that sends the real error codes), a full disk while the reason is written, Windows, a real panel.
+- **Which steps the live database has.** No state of our branch had a step that is gone today, so a database made by our own releases passes. If it came from elsewhere, the owner first runs `SELECT "MigrationId" FROM "__EFMigrationsHistory" ORDER BY 1;` there. If a step is in it that is neither in `Content.Server.Database/Migrations/Postgres` nor withdrawn, the server would not start.
+- The PostgreSQL in `build-test-debug.yml` has not run on GitHub yet.
+
 ## 16. What later parts must keep
 
 - **3:** nothing from the workflow. The checksum of a database step is that of `<id>.cs`, first 16 digits of the SHA-256, line feeds only.
-- **4:** `ready` without `STAMP`, deleted on Cancel and on hold, `where`, `settings`. For the signature `Rfc3279DerSequence`, and both keys of `release-key.pub` count. Check it over the bytes of `graveshift-update.json` as they were downloaded, before reading them; then compare `version` with the tag and `repository` with ours.
+- **3, for all later changes:** whoever takes a database step out of the code again puts its name into `DatabaseGate.WithdrawnSteps`, if this does no harm, or the server refuses databases that have it. The words for the reasons must stay the same in `DatabaseGate` and `start.sh`.
+- **4:** `DATABASE` in the order comes from `DatabaseGate.Identity`. The comparison of steps (3.2) leaves out `DatabaseGate.WithdrawnSteps`, as the game does. Files of the trial are read through `UpdateMarks`. `trial/migrating` is not touched: it stays after success.
+  `ready` without `STAMP`, deleted on Cancel and on hold, `where`, `settings`. For the signature `Rfc3279DerSequence`, and both keys of `release-key.pub` count. Check it over the bytes of `graveshift-update.json` as they were downloaded, before reading them; then compare `version` with the tag and `repository` with ours.
   Only releases with both files count; one without them is a normal release and gets no card. Take the commit from the signed file, never from the tag. Ignore names that are not known. Expect no `SS14.Client.zip`.
 - **5:** changes and database steps on the card come from the signed file, not from the release text.
 - **6:** the trial with a real PostgreSQL belongs into the job `build`, before the checksums are noted. A new job or step has to be entered in the check of `tests/release.sh`. A new file that is made by the build job and matters needs its own line in `check`.

@@ -6,6 +6,7 @@ using System.Net;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._GraveShift.Database; // GraveShift
 using Content.Server.Administration.Logs;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
@@ -500,6 +501,9 @@ namespace Content.Server.Database
             var engine = _cfg.GetCVar(CCVars.DatabaseEngine).ToLower();
             var opsLog = _logMgr.GetSawmill("db.op");
             var notifyLog = _logMgr.GetSawmill("db.notify");
+            // GraveShift: before the choice, because a lost config would mean SQLite
+            var gate = DatabaseGate.ForThisServer(_cfg, _logMgr);
+            gate.CheckIdentity(DatabaseGate.Identity(_cfg));
             switch (engine)
             {
                 case "sqlite":
@@ -508,7 +512,7 @@ namespace Content.Server.Database
                     break;
                 case "postgres":
                     var (pgOptions, conString) = CreatePostgresOptions();
-                    _db = new ServerDbPostgres(pgOptions, conString, _cfg, opsLog, notifyLog, _markings); // GraveShift
+                    _db = new ServerDbPostgres(pgOptions, conString, _cfg, opsLog, notifyLog, _markings, gate); // GraveShift
                     break;
                 default:
                     throw new InvalidDataException($"Unknown database engine {engine}.");

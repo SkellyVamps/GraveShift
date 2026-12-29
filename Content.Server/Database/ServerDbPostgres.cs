@@ -10,6 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
 using Content.Server.IP;
+using Content.Server._GraveShift.Database; // GraveShift
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Humanoid.Markings; // GraveShift
@@ -34,7 +35,8 @@ namespace Content.Server.Database
             IConfigurationManager cfg,
             ISawmill opsLog,
             ISawmill notifyLog,
-            MarkingManager markings) // GraveShift
+            MarkingManager markings, // GraveShift
+            DatabaseGate? gate = null) // GraveShift
             : base(opsLog, markings) // GraveShift
         {
             var concurrency = cfg.GetCVar(CCVars.DatabasePgConcurrency);
@@ -43,12 +45,13 @@ namespace Content.Server.Database
             _notifyLog = notifyLog;
             _prefsSemaphore = new SemaphoreSlim(concurrency, concurrency);
 
+            gate ??= new DatabaseGate(opsLog); // GraveShift
             _dbReadyTask = Task.Run(async () =>
             {
                 await using var ctx = new PostgresServerDbContext(_options);
                 try
                 {
-                    await ctx.Database.MigrateAsync();
+                    await gate.Migrate(ctx); // GraveShift: checks the database first
                 }
                 finally
                 {
@@ -58,7 +61,11 @@ namespace Content.Server.Database
 
             cfg.OnValueChanged(CCVars.DatabasePgFakeLag, v => _msLag = v, true);
 
-            InitNotificationListener(connectionString);
+            // GraveShift: while the server waits for its database, the listener would only fill the console with errors.
+            if (gate.Waits)
+                _dbReadyTask.ContinueWith(_ => InitNotificationListener(connectionString), TaskContinuationOptions.OnlyOnRanToCompletion);
+            else
+                InitNotificationListener(connectionString);
         }
 
         protected override Task UpsertIPIntelCacheCore(

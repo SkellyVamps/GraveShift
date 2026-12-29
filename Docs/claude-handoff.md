@@ -46,10 +46,12 @@ Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the
 
 ## In progress: automatic updates of the live server (since 2026-12-29)
 
-Decisions: `Docs/Designs/auto-update.md`. Plan and parts: `Docs/Designs/auto-update-technical.md`. Parts 1 and 2 of 6 are done. Part 1: the scripts in `Tools/_GraveShift/pelican/`, with their tests
+Decisions: `Docs/Designs/auto-update.md`. Plan and parts: `Docs/Designs/auto-update-technical.md`. Parts 1 to 3 of 6 are done. Part 1: the scripts in `Tools/_GraveShift/pelican/`, with their tests
 (`TEST_ALL=1 bash Tools/_GraveShift/pelican/tests/run.sh`, about 35 minutes; needs a PostgreSQL). Raise `SCRIPT_VERSION` in `start.sh` with every change to it. Part 2: the release workflow
 `.github/workflows/graveshift-release.yml` signs releases as soon as `release-key.pub` holds a key. Until then it makes normal releases as before. Its tests: `tests/release.sh` and the workflow
-`graveshift-update-scripts.yml`. Guide for the owner: `Docs/release-signing-setup.md`. Next: the checks before the database, the game part, the card on Discord, a trial on a second server.
+`graveshift-update-scripts.yml`. Guide for the owner: `Docs/release-signing-setup.md`. Part 3: the checks before the
+database is changed, `Content.Server/_GraveShift/Database/`. Their tests need `GRAVESHIFT_TEST_POSTGRES` (a connection string), otherwise the most important ones are left out. Whoever takes a database step out of the code again enters it in
+`DatabaseGate.WithdrawnSteps`. A live database that did not come from our own releases has to be compared before the first release with part 3 (`Docs/Designs/auto-update-technical.md`, 15). Next: the game part, the card on Discord, a trial on a second server.
 
 ## Built and play-tested once: three GraveShift-original features
 

@@ -21,7 +21,8 @@
 #   update/settings    PING (number of a role), COPY_DAYS (90, 0 = no limit). Both can be left out
 #   update/webhook     only the address
 #   update/leaving     "update graveshift-41" or "uptime": the game ends on purpose
-#   update/trial/      deletes not-started and not-proven; makes migrating while it changes the database; where = "lobby" or "round";
+#   update/trial/      deletes not-started and not-proven; makes migrating before it changes the database, and leaves it there, because the
+#                      time counts from the start of the game (deletes it only if a step fails); where = "lobby" or "round";
 #                      refused (without a trial: update/refused) = unreachable, newer-database, other-database or no-copy
 # Files for the game: update/result (RESULT VERSION WHY; WHY: see not_installed), update/trial/info, data/updates/last, data/updates/blocked,
 #                     data/clerk-stopped
@@ -34,7 +35,7 @@
 # shellcheck disable=SC2329    # functions that are only called through "undisturbed"
 #
 # Raise this number with every change, otherwise servers keep their old script.
-SCRIPT_VERSION=1
+SCRIPT_VERSION=2
 
 V=versions                      # one folder for each version; current.txt has the name of the one in use
 U=update                        # orders and marks. A Reinstall deletes it
