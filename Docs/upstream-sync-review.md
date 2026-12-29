@@ -4000,7 +4000,7 @@ Before the game changes a PostgreSQL database it checks what section 5.2 of `Doc
 - **Checked in the history (2026-12-29):** no state of our branch since `9c052f5dc47` had a database step that is gone today. A database that was only ever used with our own releases passes the check. Only one that came from
   another server or build has to be compared first: `SELECT "MigrationId" FROM "__EFMigrationsHistory" ORDER BY 1;`. A step that this version doesn't know would keep the server off.
 - Is it fine that somebody has to make a missing PostgreSQL database by hand when `start.sh` is used?
-- With a wrong password or name, should the server stay off with a message that names the cause, instead of trying again and again? That needs a new reason in `start.sh`.
+- With a wrong password or name, should the server stay off with a message that names the cause, instead of trying again and again? **Answered on 2026-12-29: yes**, see "Automatic updates: wrong database settings" below.
 
 ### Checks
 
@@ -4231,3 +4231,49 @@ Two reviews of the finished stage found eight problems. All were real and are re
   moved on meanwhile, and the pause after a failed post could hold up what came after it, for example locking the round thread. Both are repaired.
 - The complete integration tests and pre-commit were not run. Nothing was tried on the real Discord.
 - Seen in a test on SQLite, not looked into: saving a player without a hardware number fails with "The data is NULL at ordinal 0" if one was saved before. That is official code.
+
+## Automatic updates: wrong database settings, and PostgreSQL 17 (2026-12-29)
+
+**The owner's decision:** if the password, the user or the name of the database is wrong in the settings, the server stays off and staff are told what is wrong. Before, it was started again and again.
+A database that only can't be reached (down, network, still starting, too many connections) is waited for as before.
+
+### Choices made
+
+- PostgreSQL's own error code decides. There are four reasons instead of one, so that the message can say what is wrong: `wrong-login` (user or password), `no-database` (name), `no-rights` (the user may not connect or read) and
+  `cannot-change` (the user may read, but not make the steps of the version). With the last one, steps that were already finished stay, and the message says so.
+  The table of codes is in `Docs/Designs/auto-update-technical.md`, 5.2.
+- PostgreSQL wants a password and none is set: `wrong-login` too.
+- `pg_hba.conf` doesn't let the server in: `wrong-login` too, because PostgreSQL gives it the same code. The console names the file, also the lines of the script.
+- **A new version on trial is not blamed.** It keeps both tries, isn't blocked, and its trial goes on after Start. The message says that the update is not the reason, except with `cannot-change`, where the update may want to change more than the old version did.
+- A wrong name, host or port on trial still gives the older reason `other-database`, because the settings are compared first. Its message now also says what to check and how to go on.
+  `no-database` on trial therefore means that the database was renamed or deleted in PostgreSQL, and its message says so.
+- With several hosts in `pg_host`, one with a wrong password doesn't keep the server off while another one is only away.
+  Npgsql leaves out a host that is away for 10 seconds, and then only the wrong one answers. The check takes that into account.
+- Each message names what to check, says "Then press Start" and points to the console, which says a little more. Neither Discord nor the console shows host, user, database or password.
+- Not certain, so it still goes on trying: a database that takes no connections at the moment (`55000`), and `require` encryption when PostgreSQL has none.
+- Without `start.sh`, on a developer's computer for example, nothing changes. An older version of the game that knows only `unreachable` is tried again as before.
+- `SCRIPT_VERSION` is 3. During the trial of the first version with this change the older script still runs: it stays off too, but only says "it refused to use the database". The console of the game says the rest.
+- The integration tests on GitHub now use PostgreSQL 17 with a password instead of 16 without one. That is like the live server, and without a password no password can be wrong. The script tests on GitHub still use the 16 of the runner.
+
+### Open for the owner
+
+- If encryption is set to `require` but PostgreSQL has none, the server tries again for ever and the message only says that the database can't be reached. Should it stay off too?
+
+### Checks
+
+PostgreSQL 17 was the official image (17.12, the one in `images.txt`), unpacked and run without Docker: password wanted, SSL off, a login of its own that is superuser.
+
+- Full Release build: 32 warnings, all the known NU1903.
+- All tests under `_GraveShift.Updates`: 455 passed with PostgreSQL 17, none left out. With 16: 449 passed, 6 left out, because that one asks for no password (wrong or missing password).
+  The real codes `28P01`, `28000`, `3D000`, `42501`, `53300` and `55000` came from a real PostgreSQL; `57P03` only from a stand-in.
+- 78 other tests that use a database (saved characters, looks, Discord) passed with 17, before the changes of the review (`cannot-change`, several hosts, texts). They were not repeated.
+- Script tests: all 106 with PostgreSQL 16 (6920 checks). The 22 with a real database (copy, going back, killed and stopped in between, password and encryption) also with 17 and the `pg_dump` and `psql` 17 that travel in a release
+  (683 checks). None failed or left out. `tests/release.sh`: 223 checks, before the review.
+- The real game with the real `start.sh` on PostgreSQL 17: missing database, wrong password, right password (90 steps, up), then on trial wrong password, no right to connect, right password. Each time it was started once and kept both tries. This was also before the review.
+- `run.sh` could pass its test with password and encryption although its own PostgreSQL had not started. That is a failure now.
+- **`LongStepIsNotCutOff` failed once** with 17 on a very busy computer. The log of PostgreSQL shows that the game's side cut off the `LOCK TABLE` of the database steps although its limit was 60 seconds.
+  A small program with nothing but Npgsql 10.0.0 did the same with PostgreSQL 16: if all threads of a program are blocked for longer than the normal limit of the connection, some commands are cut off although they have a longer limit of
+  their own (normal limit 1 second, blocked for 4: 1 to 7 of 45; limit 6, blocked for 9: 1 of 45; limit 30, blocked for 4: none). Exactly where in Npgsql this happens was not found.
+  The test had a normal limit of 1 second, so that a short block was enough. Now it is 5 seconds, and the test waits 9 instead of 4. On the live server the normal limit is 30 seconds: the whole game would have to be blocked that long while a
+  step is made. Then the step is taken back, and on trial one of the two tries is used. This was not changed.
+- **Not tried:** the live database, Docker and Pelican, the message on the real Discord, the changed workflow on GitHub, 17 with the packaged server and a whole update. The complete integration tests were not run.

@@ -117,7 +117,8 @@ public sealed class UpdateMarksScriptTest
 
     [Test]
     public async Task ScriptUnderstandsTheReason(
-        [Values(DatabaseGate.Unreachable, DatabaseGate.NewerDatabase, DatabaseGate.OtherDatabase, DatabaseGate.NoCopy)] string reason,
+        [Values(DatabaseGate.Unreachable, DatabaseGate.NewerDatabase, DatabaseGate.OtherDatabase, DatabaseGate.NoCopy,
+            DatabaseGate.WrongLogin, DatabaseGate.NoDatabase, DatabaseGate.NoRights, DatabaseGate.CannotChange)] string reason,
         [Values] bool trial)
     {
         using var folder = new UpdateFolder();
@@ -141,7 +142,11 @@ public sealed class UpdateMarksScriptTest
             DatabaseGate.Unreachable => ("The database cannot be reached", "again\n"),
             DatabaseGate.NewerDatabase => ("already changed by a newer version", "off\n"),
             DatabaseGate.OtherDatabase => ("not the database from before the update", "off\n"),
-            _ => ("no copy was made", "off\n"),
+            DatabaseGate.NoCopy => ("no copy was made", "off\n"),
+            DatabaseGate.WrongLogin => ("does not accept the user or the password", "off\n"),
+            DatabaseGate.NoDatabase => ("no database with the name", "off\n"),
+            DatabaseGate.NoRights => ("no right to use the database", "off\n"),
+            _ => ("no right to change the tables", "off\n"),
         };
         Assert.That(output, Does.StartWith("found\n").And.Contain(text).And.EndWith(end));
     }

@@ -21,6 +21,7 @@ These beat anything else that the technical plan says or recommends.
 
 | Question | Answer |
 |---|---|
+| The password, the user or the name of the database is wrong in the settings? (2026-12-29) | The server stays off and staff are told what to check. If the database only can't be reached, the server goes on trying. A new version is never blamed for it |
 | Does "the server is off" ping staff? | Yes, the staff role for admin help |
 | An approved update is ready, and the server crashes or somebody presses Restart in the panel. Install it then? | **Yes, at that start.** An update goes in at the next start of the server after it is approved and completely downloaded and checked, however the game ended: end of a round, empty server, crash, Restart, or Stop and Start. All checks, the copy of the database before it and Cancel stay as they are |
 | How long are database copies kept? | The last three, deleted after 90 days, except the newest |

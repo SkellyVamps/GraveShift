@@ -9,6 +9,8 @@
 #
 # Needs bash, python3, curl, zip, unzip, openssl. The tests real_* also need PostgreSQL and its programs; its address is in TEST_POSTGRES
 # as host:port:user:password (127.0.0.1:5599:postgres:postgres). They make their own databases and one role and remove them again.
+# TEST_PROGRAMS: a folder as postgres-programs.sh makes it. Then these tests use the programs that travel in a release, for the version
+# that PostgreSQL has, instead of those of this computer.
 # Some tests need root. What is missing is reported as skipped; with TEST_ALL=1 that is a failure (for the workflow).
 # TEST_FOLDER: where to work.
 #
@@ -18,6 +20,7 @@ export LC_ALL=C
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 SCRIPTS=${HERE%/*}
 IFS=: read -r PG_HOST PG_PORT PG_USER PG_PASSWORD <<<"${TEST_POSTGRES:-127.0.0.1:5599:postgres:postgres}"
+MAJOR=16                                                                    # with a real PostgreSQL: its own, see real_postgres
 TEST_ROOT=$(mktemp -d "${TEST_FOLDER:-/tmp}/update-tests.XXXXXX") || exit 1
 export TEST_ROOT
 PREFIX=gsu_${TEST_ROOT##*.}
@@ -57,9 +60,9 @@ sha() { sha256sum | cut -c 1-64; }
 
 version() { # NUMBER: an installed version with the fake game in it
     local folder=$S/versions/graveshift-$1
-    mkdir -p "$folder/Tools/postgres/16" "$folder/Resources/ConfigPresets"
+    mkdir -p "$folder/Tools/postgres/$MAJOR" "$folder/Resources/ConfigPresets"
     cp "$HERE/fake-game.sh" "$folder/Robust.Server"
-    cp "$HERE/fake-postgres.sh" "$folder/Tools/postgres/16/pg_dump"
+    cp "$HERE/fake-postgres.sh" "$folder/Tools/postgres/$MAJOR/pg_dump"
     cp "$SCRIPTS/start.sh" "$SCRIPTS/fetch-update.sh" "$folder/"
     echo "of the release" >"$folder/Resources/ConfigPresets/ours.toml"
     echo "graveshift-$1" | sha >"$folder/.verified"
@@ -84,9 +87,9 @@ plan() { printf '%s\n' "$@" >"$S/plan"; rm -f "$S/runs"; }
 
 connection() { # what the game writes into update/db
     if [[ $1 ]]; then
-        printf '%s\n' "HOST=$PG_HOST" "PORT=$PG_PORT" "NAME=$1" "USER=$2" "PASSWORD=$3" MAJOR=16
+        printf '%s\n' "HOST=$PG_HOST" "PORT=$PG_PORT" "NAME=$1" "USER=$2" "PASSWORD=$3" "MAJOR=$MAJOR"
     else
-        printf '%s\n' HOST=db.internal PORT=5439 NAME=ss14 USER=ss14user "PASSWORD=$PASSWORD" MAJOR=16
+        printf '%s\n' HOST=db.internal PORT=5439 NAME=ss14 USER=ss14user "PASSWORD=$PASSWORD" "MAJOR=$MAJOR"
     fi >"$S/update/db"
 }
 
@@ -399,7 +402,7 @@ test_copy_fails() {
     is "three times the trial" "$(tail -n 1 "$TEST/timeouts" | awk '{ print $4 }')" 3000
     new_server
     order 41 yes
-    sed -i 's/MAJOR=16/MAJOR=18/' "$S/update/db"
+    sed -i 's/^MAJOR=.*/MAJOR=99/' "$S/update/db"
     plan stop
     run
     is "no programs for this PostgreSQL" "$(current) $(result WHY)" "graveshift-40 copy"
@@ -559,6 +562,10 @@ test_refused() {
 newer-database update/trial/refused
 other-database update/trial/refused
 no-copy update/trial/refused
+wrong-login update/trial/refused
+no-database update/trial/refused
+no-rights update/trial/refused
+cannot-change update/trial/refused
 nonsense update/refused
 LINES
     new_server
@@ -570,6 +577,69 @@ LINES
     plan 'echo unreachable >update/trial/refused; exit 0' 'echo unreachable >update/trial/refused; exit 0' 'proven; stop'
     run
     is "database away: waits, one message, goes on" "$(runs) $(messages)" "41 41 41 1"
+}
+
+test_wrong_settings() { # the server stays off until somebody has changed them
+    local reason what check only trial number tries blameless
+    while IFS='|' read -r reason what check only; do
+        for trial in no yes; do
+            [[ $only && $only != "$trial" ]] && continue
+            if [[ $trial == yes ]]; then on_trial yes; else new_server; : >"$S/runs"; fi
+            plan "echo $reason >update/$([[ $trial == yes ]] && echo trial/)refused; exit 1" 'proven; stop'
+            number=40 tries=''
+            [[ $trial == yes ]] && number=41 tries='try1 try2'
+            run
+            is "$reason, trial $trial: it is not started again, one message" "$(runs) $(messages) $RESULT" "$number 1 0"
+            yes "$reason, trial $trial: Discord hears what is wrong" told "$what"
+            yes "$reason, trial $trial: and what to check" told "$check"
+            yes "$reason, trial $trial: and how to go on" told "Then press Start."
+            yes "$reason, trial $trial: the console too" said "$what"
+            yes "$reason, trial $trial: the console too, what to check" said "$check"
+            no "$reason, trial $trial: nobody is told that it keeps trying" grep -E 'keeps trying|keep waiting' "$TEST/console" "$TEST/discord"
+            no "$reason, trial $trial: no value of a setting on Discord" grep -E 'ss14|"db"|db\.internal' "$TEST/discord"
+            yes "$reason, trial $trial: Discord points to the console" told "The console of the panel says more. Please do **not** press Reinstall."
+            is "$reason, trial $trial: only a trial is mentioned as one" "$(grep -c 'trial goes on after that' "$TEST/discord")" "$([[ $trial == yes ]] && echo 1 || echo 0)"
+            # With cannot-change the update may well be the reason: it wants to change more than the user may.
+            blameless=0
+            [[ $trial == yes && $reason != cannot-change ]] && blameless=1
+            is "$reason, trial $trial: a trial is not to blame" "$(grep -c 'The update is not the reason' "$TEST/discord")" "$blameless"
+            is "$reason, trial $trial: only true words about the database" "$(grep -c 'The database was not touched' "$TEST/discord")" "$([[ $reason == cannot-change ]] && echo 0 || echo 1)"
+            is "$reason, trial $trial: no try is used, nothing is blocked" "$(cd "$S/update/trial" 2>/dev/null && ls -d try* | paste -s -d ' ')$(cat "$S/data/updates/blocked" 2>/dev/null)" "$tries"
+            run
+            is "$reason, trial $trial: the panel's own second start does not start the game" "$(runs)" "$number"
+            always
+            run_later
+            is "$reason, trial $trial: after a change it goes on with the same version" "$(runs) $(messages) $(current)" "$number $number 1 graveshift-$number"
+            [[ $trial == yes ]] && no "$reason: and the trial ends well" test -e "$S/update/trial/not-proven"
+        done
+    done <<'LINES'
+wrong-login|does not accept the user or the password|Check pg_username and pg_password under [database] in server_config.toml
+no-database|no database with the name|Check pg_database, pg_host and pg_port under [database] in server_config.toml|no
+no-database|no database with the name|the database was renamed or deleted in PostgreSQL. Bring it back there under the same name|yes
+no-rights|no right to use the database|Check pg_username and pg_database under [database] in server_config.toml
+cannot-change|no right to change the tables|Check pg_username under [database] in server_config.toml
+other-database|not the database from before the update|they must be as before the update|yes
+LINES
+    # Many wrong starts in a row are never a failure of the version.
+    on_trial yes
+    plan 'echo wrong-login >update/trial/refused; exit 1' 'echo wrong-login >update/trial/refused; exit 1' 'echo wrong-login >update/trial/refused; exit 1' 'exit 1' 'proven; stop'
+    run_later; run_later; run_later; run_later
+    is "three wrong starts, one failure: it still has a try" "$(runs) $(messages) $(cat "$S/data/updates/blocked" 2>/dev/null)" "41 41 41 41 41 1 "
+    # The database is away first, and then its password is wrong.
+    on_trial
+    plan 'echo unreachable >update/trial/refused; exit 1' 'echo wrong-login >update/trial/refused; exit 1' stop
+    run
+    is "away, then a wrong password: two messages, then off" "$(runs) $(messages)" "41 41 2"
+    # A version from before knows only one word for both. Then it goes on trying, as before.
+    new_server
+    plan 'echo unreachable >update/refused; exit 1' 'echo unreachable >update/refused; exit 1' 'echo unreachable >update/refused; exit 1' stop
+    run
+    is "an older version" "$(runs) $(messages)" "40 40 40 40 1"
+    new_server
+    echo PING=123456789012345678 >"$S/update/settings"
+    plan 'echo wrong-login >update/refused; exit 1' stop
+    run
+    yes "the role is pinged" told '<@&123456789012345678>'
 }
 
 test_hang_at_start() {
@@ -1105,7 +1175,7 @@ test_copy_never_replaces_another() { # an old order came back with a restored ba
         echo graveshift-40 >"$S/versions/current.txt"
         rm -r "$S/update/trial"
         order 41 yes
-        sed -i 's/20260101000000_One/20270101000000_New/' "$S/versions/graveshift-40/Tools/postgres/16/pg_dump"
+        sed -i 's/20260101000000_One/20270101000000_New/' "$S/versions/graveshift-40/Tools/postgres/$MAJOR/pg_dump"
         echo "$mode" >"$S/dump-mode"
         plan stop
         run
@@ -1199,7 +1269,9 @@ strict_postgres() {
     STRICT_PORT=$((20000 + RANDOM % 20000))
     setpriv --reuid="$user" --regid="$user" --clear-groups "$programs/initdb" -D "$STRICT/data" -U "$user" -A scram-sha-256 --pwfile="$STRICT/password" -E UTF8 >/dev/null 2>&1 &&
         setpriv --reuid="$user" --regid="$user" --clear-groups "$programs/pg_ctl" -D "$STRICT/data" -s -w -l "$STRICT/log" \
-            -o "-p $STRICT_PORT -c listen_addresses=localhost -c unix_socket_directories= -c ssl=on -c ssl_key_file=$STRICT/key -c ssl_cert_file=$STRICT/certificate" start
+            -o "-p $STRICT_PORT -c listen_addresses=localhost -c unix_socket_directories= -c ssl=on -c ssl_key_file=$STRICT/key -c ssl_cert_file=$STRICT/certificate" start && return 0
+    failed "a PostgreSQL with password and encryption did not start"
+    return 1
 }
 
 test_real_password_and_encryption() {
@@ -1236,7 +1308,7 @@ test_real_password_and_encryption() {
 
 stop_strict_postgres() {
     [[ $STRICT ]] || return
-    kill -s QUIT "$(head -n 1 "$STRICT/data/postmaster.pid")" 2>/dev/null
+    [[ -e $STRICT/data/postmaster.pid ]] && kill -s QUIT "$(head -n 1 "$STRICT/data/postmaster.pid")" 2>/dev/null
     sleep 0.5
     rm -rf "${STRICT:?}"
     STRICT=''
@@ -1247,7 +1319,12 @@ stop_strict_postgres() {
 real_postgres() { # a server whose database is real, on trial after an update with a real copy. Returns 1 if there is none
     USED_POSTGRES=1
     LIVE=${PREFIX}_$((++DATABASES))
-    if ! command -v pg_dump >/dev/null || [[ $(sql postgres 'select 1') != 1 ]]; then USED_POSTGRES=''; skip "no PostgreSQL"; return 1; fi
+    if ! command -v pg_dump >/dev/null || ! MAJOR=$(sql postgres "select current_setting('server_version_num')::int / 10000"); then
+        USED_POSTGRES='' MAJOR=16
+        skip "no PostgreSQL"
+        return 1
+    fi
+    if [[ $TEST_PROGRAMS && ! -x $TEST_PROGRAMS/$MAJOR/pg_dump ]]; then failed "no programs for PostgreSQL $MAJOR in $TEST_PROGRAMS"; return 1; fi
     sql postgres "create database \"$LIVE\"" >/dev/null
     sql "$LIVE" "
         create table \"__EFMigrationsHistory\" (\"MigrationId\" text primary key, \"ProductVersion\" text);
@@ -1269,12 +1346,18 @@ real_postgres() { # a server whose database is real, on trial after an update wi
 }
 
 real_programs() {
-    local name
+    local name program library='unset LD_LIBRARY_PATH' folder=$S/versions/graveshift-$1/Tools/postgres/$MAJOR
+    mkdir -p "$folder"
+    # Those of a release stay in the server's folder, with the library that start.sh names.
+    [[ $TEST_PROGRAMS ]] && cp "$TEST_PROGRAMS/$MAJOR/libpq.so.5" "$folder/" && library=:
     for name in pg_dump psql; do
+        program=$(command -v "$name")
+        if [[ $TEST_PROGRAMS ]]; then program=$folder/$name.shipped; cp "$TEST_PROGRAMS/$MAJOR/$name" "$program"; fi
         # shorter waiting for a locked table; the rest as in the script
-        printf '#!/bin/bash\nunset LD_LIBRARY_PATH\nfor a; do [[ $a == --lock-wait-timeout=60s ]] && a=--lock-wait-timeout=1s; set -- "$@" "$a"; shift; done\nexec %s "$@"\n' \
-            "$(command -v "$name")" >"$S/versions/graveshift-$1/Tools/postgres/16/$name"
-        chmod +x "$S/versions/graveshift-$1/Tools/postgres/16/$name"
+        printf '#!/bin/bash\n%s\nfor a; do [[ $a == --lock-wait-timeout=60s ]] && a=--lock-wait-timeout=1s; set -- "$@" "$a"; shift; done\nexec %q "$@"\n' \
+            "$library" "$program" >"$folder/$name"
+        chmod +x "$folder/$name"
+        if [[ $TEST_PROGRAMS ]]; then LD_LIBRARY_PATH=$folder "$program" --version >>"$TEST/programs"; fi
     done
 }
 
@@ -1304,6 +1387,8 @@ test_real_copy() {
     plan stop
     run
     is "installed with a copy" "$(current) $(copies)" "graveshift-41 1"
+    [[ $TEST_PROGRAMS ]] && is "with programs of the same version" "$(sort -u "$TEST/programs" | grep -c "(PostgreSQL) $MAJOR\\.")" 2
+    is "the copy comes from this version" "$(zcat "$S/$(info COPY)" | grep -c "^-- Dumped from database version $MAJOR\\.")" 1
     is "the copy is complete" "$(zcat "$S/$(info COPY)" | grep -c '^-- PostgreSQL database dump complete$')" 2
 
     new_server; real_programs 40

@@ -93,13 +93,26 @@ public sealed class DatabaseGateTest
         Assert.That(async () => await waiting.WaitAsync(TimeSpan.FromSeconds(60)), Throws.InstanceOf<OperationCanceledException>());
     }
 
-    [TestCase("28P01", "refuses the user or the password")]
-    [TestCase("28000", "refuses the user or the password")]
-    [TestCase("3D000", "no database with the name")]
-    [TestCase(FakePostgres.AsksForPassword, "password is missing")]
-    public async Task WrongSettingsAreNotWaitedFor(string answer, string text)
+    [TestCase("28P01", DatabaseGate.WrongLogin, "refuses the user or the password")]
+    [TestCase("28000", DatabaseGate.WrongLogin, "refuses the user or the password")]
+    [TestCase("3D000", DatabaseGate.NoDatabase, "no database with the name")]
+    [TestCase("42501", DatabaseGate.NoRights, "has no right to use it")]
+    [TestCase(FakePostgres.AsksForPassword, DatabaseGate.WrongLogin, "password is missing")]
+    // Nobody knows whether this one passes by itself, so the script goes on trying: a database that takes no connections at the moment.
+    [TestCase("55000", DatabaseGate.Unreachable, "error 55000")]
+    public async Task WrongSettingsAreNotWaitedFor(string answer, string reason, string text)
+    {
+        foreach (var trial in new[] { false, true })
+        {
+            await WrongSettingsAreNotWaitedFor(answer, reason, text, trial);
+        }
+    }
+
+    private static async Task WrongSettingsAreNotWaitedFor(string answer, string reason, string text, bool trial)
     {
         using var folder = new UpdateFolder();
+        if (trial)
+            folder.Trial();
         using var server = new FakePostgres(answer);
         var host = new FakeGateHost();
         var log = new GateLog();
@@ -111,11 +124,52 @@ public sealed class DatabaseGateTest
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(error.Reason, Is.EqualTo(DatabaseGate.Unreachable));
-            Assert.That(folder.Refusals, Is.EqualTo(new[] { "update/refused: unreachable\n" }));
+            Assert.That(error.Reason, Is.EqualTo(reason));
+            Assert.That(folder.Refusals, Is.EqualTo(new[] { $"update/{(trial ? "trial/" : "")}refused: {reason}\n" }));
             Assert.That(host.Ends, Is.EqualTo(new[] { 1 }));
+            Assert.That(server.Connections, Is.LessThan(3), "It asked again.");
             Assert.That(log.Text, Does.Contain(text).And.Contain("Waiting would not help").And.Not.Contain(User).And.Not.Contain(Password));
         }
+    }
+
+    /// <summary>
+    /// database.pg_host can name several. One with an old password must not keep the server off while the right one is only away.
+    /// </summary>
+    [TestCase("28P01", "57P03", null)]
+    [TestCase("57P03", "28P01", null)]
+    [TestCase("3D000", "57P03", null)]
+    [TestCase("42501", "57P03", null)]
+    [TestCase("28P01", "3D000", DatabaseGate.WrongLogin)]
+    [TestCase("28P01", "28P01", DatabaseGate.WrongLogin)]
+    public async Task SeveralHosts(string first, string second, string? reason)
+    {
+        using var folder = new UpdateFolder();
+        using var one = new FakePostgres(first);
+        using var two = new FakePostgres(second);
+        var host = new FakeGateHost();
+        var log = new GateLog();
+        var gate = new DatabaseGate(log.Sawmill, folder.Marks, host, new DatabaseGateTimes { Interval = TimeSpan.FromMilliseconds(50) });
+        var connection = new NpgsqlConnectionStringBuilder(Connect(one.Port)) { Host = $"127.0.0.1:{one.Port},127.0.0.1:{two.Port}", Pooling = true, HostRecheckSeconds = 1 };
+        var db = GateDatabase.Open(connection.ConnectionString);
+
+        var start = Task.Run(() => gate.Migrate(db));
+        if (reason != null)
+        {
+            Assert.That((await Refused(start)).Reason, Is.EqualTo(reason));
+            return;
+        }
+
+        // Often enough that the one that is away was left out in between.
+        Assert.That(() => Math.Min(one.Connections, two.Connections), Is.GreaterThan(6).After(60000, 50));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(start.IsCompleted, Is.False);
+            Assert.That(folder.Refusals, Is.Empty);
+            Assert.That(log.Text, Does.Contain("starting or stopping").And.Not.Contain("refuses the"));
+        }
+
+        host.Stop!();
+        Assert.That(async () => await start.WaitAsync(TimeSpan.FromSeconds(60)), Throws.InstanceOf<OperationCanceledException>());
     }
 
     private static async Task<DatabaseRefusedException> Refused(Task task)
@@ -186,6 +240,27 @@ public sealed class DatabaseGateTest
             Assert.That(gate.Waits, Is.False);
             Assert.That(host.Ends, Is.Empty);
             Assert.That(host.Stop, Is.Null);
+            Assert.That(log.Text, Is.Empty);
+        }
+    }
+
+    // As before: the error itself comes out, and nothing is written for a script that isn't there.
+    [TestCase("28P01")]
+    [TestCase("28000")]
+    [TestCase("42501")]
+    public async Task WrongSettingsWithoutTheStartScript(string answer)
+    {
+        using var server = new FakePostgres(answer);
+        var host = new FakeGateHost();
+        var log = new GateLog();
+        var gate = new DatabaseGate(log.Sawmill, null, host);
+        await using var db = GateDatabase.Open(Connect(server.Port));
+
+        Assert.That(async () => await gate.Migrate(db).WaitAsync(TimeSpan.FromSeconds(60)),
+            Throws.InstanceOf<PostgresException>().With.Property(nameof(PostgresException.SqlState)).EqualTo(answer));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(host.Ends, Is.Empty);
             Assert.That(log.Text, Is.Empty);
         }
     }

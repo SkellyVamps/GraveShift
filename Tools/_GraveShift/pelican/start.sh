@@ -23,7 +23,9 @@
 #   update/leaving     "update graveshift-41" or "uptime": the game ends on purpose
 #   update/trial/      deletes not-started and not-proven; makes migrating before it changes the database, and leaves it there, because the
 #                      time counts from the start of the game (deletes it only if a step fails); where = "lobby" or "round";
-#                      refused (without a trial: update/refused) = unreachable, newer-database, other-database or no-copy
+#                      refused (without a trial: update/refused) = unreachable, newer-database, other-database, no-copy,
+#                      or because of wrong settings: wrong-login, no-database, no-rights,
+#                      or cannot-change: the user may read the database, but not make its steps
 # Files for the game: update/result (RESULT VERSION WHY; WHY: see not_installed), update/trial/info, data/updates/last, data/updates/blocked,
 #                     data/clerk-stopped
 #
@@ -35,7 +37,7 @@
 # shellcheck disable=SC2329    # functions that are only called through "undisturbed"
 #
 # Raise this number with every change, otherwise servers keep their old script.
-SCRIPT_VERSION=2
+SCRIPT_VERSION=3
 
 V=versions                      # one folder for each version; current.txt has the name of the one in use
 U=update                        # orders and marks. A Reinstall deletes it
@@ -656,9 +658,10 @@ run_game() {
     rm -f "$T/cut-off"
 }
 
-# The game itself refused, before it touched the database. No try is used. 0 = start it again.
+# The game itself refused, before it touched the database (or, with cannot-change, between two steps). No try is used. 0 = start it again.
 refused() {
-    local text reason
+    local text reason check='' more='' touched="The database was not touched." trial="The update is not the reason, and its trial goes on after that."
+    local place="under [database] in $CONFIG, or in the panel if they are set there"
     reason=$(word "$T/refused")
     [[ $reason ]] || reason=$(word "$U/refused")
     case $reason in
@@ -668,12 +671,46 @@ refused() {
             sleep 10
             return 0 ;;
         newer-database) text="the database was already changed by a newer version" ;;
-        other-database) text="this is not the database from before the update" ;;
         no-copy) text="it would change the database, but no copy was made" ;;
+        # From here on the answer stays the same until a person changes something, so there is no use in trying again.
+        other-database)                                                     # only on trial
+            text="this is not the database from before the update"
+            check="Check engine, pg_host, pg_port and pg_database $place: they must be as before the update."
+            more="If $CONFIG was lost or replaced, put back the one from before the update." ;;
+        wrong-login)
+            text="the database does not accept the user or the password from the settings"
+            check="Check pg_username and pg_password $place."
+            more="If they are right, PostgreSQL may not let this server in from its address (file pg_hba.conf)." ;;
+        no-database)
+            text="there is no database with the name from the settings"
+            check="Check pg_database, pg_host and pg_port $place."
+            more="If they are right, the database is missing in PostgreSQL. This server does not make a new one by itself."
+            # Otherwise the reason would be other-database.
+            if on_trial; then
+                check="The settings are still those from before the update, so the database was renamed or deleted in PostgreSQL. Bring it back there under the same name."
+                more="With another name in the settings the trial cannot go on."
+            fi ;;
+        no-rights)
+            text="the user from the settings has no right to use the database"
+            check="Check pg_username and pg_database $place."
+            more="If they are right, the user needs the right to connect and to read and change the tables, in PostgreSQL." ;;
+        cannot-change)
+            text="the user from the settings has no right to change the tables of the database"
+            check="Check pg_username $place."
+            more="If it is right, give this user the tables and the right to make new ones, in PostgreSQL."
+            touched="Steps that were finished before that stay in the database."
+            trial="The trial goes on after that." ;;
         *) text="it refused to use the database" ;;
     esac
-    say "$CUR did not start: $text. The database was not touched."
-    stay_off "**The server is off.** $CUR did not start: $text. The database was not touched. Please do **not** press Reinstall."
+    say "$CUR did not start: $text. $touched"
+    if [[ $check ]]; then
+        check+=" Then press Start."
+        say "$check"
+        say "$more"
+        on_trial && check+=" $trial"
+        check+=" The console of the panel says more. "
+    fi
+    stay_off "**The server is off.** $CUR did not start: $text. $touched ${check}Please do **not** press Reinstall."
     return 1
 }
 

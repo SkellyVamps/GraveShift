@@ -57,7 +57,7 @@ Decisions: `Docs/Designs/auto-update.md`. Plan and parts: `Docs/Designs/auto-upd
 `.github/workflows/graveshift-release.yml` signs releases as soon as `release-key.pub` holds a key. Until then it makes normal releases as before. Its tests: `tests/release.sh` and the workflow
 `graveshift-update-scripts.yml`. Guide for the owner: `Docs/release-signing-setup.md`. Part 3: the checks before the
 database is changed, `Content.Server/_GraveShift/Database/`. Their tests need `GRAVESHIFT_TEST_POSTGRES` (a connection string), otherwise the most important ones are left out. Whoever takes a database step out of the code again enters it in
-`DatabaseGate.WithdrawnSteps`. A live database that did not come from our own releases has to be compared before the first release with part 3 (`Docs/Designs/auto-update-technical.md`, 15). Part 4: the game itself,
+`DatabaseGate.WithdrawnSteps`. With wrong database settings the server stays off (reasons `wrong-login`, `no-database`, `no-rights`, `cannot-change`). The live PostgreSQL is version 17, so try database changes with 17 and with a password too. A live database that did not come from our own releases has to be compared before the first release with part 3 (`Docs/Designs/auto-update-technical.md`, 15). Part 4: the game itself,
 `Content.Goobstation.Server/_GraveShift/Updates/` (watching GitHub, approvals, download, order, trial, command `serverupdate`) and `Content.Server/_GraveShift/ServerUpdates/` (the end of the game after a round).
 Off by default. The tests (`/_GraveShift\.Updates/`) replace GitHub, Discord and the scripts by stand-ins; `ReleaseMaker` signs with a key of its own.
 What part 5 must keep: section 16 of the plan. Next: the card on Discord, a trial on a second server.

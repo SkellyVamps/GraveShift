@@ -35,6 +35,16 @@ public sealed class DatabaseGate
     public const string OtherDatabase = "other-database";
     public const string NoCopy = "no-copy";
 
+    // The settings are wrong, so the server stays off until somebody has changed them.
+    public const string WrongLogin = "wrong-login";
+    public const string NoDatabase = "no-database";
+    public const string NoRights = "no-rights";
+
+    /// <summary>
+    /// The user may read the database but not make its steps. The only reason that comes after the first change may have been made.
+    /// </summary>
+    public const string CannotChange = "cannot-change";
+
     /// <summary>
     /// Steps that once were in Goob's or our code and were taken out again. A database can still have them, and that does no harm.
     /// A step belongs here only if this version runs well with what it has left behind.
@@ -154,10 +164,18 @@ public sealed class DatabaseGate
         {
             await db.Database.MigrateAsync();
         }
-        catch
+        catch (Exception e)
         {
             if (pending > 0)
                 SetMigrating(trial, false);
+            // Each step is made completely or not at all, so it can go on from there when the user has the right.
+            if (_marks != null && WrongSetting(e) is { Reason: NoRights })
+            {
+                throw Refuse(CannotChange,
+                    "The user may read the database, but has no right to change its tables. Check database.pg_username. In PostgreSQL the user needs to own the tables and to be allowed to make new ones.",
+                    "Steps that were finished before that stay in the database.");
+            }
+
             throw;
         }
 
@@ -178,6 +196,11 @@ public sealed class DatabaseGate
         var connection = db.Database.GetDbConnection();
         var waited = RStopwatch.StartNew();
         var nextNews = TimeSpan.Zero;
+        // With several hosts, one can have a wrong password while the right one is only away. Npgsql then leaves out the one that is away
+        // for some seconds, and only the wrong one answers. So an error that is worth waiting for counts until that one was asked again.
+        var settings = new NpgsqlConnectionStringBuilder(connection.ConnectionString);
+        var leftOut = settings.Host?.Contains(',') == true ? TimeSpan.FromSeconds(settings.HostRecheckSeconds + 1) : TimeSpan.Zero;
+        (Exception Error, TimeSpan Time)? away = null;
         while (true)
         {
             var opened = false;
@@ -208,7 +231,8 @@ public sealed class DatabaseGate
                     throw;
                 }
 
-                if (opened && !IsWorthWaiting(e))
+                // Somebody who may connect but not read is also the wrong user.
+                if (opened && !IsWorthWaiting(e) && WrongSetting(e) == null)
                     throw;
             }
             finally
@@ -218,7 +242,22 @@ public sealed class DatabaseGate
                     await connection.CloseAsync();
             }
 
-            if (!IsWorthWaiting(error))
+            if (IsWorthWaiting(error))
+                away = (error, waited.Elapsed);
+            else if (away is { } last && waited.Elapsed - last.Time < leftOut)
+                error = last.Error;
+
+            var worthWaiting = IsWorthWaiting(error);
+            if (!worthWaiting && WrongSetting(error) is { } wrong)
+            {
+                // On trial the name was already compared, see CheckIdentity.
+                var check = wrong.Reason == NoDatabase && _marks is { OnTrial: true }
+                    ? "The settings are those from before the update, so it was renamed or deleted in PostgreSQL."
+                    : $"Check {wrong.Check}. They can come from the config file, the environment or the start command.";
+                throw Refuse(wrong.Reason, $"The database cannot be used: {Describe(error)}. Waiting would not help. {check}");
+            }
+
+            if (!worthWaiting)
                 throw Refuse(Unreachable, $"The database cannot be used: {Describe(error)}. Waiting would not help.");
 
             if (waited.Elapsed >= _times.Wait)
@@ -263,6 +302,26 @@ public sealed class DatabaseGate
     }
 
     /// <summary>
+    /// If PostgreSQL has answered that a setting is wrong: the reason for the script, and which settings to check. Otherwise null.
+    /// Only for answers that stay the same until a person changes something.
+    /// </summary>
+    private static (string Reason, string Check)? WrongSetting(Exception? error)
+    {
+        const string login = "database.pg_username and database.pg_password";
+        return error switch
+        {
+            null => null,
+            PostgresException { SqlState: PostgresErrorCodes.InvalidCatalogName } => (NoDatabase, "database.pg_database, database.pg_host and database.pg_port"),
+            PostgresException { SqlState: PostgresErrorCodes.InsufficientPrivilege } => (NoRights, "database.pg_username and database.pg_database"),
+            // The whole class is about the login, also what has no name here.
+            PostgresException answer => answer.SqlState.StartsWith("28", StringComparison.Ordinal) ? (WrongLogin, login) : null,
+            // Npgsql ends this one by itself and has no code for it. If the text ever changes, a test notices it.
+            NpgsqlException { InnerException: null } when error.Message.StartsWith("No password has been provided", StringComparison.Ordinal) => (WrongLogin, login),
+            _ => WrongSetting(error.InnerException),
+        };
+    }
+
+    /// <summary>
     /// Whether the database may be back by itself later. Not so with a wrong password or name: there PostgreSQL has answered.
     /// </summary>
     private static bool IsWorthWaiting(Exception? error)
@@ -283,12 +342,17 @@ public sealed class DatabaseGate
     /// </summary>
     private static string Describe(Exception error)
     {
-        for (var e = error; e != null; e = e.InnerException)
+        // Of several hosts, the one for which it waits.
+        for (var e = error; e != null; e = (e as AggregateException)?.InnerExceptions.FirstOrDefault(IsWorthWaiting) ?? e.InnerException)
         {
             switch (e)
             {
-                case PostgresException { SqlState: PostgresErrorCodes.InvalidPassword or PostgresErrorCodes.InvalidAuthorizationSpecification }:
+                case PostgresException { SqlState: PostgresErrorCodes.InvalidPassword }:
                     return "it refuses the user or the password";
+                case PostgresException { SqlState: PostgresErrorCodes.InvalidAuthorizationSpecification }:
+                    return "it refuses the user or the password, or its file pg_hba.conf does not let this computer in";
+                case PostgresException { SqlState: PostgresErrorCodes.InsufficientPrivilege }:
+                    return "the user has no right to use it";
                 case PostgresException { SqlState: PostgresErrorCodes.InvalidCatalogName }:
                     return "it has no database with the name that is set";
                 case PostgresException { SqlState: PostgresErrorCodes.CannotConnectNow }:
@@ -324,11 +388,11 @@ public sealed class DatabaseGate
     }
 
     /// <summary>
-    /// Ends the game before anything was changed. Without the program around it, the exception does that.
+    /// Ends the game, normally before anything was changed. Without the program around it, the exception does that.
     /// </summary>
-    private Exception Refuse(string reason, string text)
+    private Exception Refuse(string reason, string text, string changed = "The database was not changed.")
     {
-        _log.Error($"The game does not start ({reason}). {text} The database was not changed.");
+        _log.Error($"The game does not start ({reason}). {text} {changed}");
         try
         {
             _marks?.WriteRefusal(reason);

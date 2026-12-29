@@ -214,7 +214,7 @@ loop
     make the marks, start the watcher, run the game, note its code in trial/ended
     Stop pressed?                                            give the try back, end
     leaving there?                                           give the try back; update: loop; uptime: end as today
-    refused there?                                           give the try back, tell why; unreachable: loop; else stay off
+    refused there?                                           give the try back, tell why; unreachable: loop; else stay off (wrong settings too)
     on trial?                                                counted as failed, wait 10 s, loop
     otherwise                                                end with the game's code; Pelican does what it does today
 ```
@@ -284,19 +284,36 @@ At one marked place before `MigrateAsync` (`ServerDbPostgres.cs:46-57`), Postgre
 
 | Check | If not |
 |---|---|
-| Can the database be reached? It waits up to 10 minutes, asking every 5 seconds. A wrong password or name doesn't wait | reason `unreachable`: **no try is used**, one message "the database can't be reached", and the script starts the same version again, so it goes on waiting until the database is back or Stop is pressed |
+| Can the database be reached? It waits up to 10 minutes, asking every 5 seconds. A wrong password, user or name doesn't wait, see below | reason `unreachable`: **no try is used**, one message "the database can't be reached", and the script starts the same version again, so it goes on waiting until the database is back or Stop is pressed |
+| Does PostgreSQL say that a setting is wrong? (since 2026-12-29) | reasons `wrong-login`, `no-database`, `no-rights`, and `cannot-change` while it makes its steps: **no try is used, the server stays off**, and the message says what to check |
 | Does the database have steps that this version doesn't know? | reason `newer-database`. Covers an old release through Reinstall, a restored backup, and a name changed by hand in `current.txt` |
 | On trial: is it the same database (checksum of host, port, name) as in `trial/info`? | reason `other-database`. Also covers settings from `ROBUST_CVARS` or `--cvar`, which win over the file [S `BaseServer.cs:200-207`], and a lost config that would mean SQLite |
 | On trial: are there steps to do, but `COPY=none`? | reason `no-copy`. The version's own list decides, not the word of the release |
 
-The reason goes into `trial/refused` or `update/refused`. The game ends without having touched the database, the script says it on Discord and, except for `unreachable`, stays off. A setting `database.graveshift_allow_newer = true` switches the second check off, for somebody who knows what he does.
+The reason goes into `trial/refused` or `update/refused`. The game ends without having touched the database (with `cannot-change` finished steps stay), the script says it on Discord and, except for `unreachable`, stays off. A setting `database.graveshift_allow_newer = true` switches the second check off, for somebody who knows what he does.
 The check for `other-database` runs before the choice between PostgreSQL and SQLite.
 
 As built (`CS/_GraveShift/Database/`):
 
 - `DATABASE` in the order and in `trial/info` comes from `DatabaseGate.Identity`: the SHA-256 of `postgres`, host in small letters, port and name, each on its own line. For SQLite it is `sqlite` and the path. **Part 4 must use this method.**
-- Only the check for `newer-database` also runs without `start.sh`. Then nothing waits and no file is written, and a missing database is made by the game as before. Under `start.sh` a missing database counts as a wrong name: `unreachable`, without waiting.
-- A wrong password also gets the reason `unreachable`, so the script starts the version again every time. The console of the game says what is wrong.
+- Only the check for `newer-database` also runs without `start.sh`. Then nothing waits and no file is written, and a missing database is made by the game as before. Under `start.sh` a missing database counts as a wrong name: `no-database`, without waiting.
+- **Wrong settings** (the owner's decision of 2026-12-29). PostgreSQL's own code decides, so that a database that is only away is never taken for a wrong setting:
+
+  | Code | Reason | Settings to check |
+  |---|---|---|
+  | class 28: `28P01` wrong password (or no such user), `28000` user missing, may not log in, or not let in by `pg_hba.conf`. Also when PostgreSQL wants a password and none is set, which Npgsql finds out itself | `wrong-login` | `pg_username`, `pg_password` |
+  | `3D000` no database with this name | `no-database` | `pg_database`, `pg_host`, `pg_port` |
+  | `42501` the user may not connect, or not read the list of steps | `no-rights` | `pg_username`, `pg_database` |
+  | `42501` while the steps are made: the user may read, but does not own the tables or may not make new ones | `cannot-change` | `pg_username` |
+  | `57P03` and all of class 57, 08, 53 and 58, no answer, host not known | waits 10 minutes, then `unreachable` | |
+  | everything else, such as `55000` (takes no connections at the moment) or no encryption where it is wanted | `unreachable` without waiting, and the script tries again, as before | |
+
+  On trial the try is given back, the version isn't blocked, and the message says that the update is not the reason: the settings are not part of an update. After Start the trial goes on. Only `cannot-change` doesn't say so, because the new version may want to change more than the old one.
+  On trial a wrong host, port or name is found by `other-database` first, before PostgreSQL is asked. Its message says what to check too. So `no-database` on trial can only mean that the database was renamed or deleted in PostgreSQL, and the message says that instead.
+  With several hosts in `pg_host`, the server waits if at least one of them can come back by itself.
+  Host, user, database and password are in no message, neither on the console nor on Discord; only the names of the settings are.
+  A version from before this change writes `unreachable` for all of it, and the script goes on trying. A script from before (`SCRIPT_VERSION` 2) doesn't know the new words: it stays off and says "it refused to use the database".
+- Without `start.sh` all this stays as it was: the error itself comes out, and a missing database is made.
 - The game ends with code 1, after Stop with 0.
 - **Withdrawn steps** don't count as unknown: `DatabaseGate.WithdrawnSteps`. Until now it is one, `20250705002611_SpiderFriend`, which Goob had from 2025-07-13 to 2025-09-10. It has only made a table that nothing uses.
   It is the only step since 2022 that was on Goob's `master` or ours and is gone today [S]. Two steps that only official builds have (`20250314222016_ConstructionFavorites`, `20260118084629_OrganMarkings`) stay unknown on purpose: such a database doesn't fit ours.
@@ -505,6 +522,7 @@ A fake `Robust.Server` that does what a file tells it, fake `pg_dump`, `psql`, `
 - **Discord silent, refusing, webhook deleted**, address from `ptb.`: exactly one message, or the script stays; Stop ends it.
 - `current.txt` renamed but the flush fails. Full disk (small `tmpfs`).
 - **Stop before and after every step**, also in the programs that only read: no game starts, nobody is told, and the next start goes on. Variables of the panel (`DB_NAME`, `PG...`). A folder instead of a file. An old order with a copy that is still there. PostgreSQL with a password and encryption.
+- **Which PostgreSQL:** `TEST_POSTGRES` says where it is, and the tests ask it for its version. `TEST_PROGRAMS` (a folder from `postgres-programs.sh`) makes them use the programs that travel in a release instead of those of the computer.
 - With `TEST_ALL=1` a skipped test is a failure. **The workflow must set it**, or it stays green without ever testing the way back.
 - Killed at every point: each `mv`, `sync`, `unlink`, `cp` kills the script at the n-th call, for all n.
 - `fetch-update.sh`: interruption, wrong size and checksum, server without ranges, limit, wrong version, **folder there with another checksum**, zip with a link, with `..`, larger than claimed, `.curlrc`; Cancel ends all children; still running at the switch; an approved version is not cleaned away.
@@ -573,9 +591,9 @@ Each can be merged alone, and nothing happens on the live server until `watch` i
 - Whether one of the 51 systems that use `RoundRestartCleanupEvent` saves something there. It doesn't run before an update [S].
 - Size of a zip without the client. PostgreSQL's programs (14 to 19) and `openssl` were tried in the unpacked images of the panel and of the install script, without Docker [T].
 
-- Part 3: a step that really takes longer than 30 minutes (tried with a stand-in for the game and faster time), a real wrong password against PostgreSQL (tried with a stand-in that sends the real error codes), a full disk while the reason is written, Windows, a real panel.
+- Part 3: a step that really takes longer than 30 minutes (tried with a stand-in for the game and faster time), a full disk while the reason is written, Windows, a real panel.
 - **Which steps the live database has.** No state of our branch had a step that is gone today, so a database made by our own releases passes. If it came from elsewhere, the owner first runs `SELECT "MigrationId" FROM "__EFMigrationsHistory" ORDER BY 1;` there. If a step is in it that is neither in `Content.Server.Database/Migrations/Postgres` nor withdrawn, the server would not start.
-- The PostgreSQL in `build-test-debug.yml` has not run on GitHub yet.
+- The PostgreSQL in `build-test-debug.yml` (17, with a password, like the live one) has not run on GitHub yet. The script tests on GitHub use the PostgreSQL 16 of the runner; with 17 they only ran here.
 - Part 4: the real GitHub and Discord, Pelican, players online while an update goes in, a large database, an encrypted connection in the whole chain. That the real game hears Stop as `UpdateHost` expects follows from source [I]; tests use a stand-in for the signal.
 - Part 4: a release that is marked as a prerelease after its approval still goes in. Only a deleted or exchanged one is noticed. The signed file does not say whether a release is meant for a trial; the workflow could write it there, and the game could refuse it.
 
