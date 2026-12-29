@@ -4,6 +4,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Runtime.InteropServices;
+using Content.Server._GraveShift.Connection; // GraveShift
 using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
 using Content.Server.Connection.IPIntel;
@@ -65,6 +66,7 @@ namespace Content.Server.Connection
         [Dependency] private IChatManager _chatManager = default!;
         [Dependency] private IHttpClientHolder _http = default!;
         [Dependency] private IAdminManager _adminManager = default!;
+        [Dependency] private AppealCodeManager _appealCodes = default!; // GraveShift
 
         private ISawmill _sawmill = default!;
         private readonly Dictionary<NetUserId, TimeSpan> _temporaryBypasses = [];
@@ -233,6 +235,7 @@ namespace Content.Server.Connection
             {
                 var firstBan = bans[0];
                 var message = firstBan.FormatBanMessage(_cfg, _loc);
+                message = _appealCodes.AddTo(message, userId, e.UserName, e.AuthType, bans); // GraveShift: a code for an appeal on Discord
                 return (ConnectionDenyReason.Ban, message, bans);
             }
 

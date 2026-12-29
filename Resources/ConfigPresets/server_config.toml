@@ -250,6 +250,17 @@ lobby_ping_minutes = 30
 # Channel in which the bot says who has earned the highest role of a department or qualified for a command job. If this is empty,
 # there are no such messages, but the bot still hands out the roles.
 standing_channel_id = ""
+# Ban appeals. They work only when all three channels are set. Until then there is no button, no code on the ban screen and no post.
+# Channel with the button for appeals, for example the same as link_channel_id.
+appeal_channel_id = ""
+# Forum with a public post for each appeal. It must be a forum, not a text channel.
+appeal_forum_id = ""
+# Channel for the details of each appeal and the buttons with which staff decide. Only staff may see this channel!
+appeal_staff_channel_id = ""
+# How many days somebody waits after a denied appeal until the next one. A server ban without an end allows only one appeal.
+appeal_wait_days = 30
+# How many hours a code from the ban screen can be used. It is for players who never linked their account.
+appeal_code_hours = 24
 # Channel in which the bot shows new versions of the server to staff, with a button to install them, see [graveshift.update]. Only staff may
 # see this channel! If this is empty, there are no such messages, and the command "serverupdate" still works.
 update_channel_id = ""

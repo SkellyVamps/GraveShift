@@ -40,17 +40,21 @@ Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the
 - **Staff actions:** every action goes through `Core/ClerkActions.cs`: right, staff channel, stop switch, confirm click, staff against staff,
   limits per hour, staff log. New actions, those of ban appeals too, use the same way.
 - **The stop switch survives a restart** (owner, 2026-12-29): `clerkstop` makes the file `clerk-stopped` in the server's data folder, only `clerkstart` deletes it.
-- Stage 2 brings the database migration `GraveShiftDiscordAhelp`, stage 4 `GraveShiftDiscordStanding`, stage 5 `GraveShiftDiscordActions`, stage 7 `GraveShiftPatronGrace`. The owner should back up the database before the first start.
+- Stage 2 brings the database migration `GraveShiftDiscordAhelp`, stage 4 `GraveShiftDiscordStanding`, stage 5 `GraveShiftDiscordActions`, stage 7 `GraveShiftPatronGrace`, stage 6 `GraveShiftBanAppeals` (after stage 7). The owner should back up the database before the first start.
 - **Nothing about standing may show on Discord before a round is settled.** New features ask `ClerkStandingSystem.PointsAreFinal`, or wait for its event `RoundDone`.
   What has to work during a round too, such as "Show my standing here", takes `ClerkStandingSystem.GetCountedStanding`, which leaves out rounds that are not settled.
   `MeritSystem.RoundSettled` only comes when the points of antagonists were really taken back in the database.
 - **Built after stage 5 by the owner's decision of 2026-12-29:** a mode set from Discord is hidden from players until the round is over. Every text for players that names the mode before that uses
   `ServerGameTicker.ShownPreset`. `/round mode` offers all modes, `/warn` appears at once for somebody in the game.
 - The ban screen no longer names the admin (done with stage 5, it was planned for stage 6).
-- **Still to build, in this order:** 6 ban appeals, 8 end of the guide and the trial. Stage 7, patron perks, was built before 6: it is silent until a role
+- **Still to build:** the staff menu (`Docs/Designs/discord-bot.md`) and stage 8, the end of the guide and the trial. Stage 7, patron perks, is silent until a role
   number is filled in. The rule for the 7 days is `Patrons/PatronGrace.cs`.
 - All Discord tests in one process can run out of memory. Run them in four parts: `ClerkCoreTest`, `ClerkDispatchTest`, then `ClerkRound`, `ClerkOoc`, `ClerkAhelp`,
   `ClerkAdminChat` and `ClerkBridge` together, then the rest. The relay of admin help to a webhook only works in Release builds, so its tests do too.
+- **Stage 6, ban appeals, is built and not tried on a real Discord:** `Appeals/` (`ClerkAppealSystem` in several files: `Forms` for the player, `Posts`, `PostTexts` and `Appellants` for what stands on Discord, `Decisions` for staff),
+  the codes of the ban screen in `Content.Server/_GraveShift/Connection/AppealCodeManager.cs`, migration `GraveShiftBanAppeals`. The row in `gs_ban_appeal` is the truth: whoever changes it calls `WorkSoon`, which
+  brings the ban and the posts to that state and is safe to repeat. The heartbeat does the same once a minute. Off until all three channels are set.
+  Tests: `ClerkAppeal*`, `AppealCodeTest` and `DiscordAppealsDatabaseTest`.
 
 ## In progress: automatic updates of the live server (since 2026-12-29)
 

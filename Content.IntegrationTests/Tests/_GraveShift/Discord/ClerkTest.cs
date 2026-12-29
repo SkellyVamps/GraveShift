@@ -77,6 +77,7 @@ public abstract class ClerkTest : GameTest
     [
         "gs_ahelp_outbox",
         "gs_ahelp_pending",
+        "gs_ban_appeal",
         "gs_discord_action",
         "gs_discord_message",
         "gs_discord_role",
@@ -181,6 +182,12 @@ public abstract class ClerkTest : GameTest
     }
 
     /// <summary>
+    /// Whether the clock moves on by itself when the bot waits for another try after a fault at Discord. Otherwise a handler that waits for the
+    /// outbox would never come to an end. For features with such handlers.
+    /// </summary>
+    protected virtual bool ClockGoesOn => false;
+
+    /// <summary>
     /// The account of the test player.
     /// </summary>
     protected NetUserId Player => ServerSession!.UserId;
@@ -270,6 +277,9 @@ public abstract class ClerkTest : GameTest
         {
             Run($"DELETE FROM {table};");
         }
+
+        // Other tests on this server expect that the first ban they make has the number 1, and the first that they lift too.
+        Run("DELETE FROM sqlite_sequence WHERE name IN ('ban', 'unban');");
 
         foreach (var account in MadeAccounts)
         {
@@ -536,6 +546,7 @@ public abstract class ClerkTest : GameTest
     {
         // Something new can start at the end of something else, so it has to be idle for a few ticks.
         var idle = 0;
+        var waiting = 0;
         for (var i = 0; i < 2000 && idle < 3; i++)
         {
             await Server.WaitRunTicks(1);
@@ -547,6 +558,14 @@ public abstract class ClerkTest : GameTest
 
             idle = 0;
             await Task.Delay(1);
+
+            // Some ticks, because what the outbox has done may not have come back to the handler yet.
+            waiting = ClockGoesOn && Clerk.Outbox is { AtRest: true, Waiting: > 0 } ? waiting + 1 : 0;
+            if (waiting < 20)
+                continue;
+
+            waiting = 0;
+            Clock.Now += TimeSpan.FromSeconds(1);
         }
 
         Assert.That(idle, Is.EqualTo(3), "The bot did not come to rest.");

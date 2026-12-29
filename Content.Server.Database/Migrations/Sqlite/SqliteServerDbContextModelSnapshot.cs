@@ -720,6 +720,158 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("ban_address", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.BanAppeal", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("gs_ban_appeal_id");
+
+                    b.Property<DateTime?>("AllowedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("allowed_at");
+
+                    b.Property<Guid?>("AllowedBy")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("allowed_by");
+
+                    b.Property<string>("AllowedReason")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("allowed_reason");
+
+                    b.Property<DateTime?>("AppliedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("applied_at");
+
+                    b.Property<int>("BanId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("ban_id");
+
+                    b.Property<bool>("ByConnection")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("by_connection");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime?>("DecidedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("decided_at");
+
+                    b.Property<Guid?>("DecidedBy")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("decided_by");
+
+                    b.Property<string>("DecisionReason")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("decision_reason");
+
+                    b.Property<ulong?>("DiscordId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("discord_id");
+
+                    b.Property<DateTime?>("FinishedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("finished_at");
+
+                    b.Property<ulong?>("ForumThreadId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("forum_thread_id");
+
+                    b.Property<ulong>("GuildId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("guild_id");
+
+                    b.Property<bool>("NeverAgain")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("never_again");
+
+                    b.Property<DateTime?>("NewExpiration")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("new_expiration");
+
+                    b.Property<DateTime?>("OldExpiration")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("old_expiration");
+
+                    b.Property<string>("OtherAccounts")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("other_accounts");
+
+                    b.Property<string>("PlayerName")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("player_name");
+
+                    b.Property<Guid>("PlayerUserId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("player_user_id");
+
+                    b.Property<bool>("PostRemoved")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("post_removed");
+
+                    b.Property<string>("PublicReason")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("public_reason");
+
+                    b.Property<DateTime?>("RetryAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("retry_at");
+
+                    b.Property<ulong?>("StaffMessageId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("staff_message_id");
+
+                    b.Property<ulong?>("StaffThreadId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("staff_thread_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("status");
+
+                    b.Property<int?>("WaitForRound")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("wait_for_round");
+
+                    b.Property<string>("WhatChanges")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("what_changes");
+
+                    b.Property<string>("WhatHappened")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("what_happened");
+
+                    b.Property<string>("WhyLift")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("why_lift");
+
+                    b.HasKey("Id")
+                        .HasName("PK_gs_ban_appeal");
+
+                    b.HasIndex("DiscordId")
+                        .HasDatabaseName("IX_gs_ban_appeal_discord_id");
+
+                    b.HasIndex("ForumThreadId")
+                        .HasDatabaseName("IX_gs_ban_appeal_forum_thread_id");
+
+                    b.HasIndex("StaffThreadId")
+                        .HasDatabaseName("IX_gs_ban_appeal_staff_thread_id");
+
+                    b.HasIndex("BanId", "ByConnection")
+                        .IsUnique()
+                        .HasFilter("status = 0");
+
+                    b.ToTable("gs_ban_appeal", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.BanHwid", b =>
                 {
                     b.Property<int>("Id")
@@ -2801,6 +2953,18 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_ban_address_ban_ban_id");
+
+                    b.Navigation("Ban");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.BanAppeal", b =>
+                {
+                    b.HasOne("Content.Server.Database.Ban", "Ban")
+                        .WithMany()
+                        .HasForeignKey("BanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_gs_ban_appeal_ban_ban_id");
 
                     b.Navigation("Ban");
                 });

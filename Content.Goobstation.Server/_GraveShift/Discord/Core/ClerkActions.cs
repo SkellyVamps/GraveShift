@@ -213,6 +213,21 @@ public sealed partial class ClerkActions(ClerkSystem clerk)
         });
     }
 
+    /// <summary>
+    /// Does an action at once, without a card and a second click, but with all checks, the limit and the staff log. For forms, which are a
+    /// second step already. The caller has made sure that it comes from the right channel.
+    /// </summary>
+    /// <param name="call">Its route has <see cref="ClerkRoute.Need"/> and <see cref="ClerkRoute.StaffAction"/>.</param>
+    public Task DoNow(ClerkCall call, ClerkAction action)
+    {
+        if (!call.Route.StaffAction || call.Route.Need == AdminFlags.None)
+            throw new InvalidOperationException($"{call.Name} has no route for staff actions.");
+        if (action.Rule != ClerkTargetRule.Anybody && action.Target == null)
+            throw new ArgumentException("Whom is it about?", nameof(action));
+
+        return Run(call, action);
+    }
+
     private async Task Run(ClerkCall call, ClerkAction action)
     {
         var refusal = await CheckTarget(call, action) ?? await CheckAction(call, action);

@@ -94,6 +94,12 @@ This page starts with the owner's decisions. They are final unless the owner cha
 | Who decides | Staff with the ban right. Whoever gave the ban may lift it, but not deny the appeal |
 | Again after a denial | Follows the server rules, see the answers below |
 
+Built on 2026-12-29. Small points that were chosen while building stand in `Docs/upstream-sync-review.md`, "Discord bot Night Clerk, stage 6". The most important ones:
+
+- The waiting time and "one appeal only" belong to the ban, not to the account. Each person can send in three appeals within 24 hours.
+- Shortening a ban counts for the limit of lifted bans, and starts the same waiting time as a denial. If whoever gave the ban shortens it, there is no waiting time.
+- The decision stands in the public post, without the name of whoever decided. The button "Appeal" shows it too. There is no private message.
+
 ## Patron perks
 
 - Ready, but silent until the owner fills in the role numbers. There is no Patreon yet.

@@ -20,7 +20,8 @@ namespace Content.Goobstation.Server._GraveShift.Discord.Core;
 /// </summary>
 /// <param name="Name">Unique, small letters. The database remembers the message under it.</param>
 /// <param name="Channel">The setting of the channel, which must be registered with <see cref="ClerkSystem.AddChannel"/> too.</param>
-public sealed record ClerkPanel(string Name, CVarDef<string> Channel, Func<ClerkPost> Build);
+/// <param name="Wanted">Whether it is needed now. Null for always.</param>
+public sealed record ClerkPanel(string Name, CVarDef<string> Channel, Func<ClerkPost> Build, Func<bool>? Wanted = null);
 
 /// <summary>
 /// A role that the bot makes and hands out.
@@ -63,6 +64,11 @@ public sealed partial class ClerkSystem
     private readonly Dictionary<ulong, DateTimeOffset> _askedSince = new();
 
     /// <summary>
+    /// For roles that are not always needed: whether they are now. By their key.
+    /// </summary>
+    private readonly Dictionary<string, Func<bool>> _rolesWanted = new();
+
+    /// <summary>
     /// The faults that staff have been told about.
     /// </summary>
     private readonly Dictionary<ClerkChannelUse, string> _faults = new();
@@ -97,17 +103,23 @@ public sealed partial class ClerkSystem
     /// Registers a message with buttons. It is posted as soon as its channel works and renewed at each login, which also makes it again if
     /// somebody has deleted it. Call it in Initialize.
     /// </summary>
-    public void AddPanel(string name, CVarDef<string> channel, Func<ClerkPost> build)
+    /// <param name="wanted">
+    /// Whether it is needed now, if that depends on more than its channel. As long as it is not, none is posted; one that hangs already stays.
+    /// </param>
+    public void AddPanel(string name, CVarDef<string> channel, Func<ClerkPost> build, Func<bool>? wanted = null)
     {
-        _panels.Add(new ClerkPanel(name, channel, build));
+        _panels.Add(new ClerkPanel(name, channel, build, wanted));
     }
 
     /// <summary>
     /// Registers a role that "/clerk roles" makes. Call it in Initialize.
     /// </summary>
-    public void AddRole(string key, string name, uint color = 0, bool mentionable = false)
+    /// <param name="wanted">Whether it is needed now. As long as it is not, nobody is asked to make it.</param>
+    public void AddRole(string key, string name, uint color = 0, bool mentionable = false, Func<bool>? wanted = null)
     {
         _roles.Add(new ClerkRoleUse(key, name, color, mentionable));
+        if (wanted != null)
+            _rolesWanted[key] = wanted;
     }
 
     /// <summary>
@@ -378,7 +390,7 @@ public sealed partial class ClerkSystem
         await _hangingPanels.WaitAsync();
         try
         {
-            if (Number(panel.Channel) is not { } channel || !ChannelWorks(panel.Channel))
+            if (Number(panel.Channel) is not { } channel || !ChannelWorks(panel.Channel) || panel.Wanted?.Invoke() == false)
                 return false;
 
             if (!_panelStates.TryGetValue(panel.Name, out var state))
@@ -497,6 +509,9 @@ public sealed partial class ClerkSystem
         var tooHigh = new List<ClerkRoleUse>();
         foreach (var role in _roles)
         {
+            if (_rolesWanted.TryGetValue(role.Key, out var wanted) && !wanted())
+                continue;
+
             if (!stored.TryGetValue(role.Key, out var number) || !present.TryGetValue(number, out var found))
                 missing.Add(role);
             else if (found.Position >= self.HighestRole)

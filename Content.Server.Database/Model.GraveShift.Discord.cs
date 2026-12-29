@@ -18,6 +18,7 @@ public abstract partial class ServerDbContext
     public DbSet<DiscordSettings> DiscordSettings { get; set; } = default!;
     public DbSet<DiscordRolePost> DiscordRolePost { get; set; } = default!;
     public DbSet<DiscordAction> DiscordAction { get; set; } = default!;
+    public DbSet<BanAppeal> BanAppeal { get; set; } = default!;
 
     private static void GraveShiftDiscordOnModelCreating(ModelBuilder modelBuilder)
     {
@@ -56,6 +57,18 @@ public abstract partial class ServerDbContext
             .HasForeignKey(e => e.PlayerId)
             .HasPrincipalKey(p => p.UserId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<BanAppeal>()
+            .HasOne(e => e.Ban)
+            .WithMany()
+            .HasForeignKey(e => e.BanId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // One open appeal for each ban. Who is only matched by it is counted apart.
+        modelBuilder.Entity<BanAppeal>()
+            .HasIndex(e => new { e.BanId, e.ByConnection })
+            .IsUnique()
+            .HasFilter("status = 0");
     }
 }
 
@@ -349,4 +362,180 @@ public sealed class DiscordAction
     /// Always UTC.
     /// </summary>
     public DateTime At { get; set; }
+}
+
+/// <summary>
+/// How it stands with a <see cref="BanAppeal"/>. The numbers are stored, and an index looks for the 0, so never change one.
+/// </summary>
+public enum BanAppealStatus
+{
+    Open = 0,
+
+    /// <summary>
+    /// Staff decided to lift the ban.
+    /// </summary>
+    Accepted = 1,
+
+    /// <summary>
+    /// Staff decided that the ban ends earlier.
+    /// </summary>
+    Shortened = 2,
+
+    Denied = 3,
+
+    /// <summary>
+    /// Nobody decided: the ban ended by itself or was lifted in the game.
+    /// </summary>
+    Ended = 4,
+}
+
+/// <summary>
+/// An appeal against a server ban or a role ban. The waiting time and "one appeal only" belong to the ban, not to the account, so they
+/// are read from the newest appeal of the ban.
+/// </summary>
+[Table("gs_ban_appeal")]
+[Index(nameof(DiscordId))]
+[Index(nameof(ForumThreadId))]
+[Index(nameof(StaffThreadId))]
+public sealed class BanAppeal
+{
+    [Key]
+    public int Id { get; set; }
+
+    public int BanId { get; set; }
+
+    public Ban Ban { get; set; } = default!;
+
+    /// <summary>
+    /// Whether the ban does not name the account and only matched its connection or computer. Such an appeal never becomes public, and
+    /// never stands in the way of somebody whom the ban names.
+    /// </summary>
+    public bool ByConnection { get; set; }
+
+    /// <summary>
+    /// Plain columns without a foreign key: whoever was refused on their first visit has no player row.
+    /// </summary>
+    public Guid PlayerUserId { get; set; }
+
+    [Required, StringLength(128)]
+    public string PlayerName { get; set; } = default!;
+
+    /// <summary>
+    /// Who wrote it. Null after their data was removed.
+    /// </summary>
+    public ulong? DiscordId { get; set; }
+
+    /// <summary>
+    /// The Discord server on which the posts are.
+    /// </summary>
+    public ulong GuildId { get; set; }
+
+    [Required]
+    public string WhatHappened { get; set; } = default!;
+
+    [Required]
+    public string WhyLift { get; set; } = default!;
+
+    [Required]
+    public string WhatChanges { get; set; } = default!;
+
+    /// <summary>
+    /// Only for staff.
+    /// </summary>
+    [Required]
+    public string OtherAccounts { get; set; } = default!;
+
+    /// <summary>
+    /// Always UTC.
+    /// </summary>
+    public DateTime CreatedAt { get; set; }
+
+    /// <summary>
+    /// The public post waits until this round is over. A plain column without a foreign key.
+    /// </summary>
+    public int? WaitForRound { get; set; }
+
+    /// <summary>
+    /// The public post, which is also the number of its first message.
+    /// </summary>
+    public ulong? ForumThreadId { get; set; }
+
+    /// <summary>
+    /// The message in the staff channel that has the buttons.
+    /// </summary>
+    public ulong? StaffMessageId { get; set; }
+
+    /// <summary>
+    /// The thread that hangs on it.
+    /// </summary>
+    public ulong? StaffThreadId { get; set; }
+
+    /// <summary>
+    /// What the public post says about the reason of the ban. Null as long as staff have not released anything.
+    /// </summary>
+    public string? PublicReason { get; set; }
+
+    /// <summary>
+    /// The person had their data removed: there must be no public post, or no longer.
+    /// </summary>
+    public bool PostRemoved { get; set; }
+
+    public BanAppealStatus Status { get; set; }
+
+    /// <summary>
+    /// Always UTC.
+    /// </summary>
+    public DateTime? DecidedAt { get; set; }
+
+    /// <summary>
+    /// The staff account. A plain column without a foreign key.
+    /// </summary>
+    public Guid? DecidedBy { get; set; }
+
+    /// <summary>
+    /// What the player gets to read.
+    /// </summary>
+    public string? DecisionReason { get; set; }
+
+    /// <summary>
+    /// The end of the ban at the moment of the decision, null for none. Always UTC.
+    /// </summary>
+    public DateTime? OldExpiration { get; set; }
+
+    /// <summary>
+    /// Only for <see cref="BanAppealStatus.Shortened"/>. Always UTC.
+    /// </summary>
+    public DateTime? NewExpiration { get; set; }
+
+    /// <summary>
+    /// When the ban was really lifted or shortened. For other decisions the same as <see cref="DecidedAt"/>. Always UTC.
+    /// </summary>
+    public DateTime? AppliedAt { get; set; }
+
+    /// <summary>
+    /// When the next appeal against this ban is possible. Always UTC.
+    /// </summary>
+    public DateTime? RetryAt { get; set; }
+
+    /// <summary>
+    /// There is no next appeal against this ban.
+    /// </summary>
+    public bool NeverAgain { get; set; }
+
+    /// <summary>
+    /// When staff allowed another appeal all the same. Then <see cref="RetryAt"/> and <see cref="NeverAgain"/> no longer count. Always UTC.
+    /// </summary>
+    public DateTime? AllowedAt { get; set; }
+
+    /// <summary>
+    /// A plain column without a foreign key.
+    /// </summary>
+    public Guid? AllowedBy { get; set; }
+
+    public string? AllowedReason { get; set; }
+
+    /// <summary>
+    /// When nothing was left to do for the bot. Null again if something comes up. Always UTC.
+    /// </summary>
+    public DateTime? FinishedAt { get; set; }
 }

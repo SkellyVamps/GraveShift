@@ -190,6 +190,17 @@ public sealed partial class NetCordClerkDiscord : IClerkDiscord, IPostInjectInit
         });
     }
 
+    public Task<ulong?> FindForumPost(ulong forum, string titleStart, DateTimeOffset since)
+    {
+        return Do<ulong?>(async rest => (await rest.GetActiveGuildThreadsAsync(GuildId))
+            .Where(t => t.ParentId == forum
+                        && t.OwnerId == _link.BotId
+                        && t.CreatedAt >= since
+                        && t.Name.StartsWith(titleStart, StringComparison.Ordinal))
+            .Select(t => (ulong?) t.Id)
+            .FirstOrDefault());
+    }
+
     public Task EnsureTags(ulong forum, IReadOnlyList<string> tags)
     {
         return Do(async rest =>

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._Goobstation.Antag;
+using Content.Server._GraveShift.Connection; // GraveShift
 using Content.Server._GraveShift.Discord; // GraveShift
 using Content.Server._RMC14.LinkAccount; // RMC - Patreon
 using Content.Server.Administration;
@@ -88,6 +89,7 @@ internal static class ServerContentIoC
         deps.Register<DiscordLink>();
         deps.Register<DiscordChatLink>();
         deps.Register<IClerkDiscord, NetCordClerkDiscord>(); // GraveShift - the Night Clerk
+        deps.Register<AppealCodeManager>(); // GraveShift - codes on the ban screen
         deps.Register<LastRolledAntagManager>(); // Goobstation - antag pity
         deps.Register<LinkAccountManager>(); // RMC - Patreon
         deps.Register<ServerFeedbackManager>();

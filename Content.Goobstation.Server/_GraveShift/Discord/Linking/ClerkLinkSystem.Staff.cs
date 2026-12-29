@@ -448,6 +448,10 @@ public sealed partial class ClerkLinkSystem
             ("discord", ClerkText.Person(user)),
             ("count", accounts.Count),
             ("names", Names(accounts.Values)));
+
+        // The public posts of their appeals go too.
+        if ((await _db.GetBanAppealsOfAsync(user)).Count > 0)
+            card += "\n" + Loc.GetString("clerk-appeal-erase");
         await _clerk.Confirm.Ask(call, new ClerkConfirmation(new ClerkPost(ClerkText.Cut(card)), click => Erase(click, user)) { Dangerous = true });
     }
 
@@ -457,15 +461,21 @@ public sealed partial class ClerkLinkSystem
             return;
 
         _clerk.StaffLog.Before(call, Loc.GetString("clerk-links-log-erase", ("discord", ClerkText.Person(user))), user);
+
+        // A ban makes the rest wait, but not the public posts. Only this click counts for them, not the hourly look: a later appeal has its post.
+        var posts = await _db.RemoveBanAppealPostsAsync(user);
         var status = await EraseNow(user);
         _clerk.StaffLog.After(call, Loc.GetString("clerk-links-log-result", ("status", status)));
-        await call.Answer(Loc.GetString(status switch
+        var answer = Loc.GetString(status switch
             {
                 EraseDiscordStatus.Erased => "clerk-links-erased",
                 EraseDiscordStatus.AfterBan => "clerk-links-erase-later",
                 _ => "clerk-links-erase-nothing",
             },
-            ("discord", ClerkText.Person(user))));
+            ("discord", ClerkText.Person(user)));
+        if (posts && status == EraseDiscordStatus.AfterBan)
+            answer += "\n" + Loc.GetString("clerk-appeal-erase-now");
+        await call.Answer(answer);
     }
 
     private async Task<EraseDiscordStatus> EraseNow(ulong user)

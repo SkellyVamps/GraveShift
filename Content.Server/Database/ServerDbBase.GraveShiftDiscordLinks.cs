@@ -429,7 +429,14 @@ public abstract partial class ServerDbBase
         var context = db.DbContext;
         await using var transaction = await context.Database.BeginTransactionAsync();
         if (!await LockDiscord(context, discord))
-            return EraseDiscordStatus.NothingStored;
+        {
+            // Whoever appealed with a code from the ban screen was never linked.
+            if (!await EraseBanAppeals(context, discord))
+                return EraseDiscordStatus.NothingStored;
+
+            await transaction.CommitAsync();
+            return EraseDiscordStatus.Erased;
+        }
 
         var time = now.UtcDateTime;
         var accounts = await context.RMCLinkedAccounts
@@ -453,6 +460,7 @@ public abstract partial class ServerDbBase
 
         // The reward stays noted for the game account. Links, history and settings go together with the Discord account.
         // What staff did from Discord (gs_discord_action) stays too: it holds only game accounts, and is deleted after 30 days.
+        await EraseBanAppeals(context, discord);
         await context.LinkReward
             .Where(r => r.DiscordId == discord)
             .ExecuteUpdateAsync(set => set.SetProperty(r => r.DiscordId, (ulong?) null));

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._GraveShift.Connection; // GraveShift
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
@@ -40,6 +41,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     [Dependency] private IEntitySystemManager _systems = default!;
     [Dependency] private ITaskManager _taskManager = default!;
     [Dependency] private UserDbDataManager _userDbData = default!;
+    [Dependency] private AppealCodeManager _appealCodes = default!; // GraveShift
 
     private ISawmill _sawmill = default!;
 
@@ -224,6 +226,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     private void KickForBanDef(ICommonSession player, BanDef def)
     {
         var message = def.FormatBanMessage(_cfg, _localizationManager);
+        message = _appealCodes.AddHint(message, player.AuthType); // GraveShift: how to appeal on Discord
         player.Channel.Disconnect(message);
     }
 

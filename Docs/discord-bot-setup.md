@@ -125,13 +125,7 @@ Two channels need a little more:
 
 **Be careful with `admin-help` and `admin-chat`.** Whoever can read them learns who is an antagonist. The bot cannot hide them from staff who are playing a round themselves.
 
-**Later**, when the features are there:
-
-| Channel | Kind | For | Who |
-|---|---|---|---|
-| Appeals start | text | The button for ban appeals. It can be the same channel as `account-linking` | everyone reads |
-| Appeals | forum | One public post for each appeal. The bot also needs *Manage Channels* in this channel, for the tags | everyone reads; the roles "Linked", "Appellant" and staff may *Send Messages in Threads* |
-| Appeals, staff | text | What only staff may know about an appeal, and the buttons | only staff |
+**Ban appeals** need three more channels. They can wait: see "Ban appeals" further below.
 
 ## 7. Fill in the config file
 
@@ -298,6 +292,7 @@ for 60 seconds.
 | `/link`, `/unlink` | Links their game account, or ends the link |
 | `/record` | Shows them their own record: playtime, standing, exams, the next jobs and their active bans. Only they see it. A button shows their standing in the channel, never their bans. It shows the points as of the last round that is counted, so it says nothing about a round that is running. It works once in 10 minutes |
 | `/messages` | Private messages from the bot: what a round did to their standing, and when a ban has ended. Nobody gets any before they switch them on. The bot offers it once |
+| `/appeal` | The same as the button "Appeal": shows their bans and the last answer, and lets them write an appeal. See "Ban appeals" |
 
 The roles for standing come by themselves, but never during a round: whoever saw them change then would know too much. Somebody who links during a round gets the role
 "Linked" at once and the others after the round.
@@ -360,6 +355,65 @@ delete the file by hand and restart the server.
 
 With `staff_actions = false` in the config file, staff actions are off after every start. `clerkstart` then only switches them on until the next restart.
 
+## Ban appeals
+
+You can do this at any time. As long as one of the three channels is missing in the config file, nothing about appeals shows anywhere, neither on Discord nor in the game.
+
+**1. Make a backup of the database** before the first start with this version. It gets a new table.
+
+**2. Make the channels.** The names are up to you.
+
+| Channel | Kind | What it is for | `@everyone` | "Linked" and "Appellant" | Staff |
+|---|---|---|---|---|---|
+| `ban-appeals` | text | The button "Appeal". You can also use `account-linking` for it | can read, cannot write | same | same |
+| `appeals` | **forum** | One public post for each appeal | can read, cannot write or open posts | **Send Messages in Threads**, but not **Create Posts** | same |
+| `appeals-staff` | text, private | The details of each appeal and the buttons for staff | **cannot see it** | **cannot see it** | can read, and write in threads |
+
+- Discord may write **Send Messages in Posts** instead of **Send Messages in Threads** in a forum. It is the same right.
+- The forum needs a server with **Community** switched on (**Server Settings**, **Enable Community**).
+- Give `Night Clerk` in the forum: **View Channel**, **Create Posts**, **Send Messages in Threads**, **Manage Threads** and **Read Message History**. Give it also **Manage Channels**, only in this
+  channel, so that it can make the tags, and **Manage Messages**, so that it can take away what somebody writes in the wrong post. Without these two it still works.
+- Give `Night Clerk` in `appeals-staff`: **View Channel**, **Send Messages**, **Create Public Threads**, **Send Messages in Threads** and **Read Message History**.
+- **Never let players see `appeals-staff`.** Other accounts, the admin who banned and earlier bans stand there.
+
+**3. Fill in the config file,** in the section `[discord]`:
+
+| Line | What goes there |
+|---|---|
+| `appeal_channel_id = ""` | The number of `ban-appeals` |
+| `appeal_forum_id = ""` | The number of the forum |
+| `appeal_staff_channel_id = ""` | The number of `appeals-staff` |
+| `appeal_wait_days = 30` | How many days somebody waits after a denied appeal until the next one |
+| `appeal_code_hours = 24` | How many hours a code from the ban screen can be used |
+
+**4. Restart the server** and send `/clerk roles`. The bot makes the role "Appellant" for players who are not linked. Give this role and "Linked" their right in the forum, as in the table.
+Then send `/clerk check`: it says what is missing, also if players can see the staff channel.
+
+**What players do.** They press **Appeal**. The bot shows the bans of their linked account. Whoever never linked presses **I have a code** and types the code that the ban screen in the game shows. It
+works once and makes no link. Whoever is banned while they play sees the code when they try to join again. After a restart of the server they join once more for a new code. A code shows only for server bans, so for a role ban the account has to be linked. Then they answer four short questions. The answer of staff stands in the public post, and the button
+**Appeal** shows it too. The bot sends no private message.
+
+**What staff do.** Each appeal is a message in `appeals-staff`, with a thread for the details and for talking. Staff need the right `BAN`, a linked main account and `clerkconfirm`. The buttons act at once
+after a form with a reason, **which the player and everybody else can read**. So name no other accounts and no staff in it.
+
+| Button | What happens |
+|---|---|
+| **Show the reason** | The public post shows the reason of the ban as it was typed. Before that it only shows date and length |
+| **Write a public version** | The post shows your own text instead. Use this if the reason names other people |
+| **Accept** | Lifts the ban |
+| **Shorten the ban** | Sets an earlier end. Write for example `12 hours`, `3 days`, `2 weeks` or `1 month`, counted from now, or a date like `2030-01-31 18:00` in UTC |
+| **Deny** | The ban stays. For a server ban without an end this is final. For the others the next appeal is possible after 30 days, also after **Shorten the ban**, except if whoever gave the ban shortened it |
+| **Allow another appeal** | Appears when an appeal is closed and the player would have to wait, or could not appeal again. For example for somebody who brings a voucher. Only staff see the reason |
+
+- Whoever gave the ban may lift or shorten it, but not deny the appeal. If they shorten it, the player can appeal again at once, so that somebody else can decide. Nobody decides about a ban on an account or computer of their own.
+- Accepted and shortened bans count for the 5 lifted bans per person and hour. `clerkstop` stops these buttons too.
+- After a ban in the running round, staff see the appeal at once. The public post appears when the round is over.
+- If the message for staff begins with "Careful", the ban does not name this player and only matches their connection or computer. There is no public post then, and accepting also frees the person whom the ban names.
+- If a ban ends or is lifted in the game, its appeal closes by itself within a minute.
+- `/links erase` also deletes the public posts of that person, within a minute or two and also during a ban. The threads for staff stay. The number of a linked account waits for the end of the server ban, like the link itself.
+  If the person writes another appeal after that, it has a public post again.
+- The link that the ban screen shows is `appeal` in the section `[infolinks]`. Without that line it is the address of our own Discord.
+
 ## Moving from the test Discord to the real one
 
 1. Invite the bot to the real server (step 3) and put its role high enough (step 4).
@@ -368,3 +422,6 @@ With `staff_actions = false` in the config file, staff actions are off after eve
 4. Restart the server, then do step 9 again from `/clerk check` on.
 
 Accounts that are linked stay linked. Roles and messages are made new on the real server.
+
+Ban appeals that have no decision yet come along: the bot makes their posts new as soon as the three channels for appeals are set, and says so in the staff log. Appeals that are closed stay on the old server.
+So do these two things **before** the change: press **Allow another appeal** there if somebody should get one, and delete public posts there by hand if somebody wants them gone. The bot can't reach the old server any more.

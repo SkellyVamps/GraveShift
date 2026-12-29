@@ -4400,3 +4400,67 @@ Built before stage 6. A role on Discord brings its patron level to the linked ma
   patron level, and the first booster had to wait. The Release build and the YAML linter are clean again. 488 Discord tests and 421 tests of the updates pass, and so do those for game modes, lobby,
   notes, database, migrations and the sandbox. Two of them failed first on the busy computer and passed when run again: `ClerkCoreTest.Shutdown(True)`, which measures time, and
   `NukeOpsTest`, which ran out of memory. The complete integration tests were not run.
+
+## Discord bot "Night Clerk", stage 6: ban appeals, 2026-12-29
+
+Players can appeal server bans and role bans on Discord. Set-up: `Docs/discord-bot-setup.md`, "Ban appeals". Until all three channels are in the config file, nothing of it shows.
+**Make a backup of the database before the first start:** there is a new table, `gs_ban_appeal` (migration `GraveShiftBanAppeals`).
+
+### Decided by the owner
+
+- Proof is the link, or a code from the ban screen: in memory only, one per account, 24 hours, for one appeal, and only for accounts that the account service has confirmed.
+- The public post shows date and length. The reason follows only when staff release it or write a public version. Other accounts, the banning admin and the talk of staff are never public.
+- Accept, Shorten and Deny act at once, each with a reason. Whoever gave the ban may lift and shorten it, but not deny. Nobody decides about a ban of one of their own accounts.
+- After a denial a server ban without an end can't be appealed again; other bans after 30 days. Staff can allow another appeal.
+- One open appeal and one waiting time for each ban. Three appeals per person on Discord and day. The public post of a ban from the running round waits for the end of the round.
+- Somebody who is only matched by their connection or computer has no public post, learns nothing about the other person's ban, and never blocks the person whom the ban names.
+
+### Choices made while building, all easy to change
+
+- **The address on the ban screen** (`infolinks.appeal`) is unchanged. It already is our own Discord, not that of the parent project. It now also shows for bans with an end, together with the code.
+- **Whoever is banned while they play gets no code at that moment,** but reads that they should join once more. The engine writes the reason for every kick into the server's log, and codes must not stand there.
+- The buttons for staff are on the message in the staff channel, and the thread hangs on that message.
+- Shortening counts for the limit of 5 lifted bans per hour, and starts the same 30 days as a denial, but not if whoever gave the ban shortens it: an end one minute earlier would otherwise be a denial, which they may not give. The player can then appeal again at once. "Allow another appeal" counts for no limit and works once for each appeal. Its reason is only for staff.
+- For somebody who is only matched, the denial for a server ban without an end is final too, but only among those who are only matched. Whoever was denied on the named account can't begin again with a new account on the same computer.
+- If a ban ends or is lifted in the game, its appeal closes within a minute.
+- The decision is stored first and carried out after that. If the server stops in between, it is carried out after the restart, but not while the stop switch is on. If the new end of a shortened ban has passed by then, the ban is lifted.
+- The new end is typed into one field, dates in UTC. Reasons of staff have up to 700 characters, answers of players 1000 (other accounts 500). A form is good for 30 minutes.
+- Role bans that staff have hidden are in the player's list, without their reason. The public post only says "ban from roles", not which.
+- Whoever gave the ban may release its reason. A released reason can be replaced, but not hidden again.
+- After shortening, the public post keeps the old length, and the answer names the new end. Deleted posts are looked for once an hour and at each login, and are only made again while the appeal is open.
+- The thread for staff names the number of notes, not their text, because not everybody there may read notes.
+- Wrong codes count together with wrong linking codes, 5 an hour.
+- The role "Appellant" is only for people without a link while they have an open public appeal. What they write in somebody else's post is deleted, with a hint at most once a day.
+- `/links erase` always deletes the public posts at once, also during a ban. The answers are blanked when the appeal is closed. The row stays, because the waiting time belongs to the ban. The Discord number of somebody
+  who is or was linked waits for the end of a server ban, like the link. Somebody who only appealed with a code loses it at once. An appeal that is written after the request has a public post again.
+- If the bot moves to another Discord server, appeals without a finished decision come along and get new posts there. Otherwise nobody could decide them, and they would block the ban for good.
+- **Also changed for `/unban`:** lifting a role ban now takes effect at once also for players in the game who were only matched by it. Before, they had to connect again.
+
+### Known limits
+
+- With the log level "debug" the engine also logs what refused players read, with the code. The normal level is "info", and then it doesn't.
+- A role ban that only matches a connection or computer has no ban screen, so nobody gets a code for it.
+- Several people who are matched by the same ban share one open appeal and one waiting time.
+- Codes are gone after a restart of the server. What somebody typed is lost if the form was open for too long.
+- The reasons that staff give are public as they are typed. The form asks for no names, but nothing checks that.
+- What somebody with the role "Appellant" writes in the wrong post while the bot is away stays there.
+- After a change of the Discord server the bot can neither delete public posts on the old one nor allow another appeal for one that was closed there.
+
+### Open for the owner
+
+- Shortening counts for the limit of lifted bans, and the player waits 30 days after it. Right?
+- Whoever gave the ban can shorten it by very little. Then the player may appeal again at once. Is that enough, or should there be a smallest cut, or should somebody else have to shorten?
+- Is the denial of somebody who is only matched by a ban without an end final too?
+- May whoever gave the ban release its reason, and press "Allow another appeal"? Now they may.
+- Should the public post name the roles of a role ban? Should staff be able to hide a released reason again? Now neither.
+- Should players see role bans in the list that staff have hidden? Now they do, without the reason.
+- The notice on the panel: "I keep your appeal together with your Discord number. If you ask them, staff can have the public post removed, and that number too. The number of a linked account stays until its server ban is over." Is that all right?
+
+### Checks
+
+- The Release build (32 warnings, all known NU1903) and the YAML linter pass. So do all 499 tests under `_GraveShift.Discord`, run in four parts, with the table on SQLite and on PostgreSQL 16. The machine was
+  overloaded: `ClerkCoreTest` ran out of memory once, and once `Shutdown` took 11 seconds instead of at most 10. The next run passed without a change.
+- 170 tests of administration, notes, bans, commands and connection pass. `PardonTest` expects that its ban and its unban have the number 1, so the tests of the bot now set both counters back when they are done.
+- Of 424 tests of the database, merits and standing, 417 passed and 6 were left out, because this PostgreSQL asks for no password. One merit test (`ChangeInFlightAtCleanupDoesNotReachTheNextRound`) failed because the client
+  got a sound without a file name. That has nothing to do with appeals, and it passed in two more runs.
+- Not run: the complete integration tests, pre-commit, and PostgreSQL 17, which the live server has. **Nothing was tried on a real Discord,** and a code from the real ban screen needs a real account, because test players count as guests.

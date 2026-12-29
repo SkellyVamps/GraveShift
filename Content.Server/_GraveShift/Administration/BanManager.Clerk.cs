@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Content.Server.Database;
 using Content.Shared.Database;
 using Microsoft.EntityFrameworkCore;
+using Robust.Shared.Enums;
 using Robust.Shared.Network;
 
 namespace Content.Server.Administration.Managers;
@@ -124,18 +125,16 @@ public sealed partial class BanManager
         if (old.Type != BanType.Role)
             return;
 
-        foreach (var user in old.UserIds)
+        // Not only those whom the ban names: it also counts for players who came in from the same address or computer.
+        foreach (var (session, bans) in _cachedRoleBans)
         {
-            if (!_playerManager.TryGetSessionById(user, out var session)
-                || !_cachedRoleBans.TryGetValue(session, out var bans)
-                || bans.RemoveAll(ban => ban.Id == old.Id) == 0)
-            {
+            if (bans.RemoveAll(ban => ban.Id == old.Id) == 0)
                 continue;
-            }
 
             if (changed != null)
                 bans.Add(changed);
-            SendRoleBans(session);
+            if (session.Status != SessionStatus.Disconnected)
+                SendRoleBans(session);
         }
     }
 }

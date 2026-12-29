@@ -110,6 +110,11 @@ public sealed class FakeClerkDiscord : IClerkDiscord
     public bool AnyChannel { get; set; } = true;
 
     /// <summary>
+    /// What a role may do in a channel, for those roles that do not have all rights there.
+    /// </summary>
+    public Dictionary<(ulong Channel, ulong Role), ClerkPermissions> RoleRights { get; } = new();
+
+    /// <summary>
     /// The tags of each forum.
     /// </summary>
     public Dictionary<ulong, HashSet<string>> Tags { get; } = new();
@@ -344,6 +349,16 @@ public sealed class FakeClerkDiscord : IClerkDiscord
         });
     }
 
+    // The clock of a test has nothing to do with the time here, so the age of a post does not count.
+    public Task<ulong?> FindForumPost(ulong forum, string titleStart, DateTimeOffset since)
+    {
+        return Do(nameof(FindForumPost), () => Threads
+            .Find(t => t is { Forum: true, Deleted: false, Archived: false }
+                       && t.Parent == forum
+                       && t.Name.StartsWith(titleStart, StringComparison.Ordinal))
+            ?.Id);
+    }
+
     private void CheckTag(ulong forum, string? tag)
     {
         if (tag != null && Tags.GetValueOrDefault(forum)?.Contains(tag) != true)
@@ -470,13 +485,27 @@ public sealed class FakeClerkDiscord : IClerkDiscord
     {
         return Do(nameof(CheckChannel), () =>
         {
+            // A thread is there until somebody deletes it.
+            if (Threads.Find(t => t.Id == channel) is { } thread)
+            {
+                return thread.Deleted
+                    ? ClerkChannelCheck.Missing
+                    : new ClerkChannelCheck(true, ClerkChannelKind.Thread, thread.Name, (ClerkPermissions) ~0);
+            }
+
+            var found = Look();
+            return role is { } one && RoleRights.TryGetValue((channel, one), out var rights) ? found with { Rights = rights } : found;
+        });
+
+        ClerkChannelCheck Look()
+        {
             if (Channels.TryGetValue(channel, out var check))
                 return check;
 
             return AnyChannel
                 ? new ClerkChannelCheck(true, ClerkChannelKind.Text, $"channel-{channel}", (ClerkPermissions) ~0)
                 : ClerkChannelCheck.Missing;
-        });
+        }
     }
 
     #endregion

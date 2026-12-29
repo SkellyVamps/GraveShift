@@ -73,6 +73,15 @@ public interface IClerkDiscord
     Task<ulong> OpenForumPost(ulong forum, string title, ClerkPost first, string? tag);
 
     /// <summary>
+    /// Looks for a post that the bot has opened in a forum, for when the answer to <see cref="OpenForumPost"/> got lost. Only posts that are
+    /// not archived are found.
+    /// </summary>
+    /// <param name="titleStart">How its title begins.</param>
+    /// <param name="since">Older posts do not count.</param>
+    /// <returns>Its number, or null if there is none.</returns>
+    Task<ulong?> FindForumPost(ulong forum, string titleStart, DateTimeOffset since);
+
+    /// <summary>
     /// Makes the tags that the forum does not have yet. The others stay.
     /// </summary>
     Task EnsureTags(ulong forum, IReadOnlyList<string> tags);
