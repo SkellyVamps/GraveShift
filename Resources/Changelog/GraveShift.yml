@@ -427,3 +427,13 @@ Entries:
     message: "Grave Coins no longer get lost when two payments reach the same player at the same moment."
   id: 37
   time: '2026-12-29T03:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Staff can answer admin help from Discord. Their answers show [Discord] and their title, and use the name of their game account. If you left before the answer came, you get it when you join again."
+  - type: Add
+    message: "Each round has a message on Discord with players, map, round time and roleplay level. Its thread is connected to OOC before and after the round, and closed during it. Linked players can write from there."
+  - type: Fix
+    message: "The admin help window for staff works again after a reconnect."
+  id: 38
+  time: '2026-12-29T06:20:00.0000000+00:00'

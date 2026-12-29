@@ -114,6 +114,9 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
         DebugTools.Assert(_bwoinkSystem != null);
         _bwoinkSystem!.OnBwoinkTextMessageRecieved -= ReceivedBwoink;
         _bwoinkSystem = null;
+
+        // GraveShift - the player list in the window belongs to the systems of this connection and would never change again
+        (UIHelper as AdminAHelpUIHandler)?.DropWindow();
     }
 
     private void SetAHelpPressed(bool pressed)
@@ -163,7 +166,7 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
     {
         var isAdmin = _adminManager.HasFlag(AdminFlags.Adminhelp);
 
-        if (UIHelper != null && UIHelper.IsAdmin == isAdmin)
+        if (UIHelper != null && UIHelper.IsAdmin == isAdmin && UIHelper.OwnerId == _playerManager.LocalUser) // GraveShift - owner, it can be another account after a reconnect
             return;
 
         var wasOpen = UIHelper is { IsOpen: true };
@@ -315,6 +318,7 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
 // please kill all this indirection
 public interface IAHelpUIHandler : IDisposable
 {
+    public NetUserId OwnerId { get; } // GraveShift
     public bool IsAdmin { get; }
     public bool IsOpen { get; }
     public void Receive(SharedBwoinkSystem.BwoinkTextMessage message);
@@ -336,6 +340,7 @@ public sealed class AdminAHelpUIHandler : IAHelpUIHandler
         _ownerId = owner;
     }
     private readonly Dictionary<NetUserId, BwoinkPanel> _activePanelMap = new();
+    public NetUserId OwnerId => _ownerId; // GraveShift
     public bool IsAdmin => true;
     public bool IsOpen => Window is { Disposed: false, IsOpen: true } || ClydeWindow is { IsDisposed: false };
     public bool EverOpened;
@@ -480,8 +485,31 @@ public sealed class AdminAHelpUIHandler : IAHelpUIHandler
         Control!.SelectChannel(uid);
     }
 
+    /// <summary>
+    /// GraveShift - lets go of the window. The conversations stay, and the next window shows them again.
+    /// </summary>
+    public void DropWindow()
+    {
+        Control?.Release();
+        if (IsOpen)
+            Close();
+
+        foreach (var panel in _activePanelMap.Values)
+        {
+            panel.Orphan();
+        }
+
+        Window?.Orphan();
+        Window = null;
+        WindowRoot = null;
+        ClydeWindow = null;
+        Control = null;
+        EverOpened = false;
+    }
+
     public void Dispose()
     {
+        Control?.Release(); // GraveShift
         Window?.Orphan();
         Window = null;
         Control = null;
@@ -497,6 +525,7 @@ public sealed class UserAHelpUIHandler : IAHelpUIHandler
     {
         _ownerId = owner;
     }
+    public NetUserId OwnerId => _ownerId; // GraveShift
     public bool IsAdmin => false;
     public bool IsOpen => _window is { Disposed: false, IsOpen: true };
     private DefaultWindow? _window;

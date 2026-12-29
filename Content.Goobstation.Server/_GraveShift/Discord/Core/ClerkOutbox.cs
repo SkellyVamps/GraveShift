@@ -62,6 +62,11 @@ public sealed class ClerkOutbox(ClerkSystem clerk)
         /// </summary>
         public ulong? Edits;
 
+        /// <summary>
+        /// Whether it posts something new.
+        /// </summary>
+        public bool Posts;
+
         public int Tries;
 
         public abstract Task Try(IClerkDiscord discord);
@@ -162,7 +167,7 @@ public sealed class ClerkOutbox(ClerkSystem clerk)
     {
         // It stays the same for every try, so that Discord recognises a post which arrived although the answer got lost.
         var nonce = Guid.NewGuid().ToString("N")[..25];
-        return Add(channel, new Job<ulong>(patience, discord => discord.Send(channel, post, nonce)));
+        return Add(channel, new Job<ulong>(patience, discord => discord.Send(channel, post, nonce)) { Posts = true });
     }
 
     /// <summary>
@@ -236,6 +241,27 @@ public sealed class ClerkOutbox(ClerkSystem clerk)
         {
             if (_channels.TryGetValue(channel, out var line))
                 Empty(line);
+        }
+    }
+
+    /// <summary>
+    /// Like <see cref="Drop"/>, but only new posts. Changes, and taking away what somebody wrote, still go on.
+    /// </summary>
+    public void DropPosts(ulong channel)
+    {
+        lock (_lock)
+        {
+            if (!_channels.TryGetValue(channel, out var line))
+                return;
+
+            line.Dropped |= line.UnderWay is { Posts: true };
+            foreach (var job in line.Jobs.Where(j => j.Posts).ToList())
+            {
+                line.Jobs.Remove(job);
+                job.Cancel();
+            }
+
+            line.Bell?.TrySetResult();
         }
     }
 

@@ -521,6 +521,18 @@ public abstract partial class ServerDbBase
         return await ReadDiscordMessages(m => m.GuildId == guild && m.Kind == kind && m.State == open, cancel);
     }
 
+    public async Task<DiscordMessageInfo?> GetLatestDiscordMessageAsync(ulong guild, string kind, string keyStart, bool pinged, string? except, CancellationToken cancel)
+    {
+        await using var db = await GetDb(cancel);
+        var row = await db.DbContext.DiscordBotMessage
+            .AsNoTracking()
+            .Where(m => m.GuildId == guild && m.Kind == kind && m.Key.StartsWith(keyStart) && (!pinged || m.Pinged) && (except == null || m.Key != except))
+            .OrderByDescending(m => m.Id)
+            .FirstOrDefaultAsync(cancel);
+
+        return row == null ? null : MakeDiscordMessage(row);
+    }
+
     public async Task SaveDiscordMessageAsync(DiscordMessageInfo message, DateTimeOffset now)
     {
         await using var db = await GetDb();
@@ -564,19 +576,23 @@ public abstract partial class ServerDbBase
             .OrderBy(m => m.Id)
             .ToListAsync(cancel);
 
-        return rows.Select(row => new DiscordMessageInfo(row.GuildId, row.Kind, row.Key)
-            {
-                Channel = row.ChannelId,
-                Message = row.MessageId,
-                Thread = row.ThreadId,
-                Round = row.RoundId,
-                State = (DiscordMessageState) row.State,
-                Pinged = row.Pinged,
-                LastHandled = row.LastHandledId,
-                CreatedAt = ReadTime(row.CreatedAt),
-                UpdatedAt = ReadTime(row.UpdatedAt),
-            })
-            .ToList();
+        return rows.Select(MakeDiscordMessage).ToList();
+    }
+
+    private DiscordMessageInfo MakeDiscordMessage(DiscordBotMessage row)
+    {
+        return new DiscordMessageInfo(row.GuildId, row.Kind, row.Key)
+        {
+            Channel = row.ChannelId,
+            Message = row.MessageId,
+            Thread = row.ThreadId,
+            Round = row.RoundId,
+            State = (DiscordMessageState) row.State,
+            Pinged = row.Pinged,
+            LastHandled = row.LastHandledId,
+            CreatedAt = ReadTime(row.CreatedAt),
+            UpdatedAt = ReadTime(row.UpdatedAt),
+        };
     }
 
     /// <summary>

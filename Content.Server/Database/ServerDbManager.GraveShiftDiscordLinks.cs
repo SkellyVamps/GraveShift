@@ -327,6 +327,14 @@ public partial interface IServerDbManager
     Task<List<DiscordMessageInfo>> GetOpenDiscordMessagesAsync(ulong guild, string kind, CancellationToken cancel = default);
 
     /// <summary>
+    /// The newest message of one kind, open or closed.
+    /// </summary>
+    /// <param name="keyStart">Only messages whose key starts like this. Empty for all.</param>
+    /// <param name="pinged">Only messages for which somebody was pinged.</param>
+    /// <param name="except">A key that does not count.</param>
+    Task<DiscordMessageInfo?> GetLatestDiscordMessageAsync(ulong guild, string kind, string keyStart = "", bool pinged = false, string? except = null, CancellationToken cancel = default);
+
+    /// <summary>
     /// Stores a message. One with the same server, kind and key is replaced.
     /// </summary>
     Task SaveDiscordMessageAsync(DiscordMessageInfo message, DateTimeOffset now);
@@ -472,6 +480,12 @@ public sealed partial class ServerDbManager
     {
         DbReadOpsMetric.Inc();
         return RunDbCommand(() => _db.GetOpenDiscordMessagesAsync(guild, kind, cancel));
+    }
+
+    public Task<DiscordMessageInfo?> GetLatestDiscordMessageAsync(ulong guild, string kind, string keyStart = "", bool pinged = false, string? except = null, CancellationToken cancel = default)
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.GetLatestDiscordMessageAsync(guild, kind, keyStart, pinged, except, cancel));
     }
 
     public Task SaveDiscordMessageAsync(DiscordMessageInfo message, DateTimeOffset now)

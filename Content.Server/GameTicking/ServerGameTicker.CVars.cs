@@ -24,7 +24,19 @@ public sealed partial class ServerGameTicker
     [ViewVariables]
     private string? DiscordRoundEndRole { get; set; }
 
-    private WebhookIdentifier? _webhookIdentifier;
+    // GraveShift start
+    /// <summary>
+    /// Whether the Discord bot posts about rounds. The webhook is silent as long as it does.
+    /// </summary>
+    [ViewVariables]
+    public bool RoundMessagesByBot { get; set; }
+
+    private WebhookIdentifier? _webhookIdentifier // was a field
+    {
+        get => RoundMessagesByBot ? null : field;
+        set;
+    }
+    // GraveShift end
 
     [ViewVariables]
     private string? RoundEndSoundCollection { get; set; }

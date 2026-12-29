@@ -622,7 +622,7 @@ public sealed partial class ServerGameTicker
     {
         try
         {
-            if (_webhookIdentifier == null)
+            if (_webhookIdentifier is not { } webhook) // GraveShift - kept for the second message, the bot can come back in between
                 return;
 
             var duration = RoundDuration();
@@ -633,7 +633,7 @@ public sealed partial class ServerGameTicker
                 ("seconds", duration.Seconds));
             var payload = new WebhookPayload { Content = content };
 
-            await _discord.CreateMessage(_webhookIdentifier.Value, payload);
+            await _discord.CreateMessage(webhook, payload); // GraveShift, was _webhookIdentifier.Value
 
             if (DiscordRoundEndRole == null)
                 return;
@@ -642,7 +642,7 @@ public sealed partial class ServerGameTicker
             payload = new WebhookPayload { Content = content };
             payload.AllowedMentions.AllowRoleMentions();
 
-            await _discord.CreateMessage(_webhookIdentifier.Value, payload);
+            await _discord.CreateMessage(webhook, payload); // GraveShift, was _webhookIdentifier.Value
         }
         catch (Exception e)
         {

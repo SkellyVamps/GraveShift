@@ -206,7 +206,7 @@ namespace Content.Server.Administration.Systems
             if (e.NewStatus != SessionStatus.InGame)
                 return;
 
-            RaiseNetworkEvent(new BwoinkDiscordRelayUpdated(!string.IsNullOrWhiteSpace(_webhookUrl)), e.Session);
+            RaiseNetworkEvent(new BwoinkDiscordRelayUpdated(HasDiscordRelay), e.Session); // GraveShift, was only for the webhook
         }
 
         private void NotifyAdmins(ICommonSession session, string message, PlayerStatusType statusType)
@@ -265,8 +265,10 @@ namespace Content.Server.Administration.Systems
                 RaiseNetworkEvent(bwoinkMessage, admin);
             }
 
+            RaiseLocalEvent(new AHelpNoticeEvent(session.UserId, session.Name, message, statusType, WebhookAllowed)); // GraveShift
+
             // Enqueue the message for Discord relay
-            if (_webhookUrl != string.Empty)
+            if (WebhookAllowed) // GraveShift, was _webhookUrl != string.Empty
             {
                 // if (!_messageQueues.ContainsKey(session.UserId))
                 //     _messageQueues[session.UserId] = new Queue<string>();
@@ -347,7 +349,7 @@ namespace Content.Server.Administration.Systems
             _oldMessageIds.Clear(); // GraveShift
             _relayMessages.Clear(); // GraveShift
 
-            RaiseNetworkEvent(new BwoinkDiscordRelayUpdated(!string.IsNullOrWhiteSpace(url)));
+            RaiseNetworkEvent(new BwoinkDiscordRelayUpdated(HasDiscordRelay)); // GraveShift, was only for the webhook
 
             if (url == string.Empty)
                 return;
@@ -398,7 +400,7 @@ namespace Content.Server.Administration.Systems
             _avatarUrl = url;
         }
 
-        private async Task ProcessQueue(NetUserId userId, Queue<DiscordRelayedData> messages) // GraveShift, was void: call RelayQueue
+        private async Task ProcessQueue(NetUserId userId, Queue<DiscordRelayedData> messages, Action? arrived = null) // GraveShift, was void: call RelayQueue. The action comes when Discord has the messages
         {
             // Whether an embed already exists for this player
             var exists = _relayMessages.TryGetValue(userId, out var existingEmbed);
@@ -520,6 +522,7 @@ namespace Content.Server.Administration.Systems
             }
 
             KeepAnswered(userId, existingEmbed, url); // GraveShift, was _relayMessages[userId] = existingEmbed
+            arrived?.Invoke(); // GraveShift
 
             // Actually do the on call relay last, we just need to grab it before we dequeue every message above.
             if (onCallRelay &&
@@ -684,7 +687,7 @@ namespace Content.Server.Administration.Systems
             var bwoinkText = senderName; // GraveShift
 
             //Getting an administrator position
-            if (_config.GetCVar(CCVars.AhelpAdminPrefix))
+            if (_config.GetCVar(CCVars.AhelpAdminPrefix) || bwoinkParams.FromBot) // GraveShift - answers from Discord always show the title
             {
                 if (bwoinkParams.SenderAdmin is not null && bwoinkParams.SenderAdmin.Title is not null)
                     adminPrefix = $"[bold]\\[{FormattedMessage.EscapeText(bwoinkParams.SenderAdmin.Title)}\\][/bold] "; // GraveShift - escaped
@@ -708,6 +711,9 @@ namespace Content.Server.Administration.Systems
                 adminColor = prefs.AdminOOCColor.ToHex();
             }
 
+            if (bwoinkParams.FromBot) // GraveShift - the colour of the account in the game
+                adminColor = bwoinkParams.RoleColor ?? _config.GetCVar(GoobCVars.AdminBwoinkColor);
+
             if (bwoinkParams.SenderAdmin is not null)
             {
                 if (bwoinkParams.SenderAdmin.Flags ==
@@ -718,7 +724,7 @@ namespace Content.Server.Administration.Systems
             }
 
             if (bwoinkParams.FromWebhook)
-                bwoinkText = $"{_config.GetCVar(GoobCVars.DiscordReplyPrefix)}{bwoinkText}";
+                bwoinkText = $"{GetDiscordPrefix(bwoinkParams)}{bwoinkText}"; // GraveShift - the bot has a prefix of its own
 
             bwoinkText = $"{(bwoinkParams.Message.AdminOnly ? Loc.GetString("bwoink-message-admin-only") : !bwoinkParams.Message.PlaySound ? Loc.GetString("bwoink-message-silent") : "")} {bwoinkText}: ";
             var messageStart = bwoinkText; // GraveShift
@@ -737,7 +743,7 @@ namespace Content.Server.Administration.Systems
 
             string adminPrefixWebhook = "";
 
-            if (_config.GetCVar(CCVars.AhelpAdminPrefixWebhook) && bwoinkParams.SenderAdmin is not null && bwoinkParams.SenderAdmin.Title is not null)
+            if ((_config.GetCVar(CCVars.AhelpAdminPrefixWebhook) || bwoinkParams.FromBot) /* GraveShift */ && bwoinkParams.SenderAdmin is not null && bwoinkParams.SenderAdmin.Title is not null)
             {
                 adminPrefixWebhook = $"[bold]\\[{FormattedMessage.EscapeText(bwoinkParams.SenderAdmin.Title)}\\][/bold] "; // GraveShift - escaped
             }
@@ -745,7 +751,7 @@ namespace Content.Server.Administration.Systems
             // Notify player
             if (_playerManager.TryGetSessionById(bwoinkParams.Message.UserId, out var session) && !bwoinkParams.Message.AdminOnly)
             {
-                if (!admins.Contains(session.Channel))
+                if (!admins.Contains(session.Channel) && !IsKeptForLater(bwoinkParams, session)) // GraveShift - not twice
                 {
                     // If _overrideClientName is set, we generate a new message with the override name. The admins name will still be the original name for the webhooks.
                     if (_overrideClientName != string.Empty)
@@ -762,7 +768,7 @@ namespace Content.Server.Administration.Systems
                             overrideMsgText = senderName; // Not an admin, name is not overridden.
 
                         if (bwoinkParams.FromWebhook)
-                            overrideMsgText = $"{_config.GetCVar(GoobCVars.DiscordReplyPrefix)}{overrideMsgText}";
+                            overrideMsgText = $"{GetDiscordPrefix(bwoinkParams)}{overrideMsgText}"; // GraveShift
 
                         overrideMsgText = $"{(bwoinkParams.Message.PlaySound ? "" : "(S) ")}{overrideMsgText}: {escapedText}";
 
@@ -777,7 +783,9 @@ namespace Content.Server.Administration.Systems
                 }
             }
 
-            var sendsWebhook = _webhookUrl != string.Empty;
+            RaiseMessageEvent(bwoinkParams, session, adminColor); // GraveShift
+
+            var sendsWebhook = WebhookAllowed; // GraveShift, was _webhookUrl != string.Empty
             if (sendsWebhook && bwoinkParams.SendWebhook)
             {
                 if (!_messageQueues.ContainsKey(msg.UserId))
@@ -806,7 +814,7 @@ namespace Content.Server.Administration.Systems
                 _messageQueues[msg.UserId].Enqueue(GenerateAHelpMessage(messageParams));
             }
 
-            if (admins.Count != 0 || sendsWebhook)
+            if (admins.Count != 0 || HasDiscordRelay) // GraveShift, was sendsWebhook
                 return;
 
             // No admin online, let the player know
@@ -962,6 +970,11 @@ namespace Content.Server.Administration.Systems
         public bool FromWebhook { get; set; }
         public string? RoleName { get; set; }
         public string? RoleColor { get; set; }
+
+        /// <summary>
+        /// GraveShift - written on Discord and passed on by the bot, which has checked who it is. <see cref="FromWebhook"/> is set too.
+        /// </summary>
+        public bool FromBot { get; init; }
 
         public BwoinkParams(
             SharedBwoinkSystem.BwoinkTextMessage message,

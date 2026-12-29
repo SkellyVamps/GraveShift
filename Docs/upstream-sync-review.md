@@ -3863,3 +3863,72 @@ buttons, forms, rights, staff log, stop switch, set-up) and the linking of accou
 - The Release build, the YAML linter and all 164 tests under `_GraveShift.Discord` pass, those of the database on SQLite and on PostgreSQL 16. The existing tests
   on database, administration, account linking, patrons and Grave Coins pass too (391).
 - Not tried: the real Discord. All tests use a stand-in for it.
+
+## Discord bot "Night Clerk", stages 2 and 3: admin help, admin chat, rounds, 2026-12-29
+
+Admin help gets a thread for each conversation, admin chat is connected both ways, and each round has a message with a thread. There is a new database migration
+(`GraveShiftDiscordAhelp`): **back up the database before the first start.**
+
+### Decided by the owner
+
+| Question | Answer |
+|---|---|
+| Titles in admin help | Only on answers from Discord. In the game nothing changes for staff who answer there |
+| Webhooks for admin help and unanswered admin help | Silent while the bot is connected. They step in when it is away |
+| Round messages | One for each round. The thread is locked during the round, and the bot posts nothing in it then |
+| Summary after the round | Numbers and game mode, no names of players |
+
+### Choices made while building, all easy to change
+
+Rights and admin chat:
+
+- **Staff with a server ban have no rights on Discord until the ban is gone**, also if only a former or extra account is banned. A role ban does not count. Before, a banned
+  admin could still write in admin chat and answer players through Discord. The same check covers the staff commands of later stages.
+- With a bot, the older way from Discord into admin chat is closed for good, because it does not check who writes.
+- Lines that are too long for the game are cut, and the writer is told.
+
+Admin help:
+
+- In the thread, staff always have a title in front of the name, "Staff" if the account has none.
+- Closing puts the thread away but does not lock it. A new line opens it again. The Close button also works while the stop switch is on.
+- A `//` alone on a line, or at the start or end of a word inside a line, stops the whole message. Addresses such as `https://` are fine.
+- Most hints of the bot come once in 10 minutes per person. Those for a `//` inside a line and for a picture with words come every time.
+- **One player can't flood a thread.** If about 190,000 characters wait for it (100 long posts, one or two minutes of work for Discord), more from this player is left out
+  on Discord until it has caught up, and one line says how many posts were left out. The game shows all of it. If staff close a conversation or the player is banned while more
+  than 10 posts of the player wait, those are left out too.
+- A player who is loading or waits in the queue gets an answer once, when they are in the game. Before, it came twice.
+- If a conversation can't be opened or a line can't be posted, the bot tries again every minute. The webhook does not step in for that while the bot is connected,
+  because it goes to the same Discord.
+- What waits stays in the database until Discord or the webhook has confirmed it. A webhook that fails gets it again after a minute, in several posts if it is long.
+- If Discord does not say within a minute whether the bot may use a channel, the webhooks step in.
+
+Rounds:
+
+- **Members can't mention the role "New Lobby".** Only the bot can, with the right Mention Everyone in the channel. Otherwise anybody could ring for all others.
+- The ping is part of the round message. A message that has to be made again does not ping a second time. There is one ping in 30 minutes at most.
+- The message for a new lobby can come up to 5 seconds late. Changes show after 20 seconds at the earliest, or after 60 if only the clock moved.
+- The alert level can be read by people outside the round, as decided. It does give something away.
+- The summary says who won only for nuclear operatives, xenomorphs, cosmic cult and shadowlings.
+- OOC lines from Discord show "[Discord]" and the name in the game, without title, patron colour or icon. Somebody banned only hears that the line was not passed on.
+- When staff erase a player, their OOC lines go from the thread on Discord too, but only from the newest thread and not after a restart of the server.
+- OOC that Discord did not take before the start of the round is dropped then, and not tried again.
+
+### Open for the owner
+
+- **A role of your own for the lobby ping (`discord.round_end_role`).** Should the button hand out that role too? For now it does not, because such a role could carry
+  rights, and the message says that staff hand it out. With the setting empty the button gives and takes the bot's own role "New Lobby".
+
+### Known limits
+
+- What staff write in a closed thread while the bot is away is not passed on later, and they get no hint.
+- If the webhook takes over while a post is on its way to Discord, that one line can appear in both places.
+- A line of OOC that is just being handed to Discord when the round starts can still arrive.
+
+### Checks
+
+- The Release build, the YAML linter and all 268 tests under `_GraveShift.Discord` pass, those of the database on SQLite and on PostgreSQL. So do 262 existing tests that
+  the changes can affect (admin help, administration, chat, database, round flow, game modes).
+- The complete integration tests were not run on this state.
+- Not tried: the real Discord, above all posting in a thread that was put away, locking, deleting messages of staff, and rate limits. All tests use a stand-in for it.
+- No test covers: a missing right to delete messages in admin help, the notice about a ban, the clean-up after 3 days in the running bot, the sentences about who won,
+  the goodbye when the server stops, and a change of the round channel during a round.

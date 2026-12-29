@@ -69,6 +69,15 @@ public sealed class BwoinkRelayTest : GameTest
         _listener = null;
     }
 
+    /// <summary>
+    /// The next test gets the same server.
+    /// </summary>
+    [TearDown]
+    public async Task ResetRelay()
+    {
+        await Server.WaitPost(() => _bwoink.BotRelay = BwoinkBotRelay.Off);
+    }
+
     [Test]
     public async Task EmbedsLinkToEarlierOnes()
     {
@@ -123,6 +132,38 @@ public sealed class BwoinkRelayTest : GameTest
         await Send("again");
         await WaitFor(() => _posts.Count == 3, "The player whose message failed is not relayed anymore.");
         Assert.That(_posts[2], Does.Contain("again").And.Not.Contain(LinkStart));
+    }
+
+    [Test]
+    [Description("The webhook is silent while the Discord bot is there or will be in a moment. When the bot is away, it takes what waits.")]
+    public async Task SilentWhileTheBotDoesIt()
+    {
+        IgnoreInDebug();
+        await StartWebhook(true);
+        var player = ServerSession!.UserId;
+
+        foreach (var relay in new[] { BwoinkBotRelay.On, BwoinkBotRelay.Waiting })
+        {
+            await Server.WaitPost(() => _bwoink.BotRelay = relay);
+            await Send("for the bot");
+            await RunTicks(20);
+            Assert.That(await PassToWebhook(player, "for the bot too"), Is.EqualTo(0));
+            await RunTicks(20);
+            Assert.That(_posts, Is.Empty, $"{relay}");
+        }
+
+        await Server.WaitPost(() => _bwoink.BotRelay = BwoinkBotRelay.Off);
+        Assert.That(await PassToWebhook(player, "first", "second"), Is.EqualTo(2));
+        Assert.That(_posts, Has.Count.EqualTo(1));
+        Assert.That(_posts[0], Does.Contain("first\nsecond").And.Not.Contain("for the bot"));
+    }
+
+    private async Task<int> PassToWebhook(NetUserId player, params string[] lines)
+    {
+        Task<int>? task = null;
+        await Server.WaitPost(() => task = _bwoink.PassToWebhook(player, lines, false));
+        await WaitFor(() => task!.IsCompleted, "The webhook did not answer.");
+        return await task!;
     }
 
     [Test]

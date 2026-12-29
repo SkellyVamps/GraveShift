@@ -18,11 +18,12 @@ namespace Content.Goobstation.Server._GraveShift.Discord.Core;
 /// <param name="Account">The main account. Other accounts never give anything.</param>
 /// <param name="Name">Name of the main account.</param>
 /// <param name="Admin">
-/// Rights and title. Null for players, for suspended staff, and for staff who have not confirmed their link in the game.
+/// Rights and title. Null for players, for suspended or banned staff, and for staff who have not confirmed their link in the game.
 /// Staff who stepped down in the game keep their rights on Discord, so do not look at <see cref="AdminData.Active"/>.
 /// </param>
 /// <param name="Unconfirmed">Whether the account has rights that don't count, because its owner has not typed "clerkconfirm" yet.</param>
-public sealed record ClerkActor(ulong Discord, NetUserId Account, string Name, AdminData? Admin, bool Unconfirmed)
+/// <param name="Banned">Whether the account has rights that don't count, because of a server ban. See <see cref="ClerkRights.IsBanned"/>.</param>
+public sealed record ClerkActor(ulong Discord, NetUserId Account, string Name, AdminData? Admin, bool Unconfirmed, bool Banned = false)
 {
     /// <summary>
     /// Whether the person has all of these rights.
@@ -70,7 +71,25 @@ public sealed partial class ClerkRights(ClerkSystem clerk)
         // Staff who stepped down keep their rights on Discord.
         var admin = Connected(link.Player) ?? (await _admins.GetAdminDataOffline(link.Player))?.Data;
         var unconfirmed = admin != null && link.RightsConfirmedAt == null;
-        return new ClerkActor(discord, link.Player, link.PlayerName, unconfirmed ? null : admin, unconfirmed);
+        // Whoever may not enter the game does not act there through Discord either. Players are not looked at, they have no rights to lose.
+        var banned = admin != null && !unconfirmed && await IsBanned(discord);
+        return new ClerkActor(discord, link.Player, link.PlayerName, unconfirmed || banned ? null : admin, unconfirmed, banned);
+    }
+
+    /// <summary>
+    /// Whether any account that is or was linked to this person has an active server ban. Unlinking does not help.
+    /// </summary>
+    public async Task<bool> IsBanned(ulong discord)
+    {
+        var links = await _db.GetDiscordLinksAsync(discord);
+        var history = await _db.GetDiscordLinkHistoryAsync(discord);
+        foreach (var account in links.Select(link => link.Player).Concat(history.Select(link => link.Player)).Distinct())
+        {
+            if ((await _db.GetBansAsync(null, account, null, null, includeUnbanned: false)).Count > 0)
+                return true;
+        }
+
+        return false;
     }
 
     private AdminData? Connected(NetUserId account)

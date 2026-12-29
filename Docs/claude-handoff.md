@@ -33,10 +33,14 @@ Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the
 `Docs/upstream-sync-review.md`, "Discord bot Night Clerk". The bot runs inside the game server; code in `Content.Goobstation.Server/_GraveShift/Discord/`
 (core and features) and `Content.Server/_GraveShift/Discord/` (network side), tests in `Tests/_GraveShift/Discord/`.
 
-- **Stage 1, built, not tried on a real Discord:** connection, commands, buttons, forms, rights, staff log, stop switch, account linking.
-- **Still to build, in this order:** 2 admin help and admin chat, 3 round messages and round thread, 4 lookup, standing roles and private messages,
-  5 staff commands, 6 ban appeals, 7 patron perks, 8 end of the guide and the trial.
-- All Discord tests in one process can run out of memory: run `ClerkCoreTest` and `ClerkDispatchTest` separately from the others.
+- **Built, not tried on a real Discord:** stage 1 (connection, commands, buttons, forms, rights, staff log, stop switch, account linking), stage 2 (`Ahelp/`,
+  `AdminChat/`; the game's side is in `Content.Server/_GraveShift/Administration/BwoinkSystem.Discord.cs`) and stage 3 (`Rounds/`: round messages, round thread
+  with OOC, ping for a new lobby).
+- Stage 2 brings the database migration `GraveShiftDiscordAhelp`. The owner should back up the database before the first start with it.
+- **Still to build, in this order:** 4 lookup, standing roles and private messages, 5 staff commands, 6 ban appeals, 7 patron perks, 8 end of the guide and the
+  trial. Also open: the stop switch (`clerkstop`) has to survive a restart of the server until somebody types `clerkstart` (owner, 2026-12-29).
+- All Discord tests in one process can run out of memory. Run them in four parts: `ClerkCoreTest`, `ClerkDispatchTest`, then `ClerkRound`, `ClerkOoc`, `ClerkAhelp`,
+  `ClerkAdminChat` and `ClerkBridge` together, then the rest. The relay of admin help to a webhook only works in Release builds, so its tests do too.
 
 ## Built and play-tested once: three GraveShift-original features
 

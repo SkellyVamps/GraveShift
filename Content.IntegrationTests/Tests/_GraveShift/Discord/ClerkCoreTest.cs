@@ -335,6 +335,30 @@ public sealed class ClerkCoreTest : ClerkTest
     }
 
     [Test]
+    [Description("The check also names rights that are only nice to have, and roles from the settings that do not exist.")]
+    public async Task CheckNamesWishesAndRoles()
+    {
+        await Server.WaitPost(() =>
+        {
+            Clerk.AddChannel(ClerkCVars.LinkChannel, ClerkPermissions.SendMessages, "the test", wants: ClerkPermissions.ManageMessages);
+            Clerk.AddRoleSetting(CCVars.DiscordAhelpMention, "the test role");
+        });
+        Discord.Channels[LinkChannel] = new ClerkChannelCheck(true, ClerkChannelKind.Text, "link", ~ClerkPermissions.ManageMessages);
+        await ChangeState(ClerkState.Ready);
+        Assert.That(Clerk.ChannelWorks(ClerkCVars.LinkChannel), "It works without that right.");
+
+        await Set(CCVars.DiscordAhelpMention, "77");
+        var check = (await AsAdministrator("clerk check")).Text;
+        Assert.That(check, Does.Contain("the test: it runs, but I could do more with these rights: Manage Messages.")
+            .And.Contain($"the test role: there is no role with the number in {CCVars.DiscordAhelpMention.Name}."));
+
+        Discord.Roles.Add(new FakeRole { Id = 77, Name = "Staff" });
+        Assert.That((await AsAdministrator("clerk check")).Text, Does.Contain("\u2713 the test role: <@&77>"));
+        await Set(CCVars.DiscordAhelpMention, "");
+        Assert.That((await AsAdministrator("clerk check")).Text, Does.Contain("\u2713 the test role: no role is set"));
+    }
+
+    [Test]
     [Description("The bot posts its messages with buttons by itself, and makes its roles once.")]
     public async Task PanelsAndRoles()
     {
@@ -364,6 +388,7 @@ public sealed class ClerkCoreTest : ClerkTest
         var role = Discord.Roles.Single(r => r.Name == "Test role");
         Assert.That(role.Color, Is.EqualTo(0x123456));
         Assert.That(await OnServer(() => Clerk.GetRole("core-test")), Is.EqualTo(role.Id));
+        Assert.That(Discord.Roles.Single(r => r.Name == "New Lobby").Mentionable, Is.False, "Every member could ring for all others.");
         Assert.That((await AsAdministrator("clerk roles")).Text, Does.StartWith("All my roles exist"));
 
         role.Position = 100;

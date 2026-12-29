@@ -15,6 +15,7 @@ using Content.Server.Administration.Managers;
 using Content.Server.Database;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
+using Content.Shared.Database;
 using Microsoft.Data.Sqlite;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
@@ -68,6 +69,8 @@ public abstract class ClerkTest : GameTest
     // What the bot stores, and bans, which these tests also make. What depends on a row has to come before it.
     private static readonly string[] Tables =
     [
+        "gs_ahelp_outbox",
+        "gs_ahelp_pending",
         "gs_discord_message",
         "gs_discord_role",
         "gs_link_reward",
@@ -274,6 +277,26 @@ public abstract class ClerkTest : GameTest
                 Assert.That(await Db.ConfirmDiscordRightsAsync(Player, user, Clock.Now));
             return true;
         });
+    }
+
+    /// <summary>
+    /// Puts a server ban on an account, without the game doing anything about it.
+    /// </summary>
+    protected async Task Ban(NetUserId account, DateTimeOffset? end = null)
+    {
+        await OnServer(() => Db.AddBanAsync(new BanDef(null,
+            BanType.Server,
+            [account],
+            [],
+            [],
+            DateTimeOffset.UtcNow - TimeSpan.FromDays(2),
+            end,
+            [],
+            TimeSpan.Zero,
+            "test",
+            NoteSeverity.High,
+            null,
+            null)));
     }
 
     /// <summary>

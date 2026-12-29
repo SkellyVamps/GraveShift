@@ -45,14 +45,21 @@ public sealed partial class BwoinkSystem
         }
         catch (Exception e)
         {
-            // The message of the exception can name the address, which is a secret. A new embed that got no answer stays
-            // without an id, so the player's next message sends its text again.
-            Log.Error($"Could not relay an admin help message to Discord ({e.GetType().Name}).\n{e.StackTrace}");
+            // A new embed that got no answer stays without an id, so the player's next message sends its text again.
+            LogRelayError(e);
         }
         finally
         {
             _processingChannels.Remove(userId);
         }
+    }
+
+    /// <summary>
+    /// The message of the exception can name the address, which is a secret.
+    /// </summary>
+    private void LogRelayError(Exception e)
+    {
+        Log.Error($"Could not relay an admin help message to Discord ({e.GetType().Name}).\n{e.StackTrace}");
     }
 
     /// <summary>

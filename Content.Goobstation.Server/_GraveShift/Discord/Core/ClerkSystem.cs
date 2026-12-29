@@ -17,11 +17,13 @@ namespace Content.Goobstation.Server._GraveShift.Discord.Core;
 /// <param name="Setting">Holds the number of the channel. Empty switches the feature off.</param>
 /// <param name="Needs">What the bot must be allowed to do there.</param>
 /// <param name="Feature">What it is for, in plain words for the check, such as "linking".</param>
+/// <param name="Wants">What the feature also uses there but can do without. "/clerk check" names what is missing.</param>
 public sealed record ClerkChannelUse(
     CVarDef<string> Setting,
     ClerkPermissions Needs,
     string Feature,
-    ClerkChannelKind Kind = ClerkChannelKind.Text);
+    ClerkChannelKind Kind = ClerkChannelKind.Text,
+    ClerkPermissions Wants = ClerkPermissions.None);
 
 /// <summary>
 /// The core of the Night Clerk, the Discord bot. Every feature is a system of its own, which registers here in its Initialize what it
@@ -91,6 +93,11 @@ public sealed partial class ClerkSystem : EntitySystem
     };
 
     /// <summary>
+    /// Whether there is a bot at all, also one that has a fault or is away.
+    /// </summary>
+    public bool IsUsed => State != ClerkState.Off || _cfg.GetCVar(CCVars.DiscordToken) != string.Empty;
+
+    /// <summary>
     /// Every 5 seconds while a token is set, also on an empty server. Whoever is not done yet is left out until they are.
     /// </summary>
     public event Func<Task>? Heartbeat;
@@ -130,13 +137,15 @@ public sealed partial class ClerkSystem : EntitySystem
     /// Names a channel that a feature uses, so that the bot can check it and say what is wrong.
     /// </summary>
     /// <param name="feature">What it is for, in plain words, such as "linking".</param>
+    /// <param name="wants">What the feature also uses there but can do without.</param>
     public void AddChannel(
         CVarDef<string> setting,
         ClerkPermissions needs,
         string feature,
-        ClerkChannelKind kind = ClerkChannelKind.Text)
+        ClerkChannelKind kind = ClerkChannelKind.Text,
+        ClerkPermissions wants = ClerkPermissions.None)
     {
-        _channels = _channels.Add(new ClerkChannelUse(setting, needs, feature, kind));
+        _channels = _channels.Add(new ClerkChannelUse(setting, needs, feature, kind, wants));
         Subs.CVar(_cfg, setting, _ => CheckChannelsSoon());
     }
 
@@ -208,6 +217,8 @@ public sealed partial class ClerkSystem : EntitySystem
     {
         base.PostInject();
 
+        // Features ask in their Initialize, which can come before ours.
+        _notReadySince = Clock.GetUtcNow();
         _commandRetry = new ClerkRetry(this);
         Outbox = new ClerkOutbox(this);
         Rights = IoCManager.InjectDependencies(new ClerkRights(this));

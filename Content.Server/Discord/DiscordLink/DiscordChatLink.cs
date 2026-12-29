@@ -21,6 +21,18 @@ public sealed partial class DiscordChatLink : IPostInjectInit
     private ulong? _oocChannelId;
     private ulong? _adminChannelId;
 
+    // GraveShift start
+    /// <summary>
+    /// Whether the Discord bot connects admin chat. It checks who writes, so with a bot the way without a check stays closed.
+    /// </summary>
+    public bool AdminChatByBot { get; set; }
+
+    /// <summary>
+    /// OOC and admin chat that somebody has written in the game: text, name and channel. Both are as they were written.
+    /// </summary>
+    public event Action<string, string, ChatChannel>? OnGameMessage;
+    // GraveShift end
+
     public void Initialize()
     {
         _discordLink.OnMessageReceived += OnMessageReceived;
@@ -57,7 +69,7 @@ public sealed partial class DiscordChatLink : IPostInjectInit
             return;
         }
 
-        _oocChannelId = ulong.Parse(channelId);
+        _oocChannelId = ReadChannel(CCVars.OocDiscordChannelId, channelId); // GraveShift, was ulong.Parse, which throws on a typing mistake
     }
 
     private void OnAdminChannelIdChanged(string channelId)
@@ -68,7 +80,17 @@ public sealed partial class DiscordChatLink : IPostInjectInit
             return;
         }
 
-        _adminChannelId = ulong.Parse(channelId);
+        _adminChannelId = ReadChannel(CCVars.AdminChatDiscordChannelId, channelId); // GraveShift, was ulong.Parse
+    }
+
+    // GraveShift
+    private ulong? ReadChannel(CVarDef<string> setting, string value)
+    {
+        if (ulong.TryParse(value, out var number))
+            return number;
+
+        _sawmill.Error($"{setting.Name} is not the number of a channel. It is ignored.");
+        return null;
     }
 
     private void OnMessageReceived(Message message)
@@ -82,7 +104,7 @@ public sealed partial class DiscordChatLink : IPostInjectInit
         {
             _taskManager.RunOnMainThread(() => _chatManager.SendHookOOC(message.Author.Username, contents));
         }
-        else if (message.ChannelId == _adminChannelId)
+        else if (!AdminChatByBot /* GraveShift */ && message.ChannelId == _adminChannelId)
         {
             _taskManager.RunOnMainThread(() => _chatManager.SendHookAdmin(message.Author.Username, contents));
         }
@@ -90,6 +112,12 @@ public sealed partial class DiscordChatLink : IPostInjectInit
 
     public async void SendMessage(string message, string author, ChatChannel channel)
     {
+        // GraveShift start
+        OnGameMessage?.Invoke(message, author, channel);
+        if (AdminChatByBot && channel == ChatChannel.AdminChat)
+            return;
+        // GraveShift end
+
         var channelId = channel switch
         {
             ChatChannel.OOC => _oocChannelId,

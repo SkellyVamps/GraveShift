@@ -44,6 +44,8 @@ ipintel_bad_rating = 0.95
 flavor_text = false
 
 [admin]
+# Channel that is connected with admin chat by the Night Clerk, see [discord]. Only staff may see this channel!
+chat_discord_channel_id = ""
 # Should players be able to see their own notes?
 see_own_notes = false
 # Should admins count towards the max players count?
@@ -168,8 +170,11 @@ rp_update_webhook = ""
 # Example: rp_medium_message = "**Medium roleplay starts now!**\nBack to light on {next}. {round}"
 rp_light_message = ""
 rp_medium_message = ""
-# Role ID to ping when the round ends.
+# Number of the role that is pinged when the round ends. With the Night Clerk it is the role that is pinged for a new lobby.
+# If it is empty, the Night Clerk uses a role of its own, "New Lobby".
 round_end_role = ""
+# Number of the staff role that is pinged when a player asks for help and no admin is active in the game. Empty for no ping.
+on_call_ping = ""
 # More Discord webhooks. Take away the # in front of a line to use it.
 # Ahelp messages that no admin has answered.
 #on_call_webhook = ""
@@ -207,6 +212,17 @@ link_reward = 500
 link_reward_hours = 5
 # How many days players wait after they unlinked themselves until they can do it again.
 unlink_days = 30
+# Channel for admin help. Each conversation gets a thread, and what staff write there goes to the player. Only staff may see this channel!
+# While the bot is online, the webhooks for admin help above stay silent. They step in when it is away.
+ahelp_channel_id = ""
+# How many minutes after the end of the round these conversations are closed. The next lobby closes them in any case.
+ahelp_close_minutes = 30
+# Channel with one message for each round, and a thread in which people chat with the lobby before and after the round.
+# While the bot is online, "round_update_webhook" stays silent.
+round_channel_id = ""
+# How many minutes must lie between two pings for a new lobby.
+lobby_ping_minutes = 30
+# Admin chat has its setting under [admin].
 
 [rmc]
 # Address of the Discord channel in which players link their accounts, in full: "https://discord.com/channels/..."

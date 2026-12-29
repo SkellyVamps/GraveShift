@@ -298,6 +298,9 @@ public sealed partial class ClerkSystem
         if (actor.Has(route.Need))
             return null;
 
+        if (actor.Banned)
+            return Loc.GetString("clerk-banned");
+
         return actor.Unconfirmed
             ? Loc.GetString("clerk-need-confirm")
             : Loc.GetString("clerk-denied", ("right", route.Need.ToString()));

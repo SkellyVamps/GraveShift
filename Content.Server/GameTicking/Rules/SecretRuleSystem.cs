@@ -48,6 +48,7 @@ public sealed partial class SecretRuleSystem : GameRuleSystem<SecretRuleComponen
 
         Log.Info($"Selected {preset.ID} as the secret preset.");
         _adminLogger.Add(LogType.EventStarted, $"Selected {preset.ID} as the secret preset.");
+        ent.Comp1.Preset = preset.ID; // GraveShift
 
         foreach (var rule in preset.Rules)
         {

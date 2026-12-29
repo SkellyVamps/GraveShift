@@ -32,6 +32,11 @@ namespace Content.Client.Administration.UI.Bwoink
 
         private PlayerInfo? _currentPlayer;
 
+        /// <summary>
+        /// GraveShift - to be called when it is no longer used, or the admin manager would keep it for ever.
+        /// </summary>
+        public void Release() => _adminManager.AdminStatusUpdated -= UpdateButtons;
+
         public BwoinkControl()
         {
             RobustXamlLoader.Load(this);

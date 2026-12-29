@@ -13,6 +13,8 @@ public abstract partial class ServerDbContext
     public DbSet<LinkReward> LinkReward { get; set; } = default!;
     public DbSet<DiscordRole> DiscordRole { get; set; } = default!;
     public DbSet<DiscordBotMessage> DiscordBotMessage { get; set; } = default!;
+    public DbSet<AhelpPending> AhelpPending { get; set; } = default!;
+    public DbSet<AhelpOutbox> AhelpOutbox { get; set; } = default!;
 
     private static void GraveShiftDiscordOnModelCreating(ModelBuilder modelBuilder)
     {
@@ -29,6 +31,13 @@ public abstract partial class ServerDbContext
             .HasOne(e => e.Player)
             .WithMany()
             .HasForeignKey(e => e.PlayerId)
+            .HasPrincipalKey(p => p.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<AhelpPending>()
+            .HasOne(e => e.Player)
+            .WithMany()
+            .HasForeignKey(e => e.PlayerUserId)
             .HasPrincipalKey(p => p.UserId)
             .OnDelete(DeleteBehavior.Cascade);
     }
@@ -132,4 +141,96 @@ public sealed class DiscordBotMessage
     /// Always UTC.
     /// </summary>
     public DateTime UpdatedAt { get; set; }
+}
+
+/// <summary>
+/// An answer from staff to a player who had left. It is deleted once the player got it. Never one that only staff may see.
+/// </summary>
+[Table("gs_ahelp_pending")]
+public sealed class AhelpPending
+{
+    [Key]
+    public int Id { get; set; }
+
+    public Guid PlayerUserId { get; set; }
+
+    public Player Player { get; set; } = default!;
+
+    /// <summary>
+    /// A plain column without a foreign key.
+    /// </summary>
+    public Guid SenderUserId { get; set; }
+
+    /// <summary>
+    /// Name, title and colour as they were when it was written.
+    /// </summary>
+    [Required, StringLength(128)]
+    public string SenderName { get; set; } = default!;
+
+    [StringLength(256)]
+    public string? SenderTitle { get; set; }
+
+    [Required, StringLength(64)]
+    public string SenderColor { get; set; } = default!;
+
+    /// <summary>
+    /// Whether it was written on Discord, and not in the game.
+    /// </summary>
+    public bool FromDiscord { get; set; }
+
+    [Required]
+    public string Message { get; set; } = default!;
+
+    /// <summary>
+    /// Always UTC.
+    /// </summary>
+    public DateTime SentAt { get; set; }
+
+    /// <summary>
+    /// A plain column without a foreign key.
+    /// </summary>
+    public int? RoundId { get; set; }
+}
+
+/// <summary>
+/// A line of admin help on its way to Discord. It is deleted once Discord has confirmed it or a webhook took it over.
+/// </summary>
+[Table("gs_ahelp_outbox")]
+[Index(nameof(CreatedAt))]
+public sealed class AhelpOutbox
+{
+    [Key]
+    public int Id { get; set; }
+
+    /// <summary>
+    /// Whose conversation it is. A plain column without a foreign key.
+    /// </summary>
+    public Guid PlayerUserId { get; set; }
+
+    /// <summary>
+    /// The kind of thread it goes to, as in <see cref="DiscordBotMessage.Kind"/>.
+    /// </summary>
+    [Required, StringLength(32)]
+    public string ThreadKind { get; set; } = default!;
+
+    /// <summary>
+    /// Finished for Discord.
+    /// </summary>
+    [Required]
+    public string Text { get; set; } = default!;
+
+    /// <summary>
+    /// Whether nobody in the game could answer it.
+    /// </summary>
+    public bool Unanswered { get; set; }
+
+    /// <summary>
+    /// A plain column without a foreign key.
+    /// </summary>
+    public int RoundId { get; set; }
+
+    /// <summary>
+    /// Always UTC.
+    /// </summary>
+    public DateTime CreatedAt { get; set; }
 }

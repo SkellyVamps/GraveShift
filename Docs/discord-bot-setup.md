@@ -55,7 +55,7 @@ If the token was ever seen by somebody else, click **Reset Token** again and put
    - Manage Roles
    - Embed Links
    - Read Message History
-   - Mention Everyone (the bot only uses it to ping the one role you choose for staff)
+   - Mention Everyone (the bot only uses it to ping two roles: the one you choose for staff, and the one for a new lobby)
 
    Do **not** tick Administrator. The bot does not need it, and it would make a stolen token far more dangerous.
 4. Copy the address at the bottom, open it in your browser, choose your Discord server and confirm.
@@ -89,13 +89,17 @@ finger on it instead.
 
 ## 6. Make the channels
 
-You need these three text channels now. The names are up to you.
+You need the first three channels in any case. Each of the others switches on one more feature, so you can also add them later. All are text channels,
+and the names are up to you.
 
 | Channel | What it is for | Everyone | Staff |
 |---|---|---|---|
 | `account-linking` | The bot posts a message there with a button for linking accounts | can read, cannot write | same |
 | `bot-commands` | Staff give their commands to the bot here | cannot see it | can read and write |
 | `bot-log` | The bot writes down here what staff did, and what is wrong with its settings | cannot see it | can read, cannot write |
+| `admin-help` | Every player who asks for help in the game gets a thread here. What staff write in the thread goes to the player | cannot see it | can read, and write **only in threads** |
+| `admin-chat` | The admin chat of the game, both ways | cannot see it | can read and write |
+| `rounds` | One message for each round, with a thread. Before and after the round people chat there with the lobby | can read, cannot write | same as the role "Linked", see below |
 
 For each channel:
 
@@ -106,13 +110,23 @@ For each channel:
 4. Add the role `Night Clerk` and give it the green tick for **View Channel**, **Send Messages**, **Embed Links** and **Read Message History**.
    Without this the bot is locked out of private channels like everybody else.
 
+Two channels need a little more:
+
+- **`admin-help`**: give `Night Clerk` also **Create Public Threads**, **Send Messages in Threads**, **Manage Threads**, **Manage Messages** and **Mention
+  Everyone**. Give your staff role **Send Messages in Threads**, and the red cross for **Send Messages**.
+- **`rounds`**: give `Night Clerk` also **Create Public Threads**, **Send Messages in Threads**, **Manage Threads** and **Mention Everyone**. Give `@everyone` the red cross for **Send
+  Messages**, **Send Messages in Threads** and **Create Public Threads**. Later, when the bot has made the role "Linked" (step 9), add that role here with the green tick
+  for **Send Messages in Threads**. Do not give staff **Manage Threads** in this channel: the thread is locked during a round, and with that right they could still write in it.
+  The game would not show it, but everybody on Discord could read it.
+  The bot pings the role for a new lobby with **Mention Everyone**. Leave **Allow anyone to @mention this role** switched off for that role. Otherwise every
+  member could ping all others who are on the list, as often as they like.
+
+**Be careful with `admin-help` and `admin-chat`.** Whoever can read them learns who is an antagonist. The bot cannot hide them from staff who are playing a round themselves.
+
 **Later**, when the features are there:
 
 | Channel | Kind | For | Who |
 |---|---|---|---|
-| Admin help | text | Conversations with players, one thread each | only staff; they write in the threads |
-| Admin chat | text | The admin chat of the game | only staff |
-| Rounds | text | One message for each round, with a thread for out-of-character chat | everyone reads; the role "Linked" may also *Send Messages in Threads* |
 | Standing | text | Who earned a high role | everyone reads |
 | Appeals start | text | The button for ban appeals. It can be the same channel as `account-linking` | everyone reads |
 | Appeals | forum | One public post for each appeal. The bot also needs *Manage Channels* in this channel, for the tags | everyone reads; the roles "Linked", "Appellant" and staff may *Send Messages in Threads* |
@@ -128,6 +142,15 @@ Open the same file as in step 2. All lines belong into the section `[discord]`, 
 | `staff_log_channel_id = ""` | The number of `bot-log`. Without it the bot refuses everything that staff want to do from Discord |
 | `staff_command_channel_ids = ""` | The number of `bot-commands`. For several channels put commas between the numbers |
 | `link_channel_id = ""` | The number of `account-linking` |
+| `ahelp_channel_id = ""` | The number of `admin-help` |
+| `on_call_ping = ""` | The staff role that is pinged when a player asks for help and no admin is active in the game: **Copy Role ID** in **Server Settings**, **Roles**. Leave it empty for no ping |
+| `round_channel_id = ""` | The number of `rounds` |
+
+Then look for the section `[admin]`:
+
+| Line | What goes between the quotes |
+|---|---|
+| `chat_discord_channel_id = ""` | The number of `admin-chat` |
 
 Then look for the section `[rmc]`. If it is not there, add it at the end of the file.
 
@@ -144,6 +167,12 @@ guild_id = "123456789012345678"
 staff_log_channel_id = "123456789012345678"
 staff_command_channel_ids = "123456789012345678"
 link_channel_id = "123456789012345678"
+ahelp_channel_id = "123456789012345678"
+on_call_ping = "123456789012345678"
+round_channel_id = "123456789012345678"
+
+[admin]
+chat_discord_channel_id = "123456789012345678"
 
 [rmc]
 discord_account_linking_message_link = "https://discord.com/channels/123456789012345678/123456789012345678"
@@ -157,7 +186,13 @@ You can leave these as they are, or change them:
 | `link_reward = 500` | Grave Coins for linking, once for each person. 0 for none |
 | `link_reward_hours = 5` | Hours that a player must have played on the server before they get these coins. Linking itself works at any time |
 | `unlink_days = 30` | How long players wait until they can unlink themselves again |
+| `ahelp_close_minutes = 30` | How long after the end of the round the conversations of admin help stay open. The next lobby closes them in any case |
+| `lobby_ping_minutes = 30` | The shortest time between two pings for a new lobby |
+| `round_end_role = ""` | The role that is pinged for a new lobby. If it is empty, the bot uses its own role "New Lobby", which players give themselves with a button |
 | `staff_actions = true` | `false` stops everything that staff can do in the game or look up from Discord |
+
+You can keep the addresses in `ahelp_webhook`, `on_call_webhook` and `round_update_webhook`. These webhooks are silent while the bot is online, and step in when it has
+been away for a minute.
 
 Leave `ooc.discord_channel_id` empty. It is an old setting of the game that passes on chat without looking at who writes.
 
@@ -179,7 +214,8 @@ on the same computer as the server, or because your name is in the config file, 
 3. Go to `bot-commands`, type `/clerk check` and send it. You can do this without a linked account, because you are an administrator on your Discord server.
 4. The bot answers with a list that only you can see. Everything with a tick is fine. Everything else says what is missing: usually a wrong channel
    number, or a right that the bot does not have in a channel. Correct it. After a change in the config file, restart the server.
-5. Send `/clerk roles` and confirm. The bot makes the role "Linked". **Later** it makes all others with the same command.
+5. Send `/clerk roles` and confirm. The bot makes the roles "Linked" and "New Lobby". **Later** it makes all others with the same command.
+   Now give "Linked" its right in the channel `rounds`, see step 6.
 6. Look at step 4 again: the role `Night Clerk` must still stand above the roles that the bot has made.
 
 ## 10. Link yourself
@@ -188,6 +224,21 @@ on the same computer as the server, or because your name is in the config file, 
 2. On Discord, go to `account-linking`, click the button and paste the code. `/link` does the same.
 3. Go back into the game, open the console and type `clerkconfirm`. This tells the bot that this Discord account may really use your staff rights. All staff
    have to do it once. Players don't. `clerkconfirm off` takes it back and ends the link.
+
+## 11. How staff use it
+
+They need to be linked and to have typed `clerkconfirm` (step 10), and their account needs the same right as in the game.
+
+| Where | Right in the game | What happens |
+|---|---|---|
+| A thread in `admin-help` | `ADMINHELP` | The player reads it in the game, with the name of your game account, your title and the word "[Discord]" |
+| `admin-chat` | `ADMINCHAT` | All staff in the game read it, with the name of your game account |
+| `bot-commands` | depends on the command | |
+
+- **Notes that the player must not see** start with `//` at the beginning of a line. Staff in the game see them, the player does not. If `//` stands in the middle of
+  a line, the bot passes on nothing and tells you so.
+- If the player has left, they get your answer when they come back.
+- Pictures stay on Discord. Only the text goes into the game.
 
 ## If something is wrong
 

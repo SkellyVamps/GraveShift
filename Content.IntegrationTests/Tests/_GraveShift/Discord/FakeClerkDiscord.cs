@@ -253,8 +253,24 @@ public sealed class FakeClerkDiscord : IClerkDiscord
             if (nonce != null && Messages.Find(m => m.Nonce == nonce && m.Channel == channel) is { } old)
                 return old.Id;
 
+            Unarchive(channel);
             return Add(NextId(), channel, post, nonce);
         });
+    }
+
+    /// <summary>
+    /// As on Discord, a new message wakes up a sleeping thread. A locked one has to be opened first.
+    /// </summary>
+    private void Unarchive(ulong channel)
+    {
+        if (Threads.Find(t => t.Id == channel) is not { } thread)
+            return;
+
+        if (thread.Deleted)
+            throw Gone("thread");
+        if (thread is { Archived: true, Locked: true })
+            throw new ClerkException(ClerkErrorKind.Rejected, "The thread is archived.");
+        thread.Archived = false;
     }
 
     private ulong Add(ulong id, ulong channel, ClerkPost post, string? nonce = null, bool isPrivate = false)
@@ -295,7 +311,14 @@ public sealed class FakeClerkDiscord : IClerkDiscord
     {
         return Do(nameof(OpenThread), () =>
         {
-            // On Discord too, a thread has the number of its message.
+            // On Discord too, a thread has the number of its message, and a message has only one.
+            if (fromMessage is { } message)
+            {
+                Find(channel, message);
+                if (Threads.Any(t => t.Id == message))
+                    throw new ClerkException(ClerkErrorKind.Rejected, "The message has a thread already.");
+            }
+
             var thread = new FakeThread { Id = fromMessage ?? NextId(), Parent = channel, Name = name };
             Threads.Add(thread);
             return thread.Id;

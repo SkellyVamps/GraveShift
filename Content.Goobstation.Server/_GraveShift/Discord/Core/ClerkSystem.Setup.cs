@@ -40,11 +40,17 @@ public sealed partial class ClerkSystem
 
     private readonly List<ClerkPanel> _panels = new();
     private readonly List<ClerkRoleUse> _roles = new();
+    private readonly List<(CVarDef<string> Setting, string Feature)> _roleSettings = new();
 
     /// <summary>
     /// What Discord said about each channel last. Channels that were not checked yet are missing.
     /// </summary>
     private readonly Dictionary<ulong, ClerkChannelCheck> _checks = new();
+
+    /// <summary>
+    /// Since when Discord has been asked about a channel, for those that are missing in <see cref="_checks"/>.
+    /// </summary>
+    private readonly Dictionary<ulong, DateTimeOffset> _askedSince = new();
 
     /// <summary>
     /// The faults that staff have been told about.
@@ -95,6 +101,16 @@ public sealed partial class ClerkSystem
     }
 
     /// <summary>
+    /// Names a setting with the number of a role that the owner chooses, such as the one that is pinged for something, so that
+    /// "/clerk check" can say whether there is such a role. Call it in Initialize.
+    /// </summary>
+    /// <param name="feature">What it is for, in plain words.</param>
+    public void AddRoleSetting(CVarDef<string> setting, string feature)
+    {
+        _roleSettings.Add((setting, feature));
+    }
+
+    /// <summary>
     /// The number of a role that the bot has made on this Discord server, or null if there is none. It may have been deleted there.
     /// </summary>
     public async Task<ulong?> GetRole(string key)
@@ -111,7 +127,32 @@ public sealed partial class ClerkSystem
         return State == ClerkState.Ready
             && Number(setting) is { } number
             && _checks.ContainsKey(number)
-            && _channels.All(use => use.Setting.Name != setting.Name || FindFault(use) == null);
+            && HasNoFault(setting);
+    }
+
+    /// <summary>
+    /// Whether the bot does the work in this channel, or will in a moment. As long as it does, others such as the webhooks stay silent.
+    /// Also true during the first <see cref="AwayAfter"/> after the start and after a lost connection, and as long while
+    /// Discord does not say whether the channel can be used. Ask again with each
+    /// <see cref="Heartbeat"/>.
+    /// </summary>
+    public bool Covers(CVarDef<string> setting)
+    {
+        if (Number(setting) is not { } number || !HasNoFault(setting))
+            return false;
+
+        return State switch
+        {
+            ClerkState.Ready => !_askedSince.TryGetValue(number, out var since) || Clock.GetUtcNow() - since < AwayAfter,
+            ClerkState.Refused => false,
+            // Off with a token: the server is just starting, or a setting is wrong.
+            _ => IsUsed && Clock.GetUtcNow() - _notReadySince < AwayAfter,
+        };
+    }
+
+    private bool HasNoFault(CVarDef<string> setting)
+    {
+        return _channels.All(use => use.Setting.Name != setting.Name || FindFault(use) == null);
     }
 
     #endregion
@@ -178,6 +219,7 @@ public sealed partial class ClerkSystem
     private void ForgetSetup()
     {
         _checks.Clear();
+        _askedSince.Clear();
         _faults.Clear();
         ForgetPanels();
         _nextCheck = default;
@@ -240,6 +282,9 @@ public sealed partial class ClerkSystem
         var discord = Discord;
         foreach (var number in _channels.Select(use => Number(use.Setting)).OfType<ulong>().ToHashSet())
         {
+            if (!_checks.ContainsKey(number))
+                _askedSince.TryAdd(number, Clock.GetUtcNow());
+
             try
             {
                 var check = await discord.CheckChannel(number);
@@ -247,6 +292,7 @@ public sealed partial class ClerkSystem
                     return;
 
                 _checks[number] = check;
+                _askedSince.Remove(number);
             }
             catch (ClerkException e)
             {
@@ -533,6 +579,9 @@ public sealed partial class ClerkSystem
                 Add(false, "clerk-check-channel-unknown", ("feature", use.Feature));
             else
                 Add(true, "clerk-check-channel", ("feature", use.Feature), ("channel", ClerkText.Channel(channel)));
+
+            if (number is { } known && _checks.TryGetValue(known, out var check) && check.Exists && (use.Wants & ~check.Rights) is not ClerkPermissions.None and var missing)
+                Add(false, "clerk-check-channel-wants", ("feature", use.Feature), ("rights", Names(missing)));
         }
 
         var staffChannels = ClerkText.ReadNumbers(_cfg.GetCVar(ClerkCVars.StaffCommandChannels));
@@ -545,6 +594,21 @@ public sealed partial class ClerkSystem
                 exists ? "clerk-check-staff-channel" : "clerk-check-staff-channel-missing",
                 ("channel", ClerkText.Channel(channel)),
                 ("setting", ClerkCVars.StaffCommandChannels.Name));
+        }
+
+        if (_roleSettings.Count > 0)
+        {
+            var present = (await Discord.GetRoles()).Select(role => role.Id).ToHashSet();
+            foreach (var (setting, feature) in _roleSettings)
+            {
+                // Empty is no fault: each of them says in the config file what happens then.
+                if (string.IsNullOrWhiteSpace(_cfg.GetCVar(setting)))
+                    Add(true, "clerk-check-role-off", ("feature", feature), ("setting", setting.Name));
+                else if (Number(setting) is not { } role || !present.Contains(role))
+                    Add(false, "clerk-check-role-missing", ("feature", feature), ("setting", setting.Name));
+                else
+                    Add(true, "clerk-check-role", ("feature", feature), ("role", $"<@&{role}>"));
+            }
         }
 
         if (_roles.Count > 0)

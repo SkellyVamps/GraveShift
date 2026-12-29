@@ -181,6 +181,28 @@ public sealed class ClerkOutboxTest : ClerkTest
     }
 
     [Test]
+    [Description("New posts can be dropped alone. What takes something away goes on.")]
+    public async Task DropsPosts()
+    {
+        var id = await await Post(outbox => outbox.Send(Channel, new ClerkPost("1")));
+        Break(ClerkErrorKind.Unreachable);
+        var tried = await Post(outbox => outbox.Send(Channel, new ClerkPost("tried")));
+        await Settle();
+        var behind = await Post(outbox => outbox.Send(Channel, new ClerkPost("behind it")));
+        var deleted = await Post(outbox => outbox.Delete(Channel, id));
+        await Post(outbox =>
+        {
+            outbox.DropPosts(Channel);
+            return true;
+        });
+        Discord.Fail = null;
+        await Pass(TimeSpan.FromMinutes(1));
+        Assert.That(tried.IsCanceled && behind.IsCanceled);
+        Assert.That(deleted.IsCompletedSuccessfully);
+        Assert.That(Sent(Channel), Is.Empty);
+    }
+
+    [Test]
     [Description("Roles change once a second, and private messages go out every two seconds.")]
     public async Task Pace()
     {

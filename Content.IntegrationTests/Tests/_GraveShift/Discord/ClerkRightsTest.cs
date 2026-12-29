@@ -3,11 +3,13 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using Content.Goobstation.Server._GraveShift.Discord.Core;
 using Content.Server.Administration.Managers;
 using Content.Server.Database;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
+using Robust.Shared.Network;
 
 namespace Content.IntegrationTests.Tests._GraveShift.Discord;
 
@@ -128,6 +130,31 @@ public sealed class ClerkRightsTest : ClerkTest
 
         await SetRights(AdminFlags.None);
         Assert.That((await Get())?.Has(AdminFlags.Ban), Is.False);
+    }
+
+    [Test]
+    [Description("A server ban takes the rights away on Discord, also one on a former account. When it is over they are back.")]
+    public async Task Banned()
+    {
+        await SetRights(AdminFlags.Ban);
+        await LinkPlayer();
+        var other = new NetUserId(Guid.NewGuid());
+        MadeAccounts.Add(other);
+        await OnServer(async () =>
+        {
+            await Db.UpdatePlayerRecordAsync(other, "Other", IPAddress.Loopback, null);
+            await Db.AddDiscordLinkAsync(PlayerDiscord, other, Player, "test", Clock.Now);
+            await Db.RemoveDiscordLinkAsync(other, Player, "test", Clock.Now);
+            return true;
+        });
+
+        await Ban(other, DateTimeOffset.UtcNow - TimeSpan.FromDays(1));
+        var actor = await Get();
+        Assert.That((actor?.Banned, actor?.Has(AdminFlags.Ban)), Is.EqualTo(((bool?) false, (bool?) true)));
+
+        await Ban(other);
+        actor = await Get();
+        Assert.That((actor?.Account, actor?.Banned, actor?.Admin), Is.EqualTo(((NetUserId?) Player, (bool?) true, (AdminData?) null)));
     }
 
     [Test]
