@@ -10,7 +10,7 @@ namespace Content.Server.Administration.Managers
     /// <summary>
     ///     Manages server administrators and their permission flags.
     /// </summary>
-    public interface IAdminManager : ISharedAdminManager
+    public partial interface IAdminManager : ISharedAdminManager // GraveShift - partial
     {
         /// <summary>
         ///     Fired when the permissions of an admin on the server changed.

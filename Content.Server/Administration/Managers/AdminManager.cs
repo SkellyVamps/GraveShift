@@ -464,42 +464,7 @@ namespace Content.Server.Administration.Managers
                     return null;
                 }
 
-                var flags = AdminFlags.None;
-
-                if (dbData.AdminRank != null)
-                {
-                    flags = AdminFlagsHelper.NamesToFlags(dbData.AdminRank.Flags.Select(p => p.Flag));
-                }
-
-                foreach (var dbFlag in dbData.Flags)
-                {
-                    var flag = AdminFlagsHelper.NameToFlag(dbFlag.Flag);
-                    if (dbFlag.Negative)
-                    {
-                        flags &= ~flag;
-                    }
-                    else
-                    {
-                        flags |= flag;
-                    }
-                }
-
-                var data = new AdminData
-                {
-                    Flags = flags,
-                    Active = !dbData.Deadminned,
-                };
-
-                if (dbData.Title != null  && _cfg.GetCVar(CCVars.AdminUseCustomNamesAdminRank))
-                {
-                    data.Title = dbData.Title;
-                }
-                else if (dbData.AdminRank != null)
-                {
-                    data.Title = dbData.AdminRank.Name;
-                }
-
-                return (data, dbData.AdminRankId, false);
+                return (MakeAdminData(dbData), dbData.AdminRankId, false); // GraveShift - shared with GetAdminDataOffline
             }
         }
 

@@ -184,6 +184,35 @@ round_end_role = ""
 #news_webhook = ""
 # Two more have sections of their own: "discord_webhook" under [ragequit] and under [stationreport].
 
+# The Night Clerk, the Discord bot of this server. Docs/discord-bot-setup.md explains step by step how to set it up.
+# To get the number of a server, channel or role: switch on "Developer Mode" in Discord under Advanced, then right-click it.
+# The bot's token. It is like a password: write it only into the config file on your server, and never share that file.
+# Without a token there is no bot.
+token = ""
+# Number of your Discord server.
+guild_id = ""
+# Channel in which the bot writes down every staff command and its own faults. Without it, staff can't act from Discord.
+staff_log_channel_id = ""
+# Channels in which staff commands work, with commas between them. If this is empty, they work nowhere.
+staff_command_channel_ids = ""
+# Whether staff can act on the game and look up players from Discord. The commands "clerkstop" and "clerkstart" change it until the next restart.
+staff_actions = true
+# Channel with the message through which players link their accounts. If this is empty, the bot posts no such message.
+link_channel_id = ""
+# How many minutes a code from the lobby can be used.
+link_code_minutes = 30
+# Grave Coins for linking, once for each person. 0 for none.
+link_reward = 500
+# How many hours a player must have played on this server before they get these coins. Linking works at any time. 0 pays at once.
+link_reward_hours = 5
+# How many days players wait after they unlinked themselves until they can do it again.
+unlink_days = 30
+
+[rmc]
+# Address of the Discord channel in which players link their accounts, in full: "https://discord.com/channels/..."
+# As long as this is empty, the game hides its "Link Discord Account" buttons.
+discord_account_linking_message_link = ""
+
 [adminlogs]
 # Name of the server within the admin logs.
 # Recommended to be set to something unique between your servers if you have multiple to help with identifying them.

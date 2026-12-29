@@ -201,3 +201,9 @@ It's the easiest to write for, has the lowest risk of feeling grim, and works we
 - **Goob-named UI strings** shown to players. `Content.Goobstation.*` code namespaces stay as they are, because renaming them would make every future upstream sync painful.
 - **Patreon perks:** keep Goob's patron and sponsor system intact. Map its tiers to the new tier names and add an admin command or menu option to grant a tier by hand.
 - **Never changed:** SPDX license headers, `attributions.yml` files, RSI `meta.json` credits, or the credits screen's list of upstream contributors.
+
+## Pictures in this folder
+
+- `night-clerk.png` and `night-clerk.svg`: the profile picture of the Night Clerk, the Discord bot of the server. It was drawn from scratch
+  for this project, in the colours of "Last Light", and contains nothing from elsewhere. The owner chose this version on 2026-12-28.
+  `Docs/discord-bot-setup.md` says where to upload it. The PNG is made from the SVG.

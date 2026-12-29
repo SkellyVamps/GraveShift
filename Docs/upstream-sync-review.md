@@ -3821,3 +3821,46 @@ a cured zombie gets its own back. Sanguine strike, devices and the blood that sp
 `VulpkaninBloodTest`: whole body, blood pack, saline and iron next to a human, syringe in all four directions, dive and return of the slaughter demon and the heart of the wizard, plague rat,
 the three rituals, sanguine strike both ways, regeneration and stasis of a changeling, zombie and cure, DNA and mess of a puddle, the drink, and
 which things react to human blood only (a new one makes the test fail, so that somebody decides about it).
+
+## Discord bot "Night Clerk", stage 1: foundation and linking, 2026-12-29
+
+The owner's decisions are in `Docs/Designs/discord-bot.md`, the steps for setting it up in `Docs/discord-bot-setup.md`. Stage 1 is the core (commands,
+buttons, forms, rights, staff log, stop switch, set-up) and the linking of accounts.
+
+### Decided by the owner
+
+| Question | Answer |
+|---|---|
+| When do the 500 Grave Coins come? | Linking works at any time. The coins come once the main account has 5 hours of playtime here (`discord.link_reward_hours`), once per game account and once per Discord number |
+| `/unlink` with extra accounts | All links end together. Staff add the extra ones again |
+| Staff who stepped down in the game | Keep their rights on Discord. Suspended staff have none |
+| Second accounts in the rules | Forbidden "unless staff have agreed beforehand and recorded it" |
+
+### Choices made while building, all easy to change
+
+- A link alone gives no staff rights. The owner of the account confirms once in the game with `clerkconfirm`, again after each change of the main account.
+- `clerkconfirm off` takes that back, for example when the Discord account was stolen. It **ends the link**, also those of the extra accounts, instead of only
+  taking the rights away: otherwise the only host could never get rid of the stolen account. Only staff can use it. For players it would be a way around the 30 days
+  of `/unlink`. It works while the stop switch is on, and staff are told.
+- Everybody reads in the game who their account was linked to, once, at the latest when they come in next. Links from before the bot are not announced.
+- The stop switch (`clerkstop`, `/clerk stop`) also stops looking players up and the suggestions of names, not only actions. `/clerk` goes on, because it shows nothing
+  about players. A staff log that does not work still stops only actions.
+- `/links` needs the Ban right. Links that have to do with a staff account can only be changed by somebody with at least the same rights.
+- The 30 days between two unlinks count from the last `/unlink`. Links that ended in the game do not count, nor do old ones from before the bot, whose end nobody
+  wrote down. `/links show` says of those that the end is not known.
+- Typed reasons are put on one line, so that nobody can write something that looks like another entry of the staff log.
+- What Discord did not take at the login (commands, roles, the messages with buttons) is tried again after 1 minute, then after 2, 4 and so on, at most once in an hour.
+- A message with buttons that belongs to another bot is replaced by one of our own. One that somebody deletes comes back at the next login, not at once.
+- `ServerDbBase.ModifyServerCurrency` (Goob) adds coins inside the database now. Before, two changes at the same moment could lose one of them, also without the bot.
+
+### Open for the owner
+
+- **Removing somebody's data (`/links erase`) also forgets that this Discord number had the coins.** With another game account and 5 hours of playtime the same person
+  gets them again, as the card of the command says now. The same goes for the 30 days. The way out would be to keep a scrambled form of the number for good,
+  which is less than a full removal.
+
+### Checks
+
+- The Release build, the YAML linter and all 164 tests under `_GraveShift.Discord` pass, those of the database on SQLite and on PostgreSQL 16. The existing tests
+  on database, administration, account linking, patrons and Grave Coins pass too (391).
+- Not tried: the real Discord. All tests use a stand-in for it.

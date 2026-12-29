@@ -329,9 +329,9 @@ namespace Content.Server.Database
 
             modelBuilder.Entity<RMCLinkedAccount>()
                 .HasOne(l => l.Discord)
-                .WithOne(d => d.LinkedAccount)
-                .HasForeignKey<RMCLinkedAccount>(l => l.DiscordId)
-                .HasPrincipalKey<RMCDiscordAccount>(d => d.Id)
+                .WithMany(d => d.LinkedAccounts) // GraveShift - several accounts, see Model.GraveShift.Discord.cs
+                .HasForeignKey(l => l.DiscordId) // GraveShift
+                .HasPrincipalKey(d => d.Id) // GraveShift
                 .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<RMCPatron>()

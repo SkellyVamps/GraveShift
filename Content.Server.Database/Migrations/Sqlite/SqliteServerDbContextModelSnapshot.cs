@@ -899,6 +899,99 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("custom_vote_log_option", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.DiscordBotMessage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("gs_discord_message_id");
+
+                    b.Property<ulong>("ChannelId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("channel_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("created_at");
+
+                    b.Property<ulong>("GuildId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("guild_id");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("key");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("kind");
+
+                    b.Property<ulong?>("LastHandledId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("last_handled_id");
+
+                    b.Property<ulong?>("MessageId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("message_id");
+
+                    b.Property<bool>("Pinged")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("pinged");
+
+                    b.Property<int?>("RoundId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("round_id");
+
+                    b.Property<int>("State")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("state");
+
+                    b.Property<ulong?>("ThreadId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("thread_id");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("PK_gs_discord_message");
+
+                    b.HasIndex("ThreadId")
+                        .HasDatabaseName("IX_gs_discord_message_thread_id");
+
+                    b.HasIndex("GuildId", "Kind", "Key")
+                        .IsUnique()
+                        .HasDatabaseName("IX_gs_discord_message_guild_id_kind_key");
+
+                    b.ToTable("gs_discord_message", (string)null);
+                });
+
+            modelBuilder.Entity("Content.Server.Database.DiscordRole", b =>
+                {
+                    b.Property<ulong>("GuildId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("guild_id");
+
+                    b.Property<string>("Key")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("key");
+
+                    b.Property<ulong>("RoleId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("role_id");
+
+                    b.HasKey("GuildId", "Key")
+                        .HasName("PK_gs_discord_role");
+
+                    b.ToTable("gs_discord_role", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.IPIntelCache", b =>
                 {
                     b.Property<int>("Id")
@@ -961,6 +1054,30 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasFilter("priority = 3");
 
                     b.ToTable("job", (string)null);
+                });
+
+            modelBuilder.Entity("Content.Server.Database.LinkReward", b =>
+                {
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("player_id");
+
+                    b.Property<ulong?>("DiscordId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("discord_id");
+
+                    b.Property<DateTime>("GivenAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("given_at");
+
+                    b.HasKey("PlayerId")
+                        .HasName("PK_gs_link_reward");
+
+                    b.HasIndex("DiscordId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_gs_link_reward_discord_id");
+
+                    b.ToTable("gs_link_reward", (string)null);
                 });
 
             modelBuilder.Entity("Content.Server.Database.PlayTime", b =>
@@ -1486,6 +1603,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("rmc_discord_accounts_id");
 
+                    b.Property<DateTime?>("EraseRequestedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("erase_requested_at");
+
                     b.HasKey("Id")
                         .HasName("PK_rmc_discord_accounts");
 
@@ -1502,11 +1623,39 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("discord_id");
 
+                    b.Property<bool>("IsMain")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("is_main");
+
+                    b.Property<DateTime?>("LinkedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("linked_at");
+
+                    b.Property<Guid?>("LinkedBy")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("linked_by");
+
+                    b.Property<bool>("OwnerTold")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("owner_told");
+
+                    b.Property<string>("Reason")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("reason");
+
+                    b.Property<DateTime?>("RightsConfirmedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("rights_confirmed_at");
+
                     b.HasKey("PlayerId")
                         .HasName("PK_rmc_linked_accounts");
 
                     b.HasIndex("DiscordId")
-                        .IsUnique();
+                        .HasDatabaseName("IX_rmc_linked_accounts_discord_id");
+
+                    b.HasIndex(new[] { "DiscordId" }, "IX_rmc_linked_accounts_one_main")
+                        .IsUnique()
+                        .HasFilter("is_main");
 
                     b.ToTable("rmc_linked_accounts", (string)null);
                 });
@@ -1517,6 +1666,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER")
                         .HasColumnName("rmc_linked_accounts_logs_id");
+
+                    b.Property<Guid?>("AddedBy")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("added_by");
 
                     b.Property<DateTime>("At")
                         .HasColumnType("TEXT")
@@ -1529,6 +1682,26 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Property<Guid>("PlayerId")
                         .HasColumnType("TEXT")
                         .HasColumnName("player_id");
+
+                    b.Property<string>("Reason")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("reason");
+
+                    b.Property<string>("UnlinkReason")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("unlink_reason");
+
+                    b.Property<DateTime?>("UnlinkedAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("unlinked_at");
+
+                    b.Property<Guid?>("UnlinkedBy")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("unlinked_by");
+
+                    b.Property<bool>("WasMain")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("was_main");
 
                     b.HasKey("Id")
                         .HasName("PK_rmc_linked_accounts_logs");
@@ -2595,6 +2768,19 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("Profile");
                 });
 
+            modelBuilder.Entity("Content.Server.Database.LinkReward", b =>
+                {
+                    b.HasOne("Content.Server.Database.Player", "Player")
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .HasPrincipalKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_gs_link_reward_player_player_id1");
+
+                    b.Navigation("Player");
+                });
+
             modelBuilder.Entity("Content.Server.Database.Player", b =>
                 {
                     b.OwnsOne("Content.Server.Database.TypedHwid", "LastSeenHWId", b1 =>
@@ -2754,8 +2940,8 @@ namespace Content.Server.Database.Migrations.Sqlite
             modelBuilder.Entity("Content.Server.Database.RMCLinkedAccount", b =>
                 {
                     b.HasOne("Content.Server.Database.RMCDiscordAccount", "Discord")
-                        .WithOne("LinkedAccount")
-                        .HasForeignKey("Content.Server.Database.RMCLinkedAccount", "DiscordId")
+                        .WithMany("LinkedAccounts")
+                        .HasForeignKey("DiscordId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_rmc_linked_accounts_rmc_discord_accounts_discord_id");
@@ -3120,10 +3306,9 @@ namespace Content.Server.Database.Migrations.Sqlite
 
             modelBuilder.Entity("Content.Server.Database.RMCDiscordAccount", b =>
                 {
-                    b.Navigation("LinkedAccount")
-                        .IsRequired();
-
                     b.Navigation("LinkedAccountLogs");
+
+                    b.Navigation("LinkedAccounts");
                 });
 
             modelBuilder.Entity("Content.Server.Database.RMCPatron", b =>

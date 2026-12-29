@@ -705,13 +705,16 @@ namespace Content.Server.Database
         {
             await using var db = await GetDb();
 
-            var dbPlayer = await db.DbContext.Player.Where(dbPlayer => dbPlayer.UserId == userId).SingleOrDefaultAsync();
-            if (dbPlayer == null)
+            // GraveShift start - added inside the database, so that no other change at the same moment gets lost
+            await using var transaction = await db.DbContext.Database.BeginTransactionAsync();
+            var player = db.DbContext.Player.Where(dbPlayer => dbPlayer.UserId == userId);
+            if (await player.ExecuteUpdateAsync(set => set.SetProperty(p => p.ServerCurrency, p => p.ServerCurrency + currencyDelta)) == 0)
                 return currencyDelta;
 
-            dbPlayer.ServerCurrency += currencyDelta;
-            await db.DbContext.SaveChangesAsync();
-            return dbPlayer.ServerCurrency;
+            var balance = await player.Select(p => p.ServerCurrency).SingleAsync();
+            await transaction.CommitAsync();
+            return balance;
+            // GraveShift end
         }
 
         public async Task<TimeSpan> GetLastRolledAntag(NetUserId userId) // Goobstation

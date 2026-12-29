@@ -27,6 +27,17 @@ with `CLAUDE.md` (standing rules) and the documents it points to.
   reviewed; follow-up fixes are in `7b1640c874f` (see the last sections of the review document).
 - Debug-build crash fixes: forensic scanner / network configurator / node scanner UI, and delay resets on mapping maps.
 
+## In progress: the Discord bot "Night Clerk" (since 2026-12-28)
+
+Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the owner: `Docs/discord-bot-setup.md`. Judgement calls:
+`Docs/upstream-sync-review.md`, "Discord bot Night Clerk". The bot runs inside the game server; code in `Content.Goobstation.Server/_GraveShift/Discord/`
+(core and features) and `Content.Server/_GraveShift/Discord/` (network side), tests in `Tests/_GraveShift/Discord/`.
+
+- **Stage 1, built, not tried on a real Discord:** connection, commands, buttons, forms, rights, staff log, stop switch, account linking.
+- **Still to build, in this order:** 2 admin help and admin chat, 3 round messages and round thread, 4 lookup, standing roles and private messages,
+  5 staff commands, 6 ban appeals, 7 patron perks, 8 end of the guide and the trial.
+- All Discord tests in one process can run out of memory: run `ClerkCoreTest` and `ClerkDispatchTest` separately from the others.
+
 ## Built and play-tested once: three GraveShift-original features
 
 Built and committed. Tried on 2026-12-24 with one server and four clients (log in `Docs/upstream-sync-review.md`, "Live

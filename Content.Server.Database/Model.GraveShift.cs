@@ -49,6 +49,8 @@ public abstract partial class ServerDbContext
             .HasForeignKey(e => e.PlayerUserId)
             .HasPrincipalKey(p => p.UserId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        GraveShiftDiscordOnModelCreating(modelBuilder);
     }
 }
 

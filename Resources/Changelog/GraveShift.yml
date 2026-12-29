@@ -417,3 +417,13 @@ Entries:
     message: "Vulpkanin have yellow sulfur blood, as in the official game. Blood packs, saline and iron work as before, but blood drawn from other species with a syringe no longer helps them, and theirs no longer helps others. Slaughter demons, plague rats and flesh heretics take it like any other blood, but slime extracts, abomination cubes, tomato killers, plants and most recipes don't."
   id: 36
   time: '2026-12-28T22:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "You can link your game account with your Discord account through the Night Clerk, the server's Discord bot. The lobby has a button that gives you the code. Linking brings 500 Grave Coins once you have played here for 5 hours."
+  - type: Tweak
+    message: "Second accounts are still forbidden, unless staff have agreed beforehand and recorded it."
+  - type: Fix
+    message: "Grave Coins no longer get lost when two payments reach the same player at the same moment."
+  id: 37
+  time: '2026-12-29T03:00:00.0000000+00:00'

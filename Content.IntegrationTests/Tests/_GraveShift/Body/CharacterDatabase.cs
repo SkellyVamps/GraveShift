@@ -76,7 +76,10 @@ public sealed class CharacterDatabase : IAsyncDisposable
     /// <summary>
     /// Opens the database as the server does when it starts, which also creates or updates its tables.
     /// </summary>
-    public ServerDbBase Open()
+    /// <param name="threads">
+    /// Whether SQLite works as on a real server, where several commands run at the same time. PostgreSQL always does.
+    /// </param>
+    public ServerDbBase Open(bool threads = false)
     {
         var log = _log.GetSawmill("db.op");
         ServerDbBase db;
@@ -89,9 +92,9 @@ public sealed class CharacterDatabase : IAsyncDisposable
         {
             db = new ServerDbSqlite(() => new DbContextOptionsBuilder<SqliteServerDbContext>().UseSqlite(ConnectionString).Options,
                 // Not in memory, but only then may it work without threads of its own.
-                true,
+                !threads,
                 _cfg,
-                true,
+                !threads,
                 log,
                 false,
                 _markings);

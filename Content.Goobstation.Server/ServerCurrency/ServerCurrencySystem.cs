@@ -16,6 +16,7 @@ using Content.Shared.Roles.Jobs;
 using Content.Shared.Silicons.Borgs.Components;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
+using Robust.Shared.Player; // GraveShift
 
 namespace Content.Goobstation.Server.ServerCurrency
 {
@@ -125,6 +126,14 @@ namespace Content.Goobstation.Server.ServerCurrency
             var balance = _currencyMan.GetBalance(senderSession.UserId);
             RaiseNetworkEvent(new PlayerBalanceUpdateEvent(balance, balance), senderSession);
 
+        }
+
+        /// <summary>
+        /// GraveShift: tells a player about coins that the database has added already, such as the reward for linking.
+        /// </summary>
+        public void ShowAdded(ICommonSession player, int balance, int added)
+        {
+            OnBalanceChange(new PlayerBalanceChangeEvent(player, player.UserId, balance, balance - added));
         }
 
         /// <summary>

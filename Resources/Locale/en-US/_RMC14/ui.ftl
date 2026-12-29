@@ -4,11 +4,17 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 rmc-ui-link-discord-account = Link Discord Account
+# GraveShift - the Night Clerk, our Discord bot, takes the code
 rmc-ui-link-discord-account-text = Click the button below to copy your code.
-  Then go to the #account-linking channel to link your accounts.
+  It works once, and only for a short time.
+  Then go to the #account-linking channel on Discord,
+  click the button there and paste the code. The command /link does the same.
+  Never give this code to anybody. Nobody who helps you needs it.
 rmc-ui-link-discord-account-copy = Copy code
 rmc-ui-link-discord-account-copied = Copied!
 rmc-ui-link-discord-account-already-linked = [bold]Your account is already linked![/bold]
+  To end the link, use the command /unlink on Discord.
+  If you did not link it yourself, tell staff.
 rmc-ui-link-discord-account-open-channel = Open channel
 
 rmc-ui-patron-perks = Patron Perks

@@ -1,0 +1,222 @@
+# Setting up the Night Clerk, step by step
+
+The Night Clerk is the Discord bot of the server. It is part of the game server, so there is no second program to start: when the
+server runs, the bot is online, and when the server is off, so is the bot.
+
+You need about 20 minutes, a Discord server where you are the owner, and access to the files of your game server.
+**Do it on an empty test Discord first.** Moving to the real one later only means changing some numbers, see the end.
+
+Parts marked **later** belong to features that are not finished yet. Skip them until the notes of an update tell you to come back.
+
+## 1. Create the bot on Discord
+
+1. Open <https://discord.com/developers/applications> in your browser and log in with your Discord account.
+2. Click **New Application**. Type `Night Clerk` as the name, tick the box for the terms, and click **Create**.
+3. On the page **General Information**, click the picture and upload `Docs/Branding/night-clerk.png` from this project.
+4. Click **Bot** in the list on the left. Upload the same picture there too, and check that the name is `Night Clerk`. Click **Save Changes**.
+5. Stay on this page and scroll down to **Privileged Gateway Intents**. Switch on these two:
+   - **Server Members Intent**
+   - **Message Content Intent**
+
+   Leave **Presence Intent** off. Click **Save Changes**. Without the two switches the bot cannot connect.
+
+If you find a switch called **Public Bot**, switch it off. Then only you can invite the bot. If Discord complains about an install link, open the page
+**Installation**, set **Install Link** to **None**, save, and try again.
+
+## 2. The token
+
+The token is the password of the bot. Whoever has it can do everything the bot can do.
+
+- It goes **only** into the config file on your own server.
+- Never send it to anybody, never write it in a chat, and never put it into this project on GitHub.
+- Nobody who helps you needs it. If somebody asks for it, the answer is no.
+
+1. On the page **Bot**, click **Reset Token** and confirm. Discord shows the token **once**. Click **Copy**.
+2. Open the config file of your game server with a text editor. It is `server_config.toml` in the folder of the server. If your server runs under a
+   watchdog, use `config.toml` in the folder of your server's instance instead.
+3. Look for the line `[discord]`. A few lines below it is `token = ""`. Paste the token between the quotes and save the file.
+
+   If your file has no such line, because it is older than the bot, add it below `[discord]`. If there is no `[discord]` either, add both
+   lines at the end of the file.
+
+If the token was ever seen by somebody else, click **Reset Token** again and put the new one into the file. The old one stops working at once.
+
+## 3. Invite the bot to your Discord
+
+1. In the developer portal, click **OAuth2** in the list on the left and scroll to **OAuth2 URL Generator**.
+2. Under **Scopes**, tick `bot` and `applications.commands`.
+3. A list of permissions appears. Tick exactly these ten:
+   - View Channels
+   - Send Messages
+   - Send Messages in Threads
+   - Create Public Threads
+   - Manage Threads
+   - Manage Messages
+   - Manage Roles
+   - Embed Links
+   - Read Message History
+   - Mention Everyone (the bot only uses it to ping the one role you choose for staff)
+
+   Do **not** tick Administrator. The bot does not need it, and it would make a stolen token far more dangerous.
+4. Copy the address at the bottom, open it in your browser, choose your Discord server and confirm.
+
+The bot now appears in your member list. It is still offline.
+
+If you would rather build the address by hand: take this one and put the **Application ID** from the page General Information in the place of `YOUR_ID`.
+It asks for the same ten permissions.
+
+```
+https://discord.com/oauth2/authorize?client_id=YOUR_ID&scope=bot+applications.commands&permissions=326686174208
+```
+
+## 4. Put the bot's role high enough
+
+The bot can only hand out roles that stand below its own.
+
+1. On your Discord server, open **Server Settings**, then **Roles**.
+2. Drag the role `Night Clerk` above every role that the bot will hand out. It makes those roles itself, and they start at the bottom. Below your
+   admin roles is a good place.
+
+## 5. Switch on Developer Mode
+
+The config file needs the numbers of your server and its channels. Discord only shows them in Developer Mode.
+
+1. Open **User Settings** (the cog next to your name), then **Advanced**.
+2. Switch on **Developer Mode**.
+
+From now on you can right-click a server, a channel or a role and choose **Copy Server ID**, **Copy Channel ID** or **Copy Role ID**. On a phone, hold your
+finger on it instead.
+
+## 6. Make the channels
+
+You need these three text channels now. The names are up to you.
+
+| Channel | What it is for | Everyone | Staff |
+|---|---|---|---|
+| `account-linking` | The bot posts a message there with a button for linking accounts | can read, cannot write | same |
+| `bot-commands` | Staff give their commands to the bot here | cannot see it | can read and write |
+| `bot-log` | The bot writes down here what staff did, and what is wrong with its settings | cannot see it | can read, cannot write |
+
+For each channel:
+
+1. Create it with the **+** next to the channel list.
+2. Open its settings with the cog, then **Permissions**. For a channel that only staff may see, switch on **Private Channel** and add your staff role.
+3. Under **Advanced permissions**, choose `@everyone` and set **Send Messages** to the red cross where people should not write. Do the same for
+   your staff role in `bot-log`.
+4. Add the role `Night Clerk` and give it the green tick for **View Channel**, **Send Messages**, **Embed Links** and **Read Message History**.
+   Without this the bot is locked out of private channels like everybody else.
+
+**Later**, when the features are there:
+
+| Channel | Kind | For | Who |
+|---|---|---|---|
+| Admin help | text | Conversations with players, one thread each | only staff; they write in the threads |
+| Admin chat | text | The admin chat of the game | only staff |
+| Rounds | text | One message for each round, with a thread for out-of-character chat | everyone reads; the role "Linked" may also *Send Messages in Threads* |
+| Standing | text | Who earned a high role | everyone reads |
+| Appeals start | text | The button for ban appeals. It can be the same channel as `account-linking` | everyone reads |
+| Appeals | forum | One public post for each appeal. The bot also needs *Manage Channels* in this channel, for the tags | everyone reads; the roles "Linked", "Appellant" and staff may *Send Messages in Threads* |
+| Appeals, staff | text | What only staff may know about an appeal, and the buttons | only staff |
+
+## 7. Fill in the config file
+
+Open the same file as in step 2. All lines belong into the section `[discord]`, except where it says otherwise. If a line is missing in your file, add it.
+
+| Line | What goes between the quotes |
+|---|---|
+| `guild_id = ""` | Right-click your server's name, **Copy Server ID** |
+| `staff_log_channel_id = ""` | The number of `bot-log`. Without it the bot refuses everything that staff want to do from Discord |
+| `staff_command_channel_ids = ""` | The number of `bot-commands`. For several channels put commas between the numbers |
+| `link_channel_id = ""` | The number of `account-linking` |
+
+Then look for the section `[rmc]`. If it is not there, add it at the end of the file.
+
+| Line | What goes between the quotes |
+|---|---|
+| `discord_account_linking_message_link = ""` | The address of `account-linking`: right-click the channel, **Copy Link**. As long as this is empty, the game does not show its "Link Discord Account" buttons |
+
+When you are done, the parts look like this, with your own numbers:
+
+```toml
+[discord]
+token = "the token from step 2"
+guild_id = "123456789012345678"
+staff_log_channel_id = "123456789012345678"
+staff_command_channel_ids = "123456789012345678"
+link_channel_id = "123456789012345678"
+
+[rmc]
+discord_account_linking_message_link = "https://discord.com/channels/123456789012345678/123456789012345678"
+```
+
+You can leave these as they are, or change them:
+
+| Line | Meaning |
+|---|---|
+| `link_code_minutes = 30` | How long a code from the lobby can be used |
+| `link_reward = 500` | Grave Coins for linking, once for each person. 0 for none |
+| `link_reward_hours = 5` | Hours that a player must have played on the server before they get these coins. Linking itself works at any time |
+| `unlink_days = 30` | How long players wait until they can unlink themselves again |
+| `staff_actions = true` | `false` stops everything that staff can do in the game or look up from Discord |
+
+Leave `ooc.discord_channel_id` empty. It is an old setting of the game that passes on chat without looking at who writes.
+
+**Later:** the features that come later bring settings of their own, with an explanation in the config file. A channel that is left empty always means
+that its feature stays off.
+
+## 8. Your own admin entry in the game
+
+The bot asks the game who may do what. It only knows staff who have an entry in the game's permissions panel. If you are only an admin because you play
+on the same computer as the server, or because your name is in the config file, the bot does not see that while you are not in the game.
+
+1. Join the game as an admin, press **F7** and open the **permissions panel**. The command `permissions` in the console opens it too.
+2. If your account is not in the list, add it, with all the rights you need. For everything, that includes `HOST`.
+
+## 9. The first start
+
+1. **Make a backup of the database** before you start a new version of the server for the first time.
+2. Start the game server. After a few seconds the Night Clerk is online in the member list.
+3. Go to `bot-commands`, type `/clerk check` and send it. You can do this without a linked account, because you are an administrator on your Discord server.
+4. The bot answers with a list that only you can see. Everything with a tick is fine. Everything else says what is missing: usually a wrong channel
+   number, or a right that the bot does not have in a channel. Correct it. After a change in the config file, restart the server.
+5. Send `/clerk roles` and confirm. The bot makes the role "Linked". **Later** it makes all others with the same command.
+6. Look at step 4 again: the role `Night Clerk` must still stand above the roles that the bot has made.
+
+## 10. Link yourself
+
+1. In the lobby of the game, click **Link Discord Account** and copy the code. Never give this code to anybody.
+2. On Discord, go to `account-linking`, click the button and paste the code. `/link` does the same.
+3. Go back into the game, open the console and type `clerkconfirm`. This tells the bot that this Discord account may really use your staff rights. All staff
+   have to do it once. Players don't. `clerkconfirm off` takes it back and ends the link.
+
+## If something is wrong
+
+| What you see | What to do |
+|---|---|
+| The bot stays offline, and the log of the server says that Discord refused it | The token is wrong, or one of the two switches from step 1 is off. Reset the token, check the switches, restart the server |
+| The bot stays offline, and the log says nothing about a token | The line `token` is empty or in the wrong section, or you changed the wrong file. `guild_id` must be filled in too |
+| The bot is online, but there are no commands when you type `/` | Restart Discord with Ctrl+R. If that does not help, invite the bot again with both scopes (step 3) |
+| Staff do not see the staff commands | Discord only shows them to people with the right **Time out members**. Give it to your staff role, or choose who sees which command in **Server Settings**, **Integrations**, **Night Clerk** |
+| The bot says that your account does not have a right | Steps 8 and 10: the entry in the permissions panel, the link, and `clerkconfirm` |
+| The bot cannot give a role | Step 4: its own role stands too low |
+| "Link Discord Account" does not appear in the game | The line in the section `[rmc]` is empty (step 7) |
+
+**If you think that somebody has stolen the Discord account of a staff member,** do this in this order:
+
+1. Type `clerkstop` in the game, or send `/clerk stop` on Discord. From then on nobody can act on the game or look up players from Discord.
+2. The staff member joins the game and types `clerkconfirm off` in the console. That ends the link between their game account and the stolen Discord account,
+   and nobody can use their rights there any more. It works while everything is stopped, and also for the only host.
+3. If the staff member cannot come into the game soon, suspend their entry in the permissions panel (**F7**) instead. That takes away their rights everywhere,
+   also in the game. After step 4, somebody with the same rights can end the link with `/links remove`.
+4. Only now type `clerkstart` in the game, which switches everything on again. Before steps 2 or 3 it would give the thief the rights back at once.
+
+A restart of the server also brings back what the config file says, so set `staff_actions = false` there if it has to stay off for longer.
+
+## Moving from the test Discord to the real one
+
+1. Invite the bot to the real server (step 3) and put its role high enough (step 4).
+2. Make the channels there (step 6).
+3. Put the numbers of the new server and its channels into the config file (step 7), also the address in `[rmc]`. The token stays the same.
+4. Restart the server, then do step 9 again from `/clerk check` on.
+
+Accounts that are linked stay linked. Roles and messages are made new on the real server.
